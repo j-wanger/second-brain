@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-02163.md",
+ "in_scope": true,
+ "summary": "Study of a paper that trains a coding agent to compact context at task-phase boundaries and follow the compacted state.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compact context at a task-phase boundary (for example after localizing a bug, before editing) rather than when the context nears a length limit.",
+   "quote": "The authors argue the right moment is a task-phase boundary, such as after the bug is localized and before the edit.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The base model rarely called a compact() action even with compaction rules in its prompt; a rubric-only prompt method gained 1.3 points.",
+   "quote": "the base model rarely called `compact()`, even with compaction rules in its prompt.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction, show the original task verbatim, then the model-written summary (objective, conclusions, modified files, verification status, next action), then recent turns.",
+   "quote": "After it, the agent sees the original task verbatim, the summary and the recent turns.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "compaction-summary-plus-recent-files",
+    "compaction-summary-fixed-headings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Qwen3-Coder-30B-A3B, SWE-bench Verified went from 30.4% to 32.2% after fine-tuning and 39.6% after RL; fixed length-triggered compaction at 16K scored below base (28.8%).",
+   "quote": "SWE-bench Verified went from 30.4% to 32.2% after fine-tuning and 39.6% after RL. SWE-PolyBench went from 19.5% to 24.5%. Fixed length-triggered compaction at 16K scored below the base (28.8%).",
+   "limits": "RL also trained coding so gain is not isolated; one model, one scaffold, three runs, no intervals.",
+   "candidates": [
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skipping compaction calls in the trained checkpoint lost 19.9 points at a $0.10 budget and 1.9 points at $4.00.",
+   "quote": "the same checkpoint with compaction calls skipped loses 19.9 points at a $0.10 budget and 1.9 points at $4.00.",
+   "limits": "Model was trained to expect compaction, which may overstate its value (inferred).",
+   "candidates": [
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training cut summaries missing state from 3.1% to 0.2% and missing next actions from 8.2% to 2.2%, measured by keyword screening plus spot checks.",
+   "quote": "Missing state fell from 3.1% to 0.2%, and missing next actions fell from 8.2% to 2.2%.",
+   "limits": "Keyword screening plus spot checks.",
+   "candidates": [
+    "agreement-held-by-next-actions",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Summary self-consistency: a compaction summary must not record a state that its own next action ignores; this can be checked deterministically.",
+   "quote": "Section 3.4 names \"summary self-consistency\": the summary must not record a state that its own next action ignores.",
+   "limits": null,
+   "candidates": [
+    "agreement-held-by-next-actions",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For RL with compaction, split each trajectory into segments wherever compaction rewrites the prefix and give all segments one shared advantage, so compaction call, summary and follow-up all get the outcome signal.",
+   "quote": "Each trajectory is split into segments wherever compaction rewrites the prefix. All segments share one advantage, so the compaction call, the summary and the follow-up all get the outcome signal.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Have the harness trigger compaction on an event rather than relying on the model to call it, since prompt rules do not make a model compact.",
+   "quote": "The gene is \"compact after an event\", triggered by the harness, not the model, which avoids the prompting failure.",
+   "limits": "Inferred by the note, untested.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "learn-the-context-policy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

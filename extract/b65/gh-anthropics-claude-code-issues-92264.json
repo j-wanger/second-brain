@@ -1,0 +1,105 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-issues-92264.md",
+ "in_scope": true,
+ "summary": "A Claude Code bug report: an idle background session with async subagents parks until a human opens it, and a watchdog then falsely kills subagents as user interrupts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An idle background Claude Code session parked: subagents stopped over 38 to 85 seconds and all resumed in the same millisecond 40 to 48 minutes later, when the operator opened it.",
+   "quote": "Subagents write their last records spread over 38 to 85 seconds after the main turn ends. All resume in the same millisecond 40 to 48 minutes later.",
+   "limits": "One reporter's diagnosis; thaw trigger is inferred; fixed or not unverified.",
+   "candidates": [
+    "stall-watchdog-killed-or-hung",
+    "deferred-check-ins-with-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 600-second stall watchdog expired retroactively on thaw and labelled the kill a user interrupt, fatal for 4 of 9 subagents in one event.",
+   "quote": "the 600-second watchdog expiring retroactively on thaw and labelling the kill as a user interrupt (fatal for 4 of 9 subagents in one event)",
+   "limits": null,
+   "candidates": [
+    "stall-watchdog-killed-or-hung",
+    "watchdog-from-agent-events"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A parked process runs no timers and holds notifications, so a park defeats timer-based and notification-based wakes together.",
+   "quote": "This issue says a parked worker runs no timers and holds notifications, so a park would defeat both wakes together (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "threshold-wakes-the-agent",
+    "timers-wake-only-for-outside-waits",
+    "standing-order-safeguards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a stuck agent by obligation, not elapsed time: work is in flight while the last assistant record is 25+ minutes old.",
+   "quote": "They propose a stall predicate based on obligation, not elapsed time: work in flight while the last assistant record is 25+ minutes old.",
+   "limits": null,
+   "candidates": [
+    "watchdog-from-agent-events",
+    "stuck-detector-equality-patterns",
+    "stop-guard-while-run-live"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fork and resume copy transcript records verbatim, uuid included; de-duplicating by sessionId plus uuid took 18 apparent same-millisecond resumes across 2,504 transcripts to 0.",
+   "quote": "Fork and resume copy records verbatim, `uuid` included; de-duplicating by `sessionId` plus `uuid` took 18 to 0.",
+   "limits": null,
+   "candidates": [
+    "verbatim-check-on-proposed-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A watchdog should judge a worker by child CPU rather than wall clock, so a parked supervisor cannot make it kill a healthy worker.",
+   "quote": "pi-watchdog judges a builder by child CPU, not wall clock, so a parked seat cannot make it kill a healthy builder.",
+   "limits": null,
+   "candidates": [
+    "watchdog-from-agent-events",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Take a worker's exit cause from the tool that knows it, never from a harness's notification text.",
+   "quote": "The exit cause should come from the tool that knows it (pi-watchdog's STALL lines, the worker's out file), never from a harness's notification text.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "status-signals-labelled-by-source"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Raising a stall timeout hides the symptom and disables real stall detection.",
+   "quote": "Raising `CLAUDE_ASYNC_AGENT_STALL_TIMEOUT_MS`: it hides the symptom and disables real stall detection.",
+   "limits": null,
+   "candidates": [
+    "raised-timeouts-never-shown-to-matter"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not trust an agent harness's own state files for liveness; read the transcript instead.",
+   "quote": "Trusting Claude Code's state files (`state.json` inFlight, `lastActivityAt`). The thread shows both wrong.",
+   "limits": null,
+   "candidates": [
+    "blind-retries-of-stalled-agent",
+    "status-signals-labelled-by-source"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not build wake machinery before a real park is recorded; caffeinate did not help.",
+   "quote": "Building wake machinery (tmux send-keys, keepalive loops, `caffeinate`) before a real park is recorded. The issue says `caffeinate` did not help.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

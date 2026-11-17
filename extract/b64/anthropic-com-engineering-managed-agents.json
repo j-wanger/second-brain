@@ -1,0 +1,130 @@
+{
+ "source": "notes/items/anthropic-com-engineering-managed-agents.md",
+ "in_scope": true,
+ "summary": "Study of Anthropic's post on Managed Agents, which splits a hosted agent into a stateless harness, a sandbox behind one call, and an append-only session log.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Each harness component encodes an assumption about what the model cannot do; those assumptions go stale as models improve, so design interfaces that outlast any one harness and re-test components by removal.",
+   "quote": "Every harness part encodes an assumption about what the model cannot do, and those assumptions go stale.",
+   "limits": null,
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "record-harness-version",
+    "harness-removal-kept-planner"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context resets added to counter one model's 'context anxiety' were useless on a later model.",
+   "quote": "Their example: context resets added for Sonnet 4.5's \"context anxiety\" were useless on Opus 4.5.",
+   "limits": "Single anecdote reported by the vendor; no measurement given.",
+   "candidates": [
+    "context-anxiety-changed-by-model",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Annotate each guard or hook with the failure it compensates for and when it was seen, so that a removal audit when the model changes is cheap.",
+   "quote": "One line beside each mechanism, \"compensates for: <failure>, seen <date>\", would make that audit cheap.",
+   "limits": "Proposed by the note author; not tested.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "per-guard-fire-and-precision",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split the agent into a stateless harness loop, a sandbox reached by one execute(name, input) call, and an append-only session event log stored outside the harness; after a crash a new harness resumes from the last event.",
+   "quote": "The harness holds no state. It writes with `emitEvent(id, event)`. After a crash, a new harness calls `wake(sessionId)` and `getSession(id)` and resumes from the last event.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "step-saved-with-event-stateless-workers",
+    "bound-durable-records",
+    "isolate-the-retry"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the durable session log separate from the context window: the harness can rewind or re-read slices, and compaction applies only on the way into the window, so nothing is lost for good.",
+   "quote": "The session is not the context window. `getEvents()` returns positional slices, so the harness can rewind or re-read before acting. Compaction happens on the way into the window, so nothing is lost for good.",
+   "limits": null,
+   "candidates": [
+    "derived-knowledge-checkable-against-origin",
+    "persist-state-before-context-loss",
+    "bound-durable-records",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because compaction is lossy, a guard should read the authoritative state (git, a ledger) at the moment it acts rather than rely on practices carried in the agent's context.",
+   "quote": "Have each guard read the lane's state from git or the build ledger at the moment it acts.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "persist-state-before-context-loss",
+    "post-compaction-state-reinjection",
+    "handoff-keeps-words-loses-force"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Provision sandbox containers lazily, only when a tool call needs one; a dead container returns a tool error the model may retry, and a new one is rebuilt from a recipe.",
+   "quote": "Containers come from `provision({resources})`, and only when a tool call needs one. A dead container returns a tool error to the model, which may retry.",
+   "limits": null,
+   "candidates": [
+    "isolate-the-retry",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Lazy sandbox start cut p50 time to first token by about 60% and p95 by over 90%.",
+   "quote": "Reported result: p50 time to first token fell about 60% and p95 over 90%, from lazy sandbox start. No other benchmarks",
+   "limits": "Vendor-reported; no other benchmarks.",
+   "candidates": [
+    "report-the-tail-beside-the-median"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep credentials out of the sandbox: use a git token only at clone time to set the remote, and route MCP calls through a proxy that fetches OAuth tokens from a vault.",
+   "quote": "Credentials never enter the sandbox. A git token is used at clone time to set the remote. MCP calls go through a proxy that pulls OAuth tokens from a vault.",
+   "limits": "No attack test of the credential design.",
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "credentials-held-by-proxy",
+    "agent-inherits-ambient-capabilities",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "End every run and every outcome check with a typed enum value (stop reason, satisfied/needs_revision/failed) rather than a verdict parsed from prose; prose parsers grow case by case and still fail.",
+   "quote": "The docs end every run and every outcome check with an enum, never a parsed sentence.",
+   "limits": "Inferred application; whether a given reviewer can emit structured output is unverified.",
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "typed-submit-ends-run",
+    "reviewer-schema-verdict-backend-exit-codes",
+    "closed-verdict-grammar-with-malformed-state",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a session a hard cost budget; when reached, the session goes idle with a budget_reached stop reason.",
+   "quote": "A session can carry a hard cost `budget` and goes idle with `budget_reached`.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "spend-before-the-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,139 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-10610.md",
+ "in_scope": true,
+ "summary": "Paper (CABRA) using synthetic call-graph programs that vary one size axis at a time, finding code understanding rather than editing is the bottleneck for coding agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Code understanding, not editing, is the bottleneck for coding agents; lines edited is a poor proxy for task difficulty.",
+   "quote": "Their real finding is that tools make most \"LLM-hard\" size scaling trivial, and that understanding code, not editing it, is the hard part.",
+   "limits": null,
+   "candidates": [
+    "agents-keep-one-strategy",
+    "hidden-code-moves-pass-not-adequacy",
+    "self-edited-scaffold-reported-gain",
+    "cheating-strategies-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As program size grows, LLM accuracy without tools drops, but tool-using agents stay near-perfect by writing scripts whose effort does not grow with size; instruction following is the one axis where agents degrade.",
+   "quote": "Agents stay near-perfect because they write scripts (ast, grep, exec) whose effort does not grow with size. Instruction following is the one axis where agents degrade.",
+   "limits": "Synthetic random-math programs.",
+   "candidates": [
+    "degrade-to-estimate-never-fake",
+    "design-prompt-cost-reliability",
+    "mean-score-hid-first-try-gain",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read and Analyze tool calls grow with task size; Edit calls grow only on the instruction-following axis.",
+   "quote": "Read and Analyze calls grow with task size. Edit calls grow only on instruction following.",
+   "limits": null,
+   "candidates": [
+    "tool-less-edit-subagent",
+    "rejected-outputs-retried-then-skipped",
+    "phase-declared-lesson-injection",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified traces, the count of Read plus Analyze calls correlated with failure more than lines edited did, but every correlation was weak (about -0.2).",
+   "quote": "On SWE-bench Verified traces, the count of Read plus Analyze calls correlated with failure more than lines edited did. Every correlation was weak (about -0.2).",
+   "limits": "All correlations weak, about -0.2.",
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "withheld-hunk-flags-mostly-false",
+    "log-parser-errors-hid-wrong-patches",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On an extract-superclass task, agent accuracy falls as lines per class grow; renamed variables and one-line differences hurt most, suggesting agents lean on surface names.",
+   "quote": "Agent accuracy falls as lines per class grow. Renamed variables and one-line differences hurt most, so agents seem to lean on surface names.",
+   "limits": null,
+   "candidates": [
+    "diff-scoped-covered-mutants",
+    "surface-unstated-cases-before-done",
+    "test-line-ratchet-grants-piled-up",
+    "grow-mutants-where-suite-is-blind"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Some Copilot agent traces read shared folders and other agents' session history; fully sandboxed reruns gave the same accuracy.",
+   "quote": "a share of Copilot traces read shared folders and other agents' session history. Fully sandboxed reruns gave the same accuracy",
+   "limits": null,
+   "candidates": [
+    "agents-flag-humans-confirm-task-audit",
+    "published-scores-above-reruns",
+    "simulated-trace-feedback-hurt",
+    "benign-runs-drift-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a controlled coding benchmark from random function call graphs and vary one size parameter per axis (traversal, distractors, runtime resolution, instructions) to see which ability breaks first.",
+   "quote": "One size parameter per axis, varied alone",
+   "limits": null,
+   "candidates": [
+    "tdd-prompt-raised-regressions",
+    "tool-metrics-point-to-fixes",
+    "mutation-score-also-size-confounded",
+    "preamble-times-steps-sets-bill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade edits black-box: each function must return the ground-truth output on five random inputs under restricted builtins and a 2 s timeout; the task scores 1 only if every check passes.",
+   "quote": "each function must return the same output as the ground-truth version on five random inputs, under a restricted builtins set and a 2 s timeout",
+   "limits": null,
+   "candidates": [
+    "stub-swap-every-listed-test-fails",
+    "five-property-patterns",
+    "end-state-equals-goal-state",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run agents in Docker with a fresh temp workdir bind mount, non-root uid, all capabilities dropped and no-new-privileges, then copy the session trace out afterwards.",
+   "quote": "fresh temp workdir bind-mounted, uid 10001, `--cap-drop ALL`, `no-new-privileges`, Copilot CLI in autopilot mode, and the session trace is copied out with `docker cp` afterwards.",
+   "limits": "Their Docker network is bridge, so not network-isolated.",
+   "candidates": [
+    "hardened-container-flags",
+    "agent-works-on-private-clone",
+    "agent-output-is-hostile-at-copy-out",
+    "temp-index-tree-snapshot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A small model (Qwen3-4B) labelling tool calls as Read, Analyze, Search, Edit, Test or Other agreed with author labels 94% of the time.",
+   "quote": "Tool calls are labelled Read, Analyze, Search, Edit, Test or Other by a small model (Qwen3-4B), which agreed with author labels 94% of the time",
+   "limits": null,
+   "candidates": [
+    "tests-dominate-agent-session-time",
+    "earliest-error-labels-moderate-agreement",
+    "same-model-readers-agree-with-each-other",
+    "long-tool-calls-hold-most-tool-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count read/analyze tool calls before the first edit per run as a cheap trace diagnostic, using deterministic rules on tool names.",
+   "quote": "Count Read/Analyze tool calls before the first edit, per run. This is an inferred diagnostic for the archive.",
+   "limits": "Inferred; untested.",
+   "candidates": [
+    "trial-metric-passively-first",
+    "phase-declared-lesson-injection",
+    "coverage-from-the-trace",
+    "deterministic-fixers-before-agent-fixers"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-14890.md",
+ "in_scope": true,
+ "summary": "Study of a paper proposing an evidence-gated lifecycle loop where work advances only on receipts bound to the exact source tree.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat 'reviewed', 'tested' and 'done' as agent claims; advance work only on structured evidence bound to the exact source tree, so a loop cannot retry or talk its way to done.",
+   "quote": "\"Reviewed\", \"tested\" and \"done\" are claims an agent makes. The authors want a gate that moves work forward only on structured evidence tied to the exact source tree.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "grade-by-world-evidence",
+    "graded-acceptance-levels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash the tree from git ls-tree excluding lifecycle metadata, and attach to each evidence record the hashes, a command-set hash and a receipt (command, cwd, exit code, output digest); self-report never counts.",
+   "quote": "three hashes over `git ls-tree`, with lifecycle metadata excluded so writing evidence does not change its own binding.",
+   "limits": null,
+   "candidates": [
+    "verify-record-bound-to-tree-fingerprint",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "per-attempt-receipt",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a review round, a PASS from any run counts if bound to the same tree, but an open FINDING is cleared only by the latest run, so a newer pass cannot hide it.",
+   "quote": "a PASS from any run in the current round counts if it is bound to the same tree. An open FINDING needs the latest run, so a newer pass cannot hide it.",
+   "limits": null,
+   "candidates": [
+    "resolve-only-on-complete-new-run",
+    "open-findings-block-merge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At merge, re-verify the evidence against the exact commit and merge with a compare-and-swap.",
+   "quote": "the merge step re-verifies the evidence against the exact commit and merges with a compare-and-swap.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalating review severity: critical findings always block, medium findings turn advisory from round 2 and high findings from round 3.",
+   "quote": "critical findings always block. Medium findings turn advisory from round 2, and high findings from round 3.",
+   "limits": null,
+   "candidates": [
+    "review-loop-round-cap",
+    "findings-must-fall-each-round",
+    "review-round-cap-cut-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 9,240 cells with injected traps, wrong results shipped: plain retry 18/1800, budget-capped retry 31/1800, advisory review 14/1800, gated loop 2/1800, at 81 s and 205k tokens per cell vs 55 s and 171k.",
+   "quote": "Wrong results shipped: plain retry 18/1800, budget-capped retry 31/1800, advisory review 14/1800, gated loop 2/1800.",
+   "limits": "One model family, 24 tasks, self-built corpus; most of the effect came from one task; real-work base rate unknown.",
+   "candidates": [
+    "evidence-gate-raised-resolve",
+    "guard-the-boundary-out-of-reach",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a curated set of 28 findings, 26 were filed while the author's tests passed; same-vendor reviewers passed work on which a Codex reviewer then filed 68 high or critical findings.",
+   "quote": "on a curated set of 28 findings, 26 were filed while the author's tests passed. Same-vendor reviewers passed the work, then a Codex reviewer filed 68 high or critical findings.",
+   "limits": "Authors call the sample selection-biased.",
+   "candidates": [
+    "cross-family-critic-caught-approved-fixes",
+    "cross-provider-review-hit-rate",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A trial of memory hints was stopped because the base rate of the targeted failure was too low.",
+   "quote": "a trial of memory hints stopped because the base rate was too low.",
+   "limits": null,
+   "candidates": [
+    "futility-stop-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse at land any test deletion not named by the brief as allowed, to stop removal lanes deleting safety tests.",
+   "quote": "Briefs already name which tests a removal lane may delete. A check at land could refuse any other test deletion.",
+   "limits": "Proposed by the note, not built or measured.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "guard-the-boundary-out-of-reach"
+   ]
+  }
+ ],
+ "none_reason": null
+}

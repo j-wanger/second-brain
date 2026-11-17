@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md",
+ "in_scope": true,
+ "summary": "A study of a TSE 2026 survey and paper list on LLM agent trajectory analysis: failure attribution, enhancement, monitoring and benchmarks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent failures can be treated like software faults, but classic fault localization, repair and log analysis do not transfer directly because traces are long, natural language and non-deterministic.",
+   "quote": "Their claim is that classic fault localization, program repair and log analysis do not transfer directly. Agent traces are long, mostly natural language, and non-deterministic.",
+   "limits": null,
+   "candidates": [
+    "realistic-localization-cut-fixes",
+    "patch-spec-only-where-at-fault",
+    "action-spectrum-fault-localization",
+    "localize-the-edit-site",
+    "unmeasured-cases-attributed-and-counted"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Step-level failure attribution means finding the earliest step whose fix would avert the failure; agent-level attribution names the agent owning that step.",
+   "quote": "step-level attribution finds the earliest step t* whose fix would avert failure.",
+   "limits": null,
+   "candidates": [
+    "decisive-error-before-lock-in-before-signal",
+    "locked-in-runs-still-solvable",
+    "critical-step-detection-weak",
+    "decisive-errors-mostly-epistemic",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM step-level failure attribution on Who&When runs from about 25% (plain prompting) to 52% (CHIEF), and about 33% on TraceElephant; agent-level accuracy is much higher.",
+   "quote": "on Who&When, step-level accuracy runs from about 25% (plain prompting) to 52% (CHIEF). On the newer TraceElephant it is about 33%.",
+   "limits": "The authors say these studies are hard to compare fairly; multi-agent GAIA-style tasks.",
+   "candidates": [
+    "constraint-evidence-raised-step-accuracy",
+    "step-accuracy-not-loop-success",
+    "action-spectrum-fault-localization",
+    "skill-judge-failed-own-format",
+    "shortcut-judges-weakest-on-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade agents by hidden known outcomes (planted bugs) rather than an LLM reading of traces, and feed optimizers per-case outcomes rather than an LLM's story of what went wrong.",
+   "quote": "This supports grading by hidden planted bugs over any LLM reading of traces.",
+   "limits": "Partly inferred.",
+   "candidates": [
+    "generated-task-solvable-gate",
+    "judge-labelled-lessons-often-wrong",
+    "end-state-equals-goal-state",
+    "debloaters-cut-needed-or-kept-bloat",
+    "marker-strings-graded-by-grep"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Counterfactual attribution: form a hypothesis, edit a message or plan, re-run, and see whether the failure goes away.",
+   "quote": "DoVer, TraceElephant and AgentFail form a hypothesis, then edit a message or plan and re-run. The re-run shows whether the failure goes away.",
+   "limits": null,
+   "candidates": [
+    "paper-counterfactual-code-single-judge",
+    "prose-rule-moved-nothing",
+    "patch-spec-only-where-at-fault",
+    "replay-origin-failure-on-temp-bank",
+    "replay-rule-absent-vs-present"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spectrum-based fault localization across many runs: rank suspects by how often they appear in failing versus passing runs.",
+   "quote": "FAMAS's idea is to rank suspects by how often they show up in failing runs versus passing runs.",
+   "limits": null,
+   "candidates": [
+    "action-spectrum-fault-localization",
+    "localize-the-edit-site",
+    "realistic-localization-cut-fixes",
+    "covered-outcomes-flip-unnoticed",
+    "repro-test-base-then-patch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Synthesize constraints, write an auditable violation log deterministically, then let an LLM localize the failure.",
+   "quote": "It synthesizes constraints, writes an auditable violation log, then lets an LLM localize.",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "malware-drove-installed-agent-clis",
+    "blank-comments-before-code-regex",
+    "lint-task-image-for-test-leaks",
+    "only-deterministic-checks-resume-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AgentDiet trajectory pruning reports 40-60% fewer input tokens.",
+   "quote": "Runtime layers include AgentDiet trajectory pruning (40-60% fewer input tokens)",
+   "limits": "Gains are self-reported on different setups and are not comparable or verified.",
+   "candidates": [
+    "tool-output-dominates-agent-tokens",
+    "cap-output-with-removed-count",
+    "save-test-output-rerun-on-change",
+    "save-record-in-finally",
+    "token-cuts-raised-billed-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SCOPE prompt evolution reports 14% to 39% on GAIA-type tasks.",
+   "quote": "prompts (SCOPE, 14% to 39% on GAIA-type tasks)",
+   "limits": "Self-reported, not comparable or verified.",
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "dont-hack-prompts-reduce-not-stop",
+    "judge-grader-on-anchor-not-downstream",
+    "erosion-rose-in-most-trajectories",
+    "prompts-gave-most-multi-agent-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Release-gate agent changes with flip-centered gating that ranks regressions (passing cases that flip to failing) first; reported 15% to 30% on SWE-bench Verified.",
+   "quote": "AgentDevel runs a release pipeline with \"flip-centered gating\" that ranks regressions first (15% to 30% on SWE-bench Verified).",
+   "limits": "Self-reported, not comparable or verified.",
+   "candidates": [
+    "review-verdict-flips-on-rerun",
+    "regression-set-by-confirmation",
+    "agentic-reviewer-gain-and-regressions",
+    "regression-feedback-after-first-edit",
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat agent instructions as versioned parameters that are updated from trajectories.",
+   "quote": "instructions (ILWS, which treats instructions as versioned parameters)",
+   "limits": null,
+   "candidates": [
+    "paths-as-policy-parameters",
+    "drop-impossible-checks-by-spec-rule",
+    "eval-record-keyed-by-prompt-and-pin",
+    "audit-items-by-fitted-parameters",
+    "mcp-descriptions-mostly-smelly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nudge a coding agent when a loop or no-progress signal is detected.",
+   "quote": "From Wink and SupervisorAgent: \"nudge on loop or no-progress signal\".",
+   "limits": null,
+   "candidates": [
+    "idle-lane-nudge-ladder",
+    "pause-on-no-progress-counts",
+    "tool-call-fingerprint-loop-detector",
+    "nudge-once-then-stop",
+    "ignored-guidance-led-nudge-failures"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-01471.md",
+ "in_scope": true,
+ "summary": "Study of a single-author paper comparing cross-model and same-model review on planted errors, including an audit that shrank earlier headlines.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 150 planted errors, F1 was 32.3 for a GPT-5.4 cross-model reviewer, 28.6 for a fresh same-model session, 27.1 for self-review and 21.7 for a second pass in the same session; only the same-session pass differed significantly.",
+   "quote": "F1 was 32.3 for GPT-5.4, 28.6 for CCR, 27.1 for self-review and 21.7 for SR2. Only SR2 differs significantly from CCR.",
+   "limits": "Single author, not peer reviewed; matcher credits location-only hits; family confounded with capability.",
+   "candidates": [
+    "cross-provider-review-hit-rate",
+    "second-review-pass-gain-shrank-on-strong-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never ask the same session to review its work again; each confirmation round should be a fresh session scoped to the change.",
+   "quote": "Never ask the same session to look again. SR2 was the only significant loss.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At two matched calls, a fresh same-model reviewer plus GPT-5.4 found 85 of 150 errors (56.7%) vs 64 of 150 (42.7%) for two same-model runs; Jaccard overlap 41.2% vs 52-62% within-model.",
+   "quote": "Matched at two calls, CCR plus GPT-5.4 found 85 of 150 errors (56.7%) against 64 of 150 (42.7%) for two CCR runs. That was run 1 only (Holm p=.006).",
+   "limits": "Run 1 only; mixed pair did not significantly beat two GPT-5.4 reviews (+4.1pp).",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "review-tools-union-beats-best",
+    "cross-family-critic-caught-approved-fixes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On documents every cross-model reviewer beat every same-model one, while on code the fresh same-model session led (40.7 vs 37.2).",
+   "quote": "CCR led on code (40.7 against 37.2). On documents every cross-model condition beat every same-model one.",
+   "limits": null,
+   "candidates": [
+    "cross-provider-review-hit-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit excluded a contaminated baseline run, turning an earlier 28.6 vs 24.6 (p=.008) into a 1.5pp gap that was not significant.",
+   "quote": "That turned the earlier 28.6 against 24.6 (p=.008, still in the ccr README) into a 1.5pp gap that is not significant.",
+   "limits": null,
+   "candidates": [
+    "outcome-blind-exclusion-ledger",
+    "single-run-lead-shrank-with-repeats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A failed or unparseable review call is not a review: count it as a failed call, never as a round with no findings.",
+   "quote": "A failed or unreadable review is not a review. The paper's silent scoring of 14 failed calls as \"no findings\" is the same failure",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "guard-fails-closed",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fourteen cross-model calls had failed, nine from unparseable output, and had been scored as reviews with no findings.",
+   "quote": "Fourteen cross-model calls had failed, nine from unparseable output, and had been scored as reviews with no findings.",
+   "limits": null,
+   "candidates": [
+    "skill-judge-failed-own-format",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cheaper reviewer tier (Gemini Flash) scored at or below self-review; if spend must fall, cut rounds rather than reviewer tier.",
+   "quote": "Keep the reviewer top-tier. Gemini Flash scored at or below self-review (Section 5.7).",
+   "limits": "Cutting rounds instead is inferred.",
+   "candidates": [
+    "merged-review-runs-raised-f1",
+    "raw-reviewer-effort-flat-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "54.7% of cross-model false positives were labelled Major or Critical, so reviewer severity labels are weak; require a MUST to name a realistic input and consequence.",
+   "quote": "Reviewer severity was weak: 54.7% of cross-model false positives were labelled Major or Critical (Appendix C).",
+   "limits": null,
+   "candidates": [
+    "verify-finding-before-severity",
+    "label-review-comment-severity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Layered reviewer pipelines added little: later stages only agreed, and a third model added 1.3pp.",
+   "quote": "The author's pilot found later stages only agreed, and a third model added 1.3pp (Appendix G.1).",
+   "limits": "Pilot.",
+   "candidates": [
+    "stacked-default-reviewers-added-little",
+    "pooled-model-suites-added-little"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep raw model output per session with the served model ID, working directory and timestamp; never let the host session transcribe results.",
+   "quote": "Keep raw model output per session, with the served model ID, working directory and timestamp. Never let the host session transcribe results",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "derived-knowledge-checkable-against-origin",
+    "probe-served-model-backend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare two reviewers by union recall at matched call count plus Jaccard overlap of what they catch.",
+   "quote": "Matched-call union recall plus Jaccard is a cheap metric for a two-agent gene",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "review-tools-union-beats-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Withholding the original request from the reviewer gave no gain at the top tier.",
+   "quote": "Do not withhold the brief from the reviewer; it gave no gain at the top tier.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

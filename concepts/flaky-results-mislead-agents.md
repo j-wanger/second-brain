@@ -12,16 +12,16 @@ relations:
 Applied to a flaky check: the agent treats each result as signal, so it may credit an unrelated edit, revert a correct one, or learn that rerunning until green is a fix. Show it only results the check stands behind.
 
 ## Implementations
+
+- notes/items/gh-owainlewis-machinist.md: no flake rerun, so a flake spends a repair round (the case to avoid; inferred)
+- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: CI should label how far to trust each failure (likely flaky, linked to the change) (unmeasured)
+- notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md: passing when any repeat passes is a quiet retry to green; a red repeat counts as red (unmeasured)
 - notes/items/heal-dev-verification-harness.md: an agent that sees a flaky test pass on retry will prefer retrying; a mandatory flake record keeps the re-run from becoming the fix (unmeasured)
-- notes/items/news-ycombinator-com-item-id-50366117.md: with no re-run before repair, a flaky red check starts a fix agent and uses up a fix attempt; re-run first and do not count the re-run as a fix attempt (inferred)
-- notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: a flake costs a human attention but makes an agent act wrongly, since it lacks the shrug that discounts known flakes; an agent should never see a result CI does not stand behind (opinion)
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: four failure modes: phantom fix (credit an unrelated edit), false revert, a loop that may never converge, and learning that rerunning until green is acceptable (none measured)
 - notes/items/arxiv-org-abs-2611-02207.md: a tester's tests must pass known-correct implementations before they may be sent to a builder as feedback, since false alarms make it break working code (the note's inference)
 - notes/items/arxiv-org-abs-2610-01023.md: the note proposes that a red test enter a review brief or block a merge only if it fails on the change and passes on the base commit (inferred, untested)
-- notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md: passing when any repeat passes is a quiet retry to green; a red repeat counts as red (unmeasured)
-- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: CI should label how far to trust each failure (likely flaky, linked to the change) (unmeasured)
-- notes/items/gh-owainlewis-machinist.md: no flake rerun, so a flake spends a repair round (the case to avoid; inferred)
-
+- notes/items/news-ycombinator-com-item-id-50366117.md: with no re-run before repair, a flaky red check starts a fix agent and uses up a fix attempt; re-run first and do not count the re-run as a fix attempt (inferred)
+- notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: a flake costs a human attention but makes an agent act wrongly, since it lacks the shrug that discounts known flakes; an agent should never see a result CI does not stand behind (opinion)
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post (citing Osmani); no idea said how a flaky outside check misleads an acting agent
 - 2026-11-16 b48: refined with the HN agentic-setup thread (claudeflow); statement unchanged

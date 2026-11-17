@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/arxiv-org-abs-2411-04444.md",
+ "in_scope": true,
+ "summary": "Study of Liu et al.'s empirical paper on LLMs finding and performing Java refactorings, and their RefactoringMirror fix for unsafe output.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With a generic prompt GPT found 28/180 refactoring opportunities and Gemini 7/180; naming the type raised this to 94 and 38, a subcategory hint raised GPT to 120, and limiting search to the target method to 156 (86.7%).",
+   "quote": "with a generic prompt, GPT found 28/180 and Gemini 7/180. Naming the type raised this to 94 and 38. A subcategory hint raised GPT to 120.",
+   "limits": "Hints and narrowed scope come from the known answer; 2024 models, Java, within-file edits.",
+   "candidates": [
+    "give-the-located-target",
+    "located-hint-beat-resample",
+    "state-task-rules-in-the-seed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Raters judged 63.6% of GPT's 176 refactoring solutions and 56.2% of Gemini's 137 comparable to or better than the developer's.",
+   "quote": "raters judged 63.6% of GPT's 176 solutions and 56.2% of Gemini's 137 comparable to or better than the developer's.",
+   "limits": "2024 models, Java, within-file refactorings.",
+   "candidates": [
+    "compare-like-windows",
+    "test-passing-fixes-third-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "13 GPT and 9 Gemini refactoring solutions were buggy: 18 changed behaviour and 4 did not compile; one did the requested inline then added an unrequested rewrite that dropped a null check.",
+   "quote": "13 GPT and 9 Gemini solutions were buggy. 18 changed behaviour and 4 did not compile. In Listing 4, GPT did the requested inline, then added an unrequested ternary rewrite that dropped a null check.",
+   "limits": null,
+   "candidates": [
+    "divergence-types",
+    "over-deletion-despite-spans",
+    "selective-repair",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "102 unit tests failed on only 4 of the 22 unsafe refactorings; developers found the rest by hand, so a green suite is weak proof a refactor kept behaviour.",
+   "quote": "102 unit tests (59 from the projects, 43 generated) failed on only 4 solutions. Developers inspected the rest by hand.",
+   "limits": "Assumes the 4 failures are among the 22 (inferred).",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "run-the-change-to-verify",
+    "test-passing-fixes-third-wrong",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Split the decision from the mechanical change: let the model decide what to change, and have a deterministic, tested tool carry out the edit on the original code.",
+   "quote": "It uses the LLM's edit only to detect which refactorings were made, then a tested engine re-applies them to the original code.",
+   "limits": "Bounded by what the engine supports; keeps safe but useless refactorings.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "model-plans-code-compiles-tests",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-applying detected refactorings with a tested engine, on the 22 buggy cases holding 35 refactorings: 33 detected, 32 re-applied, and three experts judged all 22 bugs avoided.",
+   "quote": "run only on the 22 buggy cases, holding 35 refactorings. 33 were detected and 32 re-applied. Three experts judged by hand that all 22 bugs were avoided.",
+   "limits": "Judged by hand; never run on the 154 safe GPT solutions; re-apply code unpublished.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "model-plans-code-compiles-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a pure move commit by requiring git's rename detection to show only 100% renames or import-line edits; any other change is an out-of-scope edit.",
+   "quote": "requires `git diff -M --name-status` on the move commit to show only R100 rows or import-line edits. Any other change is an out-of-scope edit like Listing 4.",
+   "limits": "Proposed by the note; not tested.",
+   "candidates": [
+    "measure-the-diff-not-the-description",
+    "grade-by-world-evidence",
+    "scope-decided-by-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministically compare the tests and requirement markers deleted between base and tip with the list a removal brief allows.",
+   "quote": "A deterministic check could compare the `req:` markers and test files removed between base and tip with that list.",
+   "limits": "Proposed; not built.",
+   "candidates": [
+    "selective-repair",
+    "named-removal-list-checked-at-end",
+    "kill-set-diff-base-to-tip",
+    "green-steps-or-the-agent-cheats"
+   ]
+  }
+ ],
+ "none_reason": null
+}

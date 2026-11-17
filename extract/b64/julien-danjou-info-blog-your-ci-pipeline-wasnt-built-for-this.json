@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md",
+ "in_scope": true,
+ "summary": "Blog post by a merge-queue vendor arguing CI must tell agents how far to trust each failure, plus linked Google and Crawshaw material.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In an anecdote, Claude Code blamed its change for a flaky test and added a needless handler: four rounds, two regressions, 40 minutes, zero real bugs; a manual retry went green.",
+   "quote": "Four rounds, two regressions, 40 minutes, zero real bugs. A manual retry went green.",
+   "limits": "Single anecdote from a vendor.",
+   "candidates": [
+    "flaky-results-mislead-agents",
+    "reproduce-flake-before-fixing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Mergify's main about 90% of CI failures are transient; on PR branches about 15% are flaky tests.",
+   "quote": "On Mergify's main about 90% of CI failures are transient; on PR branches about 15% are flaky tests.",
+   "limits": "Vendor's own numbers, unverified; author says to discount him.",
+   "candidates": [
+    "most-failures-flaky-reruns-cost-time",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "CI, not each agent, should tell how far to trust each failure (likely flaky, correlates with your change, known flaky) using per-test history, change correlation and retry odds.",
+   "quote": "The CI layer, not each agent, should know which signals to trust: \"failed, likely flaky, recommend retry\"",
+   "limits": "Unmeasured argument.",
+   "candidates": [
+    "flaky-results-mislead-agents",
+    "triage-red-test-by-ordered-rules",
+    "count-only-failures-the-change-caused"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Google: flaky results (pass and fail on the same code) were 1.5% of runs, 16% of tests and 84% of post-submit pass-to-fail transitions.",
+   "quote": "Google defines a flaky result as pass and fail on the same code: 1.5% of runs, 16% of tests, 84% of post-submit pass-to-fail transitions.",
+   "limits": null,
+   "candidates": [
+    "flaky-tests-are-common",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Google reports its flake mitigations, fail only after 3 in a row and auto-quarantine, delay real breaks or mask real races.",
+   "quote": "Its mitigations include \"fail only after 3 in a row\" and auto-quarantine, which Google says delay real breaks or mask real races.",
+   "limits": null,
+   "candidates": [
+    "quarantine-pile-doubled",
+    "quarantine-still-runs-and-prints",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run the whole test gate before merge while the causing agent's context is alive; a failure found after merge loses the agent's intent.",
+   "quote": "a failure found after merge loses the causing agent's intent. Crawshaw: by then \"the agent context window is dead and gone\".",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "select-before-merge-revert-after",
+    "fast-leg-reproduces-slow-leg-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent the same test command the merge gate runs, minus the merge, so its green means the gate's green.",
+   "quote": "Run every test in the merge path, keep no slow daily tests, and give agents the same command minus the merge.",
+   "limits": null,
+   "candidates": [
+    "stale-test-command-ran-nothing",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each finer test selector adds a miss class; prefer one full run per change over a finer dependency graph.",
+   "quote": "A smarter selector. Selection let outside tests go unrun, and each finer selector adds a miss class. Prefer one full run per lane over a finer graph.",
+   "limits": "Owner-context judgment, unmeasured.",
+   "candidates": [
+    "fine-selection-slower-than-run-all",
+    "shadow-full-suite-for-selector",
+    "escape-list-of-missed-tests"
+   ]
+  }
+ ],
+ "none_reason": null
+}

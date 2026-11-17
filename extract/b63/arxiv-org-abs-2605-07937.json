@@ -1,0 +1,127 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-07937.md",
+ "in_scope": true,
+ "summary": "Paper measuring how the value of missing task information to long-horizon agents changes with when it arrives, by forced injection at fixed points and by natural asking.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The value of a missing fact decays as the agent commits actions that depend on it: goal and context information lose value fast, input information slowly because it can be found by exploring.",
+   "quote": "Goal and context shape every later step, so their value should fall fast; input can partly be found by exploring, so it should fall slowly.",
+   "limits": null,
+   "candidates": [
+    "raw-value-summary-key",
+    "merge-probe-fast-found-generated-conflicts",
+    "shrink-to-replayable-counterexample",
+    "probe-recognize-resist-act"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure information value over time by disabling the ask tool and injecting the missing fact as a templated user turn at fixed fractions (10-90%) of an oracle-length action budget.",
+   "quote": "There are seven conditions: oracle prompt, no clarification, and injection at 10/30/50/70/90% of an action budget.",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "exposure-checkpoints",
+    "submit-reminder-with-turn-budget",
+    "time-split-with-residual-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Goal information on MCP-Atlas: pass@3 0.78 when given at 10% (oracle 0.80, none 0.40), 0.50 at 30%, and back to baseline (0.39) by 70%.",
+   "quote": "Goal on MCP-Atlas: pass@3 is 0.78 at 10% (oracle 0.80, none 0.40). It falls to 0.50 at 30% and to baseline (0.39) by 70%.",
+   "limits": "Small cells (n=5-28 per dimension).",
+   "candidates": [
+    "pruned-waste-kept-solve-rate",
+    "swe-atlas-repeat-success-drop",
+    "stub-swap-every-listed-test-fails",
+    "not-the-goal-hedge-left-displacement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Late input information can hurt: pass@3 0.46 at 10%, 0.36 at 30-50%, then 0.25 at 90%, below never telling (0.33).",
+   "quote": "Input: 0.46 at 10%, 0.36 at 30-50%, then 0.25 at 90%. That is below never telling (0.33). Late information can hurt.",
+   "limits": "Small cells (n=5-28 per dimension).",
+   "candidates": [
+    "failure-count-curriculum-hurt",
+    "on-demand-layout-fanout-tax",
+    "nudge-once-then-stop",
+    "write-then-ask-gain-and-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Constraint information showed no oracle gap on MCP-Atlas; on SWE-Bench Pro late injection fell from 0.81 to 0.68 but stayed above baseline (0.56).",
+   "quote": "Constraint: no oracle gap on MCP-Atlas. On SWE-Bench Pro it falls from 0.81 to 0.68 but stays above baseline (0.56).",
+   "limits": "Context kind had too few variants (n=17) to conclude.",
+   "candidates": [
+    "pruned-waste-kept-solve-rate",
+    "swe-atlas-repeat-success-drop",
+    "constraint-evidence-raised-step-accuracy",
+    "test-misses-are-information-gaps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wasted compute grows with clarification delay, from 0% to 21.7% on TheAgentCompany.",
+   "quote": "Waste grows with delay: 0% to 21.7% on TheAgentCompany.",
+   "limits": "Waste is an upper bound; floor effects on TheAgentCompany.",
+   "candidates": [
+    "outcome-clarification-gain",
+    "prove-flake-fix-with-forcing-delay",
+    "flaky-cost-lands-on-attention",
+    "simulated-user-saw-fix-location"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cross-model Kendall tau of 0.78-0.87 suggests timing profiles are mostly task-intrinsic, not model-specific.",
+   "quote": "Kendall tau is 0.78-0.87 on the shared task set. Timing profiles look mostly task-intrinsic, not model-specific.",
+   "limits": null,
+   "candidates": [
+    "judge-matches-code-scores",
+    "split-half-rank-agreement",
+    "bootstrap-rank-stability-biased",
+    "retained-proposals-task-specific"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given an ask tool, models ask rarely and late: GPT-5.2 in 52% of sessions at 43% of the run, Claude Sonnet 4.5 in 23% at 50%, Gemini 3 Flash never; all late for goal information.",
+   "quote": "GPT-5.2 asks in 52% of sessions, at 43% of the run on average. Claude Sonnet 4.5 asks in 23%, at 50%. Gemini 3 Flash never asks. All are late for goal information.",
+   "limits": "300 sessions, simulated user.",
+   "candidates": [
+    "self-tooling-hurt-weak-models",
+    "models-ask-too-few-and-stop-at-one-gap",
+    "in-task-tools-raised-verified",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Expose goal-like context (intent, definition of done) at the start; input-like context (file locations, example data) can wait for a request.",
+   "quote": "Goal-like elements (module intent, what \"done\" means) belong at start, and the start variant should be the default. Input-like elements (where files live, example data) can wait for a request.",
+   "limits": "Inferred by the note from the paper.",
+   "candidates": [
+    "on-request-definition-lookup",
+    "intent-statements-matched-pr-titles",
+    "explicit-stop-tools-with-goal-id",
+    "inline-text-cut-file-reads"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On-request context depends on the model's asking habit; since models ask late or never, on-request exposure may behave like late or absent, so log when it is pulled.",
+   "quote": "Models ask late or never. An \"on request\" gene for gpt-6.x may in practice behave like \"late\" or \"absent\".",
+   "limits": "Inferred.",
+   "candidates": [
+    "request-capture-exposure-check",
+    "absent-available-told-arms",
+    "prompt-makes-asking-expected",
+    "on-demand-files-opened-rarely"
+   ]
+  }
+ ]
+}

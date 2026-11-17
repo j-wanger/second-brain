@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/github-blog-open-source-git-highlights-from-git-2-54.md",
+ "in_scope": true,
+ "summary": "A study of Git 2.54's config-based hooks and whether they suit a pre-push leak guard, including a test on an older git.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Git 2.54 config hooks allow several named hooks per event; all run and any failure blocks the push.",
+   "quote": "From the code I infer that all hooks run, and any failure blocks the push.",
+   "limits": "Inferred from code.",
+   "candidates": [
+    "enforcement-table-per-event",
+    "verify-at-stop-before-pr",
+    "guard-per-failure-harness-growth",
+    "cluster-every-failure-before-proposing",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Apple Git 2.50.1, a config-defined pre-push hook that exits 1 was ignored and the push succeeded with exit 0, with no error.",
+   "quote": "A config hook on pre-push that exits 1 was ignored, and the push succeeded with exit 0.",
+   "limits": "One scratch-repo test on one git version.",
+   "candidates": [
+    "guard-dead-after-strict-reparse",
+    "hook-exit-1-blocked-nothing",
+    "hook-install-doctor",
+    "critic-hook-fails-open",
+    "agent-tool-payloads-shift"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not install a safety guard in a form that older tool versions silently ignore; a silently ignored guard is a fail-open safety line.",
+   "quote": "On git before 2.54 the keys are silently ignored, which is a fail-open safety line.",
+   "limits": null,
+   "candidates": [
+    "safety-mutant-list",
+    "scan-guard-counts-visited",
+    "guard-fails-closed",
+    "hook-exit-1-blocked-nothing",
+    "guard-metric-with-rollback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A plain pre-push hook file reads the pushed ref lines from stdin and runs the leak scan, scanning a new branch from its merge-base with main.",
+   "quote": "For a new branch (remote sha all zeros) it scans from the merge-base with main.",
+   "limits": null,
+   "candidates": [
+    "prepush-guard-fails-open",
+    "pre-push-range-scan",
+    "hook-pins-checker-path",
+    "skipped-malformed-input-read-clean",
+    "range-scan-silent-scope-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Setup refuses to overwrite a foreign hook file, and a doctor command reports the hook present or missing.",
+   "quote": "Setup refuses to overwrite a foreign `pre-push` file, and `nana-setup doctor` reports the hook present or missing.",
+   "limits": null,
+   "candidates": [
+    "hook-install-doctor",
+    "archive-remove-smoke-test-config",
+    "refuse-too-broad-guard-patterns",
+    "edit-guardrail-ablation",
+    "guard-matches-option-prefixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A git hook is not a guarantee, because a no-verify flag bypasses it.",
+   "quote": "Do not call the hook a guarantee: `--no-verify` bypasses it.",
+   "limits": "Bypass inferred from the shared run path; not tested.",
+   "candidates": [
+    "counterexample-feedback-not-test-code",
+    "hide-tools-the-client-has",
+    "spec-first-then-mutants-verifier",
+    "mirrored-detector-thresholds-drifted",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not ship two forms of one guard behind a version switch: that is two paths to protect one file.",
+   "quote": "Do not ship both forms behind a version switch: two paths to protect one file.",
+   "limits": null,
+   "candidates": [
+    "rule-as-trigger-predicate-enforcement",
+    "rule-enforcement-audit-bins",
+    "lint-tests-that-check-nothing",
+    "layer-coding-agreed-but-often-undetermined",
+    "agents-switched-off-the-merge-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install hooks in the shared git dir so one install covers every worktree.",
+   "quote": "`.git/hooks` and local config both sit in the common git dir, so one install covers every lane worktree",
+   "limits": "Inferred; not tested per worktree.",
+   "candidates": [
+    "fresh-clone-for-agent-replay",
+    "worktree-hook-never-runs",
+    "read-only-overlays-on-writable-mounts",
+    "rebuild-repo-as-one-commit",
+    "own-the-copy-out"
+   ]
+  }
+ ]
+}

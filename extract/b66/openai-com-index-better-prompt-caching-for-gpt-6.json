@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md",
+ "in_scope": true,
+ "summary": "A study of OpenAI's GPT-6 prompt caching announcement and guide: breakpoints, TTLs, write premiums and what breaks a cached prefix.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "OpenAI claims the share of prompt tokens needing fresh processing fell by more than 50%, and cites a customer saving 20% after using its cache diagnostics.",
+   "quote": "The post claims the share of prompt tokens needing fresh processing fell by more than 50% against its earlier baseline.",
+   "limits": "Vendor-reported and unverified; post read only via search snippets.",
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-first-for-caching",
+    "workflow-prompt-hurt",
+    "core-numbers-took-five-reruns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cache writes carry a premium (1.25x input for 30m, 2.5x for 12h; reads 0.1x), so a cost ledger treating cached tokens as cheap input undercounts write cost.",
+   "quote": "A ledger that assumes cached tokens are simply \"cheap input\" undercounts write cost on GPT-6.",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "log-tokens-not-dollars",
+    "cache-was-most-of-the-bill",
+    "message-ledger-before-delivery",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record cache reads, cache writes and ordinary input per run, with ordinary input = input tokens minus cached tokens minus cache-write tokens.",
+   "quote": "Ordinary input is `input_tokens - cached_tokens - cache_write_tokens`.",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "log-tokens-not-dollars",
+    "must-read-before-write-gate",
+    "browser-tool-raised-cost-not-reliability",
+    "history-reread-dominates-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any change before the cache breakpoint breaks the prefix: model, tool definitions and order, output schema, reasoning effort, verbosity, compaction, or content.",
+   "quote": "What breaks the prefix: model, tools (names, descriptions, schemas, order), `parallel_tool_calls`, output schema, reasoning effort",
+   "limits": "GPT-6 handles reasoning-effort changes via a configuration_update item.",
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "cheap-stage-then-reasoning-on-flags",
+    "mask-in-steps-for-cache",
+    "prefix-cache-expires-after-idle-gaps",
+    "volatile-system-prompt-broke-cache"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context injected at the start changes the prefix, while context appended later keeps the shared prefix, so exposure timing has a cost side as well as a quality side.",
+   "quote": "The exposure timing therefore has a cost side, not only a quality side.",
+   "limits": "Inferred; cost difference likely small per run.",
+   "candidates": [
+    "mask-in-steps-for-cache",
+    "prefix-cut-dropped-late-fields",
+    "stable-prefix-first-for-caching",
+    "replay-from-flagged-step",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cache hit rates vary with routing and load, so per-variant dollar cost is noisy; compare variants on tokens and quality, with dollar cost secondary.",
+   "quote": "Compare variants on tokens and quality, and treat dollar cost as a secondary measure.",
+   "limits": "Inferred.",
+   "candidates": [
+    "ordered-sign-test-ladder",
+    "matched-frozen-agent-baseline",
+    "cost-beside-accuracy",
+    "byte-savings-not-dollar-savings",
+    "compare-test-writers-at-matched-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building cache machinery, measure hit rate as cached tokens over total input per run from existing runs.",
+   "quote": "First measure: hit rate equals cached tokens over total input, per run, from one existing generation.",
+   "limits": null,
+   "candidates": [
+    "prefix-cache-expires-after-idle-gaps",
+    "keep-prompt-cache-warm",
+    "queue-arrival-vs-service-rate",
+    "volatile-system-prompt-broke-cache",
+    "retention-over-lifespan"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Caches live on single machines; above about 15 requests per minute traffic can spill to other machines, and routing hashes the first tokens including tool definitions.",
+   "quote": "caches live on single machines; above about 15 requests per minute traffic can spill to other machines.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "keep-prompt-cache-warm",
+    "log-tokens-not-dollars",
+    "volatile-system-prompt-broke-cache",
+    "dgm-best-agent-did-not-beat-start"
+   ]
+  }
+ ]
+}

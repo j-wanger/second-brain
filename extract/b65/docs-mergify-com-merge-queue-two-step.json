@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/docs-mergify-com-merge-queue-two-step.md",
+ "in_scope": true,
+ "summary": "Mergify vendor docs on two-step CI: cheap checks per push, expensive checks on a merge-queue branch of main plus queued PRs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two-step CI: run cheap checks on every PR push and expensive checks only once queued, on a temporary branch holding main plus queued PRs, so main moves only after the expensive check passes.",
+   "quote": "cheap checks on every PR push, expensive checks once the PR is queued, on a temporary branch holding main plus the queued PRs.",
+   "limits": "Vendor how-to; no risk data on how often step two fails or what step one misses.",
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "gate-only-when-checks-pay",
+    "three-check-tiers-with-revert"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Testing the true merge target catches changes that pass alone but break together.",
+   "quote": "queue CI tests the true merge target, so it catches two PRs that pass alone but break together.",
+   "limits": "Vendor claim, no measurement.",
+   "candidates": [
+    "main-green-half-before-merge-queue",
+    "speculative-merge-builds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run affected tests on the PR and the full suite in the merge queue.",
+   "quote": "The Academy page lists four splits, including \"affected tests on the PR, full suite in the queue\".",
+   "limits": null,
+   "candidates": [
+    "three-check-tiers-with-revert",
+    "full-suite-once-on-merge-commit",
+    "affected-tests-per-edit-full-suite-at-end"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Merge-queue batching tests several queued PRs in one run and bisects on failure, recursing into the first failing part with a cap on rounds.",
+   "quote": "`batch_size` tests several queued PRs in one run. On failure it bisects.",
+   "limits": "Serves many authors and high PR rates; illustrative numbers only.",
+   "candidates": [
+    "speculative-merge-builds",
+    "small-shards-localize-failures",
+    "merge-queue-kept-throughput"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting a later passing run stand in for an earlier failed one can hide a real failure.",
+   "quote": "It merges a failed run because a later run passed, which can hide a real failure.",
+   "limits": null,
+   "candidates": [
+    "store-only-proven-flaky-symptoms",
+    "read-every-ci-attempt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Re-running only previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that assumption.",
+   "quote": "It rests on an untested assumption that a subset passes when the superset passed. Order dependence and flakes break that assumption",
+   "limits": null,
+   "candidates": [
+    "most-flakes-never-fail-twice",
+    "randomize-and-rerun-each-in-ci"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On a public repo, pushing a branch already publishes it, so a secret-leak scan must gate every push, not only the merge.",
+   "quote": "The leak scan must therefore gate every push, never only the land.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-guard-fails-open",
+    "scan-every-identity-surface"
+   ]
+  }
+ ],
+ "none_reason": null
+}

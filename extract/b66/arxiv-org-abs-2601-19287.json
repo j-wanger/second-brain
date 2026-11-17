@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-19287.md",
+ "in_scope": true,
+ "summary": "A study of an MSR '26 short paper mining what human reviewers comment on in agent-authored PRs, with a small-LLM labeler.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 19,007 inline review comments on agent-authored PRs: feat 38.5%, refactor 14%, docs 11.4%, style 10.3%, undo 10%, test about 5%, secu 2.9%, perf about 1%.",
+   "quote": "feat 38.5%, refactor 14%, docs 11.4%, style 10.3%, undo 10%, test about 5%, chore 3.3%, secu 2.9%, build 2.5%, perf about 1%, ci 0.6%.",
+   "limits": "Themes made by topic modeling and GPT-5 merging, checked by one person on 100 PRs; inline comments only, missing whole-PR rejections.",
+   "candidates": [
+    "reviewers-habituate-to-agent-prs",
+    "review-comment-action-rate",
+    "agent-prs-merged-within-a-minute",
+    "agent-pr-conflicts-mostly-source",
+    "agent-prs-overlap-and-conflict"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test comments are more common on rejected agent PRs (6.53% vs 5.44%, p<0.05); at PR level secu (5.59% vs 3.05%) and build (3.11% vs 1.57%) lean toward rejection; undo leans too, p\u22480.057.",
+   "quote": "Test comments are more common on rejected PRs (6.53% vs 5.44%, p<0.05). At PR level, secu (5.59% vs 3.05%) and build (3.11% vs 1.57%) lean toward rejection.",
+   "limits": "Correlational; about ten tests with no multiple-comparison correction; rejected includes abandoned PRs; effects one to two points.",
+   "candidates": [
+    "presubmit-pass-predicts-landing",
+    "recovery-prompt-did-not-help-gates",
+    "submission-checks-as-tool-output",
+    "rejected-review-comments-often-valid",
+    "missing-verdict-pauses-not-rejects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Docs and style review comments are more common on merged agent PRs, read by the authors as fixable polish.",
+   "quote": "Docs and style comments are more common on merged PRs.",
+   "limits": "Correlational.",
+   "candidates": [
+    "cited-memory-raised-merge-rate",
+    "resolution-rate-at-merge",
+    "comments-fall-as-approval-rises-drift-signal",
+    "delete-only-reflection-filter",
+    "review-agents-found-a-third-of-known-defects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A zero-shot Gemma 3 12B labeler matched 571 hand labels with exact match 0.786, macro F1 0.776, kappa 0.735.",
+   "quote": "Comment level: exact match 0.786, macro F1 0.776, kappa 0.735.",
+   "limits": "One annotator; abstract and body give different Jaccard figures.",
+   "candidates": [
+    "actionability-classifier-before-fix",
+    "actionability-filter-beat-llm-judge",
+    "label-review-comment-severity",
+    "bot-review-comments-mostly-rejected",
+    "llm-review-resolution-below-human"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents make unrelated changes and reverts (\"agentic noise\"); undo comments are 10% of review comments and lean toward rejection.",
+   "quote": "The paper's conclusion calls it \"agentic noise\".",
+   "limits": "Undo's link to rejection is p\u22480.057.",
+   "candidates": [
+    "flake-notices-in-review-rarely-opened",
+    "scope-judge-vetoed-then-dropped",
+    "preview-mass-change-diffs",
+    "flake-label-by-cross-pr-failures",
+    "quick-suite-always-slow-tiers-by-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade scope discipline deterministically by counting diff lines outside the declared file set.",
+   "quote": "We can grade it deterministically: count diff lines outside the declared file set.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "diff-filter-scope",
+    "finding-tool-rejects-out-of-scope",
+    "scope-judge-vetoed-then-dropped",
+    "diff-coverage",
+    "range-scan-silent-scope-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each review finding with a fixed small theme vocabulary, by hand or rule rather than an LLM at small scale, to see which kinds of finding tests miss.",
+   "quote": "Our labels should be assigned by hand or by rule, not by an LLM, because we have only tens of findings.",
+   "limits": null,
+   "candidates": [
+    "tag-findings-pre-existing-by-blame",
+    "open-findings-block-merge",
+    "grade-review-by-fix-outcome",
+    "review-fix-loop-carries-open-findings",
+    "verdict-from-validated-findings"
+   ]
+  }
+ ]
+}

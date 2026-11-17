@@ -1,0 +1,66 @@
+{
+ "source": "notes/items/anthropic-com-engineering-redesigning-source-control.md",
+ "in_scope": true,
+ "summary": "Anthropic engineering post on Scion, a server-centred version control system built as agent-driven merge volume grew past 30,000 a day, with lessons on merge queues and review.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Merges rose from about 2,500 a day to over 30,000 a day in four months, and git mirrors stopped keeping up with about 25 million CI checkouts a day.",
+   "quote": "Anthropic's merges rose from about 2,500 a day (May 2026) to over 30,000 a day (September). Git mirrors stopped keeping up with about 25 million CI checkouts a day.",
+   "limits": null,
+   "candidates": [
+    "agent-pr-conflicts-mostly-source",
+    "select-before-merge-revert-after"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "At high merge volume Anthropic dropped the global merge-queue lock and relied on post-merge and pre-deploy testing, with Claude fixing conflicts and automated bisect and revert.",
+   "quote": "We haven't been able to effectively replicate the industry standard of a global repository lock on the merge queue, so instead, we've invested in post-merge and pre-deploy automated testing.",
+   "limits": "No conflict, red-main or latency rates reported; link to bisect/revert inferred.",
+   "candidates": [
+    "select-before-merge-revert-after",
+    "three-check-tiers-with-revert",
+    "removed-merge-gate-broke-main"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adversarial review drove over-engineering: one over-defensive review led Claude to add excessive validation and complexity, and engineers often had to tell Claude no.",
+   "quote": "One review was over-defensive about trusting another service, so Claude added \"excessive validation and complexity\". Engineers often had to tell Claude \"no\".",
+   "limits": "Anecdotal, no counts.",
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "adversarial-severity-mostly-lowered"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Humans review every agent change for intent, not every line.",
+   "quote": "humans review every change for intent, not every line.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Approval rules distinguish comment-only changes from logic changes.",
+   "quote": "Approval rules tell comment-only changes from logic changes.",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each component has a standing Claude agent watching its telemetry.",
+   "quote": "Each component has a standing Claude \"superfan\" watching telemetry.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

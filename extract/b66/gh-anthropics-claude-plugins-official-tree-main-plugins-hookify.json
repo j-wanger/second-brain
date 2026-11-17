@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md",
+ "in_scope": true,
+ "summary": "A repo study of hookify, a Claude Code plugin that turns chat corrections into rule files read by one generic hook, with a catalogue of its silent failures.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Corrections said in chat are turned into enforced rule files (name, switch, event, warn-or-block action, pattern, message) that one generic hook reads, because chat corrections are forgotten.",
+   "quote": "Turn a chat correction such as \"don't run rm -rf\" into an enforced rule without writing hook code, because corrections said in chat are forgotten.",
+   "limits": null,
+   "candidates": [
+    "rule-registry-reappended-after-summary",
+    "hook-messages-never-reached-model",
+    "flag-strong-rules-no-hook-backs",
+    "commitments-brief-from-external-store",
+    "post-hoc-turn-cap-changed-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule's message delivered at the matching tool call re-cues the agent at the point of use; prefer short refusal reasons restating the ruling over more start-of-session text.",
+   "quote": "It argues for one-line refusal reasons that restate the ruling, not more start-of-session text.",
+   "limits": "Argued, not measured.",
+   "candidates": [
+    "bounded-correction-rounds",
+    "harness-scoped-child-agent",
+    "reminder-into-model-context",
+    "frozen-capped-memory-snapshot",
+    "bucket-agent-time-from-logs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have an agent mine the last 20 to 30 user messages for corrections, propose candidate rules, and let the user pick each and choose warn or block.",
+   "quote": "With no argument an agent mines the last 20 to 30 user messages for corrections.",
+   "limits": null,
+   "candidates": [
+    "mine-review-comments-into-rules",
+    "correction-pressure",
+    "compaction-reinjects-user-messages",
+    "hook-messages-never-reached-model",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read in code and issues: hook warnings reach only the user, and blocks carry no reason, so the model sees only \"Blocked by hook\" and retries blind.",
+   "quote": "Blocks carry no `permissionDecisionReason`, so the model sees \"Blocked by hook\" and retries blind (plugins #6314).",
+   "limits": "Code reading plus open issues; no measurement.",
+   "candidates": [
+    "block-reason-names-the-way-out",
+    "one-shot-lint-block",
+    "visible-bypass",
+    "block-message-names-next-action",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rules load from a working-directory-relative glob, so an agent changing directory silently turns every rule off.",
+   "quote": "Rules load from a cwd-relative glob, so a `cd` silently turns every rule off (plugins #6339, #5707).",
+   "limits": "From open issues and code reading.",
+   "candidates": [
+    "warn-rule-path-agent-never-sends",
+    "loading-probe-tokens",
+    "rules-as-checks-beat-missable-prose",
+    "hook-exit-1-blocked-nothing",
+    "example-as-specification-losses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The hook fails open by exiting 0 everywhere, yet a missing script exits 2 and denies every tool call in every running session.",
+   "quote": "Exit 0 everywhere means fail open. Yet a missing script exits 2 and denies every tool call in every running session (plugins #6095).",
+   "limits": "From an issue report.",
+   "candidates": [
+    "hook-shim-fails-open-when-missing",
+    "guard-fails-closed",
+    "extractive-checkpoint-before-compaction",
+    "cumulative-coverage-floor-diet",
+    "hook-factory-drifted-from-schema"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Several rule forms load, list as enabled and never fire: a misnamed file is ignored without warning, a short-form stop rule maps to a nonexistent field, a bad regex never matches, and the list command is the model reading files.",
+   "quote": "It reports rules as enabled that never fire.",
+   "limits": "From issues and code reading.",
+   "candidates": [
+    "dead-entries-in-reasoned-exemption-list",
+    "unwired-rule-drifted",
+    "visible-bypass",
+    "reporter-writes-structured-results",
+    "per-guard-fire-and-precision"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The common guard failure class is a rule that loads, lists as on, and does nothing; the cure is deterministic and cheap.",
+   "quote": "The common class is a rule that loads, lists as on, and does nothing. The cure is deterministic and cheap.",
+   "limits": null,
+   "candidates": [
+    "hook-exit-1-blocked-nothing",
+    "refuse-too-broad-guard-patterns",
+    "skip-rules-hid-tests",
+    "replay-real-payloads-through-guard",
+    "guard-rule-triage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each guard rule an incident input that should fire it and one that should not, and replay both through the real engine in CI.",
+   "quote": "Each rule carries the incident input that should fire it and one that should not. CI replays both through the real engine.",
+   "limits": null,
+   "candidates": [
+    "exhaustive-guard-conformance-test",
+    "harvested-verdict-table",
+    "block-message-names-next-action",
+    "learned-context-pays-after-six-tasks",
+    "solver-refinement-trades-error-types"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write a one-line log per rule firing so each rule's use count shows whether it earns its place.",
+   "quote": "A one-line log per firing gives the use count that \"earn its place by use\" needs.",
+   "limits": null,
+   "candidates": [
+    "per-guard-fire-and-precision",
+    "visible-bypass",
+    "log-whether-policy-fired",
+    "retire-unused-skills-by-age",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A stop check that searches the transcript for a test command only proves the command was mentioned, not that it passed; running the checks after the builder exits is stronger.",
+   "quote": "It only proves a command was mentioned, not that it passed.",
+   "limits": null,
+   "candidates": [
+    "session-supervisor-restarts-and-reaps",
+    "verify-on-stop-veto",
+    "verify-at-stop-before-pr",
+    "post-exit-check-wrapper",
+    "lint-out-done-advice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one rule set, about four of 34 rulings were a pattern on one tool call's text; the rest needed state such as role, branch or open lanes.",
+   "quote": "Inferred from a quick read: about four of the 34 rulings are a pattern on one tool call's text.",
+   "limits": "Inferred from a quick read; one rule set.",
+   "candidates": [
+    "rules-need-conditions-patterns-cannot-encode",
+    "guardable-when-one-call-shows-the-break",
+    "scope-permission-wording",
+    "print-state-only-on-change",
+    "multi-agent-gain-tracks-tokens"
+   ]
+  }
+ ]
+}

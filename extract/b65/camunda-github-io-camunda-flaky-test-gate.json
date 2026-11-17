@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/camunda-github-io-camunda-flaky-test-gate.md",
+ "in_scope": true,
+ "summary": "Camunda's CI gate that blocks pull requests adding new flaky tests, made sticky after authors re-ran jobs to green without fixing flakes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A green re-run is not evidence of a fix: in a six-day audit all 4 'resolved' flaky-test alerts had no code fix; the sticky-alert PR reports 5 of 5.",
+   "quote": "The page reports a six-day audit: all 4 \"resolved\" alerts had no code fix. The PR that made alerts sticky (#54579) says 5 of 5.",
+   "limits": "Tiny sample.",
+   "candidates": [
+    "flaky-builds-shipped-more-crashes",
+    "record-which-rerun-turned-green"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A CI warning that vanishes on the next green run gets ignored; keep a flake signal sticky until a source change and clean runs clear it.",
+   "quote": "Camunda's history shows that a warning which vanishes on green gets ignored.",
+   "limits": null,
+   "candidates": [
+    "flake-record-keeps-messages",
+    "flaky-results-mislead-agents",
+    "record-which-rerun-turned-green"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clear a flaky-test entry only after a commit touched the test method body plus 3 clean runs in the same job; any flake resets the counter and a cleared entry that flakes again turns active.",
+   "quote": "After that, 3 clean runs in the same job clear the entry (`MIN_CLEAN_RUNS = 3`). Any flake resets the counter, and a cleared entry that flakes again turns active.",
+   "limits": null,
+   "candidates": [
+    "prune-by-chance-still-hidden",
+    "pass-streak-accepts-flake-fix",
+    "retry-once-suppress-with-expiry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without a touch check, a flaky-test gate pilot over 618 PRs had 56% false positives, all infrastructure flakes on unrelated PRs; count a new flake only if the PR touched the test's package.",
+   "quote": "A pilot over 618 PRs had found 56% false positives, all of them infrastructure flakes on unrelated PRs.",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate new flakes from known ones with a 20-day baseline across main, stable branches, scheduled runs and other PRs; known flaky tests never open an alert.",
+   "quote": "A BigQuery query covers 20 days of results across main, stable branches, scheduled runs and other PRs. A known test never opens an alert",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship a new CI gate non-blocking first with a false-positive target (at most 5% over 14 days), then switch it to blocking.",
+   "quote": "The gate shipped non-blocking, aiming for at most 5% false positives over 14 days. It now blocks",
+   "limits": null,
+   "candidates": [
+    "probation-for-new-checks",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gate state kept in CI artifacts silently reset because a re-run deletes the earlier attempt's artifacts; state moved into the PR comment.",
+   "quote": "The code dropped that store on 2026-07-06, because a re-run deletes the earlier attempt's artifacts, which silently reset the counter.",
+   "limits": null,
+   "candidates": [
+    "read-every-ci-attempt",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The sticky flaky-test gate grew to 1,005 detector lines plus 657 test lines, and five fix rounds followed the sticky change within a month.",
+   "quote": "The detector is 1,005 lines, with 657 lines of tests, a 27 KB README and about 250 lines of `ci.yml`. Five fix rounds followed the sticky change within a month.",
+   "limits": null,
+   "candidates": [
+    "test-line-ratchet-grants-piled-up",
+    "guard-per-failure-harness-growth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A few clean runs are weak proof of a flake fix: a 10% flake passes three runs in a row 73% of the time.",
+   "quote": "A 10% flake passes three runs in a row 73% of the time (inferred arithmetic).",
+   "limits": "Inferred arithmetic, not measured.",
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "prove-flake-fix-with-forcing-delay",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define a clean run as the test observed and passing without a retry in the same job, and use it to exclude flaky cells from counts.",
+   "quote": "Their \"clean run\" means the test was observed and passed without a retry in the same job.",
+   "limits": "Application to grading is inferred, low weight.",
+   "candidates": [
+    "same-commit-group-flake-label",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  }
+ ],
+ "none_reason": null
+}

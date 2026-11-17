@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md",
+ "in_scope": true,
+ "summary": "A study of GitHub Actions workflow lockfiles and whether re-run flakes involve environment drift, with a measurement on two real re-runs.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A generated lockfile pins each workflow action to an exact commit and the runner enforces it even if the tag moved.",
+   "quote": "The runner runs the locked commit even if the tag moved.",
+   "limits": null,
+   "candidates": [
+    "install-without-lifecycle-scripts",
+    "freeze-dependencies-after-first-install",
+    "pin-metric-tool-version",
+    "pin-every-input-to-a-commit",
+    "exact-mode-fails-unused-declared-edges"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Same commit is not same environment: floating tags, runner images and tool versions can differ between two runs of one commit.",
+   "quote": "Do not read \"same commit\" as \"same environment\".",
+   "limits": null,
+   "candidates": [
+    "rerun-on-known-good-commit",
+    "run-log-as-git-notes",
+    "identical-rerun-flipped-nine-percent",
+    "main-ci-reds-rerun-green",
+    "escape-list-of-missed-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 2 of 2 real re-runs with a red then green attempt, action SHAs, runner image version and node version all matched, so nothing drifted on those axes.",
+   "quote": "So in 2 of 2 real re-runs, nothing drifted on those axes.",
+   "limits": "Two runs, both Windows suite shard 1.",
+   "candidates": [
+    "flaky-build-categories",
+    "rerun-on-known-good-commit",
+    "freeze-dependencies-after-first-install",
+    "retry-barely-flaky-to-keep-label-honest",
+    "rerun-threshold-from-costs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fingerprint a flake by grepping action SHAs, runner image version and node version from both attempts' logs; a differing fingerprint means the green re-run proves less.",
+   "quote": "A matching fingerprint makes the re-run a true re-run on those axes. A differing one means the green re-run proves less, and the flake line should say so.",
+   "limits": null,
+   "candidates": [
+    "flake-record-keeps-messages",
+    "report-failure-after-rerun",
+    "flag-passes-that-hit-stubs",
+    "first-attempt-green-rate",
+    "offline-validation-on-fresh-trees"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split tool exit codes: 0 clean, 1 blocking findings, 2 the tool itself failed; a transient API error yields unknown, not fail.",
+   "quote": "Exit 0 means clean, 1 means blocking findings, and 2 means the tool itself failed",
+   "limits": "Using it for re-run classification is inferred.",
+   "candidates": [
+    "tri-state-gate-result",
+    "check-crash-goes-to-operator",
+    "patch-spec-only-where-at-fault",
+    "infra-failure-by-column",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run an offline coverage check at commit time and a network check in CI.",
+   "quote": "an offline coverage check at commit time, a network check in CI.",
+   "limits": null,
+   "candidates": [
+    "queue-arrival-vs-service-rate",
+    "test-asserts-its-own-precondition",
+    "sort-escapes-by-cheapest-catching-check",
+    "replayed-failure-fixture",
+    "claimed-flake-fixes-often-inadequate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record each run's resolved environment (action SHAs, image digest, tool versions) so two runs at one commit are proven equal, not assumed.",
+   "quote": "Record each run's resolved environment (action SHAs, image digest, tool versions) in the ledger, so two runs at one commit are proven equal, not assumed.",
+   "limits": null,
+   "candidates": [
+    "key-pass-by-environment",
+    "eval-record-keyed-by-prompt-and-pin",
+    "flag-passes-that-hit-stubs",
+    "memory-helps-only-with-headroom",
+    "eval-every-chain-one-change-per-run"
+   ]
+  }
+ ]
+}

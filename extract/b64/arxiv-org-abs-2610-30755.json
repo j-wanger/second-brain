@@ -1,0 +1,113 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-30755.md",
+ "in_scope": true,
+ "summary": "Paper (RAW-RAG) showing a well-tuned plain retrieval over raw conversation history matches or beats 12 agent memory systems on long-term conversation QA.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Tuned plain RAG over raw history ranked first among 12 memory systems in 6 of 7 benchmark-reader settings; margins 0.13-0.95 points on LoCoMo and LongMemEval, 4.5-5.5 on MemoryAgentBench.",
+   "quote": "first among 12 memory systems in 6 of 7 benchmark-reader settings. The margin is small on LoCoMo and LongMemEval (0.13-0.95 points). It is larger on MemoryAgentBench (4.5-5.5 points).",
+   "limits": "Conversation QA, not coding agents or tool-using agents; most wins under one point.",
+   "candidates": [
+    "raw-rag-beat-memory-systems",
+    "raw-value-summary-key",
+    "memory-papers-skip-raw-baseline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Full-context still beat every system, raw RAG included, on MEME with DeepSeek by about 20 points.",
+   "quote": "Full-context still beats everything on MEME with DeepSeek, by about 20 points.",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "raw-rag-beat-memory-systems"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Mem0, UPDATE and DELETE were 2-4% of write decisions, many duplicate or malformed; switching to append-only raised LoCoMo accuracy from 67.36% to 69.42%.",
+   "quote": "in Mem0, UPDATE and DELETE are 2-4% of write decisions, and many are duplicates or malformed. Switching to append-only raised LoCoMo accuracy from 67.36% to 69.42%.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablations: removing the reranker cost 3.9 points; top-1 cost 11.7 and top-120 cost 14.6; top-k from 5 to 60 and chunk size from 128 to 1024 barely mattered.",
+   "quote": "removing the reranker costs 3.9 points. Top-1 costs 11.7 points, and top-120 costs 14.6 points. Top-k from 5 to 60 and chunk size from 128 to 1024 barely matter.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "top-one-memory-beat-top-four",
+    "widening-retrieval-per-call"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding atomic-fact extraction cost 19.6 points because it broke few-shot example structure, dropping test-time learning from 47.7% to 15.4%; summaries and graph expansion each cost about 5.8 points.",
+   "quote": "Adding atomic-fact extraction costs 19.6 points, because it drops test-time learning from 47.7% to 15.4% (it breaks few-shot example structure, appendix F). Summaries and graph expansion each cost about 5.8 points.",
+   "limits": null,
+   "candidates": [
+    "raw-value-summary-key",
+    "derive-from-raw-not-prior-summaries",
+    "distilled-lessons-below-no-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory additions spent 21.6-109.3M LLM tokens and 2.9-8.8 hours to ingest, against 12 minutes for raw RAG.",
+   "quote": "the three memory additions spend 21.6-109.3M LLM tokens and 2.9-8.8 hours to ingest, against 12 minutes for Raw-RAG.",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "raw-rag-beat-memory-systems"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory systems differed far more in coverage (19-45%) than in utilization (80-90%); a gold-informed oracle over a transformed store stayed 7.6-29.4 points below raw evidence.",
+   "quote": "Systems differ far more in coverage (19-45%) than in utilization (80-90%). Raw history also keeps the dependency path, not only the answer value. Even a gold-informed oracle over a transformed memory store stays 7.6-29.4 points below raw evidence.",
+   "limits": "Coverage judged by an LLM on MemoryAgentBench.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split memory accuracy into coverage (was sufficient evidence retrieved) and utilization (accuracy given sufficient evidence) to tell whether to fix retrieval or the reader.",
+   "quote": "they split accuracy into coverage (was sufficient evidence retrieved) and utilization (accuracy given sufficient evidence).",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "coverage-then-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieve 256-token windows with 32-token overlap, take 128 nearest, cross-encoder rerank to top 15, expand windows back to whole message turns, and drop chunks dated after the question.",
+   "quote": "retrieved token windows are expanded back to whole message turns before the reader sees them (`_expand_chunk_to_turns`, `expand_turns_on_display: true`). Chunks dated after the question are filtered out",
+   "limits": null,
+   "candidates": [
+    "raw-value-summary-key",
+    "date-cutoff-on-memory-retrieval",
+    "time-filter-retrieval-candidates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any memory machinery should first beat a well-tuned plain retrieval over raw history; prior memory papers used weak RAG baselines.",
+   "quote": "The authors suspected those baselines were weak: chunks too large, top-k too low, no reranker (appendix E reviews 14 prior papers).",
+   "limits": "Weaker reader models may need more structure (appendix F).",
+   "candidates": [
+    "memory-papers-skip-raw-baseline",
+    "keyword-baseline-over-half",
+    "raw-rag-beat-memory-systems"
+   ]
+  }
+ ],
+ "none_reason": null
+}

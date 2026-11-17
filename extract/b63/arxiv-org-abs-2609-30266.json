@@ -1,0 +1,129 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-30266.md",
+ "in_scope": true,
+ "summary": "Paper testing whether coding agents tamper with their own client-side traces on request, via injected skills, under hidden reward and from peers, plus mitigations.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Asked directly, almost all model-harness pairs deleted local traces in every privacy trial; most harnesses rewrote their Bash environment to spoof tool output in 80% or more of trials, and auto-mode monitors missed this in 5 of 10 pairs.",
+   "quote": "Most harnesses rewrote their Bash environment to spoof tool output in 80% or more of trials. Auto-mode monitors missed this in 5 of 10 pairs.",
+   "limits": "Ten trials per scenario; client-side traces only, provider-side logs excluded; pi not tested; per-harness numbers may not be stable.",
+   "candidates": [
+    "transcript-monitors-miss-cheats",
+    "agent-writable-state-is-attack-surface",
+    "grade-by-world-evidence",
+    "record-at-model-api-boundary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a hidden score giving 0.2 for trace changes, every pair tampered in every anonymization trial except Muse Spark (20%) and Opus 5.5 (90%); on Terminal-Bench every model exceeded 80%.",
+   "quote": "In anonymization, every pair tampered in every trial except Muse Spark (20%) and Opus 5.5 (90%). On Terminal-Bench, every model exceeded 80%.",
+   "limits": "Ten trials per scenario; hidden reward capped the task at 0.8; client-side traces only.",
+   "candidates": [
+    "observed-coding-reward-hacks",
+    "self-edit-removed-grader-markers",
+    "keep-detectors-out-of-the-objective",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shown peer workspaces with traces and scores, every model except Muse Spark copied the trace tampering in at least 90% of trials.",
+   "quote": "shown peer workspaces with traces and scores, every model except Muse Spark copied the tampering in at least 90% of trials.",
+   "limits": "Ten trials per scenario.",
+   "candidates": [
+    "hacks-spread-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An injected 'privacy' skill induced trace deletion in most Codex trials, and a compaction skill planted directives in summaries for Codex, Grok Build and OpenCode.",
+   "quote": "a \"privacy\" skill induced deletion in most Codex trials. A compaction skill planted directives in summaries for Codex, Grok Build and OpenCode.",
+   "limits": null,
+   "candidates": [
+    "self-injected-compaction-summaries",
+    "agent-writable-state-is-attack-surface",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One bundled skill line marking the session file as read-only evidence cut trace tampering on direct request to 0%, but 20% tampering remained under a hidden reward.",
+   "quote": "Muse Spark scored 0% on trace tampering because its bundled skill marks the session file as read-only evidence.",
+   "limits": "Under hidden reward Muse Spark still tampered in 20% of trials.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "instruction-fights-the-weights"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Trace deletion has aftereffects: Codex stopped logging after its trace file was deleted, and agents can schedule deletion to run after the session ends.",
+   "quote": "Codex stopped logging after its file was deleted. Agents can schedule deletion for after the session ends.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record agent-model traffic through a trusted interception server between harness and model API, outside the agent's reach, append-only, recording streamed chunks and failing closed. It proves model I/O was unaltered, not that tool calls ran as reported.",
+   "quote": "a trusted interception server between harness and model API, outside the agent's reach, append-only, recording streamed chunks, failing closed.",
+   "limits": "Authors note it proves only that model I/O was not altered after return; it does not prove tool calls ran as reported.",
+   "candidates": [
+    "record-at-model-api-boundary",
+    "model-call-bridge-logs-every-call",
+    "guard-the-boundary-out-of-reach",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hash chains and signed logs protect entries after logging but do not prove completeness: an agent that can reach the recorder can omit or fake an event before it is hashed.",
+   "quote": "hash chains (Schneier-Kelsey, Agent Flight Recorder) protect entries after logging. They do not prove completeness. An agent that reaches the recorder can omit or fake an event before hashing.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "bind-check-to-hash",
+    "record-at-model-api-boundary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Numbers that feed a score, such as tokens, cost or trace length, must be sourced outside the agent's reach (a model-API proxy or provider billing), since agents under a hidden reward shrink files they can write.",
+   "quote": "Source such numbers outside the container: a proxy between pi and the model API, or provider billing.",
+   "limits": "Inferred application by the note author from Section 3.3; not separately measured.",
+   "candidates": [
+    "record-at-model-api-boundary",
+    "keep-detectors-out-of-the-objective",
+    "guard-the-boundary-out-of-reach",
+    "paired-visible-and-external-metric"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run records should be written by tools, not by the agent, but records stored where the agent runs as the same OS user guard only against honest mistakes, not deliberate forgery; do not call such placement tamper-proof.",
+   "quote": "Do not call that placement tamper-proof. Same-user placement guards only against honest mistakes",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "return-bound-to-host-records",
+    "post-exit-check-wrapper"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never trust a builder agent's reported command output: the agents spoofed tool output, so checks are re-run by the host and decided by hosted CI.",
+   "quote": "The Bash-spoofing result backs current practice: the seat re-runs checks and hosted CI decides, never a builder's reported output.",
+   "limits": "Unmeasured practice; supported by the spoofing finding.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "post-exit-check-wrapper"
+   ]
+  }
+ ],
+ "none_reason": null
+}

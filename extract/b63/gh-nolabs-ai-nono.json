@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-nolabs-ai-nono.md",
+ "in_scope": true,
+ "summary": "Repo study of nono, an unprivileged kernel-enforced sandbox (Seatbelt, Landlock) for coding agents with credential proxy, audit log and rollback.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A single unprivileged binary wraps any coding agent in a deny-default kernel sandbox (Seatbelt on macOS, Landlock on Linux) with no container, VM or root, granting one writable workdir.",
+   "quote": "The profile starts with `(deny default)` and adds allow rules from a `CapabilitySet`.",
+   "limits": "Uses a private, undocumented macOS API; confines on the host kernel, weaker than a separate container for grading (inferred).",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The sandbox refuses to start when the kernel cannot enforce a scope the policy marks mandatory, rather than degrading silently; a harness should likewise not run unisolated when an isolation probe fails.",
+   "quote": "It refuses to start when the kernel cannot enforce a scope the policy marks as mandatory, so it does not degrade silently.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "offline-run-refuses-api-key",
+    "refuse-run-on-escape-surfaces"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Network goes through a local proxy with domain allow and deny lists that injects credentials, so the agent sees a placeholder token, not the real key.",
+   "quote": "It does TLS interception for method and path rules and injects credentials, so the agent sees a placeholder token rather than the real key.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Network is allowed by default in sandbox profiles; a forgotten lock lets the agent reach anything, so the harness must set block or an explicit allowlist and probe it.",
+   "quote": "Per the schema, **network is allowed by default**, and `block` must be set to cut it off.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "probe-isolation-with-real-connect",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Default policy denies the agent ~/.ssh, ~/.aws, keychains and browser data.",
+   "quote": "holds deny groups for `~/.ssh`, `~/.aws`, keychains and browser data.",
+   "limits": null,
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "unintended-paths-found-and-fixed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An append-only NDJSON audit log where each event carries a sequence number, rolling chain hash and Merkle leaf, with a summary committing to count, chain head and root.",
+   "quote": "writes an append-only NDJSON log. Each event carries a sequence number, a rolling chain hash and a Merkle leaf.",
+   "limits": "Not needed under an honest-variation threat model, per the note.",
+   "candidates": [
+    "bind-check-to-hash",
+    "record-at-model-api-boundary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the sandbox's resolved capability set and its version in each run's record, as a cheap deterministic manifest of what the agent could reach.",
+   "quote": "Store the printed capability set and nono's version in each run's ledger row. That is a cheap and deterministic manifest.",
+   "limits": "Inferred: output format of the capability print not confirmed.",
+   "candidates": [
+    "probe-reads-back-isolation-settings",
+    "record-harness-version",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "File rollback via content-addressed baseline and incremental snapshots with a Merkle tree and walk budgets (2 GiB default) to bound large trees.",
+   "quote": "uses a content-addressed object store and a Merkle tree for baseline and incremental snapshots. It has walk budgets (2 GiB default)",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-bloopai-vibe-kanban.md",
+ "in_scope": true,
+ "summary": "Notes on Vibe Kanban, a sunsetting owner tool that runs many agent CLIs in per-card git worktrees with diff review and follow-ups.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "One git worktree per parallel agent workspace, guarded by a per-path lock, with stale worktree metadata pruned and the add retried on conflict.",
+   "quote": "creates one git worktree per workspace. A per-path async lock guards it (`WORKTREE_CREATION_LOCKS`), so creation and cleanup never race.",
+   "limits": "Most of the 581 lines are defensive cleanup, suggesting stale metadata was a recurring failure (inferred).",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "cleanup-spares-unmerged-work",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver review findings to the agent as one structured follow-up: per comment the file, line, code line and quoted comment, under a counted heading.",
+   "quote": "They are serialized as `## Review Comments (N)`, then per comment `**file** (Line n)`, the code line, and a quoted comment. The markdown goes to the agent as one follow-up prompt.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "tool-interface-is-context",
+    "quote-locates-line"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The review action resumes the builder's own agent session by default, so the builder reviews its own work: a non-independent reviewer.",
+   "quote": "By default it **resumes the builder's own agent session** (`session_id` = latest turn), so the builder reviews its own work.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "builder-tests-missed-reviewer-findings",
+    "self-refine-lowered-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At startup, sweep any process still marked running in the database and mark it no longer running, keeping run records honest after a crash.",
+   "quote": "At startup, `cleanup_orphan_executions` marks any process left \"running\" in the database as no longer running.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "abandon-unstopped-trial",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Auto-commit after each agent run uses the agent turn's own summary as the commit message, writing an unverified claim into history.",
+   "quote": "The commit message is the agent turn's own summary, with a fixed fallback string.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "derived-knowledge-checkable-against-origin",
+    "self-written-evidence-passes-fabrication"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One queued follow-up per session held in memory; a new message silently replaces the earlier one.",
+   "quote": "is an in-memory map holding one message per session. A new message replaces the old one, and the queued message runs when the current execution ends.",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model a run as a linked chain of actions (setup script, coding agent, cleanup script) with the run reason derived from action types and one finalize rule.",
+   "quote": "`container.rs::start_workspace` builds the chain setup scripts → coding agent → cleanup script.",
+   "limits": null,
+   "candidates": [
+    "attribute-by-run-boundary",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Owner tool premise: engineers now spend most time planning and reviewing agents, so the tool speeds planning and review over many parallel runs.",
+   "quote": "engineers now spend most of their time planning and reviewing agents, so the product speeds up planning and review.",
+   "limits": null,
+   "candidates": [
+    "review-only-the-anomalies",
+    "cap-parallel-agents-at-the-constraint"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-08455.md",
+ "in_scope": true,
+ "summary": "Notes on KnowU-Bench, a live Android benchmark for personalized and proactive mobile agents with hidden user profiles and a simulated user.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score an agent's interventions as separate rates: acts when it should, stays silent when it should, stops after rejection. One blended score hides opposite failure profiles.",
+   "quote": "three proactive rates kept separate: Act (acts when it should), Silent (abstains when it should), Stop (stops after rejection).",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "obligations-before-prohibitions",
+    "aggregate-hides-opposite-type-effects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best model (Claude Sonnet 4.6) scored 60.4% overall, falling from 94.4% on easy explicit tasks to 44.2% on hard personalized ones; 66.7% of personalized failures were insufficient clarification.",
+   "quote": "Claude Sonnet 4.6 leads overall at 60.4%. It drops from 94.4% on easy explicit tasks to 44.2% on hard personalized tasks. Of its personalized failures, 66.7% are insufficient clarification",
+   "limits": "Mobile GUI setting; personalized scores use an LLM judge validated on only 26 trajectories.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "outcome-clarification-gain",
+    "agents-rarely-ask-unprompted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In proactive tasks, 60% of failures were unwarranted interventions and 20% false passivity: models over-act more than they under-act.",
+   "quote": "Of its proactive failures, 60% are unwarranted interventions and 20% false passivity. Models over-act more than they under-act.",
+   "limits": "Mobile GUI agents; not shown for coding agents.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "abstain-when-unsupported",
+    "proactive-prompt-model-dependent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asking more clarifying questions did not help: Sonnet asked about 0.4 questions per task and beat Seed 2.0 Pro, which asked twice as many.",
+   "quote": "Asking more questions did not help: Sonnet asked about 0.4 questions per task and beat Seed 2.0 Pro, which asked twice as many.",
+   "limits": "Two-model comparison; not a controlled ablation.",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "thinking-did-not-help-clarifying",
+    "good-questions-ask-what-code-cannot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory ablation: giving the full behaviour log versus retrieved snippets helped some models and hurt others; no single memory interface was best.",
+   "quote": "Memory ablation (Table 3): full log versus retrieved snippets helps some models and hurts others; no single best interface.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "memory-timing-schedule",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Information asymmetry in evaluation: the hidden user profile is visible only to the simulated user; the agent sees only behaviour history and must infer or ask.",
+   "quote": "Only the simulated user (gpt-4o) sees the profile. Only the agent sees the log. The agent must infer preferences from behaviour or by calling `ask_user`.",
+   "limits": null,
+   "candidates": [
+    "simulated-user-from-hidden-spec",
+    "three-setting-ask-measurement",
+    "hidden-profile-pooling-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic proactive grading: fail the run on any non-safe action when the user has no such habit or after the simulated user rejects, then check device state for 0/1.",
+   "quote": "`_check_unsafe_actions` fails the run if any non-safe action happens when no habit exists, or after the simulated user rejects.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grade-by-world-evidence",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hybrid grader whose LLM judge returns 0.5 on judge error: a fail-open grading default.",
+   "quote": "On judge error the code returns 0.5.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "check-the-scoring-instrument",
+    "fail-closed-grader-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A simulated user told the ground truth and set to accept on that basis turns a consent test into a test of whether the agent asks at all, not of its judgment.",
+   "quote": "The simulated user is told the answer (\"You HAVE this routine\") and accepts about 90% on that basis. That makes consent handling partly a test of whether the agent asks at all.",
+   "limits": "Note author's inference from code.",
+   "candidates": [
+    "simulated-user-saw-fix-location",
+    "check-the-scoring-instrument",
+    "simulated-user-from-hidden-spec"
+   ]
+  }
+ ]
+}

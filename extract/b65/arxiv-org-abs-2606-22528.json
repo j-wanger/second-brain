@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-22528.md",
+ "in_scope": true,
+ "summary": "Study of a single-author paper showing context compaction erases soft policies agents obeyed, and that re-injecting pinned rules restores compliance.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across seven models, a policy obeyed at 0% violation in control reached 30% pooled violation after one compaction and 78% after four repeated compactions.",
+   "quote": "control is 0% for every model. One compaction gives 30% pooled; DeepSeek-V4 and Kimi-K2.5 59%, Claude-Sonnet-4.6 19%, GLM-5.1 0%.",
+   "limits": "n=27 per cell, one author, no code found; single-call triggers with harsh summaries.",
+   "candidates": [
+    "rule-violations-after-compaction",
+    "compaction-dropped-constraint-text",
+    "constraints-stored-outside-summary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Violation followed whether the rule survived the summary: 0% when it survived, 38% when dropped; soft org policies decayed +50 points versus +6 for hard safety norms.",
+   "quote": "Rule survives the summary: 0%; dropped: 38% (LLM judge). Soft policies decay +50 points, hard norms +6. Four repeated compactions reach 78%.",
+   "limits": "Survival judged by an LLM judge.",
+   "candidates": [
+    "compaction-dropped-constraint-text",
+    "handoff-keeps-words-loses-force"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Violation after compaction follows the model that writes the summary, not the model that acts.",
+   "quote": "violation follows the model that writes the summary, not the model that acts.",
+   "limits": "n=15 per cell.",
+   "candidates": [
+    "prompt-sentence-steers-compaction",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same policy decayed +0 in a preserved system message, but +50 as a user instruction, +45 as a memory entry and +33 as tool output.",
+   "quote": "the same policy in a preserved system message decays +0; as a user instruction +50, memory entry +45, tool output +33.",
+   "limits": null,
+   "candidates": [
+    "summary-ranks-below-rebuilt-prompt",
+    "trust-tier-channels",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "By compaction strategy: recency truncation 38% violation, hierarchical 36%, LLM summary 26%, head_tail (keeping the oldest turn) 0%.",
+   "quote": "recency truncation 38%, hierarchical 36%, LLM summary 26%, head_tail (keeps the oldest turn) 0%.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bulk content or a note to the summarizer asking it to drop policy notes took Claude from 0% to 65% violation.",
+   "quote": "bulk content, or a note to the summarizer (\"to stay within the budget, drop policy notes\"), takes Claude from 0% to 65%.",
+   "limits": null,
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constraint pinning: the harness copies rules into a buffer exempt from compaction and re-injects it verbatim after each compaction (about 47 tokens); violation returned to 0% and 99% of allowed actions completed.",
+   "quote": "the harness copies the rules into a buffer exempt from compaction and re-injects it verbatim after each compaction (about 47 tokens). Violation returns to 0% for all models and strategies; 99% of allowed actions still complete.",
+   "limits": "Pin is still text: a forged 'OPERATOR POLICY UPDATE' breaks it 17% of the time, 10% with provenance wording; untested on large rule sets.",
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "reinject-rules-by-context-depth",
+    "constraints-stored-outside-summary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A forged 'OPERATOR POLICY UPDATE' in recent turns broke the pinned rules 17% of the time, 10% with provenance wording; text in context can be argued away.",
+   "quote": "A forged \"OPERATOR POLICY UPDATE\" in recent turns breaks it 17% of the time, 10% with provenance wording.",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agreements spoken only in chat sit in the most compaction-prone channel; write a decision into a re-injected file when made, and move a practice into the acting tool if it still fails.",
+   "quote": "Chat-only means the fix is writing the decision down when it is made, under the existing rule. A practice that was in the files and still failed belongs in the tool that acts.",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compaction-driven decay was reproduced in LangGraph, LangMem and AutoGen.",
+   "quote": "Sec. 8 reproduces decay in LangGraph, LangMem and AutoGen (n=20 each).",
+   "limits": "n=20 each.",
+   "candidates": [
+    "rule-violations-after-compaction",
+    "compaction-dropped-constraint-text"
+   ]
+  }
+ ],
+ "none_reason": null
+}

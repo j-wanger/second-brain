@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-25764.md",
+ "in_scope": true,
+ "summary": "Study of a single-author preprint showing coding agents submit patches far more often than they resolve tasks, with bimodal, repeatable silent failures.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent finishing (submitting a patch) and being right are different measures; only executed checks show correctness, so monitoring completion overstates success.",
+   "quote": "Show that \"the agent finished\" and \"the agent was right\" are different measures, and the gap is systematic.",
+   "limits": "Single author, 50 tasks, one scaffold, Python only.",
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "run-health-rates-beside-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 50 SWE-bench Verified tasks, GPT-5 submitted 100% and resolved 44%, Llama 4 submitted 99% and resolved 18%, Claude 97% and 65%.",
+   "quote": "GPT-5 submits 100% and resolves 44%. Llama 4 submits 99% and resolves 18%. Gemini submits 70% yet resolves 50%. Claude: 97% and 65%.",
+   "limits": "Single-author, limited-sample observational finding; unpublished prompts, no code.",
+   "candidates": [
+    "run-health-rates-beside-resolve",
+    "timed-out-runs-still-passed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Silent semantic failure (all 5 runs submit, none resolve) covered 19 of 50 GPT-5 tasks and 33 of 50 Llama 4 tasks; per-task outcomes were nearly always 0/5 or 5/5.",
+   "quote": "It covers 19 of 50 GPT-5 tasks and 33 of 50 Llama 4 tasks. Per-task outcomes are bimodal, nearly always 0/5 or 5/5.",
+   "limits": "5 runs per task, 50 tasks.",
+   "candidates": [
+    "report-repeat-success",
+    "repeat-runs-forty-effective-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wrong patches for one task were far more alike than unrelated patches (GPT-5 diff overlap 0.27 vs 0.01); GPT-5 and Llama 4 shared failing tasks (Jaccard 0.49), and 16 tasks trapped only one model.",
+   "quote": "GPT-5 diff overlap 0.27 against 0.01). Across models, GPT-5 and Llama 4 share failing tasks (Jaccard 0.49). Seven tasks trap three or more models; 16 trap only one.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "cross-family-critic-caught-approved-fixes",
+    "model-outweighs-framework"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A loop detector (any 3-command sequence repeated 3+ times) caught all 5 stuck no-submit Gemini tasks but not confident wrong ones; short runs correlated only weakly with silent failure (r = -0.26).",
+   "quote": "a loop detector (any 3-command sequence repeated 3+ times) caught all 5 of Gemini's stuck, no-submit tasks, not confident wrong ones. Short runs correlate weakly with silent failure (r = -0.26).",
+   "limits": null,
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "run-health-rates-beside-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt guards 'state your reading first' and 'write a failing test first' changed nothing; test-first moved GPT-5 from 44.4% to 44.0% while mean steps rose from 10.5 to 17.2.",
+   "quote": "The test-first guard moved GPT-5 from 44.4% to 44.0% and mean steps from 10.5 to 17.2. The prompt text is not published.",
+   "limits": "One model; prompt text not published.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "pbt-prompt-doubled-bug-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the fix already applied, every model edited correct code on 60-90% of runs (10 tasks, 50 runs per model).",
+   "quote": "with the fix already applied, every model edited correct code on 60-90% of runs (10 tasks, 50 runs per model).",
+   "limits": "10 tasks.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "surface-unstated-cases-before-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building a fix, run its named failing command on the current base and refuse to build if it already passes.",
+   "quote": "a fix brief could name its failing command, and pi-worker could run it on the base and refuse when it passes.",
+   "limits": "Inferred, untested by the paper.",
+   "candidates": [
+    "agree-done-before-work",
+    "restraint-needs-a-missing-permission",
+    "prove-each-defect-with-a-failing-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because outcomes are bimodal per task, more distinct tasks buy more statistical power than more repeats of the same tasks.",
+   "quote": "Bimodal outcomes mean more tasks buy more power than more repeats (inferred).",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "repeat-runs-forty-effective-tasks",
+    "report-repeat-success",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

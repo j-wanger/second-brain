@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2302-10594.md",
+ "in_scope": true,
+ "summary": "Study of a Chromium CI case paper showing flake predictors with high precision still wave through most real regressions as flaky.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A test-source flake classifier on Chromium CI scored 99.2% precision and 98.9% recall on flaky failures, yet MCC was 0.20 and it called 1,768 of 2,320 fault-triggering failures (76.2%) flaky.",
+   "quote": "99.2% precision and 98.9% recall on flaky failures. But MCC is 0.20, and 1,768 of 2,320 fault-triggering failures (76.2%) were called flaky.",
+   "limits": "Label is the same-build rerun outcome, so real faults that pass on rerun are not counted.",
+   "candidates": [
+    "precise-flake-classifier-missed-faults",
+    "report-rare-class-miss-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 10,000 Chromium builds, 897 of 2,343 fault-revealing tests (38.3%) flaked in other builds, so a test's flake history does not mark its failures as harmless.",
+   "quote": "897 of 2,343 fault-revealing tests (38.3%) flaked in other builds.",
+   "limits": "One CI tester (Chromium Linux), rerun-based ground truth.",
+   "candidates": [
+    "flaky-tests-also-reveal-faults",
+    "exceptions-retire-by-check",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A dummy rule 'flaked at least once before' got 99.8% precision and 87.8% recall; 87.9% of flaky tests had flaked before, but so had 45.3% of fault-revealing tests.",
+   "quote": "\"flaked at least once before\" alone gets 99.8% precision and 87.8% recall. 87.9% of flaky tests had flaked before, and so had 45.3% of fault-revealing tests.",
+   "limits": null,
+   "candidates": [
+    "fault-tests-lack-flake-history",
+    "precise-flake-classifier-missed-faults"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not dismiss a test failure because the test has a flake history; history-based ignore lists or quarantine hide real regressions.",
+   "quote": "What it measures is the risk of using a test's flake history to dismiss its next failure.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "retry-only-on-the-cause",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding run duration and flake rate raised MCC to 0.42 while missed faults rose to 42.3%: a better headline metric came with twice the miss rate.",
+   "quote": "RQ3 adds run duration and flake rate: MCC rises to 0.42, but missed faults rise to 42.3%. A better headline metric came with twice the miss rate.",
+   "limits": null,
+   "candidates": [
+    "report-rare-class-miss-rate",
+    "pooled-kill-rate-hid-family-blindness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge a failure filter on the cost you care about: report missed real bugs and false failures separately, and do not trust precision when the important class is about 1% of the data.",
+   "quote": "judge any filter on the cost you care about. Report missed planted bugs and false failures separately; RQ3 shows a combined score rising while misses double.",
+   "limits": null,
+   "candidates": [
+    "report-rare-class-miss-rate",
+    "pooled-kill-rate-hid-family-blindness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Training flake models on the first 8,000 builds and testing on the last 2,000; a shuffled split greatly overestimated performance.",
+   "quote": "Training uses the first 8,000 builds, testing the last 2,000. A shuffled split \"greatly\" overestimates performance (no number given).",
+   "limits": "No number given for the overestimate.",
+   "candidates": [
+    "shuffled-split-inflated-flake-prediction",
+    "holdout-matches-the-claim"
+   ]
+  }
+ ],
+ "none_reason": null
+}

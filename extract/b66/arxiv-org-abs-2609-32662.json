@@ -1,0 +1,81 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-32662.md",
+ "in_scope": true,
+ "summary": "Notes on AsynCodeBench, which measures whether multi-agent coding units integrate across dependency arcs, separately from test pass rate.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Final test pass rate mixes each agent's coding skill with whether agents' pieces fit together; measure integration across dependency contracts as its own number.",
+   "quote": "That score mixes two things: how well each agent codes, and whether agents' pieces fit together.",
+   "limits": null,
+   "candidates": [
+    "score-each-demand",
+    "no-weighted-composite-score",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze a dependency graph of producer-consumer arcs; give each arc upstream, downstream and integrated checker groups drawn from existing tests; run them at every artifact, merge and patch checkpoint.",
+   "quote": "Each arc gets three Boolean checker groups: upstream (producer works), downstream (consumer uses it right), integrated (the pair works after merge). These are not new tests.",
+   "limits": "Graph is hand-built and human-validated, the expensive part.",
+   "candidates": [
+    "score-each-demand",
+    "regression-breakage-sinks-strict-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the first checkpoint at which each check passes (resolution speed) and later regressions, not only the final pass count.",
+   "quote": "DRS = first integrated checkpoint where an arc passes, normalised by T+1.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "score-decisions-as-made",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Multi-agent protocols beat a single agent for six of ten open-weight models and lost for four; the two strongest single agents (93.6%) dropped to 86.7% and 89.9%.",
+   "quote": "multi-agent beat Single for six models and lost for four. The two strongest single agents (93.6% pass rate) dropped to 86.7% and 89.9% under their best multi-agent protocol.",
+   "limits": "19 tasks; open-weight models on OpenHands; repeats and confidence intervals not seen (unverified).",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "multi-agent-helped-only-weak-model",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test pass rate and contract resolution diverged: mean test pass 48.0% vs 18.8% arcs resolved; 32 of 190 outcomes had at least 80% test pass with under half the arcs resolved, 26 at zero.",
+   "quote": "32 of 190 outcomes had at least 80% test pass rate with under half the arcs resolved, 26 of them at zero ADPR.",
+   "limits": "19 tasks, open-weight models.",
+   "candidates": [
+    "score-each-demand",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No multi-agent protocol helped every model; arc closures clustered in late bursts.",
+   "quote": "No protocol helped every model. Closures cluster in bursts late in the run",
+   "limits": "Late-burst pattern uses checkpoint indices whose count varies by run on 19 tasks; a description, not a law.",
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For each handoff between agents, write one sentence stating the wrong assumption the downstream agent is likely to make.",
+   "quote": "the per-arc `stale_failure_mode` sentence is a good brief pattern: say, for each handoff, the wrong assumption the downstream agent is likely to make.",
+   "limits": "Unmeasured as context; used in the paper as checker metadata.",
+   "candidates": [
+    "handoff-keeps-words-loses-force",
+    "brief-generators-by-fault-family",
+    "share-full-traces-between-agents"
+   ]
+  }
+ ]
+}

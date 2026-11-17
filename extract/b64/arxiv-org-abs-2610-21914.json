@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-21914.md",
+ "in_scope": true,
+ "summary": "Study of a pre-registered paper testing whether CodeHealth predicts the token cost of LLM review-and-fix passes on 465 agent-authored PRs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 465 agent PRs, each CodeHealth point meant 6.1%, 4.8% and 3.5% fewer review-and-fix tokens for three LLMs, all intervals clear of zero; one model loses significance when its 103 guard-stopped PRs are dropped.",
+   "quote": "6.1%, 4.8% and 3.5% fewer tokens per health point, all intervals clear of zero. Qwen loses significance when its 103 guard-stopped PRs are dropped.",
+   "limits": "Observational; one proprietary metric; one coauthor works at the metric's vendor; measures cost, not correctness.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "passing-code-still-erodes",
+    "agents-drove-code-health-to-max"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding scored-file size absorbs the code-health effect on review tokens: the median scored file is 2,146 lines in the unhealthy tier and 128 in the healthy tier, so file size carries the cost.",
+   "quote": "Adding scored-file size absorbs the health effect (Table 15). The median scored file is 2,146 lines in the unhealthy tier and 128 in the healthy tier.",
+   "limits": "Exploratory analysis.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "cost-beside-accuracy",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 85% of tokens go to review; unhealthy code brings more turns, not more comments, so cost per finding is 30-42% lower on healthy code.",
+   "quote": "about 85% of tokens go to review. Unhealthy code brings more turns, not more comments, so cost per finding is 30-42% lower on healthy code.",
+   "limits": "Exploratory.",
+   "candidates": [
+    "tokens-track-turns",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After an agent batch fix pass, median code health is unchanged and degradations outnumber improvements (158 to 94 for one model).",
+   "quote": "After the batch fix, median health is unchanged, and degradations outnumber improvements (158 to 94 for deepseek).",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "more-context-left-test-smells"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Complex Method and Complex Conditional smells predict agent fix cost; duplication does not.",
+   "quote": "Complex Method and Complex Conditional predict fix cost; duplication does not.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unbounded tool output (one grep line of 11.3M characters) silently inflated 67 PRs' tokens 100-1000x; a measured 2,000-character per-line cap and paging large diffs from a file in 500-line pages fixed it.",
+   "quote": "ADR 0015 found unbounded tool output (one grep line of 11.3M characters) silently inflating 67 PRs' tokens 100-1000x. The fix was a measured 2,000-character per-line cap and spilling large diffs to a file read in 500-line pages.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "keep-loaded-context-small",
+    "cap-output-with-removed-count",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instead of a fixed turn cap, guard loops on repeats: nag in-band on a verbatim repeated tool call, stop after six repeat turns, and record a termination reason on every stop.",
+   "quote": "sets no fixed turn cap. Its review guard nags in-band on a verbatim repeated call, stops after six repeat turns, and records a termination reason on every stop.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "limits-outside-the-agent",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-running a subsample gave agreement of .95-.96 for hosted models but .695 for a local model; re-run a small subsample before trusting an effect.",
+   "quote": "re-run a small subsample three times and report agreement. The paper found .95-.96 for hosted models but .695 for the local model.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "report-repeat-success",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit each model separately and record a stop reason on every run, so guard-stopped runs can be dropped in a sensitivity check.",
+   "quote": "Also fit each model separately and record a stop reason on every run, so guard-stopped runs can be dropped in a sensitivity check.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "record-harness-version",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep refactoring in its own change, and give a fix pass no code-quality target.",
+   "quote": "Keep refactors in their own lane, and give a fix lane no quality target (Sec. 5.5).",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tuning code to lower agent token cost can drift from what humans find maintainable.",
+   "quote": "The authors warn this can drift from what humans find maintainable.",
+   "limits": "Authors' warning; unmeasured.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "agents-drove-code-health-to-max"
+   ]
+  }
+ ],
+ "none_reason": null
+}

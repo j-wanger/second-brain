@@ -1,0 +1,121 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-issues-100595.md",
+ "in_scope": true,
+ "summary": "A Claude Code GitHub issue: a subagent ends its turn after starting background work, the parent takes 'I'll wait' as the final report and stalls.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge agent completion from observed state (process exit, output manifest, live child processes), never from the agent's narrative or last message.",
+   "quote": "The one idea worth keeping: accept completion from observed state, not narrative.",
+   "limits": null,
+   "candidates": [
+    "post-exit-check-wrapper",
+    "boundary-scan-false-success-paths",
+    "exit-zero-hides-provider-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claude Code wakes the main session when its background task ends but not a subagent, so a subagent that ends its turn with 'I'll wait' returns that as its final report.",
+   "quote": "Claude Code wakes the main session when its background task ends, but not a subagent. The parent cannot tell \"done\" from \"stalled\".",
+   "limits": null,
+   "candidates": [
+    "deferred-check-ins-with-cap",
+    "threshold-wakes-the-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "89% of 64 teammate background commands had the teammate end its turn while the command still ran.",
+   "quote": "89% of 64 teammate background commands had the teammate end its turn while the command still ran (tjwise99).",
+   "limits": "One commenter's measurement.",
+   "candidates": [
+    "deferred-check-ins-with-cap",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Subagents that backgrounded work polled for 5.25 h across 73 loops, against 0.25 h for 333 that did not; one stuck subagent made 3,876 no-op calls, about 1.9B tokens and 21% of usage.",
+   "quote": "One stuck subagent made 3,876 `echo .` calls to stay awake, about 1.9B tokens and 21% of that user's 40-day usage (HowIII).",
+   "limits": "Individual commenters' reports.",
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "agents-flooded-job-queue"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A prompt-only rule cannot fix a default behaviour measured at 89%; only a check at exit holds it.",
+   "quote": "Behaviour measured at 89% is a default; only a check at exit holds it",
+   "limits": null,
+   "candidates": [
+    "rule-enforcement-audit-bins",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The main session dispatches work in the background; a subagent that needs a result dispatches in the foreground; never let a subagent own a long wait.",
+   "quote": "the main session dispatches in the background, and a subagent that needs a result dispatches in the foreground.",
+   "limits": null,
+   "candidates": [
+    "timeout-as-normal-result",
+    "no-unbounded-waits-unattended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook on Agent/Task rewrites run_in_background to false when the hook input has agent_id, which only subagents send.",
+   "quote": "A PreToolUse hook on `Agent|Task` rewrites `run_in_background` to false when the hook input has `agent_id`, which only subagents send.",
+   "limits": null,
+   "candidates": [
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A SubagentStop hook blocks the first stop when the last tool call launched background work.",
+   "quote": "A SubagentStop hook blocks the first stop when the last tool call launched background work.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "stop-hook-blocks-with-reason",
+    "stop-guard-while-run-live"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a bounded foreground wait, re-armed as needed, instead of backgrounding: timeout 590 around an until-check sleep loop.",
+   "quote": "A bounded foreground wait, re-armed as needed: `timeout 590 bash -c 'until <check>; do sleep 20; done'`.",
+   "limits": null,
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "timeout-as-normal-result",
+    "no-unbounded-waits-unattended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At worker exit, check for a live process the worker started or a held lock; if one exists, fail the attempt and name it.",
+   "quote": "At worker exit, check for a live process the builder started, or for a held suite lock. If one exists, fail the attempt and name it.",
+   "limits": "Estimate and proposal; untested.",
+   "candidates": [
+    "post-exit-check-wrapper",
+    "stop-guard-while-run-live"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A circuit breaker on repeated no-op tool calls stops agents burning tokens while polling.",
+   "quote": "A circuit breaker on repeated no-op Bash calls.",
+   "limits": null,
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "throttle-repeated-search-calls",
+    "liveness-as-pure-functions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

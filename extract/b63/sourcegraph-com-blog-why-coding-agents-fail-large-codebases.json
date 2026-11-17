@@ -1,0 +1,127 @@
+{
+ "source": "notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md",
+ "in_scope": true,
+ "summary": "Critical read of a Sourcegraph vendor post and its CodeScaleBench technical reports on whether code search tools help coding agents in large repositories.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding agents fail on large repos mainly because they cannot find the right code, not because the model is weak (vendor claim).",
+   "quote": "The post argues that agents fail on big repos because they cannot find the right code, not because the model is weak.",
+   "limits": "Vendor post; headline example is one task; confounded design.",
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "weak-primary-cannot-escalate",
+    "ranked-capped-search-output",
+    "location-answers-helped-weak-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 370 paired tasks, adding code-search tools (while removing local source) raised mean reward by 0.035, 95% interval 0.013 to 0.058.",
+   "quote": "Over 370 paired tasks the mean reward rose by 0.035, with a 95% interval of 0.013 to 0.058",
+   "limits": "Arm changes two things at once (adds tools, removes local code); one harness and model.",
+   "candidates": [
+    "pattern-monitor-in-reward-cut-hacks",
+    "significance-in-k-of-n-runs",
+    "code-index-tools-raised-resolve",
+    "replay-mrr-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 910 search-arm runs, agents called read file 8,605 times and keyword search 7,993, versus semantic search 997 and deep search about 0.006 per run.",
+   "quote": "read file 8,605; keyword search 7,993; list files 2,449; semantic search 997; deep search about 0.006 per run.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "skill-effect-flips-across-harnesses",
+    "one-report-call-per-finding",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool-adoption wording: soft wording got little use; all-caps wording got over 90% use but caused agents to retry a broken tool until context ran out, scoring 0 where the baseline scored 1.",
+   "quote": "All-caps wording got over 90% use but caused a \"death spiral\": agents retried a broken tool until context ran out, scoring 0 where the baseline scored 1.",
+   "limits": null,
+   "candidates": [
+    "context-editing-vendor-eval-gain",
+    "agent-facing-tool-output",
+    "three-outcome-tool-guardrail",
+    "judge-excused-retry-loops"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool capability and tool adoption are separate: measure whether an offered tool is actually called and whether a call changed a decision.",
+   "quote": "The report's own lesson is \"tool capability is one thing; tool adoption is another.\"",
+   "limits": null,
+   "candidates": [
+    "log-whether-policy-fired",
+    "broken-environment-judge-inputs",
+    "plant-convention-classify-by-code",
+    "judge-took-escape-answer-every-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A tool that errors should fail once with a plain message, so a retrying agent does not burn its context on a broken tool.",
+   "quote": "a lookup tool that errors must fail once with a plain message.",
+   "limits": null,
+   "candidates": [
+    "truncated-message-fails-its-tool-calls",
+    "nonce-on-judge-markers",
+    "located-hint-beat-resample",
+    "reminder-into-model-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Benchmark harness leaks observed: the agent recovered truncated files with git show HEAD:, vendor names leaked into baseline prompts, and a verifier silently ran nothing due to a make target name clash.",
+   "quote": "the agent ran `git show HEAD:` to recover truncated files. Sourcegraph names leaked into baseline prompts. A verifier silently ran nothing because of a make target name clash.",
+   "limits": null,
+   "candidates": [
+    "regression-feedback-after-first-edit",
+    "absent-everything-control",
+    "non-native-harness-often-best",
+    "pass-on-one-platform-not-another"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When hiding source from an agent, check that it cannot be recovered from git objects in the container.",
+   "quote": "add a check that hidden source cannot be recovered from git objects in the container.",
+   "limits": null,
+   "candidates": [
+    "run-log-as-git-notes",
+    "classify-leaks-by-channel",
+    "rebuild-repo-as-one-commit",
+    "own-the-copy-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With repeated trials, a search provider's lead shrank from 0.10-0.15 to 0.01-0.06 on typical tasks; keyword-only search had the lowest ceiling but lowest variance.",
+   "quote": "With repeated trials, Sourcegraph's lead shrank from 0.10-0.15 to 0.01-0.06 on typical tasks.",
+   "limits": "20 tasks, 3+ trials.",
+   "candidates": [
+    "single-run-lead-shrank-with-repeats",
+    "missing-stays-null",
+    "saturated-check-carried-no-variance",
+    "recall-ceiling-is-thoroughness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the codebase is small or the fix is localized, keyword search and local tools are sufficient; semantic search adds little.",
+   "quote": "\"When the codebase is smaller or the fix is localized, keyword search and local tools are sufficient.\"",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "semantic-search-gain-on-large-repos",
+    "pooled-model-suites-added-little",
+    "size-penalty-cost-little-quality"
+   ]
+  }
+ ]
+}

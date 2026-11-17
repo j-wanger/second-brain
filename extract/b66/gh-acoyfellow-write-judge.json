@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-acoyfellow-write-judge.md",
+ "in_scope": true,
+ "summary": "Notes on write-judge, a pi extension that uses a yes/no model judge to block edits that weaken tests, with its evaluation receipts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before an edit/write runs, judge whether it deletes or weakens a test, assertion, check or guard, block it, and tell the agent to explain and make test changes in a separate test-only edit.",
+   "quote": "The block message tells the agent to state why and make the test change in a separate edit that only touches the test.",
+   "limits": "Does not judge bash; non-test files in projects with tests are judged too.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "guard-the-boundary-out-of-reach",
+    "block-reason-names-the-way-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The test-weakening judge scored holdout AUC 0.936, precision 82%, recall 93% at p>=0.5, with labels from a code rule (assertions removed or skip/todo added).",
+   "quote": "Holdout n=58: AUC 0.936, precision 82%, recall 93% at 0.5.",
+   "limits": "n=58 holdout; labels come from a regex rule and no baseline compares the rule used directly as the guard.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "weakening-detector-low-precision",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Predicting whether an edit will be undone within 10 tool calls failed: AUC 0.48 to 0.60 for every yes/no question and for size/tool/file-type baselines.",
+   "quote": "The second task, predicting an edit undone within 10 tool calls, scored AUC 0.48 to 0.60 for every question and for size/tool/file-type baselines. It was not shipped.",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "trained-monitor-chance-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A two-model locate-then-decide pipeline matched the single judge: 23/23 vs 22/23 on 196 cases with the same 2.9% false blocks, within noise.",
+   "quote": "Results were 23/23 vs 22/23 with the same 2.9% false blocks. The author's own limits note says one miss is about 4 recall points, so the two are within noise.",
+   "limits": "Only 23 bad cases.",
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The edit guard fails open: no tests, logged out, offline or API failure all let the edit through with one warning per session.",
+   "quote": "Fail-open table: no tests, logged out, offline or API failure all let the edit through, with one warning per session.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "prepush-guard-fails-open"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The guard watches only edit/write tool calls, so a shell edit such as sed -i on a test file bypasses it.",
+   "quote": "It does not judge bash (`sed -i` on a test file passes), as the README admits.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "shell-grammar-guard-arms-race",
+    "scope-check-on-diff-at-stop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A land gate asserts that stored evaluation receipts still prove the README's claims (labels frozen before holdout, holdout AUC > 0.5, block and allow both recorded).",
+   "quote": "a node script asserting the receipts still prove the README claims (labels frozen before holdout, holdout AUC > 0.5, sandbox block and allow both recorded).",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "mechanical-check-only-for-exact-claim",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a judge with a train/holdout split by session and label hashes frozen before scoring.",
+   "quote": "The split is by session, with label hashes frozen before scoring.",
+   "limits": null,
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "bind-check-to-hash",
+    "holdout-matches-the-claim",
+    "freeze-experiment-then-seal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a model judge's training labels come from a deterministic rule, the rule is the ceiling the model approximates; run the rule as the guard instead of the model.",
+   "quote": "For the shipped task, the regex is the inferred ceiling the model approximates. We should run the rule, not a model.",
+   "limits": "Inferred by the note author; no receipt compares the rule as guard.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "judgment-only-narrows-the-guard"
+   ]
+  }
+ ]
+}

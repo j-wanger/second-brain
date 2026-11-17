@@ -1,0 +1,58 @@
+{
+ "source": "notes/items/gh-actions-cache.md",
+ "in_scope": true,
+ "summary": "Study of GitHub's actions/cache and its toolkit, for speeding a slow Windows CI install.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Put the path list, compression method and OS marker into the cache version hash, so a different path or OS yields a miss, never a wrong restore.",
+   "quote": "`getCacheVersion` hashes the path list, the compression method and a `windows-only` marker. A different path or OS gives a miss, never a wrong restore.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "stop-reuse-at-first-input-mismatch",
+    "key-pass-by-environment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let cache restore fail open (any non-validation error becomes a miss) and follow it with a deterministic check of the restored result.",
+   "quote": "a deterministic check follows the fail-open restore.",
+   "limits": "Recommendation inferred from the toolkit design.",
+   "candidates": [
+    "guard-fails-closed",
+    "pass-cache-keyed-by-tree-and-toolchain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save the cache only when the job succeeds and skip saving after an exact hit, since entries are immutable.",
+   "quote": "a post step saves only on job success (`post-if: success()`)",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use an exact cache key that pins the dependency tree and no prefix restore-keys, since a prefix match restores a different tree for the tool to repair.",
+   "quote": "Do not use restore-keys. A prefix match would restore a different pi tree and leave npm to repair it.",
+   "limits": "Recommendation, untested.",
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same 119-package global install took 104-118 s on hosted Windows shards against 7 s on Linux and 9 s on macOS; slow writes to C: are the inferred cause, so caching files onto C: may save little.",
+   "quote": "the pi global install took 104-118 s in the Windows shards, 94 and 109 s in Windows install checks, 7 s on Linux, 9 s on macOS. Every leg added the same 119 packages.",
+   "limits": "Cause inferred, not tested; single repo's CI.",
+   "candidates": [
+    "windows-runner-disk-gap",
+    "cache-restore-lost-to-rebuild"
+   ]
+  }
+ ],
+ "none_reason": null
+}

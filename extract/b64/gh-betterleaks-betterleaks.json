@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-betterleaks-betterleaks.md",
+ "in_scope": true,
+ "summary": "Code study of Betterleaks, the gitleaks successor secret scanner, assessed as a pre-push leak hook.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run one Aho-Corasick matcher over rule keywords and evaluate a rule's regex only when its keyword appears.",
+   "quote": "runs one Aho-Corasick matcher over rule keywords. A rule's RE2 regex runs only when a keyword appears.",
+   "limits": null,
+   "candidates": [
+    "decode-then-keyword-then-regex",
+    "cheap-prefilter-before-hook-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a candidate secret as prose by characters per cl100k BPE token: a ratio of 2.5 or more, or a five-letter dictionary word, marks it as prose rather than random.",
+   "quote": "counts characters per cl100k BPE token. A ratio of 2.5 or more, or a five-letter dictionary word, marks the string as prose.",
+   "limits": "Use as a false-alarm filter elsewhere is untested.",
+   "candidates": [
+    "secret-scanners-mostly-false-alarms",
+    "run-noisy-rules-only-on-request"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Betterleaks exits 1 both on findings and on an error or incomplete scan by default, so a leak and a broken scan look the same; pass a distinct --exit-code.",
+   "quote": "So open issue #347 still holds on main: by default a leak and a broken scan look the same.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "scan-error-reads-no-leaks",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Betterleaks skips a blob over 64 MiB with a warning yet still counts the scan as complete, a fail-open skip.",
+   "quote": "A blob over 64 MiB is skipped with a warning, yet the scan counts as complete.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "skipped-malformed-input-read-clean",
+    "scanner-misses-from-silent-skips"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Inline allow markers that suppress a scanner finding can be added by the builder agent that writes the code; disable them for agent-written code.",
+   "quote": "Allow markers. A builder agent writes the code and can add `betterleaks:allow` itself.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "report-new-mute-entries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A secret scanner hook must redact output; otherwise it copies found secrets into committed review texts and session notes.",
+   "quote": "Review texts and session notes are committed; without `--redact` a hook copies the secret into them.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Betterleaks' v2 git source reads objects in-process via go-git and never runs git, hooks or textconv.",
+   "quote": "reads objects in-process through go-git and never runs git, hooks or textconv.",
+   "limits": null,
+   "candidates": [
+    "stderr-noise-read-nothing-passed",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Live-validation features send found secrets to provider APIs and can be switched on silently by environment variables; a wrapper should clear them.",
+   "quote": "They send found secrets to provider APIs, and the `BETTERLEAKS_VALIDATE` and `BETTERLEAKS_ANALYZE` variables turn them on silently. A wrapper should clear both (inferred).",
+   "limits": "Wrapper step inferred.",
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "offline-run-refuses-api-key"
+   ]
+  }
+ ],
+ "none_reason": null
+}

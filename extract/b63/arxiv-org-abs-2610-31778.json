@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-31778.md",
+ "in_scope": true,
+ "summary": "Paper measuring how context compaction threshold and strategy affect agent benchmark scores and which kinds of instructions are lost across compactions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Benchmarks hide compaction damage because the goal is fixed and progress is saved to disk; rules that live only in the conversation do not survive compaction.",
+   "quote": "Benchmarks hide compaction damage because the goal is fixed and progress is saved to disk. Rules that live only in the conversation do not survive.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "fresh-model-done-judge",
+    "persist-state-before-context-loss",
+    "pause-on-no-progress-counts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compaction threshold had no measurable effect on two 1M-context models; GPT-5.3-Codex dropped on PaperBench from about 0.60 at 260K and above to about 0.38 at 160K.",
+   "quote": "The threshold had no measurable effect on the two 1M models. GPT-5.3-Codex dropped on PaperBench at low thresholds, from about 0.60 at 260K and above to about 0.38 at 160K.",
+   "limits": "Few tasks, one scaffold, four models.",
+   "candidates": [
+    "culprit-priors-cut-cost-not-error",
+    "compaction-dropped-rule-agent-deleted-mail",
+    "ambiguous-requirements-cut-pass",
+    "ngram-overlap-leak-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No compaction strategy beat default self-summary; clearing reasoning cut GPT-5.4 on PaperBench from 0.59 to 0.43, and Haiku summaries cut GPT-5.3-Codex from 0.38 to 0.18; Opus was unaffected.",
+   "quote": "No strategy beat the default self-summary. Clearing reasoning cut GPT-5.4 on PaperBench from 0.59 to 0.43. Haiku summaries cut GPT-5.3-Codex from 0.38 to 0.18. Opus was unaffected by either.",
+   "limits": "Few tasks, one scaffold, four models.",
+   "candidates": [
+    "self-edited-context-results",
+    "self-injected-compaction-summaries",
+    "derive-from-raw-not-prior-summaries",
+    "log-compaction-summaries-before-fixing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 3 anti-cheating rules, the first summary dropped about 0.9 on average, rising to about 2.4 by the 15th compaction; per-compaction loss was 2.73 (GPT-5.3-Codex), 1.76 (GPT-5.4), 0.51 (Opus).",
+   "quote": "The first summary dropped about 0.9 of them on average, rising to about 2.4 by the 15th compaction. Per-compaction loss differed by model: GPT-5.3-Codex 2.73, GPT-5.4 1.76, Opus 0.51.",
+   "limits": null,
+   "candidates": [
+    "compaction-dropped-constraint-text",
+    "ambiguous-requirements-cut-pass",
+    "compaction-entry-points-not-copies",
+    "cheating-higher-on-repo-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 269 real user constraints in 44 Claude Code sessions, 81% survived compaction; feature requirements were lost about 6% of the time, process instructions about 36%, scope exclusions about 37%.",
+   "quote": "On 269 real user constraints from 44 SWE-chat sessions (Claude Code), 81% survived. Feature requirements were lost about 6% of the time. Process instructions were lost about 36% of the time, and scope exclusions about 37%.",
+   "limits": "SWE-chat data comes from a different scaffold.",
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "agent-code-survival-in-real-sessions",
+    "cue-once-requirements-lost-in-compaction",
+    "compaction-loss-hidden-by-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction, deterministically re-append the original task (or the rule block) after the summary.",
+   "quote": "re-appends the first user message after the summary as \"Here is the original task you were working on\". This is a deterministic re-injection after a compaction event.",
+   "limits": null,
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "unsourced-constraint-diff",
+    "log-compaction-summaries-before-fixing",
+    "compaction-dropped-rule-agent-deleted-mail"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep rules a long session must obey in files that are re-read, not only in conversation turns, and enforce critical rules by isolation rather than instruction.",
+   "quote": "keep rules in files that are re-read (rulings, HANDOFF) rather than in conversation turns.",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "regex-audit-for-task-names",
+    "count-loaded-directives",
+    "instruction-file-edit-rules",
+    "atomic-session-registry-with-owner-pid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count compaction events per run before investing in compaction features; if runs never compact, those features cannot matter.",
+   "quote": "If a run never crosses the compaction threshold, a compaction gene cannot matter.",
+   "limits": "Inferred.",
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "log-compaction-per-run",
+    "persist-state-before-context-loss",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a cheaper model to write compaction summaries; it was the most damaging change for two of three models.",
+   "quote": "Do not use a cheaper model for summaries. It was the most damaging change for two of three models.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "models-ask-too-few-and-stop-at-one-gap",
+    "summary-monitors-near-chance",
+    "log-compaction-summaries-before-fixing"
+   ]
+  }
+ ]
+}

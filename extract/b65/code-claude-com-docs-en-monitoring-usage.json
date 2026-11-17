@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/code-claude-com-docs-en-monitoring-usage.md",
+ "in_scope": true,
+ "summary": "Claude Code's official OpenTelemetry monitoring docs, read for the per-call permission decision, safety and hook events.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Claude Code emits a per-call tool_decision event with accept/reject and a closed-set source (config, hook, user_permanent, user_temporary, user_abort, user_reject), joinable by tool_use_id.",
+   "quote": "It carries tool_name, tool_use_id, accept or reject, and a closed-set source: config, hook, user_permanent, user_temporary, user_abort, user_reject.",
+   "limits": null,
+   "candidates": [
+    "gate-audit-line-per-call",
+    "read-guard-decisions-from-its-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model a guard or permission log on a fixed record shape: a decision, a closed-set source, a reason code, a join key, and content off by default.",
+   "quote": "That shape is a decision, a closed-set source, a reason code, a join key, and content off by default.",
+   "limits": "Schema only, no code.",
+   "candidates": [
+    "read-guard-decisions-from-its-log",
+    "gate-audit-line-per-call",
+    "guard-logs-rule-that-fired",
+    "closed-exit-status-set"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Telemetry is forward-only; do not stand up a collector to answer a question existing transcripts already answer.",
+   "quote": "Standing up a collector to answer a question the transcripts answer today. OTel is forward-only and holds nothing from before it is switched on.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Raise the transcript retention setting (cleanupPeriodDays, 30 days by default) so audits that count guard refusals keep their history.",
+   "quote": "Transcripts vanish after 30 days. One line raising `cleanupPeriodDays` in the settings nana-setup writes keeps the history the count reads.",
+   "limits": null,
+   "candidates": [
+    "plant-known-deny-before-counting",
+    "label-each-guard-refusal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deny-only guard produces no prompt, so telemetry never records a human override of it; counting overrides needs the transcript (the user's words or a retried call).",
+   "quote": "A deny shows no prompt, so OTel never records an owner override for them.",
+   "limits": "Inferred.",
+   "candidates": [
+    "plant-known-deny-before-counting",
+    "label-each-guard-refusal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Joins against an agent tool's transcript files are version-specific because the transcript format is internal; keep an official export as fallback.",
+   "quote": "The page warns that joins to transcript files are version-specific, because the transcript format is internal.",
+   "limits": null,
+   "candidates": [
+    "three-channel-action-audit",
+    "pin-metric-tool-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent telemetry carries user identity and, with details on, full commands, so it must stay out of public repositories.",
+   "quote": "Events carry user.email and, with tool details on, full commands.",
+   "limits": null,
+   "candidates": [
+    "private-config-for-agent-cli"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hook execution telemetry counts hooks, successes, blocking results and duration per event, but names the matcher not the command, so it cannot tell which of several hooks refused.",
+   "quote": "OTel cannot name which of several hooks on one matcher refused.",
+   "limits": null,
+   "candidates": [
+    "exit-2-shows-command-deny-shows-reason",
+    "ruling-as-hook-rule-record"
+   ]
+  }
+ ],
+ "none_reason": null
+}

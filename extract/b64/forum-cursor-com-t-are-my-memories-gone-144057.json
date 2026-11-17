@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md",
+ "in_scope": true,
+ "summary": "Study of Cursor removing its Memories feature in 2.1 in favour of rules files, and the leftover-state problems that followed.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "After Cursor removed the memories management panel, stored memories kept being injected; an agent listed 32 memories but had no tool to delete them, so stale context steered chats.",
+   "quote": "Leftover state: stored memories kept reaching the agent after the panel went. On 2.2.44 an agent listed 32 memories but had no tool to delete them",
+   "limits": "Forum reports; single product, no counts of affected users.",
+   "candidates": [
+    "state-counts-only-with-a-reader",
+    "memory-fit-for-use",
+    "agent-writable-state-is-attack-surface",
+    "cut-at-entry-then-delete-unreachable"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When removing a feature that writes context, also remove the reader that injects its output, and leave the data as plain files or give an export; otherwise users get context they cannot delete.",
+   "quote": "When a lane cuts a feature that writes context, the same lane should also cut the reader that injects its output. It should leave the data as plain files or give a one-command export",
+   "limits": "Inferred from one product's failure; unmeasured.",
+   "candidates": [
+    "state-counts-only-with-a-reader",
+    "cut-at-entry-then-delete-unreachable",
+    "context-minimization-pattern"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory writes done as a model tool call were unreliable: the update_memory tool went missing by mode and model, which staff called a known recurring issue.",
+   "quote": "staff called \"Tool update_memory not found\" \"a known recurring issue\", more common with Composer 1 after Plan mode",
+   "limits": "Staff statement, no rates; the alternative (a command the harness runs) is inferred.",
+   "candidates": [
+    "tool-interface-is-context",
+    "write-provenance-gate",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cursor folded its stateful Memories feature back into plain rule files, with an export to a .mdc file; users found memories almost no different from rule files. No reason or data was published.",
+   "quote": "Inferred: Cursor folded two stateful features back into plain files in one release.",
+   "limits": "Product signal only; Cursor gave no reason or numbers.",
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cursor's agent-requested rule mode keeps only a short description in context and loads the rule body on demand.",
+   "quote": "Cursor's agent-requested mode keeps a short description in context and pulls the body only on demand.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "on-demand-files-opened-rarely",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cursor's rules docs advise adding a rule only after the agent makes the same mistake repeatedly.",
+   "quote": "The docs advise: \"Add rules only when you notice Agent making the same mistake repeatedly.\"",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rule-text-grew-add-only"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cursor required user approval of background-generated memories before keeping them, to preserve trust.",
+   "quote": "It went GA in 1.2 (3 July 2025) with \"user approvals for background-generated memories to preserve trust\".",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "agent-writable-state-is-attack-surface"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,61 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-20109.md",
+ "in_scope": true,
+ "summary": "Notes on an MSR '26 mining study measuring new static-analyzer issues introduced by merged agent bug-fix PRs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 1,210 merged agent fix PRs (Python), 13-53% of PRs per agent added at least one new static-analysis issue; mostly code smells, bugs rare but almost all BLOCKER, no vulnerabilities.",
+   "quote": "13-53% of PRs per agent carry at least one new issue. Most issues are code smells",
+   "limits": "No human baseline; Python only; per-agent samples skewed (Claude Code n=15); base.sha attribution may count other commits on main against the agent (inferred).",
+   "candidates": [
+    "passing-code-still-erodes",
+    "fix-turns-introduce-new-findings",
+    "count-introduced-static-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Merge or test-pass success hides a second axis, code quality; score new static-analyzer issues introduced by the agent's diff beside pass/fail.",
+   "quote": "This study's main claim is that pass or merge success hides this second axis.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "no-weighted-composite-score",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Differential static analysis: scan the base commit and the merge commit, keep only issues flagged as new, and normalize per KLOC of churn.",
+   "quote": "then scans the base SHA and the merge SHA with `sonar-scanner` limited to `**/*.py`. It then pulls only the issues flagged as new",
+   "limits": "Inferred: base.sha is the PR's base when opened, not the merge parent, so intervening commits can be misattributed; PREVIOUS_VERSION depends on a projectVersion the scanner never sets.",
+   "candidates": [
+    "count-introduced-static-findings",
+    "scan-whole-changed-files",
+    "gate-on-new-finding-set",
+    "count-only-failures-the-change-caused"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After normalizing by churn, new-issue density did not differ significantly across agents, except Cursor's was higher.",
+   "quote": "After churn normalization, density does not differ significantly across agents, except that Cursor's is higher.",
+   "limits": "Small skewed per-agent samples; per-agent rows are anecdotes per the note.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A static-quality score used as a selection or fitness term can push agents to game lint rules; keep it a reported column until it is shown to track review findings.",
+   "quote": "Do not let a static score become a fitness term without a check. Gating on smells can push agents to game lint rules.",
+   "limits": "Unmeasured opinion of the note author.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "no-weighted-composite-score"
+   ]
+  }
+ ]
+}

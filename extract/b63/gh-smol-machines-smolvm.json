@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/gh-smol-machines-smolvm.md",
+ "in_scope": true,
+ "summary": "Repo study of smolvm, a Rust tool for local per-workload microVMs with live branching, checkpoints, default-off networking and host-side credential substitution for agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Make the isolation boundary a per-workload VM with its own kernel rather than a prompt, so a coding agent can run with full permissions inside it.",
+   "quote": "let a coding agent run with full permissions because the VM, not a prompt, is the boundary.",
+   "limits": null,
+   "candidates": [
+    "environment-reference-hash",
+    "fixed-boundary-over-approvals",
+    "approval-prompts-mostly-approved",
+    "immutable-grading-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Warm one machine, park it at a ready point, then fork many identical live children from that frozen checkpoint (private qcow2 overlays over the frozen generation) for fan-out search or RL workloads.",
+   "quote": "a fork snapshots a running machine's RAM, device state and disks. It gives the child private qcow2 overlays whose backing file is the frozen generation",
+   "limits": null,
+   "candidates": [
+    "keep-prompt-cache-warm",
+    "judge-fork-gain-confounded",
+    "private-or-post-cutoff-tasks",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Credential substitution: the sandbox sees only a placeholder env var; the host swaps in the real secret only in HTTPS headers to allowed hosts, so the key never enters the VM or a checkpoint.",
+   "quote": "The host swaps in the real secret only in HTTPS headers to allowed hosts, so the key never enters the VM or a checkpoint.",
+   "limits": "Inferred by the note: needs a host-side TLS-terminating proxy.",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "canary-secrets-in-agent-container",
+    "prefixes-over-entropy-where-digests-abound",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default the agent sandbox to no network; allow egress only to listed hosts and cut the LAN and cloud metadata, so the machine record states what was reachable.",
+   "quote": "networking is off by default. `--allow-host` and `--allow-host-pattern` restrict egress, and `--block-private` cuts the LAN and cloud metadata.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "bind-egress-to-binary",
+    "internal-network-key-gateway",
+    "network-block-held-hook-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a lifecycle journal with one JSON line per event (create, branch, checkpoint, restore) recording only shape: depth, parent hash, flags, sizes, never names or commands; usable as a lineage ledger.",
+   "quote": "It records shape (depth, parent hash, flags, sizes), never names or commands.",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "agent-rpc-over-pipes",
+    "ilp-min-runtime-suite-reduction",
+    "review-lineage-label"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For scoring runs, start variants from a disk-only fresh boot rather than live RAM branching, because a live fork carries the warm-up's in-memory state into every variant.",
+   "quote": "A child resumes with the source's running processes, so any state the warm-up left in memory leaks into every variant.",
+   "limits": null,
+   "candidates": [
+    "reset-with-structured-handoff",
+    "frozen-capped-memory-snapshot",
+    "process-identity-before-signal",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Authors report a coding-agent microVM took about 28 s to first start with the image pulled and under 1 s to restart on macOS arm64.",
+   "quote": "a coding-agent machine took about 28 s first start with the image pulled and under 1 s to restart. I did not reproduce this.",
+   "limits": "Authors' own measurement; not reproduced by the note's author.",
+   "candidates": [
+    "same-sandbox-for-every-harness",
+    "settings-call-silently-dropped",
+    "warm-up-launch-measures-itself",
+    "opt-in-diff-overlay-restart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the agent it is running in a disposable sandbox (an IS_SANDBOX=1 style flag) as an at-start context element.",
+   "quote": "One possible gene, inferred: \"the agent is told it is in a disposable sandbox\" (their `IS_SANDBOX=1` trick) as an at-start context element.",
+   "limits": "Inferred and untested.",
+   "candidates": [
+    "one-flag-per-context-element",
+    "nested-vm-sandbox",
+    "recovery-note-after-compaction",
+    "sandbox-daemon-kept-captured-socket"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A young, fast-moving VMM added to the trusted base is a supply-chain risk: unsigned releases and an installer that proceeds without a checksum file.",
+   "quote": "Its own security doc says releases are unsigned and the installer proceeds when the checksum file is missing.",
+   "limits": null,
+   "candidates": [
+    "malware-drove-installed-agent-clis",
+    "restore-config-from-trusted-base",
+    "recorded-deps-blind-spots",
+    "detect-change-by-content-hash"
+   ]
+  }
+ ]
+}

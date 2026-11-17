@@ -1,0 +1,39 @@
+{
+ "source": "notes/items/gh-nodejs-node-issues-56537.md",
+ "in_scope": true,
+ "summary": "Node issue: on Windows a child that inherits a piped stdin hangs while a sibling reads it; read for agent-harness process launch defaults.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On Windows, a child spawned with an inherited piped stdin hangs inside import('process') until a sibling reading that stdin exits; macOS works. Reported on Node 12 to 23, 25.9, 26.5 and 27.",
+   "quote": "The second child, started later, hangs inside `import('process')` until the first exits.",
+   "limits": "Single reporter's reduction; cross-process serialization cause inferred from libuv comments; workarounds partly untested; open issue with no fix.",
+   "candidates": [
+    "pass-on-one-platform-not-another",
+    "per-test-hang-watchdog",
+    "local-hook-fails-like-target"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spawn an agent CLI that reads piped stdin until end of input with stdin 'ignore', or write and close it; a harness holding an unclosed pipe hangs on every OS.",
+   "quote": "A harness that spawns pi with a piped stdin it never closes will hang on every OS. Spawn pi with stdin `'ignore'`, or write and close it.",
+   "limits": "pi 1.4.0 behaviour verified in source; no harness hang recorded.",
+   "candidates": [
+    "stall-watchdog-killed-or-hung",
+    "per-test-hang-watchdog"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each test file's process stdin 'ignore' so every grandchild inherits a non-pipe and the suite is shielded from inherited-stdin hangs.",
+   "quote": "The suite runner already gives each test file stdin `'ignore'` (`scripts/test.mjs` line 296). Every grandchild then inherits a non-pipe, so the whole suite is shielded from this class.",
+   "limits": null,
+   "candidates": [
+    "fix-the-class-at-a-shared-point",
+    "per-test-hang-watchdog"
+   ]
+  }
+ ],
+ "none_reason": null
+}

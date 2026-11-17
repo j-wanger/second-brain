@@ -1,0 +1,78 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-22534.md",
+ "in_scope": true,
+ "summary": "Notes on an MSR '26 study that hand-labels why agent PRs were merged or rejected, separating agent fault from project reasons.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A merge or rejection label says little about the agent; attribute each outcome to agent fault, non-agent (project/environment) cause, or unknown before scoring agents on it.",
+   "quote": "They wanted to separate \"the agent's change was wrong\" from \"the project closed it for its own reasons\" and from \"we cannot tell\".",
+   "limits": null,
+   "candidates": [
+    "exclude-environment-faults-from-comparisons",
+    "grader-surfaces-uncertainty",
+    "attribute-by-run-boundary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 353 sampled rejected agent PRs, 35.7% were agentic failure, 31.2% non-agentic and 33.1% unknown (kappa about 0.90).",
+   "quote": "of the rejections, 35.7% are agentic failure, 31.2% non-agentic and 33.1% unknown.",
+   "limits": "Kappa from a calibration subset only; some labels visibly noisy; open-source PR closures, a different setting from controlled grading.",
+   "candidates": [
+    "exclude-environment-faults-from-comparisons",
+    "outcome-classed-from-repo-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of merged agent PRs, 79.1% had no feedback loop, 7.7% a feedback loop, 7.7% human intervention; human fixes mostly covered missing tests, CI configuration and repo conventions.",
+   "quote": "Of the merges, 79.1% had no feedback loop, 7.7% a feedback loop, 7.7% human intervention and 5.5% unknown.",
+   "limits": "Human involvement clustered in Copilot and Devin repos (54 of 56 cases).",
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "agent-prs-merged-within-a-minute"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Note author's tally: of 126 agentic failures, 48 read \"Failing tests\" and about 25 more were CI summaries, so roughly 60% were red CI at submission.",
+   "quote": "So roughly 60% of real agent failures were red CI at submission (my count, not the paper's).",
+   "limits": "Author's own count, not the paper's; agents may have had no CI access.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 110 non-agentic closures, 54 were closed due to inactivity and about 22 pointed to a duplicate or superseding PR.",
+   "quote": "Of 110 non-agentic closures, 54 read \"due to inactivity\" and about 22 point to a duplicate or superseding PR.",
+   "limits": "Author's tally of annotator comments.",
+   "candidates": [
+    "exclude-environment-faults-from-comparisons"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Outcome attribution label with a forced unknown: unresolved disagreement goes to unknown, and unknown is the default when no evidence backs a fault label.",
+   "quote": "The rule is that unknown is the default when no evidence line backs the label.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "failure-record-with-rejected-label",
+    "evidence-state-caps-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure intervention, not only outcome: split merged work into no feedback loop, agent revised after review, and human committed code; count work autonomous only if no human added commits.",
+   "quote": "Count a lane as autonomous only when the seat or reviewer added no commits.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "count-feedback-rounds"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/github-blog-ai-and-ml-github-copilot-building-an-agentic-memory-system-for-githu.md",
+ "in_scope": true,
+ "summary": "Study of GitHub's blog post and docs on Copilot's cross-agent memory: cited facts verified just in time at read, with expiry reset by validated use.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For agent memory, the main problem is staleness, not retrieval; check facts at read time instead of running an offline curation service.",
+   "quote": "The problem they name is staleness, not retrieval: facts go wrong as branches are abandoned and conventions change.",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "retrieval-gate-named-rejections",
+    "memory-construction-lost-facts",
+    "evaluator-agent-read-not-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store each memory with subject, fact, citations (file and line) and reason; before use the agent reads the cited locations, stores a correction if contradicted, or re-stores it to refresh its timestamp.",
+   "quote": "the agent is prompted to read the cited locations before using a memory. If code contradicts it or a citation points nowhere, the agent stores a correction.",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "quote-near-cited-line",
+    "references-as-containing-symbols",
+    "commitments-brief-from-external-store"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expire memories after a fixed window unless a validating use upvotes them; plain retrieval does not reset the clock.",
+   "quote": "a memory expires 90 days after creation unless upvoted (owners can set 7 to 180). Retrieval does not reset the clock; a validating upvote does.",
+   "limits": "Window changed since launch (28 days earlier).",
+   "candidates": [
+    "validated-use-renews-memory",
+    "liveness-as-pure-functions",
+    "block-or-nudge-rules-on-next-action",
+    "admit-after-two-sightings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Restrict memory writes: only the root agent may store or vote, subagents only read; reject secrets at write time; only contributors with write access cause repository facts.",
+   "quote": "in Copilot CLI only the root agent may store or vote, subagents only read.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "independence-enforced-before-spawn",
+    "verbal-reflection-on-failure",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Copilot A/B tests: coding-agent PR merge rate 83% without memory vs 90% with (p < 0.00001); code review positive feedback 75% to 77%; offline review precision up 3%, recall up 4%.",
+   "quote": "PR merge rate 83% without memory, 90% with it, reported as p < 0.00001.",
+   "limits": "Sample sizes, duration, confidence intervals and assignment not stated; selection bias possible; a direction, not an effect size.",
+   "candidates": [
+    "cited-memory-raised-merge-rate",
+    "memory-can-raise-task-outcomes",
+    "review-ensemble-gain-raised-volume",
+    "agent-review-precise-pipeline-broad"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Citation checking by the model is a judgment, not a guarantee; keep mandatory rules in instructions and use memory only for accumulated detail.",
+   "quote": "citation checking is \"a judgment Copilot makes, rather than a guarantee\". The doc tells users to keep mandatory rules in custom instructions and use memory for accumulated detail.",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "unused-helper-reverted",
+    "memory-can-raise-task-outcomes",
+    "tag-rules-by-deciding-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic staleness flag: at query time, check whether paths cited in a memory exist and print a stale count; only catches missing locations, not content drift.",
+   "quote": "Only \"the cited location does not exist\" is deterministic. That part is cheap to copy: at query time, stat the backticked paths in a hit and print a stale count.",
+   "limits": "Content drift needs a model to read the code.",
+   "candidates": [
+    "acted-on-needs-specific-content",
+    "self-check-by-running-and-inspecting",
+    "instruction-file-prefetch-checks",
+    "shift-ground-truth-and-retest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A missing-path check over 79 memory notes found 11 citing paths (25 cites, 9 resolved); it caught one true stale note but mostly flagged placeholders, globs and paths relative to other repositories.",
+   "quote": "Of 79 shared and project memory notes, 11 cite any backticked file path. Those 11 carry 25 path cites; 9 resolved under my simple resolver.",
+   "limits": "Crude resolver, inferred undercount; needs absolute or repo-qualified path format.",
+   "candidates": [
+    "resolve-cited-evidence-paths",
+    "path-check-flags-all-false",
+    "memory-papers-skip-raw-baseline",
+    "retry-only-cited-error-codes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge whether memory or pointers earn their place by opens or cited uses, not retrieval hits; unrequested pointers injected at start tend to go unread.",
+   "quote": "If the trial logs anything, log opens or cited uses, not hits.",
+   "limits": null,
+   "candidates": [
+    "yield-per-mutation-instruction",
+    "retrieve-by-current-step",
+    "raw-trace-arm-beside-distilled",
+    "fence-longer-than-any-run"
+   ]
+  }
+ ]
+}

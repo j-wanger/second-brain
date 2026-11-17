@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-zed-industries-zed-pull-26551.md",
+ "in_scope": true,
+ "summary": "Study of Zed's CI refactor PR adding change-based job selection and a single required aggregate check, and the fail-open bugs that followed.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Zed's change-based selection diffed against the merge base; on a push to main the diff was empty, so main ran no tests and reported green until fixed 1 h 44 min later.",
+   "quote": "On a push to main the merge base equals HEAD, so the diff is empty and `run_tests=false`. Main ran no tests and reported green.",
+   "limits": null,
+   "candidates": [
+    "empty-selection-is-not-green",
+    "ci-router-bugs-all-under-tested",
+    "guard-fails-closed",
+    "unknown-diff-runs-the-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skipped required aggregate check counted as passing on GitHub; the fix ran it with if: always() and a step naming each expected job that did not succeed, exiting 1.",
+   "quote": "When its `if:` was false, `tests_pass` was skipped, and GitHub counts a skipped required check as passing.",
+   "limits": null,
+   "candidates": [
+    "aggregate-job-counts-skips-as-failures",
+    "required-set-from-pinned-source",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In a CI gate, an expected job that did not run is red, not green.",
+   "quote": "keep #26685's rule: an expected job that did not run is red.",
+   "limits": null,
+   "candidates": [
+    "required-set-from-pinned-source",
+    "guard-fails-closed",
+    "aggregate-job-counts-skips-as-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One PR bundling five CI changes produced two fail-open bugs within a day, both in the new selection plumbing, not in the policy change itself.",
+   "quote": "Five changes in one PR produced two fail-open bugs within a day, both outside the Windows change.",
+   "limits": "Single PR.",
+   "candidates": [
+    "ci-router-bugs-all-under-tested",
+    "empty-selection-is-not-green"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a change-based selector with a two-case fixture: a push-to-main event and an empty diff, asserting the outcome.",
+   "quote": "a two-case fixture that runs the selector on a push-to-main event and on an empty diff, and asserts the outcome. It would have caught both Zed bugs.",
+   "limits": "Inferred; not run.",
+   "candidates": [
+    "ci-router-bugs-all-under-tested",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reviewer caught one selection skip; the two that shipped needed boundary cases, not reading.",
+   "quote": "a human reviewer caught one skip; the two that shipped needed boundary cases, not reading.",
+   "limits": null,
+   "candidates": [
+    "ci-router-bugs-all-under-tested"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Zed regenerates its license artifact in CI from its inputs and never commits it; its trigger path list was narrower than its real inputs.",
+   "quote": "Zed regenerates its license artifact in CI from its input and never commits it.",
+   "limits": null,
+   "candidates": [
+    "check-builds-cleanly-not-matches-copy",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Zed's test config has no retries and names slow tests one by one with longer timeouts, a per-test flake record in config.",
+   "quote": "It names slow tests one by one with longer timeouts, under \"tests that were timing out at 60s\".",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "fix-the-flaky-head"
+   ]
+  }
+ ],
+ "none_reason": null
+}

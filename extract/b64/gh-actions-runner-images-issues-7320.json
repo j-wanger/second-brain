@@ -1,0 +1,78 @@
+{
+ "source": "notes/items/gh-actions-runner-images-issues-7320.md",
+ "in_scope": true,
+ "summary": "GitHub issue thread on hosted Windows runners being far slower than Linux and macOS, with user-reported mitigations.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A fully cached go test took 8 s on Ubuntu, 9 s on macOS and 120+ s on windows-2022, about 15 times slower; GitHub named no cause and closed the issue.",
+   "quote": "It took 8 s on ubuntu-22.04, 9 s on macOS-11 and 120+ s on windows-2022, about 15 times slower.",
+   "limits": "One maintainer's measurement; no cause established.",
+   "candidates": [
+    "windows-runner-disk-gap",
+    "ci-run-variance-exceeds-speed-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turning off Windows Defender real-time monitoring had no effect on hosted Windows runner slowness in four separate reports.",
+   "quote": "Defender off (`Set-MpPreference -DisableRealtimeMonitoring $true`) had no effect in four separate reports.",
+   "limits": "All four used 2019 or 2022 images; newer images untested.",
+   "candidates": [
+    "windows-runner-disk-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Dev Drive (ReFS virtual disk) cut uv's toolchain install from about 1 min to 11 s and cache restore from 1.5 min to 12 s; IOPS measured C: 4,262, D: 83,588, virtual disk about 125,000.",
+   "quote": "Toolchain install fell from about 1 min to 11 s, and cache restore from 1.5 min to 12 s. The author summarized jobs as 1.5-2 times faster, with one job unchanged.",
+   "limits": "One job unchanged; ReFS lacks 8.3 short names, which hides a bug class.",
+   "candidates": [
+    "windows-runner-disk-gap",
+    "test-under-users-conditions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "8-core Windows runners ran only 2 times faster than 2-core ones while Linux ran about 4 times faster; one job swung between 5 minutes and over an hour across days.",
+   "quote": "One user reports 8-core Windows runners ran only 2 times faster than 2-core ones. Linux ran about 4 times faster.",
+   "limits": "Single user reports each.",
+   "candidates": [
+    "windows-runner-disk-gap",
+    "ci-run-variance-exceeds-speed-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fix tests that flake on slow process start by removing wall-clock thresholds, not by raising timeouts.",
+   "quote": "Fix them by removing wall-clock thresholds, not raising timeouts.",
+   "limits": "Inferred link to Windows slowness.",
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "wait-on-the-condition-not-time",
+    "take-launches-out-of-timed-window"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep CI timing budgets report-only when runner speed swings between days; a hard time limit would create flakes.",
+   "quote": "Keep the per-shard 20-minute warning report-only. The thread shows speed swinging between days, so a hard limit would create flakes.",
+   "limits": "Unmeasured reasoning.",
+   "candidates": [
+    "ci-run-variance-exceeds-speed-gain",
+    "time-bound-measures-the-platform"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not move the test temp directory to a faster drive if the current path form catches a real platform bug class; moving it hides that class in CI, so pin it with a test.",
+   "quote": "Moving TEMP would hide it in CI. If TEMP ever moves, keep one test that pins the short path.",
+   "limits": null,
+   "candidates": [
+    "test-under-users-conditions",
+    "fast-leg-reproduces-slow-leg-class"
+   ]
+  }
+ ],
+ "none_reason": null
+}

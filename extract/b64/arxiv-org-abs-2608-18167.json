@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-18167.md",
+ "in_scope": true,
+ "summary": "Study of Qiu and Gill's Adversarial Review paper: one reviewer plus a fresh critic exchanging structured verdicts, compared with single and multi-reviewer setups.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Naive reviewer-critic review scored below a single reviewer on PR review (F1 0.457 vs 0.495): the critic confirmed hedges and speculative bugs (3 of 5 comments fabricated) and once dropped a real bug after a confident uncited rebuttal.",
+   "quote": "naive AR scored below a single reviewer (F1 0.457 vs 0.495). Once the critic confirmed hedges and added speculative bugs (3 of 5 comments fabricated).",
+   "limits": "Single runs, no seeds or significance tests.",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "quote-bound-judgment",
+    "adversarial-pipeline-killed-real-bug",
+    "same-model-swarms-fail-together"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require the critic to disagree either with a code citation (evidence, which forces revise or drop) or as a concern the reviewer must answer by citing code; F1 rose to 0.533.",
+   "quote": "the critic answers `AGREE`, `DISAGREE_EVIDENCE: <code citation>` or `DISAGREE_CONCERN: <objection>`. The reviewer must revise or drop a flag on evidence, and must answer a concern by citing code either way. F1 rose to 0.533.",
+   "limits": "Fix designed on failures from the same 100 PRs it is scored on; F1 from a GPT-5.2 judge (kappa 0.75); single runs.",
+   "candidates": [
+    "quote-bound-judgment",
+    "severity-capped-without-evidence",
+    "verify-finding-before-severity"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A review finding stands unless the rebuttal cites code or a test run that refutes it; confident uncited pushback should not make a reviewer drop a real bug.",
+   "quote": "a MUST stands unless the rebuttal cites code or a test run that refutes it.",
+   "limits": "Proposed by the note; not tested.",
+   "candidates": [
+    "quote-bound-judgment",
+    "grade-by-world-evidence",
+    "adversarial-pipeline-killed-real-bug"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review gains came from grounding rules, not headcount: on PR review, constrained adversarial review 0.533, two reviewers 0.503, multi-agent 0.501, single reviewer 0.495; on LiveCodeBench two reviewers 75% vs single 77%.",
+   "quote": "SWE-PRBench (Table 2): constrained AR 0.533, two reviewers 0.503, MARS 0.501, single reviewer 0.495.",
+   "limits": "Single runs; F1 from an LLM judge.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "prompts-gave-most-multi-agent-gain",
+    "quote-bound-judgment",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On LiveCodeBench (105 tasks), zero-shot, Self-Refine and single reviewer each 77%, two reviewers 75%, multi-agent 82%, adversarial review 87%; same-model self-review gave no gain.",
+   "quote": "LiveCodeBench (Table 1, 105 tasks): zero-shot, Self-Refine and single reviewer 77%; two reviewers 75%; MARS 82%; AR 87%.",
+   "limits": "AR over MARS is about 5 of 105 tasks; sign test p = 0.0625 at best; single runs.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "self-refine-lowered-pass",
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified (500 issues), adversarial review 75.2%, multi-agent 72.6%, zero-shot 71.6%, at about 4.5x zero-shot tokens.",
+   "quote": "SWE-bench Verified (Table 3, 500 issues, Claude Code reading a markdown skill): AR 75.2%, MARS 72.6%, zero-shot 71.6%, at about 4.5x zero-shot tokens.",
+   "limits": "Single runs; no significance tests.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "multi-agent-helped-only-weak-model",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A critic that did not reject a speculative out-of-scope 'what if' grew the patch: the reviewed 32-line patch failed where the zero-shot 24-line patch passed.",
+   "quote": "the reviewer raised a speculative \"what if\" and the critic did not reject it as out of scope. AR's 32-line patch failed where zero-shot's 24-line patch passed.",
+   "limits": "One case.",
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "effort-grew-speculative-review-findings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A third-party evidence-cited skeptic logged 97 AGREE and 1 DISAGREE_EVIDENCE over 74 confirmed findings at about 50k tokens per finding; its canary run refuted 4 of 4 planted false findings and confirmed 4 of 4 real ones.",
+   "quote": "shows 97 AGREE and 1 DISAGREE_EVIDENCE over 74 judge-confirmed findings, at about 50k tokens per finding. Its canary run (`e5-21-kanarki.txt`) refuted 4 of 4 planted false findings and confirmed 4 of 4 real ones.",
+   "limits": "Small canary set; read through the API only.",
+   "candidates": [
+    "quote-bound-judgment",
+    "planted-ground-truth",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a skeptic or reviewer with canaries: plant known-false and known-real findings and check it refutes and confirms them; downgrade an evidence disagreement with no line or test cited to a concern.",
+   "quote": "Its code downgrades a DISAGREE_EVIDENCE with no line or test to a concern",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "known-answer-controls-for-oracle",
+    "quote-bound-judgment",
+    "quote-near-cited-line"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,64 @@
+{
+ "source": "notes/items/gh-earendil-works-gondolin.md",
+ "in_scope": true,
+ "summary": "Repo study of Gondolin, a local micro-VM sandbox that runs agent tool calls in a VM while the host controls network egress, secrets and filesystem.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Put a random placeholder for each secret in the sandbox env; a host proxy swaps in the real value only on requests to that secret's allowed hosts, so the agent never sees the real key.",
+   "quote": "`createHttpHooks()` (`host/src/http/hooks.ts`) puts a random placeholder in the guest env. The host swaps in the real value only on requests to that secret's allowed hosts.",
+   "limits": "Requires TLS interception with a host CA; HTTP/1 only, no HTTP/2, HTTP/3, QUIC or UDP.",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent loop and model API key stay on the host while read, write, edit and bash run in the VM; the host env is not forwarded to the guest and paths escaping the workspace throw.",
+   "quote": "pi itself and its model API key stay on the host; the host env is deliberately not forwarded to the guest. Paths that escape the workspace throw.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "agent-works-on-private-clone",
+    "agent-inherits-ambient-capabilities",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serve each sandbox mount through a host-side provider; a shadow provider hides paths by predicate, denies or redirects writes, and checks realpath to block symlink bypasses, e.g. to hide an implementation from a test writer.",
+   "quote": "The shadow provider hides paths by predicate, denies or redirects writes to memory, and checks realpath to block symlink bypasses.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "checker-sees-intent-not-code",
+    "hidden-tests-symlinked-back"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sandbox egress defaults open: with no allowlist set, any public host is reachable and only internal ranges are blocked, so every use must set the allowlist explicitly.",
+   "quote": "Default egress is open: when `allowedHosts` is omitted it becomes `[\"*\"]`",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "egress-proxy-outside-sandbox",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap the filesystem provider to log every path the agent opened, a direct isolation probe (did the test designer read the implementation?) rather than a shell-command scan.",
+   "quote": "a thin provider wrapper could log every path the agent opened. That would be a direct isolation probe",
+   "limits": "Inferred, not built.",
+   "candidates": [
+    "egress-log-as-isolation-evidence",
+    "denied-reads-flag-contamination",
+    "consulted-files-from-trace"
+   ]
+  }
+ ],
+ "none_reason": null
+}

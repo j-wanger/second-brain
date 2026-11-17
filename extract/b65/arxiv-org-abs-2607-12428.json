@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-12428.md",
+ "in_scope": true,
+ "summary": "Study of a workshop paper on security smells and leaked secrets in agent pull requests, with the note's own recount of its coding sheet.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An LLM judge for security smells scored precision 0.908 and recall 0.775 against 376 hand-labelled files; of 272 coded secret flags, 74 were genuine (27.2%).",
+   "quote": "Against 376 hand-labelled files the judge scored precision 0.908 and recall 0.775.",
+   "limits": null,
+   "candidates": [
+    "secret-scanners-mostly-false-alarms",
+    "run-noisy-rules-only-on-request"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review (bot or human comment) caught only 14 of 74 genuine secrets in agent PRs; on a public repo the push is the leak, so a secret gate belongs before the push.",
+   "quote": "\"Review caught it\" means a bot or human commented on the secret, which happened in 14 of 74 cases.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "prepush-guard-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan every commit from the merge base to the tip, not the net diff, because a secret removed in a later commit still ships in history.",
+   "quote": "a secret removed in a later commit still ships in history.",
+   "limits": null,
+   "candidates": [
+    "per-commit-walk-not-net-diff",
+    "range-scan-silent-scope-gaps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coding agents such as Codex and Claude Code commit under the user's git identity, so 'human-committed' secret counts are confounded; a push gate must cover every push whatever its author.",
+   "quote": "Of the 50 \"human-committed\" secrets, 12 sit in Codex PRs and 8 in Claude Code PRs. Both commit under the user's git identity",
+   "limits": "Confound inferred by the note.",
+   "candidates": [
+    "agent-email-leaks",
+    "allowlisted-commit-identity",
+    "pr-under-prompter-identity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "38.9% of agent PRs had a security smell, 82.3% of smells were mutable action or image tags, and flag rate rose from 16.2% (1-9 lines) to 53.6% (1000+ lines).",
+   "quote": "38.9% of PRs have a smell, and 82.3% of smells are mutable action or image tags. 252 of 253 critical smells are secrets. Flag rate rises from 16.2% (1-9 lines) to 53.6% (1000+ lines).",
+   "limits": "PR-size curve confounded by file count (inferred).",
+   "candidates": [
+    "agent-prs-merged-within-a-minute",
+    "review-comment-action-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline that 99.6% of critical smells are secrets mostly restates the judge prompt, which alone defaults the secrets category to critical.",
+   "quote": "No other category defaults to critical, so the 99.6% figure mostly restates the prompt (inferred, strongly).",
+   "limits": "Inferred by the note.",
+   "candidates": [
+    "verify-finding-before-severity",
+    "taxonomy-checklist-for-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "By rough regexes, only 3 of 74 genuine secrets had a known provider token shape; most were PEM keys, database URLs with passwords, or key/password assignments, which provider-only scanning misses.",
+   "quote": "only 3 of 74 genuine secrets have a known provider token shape. 3 are PEM keys, 7 are database URLs with passwords, 15 are key or password assignments, and 46 are other (inferred, rough).",
+   "limits": "Rough regexes; inferred.",
+   "candidates": [
+    "server-scan-coverage-gaps",
+    "secret-scanners-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only 38 of the 74 genuine secrets sit in merged PRs, so the paper's '81.1% reached integration' wording overstates.",
+   "quote": "Only 38 of the 74 genuine secrets sit in PRs that were merged.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

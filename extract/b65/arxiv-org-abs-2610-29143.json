@@ -1,0 +1,122 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-29143.md",
+ "in_scope": true,
+ "summary": "A paper scoring build-verify pairs in agent versus human pull requests with a rule check and an LLM judge; the instrument failed its own calibration.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An LLM judge of verification pairs agreed with adjudicated labels 4%, 32%, 60% and 44% per pair, against an 80% bar; rater kappa was 0.154.",
+   "quote": "agreement with adjudicated labels was 4%, 32%, 60% and 44% per pair, against an 80% bar. Rater kappa was 0.154.",
+   "limits": "One paper; first author built the instrument and adjudicated labels; rule audit gold set was 7 model-drafted rows.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Identical reruns flipped 25% of LLM-judged states (qwen3:32b, temperature 0) and 0% of the deterministic rule pair.",
+   "quote": "Identical reruns flipped 25% of model-judged states and 0% of the rule pair.",
+   "limits": "One paper; first author built the instrument and adjudicated labels; rule audit gold set was 7 model-drafted rows.",
+   "candidates": [
+    "regrade-flip-count",
+    "identical-rerun-flipped-nine-percent",
+    "identical-arms-differ-at-temp-zero"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Determinism is not validity: a perfectly stable rule check can still be wrong; the rule pair had 0% flips yet 44% agreement with human labels.",
+   "quote": "Treating determinism as validity. The rule pair had 0% flips and 44% agreement.",
+   "limits": "One paper; first author built the instrument and adjudicated labels; rule audit gold set was 7 model-drafted rows.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "objective-climbed-as-grader-agreement-fell"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge follows a pull request's description: 21 of 77 model 'no test added' claims contradicted the code-computed test-in-diff signal.",
+   "quote": "21 of 77 model \"no test added\" claims contradicted the test-in-diff signal.",
+   "limits": "One paper; first author built the instrument and adjudicated labels; rule audit gold set was 7 model-drafted rows.",
+   "candidates": [
+    "false-done-claims-all-success",
+    "fresh-context-review-before-pr"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge's process verdict partly scores presentation, so do not use it to compare builders or lanes.",
+   "quote": "Using an LLM judge's process verdict to compare builders or lanes. The paper shows it partly scores presentation.",
+   "limits": "One paper; first author built the instrument and adjudicated labels; rule audit gold set was 7 model-drafted rows.",
+   "candidates": [
+    "compare-within-one-judge-paired",
+    "verdict-ground-code-beside-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Contrary to hypothesis, agent pull requests had lower build-only rates on all four pairs; standardising for issue links, test shipping and size cut the gaps by 34 to 60%.",
+   "quote": "Agents had lower build-only rates on all four pairs, contrary to the hypothesis. Standardising for issue links, test shipping and size cut the gaps by 34 to 60%.",
+   "limits": "One paper; first author built the instrument and adjudicated labels; rule audit gold set was 7 model-drafted rows. 1,454 pull requests from AIDev.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "stratify-by-patch-size-before-crediting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let code compose the verdict from pinned facts and let the model only narrate; the model's own composite state flipped 30% from combining three noisy booleans.",
+   "quote": "Let code compose the verdict from pinned facts, and let the model only narrate. The model's own composite state flipped 30% because it combined three noisy booleans",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "verdict-ground-code-beside-prose",
+    "debug-from-runtime-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Downgrade a judge's 'present' claim to 'unverified' unless it names a changed path, an issue number, or a 12-character window quoted from the PR or issue text.",
+   "quote": "`evidence_check.py` downgrades a \"present\" claim to \"unverified\" unless it names a changed path, an issue number, or a 12-character window quoted from the PR or issue text.",
+   "limits": null,
+   "candidates": [
+    "quote-near-cited-line",
+    "resolve-cited-evidence-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure a judge's rerun flip rate on identical inputs before using it for selection.",
+   "quote": "Measure the rerun flip rate on identical inputs before selection",
+   "limits": null,
+   "candidates": [
+    "regrade-flip-count",
+    "drop-flaky-items-from-selection-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the reviewer code-computed lines (CI conclusion, changed source and test files, comment-only files) rather than relying on the description.",
+   "quote": "Give the reviewer code-computed lines: the tip's CI conclusion, the changed source and test files, and comment-only files.",
+   "limits": "Inferred application by the note author.",
+   "candidates": [
+    "diff-ships-with-run-evidence",
+    "tag-claims-untrusted-facts-harness",
+    "grepable-file-to-test-map"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Filename-stem matching between source and test files is a weak traceability proxy; it credits tests that never touch the changed logic. Declared requirement links are stronger.",
+   "quote": "Stem matching as coverage. It credits tests that never touch the changed logic, and one match marks the whole change covered.",
+   "limits": null,
+   "candidates": [
+    "grepable-file-to-test-map",
+    "ask-the-runner-what-it-collects",
+    "reverse-dependency-test-selection"
+   ]
+  }
+ ],
+ "none_reason": null
+}

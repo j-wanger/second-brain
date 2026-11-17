@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md",
+ "in_scope": true,
+ "summary": "Datadog Early Flake Detection docs plus client code and Lam et al. OOPSLA 2020: repeating new and edited tests with a duration budget.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Repeat new tests and tests overlapping the diff as they are added, with a count set by first-run duration: 10 under 5 s, 5 under 10 s, 3 under 30 s, 2 under 5 min, none above.",
+   "quote": "10 retries under 5 s, 5 under 10 s, 3 under 30 s and 2 under 5 min.",
+   "limits": "Same-process repeats in Jest; by default one passing attempt still gives exit code 0.",
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard against a broken known-tests list or mass rename: switch new-test repeats off when more than 30 suites and more than 30% of suites appear new, and say so.",
+   "quote": "turns EFD off when more than 30 suites, and more than 30% of suites, are new. It covers a broken list or a mass rename.",
+   "limits": null,
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 245 flaky tests in 55 Java projects, 184 (75%) were flaky at their adding commit, 85% counting edited tests; non-deterministic flakes 88% (29 of 33), order-dependent victims only 60%.",
+   "quote": "Of these, 184 (75%) were flaky when added, and 85% counting edited tests",
+   "limits": "Lam et al. used stronger detectors than plain reruns (isolation runs, pairing, NonDex, 100 runs per step); plain same-process reruns likely catch well below 75% (inferred).",
+   "candidates": [
+    "most-flakes-born-flaky",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Checking new tests misses flakes caused by changes outside the test, 15% in Lam et al., and environment-only flakes.",
+   "quote": "It misses flakes caused by changes outside the test, which were 15% in the paper.",
+   "limits": null,
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "most-flakes-born-flaky"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Passing a test when any repeat passes is a quiet retry to green; a red repeat should count as red and the test be fixed in source.",
+   "quote": "Passing a test when any attempt passes. That is a quiet retry to green",
+   "limits": "Unmeasured design rule.",
+   "candidates": [
+    "retry-only-on-the-cause",
+    "flaky-results-mislead-agents",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run flake-detection repeats each in a fresh process, not the same worker, since leaked state or warm caches can hide a flake.",
+   "quote": "Repeats inside one process. Leaked state or warm caches can hide a flake (inferred).",
+   "limits": "Inferred by the note author, not measured.",
+   "candidates": [
+    "isolate-the-retry",
+    "test-under-users-conditions",
+    "targeted-retries-caught-more-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose the repeat count from the per-run failure chance: n runs catch a flake with chance 1-(1-p)^n, so at p = 5% 10 runs catch it 40% of the time, at 1% under 10%.",
+   "quote": "A flake with per-run failure chance p shows up in n runs with chance 1-(1-p)^n. At p = 5%, 10 runs catch it 40% of the time; at 1%, under 10% (arithmetic, not measured).",
+   "limits": "Arithmetic, not measured.",
+   "candidates": [
+    "non-flaky-label-needs-sized-reruns",
+    "zero-count-bounds-the-rate",
+    "check-new-tests-for-flakiness"
+   ]
+  }
+ ],
+ "none_reason": null
+}

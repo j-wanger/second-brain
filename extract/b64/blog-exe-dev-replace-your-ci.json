@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/blog-exe-dev-replace-your-ci.md",
+ "in_scope": true,
+ "summary": "Study of an exe.dev post arguing to replace post-merge CI with a pre-merge queue for agent-written code, checked against one repo's CI records.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Post-merge CI fails with agents: they are new to the codebase and break parts they did not look at, and when CI reports the break their context is gone; so test everything before merge (unmeasured).",
+   "quote": "Agents are always new to a codebase, so they break parts they did not look at. And when CI reports a break, the agent's context is gone, so a human inherits the cleanup.",
+   "limits": "The post has no data; the company sells VMs.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "main-green-half-before-merge-queue",
+    "select-before-merge-revert-after",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a command that runs the full merge-queue checks without merging, so the agent that wrote the change sees the failure while its context is alive.",
+   "quote": "A second command runs the queue without the merge, and agents get that command. The agent that wrote the change sees the failure while its context is still alive.",
+   "limits": "No data.",
+   "candidates": [
+    "one-gate-two-callers",
+    "feedback-names-the-failure",
+    "grow-the-harness-from-agent-asks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run all tests before merge with no slow daily tier, because agents would break the daily tests every day (unmeasured).",
+   "quote": "It runs all the tests. There are no \"slow\" tests run daily, because agents would break them every day.",
+   "limits": "Requires fast machines; no batching, bisection or flake rule.",
+   "candidates": [
+    "quick-suite-always-slow-tiers-by-path",
+    "three-check-tiers-with-revert"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "At over 30,000 changes a day, the opposite choice: no global queue lock, tests after merge and before deploy, automated bisect and revert (unmeasured).",
+   "quote": "Anthropic, merging over 30,000 changes a day, chose the opposite: no global queue lock, tests after merge and before deploy, automated bisect and revert.",
+   "limits": null,
+   "candidates": [
+    "select-before-merge-revert-after",
+    "three-check-tiers-with-revert",
+    "small-shards-localize-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one repo, 3 of 4 commits that failed twice on main had passed a near-full pre-merge run on the same platform; the failures depended on where tests ran, so a full pre-merge gate would not have kept main green.",
+   "quote": "So a full pre-merge Windows run would not have kept main green in 3 of 4 cases. Inferred: these tests depend on where they run (refs, runner paths, load), not on the change.",
+   "limits": "One repo, 91 main runs; cause is inferred.",
+   "candidates": [
+    "pass-on-one-platform-not-another",
+    "test-under-users-conditions",
+    "key-pass-by-environment",
+    "blame-change-twice-with-pass-without"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the agent's self-check call the same check list the merge gate uses, not a copy, so the two cannot drift.",
+   "quote": "Build it to call the same check list the gate uses, not a copy, so the two cannot drift.",
+   "limits": null,
+   "candidates": [
+    "one-gate-two-callers",
+    "enforce-advice-at-action-points",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a red at a commit that already passed pre-merge as its own class: record 'passed before, failed after' per test file to find place-dependent tests to fix.",
+   "quote": "a red at a commit that already passed on the lane is its own class.",
+   "limits": null,
+   "candidates": [
+    "red-twice-same-commit-label",
+    "retry-only-on-the-cause",
+    "bind-check-to-hash",
+    "pass-on-one-platform-not-another"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-gersteinlab-locagent.md",
+ "in_scope": true,
+ "summary": "Notes on the LocAgent repo: graph plus BM25 tools for issue-to-code localization, with the paper's ablation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Ablation (fine-tuned Qwen-7B, SWE-Bench-Lite): removing graph traversal cost about 2 points file-level and 5 function-level; removing name search or BM25 cost 13 to 19 points.",
+   "quote": "So the graph adds about 2 points at file level and about 5 at function level. Name search plus BM25 adds 13 to 19 points.",
+   "limits": "One fine-tuned 7B model on SWE-Bench-Lite; Python only.",
+   "candidates": [
+    "bash-scaffold-matched-graph-tools",
+    "code-index-tools-raised-resolve",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A lookup tool that gets a wrong entity name returns BM25 \"did you mean\" candidates instead of an error.",
+   "quote": "A bad entity name returns BM25 \"did you mean\" candidates, not an error",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "tool-interface-is-context",
+    "tool-output-states-its-limits",
+    "nearest-name-substitution"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A structure tool walks the code graph up or down from named entities to a chosen depth, filtered by node and edge type, and returns a compact indented tree of ids, not code.",
+   "quote": "It returns a compact indented tree of ids, not code.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "keep-loaded-context-small",
+    "readable-ids-cut-hallucinated-ids"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the model stops, send a fixed nudge asking it to check dependencies, rerank and call finish.",
+   "quote": "A fixed nudge (`FAKE_USER_MSG_FOR_LOC` in `util/prompts/pipelines/auto_search_prompt.py`) is sent when the model stops. It asks the model to check dependencies, rerank and call `finish`.",
+   "limits": "Not ablated (per the companion paper note).",
+   "candidates": [
+    "surface-unstated-cases-before-done",
+    "nudge-once-then-stop",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Name-based call edges are a guess that looks like a call graph; an agent that trusts them chases false links, so any graph shown to an agent should say it is approximate.",
+   "quote": "They look like a call graph but are a guess. An agent that trusts `invokes` edges will chase false links. Any graph we expose should say it is approximate.",
+   "limits": "Note author's inference; unmeasured.",
+   "candidates": [
+    "tool-output-states-its-limits",
+    "dynamic-use-edges-for-dead-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fine-tuned Qwen2.5-Coder-32B with the tools reaches near-Claude-3.5 localization accuracy at about 86% lower cost.",
+   "quote": "a fine-tuned Qwen2.5-Coder-32B with their tools reaches near-Claude-3.5 accuracy at about 86% lower cost (paper abstract).",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run several samples per task and merge their ranked outputs by rank voting.",
+   "quote": "Samples are merged by rank voting (`merge_sample_locations`).",
+   "limits": "Ensemble effect not isolated.",
+   "candidates": [
+    "coverage-then-selection"
+   ]
+  }
+ ]
+}

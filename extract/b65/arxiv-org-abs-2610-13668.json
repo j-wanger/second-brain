@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-13668.md",
+ "in_scope": true,
+ "summary": "Study of a benchmark paper scoring code review agents on human-confirmed bugs, with conditions that lower detection and costs of multi-agent review.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build review ground truth from human-confirmed bugs: those flagged before merge, and later fix PRs traced to bug-inducing PRs with git blame; 37 of 40 sampled bugs were valid.",
+   "quote": "The fix track traces a later fix PR to its bug-inducing PR with git blame. 37 of 40 sampled bugs were valid.",
+   "limits": "Scoring uses an LLM panel; precision not measured.",
+   "candidates": [
+    "blame-only-defect-labels-wrong",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The best review agent reached 79.6% (comment) and 64.2% (fix) recall@5 at $2.97 and 9.8 minutes per task; 89% of hits sat in the top 3 and company repos dropped up to 25.5%.",
+   "quote": "claude-opus-5 in copilot-cli scores 79.6% (comment) and 64.2% (fix) recall@5, averaging 71.9%, at $2.97 and 9.8 minutes per task. 89% of hits sit in the top 3. Company repos drop up to 25.5%.",
+   "limits": "Precision not measured.",
+   "candidates": [
+    "review-agents-found-a-third-of-known-defects",
+    "reviewer-f1-hid-opposite-profiles"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Larger diffs lowered review detection (OR 0.591 per SD of log lines), as did mixed-type diffs (OR 0.795) and bug-fixing PRs (OR 0.521); diff-visible bugs raised it (OR 2.621).",
+   "quote": "Larger diffs lower detection (OR 0.591 per standard deviation of log lines). Mixed-type diffs lower it (OR 0.795), as do bug-fixing PRs (OR 0.521). Diff-visible bugs raise it (OR 2.621).",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep changes small and single-purpose so review can catch their bugs, and let CI own runtime and platform bugs that reviewers rarely execute code to find.",
+   "quote": "Keep lanes small and single-purpose. Diff size, mixed change types and bug-fix PRs each lower detection.",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review agents ran code in 8% of turns; 95.6% of runs opened the defective file, 80.2% commented on it, 56.2% diagnosed the bug, and agents trusted misleading PR descriptions and comments.",
+   "quote": "Running code takes 8% of turns. 95.6% of runs open the defective file, 80.2% comment on it, 56.2% diagnose the bug. Agents trust misleading PR descriptions and comments.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "content-keeps-its-trust-tier",
+    "experience-copying"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge-free funnel metric for reviewers: did it open the bug's file, write about it, catch it; separates 'never looked' from 'looked but missed'.",
+   "quote": "the three-step funnel (opened the bug's file, wrote about it, caught it) is a judge-free metric",
+   "limits": null,
+   "candidates": [
+    "discovery-not-repair-limits-bug-finding",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An exploration-nudging prompt (more findings, ranked by severity) gained +5.8 points for claude-opus-4.8 and +3.8 mean across four models at 0.99x cost, but +0.3 and -1.8 for claude-opus-5.",
+   "quote": "Across four models the mean is +3.8 points at 0.99x cost. For claude-opus-5 it is +0.3 (comment) and -1.8 (fix).",
+   "limits": "Prompt text not published; precision not measured.",
+   "candidates": [
+    "prompt-search-null-on-strong-reasoners",
+    "long-prompt-worth-less-on-stronger-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-refine, ensembles and sub-agents averaged +2.8 points at 3.68x cost; claude-code with opus-5 spawned 9.0 sub-agents per run, raising cost sharply.",
+   "quote": "Self-refine, ensembles and sub-agents average +2.8 points at 3.68x cost. claude-code with opus-5 spawned 9.0 sub-agents per run, raising cost sharply.",
+   "limits": "gpt-5.6-sol only for the multi-agent comparison.",
+   "candidates": [
+    "stacked-default-reviewers-added-little",
+    "multi-agent-gain-tracks-tokens",
+    "token-shares-mislead-on-dollars"
+   ]
+  }
+ ],
+ "none_reason": null
+}

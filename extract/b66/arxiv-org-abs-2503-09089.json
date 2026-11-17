@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-09089.md",
+ "in_scope": true,
+ "summary": "Notes on the LocAgent paper (ACL 2025): graph-guided code localization tools, Loc-Bench, results and ablations.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Ablation function Acc@10 (fine-tuned 7B): full 71.5; no entity search 53.3; no BM25 60.2; no graph traversal 66.1; contains edges only 66.4; one hop only 66.8. Search matters more than the graph.",
+   "quote": "Removing entity search or BM25 costs 11 to 18 points. Removing the graph costs about 5.",
+   "limits": "Fine-tuned 7B, SWE-bench Lite; Python only.",
+   "candidates": [
+    "bash-scaffold-matched-graph-tools",
+    "code-index-tools-raised-resolve",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LocAgent's gap over OpenHands (Claude-3.5) is large on SWE-bench Lite (file Acc@5 94.2 vs 90.2; function Acc@10 77.4 vs 70.1) but small on fresh Loc-Bench (83.4 vs 79.8; 59.3 vs 59.1).",
+   "quote": "On Loc-Bench the gap is small: file Acc@5 83.4 against 79.8, and function Acc@10 59.3 against 59.1.",
+   "limits": "Contamination on SWE-bench Lite is the note's inference.",
+   "candidates": [
+    "benchmark-contamination",
+    "post-cutoff-passes-mostly-wrong",
+    "private-or-post-cutoff-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cost per example was $0.66 with Claude-3.5 versus $0.09 with the fine-tuned 32B model; downstream Pass@10 rose from 33.6 to 37.6.",
+   "quote": "Cost per example is $0.66 for Claude-3.5 and $0.09 for the fine-tuned 32B model.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a benchmark from issues created after the models' training cutoff (560 issues after October 2024) to reduce contamination.",
+   "quote": "A second aim was Loc-Bench: 560 issues created after October 2024, so fewer of them sit in the models' training data.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "post-cutoff-and-leak-filter",
+    "private-or-post-cutoff-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A code search tool returns results folded, as previews or in full depending on how many results match.",
+   "quote": "It returns code in fold, preview or full form, depending on result count.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "tool-output-states-its-limits",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If the model replies without a tool call, send back a fixed message to verify, check dependencies, then finish.",
+   "quote": "If the model replies without a tool call, a fixed \"verify ... check dependencies ... then finish\" message goes back (`FAKE_USER_MSG_FOR_LOC`).",
+   "limits": "The paper never ablates it, so its value is unmeasured.",
+   "candidates": [
+    "surface-unstated-cases-before-done",
+    "nudge-once-then-stop",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fine-tune a small open model with LoRA on a stronger model's trajectories that reached the right answer.",
+   "quote": "LoRA on Qwen2.5-Coder, trained on Claude-3.5 trajectories that reached the right answer.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A localization tool walks a typed code graph in a chosen direction (upstream, downstream or both) and hop count, filtered by entity and edge type, printing an indented tree rather than JSON.",
+   "quote": "It takes a direction (upstream, downstream or both), a hop count and filters on entity and edge type. It prints an indented tree, not JSON",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "keep-loaded-context-small"
+   ]
+  }
+ ]
+}

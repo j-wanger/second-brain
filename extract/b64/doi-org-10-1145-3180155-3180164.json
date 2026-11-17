@@ -1,0 +1,107 @@
+{
+ "source": "notes/items/doi-org-10-1145-3180155-3180164.md",
+ "in_scope": true,
+ "summary": "Study of DeFlaker (ICSE 2018), which labels a test failure flaky from one run if the test executed none of the changed code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Label a failing test flaky from one run if it passed on the previous commit, fails now, and executed none of the changed code, using coverage of only the changed statements.",
+   "quote": "a test is labelled flaky if it passed on the previous commit, fails now, and executed none of the changed code.",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "retry-only-on-the-cause",
+    "red-twice-same-commit-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 5,966 historical builds of 26 projects, differential coverage labelled 4,846 failures flaky, 95.5% of rerun-confirmed flakes, with 1.5% never confirmed; mean overhead 4.6%; live, 87 unknown flaky tests in 614 builds.",
+   "quote": "on 5,966 historical builds of 26 projects, it labelled 4,846 failures flaky. That is 95.5% of the flakes confirmed by reruns, with 1.5% never confirmed.",
+   "limits": "Java-specific machinery.",
+   "candidates": [
+    "coverage-flake-labels-accurate",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same-process reruns confirmed only 1,162 of 5,075 flakes (23%); fresh-process reruns confirmed 3,024 more and reboot reruns 889 more, so rerun a failing test in a fresh process.",
+   "quote": "Maven's same-process rerun confirmed only 1,162 of 5,075 flakes (23%). Fresh-process reruns confirmed 3,024 more, and reboot reruns 889 more",
+   "limits": null,
+   "candidates": [
+    "rerun-kind-not-count",
+    "isolate-the-retry",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Match approximation direction to cost of error: coverage used to label failures flaky should under-approximate (a miss only gives a false flaky label), while test selection must over-approximate (a miss skips a bug-catching test).",
+   "quote": "coverage is under-approximated on purpose. A missed hit only produces a false flaky label. Test selection must over-approximate, because a miss skips a test that could have caught a bug",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "shadow-full-suite-for-selector",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A flaky label should inform, never waive a red: its errors are false flaky labels on real regressions, so a waiver would let a real bug land.",
+   "quote": "Never let the label waive a red. Its errors are false \"flaky\" labels on real regressions (1.5% in the paper, from coverage gaps).",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "label-only-flake-list-red-normal",
+    "invalid-baseline-never-exonerates",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coverage and import graphs miss tests affected through file reads (data, ledger, prompt files), so a diff-coverage rule would call those real failures flaky; changes to non-code files need a separate warning.",
+   "quote": "Both the import graph and V8 coverage miss file reads, so DeFlaker's rule would call those failures flaky.",
+   "limits": null,
+   "candidates": [
+    "count-only-failures-the-change-caused",
+    "replay-code-diff-to-score-test-selector",
+    "label-flake-by-changed-code-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For each failure, report which changed lines the failing test ran, and list changed lines no test ran as untested.",
+   "quote": "A failing test with hits gets the changed lines it ran. Changed lines that no test ran print as \"Diff has gone untested\".",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "uncovered-lines-feedback",
+    "changed-lines-mostly-unrun"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With hybrid statement and class coverage, 90% of known flaky tests' runs touched no change, 11 points better than class-level coverage.",
+   "quote": "With hybrid coverage, 90% of known flaky tests' runs touched no change, 11 points better than class-level coverage (Table 4).",
+   "limits": null,
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "coverage-flake-labels-accurate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a grader, a planted bug killed by a test that never executed the mutated lines points to nondeterminism or leakage; count only covered kills.",
+   "quote": "a planted bug \"killed\" by a test that never executed the mutated lines cannot come from deterministic code. It points to nondeterminism or leakage in the grader.",
+   "limits": "Inferred; untested.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "planted-ground-truth",
+    "measure-checker-on-a-panel",
+    "judge-grader-on-anchor-not-downstream"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,49 @@
+{
+ "source": "notes/items/gh-apple-container.md",
+ "in_scope": true,
+ "summary": "Repo study of apple/container, which runs each Linux container in its own lightweight VM on macOS, read as a possible agent harness backend.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "One VM per container that sees only explicitly passed mounts makes the run's command line plus inspect output a complete, deterministic manifest of what the agent could read, usable as isolation evidence instead of scanning shell commands.",
+   "quote": "a VM only sees explicit `--mount` entries, the run's command line plus `container inspect` output is a complete, deterministic manifest of what the agent could read.",
+   "limits": "Inferred; not tested. Network isolation unverified: no 'network none' mode found.",
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "probe-reads-back-isolation-settings",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Results can be pulled out of the sandbox VM with a copy-out call, without a writable host mount.",
+   "quote": "`container cp` (copyOut) lets the harness pull results from a stopped-or-running VM without a writable host mount",
+   "limits": null,
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "stage-copy-out-from-manifest"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A persistent dev VM that mounts $HOME read-write, forwards the ssh-agent and gives passwordless sudo trades away isolation; used for agents it puts every repo and credential in reach.",
+   "quote": "It mounts all of `$HOME` read-write and forwards the ssh-agent. Using it for agent runs would put every repo and credential in reach and defeat contamination checks.",
+   "limits": null,
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tool-specific agent skill: a short command map plus 'never infer a subcommand from Docker, run --help', written for coding agents.",
+   "quote": "a short command map plus \"never infer a subcommand from Docker, run `--help`.\"",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "tool-interface-is-context",
+    "removed-line-left-agents-guessing"
+   ]
+  }
+ ],
+ "none_reason": null
+}

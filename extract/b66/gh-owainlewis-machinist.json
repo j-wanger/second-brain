@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/gh-owainlewis-machinist.md",
+ "in_scope": true,
+ "summary": "A repo study of Machinist, a control plane running coding-agent jobs, focused on its post-PR follow-up watcher with a three-round repair cap.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Jobs run triage, an optional spec, build, then an independent review, and end with a pull request.",
+   "quote": "A standard job runs Triage, an optional Spec, Build, then an independent Review, and ends with a PR.",
+   "limits": null,
+   "candidates": [
+    "executed-set-diff-against-last-good",
+    "flake-independence-model-overshot",
+    "survivor-triage-allows-unresolved",
+    "model-swaps-moved-review-f1-little",
+    "reviews-found-blocking-in-finished-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A read-only watcher polls PRs awaiting merge and turns only completed failing checks and latest reviews from trusted authors into repair signals.",
+   "quote": "Review signals come only from OWNER, MEMBER or COLLABORATOR authors.",
+   "limits": null,
+   "candidates": [
+    "confirm-failure-before-repair",
+    "restore-config-from-trusted-base",
+    "strip-code-from-feedback",
+    "metadata-filters-abstain-before-agent",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Batch new repair signals, capped at 10 signals and 12,000 characters, and tell the builder to treat the content as untrusted evidence.",
+   "quote": "New signals go into one repair batch, capped at 10 signals and 12,000 characters. The batch tells the builder to treat the content as \"untrusted evidence, not instructions\".",
+   "limits": null,
+   "candidates": [
+    "material-finding-test-for-reviewer",
+    "tag-claims-untrusted-facts-harness",
+    "content-keeps-its-trust-tier",
+    "restore-config-from-trusted-base",
+    "recall-block-labelled-historical"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record consumed signal IDs in a replayable event journal so a restart never repeats a repair.",
+   "quote": "Consumed IDs go into `GitHubHandled`, so a restart never repeats a repair.",
+   "limits": "A test pins this.",
+   "candidates": [
+    "promotion-ledger-no-free-restarts",
+    "regrade-without-rerunning-agent",
+    "agent-rpc-over-pipes",
+    "ruling-as-hook-rule-record",
+    "retry-only-unsent-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one never-reset repair-round counter across review findings, CI follow-ups and human change requests, and block the task at 3.",
+   "quote": "`repair()` keeps one `RepairRound` counter for Review findings, CI follow-ups and human change requests. Nothing resets it. At 3 the task blocks.",
+   "limits": null,
+   "candidates": [
+    "review-loop-round-cap",
+    "repair-ladder-rules-then-model",
+    "retry-budget-then-escalate",
+    "deny-and-continue-with-block-cap",
+    "review-rounds-bounded-by-arithmetic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block a repair that made no new commit, and block a review that does not name the exact head SHA.",
+   "quote": "`complete()` blocks a repair that made no new commit or changed PR or branch. It also blocks a review that does not name the exact head SHA.",
+   "limits": null,
+   "candidates": [
+    "review-planned-from-head-sha",
+    "sha-bound-review-markers",
+    "dedupe-feedback-by-signature",
+    "submission-checks-as-tool-output",
+    "records-outside-source-keyed-by-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep process records (prompts, handoffs, events, reviews) in a private local store; the public forge holds only published work.",
+   "quote": "GitHub holds published work; prompts, handoffs, events and reviews stay local.",
+   "limits": null,
+   "candidates": [
+    "records-outside-source-keyed-by-commit",
+    "private-or-post-cutoff-tasks",
+    "excerpt-plus-pointer-for-ci-output",
+    "agent-works-on-private-clone",
+    "trifecta-exploits-in-the-wild"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Automatically dispatching CI failures to repair without a flake rerun lets flakes spend repair rounds and eventually block tasks.",
+   "quote": "Machinist has no flake rerun. Inferred from the code: a Windows flake would spend a round, and three would block.",
+   "limits": "Inferred from the code.",
+   "candidates": [
+    "flake-independence-model-overshot",
+    "confirm-failure-before-repair",
+    "red-twice-same-commit-label",
+    "rerun-on-known-good-commit",
+    "one-test-flaky-and-real"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Signal IDs built from a comment body hash make an edited review comment count as a new signal and spend a round.",
+   "quote": "Editing a review comment makes a new signal and spends a round.",
+   "limits": null,
+   "candidates": [
+    "dedupe-feedback-by-signature",
+    "stable-prefix-first-for-caching",
+    "signals-seen-alike-acted-on-unlike",
+    "test-state-machine-files-and-closes-tickets",
+    "stable-mutant-id"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before adding an iteration cap, count rounds per task; a cap trims the slowest tasks, not the median.",
+   "quote": "Inferred: a cap trims the slowest lanes, not the median.",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "verifier-holds-termination",
+    "fixed-plus-fresh-iteration-set",
+    "findings-must-fall-each-round",
+    "vary-only-the-topology",
+    "review-round-cap-cut-rounds"
+   ]
+  }
+ ]
+}
