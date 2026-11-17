@@ -9,6 +9,8 @@ A leak check walks every commit in the pushed range and reads each blob from the
 
 ## Sources
 - notes/items/gh-evilmartians-lefthook-issues-1612.md: proposed against the issue's own net-diff fix; the walking scanner keeps leaks a later commit deletes (unmeasured)
+- notes/items/arxiv-org-abs-2607-12428.md: the note confirms walking every commit from the merge base to the tip, since a secret removed in a later commit still ships in history
 
 ## History
 - 2026-11-16 b9: created from lefthook #1612
+- 2026-11-16 b65: Sources line from the agent pull-request security-debt paper

@@ -40,6 +40,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - run-the-change-to-verify
 - self-correction-needs-external-signal
 - show-machine-fix-to-who-acts
+- small-diffs-for-review
 - union-of-checkers-catches-more
 
 ## Also relevant

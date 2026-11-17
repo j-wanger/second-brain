@@ -19,6 +19,7 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - notes/items/gh-microsoft-tokeneconomizer.md: the released plugin reads each finished session log and keeps per-repository state, cutting repeated waste without touching the agent
 - bound: notes/items/gh-championswimmer-pi-context-prune.md: model-chosen pruning (the agent calls a prune tool on a prompt heuristic of 8-12 calls) depends on model discipline, and its README calls it less predictable than event-triggered pruning (unmeasured)
 - notes/items/gh-piebald-ai-claude-code-system-prompts.md: lean, capped and short compaction and tool-description variants ship beside the defaults, which the note reads as A/B tests of context policy (inferred)
+- notes/items/arxiv-org-abs-2610-02163.md: the right moment to compact is a task-phase boundary, such as after a bug is localized and before the edit, not when context nears a length limit; the model learns when
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
@@ -29,3 +30,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 f-b53: Live-SWE-agent line removed (verifier b53, log 8031): writing tools within one task is runtime tool creation, held by write-tools-during-the-task, not a learned context policy; per-step-tool-reminder-raised-solve and self-tooling-hurt-weak-models detached (logs 8032, 8034); statement unchanged
 - 2026-11-16 b59: bounded with pi-context-prune; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; middleware-rewrites-tools-per-call attached from Deep Agents; statement unchanged
+- 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged

@@ -18,6 +18,7 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: every removal batch carried the same full proof (three test runs, all scans, a fresh review, dozens of CI checks) for about -1,170 of 6.3 million test lines; the note keeps the deliberate fault only for safety lines (inferred, the case to avoid)
 - notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: for each change ask what could go wrong and which check, automated or human, is the right one to catch it; a classifier sets zero to two human approvals (unmeasured)
 - notes/items/anthropic-com-engineering-redesigning-source-control.md: approval rules tell comment-only changes from logic changes, so review effort follows the kind of change (unmeasured)
+- notes/items/arxiv-org-abs-2610-21144.md: the survey authors warn that blanket extra checks on every agent-authored change waste effort; block only on material problems (unmeasured)
 
 ## History
 - 2026-11-16 b32: created from the Google SWE book ch. 22; no idea covered review load from cheap mass changes; anomaly-only-global-approver also attached here as technique
@@ -26,3 +27,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-16 b50: refined with MetaMateCR; patch-shown-to-reviewers-slowed-review (evidence+) and show-fix-only-after-checks-pass (technique) attached; statement unchanged
 - 2026-11-16 f-b50: MetaMateCR line moved to the new idea show-machine-fix-to-who-acts, overlaps relation added (verifier b50, log 7419); statement unchanged
 - 2026-11-16 b64: refined with Anthropic's source-control post; statement unchanged
+- 2026-11-16 b65: refined with the AI-authored pull request trust survey; statement unchanged

@@ -29,6 +29,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - notes/items/arxiv-org-abs-2608-00808.md: resume a stopped agent with a view computed from git and check output (tree hash, files changed since base, each check's result with its tree), not the transcript or a summary (the note's proposal, unmeasured)
 - notes/items/gh-tillmeier-claude-code-guardrails.md: keeps a Rejected - do not rebuild list beside each guard, with the measured reason each approach was rejected
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: the guidance prompt says to record only what the code cannot show, rewrite in present tense rather than append, split docs that lose focus and delete finished plans (unmeasured)
+- notes/items/code-claude-com-docs-en-monitoring-usage.md: telemetry is forward-only, so do not stand up a collector to answer what existing transcripts already hold; keep those transcripts past their 30-day default deletion instead
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -65,3 +66,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 b54: refined with Ledger; statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7017: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
+- 2026-11-16 b65: refined with Claude Code's monitoring docs; statement unchanged

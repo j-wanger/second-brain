@@ -34,6 +34,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/cognition-com-blog-multi-agents-working.md: bot-to-bot autofix can loop forever; the guards are an allowlist and a per-PR spend limit, not judgment (unmeasured)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: the loop caps lanes at 3 and starts at 2, refuses to start when load exceeds core count or free memory is under 10%, and turns an item lost twice into a question for the person
 - notes/items/anthropic-com-engineering-managed-agents.md: a session can carry a hard cost budget set by the caller; at the limit it goes idle with stop reason budget_reached (unmeasured)
+- notes/items/gh-anthropics-claude-code-issues-92264.md: a parked worker runs no timers and holds notifications, so a park defeats a timer wake and a notification wake together; the wake must live outside that process (inferred)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -110,3 +111,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b53: reap-agent-processes-by-env-tag dropped (verifier b53, log 7968): process cleanup is not a budget or stop switch; statement unchanged
 - 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
 - 2026-11-16 b64: nag-then-stop-on-repeated-call (technique) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged

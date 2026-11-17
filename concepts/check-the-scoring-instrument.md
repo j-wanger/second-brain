@@ -30,6 +30,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2509-01494.md: SWR-Bench's evaluate() silently drops instances when the judge fails three times, shrinking the denominator with no warning (the case to avoid)
 - notes/items/arxiv-org-abs-2509-01494.md: the SWR-Bench judge sees the human review thread, so it may favour reviews that sound like it (inferred, unmeasured)
 - notes/items/gh-openautocoder-agentless.md: a test's printed outcome strings are matched by substring, so one test can print all three at once; the other-patterns check only partly guards it (unmeasured)
+- notes/items/arxiv-org-abs-2607-12428.md: the judge prompt alone defaults the secrets category to critical, so the paper's 99.6% critical-smells-are-secrets headline mostly restates the prompt (inferred)
+- notes/items/arxiv-org-abs-2610-29143.md: a model judge's process verdict partly scores how a change is presented, so it must not be used to compare builders or lanes
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -172,3 +174,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b64: unbounded-tool-line-inflated-tokens (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b64: rerun-matches-recorded-exit (technique) attached from the datalad run manual; statement unchanged
 - 2026-11-16 b64: uncovered-kill-flags-grader-noise (technique) attached from the DeFlaker study note; statement unchanged
+- 2026-11-16 b65: refined with the agent pull-request security-debt paper; statement unchanged
+- 2026-11-16 b65: refined with the VeeReview paper; statement unchanged

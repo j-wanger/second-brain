@@ -19,6 +19,7 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: treat 'fix merged' or 'issue closed' as unproven; close a flake record only with clean runs sized to its failure rate, or by counting main runs since the fix (the note's proposal)
 - notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: a timing-related failure may not recur on one replay; write a miss as 'not reproduced in n runs', not 'not a bug' (the note's proposal)
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: at low run volume a pass streak proves little (a 1-in-20 flake passes 20 runs 36% of the time), so open and close flake records on events (the note's inference)
+- notes/items/camunda-github-io-camunda-flaky-test-gate.md: three clean runs barely prove a flake fix; a 10% flake passes three in a row 73% of the time (inferred)
 
 ## History
 - 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)
@@ -34,3 +35,4 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study; statement unchanged
 - 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study (replay misses); statement unchanged
 - 2026-11-16 b48: refined with Uber's flaky-tests overhaul post; statement unchanged
+- 2026-11-16 b65: refined with Camunda's flaky test gate; statement unchanged

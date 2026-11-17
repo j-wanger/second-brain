@@ -30,6 +30,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/anthropic-com-engineering-managed-agents.md: credentials never enter the sandbox; a git token sets the remote at clone time, and MCP calls go through a proxy that pulls OAuth tokens from a vault (no attack test)
 - notes/items/docs-datalad-org-en-stable-generated-man-datalad-run-html.md: datalad lists every field of its run record and stores the working directory relative, only when inside the dataset, "to not leak information" (unmeasured)
 - notes/items/gh-betterleaks-betterleaks.md: a secret scanner prints found secrets in clear unless told to redact, so a hook would copy them into committed review texts and session notes
+- notes/items/code-claude-com-docs-en-monitoring-usage.md: agent telemetry events carry the user's email and, with tool details on, full commands, so its output stays out of public repositories (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -67,3 +68,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
 - 2026-11-16 b64: refined with the datalad run manual; statement unchanged
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
+- 2026-11-16 b65: refined with Claude Code's monitoring docs; statement unchanged

@@ -41,6 +41,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/arxiv-org-abs-2609-30725.md: a hard never-re-run-an-unchanged-test rule is wrong where a same-code re-run carries signal, such as flaky or timed-out checks; the paper's tasks were mostly deterministic (unmeasured)
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: a lookup tool that errors fails once with a plain message, so a retrying agent does not burn its context on a broken tool (unmeasured)
 - bound: notes/items/doi-org-10-1145-3180155-3180164.md: classifying a failure by changed-code coverage misses tests affected through file reads (data, ledger, prompt files), so such real failures read as flaky; non-code changes need their own warning (unmeasured)
+- notes/items/arxiv-org-abs-2302-10594.md: using a test's flake history to dismiss its next failure hides regressions, since 38.3% of fault-revealing tests also flaked elsewhere; history-based ignore lists are the paper's central negative result (the case to avoid)
+- notes/items/docs-mergify-com-merge-queue-two-step.md: letting a later passing batch stand in for an earlier failed one it was built on merges past a failure that may be real (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -131,3 +133,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b64: passed-before-failed-after-label (technique) attached from the exe.dev merge-queue study note; statement unchanged
 - 2026-11-16 b64: bounded with the DeFlaker study note; hybrid-coverage-separated-flakes-better (evidence+) attached; statement unchanged
 - 2026-11-16 b64: vendor-main-failures-mostly-transient (evidence+) attached from Danjou's CI-for-agents post; statement unchanged
+- 2026-11-16 b65: refined with the arXiv version of the Chromium flaky-versus-fault study; statement unchanged
+- 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged

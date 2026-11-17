@@ -37,6 +37,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/arxiv-org-abs-2608-00808.md: a check rerun with no edit is legitimate but never reusable; reuse a cached result only under an unchanged whole-tree state, never per-file freshness (the note's analogy from Ledger, unmeasured)
 - notes/items/gh-rladr-org-reviewer-agent.md: records the staged tree hash before review; on approval the gate rechecks it and commits itself
 - notes/items/gh-sisyphuslabs-dori-superagent.md: merges with gh pr merge --match-head-commit <sha>, so a push after review is refused
+- notes/items/arxiv-org-abs-2607-14890.md: 'reviewed', 'tested' and 'done' are agent claims; work advances only on evidence bound to the exact source tree, and the merge re-verifies it against the exact commit with a compare-and-swap
+- notes/items/docs-mergify-com-merge-queue-two-step.md: queue CI tests the true merge target, main plus the queued changes, so it catches two changes that pass alone but break together (vendor claim, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -101,3 +103,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 b54: refined with Ledger; statement unchanged
 - 2026-11-16 f-b47: refined with the reviewer-agent study (verifier b47, log 6969: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6991: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 b65: refined with the Proof-or-Stop paper; statement unchanged
+- 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged

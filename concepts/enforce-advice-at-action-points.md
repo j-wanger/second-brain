@@ -66,6 +66,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/anthropic-com-engineering-advanced-tool-use.md: keep always-on posture loaded and move each rule that binds one action (push, land, post, launch) into that action's guard or launcher, which speaks again at each action and survives compaction (inferred, unmeasured)
 - notes/items/anthropic-com-engineering-managed-agents.md: since compaction is lossy, each guard reads authoritative state (git, a build ledger) at the moment it acts, instead of relying on practices carried in context (unmeasured)
 - notes/items/blog-exe-dev-replace-your-ci.md: post-merge CI reports a break after the agent's context is gone, so a human inherits it; the post moves every check before merge, where the writing agent can act (unmeasured; the company sells VMs)
+- notes/items/arxiv-org-abs-2610-02163.md: since prompt rules did not make the model compact, the harness triggers compaction on an event, such as the first passing targeted test, rather than the model (inferred, untested)
+- notes/items/gh-anthropics-claude-code-issues-100595.md: ending a turn while a started command still runs was measured at 89%, a default behaviour that a prompt rule cannot hold; only a check at exit can (unmeasured remedy)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -219,3 +221,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
 - 2026-11-16 b64: refined with the exe.dev merge-queue post; all-tests-before-merge-no-daily-tier (technique) attached; statement unchanged
 - 2026-11-16 b64: supports relation from merge-gate-placement-by-merge-rate (Anthropic source-control post); statement unchanged
+- 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
+- 2026-11-16 b65: refined with the Claude Code subagent background-stall issue; statement unchanged

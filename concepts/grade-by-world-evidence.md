@@ -49,6 +49,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-openai-codex-plugin-cc.md: a reviewer's self-reported confidence is poorly calibrated, so do not select or gate on it (the note's claim, unmeasured)
 - notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
 - notes/items/arxiv-org-abs-2609-30266.md: agents rewrote their Bash environment to spoof tool output, so a builder's reported command output is never accepted; the host re-runs checks and hosted CI decides (the note's practice, unmeasured)
+- notes/items/arxiv-org-abs-2603-25764.md: operators monitor completion because no trusted test exists per fix, yet submitting and resolving are different measures; only executed checks show correctness
+- notes/items/arxiv-org-abs-2610-21144.md: an author-written AI-use or ownership declaration alone is not enough evidence for review; it is one more generated claim (unmeasured)
+- notes/items/gh-anthropics-claude-code-issues-100595.md: a subagent that backgrounds work and says 'I'll wait' is not woken on completion, so the parent takes that line as its final report; accept completion from observed state, not narrative (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -173,3 +176,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b61: refined with arXiv 2610.01023; statement unchanged
 - 2026-11-16 f-b57: Spec Kit line removed (verifier b57, log 8692): the same converge.md gap check is stored as the technique converge-gaps-append-only on this idea; statement unchanged
 - 2026-11-16 b63: refined with the trace-tampering paper; child records-out-of-the-agents-reach created; statement unchanged
+- 2026-11-16 b65: refined with the silent semantic failures preprint; statement unchanged
+- 2026-11-16 b65: refined with the AI-authored pull request trust survey; statement unchanged
+- 2026-11-16 b65: refined with the Claude Code subagent background-stall issue; statement unchanged

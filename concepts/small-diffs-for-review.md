@@ -1,0 +1,20 @@
+---
+name: Review misses more bugs in large or mixed changes
+aliases: [single-purpose changes for review]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: small-shards-localize-failures, type: overlaps, why: "shared: split a large change into small parts; differs: that one makes a test failure point to its cause, this one lets review see the bug at all"}
+  - {to: run-the-change-to-verify, type: supports, why: "bugs review cannot see in a diff are left to executed checks"}
+---
+Review agents catch fewer bugs in larger diffs, in diffs mixing change types, and in bug-fix changes. Keep each change small and single-purpose so review can see its bugs.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-13668.md: keep lanes small and single-purpose, and let CI own runtime and platform bugs, since review agents rarely run code (inferred)
+- notes/items/arxiv-org-abs-2610-21144.md: surveyed reviewers named change size as a trust cue more often for AI pull requests (45.0% to 57.7%) and sheer volume as a difficulty (stated judgment)
+
+## History
+- 2026-11-16 b65: created from the code review agent bug-detection benchmark; no idea covers how change size and mix affect review detection
+- 2026-11-16 b65: refined with the AI-authored pull request trust survey; statement unchanged

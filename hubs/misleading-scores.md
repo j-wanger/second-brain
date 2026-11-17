@@ -12,6 +12,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - check-the-scoring-instrument
 - cost-beside-accuracy
 - count-feedback-rounds
+- count-only-held-work
 - error-analysis-before-evaluators
 - few-visible-examples-for-builders
 - freeze-memory-before-scoring

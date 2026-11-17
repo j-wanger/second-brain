@@ -15,8 +15,10 @@ Applied to work longer than one context window: an outside list of small units w
 - notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md: an initializer writes a 200+ test JSON feature list, init script and progress file; each later fresh session implements one feature, flips its flag and commits; JSON chosen because the model edits it less freely (unmeasured)
 - notes/items/gh-humanlayer-12-factor-agents.md: keep each agent to about 3-10 steps, at most about 20, inside a mostly deterministic workflow, since models lose focus as context grows (asserted, unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph loop reruns the agent as a new process each pass, loading the same specs, plan and agent file and working one item, never compacting; a plugin variant re-feeding the prompt through a Stop hook in one session accumulates context instead (inferred from secondary sources)
+- notes/items/arxiv-org-abs-2610-36254.md: scheduled agents with standing objectives each read a shared board (issues, PRs, checks, reviews), do one bounded task and exit; only board traces carry over, with no dedicated orchestrator (unmeasured sufficiency claim)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
 - 2026-11-16 f-b52: fresh-session-per-task-beat-one-session (evidence+) attached from Gungnir (verifier b52, missed item); statement unchanged
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
+- 2026-11-16 b65: refined with the Instant Software Factories case study; statement unchanged

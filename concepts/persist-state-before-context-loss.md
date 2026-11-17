@@ -35,6 +35,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/gh-othmanadi-planning-with-files.md: planning-with-files keeps plan, findings and progress in files that hooks re-inject at turn start, before tools and after compaction, so the agent need not decide to read them
 - notes/items/arxiv-org-abs-2610-31778.md: benchmarks hide compaction damage because the goal is fixed and progress is saved to disk; rules that live only in the conversation do not survive
 - notes/items/arxiv-org-abs-2610-31778.md: keep rules a long session must obey in files that are re-read, not in conversation turns, and enforce critical rules by isolation rather than instruction (the note's inference)
+- notes/items/arxiv-org-abs-2606-22528.md: an agreement spoken only in chat sits in the channel compaction erases most; write the decision into a re-injected file when made, and move a practice that still fails into the acting tool (inferred)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -80,3 +81,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
 - 2026-11-16 f-b51: ProjectGuard Implementations line removed (verifier b51, log 7637): the technique commitments-brief-from-external-store already carries it here; statement unchanged
 - 2026-11-16 b63: anti-cheating-rules-lost-per-compaction, process-and-scope-rules-lost-most (evidence+) and reappend-original-task-after-summary (technique) attached and refined with the compaction-friendly benchmarks paper; statement unchanged
+- 2026-11-16 b65: refined with the governance-decay compaction paper; six findings attached; statement unchanged

@@ -7,6 +7,7 @@ hubs:
   - {hub: unattributed-results, role: primary}
 relations:
   - {to: fork-state-per-stage, type: overlaps, why: "shared: isolate parts so one failure does not blur another; differs: that one splits stages of a run, this splits one change"}
+  - {to: small-diffs-for-review, type: overlaps, why: "shared: split a large change into small parts; differs: that one lets review see the bug, this one makes a test failure point to its cause"}
 ---
 Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs.
 
@@ -22,6 +23,8 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: changes estimated over 1,000 lines, tests included, are split recursively into sub-issues with a dependency graph (unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph prompt tells the agent to fix unrelated failing tests as part of its change, which widens its scope (the case to avoid, the note's opinion)
 - notes/items/arxiv-org-abs-2610-21914.md: the CodeHealth study's authors recommend keeping refactoring in its own change and giving a fix pass no code-quality target, after batch fixes degraded health more than improved it (unmeasured as a rule)
+- notes/items/docs-mergify-com-merge-queue-two-step.md: a merge queue tests several queued changes in one run and, on failure, bisects into cumulative prefixes, recursing into the first failing part with a cap on rounds
+- bound: notes/items/docs-mergify-com-merge-queue-two-step.md: a bisection that re-runs only the previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -43,3 +46,5 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 b52: refined with the Cockroach Labs pipeline post; statement unchanged
 - 2026-11-16 b64: refined with the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b64: bundled-ci-change-two-fail-open-bugs (evidence+) attached from the Zed CI refactor study; statement unchanged
+- 2026-11-16 b65: overlaps relation to the new idea small-diffs-for-review; statement unchanged
+- 2026-11-16 b65: refined and bounded with Mergify's two-step CI docs; statement unchanged

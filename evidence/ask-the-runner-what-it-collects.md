@@ -8,6 +8,8 @@ Classify tests by content, such as what they import, not by filename, and ask th
 
 ## Sources
 - notes/items/gh-ark0n-codeman.md: check-browser-test-excludes; read, not run
+- notes/items/arxiv-org-abs-2610-29143.md: filename-stem matching credits tests that never touch the changed logic, and one match marks the whole change covered; declared requirement links are stronger
 
 ## History
 - 2026-11-16 b36: created from Codeman
+- 2026-11-16 b65: Sources line from the VeeReview paper

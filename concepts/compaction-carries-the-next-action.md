@@ -12,6 +12,8 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-31710.md: Compact-Bench forks one run at a compaction boundary into full history and summary only; summaries that named the right file and code strings still lost repairs
+- notes/items/arxiv-org-abs-2610-02163.md: summary self-consistency: a summary must not record a state its own next action ignores, which code can check (such as no 'land' next action under a blocking verdict)
 
 ## History
 - 2026-11-16 b59: created from Compact-Bench as a child of persist-state-before-context-loss; adds what the saved state must hold (decision and next action), with an overlap to handoff-keeps-words-loses-force
+- 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
