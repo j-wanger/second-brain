@@ -21,7 +21,6 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - notes/items/agents-md.md: tools inject every instruction file on the path at session start; "nearest wins" rests on the model weighting later text, and nothing enforces it (inferred from docs, unmeasured)
 - notes/items/arxiv-org-abs-2603-03456.md: repo text appealing to a trained value beat the system-prompt rule over a session, so contradicting text is deleted rather than overruled by a precedence note (the note's inference)
 - notes/items/arxiv-org-abs-2608-20664.md: stale facts, over-scoped reviewer rules and flaky-test lessons carried across sessions on one repo hurt the agent, not only help it (unmeasured)
-- +2 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (expiration dates hide stale facts at read, unmeasured); notes/items/addyosmani-com-blog-audit-your-agent-files.md (stale memory outlived cleaned rule files, one case)
 - notes/items/gh-cyrusagents-cyrus.md: Cyrus's root CLAUDE.md still describes procedures removed months earlier (the case to avoid, unmeasured)
 
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (expiration dates hide stale facts at read, unmeasured)

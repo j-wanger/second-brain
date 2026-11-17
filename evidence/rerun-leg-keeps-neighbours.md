@@ -1,4 +1,5 @@
 ---
+merged_into: retry-whole-shard-same-config
 name: Rerun the whole leg on the same commit, not the failed test alone
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Rerun the whole failing leg on the same commit rather than the failed test alone
 
 ## History
 - 2026-11-16 b45: created from the gotestsum study
+- 2026-11-16 m-b43: merged into retry-whole-shard-same-config (same technique, created in parallel by b43 from Chromium's commit-queue doc)

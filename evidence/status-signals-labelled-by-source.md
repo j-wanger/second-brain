@@ -9,13 +9,11 @@ Split an agent's status signals by source: states posted by the agent's own hook
 ## Sources
 - notes/items/gh-ark0n-codeman.md: session-wait-registry; documented as flapping, unmeasured
 - notes/items/code-claude-com-docs-en-agent-view.md: pull-request colour comes from checks and review state read from tool output, not the model's prose; model-written row summaries are not a deterministic signal
-
-## History
-- 2026-11-16 b36: created from Codeman
-- 2026-11-16 b43: Sources line from the Claude Code agent view docs; statement unchanged
 - notes/items/gh-asheshgoplani-agent-deck.md: status comes from the agents' own lifecycle hooks; pane scraping is only the fallback, which the README calls occasionally wrong (22k source and 33k test lines)
 - conflicts with: ranked-expiring-status-evidence
 
 ## History
 - 2026-11-16 b36: created from Codeman
 - 2026-11-16 b44: Sources line added from agent-deck; conflicts-with line for ranked-expiring-status-evidence (Agent of Empires ranks screen evidence above hooks)
+- 2026-11-16 b43: Sources line from the Claude Code agent view docs; statement unchanged
+- 2026-11-16 m-b43: History blocks from two lanes joined after the union merge; the other lane's line moved back up to its section

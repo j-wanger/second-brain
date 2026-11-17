@@ -17,7 +17,6 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/arxiv-org-abs-2610-39241.md: a green re-run must not erase the first attempt's failed files; judge the re-run against the same required list, a missing leg red (inferred)
 - notes/items/gh-gotestyourself-gotestsum.md: every attempt stays in the record, and a rerun report writes one sorted line per rerun test, such as 3 runs, 1 failures
 - notes/items/gh-mikepenz-action-junit-report.md: check_retries turns a red green and records the failure only in an opt-in table; read in code, a fail-then-pass can vanish (avoid, unverified)
-- notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin

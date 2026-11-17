@@ -8,7 +8,6 @@ Since a text scan cannot find every way a test reaches a module, local test sele
 
 ## Sources
 - notes/items/kiro-dev-blog-software-factory-1000-prs.md: scripts/local-gate.py and run_scoped_tests.py docstring
-- notes/items/linear-app-now-ci-bottleneck-reworked.md: Linear gates whole jobs by touched paths, then runs the whole suite, which cannot miss a test outside the change (inferred from the post)
 - notes/items/gh-mariomagdy-foreman.md: the project's recorded lesson that builders who ran only touched folders missed failures elsewhere, so a stage gate runs what CI runs (no count)
 
 ## History

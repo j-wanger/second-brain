@@ -9,7 +9,6 @@ When testing a change, ignore failures that predate it on the base and recently 
 ## Sources
 - notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Google's Rosie; the note warns that silently skipping flaky tests can hide real failures
 - notes/items/gh-nirecom-agents.md: bin/run-tests-baseline re-runs each failing test alone on the branch, then at the merge base in a separate worktree; only failures classed as broken hold the step
-- notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: proposed rule: a change red on a file it did not change that also failed recently on main is a known flake; fail-then-pass at one SHA is flaky (inferred)
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: failures also seen on the target branch are shown apart from those unique to the PR
 
 ## History

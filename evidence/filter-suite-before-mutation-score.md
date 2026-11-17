@@ -10,7 +10,6 @@ Before computing mutation score, exclude generated tests that fail on the refere
 - notes/items/gh-eth-sri-testsuitebench.md: paper section 3 scoring
 - notes/items/arxiv-org-abs-2610-13065.md: section 2.6; the second reference trial runs at a quarter of the CPU quota to widen race windows; reference-failing tests never count as kills
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: the note applies it to generated tests: disqualify one that flips when rerun against a correct implementation, or sign-test discordance may be noise
-- notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: the note applies it to agent-written suites: run each k times against each correct implementation, exclude or penalize tests whose outcome changes; costs k times the grading time
 - notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: the note's inference: run each generated test a few times against correct implementations and drop tests that flip before scoring
 
 ## History

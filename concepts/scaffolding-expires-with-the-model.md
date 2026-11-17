@@ -23,7 +23,6 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/gh-jameskomo-config-drift-checker.md: keep the check as tripwire
 - notes/items/arxiv-org-abs-2603-29919.md: obsolete rules
 - +3 more like these: notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models)
-- notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a never-build list aged within a year: the core held, never became load on demand (unmeasured)
 - notes/items/arxiv-org-abs-2610-32578.md: asks whether a lesson in the harness still does anything after a model upgrade, and retires lessons that no longer move outcomes
 - notes/items/arxiv-org-abs-2610-32578.md: two replays never reached their trigger, so 'did not recur' said nothing about those rules; confirm the trigger was exercised first (unmeasured)
 - notes/items/gh-cyrusagents-cyrus.md: Cyrus removed fixed issue classification, subroutines and a four-retry structured-output loop for five plain skills and one stop hook (unmeasured)

@@ -4,12 +4,12 @@ kind: technique
 attached_to:
   - {to: limits-outside-the-agent, as: technique}
 ---
-Every stop check returns pass when the host's stop-hook-active flag is set, so a stop block fires once and the agent's second stop goes through.
+Every stop check passes while the host's stop-hook-active flag is set, so a stop block fires once.
 
 ## Sources
 - notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
-- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: when the stop-hook-active flag is set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
-- notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py, 30-second timeout, blocks only on unfinished tasks or an open decision; read, not run
+- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: with the flag set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
+- notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py blocks only on unfinished tasks or an open decision; read, not run
 - notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
 - notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
 - notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
@@ -22,3 +22,4 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 - 2026-11-16 b44: Sources line added from proof-of-green
 - 2026-11-16 b45: Sources line from the Cyrus study
 - 2026-11-16 b46: Sources line from RepoPilot
+- 2026-11-16 m-b43: body 162 after three lanes each added a Sources line; statement tightened and two redundant glosses trimmed (Evil Martians flag restatement, spec-harness timeout) instead of cutting this round's lane lines

@@ -24,7 +24,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: pi keeps its system prompt and four tools (read, write, edit, bash) under 1,000 tokens to control exactly what enters context (unmeasured)
 - notes/items/arxiv-org-abs-2408-08435.md: an archive pasted whole into every proposer prompt grows without bound and will crowd the context after tens of entries; cap or summarize it (unmeasured)
 - notes/items/gh-resharma-contextcov.md: each instruction segment is compressed by a model into one sentence keeping its heading context, a candidate smaller form of the rules (untested)
-- +3 more from lanes b39-b42 (listed without their own line): notes/items/testdino-com-blog-harness-overhead-benchmark.md (cache reads cut price, not window use; report overhead, never gate on it, as releases move it); notes/items/addyosmani-com-blog-audit-your-agent-files.md (rule per mistake, file grows, adherence drops; cut it back); notes/items/arxiv-org-abs-2606-30560.md (start-loaded cost scales with steps, inferred)
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: tool choice degrades past 30 to 50 tools (stated without method, unmeasured)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/addyosmani-com-blog-audit-your-agent-files.md (rule per mistake, file grows, adherence drops; cut it back); notes/items/arxiv-org-abs-2606-30560.md (start-loaded cost scales with steps, inferred)
 ## History
