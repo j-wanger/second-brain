@@ -32,6 +32,10 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-failproofai-failproofai.md: failproofai's turn-end gates are plain git and gh checks: commit, push, PR, no conflicts and CI green before the agent may stop (unmeasured)
 - notes/items/heal-dev-benchmark.md: a referee re-runs every check instead of trusting the agent's report of its results (unmeasured)
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a formatter can change a file and still exit 0, so a check that reads only the exit status misses the change
+- notes/items/gh-caoshiyi-eat.md: EAT records the score from a harness-run eval after every team, whatever the agents claim (unmeasured)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal's rules make the current worktree, command output and tests authoritative, and prior conversation, plans and summaries context, not proof; completion is audited requirement by requirement (unmeasured prompt rules)
+- notes/items/gh-narumiruna-pi-extensions.md: pi-goal's complete tool trusts the model's summary, checked only by a regex for admitted unfinished work, and never runs a test (the case to avoid)
+- notes/items/gh-oraios-serena.md: Serena's evaluation has the agent run about 20 tasks with both toolsets and write its own report, with no held-out score (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -129,3 +133,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics (counted line); statement unchanged
 - 2026-11-16 f-b43: 2610-28683 line removed (verifier b43, log 6203): the same item is the attached technique recompute-merge-control-from-platform; statement unchanged
+- 2026-11-16 b53: refined with EAT; statement unchanged
+- 2026-11-16 b53: refined with pi-extensions; statement unchanged
+- 2026-11-16 b53: refined with pi-extensions; statement unchanged
+- 2026-11-16 b53: refined with Serena; statement unchanged

@@ -16,7 +16,11 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - notes/items/arxiv-org-abs-2609-37725.md: context written to a file the model edits with shell tools; system prompt and task re-pinned as a protected prefix; policy learned by prompt evolution or RL
 - notes/items/arxiv-org-abs-2609-37725.md: injected or self-written instructions can persist in an editable context, a risk the authors name (unmeasured)
 - notes/items/arxiv-org-abs-2610-22732.md: TokenEconomizer: a controller outside the agent learns per repository which facts, tools and turn budget to give, from the agent's own traces, using only levers the CLI exposes
+- notes/items/gh-microsoft-tokeneconomizer.md: the released plugin reads each finished session log and keeps per-repository state, cutting repeated waste without touching the agent
+- notes/items/gh-openautocoder-live-swe-agent.md: Live-SWE-agent lets a strong model grow its own action space at runtime: told it may write task-specific tools and reminded after every step, instead of a scaffold evolved offline
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
 - 2026-11-16 b30: refined with TokenEconomizer; statement widened to cover a controller outside the agent (minimal edit of an unsigned b30 statement); fixed-context-tricks-vary-by-repo, controller-cut-cost-held-pass (evidence+) and learned-context-pays-after-six-tasks (evidence-) attached
+- 2026-11-16 b53: refined with the TokenEconomizer repo; statement unchanged
+- 2026-11-16 b53: refined with Live-SWE-agent; statement unchanged

@@ -9,7 +9,9 @@ Replace every tool observation older than the last few turns with a one-line stu
 ## Sources
 - notes/items/arxiv-org-abs-2405-15793.md: history_processors.py DefaultHistoryProcessor
 - notes/items/arxiv-org-abs-2508-21433.md: SWE-agent LastNObservations, about 50 deterministic lines; M=10 chosen by ablation
+- notes/items/gh-jetbrains-research-the-complexity-trap.md: LastNObservations in history_processors.py, upstream SWE-agent code; tags can force-keep or force-drop one output; n: 10
 
 ## History
 - 2026-11-16 b49: created from SWE-agent
 - 2026-11-16 m-b47: merged mask-old-observations (b50), the same SWE-agent observation-masking technique seen from a second paper; statement widened from 'last five' to cover both window sizes
+- 2026-11-16 b53: Sources line from the Complexity Trap repo

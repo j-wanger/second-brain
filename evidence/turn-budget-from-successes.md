@@ -8,6 +8,8 @@ Cap turns at 1.25x the p90 turn count of successful past tasks; a rule gate watc
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-22732.md: loopguard/; the stuck verdict comes from an LLM judge after the rule gate, its cost not reported
+- conflicts with: loop-guard-rule-judge-backstop
 
 ## History
 - 2026-11-16 b30: created from TokenEconomizer
+- 2026-11-16 b53: conflicts line added: the released repo describes a 2.5x backstop and a redirect that never stops the turn

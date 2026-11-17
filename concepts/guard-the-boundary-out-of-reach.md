@@ -46,6 +46,9 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: the hook held, but the agent offered to edit it, and settings hook edits apply mid-session: a guard in reach (the case to avoid)
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: a pre-push hook is skipped by git push --no-verify, so it is advisory, not a hard gate (the case to avoid)
+- notes/items/gh-nizos-tdd-guard.md: TDD Guard's edit hook is skipped by shell writes and its error path exits 0, so a parse crash allows the edit; the docs leave bypass to permission settings (the case to avoid)
+- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI forbids both agents to run tests and the programmer to edit them only in the prompt (the case to avoid)
+
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -142,3 +145,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b44: rulestack hook-edit offer and betterleaks --no-verify lines added (verifier b44, two missed items); statement unchanged
 - 2026-11-16 f-b45: ActPlane bypass line changed from a bound to the case to avoid (verifier b45, log 6563): a guard the agent can route around is the skippable check the idea warns against; statement unchanged
 - 2026-11-16 f-b46: git-filter-repo line marked skippable (verifier b46, log 6704): the same actor disables the refusal with --force; statement unchanged
+- 2026-11-16 b53: refined with TDD Guard; statement unchanged
+- 2026-11-16 b53: refined with the SWE-CI repo; statement unchanged

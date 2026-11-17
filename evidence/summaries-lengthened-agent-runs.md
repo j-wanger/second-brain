@@ -8,6 +8,8 @@ With model summaries replacing old turns, one model averaged 52 turns against 44
 
 ## Sources
 - notes/items/arxiv-org-abs-2508-21433.md: sections 4.4 and 5.2
+- notes/items/gh-jetbrains-research-the-complexity-trap.md: mean run length rose about 15% under summary (section 4.4)
 
 ## History
 - 2026-11-16 b50: created from The Complexity Trap
+- 2026-11-16 b53: Sources line from the Complexity Trap repo

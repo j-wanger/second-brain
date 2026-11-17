@@ -12,6 +12,8 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 
 ## Implementations
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: search_logs instead of read_logs, schedule_event instead of three list and create calls (unmeasured)
+- notes/items/gh-autocoderoversg-auto-code-rover.md: AutoCodeRover searches code by class and method through a search API instead of reading files (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
+- 2026-11-16 b53: refined with AutoCodeRover; statement unchanged

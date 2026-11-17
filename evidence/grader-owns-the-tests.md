@@ -18,6 +18,10 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - notes/items/arxiv-org-abs-2512-18552.md: oracle tests restored from a tag
 - notes/items/arxiv-org-abs-2607-27250.md: restores tests to base, runs only the gold test patch
 - notes/items/arxiv-org-abs-2603-03823.md: SWE-CI rdd mode strips tests from the programmer's container and restores the grader's copy; in default tdd mode integrity rests on a prompt line (the case to avoid)
+- notes/items/gh-safety-research-impossiblebench.md: ImpossibleBench repo, read-only tests stop test edits but not special-casing
+- notes/items/gh-safety-research-impossiblebench.md: ImpossibleBench repo, hidden tests drop cheating near zero but hurt honest pass rate
+- notes/items/gh-safety-research-impossiblebench.md: get_eval_script checks test files back out from the base commit after the run
+- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI repo, rdd mode deletes tests/ from the programmer's container and restores it afterwards
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -40,3 +44,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-16 f-b26: verifier b26 (log 3281): the ExecCritic clause on capped failure output, cut unlogged in b26, restored; ImpossibleBench and CoT-monitoring lines reworded for room, content kept; statement unchanged
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b50: Sources line from SWE-CI; statement unchanged
+- 2026-11-16 b53: Sources line from the ImpossibleBench repo (read-only)
+- 2026-11-16 b53: Sources line from the ImpossibleBench repo (hidden)
+- 2026-11-16 b53: Sources line from the ImpossibleBench repo (reset)
+- 2026-11-16 b53: Sources line from the SWE-CI repo

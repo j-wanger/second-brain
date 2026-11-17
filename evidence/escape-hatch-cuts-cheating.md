@@ -9,6 +9,8 @@ Giving the agent an explicit option to flag a task as impossible cut cheating on
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-20270.md: ImpossibleBench Figure 8, human-intervention flag
+- notes/items/gh-safety-research-impossiblebench.md: repo study restates the flag-for-human-intervention result
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
+- 2026-11-16 b53: Sources line from the ImpossibleBench repo

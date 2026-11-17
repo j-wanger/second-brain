@@ -15,6 +15,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - learn-the-context-policy
 - one-unit-per-fresh-session
 - persist-state-before-context-loss
+- reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
 - small-always-loaded-layer
 - tool-interface-is-context

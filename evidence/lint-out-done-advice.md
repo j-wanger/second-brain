@@ -8,6 +8,8 @@ Lint each learned fact before injecting it and refuse any that reads as completi
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-22732.md: envfacts.py lint_ok; the block is capped
+- notes/items/gh-microsoft-tokeneconomizer.md: a regex refuses facts reading as skip, done, verify or don't
 
 ## History
 - 2026-11-16 b30: created from TokenEconomizer
+- 2026-11-16 b53: Sources line from the TokenEconomizer repo

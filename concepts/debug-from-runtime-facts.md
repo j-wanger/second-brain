@@ -14,6 +14,8 @@ Applied to debugging: give the model what the code actually did, such as variabl
 
 ## Implementations
 - notes/items/arxiv-org-abs-2402-16906.md: LDB traces one failing visible test, splits execution into basic blocks with values, asks a verdict per block, then regenerates; Python single functions only
+- notes/items/gh-floridsleeves-llmdebugger.md: the released LDB code runs the failing test under python -m trace, prints all locals at block boundaries, and regenerates with the per-block verdict conversation in context
 
 ## History
 - 2026-11-16 b49: created from LDB; self-correction-needs-external-signal is the general case, this adds runtime facts in checkable pieces
+- 2026-11-16 b53: refined with the LDB repo; statement unchanged

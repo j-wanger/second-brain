@@ -15,6 +15,7 @@ Record termination, grade and side effects as separate fields. A harness error c
 - notes/items/gh-huangshengzebluesky-dsh-harness-evolution.md: an infrastructure-error episode makes its rows invalid, not zero
 - notes/items/gh-human-agent-society-reef.md: pairs where either run failed for environment reasons are dropped; the note adds they should be counted
 - notes/items/neurips-cc-virtual-2026-168270.md: proposed after an audit: outcome, conditions, delegated work and termination cause as separate fields
+- notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI counts a round with pytest returncode above 1 as 0 passed and pads short runs, mixing harness and agent failure (the case this avoids)
 
 ## History
 - 2026-11-16 b9: created from g-harness-evals
@@ -24,3 +25,4 @@ Record termination, grade and side effects as separate fields. A harness error c
 - 2026-11-16 b21: Sources line from DSH harness evolution; statement unchanged
 - 2026-11-16 b21: Sources line from Reef; statement unchanged
 - 2026-11-16 b24: gained a Sources line from the fresh-flags audit; three glosses shortened for room, content kept
+- 2026-11-16 b53: Sources line from the SWE-CI repo

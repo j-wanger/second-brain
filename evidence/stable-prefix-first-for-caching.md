@@ -10,8 +10,10 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - notes/items/arxiv-org-abs-2610-03675.md: sec. 2.2; pricing.py bills cache-read tokens separately; no measured saving reported
 - notes/items/gh-openclaw-openclaw.md: stable workspace files above a prompt-cache boundary, tool catalogs and per-turn facts below, so the cached prefix stays byte-identical
 - notes/items/gh-alexparamonov-pi-subagents-lite.md: a child's prompt puts shared parts (header, environment, project rules) first for caching, its own instructions after; unmeasured
+- notes/items/gh-mksglu-context-mode.md: context-mode's pi extension appends per-turn context as a user message at the end, so the system prompt prefix and its cache stay intact
 
 ## History
 - 2026-11-16 b18: created from FrugalEvo
 - 2026-11-16 b31: Sources line from OpenClaw; statement unchanged
 - 2026-11-16 b36: Sources line from pi-subagents-lite
+- 2026-11-16 b53: Sources line from context-mode
