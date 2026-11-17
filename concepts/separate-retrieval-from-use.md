@@ -25,6 +25,7 @@ When an agent fails, check first whether it found the needed information and the
 - notes/items/gh-xiaowu0162-longmemeval.md: the LongMemEval repo scores recall_any@k, recall_all@k and NDCG@k against planted evidence ids deterministically, apart from the judged answer; abstention questions are skipped for retrieval
 - notes/items/arxiv-org-abs-2602-05892.md: ContextBench scores retrieved code regions against expert gold context apart from Pass@k, since an agent can pass by trial and error or fail despite reading the right code
 - sources/repos/EuniAI__ContextBench.md: the repo scores context an agent viewed per step and declared as used against human-annotated gold context, beside end-to-end Pass@1
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: a rubric rule fails any partial read of the skill file (offset or limit, head, tail, sed or awk ranges), so the whole body must reach context (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -89,3 +90,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b81: activation-code-proves-read (technique) attached from the progressive-disclosure skills report; statement unchanged
 - 2026-11-17 b81: files-and-ranges-graded-by-f1 (technique) attached from Cognition's SWE-grep post; statement unchanged
 - 2026-11-17 b92: refined with the ContextBench repo study; statement unchanged
+- 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged

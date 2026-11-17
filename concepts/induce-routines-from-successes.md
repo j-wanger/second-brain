@@ -30,6 +30,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: working code from a run is saved as a function, and adding a SKILL.md turns it into a reusable skill (unmeasured)
 - sources/repos/DeepSoftwareAnalytics__swe-factory.md: successful environment setups go to a shared pool; a new task gets the same repository's exact or closest earlier-version Dockerfile as an optional reference (unmeasured)
 - sources/repos/GAIR-NLP__OpenSWE.md: OpenSWE offers the writer agent a working Dockerfile from the closest earlier version of the same repo as an optional reference (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit counts repairs on each learned tool and on the third deletes it, with every briefing line routing to it, and puts its content back into prose (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -75,3 +76,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 b80: refined with the code-execution-with-MCP post; statement unchanged
 - 2026-11-17 b91: Implementations line from the SWE-Factory repository
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

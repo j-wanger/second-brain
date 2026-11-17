@@ -16,6 +16,7 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - sources/repos/EveryInc__compound-engineering-plugin.md: a placement absolute such as never put X in the opening is a proxy that forbids the case its condition demands; state the condition at its owning step and audit the output (unmeasured)
 - sources/repos/Fission-AI__OpenSpec.md: agents fumbled proposal formatting while templates sat mid-document, so file formats and copy-paste templates moved first with a pre-validation checklist of common pitfalls (unmeasured)
 - sources/repos/BerriAI__litellm.md: litellm's complexity router says worked boundary examples move an LLM classifier's boundary where more prose rules only restate the taxonomy, though in one sweep swapping the criteria moved accuracy more than any examples block (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit ranks mechanisms by strength (a fact in text, a callable tool, a tool the briefing routes to for a named situation) and matches strength to the failure's cost and the rule's certainty (unmeasured)
 
 ## History
 - 2026-11-16 b57: created from Superpowers; no idea covered how the form of an instruction (ban, recipe, slot) changes whether it works
@@ -25,3 +26,4 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 f-b89: verifier b89 (missed item): Implementations line from the litellm repo note's examples-over-rules half, which b89 dropped; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

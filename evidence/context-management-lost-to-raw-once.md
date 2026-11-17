@@ -9,6 +9,8 @@ With one thinking model on SWE-bench Verified, masking old tool output scored 36
 
 ## Sources
 - notes/items/arxiv-org-abs-2508-21433.md: Table 1, Gemini 2.5 Flash with thinking
+- sources/repos/JetBrains-Research__the-complexity-trap.md: paired bootstrap against raw on 500 instances, Gemini 2.5 Flash (Thinking): summary -0.09 (p 0.0), masking -0.04 (p 0.0406); single runs; the README's no-degradation claim does not hold for this model
 
 ## History
 - 2026-11-16 b50: created from The Complexity Trap
+- 2026-11-17 b96: Sources line from the complexity-trap repo's paired differences

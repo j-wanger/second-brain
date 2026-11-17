@@ -16,9 +16,11 @@ A well-formed setting can have no effect, for example an off switch wired as one
 - notes/items/learn-chatgpt-com-docs-hooks.md: Codex skips a well-formed hook whose hashed declaration changed until someone re-trusts it, and a bypass flag removes the check, so unattended runs need an install check that proves the hook ran (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a host's label or requested foreground mode does not fix how a subagent returns; collect it by the observed shape (terminal outcome, launch receipt, or none, which fails closed) (unmeasured)
 - sources/repos/GitGuardian__ggshield.md: whether a post-tool block withholds output from the model depends on the agent; one agent swaps in the block reason, so the hook stopped reporting that case as exposed (unmeasured)
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: rubric rules record proposer, challengers and a consensus level, some low, but the scorer reads only the judge question, so consensus has no effect (the case to avoid)
 
 ## History
 - 2026-11-17 f-b78: created (verifier b78, log 11913): b78's store_gap said no idea says to verify a setting by its observed effect, which makes the outcome new; disable-option-never-disabled moved here from check-agent-config-in-code
 - 2026-11-17 f-b85: refined with the Codex hooks study, line moved from check-agent-config-in-code (verifier b85, log 12890); statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged
+- 2026-11-17 b96: refined with the Skill-Use-Bench repo (case to avoid); statement unchanged

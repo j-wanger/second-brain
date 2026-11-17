@@ -22,6 +22,7 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: an agent takes a red X as ground truth; quarantine flaky tests before it sees results, retry with attribution, and rerun on the base commit (quoted advice, unmeasured)
 - notes/items/arxiv-org-abs-2608-06153.md: GSE learns every skill from a failed trace; its best learned skill sorts a defect as value-triggered or state-triggered and routes to a matching test-building procedure
 - notes/items/gh-langchain-ai-langmem.md: no prompt edit unless a trajectory failure supports it; minimal edit (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's failure discipline reads a failure as refuting only the submitted action in the observed state, keeps the surviving readings, and separates a wrong entry, a moved environment and host mis-execution before editing memory (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
@@ -37,3 +38,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-16 f-b56: refined with GSE, moved from induce-routines-from-successes with its finding bank-level-skill-evolution-raised-f1 (verifier b56, logs 8541-8545); statement unchanged
 - 2026-11-17 b71: refined with LangMem; statement unchanged
 - 2026-11-17 b81: triage-failures-before-skill-edit (technique) attached from Alibaba's skill-up; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

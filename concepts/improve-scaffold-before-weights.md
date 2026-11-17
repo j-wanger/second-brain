@@ -14,8 +14,10 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 ## Implementations
 - notes/items/arxiv-org-abs-2607-13104.md: a survey of self-improving agents models an agent as weights plus scaffold and states this as a design claim (unmeasured)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's SEW serializes a workflow to text (python, yaml, BPMN), has a model rewrite it under a mutation prompt and parses it back, so structure is searched as editable scaffold (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit trains a harness adapter (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving the harness and model unchanged (unmeasured)
 
 ## History
 - 2026-11-16 b67: created from the self-improving agents survey; no idea compared improving the scaffold with improving the weights
 - 2026-11-17 f-b67: statement and name reworded (verifier b67, log 10507): the survey states a comparison, not an order; 'before the model weights' was a sequencing rule the source does not give
 - 2026-11-17 b86: refined with EvoAgentX's SEW optimizer; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

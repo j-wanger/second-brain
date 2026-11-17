@@ -1,0 +1,13 @@
+---
+name: Episodes that called a learner-built tool scored lower than those that read memory
+kind: finding
+attached_to:
+  - {to: induce-routines-from-successes, as: evidence+}
+---
+Episodes that called a tool built by a learning meta-agent scored 55-77% against 86-100% for episodes that read memory; a wrong branch inside such a tool is invisible to the agent that obeys it.
+
+## Sources
+- sources/repos/Infini-AI-Lab__hermit.md: mwm_core/sandbox.py comment, banking venue, block b4, measured once; observational, since episodes chose whether to call the tool; episode counts not given
+
+## History
+- 2026-11-17 b96: created from the Hermit repo's sandbox notes

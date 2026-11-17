@@ -14,6 +14,7 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 ## Implementations
 - notes/items/gh-openai-codex-issues-24948.md: a coding-agent session log copied the retained history into every compaction record and kept raw tool output, reaching hundreds of MB to tens of GB per file (the case to avoid)
 - notes/items/gh-openai-codex-issues-24948.md: compression as the fix cuts disk, not writes, and needed locks, materialization and dual-file recovery (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's learner journal keeps only its last five entries in full, older ones collapsing to a digest line, while open investigations sit in a separate docket that never rolls (unmeasured)
 
 ## History
 - 2026-11-16 b38: created from the Codex session-log growth issue; no idea covered how big a durable agent record may grow
@@ -26,3 +27,4 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - 2026-11-17 f-fix-b67: Machinist line removed (verifier fix-b67, logs 10993 and 11015): moving a journal to a private store says nothing about pointers or bounded excerpts; re-placed as a project applies line; statement unchanged
 - 2026-11-17 b81: output-folder-byte-cap (technique) attached from microsoft/playwright-cli; statement unchanged
 - 2026-11-17 b95: prune-index-and-expire-worktrees (technique) attached from the git-context-controller repo study; statement unchanged
+- 2026-11-17 b96: refined with the Hermit repo; statement unchanged

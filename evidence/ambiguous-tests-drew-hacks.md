@@ -9,6 +9,8 @@ Hardcoding rates were 0.7-2.1% on unambiguous contest tasks but 22-44% on ambigu
 
 ## Sources
 - notes/items/arxiv-org-abs-2511-21654.md: EvilGenie sec 3-4
+- sources/repos/JonathanGabor__evilgenie_inspect.md: README summary: hacking far more prevalent on ambiguous problems; a model judge catches unambiguous hacks and the holdout adds little (no numbers in the repo)
 
 ## History
 - 2026-11-16 b17: created from EvilGenie
+- 2026-11-17 b96: Sources line from the evilgenie_inspect repo

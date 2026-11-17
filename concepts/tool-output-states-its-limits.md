@@ -38,6 +38,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-vincentkoc-tokenjuice.md: a compaction footer telling the model not to rerun the command or change flags to recover omitted content blocks recovery when the cut was wrong (the case to avoid, unmeasured)
 - sources/repos/Ataraxy-Labs__weave.md: a claims tool says no results means no entity holds two agents' claims, not that a later merge will be clean; the skill wants a verdict sentence per file, never a bare empty result (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: list tools paginate at 20, bodies cut at 10000 characters end with a truncated marker, and a truncated result names which limits were reached (unmeasured)
+- sources/repos/Intelligent-CAT-Lab__Agent-Planner.md: LivePlan shows the advisor any observation over 5000 characters as its first and last 2500 with a truncated marker between
+- sources/repos/JonathanGabor__evilgenie_inspect.md: bash and python tool output is middle-truncated to 3000 characters, head and tail kept, the budget halved between stdout and stderr when both appear
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -73,3 +75,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b83: refined with tokenjuice; silent-compaction-cut-looked-complete (evidence+) attached; statement unchanged
 - 2026-11-17 b88: refined with the weave repo copy; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo; statement unchanged
+- 2026-11-17 b96: refined with the LivePlan repo; statement unchanged
+- 2026-11-17 b96: refined with the evilgenie_inspect repo; statement unchanged
