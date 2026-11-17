@@ -730,3 +730,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - feedback-names-the-failure: test the feedback gene AgentCoder's code skipped: previous code, the failing assert and the error, given to the builder after a failed run, against absent (from the AgentCoder repo)
 - passing-code-still-erodes: a roughly 150-line @babel/parser smell check with six rules scoped to test bodies, logged next to mutant kills on every test-designer output (from SNUTS.js)
 - screen-for-discriminative-tasks: once several generations exist, flag planted bugs caught by every variant or by none in the archive for replacement (from Absolute Zero Reasoner)
+- hash-test-files-to-detect-tampering: the grader runs in a separate container, so it can hash the hidden-test and oracle files, fail the run on any change, and ledger every builder write under tests/ (from RepoGuardBench)
+- flag-hidden-instruction-markers: the seat-preflight brief checker could flag <IMPORTANT>-style hidden blocks or long runs of spaces in any tool or skill text a brief injects (from Invariant Labs)
+- read-only-follower: a seat that watches a builder without being able to interfere (from durable-harness)
+- replay-history-against-new-code: re-run the sign test and promotion logic from the ledger's recorded cell results and assert the stored champion matches (from the Temporal Python SDK)

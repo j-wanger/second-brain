@@ -1,0 +1,17 @@
+---
+name: Scaffold self-improvement gains on some task types and not others
+aliases: []
+kind: principle
+parent: null
+hubs:
+  - {hub: self-improvement-stalls, role: primary}
+relations:
+  - {to: improve-scaffold-before-weights, type: bounds, why: "scaffold edits are the cheap lever that idea names; this records task types where that lever gave little"}
+---
+A loop that edits only an agent's scaffold can gain on multi-step coding tasks yet give little on reasoning benchmarks, where the whole system may score below its base model used alone.
+
+## Implementations
+- notes/items/arxiv-org-abs-2504-15228.md: SICA's agent edits its own Python scaffold over 15 iterations with no weight updates and is scored on coding and reasoning benchmarks alike
+
+## History
+- 2026-11-17 f-b67: created (verifier b67, log 10432): b67's store_gap said no idea covers harness self-improvement helping only on some task types, which makes the outcome new; self-improving-agent-below-base-on-reasoning moved here from cost-beside-accuracy

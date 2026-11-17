@@ -18,9 +18,9 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench runs execute on a copy of the verified poisoned store and forget on another independent copy
 - notes/items/gh-openai-symphony.md: workspaces persist across retries, which suits a product but in an experiment leaks state between attempts (the note's reading; the case to avoid)
 - notes/items/gh-smol-machines-smolvm.md: warm one machine, park it at a ready point, and branch many identical live children from that frozen checkpoint, each on private disk overlays
-- notes/items/gh-e2b-dev-e2b.md: E2B forks sandboxes from one warmed sandbox, so each variant starts from identical state; worth it only once setup time matters (unmeasured)
+- notes/items/gh-e2b-dev-e2b.md: E2B forks many sandboxes from one warmed sandbox, so every variant starts from identical prepared state; worth it only once setup time is shown to matter (unmeasured)
 - notes/items/gh-dagger-container-use.md: every command starts a new container from the previous state and stores its ID, even on a non-zero exit, so any step's state can be forked later (unmeasured)
-- notes/items/gh-codeintegrity-ai-mutahunter.md: Mutahunter copies each mutant over the real source file and restores it, unsafe for parallel runs and for isolation evidence; grade on copies (the case to avoid; unmeasured)
+- notes/items/gh-codeintegrity-ai-mutahunter.md: Mutahunter copies each mutant over the real file and restores it, unsafe for parallel runs and isolation evidence (the case to avoid; unmeasured)
 - bound: notes/items/gh-msr-orchard-execcritic.md: resetting one persistent verifier with git reset and clean between checks leaves ignored files behind, so later checks are not on a clean copy (the authors' known boundary)
 - bound: notes/items/gh-smol-machines-smolvm.md: a live RAM fork resumes the source's running processes, so state the warm-up left in memory reaches every variant; for scoring, boot each variant fresh from a frozen disk (unmeasured)
 
@@ -38,3 +38,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-16 b68: refined with E2B; statement unchanged
 - 2026-11-17 b70: refined with Mutahunter; statement unchanged
 - 2026-11-17 m-b67: b68's E2B line shortened after the union merge put the idea 5 words over the body cap; statement unchanged
+- 2026-11-17 f-m-b67: b68's E2B line restored verbatim (verifier m-b67, log 11017): the m-b67 trim rewrote another source's line and lost the hedge 'is shown to matter'; the 5 words come back from b70's Mutahunter line, the line that pushed the body over, as the verifier suggested ('grade on copies', the note's own harness remark, and two filler words dropped); statement unchanged

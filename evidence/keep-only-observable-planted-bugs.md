@@ -8,8 +8,8 @@ Before a planted bug enters the set, run it under the test environment beside th
 
 ## Sources
 - notes/items/gh-jsdom-jsdom.md: a DOM library with layout stubbed to zero and no Tab navigation; the filter is proposed for UI mutants, not run
-- notes/items/gh-focus-trap-focus-trap.md: under jsdom, which lacks layout and native Tab movement, many focus-trap mutants would be invisible; catching them needs a real browser, at higher cost and flakiness
 
 ## History
 - 2026-11-16 b22: created from jsdom
 - 2026-11-17 b70: Sources line added, from focus-trap
+- 2026-11-17 f-b70: focus-trap Sources line moved to test-under-users-conditions (verifier b70, log 10871): the source changes the environment rather than filtering bugs; statement unchanged

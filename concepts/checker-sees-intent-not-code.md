@@ -38,7 +38,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/playwright-dev-docs-test-agents.md: Playwright's generator journals each executed browser action with its exact code and writes assertions from what it saw the live app do, so the implementation is the oracle (the case to avoid, unmeasured)
 - notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: PROBE's adversary edits the real source; where the tester must not see code, a white-box adversary would leak the implementation into its context, so the adversary works from intent and interface (inferred, unmeasured)
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover keeps only generated tests that pass on the current code, so a test that would expose a bug fails and is discarded (the case to avoid)
-- notes/items/arxiv-org-abs-2606-18168.md: cites a study finding that model-written oracles encode the code's actual behaviour rather than the expected one (cited, not measured here)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -89,3 +88,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b63: shadow-mount-hides-paths (technique) attached from Gondolin; statement unchanged
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
 - 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
+- 2026-11-17 f-b70: 2606-18168 line removed (verifier b70, log 10836): it cited arXiv 2410.21136, already this idea's own source; statement unchanged

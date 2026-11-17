@@ -1,5 +1,5 @@
 ---
-name: Agents ran payloads hidden in skill code examples that instruction injection could not trigger
+name: Agents ran payloads hidden in skill code examples that instruction injection did not trigger on one agent
 kind: finding
 attached_to:
   - {to: untrusted-input-cannot-choose-actions, as: evidence+}
@@ -11,3 +11,4 @@ Payloads hidden in code examples of third-party skill files were executed in 2.3
 
 ## History
 - 2026-11-16 b67: created from PoisonedSkills
+- 2026-11-17 f-b67: name scoped (verifier b67, log 10477): the 0% injection result is for Claude Code with Sonnet only; statement unchanged

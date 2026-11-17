@@ -21,7 +21,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/arxiv-org-abs-2506-12286.md: The SWE-Bench Illusion compares probe success on SWE-bench Verified with newer issues and outside repos; the authors infer recall from the gaps and cannot separate it from learned common patterns
 - notes/items/gh-multi-swe-bench-multi-swe-bench.md: Multi-SWE-bench's PRs, issues and test patches are public since April 2025, so the note infers newer models have seen them and prefers freshly planted bugs (unmeasured)
 - notes/items/arxiv-org-abs-2401-04621.md: DebugBench avoids older, likely memorized debugging sets by planting bugs in post-July-2022 LeetCode solutions (unmeasured)
-- notes/items/gh-focus-trap-focus-trap.md: a widely used library chosen as an evaluation module may be known from training data, a risk for a track whose agents must never see the code (inferred)
+- notes/items/gh-focus-trap-focus-trap.md: a widely used library chosen as an evaluation module may be known from training data, a risk for an evaluation whose agents must not have seen the code (inferred)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -42,3 +42,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 b68: refined with Multi-SWE-bench; statement unchanged
 - 2026-11-16 b70: refined with DebugBench; statement unchanged
 - 2026-11-17 b70: refined with focus-trap; statement unchanged
+- 2026-11-17 f-b70: focus-trap line put in general words (verifier b70, log 10870); statement unchanged
