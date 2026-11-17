@@ -8,6 +8,8 @@ Treat a high share of restated claims as drift: start a fresh session when resta
 
 ## Sources
 - notes/items/gh-2akouwu-reverify.md: reverify/rollover.py lines 486-496; also on request or at a token budget
+- sources/repos/2akouwu__reverify.md: rollover.py drift_window 4, drift_ratio 0.75; the hand-off is labelled UNVERIFIED and facts come only from the ledger
 
 ## History
 - 2026-11-16 b44: created from the reverify repo; a deterministic stuck signal acted on from outside the model
+- 2026-11-17 b86: Sources line from a second reverify note

@@ -8,6 +8,8 @@ Split compound policy rules into atomic items bound to tools, each with a verbat
 
 ## Sources
 - notes/items/arxiv-org-abs-2507-16459.md: gen_spec_v2/refmatch.py; near misses snap to the closest bullet or are dropped
+- sources/repos/AgentToolkit__toolguard.md: refmatch.py repairs quotes by exact, case-insensitive and split matching, then snaps at ratio 0.6 or drops
 
 ## History
 - 2026-11-16 b41: created from the ToolGuard paper
+- 2026-11-17 b86: Sources line from the ToolGuard repo note

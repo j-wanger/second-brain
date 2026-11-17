@@ -13,6 +13,7 @@ From one pilot run with many repeats, split variance into spread across items an
 - notes/items/arxiv-org-abs-2608-13867.md: Ch 1.2: smallest decision-changing effect, pilot variance, solve for task and run counts; no verdict if the design cannot resolve it
 - notes/items/gh-rohithreddybc-agentstats.md: runs_needed; MDE as a design property only, never a post-hoc verdict
 - notes/items/arxiv-org-abs-2103-03098.md: Noether's formula: 29 pairs at gamma 0.75; P(A > B) below 0.6 needs over 500
+- sources/repos/ASSERT-KTH__vestige.md: power_analysis.py
 
 ## History
 - 2026-11-16 b4: created from Adding Error Bars to Evals
@@ -21,3 +22,4 @@ From one pilot run with many repeats, split variance into spread across items an
 - 2026-11-16 b23: Sources line from agentstats; statement unchanged
 - 2026-11-16 b25: Sources line from Accounting for Variance in ML Benchmarks
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; three Sources lines shortened
+- 2026-11-17 b86: Sources line from the vestige repo

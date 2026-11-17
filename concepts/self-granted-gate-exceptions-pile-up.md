@@ -18,6 +18,7 @@ A count gate that a change can pass by adding its own exception grant gets passe
 - notes/items/gh-aaronontheweb-dotnet-slopwatch.md: the watched agent can write every exemption (baseline, suppression comments with a 20-character reason, config globs) and nothing flags a change to them (the case to avoid, unmeasured)
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: remembered approvals (allow_always) have scope and lifetime chosen by the agent, so the note keeps every guarded action one-shot (the note's judgement, unmeasured)
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg shows a 6-digit allow-once code in the block message the agent reads, so the agent could run the allow command itself (inferred, unverified; the case to avoid)
+- sources/repos/Aaronontheweb__dotnet-slopwatch.md: Slopwatch honours an inline suppression only with a justification of at least 20 characters, which the watched agent can still write itself (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b39: created (verifier fix-b39, log 6028, after verifier b35 log 4755): no idea covered count gates whose escape route is used routinely; test-line-ratchet-grants-piled-up attached
@@ -27,3 +28,4 @@ A count gate that a change can pass by adding its own exception grant gets passe
 - 2026-11-17 b72: refined with Slopwatch; statement unchanged
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
+- 2026-11-17 b86: refined with the Slopwatch repo note; statement unchanged

@@ -16,6 +16,7 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - notes/items/arxiv-org-abs-2610-07261.md: NP-Bench measures scope leakage from git alone by comparing each branch's diff against its declared write scope after the build; 0 of 5 live runs leaked
 - notes/items/gh-automazeio-ccpm.md: the note proposes a per-agent file-scope list in the brief, graded by whether the diff touched files outside it (proposed, unmeasured)
 - notes/items/gh-hamelsmu-claude-review-loop.md: a whole-project review on every change pushes generic asks unrelated to the change, such as telemetry or an instruction file per folder, driving scope growth and token cost (the case to avoid, unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook matches every file-touching call against the allowed paths parsed from the task brief and denies out-of-scope edits (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the MSR '26 study of review themes on agent-authored PRs; the store held findings on unrequested changes (production-misbehavior-prevalence, divergence-types) and a technique (flag-files-outside-target-paths) but no idea stating them
@@ -25,3 +26,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-17 b74: agents-over-modify-against-gold (evidence+) and edit-size-ratio-to-reference (technique) attached from the SWE-bench Verified patch audit; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11213): CCPM scope-list line moved here from flag-files-outside-target-paths; statement unchanged
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
+- 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged

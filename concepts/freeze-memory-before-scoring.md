@@ -27,6 +27,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/arxiv-org-abs-2602-08146.md: AdverTest's mutator sometimes plants mutants on lines that exist only in the fixed version, which leaks a hint (the case to avoid)
 - notes/items/gh-yzhao062-agentpile.md: public agent-trace datasets such as TRAIL hold gold answers and patches, so showing them to an agent under test would leak test information (unmeasured)
 - notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: memory that persists between independently scored runs carries hidden-test hints from one to the next; give each scored run a fresh empty store (unmeasured)
+- sources/repos/AgentToolkit__toolguard.md: ToolGuard's design refuses to feed a generator metadata generated from the ground-truth run of the benchmark it is scored on (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -81,3 +82,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11307): memory tool line phrased generally; the cell and sign-test framing moved to the project applies file
 - 2026-11-17 b81: router-ood-gain-from-grader-cascade (evidence+) attached from the Agent-as-a-Router paper; statement unchanged
+- 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged

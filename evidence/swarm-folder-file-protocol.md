@@ -8,6 +8,8 @@ Give each swarm one folder with shared findings and questions files, one notes f
 
 ## Sources
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: README swarm example; described, not measured
+- sources/repos/AgentMemoryRepo__agentmemoryrepo.md: README swarm example, with git rejecting the second conflicting push; unmeasured
 
 ## History
 - 2026-11-17 b81: created from the Agent Memory Repo spec
+- 2026-11-17 b86: Sources line from a second AgentMemoryRepo note

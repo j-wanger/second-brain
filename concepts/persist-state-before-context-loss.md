@@ -42,6 +42,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/gh-trailofbits-claude-code-config.md: path-scoped rules are not re-injected after compaction, only on the next matching file read, so event-loaded context is lost until the event recurs (the case to avoid)
 - notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: a client-side memory tool has the agent write what it learns to files and read them back on demand, with a forced 'assume interruption' prompt so progress survives context resets (unmeasured)
 - notes/items/arxiv-org-abs-2604-03515.md: mini-swe-agent has no compaction and crashes on context overflow (the case to avoid)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's session-end hook writes a handoff file listing changed files and next steps for the next session or reviewer (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -96,3 +97,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b75: evidence attached from goose; statement unchanged
 - 2026-11-17 b75: evidence attached from Posthorse; statement unchanged
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
+- 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged

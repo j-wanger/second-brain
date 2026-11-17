@@ -9,6 +9,8 @@ On SWE-bench Verified the top ten all solve 285 tasks and all fail 51, leaving 1
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-17394.md: 254 submissions audited from published verdicts; Holm-adjusted and raw p-values
+- sources/repos/Adkid-Zephyr__resolution-audit.md: reproduction package, asserts 285/51/164 over 134 public submissions; single snapshot, no re-runs
 
 ## History
 - 2026-11-16 b7: created from the SWE-bench convergence audit
+- 2026-11-17 b86: Sources line from the resolution-audit repo

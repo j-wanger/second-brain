@@ -22,6 +22,7 @@ For two systems scored on the same items, test only the discordant items (one ri
 - notes/items/gh-sambowyer-bayes-evals.md: a Bayesian analog over discordant cells, P(p > 0.5) for p ~ Beta(T+1, U+1), as a readable cross-check; inferred close to the one-sided sign test
 - notes/items/aclanthology-org-p18-1128.md: Dror et al. 2018 list McNemar for paired 2x2 outcomes; the note infers its exact form on few discordant cells is the binomial sign test (not stated by the paper)
 - notes/items/arxiv-org-abs-2606-15689.md: the note's habit for comparing reviewer models: replay real past changes with known findings and run an exact sign test on the items where the models disagree
+- sources/repos/Adkid-Zephyr__resolution-audit.md: p11 sizing rule, separation needs d >= 1.96*sqrt(m) on m discordant items
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -41,3 +42,4 @@ For two systems scored on the same items, test only the discordant items (one ri
 - 2026-11-16 b69: attached the bayes_evals repo
 - 2026-11-17 b76: Sources line from the Hitchhiker's Guide to significance testing
 - 2026-11-17 b82: Sources line from the LLM code review bake-off
+- 2026-11-17 b86: Sources line from the resolution-audit repo

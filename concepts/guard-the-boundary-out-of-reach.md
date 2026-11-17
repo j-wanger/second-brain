@@ -78,6 +78,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/arxiv-org-abs-2512-23738.md: tool-using agents break ordering rules (identify the user before reading an order) even with the rule in the system prompt, so each proposed call is checked against the rule and trace before it runs
 - notes/items/gh-livecodebench-livecodebench.md: the grader's reliability_guard blanks os.system and similar functions in-process and sets rlimits, and its own docstring says it is not a security sandbox; isolate graded code at the container or VM layer (the case to avoid)
 - notes/items/gh-superradcompany-microsandbox.md: read-only mounts are enforced on the host side, so the guest cannot remount around them (from the docs, unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook on the terminal blocks commands matching a regex denylist (rm -rf /, mkfs, curl piped to sudo) (unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's AGENTS.md sets a blocking human-approval gate before any AI-generated hardware design goes to fabrication or production (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -209,3 +211,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b74: refined with Agent-C; solver-checked-tool-ordering attached; statement unchanged
 - 2026-11-17 b77: refined with LiveCodeBench; statement unchanged
 - 2026-11-17 b78: refined with microsandbox; statement unchanged
+- 2026-11-17 b86: refined with the Agile-V repo note (denylist hook); statement unchanged
+- 2026-11-17 b86: refined with the Agile-V repo note (release red line); statement unchanged
