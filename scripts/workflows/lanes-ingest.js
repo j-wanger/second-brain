@@ -50,7 +50,7 @@ function startExtract(b) {
   const chunks = []
   for (let k = 0; k < b.size; k += CHUNK) chunks.push([k + 1, Math.min(k + CHUNK, b.size)])
   extractions.set(b.id, parallel(chunks.map((c, j) => () => agent(
-    `You are an extractor for batch ${b.id}. Working directory ${ROOT}. Follow ${ROOT}/EXTRACT.md exactly. Your notes: sources ${c[0]} to ${c[1]} (1-based) of the entry with id "${b.id}" in ${ROOT}/runs/plan.json (paths relative to ~/na-na-research/). Skip a note whose ${ROOT}/extract/${b.id}/<note file name>.json already exists and parses as JSON with an "items" list. Write each result to ${ROOT}/extract/${b.id}/<note file name>.json. Write nothing else anywhere; do not run git.`,
+    `You are an extractor for batch ${b.id}. Working directory ${ROOT}. Follow ${ROOT}/EXTRACT.md exactly. Your notes: sources ${c[0]} to ${c[1]} (1-based) of the entry with id "${b.id}" in ${ROOT}/runs/plan.json (paths relative to ~/na-na-research/, except sources/repos/... paths, which are relative to ${ROOT}). Skip a note whose ${ROOT}/extract/${b.id}/<note file name>.json already exists and parses as JSON with an "items" list. Write each result to ${ROOT}/extract/${b.id}/<note file name>.json. Write nothing else anywhere; do not run git.`,
     { label: `extract ${b.id}.${j + 1}`, phase: 'Extract' }))))
 }
 
