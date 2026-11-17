@@ -63,6 +63,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a rule in the always-loaded instructions file drifted, so it moved to a check that delivers it at the moment of violation, in tool output the agent must read, only when it applies
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: Huntley reports compliance went to ten out of ten after the move; no run count, no baseline, no code (anecdote, unmeasured)
 - bound: notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a check that sends work back must finish in seconds (no slow test suites in a commit hook) and must let the agent stop and report when it cannot fix the error (unmeasured)
+- notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: each hook is code to maintain and a regex over a diff gives false hits on comments and strings, so add one only for a failure that happened (the note author's ruling, unmeasured)
 - notes/items/anthropic-com-engineering-advanced-tool-use.md: keep always-on posture loaded and move each rule that binds one action (push, land, post, launch) into that action's guard or launcher, which speaks again at each action and survives compaction (inferred, unmeasured)
 - notes/items/anthropic-com-engineering-managed-agents.md: since compaction is lossy, each guard reads authoritative state (git, a build ledger) at the moment it acts, instead of relying on practices carried in context (unmeasured)
 - notes/items/blog-exe-dev-replace-your-ci.md: post-merge CI reports a break after the agent's context is gone, so a human inherits it; the post moves every check before merge, where the writing agent can act (unmeasured; the company sells VMs)
@@ -225,3 +226,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code subagent background-stall issue; statement unchanged
 - 2026-11-16 b66: refined with the hookify repo study (corrections become rule files read by one generic hook); statement unchanged
+- 2026-11-16 f-b61: Huntley add-a-hook-only-after-a-failure line moved here from admit-rule-into-gate-criteria (verifier b61, log 9482); continue-with-time-left attached as a technique (log 9473); statement unchanged

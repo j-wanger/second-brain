@@ -8,6 +8,7 @@ hubs:
   - {hub: context-budget, role: also}
 relations:
   - {to: exceptions-retire-by-check, type: overlaps, why: "shared: each entry carries what decides its retirement; differs: that one is an exit condition code checks, this one is the failure behind an instruction and whether it recurred"}
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: record the failure each aid or instruction addresses and remove it once that failure stops; differs: this one keeps the reason out of the agent's view, uses recurrence as the retirement test and explains why instruction files only grow"}
 ---
 Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not.
 
@@ -19,3 +20,4 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 - 2026-11-16 b61: created from arXiv 2608.11095; no idea covered why instruction files only grow or how to make lines retirable
 - 2026-11-16 b61: refined with the AGENTS.md census (arXiv 2610.31715); statement unchanged
 - 2026-11-16 b64: skill-upkeep-mostly-additive (evidence+) attached from the skill-evolution mining study; statement unchanged
+- 2026-11-16 f-b61: overlaps relation to scaffolding-expires-with-the-model (verifier b61, log 9413): that idea already prescribes recording each aid's failure and retiring it; the statement already says only what this one adds, so unchanged

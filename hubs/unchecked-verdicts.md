@@ -35,6 +35,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - quote-bound-judgment
 - records-out-of-the-agents-reach
 - refine-to-green-overfits
+- repaired-variants-as-differential-oracle
 - review-checks-correctness-not-need
 - review-only-the-anomalies
 - revise-self-tests-or-code

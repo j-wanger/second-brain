@@ -6,6 +6,7 @@ parent: memory-timing-schedule
 hubs:
   - {hub: context-budget, role: primary}
 relations:
+  - {to: state-budget-standing-each-cycle, type: contrasts, why: "both give the agent its runtime standing; this one pulls it on request, that one pushes a budget line every cycle"}
   - {to: scaffolding-expires-with-the-model, type: supports, why: "fixed-interval reminders are the kind of aid that can constrain a strong model"}
 ---
 Applied to runtime status such as time left and hardware use: give the agent a tool it calls when it wants it, rather than pushing reminders at fixed intervals. In one study the pulled tool helped and fixed pushes hurt.
@@ -15,3 +16,4 @@ Applied to runtime status such as time left and hardware use: give the agent a t
 
 ## History
 - 2026-11-16 b61: created from Apple's minimal ML-engineering harness paper; memory-timing-schedule covers when memory acts, not runtime status
+- 2026-11-16 f-fix-b59: contrasts relation to the new state-budget-standing-each-cycle (verifier fix-b59, log 9721); statement unchanged

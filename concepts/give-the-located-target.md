@@ -27,3 +27,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b60: refined with the Terminal-Bench 2 artifact study; researched-plan-fixed-right-place attached from the HumanLayer essays; statement unchanged
 - 2026-11-16 b63: refined with Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-16 b64: refactoring-finds-rose-with-type-and-scope (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
+- 2026-11-16 f-b60: Meta-Harness tbench2 Implementations line removed (verifier b60, log 9336): nothing is located for the agent, which only declares its own minimal file set; statement unchanged

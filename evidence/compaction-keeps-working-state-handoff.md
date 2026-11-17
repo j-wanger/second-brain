@@ -1,5 +1,6 @@
 ---
 name: Carry working state across a compaction or reset in fixed fields
+status: dropped
 kind: technique
 attached_to:
   - {to: persist-state-before-context-loss, as: technique}
@@ -13,3 +14,4 @@ Carry working state across every compaction or session reset as a handoff with f
 ## History
 - 2026-11-16 b60: created from the nanobot repo study
 - 2026-11-16 b60: statement widened to fixed handoff fields in general (written this batch); Sources line from Continuous Claude
+- 2026-11-16 f-b60: dropped (verifier b60, logs 9231, 9301): the widened statement was the general case of compaction-summary-fixed-headings, a rival node; both Sources lines moved there and its statement widened minimally

@@ -1,5 +1,5 @@
 ---
-name: With a strong model, agents searching raw history beat designed memory
+name: With a strong model, agents searching raw history matched or led designed memory
 kind: finding
 attached_to:
   - {to: raw-value-summary-key, as: evidence+}
@@ -11,3 +11,4 @@ With Opus 5.5 on one 419-turn conversation, coding agents searching the raw hist
 
 ## History
 - 2026-11-16 b59: created from MemoryTax
+- 2026-11-16 f-b59: name no longer says agents beat designed memory (verifier b59, log 9103): the source says a photo-caption confound explains most of the lead; that confound (agent-search-lead-was-photo-captions) now sits beside it on raw-value-summary-key

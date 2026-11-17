@@ -34,3 +34,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-16 f-b50: SWE Context Bench line removed (verifier b50, log 7509); statement unchanged
 - 2026-11-16 b59: refined with the spec portability paper; statement unchanged
 - 2026-11-16 b63: refined with Sourcegraph's large-codebase post; statement unchanged
+- 2026-11-16 f-b59: arXiv 2608.21208 Implementations line removed (verifier b59, log 9073): selecting blocks by dependency links replaces text similarity with one structural signal rather than fusing several, so not an instance

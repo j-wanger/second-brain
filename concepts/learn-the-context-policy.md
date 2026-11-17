@@ -31,3 +31,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 b59: bounded with pi-context-prune; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; middleware-rewrites-tools-per-call attached from Deep Agents; statement unchanged
 - 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
+- 2026-11-16 f-b60: Claude Code system-prompts Implementations line removed (verifier b60, log 9318): shipping alternative compaction prompts beside a default that stays default is one fixed policy, not a learned one, and the A/B reading was the note's inference; statement unchanged

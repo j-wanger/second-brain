@@ -4,10 +4,13 @@ kind: technique
 attached_to:
   - {to: persist-state-before-context-loss, as: technique}
 ---
-Write compaction summaries under fixed headings: Goal, Instructions, Progress, Relevant Artifacts, Next Steps.
+Write compaction summaries, or the handoff written at compaction, under fixed headings, such as Goal, Instructions, Progress, Relevant Artifacts, Next Steps.
 
 ## Sources
 - notes/items/gh-omnara-ai-omnara.md: internal/compaction/prompts.go; unmeasured
+- notes/items/gh-hkuds-nanobot.md: the consolidator always keeps a working-state handoff (objective, status, results, blockers, next action, identifiers); triggered by token pressure, idle timeout or a command; unmeasured
+- notes/items/gh-parcadei-continuous-claude.md: on an automatic compact a PreCompact hook writes a handoff YAML with fixed keys goal, now, test, done_this_session, blockers, questions, decisions, worked, failed, next, files; unmeasured
 
 ## History
 - 2026-11-16 b37: created from Omnara
+- 2026-11-16 f-b60: statement widened minimally to the handoff written at compaction and to other field lists ("such as"); nanobot and Continuous Claude Sources lines moved here from the dropped compaction-keeps-working-state-handoff (verifier b60, logs 9231, 9301)

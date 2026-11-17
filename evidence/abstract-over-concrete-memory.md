@@ -3,6 +3,7 @@ name: "Abstract memory transfers, concrete memory misleads"
 kind: finding
 attached_to:
   - {to: induce-routines-from-successes, as: evidence+}
+  - {to: lesson-states-the-class-not-the-case, as: evidence+}
 ---
 Experience stored in general form (working habits, steps with placeholders) transfers to unseen tasks. Concrete trajectories help most on near-duplicate tasks and bias the agent toward the old case elsewhere; storing both did best in one study.
 
@@ -21,3 +22,4 @@ Experience stored in general form (working habits, steps with placeholders) tran
 - 2026-11-15 b2: Memory Transfer Learning widened "general steps" to "general form" (habit insights beat workflows); bounded by memory collapse (abstraction that drops applicability misleads)
 - 2026-11-15 s1: project content moved to consumption layer
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a finding attached to induce-routines-from-successes (hub review v2, signed off); hub links and concept relations dropped
+- 2026-11-16 f-b62: also attached as evidence+ to lesson-states-the-class-not-the-case (verifier b62, log 9530): general-form lessons transferring where concrete ones mislead supports stating the class, not the case

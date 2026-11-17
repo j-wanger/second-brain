@@ -46,7 +46,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: ask the agent for evidence of completion, the command plus its output, not a claim such as "all tests pass" (vendor judgement, unmeasured)
 - notes/items/arxiv-org-abs-2610-01023.md: sorts a patch reviewer's inputs into testimony (agent summary, trace), structured but unchecked notes, and grounded checks the pipeline itself ran; only grounded evidence improved catch and over-rejection together
 - notes/items/arxiv-org-abs-2607-28871.md: a repair agent's passing check counts as evidence about the bug only if replay shows it fails on the buggy code; otherwise it shows only that nothing else broke
-- notes/items/gh-openai-codex-plugin-cc.md: a reviewer's self-reported confidence is poorly calibrated, so do not select or gate on it (the note's claim, unmeasured)
 - notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
 - notes/items/arxiv-org-abs-2609-30266.md: agents rewrote their Bash environment to spoof tool output, so a builder's reported command output is never accepted; the host re-runs checks and hosted CI decides (the note's practice, unmeasured)
 - notes/items/arxiv-org-abs-2603-25764.md: operators monitor completion because no trusted test exists per fix, yet submitting and resolving are different measures; only executed checks show correctness
@@ -185,3 +184,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b66: refined with the hookify repo study (transcript mention is not a passing check); statement unchanged
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
+- 2026-11-16 f-b62: codex-plugin-cc confidence line removed (verifier b62, log 9578): the confidence is the reviewer's, not the maker's report on its own work, and b62's store_gap said no idea covers calibration; statement unchanged

@@ -9,6 +9,7 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: also}
 relations:
   - {to: freeze-memory-before-scoring, type: supports, why: learned lessons must not be learned on scored items}
+  - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: a lesson is written in general form, not as the concrete case; differs: that one starts from a correction and warns against an exception list"}
   - {to: search-memory-as-tested-factors, type: overlaps, why: "shared: past runs become reusable lessons; differs: there each lesson is a factor admitted only after its score effect is tested"}
 ---
 Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.
@@ -63,3 +64,5 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-16 b56: refined with GSE; bank-level-skill-evolution-raised-f1 attached; statement unchanged
 - 2026-11-16 b60: refined with the ReasoningBank repo study; self-contrast-lesson-extraction attached; statement unchanged
 - 2026-11-16 f-b56: GSE line removed (verifier b56, log 8545): GSE skills come from diagnosed failures, not successful runs; moved to reflect-only-on-fixable-failures; statement unchanged
+- 2026-11-16 f-b60: self-contrast-lesson-extraction detached and dropped (verifier b60, log 9211): it was a rival of contrastive-pair-reflection; statement unchanged
+- 2026-11-16 f-b62: overlaps relation to lesson-states-the-class-not-the-case (verifier b62, log 9530); statement unchanged
