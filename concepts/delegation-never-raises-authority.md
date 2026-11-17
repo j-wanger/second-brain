@@ -15,7 +15,9 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 
 ## Implementations
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's delegation contract states that delegation may preserve or reduce authority but never increase it, for multi-agent handoffs (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a relay agent approving for an away user picks only one-time options for low and normal risk, never allow-always, and never a high-risk one without the user's yes (unmeasured)
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique
 - 2026-11-17 b100: overlaps relation to agent-drafts-own-boundary-change added (OpenShell repo study); statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator relay rules; statement unchanged

@@ -22,6 +22,8 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: OpenAI's caching guide lists what breaks the prefix (model, tool names, descriptions, schemas and order, output schema, reasoning effort, verbosity, compaction, earlier content); routing hashes the first tokens, tool definitions included
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: Manus designs its loop around the KV-cache (no timestamp at the top, append-only context, deterministic JSON, manual cache breakpoints), citing $0.30 against $3 per million input tokens cached versus uncached (practitioner rule, unablated)
 - sources/repos/NousResearch__hermes-agent.md: Hermes Agent's AGENTS.md calls per-conversation caching sacred, with compression the one allowed break; its scorecard rejects compaction that keeps more text but breaks the cache more often
+- sources/repos/OpenHands__software-agent-sdk.md: condensation deliberately breaks the prompt cache, argued cheap when done regularly because each rebuild then stays small; the recent half stays verbatim (design rationale, unmeasured)
+
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
@@ -34,3 +36,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 b100: refined with the Hermes Agent repo study; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands software agent SDK condenser; statement unchanged
+- 2026-11-17 b101: constant-reminder-for-cached-providers (technique) attached from the planning-with-files repo; statement unchanged
+- 2026-11-17 b101: ledger-summary-no-free-text (technique) attached from the planning-with-files repo; statement unchanged
+- 2026-11-17 b101: constant-timestamps-before-injecting (technique) attached from the planning-with-files repo; statement unchanged

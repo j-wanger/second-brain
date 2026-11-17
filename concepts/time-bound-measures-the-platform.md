@@ -34,3 +34,4 @@ A test that bounds wall-clock time around process launches measures the operatin
 - 2026-11-16 b64: dev-drive-cut-windows-disk-time (evidence+) attached from runner-images issue 7320; statement unchanged
 - 2026-11-17 b78: count-launches-and-io-per-test (technique) attached from Node issue 66584; statement unchanged
 - 2026-11-17 b78: refined with Node PR 64698; statement unchanged
+- 2026-11-17 b101: hook-forks-blew-timeout (evidence+) attached from the planning-with-files repo; statement unchanged

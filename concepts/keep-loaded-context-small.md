@@ -68,6 +68,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/KenSuh__open-agent-harness.md: a session-start hook prints a short entry guide (rule locations, active leases, newest log entries) into each new session, while dispatched workers get nothing (unmeasured)
 - sources/repos/MiniMax-AI__mini-vela.md: before the judge reads a trajectory, tool outputs over 5000 characters and assistant text over 50000 are cut to head and tail halves with a truncation marker (unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: the root AGENTS.md warns contributors that it is injected into context on every interaction, and skills live in one harness-neutral directory (unmeasured)
+- sources/repos/OpenHands__extensions.md: prior review discussion and linked issues enter the reviewer prompt in priority order, acceptance criteria first, under a 30000-character cap (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -222,3 +223,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 f-b92: mcp_agent_mail_rust repository line removed (verifier b92, log 13604): the b84 line from the same repository already records the no-broadcast rule; statement unchanged
 - 2026-11-17 b99: refined with the mini-vela repo study; statement unchanged
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands extensions PR reviewer; statement unchanged
+- 2026-11-17 b101: fewer-registered-skills-cut-always-on-tokens (evidence+) attached from the planning-with-files repo; statement unchanged

@@ -33,6 +33,8 @@ Agents do not reliably let a newer fact override an older one, even with both in
 
 - sources/repos/Homy-Xu__MemTrace.md: recalled traces are admitted only after a state check: the recorded repository state still matches and no later correction trace supersedes them; a nearby file or symbol is not evidence (unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: a long-lived watcher reads the published payload version at each cycle start and, if newer than its own, stops without writing so the operator relaunches it (unmeasured)
+- sources/repos/OpenHands__extensions.md: a reused review conversation re-fetches mutable PR state before each verdict and ignores earlier findings or verdicts that state no longer supports (unmeasured)
+
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
 - 2026-11-15 b2: refined with PAHF; statement now says stale memory can be worse than none and allows replace as well as remove
@@ -63,3 +65,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 f-b89: verifier b89 (log 13297): Boucle line marked the case to avoid; its ranking keeps superseded entries in view, against retiring them before exposure; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the MemTrace repo study; reject-recall-on-scope-mismatch (technique) attached
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands PR reviewer skill; statement unchanged

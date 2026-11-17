@@ -54,6 +54,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/Balanov__verdict.md: Verdict labels each CLI call success, failure, blocked or unknown from command, exit code and output, because exit codes alone mislead before a retry, stop or completion claim
 - sources/repos/HKUDS__nanobot.md: nanobot fails over to a backup model only on rate limit, overload, timeout or quota, never on refusal, content filter or context length, and not once content has streamed (unmeasured)
 - sources/repos/HKUDS__nanobot.md: a scheduled result is saved before delivery, retries resend the saved text without rerunning the model, and a send of unknown outcome is not retried, since the service may have accepted it (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a failed liveness probe is recorded as a fact, not a termination signal; a session ends only when runtime and process are both clearly dead and recent activity agrees (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -163,3 +164,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b89: Implementations line from the verdict repo note
 - 2026-11-17 b94: refined with the nanobot repo note (two lines); statement unchanged
 - 2026-11-17 b97: hold-input-until-limit-reset and usage-limit-resume-capped-per-input (technique) attached from ccpocket; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator architecture doc; statement unchanged

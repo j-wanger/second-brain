@@ -23,6 +23,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: session memory replaced by agent-maintained Markdown docs (standing rules, a doc catalog, a code map) reviewed in git; the loop becomes consult, build, update (unmeasured)
 - notes/items/arxiv-org-abs-2605-08435.md: repos commit generated agent rule files, and one runs a generated-files guard before every edit so they are not hand-edited (unmeasured)
 - sources/repos/MSR-Orchard__execcritic.md: ExecCritic's README says batch_resolve does not validate or persist sanitization status, while the code raises on failure and records it: hand-written detail lagged the code (the case to avoid, unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: generated contracts and their source win over prose docs for implemented behaviour, and hard rules in the instruction file are enforced by tests (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -41,3 +42,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 b64: busy-skills-carry-project-files (evidence+) attached from the skill-evolution mining study; statement unchanged
 - 2026-11-17 b82: refined with the coding-agent configuration dataset; statement unchanged
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator documentation map; statement unchanged

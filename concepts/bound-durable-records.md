@@ -31,3 +31,4 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b97: bounded-load-reopened-huge-session (evidence+) attached from ccpocket; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
+- 2026-11-17 b101: tool-output-dominates-event-storage (evidence+) attached from the OpenHands software agent SDK; statement unchanged

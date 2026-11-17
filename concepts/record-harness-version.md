@@ -162,3 +162,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
 - 2026-11-17 b98: perf-harness-doubled-expert-matches (evidence+) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged
+- 2026-11-17 b101: planning-skill-effect-differs-by-runner (evidence+) attached from the planning-with-files repo; statement unchanged

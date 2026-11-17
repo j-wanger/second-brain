@@ -75,6 +75,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/MicTx__spec-harness.md: gates read disk state and command exit codes, never intent; scripts aim at a model that forgets and miscounts, leaving deception to host permissions and human review (unmeasured)
 
 - sources/repos/OpenHands__OpenHands.md: setup helpers never count as proof that the UI path works, and no route interception or mocked model response may make a live check pass (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a bug-triage agent keeps the human report apart from what it found, labels its material agent-collected evidence, and marks hypotheses as unconfirmed (unmeasured)
+
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -234,3 +236,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b99: refined with the foreman repo study; statement unchanged
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator bug-triage skill; statement unchanged

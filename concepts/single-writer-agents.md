@@ -33,6 +33,9 @@ When several agents work on one task, only one of them changes the work. Each ac
 - sources/repos/EveryInc__compound-engineering-plugin.md: only the orchestrator writes product files; first-phase subagents write to per-run scratch only and never touch tracked paths (unmeasured)
 - sources/repos/Fission-AI__OpenSpec.md: after implementation three independent reviewers run in parallel and none edits; only then a serial simplify pass edits, since it changes the working tree (unmeasured)
 - sources/repos/KaituoZhang__AsynCodeBench.md: the online manager never writes to the integrated repository or worker worktrees; it edits a private worktree and the harness validates, commits and fast-forwards each patch (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: switching a session between controllers freezes input, drains to a turn boundary, records a checkpoint, closes the source before attaching the target, and verifies replay reaches the checkpoint (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a chat front-end agent relays to the project's one live orchestrator and never starts workers itself, since the orchestrator has more context (unmeasured)
+- sources/repos/OthmanAdi__planning-with-files.md: the plan file is user-owned and agents never edit it; sub-agent returns go to a progress log, and the stop gate never runs commands written in the plan (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -66,3 +69,6 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 b97: refined with AsynCodeBench; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator handoff research; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator relay rules; statement unchanged
+- 2026-11-17 b101: refined with the planning-with-files agent rules; statement unchanged

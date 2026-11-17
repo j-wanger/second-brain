@@ -8,6 +8,8 @@ Give a mutating tool an optional idempotency key: a retry with the same key and 
 
 ## Sources
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: send_message in messaging.rs; replay is flagged idempotent_replay; read, not run
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a mid-turn steer carries a client message id; after an uncertain result the caller reuses it and gets the recorded outcome without a second delivery; unmeasured
 
 ## History
 - 2026-11-17 b92: created from the mcp_agent_mail_rust repo study
+- 2026-11-17 b101: Sources line from the agent-orchestrator send command

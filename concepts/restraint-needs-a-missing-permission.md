@@ -34,6 +34,8 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: docs that ask the model not to read files did not stop an agent sending private keys to providers; the author asks for an OS-level sandbox (anecdote)
 - sources/repos/METR__inspect-agents.md: METR's escalation card tells any AI agent or script reading it not to approve, reject or terminate unless a human told it to; a text notice only, unmeasured
 - sources/repos/MykytaStel__repopilot.md: RepoPilot's AGENTS.md tells any agent never to skip, delete or loosen a test or add a suppression only to make a check pass, a text rule its stop-time review backs (unmeasured)
+- sources/repos/OpenHands__software-agent-sdk.md: a code-explorer sub-agent gets the full terminal tool and is kept read-only only by its prompt, not by a tool restriction (the case to avoid, unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a design record says reviewer CLIs with shell escapes cannot be made read-only by prompt text or launch flags, so the runtime refuses isolation it cannot prove (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -91,3 +93,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b98: refined with the METR inspect-agents repo study; statement unchanged
 - 2026-11-17 b98: admin-folder-prohibition-zeroed-most (evidence- and evidence+) attached from the Hack-Verifiable Environments repo; rewording proposed; statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands software agent SDK code-explorer preset; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator reviewer gateway record; statement unchanged

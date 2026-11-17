@@ -13,7 +13,10 @@ Applied to shortened context: in one study LLM summaries drew fewer re-reads of 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2609-26779.md: CliffCompaction's authors read fewer re-reads under LLM summaries as the summary satisfying the agent; the note applies it to briefs and handoffs: paths and exact commands to re-run, not prose summaries of file contents (inferred)
+- sources/repos/OpenHands__extensions.md: each shortened patch is annotated inline so the reviewer can tell a short patch from no patch, and told where to read the rest (design rationale, unmeasured)
 
 ## History
 - 2026-11-17 b81: created from CliffCompaction; a child of small-always-loaded-layer, which says on-request fetch works only if the agent fetches; this adds that a summary suppresses the fetch and an explicit gap triggers it
 - 2026-11-17 f-b81: statement hedged (verifier b81, log 12328): the satisfying mechanism is the authors' reading of a re-read count, and fewer re-reads are equally explained by the summary holding what was needed; the pointers prescription is the note's inference
+- 2026-11-17 b101: patch-cuts-point-to-the-rest (technique) attached from the OpenHands extensions repo; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands extensions PR reviewer; statement unchanged

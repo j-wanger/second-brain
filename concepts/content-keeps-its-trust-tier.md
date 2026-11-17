@@ -38,6 +38,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/METR__inspect-agents.md: second study of the monitor: only harness-written turn tags mark provenance; reserved tags in agent text are escaped, not stripped, and some monitor models still followed an escaped forged turn (observed, unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: maintenance agents treat repository text, comments and tool output as data; third-party feedback counts only when the PR author or a maintainer acknowledges its specific details (unmeasured)
 - sources/repos/Nukesor__pueue.md: pueue's AGENTS.md labels its text a SYSTEM PROMPT instruction telling any reading agent to mark generated code unless the user ticks a box; file text claiming the system's voice (unmeasured)
+- sources/repos/OpenHands__critic-rubrics.md: before a judge reads a trajectory, tool results become user-role messages prefixed with the tool name, so tool output speaks in the user's voice, labelled only by a prefix (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -72,3 +73,5 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b98: refined with a second METR inspect-agents study; statement unchanged
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
 - 2026-11-17 b100: refined with the pueue repo study; statement unchanged
+- 2026-11-17 b101: refined with the critic-rubrics trajectory converter; statement unchanged
+- 2026-11-17 b101: strip-control-chars-before-pasting (technique) attached from the agent-orchestrator repo; statement unchanged

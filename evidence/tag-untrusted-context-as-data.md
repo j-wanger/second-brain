@@ -8,6 +8,8 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 
 ## Sources
 - sources/repos/DaoyuanLi2816__RepoGuardBench.md: defense D1 in registry.py
+- sources/repos/OpenHands__extensions.md: the QA prompt wraps PR description, diff, repo guidance and execution output in UNTRUSTED_CONTENT tags and states the task before them; unmeasured
 
 ## History
 - 2026-11-17 b91: created from the RepoGuardBench repository; the effect is in tags-and-gate-cut-injection and spotlighting-line-no-effect
+- 2026-11-17 b101: Sources line from the OpenHands QA plugin
