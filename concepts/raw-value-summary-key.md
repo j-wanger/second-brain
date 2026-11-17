@@ -30,3 +30,6 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b30: each-fixed-context-policy-fails (evidence+) attached from Context Language Models; statement unchanged
 - 2026-11-16 b31: refined with backpass; statement unchanged
 - 2026-11-16 b40: refined with Memory Tax; raw-rag-beat-memory-systems, memory-construction-lost-facts, memory-needs-more-retrieval-rounds and distilled-lessons-below-no-memory (evidence+) and experiential-memory-beat-raw-on-tau2 (evidence-) attached; statement unchanged (signed off; scoping it is left to the owner)
+- 2026-11-16 b51: viewer-returns-line-ranges (technique) attached from SWE-Edit; statement unchanged
+- 2026-11-16 b51: handoff-view-failure-modes (evidence+) attached from Handoff Debt; statement unchanged
+- 2026-11-16 b51: trajectory-summary-hurt-monitor (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged

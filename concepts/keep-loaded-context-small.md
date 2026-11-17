@@ -110,3 +110,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (uniform neglect); statement unchanged
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (the authors' own file grew); statement unchanged
+- 2026-11-16 b51: short-skill-raised-resolution (evidence+) attached from TDAD; statement unchanged

@@ -16,3 +16,4 @@ One call that must both solve a task and obey a strict output format splits its 
 
 ## History
 - 2026-11-16 b48: created from Aider's architect/editor post; overlaps answers-code-reads-go-through-typed-tools, which holds the format-cost evidence for answers code reads but not the split itself
+- 2026-11-16 b51: view-edit-helpers-cut-cost-raised-resolve and edit-helper-cut-format-errors (evidence+) attached from SWE-Edit; statement unchanged

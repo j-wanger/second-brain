@@ -29,6 +29,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-decisions-as-made
 - score-each-demand
 - score-final-state
+- score-resumption-after-handoff
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
 - test-defenses-against-adaptive-attackers

@@ -57,3 +57,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b49: Implementations line and six findings and techniques from Self-Debugging; statement unchanged
 - 2026-11-16 b49: child debug-from-runtime-facts created from LDB; statement unchanged
 - 2026-11-16 b50: refined with Meta's agentic program repair paper (counted line); test-feedback-after-edit-raised-repair attached; statement unchanged
+- 2026-11-16 b51: impacted-test-feedback-cut-regressions (evidence+) and grepable-file-to-test-map (technique) attached from TDAD; statement unchanged
+- 2026-11-16 b51: one-shot-self-skills-barely-beat-none (evidence+) attached from CoEvoSkills; statement unchanged
+- 2026-11-16 b51: no-test-runs-barely-moved-resolve (evidence-) attached from To Run or Not to Run; statement unchanged
+- 2026-11-16 b51: stronger-model-feedback-no-help (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged

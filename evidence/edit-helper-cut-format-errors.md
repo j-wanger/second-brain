@@ -1,0 +1,13 @@
+---
+name: An edit helper mostly removed format errors
+kind: finding
+attached_to:
+  - {to: separate-solving-from-formatting, as: evidence+}
+---
+Across three other main models (100 tasks, 2 runs each), an edit helper raised edit success from 76-82% to 94-96% and resolve by 1.6 to 4.1 pp; the largest effect was on format errors, not on solving.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-26102.md: SWE-Edit Table 2
+
+## History
+- 2026-11-16 b51: created from SWE-Edit

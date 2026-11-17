@@ -22,3 +22,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b48: bounded with Google's Flakiness Debugger paper; statement unchanged
 - 2026-11-16 b50: refined with AgentDebug; critical-step-detection-weak and earliest-error-labels-moderate-agreement (evidence-) and module-grouped-error-taxonomy (technique) attached; statement unchanged
+- 2026-11-16 b51: decisive-error-before-lock-in-before-signal (evidence+) and recoverability-replay (technique) attached from Failure as a Process; statement unchanged

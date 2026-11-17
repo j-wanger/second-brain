@@ -67,3 +67,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b49: Implementations line from Anthropic's writing-tools post; statement unchanged
 - 2026-11-16 b49: Implementations line from Is Self-Repair a Silver Bullet; statement unchanged
+- 2026-11-16 b51: fitted-audit-rules-matched-all (evidence+) attached from Building to the Test; statement unchanged

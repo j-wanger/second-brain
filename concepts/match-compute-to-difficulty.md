@@ -13,9 +13,12 @@ The best way to spend extra inference compute (parallel samples, search against 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2408-03314.md: Snell et al. bin MATH questions by the base model's own pass rate and pick beam search, best-of-N or revision per bin, with the pick cross-validated
+- notes/items/arxiv-org-abs-2607-19338.md: CodeRescue chooses per failure among repair from the error, a different-approach restart and escalation to a stronger model, rather than always escalating (paper withdrawn)
 
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
 - 2026-11-16 b18: strong-plans-cheap-implements and cheap-model-until-stall (technique) attached from FrugalEvo; statement unchanged
 - 2026-11-16 b43: evidence attached from CR-Bench-v2; statement unchanged
 - 2026-11-16 f-b43: 2611-02566 line removed (verifier b43, log 6243): a fixed second pass on every review is not choosing compute per task, and the result is already the finding second-review-pass-gain-shrank-on-strong-model; statement unchanged
+- 2026-11-16 b51: small-model-helper-enough (evidence+) attached from SWE-Edit; statement unchanged
+- 2026-11-16 b51: refined with CodeRescue; four findings and two techniques attached; statement unchanged

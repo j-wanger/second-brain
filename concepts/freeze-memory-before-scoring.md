@@ -21,6 +21,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/danluu-com-agentic-testing.md: Dan Luu's setup: a health-check helper agent sometimes leaked held-out tests mid-eval (the case to avoid)
 - notes/items/arxiv-org-abs-2603-28052.md: Meta-Harness searches harnesses on the same 89 tasks it reports, with manual and regex leakage audits (the case to avoid)
 - +13 more like these: notes/items/arxiv-org-abs-2608-07645.md; notes/items/arxiv-org-abs-2603-02766.md (avoid); notes/items/arxiv-org-abs-2603-00520.md (inferred); notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md (leftover pytest cache named hidden tests, avoid); notes/items/arxiv-org-abs-2607-26819.md (workspace rebuilt so the fix cannot leak); notes/items/gh-gepa-ai-gepa.md (reflection invites domain facts into evolved text, inferred); notes/items/gh-stryker-mutator-mutation-testing-elements.md (mutation report kept out of agent-visible files); notes/items/arxiv-org-abs-2608-08311.md (prompt forbids benchmark lookup; trajectories audited); notes/items/gh-msr-orchard-execcritic.md (tests frozen without gold labels); notes/items/gh-r2e-gym-r2e-gym.md (issue writer sees fix and hidden tests, avoid); notes/items/arxiv-org-abs-2407-21787.md (unmeasured); notes/items/gh-infini-ai-lab-hermit.md (streaming on test questions, avoid); notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md
+- notes/items/arxiv-org-abs-2604-01687.md: CoEvoSkills feeds the hidden oracle's pass/fail bit into skill evolution and stops at reward 1.0 on the verifier that then scores it (the case to avoid, inferred from the README)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -67,3 +68,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b27: statement-cites-events-not-fix (technique) attached from SessionFarmer; statement unchanged
 - 2026-11-16 b30: grader-verdict-tripwire (technique) attached from Harness^2; statement unchanged
 - 2026-11-16 b30: few-memory-cards-did-most-harm (evidence+) attached from MemUse; statement unchanged
+- 2026-11-16 b51: refined with CoEvoSkills; statement unchanged

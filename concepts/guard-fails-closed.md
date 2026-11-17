@@ -39,6 +39,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a hook that exits 0 on any error suits advice, not a guard (unmeasured)
 
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: the default leak exit code equals the real-error code, so a wrapper cannot tell found from broke (the case to avoid)
+- notes/items/arxiv-org-abs-2608-06701.md: LivePlan's advisor falls back from tagged plan to raw reply to fixed text, which suits advice; a reviewer verdict needs the opposite, failing closed on an unparseable reply (unmeasured)
+
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -150,3 +152,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 f-b45: gitleaks 2129 shared exit code added as the case to avoid (verifier b45, log 6597), moved from exit-codes-split-terminal-from-broken; statement unchanged
 - 2026-11-16 f-b46: agentsview line removed (verifier b46, log 6639): a provenance-stamping hook guards nothing, so its no-op is not a guard failing open; statement unchanged
+- 2026-11-16 b51: refined with LivePlan; statement unchanged

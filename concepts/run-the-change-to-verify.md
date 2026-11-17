@@ -13,6 +13,8 @@ Reading a change, by a person or a model, cannot show how it behaves when run. S
 
 ## Implementations
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
+- notes/items/arxiv-org-abs-2604-19049.md: Refute-or-Promote's mandatory empirical gate: no candidate bug reaches disclosure without a running test or proof of concept
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
+- 2026-11-16 b51: refined with Refute-or-Promote; one-executed-test-beat-unanimous-reviewers (evidence+) and proof-of-concept-measured-itself (evidence-) attached; statement unchanged
