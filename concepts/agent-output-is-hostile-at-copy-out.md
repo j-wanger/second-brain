@@ -17,9 +17,11 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - notes/items/gh-openhands-openhands.md: the note reads the agent server's export rules (no symlinks, regular files only, .git credentials dropped) as a spec for copying output out safely (unmeasured)
 - notes/items/gh-dagger-container-use.md: single-file export gained its absolute and parent-path check only after a reported traversal bug (the case to avoid)
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: the default direct mode mounts the host folder read-write, and the vendor's docs warn the agent can plant git hooks, Makefile or package.json scripts that later run on the host (the case to avoid)
+- notes/items/gh-betterleaks-betterleaks.md: Betterleaks' git source reads objects in-process and never runs git, hooks or textconv, so a scanned repository cannot run its own programs during the scan (unmeasured)
 
 ## History
 - 2026-11-16 f-b22: created (verifier b22, missed item: Sandcastle, NanoClaw and OpenHands each say the host must treat agent output as hostile at copy-out, and no statement covered it; the five copy-out techniques stay where b21 and b22 put them until their unclear verdicts are settled)
 - 2026-11-16 b36: validated-write-requests (technique) attached from gh-aw; statement unchanged
 - 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged
 - 2026-11-16 b54: agent-works-on-private-clone (technique) attached from Docker's microVM sandboxes post; statement unchanged
+- 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged

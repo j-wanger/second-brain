@@ -24,6 +24,8 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/arxiv-org-abs-2305-16291.md: a rewritten skill keeps its name, old versions pile up on disk, and nothing removes bad skills (the case to avoid)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: each lesson carries an outcome mark (pending, helped, no-effect, harmful, encoded), set by hand (inferred); up to 8 newest pending or helped lessons go above the next brief
 - notes/items/gh-google-research-reasoning-bank.md: the bank has no consolidation, deduplication, decay or pruning and only grows, so it drifts and duplicates (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2611-04456.md: a skill edited often may be useful or broken; without task outcomes edit counts do not show value (unmeasured)
+- notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor's rules docs advise adding a rule only after the agent makes the same mistake repeatedly (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -62,3 +64,5 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6995: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-fix-b51: the note's hedge restored on the dori line, 'set by hand (inferred)' (verifier fix-b51, log 8192); statement unchanged
 - 2026-11-16 b60: refined with the ReasoningBank repo study; statement unchanged
+- 2026-11-16 b64: refined with the skill-evolution mining study; skill-keep-or-cut-by-reads-and-edits (technique) attached; statement unchanged
+- 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged

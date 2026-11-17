@@ -36,3 +36,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 b56: refined with the spec-driven development study; specs-full-of-implementation-detail attached; statement unchanged
 - 2026-11-16 b58: refined with Codified Context; doc-drift-warning-at-session-start and codified-context-usage-and-upkeep attached; statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
+- 2026-11-16 b64: busy-skills-carry-project-files (evidence+) attached from the skill-evolution mining study; statement unchanged

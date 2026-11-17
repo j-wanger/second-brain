@@ -9,6 +9,8 @@ In raw-window memory retrieval, removing the cross-encoder reranker cut the scor
 ## Sources
 - notes/items/gh-litmeb-raw-rag.md: paper ablation as given in the README, not reproduced; the note adds that more depth is not always better
 - conflicts with: top-one-memory-beat-top-four
+- notes/items/arxiv-org-abs-2610-30755.md: table 5: no reranker cost 3.9 points, top-1 cost 11.7, top-120 cost 14.6; top-k 5 to 60 and chunk size 128 to 1024 barely mattered
 
 ## History
 - 2026-11-16 b60: created from the RAW-RAG repo study
+- 2026-11-16 b64: Sources line from the RAW-RAG paper note

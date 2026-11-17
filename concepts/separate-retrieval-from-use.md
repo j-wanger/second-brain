@@ -74,3 +74,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b51: decisive-errors-mostly-epistemic and signals-seen-alike-acted-on-unlike (evidence+) attached from Failure as a Process; statement unchanged
 - 2026-11-16 b54: failures-after-reaching-the-code,stage-from-trace-against-patch,unsurviving-edit-count attached from TRAJEVAL; statement unchanged
 - 2026-11-16 b59: refined with ARCBench; statement unchanged
+- 2026-11-16 b64: memory-systems-differ-in-coverage (evidence+) and coverage-utilization-split (technique) attached from the RAW-RAG paper note; statement unchanged

@@ -27,6 +27,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-garrytan-gbrain.md: skill routing reads each skill's frontmatter triggers; the resolver table is only a readable copy, not the routing source (unmeasured)
 - notes/items/gh-tigerless-labs-agent-memory.md: memory lives as one Markdown file per item; the full-text index is a cache, and a test pins that deleting and rebuilding it works
 - notes/items/gh-zhen-bo-smell-check.md: dismissed audit findings stay in the record with a removal reason, so the auditor's dismissals can be checked later (unmeasured)
+- notes/items/anthropic-com-engineering-managed-agents.md: the session event log is not the context window; the harness reads positional slices, and compaction applies only on the way into the window, so the log is never replaced (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -76,3 +77,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b60: refined with gbrain; summary-over-append-only-timeline attached; statement unchanged
 - 2026-11-16 b61: refined with tigerless-labs/agent-memory; statement unchanged
 - 2026-11-16 f-b57: refined with smell-check's removal reason on dismissed findings, moved from raw-findings-kept-before-grouping (verifier b57, log 8766); statement unchanged
+- 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
+- 2026-11-16 b64: run-record-in-its-commit (technique) attached from the datalad run manual; statement unchanged

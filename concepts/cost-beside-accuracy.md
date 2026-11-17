@@ -106,3 +106,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b57: refined with Superpowers; statement unchanged
 - 2026-11-16 b59: refined with the prompt-induced waste benchmark; statement unchanged
 - 2026-11-16 f-b57: superpowers line removed (verifier b57, log 8728): assigning model tiers by role does not report cost beside accuracy; moved to small-model-for-narrow-helpers; statement unchanged
+- 2026-11-16 b64: adversarial-review-gain-at-4x-tokens (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
+- 2026-11-16 b64: healthy-code-fewer-turns-per-finding (evidence+) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-16 b64: memory-ingest-cost-vs-raw-index (evidence+) attached from the RAW-RAG paper note; statement unchanged

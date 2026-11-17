@@ -197,3 +197,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 f-b54: red-green-phrase dropped into test-admission-gate (verifier b54, log 8093): fail-first is the weak check this idea warns overrates a checker; statement unchanged
 - 2026-11-16 f-b54: crash-kills-hid-stripped-body (evidence-) attached, split from implicit-kills-without-asserts (verifier b54, log 8158); statement unchanged
 - 2026-11-16 f-fix-b51: claude-code-guardrails line marked as the case to avoid (verifier fix-b51, log 8203): failing the unfixed state alone is the one-sided check the statement warns about; statement unchanged
+- 2026-11-16 b64: unit-tests-caught-few-unsafe-refactors (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
+- 2026-11-16 b64: evidence-skeptic-passed-canaries (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
+- 2026-11-16 b64: replay-scanner-on-labelled-history (technique) attached from the skill-evolution mining study; statement unchanged

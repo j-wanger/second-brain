@@ -10,6 +10,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 - cap-parallel-agents-at-the-constraint
 - deliver-messages-when-agent-idle
 - fan-out-only-for-separable-work
+- merge-gate-placement-by-merge-rate
 - parallel-tasks-collide-in-shared-files
 
 ## History

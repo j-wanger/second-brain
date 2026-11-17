@@ -40,3 +40,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 f-b52: failure-memory-arms-on-retry moved to verbal-reflection-on-failure (verifier b52, log 7864): retry memory, not retrieval; statement unchanged
 - 2026-11-16 b59: refined with pi-context-prune; statement unchanged
 - 2026-11-16 b60: refined with RAW-RAG; raw-windows-beat-extracted-memory and naive-raw-rag-first-in-six-of-seven attached; statement unchanged
+- 2026-11-16 b64: memory-systems-differ-in-coverage (evidence+) attached from the RAW-RAG paper note; statement unchanged

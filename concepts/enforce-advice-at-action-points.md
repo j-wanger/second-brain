@@ -9,6 +9,7 @@ relations:
   - {to: checks-judged-by-action, type: supports, why: "this judges whether a placed check gets acted on"}
   - {to: separate-retrieval-from-use, type: supports, why: the gap between having a rule and obeying it is the use half}
   - {to: feedback-names-the-failure, type: supports, why: a failed check returns the broken rule for repair}
+  - {to: merge-gate-placement-by-merge-rate, type: supports, why: "a pre-merge gate is a check at the action point that sends work back to its author"}
 ---
 An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.
 
@@ -63,6 +64,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: Huntley reports compliance went to ten out of ten after the move; no run count, no baseline, no code (anecdote, unmeasured)
 - bound: notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a check that sends work back must finish in seconds (no slow test suites in a commit hook) and must let the agent stop and report when it cannot fix the error (unmeasured)
 - notes/items/anthropic-com-engineering-advanced-tool-use.md: keep always-on posture loaded and move each rule that binds one action (push, land, post, launch) into that action's guard or launcher, which speaks again at each action and survives compaction (inferred, unmeasured)
+- notes/items/anthropic-com-engineering-managed-agents.md: since compaction is lossy, each guard reads authoritative state (git, a build ledger) at the moment it acts, instead of relying on practices carried in context (unmeasured)
+- notes/items/blog-exe-dev-replace-your-ci.md: post-merge CI reports a break after the agent's context is gone, so a human inherits it; the post moves every check before merge, where the writing agent can act (unmeasured; the company sells VMs)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -213,3 +216,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b61: refined with Willison's quote of Geoffrey Huntley; statement unchanged
 - 2026-11-16 b61: bound added from Willison's quote of Geoffrey Huntley; statement unchanged
 - 2026-11-16 b61: refined with Anthropic's advanced tool use post; statement unchanged
+- 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
+- 2026-11-16 b64: refined with the exe.dev merge-queue post; all-tests-before-merge-no-daily-tier (technique) attached; statement unchanged
+- 2026-11-16 b64: supports relation from merge-gate-placement-by-merge-rate (Anthropic source-control post); statement unchanged

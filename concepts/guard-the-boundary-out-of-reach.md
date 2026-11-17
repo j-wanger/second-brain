@@ -60,6 +60,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-promtengineer-context-rot-lab.md: grading ran in the agent's own workspace against a fake driver the agent could edit (the case to avoid; not seen to matter at this scale)
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a commit hook stays advisory, since the agent can pass --no-verify (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2611-05094.md: in an instruction-enforced spec workflow the constrained worker mostly obeyed while the orchestrator that ran and judged its own scope check did not; the authors propose tool-run checks with a stop the model cannot pass
+- notes/items/gh-betterleaks-betterleaks.md: an inline allow marker suppresses a scanner finding, and the agent writing the code can add it itself; turn markers off for agent-written code (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -171,3 +172,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
 - 2026-11-16 b60: refined with context-rot-lab; statement unchanged
 - 2026-11-16 b61: refined with Willison's quote of Geoffrey Huntley; statement unchanged
+- 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged

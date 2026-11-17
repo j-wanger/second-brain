@@ -47,3 +47,4 @@ Score a cleanup on both sides: the bad entry no longer acts as guidance, and eve
 - 2026-11-16 b50: refined with TestPrune; statement unchanged
 - 2026-11-16 b54: kill-set-diff-base-to-tip (technique) attached from Test Double's mutation-testing post; statement unchanged
 - 2026-11-16 b61: refined with knip's production mode docs; statement unchanged
+- 2026-11-16 b64: removed-memory-panel-left-injection (evidence+) and cut-context-reader-with-writer (technique) attached from the Cursor Memories thread; statement unchanged

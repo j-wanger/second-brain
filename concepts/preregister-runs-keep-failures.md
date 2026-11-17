@@ -75,3 +75,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 f-b39: Kiro entry taken back out: the body is at its 250-word cap and no own line can be shortened; statement unchanged
 - 2026-11-16 b52: refined with the failure-memory study; statement unchanged
 - 2026-11-16 b59: refined with MemoryTax; statement unchanged
+- 2026-11-16 b64: stop-reason-sensitivity-check (technique) attached from the CodeHealth token-cost study; statement unchanged

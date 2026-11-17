@@ -21,3 +21,4 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-16 b49: created from Anthropic's multi-agent systems survey; no idea covered correlated failure of same-model swarms
 - 2026-11-16 b54: many-same-lineage-reviewers-missed (evidence+) attached from Surge AI's harness benchmark; statement unchanged
 - 2026-11-16 b57: refined with the Agentless repo study; statement unchanged
+- 2026-11-16 b64: second-same-model-reviewer-added-little (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged

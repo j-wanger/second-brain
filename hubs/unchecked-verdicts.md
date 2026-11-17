@@ -8,6 +8,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 
 ## Ideas
 - agree-done-before-work
+- approximate-toward-the-cheap-error
 - behaviour-coverage-against-intent
 - bind-check-to-hash
 - brief-generators-by-fault-family

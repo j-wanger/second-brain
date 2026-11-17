@@ -27,3 +27,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 m-b51: union-merge damage repaired: a second History section and a duplicated created line removed, and the b54 Willison line moved back under Implementations; statement unchanged
 - 2026-11-16 f-b55: refined with S*, moved from the dropped judge-on-executed-outputs with its technique and finding (verifier b55, logs 8409, 8410, 8413); statement unchanged
+- 2026-11-16 b64: reading-missed-selection-boundary-bugs (evidence+) attached from the Zed CI refactor study; statement unchanged

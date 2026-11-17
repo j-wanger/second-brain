@@ -8,6 +8,7 @@ hubs:
   - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back to a pass; differs: here the failed check is a guard before an irreversible action, so the safe default is to block"}
+  - {to: approximate-toward-the-cheap-error, type: overlaps, why: "shared: an imperfect check is built to fail on the safe side; differs: this one covers a guard that cannot compute its input, that one the direction a working approximation errs"}
 ---
 Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.
 
@@ -51,6 +52,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: a check that cannot run must report so, or a builder reports green on nothing (unmeasured)
 - notes/items/gh-yujunzhou-tellonce.md: rule evaluation returns no violations unless a test variable forces one, so the shipped hook blocks nothing (the case to avoid; read in code)
 - notes/items/gh-yujunzhou-tellonce.md: malformed stdin, a child session, missing jq or any exception exits 0 (the case to avoid)
+- notes/items/gh-betterleaks-betterleaks.md: Betterleaks skips a blob over 64 MiB with a warning yet counts the scan as complete (the case to avoid)
+
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -177,3 +180,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7050: the hook that blocks nothing, logged as a Sources line on replay-real-payloads-through-guard and never written, held here as the case to avoid); statement unchanged
 - 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7051: fail-open on every error, logged on grader-surfaces-uncertainty and never written); statement unchanged
 - 2026-11-16 f-fix-b51: the host exit-code cause removed from the claude-code-guardrails line; the note gives no mechanism (verifier fix-b51, log 8201); statement unchanged
+- 2026-11-16 b64: overlaps relation to approximate-toward-the-cheap-error (DeFlaker study note); statement unchanged
+- 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
+- 2026-11-16 b64: merge-base-diff-empty-on-main (evidence+) and selector-push-and-empty-diff-fixture (technique) attached from the Zed CI refactor study; statement unchanged

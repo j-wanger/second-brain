@@ -24,3 +24,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-16 b54: consensus-file-hint-directional attached from TRAJEVAL; statement unchanged
 - 2026-11-16 b56: refined with the branched harness search paper; statement unchanged
 - 2026-11-16 b60: refined with the Terminal-Bench 2 artifact study; researched-plan-fixed-right-place attached from the HumanLayer essays; statement unchanged
+- 2026-11-16 b64: refactoring-finds-rose-with-type-and-scope (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged

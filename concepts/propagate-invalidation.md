@@ -33,3 +33,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 f-b40: typed-versioned-record-names (technique) attached, moved from answers-code-reads-go-through-typed-tools (verifier b40, log 5729); statement unchanged
 - 2026-11-16 b54: refined with Ledger; state-view-rebuilt-each-step (technique) and execution-state-layer-raised-resolve (evidence+) attached; statement unchanged
 - 2026-11-16 f-b56: refined with GSE's dependency-breaking argument, moved from localize-the-edit-site (verifier b56, log 8535); statement unchanged
+- 2026-11-16 b64: cache-version-hashes-paths-and-os (technique) attached from the actions/cache study; statement unchanged

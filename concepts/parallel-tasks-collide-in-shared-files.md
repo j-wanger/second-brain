@@ -10,6 +10,7 @@ relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers conflict because each acts without the others' changes; differs: separate tasks on one repository, not several agents on one task"}
   - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs are rebuilt, not committed; differs: here the cost of committing them is merge conflicts between parallel changes"}
   - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the check must run on the merged commit"}
+  - {to: merge-gate-placement-by-merge-rate, type: overlaps, why: "shared: many agents merging into one repository; differs: this one is about conflicts at merge, that one about where tests run as merges grow"}
 ---
 When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.
 
@@ -69,3 +70,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, missed item: the git add -A incident); statement unchanged
 - 2026-11-16 f-b52: ParallACT line cut to the inferred remedy in general words (verifier b52, log 7884): the measured result is sequential-handoff-beat-parallel-channels, and 'lanes' is a project term; statement unchanged
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
+- 2026-11-16 b64: overlaps relation to merge-gate-placement-by-merge-rate (Anthropic source-control post); statement unchanged

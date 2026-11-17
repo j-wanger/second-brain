@@ -14,6 +14,7 @@ When history fits in the window, sending all of it is usually more accurate than
 - notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 full-context backend (truncated at 102k) beats rewrite and RAG memory for most strong models
 - notes/items/arxiv-org-abs-2606-30306.md: always-on survey cites naive recent history beating several purpose-built memory systems (no effect sizes given)
 - conflicts with: rag-ties-full-context
+- notes/items/arxiv-org-abs-2610-30755.md: full context beat all 12 memory systems and raw retrieval on MEME with one reader, by about 20 points
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -23,3 +24,4 @@ When history fits in the window, sending all of it is usually more accurate than
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; secondhand, unquantified support
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a finding attached to keep-loaded-context-small (hub review v2, signed off); hub links and concept relations dropped
 - 2026-11-16 b11: conflicts-with line added for rag-ties-full-context (MemDelta)
+- 2026-11-16 b64: Sources line from the RAW-RAG paper note

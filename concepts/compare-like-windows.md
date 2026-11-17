@@ -15,3 +15,4 @@ Count a change to a live system as effective only when its before and after wind
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6936): the b47 store_gap said no idea states it, which makes it new, not an attach to ablation-ladder (adding ingredients one at a time, not comparable windows); before-after-windows-must-match moved here
+- 2026-11-16 b64: security-commits-rarely-cut-scanned-risk (evidence+) attached from the skill-evolution mining study; statement unchanged

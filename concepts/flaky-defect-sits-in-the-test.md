@@ -15,3 +15,4 @@ A flaky test's defect usually sits in the test itself, not in the code under tes
 
 ## History
 - 2026-11-16 f-b41: created from the JavaScript flaky-test study (verifier b41, log 5603): the b41 log's store_gap said no idea covers where flaky-test defects sit, so the outcome is new, not attach to the nearest timing idea; flaky-fixes-mostly-test-only attached
+- 2026-11-16 b64: place-dependent-reds-passed-pre-merge (evidence+) attached from the exe.dev merge-queue study note; statement unchanged
