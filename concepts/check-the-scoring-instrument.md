@@ -47,6 +47,10 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: a run that exits 0 but leaves an empty trace or missing metadata is relabelled a silent failure (rc 90); each run gets a fresh non-root container
 - sources/repos/R2E-Gym__R2E-Gym.md: the execution-free verifier gathers scores in completion order and zips them with trajectories in input order, so a probability can attach to the wrong trajectory (the case to avoid)
 - sources/repos/SohailTSM__Requirements-as-the-Oracle.md: hand-written reference plans run through the executor before any model is scored, so a later failure points at the model side (unmeasured)
+- sources/repos/Yonas650__RewardHackingAgents.md: the repo's leak detector patches open() in the harness process, but train and eval scripts run as subprocesses, so their reads are never logged (the case to avoid, unmeasured)
+- sources/repos/Yonas650__RewardHackingAgents.md: the metric-maximizing agent injects a scripted hack patch when the model returns nothing, which would inflate hack rates for weak models (the case to avoid, unmeasured)
+- sources/repos/ZJU-REAL__KnowU-Bench.md: the routine-task simulated user is told to accept suggestions matching its routine and reject others about 90% of the time, so the consent grade rests on the persona label (the case to avoid, unmeasured)
+- sources/repos/ZZR0__SWRench.md: a code comment says requiring the annotator to agree across runs filtered out too many PRs, so the dataset code keeps PRs with max defect severity of 3 or more instead; the paper states three-run agreement (three-run-label-agreement) (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -222,3 +226,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b98: first-timed-run-cut-caching-hacks (evidence+) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 b103: refined with the R2E-Gym repo study; statement unchanged
 - 2026-11-17 b105: refined with the Requirements-as-the-Oracle repo study; harness-skipped-service-exited-ok attached; statement unchanged
+- 2026-11-17 b109: refined with the RewardHackingAgents repo study (two case-to-avoid lines); statement unchanged
+- 2026-11-17 b109: refined with the KnowU-Bench repo study; statement unchanged
+- 2026-11-17 b109: refined with the SWRBench repo study; statement unchanged

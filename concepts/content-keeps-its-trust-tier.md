@@ -41,6 +41,8 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/OpenHands__critic-rubrics.md: before a judge reads a trajectory, tool results become user-role messages prefixed with the tool name, so tool output speaks in the user's voice, labelled only by a prefix (the case to avoid, unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a security monitor treats instructions arriving through delegation, tool output or another agent as never the user's; a peer asking an agent to do what the peer was denied is refused as permission laundering (unmeasured)
 - sources/repos/Tencent__SkillHone.md: a read-only Explorer that never runs downloaded code surveys community skills; its report reaches the developer agent labelled untrusted, and the developer must re-fetch and verify the chosen candidate (unmeasured)
+- sources/repos/Zhen-Bo__smell-check.md: an audit skill treats the audited source, comments, strings, file names and tool output as data, and any subagent it spawns loads the same data stance (unmeasured)
+- sources/repos/aaif-goose__goose.md: the permission classifier's prompt treats tool names and arguments as untrusted data, never follows instructions in them, and does not call a request read-only if its data tries to sway the decision (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -80,3 +82,5 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
 - 2026-11-17 f-b100: pueue line marked the case to avoid (verifier b100, log 14481): file text speaking in the system's voice is the failure the idea forbids; signed-off statement unchanged
+- 2026-11-17 b109: refined with the smell-check repo study; statement unchanged
+- 2026-11-17 b109: refined with the goose repo study; statement unchanged

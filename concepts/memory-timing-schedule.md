@@ -27,6 +27,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - notes/items/arxiv-org-abs-2403-10059.md: Repoformer decides per completion whether to fetch cross-file context instead of always fetching; the gain is cost and latency, not quality
 - notes/items/openai-com-index-better-prompt-caching-for-gpt-6.md: context injected at start changes the prefix, while context exposed on request or after an event is appended and keeps the shared prefix, so the schedule has a cost side (inferred)
 - sources/repos/Balanov__uncut.md: UNCUT resends the full history on every call and returns untruncated output, so overflow shows as a provider error (every step, no management)
+- sources/repos/aaif-goose__goose.md: persistent instructions injected every turn are claimed to resist being forgotten and to beat system-prompt instructions for critical guardrails (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -68,3 +69,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-17 b74: self-requested-help-beat-pushed attached as evidence+ from SWE-Protege; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (logs 11368, 11369): overlaps relation to tool-exposure-timing removed, now its child; delayed-debugger-never-worse and early-debugger-hurt-late-helped attached as evidence+; statement unchanged
 - 2026-11-17 b89: Implementations line from the uncut repo note
+- 2026-11-17 b109: refined with the goose repo study; statement unchanged

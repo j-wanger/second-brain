@@ -60,6 +60,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/SkeinRank__claim-plane.md: worker, retry, token, cost and wall-time budgets form a fingerprinted policy the scheduler enforces without consulting the model, so the planner cannot raise its own limits (unmeasured)
 - sources/repos/Tencent__SkillHone.md: the repair prompt asks for five minutes and at most twelve tool calls, and on timeouts adds that more steps are not progress; the five minutes is also a host timeout (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a self-paced loop ends unless each tick re-arms its own wakeup, flagging no-op ticks; event monitors wake it early and the wakeup is a fallback heartbeat (unmeasured) (the case to avoid)
+- sources/repos/aaif-goose__goose.md: the subagent system prompt sets turn and timeout limits and says subagents cannot spawn further subagents (unmeasured; enforcement not shown in the note)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -173,3 +174,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
 - 2026-11-17 f-b99: skill-text-round-cap-stopped-at-round-three changed from evidence+ to evidence- (verifier b99, log 14334); signed-off statement unchanged
 - 2026-11-17 f-b102: claude-code-system-prompts self-paced loop line marked the case to avoid (verifier b102, log 14659): the agent re-arms its own continuation each tick, so nothing outside it holds the stop; signed-off statement unchanged
+- 2026-11-17 b109: refined with the goose repo study; refuse-consecutive-identical-calls attached; statement unchanged

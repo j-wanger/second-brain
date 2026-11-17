@@ -26,6 +26,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/gh-caoshiyi-eat.md: EAT: when an agent team stalls, a separate supervisor reads its transcripts, names why it stalled and changes roles, prompts or phases, barred from suggesting any solution; no ablation against fixed teams verified (unmeasured)
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover has a model summarise each failed test's output and puts the failed tests with their summaries into the next generation prompt (unmeasured)
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: a cheap model writes a critique of 1-2 paragraphs for every benchmark trace, given problem, answer and score, and the self-editing agent reads the archived critiques rather than raw traces (unmeasured)
+- sources/repos/ZJU-CTAG__ExLabel.md: the ablation script runs no bank, no rerank, masked experience field, masked mistakes field, and both masked, so each part of the reflection is tested apart (no results in the repo text)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -58,3 +59,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
 - 2026-11-17 b75: evidence attached from ExLabel; statement unchanged
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
+- 2026-11-17 b109: refined with the ExLabel repo study; statement unchanged

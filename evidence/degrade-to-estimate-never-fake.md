@@ -8,6 +8,8 @@ Layer evidence tools (greps, then syntax-tree scripts, then a model estimate); w
 
 ## Sources
 - notes/items/gh-zhen-bo-smell-check.md: references/measurement.md (unmeasured)
+- sources/repos/Zhen-Bo__smell-check.md: the repo study again; tools measure numbers, the agent judges meaning, and a clone percentage is skipped, not estimated, when jscpd is missing
 
 ## History
 - 2026-11-16 b57: created from smell-check
+- 2026-11-17 b109: Sources line from the smell-check repo study

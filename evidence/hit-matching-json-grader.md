@@ -8,6 +8,8 @@ One model call returns schema-constrained JSON: the output split into numbered p
 
 ## Sources
 - notes/items/arxiv-org-abs-2509-01494.md: swrbench/evaluation_struct.py verify_change_pr_answer
+- sources/repos/ZZR0__SWRench.md: the repo again; each ground-truth change can be hit by at most one predicted point
 
 ## History
 - 2026-11-16 b55: created, from the SWR-Bench paper note
+- 2026-11-17 b109: Sources line from the SWRBench repo study

@@ -13,6 +13,8 @@ Ending a turn stops all work until the user returns. So act on the likeliest rea
 
 ## Implementations
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coding agent's prompt says to name the reading taken in the final message, finish everything not depending on the stuck part, open with what is stuck, and try a step before reporting it will fail (unmeasured)
+- sources/repos/aaif-goose__goose.md: goal mode injects a hidden message when the agent tries to end its turn, asking once whether the stated goal is fully met; grind mode tells it to keep working until max turns (unmeasured)
 
 ## History
 - 2026-11-17 b102: created from the Claude Code system-prompts archive; overlaps ask-before-acting-when-ambiguous
+- 2026-11-17 b109: refined with the goose repo study; statement unchanged

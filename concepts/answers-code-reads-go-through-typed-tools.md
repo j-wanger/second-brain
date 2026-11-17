@@ -45,6 +45,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/SongT-50__ccr.md: each reviewer finding must be one pipe-delimited text line, parsed by regex for merging (the case to avoid, unmeasured)
 - sources/repos/TianyuCodings__S1-Arena.md: S1-Arena poses agent sub-decisions (next tool, task finished) as typed questions every model answers with a probability distribution over options, so accuracy and calibration can be compared (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: terminal scrollback holds redraws, chrome, approval options and uncommitted chunks, so approvals and messages come from typed protocol events and replayable provider history, with scrollback kept for display (unmeasured)
+- sources/repos/ZJU-ACES-ISE__greprag.md: the repo runs model-written commands with shell=True; the rule that they start with rg lives only in the prompt (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -121,3 +122,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b105: refined with the ccr repo study; statement unchanged
 - 2026-11-17 b106: refined with the S1-Arena repo study; statement unchanged
 - 2026-11-17 f-b101: refined with the agent-orchestrator research doc (verifier b101, missed item); statement unchanged
+- 2026-11-17 b109: refined with the GrepRAG repo study; statement unchanged

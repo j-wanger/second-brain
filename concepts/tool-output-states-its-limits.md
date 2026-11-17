@@ -46,6 +46,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/SAILResearch__mcp-tool-description-augmentation.md: tool responses over the token cap drop leading JSON list entries until they fit, with no notice, and plain text keeps the tail behind a bare '...' (the case to avoid)
 - sources/repos/SWE-agent__SWE-agent.md: a command with empty output returns a message that it ran successfully and produced no output, so silence is not read as failure (unmeasured)
 - sources/repos/T90REAL__PROBE.md: code over 12000 characters is cut in the middle with a marker, and the prompt tells the model the code may be truncated there (unmeasured)
+- sources/repos/Zhen-Bo__smell-check.md: the report validator rejects any finding whose evidence rank is not mechanical, semantic or estimate, so the label cannot be skipped (unmeasured)
+- sources/repos/Zhen-Bo__smell-check.md: on large scopes the skill warns about token cost, asks for confirmation and never auto-truncates; a stopped run writes a partial report plus the list of finished paths (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -94,3 +96,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 f-b101: patch-cuts-point-to-the-rest (technique) attached, moved from summary-hides-the-gap (verifier b101, log 14538); signed-off statement unchanged
 - 2026-11-17 f-b102: warm-language-server-inline-hits detached, moved to tool-interface-is-context (verifier b102, log 14687); signed-off statement unchanged
 - 2026-11-17 f-b102: estimated-from-truncated-reads attached as evidence-; rewording filed with ./sb propose (verifier b102, log 14735); signed-off statement unchanged
+- 2026-11-17 b109: refined with the smell-check repo study (two lines); statement unchanged
