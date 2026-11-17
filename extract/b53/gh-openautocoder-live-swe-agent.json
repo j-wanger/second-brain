@@ -1,0 +1,61 @@
+{
+ "source": "notes/items/gh-openautocoder-live-swe-agent.md",
+ "in_scope": true,
+ "summary": "A study of Live-SWE-agent, a prompt-only config on mini-swe-agent that has the agent create its own tools at runtime, with a paper ablation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A strong model told it may build its own tools, and reminded after every step, can grow a task-specific action space at runtime instead of evolving the scaffold offline.",
+   "quote": "Their bet is that a strong model, told it may build its own tools and reminded to do so after every step, will grow a task-specific action space by itself.",
+   "limits": "Gain depends on model strength; baseline is bash-only with no edit tool.",
+   "candidates": [
+    "self-edited-scaffold-reported-gain",
+    "strong-model-writes-frozen-harness",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 50 SWE-bench Verified problems with Claude 4.5 Sonnet: no tool creation 62.0%, tool prompt only 64.0%, tool prompt plus per-step reflection 76.0%.",
+   "quote": "no tool creation 62.0%; tool prompt only 64.0% (2.92 tools per task); tool prompt plus per-step reflection 76.0% (3.28 tools).",
+   "limits": "50 random problems, one run each, no confidence interval; 64% vs 76% is 6 problems; baseline lacks an edit tool.",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A short reminder re-exposed after every observation can beat the same instruction stated once at the start.",
+   "quote": "a short reminder re-exposed after every observation beat the same idea stated once at the start, 76% vs 64%, on n=50.",
+   "limits": "n=50, one run; may add tokens per step and push agents into tool-building loops.",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tool-creation scaffold hurt weak models and helped strong ones on the same 50 problems: GPT-5-Nano 44% to 14%, GPT-5-Mini 60% to 58%, GPT-5 60% to 68%, Claude 4.5 Sonnet 62% to 76%.",
+   "quote": "GPT-5-Nano 44% to 14%, GPT-5-Mini 60% to 58%, GPT-5 60% to 68%, Claude 4 Sonnet 58% to 64%, Claude 4.5 Sonnet 62% to 76%.",
+   "limits": "Same 50 problems, one run; authors say Nano did not grasp the tool goal and looped.",
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "framework-instruction-enough-for-strong-model",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut tool output over 10,000 characters to head and tail with the elided count, and add advice (build a viewer tool) instead of silently truncating.",
+   "quote": "Over 10,000 characters, the output is cut to head and tail, and the warning suggests building a viewer tool.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "excerpt-plus-pointer-for-ci-output",
+    "bounded-tools-with-narrowing-note"
+   ]
+  }
+ ],
+ "none_reason": null
+}

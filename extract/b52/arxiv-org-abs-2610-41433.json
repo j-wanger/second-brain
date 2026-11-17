@@ -1,0 +1,165 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-41433.md",
+ "in_scope": true,
+ "summary": "Exploratory preregistered study on 75 BugsInPy bugs comparing what form of failure memory (transcript, self-written lesson, deterministic digest) helps a repair agent's retry.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Retrying failed repairs (M1, 181 failures; plain retry 29.8%): raw transcript +9.4 points, self-written lesson +7.2, deterministic digest +5.5, lesson plus digest +9.9; none significant after Holm correction.",
+   "quote": "HISTORY scored +9.4 points, REFLECT +7.2, SIGNAL +5.5 and BOTH +9.9. None is significant after Holm correction.",
+   "limits": "Not significant; tight 8-response budget; BugsInPy may be contaminated.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "share-full-traces-between-agents",
+    "build-on-the-surviving-parent",
+    "memory-on-retry",
+    "bounded-recent-memory",
+    "label-each-guard-refusal",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model-written lesson from the same record did not beat the raw transcript: lesson minus transcript -1.7 points (CI -8.7 to +4.9); replication -3.5. The lesson costs an extra call.",
+   "quote": "REFLECT minus HISTORY was -1.7 points (CI -8.7 to +4.9).",
+   "limits": "Within-retry reflection only; does not test reflection across generations.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "raw-value-summary-key",
+    "derive-from-raw-not-prior-summaries",
+    "reflection-beats-rl-rollouts",
+    "curator-gains-by-benchmark",
+    "raw-rag-beat-memory-systems",
+    "verbatim-check-on-proposed-facts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A header saying only that the last attempt failed did nothing significant; transcript minus notice was +12.2 for the mini model (Holm p = 0.033), the only significant contrast of twelve, not replicated on gpt-5.4 (+16.5, not distinguished).",
+   "quote": "HISTORY minus NOTICE was +12.2 for the mini model (Holm p = 0.033, partial run of 156 failures), the only significant contrast of twelve.",
+   "limits": "Partial run, one model, one contrast of twelve, did not replicate.",
+   "candidates": [
+    "feedback-names-the-failure",
+    "naming-the-question-moved-retries",
+    "retry-matched-failure-first-attempt-only",
+    "memory-on-retry",
+    "record-first-failure-before-retry",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure memory mostly cures inaction: plain retries edited no source file 30.9% of the time versus 13.8% with the transcript; when retries edited, 94-98% touched a file the reference fix changes in every arm.",
+   "quote": "Plain retries edited no source file 30.9% of the time, against 13.8% with HISTORY.",
+   "limits": "Post hoc; tight 8-response budget makes many failures budget exhaustion.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "memory-on-retry",
+    "retry-matched-failure-first-attempt-only",
+    "record-first-failure-before-retry",
+    "retry-known-flakes-on-clean-machine",
+    "retry-budget-then-escalate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retries that saw test output broke other tests more often: transcript 11 of 71, both 16 of 72, digest 9 of 64, versus 3 of 54 plain and 3 of 67 lesson; suite-clean gains shrink to +2 to +7 points.",
+   "quote": "HISTORY broke 11 of 71, BOTH 16 of 72 and SIGNAL 9 of 64, against 3 of 54 for NONE and 3 of 67 for REFLECT.",
+   "limits": "Post hoc analysis.",
+   "candidates": [
+    "refine-to-green-overfits",
+    "self-correction-needs-external-signal",
+    "test-feedback-raised-pass-at-high-cost",
+    "flag-only-feedback-still-overfits",
+    "shortcut-taxonomy-audit",
+    "overfitting-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An interim look after 46 tasks showed +18.6 (p = 0.007) for the transcript, but the remaining 29 tasks showed no gain; most variance is between failures, not conditions (ICC 0.40).",
+   "quote": "the interim estimate after 46 tasks was HISTORY +18.6 (p = 0.007). The remaining 29 tasks showed no gain. Most variance is between failures, not between conditions (ICC 0.40).",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "small-gaps-need-intervals",
+    "preregister-runs-keep-failures",
+    "anchored-scorer-cut-variance",
+    "skill-effect-flips-across-harnesses",
+    "timestamp-gap-overstates-tool-time",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To isolate what model processing adds, give the reflection arm and the raw-record arm identical information, so their difference measures only the model's processing; keep the no-memory arm byte-identical to the first prompt.",
+   "quote": "HISTORY and REFLECT see identical information, so their difference measures only the model's processing.",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "raw-value-summary-key",
+    "cross-model-memory-dropped-more",
+    "replicate-split-direction",
+    "factors-from-misordered-pairs",
+    "no-new-information-forces-new-strategy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze the analysis plan, task list and code before the first run, and record each deviation from the plan.",
+   "quote": "but froze the analysis plan, the task list and the code before the first run on 15 Oct 2026. The paper's Sections III and VI record the deviations from that plan.",
+   "limits": null,
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "freeze-plan-blind-judge-keep-inconclusive",
+    "plan-time-design-review-fewer-rounds",
+    "replay-from-flagged-step",
+    "trial-metric-passively-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A model-written lesson should have to beat simply showing the raw record, not beat no memory, before it is adopted, since it costs an extra call.",
+   "quote": "A REFLECT-style gene should need to beat HISTORY, not NONE, before promotion.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "verbal-reflection-on-failure",
+    "ablation-ladder",
+    "memory-papers-skip-raw-baseline",
+    "cheap-baselines-before-crediting-search",
+    "deterministic-parse-cascade",
+    "audit-reliably-failed-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log a cheap behaviour metric beside pass rate, such as whether a retry ended without editing any source file; it explained most of the memory effect.",
+   "quote": "\"Retry ended without editing any source file\" is cheap, deterministic and explained most of the effect.",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "search-on-denser-proxy",
+    "metric-returns-feedback",
+    "passing-code-still-erodes",
+    "paired-visible-and-external-metric",
+    "cost-split-by-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic failure digest for a retry: status, failing test ids, up to 30 error lines (3,000 characters) and the modified source files, with no model call.",
+   "quote": "SIGNAL is a deterministic digest: status, failing test ids, up to 30 `E ` lines (3,000 characters) and the modified source files.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "deterministic-baseline-first",
+    "exit-code-precedence-over-parsed-results",
+    "model-shaped-test-output",
+    "empty-collection-is-not-a-pass",
+    "trim-check-output-to-errors",
+    "collected-equals-executed"
+   ]
+  }
+ ]
+}

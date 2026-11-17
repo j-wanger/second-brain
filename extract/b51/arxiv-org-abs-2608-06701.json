@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-06701.md",
+ "in_scope": true,
+ "summary": "A paper (LivePlan) where deterministic rules over a SWE agent's action phases decide when to intervene and a stronger LLM advisor decides what to say.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Let a deterministic judge decide when to intervene in an agent run and an LLM decide only what to say; an LLM asked to diagnose tends to find a problem and derails runs that were on track.",
+   "quote": "The authors argue an LLM asked to diagnose tends to find a problem, so its advice derails runs that were on track. Their fix: a deterministic judge decides when to step in, and an LLM decides only what to say.",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "untrusted-input-isolation-patterns",
+    "generated-tests-trigger-not-detect",
+    "threshold-wakes-the-agent",
+    "surprising-pass-trigger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule-triggered advice gained +12.3, +15.2 and +5.5 points on SWE-bench Pro (Python) and +11.2, +10.6 and +5.0 on Verified over vanilla, for weak or mid executors paired with a stronger advisor.",
+   "quote": "Gains over vanilla are percentage points: +12.3, +15.2 and +5.5 on SWE-bench Pro (Python subset only), and +11.2, +10.6 and +5.0 on Verified.",
+   "limits": "Each setting ran once; one scaffold; gain needs an advisor stronger than the executor; strongest executor gained least.",
+   "candidates": [
+    "run-health-rates-beside-resolve",
+    "evidence-gate-raised-resolve",
+    "memory-null-within-run-spread",
+    "ci-failure-digest",
+    "on-request-skills-lose-at-fetching"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fixed rule messages alone gave +0 to +5.8; a periodic advisor every 5 steps gave +2 to +13 but caused 11-17 regressions per model on Pro against 2-7 for rule-triggered advice.",
+   "quote": "Fixed messages alone gave +0 to +5.8. A periodic advisor every 5 steps gave +2 to +13, but caused 11-17 regressions per model on Pro against LivePlan's 2-7.",
+   "limits": "Single runs.",
+   "candidates": [
+    "coordination-failure-causes",
+    "js-flake-causes-concurrency-led",
+    "pre-action-checklist",
+    "green-ci-jobs-silently-failed",
+    "divergence-types"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-execution rules on agent actions: block submit before patching or validating and repeated loops (oscillation); only append a message for long dwell in one phase or repeated file views; each rule carries a fixed message.",
+   "quote": "Plan violation (submit before patching or validating) and oscillation (a self-loop or cycle repeated twice in a 30-step window) block the action.",
+   "limits": null,
+   "candidates": [
+    "content-free-turn-control",
+    "reinject-rules-by-context-depth",
+    "command-regex-then-model-confirm",
+    "review-turn-at-submit",
+    "loops-over-parallelize-serial-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap consecutive blocks: after 5 consecutive blocks the guard lets the action through, so a blocking nudge cannot deadlock a run.",
+   "quote": "A blocking hit drops the action and appends advice; after 5 consecutive blocks it lets the action through.",
+   "limits": null,
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "path-shim-command-check",
+    "replay-real-payloads-through-guard",
+    "recall-block-labelled-historical",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate an intervention threshold from logged normal runs: the 7-step phase-dwell limit came from vanilla runs (mean longest phase 5.64 resolved vs 7.61 unresolved).",
+   "quote": "The 7 came from vanilla runs: mean longest phase run 5.64 resolved, 7.61 unresolved (§III).",
+   "limits": null,
+   "candidates": [
+    "monitor-release-gate",
+    "evolved-harness-named-benchmark-tasks",
+    "agents-never-touch-gold-files",
+    "step-monitor-synthetic-score-collapsed",
+    "two-hack-detectors-each-missed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule-triggered advice raised total cost by about $0.08 per instance on average; the advisor itself cost $0.01-0.06.",
+   "quote": "Total cost rose about $0.08 per instance on average; the advisor itself cost $0.01-0.06.",
+   "limits": "Single runs.",
+   "candidates": [
+    "pareto-selection-little-difference",
+    "aggregate-denials-into-policy-proposals",
+    "memory-scoped-per-repo-and-cut",
+    "context-files-add-cost-not-success",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An advisor output fallback chain (tagged plan, then raw reply, then fixed message) fails open, which suits advice; a reviewer verdict needs the opposite, failing closed on an unparseable reply.",
+   "quote": "The advisor's fallback chain (tag, then raw text, then fixed text) suits advice. A reviewer verdict needs the opposite: fail closed on an unparseable line.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "bounded-judge-retry-then-raise",
+    "review-verdict-flips-on-rerun",
+    "pin-fail-closed-edge-with-broken-checker",
+    "verdict-carries-its-counts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

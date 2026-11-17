@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-keyboardsamurai-mutagate.md",
+ "in_scope": true,
+ "summary": "mutagate repo: a mutation-testing completion gate that feeds surviving mutants back to coding agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Gate agent completion on mutation testing: block 'done' until its tests kill enough mutants, and feed the misses back while it works.",
+   "quote": "stops the agent from declaring \"done\" until its tests kill enough mutants.",
+   "limits": "Effectiveness against a no-gate baseline is explicitly out of scope; never measured.",
+   "candidates": [
+    "depth-mutation-score",
+    "affected-tests-per-edit-full-suite-at-end",
+    "extreme-mutation-cheap-but-coarse",
+    "quick-suite-always-slow-tiers-by-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report surviving mutants as plain sentences from the source line, ranked diff-first, public API first, then mutator severity, capped at 10 survivors and 1,800 characters, with one footer: do not weaken code.",
+   "quote": "The report is deduplicated, capped at 10 survivors and 1,800 characters, and ends with one footer: kill survivors with tests, do not weaken reachable code.",
+   "limits": null,
+   "candidates": [
+    "ci-failure-digest",
+    "bounded-tools-with-narrowing-note",
+    "message-ledger-before-delivery",
+    "named-clause-feedback-lifts-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope mutation runs to one target file and its registered tests; a fingerprint marks the result stale on any production edit.",
+   "quote": "Each target has a fingerprint over tests, config, scoped inputs and mutagate's own code; any production edit makes it stale.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "sync-check-after-every-edit-slow",
+    "verify-record-bound-to-tree-fingerprint",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block Stop at most 2 rounds then warn and allow; agent-caused errors block once; infrastructure errors never block (fail open).",
+   "quote": "Agent-caused errors (red or non-compiling tests) block once; infrastructure errors never block (fail open).",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "tri-state-gate-result",
+    "stop-guard-while-run-live",
+    "extractive-checkpoint-before-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents may propose waivers but only a human applies them; agent edits to the waiver file are denied.",
+   "quote": "Waivers are proposed by the agent and applied only by a human.",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "bot-skill-edits-mostly-rejected",
+    "strong-plans-cheap-implements",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a short per-mutator playbook, e.g. for a boundary mutant on >= 18 assert at 17, 18 and 19.",
+   "quote": "boundary: assert at 17, 18, 19 for `>= 18`",
+   "limits": null,
+   "candidates": [
+    "repeat-runs-cut-unknown-mutants",
+    "test-aware-mutants-raise-yield-not-subtlety",
+    "tests-that-kill-nothing",
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding one 'use property tests' sentence: uptake 3/3, score 0.989 vs 0.991, so no engine change.",
+   "quote": "measured a one-sentence \"use property tests\" addition: uptake 3/3, score 0.989 vs 0.991, recommendation \"no engine change\".",
+   "limits": "3 vs 3 runs; likely ceiling effect with scores near 0.99.",
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "variant-experiment-with-guardrails",
+    "small-n-lift-retracted",
+    "recall-ceiling-is-thoroughness"
+   ]
+  }
+ ]
+}

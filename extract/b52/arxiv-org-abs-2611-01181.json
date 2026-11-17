@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-01181.md",
+ "in_scope": true,
+ "summary": "Foresight-SWE paper measuring whether coding agents avoid latent defects nobody named, using later fix PRs as ground truth across 11 models.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 11 models, mean resolve rate was 60.7% but mean foresight resolve rate (also passing the later fix's held-out tests) only 14.8% (range 6.1-24.5%).",
+   "quote": "11 models, mean resolve 60.7%, mean FRR 14.8% (range 6.1-24.5%).",
+   "limits": "Only defects humans later found are counted; FRR does not penalise needless defensive code.",
+   "candidates": [
+    "score-each-demand",
+    "abstain-when-unsupported",
+    "agents-md-delivery-flat",
+    "agents-miss-stale-tests",
+    "review-agents-found-a-third-of-known-defects",
+    "audit-tasks-by-defect-class",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Silent defects (wrong value, no error) were avoided less often than loud ones: 12.5% versus 18.5% foresight resolve rate.",
+   "quote": "Silent defects (wrong value, no error) get 12.5% FRR versus 18.5% for loud ones.",
+   "limits": null,
+   "candidates": [
+    "invariants-and-controls-disjoint",
+    "silent-instrument-errors",
+    "report-silent-watcher-caught",
+    "silent-policy-violations-dominated-failures",
+    "tests-caught-what-agents-missed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Told the defect, five models fixed it 91.2% of the time; not told, foresight resolve was 19.9%. The bottleneck is noticing, not fixing.",
+   "quote": "told the defect, five models fix it 91.2% of the time. Not told, FRR is 19.9%. The bottleneck is noticing, not fixing.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "independent-verifier",
+    "give-the-located-target",
+    "discovery-not-repair-limits-bug-finding",
+    "review-agents-found-a-third-of-known-defects",
+    "make-test-pass-disabled-auth",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give identification of unstated defects to a different agent, such as a separate tester naming concrete edge cases, rather than asking the builder to try harder, since models fix named defects far more often than they notice them.",
+   "quote": "It supports giving identification to a different agent, the separate tester, rather than asking the builder to try harder.",
+   "limits": "Inferred from the told/not-told gap.",
+   "candidates": [
+    "independent-verifier",
+    "feedback-names-the-failure",
+    "named-trace-defects",
+    "fix-rounds-breed-next-findings",
+    "caused-defects-never-deferred",
+    "one-gate-two-callers",
+    "audit-tasks-by-defect-class"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A short proactive prompt raised foresight resolve by 13.2 points (GPT-5.6 Sol) and 8.0 (Opus 5) at about 2 points of resolve rate, but hurt both rates for Sonnet 5.",
+   "quote": "a \"proactive\" block appended to the task raised FRR by 13.2 points for GPT-5.6 Sol and 8.0 for Opus 5, at a cost of about 2 points of resolve rate. For Sonnet 5 it hurt both.",
+   "limits": "n=212, single runs, no seeds or confidence intervals on the Table 3 deltas; three models only; model-dependent.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "system-prompt-cut-no-measurable-loss",
+    "timeout-as-normal-result",
+    "audit-withholding-by-declared-inputs",
+    "collect-out-of-diff-context-first",
+    "refuse-unnamed-test-removals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same-agent native self-review raised foresight resolve somewhat but cut resolve rate in every case, by 14.6 points for GPT-5.6 Sol; the best foresight rate anywhere was 35.9%.",
+   "quote": "Native self-review (/review, /self-review, same agent) raised FRR somewhat but cut resolve rate in every case, by 14.6 points for GPT-5.6 Sol. The best FRR anywhere was 35.9%.",
+   "limits": "Three models; single runs.",
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "independent-review-beats-self-gates",
+    "lone-agent-claimed-done-early",
+    "prompt-cuts-reverse-on-hard-tasks",
+    "skills-uninvoked-despite-prompt",
+    "record-marks-own-completion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Proactive prompt: read callers and neighbours, list inputs the description never names, check before, during and before submit, stay in scope, and verify with a scratch script rather than editing repo tests.",
+   "quote": "It says to read callers and neighbours, list inputs the description never names, check before, during and before submit, stay in scope, and verify with a scratch script rather than editing repo tests.",
+   "limits": "Effect was model-dependent.",
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "hack-judge-names-cheats",
+    "never-rule-names-its-enforcer",
+    "assertion-from-spec-only",
+    "count-leftover-scratch-lines",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Attributing a bug to an earlier PR by SZZ blame alone was wrong 34.4% of the time on 376 maintainer-attributed pairs; a two-judge panel cut that to 7.8% while keeping 89.5% of correct pairs.",
+   "quote": "on 376 maintainer-attributed pairs, SZZ alone was wrong 34.4% of the time. The judge panel cut that to 7.8%, keeping 89.5% of correct pairs.",
+   "limits": null,
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "flake-impact-score-auto-issue",
+    "difficulty-from-fixed-panel-miss-rate",
+    "resolution-rate-at-merge",
+    "session-id-commit-trailer",
+    "joint-success-on-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a history-mined defect by execution: the later fix's tests must fail at the earlier PR's head, proving the defect existed, and the earlier PR's tests fail at base and pass at head.",
+   "quote": "PR2 tests must fail at PR1 head, which proves the defect existed.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "measure-checker-on-a-panel",
+    "test-admission-gate",
+    "per-function-bug-scoring",
+    "reward-similarity-to-real-bugs",
+    "gate-membership-by-catches",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score the stated task and avoidance of unstated defects separately: resolve rate on the task's tests, and a second rate that also requires the later fix's held-out tests to pass.",
+   "quote": "\"Foresight resolve rate\" (FRR) additionally requires all of PR2's held-out tests to pass.",
+   "limits": "FRR does not penalise needless defensive code.",
+   "candidates": [
+    "score-each-demand",
+    "no-weighted-composite-score",
+    "measure-forward-transfer",
+    "label-task-defect-class",
+    "underspecified-tasks-score-lower",
+    "hidden-requirement-status",
+    "score-pool-and-delivered-apart"
+   ]
+  }
+ ]
+}

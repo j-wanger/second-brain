@@ -1,0 +1,67 @@
+{
+ "source": "notes/items/gh-homy-xu-memtrace.md",
+ "in_scope": true,
+ "summary": "MemTrace repo: memory for long-horizon coding agents tied to repository revisions, with validated restoration and use attribution; no results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "After a context loss, agents suffer task-state drift (forget what is done) and state-memory misalignment (recall evidence that no longer matches changed code).",
+   "quote": "The agent forgets what is done and what is open (\"task-state drift\"). Or it recalls old evidence that no longer matches the code, because files changed since that evidence was recorded (\"state-memory misalignment\").",
+   "limits": null,
+   "candidates": [
+    "agents-miss-stale-tests",
+    "guarded-failed-part-rerun",
+    "evaluate-memory-over-time",
+    "stale-use-probe"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tie every memory to the exact repository state it came from; restore it only when that state still holds, or label it historical.",
+   "quote": "tie every memory to the exact repository state it came from, and only restore a memory when that state still holds or the memory is clearly labeled as historical.",
+   "limits": "No results: real-model runs blocked; no evidence it improves task success.",
+   "candidates": [
+    "hash-bound-doc",
+    "stamp-status-with-launch-generation",
+    "typed-session-handoff",
+    "copy-out-by-type-allowlist"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory is append-only: corrections create a new trace that supersedes the old one, which is never rewritten.",
+   "quote": "Corrections create a new trace with a \"supersedes\" relation; the old one is never rewritten.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "context-usage-readout",
+    "retained-proposals-task-specific",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Restored memory is labelled CURRENT or HISTORICAL_OR_MIXED, flagged for revalidation when old, wrapped in untrusted-data markers, and fit to a token budget.",
+   "quote": "The block is wrapped in `<UNTRUSTED_RECOVERED_DATA>` markers and fit to a token budget.",
+   "limits": null,
+   "candidates": [
+    "recall-block-labelled-historical",
+    "fence-longer-than-any-run",
+    "tag-claims-untrusted-facts-harness",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a memory as used only when the model's claim names an entity from a delivered block and a later action touched that entity; otherwise log a rejection reason.",
+   "quote": "accepts the model's claim that it used a memory only if the claim names an entity in a delivered block and a later action touched that entity.",
+   "limits": null,
+   "candidates": [
+    "trim-by-what-the-next-step-used",
+    "log-compaction-summaries-before-fixing",
+    "judge-missed-identical-repeat",
+    "log-whether-policy-fired"
+   ]
+  }
+ ]
+}

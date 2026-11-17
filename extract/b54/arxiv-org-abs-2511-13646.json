@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-13646.md",
+ "in_scope": true,
+ "summary": "A study note on Live-SWE-agent, which adds two prompt changes so a coding agent writes its own task-specific tools during one task, with SWE-bench results and ablations.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Instead of searching offline for a better scaffold, prompt a strong model to write small task-specific helper tools during the task itself; tools are discarded when the task ends.",
+   "quote": "Their claim is that a strong model, nudged by prompt, will build the tools it needs inside one task, with zero offline cost.",
+   "limits": "The scaffold never changes; tools die with the task and nothing carries across tasks.",
+   "candidates": [
+    "self-edited-scaffold-reported-gain",
+    "strong-model-writes-frozen-harness",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on 50 SWE-bench problems with Sonnet 4.5: no tool creation 62.0%, tool-creation prompt only 64.0%, prompt plus per-step reflection nudge 76.0%; nearly all the gain came from the per-step nudge.",
+   "quote": "Ablation (Table 4, 50 problems, Sonnet 4.5): no tool creation 62.0%, prompt only 64.0%, prompt plus per-step nudge 76.0%.",
+   "limits": "50 problems, one sample each; 62% to 76% is 7 problems, with no variance or significance test.",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "log-whether-policy-fired",
+    "ration-nudges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On full SWE-bench Verified (500, one sample) the tool-creation prompts raised Claude 4.5 Sonnet 70.6% to 75.4%, Gemini 3 Pro 74.2% to 77.4%, GPT-5 65.0% to 68.4%, with cost per issue $0.56 to $0.68 for Sonnet.",
+   "quote": "Claude 4.5 Sonnet goes 70.6% to 75.4%, Gemini 3 Pro 74.2% to 77.4%, GPT-5 65.0% to 68.4%. Cost per issue moves little ($0.56 to $0.68 for Sonnet).",
+   "limits": "Single run; the full-set Sonnet gain is 24 of 500, single-run; Nov 2025 models.",
+   "candidates": [
+    "self-edited-scaffold-reported-gain",
+    "strong-model-writes-frozen-harness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The per-step tool-creation nudge depends on model strength: GPT-5-Nano fell from 44% to 14% because it looped on tool creation, GPT-5-Mini went 60% to 58%, while stronger models gained 8 to 14 points.",
+   "quote": "GPT-5-Nano drops from 44% to 14% because it loops on tool creation. GPT-5-Mini goes 60% to 58%. Stronger models gain 8 to 14 points.",
+   "limits": "Same 50-problem single-sample ablation design.",
+   "candidates": [
+    "effort-change-flipped-by-model",
+    "tool-call-fingerprint-loop-detector",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 60-problem subset with GPT-5-Mini, the in-task tool-creation agent scored 65.0% against offline self-improving scaffolds HGM at 56.7% and DGM at 53.3%; one DGM run costs about $22,000.",
+   "quote": "On the 60-problem subset with GPT-5-Mini it scores 65.0%, against HGM at 56.7% and DGM at 53.3%.",
+   "limits": "Single run; the $22,000 DGM cost is the paper's statement.",
+   "candidates": [
+    "self-edited-scaffold-reported-gain",
+    "matched-frozen-agent-baseline",
+    "replay-mrr-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append a reflection nudge after every tool result asking whether a tool would help, but skip it when the output exceeds 10,000 characters and instead suggest writing a viewer tool.",
+   "quote": "The nudge is skipped when output exceeds 10,000 characters; the truncation warning then suggests making a viewer tool instead.",
+   "limits": null,
+   "candidates": [
+    "ration-nudges",
+    "cap-output-with-removed-count",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require agent-written tools to give informative output and error messages; a command that silently succeeds on a no-op (sed exiting 0 when nothing matched) misleads agents, so tools should say no change was made.",
+   "quote": "The paper notes `sed` exits 0 when nothing matched, misleading agents. Tools that say \"no change made\" are a context element too.",
+   "limits": null,
+   "candidates": [
+    "silent-handoff-reads-as-nothing-found",
+    "validate-tool-args-return-errors",
+    "block-reason-names-the-way-out"
+   ]
+  }
+ ],
+ "none_reason": null
+}

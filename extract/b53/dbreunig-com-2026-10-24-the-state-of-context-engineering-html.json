@@ -1,0 +1,175 @@
+{
+ "source": "notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md",
+ "in_scope": true,
+ "summary": "Drew Breunig's post mapping context engineering: four context failure modes, six fixes, fighting the weights and context inertia, plus a pi steering extension.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Long contexts fail in four ways: a bad fact keeps being referenced (poisoning), long context crowds out base knowledge (distraction), extraneous material shapes output (confusion), and tools, skills and instructions conflict (clash).",
+   "quote": "poisoning (a bad fact keeps being referenced), distraction (long context crowds out base knowledge), confusion (extraneous material shapes output), clash (tools, skills and instructions conflict).",
+   "limits": null,
+   "candidates": [
+    "distractor-probe",
+    "merge-probe-fast-found-generated-conflicts",
+    "probe-conflicts-before-work",
+    "decision-point-off-shadow-active"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The core design choice in an agent harness is what to make deterministic in code and what to leave to the model; improving context is the cheap lever over weights.",
+   "quote": "The real job is choosing what to make deterministic in code and what to leave to the model.",
+   "limits": null,
+   "candidates": [
+    "deterministic-fixers-before-agent-fixers",
+    "evidence-predicate-judge",
+    "set-cover-suite-reduction",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context fixes form a small set: augmentation, tool loadout, quarantine in a blank-history subagent, pruning stale turns, offloading state to files, and summarization.",
+   "quote": "quarantine (subagent with blank history), pruning (small model drops turns that no longer earn a place), offloading (state in files or a database), summarization (compaction).",
+   "limits": null,
+   "candidates": [
+    "quarantine-pile-doubled",
+    "learn-the-context-policy",
+    "quarantine-still-runs-and-prints",
+    "pruning-ignored-rules-raised-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Loading too many skills hurt: one enterprise team loaded about 600 skills per engineer and agents did badly; expose a subset of tools instead.",
+   "quote": "pick a subset of tools; one enterprise team loaded about 600 skills per engineer and agents did badly",
+   "limits": "Anecdote, no controlled measurement.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "small-always-loaded-layer",
+    "agentic-reviewer-gain-and-regressions",
+    "flat-skill-retrieval-degrades-with-size"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rewriting or pruning earlier history breaks prompt caching and adds per-turn cost, so history edits have a cache price.",
+   "quote": "Pruning by a small model breaks prompt caching and adds a model call per turn; costly for little measured gain.",
+   "limits": null,
+   "candidates": [
+    "history-reread-dominates-cost",
+    "volatile-system-prompt-broke-cache",
+    "send-only-changed-prompt-sections",
+    "forked-review-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In DSPy, loadout, quarantine, pruning and summarization add about 16 lines to a ReAct loop; summarization fires above 20 messages.",
+   "quote": "loadout, quarantine, pruning and summarization add about 16 lines total. Summarization fires above 20 messages.",
+   "limits": null,
+   "candidates": [
+    "ngram-overlap-leak-check",
+    "summary-ranks-below-rebuilt-prompt",
+    "threshold-wakes-the-agent",
+    "flake-impact-score-auto-issue"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Instructions that conflict with the model's training fight the weights; repetition and all-caps in a system prompt signal it.",
+   "quote": "Fighting the weights: instructions that conflict with training. Signal: repetition and all-caps in a system prompt.",
+   "limits": "Note's suggested deterministic check is untested.",
+   "candidates": [
+    "scalar-feedback-hurts-transfer",
+    "terminal-bench-tasks-mostly-flawed",
+    "summaries-told-next-context-to-hide",
+    "compaction-summary-fixed-headings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context inertia: an agent fixates on a hypothesis or subtask past its usefulness; compaction does not fix it because it preserves the in-progress work driving the fixation. Reset instead.",
+   "quote": "compaction does not fix inertia, because it preserves the in-progress work that drives the fixation.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "learn-the-context-policy",
+    "review-turn-at-submit",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Periodic reset with a note: the agent writes a short note about every 90 minutes, context is cleared, and the environment persists.",
+   "quote": "agent writes a short note about every 90 minutes, context is cleared, environment persists",
+   "limits": null,
+   "candidates": [
+    "summaries-add-unsupported-permissions",
+    "checkpoint-at-milestones",
+    "execution-check-contained-eroded-handoff",
+    "rewrite-scratchpad-not-append"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Runs of the same agent on one task plateau anywhere between 68.3 and 100 (Fork-and-Flush), so run-to-run variance is large.",
+   "quote": "same agent's runs plateau between 68.3 and 100 on one task",
+   "limits": "Reported via Breunig's summary and abstract only; not read in full.",
+   "candidates": [
+    "anchored-scorer-cut-variance",
+    "ten-run-spread-coding-agent",
+    "zero-shot-agent-loops-often",
+    "repeat-runs-forty-effective-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Periodically discarding search state but keeping the best candidate beat parallel agents by up to 15% and a single agent by up to 39%.",
+   "quote": "periodically discard search state but keep the best candidate; up to 15% over parallel agents and 39% over a single agent",
+   "limits": "Only the abstract was read; reset schedule and benchmarks unverified.",
+   "candidates": [
+    "ported-search-gain-within-noise",
+    "replayable-selection-decisions",
+    "sort-memory-to-its-source",
+    "best-per-goal-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Watch context size near 200K tokens and reset when the agent flails.",
+   "quote": "watch context near 200K tokens; reset when the agent flails.",
+   "limits": "Rule of thumb, unmeasured.",
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "byte-size-misreads-context-depth",
+    "review-turn-at-submit",
+    "set-cover-suite-reduction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mid-run steering: every third turn a classifier answers yes/no failure questions (loop, not stopping, drift) on the recent transcript; a mode over threshold appends one note, fires once, and re-arms only after dropping below threshold; a shadow mode only logs.",
+   "quote": "Each mode fires once and re-arms only after it drops below threshold (`Policy.decide`). It has a shadow mode that logs to `checks.jsonl` without steering.",
+   "limits": "Thresholds fit on multi-agent logs; LLM classifier.",
+   "candidates": [
+    "per-guard-fire-and-precision",
+    "test-under-users-conditions",
+    "fact-lifecycle-gate",
+    "selector-recall-excludes-fallbacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The 'broke the brief' failure classifier false-fires on unfinished work.",
+   "quote": "the README admits \"broke the brief\" fires on unfinished work.",
+   "limits": null,
+   "candidates": [
+    "judged-false-positives-often-real",
+    "hack-judge-too-few-positives",
+    "three-reruns-mislabel-flakes",
+    "solver-refinement-trades-error-types"
+   ]
+  }
+ ]
+}

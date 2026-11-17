@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-the-pr-agent-pr-agent.md",
+ "in_scope": true,
+ "summary": "A study note on PR-Agent, a one-call PR review tool, covering how it shapes diffs into a token budget and keeps review findings stable across pushes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When a diff exceeds the budget, drop extra context lines and delete-only hunks, pack files largest-first, and list the names of files that did not fit so the model knows what it did not see.",
+   "quote": "Files that did not fit are listed by name under \"Additional added files\", \"Additional modified files\" and \"Deleted files\". The model therefore knows what it did not see.",
+   "limits": null,
+   "candidates": [
+    "per-file-context-budgets",
+    "selector-blind-to-resource-files",
+    "flag-unseen-failure-lines",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show each hunk as a new-file block carrying line numbers and an old-file block without them, so the model cites lines in the new file only.",
+   "quote": "Each hunk is split into a `__new hunk__` block with new-file line numbers and a `__old hunk__` block without them. The model cites lines in the new file only.",
+   "limits": null,
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "flag-unseen-failure-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extend a shown diff hunk upward until it reaches the enclosing function or class signature from the hunk header.",
+   "quote": "The code extends a hunk upward until it reaches the enclosing function or class signature from the hunk header.",
+   "limits": null,
+   "candidates": [
+    "hunk-to-enclosing-function-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give review findings stable ids (hash of file and content), store state on the PR, feed earlier findings back tagged active, resolved or dismissed, and require still-valid ones repeated verbatim so ids survive.",
+   "quote": "On the next run, earlier findings go back into the prompt tagged active, resolved or dismissed. The model must repeat a still-valid finding word for word so its id survives.",
+   "limits": "Inferred by the note: if the model rewords a finding, the old one resolves and a new one opens, inflating fix counts; a location fingerprint fallback is unused.",
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "review-fix-loop-carries-open-findings",
+    "review-rounds-until-nothing-new"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark a finding resolved only when it is missing from a complete full review at a different head commit, not from a partial or same-revision run.",
+   "quote": "A finding becomes RESOLVED only when it is missing from a complete full review at a different head SHA.",
+   "limits": null,
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "approval-names-head-sha",
+    "review-planned-from-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Constrain reviewer output: schema-validated YAML, at most 3 findings, each requiring a concrete problem with a realistic trigger scenario, and PR text, tickets and CI artifacts named as untrusted data.",
+   "quote": "Findings are capped at `num_max_findings = 3`. Each finding needs \"a concrete problem with a realistic trigger scenario\". PR text, tickets and CI artifacts are named untrusted data.",
+   "limits": null,
+   "candidates": [
+    "short-review-guidance",
+    "severity-capped-without-evidence",
+    "tag-claims-untrusted-facts-harness",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask the reviewer, per failure mode, for what, where, trigger, which test or signal detects it (or nothing), and whether the change covers it.",
+   "quote": "An optional `FailureMode` block asks for what, where, trigger, `detected_by` (a test or signal, or \"nothing\") and `covered_in_this_pr`.",
+   "limits": null,
+   "candidates": [
+    "deletion-contract-check",
+    "stated-flake-and-failing-criteria",
+    "reviewer-three-questions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

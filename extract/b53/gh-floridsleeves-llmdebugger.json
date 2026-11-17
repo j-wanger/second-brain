@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-floridsleeves-llmdebugger.md",
+ "in_scope": true,
+ "summary": "LDB repo and paper: LLM debugging driven by real runtime values per basic block of a failing test.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Models debug badly by imagining execution; give them the real run instead: execute the failing test, record actual intermediate values, and have the model judge each small piece against the task.",
+   "quote": "The authors wanted to replace the model's imagined execution with the real one: run the failing test, record the actual values, and ask the model to judge each small piece of the run against the task description.",
+   "limits": null,
+   "candidates": [
+    "exposure-proof-before-adoption",
+    "reviewer-with-execution-fewer-false-alarms",
+    "precise-flake-classifier-missed-faults",
+    "skills-fix-execution-not-logic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split the program into basic blocks, print all locals at block boundaries, and ask for a per-block JSON verdict (correct, explanation) before regenerating.",
+   "quote": "must answer per block in JSON: `block`, `correct` True/False, `explanation`.",
+   "limits": "Format not ablated alone.",
+   "candidates": [
+    "boundary-scan-false-success-paths",
+    "verdict-from-validated-findings",
+    "strongest-verdict-wins",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit long runs by capping shown blocks at 10, keeping the first and last halves, and cutting values over 100 characters to the first and last 50.",
+   "quote": "Values over 100 characters are cut to the first and last 50.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "excerpt-plus-pointer-for-ci-output",
+    "per-file-context-budgets",
+    "flaky-head-long-tail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Runtime-value debugging gave up to +9.8 points pass@1 over no debugger on HumanEval, MBPP and TransCoder, beating Self-Debugging.",
+   "quote": "up to +9.8 points pass@1 over no debugger on HumanEval, MBPP and TransCoder, beating Self-Debugging with explanation or simulated trace.",
+   "limits": "2023-era models on single functions; treat as upper bound.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "agent-dead-code-pass-gate-caught-few",
+    "metric-returns-feedback",
+    "lint-feedback-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With GPT-3.5 as debugger, it lifted Reflexion seeds on HumanEval from 91.5 to 95.1.",
+   "quote": "With GPT-3.5 as debugger it lifted Reflexion seeds on HumanEval from 91.5 to 95.1.",
+   "limits": "2023-era models; HumanEval scale.",
+   "candidates": [
+    "prompt-search-null-on-strong-reasoners",
+    "cheap-model-until-stall",
+    "generated-tests-lift-debugging",
+    "revert-edit-on-suite-drop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Block-level chunks beat line-level and function-level on accuracy and used the fewest tokens; function level needed about 8.1 iterations on average.",
+   "quote": "Block level beat line level and function level on accuracy and used the fewest tokens (Fig. 4). Function level needed about 8.1 iterations on average.",
+   "limits": null,
+   "candidates": [
+    "generation-unit-size-matters",
+    "raw-spec-in-context-lowered-pass",
+    "rag-ties-full-context",
+    "gate-beat-guidance-and-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Visible tests steer the repair loop; hidden tests grade once at the end.",
+   "quote": "Visible tests steer; hidden tests grade.",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "holdout-split-misses-heuristics",
+    "blinded-holdout-replay",
+    "two-kind-hidden-suites"
+   ]
+  }
+ ]
+}

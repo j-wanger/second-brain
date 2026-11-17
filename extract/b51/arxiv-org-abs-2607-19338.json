@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-19338.md",
+ "in_scope": true,
+ "summary": "A withdrawn paper on routing a cheap coding model's recovery after a failure among reflect, replan and escalate to a stronger model under a cost budget.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "After a cheap model fails, execution feedback often makes another cheap attempt (repair or restart) worthwhile, so recovery should choose among reflect, replan and escalate rather than always escalating.",
+   "quote": "Their claim is that execution feedback often makes another cheap attempt worthwhile. So they choose among three actions: reflect",
+   "limits": "Paper withdrawn; models one post-failure decision only.",
+   "candidates": [
+    "weak-primary-cannot-escalate",
+    "tool-failure-streak-escalation",
+    "restart-gain-is-between-task",
+    "select-changes-with-the-deployed-agent",
+    "retry-budget-then-escalate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On single-shot code problems, always-reflect solved 0.275 of failures and always-replan 0.453; always-escalate solved 0.686 at 7.22 m$; a fine-tuned router solved 0.817 at 5.51 m$.",
+   "quote": "Always-reflect solves 0.275 of failures and always-replan 0.453. Always-escalate solves 0.686 at 7.22 m$.",
+   "limits": "Paper withdrawn; code departs from paper (escalate context, calibration margin); n=360; single-shot function-level code.",
+   "candidates": [
+    "cleanup-failure-code-to-cause",
+    "executors-disagree-on-best-repair",
+    "continuation-dominates-restart",
+    "verbal-reflection-on-failure",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt-only routers choosing their own recovery did badly: Claude Sonnet 4.6 0.453, GPT-5.4 0.328, GPT-5.4-nano 0.331; none beat the fixed always-replan rule.",
+   "quote": "Prompt-only routers did badly: Claude Sonnet 4.6 scored 0.453, GPT-5.4 0.328 and GPT-5.4-nano 0.331. None beat always-replan.",
+   "limits": "Withdrawn paper; n=360.",
+   "candidates": [
+    "optimizer-copies-training-answers",
+    "adaptive-compute-4x-cheaper",
+    "bin-by-model-relative-difficulty",
+    "structured-output-rerun-equal-or-better",
+    "batch-invariant-kernels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Successful recoveries split into 28% cheap only, 45% escalation only and 27% either; about 30% of attempted problems were solved by no action.",
+   "quote": "Successful recoveries split into 28% cheap only, 45% escalation only and 27% either. About 30% of all attempted problems were not solved by any action.",
+   "limits": "Withdrawn paper.",
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "weak-primary-cannot-escalate",
+    "stealth-and-headroom-gate",
+    "blind-spot-grows-with-maker",
+    "unsolvable-tasks-faked-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget knob: pick the action maximising p(a) - λ·cost(a), and choose the smallest λ whose mean cost on a calibration set fits the budget, so one router serves many budgets without retraining.",
+   "quote": "The policy picks `argmax_a p(a) - λ·cost(a)`.",
+   "limits": "Script uses a Hoeffding epsilon, not the paper's conformal margin; possible test leak into calibration.",
+   "candidates": [
+    "budget-aware-auc",
+    "frugal-search-beat-baselines-per-dollar",
+    "rare-truncation-went-unnoticed",
+    "culprit-priors-cut-cost-not-error",
+    "matched-only-precision-ignores-volume"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the router ablation, adding a metadata prefix (source, difficulty, algorithm tag) was the largest gain, 0.656 to 0.697.",
+   "quote": "The metadata prefix was the largest gain in the ablation (0.656 to 0.697).",
+   "limits": "Withdrawn paper.",
+   "candidates": [
+    "allowlist-task-metadata",
+    "classify-leaks-by-channel",
+    "router-set-its-own-allowed-skips",
+    "shrink-description-under-router-check",
+    "ci-router-bugs-all-under-tested"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every option on every case when comparing them; a short-circuit rollout that tries the next action only if cheaper ones fail saves cost but hides which actions could each solve a problem.",
+   "quote": "Their short-circuit rollout runs the next action only when the cheaper ones fail. That saves cost but hides overlap.",
+   "limits": null,
+   "candidates": [
+    "stub-plus-fetch",
+    "exhaustive-prohibitions-scored-worse",
+    "interleave-arms-in-one-batch",
+    "liveness-as-pure-functions",
+    "four-field-experience-record"
+   ]
+  }
+ ],
+ "none_reason": null
+}

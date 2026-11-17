@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/gh-oraios-serena.md",
+ "in_scope": true,
+ "summary": "A study of Serena, an MCP server giving agents language-server-backed, symbol-addressed code navigation and editing tools.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Address code for agents by symbol name path (Class/method) backed by language servers instead of line numbers and grep, so addresses stay stable across chained edits.",
+   "quote": "This stable address replaces line numbers across chained edits.",
+   "limits": "Gain unmeasured on small modules; grep may cover the same ground.",
+   "candidates": [
+    "lsp-gain-tracks-grep-false-positives",
+    "on-request-definition-lookup",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Answer a references query with the containing symbols that use the target plus a short snippet, not raw locations.",
+   "quote": "so the answer is \"which functions use this\" plus a short snippet, not raw locations.",
+   "limits": null,
+   "candidates": [
+    "on-request-definition-lookup",
+    "ranked-capped-search-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap every read tool's answer; over the cap, fall back to shorter renderings (locations, then per-file counts, then a summary) and tell the agent to narrow the query rather than raise the cap.",
+   "quote": "Over the cap, it falls back through shorter renderings: locations only, then per-file counts, then a summary. The agent is told to narrow the query instead of raising the cap.",
+   "limits": null,
+   "candidates": [
+    "bounded-tools-with-narrowing-note",
+    "ranked-capped-search-output",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Diagnostics after every edit are noisy because intermediate edits often break code on purpose; expose them after an edit burst or on request instead.",
+   "quote": "The authors' comment says per-edit diagnostics are \"questionable\" because intermediate edits often introduce errors on purpose.",
+   "limits": "Design rationale; unmeasured.",
+   "candidates": [
+    "lint-feedback-hurt-open-models",
+    "sync-check-after-every-edit-slow",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Models prefer their built-in tools; a new tool may go unused unless strongly prompted, so score whether the tool was used, not only the outcome.",
+   "quote": "The Claude Code context needs an aggressive prompt to stop the model preferring built-in tools.",
+   "limits": "Inferred; strong prompting confounds the tool with an instruction change.",
+   "candidates": [
+    "log-whether-policy-fired",
+    "act-marker-split",
+    "flag-strong-rules-no-hook-backs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a REPL tool over a code-query facade with persistent variables, so it chains and filters queries in code.",
+   "quote": "one optional tool runs Python against a facade object `s` with notebook-style persistent variables, so the agent can chain and filter queries in code.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Per-client configuration decides which tools are exposed and what prompt is added, hiding the tool server's own read, grep and shell tools where the client already has them.",
+   "quote": "The Claude Code context hides Serena's own read/grep/shell tools and adds a long prompt that marks built-in Read and Edit as \"FORBIDDEN\" for code files.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's self-assessment of a toolset is not evaluation evidence; a tool claim needs held-out task scores or bug counts.",
+   "quote": "The headline quotes are agent self-assessments. There is no held-out task score or bug count.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "anchored-evaluators-beat-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Produce an interface-only view (symbol outline without bodies plus hover info, or compiler-emitted declarations) deterministically to give a test designer the public interface without the code.",
+   "quote": "`get_symbols_overview` with no bodies plus hover info is a deterministic way to produce the \"public interface, never the code\" view",
+   "limits": null,
+   "candidates": [
+    "docstring-stub-for-test-designer",
+    "hidden-body-placeholders"
+   ]
+  }
+ ],
+ "none_reason": null
+}

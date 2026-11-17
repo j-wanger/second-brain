@@ -1,0 +1,60 @@
+{
+ "source": "notes/items/gh-openhands-software-agent-sdk.md",
+ "in_scope": true,
+ "summary": "OpenHands Software Agent SDK repo, studied for its deterministic stuck detector that nudges then stops looping agent runs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect stuck agent runs with deterministic equality checks over the last 20 events since the last user message: same action and observation 4 times, same action-error over 3 times, 3 agent messages without action, A,B,A,B alternation.",
+   "quote": "Same action and same observation, 4 times in a row.",
+   "limits": "Context-window error loop pattern is a stub; TS and Python thresholds differ.",
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "stuck-loop-from-failed-repeats",
+    "flag-repeated-commands-in-transcripts",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare events for loop detection by content, ignoring ids, tool-call ids and metrics, and stripping free-text fields like summary and security_risk, so rewording them does not hide a loop.",
+   "quote": "It strips `security_risk` and `summary` first, so rewording those fields does not hide a loop.",
+   "limits": null,
+   "candidates": [
+    "mechanical-repeat-detection",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nudge before stop: at the error-streak threshold inject one environment message telling the agent to try a different approach, never re-nudge the same streak, and mark the run STUCK (terminal) after one more repeat.",
+   "quote": "Only one more repeat past the threshold flips `is_stuck()`.",
+   "limits": "Unmeasured in the note.",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "tool-call-fingerprint-loop-detector",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A user message resets the stuck detector; detection runs before every agent step and is on by default.",
+   "quote": "A user message resets the detector.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mirrored copies of the same configuration in two languages drifted: TypeScript defaults 4 and 4 vs Python 3 and 3 for the same thresholds.",
+   "quote": "Its defaults have drifted (actionError 4 and monologue 4 there, 3 and 3 in Python's `types.py`).",
+   "limits": null,
+   "candidates": [
+    "committed-copies-drifted",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  }
+ ],
+ "none_reason": null
+}

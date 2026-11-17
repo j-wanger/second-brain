@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md",
+ "in_scope": true,
+ "summary": "Study note on Apple's ICSE-SEIP 2020 paper scoring and ranking flaky tests by per-version entropy and flip rate, with Gruber et al. follow-up evidence.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat flakiness as a persistent per-test score tracked over time with a confidence, used to rank what to fix and spot trend changes, since some flakiness from dependencies never goes away.",
+   "quote": "The authors make flakiness a score per test, tracked over time with a confidence, used to rank what to fix and to spot trend changes.",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "flakiness-entropy-and-flip-rate",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score flakiness only within a version (runs with unchanged code, data and config): pass-rate entropy, which ignores order, and flip rate, outcome changes between consecutive runs divided by runs minus one.",
+   "quote": "a set of runs where code, data and configuration do not change. All scoring starts inside one version",
+   "limits": "With two runs per version, entropy and flip rate give the same answer; entropy adds value only at three or more attempts.",
+   "candidates": [
+    "flakiness-entropy-and-flip-rate",
+    "rerun-failures-on-same-code",
+    "same-commit-group-flake-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Aggregate per-version flakiness across versions by plain mean (unweighted) or an exponentially weighted moving average with decay 0.1 tuned on the authors' data.",
+   "quote": "The weighted model takes an exponentially weighted moving average with decay 0.1, which the authors tuned on their data",
+   "limits": "Decay tuned on Apple's data.",
+   "candidates": [
+    "flakiness-entropy-and-flip-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Apple's flakiness scoring service on two large services found two root causes that were fixed; abstract claims near-perfect ranking accuracy and 44% flakiness reduction with less than 1% loss in fault detection.",
+   "quote": "reduced flakiness by 44% with less than 1% loss in fault detection",
+   "limits": "Full text closed; how the 44% was achieved (fixing, excluding or demoting tests) is unverified; may come from excluding flaky results (inferred).",
+   "candidates": [
+    "flakiness-entropy-and-flip-rate",
+    "fix-the-flaky-head"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 200 labelled industrial tests without same-version reruns, entropy is always 0; cross-commit flip rate scored F1 62.5% unweighted, 68.8% best decay, versus 67.3% for a never-five-failures-in-a-row rule; threshold near 1% moved 21% between folds.",
+   "quote": "Flip rate across changing commits scored F1 62.5% unweighted and 68.8% with the best decay. A plain \"never five failures in a row\" rule scored 67.3%.",
+   "limits": "Gruber et al. follow-up, 200 tests, one industrial setting.",
+   "candidates": [
+    "cross-commit-flips-no-better-than-rule",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count flakes only from same-commit reruns, not flips across consecutive commits, because real regressions and their fixes also flip.",
+   "quote": "Real regressions and their fixes also flip. Gruber's results show this signal alone is no better than a simple rule. Count flakes only from same-commit reruns.",
+   "limits": null,
+   "candidates": [
+    "cross-commit-flips-no-better-than-rule",
+    "rerun-failures-on-same-code",
+    "pass-fail-pass-across-main-commits",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Avoid a fixed flakiness threshold; rank by counts with the denominator shown, because the threshold is unstable across data splits.",
+   "quote": "Gruber's flip-rate threshold moved 21% between folds. Rank and show counts instead.",
+   "limits": "Rank-with-denominator as a confidence proxy is inferred; paper's confidence formula unread.",
+   "candidates": [
+    "fix-the-flaky-head",
+    "rerun-as-measurement-still-failed",
+    "flakiness-entropy-and-flip-rate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The useful output of flakiness scoring is a ranked worst-first list feeding one fix lane, not a target of zero flakiness.",
+   "quote": "the useful output is a ranked worst-file list for one fix lane, not a target of zero.",
+   "limits": null,
+   "candidates": [
+    "fix-the-flaky-head",
+    "flaky-defect-sits-in-the-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use a flakiness score to filter or demote failures; that conflicts with fixing flakiness in source.",
+   "quote": "Apple's 44% may come from excluding flaky results (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "quarantine-needs-owned-issue",
+    "in-source-suppression-raised-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For agent evals, rerun the same system on the same cells with nothing changed and compute per-cell entropy; cells that flip are grader or agent noise, counted separately before a sign test and used to size resamples.",
+   "quote": "A cell that flips under an unchanged context is grader or agent noise. Count such cells separately before the sign test, and size resamples from that noise. Inferred and untested.",
+   "limits": "Inferred and untested.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "regrade-flip-count",
+    "drop-flaky-items-from-selection-split",
+    "small-gaps-need-intervals"
+   ]
+  }
+ ]
+}

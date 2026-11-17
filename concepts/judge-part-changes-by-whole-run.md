@@ -11,15 +11,15 @@ relations:
 Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little.
 
 ## Implementations
-- notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: before crediting a tool change with a time saving, split agent time into model time and tool time from the run journals (the note's advice, unmeasured)
+
+- notes/items/gh-mksglu-context-mode.md: context-mode's benchmark covers 21 scenarios over captured fixtures and measures context bytes only, never task outcome (the case to avoid)
+- notes/items/arxiv-org-abs-2607-02436.md: a design prompt is judged by first-try reliability across the run, not only by the visual quality it was added for
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear measured fixed setup per shard before adding shards; at the old setup cost, eight shards would spend 15-19 runner-minutes on setup alone
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: at 110-140 s of setup per shard, eight shards would spend more time on setup than on tests, so setup cuts came first
+- notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: before crediting a tool change with a time saving, split agent time into model time and tool time from the run journals (the note's advice, unmeasured)
 - notes/items/arxiv-org-abs-2601-00753.md: a hard size cap forces work splits that each pay fixed CI overhead, so median time per unit can fall while total time rises (the note's inference)
 - notes/items/pureadmin-qub-ac-uk-ws-portalfiles-portal-724967-lean-software-management-bbc-wo.md: a lead time that starts at 'ready' can improve when waiting moves into the unrecorded front end; record the full span when a cap changes (the note's inference)
-- notes/items/arxiv-org-abs-2607-02436.md: a design prompt is judged by first-try reliability across the run, not only by the visual quality it was added for
 - notes/items/gh-jetbrains-research-the-complexity-trap.md: record turns and cost per run with every context change, since a change can cost more through extra turns than it saves in tokens (unmeasured recommendation drawn from the elongation result)
-- notes/items/gh-mksglu-context-mode.md: context-mode's benchmark covers 21 scenarios over captured fixtures and measures context bytes only, never task outcome (the case to avoid)
-
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
 - 2026-11-16 b35: fine-selection-slower-than-run-all (evidence+) attached from the Ekstazi paper; statement unchanged

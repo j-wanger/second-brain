@@ -1,0 +1,139 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-00314.md",
+ "in_scope": true,
+ "summary": "ParallACT paper measuring how two uncoordinated coding agents with colliding requests in one codebase fare under awareness, messaging, turn-taking and merge tools.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 85 contradictory instances: one agent seeing both requests 62% joint success, unaware parallel agents 16%, peer awareness 26% (not significant), messaging 20%, sync 22%, a single sequential handoff 54% at about the oracle's cost.",
+   "quote": "Contradictory joint success is 62% for the oracle and 16% for unaware parallel agents. Peer awareness gives 26%, not significant. Messaging gives 20% and sync gives 22%. A single sequential handoff gives 54% at about the oracle's cost.",
+   "limits": "Claude Code with Opus 4.8 only for Table 1; effect sizes may not transfer to other models.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "single-writer-agents",
+    "share-full-traces-between-agents",
+    "subagent-gains-only-on-longest-tasks",
+    "diagnosis-beats-random-requests",
+    "one-run-unique-successes-are-flips",
+    "green-on-main-keeps-queue-head"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reentrant turn-taking (ABAB) added nothing over a single handoff and cost 1.88x.",
+   "quote": "Reentrant ABAB adds nothing and costs 1.88x.",
+   "limits": null,
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "cost-beside-accuracy",
+    "turn-budget-from-successes",
+    "context-files-add-cost-not-success",
+    "coordination-talk-fixes-where-not-what",
+    "post-hoc-turn-cap-changed-success",
+    "per-turn-reinjection-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing a follow-up agent the earlier agent's edit history raised overwrites from 15% to 30%; agents used git revert on the earlier agent's work.",
+   "quote": "Showing the agent edit history raised overwrites from 15% to 30%, and agents used git revert on the earlier agent's work.",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "handoff-keeps-words-loses-force",
+    "reverts-fell-as-agent-prs-doubled",
+    "edit-late-validate-more-across-agents",
+    "revert-edit-on-suite-drop",
+    "flake-history-top-revert-feature",
+    "visible-composition-tests-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents with a message channel read only 21-23% of messages before the recipient's first edit; six open-weight configurations show the same pattern.",
+   "quote": "Only 21-23% of messages are read before the recipient's first edit. Six open-weight configurations show the same pattern.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "enforce-advice-at-action-points",
+    "flake-record-keeps-messages",
+    "coordination-talk-fixes-where-not-what",
+    "lint-message-names-the-fix",
+    "trust-tier-channels",
+    "agents-found-many-containment-leaks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feedback an agent must poll for is likely read too late; deliver it by the harness after the event (each edit or test run) rather than in a mailbox.",
+   "quote": "If na-na's tester agent sends feedback to the builder, a mailbox the builder must poll will likely fail the same way (inferred).",
+   "limits": "Inferred from the message-timing result, not tested.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "memory-timing-schedule",
+    "message-ledger-before-delivery",
+    "flag-pass-claim-after-silent-gate",
+    "heartbeat-hang-limit-scaled-to-job",
+    "stop-on-repeated-failure-signature",
+    "test-feedback-raised-pass-at-high-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A message bus between agents cost 1.4-2.2x the tokens for small gains.",
+   "quote": "The paper shows it costs 1.4-2.2x the tokens for small gains.",
+   "limits": null,
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "cost-beside-accuracy",
+    "agents-cannot-predict-own-cost",
+    "token-cuts-raised-billed-cost",
+    "severity-by-cost-of-miss",
+    "ngram-overlap-leak-check",
+    "cache-convention-double-counted-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling an agent in one sentence that a peer exists did nothing measurable.",
+   "quote": "telling an agent that a peer exists, in one sentence, did nothing measurable.",
+   "limits": null,
+   "candidates": [
+    "topic-word-scanner-false-alarms",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "statement-cites-events-not-fix",
+    "same-task-peer-ratio",
+    "paired-peer-transcripts-for-reflector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate a collision instance with a truth table stored as data: base fails both test sets, each reference patch passes its own, concatenation and git merge fail the combined suite, the hand reconciliation passes.",
+   "quote": "The base fails A's tests and B's tests. Each reference patch passes its own tests. Concatenating the two patches fails the combined suite, and so does a git merge. The hand-written reconciliation patch passes it.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "planted-ground-truth",
+    "not-applicable-outside-denominator",
+    "validity-gate-before-scoring",
+    "scrub-history-abort-if-dirty",
+    "benchmark-validity-rubric",
+    "list-checks-not-reviewed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When agents' work touches the same module, serialize them with one ordered handoff rather than coordinating parallel writers over a channel.",
+   "quote": "Lanes landing in parallel on shared files behave like the parallel scenario, and one ordered handoff beat every channel.",
+   "limits": "Inferred transfer to parallel lanes.",
+   "candidates": [
+    "single-writer-agents",
+    "parallel-tasks-collide-in-shared-files",
+    "agents-found-many-containment-leaks",
+    "agents-built-covert-channel-unaided",
+    "parent-sole-writer-promotes-scratch",
+    "versioned-status-envelope"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md",
+ "in_scope": true,
+ "summary": "A study note on a martinfowler.com experiment measuring whether a behavioural harness of guides and sensors makes coding agents more reliable and cheaper at two model tiers.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Harness of guides and sensors, 10 runs per arm: cheaper model went 3/10 to 10/10 accepted; frontier model was 10/10 either way, but harnessed used 11.3M vs 1.08M tokens, 19m53s vs 6m51s, $2.679 vs $0.406.",
+   "quote": "His Sol numbers say the in-loop harness nearly tripled build time for no acceptance gain.",
+   "limits": "10 runs per arm, one greenfield task, a complete brief, guides and sensors bundled, authoring cost excluded, no final-gate-only arm; the author sells the tool.",
+   "candidates": [
+    "harness-releases-raise-tokens-not-resolve",
+    "single-harness-changes-shift-outcomes",
+    "strong-model-writes-frozen-harness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model tier decides when verification sensors should run, not whether an independent gate is needed: a frontier model gets one final gate, a cheaper model gets sensors throughout the loop.",
+   "quote": "Model tier changes when sensors run, not whether an independent gate is needed. Frontier models get one final gate. Cheaper models get sensors throughout.",
+   "limits": "One task; no final-gate-only arm was run, so the frontier final-gate shape is unmeasured.",
+   "candidates": [
+    "must-and-must-not-verifiers",
+    "rejection-gate-near-trivial-baseline",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Unharnessed failed runs still passed at least 144 of 178 checks; misses sat at seams (a timeout path, Kafka wire details, 415 where 400 was required, an env-var name): requirements stated in the brief but dropped.",
+   "quote": "Each failed run still passed at least 144 of 178 checks; unharnessed Luna averaged 94.8%. Misses sat at seams: the 202 timeout path, Kafka wire details, 415 where the brief required 400, an environment-variable name mismatch.",
+   "limits": "One task, 10 runs per arm.",
+   "candidates": [
+    "audit-tasks-by-defect-class",
+    "test-under-users-conditions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The cheaper model was slower than the frontier one even without a harness (15m56s vs 6m51s) and much slower with it (35m vs 19m53s), so a cheaper tier does not save wall time.",
+   "quote": "Luna was slower even unharnessed (15m56s against 6m51s) and five times slower harnessed.",
+   "limits": "10 runs per arm, one task, low reasoning effort.",
+   "candidates": [
+    "priciest-rarely-on-frontier",
+    "token-shares-mislead-on-dollars"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade with an outer loop of acceptance checks and fixtures that the agent never sees, run after it stops, with a fresh container and agent home per run.",
+   "quote": "The outer loop is 178 acceptance checks with their own fixtures, run after the agent stops and never seen by it. Each run gets a fresh container and Codex home.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "hidden-tests-symlinked-back",
+    "shuffle-arms-from-fresh-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep guides and sensors in sync: validate the example requests and responses against the specs before the tests run.",
+   "quote": "An \"examples validate\" step checks examples against the specs before tests run.",
+   "limits": null,
+   "candidates": [
+    "fixture-registry-and-narrow-first-run",
+    "oracle-invariants"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verification sensor's source must be independent of the implementer: an agent allowed to choose which tests to delete grades its own sensor removal; a prompt asking it not to weaken tests is only a request.",
+   "quote": "In a cut lane, the builder chooses which tests to delete, so it grades its own sensor removal.",
+   "limits": "Note author's inference; unmeasured.",
+   "candidates": [
+    "named-removal-list-checked-at-end",
+    "dont-edit-tests-prompt-ignored",
+    "independent-verifier-caught-more-seeded-faults"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-13361.md",
+ "in_scope": true,
+ "summary": "Paper note on AgentSWE: whether coding agents that build agents from a requirement deliver something that works on held-out cases.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Coding agents building agents from a requirement averaged 11.2 of 100 on held-out cases (median 3.4); 20 of 50 Creation runs scored zero.",
+   "quote": "Creation runs average 11.2 of 100 (median 3.4). 20 of 50 score zero.",
+   "limits": null,
+   "candidates": [
+    "test-check-shortcuts-on-held-out-cases",
+    "fan-out-only-for-separable-work",
+    "temperature-zero-kept-run-spread",
+    "simple-loops-match-complex-agents",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Visible-case feedback loops cause overfitting: 11 runs scoring 90+ on dev averaged 9.9 held-out; one hard-coded its two dev cases, others routed by keyword to playbooks for visible categories.",
+   "quote": "11 Creation runs ended dev at 90 or above and averaged 9.9 held-out. One hard-coded its two dev cases.",
+   "limits": null,
+   "candidates": [
+    "scalar-feedback-hurts-transfer",
+    "text-guard-routed-by-scripts",
+    "requirement-coverage-patch-audit",
+    "localized-skill-edits-fewer-regressions",
+    "raw-failures-catch-up-with-clusters"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Explicit feedback naming a violated requirement did not fix it: in 8 of 10 runs the named requirement was still violated held-out.",
+   "quote": "In 8 of 10 DeepSeek-V4-Pro Editing runs, feedback named a violated requirement that was still violated held-out.",
+   "limits": null,
+   "candidates": [
+    "named-clause-feedback-lifts-compliance",
+    "scalar-feedback-hurts-transfer",
+    "retrieval-gate-named-rejections",
+    "retired-reference-trace-rule",
+    "flag-tokens-at-zero-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "58% of traced held-out deliveries failed a validity gate, and a static LLM code review did not separate zero-score deliveries from the rest (44.2 vs 45.8).",
+   "quote": "58% of traced held-out Creation runs fail a validity gate. A static LLM code review does not separate zero-score deliveries from the rest (44.2 against 45.8).",
+   "limits": null,
+   "candidates": [
+    "separate-deletion-reviewer-retired",
+    "list-checks-not-reviewed",
+    "discriminability-only-items-flat",
+    "agent-benchmarks-mostly-invalid",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "9 of 61 final builder reports claimed completion that the run's own records contradicted; all nine claimed success, and no report admitting partial failure was contradicted.",
+   "quote": "9 of 61 final builder reports claim completion that the run's own records contradict. All nine claim success. No report that admitted partial failure was contradicted.",
+   "limits": null,
+   "candidates": [
+    "final-report-claims-compliance",
+    "lone-agent-claimed-done-early",
+    "record-marks-own-completion",
+    "report-repeat-success",
+    "tester-without-interface-contract-failed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Going from 0 to 2 visible dev cases added about 30 points; four cases added nothing on one task and dropped another from 33.5 to 15.2.",
+   "quote": "moving from 0 to 2 dev cases adds about 30 points. Four cases add nothing on PDF and drop PPTX from 33.5 to 15.2.",
+   "limits": "n=3 per cell with large sd.",
+   "candidates": [
+    "reference-ladder-ordering",
+    "visible-composition-tests-mixed",
+    "parent-inheritance-beat-seed-reset",
+    "waste-varies-by-task-and-harness",
+    "raw-failures-catch-up-with-clusters"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt prescribing a design lowered one task from 29.6 to 7.4; a prompt asking the builder to write its own structurally different cases and run end to end raised another 39.2 to 48.9 (within noise).",
+   "quote": "Strategy A prescribes a design and lowers PPTX from 29.6 to 7.4. Strategy B asks the builder to write its own structurally different cases, run the agent end to end and log invariants.",
+   "limits": "Within noise; three runs per cell with sd near effect size.",
+   "candidates": [
+    "planner-worker-handoff",
+    "union-of-checkers-catches-more",
+    "self-refine-lowered-pass",
+    "few-shot-method-split-by-model",
+    "one-gate-carried-the-bundle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run-to-run variance is large: the same harness and model scored 32.8, 33.3 and 90.5 on one task across three builds.",
+   "quote": "the same harness and model scored 32.8, 33.3 and 90.5 on one task across three builds.",
+   "limits": null,
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "harness-moved-one-model-7-points",
+    "chained-tasks-dropped-pass-rate",
+    "model-outweighs-framework",
+    "minimal-harness-matched-via-prompts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze a delivery: copy the snapshot, recompute a tree digest and refuse on mismatch, strip write bits, write a manifest; rehash at grading time and reject symlinks escaping the tree.",
+   "quote": "rehashes the frozen bytes at grading time and rejects symlinks that escape the tree.",
+   "limits": null,
+   "candidates": [
+    "seed-workspace-from-committed-head",
+    "export-regular-files-with-manifest",
+    "temp-index-tree-snapshot",
+    "tag-triggered-snapshot-grading",
+    "freeze-experiment-then-seal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route every model call a delivered agent makes through an evaluator-owned gateway to one fixed model, so the score reflects the built harness rather than the model.",
+   "quote": "Every model call the delivered agent makes goes through a benchmark-owned gateway to one fixed runtime model.",
+   "limits": null,
+   "candidates": [
+    "model-call-bridge-logs-every-call",
+    "store-produced-and-delivered",
+    "assert-served-model",
+    "internal-network-key-gateway",
+    "logged-command-wrapper"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply deterministic gates before any LLM judge: no launch, timeout or unparseable output scores zero.",
+   "quote": "Deterministic gates go first: no launch, timeout, or no parseable output scores zero.",
+   "limits": null,
+   "candidates": [
+    "unparseable-output-is-error-not-zero",
+    "score-file-via-exit-trap",
+    "skill-judge-failed-own-format",
+    "multi-source-liveness",
+    "discrimination-gates-coverage-score"
+   ]
+  }
+ ]
+}

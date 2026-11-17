@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-02436.md",
+ "in_scope": true,
+ "summary": "An observational study of 90 agentic app-build runs separating the effects of model, reasoning effort, a browser testing tool and design prompts on first-try reliability.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Raising effort from High to xHigh raised first-try perfect runs from 5 of 18 to 16 of 18 (p 0.0005) and cut corrective prompts from 0.89 to 0.17 per run, at 9% to 29% median cost premium.",
+   "quote": "xHigh raised first-try perfect runs from 5 of 18 to 16 of 18. Fisher p is 0.0005 and the 95% CI on the difference is 29 to 78 points. Corrective prompts fell from 0.89 to 0.17 per run.",
+   "limits": "One task, one vendor, one unblinded grader, cells of 6, conditions chosen not randomized, post-hoc analyses; xHigh exists only on Opus 4.7.",
+   "candidates": [
+    "effort-changes-model-habit",
+    "effort-regressions-were-rerun-noise",
+    "mean-and-pass-at-5-diverge",
+    "effort-change-flipped-by-model",
+    "effort-raised-suite-strength-log-linear"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under higher effort, output tokens barely changed, so the extra spend went to deliberation, not more code.",
+   "quote": "Output tokens barely changed, so the effort is spent on deliberation, not on more code.",
+   "limits": "Single task and model.",
+   "candidates": [
+    "longer-trace-not-better",
+    "effort-raised-suite-strength-log-linear",
+    "effort-changes-model-habit",
+    "self-routed-effort-matched-random",
+    "effort-change-flipped-by-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run totals and mean scores hide first-try reliability; score whether work is right the first time separately from how many repair rounds it needed.",
+   "quote": "He also wanted to show that run totals hide first-try reliability, which is what a person paying for repair prompts cares about.",
+   "limits": null,
+   "candidates": [
+    "first-attempt-green-rate",
+    "interquartile-mean-aggregate",
+    "hide-later-calls-when-scoring",
+    "skip-perfect-parents",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mean scores moved only from 41.0 to 41.8 of 42 while first-try perfect runs tripled; the total hid the effect, and the scale was near ceiling.",
+   "quote": "Mean scores moved only from 41.0 to 41.8. The total hides the effect.",
+   "limits": "Near-ceiling scale.",
+   "candidates": [
+    "report-repeat-success",
+    "report-score-ceiling",
+    "significance-in-k-of-n-runs",
+    "bug-recall-falls-with-trigger-difficulty",
+    "answer-key-errors-cap-the-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A 3/2/1 rubric per criterion: 3 if it works first try, 2 if one symptom-only corrective prompt fixes it, 1 if still broken; count criteria scoring 2 as corrective prompts.",
+   "quote": "A criterion scores 3 if it works first try and 2 if one corrective prompt fixes it. The corrective prompt describes only the symptom. A criterion scores 1 if it is still broken after that prompt.",
+   "limits": "One author graded unblinded; transcripts not kept.",
+   "candidates": [
+    "benchmark-validity-rubric",
+    "rubric-cut-false-verification-gaps",
+    "scalar-feedback-hurts-transfer",
+    "continuation-note-not-resent-prompt",
+    "rubric-judge-missed-source-quality"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Environment faults dominated first-try failure: Docker failed first try in 44% of runs, and environment criteria made up 55% of all first-try failures.",
+   "quote": "Docker failed first try in 44% of all runs. Environment criteria account for 55% of all first-try failures (Table 3).",
+   "limits": "One task.",
+   "candidates": [
+    "self-review-recovered-none",
+    "setup-context-past-32k-looped",
+    "regex-trajectory-symbols",
+    "count-feedback-rounds",
+    "env-barriers-in-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a Playwright browser testing tool raised cost by 42-68% with no gain in function or reliability; cache-read tokens rose from 2.3M to 5.3-7.0M from context re-reading.",
+   "quote": "Playwright raised cost by 42-68% with no gain in function or reliability. The extra cost is context re-reading: cache-read tokens went from 2.3M to 5.3-7.0M.",
+   "limits": "n=6 per cell, one task.",
+   "candidates": [
+    "context-usage-readout",
+    "exploration-share-as-context-measure",
+    "controller-cut-cost-held-pass",
+    "absent-everything-control",
+    "canary-marker-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-paragraph design prompt gave the whole visual lift but every design-prompted cell lost first-try reliability, and higher effort did not recover it: 1 of 6 against 6 of 6 for base xHigh.",
+   "quote": "the abridged xHigh cell scored 1 of 6 against 6 of 6 for base xHigh (Table 7).",
+   "limits": "Abridged cells ran a week later; cells of 6; visual rating by unblinded model.",
+   "candidates": [
+    "hidden-code-moves-pass-not-adequacy",
+    "unenforced-target-never-met",
+    "give-the-located-target",
+    "visible-composition-tests-mixed",
+    "hidden-body-placeholders"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A context addition can achieve its own target while silently costing reliability elsewhere; judge it on the overall outcome, not on what it was meant to improve.",
+   "quote": "Every design-prompted Opus 4.7 cell lost first-try reliability, and xHigh did not win it back",
+   "limits": null,
+   "candidates": [
+    "deletion-grader-calibration-panel",
+    "authorized-and-protected-target-oracle",
+    "compaction-reinjects-user-messages",
+    "witness-fails-with-expected-signature",
+    "effort-grew-speculative-review-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reasoning effort is a separate variable from model, tools and prompt; leaderboards that mix them cannot attribute gains, so fix and record it when comparing variants.",
+   "quote": "The author wanted to separate the effect of model, effort setting, tool and prompt. Model-level leaderboards mix all four together.",
+   "limits": null,
+   "candidates": [
+    "effort-raised-suite-strength-log-linear",
+    "effort-changes-model-habit",
+    "self-routed-effort-matched-random",
+    "effort-change-flipped-by-model",
+    "effort-regressions-were-rerun-noise"
+   ]
+  }
+ ],
+ "none_reason": null
+}

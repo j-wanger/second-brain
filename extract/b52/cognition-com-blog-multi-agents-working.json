@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/cognition-com-blog-multi-agents-working.md",
+ "in_scope": true,
+ "summary": "Cognition vendor blog post revisiting its 2025 advice against multi-agent systems and reporting which multi-agent shapes (reviewer, advisor, manager-child) now work.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Writes stay single-threaded; extra agents add judgment, not actions, because each action carries implicit decisions that parallel writers make conflictingly.",
+   "quote": "Writes stay single-threaded; extra agents add judgment, not actions.",
+   "limits": "Vendor post; unmeasured.",
+   "candidates": [
+    "single-writer-agents",
+    "share-full-traces-between-agents",
+    "multi-agent-gain-ends-at-capability",
+    "same-writer-full-input-control",
+    "handoff-events-one-writer-per-file",
+    "instruction-policies-half-os-checkable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer starts with a clean context, looks only at the diff and rebuilds other context by reading the code; the post says this goes deeper and can question an insecure pattern the user asked for.",
+   "quote": "Devin Review starts with a clean context and \"only look[s] at the diff\". It rebuilds any other context by reading the code.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "independent-verifier",
+    "checker-sees-intent-not-code",
+    "clean-context-reviewer-reports",
+    "collect-out-of-diff-context-first",
+    "review-remerge-diff",
+    "cadence-diff-reviewer",
+    "hunk-to-enclosing-function-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On later pushes, review only the change since the last review and carry earlier findings forward.",
+   "quote": "Later pushes review only the change since the last review and carry earlier findings forward (docs).",
+   "limits": null,
+   "candidates": [
+    "review-only-the-anomalies",
+    "bind-check-to-hash",
+    "review-fix-loop-carries-open-findings",
+    "flag-only-fixable-introduced-bugs",
+    "caused-defects-never-deferred",
+    "tag-findings-pre-existing-by-blame",
+    "deferred-findings-mostly-stayed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The coding agent filters reviewer findings against the user's instructions and earlier decisions; the post says this stops looping, disobeying the user and out-of-scope work.",
+   "quote": "The coder filters findings against the user's instructions and earlier decisions. The post says this stops looping, disobeying the user and out-of-scope work.",
+   "limits": "Prompts unpublished; no round cap or stop rule given; unmeasured.",
+   "candidates": [
+    "checks-judged-by-action",
+    "review-checks-correctness-not-need",
+    "majority-vote-review-passes",
+    "pr-under-prompter-identity",
+    "review-filter-traded-recall",
+    "executable-findings-only-become-checks",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Bot-to-bot autofix can loop forever; the guards are an allowlist and a per-PR spend limit, not judgment.",
+   "quote": "The docs warn that \"'All bots' can cause infinite loops\". The guards are an allowlist and a per-PR spend limit, not judgment.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default",
+    "egress-proxy-outside-sandbox",
+    "loop-guard-by-commit-title",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fast weak model does not know when to escalate to a strong one; weak-calls-strong failed with a weak primary and worked as a router between two frontier models. Suggested fixes: a required first consultation and domain escalation rules.",
+   "quote": "The weak model does not know when to escalate.",
+   "limits": "Vendor-reported; no numbers.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "fan-out-only-for-separable-work",
+    "weak-primary-cannot-escalate",
+    "multi-agent-helped-only-weak-model",
+    "strong-signal-skip",
+    "few-shot-prior-hurt-strong-reasoner",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An advisor pattern (strong model returns a plan, correction or stop signal in 400-700 tokens) gave +2.7 points on SWE-bench Multilingual at 11.9% lower cost.",
+   "quote": "Opus returns \"a plan, a correction, or a stop signal\" in 400-700 tokens, for +2.7 points on SWE-bench Multilingual at 11.9% lower cost (vendor-reported).",
+   "limits": "Vendor-reported.",
+   "candidates": [
+    "match-compute-to-difficulty",
+    "cost-beside-accuracy",
+    "cheap-samples-beat-one-strong",
+    "cheap-model-until-stall",
+    "harness-parts-moved-cost-not-passes",
+    "priciest-rarely-on-frontier",
+    "budget-correction-cut-triage-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give an advisor model a fork of the caller's full context rather than a summary.",
+   "quote": "The context to share is \"a fork of the full context\".",
+   "limits": null,
+   "candidates": [
+    "share-full-traces-between-agents",
+    "forked-review-agent",
+    "judge-fork-gain-confounded",
+    "cited-cause-full-rewrite-proposals",
+    "on-request-definition-lookup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Manager agents without codebase context are over-prescriptive, assume children share their state, and children do not report back unless told to; the recommended shape is map-reduce-and-manage.",
+   "quote": "Managers are over-prescriptive without codebase context. They assume children share their state. Children do not report back unless told to.",
+   "limits": "Vendor observation; unmeasured.",
+   "candidates": [
+    "share-full-traces-between-agents",
+    "fan-out-only-for-separable-work",
+    "check-crash-goes-to-operator",
+    "spend-before-the-run",
+    "harness-scoped-child-agent",
+    "stop-on-repeated-failure-signature",
+    "load-proof-by-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Remove context from a checker to stop shared assumptions: a reviewer that sees code without the spec, or a test designer that sees the spec without the code.",
+   "quote": "Cognition's reviewer sees code without the spec; na-na's test designer sees the spec without the code. Both remove context to stop shared assumptions.",
+   "limits": "Inferred.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "independent-verifier",
+    "three-cause-targeted-retries",
+    "replay-recorded-attempts",
+    "checker-independence-questions",
+    "fix-the-class-at-a-shared-point",
+    "bullet-use-counters"
+   ]
+  }
+ ]
+}

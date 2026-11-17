@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/gh-sverweij-dependency-cruiser.md",
+ "in_scope": true,
+ "summary": "A study of dependency-cruiser, a JS/TS tool that checks architecture rules written as data over the module dependency graph.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Write architecture rules as data, check them on every build and report named violations, instead of leaving them in people's heads and wiki pages where they rot.",
+   "quote": "The author wanted those rules written as data, checked on every build, and reported as named violations.",
+   "limits": null,
+   "candidates": [
+    "admit-rule-into-gate-criteria",
+    "sort-rules-by-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Baseline a new check: record current violations to a file, lower their severity, and fail only on new ones.",
+   "quote": "it lets a team freeze today's violations and fail only on new ones.",
+   "limits": null,
+   "candidates": [
+    "fix-backlog-before-blocking",
+    "label-known-and-new-flakes",
+    "finding-fingerprint-tuple"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Express dependency rules as conjunctions of small predicates, reusing regex capture groups from the from-path in the to-path so one rule says a folder may only import its own subfolder.",
+   "quote": "Regex capture groups from the `from` path can be reused in `to` as `$1`, so one rule says \"a folder may only import its own subfolder\".",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Module-level rules flag orphans, modules unreachable from an entry point (dead code) and modules with too few dependents to count as shared.",
+   "quote": "reachability from an entry point (\"not reachable from cli means dead wood\")",
+   "limits": null,
+   "candidates": [
+    "tests-as-reachability-entries",
+    "dead-surface-delta",
+    "static-reachability-missed-dynamic-loads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a fixed structural rule file (no cycles, no orphans, no unreachable code, public-interface-only imports) over agent output in the grading container and record violations as a second score beside tests.",
+   "quote": "Run a fixed rule file over the builder's output in the grading container and record violations as a second score.",
+   "limits": "Proposed, not run; passes only after a run shows the score varies.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "five-way-outcome-split"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Module structure is a weak proxy for correct behaviour; keep structural scores secondary to bug-catch rates until a run shows they separate good from bad output.",
+   "quote": "Module structure is a weak proxy for correct behavior.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin each check rule with one tiny fixture that must fail, since rule regexes are easy to get subtly wrong.",
+   "quote": "Pin each rule with one tiny fixture that must fail.",
+   "limits": null,
+   "candidates": [
+    "rejected-for-the-stated-reason",
+    "pin-fail-closed-edge-with-broken-checker",
+    "norm-checks-calibrated-on-planted-violations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expose the allowed-import rule file to the agent at start, or the named violations after an edit, as feedback that keeps it inside the architecture.",
+   "quote": "A builder that sees the allowed import graph as data may stay inside it.",
+   "limits": "Speculative; untested.",
+   "candidates": [
+    "per-edit-judge-mostly-false-blocks",
+    "lint-feedback-hurt-open-models"
+   ]
+  }
+ ],
+ "none_reason": null
+}

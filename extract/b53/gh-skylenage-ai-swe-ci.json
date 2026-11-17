@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/gh-skylenage-ai-swe-ci.md",
+ "in_scope": true,
+ "summary": "A study of SWE-CI, a benchmark scoring whether agents keep a codebase passing across up to 20 CI-like change rounds, with architect and programmer roles.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "One-shot issue-to-PR benchmarks reward a fix at one moment; score whether an agent keeps a codebase correct across many change rounds as a proxy for maintainability.",
+   "quote": "The authors wanted to score whether an agent keeps a codebase correct across many change rounds, as a proxy for maintainability.",
+   "limits": "Its maintainability is only pass-count trajectory; static quality scorers in the code are unused.",
+   "candidates": [
+    "count-feedback-rounds",
+    "fix-rounds-breed-next-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build long-horizon tasks by pairing an old commit with a later one, copying the later tests into the old code; the gap is the tests passing on the target but not the current code.",
+   "quote": "pair an old commit with a later one (on average 233 days and 71 commits apart, per the abstract)",
+   "limits": "100 Python repos; large compute budget.",
+   "candidates": [
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed failures back as a tiered digest: one line per failing test (outcome, stage, last traceback line) in a summary file, full detail in a side file.",
+   "quote": "This is a compact, tiered failure digest: a summary first, detail on request.",
+   "limits": null,
+   "candidates": [
+    "ci-failure-digest",
+    "model-shaped-test-output",
+    "recall-line-to-raw-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Architect-to-programmer handoff capped at 1 to 5 items per round, each with location, description, contract and acceptance criteria, ordered by fixed priority (most tests unblocked, import errors first, low-level modules first).",
+   "quote": "writes `requirement.xml` with 1 to 5 items. Each item has a location, a description, a contract, and acceptance criteria.",
+   "limits": "Unmeasured whether the cap or order helps.",
+   "candidates": [
+    "fixed-shape-task-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spec-only isolation enforced by the harness: delete tests from the programmer's container and restore them afterwards, so the architect's document is its only spec.",
+   "quote": "That is a real spec-only isolation, enforced by the harness.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "hidden-body-placeholders"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade with the grader's own pristine copy of the tests, never tests returned by the agent; otherwise an agent that weakens a test raises its score.",
+   "quote": "An agent that weakens a test raises its score (inferred from the code path; not observed). Our grader must use its own pristine copy of the tests.",
+   "limits": "Inferred from the code path; not observed.",
+   "candidates": [
+    "grader-owns-the-tests",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure regression with pass sets, not pass counts: breaking one test while fixing another reads as no regression under counts.",
+   "quote": "Zero-regression compares pass counts, not pass sets. Breaking one test while fixing another reads as no regression.",
+   "limits": null,
+   "candidates": [
+    "pass-set-diff",
+    "error-moves-are-not-regressions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep harness failures separate from agent failures in scoring; padding crashed rounds or counting them as zero passed mixes the two.",
+   "quote": "Rounds with gap -1 count as 0 passed in the summary, which mixes harness failure with agent failure. Keep harness errors in their own column.",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "exclude-environment-faults-from-comparisons",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-round score normalizes gains by the remaining gap and losses by the starting pass count, averaged over 20 rounds (EvoScore).",
+   "quote": "Gains are divided by the remaining gap and losses by the starting pass count.",
+   "limits": "Short runs padded with last value, hiding crashed rounds; paper's gamma weighting not in code.",
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "A ban stated only in the prompt (do not run tests, do not edit tests) is not enforcement.",
+   "quote": "\"Do not run tests\" is a prompt rule with no enforcement.",
+   "limits": null,
+   "candidates": [
+    "dont-edit-tests-prompt-ignored",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each role (architect, programmer, grader) in its own fresh container, copying only declared files between steps.",
+   "quote": "Each role runs in its own throwaway container, and only the declared files are copied between steps.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "fork-state-per-stage"
+   ]
+  }
+ ],
+ "none_reason": null
+}

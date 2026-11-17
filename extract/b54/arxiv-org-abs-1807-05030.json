@@ -1,0 +1,69 @@
+{
+ "source": "notes/items/arxiv-org-abs-1807-05030.md",
+ "in_scope": true,
+ "summary": "Empirical study of pseudo-tested methods (covered but no test fails when the body is removed) across 21 Java projects, using extreme transformations via Descartes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coverage shows a method ran, not that a test would notice if it did nothing; stripping method bodies (extreme transformation) exposes pseudo-tested methods and weak oracles.",
+   "quote": "Coverage says a method ran; it does not say a test would notice if the method did nothing.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "find-pseudo-tested-methods",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extreme transformations: empty void methods; replace value-returning bodies with type-based constants (null, true/false, 0/1, \"\" and \"A\", empty array); pseudo-tested if no variant is detected, partially-tested if some are; skip getters, setters, hashCode, deprecated, generated methods.",
+   "quote": "Void methods become empty. Value-returning methods get a few constant variants by type: null for references, true/false, 0/1, 0.0/0.1, \"\" and \"A\", an empty array.",
+   "limits": null,
+   "candidates": [
+    "find-pseudo-tested-methods",
+    "extreme-mutation-cheap-but-coarse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 21 Java projects and 28K+ methods, every project had pseudo-tested methods, at 1% to 46% of methods analyzed.",
+   "quote": "Across 21 Java projects and 28K+ methods, every project had pseudo-tested methods, at 1% to 46% of methods analyzed.",
+   "limits": null,
+   "candidates": [
+    "find-pseudo-tested-methods",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mutants planted in pseudo-tested methods were killed far less often than in required methods: average gap 52 points, Wilcoxon p < 0.01, effect size 1.5; coverage correlated with pseudo-tested ratio at Pearson -0.67.",
+   "quote": "The average gap was 52 points, Wilcoxon p < 0.01, effect size 1.5. Coverage correlates with the pseudo-tested ratio at Pearson -0.67",
+   "limits": "Authors argue ratio tracks oracle quality more than coverage.",
+   "candidates": [
+    "find-pseudo-tested-methods",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In jsoup Entities.load, all 69 ordinary mutants were killed by crashes, yet removing the whole body went unnoticed: crash kills overstate oracle strength.",
+   "quote": "In one case (jsoup `Entities.load`), all 69 ordinary mutants were killed by crashes, yet removing the body went unnoticed.",
+   "limits": "Single case.",
+   "candidates": [
+    "implicit-kills-without-asserts",
+    "split-kills-explicit-implicit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of eight hand-found issues, seven were oracle problems and one a missing input; all PRs merged; but developers judged under 30% of 101 sampled pseudo-tested methods worth new testing work.",
+   "quote": "Eight issues found by hand: seven were oracle problems (missing, weak or misplaced assertions), one a missing input. All their pull requests were merged.",
+   "limits": "Under 30% of 101 sampled methods judged worth testing; signal not all actionable.",
+   "candidates": [
+    "find-pseudo-tested-methods",
+    "measure-checker-on-a-panel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

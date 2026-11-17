@@ -1,0 +1,209 @@
+{
+ "source": "notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md",
+ "in_scope": true,
+ "summary": "Vendor blog post on five months running an unattended multi-role agent pipeline (hospital metaphor) on GitHub Actions for a database migration tool.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Drive an agent pipeline as a label state machine: each stage fires on a label in and writes a label out, with send-back edges for rejected plans, red CI, requested changes and stalls.",
+   "quote": "State lives in issue labels plus scratch files. Each stage fires on a \"label in\" and writes a \"label out\". Send-back edges handle rejected plans, red CI, requested changes and stalls.",
+   "limits": "No public code; vendor post.",
+   "candidates": [
+    "freeze-accepted-stages",
+    "model-swaps-moved-review-f1-little",
+    "send-back-announced-next-step",
+    "diagnostics-at-agent-end-follow-up",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A separate reviewer agent instance hunts for faults in the plan before code and then in the code; plan rejections are under 10% but described as the most valuable reviews.",
+   "quote": "Plan rejections are under 10% but described as the most valuable reviews.",
+   "limits": "No control arm; reviewer runs on the same model family (inferred).",
+   "candidates": [
+    "independent-verifier",
+    "review-checks-correctness-not-need",
+    "plan-time-design-review-fewer-rounds",
+    "unverified-list-never-gates",
+    "independence-enforced-before-spawn",
+    "fix-plan-review-held-one-round",
+    "separate-deletion-reviewer-retired"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a failing test as correct until proven otherwise, and make any test change its own separately reviewed commit.",
+   "quote": "\"If a test fails, the test is correct until proven otherwise\", and any test change is its own separately reviewed commit",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "checker-sees-intent-not-code",
+    "flaky-list-from-base-commit",
+    "recheck-fix-on-touched-packages",
+    "tell-agent-checks-run-automatically",
+    "hash-grading-files-at-setup",
+    "filter-after-sharding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A final gate audits that review happened (approval, template, resolved threads, green CI, clean history) rather than re-reviewing the code.",
+   "quote": "it checks that review happened (approval, template, resolved threads, green CI, clean history), and does not re-review code.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "guard-the-boundary-out-of-reach",
+    "unverified-list-never-gates",
+    "verdict-read-path-recorded",
+    "severity-capped-without-evidence",
+    "resolution-rate-at-merge",
+    "deletion-confidence-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stuck agent writes a structured handoff and the receiving agent must restate it before acting.",
+   "quote": "a stuck agent writes an I-PASS handoff and the receiver must restate it before acting.",
+   "limits": null,
+   "candidates": [
+    "handoff-keeps-words-loses-force",
+    "share-full-traces-between-agents",
+    "record-damage-precedes-visible-failure",
+    "five-handoff-erosion-codes",
+    "ask-before-acting-when-ambiguous",
+    "dry-run-rule-over-history",
+    "code-picks-sites-model-fills"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Circuit breaker on review loops: escalate after four consecutive rework rounds with new blocking findings, or six substantive rounds of any kind; added after a one-line fix took eleven rounds.",
+   "quote": "Circuit breaker, added after issue 1777 (a one-line fix that took eleven rounds): escalate after four consecutive rework rounds with new blocking findings, or six substantive rounds of any kind.",
+   "limits": "Thresholds chosen, not measured.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "retry-only-on-the-cause",
+    "count-feedback-rounds",
+    "review-fix-loop-carries-open-findings",
+    "verdict-from-severity-counts-with-round-cap",
+    "review-rounds-until-nothing-new",
+    "review-round-cap-cut-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an append-only log of human decisions as precedent; agents check it before escalating, and only humans may add to it.",
+   "quote": "Append-only precedent log of human decisions; agents check it before escalating; only humans add to it.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "append-only-memory",
+    "pure-decide-over-event-log",
+    "judge-missed-most-human-flags",
+    "agents-flag-humans-confirm-task-audit",
+    "audit-judge-against-humans",
+    "log-compaction-summaries-before-fixing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split changes estimated over 1,000 lines, tests included, into sub-issues with a dependency graph, recursively.",
+   "quote": "Changes estimated over 1,000 lines (tests included) are split into sub-issues with a dependency graph, recursively.",
+   "limits": null,
+   "candidates": [
+    "small-shards-localize-failures",
+    "nearby-dependency-test-selection",
+    "text-search-gate-on-graph-deletions",
+    "loops-regress-passed-units",
+    "group-failures-by-first-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A planner model picks the implementation model and escalates from a cheaper model to a stronger one when the agent struggles.",
+   "quote": "now Fable plans and picks the implementation model, escalating from Sonnet/Opus to Fable on struggle.",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "weak-primary-cannot-escalate",
+    "hacks-spread-by-references-and-plans",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "long-prompt-worth-less-on-stronger-model",
+    "strong-signal-skip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store per-task records (plans, repro tests, failure transcripts, handoffs, verdicts, per-stage cost) on an archive branch so change diffs stay code-only.",
+   "quote": "Records per issue (plans, repro tests, failure transcripts, handoffs, verdicts, per-stage cost) go to an archive branch so PR diffs stay code-only.",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "records-outside-source-keyed-by-commit",
+    "archive-remove-smoke-test-config",
+    "checksum-caught-replay-mismatch",
+    "unmeasured-cases-attributed-and-counted",
+    "watchdog-from-agent-events"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Notes passed between agents carry parseable sentinel markers so code can find them.",
+   "quote": "Notes between agents carry parseable sentinels such as `<!-- SINAI:TREATMENT_PLAN -->`.",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "record-missing-reads",
+    "judge-marker-forgery-fixed",
+    "harness-marker-audit",
+    "self-edit-removed-grader-markers",
+    "structured-output-tool-failed-healthy-reviews"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit found 23% of about 100,000 words of skill files removable, and one gate role loaded about 29,000 tokens every run.",
+   "quote": "A July audit found 23% of about 100,000 words of skill files removable; the Discharge Nurse loads about 29,000 tokens every run.",
+   "limits": "Vendor self-reported.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "bloated-candidates-regressed",
+    "remove-the-perturbation-probe",
+    "parent-sole-writer-promotes-scratch",
+    "orphan-scan-before-removal",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The many-role pipeline produced overhead its authors call their main problem: a proposing role flooded the backlog, five rework rounds on a copy change, and a PR blocked on a description typo.",
+   "quote": "a Research Department that flooded the backlog, five rework rounds on a copy change, and a PR blocked on a description typo.",
+   "limits": "Anecdotes from a vendor post; no control.",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "review-checks-correctness-not-need",
+    "evaluator-agent-read-not-ran",
+    "lone-agent-claimed-done-early",
+    "agentic-reviewer-gain-and-regressions",
+    "vary-only-the-topology",
+    "breaks-repeat-flakes-do-not"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A scheduled supervisor re-runs stuck stages every 30 minutes, and a separate role locks down the workflow if main breaks.",
+   "quote": "Charge Nurse (every 30 minutes, re-runs stuck stages), Infection Control (locks down the workflow if main breaks)",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "guard-fails-closed",
+    "fast-leg-reproduces-slow-leg-class",
+    "session-supervisor-restarts-and-reaps",
+    "select-before-merge-revert-after",
+    "run-health-rates-beside-resolve",
+    "claim-task-by-lock-commit"
+   ]
+  }
+ ]
+}

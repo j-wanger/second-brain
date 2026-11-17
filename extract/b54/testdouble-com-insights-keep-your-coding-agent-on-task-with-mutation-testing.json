@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/testdouble-com-insights-keep-your-coding-agent-on-task-with-mutation-testing.md",
+ "in_scope": true,
+ "summary": "A study note on a Test Double post that uses diff-scoped StrykerJS mutation testing to make a coding agent strengthen its own tests; one author's experience, unmeasured.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "After the agent writes tests (seen failing first), run mutation testing scoped to changed and untracked source files and have the agent read surviving mutants, add tests and rerun over several passes.",
+   "quote": "The agent reads the survivors, adds tests and reruns Stryker over several passes.",
+   "limits": "One sample module with 19 mutants and one screen recording; nothing measured. A person judges whether remaining survivors are testable. The note warns the loop grows the suite.",
+   "candidates": [
+    "kill-surviving-wrong-mutants",
+    "agent-closes-one-mutant-gap",
+    "survivor-triage-allows-unresolved",
+    "score-added-tests-on-missed-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent reported a 96.30% mutation score; the author's rerun gave 94.44%, so take the score from the harness's own rerun, not the agent's report.",
+   "quote": "The agent claimed a 96.30% score. The author's rerun gave 94.44%.",
+   "limits": "One run.",
+   "candidates": [
+    "outcome-classed-from-repo-state",
+    "report-failure-after-rerun",
+    "verdict-from-exit-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The post claimed Stryker has no comments for skipping a mutant, but its docs document disable comments, excluded mutators and ignore plugins: an agent-relevant claim that was wrong when checked against the source.",
+   "quote": "The post says Stryker has no \"magic comments\" for skipping a mutant. That is wrong.",
+   "limits": null,
+   "candidates": [
+    "borrowed-numbers-failed-recheck"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect lost test coverage when a change deletes tests: mutate the touched modules at base and at tip and diff the kill sets; a mutant killed at base but surviving at tip names lost coverage.",
+   "quote": "A mutant killed at base but surviving at tip names lost coverage before review.",
+   "limits": "Proposed by the note; validation replay not yet run.",
+   "candidates": [
+    "safety-mutant-list",
+    "tests-that-kill-nothing",
+    "passing-deleted-tests-quarter-lost-coverage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not make mutation score an agent's target when the code may be buggy: the score misleads, and survivors against a wrong implementation can push the agent to lock in the bug.",
+   "quote": "Zhao, Zhou and Cohen (ISSTA 2026, earlier note) show the score misleads when the code is buggy. Survivors against a wrong implementation can push the agent to lock in the bug.",
+   "limits": "Cited from another paper, not measured here.",
+   "candidates": [
+    "oracle-follows-buggy-code",
+    "buggy-code-warning-did-not-help",
+    "generators-discard-bug-finding-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope a branch-level check to the branch diff against main, not uncommitted edits, and exclude deleted files; a diff against HEAD finds nothing on a branch with commits.",
+   "quote": "`git diff HEAD` sees only uncommitted edits. On a lane branch with commits it finds nothing, so it needs `main...HEAD`. It also passes deleted files.",
+   "limits": "Read from code; behavior inferred.",
+   "candidates": [
+    "diff-against-starter-tree",
+    "measure-the-diff-not-the-description"
+   ]
+  }
+ ],
+ "none_reason": null
+}

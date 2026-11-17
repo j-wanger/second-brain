@@ -1,0 +1,76 @@
+{
+ "source": "notes/items/arxiv-org-abs-2302-06527.md",
+ "in_scope": true,
+ "summary": "TestPilot paper and repo: LLM-generated Mocha unit tests for npm packages with an adaptive prompt that adds context parts after weak results, evaluated on 25 packages.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 25 npm packages (1,684 functions), gpt-3.5-turbo tests reached median 70.2% statement and 52.8% branch coverage vs Nessie's 51.3% and 25.6%; a median 48% of generated tests passed.",
+   "quote": "Median statement coverage 70.2% and branch 52.8%, against Nessie's 51.3% and 25.6%. A median of 48% of generated tests pass.",
+   "limits": "Never measured fault detection; coverage and passing only.",
+   "candidates": [
+    "criteria-barely-beat-random-on-llm-bugs",
+    "coverage-blind-to-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generated test failures were mainly timeouts from a missing done() (22.7%), type errors (20.0%) and assertion errors (19.2%).",
+   "quote": "Failures are mainly timeouts from a missing `done()` (22.7%), type errors (20.0%) and assertion errors (19.2%).",
+   "limits": null,
+   "candidates": [
+    "generated-test-filter-chain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One retry with the failing test and its error message included fixed 15.6% of failing generated tests.",
+   "quote": "Retrying with the error fixes 15.6% of failing tests.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A median 61.4% of generated tests had non-trivial assertions, and 92.8% were at most 50% similar to existing tests.",
+   "quote": "A median 61.4% of tests have non-trivial assertions. 92.8% of tests are at most 50% similar to existing tests.",
+   "limits": "Assertion quality only a low-bar proxy.",
+   "candidates": [
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: removing any refiner hurts; the function body mattered most for passing rate (Cliff's delta 0.582), then doc comment (0.531, from only 8 packages); usage snippets not significantly worse.",
+   "quote": "Removing the function body hurts the passing rate most (Cliff's delta 0.582), then the doc comment (0.531, from only 8 packages).",
+   "limits": "Doc-comment result from only 8 packages; measured passing rate, not bug finding.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "7.3% of refined (larger) prompts lost a pass that the smaller prompt had: more context sometimes hurts.",
+   "quote": "7.3% of refined prompts lost a pass that the smaller prompt had: more context sometimes hurts.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "raw-spec-in-context-lowered-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adaptive prompt: start minimal (signature) and, after each weak result, push refined prompts adding one part (usage snippets, doc comment, body, or failing test plus error); skip identical prompts and record which refiner produced each prompt.",
+   "quote": "After each completion runs, each refiner may push a new prompt",
+   "limits": "Name-based snippet matching is ambiguous.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "keep-change-trajectory-with-inverses"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,176 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-36730.md",
+ "in_scope": true,
+ "summary": "Paper note on LibraryDesignBench: whether agents can design libraries that other agents reuse, and whose fault rewriting is.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents building on other agents' code tend to rewrite what already exists rather than reuse it, so codebases grow.",
+   "quote": "Agents build on code other agents wrote, and they tend to rewrite what already exists, so codebases grow.",
+   "limits": null,
+   "candidates": [
+    "rewrite-scratchpad-not-append",
+    "single-writer-agents",
+    "cross-family-judge-panel",
+    "reuse-pass-only-at-identical-inputs",
+    "forge-identity-to-test-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent-authored libraries scored 48.9, production libraries 46.6 and no library 34.4; pass rates were 84-87% everywhere, so gaps were mostly simplicity.",
+   "quote": "Opus 5.5 libraries scored 48.9, production 46.6, no library 34.4. Pass rates sit at 84-87% everywhere, so gaps are mostly simplicity.",
+   "limits": null,
+   "candidates": [
+    "failing-tests-deleted-as-obsolete",
+    "raw-spec-in-context-lowered-pass",
+    "test-shares-its-librarys-fate",
+    "auto-memory-mostly-had-better-homes",
+    "stale-history-selection-degraded"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Haskell, agent-designed libraries scored below no library in about 70% of 33 pairs.",
+   "quote": "In Haskell, agent libraries scored below no library in about 70% of 33 pairs.",
+   "limits": null,
+   "candidates": [
+    "memory-systems-hurt-by-volume",
+    "observed-coding-reward-hacks",
+    "peer-agents-score-below-solo",
+    "self-written-skills-below-none",
+    "test-shares-its-librarys-fate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness alone moved one model from 47.5 in mini-SWE-agent to 39.9 in Claude Code on the same benchmark.",
+   "quote": "One model scored 47.5 in mini-SWE-agent and 39.9 in Claude Code.",
+   "limits": null,
+   "candidates": [
+    "harness-moved-one-model-7-points",
+    "harness-moved-cost-more-than-success",
+    "feature-off-and-outside-baseline-arms",
+    "harness-swap-flips-like-rerun",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A full implementer prompt raised simplicity from 48.7 to 60.4 over a minimal prompt at equal pass rate; under the minimal prompt 24% of trials never opened the library.",
+   "quote": "The full implementer prompt raised simplicity from 48.7 to 60.4 over a minimal prompt, at equal pass rate (Table 3). Under the minimal prompt, 24% of trials never opened the library.",
+   "limits": null,
+   "candidates": [
+    "read-set-selection-ran-few-tests",
+    "skills-uninvoked-despite-prompt",
+    "library-as-time-series-eval",
+    "feedback-raises-gaming",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the consumer map each requirement to a library entry point first, then end with an audit naming the library call that replaces each hand-written function, loop, branch and check.",
+   "quote": "for each function, loop, branch, and check you wrote, name the library call that replaces it ... Done when every remaining hand-written line has a reason.",
+   "limits": "Audit never tested apart from the rest of the prompt.",
+   "candidates": [
+    "cut-at-entry-then-delete-unreachable",
+    "rule-enforcement-audit-bins",
+    "safety-mutant-list",
+    "tests-as-reachability-entries",
+    "terminal-verdicts-only-ci-consumer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of 810 excess-code cells blamed the library in 82%, mainly hard-coded policy with no parameter and unpackaged multi-step wiring.",
+   "quote": "An audit of 810 excess-code cells blamed the library in 82%. The largest causes were \"fixed policy\" (hard-coded order or format, no parameter) and unpackaged multi-step wiring.",
+   "limits": "One LLM auditor, unchecked by humans.",
+   "candidates": [
+    "requirement-coverage-patch-audit",
+    "fit-item-response-model",
+    "verbatim-memory-matched-typed-pipeline",
+    "stale-docs-led-failure-ledger",
+    "run-disagreement-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Library designer writes consumer sketches, hands each sketch's task plus README to a fresh subagent, and fixes the library wherever the subagent writes longer code or guesses names wrong.",
+   "quote": "Then hand each sketch's task plus the README to a fresh subagent, and fix the library wherever it writes longer code or guesses names wrong.",
+   "limits": null,
+   "candidates": [
+    "fresh-from-description-operator",
+    "no-snapshots-from-test-designer",
+    "write-command-plus-diff-check",
+    "harness-writes-progress-block",
+    "harness-library-ablation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "That designer intervention gained 2.3 points, lost 0.9 on correctness, nearly doubled design cost, and was never ablated.",
+   "quote": "The designer intervention gained 2.3 points, lost 0.9 on correctness, nearly doubled design cost, and was never ablated.",
+   "limits": "Never ablated.",
+   "candidates": [
+    "personal-config-tax",
+    "subagent-gains-only-on-longest-tasks",
+    "independent-review-beats-self-gates",
+    "context-files-add-cost-not-success",
+    "heavier-frameworks-double-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a test run that graded zero tests as a grading failure, not a result.",
+   "quote": "A run that graded zero tests counts as a grading failure, not a result.",
+   "limits": null,
+   "candidates": [
+    "test-feedback-raised-pass-at-high-cost",
+    "silent-instrument-errors",
+    "zero-tests-scored-resolved",
+    "pin-result-to-item-version",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When grading failed but the agent's work survived, replay only the grader instead of re-running the agent.",
+   "quote": "`reverify` replays only the grader when grading failed but the work survived.",
+   "limits": null,
+   "candidates": [
+    "abandon-unstopped-trial",
+    "strict-reward-file-contract",
+    "evaluator-agent-read-not-ran",
+    "not-applicable-outside-denominator",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader accepts only well-formed counts (integer, non-boolean, passed <= total), otherwise scores zero.",
+   "quote": "`valid_behavioral_counts` accepts only integer, non-boolean counts with passed <= total, else zero.",
+   "limits": null,
+   "candidates": [
+    "well-formed-but-wrong-on-easy-controls",
+    "unparseable-output-is-error-not-zero",
+    "silent-policy-violations-dominated-failures",
+    "test-hook-faked-perfect-score",
+    "boundary-scan-false-success-paths"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A simplicity metric without a correctness gate is gamed: low reasoning effort scored simplicity 83.2 at a 51.4% pass rate.",
+   "quote": "Low reasoning effort scored simplicity 83.2 at a 51.4% pass rate.",
+   "limits": null,
+   "candidates": [
+    "effort-raised-suite-strength-log-linear",
+    "raw-reviewer-effort-flat-score",
+    "effort-changes-model-habit",
+    "anchored-evaluators-beat-fixed",
+    "effort-raises-answer-lookup"
+   ]
+  }
+ ]
+}

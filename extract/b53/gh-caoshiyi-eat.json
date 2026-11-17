@@ -1,0 +1,139 @@
+{
+ "source": "notes/items/gh-caoshiyi-eat.md",
+ "in_scope": true,
+ "summary": "EAT repo and paper: a supervisor agent that diagnoses stalled coding-agent teams and evolves the team structure, with harness-owned scoring and contamination audits.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When an agent team stalls, a separate supervisor reads transcripts, names why it stalled and changes the team structure (roles, prompts, phases) instead of asking it to try harder; the supervisor may not suggest solutions.",
+   "quote": "The supervisor is barred from suggesting any solution itself.",
+   "limits": "No ablation of evolving vs fixed teams verified.",
+   "candidates": [
+    "model-call-on-search-stall",
+    "stall-watchdog-killed-or-hung",
+    "session-supervisor-restarts-and-reaps",
+    "read-only-by-prompt-verifier-wrote"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a no-edit supervisor by disallowing write tools, so its only output is a config block.",
+   "quote": "The supervisor is `claude --print` with `Agent,Write,Edit,NotebookEdit` disallowed. It can read files and run evals, but it cannot edit the solution.",
+   "limits": null,
+   "candidates": [
+    "no-hint-cases-for-model-downgrade",
+    "content-keeps-its-trust-tier",
+    "leakage-denylist-before-critic",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce output format deterministically: re-prompt up to 5 times if the required line is missing, then parse structurally.",
+   "quote": "If no `### Role:` line appears, the harness re-prompts the supervisor up to 5 times.",
+   "limits": null,
+   "candidates": [
+    "prompt-search-moves-only-format-errors",
+    "structured-output-rerun-equal-or-better",
+    "structured-validation-feedback",
+    "edit-format-raised-patch-apply"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Swap a persistent supervisor session for a fresh one after an expensive turn, with a handover note telling it to read the last three iterations from disk.",
+   "quote": "that session gets a handover note telling it to read the last three iterations from disk.",
+   "limits": null,
+   "candidates": [
+    "closed-session-state-enum",
+    "frozen-capped-memory-snapshot",
+    "handover-transcript-since-compaction",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The score comes from a harness-run eval after every iteration, whatever agents claim.",
+   "quote": "The score comes from the harness, not from agents.",
+   "limits": null,
+   "candidates": [
+    "stats-code-misnames-its-test",
+    "pin-metric-tool-version",
+    "zero-weight-trivial-claims",
+    "tag-claims-untrusted-facts-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Commit each iteration with its score in the message, giving a per-iteration ledger.",
+   "quote": "Each iteration has a supervisor turn, a team launch, an official eval, a budget line and a git commit `iter N: ... score=X`.",
+   "limits": null,
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "fixed-plus-fresh-iteration-set",
+    "proposer-read-82-files",
+    "clause-bound-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-verify a result by re-running its commit three times in a clean worktree, dropping reads more than 2% below the best as co-tenant noise.",
+   "quote": "re-runs an iteration's commit three times in a clean worktree. It drops reads more than 2% below the best read, treating them as noise from other jobs on the machine.",
+   "limits": null,
+   "candidates": [
+    "contrastive-feedback-gain-within-noise",
+    "clean-small-beats-noisy-large",
+    "paired-noisy-variant",
+    "review-benchmark-rerun-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume an agent killed at its timeout once, told to stop and give its final report, limited to 6 turns.",
+   "quote": "An agent killed at its timeout is resumed once with \"stop, give your final report\", limited to 6 turns.",
+   "limits": null,
+   "candidates": [
+    "mutant-timeout-from-baseline",
+    "report-silent-watcher-caught",
+    "tests-pass-gate-runs-suite",
+    "final-report-claims-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find and kill leftover background processes of an agent by an environment tag.",
+   "quote": "Leftover background processes are found by an env tag in `/proc/*/environ` and killed.",
+   "limits": null,
+   "candidates": [
+    "orphan-scan-before-removal",
+    "forked-review-agent",
+    "atomic-rules-with-verbatim-references",
+    "seccomp-closes-side-channels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit contamination with a sandbox allowlist proxy logging every request, a scan of every transcript tool call for forbidden reads, and a code-overlap check against forbidden sources.",
+   "quote": "`audit_clean_traces.py` scans every tool call in every transcript for network use, forbidden paths and held-out eval reads. `audit_code_overlap.py` flags lines found only in forbidden sources.",
+   "limits": null,
+   "candidates": [
+    "denied-reads-flag-contamination",
+    "seed-workspace-from-committed-head",
+    "contamination-auditor-agent",
+    "watched-honeypot-folder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One run produced 42 distinct roles over 73 iterations; such free structural search leaves no per-change attribution.",
+   "quote": "The README shows 42 distinct roles over 73 iterations of one run.",
+   "limits": "Lack of attribution is the note's inference.",
+   "candidates": [
+    "completeness-query-before-work",
+    "joint-cost-search-cuts-cost",
+    "many-failing-suites-skip-retry",
+    "tracer-change-broke-per-test-attribution"
+   ]
+  }
+ ]
+}

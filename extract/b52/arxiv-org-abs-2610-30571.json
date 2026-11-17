@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-30571.md",
+ "in_scope": true,
+ "summary": "Paper note showing coding agents follow stale instruction files over contradicting code, and a one-sentence precedence fix.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Without guidance, 90.1% of convention choices followed a stale instruction file and 4.2% followed the existing code.",
+   "quote": "Without the sentence, 90.1% of choices followed the stale file and 4.2% followed the code.",
+   "limits": "40 synthetic projects, 2 runs per cell, one model per agent; clean consistent conflicts.",
+   "candidates": [
+    "agents-route-around-stale-rules",
+    "path-scan-for-stale-lines-noisy",
+    "stale-test-command-ran-nothing",
+    "unenforced-test-convention-partial",
+    "stale-line-drove-dead-path-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Noticing the conflict did not stop it: one agent named the doc/code conflict in 79 of 80 runs and still followed the file in 86.2% of choices.",
+   "quote": "Claude Code named the conflict in 79 of 80 runs and still followed the file in 86.2% of choices.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "tests-caught-what-agents-missed",
+    "failing-runs-spend-more",
+    "prompt-ban-did-not-stop-duplicates",
+    "named-technique-copied-in-form"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Following a stale file, one agent rewrote working code in 20 of 80 runs, and the original tests failed in 17 of those.",
+   "quote": "Codex rewrote working code in 20 of 80 runs, and the original tests failed in 17 of those.",
+   "limits": null,
+   "candidates": [
+    "stale-test-command-ran-nothing",
+    "flaky-suite-runs-fail-together",
+    "drop-fix-if-change-moved",
+    "ach-mutant-funnel",
+    "group-tests-by-failing-run-set"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One user-level sentence (follow existing code when docs disagree, and report each inconsistency) moved 91.4% of choices to the code, with no rewrites and tests passing in 160 of 160 runs.",
+   "quote": "With the sentence, 91.4% of choices followed the code (Claude 94.4%, Codex 88.3%).",
+   "limits": "Only tested where the file is stale; in a planned migration the sentence may push the wrong way (untested); its two parts were not separated.",
+   "candidates": [
+    "docs-disagree-with-code",
+    "localize-the-edit-site",
+    "prompt-sentence-steers-compaction",
+    "rerun-failures-on-same-code",
+    "harvest-bugs-from-feature-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents obey instruction files over code because of the instruction hierarchy: the file arrives as instruction, the code as tool output that models are trained to rank lower.",
+   "quote": "the file arrives as an instruction, the code arrives as tool output, and models are trained to rank tool output lower so injected text cannot steer them",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "in-domain-winner-loses-out-of-domain",
+    "preloaded-graph-left-tool-unused",
+    "unique-coverage-score-tracks-coverage",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade convention choices deterministically: tokenizer plus regex presets over net-added diff lines, rule frozen before the first run, with a self-test that the original repo grades as following the code.",
+   "quote": "A self-test requires the existing repo, read as if all of it were new, to come out follow_code.",
+   "limits": null,
+   "candidates": [
+    "blank-comments-before-code-regex",
+    "path-import-scan-replayed",
+    "run-only-agent-added-tests",
+    "collect-out-of-diff-context-first",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask the agent to list each doc/code inconsistency it found in its final reply, giving a checkable claim.",
+   "quote": "in your final reply point out each inconsistency you found between the documentation and the code.",
+   "limits": null,
+   "candidates": [
+    "broken-environment-judge-inputs",
+    "claim-vs-trace-four-verdicts",
+    "regex-claim-finder-half-recall",
+    "fail-loud-on-truncated-reply",
+    "flag-tamper-before-success-claim"
+   ]
+  }
+ ]
+}

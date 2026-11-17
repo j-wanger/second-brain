@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-17973.md",
+ "in_scope": true,
+ "summary": "Paper (TDAD) on cutting pass-to-pass regressions of coding agents on SWE-bench Verified with a test-impact map and a harness test-and-feedback loop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score coding agents on what they break (pass-to-pass regressions) as well as on whether they resolve the issue.",
+   "quote": "Coding agents are scored on whether they resolve the issue, not on what they break.",
+   "limits": null,
+   "candidates": [
+    "sequential-milestones-score-far-lower",
+    "trained-verifier-below-pass-at-k",
+    "ranked-capped-search-output",
+    "regression-breakage-sinks-strict-pass",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With Qwen3-Coder 30B on 100 instances, test-level regression was 6.08% vanilla, 9.94% with a TDD prompt, 1.82% with TDAD; resolution 31%, 31%, 29%; empty patches rose to 26% from 14%.",
+   "quote": "Test-level regression: vanilla 6.08%, TDD prompt 9.94%, TDAD 1.82%. P2P failures 562, 799, 155. Resolution 31%, 31%, 29%. Empty patches rose to 26% from 14%.",
+   "limits": "No significance tests, 100 instances, small local model, Python only; TDAD arm also ran tests and fed failures back, so effect is confounded.",
+   "candidates": [
+    "generated-test-passes-overfit-patches",
+    "refined-passes-mostly-overfit",
+    "passing-patches-broke-review-constraints",
+    "file-selection-outweighed-the-fix",
+    "stated-rule-still-broken-by-strong-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding TDD procedure instructions to the prompt raised regressions from 6.08% to 9.94%.",
+   "quote": "Negative gene evidence: \"TDD procedure instructions\" \u00d7 at start raised regressions here (6.08% to 9.94%).",
+   "limits": "100 instances, one model, no significance test.",
+   "candidates": [
+    "sort-prompt-lines-five-ways",
+    "prompt-fixes-kept-under-40-percent",
+    "constraint-evidence-raised-step-accuracy",
+    "regressions-cap-long-runs",
+    "workflow-prompt-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A lower regression rate can come from the agent submitting less; read regressions together with resolution and empty-patch rate.",
+   "quote": "Do not read its regression drop as free: resolution fell 2 points and empty patches nearly doubled. Regression rate can fall because the agent submits less.",
+   "limits": null,
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "bugbot-resolution-rate-rose",
+    "full-partial-no-resolution",
+    "agents-seldom-run-right-regressions",
+    "self-editor-blind-to-regressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After the agent's first edit, the harness runs the impacted tests and, on failure, re-prompts with \"REGRESSION DETECTED\", failing test names, error text and truncated output, up to 3 iterations.",
+   "quote": "After the agent's first edit, the harness itself computes changed files, runs the impacted tests, and if any fail, re-prompts the agent with \"REGRESSION DETECTED\", the failing test names, impact tier, error text and truncated output. Up to 3 iterations.",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "check-crash-goes-to-operator",
+    "tell-agent-checks-run-automatically",
+    "per-step-compaction-loops",
+    "pass-set-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a flat grep-able map of source file to tests; the skill says grep the map for each changed file, run those tests, fix until green.",
+   "quote": "The 20-line skill says: make the change, grep the map for each changed file, run those tests with pytest, fix until green.",
+   "limits": null,
+   "candidates": [
+    "regex-scorer-first-scores-wrong",
+    "randomize-and-rerun-each-in-ci",
+    "hash-bound-doc",
+    "trust-tier-channels",
+    "context-imports-silently-dropped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cutting a skill file from 107 to 20 lines raised resolution from 12% to 50% on 10 instances.",
+   "quote": "cutting SKILL.md from 107 to 20 lines raised resolution from 12% to 50% on 10 instances.",
+   "limits": "10 instances only; treat as a hint.",
+   "candidates": [
+    "witness-audit-refuted-a-third-of-passes",
+    "full-suite-fails-plausible-patches",
+    "per-file-context-budgets",
+    "range-scan-silent-scope-gaps",
+    "skill-bodies-mostly-not-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a second phase (25 instances, Qwen3.5-35B, OpenCode), resolution rose from 24% to 32% with regression 0% in both arms.",
+   "quote": "Phase 2 (25 instances, Qwen3.5-35B, OpenCode): resolution 24% to 32%, regression 0% in both arms (Table 6).",
+   "limits": "25 instances, no significance test.",
+   "candidates": [
+    "bugbot-resolution-rate-rose",
+    "harness-and-policy-gains-compound",
+    "named-clause-feedback-lifts-compliance",
+    "feature-off-and-outside-baseline-arms",
+    "refined-passes-mostly-overfit"
+   ]
+  }
+ ]
+}

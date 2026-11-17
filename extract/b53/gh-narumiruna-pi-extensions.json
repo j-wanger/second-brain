@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-narumiruna-pi-extensions.md",
+ "in_scope": true,
+ "summary": "A study of a monorepo of 37 pi coding-agent extensions, focused on goal continuation, summary-free context rollover and subagents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Keep a long task going by re-prompting the agent at each idle point with the objective, wrapped in tags as data, plus fixed goal-mode rules.",
+   "quote": "A goal re-prompts the agent at each `agent_settled` idle point.",
+   "limits": null,
+   "candidates": [
+    "deferred-check-ins-with-cap",
+    "fixed-shape-task-summary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat an agent's completion as unproven: audit requirement by requirement, with the current worktree, command output and tests authoritative and prior conversation, plans and summaries only context, not proof.",
+   "quote": "\"Treat completion as unproven and audit requirement by requirement.\" Current worktree, command output and tests are \"authoritative\"; \"previous conversation, plans, and summaries are context, not proof\".",
+   "limits": "Prompt rules; unmeasured.",
+   "candidates": [
+    "requirement-coverage-patch-audit",
+    "fresh-model-done-judge",
+    "summaries-add-unsupported-permissions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Instruct the agent not to redefine success around a narrower, safer or easier-to-test result than the one asked for.",
+   "quote": "\"Do not redefine success around a narrower, safer ... easier-to-test result.\"",
+   "limits": "Prompt rule; the failure it targets is expected but unmeasured.",
+   "candidates": [
+    "instructed-bugs-easier-than-accidental"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make stopping explicit: the agent must call complete, blocked or wait tools with the current goal id (guarding stale turns); blocked is allowed only after the same blocker recurs for three turns, with evidence.",
+   "quote": "`goal_blocked` is allowed only after the same blocker recurs for three turns, with evidence.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "deny-and-continue-with-block-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pause an autonomous loop after 25 automatic responses or after 3 runs with no tool call, as a cheap deterministic no-progress signal.",
+   "quote": "Safety stops pause the goal after 25 automatic responses, or 3 runs with no tool call",
+   "limits": "Author's defaults are unmeasured.",
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "heartbeat-hang-limit-scaled-to-job",
+    "same-file-repeat-stuck-signal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Self-reported completion checked only by a regex on the summary is not a completion gate; a gate must be a deterministic test run, not a claim.",
+   "quote": "A completion gate for us must be a deterministic test run, not a claim.",
+   "limits": null,
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "verifier-no-false-accepts",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summary-free context rollover: at compaction, hide the old suffix only if every fingerprint matches (fail closed), and give the agent tools for a new window, remaining capacity, bounded recall of history and capped notes.",
+   "quote": "a `context` hook hides it only if every fingerprint matches (fails closed)",
+   "limits": "Off by default; README warns it can lose detail; depends on the model saving notes.",
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "bounded-tools-with-narrowing-note",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each subagent job as a fresh no-session process with read-only default tools and a self-contained task; bound messaging to four open requests of 48 KiB and exactly one of five terminal states.",
+   "quote": "Each job allows four open requests of 48 KiB, and ends in exactly one of five states",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "stateless-subagents",
+    "timeout-as-normal-result"
+   ]
+  }
+ ],
+ "none_reason": null
+}

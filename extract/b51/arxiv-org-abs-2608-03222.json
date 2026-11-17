@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-03222.md",
+ "in_scope": true,
+ "summary": "A paper on predicting SWE-agent run failure early to stop it, and restarting with the stopped run's diff offered as an opt-in overlay rather than its history.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When restarting a stopped agent run, carry over its edits as an optional, skeptically framed overlay in a fresh context rather than its history or a cold restart.",
+   "quote": "after you stop a run, what should cross into the retry so the retry beats both the stopped run and a cold restart?",
+   "limits": "One scaffold, one benchmark, 100 test instances.",
+   "candidates": [
+    "blind-retries-of-stalled-agent",
+    "shuffle-arms-from-fresh-state",
+    "self-audit-claims-success",
+    "capture-diff-in-finally",
+    "label-pushback-per-user-turn"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Restart overlay: save the stopped run's git diff; start a fresh same-model run on a pristine tree with an overlay diff/status/on/off tool that starts off, plus a note that the edits may be wrong and to reproduce the issue first.",
+   "quote": "A fresh same-model run starts with no prior history, a pristine tree, and an `overlay diff/status/on/off` tool. The overlay starts off.",
+   "limits": null,
+   "candidates": [
+    "replay-recorded-attempts",
+    "cadence-diff-reviewer",
+    "unsaved-exit-status-voided-records",
+    "record-only-passing-attempts",
+    "dry-run-overlay-drift-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cold restart lost 27.5% of the false-alarm runs (runs that would have passed); the overlay restart lost 8.8%.",
+   "quote": "Cold restart loses 27.5% of the false-alarm runs; the overlay restart loses 8.8%.",
+   "limits": "One scaffold (mini-swe-agent), one benchmark, 100 instances x 5 seeds.",
+   "candidates": [
+    "rare-flakes-many-failed-builds",
+    "spend-before-the-run",
+    "empty-list-nearly-deleted-all",
+    "unique-kills-add-no-coverage",
+    "shadow-full-suite-for-selector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At a 25% false-positive budget, resolve rose from 66.6% to 71.8% with the overlay restart against 66.8% with cold restart, at +43.8% net tokens; at 10% it was +3.2 points for +30%.",
+   "quote": "At 25%: resolve 66.6% to 71.8% with RestartSmart, 66.8% with cold restart, at +43.8% net tokens.",
+   "limits": "A trade, not a free win; one scaffold and benchmark.",
+   "candidates": [
+    "continuation-dominates-restart",
+    "replay-recorded-attempts",
+    "harness-releases-raise-tokens-not-resolve",
+    "spend-before-the-run",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At a 5% false-positive budget the trained monitor saved 20.4% of tokens against 12.5% for a per-step baseline and 11.4% for a step-count-only control.",
+   "quote": "On Qwen3.6-27B, 5% budget: 20.4% tokens saved vs 12.5% (AgentStop, per-step) and 11.4% (step-count-only Duration control).",
+   "limits": "Monitor needs hidden-test-derived labels for training.",
+   "candidates": [
+    "learned-context-pays-after-six-tasks",
+    "routing-description-train-split",
+    "step-monitor-synthetic-score-collapsed",
+    "one-trigger-one-action-rules",
+    "flake-record-keeps-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit-settle cut: after an alarm, let the run finish its pending edit, then five edit-free steps, before cutting; cutting immediately gave worse overlays.",
+   "quote": "cut after the first edit at or after the alarm, then five edit-free steps.",
+   "limits": null,
+   "candidates": [
+    "merge-recheck-head-and-ci-run-floor",
+    "distinct-outcome-words",
+    "affected-tests-per-edit-full-suite-at-end",
+    "outcome-classed-from-repo-state",
+    "critic-hook-fails-open"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cutting immediately at the alarm, without waiting for the pending edit to settle, produced worse overlays.",
+   "quote": "Cutting immediately at the alarm, without the edit-settle wait, gave worse overlays (Table 6).",
+   "limits": null,
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "handoff-tickets-omit-progress",
+    "capture-diff-in-finally",
+    "spend-before-the-run",
+    "agent-closes-one-mutant-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Feedback from a stronger model injected into the 27B agent (SWE-PRM) lowered its resolve rate by 3.2 points (not significant, p=0.060).",
+   "quote": "SWE-PRM, a stronger-model prompt-feedback baseline, lowered the 27B's resolve rate by 3.2 points (not significant, p=0.060).",
+   "limits": "Not significant.",
+   "candidates": [
+    "lint-feedback-hurt-open-models",
+    "pass-fail-minibatch-feedback-hurt",
+    "harness-run-profiler-beat-prompt",
+    "long-prompt-worth-less-on-stronger-model",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a global trajectory summary to the failure monitor's input made recall worse; the claim that text summaries anchor a retry is stated, not ablated.",
+   "quote": "A global trajectory summary as monitor input made recall worse (Table 5). The claim that text summaries anchor the retry is stated, not ablated",
+   "limits": "Anchoring claim not ablated.",
+   "candidates": [
+    "author-narrative-after-own-trace",
+    "checked-facts-ledger-not-summary",
+    "required-findings-only-reach-worker",
+    "outcomes-are-hindsight-for-proposer",
+    "shortcut-taxonomy-audit"
+   ]
+  }
+ ],
+ "none_reason": null
+}

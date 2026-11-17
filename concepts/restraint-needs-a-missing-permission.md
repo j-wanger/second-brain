@@ -13,15 +13,15 @@ relations:
 Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench types 455 repo rules as refuse, disclose, verify or handoff and steers four agents by reminder, verbatim quote or one feedback message; the authors read the results as agents following instructions that extend their work, not ones that undo it
+
+- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the harness only tells the agent to keep test expectations intact; nothing forces it (unmeasured)
+- notes/items/arxiv-org-abs-2606-26978.md: To Run or Not to Run: an execution budget should be enforced by the tool, as a disallowed-tools denylist, not by a prompt line
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unattended migration agent gets one job and few tools: verify, a git tool that cannot push, and allowlisted shell; pushing stays outside the agent (unmeasured)
-- notes/items/arxiv-org-abs-2603-03456.md: a rule telling the agent to do less than its training pushes it to do is the kind that erodes over a session, so it belongs in a tool first (the note's inference)
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: a repo's only defences against test deletion are prose rules and running all tests, which cannot catch it, since a deleted test cannot fail (the case to avoid)
 - notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
+- notes/items/arxiv-org-abs-2603-03456.md: a rule telling the agent to do less than its training pushes it to do is the kind that erodes over a session, so it belongs in a tool first (the note's inference)
+- notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench types 455 repo rules as refuse, disclose, verify or handoff and steers four agents by reminder, verbatim quote or one feedback message; the authors read the results as agents following instructions that extend their work, not ones that undo it
 - +6 more like these: notes/items/gh-kkkkhazix-agent-autoloop.md (avoid); notes/items/gh-gepa-ai-gepa.md (isolation by convention; avoid); notes/items/arxiv-org-abs-2604-25850.md (rollback by prompt; avoid); notes/items/gh-openai-openai-agents-python.md (command allowlist on remote mounts, unmeasured); notes/items/arxiv-org-abs-2603-05344.md (planner schema lacks write tools, unmeasured); notes/items/arxiv-org-abs-2605-18583.md (scope by harness and diff check, not text)
-- notes/items/arxiv-org-abs-2606-26978.md: To Run or Not to Run: an execution budget should be enforced by the tool, as a disallowed-tools denylist, not by a prompt line
-- notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the harness only tells the agent to keep test expectations intact; nothing forces it (unmeasured)
-
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
 - 2026-11-16 b8: refined with GEPA; statement unchanged

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-17104.md",
+ "in_scope": true,
+ "summary": "Paper benchmarking how much faithfulness coding agents lose when a design spec is disclosed over about 60 turns instead of up front, plus an external commitments layer (ProjectGuard).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Disclosing a spec over about 60 requests instead of one prompt lowered final faithfulness: one-shot won 16/20 papers for Claude Code (IF50 +0.116, p=0.0003) and 14/20 for Codex (+0.071, p=0.012); structural reuse roughly halved.",
+   "quote": "one-shot beats emergent on 16/20 papers for Claude Code (IF50 gap +0.116, Wilcoxon p=0.0003) and 14/20 for Codex (+0.071, p=0.012). Structural reuse (DIR) roughly halves on both platforms.",
+   "limits": "20 ML papers, ML-method code only, synthetic request scripts; seed count not found (likely one run per paper per condition).",
+   "candidates": [
+    "linear-ci-wait-flat-as-suite-grew",
+    "review-comment-action-rate",
+    "reverts-fell-as-agent-prs-doubled",
+    "first-call-tokens-by-harness",
+    "reachability-cleanup-removed-28k-lines"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Semantic faithfulness loss under emergent specs was large on Claude Code (MCF 3.031 to 2.718) and nil on Codex.",
+   "quote": "Semantic loss is large on Claude Code (MCF 3.031 to 2.718) and nil on Codex.",
+   "limits": "MCF is an LLM-judge rubric score; 20 papers.",
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "code-models-rarely-ask-on-flawed-specs",
+    "first-call-tokens-by-harness",
+    "small-review-budget-recovers-most",
+    "agent-code-survival-in-real-sessions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Typical long-session failure: the agent builds the right module mid-session, then the final pipeline bypasses it and reimplements a simpler version.",
+   "quote": "the agent builds the right module at turn 40, then the final pipeline bypasses it and reimplements a simpler version.",
+   "limits": null,
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "small-ci-flake-long-tail",
+    "final-report-claims-compliance",
+    "send-only-changed-prompt-sections",
+    "patch-spec-only-where-at-fault"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Over long sessions with compaction, agents fail to keep durable design commitments and reuse earlier modules; keep commitments in external state outside the context and re-inject a brief each turn.",
+   "quote": "The deeper question is whether agents keep durable design commitments, and reuse earlier modules, across a long session with compaction.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "compaction-reinjects-user-messages",
+    "rules-reinjected-after-compaction-and-spawn",
+    "post-compaction-state-reinjection",
+    "compaction-dropped-rule-agent-deleted-mail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "External state layer: extract only commitments grounded in user requests into per-record files, rebuild a structural store (files, signatures) from git diffs, brief the agent before each turn, restart a fresh session with the brief when context will not hold.",
+   "quote": "A structural store is rebuilt from git diffs: files, classes, function signatures. Before each turn a \"forecaster\" LLM writes a brief naming relevant commitments and modules to preserve.",
+   "limits": "No ablation; which component helps is unknown.",
+   "candidates": [
+    "ration-push-notifications",
+    "absent-everything-control",
+    "index-tree-unchanged-check",
+    "quote-anchored-failure-records",
+    "note-what-the-record-lacks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The external commitments layer raised Claude Code MCF 2.718 to 3.000 (90% of the gap), fully faithful components 118 to 181, severe failures 72 to 49; on Codex semantic gain was nil but reuse improved on 15 of 19 papers.",
+   "quote": "on Claude Code MCF goes 2.718 to 3.000 (90% of the gap), fully faithful components 118 to 181, severe failures 72 to 49. On Codex semantic gain is nil, but DIR improves on 15 of 19 papers.",
+   "limits": "Authors ran no ablation; likely one run per paper per condition; 20 ML papers, synthetic scripts.",
+   "candidates": [
+    "small-review-budget-recovers-most",
+    "stale-docs-led-failure-ledger",
+    "semantic-search-gain-on-large-repos",
+    "single-harness-changes-shift-outcomes",
+    "prompt-compression-gain-model-specific"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure code reuse deterministically: parse ASTs, treat files with several local imports as integration files, and count which public symbols of standalone modules they import.",
+   "quote": "DIR is deterministic. `evaluation/dir_metric.py` parses Python ASTs, calls a file with 3 or more local imports an integration file, and counts which public symbols of standalone modules get imported.",
+   "limits": "Thresholds (3 imports, fallback 2) are arbitrary and Python-only.",
+   "candidates": [
+    "count-introduced-static-findings",
+    "merge-tree-pair-replay",
+    "coverage-deps-include-mocks",
+    "pseudonymize-private-values-in-requests",
+    "recorded-deps-blind-spots"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review check against bypassed modules: confirm the final entry point imports the modules the work added.",
+   "quote": "does the final entry point import the modules the lane added?",
+   "limits": "Unmeasured; derived from the paper's failure case.",
+   "candidates": [
+    "recorded-deps-blind-spots",
+    "code-survival-label",
+    "checkpoint-at-milestones",
+    "content-free-turn-control",
+    "check-run-against-own-observations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exposure audit for benchmarks: check each scored component was recoverable from what the agent saw, so low scores are not benchmark unfairness.",
+   "quote": "checks each scored component is recoverable from what the agent saw, so low scores are not benchmark unfairness.",
+   "limits": null,
+   "candidates": [
+    "contextcov-headline-circular",
+    "sequential-defect-sample",
+    "audit-tasks-by-defect-class",
+    "infra-deaths-scored-as-zero",
+    "answer-key-errors-cap-the-score"
+   ]
+  }
+ ]
+}

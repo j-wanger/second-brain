@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-30725.md",
+ "in_scope": true,
+ "summary": "Paper note on cost-wasting repeated actions in coding agents and comparing a retrieval tool, agent-written skills and hand-written principles as fixes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Three wastes (re-reading already returned code, rewriting near-copy scripts, re-running tests with no patch between) hit 79-98% of tasks and cost 6.86% of task cost in Claude Code, 21-23% in Mini-SWE-Agent.",
+   "quote": "Together they hit 79-98% of tasks and cost 6.86% of task cost in Claude Code, 21-23% in Mini-SWE-Agent.",
+   "limits": "300 SWE-bench Verified tasks, mostly deterministic Python tests.",
+   "candidates": [
+    "hash-check-copied-grader-code",
+    "grader-owns-the-tests",
+    "instruction-file-edit-rules",
+    "plausible-patches-diverge",
+    "combine-validated-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect redundant test re-runs offline: split the trace at each patch, normalise test commands to a runner-independent key, keep the last run per key per window, and flag the rest.",
+   "quote": "split the trace at each patch, normalise test commands to a runner-free key, keep the last run per key in each window, flag the rest.",
+   "limits": null,
+   "candidates": [
+    "match-claimed-counts-to-tool-results",
+    "path-scoped-reviewer-rules",
+    "eval-record-keyed-by-prompt-and-pin",
+    "command-regex-then-model-confirm",
+    "keep-core-rules-move-the-rest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-runs came from not knowing the repo's test runner, truncated or filtered output, and loops without change; a harness prompt with nothing against re-runs matched the weak harness's re-run rate.",
+   "quote": "Re-run causes: not knowing the repo's test runner, truncated or filtered output, and loops without change.",
+   "limits": null,
+   "candidates": [
+    "repo-activated-verify-tool",
+    "per-step-compaction-loops",
+    "condense-command-output",
+    "generator-output-floor",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a code-graph retrieval tool cut subsumed reads 75-84% but raised cost 8-28% in four of eight settings: long output, cheap subagents dropped out, and weaker models stacked it on top of grep.",
+   "quote": "CodeGraph cut subsumed reads 75-84% in Claude Code but raised cost 8-28% in four of eight settings: long output, the cheap Haiku subagents dropped out, and weaker models used it on top of grep.",
+   "limits": null,
+   "candidates": [
+    "deletion-tests-cut-pass-rate",
+    "effort-laddering",
+    "token-cuts-raised-billed-cost",
+    "ranked-search-shifted-calls-to-reads",
+    "culprit-priors-cut-cost-not-error"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Seven hand-written general principles cut cost 7.9-41.7%, robust in six of eight settings, with one 1.5 pp Pass@1 drop; agent-written trace-specific skills (23-41 rules) cut cost by up to 22%.",
+   "quote": "Seven hand-written principles (A.4.2) cut cost 7.9-41.7%, robust in six of eight settings, with one 1.5 pp Pass@1 drop.",
+   "limits": "Most fix cells ran once; measures dollars not wall time; gains largest on weak harness.",
+   "candidates": [
+    "controller-cut-cost-held-pass",
+    "rule-text-grew-add-only",
+    "general-rule-reflection-prompt",
+    "half-trace-kept-accuracy",
+    "private-config-for-agent-cli"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save full test output to a file, filter it, and re-run only if source changed; learn the harness's test command first; break loops.",
+   "quote": "Principle 5: save full test output to a file, filter it, re-run only if source changed. Principle 4: learn the harness first. Principle 7: break loops.",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "diff-filter-scope",
+    "select-by-recorded-file-reads",
+    "filters-carry-inline-tests",
+    "severity-capped-without-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Savings were 1.3-2.8x the attributed waste, because a skipped redundant action also skips the reasoning that follows it.",
+   "quote": "Savings were 1.3-2.8x the attributed waste, because a skipped re-run also skips the reasoning after it",
+   "limits": null,
+   "candidates": [
+    "waste-varies-by-task-and-harness",
+    "pruned-waste-kept-solve-rate",
+    "action-faults-mostly-fallout",
+    "router-set-its-own-allowed-skips",
+    "bugfix-reasoning-skips-verification"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hard block on re-running unchanged tests is wrong where same-code re-runs carry signal, such as flaky or timed-out checks.",
+   "quote": "A hard \"never re-run an unchanged test\" rule or block.",
+   "limits": "Note author's judgement; paper's tasks are mostly deterministic Python tests.",
+   "candidates": [
+    "keep-list-for-unlogged-code",
+    "logs-showed-shortcuts-scores-hid",
+    "green-steps-or-the-agent-cheats",
+    "rule-tool-for-semantic-rewrites",
+    "time-bound-measures-the-platform"
+   ]
+  }
+ ]
+}

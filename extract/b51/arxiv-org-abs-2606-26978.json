@@ -1,0 +1,111 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-26978.md",
+ "in_scope": true,
+ "summary": "ISSTA 2026 paper measuring whether test execution inside coding-agent repair loops earns its cost, plus a local session-time measurement.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Prohibiting test execution barely moved resolve rates: Claude Code 63 vs 64 and 64 vs 67, Codex 74 vs 73 and 73 vs 75; none significant, but formal equivalence held in only one of six cells.",
+   "quote": "Resolve rates, Prohibited vs Unrestricted: Claude Code 63 vs 64 (Lite) and 64 vs 67 (Verified); Codex 74 vs 73 and 73 vs 75. None is significant. Formal equivalence holds in only one of six cells.",
+   "limits": "n=100 per cell; single-issue Python fixes; the Claude Code gap is always negative, and not significant is not no effect.",
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "evidence-gate-raised-resolve",
+    "low-kill-tests-held-the-defects",
+    "more-prompt-context-barely-moved-mutants",
+    "pruned-waste-kept-solve-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hard-blocking test commands for Claude Code resolved 63 vs 67 while saving 62% tokens and 54% wall time; Codex saved only 0.9-13.5% tokens and at most 7.8% time.",
+   "quote": "Hard-blocked Claude Code resolves 63 vs 67, saving 62% tokens and 54% wall time.",
+   "limits": "Savings depend on how many and how slow the agent's runs are; Codex gained little.",
+   "candidates": [
+    "token-cuts-raised-billed-cost",
+    "first-call-tokens-by-harness",
+    "judge-part-changes-by-whole-run",
+    "rival-skill-diverts-use",
+    "cost-split-by-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt-only test budgets were unreliable: Claude Code made 6.1-6.4 test attempts against a Quota-1 budget, while Codex mostly obeyed (about 1.2).",
+   "quote": "Claude Code ignored the Quota-1 prompt: 6.1-6.4 test attempts per instance against a budget of 1. Codex mostly obeyed (about 1.2).",
+   "limits": "Quota prompt was pushy (\"Unused budget is wasted opportunity!\"), a confound.",
+   "candidates": [
+    "self-inflicted-retry-failures",
+    "small-review-budget-recovers-most",
+    "first-call-tokens-by-harness",
+    "peer-cross-validation",
+    "file-selection-outweighed-the-fix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Enforce an agent's execution budget with a tool restriction, not a prompt line.",
+   "quote": "It should be enforced by the tool, not the prompt.",
+   "limits": null,
+   "candidates": [
+    "workflow-prompt-hurt",
+    "sort-prompt-lines-five-ways",
+    "self-set-budget-under-hard-termination",
+    "faster-search-barely-moved-wall-clock",
+    "last-round-offers-only-output-and-done"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Quota modes were sometimes worse than prohibiting execution (Codex Lite 68 vs 74).",
+   "quote": "Quota modes were sometimes worse than Prohibited (Codex Lite 68 vs 74).",
+   "limits": "Confounded by a prompt urging the agent to spend the budget.",
+   "candidates": [
+    "benchmark-graders-faulty",
+    "reviewer-with-execution-fewer-false-alarms",
+    "checks-beat-prompt-and-critic",
+    "pause-on-auth-and-quota-errors",
+    "test-suite-failure-mix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent self-validation is a weak signal: 81-100% of commercial-agent failures passed the agent's own tests but failed the official ones.",
+   "quote": "81-100% of commercial-agent failures passed the agent's own tests but failed the official ones.",
+   "limits": null,
+   "candidates": [
+    "local-green-official-suite-failed",
+    "selected-tests-passed-full-suite-failed",
+    "holdout-split-misses-heuristics",
+    "replay-passed-tests-as-noops",
+    "harvest-wrong-outputs-as-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 7,745 public SWE-bench traces agents ran tests a mean 8.8 times per task (range 2 to 19); late runs pass more often than early ones.",
+   "quote": "regex counts of test-framework calls in 7,745 public SWE-bench traces. The mean is 8.8 runs per task, with a range of 2 to 19. Late runs pass more often than early ones.",
+   "limits": "Regex counts.",
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "git-history-leaked-task-fixes",
+    "report-repeat-success",
+    "seed-spread-on-coding-agent-runs",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 108 coding-agent sessions, test commands took 54% of session wall time; runs over five minutes held 57% of narrower-run time, so the lever is run length, not run count.",
+   "quote": "Test commands took 54% of session wall time, with a median session at 56%. The median session made six test runs.",
+   "limits": "Approximate regex; some sessions may be adversary runs; one owner's sessions.",
+   "candidates": [
+    "tests-dominate-agent-session-time",
+    "flaky-cost-lands-on-attention",
+    "agent-time-mostly-local-work",
+    "cost-warning-changed-process",
+    "shared-seed-world-failed-many-prs"
+   ]
+  }
+ ]
+}

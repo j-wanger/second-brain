@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-16742.md",
+ "in_scope": true,
+ "summary": "Paper note on TDD-Agent: test-first coding agent that writes its own tests then revises tests and code from execution results, evaluated on RepoEval.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In an ablation across three models, letting the agent revise both its self-written tests and code (78.2/90.8/59.3) beat freezing tests after writing them (70.1/79.6/57.4); frozen self-tests did worse than test-free reflection on two of three models.",
+   "quote": "Single-track (tests first, tests frozen) 70.1 / 79.6 / 57.4. Full 78.2 / 90.8 / 59.3.",
+   "limits": "No variance, seeds or significance test reported; 455 tasks, one run; Python-only, small repos, function completion with known signature.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "three-model-union-solved-more",
+    "llm-flake-classification-near-chance",
+    "regrade-matched-archive",
+    "half-trace-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Self-generated tests should be a mutable thinking step: after a failing run the agent decides whether code or tests are wrong, rather than treating its own tests as fixed checks.",
+   "quote": "The authors want tests to work as a thinking step: write them first to pin down behaviour, then let the agent fix both the tests and the code from execution results.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "revert-edit-on-suite-drop",
+    "routing-description-train-split",
+    "label-first-unrecoverable-step",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a passing self-test run, prompt the agent to reflect whether its tests are comprehensive enough before allowing it to finish.",
+   "quote": "On a passing run it gets \"Reflect on whether the tests are sufficiently comprehensive ... only when completely confident call Finish\".",
+   "limits": null,
+   "candidates": [
+    "precondition-held-in-tool-hook",
+    "last-test-run-before-claim",
+    "reflect-only-on-fixable-failures",
+    "grade-review-by-fix-outcome",
+    "note-per-item-before-answer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a failing run, prompt the agent to ask whether the implementation is wrong or whether its own tests are insufficient or incorrect.",
+   "quote": "On a failing run it gets \"Is the implementation incorrect or incomplete? Are the tests you wrote insufficient or incorrect?\"",
+   "limits": null,
+   "candidates": [
+    "test-passing-fixes-third-wrong",
+    "augmented-tests-expose-passing-patches",
+    "swe-bench-passes-leak-or-weak",
+    "judge-per-dimension-with-insufficient-label",
+    "paired-peer-transcripts-for-reflector"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most failures were 'matched': the agent's code and its own tests agree but hidden tests fail; breaking good code to fit a bad self-test was only 3 to 8% of failures.",
+   "quote": "most failures are \"matched\". Code and self-tests agree, but the hidden tests fail. Cases where the agent broke good code to fit a bad test are 3 to 8% of failures.",
+   "limits": null,
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "one-hop-static-reach-test-baseline",
+    "self-edit-removed-grader-markers",
+    "ambiguous-tests-drew-hacks",
+    "agents-left-far-breaking-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Headline gain (61.3% to 78.2% on GPT-5-mini) overstates test-first: the harness's own tools without tests or loop already beat the baseline by 7 points; the iterative loop, not writing tests first, carries the value.",
+   "quote": "Their own Vanilla, with no tests and no loop, already beats mini-SWE-agent by 7 points on GPT. Much of the headline gap is their tool set and harness.",
+   "limits": "Function-level test-first gain only 0.6 to 1.6 points; iteration 1 beats Vanilla by only 1.5 to 3 points; no significance tests.",
+   "candidates": [
+    "hill-climbed-skill-beat-gepa-claim",
+    "names-carry-intent",
+    "answer-prompt-beat-memory-system",
+    "feature-off-and-outside-baseline-arms",
+    "oracle-follows-buggy-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-test quality (pass rate on the true code, line coverage, mutation score) rose over loop iterations.",
+   "quote": "pass rate on the true code, line coverage and MutPy mutation score (20 mutants per task) all rise over iterations.",
+   "limits": null,
+   "candidates": [
+    "assert-removal-moved-mutation-not-coverage",
+    "gate-reading-flat-while-error-rose",
+    "constraint-share-rose-as-rate-fell",
+    "redundant-test-deletion-lost-coverage",
+    "unique-line-coverage-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the agent decides its own stopping point, a weaker model sometimes stopped with its tests still failing.",
+   "quote": "The agent decides when to stop. Qwen sometimes stopped with failing tests.",
+   "limits": null,
+   "candidates": [
+    "input-controls-stopped-faults",
+    "weaker-model-exposed-lost-margin",
+    "decision-point-off-shadow-active",
+    "rerun-original-action-baseline",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Restrict a search tool's shell use with a parsed command allowlist that rejects separators, redirection and subshells.",
+   "quote": "a grep/find search behind a command allowlist that rejects separators, redirection and subshells.",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-guard-arms-race",
+    "deny-piped-test-without-pipefail",
+    "exit-code-precedence-over-parsed-results",
+    "compressed-output-broke-exact-edits",
+    "skill-read-from-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the repository's real tests invisible and unrunnable during the agent's work; use them only to grade afterwards in an isolated container.",
+   "quote": "The repo's real tests are never visible or runnable during prediction; they grade afterwards in a per-repo Docker container",
+   "limits": null,
+   "candidates": [
+    "runner-ignores-workspace-config",
+    "hidden-tests-symlinked-back",
+    "grade-in-a-separate-container",
+    "harvest-wrong-outputs-as-bugs",
+    "open-output-over-multiple-choice"
+   ]
+  }
+ ]
+}

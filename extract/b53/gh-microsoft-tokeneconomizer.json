@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/gh-microsoft-tokeneconomizer.md",
+ "in_scope": true,
+ "summary": "Microsoft TokenEconomizer repo: cuts repeated coding-agent cost via learned per-repo facts, tool pruning and a loop guard.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Learning from earlier sessions in the same repository cut mean cost 18-31% on 277 SWE-Bench tasks across five agent and model pairs, with Pass@1 up in 4 of 5.",
+   "quote": "The README claims 18-31% lower mean cost on 277 SWE-Bench tasks across five agent and model pairs, with Pass@1 up in 4 of 5.",
+   "limits": "README numbers, not checked against the paper; depends on many sessions per repository.",
+   "candidates": [
+    "correction-pressure",
+    "same-file-repeat-stuck-signal",
+    "controller-cut-cost-held-pass",
+    "turn-budget-from-successes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cut repeated waste across sessions in one repository using only what earlier sessions show (rediscovered facts, unused tools, failure loops), without changing the agent.",
+   "quote": "Each session pays again for rediscovered facts, unused tool definitions, and failure loops.",
+   "limits": null,
+   "candidates": [
+    "discoverable-trap-measured-nothing",
+    "verbatim-check-on-proposed-facts",
+    "facts-from-evidence-shapes",
+    "broken-environment-judge-inputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine environment facts from logs without a model: a failing command spelling followed by a working one, refused hosts, empty VCS probes, rewritten test labels, missing env vars.",
+   "quote": "`envfacts.py` turns recurring evidence into candidate facts with no model call",
+   "limits": "Optional LLM proposer every 3 sessions.",
+   "candidates": [
+    "facts-from-evidence-shapes",
+    "judges-weakest-on-owner-field",
+    "checked-facts-ledger-not-summary",
+    "verbatim-check-on-proposed-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fact lifecycle: candidate until confirmed in 3 sessions; active until a recency-weighted score (decay 0.8, contradictions 5x) drops below zero; injected only while still preventing waste in 40% of at least 4 sessions; capped at 4 facts.",
+   "quote": "CANDIDATE until confirmed in 3 sessions (sessions that edited different files, for facts about code), then ACTIVE until a recency-weighted score (decay 0.8, contradictions weighted 5x) drops below zero.",
+   "limits": null,
+   "candidates": [
+    "fact-lifecycle-gate",
+    "repeated-looks-promote-nulls",
+    "copy-out-by-type-allowlist",
+    "promote-memory-by-distinct-people"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint learned facts with a regex that refuses ones that read as completion or verification advice.",
+   "quote": "A regex lint refuses facts that read as completion or verification advice (\"skip\", \"done\", \"verify\", \"don't\").",
+   "limits": null,
+   "candidates": [
+    "lint-out-done-advice",
+    "survival-filter-beat-learned-critic",
+    "verify-on-stop-veto",
+    "filter-after-sharding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prune a tool unused over 10 prompts across 2+ sessions into deny settings, waiting 60 idle minutes so the prompt cache is not broken mid-use.",
+   "quote": "It waits for 60 idle minutes so the prompt cache is not broken mid-use.",
+   "limits": null,
+   "candidates": [
+    "prune-unused-tools-with-reaudit",
+    "hook-factory-drifted-from-schema",
+    "forked-review-agent",
+    "forced-semantic-tool-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect loops with a cascade: a free rule gate (18+ calls and one repeated failure, or 8+ errors), then a judge at 0.7, plus a backstop at 2.5x the repo's p90 good-run turn length.",
+   "quote": "a free rule gate (18+ calls and one repeated failure, or 8+ errors), then an LLM judge (`judge.py`) that must be at least 0.7 sure",
+   "limits": "Thresholds calibrated on SWE-Bench sessions.",
+   "candidates": [
+    "turn-budget-from-successes",
+    "run-health-rates-beside-resolve",
+    "zero-shot-agent-loops-often",
+    "stuck-loop-from-failed-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a stuck verdict, send a redirect that only mirrors the agent's own actions back and asks for a materially different hypothesis; never stop the turn.",
+   "quote": "The first stuck verdict sends a redirect (`rules.nudge_text`) that only mirrors the agent's own actions back",
+   "limits": "Never stops a turn; second verdict only tells the person.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "run-health-rates-beside-resolve",
+    "zero-shot-agent-loops-often",
+    "turn-budget-from-successes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test each mechanism as its own arm, paired by task instance against the baseline.",
+   "quote": "run each mechanism as its own arm (`inject-only`, `untool-only`, `spiral-only`) behind an answer-key guard",
+   "limits": null,
+   "candidates": [
+    "effective-size-per-comparison",
+    "raw-trace-arm-beside-distilled",
+    "separate-verifier-env-closed-most",
+    "two-runs-paired-bootstrap-not-measured"
+   ]
+  }
+ ]
+}

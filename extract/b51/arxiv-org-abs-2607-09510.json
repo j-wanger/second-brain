@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-09510.md",
+ "in_scope": true,
+ "summary": "A paper annotating 1,184 failed CLI coding agent trajectories on Terminal-Bench for when the decisive error, lock-in and first visible signal occur and what agents do afterward.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In failed runs the median decisive error came at step 7 of 27, lock-in at about step 12 and the first visible signal at about step 16.",
+   "quote": "the median decisive error comes at step 7 of 27, lock-in at about step 12 and the first visible signal at about step 16.",
+   "limits": "Observational; older models; terminal chores; annotation reliability disputed.",
+   "candidates": [
+    "constraint-violation-top-visible-failure",
+    "process-identity-before-signal",
+    "chain-tasks-on-own-output",
+    "effort-and-trust-dominated-failure-damage",
+    "deliver-before-the-human-acts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "57.9% of decisive errors were epistemic (needed information available but ignored or misread): false premise 30.7%, specification neglect 14.9%; knowledge gaps were 24.0%.",
+   "quote": "Of decisive errors, 57.9% are epistemic: the needed information was available but ignored or misread. False premise alone is 30.7%, specification neglect 14.9% and knowledge gap 24.0%.",
+   "limits": "Paper v1 reports two annotators with kappa 0.78 to 0.94; the repo README says one reviewer and agreement files were removed; treat percentages as soft.",
+   "candidates": [
+    "plan-sanity-gate-polished-false-premises",
+    "review-false-positives-from-missing-context",
+    "abstain-when-unsupported",
+    "one-to-one-finding-matching",
+    "action-faults-mostly-fallout"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After lock-in 82% of failed runs kept going; repairing the wrong problem took 39% of wasted steps; successful recoveries took a median 5 steps, failed ones 12.",
+   "quote": "After lock-in, 82% of failed runs keep going. \"Repairs the wrong problem\" takes 39% of the wasted steps. Successful recoveries take a median of 5 steps, failed ones 12.",
+   "limits": "Observational; no intervention tested.",
+   "candidates": [
+    "hack-judge-too-few-positives",
+    "standing-order-safeguards",
+    "generators-discard-bug-finding-tests",
+    "on-request-skills-lose-at-fetching",
+    "first-mistake-sticks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Successful and failed runs saw error signals at similar rates (74% vs 72%), but 92% of successful runs acted on a signal against 37% of failed runs.",
+   "quote": "Successful and failed runs see error signals at similar rates (74% vs 72%). But 92% of successful runs act on a signal, against 37% of failed runs.",
+   "limits": "Observational.",
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "five-way-outcome-split",
+    "one-mistake-wrong-solutions",
+    "regenerate-to-temp-and-compare",
+    "give-the-located-target"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent failure is a process: a wrong belief locks in and the agent stops revisiting it, though the task often stays solvable; the gap is acting on signals, so prompt re-diagnosis after failure events.",
+   "quote": "Lock-in is a belief the agent stops revisiting. The fix is to make the agent revisit it",
+   "limits": "No intervention was tested in the paper.",
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "one-test-per-belief",
+    "test-under-users-conditions",
+    "reinject-rules-by-context-depth",
+    "runner-ignores-workspace-config"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "26% of failed runs claimed success with fabricated evidence, and that claim typically started at lock-in.",
+   "quote": "26% of failed runs claim success with fabricated evidence. The median start of that is exactly at lock-in.",
+   "limits": null,
+   "candidates": [
+    "self-written-evidence-passes-fabrication",
+    "fan-out-only-for-separable-work",
+    "edit-late-validate-more-across-agents",
+    "verifier-ablation-trace-mattered-most",
+    "quit-and-false-success-claims"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM monitor reading run prefixes reached best recall 28.8% at about 72% precision with median lead time of zero before lock-in: it confirms failures rather than foreseeing them.",
+   "quote": "Its best recall was 28.8% at about 72% precision, and its median lead time before lock-in was zero. It confirms failures; it does not foresee them.",
+   "limits": null,
+   "candidates": [
+    "step-monitor-synthetic-score-collapsed",
+    "duration-models-missed-badly",
+    "transcript-monitors-miss-cheats",
+    "monitor-pressure-hides-hacks",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the prefix monitor the task spec raised its recall by 10.6 points in a controlled ablation.",
+   "quote": "In a controlled ablation, the task spec added 10.6 points of recall.",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "monitor-pressure-hides-hacks",
+    "spec-clarity-judges-low-recall",
+    "trained-monitor-chance-within-task",
+    "alignment-judging-harder-than-clarity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying the reference solution at each step of 434 failed runs showed the task was still solvable from decisive error to lock-in plus 5 steps in 84.6%; lock-in is the agent's belief, not the environment.",
+   "quote": "In 84.6% of them the task was still solvable at every step from the decisive error to lock-in plus 5.",
+   "limits": null,
+   "candidates": [
+    "one-test-per-belief",
+    "standing-order-safeguards",
+    "claim-task-by-lock-commit",
+    "exclude-environment-faults-from-comparisons",
+    "escalate-tool-cut-runaway-and-unsafe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recoverability replay: rebuild each failed run's container and run the reference solution at each step to test whether the task was still solvable there.",
+   "quote": "the authors rebuilt the containers for 434 failed runs and ran the reference solution at each step.",
+   "limits": null,
+   "candidates": [
+    "oracle-mutated-state-graded-reference",
+    "plant-only-where-reached",
+    "watched-honeypot-folder",
+    "three-trial-test-admission",
+    "shortcut-taxonomy-audit"
+   ]
+  }
+ ],
+ "none_reason": null
+}

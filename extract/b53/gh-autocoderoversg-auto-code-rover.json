@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-autocoderoversg-auto-code-rover.md",
+ "in_scope": true,
+ "summary": "AutoCodeRover repo: SWE-bench agent with structure-aware code search plus a reproducer, patcher and reviewer loop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Search code by class and method through a structural API rather than reading whole files.",
+   "quote": "It searches code by class and method through an API instead of reading files.",
+   "limits": null,
+   "candidates": [
+    "agent-self-trim-weakest",
+    "generated-tests-mostly-structural",
+    "scope-fixer-edits-by-file-class",
+    "inventory-claims-decayed-structure-held"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before patching, a separate agent writes one standalone reproducer that fails with an assertion while the bug exists and exits 0 once fixed.",
+   "quote": "The prompt asks for one standalone `reproducer.py`. It must raise `AssertionError` while the bug is present and exit 0 once fixed.",
+   "limits": null,
+   "candidates": [
+    "pbt-prompt-doubled-bug-recall",
+    "fixer-changed-production-to-pass-test",
+    "core-numbers-took-five-reruns",
+    "own-reproducer-pass-often-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decide 'reproduced' by a deterministic rule (nonzero exit and AssertionError in stderr), not a judge.",
+   "quote": "`ReproResult.reproduced` is a deterministic rule in `app/data_structures.py`: nonzero exit and \"AssertionError\" in stderr.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "refuse-pass-without-run-evidence",
+    "results-via-file-not-stdout",
+    "rerun-and-env-change-states"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep each failed reproducer attempt with its exit code, stdout and stderr as feedback for the next attempt; 3 tries by default.",
+   "quote": "A failed attempt is kept as a \"non-reproducing\" handle with its exit code, stdout and stderr as feedback. The next attempt sees that history. The default is 3 tries.",
+   "limits": null,
+   "candidates": [
+    "stamp-attempt-of-budget",
+    "verbal-reflection-on-failure",
+    "fixed-parent-accumulated-feedback",
+    "retry-ten-times-to-label-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheap guard call first asks whether the issue has a reproducible example and skips the tester when it does not.",
+   "quote": "A guard call first asks the model, in JSON, whether the issue has a reproducible example. If not, it raises `NoReproductionStep` and the reproducer step is skipped.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "declared-precheck-list",
+    "three-model-union-solved-more",
+    "test-writing-injector-gamed-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed the reproducer's stack trace to the localisation step, printed through a fixed helper so line numbers are clean.",
+   "quote": "Then the search agent localises the bug, with the reproducer's stack trace as input.",
+   "limits": null,
+   "candidates": [
+    "flake-symptom-hash-skips-rerun",
+    "covered-outcomes-flip-unnoticed",
+    "flaky-tests-also-reveal-faults",
+    "trigger-snapshot-is-stale"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat both the test and the patch as possibly wrong: a reviewer gives each a verdict and only the rejected side is rewritten.",
+   "quote": "The system prompt says plainly that \"both the test and the patch may be wrong\".",
+   "limits": "Review loop is opt-in (default False); no ablation showing it beats plain rewrite was found; reviewer is an LLM.",
+   "candidates": [
+    "hack-judge-too-few-positives",
+    "judge-direction-bias",
+    "kill-surviving-wrong-mutants",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick the final patch by a fixed cascade (reviewer-approved, passes regression, majority vote, LLM selector) and record the reason as a fixed string per run.",
+   "quote": "The chosen reason is written down (for example `reviewer-approved` or `majority,none-pass-regression`).",
+   "limits": null,
+   "candidates": [
+    "strict-majority-split-is-ambiguous",
+    "verifier-vote-lost-real-bugs",
+    "pickers-plateau-below-coverage",
+    "majority-vote-review-passes"
+   ]
+  }
+ ]
+}

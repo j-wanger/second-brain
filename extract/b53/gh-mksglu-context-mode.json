@@ -1,0 +1,114 @@
+{
+ "source": "notes/items/gh-mksglu-context-mode.md",
+ "in_scope": true,
+ "summary": "A study of context-mode, an MCP server and hook set that keeps raw tool output out of the agent's context and rebuilds state after compaction.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Let the agent process large data in a script that prints only a summary, so only the derived answer, not raw bytes, enters the context window.",
+   "quote": "\"Think in code\": the agent writes a script that reads data and prints only a summary; only stdout returns.",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "print-state-only-on-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool output over a threshold (5 KB) is indexed into a local full-text store; the agent receives only section titles, first-line previews and searchable terms. Output under 5 KB passes through unchanged.",
+   "quote": "the full output is indexed into SQLite FTS5 and the agent gets only section titles, first-line previews and a \"searchable terms\" list",
+   "limits": "5 KB is a chosen value; requires the agent to supply an intent string and then search, adding turns.",
+   "candidates": [
+    "recall-line-to-raw-output",
+    "bounded-tools-with-narrowing-note",
+    "unlogged-firing-left-probe-inconclusive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace long test or log output with a deterministic digest (failing test names, first error line each, a count) and write the full text to a file the agent can read on request.",
+   "quote": "the harness replaces it with a short digest: failing test names, the first error line each, and a count. The full text goes to a file the agent can read on request.",
+   "limits": "Proposed, not run; worth it only if large outputs are frequent.",
+   "candidates": [
+    "recall-line-to-raw-output",
+    "trim-check-output-to-errors",
+    "ci-failure-digest",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject per-turn extra context as a message appended at the end, never by editing the system prompt, so the provider's prefix cache stays intact.",
+   "quote": "Its `context` handler appends that text as a user message at the end, so the system prompt prefix and its cache stay intact.",
+   "limits": null,
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-first-for-caching",
+    "send-only-changed-prompt-sections"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record file edits, git ops, errors and decisions into a per-project store during the session; before compaction build a resume snapshot, inject it once after compaction, then mark it consumed.",
+   "quote": "`session_before_compact` builds a resume snapshot, which is injected once after compaction and then marked consumed.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "extractive-checkpoint-before-compaction",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying stored memory into context every turn caused a do-nothing loop: a stale role event was re-injected on each turn.",
+   "quote": "The `active_memory` replay caused a do-nothing loop (issue #856 in a code comment): a stale \"role\" event replayed every turn.",
+   "limits": "Single issue cited in a code comment; not measured.",
+   "candidates": [
+    "counter-triggered-memory-review",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context byte savings are not evidence of better agent work; a context-reduction tool must be judged on task outcome, which its benchmark never scored.",
+   "quote": "Do not treat byte savings as evidence of better work. Their benchmark never scores task outcome.",
+   "limits": "Benchmark covers 21 scenarios over captured fixtures and measures context bytes only.",
+   "candidates": [
+    "byte-savings-not-dollar-savings",
+    "compression-lengthened-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The README claims about 98% compliance with routing when hooks push the agent to the tools, versus about 60% with rules only.",
+   "quote": "The README cites compliance of \"~98%\" with hooks versus \"~60%\" rule-only.",
+   "limits": "Authors' README claim; no method or sample size given; not task outcome.",
+   "candidates": [
+    "restraint-rules-ignored",
+    "precondition-held-in-tool-hook",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An output-isolation sandbox (child process, filtered env, full network, credentials passed through) and regex blocking of shell commands are advisory, not security boundaries.",
+   "quote": "It is output isolation, not a security boundary.",
+   "limits": null,
+   "candidates": [
+    "path-shim-command-check",
+    "guard-the-boundary-out-of-reach",
+    "enforce-no-network-by-principal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Throttle repeated search calls: from the 9th call on, block searches and redirect the agent to batch execution.",
+   "quote": "Repeated searches are throttled: calls 9+ are blocked and redirected to batch execution (README).",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "turn-budget-from-successes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

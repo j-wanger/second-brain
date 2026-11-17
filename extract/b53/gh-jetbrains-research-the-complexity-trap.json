@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-jetbrains-research-the-complexity-trap.md",
+ "in_scope": true,
+ "summary": "JetBrains Research repo and paper comparing observation masking with LLM summarization for coding-agent context on SWE-bench Verified.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Masking old tool outputs halved cost against the raw agent and matched, sometimes slightly beat, LLM summary's solve rate; a hybrid cut cost a further 7% vs masking and 11% vs summary.",
+   "quote": "masking halves cost against the raw agent and matches, sometimes slightly beats, the solve rate of LLM summary. A hybrid of the two cuts cost a further 7% against masking and 11% against summary.",
+   "limits": "SWE-bench with large repos and runs of about 40-50 turns.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "evidence-first-verifier-beat-rubric-judges",
+    "priciest-rarely-on-frontier",
+    "trajectory-skills-raised-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Observation masking: keep the task prompt and all agent reasoning and actions; replace tool outputs older than the last n (n: 10) with a one-line placeholder giving the omitted line count.",
+   "quote": "Every older output is replaced with the text `Old environment output: (K lines omitted)`. The agent's own reasoning and actions stay in full.",
+   "limits": "M had to be retuned for OpenHands.",
+   "candidates": [
+    "plant-only-where-reached",
+    "threshold-triggered-compression",
+    "truncate-old-output-with-rerun-marker",
+    "empty-tool-description-rejected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Move the masking cut only every few steps so the prompt prefix stays stable for caching.",
+   "quote": "The `polling` field changes the cut only every few steps, so the prompt prefix stays stable for caching.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "pseudonymize-private-values-in-requests",
+    "history-reread-dominates-cost",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid: masking from turn one, with the LLM summarizer only as a last resort on very long runs.",
+   "quote": "Masking works from turn one. The summarizer fires only on very long runs, as a last resort (paper section 5).",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "llm-mutants-realistic-but-less-valid",
+    "strong-signal-skip",
+    "checkpoint-at-milestones"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM summary lengthened runs by about 15%; Gemini 2.5 Flash went from 44 turns under masking to 52.",
+   "quote": "with LLM summary, mean run length rose about 15%. Gemini 2.5 Flash went from 44 turns under masking to 52.",
+   "limits": "Authors' explanation (summaries hide failure signals that would make an agent stop) is interpretation, not proved.",
+   "candidates": [
+    "confirm-job-output-exists",
+    "trajectory-length-sign-flips",
+    "prove-flake-fix-with-forcing-delay",
+    "exit-zero-hides-provider-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The masking window had to be retuned for a different agent framework, so window size is not portable.",
+   "quote": "The paper says M had to be retuned for OpenHands (figure 5a).",
+   "limits": null,
+   "candidates": [
+    "paths-as-policy-parameters",
+    "skill-effect-flips-across-harnesses",
+    "harness-moved-one-model-7-points",
+    "harnesses-moving-policy-into-hooks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record turns and cost per run with every context change: a change can cost more through extra turns than it saves in tokens.",
+   "quote": "The elongation finding shows a context change can cost more through extra turns than it saves in tokens.",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "tokens-track-turns",
+    "count-loaded-tokens-apart",
+    "queue-arrival-vs-service-rate"
+   ]
+  }
+ ]
+}

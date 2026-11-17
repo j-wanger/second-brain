@@ -1,0 +1,49 @@
+{
+ "source": "notes/items/aider-chat-2023-10-22-repomap-html.md",
+ "in_scope": true,
+ "summary": "Aider blog post and code on its tree-sitter repository map: a ranked signature-only view of the repo fit to a token budget.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A coding model needs other subsystems' API, not their bodies: show full text for files being edited and signature-only skeletons for code it calls, within a fixed token budget.",
+   "quote": "A whole repo does not fit the window, and whole files waste it, because the model needs a subsystem's API, not its body.",
+   "limits": "No measurement in the post that the map improves outcomes.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "interface-hints-for-hidden-tests",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a repo map: tree-sitter tag queries find definitions and references, edges run referencing-file to defining-file, personalized PageRank ranks definitions (boosting files in chat and mentioned names), and files already in chat are dropped.",
+   "quote": "Each file is a node. For each identifier, an edge runs from every file that references it to every file that defines it",
+   "limits": "Weights and multipliers have no stated provenance; inferred tuned by feel; unmeasured.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "ranked-capped-search-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit the ranked map to a token budget by binary search over how many top tags to render, accepting within 15% of budget; default 1k tokens, multiplied by 8 when no files are in chat.",
+   "quote": "accepts a result within 15% of the budget (`ok_err = 0.15`). The default budget is 1k tokens.",
+   "limits": "Unprovenanced tunables.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "per-file-context-budgets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render only definition lines plus enclosing scope headers with bodies elided, giving a file-by-file skeleton of signatures.",
+   "quote": "The output is a file-by-file skeleton of signatures.",
+   "limits": "Scope headers can include surrounding lines.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "hidden-body-placeholders"
+   ]
+  }
+ ],
+ "none_reason": null
+}

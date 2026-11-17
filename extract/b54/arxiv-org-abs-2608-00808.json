@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-00808.md",
+ "in_scope": true,
+ "summary": "A study note on Ledger, a paper that wraps an unmodified coding agent with an LLM-free execution-state record that informs the model each step and mediates redundant actions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A transcript records what happened, not what is still true; keep an execution-state record outside the model (what was read at which file version, what changed, which commands ran) so the agent stops re-reading files or acting on stale contents.",
+   "quote": "A transcript records what happened, not what is still true. Agents re-read files they already saw, or act on contents a later edit made stale.",
+   "limits": null,
+   "candidates": [
+    "select-by-recorded-file-reads",
+    "handover-transcript-since-compaction",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild a short state view every step (task anchor, recently modified files, observed ranges marked current, possibly stale or no claim) and place it at the end of the model input, discarding old views so the cached prefix survives.",
+   "quote": "Inform (section \"Runtime State View\") rebuilds a short view each step at the end of the model input.",
+   "limits": null,
+   "candidates": [
+    "exact-model-input-per-step",
+    "cache-credited-input",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic mediator returns Allow, Reuse or Nudge: reuse reads and searches only under unchanged state, nudge edit-free test reruns and short loops, always allow setup and error-following, cap interventions, allow on its own errors.",
+   "quote": "Govern (section \"State-Conditioned Action Mediation\") returns Allow, Reuse or Nudge. Reuse covers only read and search under an unchanged state, and returns a pointer to output still in context.",
+   "limits": "Thresholds hand-chosen and unpublished; reuse pointers dangle after compaction (note's inference).",
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "event-driven-capped-reminders",
+    "ration-nudges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 500 SWE-bench Verified tasks the state layer raised GPT-5 mini 56.2% to 64.2% (59 recovered, 19 regressed), MiniMax M2.5 75.8% to 81.0% (38/12), cutting cost 28.9% and 31.8%; Codex+MiniMax 74.8% to 78.2%, 24.4% cheaper.",
+   "quote": "GPT-5 mini rose from 56.2% to 64.2%: 59 recovered, 19 regressed. MiniMax M2.5 rose from 75.8% to 81.0%: 38 recovered, 12 regressed. Cost fell 28.9% and 31.8%.",
+   "limits": "One run per task, Python only, minimal scaffold, frontier models untested, no public code; Table 1 compares across different setups; Codex re-reads fell only 6.1%, so that gain is unexplained.",
+   "candidates": [
+    "single-harness-changes-shift-outcomes",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: for GPT-5 mini, inform alone resolved 320, govern alone 321, both 321, against 281; for MiniMax 385, 402 and 405 against 379; the state view drove the token cut.",
+   "quote": "Ablation: for GPT-5 mini, inform alone resolved 320, govern alone 321, both 321, against 281. For MiniMax: 385, 402 and 405, against 379. Inform drove the token cut.",
+   "limits": "Same single-run design.",
+   "candidates": [
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited evidence: simple observation masking matched LLM summaries for managing agent context.",
+   "quote": "They cite evidence that simple observation masking matched LLM summaries.",
+   "limits": "Cited by the paper, not measured in it.",
+   "candidates": [
+    "learn-the-context-policy",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a check rerun with no change as legitimate but never reusable, and reuse a cached result only when the whole tree state is unchanged, never on per-file freshness.",
+   "quote": "Any reused check result should key on the whole tree hash, never per-file freshness.",
+   "limits": "Note author's analogy from the paper.",
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "index-tree-unchanged-check",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume a stopped agent with a computed state view (tree hash, files changed since base, each check's result with the tree it ran on) derived from git and check output, not the transcript or a summary.",
+   "quote": "The resume message should be a computed state view, not the transcript or a summary.",
+   "limits": "Note author's proposal; unmeasured.",
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "checkpoint-at-milestones",
+    "closed-session-state-enum"
+   ]
+  }
+ ],
+ "none_reason": null
+}

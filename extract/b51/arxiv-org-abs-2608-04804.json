@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-04804.md",
+ "in_scope": true,
+ "summary": "A paper (Scrouting) where a cheap 7B scout explores the repository and writes a handoff that routes and helps a paid fixer; its own ablation shows the router adds nothing.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A cheap scout run that only investigates (locate files, reproduce, record dead ends) and hands off a small structured document can give the fixing agent a head start at low cost.",
+   "quote": "Its output would decide which fixer to pay for and give that fixer a head start.",
+   "limits": "Pooled handoff effect not significant; hurt one fixer.",
+   "candidates": [
+    "harness-writes-progress-block",
+    "repo-context-lowered-review-f1",
+    "scope-fixer-edits-by-file-class",
+    "rule-file-in-context-still-broken",
+    "synthetic-tasks-cheap-at-scale"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scout handoff format: about 4 KB in three tag blocks, ranked files, a reproduction (command, reproduced flag, output) and notes on dead ends; the scout prompt says investigate only, never fix, then STOP.",
+   "quote": "It says investigate only, never fix: locate files, produce a failing reproduction, emit the handoff, then STOP.",
+   "limits": null,
+   "candidates": [
+    "planner-worker-handoff",
+    "done-judge-reason-is-next-instruction",
+    "handoff-events-one-writer-per-file",
+    "summary-monitors-near-chance",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 266 tasks the routed system solved 159 at $0.230 per solve, Opus alone 158 at $1.274, Kimi alone 149 at $0.190, Kimi plus handoff without router 159 at $0.227; router sent 263 of 266 to Kimi.",
+   "quote": "Kimi K2.5 plus the handoff, with no router, solved 159 at $0.227. The router sent 263 of 266 tasks to Kimi.",
+   "limits": "One-task margin on three repos; asymmetric cost accounting.",
+   "candidates": [
+    "ci-router-bugs-all-under-tested",
+    "cheapest-run-passed-more",
+    "execution-check-contained-eroded-handoff",
+    "one-test-per-belief",
+    "transcript-audit-recapture-inflation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a paired calibration (N=99) the pooled handoff effect was +1.8 pp, CI [−1.0, +4.5], p=0.40; no handoff contrast was significant, and for one fixer the handoff hurt by 4 pp.",
+   "quote": "the pooled handoff effect is +1.8 pp, CI [−1.0, +4.5], p=0.40. No handoff contrast is significant. On one fixer (GPT-5.2) the handoff hurt by 4 pp.",
+   "limits": null,
+   "candidates": [
+    "fixed-context-tricks-vary-by-repo",
+    "context-techniques-subadditive",
+    "power-by-simulation",
+    "skills-hurt-some-tasks",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify-then-strip at the agent boundary: replay a claimed reproduction in a sandbox before passing it on and delete the claim if it does not hold.",
+   "quote": "this step replays the repro command at the base commit in a sandbox. If the searcher claims reproduced:true but the exit code is 0, the gate deletes the `<repro>` block.",
+   "limits": "Gate value inferred only; no pass-through arm.",
+   "candidates": [
+    "prefix-cache-expires-after-idle-gaps",
+    "regex-claim-finder-half-recall",
+    "local-green-official-suite-failed",
+    "verifier-no-false-accepts",
+    "agents-grew-test-binaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The exit-code gate stripped 174 claims as false, but 56 of the 174 had Traceback, Error or FAILED in their output; many were real reproductions that exited 0, so the 70% figure measures exit codes, not truth.",
+   "quote": "In 56 of the 174 stripped records, the output tail contains Traceback, Error or FAILED text.",
+   "limits": "Inferred from receipts by the note author.",
+   "candidates": [
+    "reachability-first-run-counts-tiebreak",
+    "exit-code-precedence-over-parsed-results",
+    "refuse-pass-without-run-evidence",
+    "per-check-run-log",
+    "masked-failure-reason-signature"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check that judges a reproduction or test only by its process exit code mislabels scripts that catch and print their own errors; run tests through a runner whose verdict does not depend on how the script exits.",
+   "quote": "an exit-code-only gate mislabels reproductions that print their own errors.",
+   "limits": null,
+   "candidates": [
+    "results-via-file-not-stdout",
+    "exit-code-precedence-over-parsed-results",
+    "refuse-pass-without-run-evidence",
+    "hack-diff-scan",
+    "expected-test-names-exactly-once"
+   ]
+  }
+ ],
+ "none_reason": null
+}

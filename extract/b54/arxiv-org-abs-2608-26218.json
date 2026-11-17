@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-26218.md",
+ "in_scope": true,
+ "summary": "Paper holding model, tasks, window, tools and evaluator fixed while changing only one harness config package (context view, stall detector, command safeguards) for coding agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A score belongs to model plus harness together; 'model X scores Y' is underspecified, so record the harness configuration with every result.",
+   "quote": "The claim is that \"model X scores Y\" is underspecified: the solver is the model and the harness together.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "same-sandbox-for-every-harness",
+    "vendor-harness-no-measurable-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Changing only the harness package on SWE-bench Verified at a 20,480-token window raised F2PF from 28% to 49% and complete solutions from 43 to 72 of 169.",
+   "quote": "Verified, 20,480-token window: F2PF went from 28% to 49%, and complete solutions from 43 to 72 of 169.",
+   "limits": "Package tuned on same benchmark families; not ablated; one greedy run per task; quantized local models only; single author.",
+   "candidates": [
+    "record-harness-version",
+    "vendor-harness-no-measurable-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Pro at a 49,152-token window, the harness package raised solutions from 31 to 72 of 316; the frozen package transferred to three other models, Nemotron gaining least (16 to 25).",
+   "quote": "Pro, 49,152-token window: solutions went from 31 to 72 of 316.",
+   "limits": "Package tuned on same benchmark families; not ablated; one greedy run per task; quantized local models only; single author.",
+   "candidates": [
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At a 262,144-token window the harness gain vanished on Verified and Pro (-0.3 pp F2PF, interval [-4.5, +3.9]); FeatureBench kept a gain. The context-view benefit is a context-pressure effect.",
+   "quote": "At 262,144 tokens the effect disappears on Verified and Pro: -0.3 pp F2PF, interval [-4.5, +3.9]. FeatureBench keeps a gain in that wide-window run.",
+   "limits": "Package tuned on same benchmark families; not ablated; one greedy run per task; quantized local models only; single author.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "learn-the-context-policy",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Half-life context view: once the prompt passes 50% of the window, keep the newest four tool results whole, truncate older ones to head and tail with age-shrinking caps; task text and model replies untouched; full record kept.",
+   "quote": "After that, the newest four tool results stay whole. Older tool results keep head and tail around a marker.",
+   "limits": "Not ablated; only helps under context pressure.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "cap-persisted-output-head-tail",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic stall detector over hashed trace fields: same action and output hash as previous turn, or same failing output three times, or rereads without writes; respond with an escalating ladder of injected user-turn notices, spaced and capped per attempt.",
+   "quote": "A \"repeat_wall\" is the same action sha and output sha as the previous turn, or the same failing output sha three or more times.",
+   "limits": "The detector's own contribution was not ablated.",
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "stuck-loop-from-failed-repeats",
+    "event-driven-capped-reminders",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score patches with partial credit (share of fail-to-pass tests made to pass) and compare arms with an exact sign test on non-tied tasks, plus a repository-cluster bootstrap as sensitivity check.",
+   "quote": "An exact sign test on non-tied tasks compares F2PF, the share of fail-to-pass tests a patch makes pass, which gives partial credit. A repository-cluster bootstrap acts as a sensitivity check.",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At tight windows the treatment harness also spent more model work, because the control run simply died at the context limit.",
+   "quote": "At the tight windows, treatment also spent more model work, because control simply died at the limit.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

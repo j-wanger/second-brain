@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/gh-nizos-tdd-guard.md",
+ "in_scope": true,
+ "summary": "A study of TDD Guard, a Claude Code hook plugin that gates each file edit to enforce test-first development, using deterministic checks then an LLM judge.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When prompt rules do not hold, gate the action itself: check every file edit and block it with a reason that names the next step.",
+   "quote": "Prompt rules alone did not hold, so they put a gate on every file edit. The gate blocks the edit and says what to do next.",
+   "limits": "Observation by the authors; unmeasured.",
+   "candidates": [
+    "precondition-held-in-tool-hook",
+    "enforce-advice-at-action-points",
+    "denial-reason-next-step-lifted-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a deterministic check first and call the model judge only for the leftover: count test definitions with ast-grep and allow an edit that adds exactly one test with no model call.",
+   "quote": "Exactly one added test is allowed with no model call.",
+   "limits": null,
+   "candidates": [
+    "grading-cascade",
+    "admit-rule-into-gate-criteria",
+    "fresh-check-ledger-before-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Get test results from per-framework reporter plugins that write structured JSON on every run, instead of scraping shell output; flag a module that failed to load as a distinct case.",
+   "quote": "The reporter writes structured JSON to `.claude/tdd-guard/data/test.json` on every run",
+   "limits": null,
+   "candidates": [
+    "structured-validation-feedback",
+    "results-via-file-not-stdout",
+    "model-shaped-test-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify the test failure and map each class to the allowed next step, written into the block reason.",
+   "quote": "unresolved import means stub only, signature mismatch means adjust signature, assertion failure means implement logic, no output means run tests first.",
+   "limits": null,
+   "candidates": [
+    "denial-reason-next-step-lifted-compliance",
+    "cheapest-component-ladder",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the LLM judge prompt from fixed sections (rules, file-type rules, edit diff, last test output, the agent's todo list, lint) and treat a missing reply or model error as a block.",
+   "quote": "A missing reply or a model error turns into a block (fail-closed at this layer).",
+   "limits": "No accuracy numbers for the judge; each call up to 60 s and not reproducible.",
+   "candidates": [
+    "closed-choice-needs-escape-option",
+    "per-edit-judge-mostly-false-blocks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An edit hook is not an enforcement boundary: shell writes bypass it and a crash in parsing allows the edit, so isolation must live elsewhere.",
+   "quote": "So a crash in parsing allows the edit (fail-open).",
+   "limits": "Docs admit shell writes skip the guard; bypass is handled by permissions.",
+   "candidates": [
+    "hook-shim-fails-open-when-missing",
+    "critic-hook-fails-open",
+    "editor-only-gate-missed-changes",
+    "guard-the-boundary-out-of-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver lint results as a one-shot nudge: after tests pass, block the next edit once with lint findings, then set a flag to stop repeat blocks.",
+   "quote": "After tests pass, PostToolUse lint results (eslint, golangci, rubocop) block the next edit once.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "ration-nudges",
+    "lint-feedback-hurt-open-models"
+   ]
+  }
+ ],
+ "none_reason": null
+}

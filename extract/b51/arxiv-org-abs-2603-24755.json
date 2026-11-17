@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-24755.md",
+ "in_scope": true,
+ "summary": "Paper (SlopCodeBench) measuring how coding agents degrade code structure and verbosity as they extend their own code over checkpoints.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Pass rates hide design damage: when agents extend their own code over iterations, score code shape (erosion, verbosity) beside correctness.",
+   "quote": "Pass rates hide design damage. The authors wanted a benchmark where the agent extends its own code across checkpoints, sees only a black-box spec and never the tests, and gets scored on code shape as well as correctness.",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "erosion-rose-in-most-trajectories",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "erosion-and-verbosity-metrics",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 36 problems, best strict solve was 14.8%; erosion rose in 77% of trajectories and verbosity in 75.5%; agent code was 2.3x as verbose and 2.0x as eroded as 473 human repos and degraded 5 to 7x faster per checkpoint.",
+   "quote": "best strict solve is 14.8%. Erosion rises in 77% of trajectories and verbosity in 75.5%. Agent code is 2.3x as verbose and 2.0x as eroded as 473 human repos. Per checkpoint, agents degrade 5 to 7x faster than humans.",
+   "limits": "Python tasks.",
+   "candidates": [
+    "erosion-rose-in-most-trajectories",
+    "agent-code-more-verbose-and-eroded",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "regression-breakage-sinks-strict-pass",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An anti-slop prompt cut starting erosion 34-58% and verbosity 28-36% but did not change the degradation rate; strict solve fell 2.4 points and cost per checkpoint rose about 12%.",
+   "quote": "an \"anti_slop\" prompt cut erosion by 34-58% and verbosity by 28-36% at the start. It did not change the rate of degradation. Strict solve fell by 2.4 points on average, and cost per checkpoint rose by about 12%.",
+   "limits": null,
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "erosion-rose-in-most-trajectories",
+    "erosion-barely-predicts-outcomes",
+    "erosion-and-verbosity-metrics",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across nine variants, erosion had near-zero correlation with next-checkpoint pass rate and positive correlation with next-checkpoint cost, so it measures something separate from correctness.",
+   "quote": "across nine variants, erosion has a near-zero correlation with next-checkpoint pass rate and a positive correlation with next-checkpoint cost. So it measures something separate from correctness.",
+   "limits": null,
+   "candidates": [
+    "erosion-barely-predicts-outcomes",
+    "syntax-critic-near-zero-gap",
+    "separate-deletion-reviewer-retired",
+    "score-check-by-pass-rate-gap",
+    "cost-warning-changed-process"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Structural erosion metric: function mass = cyclomatic complexity x sqrt(SLOC); erosion = share of total mass in functions with CC > 10.",
+   "quote": "each function gets mass = cyclomatic complexity x sqrt(SLOC). Erosion = share of total mass held by functions with CC > 10.",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "per-function-bug-scoring",
+    "report-the-tail-beside-the-median",
+    "plant-in-test-reached-functions",
+    "declarative-structural-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verbosity metric: share of SLOC flagged by ast-grep slop rules or by clone detection over hashed normalized tree-sitter subtrees, each line counted once.",
+   "quote": "the share of SLOC flagged either by ast-grep \"slop\" rules or by clone detection, with each line counted once.",
+   "limits": "Slop rules are Python-only; other languages get clone lines only.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "group-failures-by-first-line",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "grep-dead-export-false-positives",
+    "shell-grammar-classifies-commands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the version of a rule-based metric tool and record it with every score, since rule-set changes make scores incomparable across runs.",
+   "quote": "the main repo pins `SCB_CHECK_VERSION = \"0.1.3\"` in `src/slop_code/metrics/checkpoint/driver.py`, because rule-set changes make verbosity incomparable across runs.",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "invalidate-scores-by-evaluator-version",
+    "record-harness-version",
+    "trace-checker-planted-recall",
+    "incident-set-as-reviewer-eval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In iterative benchmarks, run each checkpoint in a fresh container and carry forward only the workspace, not the conversation, with tests hidden.",
+   "quote": "Each checkpoint runs in a fresh Docker container. Only the workspace carries forward; prior conversation does not.",
+   "limits": null,
+   "candidates": [
+    "bound-eval-sandbox-by-information",
+    "workspace-clean-of-grader-artifacts",
+    "grade-in-a-separate-container",
+    "hidden-tests-symlinked-back",
+    "runner-ignores-workspace-config"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anti-slop gotcha list prompt: no god functions, no single-use variables, no trivial wrappers, no if/else ladders, no abnormal defensive checks.",
+   "quote": "no god functions, no single-use variables, no trivial wrappers, no if/else ladders, no abnormal defensive checks",
+   "limits": "Lowers starting level only; costs correctness.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "erosion-and-verbosity-metrics",
+    "check-command-per-subcommand",
+    "declarative-structural-checks",
+    "layer-on-off-trivial-probe"
+   ]
+  }
+ ]
+}

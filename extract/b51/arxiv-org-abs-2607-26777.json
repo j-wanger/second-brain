@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-26777.md",
+ "in_scope": true,
+ "summary": "A paper (CodeSpec) that turns a feature plan into architecture and behavior scripts written before the build, which the builder must pass, for long-horizon feature work.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A plan given as text fades over long runs; the same plan compiled into runnable checks the builder must pass keeps it on track for long tasks.",
+   "quote": "Agents planning in free text drop links, and the plan fades over a long run. The authors turn the plan into scripts the builder must pass.",
+   "limits": "Effect appears on long tasks only.",
+   "candidates": [
+    "prior-driven-checks-cannot-fail",
+    "checks-beat-prompt-and-critic",
+    "executable-findings-only-become-checks",
+    "plan-as-retrieval-query",
+    "memory-pressure-warning"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Text-only specs matched executable specs on short tasks but fell far behind on instructions over 3,000 words (43.8 vs 71.8) and on runs over 200 turns.",
+   "quote": "Text-only specs match executable specs on short tasks. Text-only falls far behind on instructions over 3,000 words (43.8 vs 71.8) and on runs over 200 turns.",
+   "limits": "Small benchmark; no significance test.",
+   "candidates": [
+    "patch-spec-only-where-at-fault",
+    "yield-per-mutation-instruction",
+    "independent-review-beats-self-gates",
+    "diff-coverage",
+    "long-tool-calls-hold-most-tool-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On FeatureBench Lite (30 tasks) CodeSpec scored 70.7 ± 5.1 % passed vs 62.6 for Mini-SWE-Agent and 59.8 for Claude Code, at $0.18 vs $0.09 per task; the no-spec ablation scored 62.6; on Full, 49.9 vs 43.4.",
+   "quote": "CodeSpec scores 70.7 ± 5.1 % passed and resolves 9 tasks, against 62.6 for Mini-SWE-Agent and 59.8 for Claude Code. It costs $0.18 per task against $0.09.",
+   "limits": "Lite has 30 tasks with about ±5 point spread; 9 vs 7 resolved is two tasks; Full gain has no significance test.",
+   "candidates": [
+    "prior-driven-checks-cannot-fail",
+    "reject-variant-with-unused-feature",
+    "strong-model-writes-frozen-harness",
+    "three-check-tiers-with-revert",
+    "severity-by-cost-of-miss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual executable specs written by earlier agent stages before the build: an architecture script checking units exist, relations hold and data flows along each call chain, and a behavior test script; the builder must pass both.",
+   "quote": "The architecture spec checks that units exist, relations hold and data flows through. The behavior spec checks outputs, boundary cases and state changes at several points along the chain.",
+   "limits": "'Do not weaken the specs' is only a prompt line.",
+   "candidates": [
+    "flag-tamper-before-success-claim",
+    "validated-write-requests",
+    "presubmit-pass-predicts-landing",
+    "known-answer-controls-for-oracle",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-writing rules: never pass on symbol existence or text match; where the task is silent, test the repository's existing public protocol; record conflicting evidence as a failing check; each test names its evidence.",
+   "quote": "never pass on symbol existence or text matches; where the task is silent, test the repository's existing public protocol (aliases, defaults, error text, import routes); record conflicting evidence as a failing check; each test names its evidence.",
+   "limits": null,
+   "candidates": [
+    "verify-finding-before-severity",
+    "escape-feedback-without-the-diff",
+    "docs-instead-of-spec-cut-test-strength",
+    "clause-bound-mutants",
+    "retired-reference-trace-rule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Checks written by the same model from the same instruction share the builder's blind spots, and a prompt line alone does not stop a builder from editing the checks; enforce read-only checks.",
+   "quote": "Same-model specs share the builder's blind spots. The checks come from the same instruction text.",
+   "limits": "Unmeasured; the note's reasoning.",
+   "candidates": [
+    "tester-without-interface-contract-failed",
+    "independent-verifier-caught-more-seeded-faults",
+    "grader-owns-the-tests",
+    "single-writer-agents",
+    "verifier-gain-from-context-not-provider"
+   ]
+  }
+ ],
+ "none_reason": null
+}

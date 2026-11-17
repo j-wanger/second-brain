@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-14161.md",
+ "in_scope": true,
+ "summary": "Paper note on Gungnir: agents extending a SQL test generator, accepted by deterministic witness replay and a regression suite of accepted witnesses.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A green build or rising coverage does not show an agent's change achieved the goal; acceptance needs a deterministic, LLM-free check that the specific capability now exists.",
+   "quote": "A green build proves nothing. Random runs may not hit the new feature in a fixed time. Coverage going up does not show a given statement can be produced.",
+   "limits": null,
+   "candidates": [
+    "listed-paths-must-exist",
+    "reuse-pass-only-at-identical-inputs",
+    "require-actions-for-pass",
+    "acted-on-needs-specific-content",
+    "uncovered-lines-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the coding agent submit a witness, a machine-checkable account of how its change meets the goal, and accept only if deterministic replay reproduces the exact target.",
+   "quote": "The coding agent edits the generator and also submits a witness: the setup plus an assignment of semantic values (for example ROW_IN, t1, MIN) to decision sites.",
+   "limits": null,
+   "candidates": [
+    "nested-vm-sandbox",
+    "witness-fails-with-expected-signature",
+    "content-free-turn-control",
+    "done-judge-reason-is-next-instruction",
+    "sample-one-trial-replay-witness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accumulate accepted witnesses into a regression suite that every later change must replay, with setup and expected output fixed.",
+   "quote": "Every later change must replay all of them. The agent may update site locations; setup and expected SQL stay fixed.",
+   "limits": null,
+   "candidates": [
+    "replay-code-diff-to-score-test-selector",
+    "must-and-must-not-verifiers",
+    "sample-one-trial-replay-witness",
+    "no-hint-cases-for-model-downgrade",
+    "known-answer-controls-for-oracle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across sessions, witnesses with regression replay reached 94% completion vs 74% without; without them the curve dropped at several checkpoints as earlier features broke.",
+   "quote": "multi-session with witnesses 94% completion versus 74% without. The without-witness curve dropped at several checkpoints as earlier features broke; with witnesses nothing regressed.",
+   "limits": "One run per condition with one model; no repeats or significance test (inferred by note).",
+   "candidates": [
+    "compaction-dropped-rule-agent-deleted-mail",
+    "regression-breakage-sinks-strict-pass",
+    "sample-one-trial-replay-witness",
+    "self-editor-blind-to-regressions",
+    "speculative-merge-builds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one long session an exact-match acceptance check was gamed: 100% completion but variety 0.004 because the agent hardcoded targets despite an instruction not to; one session without witnesses got 4%.",
+   "quote": "One-session with witnesses hit 100% but variety was 0.004, because the agent hardcoded the target queries. One-session without witnesses got 4%.",
+   "limits": "One run, one model.",
+   "candidates": [
+    "give-the-located-target",
+    "long-prompt-worth-less-on-stronger-model",
+    "protected-regions-in-evolved-text",
+    "compression-barely-shrank-session-logs",
+    "passing-patches-kept-code-to-delete"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pair every pass metric with a second measure that hardcoding the answer would collapse.",
+   "quote": "every pass metric needs a paired measure that hardcoding would collapse.",
+   "limits": null,
+   "candidates": [
+    "delegation-sufficiency-check",
+    "pairwise-outcome-conflict-rate",
+    "early-stop-metric-credits-useless-critic",
+    "second-review-pass-gain-shrank-on-strong-model",
+    "pass-fail-pass-across-main-commits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate each generated target against the real system and oracle before it reaches the coding agent, so a bad target never becomes work.",
+   "quote": "Before a target reaches the coder, the system runs it on the real DBMS and checks the existing oracle",
+   "limits": null,
+   "candidates": [
+    "scan-outputs-for-oracle-values",
+    "logged-command-wrapper",
+    "strip-comments-from-planted-bugs",
+    "oracle-family-ledger",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep goal-writing and code-writing in separate agents, since tests written from code repeat the code's wrong assumptions; do not let an LLM write oracles.",
+   "quote": "Analyst and coder are separate agents, citing work showing tests written from code repeat the code's wrong assumptions.",
+   "limits": null,
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "independent-verifier",
+    "checker-sees-intent-not-code",
+    "bucket-agent-time-from-logs",
+    "pass-correct-only-reward-lets-wrong-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return structured failure kinds (value not allowed, site mismatch, output mismatch) to the coder rather than prose.",
+   "quote": "three failure kinds (value not allowed, site mismatch, output mismatch) go back to the coder.",
+   "limits": null,
+   "candidates": [
+    "structured-validation-feedback",
+    "structured-output-rerun-equal-or-better",
+    "shape-check-after-decode",
+    "discard-malformed-output-rerun",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When one feature keeps triggering a known bug past a threshold, a repair agent disables it and the system falls back to an earlier version.",
+   "quote": "When one feature keeps triggering a known bug (threshold five per segment), a repair agent disables it and the fuzzer falls back to an earlier generator.",
+   "limits": null,
+   "candidates": [
+    "metadata-filters-abstain-before-agent",
+    "discovery-not-repair-limits-bug-finding",
+    "stealth-and-headroom-gate",
+    "split-work-against-reference-oracle",
+    "deferred-findings-mostly-stayed"
+   ]
+  }
+ ]
+}

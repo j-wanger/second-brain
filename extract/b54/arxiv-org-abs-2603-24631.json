@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-24631.md",
+ "in_scope": true,
+ "summary": "A study note on TRAJEVAL, a paper that diagnoses at which stage (search, read, edit) code agents fail by comparing trajectories against the reference patch.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "60-69% of capable-model failures on SWE-Agent and OpenHands edit the right functions and still produce a wrong patch; strong models mostly fail after reaching the code, not at finding it.",
+   "quote": "60-69% of capable-model failures on SWE-Agent and OpenHands edit the right functions and still produce a wrong patch (Section 4.1, Table 1).",
+   "limits": "Results hold at other recall thresholds (53-72%); thresholds are hand-set; code repo expired and unread.",
+   "candidates": [
+    "arrival-not-pointer-localization",
+    "code-index-tools-raised-resolve",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diagnose a failed run's stage without an LLM: compute precision and recall of files viewed, functions seen and functions edited against the reference patch, then bucket by cascading 0.5 recall threshold: Search, Read, Edit-Target, Edit-Quality.",
+   "quote": "a cascading 0.5 recall threshold puts each failure in Search, Read, Edit-Target or Edit-Quality.",
+   "limits": "Needs a reference patch; parsing bash commands is fragile.",
+   "candidates": [
+    "recall-precision-for-patches",
+    "arrival-not-pointer-localization",
+    "select-by-recorded-file-reads"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read precision is very low across agents (0.04-0.06): agents open 8-12 more files than needed.",
+   "quote": "precision is very low everywhere (read precision 0.04-0.06; agents open 8-12 more files than needed, A.2).",
+   "limits": null,
+   "candidates": [
+    "select-by-recorded-file-reads",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among 914 edit-quality failures, 29.1% were confused thrashing (several edits on the right file, none surviving into the final diff) and 10.6% near-correct corruption (a good intermediate edit later overwritten); thrashing grows with trajectory length, corruption does not.",
+   "quote": "\"Confused Thrashing\" is several edit attempts on the gold file with none surviving into the final diff (29.1% of 914). \"Near-Correct Corrupted\" is an intermediate edit that matched gold well and was later overwritten (10.6%).",
+   "limits": "Sub-type thresholds are hand-set; two themes are separated only by token overlap with gold.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "keep-change-trajectory-with-inverses",
+    "longer-trace-not-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 5 cases an intermediate edit was identical to the gold patch; re-submitted, all 5 passed: an existence proof that freezing a test-passing intermediate edit could recover failures, with a ceiling of at most 30 of 97 cases.",
+   "quote": "in 5 cases an intermediate edit was identical to gold; re-submitted to the SWE-bench harness, all 5 passed. That is an existence proof for \"freeze a test-passing edit\", not a measured gain;",
+   "limits": "Shows the failure exists, not how often a checkpoint would help.",
+   "candidates": [
+    "checkpoint-at-milestones",
+    "freeze-accepted-stages",
+    "select-before-merge-revert-after"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling GPT-5 a file is relevant when 2+ other models had viewed it moved Pass@1 from 66.0% to 69.0% (McNemar p=0.08, n=500), with half the triggers on wrong files.",
+   "quote": "A second test fed GPT-5 a \"this file is relevant\" message when 2+ other models had viewed that file: 66.0% to 69.0% Pass@1, McNemar p=0.08, n=500, half the triggers on wrong files.",
+   "limits": "Not significant (p=0.08); authors call it directional; costs extra model runs per task.",
+   "candidates": [
+    "three-model-union-solved-more",
+    "localizer-best-of-n-unbaselined"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count edits on a function that do not survive into the final diff as a reference-free thrash signal for any run.",
+   "quote": "Count edits on a function that do not survive into the final diff. It needs no gold patch and works on every run.",
+   "limits": "Proposed by the note's author; transfer inferred, untested.",
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "reported-test-edits-against-diff",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  }
+ ],
+ "none_reason": null
+}

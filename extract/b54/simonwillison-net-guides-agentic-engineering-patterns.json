@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/simonwillison-net-guides-agentic-engineering-patterns.md",
+ "in_scope": true,
+ "summary": "A study note on Simon Willison's practitioner guide of agentic engineering patterns, mostly cheap prompt phrases that make coding agents execute what they write; opinion with no measurements.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Append 'Use red/green TDD' to a task so the agent writes a test, sees it fail, then implements; skipping the red step risks a test that already passes.",
+   "quote": "The whole mechanism is the phrase \"Use red/green TDD\" appended to a task.",
+   "limits": "Practitioner experience, no measurements.",
+   "candidates": [
+    "known-green-known-red-harness-check",
+    "discrimination-gates-coverage-score"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Open each session on an existing project by telling the agent to run the tests first, claimed to teach it the suite exists, its size, and to put it in a testing mindset.",
+   "quote": "Open every session on an existing project with \"First run the tests\" (or the exact command).",
+   "limits": "These effects are asserted, not measured.",
+   "candidates": [
+    "status-query-start-brief",
+    "fixture-registry-and-narrow-first-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Passing tests do not show code works as intended; have the agent exercise it as a person would (one-off scripts on edge cases, curl against a dev server, browser automation), then pin any bug found with a red/green test.",
+   "quote": "His point: \"Just because code passes tests doesn't mean it works as intended.\" Examples are a server that crashes on start and a menu that never renders.",
+   "limits": "Unmeasured practitioner claim.",
+   "candidates": [
+    "test-passing-fixes-third-wrong",
+    "test-under-users-conditions",
+    "observation-checks-caught-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make an agent's report carry evidence: a proof-of-work file where each command block records real output and exit code, and a verify step re-runs every block and fails on drift.",
+   "quote": "`exec` runs a command and records its real output and exit code. `image` adds a screenshot. `verify` re-runs every block and diffs the output, exiting 1 on drift.",
+   "limits": "Tool code not read. Its pop command lets the agent delete entries, so the log is honest only about what remains (note's inferred risk; keep it append-only).",
+   "candidates": [
+    "verdict-from-exit-code",
+    "run-log-as-git-notes",
+    "append-only-memory",
+    "last-test-run-before-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The value of subagents is preserving the root agent's context; use a few specialists (code reviewer, a test runner that returns only failures, debugger) rather than dozens.",
+   "quote": "The value is \"preserving that valuable root context\". He names three specialists: code reviewer, test runner (returns only the failures), and debugger. He warns against breaking work into dozens of specialists",
+   "limits": "Unmeasured practitioner claim.",
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "trim-check-output-to-errors",
+    "subagent-count-by-complexity",
+    "folded-subagent-fewer-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a hoard of working examples (repos, single-file tools, research reports) and have agents recombine two or more; fetch them raw with curl because a summarising web-fetch tool does not return source.",
+   "quote": "Keep working examples (repos, single-file HTML tools, research reports) and have agents recombine two or more of them.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "recall-line-to-raw-output",
+    "rule-development-cycle"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Do not file pull requests containing agent-written code you have not reviewed yourself.",
+   "quote": "Only one is listed: do not file PRs with agent code you have not reviewed yourself.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "review-turn-at-submit",
+    "reviewers-habituate-to-agent-prs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-26102.md",
+ "in_scope": true,
+ "summary": "Paper (SWE-Edit) replacing the coding agent's file view/edit tool with stateless small-model viewer and editor helpers to cut context and edit failures.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Offload narrow jobs (viewing, editing) to stateless helper calls with clean context that return compact results, so files viewed do not accumulate in the main agent's context.",
+   "quote": "Every file the agent views stays in its context whether it mattered or not.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "post-compaction-state-reinjection",
+    "step-saved-with-event-stateless-workers",
+    "unenforced-test-convention-partial",
+    "second-implementation-differs-on-purpose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filtered view: a small model gets the numbered file and a query and returns only line ranges; the tool slices the real text with \"lines omitted\" markers, so the helper can drop code but never invent it.",
+   "quote": "The model never retypes code, so the viewer cannot invent code. It can only drop code.",
+   "limits": null,
+   "candidates": [
+    "event-stream-omits-system-prompt",
+    "diff-filter-scope",
+    "never-larger-than-raw",
+    "hook-messages-never-reached-model",
+    "flake-aware-beat-bisection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model edits as SEARCH/REPLACE blocks checked deterministically (each block must exist and be unique, else error); the file is written only after every block applies.",
+   "quote": "`_apply_edits` checks each block deterministically: it must exist and be unique, or the call returns an error. The file is written only after every block applies.",
+   "limits": null,
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "compressed-output-broke-exact-edits",
+    "edit-format-raised-patch-apply",
+    "checked-facts-ledger-not-summary",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-Bench Verified (500 tasks, 3 runs, GPT-5), viewer+editor helpers raised resolve 69.9% to 72.0% and cut cost $243.7 to $200.1 (17.9%); edit success 93.4% to 96.9%; non-cached main input fell 34.5%.",
+   "quote": "baseline 69.9% resolved for $243.7. With both subagents: 72.0% for $200.1, a 17.9% saving, and edit success rose from 93.4% to 96.9%. Non-cached main-agent input fell 34.5%.",
+   "limits": "Weak 93.4% baseline edit success; stronger models may leave less to win.",
+   "candidates": [
+    "evidence-gate-raised-resolve",
+    "scaffold-cost-depends-on-model",
+    "self-spawned-subagents-cost-more-solve-less",
+    "compaction-costs-success-and-tokens",
+    "context-files-add-cost-not-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: the editor helper alone raised resolve 1.4 pp but cost 10.1% more as the main agent explored more (view calls 5.78 to 7.78); the viewer alone cut cost 7.7% for +0.4 pp; only the pair won on both.",
+   "quote": "The editor alone raised the resolve rate by 1.4 pp but raised cost by 10.1%. The main agent explored more before handing off an edit (view calls 5.78 to 7.78). The viewer alone cut cost by 7.7% for +0.4 pp.",
+   "limits": null,
+   "candidates": [
+    "trajectory-skills-raised-score",
+    "judge-without-agent-prose-missed-less",
+    "lost-context-shows-as-extra-work",
+    "single-harness-changes-shift-outcomes",
+    "check-orchestration-regimes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Adding a helper sub-agent can raise total cost because the main agent changes its behaviour around the helper; score such splits on cost and success together.",
+   "quote": "Its own ablation shows a half-split can raise cost because the main agent changes behaviour around the helper.",
+   "limits": null,
+   "candidates": [
+    "per-check-and-union-kill-score",
+    "judge-part-changes-by-whole-run",
+    "fan-out-only-for-separable-work",
+    "main-green-half-before-merge-queue",
+    "unused-helper-reverted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across three other main models (100 tasks, 2 runs), resolve rose 1.6 to 4.1 pp and edit success from 76-82% to 94-96%; the largest effect is on format errors.",
+   "quote": "Edit success rose from 76-82% to 94-96%. The largest effect is on format errors, not on solving.",
+   "limits": "100 tasks, 2 runs each.",
+   "candidates": [
+    "harness-releases-raise-tokens-not-resolve",
+    "harness-moved-cost-more-than-success",
+    "evidence-gate-raised-resolve",
+    "same-task-peer-ratio",
+    "index-gain-split-by-file-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A GPT-5 viewer or editor added little over GPT-5-mini, so the helper can be a small model.",
+   "quote": "A GPT-5 viewer or editor added little over GPT-5-mini (E.3, E.4).",
+   "limits": null,
+   "candidates": [
+    "json-fine-on-classification",
+    "pooled-model-suites-added-little",
+    "do-less-rules-erode-under-pressure",
+    "workflow-operators-added-little",
+    "deletion-skill-version-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The filtered viewer has recall 0.94, missing about 6% of relevant lines, which can drop the lines holding a bug.",
+   "quote": "The paper reports recall of 0.94, so it misses about 6% of relevant lines.",
+   "limits": null,
+   "candidates": [
+    "model-tests-rarely-failing-and-correct",
+    "review-agents-found-a-third-of-known-defects",
+    "diff-filter-scope",
+    "trim-check-output-to-errors",
+    "shard-setup-cut-to-40s"
+   ]
+  }
+ ]
+}

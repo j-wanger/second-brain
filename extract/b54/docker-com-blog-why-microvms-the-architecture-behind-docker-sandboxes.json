@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md",
+ "in_scope": true,
+ "summary": "Docker blog post and docs on Docker Sandboxes: one microVM per agent sandbox with its own Docker daemon, workspace modes, deny-by-default egress proxy and sentinel credentials; no benchmark numbers.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Docker Sandboxes run each agent in its own microVM with its own kernel and private Docker daemon, so an agent can build containers without Docker-in-Docker or a host socket mount. Unmeasured; no startup numbers.",
+   "quote": "Agents that build and run containers need Docker-in-Docker or a host socket mount, which breaks container isolation.",
+   "limits": "Post gives no benchmark numbers; overhead vs containers unquantified.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "misconfigured-containers-escaped",
+    "same-sandbox-for-every-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clone mode: mount the repo read-only and let the agent work on a private clone; its changes return to the host as a git remote to diff, not as writes into the host tree.",
+   "quote": "Clone mode (`--clone`) mounts the repo read-only at `/run/sandbox/source`. The agent works on a private clone, and a `sandbox-<name>` git remote appears on the host.",
+   "limits": "Non-interactive copy-out loop unverified.",
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "repair-in-detached-clone",
+    "own-the-copy-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "All outbound TCP goes through a host-side proxy with deny-by-default domain allowlist; UDP and ICMP blocked; policy log gives a per-run network record.",
+   "quote": "The policy is deny by default with a domain allowlist (`sbx policy ls`, `sbx policy log`). UDP and ICMP are blocked.",
+   "limits": "Default allowlist includes broad wildcards such as *.googleapis.com.",
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "egress-log-as-isolation-evidence",
+    "lethal-trifecta",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sentinel credentials: the agent sees a placeholder value and the host proxy swaps in the real key after the request leaves the VM and passes policy, so raw credentials never enter the sandbox.",
+   "quote": "The agent sees a sentinel value. The host proxy swaps in the real key after the request leaves the VM and passes policy.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A read-write host mount of the workspace lets a sandboxed agent plant git hooks, Makefile or package.json scripts that run on the host later.",
+   "quote": "It writes live to the host, and the docs warn that git hooks, Makefile and package.json scripts can be planted.",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "agent-output-is-hostile-at-copy-out",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A sandbox reused across evaluation runs carries packages and history into the next candidate; each graded run needs a fresh sandbox or runs are not independent.",
+   "quote": "A reused sandbox carries packages and history into the next candidate. Each graded run must be a fresh `sbx create` and `sbx rm`, or cells are not independent.",
+   "limits": "Author's reasoning, unmeasured.",
+   "candidates": [
+    "same-sandbox-for-every-harness",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sharing a read-write store (such as skills) between sandboxes makes them one trust domain, leaking state between variants that should be isolated.",
+   "quote": "It makes sandboxes one trust domain, which leaks between variants in an evolutionary run.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "agent-writable-state-is-attack-surface"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-01687.md",
+ "in_scope": true,
+ "summary": "Paper (CoEvoSkills) where an agent writes and improves its own skill packages using an isolated surrogate verifier session plus a hidden oracle bit.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "One-shot self-written skills barely beat no skill: 32.0% vs 30.6% on SkillsBench.",
+   "quote": "One-shot self-written skills barely beat no skill at all (32.0% vs 30.6% on SkillsBench).",
+   "limits": null,
+   "candidates": [
+    "self-written-skills-below-none",
+    "fewer-compact-skills-gained-most",
+    "distilled-skill-beats-cleaned-traces",
+    "no-skill-arm-had-skills",
+    "community-skills-cost-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put a separate tester session in the improvement loop that sees only intent, observable inputs and outputs, never the generator's code or reasoning, and returns deterministic tests plus a diagnosis.",
+   "quote": "The Surrogate Verifier sees only the instruction, the observable inputs, background docs and the output files. It never sees the skill code, the generator's reasoning or the hidden tests.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "metric-returns-feedback",
+    "submission-checks-as-tool-output",
+    "cluster-sampled-programs-by-output",
+    "optimizer-sees-aggregates-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the tester's tests fail, lock them and append its diagnosis (failed assertions, root cause, suggested fix) to the generator's context; on an oracle fail bit, the tester must strengthen its tests.",
+   "quote": "If the surrogate tests fail, the tests stay locked. The verifier writes a diagnosis (failed assertions, root cause, suggested fix), and that text is appended to the generator's context.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "checker-sees-intent-not-code",
+    "flaky-suite-runs-fail-together",
+    "known-answer-controls-for-oracle",
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With Opus 4.6 over 5 runs, co-evolved skills reached 71.1% vs 53.5% for human skills and 30.6% for no skill; without the surrogate verifier 41.1%; background docs alone 42.4%.",
+   "quote": "71.1% pass vs 53.5% for human skills and 30.6% for no skill, with Opus 4.6 over 5 runs. Without the surrogate verifier (oracle bit only): 41.1%. Background docs alone give 42.4%.",
+   "limits": "Not held-out: up to 5 pass/fail queries go to the scoring tests and evolution stops at reward 1.0 on the same verifier (inferred from README).",
+   "candidates": [
+    "verifier-logs-raised-skill-gain",
+    "skill-bodies-mostly-not-rules",
+    "agentic-hybrid-skill-search",
+    "evolved-skills-raised-qa-scores",
+    "evidence-first-verifier-beat-rubric-judges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tests written from intent missed exact contracts: the surrogate passed 15/15 while the oracle scored 3/4 (1% tolerance vs 5 exact decimals); later it failed a correct answer because its own estimate was off.",
+   "quote": "the surrogate passed 15/15 while the oracle scored 3/4: it used a 1% tolerance where the real test wanted 5 exact decimals. Later it failed a correct answer because its own estimate was off.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-structure-fails",
+    "hindsight-oracle-suite",
+    "unused-helper-reverted",
+    "gate-reading-flat-while-error-rose",
+    "impossible-task-canary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feeding a hidden scoring test's pass/fail bit into an improvement loop leaks the test set; the resulting score is no longer held-out.",
+   "quote": "The oracle bit leaks the test set.",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "regression-gate-on-base-passes",
+    "fixed-plus-fresh-iteration-set",
+    "refine-to-green-overfits",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Enforce context independence with real isolation, not by string-matching forbidden paths in the agent's responses in a shared container; any unlisted path spelling gets past the scan.",
+   "quote": "Do not enforce independence by scanning the agent's responses for forbidden paths in a shared container.",
+   "limits": null,
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "refuse-run-on-escape-surfaces",
+    "text-then-nofollow-identity",
+    "review-lineage-label",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tester escalating its tests against a pass/fail bit it cannot read tends to add stricter but wrong assertions.",
+   "quote": "The tester escalating against a bit it cannot read tends to add stricter but wrong assertions (App. C).",
+   "limits": null,
+   "candidates": [
+    "pass-correct-only-reward-lets-wrong-pass",
+    "junk-test-patterns",
+    "scan-guard-counts-visited",
+    "test-misses-are-information-gaps",
+    "five-way-outcome-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate expensive oracle calls on a mandatory progress checklist: no oracle call until every step is ticked.",
+   "quote": "The orchestrator does not spend an oracle call until every step is ticked (App. C).",
+   "limits": null,
+   "candidates": [
+    "checkpoint-at-milestones",
+    "oracle-invariants",
+    "commit-blocked-until-steps-settled",
+    "step-saved-with-event-stateless-workers",
+    "gate-only-when-checks-pay"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "source": "notes/items/gh-jest-community-eslint-plugin-jest.md",
+ "in_scope": true,
+ "summary": "ESLint plugin for Jest whose core rules statically catch tests that pass without checking anything: no assertion, conditional assertions, uncalled matchers, unawaited async assertions, duplicate titles.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Statically lint test files before running them for oracle defects: tests with no reachable assertion, assertions under conditionals or catch, matchers referenced but not called, unawaited resolves/rejects, duplicate titles in one scope.",
+   "quote": "Test files in Jest projects drift into shapes that pass but do not check anything: tests with no assertion, assertions that only run on one branch, matchers that are never called, unawaited async assertions",
+   "limits": "Literal-title duplicate check misses duplicate bodies with different names; about half the plugin's rules are style.",
+   "candidates": [
+    "junk-test-patterns",
+    "measure-checker-on-a-panel",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect assertion-free tests by reachability: mark each test unchecked, remove it when an assertion call (configurable name globs, following helper functions) is found inside it, report what remains at end.",
+   "quote": "At `Program:exit`, every test still unchecked is reported. This is a reachability check, not a count.",
+   "limits": "Assertion names matched by pattern; tests using other assert libraries need config.",
+   "candidates": [
+    "junk-test-patterns",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag any assertion inside if/switch/catch/ternary/logical operators in a test, because a conditional assertion can be silently skipped and the test passes on the wrong path.",
+   "quote": "The reason: a conditional assertion can be silently skipped, so the test passes on the wrong path.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that passes structural lint can still have a weak oracle (e.g. toBeTruthy); lint is a defect count beside mutation kill rate, not a replacement.",
+   "quote": "Do not treat a clean lint as proof of a good oracle. `expect(x).toBeTruthy()` passes every rule here and still kills few mutants.",
+   "limits": "Unmeasured opinion.",
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "passing-llm-assertions-weak-kill"
+   ]
+  }
+ ],
+ "none_reason": null
+}

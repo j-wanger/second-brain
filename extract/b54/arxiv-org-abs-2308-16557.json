@@ -1,0 +1,79 @@
+{
+ "source": "notes/items/arxiv-org-abs-2308-16557.md",
+ "in_scope": true,
+ "summary": "MuTAP paper: LLM unit-test generation steered by surviving mutants, on HumanEval and Refactory Python tasks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Feeding surviving mutants back to the test-writing LLM steers it to stronger assertions; the gain comes from concrete executable signals, not general critique.",
+   "quote": "It shows the gain comes from concrete, executable signals (a survivor, a failing assert), not from general critique.",
+   "limits": "Prompt wording not ablated; 2023 models on tiny Python functions.",
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "gate-model-test-rewrite-by-code",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Augment the prompt with one surviving mutant's source and ask for a test that detects that change; append new tests and loop until mutation score is 100% or no unused survivor remains.",
+   "quote": "Each prompt carries one surviving mutant, as full source.",
+   "limits": "Shows code to the test writer.",
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "kill-surviving-wrong-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "HumanEval mutation score: Pynguin 65.9%; few-shot llama-2-chat 64.5% raw, 85.2% refined, 93.6% with MuTAP; Codex zero-shot 72.2%, 76.8%, 89.1%. Mutant step adds about 7 to 12 points over refining.",
+   "quote": "Few-shot llama-2-chat goes from 64.5% raw, to 85.2% after refining, to 93.6% with MuTAP.",
+   "limits": "2023 models, tiny single-function Python tasks, about 7 mutants each; no wording ablation.",
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Refactory, real bugs detected out of 1710: Pynguin 67.5%, llama-2 zero-shot refined 86.4%, MuTAP 93.2%.",
+   "quote": "Refactory real bugs detected, out of 1710: Pynguin 67.5%, llama-2 zero-shot refined 86.4%, MuTAP 93.2%.",
+   "limits": "Student code, small Python functions.",
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mutant order in the feedback loop made no significant difference; many survivors died from tests written for other survivors (averages 3.6 survivors per task on HumanEval, 1.8 on Refactory).",
+   "quote": "Section 5.5: mutant order made no significant difference. Many survivors died from tests written for other survivors.",
+   "limits": null,
+   "candidates": [
+    "gate-model-test-rewrite-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Greedy minimization: keep the assertion killing the most mutants, then the next, until no further gain; assertions killing no extra mutant are redundant.",
+   "quote": "It keeps the assertion that kills the most mutants, then the next, until no further gain.",
+   "limits": null,
+   "candidates": [
+    "set-cover-suite-reduction",
+    "reduction-algorithm-barely-matters"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Repairing failing assertions by copying the code under test's actual output turns tests into snapshots of current code, so they pass planted bugs.",
+   "quote": "Taking expected values from the code under test turns tests into snapshots of the current code.",
+   "limits": "Unmeasured in the note.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "junk-test-patterns",
+    "no-snapshots-from-test-designer"
+   ]
+  }
+ ],
+ "none_reason": null
+}
