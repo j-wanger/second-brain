@@ -8,6 +8,8 @@ When a guard holds a call, its reason tells the agent what to do next: do not re
 
 ## Sources
 - notes/items/gh-devmortimer-pi-warden.md: steerReason in src/guard.ts; unmeasured
+- notes/items/gh-eunomia-bpf-actplane.md: format_payload writes the rule, operation, reason, whether a retry can work, and a next step
 
 ## History
 - 2026-11-16 b36: created from pi-warden
+- 2026-11-16 b45: Sources line from the ActPlane study

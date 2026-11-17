@@ -1,0 +1,13 @@
+---
+name: A defect claim needs a traced path or better on an evidence ladder
+kind: technique
+attached_to:
+  - {to: grade-by-world-evidence, as: technique}
+---
+Rate evidence 1 to 5: stated, file and line, traced path, ran a test, reproduced in the app. A defect claim needs level 3 or higher; otherwise it is an open question.
+
+## Sources
+- notes/items/gh-jisuzzzz-haechi.md: principles/evidence-levels.md; prompt text only, and the author's prompt-only pilot found no effect
+
+## History
+- 2026-11-16 b45: created from the haechi study

@@ -10,9 +10,11 @@ Every stop check returns pass when the host's stop-hook-active flag is set, so a
 - notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
 - notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: when the stop-hook-active flag is set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
 - notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py, 30-second timeout, blocks only on unfinished tasks or an open decision; read, not run
+- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
 
 ## History
 - 2026-11-16 b14: created from claudekit
 - 2026-11-16 b37: Sources line from spec-harness
 - 2026-11-16 b35: Sources line added from the Evil Martians agent-hooks post
 - 2026-11-16 m-b35: History blocks from two lanes joined after the union merge
+- 2026-11-16 b45: Sources line from the Cyrus study

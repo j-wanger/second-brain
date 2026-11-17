@@ -8,6 +8,8 @@ Give a waiting tool distinct exit codes: settled, a terminal state that needs ac
 
 ## Sources
 - notes/items/gh-prime-radiant-inc-shepherd-pr.md: exits 0, 3, 1 and 2 in pr-settle.py
+- notes/items/gh-gitleaks-gitleaks-issues-2129.md: a secret scanner's default exit code for leaks found equals its code for a real error, so a wrapper cannot tell found from broke
 
 ## History
 - 2026-11-16 b38: created from shepherd-pr
+- 2026-11-16 b45: Sources line from the gitleaks issue 2129 study

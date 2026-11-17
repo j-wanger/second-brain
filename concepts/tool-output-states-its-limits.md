@@ -21,6 +21,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: on-demand instruction files over a character cap are cut with a note telling the agent to read the rest (unmeasured)
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: a search tool truncates before summarizing, so its reported total never exceeds the cap (the case to avoid)
 - +2 more like these: notes/items/gh-letta-ai-letta-code.md (capped reflection input); notes/items/gh-gitleaks-gitleaks-issues-2218.md (diff-limited check, inferred)
+- notes/items/gh-electric-dragon-80000v-pi-cowboy.md: the note proposes naming environment-dependent tests by suffix so a partial test run prints what it skipped; only CI closes the gap (inferred)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -34,3 +35,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-16 b31: refined with Letta Code; statement unchanged
 - 2026-11-16 b36: status-signals-labelled-by-source (technique) attached from Codeman; statement unchanged
 - 2026-11-16 b36: refined with gitleaks #2218 (counted line; the Letta line moved into it and one gloss shortened for room, wording only); range-scan-silent-scope-gaps (evidence+) attached; statement unchanged
+- 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged

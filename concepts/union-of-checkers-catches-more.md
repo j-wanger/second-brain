@@ -18,6 +18,8 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - notes/items/gh-uber-piranha.md: one agent reviewer per property (no additions, preserves semantics, no intent drift, no leftovers); any failed property drops the diff; claimed to beat one end-to-end reviewer (unmeasured)
 - notes/items/kiro-dev-blog-software-factory-1000-prs.md: two reviewers from different model families each review every PR (unmeasured)
 - notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
+- notes/items/gh-bmad-code-org-bmad-method.md: BMAD-METHOD fans review out to up to four context-free lenses (diff only, edge cases, verification gaps, intent), all on the same model (unmeasured)
+- notes/items/gh-cloudflare-security-audit-skill.md: Cloudflare's security-audit README says one run found about half of what repeated runs found in total; no data in the repo (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -29,3 +31,5 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-16 b39: refined with the KiroCrew post; statement unchanged
 - 2026-11-16 b39: merged-finder-passes-doubled-noise (evidence+ and evidence-) and verifier-vote-lost-real-bugs (evidence+) attached from the Kodus recall post; statement unchanged
 - 2026-11-16 f-b37: kyy-logs line's bound: prefix removed (verifier b37, log 5040): the source measured nothing and shows no failure, only that no comparison exists; kept as an unmeasured line; strongest-verdict-wins (technique) attached here from Cupcake (f-b36, verifier b36 log 4934); statement unchanged
+- 2026-11-16 b45: Implementations line from BMAD-METHOD
+- 2026-11-16 b45: Implementations line from Cloudflare's security-audit skill

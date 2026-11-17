@@ -21,6 +21,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: give each quarantine entry an expiry date in config, so on expiry the test rejoins the blocking set without anyone remembering (unmeasured)
 - notes/items/gh-mizchi-mutator.md: mutator records accepted equivalent mutants with a reason in a committed file and reports entries gone stale (unmeasured)
 - +2 more like these: notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md
+- notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note argues a known-failure match should label and count a failure, never pass a gate, since passing is quarantine by another name (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -54,3 +55,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 f-m-b35: mutator entry unfolded back to its full line (verifier m-b35, log 5375: the fold lost that each accepted exception carries a reason in a committed file); count +5 to +1 with the three removals above; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 m-b39: count line rebuilt from the fix lane (+1, factory) plus b40's Slack entry: the code merge had re-added the OpenClaw, CPython and Captain entries the verifier removed and cut their glosses; statement unchanged
+- 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged

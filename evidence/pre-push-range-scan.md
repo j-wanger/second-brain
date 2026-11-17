@@ -11,8 +11,10 @@ For each ref line on the hook's stdin, skip deletes, scan from the merge-base of
 - notes/items/andymadge-com-2026-03-10-git-hooks-comparison.md: planned, not yet built; a non-zero exit aborts the whole push
 - notes/items/docs-github-com-en-account-and-profile-how-tos-email-preferences-blocking-comman.md: scan the pushed range only, never all history, or old already-public commits block every push (unmeasured)
 - notes/items/gh-evilmartians-lefthook-issues-1612.md: read every stdin line, require the remote arguments so a hand run does not hang, skip deletes, scan new refs from the remote main; any hit, skip or error exits nonzero (unmeasured)
+- notes/items/gh-evilmartians-lefthook.md: the note's plan: read each stdin ref line, scan from the remote sha (or main when it is zero) to the local sha, skip deletes (inferred)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison
 - 2026-11-16 b9: Sources line from the GitHub email push-block note
 - 2026-11-16 b9: Sources line from lefthook #1612
+- 2026-11-16 b45: Sources line from the lefthook study
