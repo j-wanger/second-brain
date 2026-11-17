@@ -106,3 +106,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b39: two-runs-paired-bootstrap-not-measured (technique) attached from the Kodus recall post; statement unchanged
 - 2026-11-16 b39: provider-errors-rose-by-time-of-day (evidence+) attached from the pi post; statement unchanged
 - 2026-11-16 b41: refined with ADAS; proposer-reads-score-intervals (technique) attached; statement unchanged
+- 2026-11-16 b43: evidence attached from CR-Bench-v2; statement unchanged

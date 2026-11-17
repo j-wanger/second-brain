@@ -69,3 +69,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 f-m-b35: ReviewBench entry unfolded back to its full line (verifier m-b35, log 5371); nodejs-reliability and llmorpheus entries written out as full lines with glosses unchanged so the counted line sits past the first 8; count +10 to +7; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: evidence attached from ChromiumOS repohooks; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged

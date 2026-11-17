@@ -28,6 +28,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: agents make writing changes cheap, not landing them; queue entries, retries and breakage add up (vendor synthesis, unmeasured)
 - notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: cut shared generated files every lane rewrites, so lanes touching disjoint files invalidate each other less (unmeasured)
 - notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2610-10263.md: once lanes stop writing generated files, one named place builds them and the land check reads that output (inferred from overwrite classes, unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -48,3 +49,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b40: refined with Tian Pan's merge-queue post (two overflow lines); refused-lands-mostly-races (evidence+) and parallel-queues-for-independent-changes (technique) attached; statement unchanged
 - 2026-11-16 f-b38: towncrier Implementations line removed (verifier b38, log 5283): the same mechanism is stored as the technique per-change-fragments-compiled-once
 - 2026-11-16 f-m-b35: Codeman entry unfolded back to its full line (verifier m-b35, log 5397: lines past the first 8 are not counted, so no fold was needed); statement unchanged
+- 2026-11-16 b43: refined with the dynamic-concurrency study; statement unchanged

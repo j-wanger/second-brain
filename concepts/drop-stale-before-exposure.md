@@ -37,3 +37,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-16 b40: refined with the mem0 repo (overflow line); statement unchanged
 - 2026-11-16 b40: refined with Osmani's agent-file audit post; this and the mem0 line folded into a count line (lint: keep 8); statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged

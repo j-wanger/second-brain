@@ -8,6 +8,8 @@ Split an agent's status signals by source: states posted by the agent's own hook
 
 ## Sources
 - notes/items/gh-ark0n-codeman.md: session-wait-registry; documented as flapping, unmeasured
+- notes/items/code-claude-com-docs-en-agent-view.md: pull-request colour comes from checks and review state read from tool output, not the model's prose; model-written row summaries are not a deterministic signal
 
 ## History
 - 2026-11-16 b36: created from Codeman
+- 2026-11-16 b43: Sources line from the Claude Code agent view docs; statement unchanged

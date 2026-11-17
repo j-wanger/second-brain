@@ -63,3 +63,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f-b37: ccmanager counted entry marked the case to avoid, state read by scraping rendered text (verifier b37, log 5010); the needs-owner transition hook is no longer folded into this idea, logged as a store_gap; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged

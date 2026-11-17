@@ -45,3 +45,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b37: refined with deslop (counted line); statement unchanged
 - 2026-11-16 m-b35: trimmed after merging parallel lanes
 - 2026-11-16 b39: refined with matklad's self-modifying code post; rewrite-expectations-only-on-flag (technique) attached; statement unchanged
+- 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged

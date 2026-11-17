@@ -47,3 +47,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b41: refined with the ContextCov repo; statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: b41 lane count line folded into the existing count line (+6 to +8); statement unchanged
+- 2026-11-16 b43: evidence attached from the merge-gate case study; statement unchanged
+- 2026-11-16 b43: evidence attached from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged

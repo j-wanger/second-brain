@@ -109,3 +109,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 f-fix-b35: 2501-12862 gloss gets back 'equivalence' (verifier fix-b35, applying verifier b31 log 4078)
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 4 lane count line(s) merged into one
 - 2026-11-16 m-b39: count line rebuilt from the fix lane's 27 entries (mu removal and 'equivalence' kept; 'avoid)' and Stripe 'code autofixes first' glosses restored after the code merge cut them) plus the 5 b39-b41 entries, duplicate alexitc entry once; b39 Piranha gloss shortened for room; statement unchanged
+- 2026-11-16 b43: evidence attached from Lessons Outlive Their Failures; statement unchanged

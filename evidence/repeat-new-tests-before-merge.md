@@ -8,6 +8,8 @@ Re-run tests that are new, or whose lines overlap the change's diff, several tim
 
 ## Sources
 - notes/items/gh-datadog-dd-trace-js.md: early flake detection (efd-retry-policy.js); buckets under 5 s, 10 s, 30 s, 5 min; read, not run
+- notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md: tests new to the flakiness history run 20 times, at most 40 sampled tests, in 20-minute shards
 
 ## History
 - 2026-11-16 b36: created from dd-trace-js
+- 2026-11-16 b43: Sources line from Chromium's commit-queue doc; statement unchanged

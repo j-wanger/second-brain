@@ -23,6 +23,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/aider-chat-docs-usage-lint-test-html.md: one fix budget per run, inferred
 - +14 more like these: notes/items/anthropic-com-engineering-building-effective-agents.md (iteration cap; its cookbook loop has none, avoid); notes/items/code-claude-com-docs-en-scheduled-tasks.md (self-scheduled tasks capped, unmeasured); notes/items/gh-jkeskikangas-pi-verified-goal.md (harness caps, then tools blocked); notes/items/stripe-dev-blog-minions-stripes-one-shot-end-to-end-coding-agents.md (fix loop capped at two CI rounds, then a human, unmeasured); notes/items/gh-nicobailon-pi-subagents.md (runner-held spawn budget, 64 children per run tree, unmeasured); notes/items/arxiv-org-abs-2509-09853.md (stall signal, unmeasured); notes/items/gh-icyaaaww-dsh-soul.md (call caps per episode and day); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-gastownhall-gastown.md; notes/items/harnesstax-github-io.md; notes/items/arxiv-org-abs-2608-02464.md (stop prompt failed; unmeasured); notes/items/code-claude-com-docs-en-goal.md (a text turn limit is no bound); notes/items/gh-openai-codex-issues-24948.md (growth cap, unmeasured); notes/items/gh-prime-radiant-inc-shepherd-pr.md (round checkpoint held only in skill text; avoid)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/kiro-dev-blog-software-factory-1000-prs.md (unmeasured); notes/items/arxiv-org-abs-2503-18666.md
+- notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: the reference loop holds turn and token budgets, a batch cap, a required write gate, and a verifier allowing one retry before withholding the answer
+- notes/items/cursor-com-blog-scaling-agents.md: every agent command runs under timeout -k through a wrapper script, and test runs are scoped to one crate or test binary
 ## History
 - 2026-11-15 b3: created from Ouroboros
 - 2026-11-16 s2: hub review v2 applied (signed off): hub agent-changes-what-steers-it
@@ -73,3 +75,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 f-b38: claude-code issue 75036, Gemini CLI hooks and aider counted entries written out as full lines with glosses unchanged, so the counted line sits past the first 8; count +17 to +14
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: refined with the fold-subagents kit; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
+- 2026-11-16 b43: refined with Cursor's scaling-agents post; statement unchanged

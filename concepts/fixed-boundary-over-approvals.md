@@ -66,3 +66,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 f-m-b35: Perplexity Space counted entry written out as a full line with its gloss unchanged, so the counted line sits past the first 8; count +16 to +15
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged

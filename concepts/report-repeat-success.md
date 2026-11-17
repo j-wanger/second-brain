@@ -19,3 +19,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
 - 2026-11-16 b15: refined with Arize's agent-evals tutorial; statement unchanged
 - 2026-11-16 b26: refined with Orchid; statement unchanged
+- 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged

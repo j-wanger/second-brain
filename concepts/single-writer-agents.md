@@ -38,3 +38,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b33: overlaps relation to parallel-tasks-collide-in-shared-files added; statement unchanged
 - 2026-11-16 f-b34: bounded with the self-driving codebases post's final design (verifier b34, log 4613 and its missed item: hundreds of parallel workers changing code is a plain limit the batch never recorded); shared-lock-file-stalled-agents detached; statement unchanged
 - 2026-11-16 b39: refined with the pi post; statement unchanged
+- 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged

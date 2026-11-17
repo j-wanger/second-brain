@@ -138,3 +138,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 f-m-b35: SWE-Bench+ (2410-06992) entry unfolded back to its full line (verifier m-b35, log 5383); 2503-15223, 2410-00752 and 2402-09171 entries written out as full lines with glosses unchanged so the counted line sits past the first 8; count +35 to +31
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 4 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: evidence attached from the Sauron verifier paper; statement unchanged
+- 2026-11-16 b43: evidence attached from ChromiumOS repohooks; statement unchanged
+- 2026-11-16 b43: evidence attached from the Claude Code team's code review post; statement unchanged

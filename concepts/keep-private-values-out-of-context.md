@@ -41,3 +41,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b40: refined with Seroter's agent-artifact sharing post (counted line); statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: b40 lane count line folded into the existing count line (+3 to +4); statement unchanged
+- 2026-11-16 b43: match-identity-terms-by-digest attached from ChromiumOS repohooks; statement unchanged

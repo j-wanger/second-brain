@@ -25,6 +25,7 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - bound: notes/items/arxiv-org-abs-2511-18397.md: a hack check scored at grade time keeps selection from rewarding hacks, while filtering hacked runs out afterwards did not remove learned misalignment (the note's judgement)
 - notes/items/gh-metr-inspect-agents.md: flag runs for a human
 - +4 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md; notes/items/gh-transluceai-docent.md (labels never change the ledger); notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md (self-equality asserts game checked coverage); notes/items/gh-githubnext-gh-cao-issues-1578.md (a visible 10% savings gate drew a change set sized to just clear it; inferred)
+- notes/items/arxiv-org-abs-2610-17724.md: the authors say their verifier, framed as an RL reward, is untested against a policy tuned to fool it (unmeasured)
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
 - 2026-11-16 b9: overlaps relation to test-defenses-against-adaptive-attackers; rl-attacker-games-rater (evidence+) attached from The Attacker Moves Second; statement unchanged
@@ -50,3 +51,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 f-b36: inspect-agents counted entry written out as a full line with its gloss unchanged, so the counted line sits past the first 8; count +5 to +4
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: refined with the Sauron verifier paper; statement unchanged

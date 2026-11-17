@@ -142,3 +142,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 f-b36: Codeman counted gloss marked inferred, as the source does (verifier b36, log 4900); 'code read' on the RewardHackingAgents line confirmed present; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b43: evidence attached from the merge-gate case study; statement unchanged
+- 2026-11-16 b43: evidence attached from CR-Bench-v2; statement unchanged
+- 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged

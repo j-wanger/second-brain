@@ -15,6 +15,7 @@ For two systems scored on the same items, test only the discordant items (one ri
 - notes/items/gh-intel-dokimi.md: dokimi's McNemar returns no p-value, not no effect, when nothing is discordant, and flags pseudo-replication
 - notes/items/gh-affaan-m-ecc.md: paired exact McNemar
 - notes/items/arxiv-org-abs-2610-28667.md: per seeded fault, ties dropped, Holm-corrected
+- notes/items/arxiv-org-abs-2610-10263.md: exact McNemar with Holm across agents on matched sequential and parallel runs
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -28,3 +29,4 @@ For two systems scored on the same items, test only the discordant items (one ri
 - 2026-11-16 f-b17: other Sources glosses shortened for room (some detail cut); statement unchanged
 - 2026-11-16 b20: Sources line from ECC's GateGuard evaluation; four earlier lines tightened to fit the body cap
 - 2026-11-16 b27: Sources line from the independent verifier study; one earlier gloss tightened to fit the body cap
+- 2026-11-16 b43: Sources line from the dynamic-concurrency study; statement unchanged
