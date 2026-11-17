@@ -336,8 +336,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 ## wasted-model-calls
 When a model call does work that code, or idle time before the question, could do, you pay more, wait longer and get less predictable results.
 
-- adaptive-eval-gain-is-early: Choosing the next evaluation item by what it would tell about an agent cuts the items needed early on. Whether random selection catches up within tens of items varies by study; weigh the machinery against that.
-In evaluating an agent, a predicted ability prior saved about the first ten items; methods converged by about 40, and adaptive item choice showed no reliable gain over uniform sampling. Weigh adaptive machinery against that. [evidence: 7]
+- adaptive-eval-gain-is-early: In agent evaluation, a predicted ability prior saved about the first ten items; adaptive item choice showed no reliable gain over uniform sampling. Whether random selection catches up within tens of items varies by study; weigh the machinery against that. [evidence: 7]
 - code-structure-sets-agent-cost: In one observational study, the structure of the code an agent works in predicted what a review-and-fix pass spent there. Which measure carries it is open: complex methods did, duplication did not, and file size absorbed a health score's effect. [evidence: 3]
 - coverage-then-selection: Extra samples raise coverage, the chance that some sample is right, but the result depends on a selector picking it without the hidden tests. Measure coverage and selection separately; an oracle pick overstates what ships. [evidence: 11]
 - deliver-before-the-human-acts: An automated fix or answer for a person has value only if it arrives before they start doing the work themselves. Measure how soon they act after the trigger, and keep the agent's latency under it. [evidence: 2]

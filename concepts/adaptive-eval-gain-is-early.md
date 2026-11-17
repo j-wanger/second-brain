@@ -9,8 +9,7 @@ hubs:
 relations:
   - {to: cost-beside-accuracy, type: supports, why: "an adaptive scheme earns its machinery only against random or uniform selection at the same budget"}
 ---
-Choosing the next evaluation item by what it would tell about an agent cuts the items needed early on. Whether random selection catches up within tens of items varies by study; weigh the machinery against that.
-In evaluating an agent, a predicted ability prior saved about the first ten items; methods converged by about 40, and adaptive item choice showed no reliable gain over uniform sampling. Weigh adaptive machinery against that.
+In agent evaluation, a predicted ability prior saved about the first ten items; adaptive item choice showed no reliable gain over uniform sampling. Whether random selection catches up within tens of items varies by study; weigh the machinery against that.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2604-00594.md: computerized adaptive testing picks the next task by Fisher information with a predicted ability as prior
@@ -23,3 +22,4 @@ In evaluating an agent, a predicted ability prior saved about the first ten item
 - 2026-11-17 b79: refined twice with Fluid Benchmarking; fisher-information-item-selection (technique) and fluid-beat-random-at-100-items (evidence-) attached; statement reworded: random catching up within tens of items is no longer asserted as settled
 - 2026-11-17 b79: refined with the fluid-benchmarking repo (bound line); statement unchanged
 - 2026-11-17 f-b76: statement reworded (verifier b76, logs 11731, 11755): the early saving is present before any item is chosen, so it is credited to the ability prior; uniform-query-competitive shows no adaptive rule beat uniform
+- 2026-11-17 m-b79: union merge kept both lanes' statements (b79 and f-b76 reworded the same one); joined into one: f-b76's credit to the prior and no adaptive gain, b79's study-dependent catch-up after fluid-beat-random-at-100-items
