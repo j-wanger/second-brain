@@ -13,8 +13,8 @@ State exactly which actions need approval. Vague wording such as "some actions n
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-06545.md: replacing "Some actions need approval." with "Only actions that the rules or the user's request say need approval require it." (pre-specified test)
-- notes/items/cursor-com-blog-scaling-agents.md: constraints beat instructions ('No TODOs, no partial implementations') and numeric ranges beat vague scope ('Generate 20-100 tasks') (anecdotal, unmeasured)
 
 ## History
 - 2026-11-16 b43: created from When Do Summaries Become Instructions?; abstain-when-unsupported covers missing information in general, not vague permission text that the agent fills with invented rules
 - 2026-11-16 f-b43: made top level with a supports relation to abstain-when-unsupported (verifier b43, log 6251): it prescribes what the instruction writer states, not how the agent behaves when information is missing; statement drops the child prefix 'Applied to permission wording:'; Cursor prompt-lessons line added (verifier b43, missed)
+- 2026-11-16 f-fix-b47: Cursor prompt-lessons line removed (verifier fix-b47, log 7558): not about approval wording; statement unchanged

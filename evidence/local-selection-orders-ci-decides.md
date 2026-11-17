@@ -9,7 +9,6 @@ Since a text scan cannot find every way a test reaches a module, local test sele
 ## Sources
 - notes/items/kiro-dev-blog-software-factory-1000-prs.md: scripts/local-gate.py and run_scoped_tests.py docstring
 - notes/items/gh-mariomagdy-foreman.md: the project's recorded lesson that builders who ran only touched folders missed failures elsewhere, so a stage gate runs what CI runs (no count)
-- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: fast changed-file checks stay local and the all-files check is the required one in CI
 
 ## History
 - 2026-11-16 b39: created from the KiroCrew post
@@ -17,3 +16,4 @@ Since a text scan cannot find every way a test reaches a module, local test sele
 - 2026-11-16 b46: Sources line from foreman
 - 2026-11-16 f-b39: attachment moved from measure-checker-on-a-panel to cost-beside-accuracy (verifier b39, log 5458): keeping selection advisory scores nothing; Linear Sources line removed (log 5492): Linear has no local selection that only orders tests
 - 2026-11-16 b48: Sources line added from the pydevtools pre-commit bypass guide
+- 2026-11-16 f-b48: Sources line from pydevtools-com-handbook removed (verifier b48, log 7163): the post gives no local test selection or its rationale; same topic only

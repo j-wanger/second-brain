@@ -7,6 +7,7 @@ hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: wasted-model-calls, role: also}
 relations:
+  - {to: isolate-the-retry, type: overlaps, why: "shared: both govern retrying a failure; differs: this one decides whether to retry by the cause, that one how the retry runs so it cannot destroy the record"}
   - {to: bind-check-to-hash, type: borrows_from, why: "a failure belongs to the state it was about; a retry after that state moved acts on a void result"}
   - {to: limits-outside-the-agent, type: bounds, why: "a retry budget caps a loop that causes its own failures but does not fix it"}
   - {to: spend-before-the-run, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: that idea is about stopping a live run on a prediction"}
@@ -35,7 +36,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: retrying tests labelled flaky and passing them when one run passes wastes machines and can hide real failures, so the aim is fixing flakes in source (unmeasured)
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: allow one rerun only; a second turns the flake record into rerun-until-green (the note author's judgment)
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: by default a flaky run exits 0, so retries hid flakes; users asked for eleven months to see them in the verdict (the case to avoid)
-- bound: notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: each extra retry attempt raises the chance a real intermittent bug passes (stated, unmeasured)
+- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: each extra retry attempt raises the chance a real intermittent bug passes (stated, unmeasured)
 - notes/items/arxiv-org-abs-2409-05001.md: a repair loop that repeats the same code or error is stuck on a wrong plan, so it switches plan instead of patching again
 
 ## History
@@ -120,3 +121,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note (counted line); statement unchanged
 - 2026-11-16 b48: bounded with the Playwright failOnFlakyTests note (counted line); statement unchanged
 - 2026-11-16 b49: Implementations line, switch-plan-on-repeat, repair-strategy-by-error-type and two findings from PairCoder; statement unchanged
+- 2026-11-16 f-b47: overlaps relation to the new idea isolate-the-retry (verifier b47, log 6929); statement unchanged
+- 2026-11-16 f-b48: Playwright extra-retry line: bound: label removed (verifier b48, log 7211): it supports the idea; statement unchanged

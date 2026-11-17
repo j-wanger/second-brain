@@ -9,10 +9,11 @@ relations:
   - {to: grade-by-world-evidence, type: overlaps, why: "shared: judge by what happens, not by what is said; differs: that one ranks evidence against an agent's report, this one says a reader of code cannot see runtime behaviour at all"}
   - {to: union-of-checkers-catches-more, type: supports, why: "running the product is a differently built checker; another static reader of the same kind adds little"}
 ---
-Reading a change, by a person or a model, cannot show how it behaves when run. Spend extra verification on running the changed product on real input, not on another reader.
+Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review still covers files the product never runs (CI config, scripts, tests).
 
 ## Implementations
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
+- 2026-11-16 f-b48: statement hedged (verifier b48, log 7068): running is preferred where the change runs in the product; static review still covers files the product never runs, per the attached evidence-

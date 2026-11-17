@@ -1,0 +1,16 @@
+---
+name: Check an agent's configuration with code
+aliases: [configuration health, config lint]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations: []
+---
+A malformed agent configuration, such as a misspelt hook event or key, or a hook pointing at a missing script, can leave part of the setup unwired while the agent runs on. Check the configuration itself with deterministic code.
+
+## Implementations
+- notes/items/gh-redhat-community-ai-tools-harness-eval.md: a deterministic lint for nine assistants' agent configuration asks whether the shipped configuration works; one rule checks that each hook command's script exists (unmeasured)
+
+## History
+- 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration

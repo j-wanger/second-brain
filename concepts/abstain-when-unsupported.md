@@ -14,7 +14,6 @@ When needed information was never given or a premise is false, the agent should 
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores abstention on false-premise questions as a separate ability
 - notes/items/arxiv-org-abs-2605-06527.md: STALE Premise Resistance asks questions that assume an outdated state; CUPMem extracts the query's presupposed states and blocks stale ones
-- notes/items/arxiv-org-abs-2603-13258.md: MemCoder note: when a reproduction test does not fail on the base code, the tester says so instead of inventing advice (adaptation, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -24,3 +23,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-15 s1: overlaps turned into parent of ask-before-acting-when-ambiguous; project content moved to consumption layer
 - 2026-11-16 s2: hub review v2 applied (signed off): hub missing-information, also stale-or-conflicting-facts
 - 2026-11-16 b50: refined with MemCoder; statement unchanged
+- 2026-11-16 f-b50: MemCoder line removed; repro-test-base-then-patch (technique) attached instead (verifier b50, log 7532); statement unchanged

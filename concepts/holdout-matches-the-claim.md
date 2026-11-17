@@ -21,7 +21,6 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/gh-rohithreddybc-agentstats.md: each claim names its estimand
 - +9 more like these: notes/items/gh-skillberry-ai-cap-evolve.md (fit rows lack holdout); notes/items/gh-cmpnd-ai-skilled-proposer.md; notes/items/arxiv-org-abs-2608-03392.md (family splits); notes/items/gh-google-research-harness2.md; notes/items/gh-stanford-iris-lab-meta-harness.md (avoid); notes/items/arxiv-org-abs-2607-09345.md (hold out whole units); notes/items/dev-to-ji-ai-claude-code-pretooluse-hook-80-of-91-secret-blocks-were-false-alarm.md (tuned on its scored set; avoid); notes/items/arxiv-org-abs-2504-16777.md (leaky pair split, inferred; avoid); notes/items/anthropic-com-engineering-writing-tools-for-agents.md (an agent rewriting its own tools from transcripts is checked on a held-out set, since the post warns it otherwise overfits (unmeasured))
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2408-08435.md; notes/items/arxiv-org-abs-2509-14347.md
-- notes/items/arxiv-org-abs-2306-09896.md: one test suite both feeds repair and judges correctness, with no held-out split (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -67,3 +66,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b49: Implementations line from Anthropic's writing-tools post; statement unchanged
 - 2026-11-16 b49: Implementations line from Is Self-Repair a Silver Bullet; statement unchanged
+- 2026-11-16 f-b49: 2306-09896 line moved to refine-to-green-overfits (verifier b49, log 7312); statement unchanged

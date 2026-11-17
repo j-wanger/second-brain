@@ -34,6 +34,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: notes/items/mill-build-org-blog-3-selective-testing-html.md: hash-based selection snapshots break across operating systems, paths and file permissions, so a hash taken on one machine does not carry to another (unmeasured)
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: a push to a queued PR drops the queue label and auto-merge, so the new head needs approval again
 - notes/items/news-ycombinator-com-item-id-50366117.md: pin each review to a commit and reuse it after a rebase when an AST diff shows no change (self-report, unmeasured)
+- notes/items/gh-rladr-org-reviewer-agent.md: records the staged tree hash before review; on approval the gate rechecks it and commits itself
+- notes/items/gh-sisyphuslabs-dori-superagent.md: merges with gh pr merge --match-head-commit <sha>, so a push after review is refused
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -93,3 +95,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-16 f-b41: refined with the personal-repo merge queue post, moved from approval-names-head-sha (verifier b41, log 5553); statement unchanged
 - 2026-11-16 f-m-b39: count line split back (verifier m-b39, log 6112): the 8 pre-lane entries under "+8 more like these", radicle and vitest as lane entries (public-inbox already removed by f-b40); the f-m-b35 rustc gloss restored; statement unchanged
 - 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
+- 2026-11-16 f-b47: refined with the reviewer-agent study (verifier b47, log 6969: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6991: the b47 line was logged but never written); statement unchanged

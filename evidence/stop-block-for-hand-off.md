@@ -4,10 +4,11 @@ kind: technique
 attached_to:
   - {to: persist-state-before-context-loss, as: technique}
 ---
-With native compaction off, a Stop hook measures context tokens from the transcript, blocks one stop and asks for a hand-off file. One harness accepts it on shape alone: rewritten, non-empty, under 24 KB, at least 3 headings.
+With native compaction off, a Stop hook measures context tokens from the transcript, blocks one stop near the limit and asks for a hand-off file.
 
 ## Sources
-- notes/items/gh-2akouwu-reverify.md: rollover harness, read not run; the note calls the hand-off check shallow, and a receipt is written only when it passes
+- notes/items/gh-2akouwu-reverify.md: rollover harness, read not run; its hand-off acceptance is the finding hand-off-accepted-on-shape-alone
 
 ## History
 - 2026-11-16 f-b44: created (verifier b44, missed): the rollover harness and its structure-only hand-off check entered the store nowhere
+- 2026-11-16 f-fix-b47: statement narrowed to the method; the shape-only acceptance moved to its own finding hand-off-accepted-on-shape-alone (verifier fix-b47, log 7572)

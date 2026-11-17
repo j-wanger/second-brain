@@ -1,5 +1,6 @@
 ---
 name: Pair each guide with a sensor
+status: dropped
 aliases: [feedforward and feedback, guides and sensors, harness controls]
 kind: principle
 parent: null
@@ -20,3 +21,4 @@ Steer an agent with guides that act before it acts (instructions, examples) and 
 ## History
 - 2026-11-16 b48: created from Böckeler's harness-engineering article; no idea split harness controls into guides and sensors
 - 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
+- 2026-11-16 f-b48: dropped as a rival node (verifier b48, log 7101): enforce-advice-at-action-points and self-correction-needs-external-signal already hold it; Böckeler lines moved to enforce-advice-at-action-points, the OpenHands line to union-of-checkers-catches-more

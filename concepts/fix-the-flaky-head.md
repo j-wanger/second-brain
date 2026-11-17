@@ -16,7 +16,6 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - bound: notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: keeping a build green when a retry passes, with no ledger of flips, can hide a real race that passes 4 runs in 5 (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: at Stripe (second-hand), a detected flaky test opens a ticket with a button that starts an agent to fix it (unmeasured)
 - notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: rank flake fixes by red builds caused, not by the count of flaky tests (the note's proposal)
-- notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: keep the run id and both attempts' logs of a same-commit red-then-green in the flake record before logs expire (the note's proposal)
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: flaky tests are skipped in CI except those marked critical, and the coverage lost while a test is disabled is called a deliberate tradeoff
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: a flaky-test budget by count was requested and closed; a count does not scale with suite size (unmeasured)
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
@@ -32,3 +31,4 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note; statement unchanged
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note (ratchet); statement unchanged
 - 2026-11-16 f-b46: statement no longer asserts labelled retries contain the rest (unsigned, minimal rewording), since label-only-flake-list-red-normal is attached as evidence- (verifier b46, log 6734)
+- 2026-11-16 f-b48: DeFlake flake-record line moved to flake-record-keeps-messages (verifier b48, log 7173); statement unchanged

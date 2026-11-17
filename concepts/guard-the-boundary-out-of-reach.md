@@ -46,6 +46,13 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: the hook held, but the agent offered to edit it, and settings hook edits apply mid-session: a guard in reach (the case to avoid)
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: a pre-push hook is skipped by git push --no-verify, so it is advisory, not a hard gate (the case to avoid)
+- notes/items/gh-re-cinq-shift-log.md: the tool's own nested git push --no-verify inside pre-push skips every other pre-push hook, so a leak hook never sees that push (the case to avoid; read in code)
+- notes/items/gh-rladr-org-reviewer-agent.md: the commit guard parses the agent's shell text (about 1,000 lines), and its README lists routes it still misses: script files, make, symlinked git, rebase, plumbing (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: updating itself at hook time makes a network call and runs an unreviewed script from /tmp (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: a skip file turns the hook off silently (the case to avoid)
+- notes/items/gh-thoughtworks-talisman.md: git push --no-verify skips the hook, so it is a floor, not a boundary (stated, not probed)
+- notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the validation-tool switches sit in repository settings only an admin can change; the agent cannot
+- notes/items/gh-thoughtworks-talisman.md: git runs hooks from the common directory, so one hook installed there should cover every worktree (standard git behaviour, unverified)
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -142,3 +149,10 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b44: rulestack hook-edit offer and betterleaks --no-verify lines added (verifier b44, two missed items); statement unchanged
 - 2026-11-16 f-b45: ActPlane bypass line changed from a bound to the case to avoid (verifier b45, log 6563): a guard the agent can route around is the skippable check the idea warns against; statement unchanged
 - 2026-11-16 f-b46: git-filter-repo line marked skippable (verifier b46, log 6704): the same actor disables the refusal with --force; statement unchanged
+- 2026-11-16 f-b47: refined with the shift-log study (verifier b47, log 6942: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with the reviewer-agent study (verifier b47, log 6975: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (self-update) (verifier b47, log 7005: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (skip file) (verifier b47, log 7006: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (--no-verify) (verifier b47, log 7008: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7060: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7009: worktree hook coverage, unverified, held here instead of a Sources line on worktree-hook-never-runs); statement unchanged

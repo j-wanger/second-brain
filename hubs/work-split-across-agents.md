@@ -8,6 +8,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 
 ## Ideas
 - cap-parallel-agents-at-the-constraint
+- deliver-messages-when-agent-idle
 - fan-out-only-for-separable-work
 - parallel-tasks-collide-in-shared-files
 

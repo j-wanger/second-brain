@@ -7,17 +7,16 @@ attached_to:
 Every stop check passes while the host's stop-hook-active flag is set, so a stop block fires once and the agent's second stop goes through.
 
 ## Sources
-
 - notes/items/gh-carlrannaberg-claudekit.md: base hook class in one toolkit; read, not run
-- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason
+- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
 - notes/items/gh-mictx-spec-harness.md: hooks/claude_stop_guard.py (30 s timeout) blocks only on unfinished tasks or an open decision; read, not run
 - notes/items/gh-anthropics-claude-plugins-official.md: hookify's blocking stop rules have no stop_hook_active check, so they can loop (the case to avoid)
-- notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
-- notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals and raises each signal once per session
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a Stop hook checks changed, staged and untracked files and returns failures with exit 2; a stop_hook_active guard allows one corrective attempt
 - notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: with the flag set, the wrapper still runs the checks but exits 0 whatever the result, so the agent gets exactly one forced retry
 - notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
 - notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
+- notes/items/gh-yujunzhou-tellonce.md: the first loop-guard layer allows the stop when stop_hook_active is true, since the agent is already continuing after a block
+
 ## History
 - 2026-11-16 b14: created from claudekit
 - 2026-11-16 b37: Sources line from spec-harness
@@ -31,3 +30,6 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-16 f-b44: hookify Sources line added as the case to avoid (verifier b44, missed); statement unchanged
 - 2026-11-16 f-m-b43: statement clause 'and the agent's second stop goes through' and the spec-harness 30-second timeout restored (verifier m-b43, log 6923): the trim dropped a stated number and a statement clause
 - 2026-11-16 f-m-b43: to fit the 150-word cap after the restore, only restatements of the statement trimmed (verifier m-b43, log 6923): Cyrus 'stop_hook_active lets the second through' and RepoPilot 'passes once the flag is set'
+- 2026-11-16 f-fix-b47: Cyrus and RepoPilot full glosses kept and the cap fitted by line order, not trimming (verifier fix-b47, log 7579)
+- 2026-11-16 f-m-b47b: trimmed Cyrus and RepoPilot near-duplicate lines dropped (prefixes of the kept full lines; verifier m-b47b); proof-of-green and RepoPilot placed past the 6th Sources line; text otherwise unchanged
+- 2026-11-16 f-b47: Sources line from tellonce (verifier b47, log 7048: logged but never written)

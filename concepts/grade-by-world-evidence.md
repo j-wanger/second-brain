@@ -32,6 +32,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-failproofai-failproofai.md: failproofai's turn-end gates are plain git and gh checks: commit, push, PR, no conflicts and CI green before the agent may stop (unmeasured)
 - notes/items/heal-dev-benchmark.md: a referee re-runs every check instead of trusting the agent's report of its results (unmeasured)
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a formatter can change a file and still exit 0, so a check that reads only the exit status misses the change
+- notes/items/gh-sisyphuslabs-dori-superagent.md: a watcher re-runs every signal live and refuses to close on uncommitted or unpushed work
+- notes/items/gh-trufflesecurity-trufflehog.md: the hook-mode results override is a dead write, so auto hook mode still reports unverified results and fails on them (read in code, not run)
+- notes/items/gh-yujunzhou-tellonce.md: when the agent's log is stale, missing or from another session, the hook writes a synthetic nothing-detected entry itself, which satisfies the gate (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -129,3 +132,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics (counted line); statement unchanged
 - 2026-11-16 f-b43: 2610-28683 line removed (verifier b43, log 6203): the same item is the attached technique recompute-merge-control-from-platform; statement unchanged
+- 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6996: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with TruffleHog (verifier b47, log 7023: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b47: refined with tellonce (verifier b47, log 7054: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 f-b48: the b48 heal-dev-benchmark referee line logged against this idea (verifier b48, log 7077 named grow-the-harness-from-agent-asks); statement unchanged

@@ -22,6 +22,7 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - notes/items/gh-cloudflare-security-audit-skill.md: Cloudflare's security-audit README says one run found about half of what repeated runs found in total; no data in the repo (unmeasured)
 - notes/items/anthropic-com-research-multiagent-systems.md: the note infers that a reviewer sharing the builder's model and context shares its blind spots, so use a different view or model (inferred from conformity results, unmeasured)
 - notes/items/arxiv-org-abs-2601-04171.md: Agentic Rubrics: rubric scoring plus agent-written tests selected better than either alone (no numbers in the note)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: stacked checks (a trained critic before push, a review agent, a QA agent, an iterate loop) let the agent fail early so humans see only changes worth merging (vendor claim)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -38,3 +39,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-16 b49: Implementations line from Anthropic's multi-agent systems survey; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics; rubric-flags-real-problems-tests-pass attached; statement unchanged
 - 2026-11-16 f-b45: security-audit-skill line removed (verifier b45, log 6508): repeated runs of one skill are one method, not checkers built by different methods; statement unchanged
+- 2026-11-16 f-b48: refined with OpenHands' verification-stack post (moved from the dropped pair-guides-with-sensors; verifier b48, log 7139); statement unchanged

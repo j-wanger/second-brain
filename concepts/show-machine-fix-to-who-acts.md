@@ -1,0 +1,17 @@
+---
+name: Show a machine-made fix only to the one who will act on it
+aliases: [author-only patch, fix shown on request]
+kind: pattern
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: review-only-the-anomalies, type: overlaps, why: "shared: reviewer attention is the binding cost; differs: that one sends people only the changes that differ from a pattern, this one routes a machine-made fix only to the party who will act on it"}
+---
+Show a machine-made fix only to the party who will act on it, such as the author; others see it on request. A reviewer shown the fix feels bound to vet it, which slows review.
+
+## Implementations
+- notes/items/arxiv-org-abs-2507-13499.md: MetaMateCR hides a machine-made fix from the reviewer who asked for it, since reviewers felt bound to vet it
+
+## History
+- 2026-11-16 f-b50: created (verifier b50, log 7419): MetaMateCR routes machine output by role, a different mechanism from review-only-the-anomalies, where b50 had placed it; the line moved here and patch-shown-to-reviewers-slowed-review attached; placed under unchecked-verdicts beside review-only-the-anomalies, the closest hub

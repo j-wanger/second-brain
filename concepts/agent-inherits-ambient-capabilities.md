@@ -14,7 +14,8 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 ## Implementations
 - notes/items/news-ycombinator-com-item-id-50422628.md: a coding agent's long-lived remote daemon kept the SSH agent socket of whichever session started it, so later tool commands, across sessions, signed with the user's keys
 - notes/items/news-ycombinator-com-item-id-50422628.md: the agent's child-environment scrub drops names matching KEY, SECRET or TOKEN; the agent socket variable matches none (the case to avoid)
-- notes/items/news-ycombinator-com-item-id-50422628.md: the agents need no network credentials, so removing the route beats a credential broker, which here was about 1,000 lines and still skipped SSH agents (unmeasured)
+- notes/items/news-ycombinator-com-item-id-50422628.md: where agents need no network credentials, removing the route is simpler than a credential broker, which here was about 1,000 lines and still skipped SSH agents (the note's judgement, unmeasured)
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
+- 2026-11-16 f-b48: HN 50422628 removal-over-broker line hedged (verifier b48, log 7135): 'where agents need no network credentials'; statement unchanged

@@ -9,6 +9,8 @@ With git 2.50.1, a hook installed to the git dir from a linked worktree lands in
 
 ## Sources
 - notes/items/gh-awslabs-git-secrets.md: verified in one scratch repo; git-secrets' default install writes there; git rev-parse --git-path hooks gives the shared folder
+- notes/items/gh-re-cinq-shift-log.md: init run from a linked worktree writes hooks into .git/worktrees/<name>/hooks, which git does not read (inferred from code and git docs, not run)
 
 ## History
 - 2026-11-16 b9: created from the git-secrets note
+- 2026-11-16 f-b47: Sources line from the shift-log study (verifier b47, log 6946: logged but never written)

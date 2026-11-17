@@ -572,3 +572,5 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - cost-beside-accuracy: a no-loop builder (one prompt, k samples, select by the tester's tests) runs beside the agentic builder on the same holdout as the subtraction-test control (from Agentless).
 - debug-from-runtime-facts: B gene 'runtime trace of the failing test, after the event', with an on-request trace-tool variant (from LDB; untested for our modules).
 - prompt-makes-asking-expected: if the B builder gets an ask channel, pair it with a prompt line that asking is expected, and keep the question cap a sealed tunable, not a fixed script (from Ambig-SWE).
+- grader-surfaces-uncertainty: a tester must not pass bugs it has filed; its "bug found" stays found until a test shows it fixed (from Anthropic's long-running app harness post).
+- ablation-ladder: any separate tester-agent variant must beat the plain loop where the same builder runs the visible tests, sees the failing asserts and retries, capped at about 3 turns (from Self-Debugging).

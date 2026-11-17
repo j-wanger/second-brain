@@ -15,6 +15,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - error-analysis-before-evaluators
 - freeze-memory-before-scoring
 - holdout-matches-the-claim
+- isolate-the-retry
 - judge-eval-by-signal-to-noise
 - judge-run-monitors-within-task
 - many-comparisons-inflate-the-best

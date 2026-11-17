@@ -29,6 +29,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/heal-dev-verification-harness.md: one agent ask built a bed of injected bugs to check that the end-to-end suite finds them (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: spec plus AI-written tests puts too much faith in the generated tests, so behaviour is the weak spot of a harness (opinion)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: whether a silent sensor means good quality or weak detection is open, and harness coverage is hard to measure (open question)
+- notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, the minimal check below a panel
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -159,3 +160,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article (silent sensors); statement unchanged
 - 2026-11-16 b50: refined with MutGen (counted line); statement unchanged
+- 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7018: the b47 line was logged but never written); statement unchanged

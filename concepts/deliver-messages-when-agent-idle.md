@@ -4,7 +4,7 @@ aliases: [agent inbox, batched delivery at idle]
 kind: pattern
 parent: null
 hubs:
-  - {hub: missing-information, role: primary}
+  - {hub: work-split-across-agents, role: primary}
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: that one limits who changes the work, this one when messages between agents arrive"}
 ---
@@ -15,3 +15,4 @@ When agents running at once can message each other, hold a message for a busy ag
 
 ## History
 - 2026-11-16 b47: created from the dori-superagent study; no idea covered when messages between concurrent agents are delivered; placed under missing-information, the closest hub
+- 2026-11-16 f-b47: resolved as partial (verifier b47, log 6989): overlaps relation mirrored on single-writer-agents; primary hub moved from missing-information (agents interrupting each other is not missing information) to work-split-across-agents, the closest hub; that hub's sentence does not yet name interruptions

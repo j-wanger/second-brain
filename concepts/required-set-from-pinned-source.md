@@ -15,6 +15,8 @@ Applied to what a gate requires: take the required set from a pinned source, suc
 ## Implementations
 - notes/items/arxiv-org-abs-2610-39241.md: required CI jobs come from the pinned workflow source; withdrawing records can never turn a refusal into a pass (Proposition 1)
 - notes/items/arxiv-org-abs-2610-39241.md: for an experiment harness, which cells must be scored comes from the pinned config; a crashed cell is unknown and blocks promotion (inferred, unmeasured)
+- notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the required check list should be read from the base commit, not the agent's tip, so a builder cannot drop a check (the note's inference, not yet seen)
 
 ## History
 - 2026-11-16 b43: created from Omission-Safe Conditional Contracts; guard-fails-closed covers a guard that cannot read its input, not one whose list of what to check shrinks with the evidence
+- 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7067: the b47 line was logged but never written); statement unchanged

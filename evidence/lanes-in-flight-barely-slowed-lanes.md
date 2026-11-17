@@ -1,5 +1,6 @@
 ---
 name: Other agent lanes in flight barely slowed a lane
+status: dropped
 kind: finding
 attached_to:
   - {to: cap-parallel-agents-at-the-constraint, as: evidence+}
@@ -11,3 +12,4 @@ Across 56 parallel agent lanes, the rank correlation between other lanes in flig
 
 ## History
 - 2026-11-16 b48: created from a note on the BBC Worldwide lean case study
+- 2026-11-16 f-b48: dropped from the brain layer (verifier b48, log 7156): a project measurement, moved to that project's applies line

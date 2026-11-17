@@ -417,3 +417,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - flaky-results-mislead-agents: only deterministic checks may resume a builder; a pass on rerun goes to the flake record, never to the builder
 - zero-count-bounds-the-rate: close a known-bug flake line only with clean runs sized to its rate, or by counting main runs on that leg since the fix
 - orphan-scan-before-removal: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).
+- cap-parallel-agents-at-the-constraint: across 56 landed lanes, other lanes in flight barely slowed a lane (rank correlation 0.19; median 1.89 h with fewer than 1.5 others vs 2.70 h); about 2.2 in flight against a cap of 4, so the cap seldom binds (BBC lean study note)
