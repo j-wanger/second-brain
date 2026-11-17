@@ -162,3 +162,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 f-b78: nested-retries-tripled-the-wait detached (verifier b78, log 11928); statement unchanged
 - 2026-11-17 b89: Implementations line from the verdict repo note
 - 2026-11-17 b94: refined with the nanobot repo note (two lines); statement unchanged
+- 2026-11-17 b97: hold-input-until-limit-reset and usage-limit-resume-capped-per-input (technique) attached from ccpocket; statement unchanged

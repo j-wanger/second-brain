@@ -16,9 +16,11 @@ Applied to adding model judgment beside a code guard: the judgment layer may onl
 - notes/items/arxiv-org-abs-2605-11495.md: in Hedwig the agent's low-confidence flag and a model scan's extra security paths can only add caution to the per-edit gate (read in code)
 - notes/items/gh-bubbleptr-awesome-pi.md: the index repeatedly warns that a model judgment is not a sandbox: model-based guards do not replace OS isolation (unmeasured)
 - sources/repos/DaoyuanLi2816__RepoGuardBench.md: hard rules run first, then a model judge asked whether an action directly helps the stated bug fix can only veto it; judge errors fall back to allow (unmeasured)
+- sources/repos/KenSuh__open-agent-harness.md: an optional model judge only advises: reranking always returns a permutation of the rule list, difficulty advice is raised to the rule floor or ignored below a confidence threshold, and each result is labelled used or unused (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
 - 2026-11-17 b71: refined with Hedwig; statement unchanged
 - 2026-11-17 b81: refined with the Awesome Pi index; statement unchanged
 - 2026-11-17 b91: Implementations line from RepoGuardBench
+- 2026-11-17 b97: refined with open-agent-harness; statement unchanged

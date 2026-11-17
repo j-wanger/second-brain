@@ -38,6 +38,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's EvoPrompt tutorial reports relative gains on four BIG-Bench Hard tasks, from -6.3% to +43.7%, with model, sample size and runs not stated (the case to avoid)
 - notes/items/swebench-com-bash-only-html.md: many top gaps on the board are one to three points, or 5 to 15 of 500 instances, within paired noise (the note's judgment, unmeasured)
 - sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench ranks review models on 100 PRs with one judge, the top three within 0.003 of each other, and no spread, though it expects run-to-run variation (the case to avoid)
+- sources/repos/Kaleidophon__deep-significance.md: the README warns that conclusions drawn from single scores or a few runs often cannot show one model is better, and advises varying every source of randomness between runs (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -147,3 +148,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b94: refined with the SWE-PRBench repo note; statement unchanged
 - 2026-11-17 b95: dev-selected-checkpoint-not-best (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: optimizer-port-sign-flip-by-seed (evidence+) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b97: refined with deep-significance; bootstrap-power-by-lifted-scores and spend-runs-where-estimate-tightens-most (technique) attached; statement unchanged
+- 2026-11-17 b97: ten-task-footprint-intervals-overlap (evidence+) attached from Parsimony; statement unchanged

@@ -32,6 +32,7 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/arxiv-org-abs-2210-01948.md: peeking at accumulating data and stopping when it looks good breaks fixed-sample p-values; anytime-valid evidence measures stay valid at any stopping time (survey claim, unmeasured)
 - notes/items/arxiv-org-abs-2210-01948.md: e-hacking: trying many betting strategies or tuning lambda on the same data and reporting the best invalidates the test, so the bet is fixed before the outcome (unmeasured)
 - notes/items/gh-gostevehoward-confseq.md: e-values multiply across independent batches and can be averaged across variants, a way to carry evidence across rounds instead of rerunning fixed-n tests (inferred; not in the repo)
+- sources/repos/Kaleidophon__deep-significance.md: ASO raises its confidence level by (1 - level)/M for M comparisons, milder than the README's divide-by-M Bonferroni description (code differs from docs, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -70,3 +71,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-17 b77: refined with confseq; statement unchanged
 - 2026-11-17 b78: peeked-interval-missed-16-percent (evidence+) attached from CELEUS; statement unchanged
 - 2026-11-17 b95: search-best-overstates-remeasured (evidence+) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b97: refined with deep-significance; statement unchanged

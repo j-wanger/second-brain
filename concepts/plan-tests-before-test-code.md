@@ -12,7 +12,9 @@ Have a model that writes tests first list its intended tests, each with a catego
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-32548.md: ObligBench's intention-planning prompt asks for a JSON list of intended tests before code; the writers also see the source
+- sources/repos/LLM4SoftwareTesting__TestEval.md: targeted generation first asks for the conditions that make a numbered target line execute, then for a test meeting them, as two separate calls (the paper's measured gain is conditions-first-small-coverage-gain)
 
 ## History
 - 2026-11-16 f-b56: created (verifier b56, log 8629): the b56 store_gap said no idea states planning a test's expected behaviour before writing test code, which makes the outcome new, not an attach to checker-sees-intent-not-code
 - 2026-11-17 b78: conditions-first-small-coverage-gain (evidence+) attached from TESTEVAL; statement unchanged
+- 2026-11-17 b97: refined with the TestEval repo study; statement unchanged

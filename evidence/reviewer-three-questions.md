@@ -8,6 +8,8 @@ Give the reviewer only the code and three questions: who else calls the changed 
 
 ## Sources
 - notes/items/gh-kkkkhazix-agent-autoloop.md: AGENTS.md; unmeasured
+- sources/repos/KKKKhazix__agent-autoloop.md: AGENTS.md, for pull requests touching kernel, worker, protocol or host; unmeasured
 
 ## History
 - 2026-11-16 b37: created from agent-autoloop
+- 2026-11-17 b97: Sources line from the agent-autoloop repo study

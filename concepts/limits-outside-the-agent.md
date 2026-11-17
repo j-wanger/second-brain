@@ -154,3 +154,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b95: supervised-optimizer-session (technique) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: keyless-agent-budget-gateway (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b96: refined with the complexity-trap repo; statement unchanged
+- 2026-11-17 b97: hop-count-breaker (technique) attached from agent-autoloop; statement unchanged
+- 2026-11-17 b97: review-loop-ends-on-repeat-class (technique) attached from open-agent-harness; statement unchanged

@@ -67,6 +67,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/ControllableModel__SWE-Skills-Bench.md: the test prompt forbids keyword matching, yet a sampled generated test checks required fields by substrings in source text (unmeasured)
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: instances every model failed go to a model auditor asking whether the test is narrower than the constraint or validates the gold patch instead; doubt counts as difficulty (unmeasured)
 - sources/repos/JunjieChen0__SimGlot.md: its oracle audit holds that state invariants and known-answer controls cannot replace each other: saturated or database-blind oracles pass every invariant, state pollution and order dependence evade every control
+- sources/repos/LLM4SoftwareTesting__TestEval.md: generated tests are graded by execution and coverage only, and an AssertionError still counts as executable, so a test asserting a wrong value scores like a correct one (the case to avoid, read in code)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -263,3 +264,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b89: verifier b89 (log 13306): proof-of-green stop-gate line marked the case to avoid instead of unmeasured; statement unchanged
 - 2026-11-17 f-b90: verifier b90 (log 13383): prepush-ci line removed and filed as a Sources line on the technique mutate-owner-confirm-red, whose statement it supports; statement unchanged
 - 2026-11-17 b96: refined with the SimGlot repo; statement unchanged
+- 2026-11-17 b97: refined with the TestEval repo study; statement unchanged

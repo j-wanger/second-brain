@@ -163,3 +163,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b95: frozen-outcome-predictions (technique) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (method labels)
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study (starting harness)
+- 2026-11-17 b97: task-matched-control-reversed-marker (evidence+) attached from open-agent-harness; statement unchanged

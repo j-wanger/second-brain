@@ -17,6 +17,7 @@ A well-formed setting can have no effect, for example an off switch wired as one
 - sources/repos/EveryInc__compound-engineering-plugin.md: a host's label or requested foreground mode does not fix how a subagent returns; collect it by the observed shape (terminal outcome, launch receipt, or none, which fails closed) (unmeasured)
 - sources/repos/GitGuardian__ggshield.md: whether a post-tool block withholds output from the model depends on the agent; one agent swaps in the block reason, so the hook stopped reporting that case as exposed (unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: rubric rules record proposer, challengers and a consensus level, some low, but the scorer reads only the judge question, so consensus has no effect (the case to avoid)
+- sources/repos/K9i-0__ccpocket.md: a guide skill forbids answering about the agent's permission rules from memory; check the docs, then test at least one command to allow and one to block, reporting doc and local facts apart (unmeasured)
 
 ## History
 - 2026-11-17 f-b78: created (verifier b78, log 11913): b78's store_gap said no idea says to verify a setting by its observed effect, which makes the outcome new; disable-option-never-disabled moved here from check-agent-config-in-code
@@ -24,3 +25,5 @@ A well-formed setting can have no effect, for example an off switch wired as one
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo (case to avoid); statement unchanged
+- 2026-11-17 b97: approval-on-request-acted-as-never and requested-effort-resolved-differently (evidence+) attached and refined with ccpocket; statement unchanged
+- 2026-11-17 b97: fail-run-on-effort-downgrade (technique) attached from open-agent-harness; statement unchanged
