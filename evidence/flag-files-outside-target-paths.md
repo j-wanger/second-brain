@@ -10,7 +10,9 @@ Before any removal search, flag changed files outside the paths the task declare
 ## Sources
 - notes/items/arxiv-org-abs-2607-18161.md: proposed by the note's author, unmeasured; on SWE-Bench, 49.6% of removed lines were scratch reproduction scripts and 35.8% build or config files, while source files lost only 20.4% of their changed lines
 - notes/items/arxiv-org-abs-2601-19287.md: the note proposes grading scope discipline by counting diff lines outside the declared file set (inferred, untested)
+- notes/items/gh-automazeio-ccpm.md: the note proposes a per-agent file-scope list in the brief, graded by whether the diff touched files outside it (proposed, unmeasured)
 
 ## History
 - 2026-11-16 b13: created from TRIM
 - 2026-11-16 b66: Sources line from the MSR review-themes study; also attached to flag-unrequested-changes
+- 2026-11-17 b73: Sources line from the CCPM repo study

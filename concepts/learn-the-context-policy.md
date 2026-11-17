@@ -20,6 +20,7 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - bound: notes/items/gh-championswimmer-pi-context-prune.md: model-chosen pruning (the agent calls a prune tool on a prompt heuristic of 8-12 calls) depends on model discipline, and its README calls it less predictable than event-triggered pruning (unmeasured)
 - notes/items/gh-piebald-ai-claude-code-system-prompts.md: lean, capped and short compaction and tool-description variants ship beside the defaults, which the note reads as A/B tests of context policy (inferred)
 - notes/items/arxiv-org-abs-2610-02163.md: the right moment to compact is a task-phase boundary, such as after a bug is localized and before the edit, not when context nears a length limit; the model learns when
+- notes/items/arxiv-org-abs-2511-14002.md: a model picks flaky-repair context from a runtime call graph; the test alone lacks the cause
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
@@ -32,3 +33,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; middleware-rewrites-tools-per-call attached from Deep Agents; statement unchanged
 - 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
 - 2026-11-16 f-b60: Claude Code system-prompts Implementations line removed (verifier b60, log 9318): shipping alternative compaction prompts beside a default that stays default is one fixed policy, not a learned one, and the A/B reading was the note's inference; statement unchanged
+- 2026-11-17 b73: refined with the FlakyGuard paper; statement unchanged

@@ -25,6 +25,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: subagents are for context control, not role-play (unmeasured)
 - notes/items/arxiv-org-abs-2504-15228.md: SICA's coder, problem-solver and reasoner sub-agents exist mostly to discard sub-task context on return (unmeasured)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN user saw subagents make Codex tasks about ten times slower with worse results (anecdote, unverified)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -41,3 +42,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
 - 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
 - 2026-11-16 b67: refined with the SICA paper; statement unchanged
+- 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged

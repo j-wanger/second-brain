@@ -39,6 +39,9 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: PROBE's adversary edits the real source; where the tester must not see code, a white-box adversary would leak the implementation into its context, so the adversary works from intent and interface (inferred, unmeasured)
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover keeps only generated tests that pass on the current code, so a test that would expose a bug fails and is discarded (the case to avoid)
 - notes/items/arxiv-org-abs-2606-18168.md: cites a study finding that model-written oracles encode the code's actual behaviour rather than the expected one (cited, not measured here)
+- notes/items/gh-automazeio-ccpm.md: CCPM splits an issue into streams including tests, all from one analysis, so the test stream is not independent of the code (the case to avoid, unmeasured)
+- notes/items/gh-zju-aces-ise-chatunitest.md: ChatUniTest sees the focal method's source and deletes generated tests that fail on the current code, so its tests confirm existing behaviour (the case to avoid)
+- notes/items/kentcdodds-com-blog-testing-implementation-details.md: a separate tester agent should test the builder's work only through its public interface, or it gives false-negative feedback on every refactor (the note's inference, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -89,3 +92,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b63: shadow-mount-hides-paths (technique) attached from Gondolin; statement unchanged
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
 - 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
+- 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
+- 2026-11-17 b73: refined with the testing-implementation-details post; statement unchanged

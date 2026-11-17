@@ -41,6 +41,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-smtg-ai-claude-squad.md: git worktrees separate files, not processes, network or home directory, so they are no isolation boundary for agents (the case to avoid, unmeasured)
 - notes/items/gh-swe-agent-swe-rex.md: SWE-ReX binds its sandbox port on all host interfaces with only a bearer token, and sets no network restriction, read-only root or resource limits by default (the case to avoid, read from code)
 - notes/items/gh-leaplabthu-absolute-zero-reasoner.md: AZR's executor is a Python process with an AST import ban that a determined program can evade; containment belongs at the isolation layer (unmeasured)
+- notes/items/gh-disler-claude-code-hooks-mastery.md: regex guards on rm and .env patterns are easy to bypass and block normal work; the note prefers isolation to scanning shell commands (unmeasured)
+- notes/items/gh-trailofbits-claude-code-config.md: a security firm runs agents in bypass-permissions mode and rests safety on the sandbox or devcontainer; its README calls hooks not a security boundary but structured prompt injection (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -104,3 +106,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b69: refined with SWE-ReX; statement unchanged
 - 2026-11-17 b70: refined with Absolute Zero Reasoner; statement unchanged
 - 2026-11-17 f-b66: few-rulings-are-one-call-patterns detached (verifier b66, log 10181): it says nothing about per-action approval against a fixed boundary; statement unchanged
+- 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
+- 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged

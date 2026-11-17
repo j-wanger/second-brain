@@ -8,7 +8,9 @@ Compose test prompts from phrase templates on a matrix of axes, such as specific
 
 ## Sources
 - notes/items/arxiv-org-abs-2604-04978.md: 4x4x2 matrix per task family, 128 prompts; one run per prompt; the authors say the blast-radius trend is confounded by task mix
+- notes/items/arxiv-org-abs-2602-18914.md: 100 model-written queries per server across 10 specificity levels, from a two-word request to a fully specified one, read per level
 
 ## History
 - 2026-11-16 b42: created from the permission-gate stress test
 - 2026-11-16 f-b42: Sources line corrected (verifier b42, log 5867): the confound the authors admit is task mix, not one run per prompt
+- 2026-11-17 b73: Sources line from the MCP description-smells paper

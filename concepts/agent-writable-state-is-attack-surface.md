@@ -26,6 +26,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - notes/items/arxiv-org-abs-2611-06545.md: a self-written compaction summary can add permission rules the record lacks, with no attacker; outward acts should read the record at that moment
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: a skills store shared read-write between sandboxes makes them one trust domain, so state leaks between variants that should be isolated (the note's judgment, unmeasured)
 - notes/items/gh-parcadei-continuous-claude.md: a daemon spawns a headless agent with permissions skipped on every stale session to write learnings into memory, outside any sandbox (the case to avoid, unmeasured)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN comment: give agents read-only .git, because git hooks they write are an escape path (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -56,3 +57,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-16 b54: refined with Docker's microVM sandboxes post; statement unchanged
 - 2026-11-16 b60: refined with nanobot (curator-writes-only-memory-and-commits attached) and Continuous Claude; statement unchanged
 - 2026-11-16 b63: injected-skill-induced-trace-deletion (evidence+) attached from the trace-tampering paper; statement unchanged
+- 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged

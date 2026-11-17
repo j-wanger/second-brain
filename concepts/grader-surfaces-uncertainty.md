@@ -46,6 +46,8 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX scores any exception during a run as 0.0, the same as a wrong answer, so a harness crash reads as a weak candidate (the case to avoid)
 - notes/items/gh-google-elephant-goldfish-model.md: a reviewer that failed twice is recorded as not run, never as zero findings, and makes the round unclean (unmeasured)
 - notes/items/gh-jhonatanmizu-snuts-js.md: SNUTS.js records parse failures, timeouts and size-limit hits as warning records under fixed caps and continues, rather than crashing (unmeasured)
+- notes/items/arxiv-org-abs-2609-17959.md: no failure report within a test budget does not mean no failure, and a property that never triggered should not count as coverage (the note's reading, unmeasured)
+- notes/items/gh-zju-aces-ise-chatunitest.md: a timeout is counted as success per a comment in the code, which hides hangs; record it as its own outcome (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -151,3 +153,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
 - 2026-11-17 b70: refined with SNUTS.js; statement unchanged
 - 2026-11-17 f-b66: 2605-22534 line removed (verifier b66, log 10269): the labelling scheme is the technique unknown-is-the-default-label, attached at 10274; statement unchanged
+- 2026-11-17 b73: refined with the accessibility temporal-monitor paper; statement unchanged
+- 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged

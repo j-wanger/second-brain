@@ -8,6 +8,8 @@ Let a test writer run its tests against one correct implementation, so failures 
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-09123.md: the note's inference from ReProAgent's execution feedback (unmeasured)
+- notes/items/kentcdodds-com-blog-testing-implementation-details.md: the note reads a test failing on a correct alternate implementation as coupled to one implementation's details
 
 ## History
 - 2026-11-16 b56: created from ReProAgent
+- 2026-11-17 b73: Sources line from the testing-implementation-details post

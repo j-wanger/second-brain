@@ -51,6 +51,10 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2310-02407.md: BugFarm argues conventional mutants are easy for learned bug detectors because a bigger edit makes buggy code look less like the original, so it plants small confined bugs (the authors' rationale)
 - notes/items/arxiv-org-abs-2606-18168.md: CI gates and reviewers treat a pull request having test files as evidence of verification; the study measures how much each test patch asserts
 - notes/items/gh-chenyi6758-source-mutest.md: mutest drives model test generation by mutation score rather than line coverage; its README example shows 93% line coverage against 70% mutation score (one example)
+- notes/items/arxiv-org-abs-2607-12068.md: counting whether agent tests exist and pass hides tests that pass but assert little or depend on the environment (the authors' framing)
+- notes/items/gh-vitest-dev-eslint-plugin-vitest.md: a clean test lint is a floor, not a grade: it cannot see whether an assertion would kill a mutant, so the hidden-bug score stays the grader (unmeasured)
+- notes/items/kentcdodds-com-blog-testing-implementation-details.md: tests coupled to implementation details fail on harmless refactors and pass on broken wiring; tests resembling how the software is used give more confidence (argument, unmeasured)
+- notes/items/kentcdodds-com-blog-testing-implementation-details.md: worked example: renaming internal state broke a state-reading test while the app worked, and a miswired click handler broke the app while the test passed
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -213,3 +217,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
 - 2026-11-17 b70: refined with mutest; statement unchanged
 - 2026-11-17 f-b64: evidence-skeptic-passed-canaries detached (verifier b64, log 9896): the canary practice is stored as the technique uncited-disagreement-downgraded; statement unchanged
+- 2026-11-17 b73: refined with the agent-versus-human test quality paper; statement unchanged
+- 2026-11-17 b73: refined with the eslint-plugin-vitest repo study; statement unchanged
+- 2026-11-17 b73: refined with the testing-implementation-details post; statement unchanged
+- 2026-11-17 b73: refined again with the same post; the worked example

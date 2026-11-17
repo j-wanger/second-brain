@@ -22,6 +22,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - notes/items/arxiv-org-abs-2607-00711.md: ClarifyCodeBench claims noticing a missing fact and asking is a skill separate from coding, which reasoning does not buy; each turn must be code or one question
 - notes/items/kiro-dev-docs-specs-concepts.md: an optional analysis pass over all requirements finds inconsistencies, ambiguities, unstated assumptions and missing edge cases and returns clarifying questions with suggested fixes (mechanism undocumented, unmeasured)
 - notes/items/arxiv-org-abs-2602-10525.md: LHAW scores asking by pass-rate gain per question, so question quality, not count, decides the credit
+- bound: notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an unattended overnight run stopped two minutes in to ask for a git branch name and waited all night; for trivia with no one to answer, pick a default, record it and continue (anecdote)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -41,3 +42,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-16 b56: refined with ClarifyCodeBench; findings attached; statement unchanged
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
 - 2026-11-16 f-b52: list-unnamed-inputs-prompt moved to surface-unstated-cases-before-done (verifier b52, log 7891): a self-check prompt, not a question raised; statement unchanged
+- 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged; bound for unattended runs

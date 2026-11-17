@@ -34,6 +34,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: agent-scan judges tool descriptions with a remote closed classifier after running the servers it scans, rather than a local deterministic rule (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2511-12884.md: start with mechanical context rules whose adherence code can count; an indent rule's violating lines fell from 60.8% to 11.0% (two cases, no control)
 - notes/items/gh-chenyi6758-source-mutest.md: mutest's optional model judge of each generated test runs before the empirical check that decides the same question deterministically and for free (the case to avoid; unmeasured)
+- notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -164,3 +165,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-b64: memory-write-tool-went-missing detached (verifier b64, log 9938); statement unchanged
 - 2026-11-17 f-b65: flake-history-rule-matched-classifier attached as evidence+ (verifier b65, log 10000); statement unchanged
 - 2026-11-17 f-b66: write-judge line removed (verifier b66, log 10293): the same inference is in test-weakening-judge-mimics-rule's statement and Sources line on this idea; statement unchanged
+- 2026-11-17 b73: refined with the CCPM repo study; statement unchanged

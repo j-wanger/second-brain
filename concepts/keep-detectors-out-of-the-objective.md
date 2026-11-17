@@ -34,6 +34,7 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/arxiv-org-abs-2412-14308.md: static test-smell metrics stay a secondary report, never the fitness, since a test can meet every best-practice property and kill no mutant (unmeasured)
 - notes/items/arxiv-org-abs-2606-18168.md: keep a syntactic oracle-strength classifier as a diagnostic, never a score, since it rewards assertion-shaped text (unmeasured)
 - notes/items/gh-jhonatanmizu-snuts-js.md: smell counts stay a logged column and get no weight as a gate or fitness term until a run shows they relate to mutant kills or false failures (unmeasured)
+- notes/items/arxiv-org-abs-2607-12068.md: assertion strength and edge-case variety have no shown link to fault detection, so optimizing them would reward literal-stuffing; keep them as diagnostics (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -70,3 +71,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b70: refined with RLSQM; statement unchanged
 - 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
 - 2026-11-17 b70: refined with SNUTS.js; statement unchanged
+- 2026-11-17 b73: refined with the agent-versus-human test quality paper; statement unchanged
