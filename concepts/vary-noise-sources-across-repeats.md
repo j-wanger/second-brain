@@ -23,3 +23,4 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - 2026-11-16 b39: flake-independence-model-overshot (evidence+) attached from the flaky-test cost case study; statement unchanged
 - 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged
 - 2026-11-16 b65: refined with the silent semantic failures preprint; statement unchanged
+- 2026-11-17 f-b65: one-model-wrong-patches-alike attached as evidence+ (verifier b65, log 10009); statement unchanged

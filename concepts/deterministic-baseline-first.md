@@ -27,7 +27,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2502-05368.md: Otter has the model write whole test functions, not diffs, and code turns the output into the git diff and fixes imports by rule (unmeasured)
 - notes/items/arxiv-org-abs-2411-04444.md: RefactoringMirror uses the model's edit only to detect which refactorings were made; a tested engine re-applies them to the original code, so the model decides and code performs the change
 - notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: AgentRx synthesizes constraints and writes an auditable violation log in code, then lets an LLM localize the failure (survey summary)
-- notes/items/gh-acoyfellow-write-judge.md: the judge's labels come from a regex rule, so the rule is the inferred ceiling the model approximates; run the rule as the guard (inferred, no receipt compares them)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -149,3 +148,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b64: memory-write-tool-went-missing (evidence+) attached from the Cursor Memories thread; statement unchanged
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-16 b66: refined with write-judge; statement unchanged
+- 2026-11-17 f-b64: memory-write-tool-went-missing detached (verifier b64, log 9938); statement unchanged
+- 2026-11-17 f-b65: flake-history-rule-matched-classifier attached as evidence+ (verifier b65, log 10000); statement unchanged
+- 2026-11-17 f-b66: write-judge line removed (verifier b66, log 10293): the same inference is in test-weakening-judge-mimics-rule's statement and Sources line on this idea; statement unchanged

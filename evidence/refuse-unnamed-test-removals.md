@@ -8,7 +8,6 @@ Diff the change range, list removed test calls and removed assertion lines per f
 
 ## Sources
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: proposed by the note, not built; a deleted test cannot fail, so running all tests never catches it
-- notes/items/arxiv-org-abs-2607-14890.md: proposed by the note, not built: briefs name which tests a removal may delete, and a check at land refuses any other deletion
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"
@@ -21,3 +20,4 @@ Diff the change range, list removed test calls and removed assertion lines per f
 - 2026-11-16 f-b40: Sources line from uber-com-us-en-blog-ai-code-cleanup removed (verifier b40, log 5809): the land-time check is the note's plan for a project; Uber does not do it
 - 2026-11-16 f-b41: 2601-00753 Sources line removed (verifier b41, log 5676): reporting deleted tests is the note author's proposal, not a refuse rule from the paper; as f-b27 did
 - 2026-11-16 b65: Sources line from the Proof-or-Stop paper
+- 2026-11-17 f-b65: Sources line removed (verifier b65, log 10044): the line was the project's briefs and the note's land-check plan, already in the applies line; the paper has no test-removal check

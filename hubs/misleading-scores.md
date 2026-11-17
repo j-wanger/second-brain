@@ -21,6 +21,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - isolate-the-retry
 - judge-eval-by-signal-to-noise
 - judge-run-monitors-within-task
+- keep-refactors-apart-from-fixes
 - many-comparisons-inflate-the-best
 - measure-tool-benefit-not-perceived
 - no-weighted-composite-score
@@ -29,6 +30,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - pass-on-one-platform-not-another
 - passing-code-still-erodes
 - preregister-runs-keep-failures
+- pretraining-familiarity-need-not-help
 - report-repeat-success
 - report-the-tail-beside-the-median
 - score-decisions-as-made

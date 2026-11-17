@@ -93,3 +93,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b63: refined with nono; statement unchanged
 - 2026-11-16 b63: refined with smolvm; statement unchanged
 - 2026-11-16 b63: refined with CABRA; statement unchanged
+- 2026-11-17 f-b66: few-rulings-are-one-call-patterns detached (verifier b66, log 10181): it says nothing about per-action approval against a fixed boundary; statement unchanged

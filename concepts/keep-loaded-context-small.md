@@ -161,3 +161,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b63: always-loaded-descriptions-collapsed (evidence+) attached from the progressive-disclosure paper; statement unchanged
 - 2026-11-16 b64: file-size-absorbed-health-effect (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b64: unbounded-tool-line-inflated-tokens (evidence+) attached from the CodeHealth token-cost study; statement unchanged
+- 2026-11-17 f-b63: concatenated-merge-bloat-drop detached (verifier b63, log 9819): a single-seed drop that did not reproduce supports nothing here; statement unchanged
+- 2026-11-17 f-b64: file-size-absorbed-health-effect detached (verifier b64, log 9899): per-task file size is not context loaded every turn; statement unchanged

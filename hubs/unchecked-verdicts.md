@@ -26,6 +26,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - green-steps-or-the-agent-cheats
 - grow-the-harness-from-agent-asks
 - independent-verifier
+- judge-a-change-by-its-measured-effect
 - judge-criteria-over-judge-model
 - judge-grader-on-anchor-not-downstream
 - keep-detectors-out-of-the-objective

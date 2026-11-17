@@ -110,3 +110,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b65: refined with Claude Code's monitoring docs (two lines); guard-log-record-shape (technique) attached; statement unchanged
 - 2026-11-16 b66: refined with the post on asking an LLM for confidence; statement unchanged
 - 2026-11-16 f-b62: RevMate Implementations line removed (verifier b62, log 9513): the argued acted-on rate is the note author's inference, and the measured rate is already attached as generated-review-comments-rarely-published; statement unchanged
+- 2026-11-17 f-b63: missing-path-check-mostly-false-alarms detached (verifier b63, log 9859): project measurement, kept only in consumption; statement unchanged

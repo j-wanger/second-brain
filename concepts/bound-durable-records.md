@@ -14,6 +14,7 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 ## Implementations
 - notes/items/gh-openai-codex-issues-24948.md: a coding-agent session log copied the retained history into every compaction record and kept raw tool output, reaching hundreds of MB to tens of GB per file (the case to avoid)
 - notes/items/gh-openai-codex-issues-24948.md: compression as the fix cuts disk, not writes, and needed locks, materialization and dual-file recovery (unmeasured)
+- notes/items/gh-owainlewis-machinist.md: Machinist moved its event journal from public issue comments to a private local store; the forge keeps only published work, while prompts, handoffs, events and reviews stay local (unmeasured)
 
 ## History
 - 2026-11-16 b38: created from the Codex session-log growth issue; no idea covered how big a durable agent record may grow
@@ -22,3 +23,4 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - 2026-11-16 f-fix-b55: CockroachDB archive-branch line removed (verifier fix-b55, log 8979): an archive branch holding full transcripts so diffs stay code-only shares the topic, not this statement; statement unchanged
 - 2026-11-16 b64: sidecar-record-keyed-by-own-hash (technique) attached from the datalad run manual; statement unchanged
 - 2026-11-16 b64: no-change-no-record (technique) attached from the datalad run manual; statement unchanged
+- 2026-11-17 f-b66: refined with Machinist (verifier b66, log 10190; verifier m-b63, log 10409 and missed item): process records moved from public forge comments to a private local store, re-placed here after the merge repair removed the claim from records-outside-source-keyed-by-commit; statement unchanged

@@ -42,7 +42,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-betterleaks-betterleaks.md: Betterleaks exits 1 both on findings and on an error or incomplete scan by default, so a leak and a broken scan look the same; pass a distinct exit code (the case to avoid)
 - notes/items/arxiv-org-abs-2610-01471.md: a failed or unreadable review call is not a review; count it as a failed call, never as a round with no findings
 - notes/items/arxiv-org-abs-2604-08455.md: the hybrid grader's model judge returns 0.5 on judge error, a silent fallback score (the case to avoid)
-- notes/items/arxiv-org-abs-2605-22534.md: a study of agent PRs labels each rejection agent fault, project or environment cause, or unknown, since a merge or rejection label says little about the agent
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -144,3 +143,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b65: refined with the cross-model review paper; statement unchanged
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with the agent-PR merge and rejection study; statement unchanged
+- 2026-11-17 f-b66: 2605-22534 line removed (verifier b66, log 10269): the labelling scheme is the technique unknown-is-the-default-label, attached at 10274; statement unchanged

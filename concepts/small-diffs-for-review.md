@@ -13,8 +13,8 @@ Review agents catch fewer bugs in larger diffs, in diffs mixing change types, an
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-13668.md: keep lanes small and single-purpose, and let CI own runtime and platform bugs, since review agents rarely run code (inferred)
-- notes/items/arxiv-org-abs-2610-21144.md: surveyed reviewers named change size as a trust cue more often for AI pull requests (45.0% to 57.7%) and sheer volume as a difficulty (stated judgment)
 
 ## History
 - 2026-11-16 b65: created from the code review agent bug-detection benchmark; no idea covers how change size and mix affect review detection
 - 2026-11-16 b65: refined with the AI-authored pull request trust survey; statement unchanged
+- 2026-11-17 f-b65: survey line removed (verifier b65, log 10086): a measured survey percentage is not an Implementations line, and a trust cue is not review detection, so it is not stored as a finding here either; statement unchanged

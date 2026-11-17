@@ -16,10 +16,11 @@ Applied to records that grading or audit read: trust only those written where th
 - notes/items/arxiv-org-abs-2609-30266.md: Section 5.1 says hash chains and signed logs protect entries after logging but not completeness: an agent that reaches the recorder can omit or fake an event before hashing (unmeasured)
 - notes/items/arxiv-org-abs-2609-30266.md: numbers that feed a score, such as tokens, cost or trace length, come from outside the agent's container: a proxy to the model API or provider billing (the note's inference from Section 3.3, unmeasured)
 - bound: notes/items/arxiv-org-abs-2609-30266.md: records written by tools but stored where the agent runs as the same OS user guard only against honest mistakes, not deliberate forgery
-- notes/items/gh-anthropics-claude-code-issues-40117.md: a launcher runs fast checks over the agent's commits after it exits and writes the result to the run record, which carries the result rather than the agent's report (unmeasured)
-- notes/items/gh-nolabs-ai-nono.md: an append-only audit log gives each event a sequence number, rolling chain hash and Merkle leaf, with a summary committing to count, chain head and root
+- notes/items/gh-nolabs-ai-nono.md: an append-only audit log gives each event a sequence number, rolling chain hash and Merkle leaf, with a summary committing to count, chain head and root; tamper-evidence only, the case the statement says does not prove completeness, since where the log sits is not stated
 
 ## History
 - 2026-11-16 b63: created from the trace-tampering paper, as a child of grade-by-world-evidence (adds that the record grading reads must itself sit out of the agent's reach)
 - 2026-11-16 b63: refined with a Claude Code issue on hook bypass; statement unchanged
 - 2026-11-16 b63: refined with nono; statement unchanged
+- 2026-11-17 f-b63: Claude Code issue 40117 line removed (verifier b63, log 9765): the post-exit launcher check is the owner's project practice, not something the issue reports; it stays in the project's applies line; statement unchanged
+- 2026-11-17 f-b63: nono line marked tamper-evidence only (verifier b63, log 9786): the note does not say the log sits out of the agent's reach; statement unchanged

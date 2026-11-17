@@ -1,0 +1,17 @@
+---
+name: Provision the execution sandbox only when a tool call needs it
+aliases: [lazy sandbox start, sandbox as cattle not pet]
+kind: pattern
+parent: null
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: isolate-the-retry, type: overlaps, why: "shared: a crash in the place where work runs must not destroy the run's record; differs: here the session lives outside a sandbox created on demand, not a retry in a fresh process"}
+---
+Keep the session's state outside the execution sandbox and create the sandbox only when a tool call needs one, so the agent starts without waiting for it and a dead sandbox is rebuilt without losing the session.
+
+## Implementations
+- notes/items/anthropic-com-engineering-managed-agents.md: the session is an append-only event log outside the harness, and the sandbox sits behind one narrow interface, so a container that dies no longer takes the session with it (vendor design)
+
+## History
+- 2026-11-17 f-b64: created (verifier b64, log 9878): b64's store_gap said no idea covers provisioning execution environments lazily, which makes the outcome new; lazy-sandbox-cut-tail-latency-more and sandbox-provisioned-per-tool-call attached

@@ -8,8 +8,8 @@ Run lint, typecheck, build and affected unit tests on every push; stable integra
 
 ## Sources
 - notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: a synthesis of vendor posts; unmeasured
-- notes/items/docs-mergify-com-merge-queue-two-step.md: the Merge Queue Academy lists 'affected tests on the PR, full suite in the queue' among four splits
 
 ## History
 - 2026-11-16 b40: created from Tian Pan's merge-queue post
 - 2026-11-16 b65: Sources line from Mergify's two-step CI docs
+- 2026-11-17 f-b65: Mergify Sources line removed (verifier b65, log 10141): its two-tier split runs the full suite in the queue, which does not support three tiers with slow suites after merge; carried by full-suite-once-on-merge-commit

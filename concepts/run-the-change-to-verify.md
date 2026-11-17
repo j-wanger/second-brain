@@ -9,7 +9,7 @@ relations:
   - {to: grade-by-world-evidence, type: overlaps, why: "shared: judge by what happens, not by what is said; differs: that one ranks evidence against an agent's report, this one says a reader of code cannot see runtime behaviour at all"}
   - {to: union-of-checkers-catches-more, type: supports, why: "running the product is a differently built checker; another static reader of the same kind adds little"}
 ---
-Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review still covers files the product never runs (CI config, scripts, tests).
+Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review may cover files the product never runs (CI config, scripts, tests).
 
 ## Implementations
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
@@ -28,3 +28,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-16 f-b55: refined with S*, moved from the dropped judge-on-executed-outputs with its technique and finding (verifier b55, logs 8409, 8410, 8413); statement unchanged
 - 2026-11-16 b64: reading-missed-selection-boundary-bugs (evidence+) attached from the Zed CI refactor study; statement unchanged
 - 2026-11-16 f-fix-b59: S* Implementations line removed (verifier fix-b59, log 9658): it restated the technique distinguishing-inputs-pairwise-judge and the finding executed-selection-beat-predicted-outputs, both attached here; statement unchanged
+- 2026-11-17 f-b64: reading-missed-selection-boundary-bugs attached as evidence-; 'static review still covers' hedged to 'may cover' (verifier b64, log 9968)

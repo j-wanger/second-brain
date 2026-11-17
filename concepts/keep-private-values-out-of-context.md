@@ -29,7 +29,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/gh-smol-machines-smolvm.md: the guest gets a placeholder env var and the host swaps in the real secret only in HTTPS headers to allowed hosts, so the key never enters the VM or a checkpoint
 - notes/items/anthropic-com-engineering-managed-agents.md: credentials never enter the sandbox; a git token sets the remote at clone time, and MCP calls go through a proxy that pulls OAuth tokens from a vault (no attack test)
 - notes/items/docs-datalad-org-en-stable-generated-man-datalad-run-html.md: datalad lists every field of its run record and stores the working directory relative, only when inside the dataset, "to not leak information" (unmeasured)
-- notes/items/gh-betterleaks-betterleaks.md: a secret scanner prints found secrets in clear unless told to redact, so a hook would copy them into committed review texts and session notes
+- notes/items/gh-betterleaks-betterleaks.md: a secret scanner prints found secrets in clear unless told to redact, so its output copies them wherever it is logged (the note's inference)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: agent telemetry events carry the user's email and, with tool details on, full commands, so its output stays out of public repositories (unmeasured)
 
 ## History
@@ -69,3 +69,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b64: refined with the datalad run manual; statement unchanged
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
 - 2026-11-16 b65: refined with Claude Code's monitoring docs; statement unchanged
+- 2026-11-17 f-b63: agent-coauthored-commits-secret-rate detached (verifier b63, log 9750): the source does not show a value in an agent's context surfacing in its output; statement unchanged
+- 2026-11-17 f-b64: Betterleaks line put in general words (verifier b64, log 9960): committed review texts and session notes were the note's project setup; statement unchanged

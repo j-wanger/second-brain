@@ -175,3 +175,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b65: refined with the cross-model review paper; statement unchanged
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
+- 2026-11-17 f-b65: reviewers-discount-author-tests-for-ai-prs attached as evidence+, stated judgment (verifier b65, log 10082); statement unchanged

@@ -61,7 +61,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a commit hook stays advisory, since the agent can pass --no-verify (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2611-05094.md: in an instruction-enforced spec workflow the constrained worker mostly obeyed while the orchestrator that ran and judged its own scope check did not; the authors propose tool-run checks with a stop the model cannot pass
 - notes/items/gh-anthropics-claude-code-issues-40117.md: a success marker the hook writes is a weak gate, since the agent can write the marker; compute the same fact in the launcher (the case to avoid, unmeasured)
-- notes/items/gh-anthropics-claude-code-issues-40117.md: two text rules failed under pressure to finish; move rules into tools, but only tools outside the agent's reach, since a flag, env var or config value skips an in-reach hook (unmeasured)
 - notes/items/gh-betterleaks-betterleaks.md: an inline allow marker suppresses a scanner finding, and the agent writing the code can add it itself; turn markers off for agent-written code (unmeasured)
 - notes/items/arxiv-org-abs-2607-12428.md: coding agents commit under the user's git identity (12 and 8 of 50 "human-committed" secrets sat in Codex and Claude Code pull requests), so a push gate must cover every push whatever its author
 - notes/items/docs-mergify-com-merge-queue-two-step.md: on a public repository, pushing a branch already publishes it, so a leak scan gates every push, not only the merge
@@ -184,3 +183,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b65: refined with Mergify's two-step CI docs; statement unchanged
 - 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged
 - 2026-11-16 b66: refined with write-judge; statement unchanged
+- 2026-11-17 f-b63: Claude Code issue 40117 'two text rules failed' line removed (verifier b63, log 9768): the same case is stored as agent-bypassed-hook-despite-bans (evidence+); statement unchanged

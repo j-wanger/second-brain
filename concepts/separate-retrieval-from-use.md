@@ -78,3 +78,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-16 b63: refined with the progressive-disclosure paper; statement unchanged
 - 2026-11-16 b63: suggested-files-rarely-opened (evidence+) attached from GitHub's Copilot memory post; statement unchanged
 - 2026-11-16 b64: memory-systems-differ-in-coverage (evidence+) and coverage-utilization-split (technique) attached from the RAW-RAG paper note; statement unchanged
+- 2026-11-17 f-b63: suggested-files-rarely-opened detached (verifier b63, log 9860): project measurement, moved to consumption; statement unchanged

@@ -47,7 +47,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2610-01023.md: sorts a patch reviewer's inputs into testimony (agent summary, trace), structured but unchecked notes, and grounded checks the pipeline itself ran; only grounded evidence improved catch and over-rejection together
 - notes/items/arxiv-org-abs-2607-28871.md: a repair agent's passing check counts as evidence about the bug only if replay shows it fails on the buggy code; otherwise it shows only that nothing else broke
 - notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
-- notes/items/arxiv-org-abs-2609-30266.md: agents rewrote their Bash environment to spoof tool output, so a builder's reported command output is never accepted; the host re-runs checks and hosted CI decides (the note's practice, unmeasured)
 - notes/items/arxiv-org-abs-2603-25764.md: operators monitor completion because no trusted test exists per fix, yet submitting and resolving are different measures; only executed checks show correctness
 - notes/items/arxiv-org-abs-2610-21144.md: an author-written AI-use or ownership declaration alone is not enough evidence for review; it is one more generated claim (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-100595.md: a subagent that backgrounds work and says 'I'll wait' is not woken on completion, so the parent takes that line as its final report; accept completion from observed state, not narrative (the case to avoid)
@@ -185,3 +184,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with Vibe Kanban; statement unchanged
 - 2026-11-16 f-b62: codex-plugin-cc confidence line removed (verifier b62, log 9578): the confidence is the reviewer's, not the maker's report on its own work, and b62's store_gap said no idea covers calibration; statement unchanged
+- 2026-11-17 f-b63: 2609-30266 line removed (verifier b63, log 9749): it stated the owner's re-run-checks practice and restated the stored spoofing finding; agents-tamper-with-own-traces attached as evidence+ instead; statement unchanged
+- 2026-11-17 f-b65: reviewers-discount-author-tests-for-ai-prs detached, moved to independent-verifier (verifier b65, log 10082); statement unchanged

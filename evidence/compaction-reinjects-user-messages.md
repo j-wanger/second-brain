@@ -9,7 +9,9 @@ When compacting context, re-inject the user's earlier messages verbatim in the n
 ## Sources
 - notes/items/arxiv-org-abs-2609-00006.md: Mistral Vibe's compaction envelope, section 9.5; unmeasured
 - notes/items/arxiv-org-abs-2610-02163.md: after compact() the agent sees the original task verbatim, then the model-written summary (objective, conclusions, modified files, verification status, next action), then recent turns
+- notes/items/arxiv-org-abs-2610-31778.md: appendOriginalPrompt re-appends the first user message after the summary as the original task; no result reported for it in the note
 
 ## History
 - 2026-11-16 b33: created from the Harness Engineering source study
 - 2026-11-16 b65: Sources line from the AutoCompact paper
+- 2026-11-17 f-b63: Sources line from the compaction-friendly benchmarks paper, moved from the dropped rival reappend-original-task-after-summary (verifier b63, log 9848)

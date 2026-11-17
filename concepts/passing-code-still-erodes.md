@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
+  - {to: code-structure-sets-agent-cost, type: supports, why: "structure a pass rate hides still sets the cost of later agent work"}
   - {to: keep-detectors-out-of-the-objective, type: supports, why: "a structure measure stays a secondary signal; optimized directly, such as line count, it breaks"}
   - {to: deterministic-baseline-first, type: borrows_from, why: "the structure measure is plain code, not a model judge"}
 ---
@@ -31,7 +32,6 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/gh-sverweij-dependency-cruiser.md: module structure is a weak proxy for correct behaviour; keep a structural score secondary until a run shows it separates good from bad output (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: pass/fail rewards do not punish poor structure, so nothing pushes against bad design (unmeasured)
 - notes/items/knip-dev-features-production-mode.md: code reached only by a builder's own tests counts as dead surface, a cheap deterministic measure of agent-built code (proposal, unmeasured)
-- notes/items/arxiv-org-abs-2601-20109.md: the study's claim that merge success hides a second axis; it counts new static-analyzer issues on merged agent bug-fix PRs, normalized by churn
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -69,3 +69,6 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b64: batch-fix-degraded-health-more (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b64: complexity-smells-predict-fix-cost (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b66: refined with the post-merge quality study of agent PRs; statement unchanged
+- 2026-11-17 f-b64: file-size-absorbed-health-effect attached as evidence- beside code-health-predicted-review-tokens (verifier b64, logs 9898, 9899): the structure score added nothing once file size was controlled; statement unchanged
+- 2026-11-17 f-b64: complexity-smells-predict-fix-cost detached (verifier b64, log 9902), moved to code-structure-sets-agent-cost; statement unchanged
+- 2026-11-17 f-b66: 2601-20109 line removed (verifier b66, log 10254): the study's claim and method are the attached merged-agent-fixes-add-static-issues; statement unchanged

@@ -200,3 +200,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b64: unit-tests-caught-few-unsafe-refactors (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
 - 2026-11-16 b64: evidence-skeptic-passed-canaries (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
 - 2026-11-16 b64: replay-scanner-on-labelled-history (technique) attached from the skill-evolution mining study; statement unchanged
+- 2026-11-17 f-b64: evidence-skeptic-passed-canaries detached (verifier b64, log 9896): the canary practice is stored as the technique uncited-disagreement-downgraded; statement unchanged

@@ -16,7 +16,9 @@ Applied to confidence: a model's stated confidence is a plausible next token, no
 - notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: never accept a model-stated confidence or severity number as a gate input; a gate reads deterministic signals or a records-derived rate (the note's rule)
 - notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: repeated-run agreement is one signal to be graded, not truth, since runs can agree and be wrong
 - notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: an HN comment: logprobs say how confident the model is, not how confident you should be
-- bound: notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: an HN commenter would not ship small rubric scores from a hosted model that can change underneath
+- bound: notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: HN commenters say small 3-5 level rubrics work for some people (unmeasured)
+- notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: one commenter would not ship rubric scores from a hosted model that can change underneath (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the post on asking an LLM for confidence, as a child of grade-by-world-evidence (a stated confidence is the maker's report); no idea covered calibration against outcomes
+- 2026-11-17 f-b66: rumple bound replaced by the source's real counterpoint, small 3-5 level rubrics working for some, and the hosted-model caution kept as a plain line (verifier b66, log 10241); statement unchanged

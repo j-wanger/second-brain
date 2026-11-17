@@ -14,6 +14,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - lesson-states-the-class-not-the-case
 - note-is-a-bet
 - record-why-each-instruction-exists
+- skill-file-smells-persist
 
 ## Also relevant
 - induce-routines-from-successes

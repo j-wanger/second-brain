@@ -19,6 +19,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - notes/items/gh-championswimmer-pi-context-prune.md: a pruner drops raw tool results from the assembled request, keeps the tool-call blocks, and leaves short summaries ending in refs that a query tool resolves to the original (unmeasured)
 - bound: notes/items/gh-championswimmer-pi-context-prune.md: summaries built from each result's first 2000 characters can miss late evidence such as a failing assertion, and the agent may not query the original back (inferred risk)
 - notes/items/gh-litmeb-raw-rag.md: raw history cut into 256-token windows with 32-token overlap, embedded, with no model extraction or summarizing at ingest
+- bound: notes/items/arxiv-org-abs-2610-30755.md: the authors say rebuilding state from raw windows depends on reader strength, so weaker readers may need more structure (second half the note's inference, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -41,3 +42,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b59: refined with pi-context-prune; statement unchanged
 - 2026-11-16 b60: refined with RAW-RAG; raw-windows-beat-extracted-memory and naive-raw-rag-first-in-six-of-seven attached; statement unchanged
 - 2026-11-16 b64: memory-systems-differ-in-coverage (evidence+) attached from the RAW-RAG paper note; statement unchanged
+- 2026-11-17 f-b64: bound from the RAW-RAG paper (verifier b64, missed item): the authors' stated limit that state reconstruction depends on reader strength; statement unchanged

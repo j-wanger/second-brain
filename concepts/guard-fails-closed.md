@@ -55,9 +55,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-nolabs-ai-nono.md: the sandbox refuses to start when the kernel cannot enforce a scope the policy marks mandatory, rather than degrading silently
 - notes/items/gh-smol-machines-smolvm.md: the installer proceeds when the checksum file is missing, and releases are unsigned (the case to avoid, from its own security doc)
 - notes/items/gh-betterleaks-betterleaks.md: Betterleaks skips a blob over 64 MiB with a warning yet counts the scan as complete (the case to avoid)
-- notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: the common hook-rule failure is a rule that loads, lists as on and does nothing; the note calls the cure deterministic and cheap (unmeasured)
-- notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: do not install a safety guard in a form older tool versions silently ignore, such as config-defined git hooks before 2.54; that is a fail-open safety line (unmeasured)
-- notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through when there are no tests, the user is logged out, offline or the API fails, with one warning per session (the case to avoid)
+- bound: notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through on no tests, logged out, offline or API failure; the note judges fail-open fine for a user tool but not inside a measured experiment
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -194,3 +192,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b66: refined with the hookify repo study (silent never-firing rules as the common class); statement unchanged
 - 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged
 - 2026-11-16 b66: refined with write-judge; statement unchanged
+- 2026-11-17 f-b64: bundled-ci-change-two-fail-open-bugs attached as evidence+ (verifier b64, log 9966); statement unchanged
+- 2026-11-17 f-b66: hookify 'common class' line removed (verifier b66, log 10177): the same observation is rules-listed-on-never-fire (evidence+) and the cure replay-real-payloads-through-guard; statement unchanged
+- 2026-11-17 f-b66: Git 2.54 design-rule line removed (verifier b66, log 10197): it restates config-hook-ignored-on-older-git, attached at 10196; statement unchanged
+- 2026-11-17 f-b66: write-judge line made a bound (verifier b66, log 10289): the source says fail-open suits a user tool, a stated condition the 'case to avoid' label dropped; statement unchanged

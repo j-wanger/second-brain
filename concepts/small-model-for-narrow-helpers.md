@@ -18,3 +18,6 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)
 - 2026-11-16 b63: small-model-labels-tool-calls (evidence+) attached from CABRA; statement unchanged
 - 2026-11-16 b63: compaction-strategy-changes-hurt-some-models (evidence-) attached; statement reworded 'can run' to 'can often run', since a cheaper compaction summarizer hurt two of three models
+- 2026-11-17 f-b63: small-model-labels-tool-calls detached (verifier b63, log 9807): no stronger-model comparison and not a helper role; statement unchanged
+- 2026-11-17 f-b65: cheap-reviewer-tier-below-self-review now evidence+ (sizing models per role), not evidence- (verifier b65, log 10053); statement unchanged
+- 2026-11-17 f-b66: small-model-labelled-review-comments detached (verifier b66, log 10246); statement unchanged
