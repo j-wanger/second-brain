@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
+  - {to: keep-refactors-apart-from-fixes, type: overlaps, why: "shared: both split a change by part; differs: that one splits by kind of work, refactor against fix"}
   - {to: fork-state-per-stage, type: overlaps, why: "shared: isolate parts so one failure does not blur another; differs: that one splits stages of a run, this splits one change"}
   - {to: small-diffs-for-review, type: overlaps, why: "shared: split a large change into small parts; differs: that one lets review see the bug, this one makes a test failure point to its cause"}
 ---
@@ -22,7 +23,6 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/doi-org-10-1145-3302424-3303970.md: batching many changes into one CI run fails more as batches grow and needs someone to split failing batches (unmeasured in the note)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: changes estimated over 1,000 lines, tests included, are split recursively into sub-issues with a dependency graph (unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph prompt tells the agent to fix unrelated failing tests as part of its change, which widens its scope (the case to avoid, the note's opinion)
-- notes/items/arxiv-org-abs-2610-21914.md: the CodeHealth study's authors recommend keeping refactoring in its own change and giving a fix pass no code-quality target, after batch fixes degraded health more than improved it (unmeasured as a rule)
 - notes/items/docs-mergify-com-merge-queue-two-step.md: a merge queue tests several queued changes in one run and, on failure, bisects into cumulative prefixes, recursing into the first failing part with a cap on rounds
 - bound: notes/items/docs-mergify-com-merge-queue-two-step.md: a bisection that re-runs only the previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that
 - notes/items/gh-chenyi6758-source-mutest.md: mutest deletes the whole generated test file when one test fails on the original, discarding good tests; per-test checks would be cheaper (the case to avoid; unmeasured)
@@ -52,3 +52,5 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 b65: refined and bounded with Mergify's two-step CI docs; statement unchanged
 - 2026-11-17 b70: refined with mutest; statement unchanged
 - 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged
+- 2026-11-17 f-b64: CodeHealth line moved to the new idea keep-refactors-apart-from-fixes (verifier b64, log 9907): the authors' reason does not involve localizing failures; statement unchanged
+- 2026-11-17 f-b64: bundled-ci-change-two-fail-open-bugs detached, moved to guard-fails-closed (verifier b64, log 9966); statement unchanged

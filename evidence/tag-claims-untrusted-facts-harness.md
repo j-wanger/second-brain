@@ -8,10 +8,10 @@ In the judge's prompt, tag the agent's own summary as untrusted and the verify o
 
 ## Sources
 - notes/items/gh-jkeskikangas-pi-verified-goal.md: one pi extension's audit prompt; read, not run
-- notes/items/arxiv-org-abs-2610-21144.md: the note's proposal for a human or model reviewer's brief: mark each line computed (CI run, launcher checks, diff size) or claimed (builder report, summary) (inferred, untested)
-- notes/items/arxiv-org-abs-2610-29143.md: give the reviewer code-computed lines (CI conclusion, changed source and test files, comment-only files), since a model judge followed the description (inferred application)
 
 ## History
 - 2026-11-16 b14: created from pi-verified-goal
 - 2026-11-16 b65: Sources line from the AI-authored pull request trust survey
 - 2026-11-16 b65: Sources line from the VeeReview paper
+- 2026-11-17 f-b65: Sources line removed (verifier b65, log 10089): the line was the note's plan for the project's review brief, already in the applies line
+- 2026-11-17 f-b65: Sources line removed (verifier b65, log 10102): the line was the note's plan for the project's review launcher, already in the applies line; the measured support is judge-followed-pr-description

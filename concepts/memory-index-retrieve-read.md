@@ -21,6 +21,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench varies form (full trajectory or a 217-token summary) and selection (oracle, retrieved, absent) as independent axes
 - notes/items/arxiv-org-abs-2610-27377.md: REM treats experience memory as control: stored form, recall timing and eviction are separate decisions, each ablated on end-task resolution rather than retrieval accuracy
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo splits a memory system into indexing, retrieval and reading and tests design choices per stage (index expansion, time-aware pruning, chain-of-note)
+- notes/items/gh-tigerless-labs-agent-memory.md: one markdown-per-memory runtime with a rebuildable FTS5 index reports 52.9% on bounded LongMemEval-S against 5.8% with no memory (README claim, unverified; whole system, no split of its operations)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -34,3 +35,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-16 b50: refined with SWE Context Bench; statement unchanged
 - 2026-11-16 b59: refined with REM; statement unchanged
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
+- 2026-11-17 f-fix-b63: longmemeval-memory-runtime-52-9 detached and dropped; its number kept as an unverified Implementations line (verifier fix-b63, log 10352); statement unchanged

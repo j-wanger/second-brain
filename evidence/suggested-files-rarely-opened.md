@@ -1,5 +1,6 @@
 ---
 name: Files suggested at session start were rarely opened
+status: dropped
 kind: finding
 attached_to:
   - {to: separate-retrieval-from-use, as: evidence+}
@@ -11,3 +12,4 @@ A hook that suggested files to the agent saw 17 of 871 suggestions opened (about
 
 ## History
 - 2026-11-16 b63: created from GitHub's Copilot memory post
+- 2026-11-17 f-b63: dropped (verifier b63, log 9860): 17 of 871 is the note author's record of the owner's own retired hook, not something the source reports; moved to the project's applies.md

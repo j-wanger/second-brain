@@ -33,3 +33,4 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged
 - 2026-11-16 b68: refined with E2B; statement unchanged
 - 2026-11-17 b68: refined with Node PR 63361; statement unchanged
+- 2026-11-17 f-b65: Claude Code issue 92264 line removed (verifier b65, log 10166): an agent watchdog's stall threshold is liveness detection, not a test waiting on async work; statement unchanged

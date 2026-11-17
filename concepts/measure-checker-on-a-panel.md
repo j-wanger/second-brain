@@ -212,3 +212,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b69: refined with BugFarm; statement unchanged
 - 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
 - 2026-11-17 b70: refined with mutest; statement unchanged
+- 2026-11-17 f-b64: evidence-skeptic-passed-canaries detached (verifier b64, log 9896): the canary practice is stored as the technique uncited-disagreement-downgraded; statement unchanged

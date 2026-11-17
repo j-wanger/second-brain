@@ -20,6 +20,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - bound: notes/items/gh-championswimmer-pi-context-prune.md: summaries built from each result's first 2000 characters can miss late evidence such as a failing assertion, and the agent may not query the original back (inferred risk)
 - notes/items/gh-litmeb-raw-rag.md: raw history cut into 256-token windows with 32-token overlap, embedded, with no model extraction or summarizing at ingest
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo can add extracted user facts as a separate key, merge them into the original key, or replace it; the paper finds fact-augmented keys help
+- bound: notes/items/arxiv-org-abs-2610-30755.md: the authors say rebuilding state from raw windows depends on reader strength, so weaker readers may need more structure (second half the note's inference, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -43,3 +44,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b60: refined with RAW-RAG; raw-windows-beat-extracted-memory and naive-raw-rag-first-in-six-of-seven attached; statement unchanged
 - 2026-11-16 b64: memory-systems-differ-in-coverage (evidence+) attached from the RAW-RAG paper note; statement unchanged
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
+- 2026-11-17 f-b64: bound from the RAW-RAG paper (verifier b64, missed item): the authors' stated limit that state reconstruction depends on reader strength; statement unchanged

@@ -16,3 +16,4 @@ A monitor that predicts whether a run will succeed is judged on runs of the same
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; no idea covered how to score a run-success predictor
+- 2026-11-17 f-b66: undo-prediction-at-chance detached (verifier b66, log 10287); statement unchanged

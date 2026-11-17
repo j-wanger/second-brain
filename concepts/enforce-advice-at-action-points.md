@@ -65,7 +65,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - bound: notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a check that sends work back must finish in seconds (no slow test suites in a commit hook) and must let the agent stop and report when it cannot fix the error (unmeasured)
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: each hook is code to maintain and a regex over a diff gives false hits on comments and strings, so add one only for a failure that happened (the note author's ruling, unmeasured)
 - notes/items/anthropic-com-engineering-advanced-tool-use.md: keep always-on posture loaded and move each rule that binds one action (push, land, post, launch) into that action's guard or launcher, which speaks again at each action and survives compaction (inferred, unmeasured)
-- notes/items/anthropic-com-engineering-managed-agents.md: since compaction is lossy, each guard reads authoritative state (git, a build ledger) at the moment it acts, instead of relying on practices carried in context (unmeasured)
+- notes/items/anthropic-com-engineering-managed-agents.md: the note's own proposal for its guards: each reads authoritative state (git, a build ledger) when it acts, not practices carried in context; the post itself says compaction loses nothing for good (inferred, unmeasured)
 - notes/items/blog-exe-dev-replace-your-ci.md: post-merge CI reports a break after the agent's context is gone, so a human inherits it; the post moves every check before merge, where the writing agent can act (unmeasured; the company sells VMs)
 - notes/items/arxiv-org-abs-2610-02163.md: since prompt rules did not make the model compact, the harness triggers compaction on an event, such as the first passing targeted test, rather than the model (inferred, untested)
 - notes/items/gh-anthropics-claude-code-issues-100595.md: ending a turn while a started command still runs was measured at 89%, a default behaviour that a prompt rule cannot hold; only a check at exit can (unmeasured remedy)
@@ -233,3 +233,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b68: refined with E2B; statement unchanged
 - 2026-11-17 b70: refined with JNose; statement unchanged
 - 2026-11-17 b70: refined with eslint-plugin-boundaries; statement unchanged
+- 2026-11-17 f-b64: Managed Agents line marked as the note's own proposal (verifier b64, log 9876): the post says compaction on the way into the window loses nothing for good; statement unchanged
+- 2026-11-17 f-b64: all-tests-before-merge-no-daily-tier detached, moved to merge-gate-placement-by-merge-rate (verifier b64, log 9917); statement unchanged
+- 2026-11-17 f-b66: few-rulings-are-one-call-patterns attached as evidence- (verifier b66, log 10181): few rulings fit a per-call pattern check; statement unchanged

@@ -126,3 +126,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b68: refined with METR eval-analysis-public; statement unchanged
 - 2026-11-17 b68: refined with scorio; statement unchanged
 - 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
+- 2026-11-17 f-b63: GEPA merge diagnostic Implementations line removed (verifier b63, log 9813): the same observation is attached as merge-config-winners-within-seed-noise; statement unchanged

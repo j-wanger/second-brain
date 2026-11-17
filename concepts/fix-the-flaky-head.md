@@ -20,7 +20,7 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: a flaky-test budget by count was requested and closed; a count does not scale with suite size (unmeasured)
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
 - notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: rank by flaked-version counts with the denominator shown rather than a fixed flip-rate threshold, which moved 21% between folds (the note's proposal)
-- notes/items/gh-zed-industries-zed-pull-26551.md: Zed's test config has no retries and names slow tests one by one with longer timeouts, a per-test record of the few tests that time out (unmeasured)
+- notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: Google reports that its flake mitigations, failing only after 3 in a row and auto-quarantine, delay real breaks or mask real races (Google's stated experience, unmeasured)
 
 ## History
 - 2026-11-16 b39: created from GitHub's flaky-builds post; no idea covered which flaky tests to fix; flaky-head-long-tail, small-ci-flake-long-tail and flake-impact-score-auto-issue attached; bounded by the hidden-race point from the post's comments
@@ -38,3 +38,5 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-16 f-b51: Apple ranking line removed and flakiness-entropy-and-flip-rate (technique) attached instead (verifier b51, logs 7773, 7774): the technique already holds the ranking from this note, and the ranked-list-not-zero framing was the note's application to a project; the 44% speculation line removed (verifier b51, log 7776): the method is unverified and b15 already records it; statement unchanged
 - 2026-11-16 b64: refined with the Zed CI refactor study; statement unchanged
 - 2026-11-16 b64: flake-masking-delays-real-breaks (evidence+) attached from Danjou's CI-for-agents post; statement unchanged
+- 2026-11-17 f-b64: Zed line removed (verifier b64, log 9970): per-test longer timeouts for slow tests neither rank nor fix flaky tests; statement unchanged
+- 2026-11-17 f-b64: Danjou/Google flake-masking moved from a finding to an unmeasured Implementations line (verifier b64, log 9975); statement unchanged

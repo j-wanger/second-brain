@@ -60,6 +60,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through when there are no tests, the user is logged out, offline or the API fails, with one warning per session (the case to avoid)
 - notes/items/gh-lloydjf-ratchet.md: Ratchet's gate decision is an ordered rule table, first match wins, and any unmatched case is WARN: 'Unknown never passes' (unmeasured)
 - notes/items/gh-snyk-agent-scan.md: Snyk's guard hook posts every hook event to a backend with a 60 s timeout and fails open, a silent pass when the backend is unreachable (the case to avoid, read from code)
+- bound: notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through on no tests, logged out, offline or API failure; the note judges fail-open fine for a user tool but not inside a measured experiment
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -198,3 +199,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b66: refined with write-judge; statement unchanged
 - 2026-11-17 b68: refined with Ratchet; statement unchanged
 - 2026-11-16 b69: refined with Snyk Agent Scan; statement unchanged
+- 2026-11-17 f-b64: bundled-ci-change-two-fail-open-bugs attached as evidence+ (verifier b64, log 9966); statement unchanged
+- 2026-11-17 f-b66: hookify 'common class' line removed (verifier b66, log 10177): the same observation is rules-listed-on-never-fire (evidence+) and the cure replay-real-payloads-through-guard; statement unchanged
+- 2026-11-17 f-b66: Git 2.54 design-rule line removed (verifier b66, log 10197): it restates config-hook-ignored-on-older-git, attached at 10196; statement unchanged
+- 2026-11-17 f-b66: write-judge line made a bound (verifier b66, log 10289): the source says fail-open suits a user tool, a stated condition the 'case to avoid' label dropped; statement unchanged

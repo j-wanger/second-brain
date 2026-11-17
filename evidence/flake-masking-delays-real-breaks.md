@@ -1,5 +1,6 @@
 ---
 name: Failing only after repeats and auto-quarantine delayed real breaks
+status: dropped
 kind: finding
 attached_to:
   - {to: fix-the-flaky-head, as: evidence+}
@@ -11,3 +12,4 @@ A large CI operator reports that its flake mitigations, failing a test only afte
 
 ## History
 - 2026-11-16 b64: created from Danjou's CI-for-agents post
+- 2026-11-17 f-b64: dropped (verifier b64, log 9975): Google's stated experience carries no measurement; kept as an unmeasured Implementations line on fix-the-flaky-head

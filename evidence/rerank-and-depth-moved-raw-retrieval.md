@@ -4,7 +4,7 @@ kind: finding
 attached_to:
   - {to: reading-is-a-stage, as: evidence-}
 ---
-In raw-window memory retrieval, removing the cross-encoder reranker cut the score from 48.32 to 44.40, and keeping only the top window lost 11.73 points: here more retrieved material helped.
+In raw-window memory retrieval, removing the cross-encoder reranker cut the score from 48.32 to 44.40 and keeping only the top window lost 11.73 points; top-120 lost 14.6 points, and top-k from 5 to 60 barely mattered.
 
 ## Sources
 - notes/items/gh-litmeb-raw-rag.md: paper ablation as given in the README, not reproduced; the note adds that more depth is not always better
@@ -14,3 +14,4 @@ In raw-window memory retrieval, removing the cross-encoder reranker cut the scor
 ## History
 - 2026-11-16 b60: created from the RAW-RAG repo study
 - 2026-11-16 b64: Sources line from the RAW-RAG paper note
+- 2026-11-17 f-b64: statement reworded (verifier b64, log 9982): 'here more retrieved material helped' dropped, since the paper's own ablation shows top-120 costing 14.6 points and top-k 5 to 60 barely mattering

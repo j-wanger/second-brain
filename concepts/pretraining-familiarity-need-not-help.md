@@ -1,0 +1,16 @@
+---
+name: "A codebase likely seen in pretraining need not get better model work"
+aliases: [open versus closed codebase, pretraining familiarity]
+kind: principle
+parent: null
+hubs:
+  - {hub: misleading-scores, role: primary}
+relations: []
+---
+A codebase's likely presence in a model's pretraining data need not make the model's work on it more useful, so do not assume familiarity helps on open code.
+
+## Implementations
+- notes/items/arxiv-org-abs-2411-07091.md: RevMate ran one review-comment pipeline at an open codebase likely in pretraining and a closed one, and compared how reviewers received the comments
+
+## History
+- 2026-11-17 f-fix-b63: created (verifier fix-b63, log 10378): no idea covered whether a codebase's likely presence in pretraining changes how useful a model's work on it is (f-b62 store_gap), which makes the outcome new for a measured finding; open-source-codebase-no-review-advantage restored and attached

@@ -185,3 +185,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
 - 2026-11-17 b70: refined with Absolute Zero Reasoner; statement unchanged
+- 2026-11-17 f-b65: reviewers-discount-author-tests-for-ai-prs attached as evidence+, stated judgment (verifier b65, log 10082); statement unchanged

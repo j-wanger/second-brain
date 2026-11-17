@@ -32,3 +32,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-16 f-b51: small-model-helper-enough dropped (verifier b51, log 7687): a bigger helper model adding little does not vary compute by task difficulty; statement unchanged
 - 2026-11-16 f-fix-b55: overlaps relation added to the new small-model-for-narrow-helpers (verifier fix-b55, log 8953); statement unchanged
 - 2026-11-16 b67: refined with Triage; statement unchanged
+- 2026-11-17 f-fix-b63: search-strategies-no-difference-mle attached as evidence- (verifier fix-b63, log 10365): the choice of search method made no significant difference; statement unchanged

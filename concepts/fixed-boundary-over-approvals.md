@@ -103,3 +103,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b69: refined with Claude Squad (second line); statement unchanged
 - 2026-11-17 b69: refined with SWE-ReX; statement unchanged
 - 2026-11-17 b70: refined with Absolute Zero Reasoner; statement unchanged
+- 2026-11-17 f-b66: few-rulings-are-one-call-patterns detached (verifier b66, log 10181): it says nothing about per-action approval against a fixed boundary; statement unchanged

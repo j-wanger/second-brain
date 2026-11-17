@@ -1,0 +1,17 @@
+---
+name: Writes that must persist run as harness commands, not model tool calls
+aliases: [memory write as a tool call, harness-run save]
+kind: principle
+parent: null
+hubs:
+  - {hub: memory-recall-misses, role: primary}
+relations:
+  - {to: deterministic-baseline-first, type: borrows_from, why: "code, not the model, does a step code can do; here the step is the write itself"}
+---
+Run a write that must persist, such as saving a memory, as a command the harness runs, not as a tool the model calls. A model's tool call can go missing by mode or model, silently losing the write.
+
+## Implementations
+- notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: the agent saved memories through a model tool call; the note infers any kept write path should be a command the orchestrator runs (inferred, unmeasured)
+
+## History
+- 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first

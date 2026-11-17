@@ -21,7 +21,6 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - notes/items/gh-hkuds-nanobot.md: the memory curator promotes a workflow seen twice into a skill (threshold chosen, unmeasured)
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: files serve as unlimited external memory, and compression must be reversible: drop a page body but keep its URL, drop a document but keep its path (unmeasured)
 - notes/items/anthropic-com-research-components-of-agent-memory.md: four layers, bottom to top: searchable transcripts, agent-written notes, linked wiki pages, and a small injected context; an offline pass can promote notes upward while leaving links behind (unmeasured)
-- notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor folded its stateful Memories store back into plain rule files, with an export to one rule file; a user found memories almost no different from rule files (product signal, no reason or data)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -40,3 +39,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-16 b61: refined with Manus's context-engineering post; statement unchanged
 - 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged
 - 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged
+- 2026-11-17 f-b64: Cursor Memories line removed (verifier b64, log 9939): a product migration with no reason given is not knowledge moving between layers as it proves useful; statement unchanged

@@ -2,7 +2,7 @@
 name: Run every test before merge, with no slow daily tier
 kind: technique
 attached_to:
-  - {to: enforce-advice-at-action-points, as: technique}
+  - {to: merge-gate-placement-by-merge-rate, as: technique}
 ---
 Run all tests in the merge queue before merge, with no slow tests left to a daily run, since agents would break those daily tests every day; this needs fast machines.
 
@@ -13,3 +13,4 @@ Run all tests in the merge queue before merge, with no slow tests left to a dail
 ## History
 - 2026-11-16 b64: created from the exe.dev merge-queue post and the note's CI records
 - 2026-11-16 b64: Sources line from Danjou's CI-for-agents post
+- 2026-11-17 f-b64: moved from enforce-advice-at-action-points to merge-gate-placement-by-merge-rate (verifiers b64, logs 9917, 9990): the idea created in b64 for this exact gap

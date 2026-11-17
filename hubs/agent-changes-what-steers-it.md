@@ -11,6 +11,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 - gates-erode-redundant-safeguards
 - hacks-spread-between-agents
 - retry-only-on-the-cause
+- review-instruction-file-edits
 - selective-repair
 - snapshot-before-destructive-action
 - write-provenance-gate
