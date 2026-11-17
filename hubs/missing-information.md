@@ -10,6 +10,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - abstain-when-unsupported
 - ask-before-acting-when-ambiguous
 - build-on-what-the-workspace-holds
+- deliver-messages-when-agent-idle
 - find-ambiguity-by-divergent-readings
 - give-the-located-target
 - handoff-keeps-words-loses-force
