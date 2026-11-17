@@ -27,6 +27,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/gh-getzep-graphiti.md: Graphiti gives each fact world-time valid and invalid dates, a system-time expiry and source episode ids; supersession sets fields and never deletes (unmeasured here)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX lets a model choose add, update or delete per memory, falling back to add on an invalid reply; the add path passes no retrieved neighbours (the case to avoid, unmeasured)
 - sources/repos/Balanov__uncut.md: session JSONL synced after every message; resume refuses a partial or invalid record
+- sources/repos/OpenHands__extensions.md: a weekly agent edits an instruction file in place, correcting, adding and deleting but leaving the rest and its wording alone, never rewriting it; no change is a normal outcome (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -56,3 +57,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-17 b86: refined with EvoAgentX's memory manager; statement unchanged
 - 2026-11-17 b89: Implementations line from the uncut repo note
 - 2026-11-17 b98: rewrite-memory-ops-to-append (technique) attached from the RAW-RAG repo study; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands AGENTS.md maintainer; statement unchanged

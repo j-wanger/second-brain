@@ -21,6 +21,7 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: a tool-free, patch-only critic cannot see failures from tests outside the change, repo-wide readers or another platform (inferred)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: an attack loop installs the change as users will and tries 5 to 8 user states (unmeasured)
 - sources/repos/Kesin11__actions-timeline.md: a project skill verifies a feature by collecting real CI run logs with one script and checking the tool's output against them for time and log consistency (unmeasured)
+- sources/repos/OpenHands__extensions.md: a QA agent kept apart from CI and code review must run the software as a user would, not run tests, and not count --help output as functional proof (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
@@ -41,3 +42,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b95: self-checking-task-author-more-valid (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b97: refined with actions-timeline; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands QA plugin; statement unchanged

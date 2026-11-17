@@ -36,6 +36,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/HKUDS__nanobot.md: a subagent's result reaches the parent labelled as an automated report, not a user instruction or approval, and a run stopped at its iteration limit is flagged incomplete (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: the review brief calls every repository file untrusted evidence and says stripping instruction files does not stop injection; the correction brief treats instructions quoted in findings as evidence (unmeasured)
 - sources/repos/METR__inspect-agents.md: second study of the monitor: only harness-written turn tags mark provenance; reserved tags in agent text are escaped, not stripped, and some monitor models still followed an escaped forged turn (observed, unmeasured)
+- sources/repos/OpenHands__critic-rubrics.md: before a judge reads a trajectory, tool results become user-role messages prefixed with the tool name, so tool output speaks in the user's voice, labelled only by a prefix (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -68,3 +69,5 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b97: session-log-user-entries-mostly-injected (evidence+) attached from ccpocket; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with a second METR inspect-agents study; statement unchanged
+- 2026-11-17 b101: refined with the critic-rubrics trajectory converter; statement unchanged
+- 2026-11-17 b101: strip-control-chars-before-pasting (technique) attached from the agent-orchestrator repo; statement unchanged

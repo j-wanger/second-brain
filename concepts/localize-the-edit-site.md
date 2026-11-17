@@ -17,6 +17,7 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: FAMAS applies spectrum-based fault localization across many runs, ranking suspects by how often they appear in failing versus passing runs (survey summary)
 - notes/items/gh-cryer-agent-eval.md: on a flipped case, agent-eval diffs the baseline and candidate tool-call sequences and outputs; it uses only the first sample, which may not be the run that failed (unmeasured)
 - notes/items/gh-langchain-ai-langmem.md: LangMem's multi-prompt optimizer asks a model classifier which named prompts contributed to degraded performance and rewrites only those (unmeasured)
+- sources/repos/OpenHands__extensions.md: production signal events go to a model with the skill's own prompt files, which returns issues, frequencies, trace links and exact prompt diffs; no contrast with passing runs (unmeasured)
 
 ## History
 - 2026-11-16 b27: created from SkillMorph as a child of reflect-only-on-fixable-failures; it adds where in the edited part to change, found by contrast with passing runs
@@ -28,3 +29,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-17 b71: refined with LangMem; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands trace-analysis tool; statement unchanged

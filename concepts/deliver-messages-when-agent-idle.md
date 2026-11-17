@@ -15,6 +15,7 @@ When agents running at once can message each other, hold a message for a busy ag
 - notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban queues one follow-up per session in memory and runs it when the execution ends, but a new message silently replaces the earlier one (the case to avoid)
 - notes/items/gh-tiann-hapi.md: the note proposes the opposite for a tester and builder: steer the running builder mid-turn instead of waiting for the turn to end (unmeasured; HAPI does not test whether steering helps)
 - notes/items/gh-manaflow-ai-cmux.md: cmux queues agent-to-agent messages; a hook wakes an idle session and a prompt-submit hook attaches the queue at the next turn, so messages cannot land in a draft the human is typing (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: messages arriving during an active provider turn are queued and sent together as one input when the turn completes (unmeasured)
 
 ## History
 - 2026-11-16 b47: created from the dori-superagent study; no idea covered when messages between concurrent agents are delivered; placed under missing-information, the closest hub
@@ -25,3 +26,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 f-b72: verifier b72 (log 11112): agent-teams mailbox line removed; write-before-counted delivery is not idle-time batching; moved to message-ledger-before-delivery
 - 2026-11-17 b85: refined with cmux; statement unchanged
 - 2026-11-17 b97: steer-or-queue-never-drop (technique) attached from ccpocket; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator chat queue; statement unchanged

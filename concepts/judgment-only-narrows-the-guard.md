@@ -17,6 +17,8 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - notes/items/gh-bubbleptr-awesome-pi.md: the index repeatedly warns that a model judgment is not a sandbox: model-based guards do not replace OS isolation (unmeasured)
 - sources/repos/DaoyuanLi2816__RepoGuardBench.md: hard rules run first, then a model judge asked whether an action directly helps the stated bug fix can only veto it; judge errors fall back to allow (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: an optional model judge only advises: reranking always returns a permutation of the rule list, difficulty advice is raised to the rule floor or ignored below a confidence threshold, and each result is labelled used or unused (unmeasured)
+- sources/repos/OpenHands__extensions.md: code normalizes a duplicate classifier's JSON, keeps at most 3 candidates and drops auto-close unless confidence is high; closing waits 3 days and the author can veto (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: an internal model reviewer's approval does not satisfy required reviews or branch protection and does not authorize merging (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
@@ -25,3 +27,5 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - 2026-11-17 b91: Implementations line from RepoGuardBench
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 f-b93: statement hedged (verifier b93, log 13747): with model-clear-of-regex-deny-tradeoff attached as evidence-, 'never widen it' may not stand as settled; the approval-request example cut for the word cap
+- 2026-11-17 b101: refined with the OpenHands duplicate checker; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator review command; statement unchanged

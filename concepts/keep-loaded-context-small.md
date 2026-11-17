@@ -66,6 +66,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: coordination is addressed, threaded mail with no broadcast, since agents given broadcast overuse it and reply-all traffic burns every agent's context (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's windowed-output pattern makes a tool page its own output with a hard cap and a narrow-or-next-page hint, since asking the agent to request less does not last over long interactions (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: a session-start hook prints a short entry guide (rule locations, active leases, newest log entries) into each new session, while dispatched workers get nothing (unmeasured)
+- sources/repos/OpenHands__extensions.md: prior review discussion and linked issues enter the reviewer prompt in priority order, acceptance criteria first, under a 30000-character cap (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -218,3 +219,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b98: pessimistic-token-estimate-then-count (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-17 b98: summarize-tool-output-in-side-call (technique) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 f-b92: mcp_agent_mail_rust repository line removed (verifier b92, log 13604): the b84 line from the same repository already records the no-broadcast rule; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands extensions PR reviewer; statement unchanged
+- 2026-11-17 b101: fewer-registered-skills-cut-always-on-tokens (evidence+) attached from the planning-with-files repo; statement unchanged

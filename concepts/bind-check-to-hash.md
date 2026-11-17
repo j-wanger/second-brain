@@ -48,6 +48,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-hamelsmu-claude-review-loop.md: the implementer picks which review findings to fix and nobody re-reviews the fixes, so the revision that ships was never reviewed (the case to avoid)
 - notes/items/gh-winnin-farol.md: the review comment job posts only if the pull request still sits at the analyzed commit (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's Meta-Harness search digests each stored candidate's files and marks one changed after storage as tampered, never evaluated or selected again
+- sources/repos/OpenHands__extensions.md: an agent PR loop ends only when the verifiers pass on its latest commit, re-requesting bot review after every push, with at most 3 flaky-CI reruns per commit (unmeasured)
+- bound: sources/repos/OthmanAdi__planning-with-files.md: a plain local digest detects a changed plan only while the digest stays trusted; a writer that can replace both forges it, and attested content is still not safe to obey (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -126,3 +128,6 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b85: refined with farol; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 f-b94: contrasts relation to the new carry-verification-across-changes (verifier b94, log 13866); statement unchanged
+- 2026-11-17 b101: merge-only-the-checked-head (technique) attached from the OpenHands extensions repo; statement unchanged
+- 2026-11-17 b101: refined with the OpenHands iterate skill; statement unchanged
+- 2026-11-17 b101: bounded with the planning-with-files attestation doc; statement unchanged

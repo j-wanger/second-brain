@@ -41,6 +41,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - bound: sources/repos/BoundaryML__baml.md: constrained decoding with no escape hatch makes the model fill the schema even when the input is wrong or its answer does not fit, trading visible parse errors for hidden quality errors (unmeasured)
 - sources/repos/Dicklesworthstone__claude_code_agent_farm.md: an orchestrator reads each agent's remaining context by scraping its terminal with four fallback regexes (the case to avoid, unmeasured)
 - sources/repos/DataDog__dd-trace-js.md: a tracer takes each tool's lifecycle from the agent SDK's typed hooks instead of reconstructing it from the event stream, which it scans only for model input and output (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: model catalogs come from the agent's machine-readable command or structured protocol first, a static snapshot next, free text last; discovery never starts an interactive agent (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -111,3 +112,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b90: bound from the BAML structured-outputs post; statement unchanged
 - 2026-11-17 b91: Implementations line from claude_code_agent_farm
 - 2026-11-17 f-b91: Implementations line from dd-trace-js, moved from status-signals-labelled-by-source (verifier b91, log 13530); statement unchanged
+- 2026-11-17 b101: rubric-compiled-to-forced-tool (technique) attached from critic-rubrics; statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator model catalog design; statement unchanged

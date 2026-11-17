@@ -48,6 +48,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/Fission-AI__OpenSpec.md: a multi-hundred-turn session re-reads its durable roadmap files each turn and trusts them over possibly compacted memory, doing one coherent unit per turn (unmeasured)
 
 - sources/repos/ImprintLab__git-context-controller.md: the skill suggests a checkpoint commit after each coherent unit of work, and alternatives explored in worktrees merge back with a synthesis note of learnings (unmeasured)
+- sources/repos/OrchestratorInc__agent-orchestrator.md: a detached host keeps the agent provider running across a daemon restart, journals prompts to a file and replays detached output from a bounded buffer with backpressure, so a turn is not lost (unmeasured)
+
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
 - 2026-11-15 b3: bounded with MPBench; statement unchanged; the forced write is also an injection channel
@@ -107,3 +109,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b95: reinject-state-every-call (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the git-context-controller repo study
 - 2026-11-17 f-b93: Implementations line from the OpenSpec repository, moved from one-unit-per-fresh-session (verifier b93, log 13783); statement unchanged
+- 2026-11-17 b101: refined with the agent-orchestrator persistent host; statement unchanged
