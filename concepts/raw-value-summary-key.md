@@ -16,6 +16,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - notes/items/arxiv-org-abs-2604-25850.md: the harness optimizer reads a benchmark overview and per-task reports distilled from traces, with raw and cleaned traces kept for drill-down (unmeasured)
 - notes/items/gh-kunchenguid-backpass.md: transcripts are distilled by code (turns verbatim, one line per tool call, outputs truncated, secrets redacted) and the raw path is appended as an escape hatch; 96-99% reduction claimed, unverified
 - notes/items/arxiv-org-abs-2610-34073.md: proposed fix: keep a recovery path, retrieving from raw history alongside memory and reranking jointly (unmeasured)
+- notes/items/gh-litmeb-raw-rag.md: raw history cut into 256-token windows with 32-token overlap, embedded, with no model extraction or summarizing at ingest
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -35,3 +36,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b51: trajectory-summary-hurt-monitor (evidence+) attached from Fail-Fast, Restart-Smart; statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b52: failure-memory-arms-on-retry moved to verbal-reflection-on-failure (verifier b52, log 7864): retry memory, not retrieval; statement unchanged
+- 2026-11-16 b60: refined with RAW-RAG; raw-windows-beat-extracted-memory and naive-raw-rag-first-in-six-of-seven attached; statement unchanged

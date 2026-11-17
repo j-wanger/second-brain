@@ -39,6 +39,10 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: treats context as a finite attention budget because recall worsens as tokens grow, and aims for the smallest set of high-signal tokens (guidance, no evaluation of its own)
 - bound: notes/items/arxiv-org-abs-2510-05381.md: on strong closed models pure length cost little accuracy, so cutting rule text for length alone buys little; the bigger loss after compaction is dropped text (inferred)
 - notes/items/gh-the-pr-agent-pr-agent.md: PR-Agent extends each diff hunk upward to the enclosing function or class signature from the hunk header, at most 10 extra lines, with no parser (unmeasured)
+- notes/items/gh-humanlayer-12-factor-agents.md: factor 3 says a dense custom event format beats the standard message list for tokens and attention, shown with one screenshot (unmeasured)
+- notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: the worst context failures, in order, are wrong information, missing information, then noise (unmeasured)
+- notes/items/gh-microsoft-playwright-mcp.md: the maintainers tell coding agents to prefer a CLI plus skills over the MCP server, since tool schemas and full page trees crowd the context (unmeasured)
+- notes/items/gh-parcadei-continuous-claude.md: a hook injects a ranked critical and recommended skill list on every prompt, untested (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -136,3 +140,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 f-b53: prune-tools-when-cache-idle dropped into prune-unused-tools-with-reaudit (verifier b53, log 8002); statement unchanged
 - 2026-11-16 f-b54: refined with PR-Agent's dynamic hunk context, moved from hunk-to-enclosing-function-context (verifier b54, log 8081); statement unchanged
 - 2026-11-16 f-b54: bigger-prompt-lost-passes dropped (verifier b54, log 8165): a one-shot prompt result whose ablation shows added parts helping; statement unchanged
+- 2026-11-16 b60: refined with 12-Factor Agents; Headroom and nanobot techniques and stale-reads-dominate-read-bytes attached; statement unchanged
+- 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
+- 2026-11-16 b60: refined with Playwright MCP; statement unchanged
+- 2026-11-16 b60: refined with Continuous Claude; statement unchanged

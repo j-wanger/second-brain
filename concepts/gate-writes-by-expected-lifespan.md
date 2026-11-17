@@ -17,6 +17,7 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - notes/items/gh-letta-ai-letta.md: the reflection subagent keeps durable patterns, resolves contradictions at the source and drops one-off task state (unmeasured)
 - bound: notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
 - notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
+- notes/items/gh-hkuds-nanobot.md: facts enter long-term memory only if signal, novel, important and expected to persist two weeks, each tagged permanent, durable, ephemeral or correction (thresholds chosen, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)
@@ -28,3 +29,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-16 b35: refined with Agent Memory, Revisited; statement unchanged
 - 2026-11-16 f-b31: hermes-agent line's bound: prefix removed (verifier b31, log 4163): a prompt pushing writes most sessions is an instance of the failure this idea warns against, marked the case to avoid, not a limit; statement unchanged
 - 2026-11-16 f-b35: Agent Memory, Revisited Implementations line removed (verifier b35, log 4730): it restated the audit stored as auto-memory-mostly-had-better-homes, now attached here as evidence+; statement unchanged
+- 2026-11-16 b60: refined with nanobot; statement unchanged

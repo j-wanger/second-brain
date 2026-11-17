@@ -21,6 +21,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - bound: notes/items/anthropic-com-engineering-multi-agent-research-system.md: the lead sends each subagent a structured brief, not its trace; vague briefs caused duplicated work (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: subagents write artifacts to a filesystem and pass back references, so the lead never relays retold content (unmeasured)
 - notes/items/cognition-com-blog-multi-agents-working.md: manager agents without codebase context are over-prescriptive and assume children share their state, and children do not report back unless told to (vendor observation, unmeasured)
+- notes/items/gh-langchain-ai-deepagents.md: an optional forked subagent replays the parent's compacted history with a preamble saying it is the subagent; without a tool-listing note the model refused to delegate (code comment, unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -34,3 +35,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 b51: raw-trace-best-handoff (evidence+) and handoff-view-failure-modes (evidence-) attached from Handoff Debt; supports relation from the new score-resumption-after-handoff; statement unchanged
 - 2026-11-16 b52: prior-edit-history-doubled-overwrites (evidence-) attached from ParallACT; separate requests, so outside the statement's one-task scope; statement unchanged
 - 2026-11-16 b52: refined with Cognition's multi-agents-working post; advisor-gets-forked-context attached; statement unchanged
+- 2026-11-16 b60: refined with Deep Agents; statement unchanged

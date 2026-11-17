@@ -56,6 +56,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-thoughtworks-talisman.md: git push --no-verify skips the hook, so it is a floor, not a boundary (stated, not probed)
 - notes/items/github-blog-changelog-2026-03-18-configure-copilot-coding-agents-validation-tool.md: the validation-tool switches sit in repository settings only an admin can change; the agent cannot
 - notes/items/gh-thoughtworks-talisman.md: git runs hooks from the common directory, so one hook installed there should cover every worktree (standard git behaviour, unverified)
+- notes/items/gh-humanlayer-12-factor-agents.md: the loop breaks for approval between choosing a risky tool and running it, in code the model does not control (unmeasured)
+- notes/items/gh-promtengineer-context-rot-lab.md: grading ran in the agent's own workspace against a fake driver the agent could edit (the case to avoid; not seen to matter at this scale)
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -163,3 +165,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b47: refined with the Copilot validation-tools changelog (verifier b47, log 7060: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 f-b47: refined with Talisman (verifier b47, log 7009: worktree hook coverage, unverified, held here instead of a Sources line on worktree-hook-never-runs); statement unchanged
 - 2026-11-16 f-fix-b51: marked-section-in-shared-hook dropped (verifier fix-b51; verifier b47, log 6944): not clobbering shared hooks is not an unskippable check before an irreversible action; statement unchanged
+- 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
+- 2026-11-16 b60: refined with context-rot-lab; statement unchanged

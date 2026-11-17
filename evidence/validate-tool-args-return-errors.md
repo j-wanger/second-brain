@@ -8,6 +8,8 @@ Give each tool a schema, validate the model's arguments against it and return va
 
 ## Sources
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: pi's TypeBox schemas checked with AJV
+- notes/items/gh-langchain-ai-deepagents.md: the delegation schema rejects invented keys after models put instructions under the wrong key and runs silently succeeded
 
 ## History
 - 2026-11-16 b39: created from the pi post
+- 2026-11-16 b60: Sources line from Deep Agents; statement unchanged

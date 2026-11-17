@@ -29,6 +29,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-wanshuiyin-auto-claude-code-research-in-sleep.md: the verdict parse demands exactly one anchored Score: line and one Verdict: line and fails closed otherwise, the weaker text-grammar form
 - notes/items/gh-yujunzhou-tellonce.md: a regex scan of reply prose, called unstable, was replaced by a structured check (unmeasured)
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent switches phase by string-matching fixed tool-result text, so a changed result string silently breaks the state switch (the case to avoid, design judgement)
+- notes/items/gh-humanlayer-12-factor-agents.md: one function returns a typed union keyed by intent and ordinary code decides what to run (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -85,3 +86,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 f-b48: overlaps relation to separate-solving-from-formatting removed (verifier b48, log 7215: rival node dropped); architect-editor-split-raised-edit-scores (evidence+) and editor-sees-only-plan-and-files (technique) moved here from it; statement unchanged
 - 2026-11-16 m-b51: edit-helper-cut-format-errors and view-edit-helpers-cut-cost-raised-resolve (evidence+) moved from the dropped separate-solving-from-formatting (b51 lane attached them after the f-b48 drop); statement unchanged
 - 2026-11-16 b58: refined with RepairAgent; statement unchanged
+- 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged

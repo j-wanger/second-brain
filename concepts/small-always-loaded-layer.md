@@ -35,6 +35,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/arxiv-org-abs-2602-20478.md: a 679-line always-loaded constitution routes to 19 specialist agent specs and 34 subsystem specs served on demand by an MCP server, built when one instructions file stopped being enough on a 108k-line codebase (experience report, no controls)
 - notes/items/arxiv-org-abs-2602-20478.md: its author claims long, domain-heavy on-demand specs beat short generic ones; over half of each specialist spec is domain knowledge (unmeasured)
 - bound: notes/items/arxiv-org-abs-2605-15184.md: load-bearing facts go inline, since a weaker model may not open and use a file it is pointed to; file delivery is a variant to test (inferred, untested)
+- notes/items/gh-hkuds-nanobot.md: only skill names and descriptions enter the prompt; the agent reads a skill file with read_file when needed (unmeasured)
+- notes/items/gh-openai-skills.md: skills load in three levels: name and description always in context, the body on trigger, references and scripts only when needed (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -86,3 +88,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
 - 2026-11-16 b58: refined with Codified Context (two lines); statement unchanged
 - 2026-11-16 b58: bound added from the grep-vs-vector harness paper; file-delivery-cut-accuracy attached; statement unchanged
+- 2026-11-16 b60: refined with gbrain and nanobot; per-turn-memory-pointers attached, per-turn-rule-beat-startup-file attached as evidence-; statement unchanged
+- 2026-11-16 b60: refined with openai/skills; when-to-use-in-description-only attached; statement unchanged

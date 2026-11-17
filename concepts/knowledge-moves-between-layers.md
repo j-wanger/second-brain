@@ -18,6 +18,7 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - notes/items/gh-openclaw-openclaw.md: daily notes are indexed for search, not injected, except today's and yesterday's; a scheduled sweep promotes items to curated memory only when score, recall count and query diversity thresholds pass, untrusted candidates excluded (thresholds unmeasured)
 - notes/items/claude-com-blog-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-a.md: an append-only lessons file is read at the start of every on-call investigation, and repeated patterns are promoted into a skill (unmeasured)
 - notes/items/arxiv-org-abs-2602-20478.md: domain knowledge explained twice is written down: symptom-cause-fix tables distilled from debugging sessions become part of a specialist agent spec (unmeasured)
+- notes/items/gh-hkuds-nanobot.md: the memory curator promotes a workflow seen twice into a skill (threshold chosen, unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -32,3 +33,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-16 b31: refined with OpenClaw; statement unchanged
 - 2026-11-16 b34: Implementations line from the test impact analysis post; statement unchanged
 - 2026-11-16 b58: refined with Codified Context; statement unchanged
+- 2026-11-16 b60: refined with nanobot; statement unchanged

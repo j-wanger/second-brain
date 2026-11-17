@@ -29,6 +29,8 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/gh-fallow-rs-fallow.md: a tool's agent install writes instruction files, skills, a tool server and hooks; inside a controlled run that is uncontrolled context that would contaminate an arm comparison (unmeasured)
 - notes/items/kiro-dev-docs-specs-concepts.md: when comparing two formats of the same input, both must hold the same facts, or any gain comes from the facts rather than the format (the note's judgment, unmeasured)
 - notes/items/docker-com-blog-why-microvms-the-architecture-behind-docker-sandboxes.md: a reused sandbox carries packages and history into the next candidate, so each graded run needs a fresh sandbox or the cells are not independent (the note's reasoning, unmeasured)
+- notes/items/gh-litmeb-raw-rag.md: raw retrieval is the simplest memory, so it is the control arm any richer memory design must beat to stay (unmeasured)
+- notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: a searched harness reports 76.4% on Terminal-Bench 2.0 with no ablation, on a strong inherited base, so no single mechanism can be credited (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -121,3 +123,5 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b57: refined with fallow; statement unchanged
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
 - 2026-11-16 f-b54: refined with the Docker Sandboxes note on independent trials, moved from same-sandbox-for-every-harness (verifier b54, log 8139); statement unchanged
+- 2026-11-16 b60: refined with RAW-RAG; statement unchanged
+- 2026-11-16 b60: refined with the Terminal-Bench 2 artifact study; statement unchanged

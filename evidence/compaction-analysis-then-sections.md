@@ -1,0 +1,13 @@
+---
+name: Summarize as a chronological analysis, then fixed sections
+kind: technique
+attached_to:
+  - {to: persist-state-before-context-loss, as: technique}
+---
+Ask the compaction model for a chronological analysis first, then a sectioned summary of requests, decisions, files, code, errors and user feedback, with security constraints preserved verbatim.
+
+## Sources
+- notes/items/gh-piebald-ai-claude-code-system-prompts.md: default conversation summarization prompt; unmeasured
+
+## History
+- 2026-11-16 b60: created from the Claude Code system-prompts corpus study

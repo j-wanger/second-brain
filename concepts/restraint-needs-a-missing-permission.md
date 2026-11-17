@@ -27,6 +27,8 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/arxiv-org-abs-2605-18583.md: scope by harness and diff check, not text
 - notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the harness only tells the agent to keep test expectations intact; nothing forces it (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2606-26978.md: To Run or Not to Run: an execution budget should be enforced by the tool, as a disallowed-tools denylist, not by a prompt line
+- notes/items/gh-openai-skills.md: a skill's allowed-tools list becomes prompt text only on another vendor's agent, not a permission boundary (the case to avoid)
+- notes/items/gh-piebald-ai-claude-code-system-prompts.md: the read-only explore sub-agent is held by a removed tool set as well as its prompt, so the prompt alone is not the guard (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -73,3 +75,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 
 - 2026-11-16 m-b51: the +6 count line written out as six full lines with glosses unchanged, so the merged lanes' lines (Are Harnesses Worth the Cost?, To Run or Not to Run) sit past the first 8 and nothing is shortened for room; statement unchanged
 - 2026-11-16 f-b54: Are Harnesses Worth the Cost? line marked as the case to avoid (verifier b54, log 8092); statement unchanged
+- 2026-11-16 b60: refined with openai/skills; statement unchanged
+- 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged

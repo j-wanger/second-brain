@@ -17,6 +17,7 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - notes/items/neurips-cc-virtual-2026-168270.md: audited verdicts never recorded the privilege grader separation needed
 - notes/items/openai-com-index-building-codex-windows-sandbox.md: escape smoke tests through the sandbox
 - notes/items/openai-com-index-securing-our-frontier-model-training-environment.md: per-run DNS probe; proposed
+- notes/items/gh-godagoo-slopcheck-deslop.md: each checkpoint is a fresh headless agent under a clean config directory with no hooks, skills or memory; a three-question contamination probe checks the isolation
 
 ## History
 - 2026-11-16 b11: created from runner-images issue 14326
@@ -30,3 +31,4 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - 2026-11-16 b25: Sources line from the Codex Windows sandbox post
 - 2026-11-16 b25: Sources line from OpenAI's training-environment post; Codex crates line shortened for room
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; six Sources lines shortened
+- 2026-11-16 b60: Sources line from slopcheck-deslop; statement unchanged
