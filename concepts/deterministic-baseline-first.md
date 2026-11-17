@@ -58,6 +58,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/QoderAI__better-harness.md: tests follow 'if a program can decide it, do not make the model guess', e.g. contract tests run every CLI help path under a guard that throws on writes, stdin, child processes and network (unmeasured)
 - sources/repos/SkeinRank__claim-plane.md: agents plan with a model, but write authority between parallel agents is decided by a local model-free check, not agent negotiation or a supervisor model (unmeasured as a premise)
 - sources/repos/SkeinRank__claim-plane.md: the planner's calibration step may only pick among scope regions that repository analysis produced and cannot invent paths or ranges (unmeasured)
+- sources/repos/aerovato__operator-memory.md: deterministic setup work lives in a CLI helper whose output is the agent's context; judgment work lives in phased guides the helper emits (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -224,3 +225,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the Claim Plane repo study (model-free admission; calibration limited to code-built candidates); statement unchanged
+- 2026-11-17 b110: embedding-groups-then-model-merges-bullets (technique) attached from the ACE repo study; statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged

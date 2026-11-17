@@ -149,3 +149,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b99: refined with the foreman repo study (rulings per finding); statement unchanged
 - 2026-11-17 b101: score-reviewer-by-human-response (technique) attached from the OpenHands extensions repo; statement unchanged
 - 2026-11-17 b101: review-agent-suggestions-mostly-unreflected (evidence+) attached from the OpenHands extensions repo; statement unchanged
+- 2026-11-17 b110: regex-anti-cheat-hit-only-honest-text (evidence+) attached from the swe-marathon repo study; statement unchanged

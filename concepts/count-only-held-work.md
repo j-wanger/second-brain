@@ -14,7 +14,9 @@ When agents file the work, edit the checks and merge, merge counts overstate pro
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36254.md: tuning an agent factory is multi-objective optimization under endogenous feedback, since agents affect the measures they are judged by (unmeasured framing)
 - notes/items/arxiv-org-abs-2602-09185.md: AIDev reports merge rates from 57.4% (Cursor) to 88.0% (Claude Code); the note infers developers often merge their own agents' PRs, so merge rate is a weak quality label (inferred)
+- sources/repos/aavetis__PRarena.md: public leaderboard ranks coding agents by merged over ready PRs, found by branch prefix or bot author; rates run 62.19% to 98.39%, with no check that merged work held (the case to avoid)
 
 ## History
 - 2026-11-16 b65: created from the Instant Software Factories case study; no idea covers throughput counts when agents can edit their own evaluator
 - 2026-11-17 b79: refined with the AIDev dataset paper; statement unchanged
+- 2026-11-17 b110: refined with the PRarena repo study; statement unchanged

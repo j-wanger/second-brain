@@ -1,0 +1,13 @@
+---
+name: Show a judge the first, every 10th and last screenshot, downscaled
+kind: technique
+attached_to:
+  - {to: keep-loaded-context-small, as: technique}
+---
+For a judge reading a GUI agent trace, attach only the first screenshot, every 10th and the last, each capped at 1024 pixels wide and re-encoded as JPEG at quality 80.
+
+## Sources
+- sources/repos/ag2ai__whowhen_pro.md: whowhen_eval/render/gui.py (unmeasured)
+
+## History
+- 2026-11-17 b110: created from the Who&When Pro repo study

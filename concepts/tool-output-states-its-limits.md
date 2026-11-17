@@ -94,3 +94,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 f-b101: patch-cuts-point-to-the-rest (technique) attached, moved from summary-hides-the-gap (verifier b101, log 14538); signed-off statement unchanged
 - 2026-11-17 f-b102: warm-language-server-inline-hits detached, moved to tool-interface-is-context (verifier b102, log 14687); signed-off statement unchanged
 - 2026-11-17 f-b102: estimated-from-truncated-reads attached as evidence-; rewording filed with ./sb propose (verifier b102, log 14735); signed-off statement unchanged
+- 2026-11-17 b110: segment-long-trajectory-mark-incomplete (technique) attached from the swe-marathon repo study; signed-off statement unchanged

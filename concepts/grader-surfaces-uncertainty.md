@@ -61,6 +61,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/OthmanAdi__planning-with-files.md: when a named plan cannot be resolved, a state reader emits a marked unavailable block instead of confident zero counts, which an unattended loop would read as its termination signal (unmeasured)
 - sources/repos/QoderAI__better-harness.md: agent verify loops use pass, fail, unobserved and blocked; missing evidence is never pass, a run judging zero cases fails, and a flaky case counts as unobserved (unmeasured)
 - sources/repos/Simplified-Reasoning__Pi-Bench.md: the completeness judge must score NO when evidence is missing or ambiguous, over a trace whose fields are cut to 1200 characters by default (the case to avoid)
+- sources/repos/abundant-ai__swe-marathon.md: task review counts a task as hard only after a serious trial spends over 1 hour and 25M tokens; quick exits such as refusals or setup errors settle nothing (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -186,3 +187,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the Pi-Bench repo study; statement unchanged
 - 2026-11-17 f-b99: cannot-determine-over-speculative-cause (technique) attached (verifier b99, log 14413); signed-off statement unchanged
+- 2026-11-17 b110: refined with the swe-marathon repo study; delete-reward-on-grader-infra-failure (technique) attached; statement unchanged

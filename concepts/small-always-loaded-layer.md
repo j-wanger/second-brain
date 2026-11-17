@@ -71,6 +71,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/PrimeFoldTools__Andon.md: a prompt-submit hook injects the memory index once per session, capped at 8000 bytes on whole lines, with a pointer to the file for the rest (unmeasured)
 - sources/repos/PromtEngineer__context-rot-lab.md: in place of a 100-tool catalog the agent gets 6 core tools and search_tools, whose keyword matches (up to 5) become callable on the next turn (unmeasured)
 - sources/repos/SYSUSELab__RepoNorm.md: RepoNorm tells the agent to read the start file once, consult rules for the affected area, and check compliance with the repository's own checks, since reading a rule is not satisfying it (unmeasured)
+- sources/repos/aerovato__operator-memory.md: the preamble holds guidance, instructions, catalogs and the main code index; other documents stay on disk, read when a catalog entry's Read If matches the task (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -163,3 +164,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b96: Hermit line marked bound: (verifier b96, log 14042): agents mostly not fetching on request is a case where this idea fails, not an instance; statement unchanged
 - 2026-11-17 b104: refined with the RepoNorm repo study; statement unchanged
 - 2026-11-17 f-b100: keep-ask-tool-out-of-deferral (technique) attached, moved from prompt-makes-asking-expected (verifier b100, log 14470); signed-off statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged

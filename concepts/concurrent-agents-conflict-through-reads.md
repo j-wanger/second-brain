@@ -19,3 +19,4 @@ Agents acting at once on one live shared system can each succeed yet leave a sta
 ## History
 - 2026-11-17 b75: created from CoAgent; no idea covered read-side conflicts between agents on live shared state
 - 2026-11-17 b91: Implementations line from claude_code_agent_farm
+- 2026-11-17 b110: parallel-proposals-one-snapshot-one-reducer (technique) attached from the ACE repo study; statement unchanged

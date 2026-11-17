@@ -153,3 +153,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b98: branch-feedback-on-measured-effect (technique) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 b100: refined with the Live-SWE-agent repo study; statement unchanged
 - 2026-11-17 b104: refined with the SWE-ReX repo study; statement unchanged
+- 2026-11-17 b110: name-unverified-quotes-on-judge-retry (technique) attached from the swe-marathon repo study; statement unchanged

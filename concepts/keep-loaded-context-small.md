@@ -72,6 +72,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/QoderAI__better-harness.md: an instruction-file review treats every line as context cost, healthy at 80 lines or fewer, a finding at 200 or more, with commands and risk rules early (unmeasured)
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: every tool result carries a fresh screenshot, and an option strips all but the latest image from history after each turn (unmeasured)
 - sources/repos/The-PR-Agent__pr-agent.md: PR-Agent's docs say excess context buries the changed lines and quality degrades as context grows, so extra lines are chosen per hunk rather than maximised (unmeasured)
+- sources/repos/aerovato__operator-memory.md: Codex loads only skill metadata until a skill is selected, within 2% of the context window or 8,000 characters, and stops combined AGENTS.md text at 32 KiB (documented, unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -233,3 +234,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
 - 2026-11-17 b106: refined with the PR-Agent repo study; statement unchanged
 - 2026-11-17 f-b99: mini-vela Implementations line removed (verifier b99, log 14380): a cut rule with its own thresholds is a technique, now head-tail-cut-before-judge; signed-off statement unchanged
+- 2026-11-17 b110: judge-budget-by-file-priority (technique) attached from the swe-marathon repo study; statement unchanged
+- 2026-11-17 b110: compact-clipped-edit-judge-input (technique) attached from the write-judge repo study; statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study; ephemeral-injection-truncated-and-forgotten (evidence+) attached; statement unchanged
+- 2026-11-17 b110: capped-instinct-injection-at-start (technique) attached from the ECC repo study; statement unchanged
+- 2026-11-17 b110: sample-screenshots-first-every-nth-last (technique) attached from the Who&When Pro repo study; statement unchanged

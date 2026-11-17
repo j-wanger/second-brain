@@ -24,3 +24,4 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the R2E-Gym repo study; statement unchanged
+- 2026-11-17 b110: compaction-reminder-from-usage-record and context-cost-loop-warnings (technique) attached from the ECC repo study; statement unchanged

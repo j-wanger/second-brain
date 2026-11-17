@@ -18,6 +18,7 @@ Defend against injection by construction, not detection: after an agent has read
 - bound: notes/items/gh-google-research-camel-prompt-injection.md: provenance tracked inside an interpreter does not follow data through files, so for coding agents running arbitrary shell commands it is no security boundary; isolation stays at the container (reasoned, untested)
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker's cheap classifier flags text that looks like prompt injection, but the flag is advisory and never blocks; only the document type rejects input (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: an outside issue may carry instructions for the loops; nobody acts on it until the maintainer restates the defect in a team issue, and work starts from that (unmeasured)
+- sources/repos/affaan-m__ECC.md: one agent parses untrusted documents in a restricted environment; another, with stronger approvals, acts only on the cleaned summary (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
@@ -28,3 +29,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b97: prompt-carries-only-checked-identifiers (technique) attached from agent-autoloop; statement unchanged
+- 2026-11-17 b110: refined with the ECC repo study; statement unchanged

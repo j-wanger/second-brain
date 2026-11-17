@@ -18,8 +18,10 @@ Applied to evals where true labels are costly: score every item with a cheap sur
 - notes/items/arxiv-org-abs-2301-09633.md: gold labels chosen by hand, such as grading only the interesting cases, break validity (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2301-09633.md: give any model-judged metric a random gold-graded subset and a measured bias term, which also guards against the judge silently drifting (unmeasured)
 - bound: notes/items/arxiv-org-abs-2301-09633.md: with tens of items the gain over gold-only intervals is small; it scales with the unlabelled-to-gold ratio and judge-gold correlation (inferred from the variance formula)
+- sources/repos/aangelopoulos__ppi_py.md: ppi_py library realizes it for means, medians and regression coefficients, aimed at LLM-judge grades plus a few human labels
 
 ## History
 - 2026-11-17 b78: created from CELEUS (ICML 2026 workshop); no idea covered cutting eval labels with a corrected surrogate, so new as a child of small-gaps-need-intervals, which it serves by reaching an interval more cheaply
 - 2026-11-17 b78: refined with prediction-powered inference (Science 2023), the general case of CELEUS; statement reworded to name random gold sampling and a judge, since targeted sampling is CELEUS's variant; ppi-mean-with-tuned-weight and ppi-budget-planner (technique), ppi-intervals-held-coverage (evidence+) attached
 - 2026-11-17 b78: overlaps relation from the new idea anchor-subset-predicts-full-eval
+- 2026-11-17 b110: refined with ppi_py repo study (another implementation)

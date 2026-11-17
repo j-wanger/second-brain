@@ -89,6 +89,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/NJU-LINK__CodeTracer.md: a trajectory judge's anti-cheat rules (label only inspected steps, inspect at least 3 spread steps) live only in its prompt, unchecked in code (the case to avoid; unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: a gh wrapper in the agent sandbox enforces the prompt's posting rules: one disposition per PR head SHA, head SHA and payload version in the body, no public post of a reviewer sub-agent failure (unmeasured)
 - sources/repos/QoderAI__better-harness.md: a harness audit counts instruction files only as context entrypoints and judges strength by whether they connect to executable, mechanically enforced feedback (unmeasured)
+- sources/repos/ace-agent__ace.md: ACE's 80000-token playbook budget is only text in the curator prompt; no code measures or enforces it (the case to avoid, unmeasured)
+- sources/repos/aerovato__operator-memory.md: fixed behavioural tenets sit after all memory files and before warnings, so they are closest to the first user turn (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -282,3 +284,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b99: refined with the CodeTracer repo study (prompt-only judge rules); statement unchanged
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b110: refined with the ACE repo study; statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study (tenet placement); statement unchanged
+- 2026-11-17 b110: fact-forcing-first-touch-gate, read-earns-no-search-credit and condense-repeated-denials (technique) attached from the ECC repo study; statement unchanged

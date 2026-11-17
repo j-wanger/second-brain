@@ -17,3 +17,4 @@ A guard written for one agent runtime can fail open silently under another whose
 - 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13483): f-b85 dropped runtime-neutral-guard-core on a 'no idea covers keeping a guard working across agent runtimes' store_gap, which PROCESS resolves as new; the technique restored and attached here
 - 2026-11-17 b102: refined with the siftwise repo study; statement unchanged
 - 2026-11-17 f-b102: siftwise line removed: plain tool schemas involve no guard and no fail-open; moved to tool-interface-is-context (verifier b102, log 14693); statement unchanged
+- 2026-11-17 b110: injected-context-missed-subagents (evidence+) and steering-file-self-load-fallback (technique) attached from the operator-memory repo study; statement unchanged

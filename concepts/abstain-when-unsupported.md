@@ -23,6 +23,7 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/DeusData__codebase-memory-mcp.md: a child agent without tool access gets the parent's evidence as data and, if it is short, returns the exact query the parent should run instead of guessing (unmeasured)
 - sources/repos/MicTx__spec-harness.md: volatile external facts from model memory are marked for retrieval with source and dates, or stay UNVERIFIED-EXTERNAL rather than carry an invented date (unmeasured)
 - sources/repos/OpenHands__extensions.md: without a fetch tool a citation skill must answer that no official source was found rather than cite URLs from memory it cannot verify (unmeasured)
+- sources/repos/aerovato__operator-memory.md: a setup interview always offers Skip and leaves a skipped topic unfilled rather than inferring an answer or default; it asks only questions whose answers change the result (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -41,3 +42,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b91: Implementations line from codebase-memory-mcp
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands evidence-based-citations skill; statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged

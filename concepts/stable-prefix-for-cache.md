@@ -25,6 +25,8 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - bound: sources/repos/OpenHands__software-agent-sdk.md: condensation deliberately breaks the prompt cache, argued cheap when done regularly because each rebuild then stays small; the recent half stays verbatim (design rationale, unmeasured)
 
 - sources/repos/Qin-sor__agent-context-lab.md: the study's rule: any prefix rewrite, a volatile system-prompt value or a compaction, pays a cache rebuild, so price cache hits in and compact rarely and fully near the hard limit
+- sources/repos/aerovato__operator-memory.md: the memory preamble is rendered once per session and cached by session id so the prefix stays cacheable; mid-session memory edits wait for the next session (unmeasured)
+
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
@@ -43,3 +45,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b101: constant-timestamps-before-injecting (technique) attached from the planning-with-files repo; statement unchanged
 - 2026-11-17 b102: refined with the agent-context-lab repo note; statement unchanged
 - 2026-11-17 f-b101: OpenHands SDK condenser line marked bound (verifier b101, log 14574): condensation breaks the cached prefix by design; statement unchanged
+- 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged

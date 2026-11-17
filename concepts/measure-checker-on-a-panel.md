@@ -70,6 +70,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/OpenAgentEval__SWE-ABS.md: the SWE-ABS repo builds benchmark tests, generates mutation patches to challenge them and validates fixes with augmented tests, so test-passing patches are checked for abstract correctness
 - sources/repos/QoderAI__better-harness.md: warns that too-fine acceptance criteria lead AI-written tests to match skill text word by word, and that a regex assertion on source passes while the feature is broken (unmeasured)
 - sources/repos/Sunny4Coding__SWE-Mutation.md: the benchmark confronts model-written test suites with agent-made mutants of the golden solution instead of the golden solution alone, to judge them as verification oracles
+- sources/repos/abundant-ai__swe-marathon.md: a task is accepted only if the oracle scores 1.0 and a no-op agent 0.0 through the real verifier; a model judge only if several different models always agree (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -272,3 +273,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b96: SimGlot Implementations line removed (verifier b96, log 14113): the claim is the statement of invariants-and-controls-disjoint, which already holds the repo's Sources line; one outcome per item; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the SWE-Mutation repo study; statement unchanged
+- 2026-11-17 b110: refined with the swe-marathon repo study; statement unchanged
+- 2026-11-17 b110: gate-replay-cut-bypasses-doubled-latency (evidence+) attached from the ECC repo study; statement unchanged

@@ -222,3 +222,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b98: first-timed-run-cut-caching-hacks (evidence+) attached from the PerfAgent repo; statement unchanged
 - 2026-11-17 b103: refined with the R2E-Gym repo study; statement unchanged
 - 2026-11-17 b105: refined with the Requirements-as-the-Oracle repo study; harness-skipped-service-exited-ok attached; statement unchanged
+- 2026-11-17 b110: hack-suspicion-crossed-with-reward and trial-analysis-separates-failure-causes (technique) attached from the swe-marathon repo study; statement unchanged
+- 2026-11-17 b110: score-axes-apart-with-accepted-alternates and equal-weight-per-system-macro-f1 (technique) attached from the Who&When Pro repo study; statement unchanged
