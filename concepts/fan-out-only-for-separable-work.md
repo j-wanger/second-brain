@@ -21,6 +21,9 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one loop with skills for procedure and tools for hard limits often beats a router over specialist subagents: handoffs lost context, prompts piled up conflicting rules, evals covered parts (unmeasured)
 - notes/items/gh-sisyphuslabs-dori-superagent.md: a lead pane is the only voice to the person; lanes get the brief plus a fixed footer: report milestones with evidence, never talk to the human, never merge (unmeasured)
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
+- notes/items/red-anthropic-com-2026-property-based-testing.md: 20 parallel per-module agents (unmeasured)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: sub-agents work in clean windows and return condensed summaries of 1,000 to 2,000 tokens to a lead agent (unmeasured)
+
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
 - 2026-11-16 b43: refined with the fold-subagents post; statement widened from parallel sub-agents to any sub-agent context and the handoff cost added (unsigned, minimal rewording); folded-subagent-fewer-calls attached
@@ -32,3 +35,5 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-16 b54: refined with Willison's agentic engineering patterns; statement unchanged
 - 2026-11-16 f-b47: refined with dori-superagent (verifier b47, log 6987: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 m-b51: Scrouting and SWE-Edit Implementations lines removed: each restated an item the b51 lane also stored as evidence here (investigate-only-scout-handoff, view-edit-helpers-cut-cost-raised-resolve); one outcome per item; statement unchanged
+- 2026-11-16 b58: refined with the Anthropic red team property-based testing post; statement unchanged
+- 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged

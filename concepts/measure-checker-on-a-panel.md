@@ -34,6 +34,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-jest-community-eslint-plugin-jest.md: a test that passes structural lint can still have a weak oracle, such as toBeTruthy; lint counts defects beside a mutation kill rate, never in place of it (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-1807-05030.md: coverage says a method ran, not that a test would notice if it did nothing; stripping method bodies exposes pseudo-tested methods and weak oracles
 - notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, the minimal check below a panel
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: LLM-written property tests often run but assert too little (type checks, "sorted" without "permutation"), so PROBE makes test strength the target, not tests that execute (unmeasured motive)
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: nothing checks that an adversary's wrong version is really wrong; an equivalent survivor would push toward a property the real code also fails, so re-running on correct code is the guard (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -176,3 +178,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b54: refined with eslint-plugin-jest; lint-tests-that-check-nothing (technique) attached; statement unchanged
 - 2026-11-16 b54: refined with the pseudo-tested methods study; pseudo-tested-in-every-project, pseudo-tested-mutants-survived and pseudo-tested-signal-partly-acted (evidence+) attached; statement unchanged
 - 2026-11-16 f-b47: refined with claude-code-guardrails (verifier b47, log 7018: the b47 line was logged but never written); statement unchanged
+- 2026-11-16 b58: refined with PROBE (property-based testing); adversary-raised-property-mutation-score and adversary-ablation-cost-points (evidence+) attached; statement unchanged

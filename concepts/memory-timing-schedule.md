@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: small-always-loaded-layer, type: overlaps, why: "shared: preload vs fetch on request; differs: this is the whole schedule axis, including never and on a trigger"}
   - {to: memory-index-retrieve-read, type: supports, why: timing is a choice at each operation}
+  - {to: retrieve-by-current-step, type: overlaps, why: "shared: memory acts on a trigger; differs: that idea also sets the key, the current step"}
 ---
 Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules.
 
@@ -23,6 +24,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - notes/items/gh-balanov-uncut.md: never compacting is a schedule
 - +9 more like these: notes/items/arxiv-org-abs-2608-14036.md (form confounded with timing); notes/items/gh-controllablemodel-swe-skills-bench.md (skill forced at start only); notes/items/arxiv-org-abs-2605-23657.md (leaderboard scores only the told arm, the case to avoid); notes/items/gh-garrytan-g-harness-evals.md (every turn differs from at start, unmeasured); notes/items/gh-illuin-tech-daedalus.md; notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-letta-ai-letta-code.md; notes/items/gh-adamtornhill-code-maat.md
 - notes/items/arxiv-org-abs-2611-00314.md: feedback an agent must poll for is likely read too late; deliver it by the harness after each edit or test run instead (inferred, untested)
+- notes/items/arxiv-org-abs-2403-10059.md: Repoformer decides per completion whether to fetch cross-file context instead of always fetching; the gain is cost and latency, not quality
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -57,3 +59,5 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b44: reinject-rules-by-context-depth (technique) attached from Claude Code issue 89733; statement unchanged
 - 2026-11-16 f-m-b39: count line header restored to "+9 more like these" (verifier m-b39, log 6133): no lane b39-b42 added to it, so nothing was merged; statement unchanged
 - 2026-11-16 b52: refined with ParallACT; peer-messages-read-too-late attached; statement unchanged
+- 2026-11-16 b58: refined with Repoformer; retrieval-need techniques and findings attached; statement unchanged
+- 2026-11-16 b58: overlaps relation to retrieve-by-current-step added; statement unchanged

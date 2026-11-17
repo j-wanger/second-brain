@@ -8,6 +8,8 @@ With up to 500 keyword-inclusion instructions, errors were mostly omissions rath
 
 ## Sources
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: IFScale sections 4 to 5; keyword-inclusion task on 2025 models; the 150-200 budget is the post's reading, not the paper's
+- notes/items/arxiv-org-abs-2507-11538.md: the paper itself, sections 4.6 and 4.8: primacy ratio fades toward 1.0-1.5 past 300; omission vs modification split by an 80% prefix match
 
 ## History
 - 2026-11-16 b48: created from HumanLayer's CLAUDE.md post, checked against the IFScale paper
+- 2026-11-16 b58: Sources line from the IFScale paper itself; statement unchanged

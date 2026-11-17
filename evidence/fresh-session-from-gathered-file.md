@@ -8,6 +8,8 @@ Instead of compacting a long session, gather the needed context in a separate se
 
 ## Sources
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: the author's own workflow; unmeasured
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: an interview session writes SPEC.md, then a fresh session builds from it; unmeasured
 
 ## History
 - 2026-11-16 b39: created from the pi post
+- 2026-11-16 b58: Sources line from the Claude Code best practices page; statement unchanged

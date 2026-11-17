@@ -53,6 +53,9 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: fast computational sensors run on every change beside the agent, expensive ones (mutation testing, broad review) after integration (unmeasured)
 - notes/items/gh-sverweij-dependency-cruiser.md: dependency-cruiser turns architecture rules kept in heads and wiki pages, where they rot, into data checked on every build that reports named violations (unmeasured)
 - notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: the author concludes model tier changes when sensors run, not whether an independent gate is needed: one final gate for a frontier model, sensors throughout for a cheaper one; no final-gate-only arm was run (unmeasured)
+- notes/items/testsmells-org.md: a test-smell checklist shown after the agent's first test file, with the detector's flags on it, is judged more useful than the same list at start, being concrete feedback (untested)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: each instruction is either read by the model or enforced by the harness; if added emphasis still misses, move the rule to a hook, and delete a hook that only encodes a preference (vendor judgement, unmeasured)
+- notes/items/arxiv-org-abs-2507-11538.md: each rule moved from prompt text into a check that acts at the moment drops out of the simultaneous-instruction count that degrades adherence (inferred link; the benchmark tests keyword inclusion, not dormant rules)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -190,3 +193,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 f-b47: refined with rules-to-guards (verifier b47, logs 6977 and 6978: the two logged lines for one item folded into one, never written before); statement unchanged
 - 2026-11-16 f-b48: refined with Böckeler's harness-engineering article (two lines moved from the dropped pair-guides-with-sensors; verifier b48, logs 7101, 7102); statement unchanged
 - 2026-11-16 m-b51: dependency-cruiser and Are Harnesses Worth the Cost? lines moved from the dropped pair-guides-with-sensors (lanes b53, b54 wrote them after the f-b48 drop); failure-mode-names-its-detector (technique) and harness-lifted-cheap-model-only (evidence+) moved here too; statement unchanged
+- 2026-11-16 b58: refined with the testsmells.org catalogue; statement unchanged
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
+- 2026-11-16 b58: refined with IFScale; statement unchanged

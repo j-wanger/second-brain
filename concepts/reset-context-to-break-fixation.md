@@ -13,6 +13,8 @@ Applied to a run fixated on a hypothesis or subtask past its use: clear the cont
 ## Implementations
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: context inertia named as a failure of long runs; his companion post says compaction preserves the in-progress work that drives the fixation (unmeasured)
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: watch context near 200K tokens and reset when the agent flails, a rule of thumb (unmeasured)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: after two failed corrections, clear and write one better prompt; a third correction adds failed attempts to re-read (unmeasured)
 
 ## History
 - 2026-11-16 b53: created from Breunig's context-engineering post; persist-state-before-context-loss is the general case, this adds the trigger (fixation) and why compaction fails it
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged

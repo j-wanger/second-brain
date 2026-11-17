@@ -33,6 +33,10 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: six fixes named (augmentation, tool loadout, quarantine in a blank-history subagent, pruning, offloading to files, summarization); in DSPy four of them add about 16 lines to a ReAct loop (unmeasured)
 - notes/items/dbreunig-com-2026-10-24-the-state-of-context-engineering-html.md: pruning old turns with a small model breaks prompt caching and adds a model call per turn, a cost for little measured gain (unmeasured)
 - notes/items/gh-mksglu-context-mode.md: 'think in code': the agent writes a script that reads data and prints only a summary, so only stdout enters context (unmeasured)
+- notes/items/playwright-dev-docs-test-agents.md: generic persona prompt text ("expert ... extensive experience") brings no evidence and adds tokens with no tested value (inferred, unmeasured)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: write into the instructions file only what fails two questions: could the agent find it by reading the code, and would it actually look? (vendor judgement, unmeasured)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: treats context as a finite attention budget because recall worsens as tokens grow, and aims for the smallest set of high-signal tokens (guidance, no evaluation of its own)
+- bound: notes/items/arxiv-org-abs-2510-05381.md: on strong closed models pure length cost little accuracy, so cutting rule text for length alone buys little; the bigger loss after compaction is dropped text (inferred)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -122,3 +126,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b53: refined with context-mode; statement unchanged
 - 2026-11-16 b54: half-life-tool-output-view (technique) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-16 b54: bigger-prompt-lost-passes (evidence+) and grow-prompt-after-weak-result (technique) attached from TestPilot; statement unchanged
+- 2026-11-16 b58: refined with Playwright's test agents; statement unchanged
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
+- 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
+- 2026-11-16 b58: bound added from the context-length paper note; length-alone-hurt-open-models (evidence+) and closed-models-small-length-penalty (evidence-) attached; statement unchanged

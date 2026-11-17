@@ -9,6 +9,8 @@ In a 33-skill study, domain-mismatched placebo text of a skill's length pushed t
 
 ## Sources
 - notes/items/gh-intel-dokimi.md: dokimi's skill-novelty evidence; human gold sheets not yet filled in
+- conflicts with: any-rule-file-beat-no-rules
 
 ## History
 - 2026-11-16 b8: created from dokimi
+- 2026-11-16 b58: conflict line added for any-rule-file-beat-no-rules (rule-file study); statement unchanged

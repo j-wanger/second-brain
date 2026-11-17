@@ -9,7 +9,9 @@ Measure the agent's doc tokens with a fixed estimate (characters / 4), reporting
 ## Sources
 - notes/items/gh-clirimajeti-codemyrules.md: a measure script in one tool
 - notes/items/gh-letta-ai-letta.md: letta-code estimates 4 bytes per token for core-memory size checks and a startup warning; the note adds: log real provider tokens beside it
+- notes/items/arxiv-org-abs-2510-05381.md: measure the always-on rule text by byte count (about 4 bytes per token) and report it in a status line beside other figures, a measure not a gate
 
 ## History
 - 2026-11-16 b14: created from codemyrules
 - 2026-11-16 b31: Sources line from the Letta repo; statement unchanged
+- 2026-11-16 b58: Sources line from the context-length paper note; statement unchanged

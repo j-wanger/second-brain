@@ -8,8 +8,10 @@ A generated test asserts the weakest observable property the issue guarantees, a
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-09133.md: ExecCritic test-writing prompt
+- notes/items/red-anthropic-com-2026-property-based-testing.md: "only test properties that the code is explicitly claiming to have", from docstrings, comments, type hints or callers, the grounding rule for few false alarms
 
 ## History
 - 2026-11-16 f4: added from a miss found by verifier b4
 - 2026-11-16 b9: Sources line from the SWE-bench Verified retirement writeup; statement unchanged
 - 2026-11-16 f-b9: SWE-bench Verified retirement Sources line removed (verifier b9: a merge-judgment grader listed as a future direction does not support asserting the weakest guaranteed property; same topic only); statement unchanged
+- 2026-11-16 b58: Sources line from the Anthropic red team property-based testing post; statement unchanged

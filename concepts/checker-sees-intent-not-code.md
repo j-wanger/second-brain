@@ -26,6 +26,9 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2610-14161.md: Gungnir keeps the analyst that writes goals apart from the coder that meets them, and lets no model write oracles (unmeasured design)
 - notes/items/testdouble-com-insights-keep-your-coding-agent-on-task-with-mutation-testing.md: do not make mutation score the agent's target when the code may be buggy: survivors against a wrong implementation can push it to lock in the bug (cites an earlier study; not measured here)
 - notes/items/arxiv-org-abs-2308-16557.md: MuTAP repairs a failing assertion by copying the output the code under test returns, so its tests snapshot current code and would pass a bug (the case to avoid, unmeasured)
+- notes/items/playwright-dev-docs-test-agents.md: Playwright's healer may change assertions and expected values to make a failing test pass, so tests agree with what the code does now (the case to avoid, unmeasured)
+- notes/items/playwright-dev-docs-test-agents.md: Playwright's generator journals each executed browser action with its exact code and writes assertions from what it saw the live app do, so the implementation is the oracle (the case to avoid, unmeasured)
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: PROBE's adversary edits the real source; where the tester must not see code, a white-box adversary would leak the implementation into its context, so the adversary works from intent and interface (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -61,3 +64,5 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b54: refined with Test Double's mutation-testing post; statement unchanged
 - 2026-11-16 b54: function-body-raised-test-pass-rate (evidence-) attached from TestPilot; it limits only the cost side (pass rate), not the statement's claim, so no rewording proposed; statement unchanged
 - 2026-11-16 b54: refined with MuTAP; statement unchanged
+- 2026-11-16 b58: refined with Playwright's test agents (two lines: the healer and the journal-built generator); statement unchanged
+- 2026-11-16 b58: refined with PROBE (property-based testing); statement unchanged

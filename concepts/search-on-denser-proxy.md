@@ -13,6 +13,7 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12289.md: TestHelix optimised the fail-then-pass rate during search because joint success was too sparse, and scored joint success only at the end (unmeasured)
 - notes/items/arxiv-org-abs-2406-10229.md: use a per-item success rate over reruns beside pass or fail, as a tie-breaker, not the promotion rule (inferred from continuous metrics, unmeasured)
+- bound: notes/items/testsmells-org.md: syntactic test-smell counts are shaped by ease of detection; some rules penalize good tests (Lazy Test flags many tests of one function), so optimizing on them would push toward fewer, vaguer tests (unmeasured)
 
 ## History
 - 2026-11-16 f-b7: created from evidence/dense-proxy-during-search (b7), which verifier b7 judged a claim about which signal a search climbs, stored as a technique on search-from-an-archive (about drawing parents, not the metric)
@@ -22,3 +23,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-16 b16: continuous-metric-raises-snr (evidence+) attached and supports relation to judge-eval-by-signal-to-noise, from Signal and Noise; statement unchanged
 - 2026-11-16 f-b16: prm-search-exploits-verifier (evidence-) attached from Snell et al. on test-time compute (verifier b16: a dense step reward model optimized during search was exploited on easy questions); statement unchanged
 - 2026-11-16 b28: trial-metric-passively-first (technique) attached; statement unchanged
+- 2026-11-16 b58: bound added from the testsmells.org catalogue; smell-detector-accuracy-against-own-rules (evidence+) attached; statement unchanged

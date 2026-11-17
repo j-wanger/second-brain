@@ -18,6 +18,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - bound: notes/items/arxiv-org-abs-2611-09802.md: a stale procedure line names no missing file, so no path check against the record catches it; correct it in the change that moves the procedure (unmeasured)
 - notes/items/docs-gitlab-com-development-changelog.md: a merged commit message cannot be edited, so commit trailers carry only facts never corrected after landing (unmeasured)
 - notes/items/gh-yawlabs-ctxlint.md: ctxlint checks the paths and commands an agent instruction file names against the repo (unmeasured)
+- notes/items/arxiv-org-abs-2602-20478.md: agents "trust documentation absolutely", so injected specs must be generated from or checked against the code (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -30,3 +31,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-16 b39: refined with ctxlint; resolve-named-paths-suggest-renames (technique) attached; statement unchanged
 - 2026-11-16 b43: evidence attached from Lessons Outlive Their Failures; statement unchanged
 - 2026-11-16 f-b39: ctxlint line limited to what the tool does (verifier b39, log 5408): the claims-over-dates staleness view is the note author's, not ctxlint's; statement unchanged
+- 2026-11-16 b58: refined with Codified Context; doc-drift-warning-at-session-start and codified-context-usage-and-upkeep attached; statement unchanged
