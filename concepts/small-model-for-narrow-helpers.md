@@ -32,3 +32,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 b76: second line from the same paper (code agency); statement unchanged
 - 2026-11-17 b76: third line from the same paper (per-call logging); statement unchanged
 - 2026-11-17 b76: fourth line from the same paper (cost claim); statement unchanged
+- 2026-11-17 b81: fast-search-subagent-same-solves-less-time (evidence+) attached from Cognition's SWE-grep post; statement unchanged

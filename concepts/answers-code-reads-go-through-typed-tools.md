@@ -97,3 +97,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b72: typed-approval-subject (technique) attached from the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 b72: refined with agent-inbox; statement unchanged
 - 2026-11-17 b72: refined with agent-inbox; statement unchanged
+- 2026-11-17 b81: strict-bracket-line-no-crashes (evidence-) attached from the progressive-disclosure skills report; statement unchanged and no rewording proposed, since the zero count is inferred, not reported

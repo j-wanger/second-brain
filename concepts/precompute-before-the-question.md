@@ -29,3 +29,4 @@ When the context is known before the question, spend idle time turning it into a
 - 2026-11-16 f-b34: Ramp line removed (verifier b34, log 4569): warming build and test caches cuts sandbox start time; it is not idle-time inference into a digest and replaces no model call; statement unchanged
 - 2026-11-16 b67: refined with the AGENTS.md efficiency paper; statement unchanged
 - 2026-11-17 b74: refined with RIG; build-graph-in-prompt-faster-answers (evidence+) and correct-graph-shallow-traversal (evidence-) attached; statement unchanged
+- 2026-11-17 b81: inject-once-query-many (technique) attached from the MemoryAgentBench repo; statement unchanged

@@ -30,6 +30,7 @@ When a model call does work that code, or idle time before the question, could d
 - fan-out-only-for-separable-work
 - retry-only-on-the-cause
 - same-model-swarms-fail-together
+- shortened-context-keeps-next-action
 - stable-prefix-for-cache
 - stop-repeats-on-the-decision
 

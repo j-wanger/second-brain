@@ -85,3 +85,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b63: agent-bypassed-hook-despite-bans (evidence+) attached from a Claude Code issue on hook bypass; statement unchanged
 - 2026-11-16 b67: refined with the benchmark-test-weakening repo; statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
+- 2026-11-17 b81: unattended-agent-leaves-patch-not-push (technique) attached from microsoft/playwright-cli; statement unchanged

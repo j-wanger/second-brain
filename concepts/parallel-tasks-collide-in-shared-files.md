@@ -82,3 +82,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 f-b69: Claude Squad line removed (verifier b69, log 10665): separate worktrees with human diff review show neither the merge-conflict failure nor this idea's remedy; statement unchanged
 - 2026-11-17 b75: overlaps relation to concurrent-agents-conflict-through-reads added; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11324): the gh-wedow-ticket line written as a bare line after History moved into ## Implementations, stray heading text removed; statement unchanged
+- 2026-11-17 b81: guarded-writes-to-shared-git-store and swarm-folder-file-protocol (technique) attached from the Agent Memory Repo spec; statement unchanged

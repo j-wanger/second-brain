@@ -6,6 +6,7 @@ parent: persist-state-before-context-loss
 hubs:
   - {hub: context-budget, role: primary}
 relations:
+  - {to: shortened-context-keeps-next-action, type: overlaps, why: "shared: a shortened context is judged by the next action it supports; differs: this one says what a compaction summary must hold, that one is a step-level sameness check for any neutral change"}
   - {to: handoff-keeps-words-loses-force, type: overlaps, why: "shared: a summary keeps the content while losing what drives the next step; differs: that one is a blocker's force across agents, this one is working progress within one run"}
 ---
 Applied to a compaction summary: keeping the relevant facts is not keeping the working progress. It must carry the decision made and the next action, or an agent holding the right file and code can still fail to finish.
@@ -20,3 +21,4 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - 2026-11-16 f-b59: bound added from Compact-Bench's stated budget caveat (verifier b59, missed); statement unchanged
 - 2026-11-16 b65: refined with the AutoCompact paper; statement unchanged
 - 2026-11-16 m-b63: merge repair: the union merge had split History in two and left the f-b59 bound line under the first History; bound moved back to Implementations, one History kept
+- 2026-11-17 b81: overlaps relation added to shortened-context-keeps-next-action (created from CoACT); statement unchanged

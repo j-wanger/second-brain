@@ -40,3 +40,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-16 b61: refined with Anthropic's Components of Agent Memory note; statement unchanged
 - 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged
 - 2026-11-17 f-b64: Cursor Memories line removed (verifier b64, log 9939): a product migration with no reason given is not knowledge moving between layers as it proves useful; statement unchanged
+- 2026-11-17 b81: late-reached-files-to-start (technique) attached from Cursor's semantic search posts; statement unchanged

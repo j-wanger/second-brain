@@ -18,6 +18,7 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores fall with history length, inserted distractors and the distance between conflicting memories
 - notes/items/neurips-cc-virtual-2026-169590.md: a repair-memory system retrieves rarely, verifies the top candidate with a second model and injects nothing by default, claiming selection and abstention decide whether memory helps
 - notes/items/neurips-cc-virtual-2026-169590.md: the note's design rule: a memory gate that can abstain logs its reject rate, so a null result shows whether the gate does anything (unmeasured)
+- notes/items/cognition-com-blog-swe-grep.md: SWE-grep scores retrieval by F0.5, weighting precision over recall, on the stated belief that context pollution costs more than missing some context (unmeasured)
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
@@ -32,3 +33,5 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-16 b36: repo-context-lowered-review-f1 (evidence+) attached from AACR-Bench; statement unchanged
 - 2026-11-16 f-b62: memory-gate reject-rate line moved here from log-whether-policy-fired (verifier b62, log 9626); statement unchanged
 - 2026-11-17 b74: correct-graph-shallow-traversal attached as evidence+ from RIG; statement unchanged
+- 2026-11-17 b81: ranked-shortlist-primacy-bias (evidence+) attached from the enterprise tool-routing paper; statement unchanged
+- 2026-11-17 b81: refined with Cognition's SWE-grep post; statement unchanged

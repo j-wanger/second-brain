@@ -15,3 +15,4 @@ Turn real runs of an agent or LLM app that went wrong into test cases, and re-ru
 
 ## History
 - 2026-11-17 f-b68: created (verifier b68, missed item at log 10541): b68's store_gap said no idea states that failed production runs should become regression cases, which makes the outcome new
+- 2026-11-17 b81: fix-adds-nearby-counterexamples and approved-observation-to-regression-case (technique) attached from Alibaba's skill-up; statement unchanged

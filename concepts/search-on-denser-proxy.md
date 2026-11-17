@@ -27,3 +27,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-16 b28: trial-metric-passively-first (technique) attached; statement unchanged
 - 2026-11-16 b58: bound added from the testsmells.org catalogue; smell-detector-accuracy-against-own-rules (evidence+) attached; statement unchanged
 - 2026-11-16 f-b58: smell-detector-accuracy-against-own-rules detached and dropped (verifier b58, log 8823); its caution folded into the testsmells bound line; statement unchanged
+- 2026-11-17 b81: finetune-raised-similarity-cut-coverage (evidence-) attached from the instruction-file template study; statement unchanged, no rewording proposed: it shows a misaligned proxy, a nuance, not a correction

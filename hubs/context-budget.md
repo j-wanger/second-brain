@@ -19,9 +19,11 @@ When everything the agent might need competes for a fixed context window, loadin
 - pull-status-not-pushed-nudges
 - reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
+- shortened-context-keeps-next-action
 - small-always-loaded-layer
 - stable-prefix-for-cache
 - state-budget-standing-each-cycle
+- summary-hides-the-gap
 - unknown-gaps-need-always-loaded-pointers
 
 ## Also relevant

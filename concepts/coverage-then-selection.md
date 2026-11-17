@@ -15,6 +15,7 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - notes/items/arxiv-org-abs-2502-14382.md: S* treats generation (parallel samples plus debugging) and selection (execution-grounded pairwise picking) as separate stages, because few public tests cannot separate survivors
 - notes/items/gh-swe-agent-swe-agent.md: the retry loop runs several attempts and has a model chooser pick one or a reviewer score them (unmeasured)
 - notes/items/gh-gersteinlab-locagent.md: LocAgent runs two samples per task by default and merges their ranked locations by rank voting; the ensemble effect is not isolated
+- notes/items/arxiv-org-abs-2606-22902.md: a verify-and-escalate cascade picks the first model the grading tests resolve, so the grader is the selector and the score is not deployable (the case to avoid)
 
 ## History
 - 2026-11-16 b55: created from the S* paper note; no idea split a sampling gain into coverage and selection
@@ -22,3 +23,4 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - 2026-11-16 b66: refined with the LocAgent repo study; statement unchanged
 - 2026-11-17 b72: consensus-weighted-self-test-score (technique) attached from the code-model cascade paper; statement unchanged
 - 2026-11-17 b74: codex-pass-at-100-far-above-pass-at-1, generated-test-agreement-raised-pass-at-1 and strong-model-tests-lift-weak-selection (evidence+) and dual-execution-agreement (technique) attached from CodeT; statement unchanged
+- 2026-11-17 b81: refined with the Agent-as-a-Router paper; router-ood-gain-from-grader-cascade (evidence+) attached; statement unchanged

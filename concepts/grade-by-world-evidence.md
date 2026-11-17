@@ -60,6 +60,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2512-23738.md: rule checks read live tool state through owner-supplied functions because the call trace lacked the facts the rule needed; tie the evidence to live state, not the transcript (unmeasured)
 - notes/items/gh-eunomia-bpf-agentsight.md: AgentSight observes what an agent did from outside it, with kernel process, file and TLS events, since the agent's own logs can be incomplete, switched off or wrong
 - notes/items/gh-mitmproxy-mitmproxy.md: mitmproxy's allow_hosts only decides interception, so unlisted hosts tunnel through untouched; an option read as a block list leaves egress open unless blocking is checked (read in code, not run)
+- notes/items/arxiv-org-abs-2611-02383.md: a generated instruction file or brief is checked by its claims against the repository, not by section presence, since a checklist rewards filling headings, not true claims (the note's rule)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -203,3 +204,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b75: evidence attached from Playwright; statement unchanged
 - 2026-11-17 b77: refined with AgentSight; statement unchanged
 - 2026-11-17 b77: refined with mitmproxy; statement unchanged
+- 2026-11-17 b81: refined with the instruction-file template study; heading-coverage-not-intent and checklist-invents-sections (evidence+) attached; statement unchanged

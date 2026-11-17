@@ -38,6 +38,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2606-28436.md: the note judges a model verifier at AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
+- notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026, with no deterministic baseline shown (the case to avoid, unmeasured)
+- notes/items/gh-bubbleptr-awesome-pi.md: live LSP, lint and type-check feedback after edits is listed as a deterministic feedback source, a cheap baseline arm before paying for a separate tester agent (inferred, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -176,3 +178,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b74: llm-monitor-overhead attached as evidence+ from the Cognitive Companion paper; statement unchanged
 - 2026-11-17 f-b70: the two case studies moved out of the Agent READMEs line into the finding context-rule-cases-fewer-violations (verifier b70, log 10817); statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11099): Dockerless line keeps only the note's judgement; the compiled-language half was already stored as evidence
+- 2026-11-17 b81: per-turn-tool-call-rules (technique) attached from Alibaba's skill-up; statement unchanged
+- 2026-11-17 b81: refined with the Awesome Pi index (two lines); statement unchanged
+- 2026-11-17 b81: deterministic-copy-task-scoring (technique) attached from Chroma's context-rot repo; statement unchanged
+- 2026-11-17 b81: normalized-max-over-gold-scoring (technique) attached from the MemoryAgentBench repo; statement unchanged

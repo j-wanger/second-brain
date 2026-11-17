@@ -8,6 +8,7 @@ hubs:
   - {hub: unchecked-verdicts, role: also}
 relations:
   - {to: abstain-when-unsupported, type: supports, why: "an agent can only hedge a limit the tool output discloses"}
+  - {to: summary-hides-the-gap, type: overlaps, why: "shared: text that hides its own incompleteness is taken as complete; differs: this one is a tool's returned text stating caps, that one a summary standing in for dropped context"}
   - {to: grade-by-world-evidence, type: supports, why: "a model verifier reading only the tool's words accepts what they claim; given the facts, it rejects the false answer"}
 ---
 Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly.
@@ -62,3 +63,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b72: refined with Beads; statement unchanged
 - 2026-11-17 b74: refined with RIG; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11325): the gh-wedow-ticket line written as a bare line after History moved into ## Implementations, stray heading text removed; statement unchanged
+- 2026-11-17 b81: overlaps relation added to summary-hides-the-gap (created from CliffCompaction); statement unchanged
+- 2026-11-17 b81: evidence-status-label-pinned (technique) attached from the Awesome Pi index; statement unchanged
+- 2026-11-17 b81: stale-ref-reported-not-refound and hit-test-before-click (technique) attached from vercel-labs/agent-browser; statement unchanged

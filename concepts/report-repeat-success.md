@@ -14,9 +14,11 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - notes/items/arxiv-org-abs-2406-12045.md: tau-bench grades end state deterministically so only model sampling varies, and reports pass^k for k from 1 to the trial count
 - notes/items/arize-com-resources-agent-evals-from-traces.md: 75% success per attempt gives pass@10 near 100% but pass^10 near 5.6% if attempts were independent; real failures correlate, so the tutorial calls it intuition, not an estimator
 - notes/items/arxiv-org-abs-2604-21505.md: same-model samples diverged on 14-28% of pairs, so one run per cell can flip a paired comparison; use repeated cells (inferred for newer models)
+- notes/items/gh-alibaba-skill-up.md: skill-up samples each case N times and labels it flaky if more than one status appeared, its whole stability analysis, with no rate or test (unmeasured)
 
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
 - 2026-11-16 b15: refined with Arize's agent-evals tutorial; statement unchanged
 - 2026-11-16 b26: refined with Orchid; statement unchanged
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
+- 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged

@@ -36,3 +36,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-16 b40: refined with Slack's flaky-test post; statement unchanged
 - 2026-11-16 f-b56: refined with GSE, moved from induce-routines-from-successes with its finding bank-level-skill-evolution-raised-f1 (verifier b56, logs 8541-8545); statement unchanged
 - 2026-11-17 b71: refined with LangMem; statement unchanged
+- 2026-11-17 b81: triage-failures-before-skill-edit (technique) attached from Alibaba's skill-up; statement unchanged

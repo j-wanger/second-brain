@@ -34,6 +34,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/aclanthology-org-p18-1128.md: the paper's recipes treat each system as deterministic; for LLM agents a rerun changes which items succeed, and the paper gives no guidance on run-to-run variance (unmeasured)
 - notes/items/aclanthology-org-p18-1128.md: test items are rarely independent and cross-validation folds overlap, which standard tests ignore; the paper leaves it open and suggests per-fold p-values with replicability analysis (unmeasured)
 - notes/items/swebench-com-bash-only-html.md: publish per-instance outcomes (resolved, cost, calls), not only a rate, so paired tests on discordant items are possible (unmeasured)
+- notes/items/gh-alibaba-skill-up.md: skill-up reports a with/without skill delta as a plain difference of means in pass rate, time and tokens, with no significance test (the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -137,3 +138,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b76: refined with the Hitchhiker's Guide to significance testing; statement unchanged
 - 2026-11-17 b76: second line from the Hitchhiker's Guide (non-independent items); statement unchanged
 - 2026-11-17 b78: refined with the SWE-bench Bash Only board; paired-split-tied-ranked-models (evidence+) attached; statement unchanged
+- 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged

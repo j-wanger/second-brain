@@ -80,3 +80,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 b69: refined with agentpile; statement unchanged
 - 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11307): memory tool line phrased generally; the cell and sign-test framing moved to the project applies file
+- 2026-11-17 b81: router-ood-gain-from-grader-cascade (evidence+) attached from the Agent-as-a-Router paper; statement unchanged

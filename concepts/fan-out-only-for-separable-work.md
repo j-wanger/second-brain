@@ -35,6 +35,8 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - notes/items/arxiv-org-abs-2605-20251.md: a skill or sub-agent that only passes its input through (Wrapper Workflow) adds a hop and nothing else, a named process defect (the case to avoid)
 
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: an audit rubric keeps a separate context only for large unneeded reads, parallel or blind independent work, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one
+- notes/items/cognition-com-blog-swe-grep.md: SWE-grep puts code search in a separate small-model subagent that returns only files with line ranges, so the main model never sees the search trail (a context quarantine)
+
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
 - 2026-11-16 b43: refined with the fold-subagents post; statement widened from parallel sub-agents to any sub-agent context and the handoff cost added (unsigned, minimal rewording); folded-subagent-fewer-calls attached
@@ -57,3 +59,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11110): agent-teams self-claim line moved to single-writer-agents; it says nothing about when splitting pays
 - 2026-11-17 f-b73: verifier b73 (missed item): Lynch's serial-execution failure added; statement unchanged
+- 2026-11-17 b81: refined with Cognition's SWE-grep post; bounded-read-only-search-subagent (technique), parallel-calls-cut-search-turns, retrieval-dominated-first-turn and fast-search-subagent-same-solves-less-time (evidence+) attached; statement unchanged

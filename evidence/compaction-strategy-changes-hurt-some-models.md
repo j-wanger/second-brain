@@ -9,6 +9,8 @@ No compaction strategy beat the agent's own summary: clearing old reasoning cut 
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-31778.md: results sections; the cheaper summarizer was the most damaging change for two of three models; few tasks, one scaffold
+- conflicts with: rule-compaction-beat-llm-summarizer
 
 ## History
 - 2026-11-16 b63: created from the compaction-friendly benchmarks paper
+- 2026-11-17 b81: conflicts-with line added for rule-compaction-beat-llm-summarizer (CliffCompaction), where a rule-based compaction beat an LLM summary

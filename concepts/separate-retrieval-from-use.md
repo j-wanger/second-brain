@@ -82,3 +82,6 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 f-b63: suggested-files-rarely-opened detached (verifier b63, log 9860): project measurement, moved to consumption; statement unchanged
 - 2026-11-17 b74: failed-runs-still-touched-gold-file attached as evidence+ from the trajectory study (2511.00197); statement unchanged
+- 2026-11-17 b81: oracle-shortlist-splits-retrieval-from-confusion (technique), confusion-gap-with-right-tool-present and cited-tool-selection-drops (evidence+) attached from the enterprise tool-routing paper; statement unchanged
+- 2026-11-17 b81: activation-code-proves-read (technique) attached from the progressive-disclosure skills report; statement unchanged
+- 2026-11-17 b81: files-and-ranges-graded-by-f1 (technique) attached from Cognition's SWE-grep post; statement unchanged

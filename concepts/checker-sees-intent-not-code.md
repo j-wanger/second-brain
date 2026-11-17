@@ -45,6 +45,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2603-11078.md: reviewer recall dropped where the needed knowledge lived outside the diff (usability, functional suitability), which argues for giving reviewers intent and interface, not just the diff (no numbers in the note)
 - notes/items/gh-microsoft-playwright.md: Playwright's test-healer prompt tells the agent to fix assertions and expected values until the test passes, or mark it fixme: a tester that weakens tests to go green (the case to avoid)
 - notes/items/arxiv-org-abs-2402-09745.md: a wait oracle that asserts the final values seen in one recording run of the current implementation can encode current behaviour as expected (unmeasured)
+- notes/items/gh-microsoft-playwright-cli.md: a plan, generate, heal loop edits failing tests until they match observed behaviour, and codegen from recorded actions records what the code does, not the intent (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -105,3 +106,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b75: refined with Playwright; statement unchanged
 - 2026-11-17 b78: refined with WEFix; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11215) and b74 (log 11351): CCPM line moved to independent-verifier (shared-plan dependence, not reading the code); the diff-only review line removed, a missing-context failure no idea covers
+- 2026-11-17 b81: refined with microsoft/playwright-cli; statement unchanged

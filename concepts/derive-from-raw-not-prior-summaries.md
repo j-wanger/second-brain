@@ -25,3 +25,4 @@ A writer building new notes reads the raw records, not its own earlier summaries
 - 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged
 - 2026-11-16 b52: evidence attached from the failure-memory study; statement unchanged
 - 2026-11-16 f-b52: lesson-did-not-beat-transcript detached (verifier b52, log 7865): one summary of a raw record says nothing about summaries of summaries; statement unchanged
+- 2026-11-17 b81: never-compact-a-compaction (technique) attached from CliffCompaction; statement unchanged

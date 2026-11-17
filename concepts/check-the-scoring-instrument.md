@@ -196,3 +196,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b70: JNose line moved to the new idea thresholds-need-provenance (verifier b70, log 10850): b70's store_gap said this idea was only the nearest; statement unchanged
 - 2026-11-17 b75: evidence attached from SpecGuard; statement unchanged
 - 2026-11-17 b78: shuffler-ran-first-test-first (evidence+) attached from Node PR 61747; statement unchanged
+- 2026-11-17 b81: heading-coverage-not-intent (evidence+) attached from the instruction-file template study; statement unchanged

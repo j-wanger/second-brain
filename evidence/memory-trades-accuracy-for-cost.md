@@ -16,6 +16,7 @@ When history fits in the window, sending all of it is usually more accurate than
 - conflicts with: rag-ties-full-context
 - notes/items/arxiv-org-abs-2610-30755.md: full context beat all 12 memory systems and raw retrieval on MEME with one reader, by about 20 points
 - notes/items/arxiv-org-abs-2610-07261.md: NP-Bench: routing one fact into a long context did not improve accuracy at 10k-280k tokens, it only saved cost and window space
+- notes/items/gh-hust-ai-hyz-memoryagentbench.md: the repo study restates the paper: RAG wins plain retrieval, long context wins test-time learning and whole-document understanding
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -27,3 +28,4 @@ When history fits in the window, sending all of it is usually more accurate than
 - 2026-11-16 b11: conflicts-with line added for rag-ties-full-context (MemDelta)
 - 2026-11-16 b64: Sources line from the RAW-RAG paper note
 - 2026-11-17 b72: Sources line from NP-Bench
+- 2026-11-17 b81: Sources line from the MemoryAgentBench repo; statement unchanged

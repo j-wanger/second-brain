@@ -17,6 +17,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - notes/items/arxiv-org-abs-2504-15228.md: SICA appends file edits as diffs and periodically folds them back into the file view to keep the KV cache warm (unmeasured)
 - notes/items/arxiv-org-abs-2601-06007.md: Don't Break the Cache breaks the prefix on purpose with a random UUID; a token change early in the prompt killed reuse of everything after it
 - notes/items/arxiv-org-abs-2601-06007.md: the note infers that mid-session content appended as a new message keeps the cached prefix, while editing the system prompt, tool list or earlier turns breaks it (unmeasured)
+- notes/items/arxiv-org-abs-2609-26779.md: any edit to past context forces a re-prefill at 5-6x the cached price, so compaction should change the context rarely, at a threshold, not continuously
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -24,3 +25,5 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-16 b67: refined with the SICA paper; statement unchanged
 - 2026-11-16 b67: refined with Don't Break the Cache; statement unchanged
 - 2026-11-16 b67: refined with Don't Break the Cache; statement unchanged
+- 2026-11-17 b81: history-rewrite-breaks-cache-savings (evidence+) attached from CoACT; statement unchanged
+- 2026-11-17 b81: refined with CliffCompaction; cliff-compaction-at-threshold (technique) and cliff-compaction-cheaper-same-score (evidence+) attached; statement unchanged

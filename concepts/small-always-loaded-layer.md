@@ -52,6 +52,10 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/gh-yamadashy-repomix.md: Repomix's MCP read and grep tools turn a packed repo into an artifact the agent searches on request, not a start-of-session dump (unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: a short global instruction file plus rule files with paths front matter that load only when a matching file is touched (unmeasured)
 - notes/items/gh-wedow-ticket.md: a task tracker stores one markdown file per ticket so an agent greps and reads only the ticket it needs; the README says agents had dumped ten-thousand-character JSONL lines into context (unmeasured)
+- notes/items/arxiv-org-abs-2609-35692.md: the harness forces a pick from the frontmatter index on every task, unlike an optional pull the model must decide on; the note splits on-request into those two forms and logs whether the body was read (inferred reconciliation)
+- bound: notes/items/arxiv-org-abs-2609-35692.md: below about 20 items on-request loading buys little, so cutting always-loaded text beats restructuring it into on-demand pieces (inferred threshold)
+- notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: a memory repo loads a short MEMORY.md each session holding only every-session facts and an index of links; every other entry sits in topic files reached by grep or link (spec only, unmeasured)
+- notes/items/gh-bubbleptr-awesome-pi.md: a pi package, pi-jev-skill-picker, replaces the always-on skill catalog with skill_search and skill_load tools called on request (README description, unverified)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -119,3 +123,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b71: refined with Repomix; statement unchanged
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11319): the gh-wedow-ticket line written as a bare line after History moved into ## Implementations, stray heading text removed; statement unchanged
+- 2026-11-17 b81: refined with the progressive-disclosure skills report (one line, one bound); disclosure-savings-grow-with-library and eager-skill-loading-collapsed-with-size (evidence+), on-demand-skill-success-non-monotonic and small-library-no-disclosure-gain (evidence-) attached; statement unchanged
+- 2026-11-17 b81: refined with the Agent Memory Repo spec; statement unchanged
+- 2026-11-17 b81: refined with the Awesome Pi index; statement unchanged
+- 2026-11-17 b81: binary-serves-version-matched-skill (technique) attached from vercel-labs/agent-browser; statement unchanged

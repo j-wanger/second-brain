@@ -21,3 +21,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged
 - 2026-11-16 b64: exact-cache-key-no-prefix-fallback (technique) attached from the actions/cache study; statement unchanged
 - 2026-11-16 b64: refined with Danjou's CI-for-agents post; statement unchanged
+- 2026-11-17 b81: rewriting-proxy-fails-open (technique) attached from CliffCompaction; statement unchanged
