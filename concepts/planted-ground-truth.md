@@ -27,6 +27,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2606-14066.md: an explorer trained on file and line F1 against reference-patch ranges suggests scoring whether an agent's cited evidence covers planted fault lines, beside catch rate (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2505-03275.md: RAG-MCP's stress test presents one correct tool schema among N distractors, N from 1 to 11,100, and varies the correct tool's position
 - sources/repos/ElliotXinqiWang__PBTbench.md: each problem is checked in a container before use: the ground-truth property test fails on the buggy library and passes once each bug's patch is reversed (unmeasured)
+- sources/repos/MajoRoth__hack-verifiable-environments.md: the Hack-Verifiable Environments repo plants exploits whose use is detectable by construction, so hacking is measured deterministically rather than by judging trajectories afterwards (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -89,3 +90,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b80: refined with RAG-MCP; statement unchanged
 - 2026-11-17 b81: low-overlap-needle-with-labelled-distractors (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
+- 2026-11-17 b98: refined with the Hack-Verifiable Environments repo study; honeypot-files-in-mock-filesystem and readable-source-hides-detection (techniques) attached; statement unchanged

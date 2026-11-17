@@ -8,6 +8,8 @@ At submit, deterministic checks reject an empty patch, unsafe paths, or new test
 
 ## Sources
 - notes/items/gh-msr-orchard-execcritic.md: one repo's submission review; read, not run
+- sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO harness mechanisms bounce empty submissions, hold the first one for a test-contract check and replace a non-applying patch with the live diff
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
+- 2026-11-17 b98: Sources line from the Self-HPO repo study

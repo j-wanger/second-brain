@@ -17,6 +17,7 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - notes/items/gh-metr-task-standard.md: a task may be scored by aggregating a score log of intermediate scores the agent can request any time, the route this idea warns about; the spec forbids defining both that and end scoring (unmeasured)
 - notes/items/arxiv-org-abs-2603-13428.md: SWE-Milestone runs milestones in sequence on one persistent codebase, so each starts from the agent's own earlier work and its regressions count
 - notes/items/anthropic-com-engineering-building-c-compiler.md: with no CI gate, new features kept breaking old ones until a gate came late (observed, no numbers)
+- sources/repos/METR__task-standard.md: second study of the standard: a task may define end scoring or intermediate scoring with aggregation, never both (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from pi-Bench
@@ -34,3 +35,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 b54: good-edits-overwritten attached from TRAJEVAL; statement unchanged
 - 2026-11-16 b65: overlaps relation to the new idea count-only-held-work; statement unchanged
+- 2026-11-17 b98: refined with a second METR task-standard study; statement unchanged

@@ -154,3 +154,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
+- 2026-11-17 b98: perf-harness-doubled-expert-matches (evidence+) attached from the PerfAgent repo; statement unchanged

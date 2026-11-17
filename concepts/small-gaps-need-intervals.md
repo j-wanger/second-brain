@@ -145,3 +145,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b86: refined with EvoAgentX's EvoPrompt table; statement unchanged
 - 2026-11-17 f-fix-b79: refined with the SWE-bench Bash Only note's paired-noise remark (verifier fix-b79, log 12624); paired-split-tied-ranked-models dropped; statement unchanged
 - 2026-11-17 b94: refined with the SWE-PRBench repo note; statement unchanged
+- 2026-11-17 b98: monitor-scores-noisy-between-runs (evidence+) attached from METR inspect-agents; statement unchanged

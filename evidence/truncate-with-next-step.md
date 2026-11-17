@@ -12,6 +12,7 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - notes/items/swebench-com-bash-only-html.md: output over 10,000 characters cut to the first and last 5,000, with a warning to narrow the command
 - sources/repos/EuniAI__ContextBench.md: context-aware mini-SWE-agent config replaces output over 10000 characters with a warning to narrow the command, the first 5000 characters and an elided count
 - sources/repos/BoundaryML__baml.md: describe_command.rs; a soft default budget on an agent-facing CLI, whose marker gives lines shown, the total and the exact budget value that shows everything
+- sources/repos/MITIBM-FastCoder__PerfAgent.md: PerfAgent gso.yaml: same 10000-character cut, advising head, grep or a file
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
@@ -19,3 +20,4 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - 2026-11-17 b78: Sources line from the SWE-bench Bash Only board
 - 2026-11-17 b92: Sources line from the ContextBench repo study
 - 2026-11-17 f-b90: verifier b90 (log 13347): Sources line from BAML's describe CLI, which b90 had filed as the rival technique budget-marker-names-the-flag; that file removed
+- 2026-11-17 b98: Sources line from the PerfAgent repo study

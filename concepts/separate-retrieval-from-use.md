@@ -89,3 +89,5 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b81: activation-code-proves-read (technique) attached from the progressive-disclosure skills report; statement unchanged
 - 2026-11-17 b81: files-and-ranges-graded-by-f1 (technique) attached from Cognition's SWE-grep post; statement unchanged
 - 2026-11-17 b92: refined with the ContextBench repo study; statement unchanged
+- 2026-11-17 b98: memory-step-transition-audit (technique) attached from the RAW-RAG repo study; statement unchanged
+- 2026-11-17 b98: attribute-answer-by-context-ablation (technique) attached from the ContextCite repo study; statement unchanged

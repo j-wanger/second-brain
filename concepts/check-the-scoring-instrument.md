@@ -212,3 +212,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b90: refined with the UTBoost repo; statement unchanged
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b98: grader-timeouts-move-pass-rate (evidence+) attached from the LiveCodeBench repo study; statement unchanged
+- 2026-11-17 b98: first-timed-run-cut-caching-hacks (evidence+) attached from the PerfAgent repo; statement unchanged

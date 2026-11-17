@@ -34,6 +34,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/Fission-AI__OpenSpec.md: user-supplied context and rules reach the agent as fields apart from tool-controlled state; they never count as evidence, never replace the built-in instruction or unblock a blocked state, and conflicts are reported (unmeasured)
 - sources/repos/HKUDS__nanobot.md: only a fresh user message consumed in the current run may change a sustained goal; system, subagent, automation and replayed inputs never grant it (unmeasured)
 - sources/repos/HKUDS__nanobot.md: a subagent's result reaches the parent labelled as an automated report, not a user instruction or approval, and a run stopped at its iteration limit is flagged incomplete (unmeasured)
+- sources/repos/METR__inspect-agents.md: second study of the monitor: only harness-written turn tags mark provenance; reserved tags in agent text are escaped, not stripped, and some monitor models still followed an escaped forged turn (observed, unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -63,3 +64,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-17 b94: refined with the nanobot repo note (two lines); statement unchanged
+- 2026-11-17 b98: refined with a second METR inspect-agents study; statement unchanged

@@ -55,3 +55,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-17 b71: refined with Graphiti; statement unchanged
 - 2026-11-17 b86: refined with EvoAgentX's memory manager; statement unchanged
 - 2026-11-17 b89: Implementations line from the uncut repo note
+- 2026-11-17 b98: rewrite-memory-ops-to-append (technique) attached from the RAW-RAG repo study; statement unchanged

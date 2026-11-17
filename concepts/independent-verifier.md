@@ -220,3 +220,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 f-b84: plan-critic-helped-only-when-stronger and cross-model-review-direction-pass-rates also attached as evidence- (verifier b84, logs 12796, 12810): an independent checker helped only when stronger and hurt a stronger writer; statement unchanged, since it says who should judge, not that any independent judge helps
+- 2026-11-17 b98: withhold-threshold-from-judge (technique) attached from METR inspect-agents; statement unchanged

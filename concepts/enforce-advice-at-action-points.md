@@ -269,3 +269,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the Factory lint plugin repo study
 - 2026-11-17 f-b88: verifier b88 (log 13182): agents-contract Lessons line marked the case to avoid (text rules in the loaded file are what the idea says fail); statement unchanged
+- 2026-11-17 b98: gate-submit-on-budget-used (technique) attached from METR inspect-agents; statement unchanged

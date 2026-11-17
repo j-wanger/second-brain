@@ -261,3 +261,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b91: Implementations line from SWE-Gate
 - 2026-11-17 f-b89: verifier b89 (log 13306): proof-of-green stop-gate line marked the case to avoid instead of unmeasured; statement unchanged
 - 2026-11-17 f-b90: verifier b90 (log 13383): prepush-ci line removed and filed as a Sources line on the technique mutate-owner-confirm-red, whose statement it supports; statement unchanged
+- 2026-11-17 b98: monitor-threshold-gap-indicative (evidence+) attached from METR inspect-agents; statement unchanged

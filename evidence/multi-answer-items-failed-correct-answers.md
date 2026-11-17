@@ -8,6 +8,8 @@ A code benchmark's errata list about 12 problems accepting multiple correct outp
 
 ## Sources
 - notes/items/gh-livecodebench-livecodebench.md: LiveCodeBench ERRATA.md
+- sources/repos/LiveCodeBench__LiveCodeBench.md: second study of the repo: ERRATA.md; the maintainers say no model solves these problems, so comparisons are unaffected
 
 ## History
 - 2026-11-17 b77: created from LiveCodeBench
+- 2026-11-17 b98: Sources line from a second LiveCodeBench repo study

@@ -40,3 +40,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b91: Implementations line from pi-warden
 - 2026-11-17 b91: Implementations line from destructive_command_guard
 - 2026-11-17 f-m-b87: verifier m-b87 (log 13500): litellm line again reports a prompt instruction and names the maintainer, and prepush-ci line again carries its 'must' rule and consequence (CI skips unchecked code), both lost in the m-b87 trim; reworded to fit the 250-word cap; statement unchanged
+- 2026-11-17 b98: refined with the METR inspect-agents repo study; statement unchanged

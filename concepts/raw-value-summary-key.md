@@ -22,6 +22,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo can add extracted user facts as a separate key, merge them into the original key, or replace it; the paper finds fact-augmented keys help
 - bound: notes/items/arxiv-org-abs-2610-30755.md: the authors say rebuilding state from raw windows depends on reader strength, so weaker readers may need more structure (second half the note's inference, unmeasured)
 - notes/items/cognition-com-blog-swe-grep.md: a retrieval subagent returns paths and line ranges, not a free-form summary, which is hard to grade (unmeasured)
+- sources/repos/Litmeb__RAW-RAG.md: second study of the same repo: 128 cosine candidates over raw windows, cross-encoder rerank to 15, optional chronological order for the reader
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -48,3 +49,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-17 f-b64: bound from the RAW-RAG paper (verifier b64, missed item): the authors' stated limit that state reconstruction depends on reader strength; statement unchanged
 - 2026-11-17 b72: governed-cards-beat-raw-fix-records (evidence-) attached from MemGovern; statement unchanged
 - 2026-11-17 b81: refined with Cognition's SWE-grep post; statement unchanged
+- 2026-11-17 b98: refined with a second RAW-RAG repo study; freeze-full-chunks-reembed-tail (technique) attached; statement unchanged
