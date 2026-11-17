@@ -30,6 +30,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO promotes a harness candidate only at +1.0 over the best kept one, with more tasks gained than lost and its mechanism acting at least once; a McNemar p is recorded (unmeasured)
 
 - sources/repos/Human-Agent-Society__reef.md: the compare policy scores candidate and head on the same (task, repeat) pairs and publishes when wins minus losses, or the mean gap, exceed a set margin; floor and none are weaker gates (unmeasured)
+- sources/repos/THU-Agent__continual-harness-evolution.md: a proposer skill demands one mechanism per candidate, no task names, and rules useful to a human on many unfamiliar tasks (unmeasured)
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
 - 2026-11-16 b21: cost-aware-admissibility, prune-set-for-removal, annealed-edit-budget (technique) and regularized-search-gains-in-and-out, unregularized-search-overfit-evolve-set (evidence+) attached at creation
@@ -70,3 +71,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b98: refined with the Self-HPO repo study; statement unchanged
 - 2026-11-17 f-b96: measurement-words clause of the Hermit line moved to the new idea optimizer-prompts-omit-measurement, with an overlaps relation (verifier b96, log 14058); the INV/DOM split stays here; statement unchanged
 - 2026-11-17 f-b98: Self-HPO line limited to what the repo note says (verifier b98, log 14259): 'one run per candidate, margin not checked against noise' came from the paper note, not this source; statement unchanged
+- 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged

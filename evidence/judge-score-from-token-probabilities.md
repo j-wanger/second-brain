@@ -8,7 +8,11 @@ Constrain the judge to answer with a single token (1 or 2, Yes or No, 1 to 5) an
 
 ## Sources
 - sources/repos/ArjunPanickssery__self_recognition.md: prompts.py and experiments.py; the repo states no numbers in text (unmeasured)
+- sources/repos/TIGER-AI-Lab__StopLoss.md: a stop monitor's failure score is the softmax over next-token logits of the first tokens of CONTINUE, DELIVER and ABORT, read at ABORT, with no generation; unmeasured
+- sources/repos/TianyuCodings__S1-Arena.md: local models answer in one forward pass ending at the answer slot; label-token log-probabilities, with equal-length padded labels past 26 options and yes/no case variants summed, are softmaxed; unmeasured
 
 ## History
 - 2026-11-17 b88: created from the self-recognition paper's code repo
 - 2026-11-17 f-b88: verifier b88 (log 13204): moved from independent-verifier to judge-eval-by-signal-to-noise, whose statement names scoring continuously as a way to raise the ratio; it neither separates maker from judge nor measures the checker
+- 2026-11-17 b106: Sources line from the StopLoss repo; statement unchanged
+- 2026-11-17 b106: Sources line from the S1-Arena repo study; statement unchanged

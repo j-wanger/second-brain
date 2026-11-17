@@ -28,6 +28,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/arxiv-org-abs-2505-03275.md: RAG-MCP's stress test presents one correct tool schema among N distractors, N from 1 to 11,100, and varies the correct tool's position
 - sources/repos/ElliotXinqiWang__PBTbench.md: each problem is checked in a container before use: the ground-truth property test fails on the buggy library and passes once each bug's patch is reversed (unmeasured)
 - sources/repos/MajoRoth__hack-verifiable-environments.md: the Hack-Verifiable Environments repo plants exploits whose use is detectable by construction, so hacking is measured deterministically rather than by judging trajectories afterwards (unmeasured)
+- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py asks a model judge for the rank of the first retrieved memory supporting the gold answer, scored 1/log2(rank+1) within top K, rather than matching planted IDs (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -91,3 +92,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b81: low-overlap-needle-with-labelled-distractors (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
 - 2026-11-17 b98: refined with the Hack-Verifiable Environments repo study; honeypot-files-in-mock-filesystem and readable-source-hides-detection (techniques) attached; statement unchanged
+- 2026-11-17 b106: refined with the MemConflict repo; statement unchanged

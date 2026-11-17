@@ -33,6 +33,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's MAP-Elites keeps the best config per cell of binned behaviour features, mutates a random elite, and samples a fresh random config with probability 0.2
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: one selection variant keeps up to three validation-good branches, prefers the less-explored parent, and changes the champion only on a strict validation gain (unmeasured)
+- sources/repos/THU-Agent__continual-harness-evolution.md: a memory-system proposer is told parameter sweeps almost always regress or tie, and a candidate differing from its base only in constants must be rewritten with a new mechanism (unmeasured)
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
 - 2026-11-16 b6: refined with GEPA; statement unchanged; per-instance Pareto selection as a second archive design
@@ -84,3 +85,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 b94: refined with the AFlow repo note; statement unchanged; shuffle-and-vote-selector created for independent-verifier
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study
 - 2026-11-17 f-b94: AFlow repository line removed (verifier b94, log 13803): it restated the parent rule stored as uniform-plus-softmax-parent-pick, and AFlow is already a counted line; the b94 History line's shuffle-and-vote note concerns independent-verifier, not this idea; statement unchanged
+- 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
