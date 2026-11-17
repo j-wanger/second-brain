@@ -8,6 +8,8 @@ Calibrating rule checks before use: on 455 development patches all 1,010 complia
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-07757.md: RepoNormBench; the docs check only sees whether docs changed; the note proposes the same protocol (known-good must pass, planted must fail, name each miss's class)
+- sources/repos/SYSUSELab__RepoNorm.md: docs/reproduction.md: 455 patches, 1,351 checks; 1,010 compliant passed, 302 violating failed, 39 violating passed
 
 ## History
 - 2026-11-16 b33: created from RepoNorm
+- 2026-11-17 b104: Sources line from the RepoNorm repo study

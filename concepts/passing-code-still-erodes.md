@@ -39,6 +39,7 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/arxiv-org-abs-2601-21276.md: agents duplicating code by meaning is silent technical debt that line and complexity metrics miss and reviewers do not push back on (the authors' framing, unmeasured)
 - bound: notes/items/arxiv-org-abs-2604-06373.md: a pilot on generated projects under 1k lines gave almost no design findings, so the signal may need larger projects to appear (pilot, unquantified)
 - notes/items/gh-marabesi-smelly-test.md: log a deterministic test-smell count (conditional logic, sleeps) per generated test file beside mutant kill rate, which stays the primary grade, since smells link weakly to defects (proposed)
+- sources/repos/SKYLENAGE-AI__SWE-CI.md: SWE-CI judges agents on staying correct across up to 20 CI rounds, since good maintenance also lowers the cost of staying correct later (design rationale, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -89,3 +90,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b79: working-agent-projects-carried-design-issues and agent-project-issues-duplication-complexity (evidence+) attached, and a bound line added, from the design-issues study of AI IDE-built projects; statement unchanged
 - 2026-11-17 b80: refined with smelly-test; statement unchanged
 - 2026-11-17 f-b75: agent-prs-add-tests-skip-cleanup detached and dropped (verifier b75, log 11571): it measures per-PR test edits, not erosion; statement unchanged
+- 2026-11-17 b104: Implementations line from the SWE-CI repo study; statement unchanged

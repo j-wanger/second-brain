@@ -8,6 +8,8 @@ For a change, join its added lines with a coverage report of the full suite at t
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-18057.md: find-diff-coverage.py joins added file:line against Cobertura XML, matching paths by longest suffix; a passing suite says nothing if no test runs the changed lines
+- sources/repos/SageSELab__Agentic-Pull-Request-Test-Coverage.md: reverse-test-patch.py keeps only test-file chunks, so coverage runs with and without the agent's tests give diff coverage before and after
 
 ## History
 - 2026-11-16 b13: created from the agentic PR coverage study
+- 2026-11-17 b104: Sources line from the agentic PR coverage repo study

@@ -43,6 +43,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/MykytaStel__repopilot.md: each RepoPilot finding given to an agent carries an evidence card with source, scope and a Limits line saying what static evidence cannot prove (unmeasured)
 - sources/repos/MykytaStel__repopilot.md: an MCP tool result over 1 MiB becomes a small in-band error naming how to narrow the call (filters, offset and limit, compact detail), and every result carries the workspace revision (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a truncated tool result is followed by a notice to paginate or filter, else tell the user results may be incomplete; truncated file reads are retried in smaller chunks (unmeasured)
+- sources/repos/SWE-agent__SWE-agent.md: a command with empty output returns a message that it ran successfully and produced no output, so silence is not read as failure (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -83,3 +84,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b99: refined with the RepoPilot repo study (evidence cards); statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study (result bound); statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b104: refined with the SWE-agent repo study; statement unchanged

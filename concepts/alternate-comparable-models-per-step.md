@@ -12,6 +12,8 @@ Switching between two models of similar strength across the steps of one agent r
 
 ## Implementations
 - sources/repos/OpenAgentEval__SWE-ABS.md: a vendored mini-swe-agent post switches GPT-5 and Sonnet 4 at random each step, and alternates them on the full set
+- sources/repos/SWE-agent__mini-swe-agent.md: roulette.py picks one configured model at random on every call, or interleaves them; the docs link the switching post, with no numbers in the repo
 
 ## History
 - 2026-11-17 b100: created from the SWE-ABS repo study (vendored mini-swe-agent posts); no idea covered mixing models within one run
+- 2026-11-17 b104: refined with the mini-swe-agent repo study; statement unchanged

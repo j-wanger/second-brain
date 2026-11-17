@@ -70,6 +70,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: memory consolidation keeps the index as one-line pointers of about 150 characters under a line cap and about 25KB, with content only in topic files (unmeasured)
 - sources/repos/PrimeFoldTools__Andon.md: a prompt-submit hook injects the memory index once per session, capped at 8000 bytes on whole lines, with a pointer to the file for the rest (unmeasured)
 - sources/repos/PromtEngineer__context-rot-lab.md: in place of a 100-tool catalog the agent gets 6 core tools and search_tools, whose keyword matches (up to 5) become callable on the next turn (unmeasured)
+- sources/repos/SYSUSELab__RepoNorm.md: RepoNorm tells the agent to read the start file once, consult rules for the affected area, and check compliance with the repository's own checks, since reading a rule is not satisfying it (unmeasured)
+
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
 - 2026-11-15 b1: refined from MemGPT; added "fetched on request", since MemGPT shows the other half of the idea (lookup instead of preload) and its limit (weak models stop looking)
@@ -159,3 +161,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b102: refined with the Andon repo study; statement unchanged
 - 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged
 - 2026-11-17 f-b96: Hermit line marked bound: (verifier b96, log 14042): agents mostly not fetching on request is a case where this idea fails, not an instance; statement unchanged
+- 2026-11-17 b104: refined with the RepoNorm repo study; statement unchanged
