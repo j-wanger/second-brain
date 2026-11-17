@@ -128,3 +128,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b75: evidence attached from Playwright; statement unchanged
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
 - 2026-11-17 b78: refined with Google's mutation testing in code review study; mutant-exposure-raised-tests (evidence+) attached; statement unchanged
+- 2026-11-17 b79: all-missed-lines-at-once (technique) attached from TestForge; statement unchanged

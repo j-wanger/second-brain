@@ -51,3 +51,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
 - 2026-11-17 b74: agent-prs-more-semantic-redundancy (evidence+) and max-similarity-redundancy-score (technique) attached from the agent PR redundancy study; statement unchanged
 - 2026-11-17 b74: undefined-reference-dominates-ai-correctness-issues attached as evidence+ from the AI commit debt study; statement unchanged
+- 2026-11-17 b79: earlier-tests-shown-beat-ask-different (evidence+) attached from the ULT benchmark paper; statement unchanged

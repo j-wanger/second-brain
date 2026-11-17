@@ -55,3 +55,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged
 - 2026-11-17 b74: hidden-state-probe-proxy-labels attached as evidence+ from the Cognitive Companion paper; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11431): Cognitive Companion probe recorded as a case-to-avoid line instead of an evidence+ finding; statement unchanged
+- 2026-11-17 b79: pool-reports-until-no-new-bug (technique) attached from the CAT web-app testing benchmark; statement unchanged

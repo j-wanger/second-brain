@@ -31,6 +31,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arxiv-org-abs-2511-00197.md: the study reads logged trajectories, segmented into diagnosis, reproduction, hypothesis, implementation and verification phases, to show signal beyond pass or fail (nine runs hand-read)
 - notes/items/gh-gmatht-pi-deadloop.md: log loop counters (repeated identical calls, repeated reads) per run to learn whether agents actually loop before building an intervention (unmeasured)
 - notes/items/arxiv-org-abs-2505-08638.md: TRAIL gives about 20 leaf error categories in three branches (reasoning, system execution, planning and coordination) as a ready label set, but its labels drift even in its own ground truth
+- notes/items/arxiv-org-abs-2609-00081.md: CAT names three testing-agent failure patterns from traces: mirage reasoning (explaining away visible evidence), insufficient interaction coverage, and spec hallucination (own priors treated as requirements); no shares given
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -63,3 +64,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b75: refined with pi-deadloop; statement unchanged
 - 2026-11-17 b76: refined with TRAIL; statement unchanged
 - 2026-11-17 b78: failed-ci-logs-showed-no-cleanup-errors (evidence+) attached from the Node fs.rm docs study; statement unchanged
+- 2026-11-17 b79: refined with the CAT web-app testing benchmark; statement unchanged

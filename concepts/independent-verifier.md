@@ -199,3 +199,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b75: refined with the Jules critic post; statement unchanged
 - 2026-11-17 b75: refined with narc; per-test-assertion-accounting attached; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11215): CCPM same-analysis test stream line moved here from checker-sees-intent-not-code as the case to avoid; statement unchanged
+- 2026-11-17 b79: replay-reported-bug-to-confirm (technique) attached from the CAT web-app testing benchmark; statement unchanged

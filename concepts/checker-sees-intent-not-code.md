@@ -45,6 +45,8 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2603-11078.md: reviewer recall dropped where the needed knowledge lived outside the diff (usability, functional suitability), which argues for giving reviewers intent and interface, not just the diff (no numbers in the note)
 - notes/items/gh-microsoft-playwright.md: Playwright's test-healer prompt tells the agent to fix assertions and expected values until the test passes, or mark it fixme: a tester that weakens tests to go green (the case to avoid)
 - notes/items/arxiv-org-abs-2402-09745.md: a wait oracle that asserts the final values seen in one recording run of the current implementation can encode current behaviour as expected (unmeasured)
+- notes/items/arxiv-org-abs-2503-14713.md: TestForge filters generated tests that fail on the real code before scoring, which assumes the code is correct; the authors admit the oracle problem (the case to avoid)
+- notes/items/arxiv-org-abs-2508-00408.md: ULT counts a generated test correct when it passes on the original function, so the code under test is its own oracle (the case to avoid)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -105,3 +107,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b75: refined with Playwright; statement unchanged
 - 2026-11-17 b78: refined with WEFix; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11215) and b74 (log 11351): CCPM line moved to independent-verifier (shared-plan dependence, not reading the code); the diff-only review line removed, a missing-context failure no idea covers
+- 2026-11-17 b79: refined with TestForge; statement unchanged
+- 2026-11-17 b79: refined with the ULT benchmark paper; statement unchanged
+- 2026-11-17 b79: requirement-oracles-leaned-to-intent (evidence+) and score-oracle-against-intent-and-code (technique) attached from the business-requirements oracle pilot; statement unchanged

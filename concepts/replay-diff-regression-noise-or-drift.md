@@ -11,6 +11,8 @@ When replaying recorded agent runs to catch regressions, tell a true regression 
 
 ## Implementations
 - notes/items/gh-lloydjf-ratchet.md: Ratchet replays each contested pair once more with the unchanged parent skill to catch noise, and runs a web search for whether a world fact moved before a difference counts (unmeasured)
+- notes/items/arxiv-org-abs-2607-09996.md: Who&When Pro replays a run's recorded prefix from a content-addressed tool cache, since re-running from scratch drifts before the point of interest and adds label noise (authors' statement, unmeasured)
 
 ## History
 - 2026-11-17 f-b68: created (verifier b68, missed items at log 10598): b68's store_gap said no idea covers separating a regression from a changed world fact when replaying recorded runs, which makes the outcome new
+- 2026-11-17 b79: refined with Who&When Pro; statement unchanged

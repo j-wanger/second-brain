@@ -29,6 +29,7 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: the model's built-in description says create overwrites while the reference handler errors on an existing file; the docs call both valid, so results can vary with the model's guess unless one behaviour is pinned (inferred, unmeasured)
 Implementations
 - notes/items/arxiv-org-abs-2606-15376.md: the authors attribute a tool-table gain to the list acting as a checklist, a tool's name (list_service_ports) suggesting a check the agent would not otherwise make (unmeasured attribution)
+- notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -53,3 +54,4 @@ Implementations
 - 2026-11-17 b74: terminal-only-tools-cost-by-model and string-replace-beat-diff-edits attached from Lita; statement unchanged
 - 2026-11-17 b75: refined with CoAgent; statement unchanged
 - 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
+- 2026-11-17 b79: refined with chrome-devtools-mcp; address-elements-by-snapshot-uid and events-bucketed-per-navigation (technique) attached; statement unchanged

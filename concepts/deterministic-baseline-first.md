@@ -38,6 +38,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2606-28436.md: the note judges a model verifier at AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
+- notes/items/arxiv-org-abs-2607-09996.md: since model judges' error-type labels are mostly wrong and biased toward reasoning, feed a grader or reflective optimizer deterministic per-item outcomes, not a judge's causal story (the note's inference)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -176,3 +177,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b74: llm-monitor-overhead attached as evidence+ from the Cognitive Companion paper; statement unchanged
 - 2026-11-17 f-b70: the two case studies moved out of the Agent READMEs line into the finding context-rule-cases-fewer-violations (verifier b70, log 10817); statement unchanged
 - 2026-11-17 f-b72: verifier b72 (log 11099): Dockerless line keeps only the note's judgement; the compiled-language half was already stored as evidence
+- 2026-11-17 b79: regex-first-then-model-classify (technique) attached from the AIDev dataset paper; statement unchanged
+- 2026-11-17 b79: refined with Who&When Pro; statement unchanged

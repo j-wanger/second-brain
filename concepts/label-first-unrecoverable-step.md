@@ -27,3 +27,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-16 b51: decisive-error-before-lock-in-before-signal (evidence+) and recoverability-replay (technique) attached from Failure as a Process; statement unchanged
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-17 b76: refined with Who&When; statement unchanged
+- 2026-11-17 b79: inject-failure-into-passing-run (technique), whole-trace-read-beat-stepwise (evidence+), judges-name-symptom-not-cause, attribution-falls-with-trace-length and gold-answer-pulled-judge-to-symptom (evidence-) attached from Who&When Pro; statement unchanged

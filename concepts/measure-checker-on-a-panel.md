@@ -59,6 +59,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2511-00197.md: gold-patch localisation is a poor grader of fixes, since only about 27% of successful patches touch the gold function; grade with hidden tests instead (unmeasured advice)
 - notes/items/arxiv-org-abs-2610-35297.md: the authors note test smells and coverage do not measure fault detection, which argues for scoring a suite by the planted bugs it catches (unmeasured here)
 - notes/items/arxiv-org-abs-2505-08638.md: TRAIL's location and joint accuracy count only recall, so a judge naming extra spans is never penalized and one that sprays many pairs scores higher (inferred from the code, unmeasured)
+- notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies: soundness (accepts every correct test) and completeness (rejects mutated outputs) (position paper, unmeasured)
+- notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -238,3 +240,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b78: coverage-high-assertions-wrong (evidence+) attached from TESTEVAL; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11273): Trail of Bits instruction-file line moved here from mutate-owner-confirm-red; statement unchanged
 - 2026-11-17 f-b73: verifier b73 (log 11289): second Dodds line removed; the first already states both failure modes
+- 2026-11-17 b79: state-field-coverage (technique), state-coverage-tracks-oracle-moderately and state-coverage-selection-lost-to-statement (evidence+) attached from the State Field Coverage paper; statement unchanged
+- 2026-11-17 b79: refined with the Intent Formalization paper; completeness-check-caught-expert-mislabels (evidence+) attached; statement unchanged
+- 2026-11-17 b79: intent-mutation (technique) and intent-mutants-mostly-valid (evidence+) attached from the intent-based mutation testing paper; statement unchanged
+- 2026-11-17 b79: refined with the business-requirements oracle pilot; statement unchanged
+- 2026-11-17 b79: testers-sense-fault-miss-defect (evidence+) attached from the CAT web-app testing benchmark; statement unchanged

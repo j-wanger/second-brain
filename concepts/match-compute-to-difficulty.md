@@ -38,3 +38,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 b74: small-model-learned-when-to-ask (evidence+) and ask-expert-tool (technique) attached from SWE-Protege; statement unchanged
 - 2026-11-17 b75: child route-on-early-turn-evidence created from SWE-Router; statement unchanged
 - 2026-11-17 b75: refined with goose; statement unchanged
+- 2026-11-17 b79: fix-structure-predicted-task-success (evidence+) attached from the issue-resolution difficulty paper; statement unchanged

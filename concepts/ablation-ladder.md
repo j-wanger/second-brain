@@ -140,3 +140,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b78: loaded-but-inert-control-arm (technique) attached from the agent_summary gist; statement unchanged
 - 2026-11-17 b78: same-model-untargeted-control (technique) attached from TESTEVAL; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (missed item): Implementations line from the Repomix note; statement unchanged
+- 2026-11-17 b79: irt-ablation-split-credit (evidence+) attached from Fluid Benchmarking; statement unchanged

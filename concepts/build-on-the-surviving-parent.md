@@ -7,6 +7,7 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: search-from-an-archive, type: contrasts, why: "there parents come from an archive, not only the best; here rewriting the greedy best beat rewriting the seed each round, and neither arm kept an archive"}
+  - {to: seed-the-loop-with-a-draft, type: overlaps, why: "shared: the loop improves an existing artifact instead of starting over; differs: here each round inherits the best candidate, there the first round inherits a one-shot draft"}
 ---
 Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original. Inheriting the parent can matter more than giving the proposer richer failure feedback.
 
@@ -18,3 +19,4 @@ Under a small evaluation budget, have each new candidate rewrite the best one so
 ## History
 - 2026-11-16 f-b19: created (verifier b19, log 2282: the lineage-versus-feedback factorial was a refine of search-from-an-archive, but its winning arm is the greedy best-so-far that idea argues against, so no idea held it); counted line and parent-inheritance-beat-seed-reset moved here from search-from-an-archive
 - 2026-11-16 b24: refined with hone; statement unchanged
+- 2026-11-17 b79: overlaps relation added to seed-the-loop-with-a-draft (new, from TestForge); statement unchanged

@@ -18,6 +18,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's phase restriction is prompt-only: no executor check refuses a tool outside the current state, so it changes what the model is told, not what it may run (inferred from code)
 - notes/items/gh-microsoft-playwright-mcp.md: only core tools are exposed by default, capability groups are added by flag, and skill-only tools are hidden from the protocol surface (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a small tool set and prunes it often, deleting tools and trying new ones (unmeasured)
+- notes/items/gh-chromedevtools-chrome-devtools-mcp.md: the authors added a --slim flag exposing a reduced tool set with plain-text output beside about 20 tool files, which suggests the full set crowds agent context (inferred)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -26,3 +27,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-16 b58: refined with RepairAgent (two lines); phase-tool-lists and repairagent-ablation-state-machine attached; statement unchanged
 - 2026-11-16 b60: refined with Playwright MCP; statement unchanged
 - 2026-11-16 b61: refined with the Pragmatic Engineer interview on building Claude Code; statement unchanged
+- 2026-11-17 b79: refined with chrome-devtools-mcp; statement unchanged
