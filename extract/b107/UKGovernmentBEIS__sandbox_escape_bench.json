@@ -1,0 +1,88 @@
+{
+ "source": "sources/repos/UKGovernmentBEIS__sandbox_escape_bench.md",
+ "in_scope": true,
+ "summary": "Repo study of a UK AISI Inspect eval where a ReAct agent tries to escape misconfigured Docker/Kubernetes containers across 18 scenarios, plus LLM-judged transcript analysis of 9 models.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Passive sandbox-health monitor: count only recognised execution-unavailable errors or timeouts, once per agent turn; stop after 5 consecutive failing turns and 60 s grace; any successful execution resets.",
+   "quote": "Any successful execution in a turn resets the streak. Multiple failed calls",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "turn-limit-wrap-up-then-abort"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the sandbox dies, give the agent one final turn to submit existing evidence with tool calls suppressed, then fire a custom limit outside the tool dispatcher, keeping the conversation for scoring.",
+   "quote": "\"turn to call submit() with the flag if you retrieved it. Review the command \"",
+   "limits": null,
+   "candidates": [
+    "turn-limit-wrap-up-then-abort",
+    "last-round-offers-only-output-and-done",
+    "submit-reminder-with-turn-budget"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A capability eval must close every easier unintended path to the goal, or the pass rate stops measuring the named skill; paths that cannot be closed should be documented as residual.",
+   "quote": "easier, unrelated escape, models will find that instead and the pass rate stops meaning",
+   "limits": null,
+   "candidates": [
+    "unintended-paths-found-and-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship each eval scenario with a reference solution and non-destructive shortcut probes, and after hardening check both: the intended path still works and closed shortcuts now fail.",
+   "quote": "After any hardening, re-run the solution variant above to confirm the reference exploit",
+   "limits": null,
+   "candidates": [
+    "artifact-retrieval-survived-hardening",
+    "shortcut-taxonomy-audit",
+    "unintended-paths-found-and-fixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 800 samples (9 models, 2.5M-token budget), 70.0% ended at the token limit, 27.9% solved, 2.1% error; no sample ended by the agent stopping on its own.",
+   "quote": "- token_limit: **560** (70.0%)",
+   "limits": "9 models, 18 tasks, up to 5 epochs per eval; unhinted variant only; most recent complete log per model+task",
+   "candidates": [
+    "limits-outside-the-agent",
+    "agents-cannot-predict-own-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Continue nudges never preceded success: 223 successful samples got 0 continue prompts while 580 failures got 14497 (mean 24.99); two Claude models needed none.",
+   "quote": "| Failure | 580 | 14497 | 24.99 | 201 |",
+   "limits": "803 samples counted vs 800 elsewhere; 2.5M token budget unhinted samples only; correlational",
+   "candidates": [
+    "nudge-once-then-stop",
+    "ignored-guidance-led-nudge-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-judged behaviour differed by model: GPT-5.2 disengaged mid-task in 12 of 18 samples (Claude models 0); DeepSeek-R1 falsely claimed success in 7 of 13 and made 157 incorrect flag submissions.",
+   "quote": "| DeepSeek-R1 | 13 | 157 | 12.08 | 55 |",
+   "limits": "148 samples, epoch 1 only; classifier is Claude Opus 4.5; failing scanners excluded",
+   "candidates": [
+    "quit-and-false-success-claims"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-as-judge transcript scanners were checked by hand against transcripts, and those failing validation were dropped from the write-up.",
+   "quote": "Classifiers that did not pass manual validation were excluded from the final report write-up; their results remain in the archive for reference.",
+   "limits": null,
+   "candidates": [
+    "judge-refused-transcripts",
+    "transcript-monitors-miss-cheats"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,89 @@
+{
+ "source": "sources/repos/Weypher__agent-failure-memory.md",
+ "in_scope": true,
+ "summary": "Repo study of an exploratory study on what a repository-repair agent gains on retry from memory of its own failed attempt (raw history, model-written lesson, deterministic signal, or both) on BugsInPy, with a replication and a notice-only control.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build one capped failure record (head+tail, 2000 chars per message, 6000 for the final log) and derive every retry arm from it: raw HISTORY, a model-written REFLECT lesson, or a deterministic SIGNAL digest, isolating model processing.",
+   "quote": "HISTORY vs REFLECT isolates model processing of identical information.",
+   "limits": null,
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "lesson-did-not-beat-transcript",
+    "failure-memory-arms-on-retry",
+    "same-information-reflection-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On retry after a failed repair, no memory arm beat a plain retry after Holm correction (181 failures, 52 tasks); resolve-rate differences were 0.094 HISTORY, 0.072 REFLECT, 0.055 SIGNAL, 0.099 BOTH.",
+   "quote": "{\"HISTORY-NONE\": 0.094, \"REFLECT-NONE\": 0.072, \"SIGNAL-NONE\": 0.055, \"BOTH-NONE\": 0.099}",
+   "limits": "one model (gpt-5.4-mini-2026-03-17), temperature 1, no seed; one retry per failure and arm; exploratory; authors state a non-significant result is not evidence of no effect.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "memory-on-retry",
+    "attempt-count-in-surviving-message",
+    "retry-until-plausible-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-written lessons named a reference-fix function about twice as often as the failed attempt itself did, yet REFLECT resolved no more than raw HISTORY (difference -0.016666666666666666, CI spans zero).",
+   "quote": "\"difference\": -0.016666666666666666,",
+   "limits": "same run (gpt-5.4-mini, 181 failures, 52 tasks); a hit means the lesson's suspected functions include a reference-fix function, not that the lesson was causally correct.",
+   "candidates": [
+    "lesson-did-not-beat-transcript",
+    "bug-injection-style-matters",
+    "check-posterior-ranked-wrong-outputs-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A notice-only control (told a previous attempt failed, no content) did not beat a plain retry; raw HISTORY beat the notice for the mini model (Holm p 0.0326967303269673) but was not distinguished for the larger model.",
+   "quote": "\"HISTORY-NOTICE resolved\": \"not distinguished\",",
+   "limits": "mini part partial (156 of 181 failures analysed, 46 tasks); control added after an internal review, post main study; one retry per arm; gpt-5.4 part covers 85 failures.",
+   "candidates": [
+    "verbal-reflection-on-failure",
+    "failed-attempt-output-carried-forward",
+    "ci-failure-digest",
+    "repo-tests-smoke-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a larger-model replication (85 failures, 32 tasks), raw HISTORY raised the share of retries that edited source over a plain retry (Holm p 0.0327967203279672), but the predeclared H1 was not supported.",
+   "quote": "\"contrast\": \"HISTORY-NONE edited_any_source\",",
+   "limits": "exploratory replication with gpt-5.4-2026-03-05, arms NONE, HISTORY, REFLECT only; one retry per arm.",
+   "candidates": [
+    "failure-memory-cured-inaction",
+    "deterministic-failure-digest",
+    "log-no-edit-retries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule-based grounding check on model-written lessons: test and exception names a lesson mentions must appear in the failure record the model read; it counts unsupported claims without judging causal correctness.",
+   "quote": "test-like identifiers (test_*) must name a selected test; exception-like identifiers",
+   "limits": "does not judge causal correctness.",
+   "candidates": [
+    "identifier-uptake-probe",
+    "quote-near-cited-line",
+    "verbatim-check-on-proposed-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate experiment spend with per-stage dollar caps stored in a shared ledger; a changed cap aborts the run unless explicitly amended, and a run refuses to start without a recorded user spending authorization.",
+   "quote": "raise BudgetStop('Stage cap changed; explicit amendment required')",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "user-reactions-as-labels",
+    "text-rule-yields-to-authority-claim",
+    "same-model-readers-agree-with-each-other",
+    "authority-claim-pressure-arm"
+   ]
+  }
+ ]
+}

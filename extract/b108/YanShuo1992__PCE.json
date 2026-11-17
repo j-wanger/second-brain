@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/YanShuo1992__PCE.md",
+ "in_scope": true,
+ "summary": "Repo study of Population-Centered Evolution, a self-improving coding-agent loop that evolves the harness with a fixed model and adds a distill agent contrasting population members' rollouts on one instance; no measured results in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before improving a parent's harness, a distill agent reads all population members' rollouts on the same instance, solved ones first, contrasts solved against failed, and returns one harness-level evolution point prepended to the diagnose prompt.",
+   "quote": "what did the solved rollouts do that the failed ones did not?",
+   "limits": null,
+   "candidates": [
+    "contrast-runs-as-edit-signal",
+    "diagnosed-problem-statement-then-self-edit",
+    "short-titled-lesson-items"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Let code do the counting and the model do the reading: compute outcome tallies from run data, print them beside the model's observation, and tell the model not to restate counts.",
+   "quote": "Do NOT restate the tally here. A count computed from the run is printed",
+   "limits": null,
+   "candidates": [
+    "matched-frozen-agent-baseline",
+    "paper-counterfactual-code-single-judge",
+    "weight-tasks-not-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contrastive pairing in self-improvement: when a parent drew a failed instance that another member solved, fill the second improvement slot with a member that solved it, so diagnosis sees failing and succeeding rollouts of the same task.",
+   "quote": "second slot := {_m}, which solved it",
+   "limits": null,
+   "candidates": [
+    "self-improvement-gain-tracks-base-model",
+    "practice-on-self-made-tasks",
+    "paired-peer-transcripts-for-reflector",
+    "diagnosis-beats-random-requests",
+    "retained-proposals-task-specific"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix the evolvable surface with an allowlist and a forbidden list (prompts, evaluation, LLM loop, outer loop); a self-improvement child whose diff touches anything else is excluded from the archive.",
+   "quote": "edits outside the evolvable surface: ",
+   "limits": null,
+   "candidates": [
+    "learner-cannot-loosen-own-limits",
+    "freeze-the-evolvable-surface",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness-owned truncation retry: a reply cut at max_tokens without a complete tool call is not treated as finished; keep the partial text and ask for just the single next tool call, under a per-episode budget.",
+   "quote": "Your previous reply was cut off at the output token limit before it contained a",
+   "limits": null,
+   "candidates": [
+    "continuation-past-output-limit-raised-score",
+    "continue-truncated-reply-by-prefill",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clip long tool output: over 10000 characters, show the first 5000 and last 5000, the elided count, and a hint to use head, tail, sed or a narrower pattern.",
+   "quote": "The output of your last command was too long.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "truncate-with-next-step",
+    "head-tail-cut-memory-writer-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prevent answer leaks in self-improving agent runs: delete eval scripts that embed the gold test patch, map code hosts and search engines to 127.0.0.1 in agent containers, and seal package indexes after setup with a resolution check.",
+   "quote": "eval.sh removed, they embed the gold test patch",
+   "limits": null,
+   "candidates": [
+    "network-block-held-hook-ignored",
+    "online-rate-plus-offline-benchmark",
+    "optimizer-sees-aggregates-only"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The distill prompt warns that an attempt is not a fix (a function that never fires, a no-op threshold, an ignored instruction) and asks for the line that makes existing handling fire. (unmeasured)",
+   "quote": "attempt is not a fix: a member can add a function that never fires, a threshold whose value makes it",
+   "limits": null,
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "embedding-pick-added-little",
+    "diff-filter-scope",
+    "actionability-filter-beat-llm-judge"
+   ]
+  }
+ ]
+}

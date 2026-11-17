@@ -1,0 +1,78 @@
+{
+ "source": "sources/repos/UKGovernmentBEIS__optstop.md",
+ "in_scope": true,
+ "summary": "Repo study of optstop, a UK AISI package for Bayesian optimal stopping of LLM evaluations via inspect_ai's EarlyStopping hook, with validation of early-stopping bias.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Stop evaluation runs adaptively once the score estimate is statistically settled, saving API cost and time without changing the conclusion.",
+   "quote": "Optimal stopping helps you **stop evaluating intelligently** when you have enough data, potentially saving substantial API costs and evaluation time, whilst maintaining statistical validity and reliability.",
+   "limits": null,
+   "candidates": [
+    "stop-repeats-on-the-decision",
+    "stop-losers-early",
+    "early-stop-pays-above-break-even"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An eval-loop hook re-runs Bayesian inference per grouping every 10 completed samples (reanalysis_interval) and skips remaining trials for groupings that met the stopping criteria.",
+   "quote": "- Calls _run_stopping_inference() every reanalysis_interval samples",
+   "limits": null,
+   "candidates": [
+    "stop-repeats-on-the-decision",
+    "stop-when-interval-width-plateaus"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shadow mode runs every trial but records where stopping would have fired, so savings and bias are measured against the full run before stopping is enacted.",
+   "quote": "2. **Test with shadow mode**: Run once with `shadow_mode=True` to see potential savings",
+   "limits": null,
+   "candidates": [
+    "shadow-mode-stopping-rule",
+    "precision-stop-saved-most-trials"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conservatism gate for low scores: below a success-rate threshold, boost the prior and multiply the CI width used for stopping by c, so near-zero performance needs far more evidence.",
+   "quote": "effective_width = (hi - lo) * conservatism",
+   "limits": null,
+   "candidates": [
+    "widen-stop-interval-near-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across nine cells (performance level x scoring type, 200 items x 10 epochs), early stopping saved a mean 81.1% of trials (range 57.2%-97.3%) with mean |diff| 0.0062; 6/9 accept_null, 0/9 reject_null.",
+   "quote": "- **Mean efficiency**: 81.1% (range: 57.2% - 97.3%)",
+   "limits": "one benchmark/model per cell; CI_delta 10x package default; numbers dataset-specific; frequentist CI calibration and ranking preservation untested; high_ordinal driven by mode-vs-mean estimand mismatch",
+   "candidates": [
+    "precision-stop-saved-most-trials",
+    "stop-repeats-on-the-decision"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 15 shuffled item orders per cell, every ordering stopped (100%), mean efficiency 89.1%, mean |delta-theta| 0.011, CI coverage 103/135; ordinal coverage failed (0/15 low_ordinal) because the stopper estimates the mode, not the mean.",
+   "quote": "- **low_ordinal (0/15 coverage)**: mode is exactly 0.10 (category 1/10), CI ~[0.093, 0.107].",
+   "limits": "15 reps per cell, one real eval log per cell; 100% binary/continuous coverage partly a delta_cap artefact, not calibration evidence",
+   "candidates": [
+    "stopping-intervals-undercover",
+    "precision-stop-saved-most-trials"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without the low-score guard (c=1) at 1% true performance, stopping fired after 120 trials with theta 0.027; c=10 used 1920 trials; higher c gave estimates of 0.007-0.008.",
+   "quote": "At perf=1% with c=1, the system stops after only 120 trials with theta=0.027.",
+   "limits": "synthetic binary data, 200 items x 10 epochs, 16 conditions, single data seed (later multi-seed showed non-monotonic behaviour at high c); threshold set to 0.1 not package default; theta is CI midpoint",
+   "candidates": [
+    "widen-stop-interval-near-zero",
+    "stop-repeats-on-the-decision"
+   ]
+  }
+ ],
+ "none_reason": null
+}

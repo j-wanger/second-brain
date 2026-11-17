@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/ZJU-CTAG__PatchDiff.md",
+ "in_scope": true,
+ "summary": "Replication package for a study of whether SWE-bench 'solved' issues are solved correctly, using LLM-generated differential tests between oracle and agent patches; numbers are on Zenodo, not in the repo.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Passing a benchmark's tests does not prove an agent patch correct; generated differential tests against a reference patch add a second verification layer. (unmeasured here)",
+   "quote": "This is the replication package for our paper `Are \"Solved Issues\" in SWE-bench Really Solved Correctly? An Empirical Study`,",
+   "limits": null,
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "plausible-patches-diverge",
+    "differential-oracle-against-reference",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A generated test is differential when it passes on one patch and fails on the other, computed from pass/fail sets of two containers running the same test file.",
+   "quote": "differential_tests = list((oracle_passed & model_failed) | (oracle_failed & model_passed))",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "collision-truth-table-as-data",
+    "polarity-and-determinism-gate",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build test-generation context from execution traces: run developer tests, pick up to 10 public APIs reaching modified functions with the shortest traces, include both patches' call traces, slim files, keep 3 example tests.",
+   "quote": "public_apis_len.sort(key=lambda x: x[1])",
+   "limits": null,
+   "candidates": [
+    "execution-first-best-of-n",
+    "differential-oracle-against-reference",
+    "model-guided-call-graph-context",
+    "deterministic-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Slice the agent patch to only files the tests actually trigger before putting it in the prompt, dropping edits to irrelevant files.",
+   "quote": "if patch_file.path in triggered_modified_files:",
+   "limits": null,
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "grader-owns-the-tests",
+    "tests-in-prompt-raised-correctness",
+    "agent-self-trim-weakest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample 10 candidate tests per request; when a test fails on the oracle patch, feed the error back for LLM repair, up to 2 repairs, adjusting failing assertions to pass on the reference.",
+   "quote": "If the test failed due to assertions, adjust the failed assertions to make the test pass.",
+   "limits": null,
+   "candidates": [
+    "refute-pass-with-witness-test",
+    "locked-tests-with-diagnosis",
+    "decouple-tests-from-reference",
+    "four-cell-test-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-run each differential test 20 times on each patch and keep it only if its pass/fail outcome is stable, filtering flaky generated tests.",
+   "quote": "flaky_iterations=20",
+   "limits": null,
+   "candidates": [
+    "drop-tasks-unstable-over-reruns",
+    "three-valued-outcome-from-attempts",
+    "filter-suite-before-mutation-score",
+    "asymmetric-flake-rule"
+   ]
+  }
+ ]
+}

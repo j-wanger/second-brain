@@ -1,0 +1,56 @@
+{
+ "source": "sources/repos/aangelopoulos__ppi_py.md",
+ "in_scope": true,
+ "summary": "Repo study of ppi_py, a library for prediction-powered inference: valid confidence intervals combining a small gold-labeled set with many model (e.g. LLM-judge) predictions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Combine an LLM judge's grades on many unlabeled cases with a small human-labeled set, correcting by the judge's measured error on that set, to get tighter yet still valid confidence intervals for eval metrics.",
+   "quote": "Given a small amount of data with gold-standard labels and a large amount of unlabeled data, prediction-powered inference allows for the estimation of population parameters",
+   "limits": null,
+   "candidates": [
+    "ppi-mean-with-tuned-weight",
+    "surrogate-scores-cut-eval-labels",
+    "ppi-budget-planner",
+    "gold-set-mostly-from-two-producers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rectified mean: average the predictions on unlabeled data, then add the mean gold-minus-prediction residual measured on the labeled data, with predictions scaled by a tuning weight lam.",
+   "quote": "return (w_unlabeled * lam * Yhat_unlabeled).mean(axis=0) + (",
+   "limits": null,
+   "candidates": [
+    "ppi-mean-with-tuned-weight",
+    "ppi-budget-planner",
+    "surrogate-scores-cut-eval-labels",
+    "derived-value-loses-estimate-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Power tuning estimates the prediction weight lam from data and clips it to [0, 1]; lam=0 falls back to the classical gold-only estimate when predictions are uninformative, lam=1 is plain PPI.",
+   "quote": "Setting `lam=1` recovers PPI with no power tuning, and setting `lam=0` recovers the classical point estimate.",
+   "limits": null,
+   "candidates": [
+    "ppi-mean-with-tuned-weight",
+    "ppi-budget-planner",
+    "always-loaded-token-budget",
+    "lineage-estimate-tracked-descendant-quality"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan the eval budget: from costs per gold label and per prediction plus label-prediction correlation, compute the most powerful labeled/unlabeled sample-size pair for a budget, or the cheapest pair for a target effective sample size.",
+   "quote": "Computes the optimal pair of sample sizes for PPI when the PPI correlation is known.",
+   "limits": null,
+   "candidates": [
+    "ppi-budget-planner",
+    "judge-added-disagreement-over-oracle",
+    "self-editor-blind-to-regressions",
+    "test-weakening-judge-mimics-rule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

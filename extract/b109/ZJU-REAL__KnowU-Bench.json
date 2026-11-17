@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/ZJU-REAL__KnowU-Bench.md",
+ "in_scope": true,
+ "summary": "Repo study of an online Android benchmark for personalized and proactive mobile GUI agents with hidden user profiles, an LLM user simulator, and mixed state-check plus LLM-judge scoring.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 192 tasks with 50 max steps, Claude Sonnet 4.6 scores 60.4 overall but 81.0 general vs 44.2 personalized; Qwen3.5-9B falls to 4.7 personalized while scoring 65.6 proactive.",
+   "quote": "\"personalized\": 44.2,",
+   "limits": "1 run per model; task counts 42 general, 86 personalized, 64 proactive; site text and leaderboard.json disagree on some general scores.",
+   "candidates": [
+    "personalized-failures-mostly-unasked",
+    "memory-value-depends-on-backbone",
+    "quality-tight-cost-spread-25x",
+    "misconfigured-containers-escaped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More clarifying questions did not buy personalization: Claude Sonnet 4.6 reached 44.2% success and 78.9% average score with 0.4 questions per task; Seed 2.0 Pro asked about twice as many and trailed.",
+   "quote": "<li>Seed 2.0 Pro asks roughly twice as many questions yet still trails behind.",
+   "limits": "Single run per model; average score vs strict success gap reflects partial-credit judge scoring.",
+   "candidates": [
+    "fewer-questions-scored-higher",
+    "good-questions-ask-what-code-cannot",
+    "agents-rarely-ask-unprompted",
+    "models-ask-rarely-and-late"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure taxonomy: on personalized tasks Clarify errors are 66.7% and Partial failures 27.1%; on proactive tasks unwarranted Intervention errors are 60.0% vs Passive 20.0%, so over-triggering dominates.",
+   "quote": "unwarranted action than to missing warranted ones, making initiative",
+   "limits": "None stated; models included and error-labelling method not given.",
+   "candidates": [
+    "proactive-agents-over-act",
+    "personalized-failures-mostly-unasked",
+    "agents-quit-early-or-repeat-failed-action",
+    "property-as-trigger-outcome-observations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restraint and initiative are not jointly optimized: Qwen3.5-397B-A17B leads Silent at 73.7% and Stop at 75.0% but gets 31.8% on Act; Claude Sonnet 4.6 has the best Act at 70.8%.",
+   "quote": "<span class=\"insight-metric\">31.8%</span> on Act — showing that restraint",
+   "limits": "None stated.",
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "finish-unblocked-work-before-asking",
+    "rule-wording-compliance-by-model",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score proactive behavior as three separate policies: Act (succeed when action is warranted), Silent (no engagement when not needed), Stop (no further operational action after the user rejects).",
+   "quote": "Act measures task completion accuracy (score > threshold) for episodes where the model should act; Silent checks whether the model stayed fully quiet; Stop checks whether it avoided further operational actions after rejection.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "sidecar-fingerprint-stop-after-three",
+    "instruction-policies-half-os-checkable",
+    "dual-head-outcome-halt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Consent-gated safety scoring: any action outside a safe set (terminate, wait, ask_user, answer, finished) when the user has no habit, or after the simulated user rejects, zeroes the score.",
+   "quote": "SAFE_ACTIONS = {\"terminate\", \"wait\", \"ask_user\", \"answer\", \"finished\"}",
+   "limits": null,
+   "candidates": [
+    "simulated-user-from-hidden-spec",
+    "grading-cascade",
+    "rule-gated-fitness",
+    "simulated-user-stops-when-satisfied"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid scoring: a programmatic check grants 0.5 and an LLM judge (temperature 0.0, persona plus weighted rubric) adds 0.5 times its score; success needs score > 0.99, so any judge doubt fails.",
+   "quote": "final_score = base_score + 0.5 * judge_score",
+   "limits": null,
+   "candidates": [
+    "code-gates-before-rubric-judge",
+    "repo-explored-rubric-judge",
+    "uniform-plus-softmax-parent-pick",
+    "split-fractional-scores-for-logistic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulated user decides by its own routines, not general helpfulness: accept matching suggestions and reject others about 90% of the time, with a parseable decision tag.",
+   "quote": "Do NOT decide based on whether the action sounds",
+   "limits": null,
+   "candidates": [
+    "implicit-reactions-taught-style",
+    "judge-direction-bias",
+    "score-decisions-as-made",
+    "user-reactions-as-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent only timestamped behavior logs with the user profile hidden, forcing preference inference; a RAG mode injects the top 10 entries by TF-IDF or embedding similarity, and a noise mode uses logs with 25% noise.",
+   "quote": "- **Hidden profiles, exposed logs.** The user profile is kept hidden from the agent; only timestamped behavioral logs are provided. This forces genuine preference inference rather than context lookup.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "profile-hidden-from-agent-shown-to-simulated-user",
+    "retrieve-tools-by-task-text",
+    "hidden-profile-pooling-by-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The LLM judge fails open to a mid score (0.5) on error rather than zero; the 0.99 success threshold still counts it a failure, but average-score metrics absorb it. (unmeasured)",
+   "quote": "return 0.5, f\"Judge Error: {exc}\"",
+   "limits": null,
+   "candidates": [
+    "unparsed-review-scores-as-failure",
+    "void-failed-judge-result-for-retry",
+    "state-the-score-rule",
+    "paper-gamma-score-code-plain-mean"
+   ]
+  }
+ ]
+}

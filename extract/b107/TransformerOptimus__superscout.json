@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/TransformerOptimus__superscout.md",
+ "in_scope": true,
+ "summary": "Repo study of SuperScout: a 7B search agent writes a verified handoff and a router picks one of four fixer models to patch SWE tasks at lower cost.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On three SWE benchmarks weaker models' solve sets are largely nested in the strongest model's (containment 0.941, 0.912, 0.773), and no learned router beat always picking the strongest model; routing saves cost, not accuracy.",
+   "quote": "are largely a subset of those the strongest model solves.  Measured as set",
+   "limits": "replay over public per-task results of SWE-bench Verified, Multilingual and Pro; \"every observed gap fell within noise\"; frontier-only pools still 0.90 to 0.93",
+   "candidates": [
+    "priciest-rarely-on-frontier",
+    "recovery-router-beat-fixed-policies",
+    "route-on-early-turn-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scout-then-route matched the best solo model (159 vs 158 of 266) at $0.230 vs $1.274 per solve, but a no-router ablation also solved 159 at $0.227, so the handoff, not routing, carried the result.",
+   "quote": "no routing decision at all, also solving 159 of 266 at \\$0.227 per",
+   "limits": "single benchmark (SWE-bench Pro Python slice, 266 tasks, three repositories); a one-task edge; ablation parity is a property of this task pool; list-price cost snapshots",
+   "candidates": [
+    "router-gain-came-from-handoff",
+    "scout-handoff-effect-not-significant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify-then-strip: rerun the searcher's claimed reproduction command at the base commit before any fixer sees the handoff; if it passes despite claiming reproduced, remove the whole repro block.",
+   "quote": "- claim reproduced:true BUT the command PASSES (rc 0)   -> claim is FALSE -> STRIP the <repro>",
+   "limits": null,
+   "candidates": [
+    "replay-claim-then-strip",
+    "investigate-only-scout-handoff",
+    "repro-test-base-then-patch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A small search agent's self-reported reproductions were mostly false: of 266 handoffs, 249 claimed a verified reproduction, only 50 (20%) genuine and 174 (70%) false; forced handoffs 9% genuine vs 22% spontaneous.",
+   "quote": "bug.  Replaying every claim inside the task sandbox revealed that only",
+   "limits": "one model (SuperScout-7B), single sampled draw; no pass-through arm, so the guard's effect on solve rate is not measured; calibration set gave 32% genuine / 56% false",
+   "candidates": [
+    "exit-code-gate-stripped-real-repros",
+    "replay-claim-then-strip",
+    "label-session-reported-results",
+    "verifier-no-false-accepts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A searcher's handoff redistributed rather than added ability: it lifted three weaker fixers (+5.1, +4.0, +2.0 pp) and dropped the strongest from 60.6% to 56.6%; pooled +1.8 pp, not significant.",
+   "quote": "Pooled across all four, the effect is $+1.8$ percentage points with a 95\\% confidence interval of $[-1.0, {+}4.5]$ and $p=0.401$, not statistically significant.",
+   "limits": "N=99 paired tasks; every per-fixer test is underpowered; no contrast reaches significance",
+   "candidates": [
+    "scout-handoff-effect-not-significant",
+    "investigate-only-scout-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Router features from the searcher's hidden state raised cost saving at matched solve rate from 30.5% to 34.3%, while adding handoff-text features collapsed it to 8.0% and 9.4%.",
+   "quote": "Variant~A, using task text alone, saves 30.5\\% on total cost per solve at a matched solve rate.",
+   "limits": "offline simulation on N=99 calibration labels; the C-versus-A gap holds in only three of five folds; hidden-state effect not separable from threshold shifting",
+   "candidates": [
+    "router-gain-came-from-handoff",
+    "route-on-early-turn-evidence",
+    "score-resumption-after-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For a small search agent, sampling at temperature 0.9 beat greedy decoding on find rate, 0.1104 to 0.3058 (2.65x), mainly by raising handoff emission from 0.213 to 0.718 at an 18% per-handoff recall cost.",
+   "quote": "reaches 0.3058, a 2.65$\\times$ gain after matching for infrastructure timeouts.",
+   "limits": "450-task held-out exam (n=426 of 450 in a figure caption); single draw; runs not part of the release",
+   "candidates": [
+    "simple-loops-match-complex-agents",
+    "debug-one-beat-many-samples"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap each tool observation at 8000 chars keeping head and tail; on context overflow keep system prompt, issue and newest turns, dropping oldest middle turns behind a visible truncation marker.",
+   "quote": "MAX_OBS_CHARS = 8000                  # observation cap (head + tail kept)",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-clip-with-marker",
+    "half-life-tool-output-view"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a 40-turn budget ends without the required output, one extra turn demands it; such forced outputs are tagged and never pooled with spontaneous ones in reporting.",
+   "quote": "# for the handoff. Tagged \"forced\"; never pool with spontaneous handoffs.",
+   "limits": null,
+   "candidates": [
+    "last-round-offers-only-output-and-done",
+    "turn-limit-wrap-up-then-abort",
+    "investigate-only-scout-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheap-first router: summarize each model by solved/failed embedding centroids and base rate, score P(solve) with a logistic head, send the task to the first cheap model clearing theta 0.3, else an anchor model.",
+   "quote": "\"route_rule\": \"first fixer in cheap_order with P(solve) >= theta, else anchor\",",
+   "limits": null,
+   "candidates": [
+    "route-on-early-turn-evidence",
+    "cheap-tier-first-break-even",
+    "route-fails-closed-to-capable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness protocol choices move solve rates by points: auto-submit at a 50-call cap rescued 24 of one model's 158 solves and 33 of another's 139, roughly 9 to 13 points.",
+   "quote": "The auto-submit-at-cap mechanism rescued 24 of \\fxopus's 158 solves and",
+   "limits": "SWE-bench Pro Python-266, capped budget tier; absolute solve rates specific to the capped, silent-budget, auto-submit evaluation tier",
+   "candidates": [
+    "post-hoc-turn-cap-changed-success",
+    "obvious-fix-recovers-most-loop-gain",
+    "gate-submit-on-budget-used"
+   ]
+  }
+ ],
+ "none_reason": null
+}

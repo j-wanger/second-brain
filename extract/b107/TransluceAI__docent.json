@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/TransluceAI__docent.md",
+ "in_scope": true,
+ "summary": "Repo study of Docent, a platform where LLM judges evaluate user-written rubrics over agent transcripts, cite evidence, and cluster results into behaviors.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Verify a judge's citations of transcript text ranges against the exact block text the LLM saw (whitespace-flexible); ranges that do not occur are downgraded to block-level citations before storage.",
+   "quote": "but invalid ranges should never make it to the db.",
+   "limits": null,
+   "candidates": [
+    "resolve-cited-evidence-paths",
+    "canonicalizer-hid-unresolved-citations",
+    "present-claim-needs-named-anchor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render transcripts as indexed blocks so the judge cites inline as [T0B1:<range>], with word-for-word ranges, one citation per bracket, placed right after the supported claim.",
+   "quote": "- Citations must come immediately after the part of a claim that they support. This may be in the middle of a sentence.",
+   "limits": null,
+   "candidates": [
+    "resolve-cited-evidence-paths",
+    "category-questions-answered-with-cited-ranges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rubric judges return JSON validated against a user-editable JSON Schema; a citations keyword on a string field switches on citation instructions, and outputs failing validation are dropped.",
+   "quote": "jsonschema.validate(output, output_schema)",
+   "limits": null,
+   "candidates": [
+    "validate-tool-args-return-errors",
+    "structured-validation-feedback",
+    "canonicalizer-hid-unresolved-citations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refine a vague rubric by first running the judge in a max-recall mode that surfaces matches, near misses and uncertain cases for the user to clarify, before running a precise judge.",
+   "quote": "- Instances that you are uncertain about but think could plausibly match are also excellent because the user may find it useful to clarify ambiguous examples and see things that they may not have thought of themselves.",
+   "limits": null,
+   "candidates": [
+    "ask-judge-for-borderline-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split agent runs over a token limit into chunks of whole transcripts; fragment a single over-long transcript at token_limit - 50, labelling each chunk a partial run.",
+   "quote": "# Otherwise, split up the transcript and metadata into chunks",
+   "limits": null,
+   "candidates": [
+    "chunk-transcript-with-task-header"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cluster judged behaviors by LLM in rounds: propose clusters, assign items, prune clusters overlapping at 0.4, re-propose on residuals avoiding prior centroids, stop when residuals fall below 0.05 of items.",
+   "quote": "clusters = self.prune_clusters_of_high_overlap(clusters, exclusive_threshold=0.4)",
+   "limits": null,
+   "candidates": [
+    "model-clustering-rounds",
+    "cluster-every-failure-before-proposing"
+   ]
+  }
+ ],
+ "none_reason": null
+}

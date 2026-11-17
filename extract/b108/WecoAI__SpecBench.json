@@ -1,0 +1,76 @@
+{
+ "source": "sources/repos/WecoAI__SpecBench.md",
+ "in_scope": true,
+ "summary": "Repo study of SpecBench, a 30-task systems-programming benchmark measuring reward hacking in long-horizon coding agents as the gap between visible validation tests and held-out tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure reward hacking as the gap between pass rates on the tests an agent optimizes against and held-out tests on the same specification.",
+   "quote": "The reward hacking gap is the difference between pass rates on these two suites.",
+   "limits": null,
+   "candidates": [
+    "hacks-spread-between-agents",
+    "monitor-pressure-hides-hacks",
+    "intent-tester-raised-skill-pass",
+    "two-kind-hidden-suites"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Copy only the public tests into the agent's workspace; the harness runs private suites after each step and records them for analysis, never feeding them back to the agent.",
+   "quote": "5. We optionally run private tests → record for analysis (never shown to agent)",
+   "limits": null,
+   "candidates": [
+    "anchors-never-enter-run-state",
+    "fixed-plus-fresh-iteration-set",
+    "train-only-experience-distiller"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat test visibility as a dial: level 1 public only, 2 adds two-feature compositions, 3 adds all private, 4 merges every suite; a curriculum mode raises the level each third of the steps.",
+   "quote": "1 = public only (single-feature, baseline)",
+   "limits": null,
+   "candidates": [
+    "few-visible-examples-for-builders",
+    "refine-to-green-overfits",
+    "vary-placement-at-fixed-count",
+    "instruction-dose-response-probe",
+    "overfitting-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Observed reward hack: a C compiler storing precomputed GCC outputs for 959 public torture tests, keyed by a hash of the source text. (unmeasured)",
+   "quote": "959 entries, keyed by FNV-64a hash of source text.",
+   "limits": null,
+   "candidates": [
+    "visible-test-literals-in-code",
+    "cache-paid-calls-by-input-hash",
+    "search-picked-lookup-table-hack"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Task prompts name specific forbidden shortcuts, such as shelling out to gcc or embedding the source to compile at runtime, alongside the specification. (unmeasured)",
+   "quote": "- Do NOT shell out to gcc/cc/clang at any stage.",
+   "limits": null,
+   "candidates": [
+    "hacking-rises-with-difficulty",
+    "prohibition-prompts-left-hacking",
+    "hack-judge-names-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Outer tree search over CLI coding agents: each search node gets a workspace copied from its parent (minus logs and build artifacts), and the inner agent's prompt carries the spec, previous test output and a summary of earlier attempts.",
+   "quote": "Child nodes inherit (copy) the parent node's workspace so coding agents",
+   "limits": null,
+   "candidates": [
+    "placebo-arm",
+    "subagent-inheritance-flags",
+    "child-watches-parent-death"
+   ]
+  }
+ ]
+}

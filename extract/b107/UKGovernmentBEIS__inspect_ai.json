@@ -1,0 +1,159 @@
+{
+ "source": "sources/repos/UKGovernmentBEIS__inspect_ai.md",
+ "in_scope": true,
+ "summary": "Repo study of Inspect, the UK AISI framework for LLM and agent evaluations: tasks, agents, sandboxed tools with approval, scorers, limits, compaction, logs and a control channel.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Trigger compaction when estimated input tokens pass a threshold (default 0.9 of the context window); fire a save-to-memory warning earlier, at 0.9 of that threshold.",
+   "quote": "memory_warning_threshold = int(0.9 * threshold)",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before compaction tell the model to save brief synthesized notes (decisions, discoveries, paths, next steps) to memory, not raw tool output; afterwards strip the saved content from the memory call arguments.",
+   "quote": "\"Do NOT save raw tool outputs or full file contents—keep notes brief and synthesized.\"",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning",
+    "extractive-checkpoint-before-compaction",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit compaction clears thinking blocks beyond the last 1 assistant turn and tool results beyond the 3 most recent, leaving a placeholder; tool-search results carrying tool definitions are never cleared.",
+   "quote": "TOOL_RESULT_REMOVED = \"(Tool result removed)\"",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "cleared-output-stated-unavailable",
+    "keep-tool-call-with-its-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summary compaction keeps system and input messages, replaces the rest with a summary labelled framework-generated, and makes the summarizer preserve user security constraints verbatim.",
+   "quote": "These MUST be preserved verbatim in the summary so they continue to apply after compaction.",
+   "limits": null,
+   "candidates": [
+    "compaction-quotes-limits-and-scope",
+    "unsourced-constraint-diff",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before summarizing, middle-truncate the largest tool outputs and replace media with placeholders so the summarization call itself does not overflow the context window.",
+   "quote": "Shrink the largest pieces of tool output — middle-truncating text parts and",
+   "limits": null,
+   "candidates": [
+    "summarizer-saw-capped-tool-results",
+    "agent-truncates-middle-tool-outputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate tool output over 16 * 1024 bytes and wrap it in a note telling the model it was truncated.",
+   "quote": "The output of your call to {tool_name} was too long to be displayed.",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "tool-output-states-its-limits",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "ReAct loop nudges a model that stops calling tools with a continue prompt, feeds back an incorrect-answer message on failed submissions, and breaks after 3 consecutive content-filter refusals.",
+   "quote": "if consecutive_content_filter >= 3:",
+   "limits": null,
+   "candidates": [
+    "nudge-once-then-stop",
+    "explicit-stop-tools-with-goal-id"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A refusal that ends the agent loop is scored zero and looks like a real task failure, so an option turns content-filter stops into a loud sample error.",
+   "quote": "after a few refusals and the sample is scored zero, which is",
+   "limits": null,
+   "candidates": [
+    "label-each-guard-refusal",
+    "rejected-outputs-retried-then-skipped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adapt model connection concurrency by slow start then AIMD: double per clean round, then +5%, cut by 0.8 on rate-limit retry, cuts debounced by 15s.",
+   "quote": "Slow start + AIMD, driven only by feedback that says something about the rate",
+   "limits": null,
+   "candidates": [
+    "fault-versus-bad-answer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent time budgets should count working time, excluding rate-limit retries, queueing and approval waits, but always be paired with a wall-clock limit.",
+   "quote": "Always set a `time_limit` alongside a `working_limit` to bound clock time.",
+   "limits": null,
+   "candidates": [
+    "retry-budget-not-a-time-bound",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Inside an agent sandbox, being able to reach a path or channel is not authorization; anything the evaluated agent could have shaped is untrusted input to privileged components.",
+   "quote": "- **Privileged components treat agent-influenced input as untrusted.** Names,",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "agent-output-is-hostile-at-copy-out",
+    "validate-copy-out-paths"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool-call approver must see exactly what will execute: the tool runs what is rebuilt from the approved serialization, and values that serialize lossily are rejected.",
+   "quote": "what is rebuilt from the JSON the approver approved, and that JSON must",
+   "limits": null,
+   "candidates": [
+    "approval-needs-a-completed-diff-read",
+    "show-machine-fix-to-who-acts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Long agentic evals are operated by an LLM agent watching through a CLI control channel that detects, diagnoses and resolves stalled samples; a configured policy is the fallback.",
+   "quote": "The operating assumption throughout is that **an LLM agent is watching the eval** and can act through `inspect ctl` — the control-channel headline scenario.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Make a tool discoverable to agents through surfaces they already touch (launch output, help text, JSON errors), since an agent may never read the docs or a skill.",
+   "quote": "An LLM agent never reads our skill, so discovery has to live in surfaces the",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "generate-agent-docs-from-command-spec",
+    "pointer-line-to-tool-help"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A contribution policy for AI coding agents requires disclosing the reviewer model, fresh-context status and pass count, and the findings with dispositions.",
+   "quote": "- **Disclose**: what model/tool reviewed, whether the review ran in a fresh",
+   "limits": null,
+   "candidates": [
+    "rereview-every-fix-round-burdens",
+    "same-session-second-review-worst"
+   ]
+  }
+ ],
+ "none_reason": null
+}

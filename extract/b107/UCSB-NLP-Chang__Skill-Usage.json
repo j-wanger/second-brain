@@ -1,0 +1,165 @@
+{
+ "source": "sources/repos/UCSB-NLP-Chang__Skill-Usage.md",
+ "in_scope": true,
+ "summary": "Repo study of the harness for a paper evaluating agent skill (SKILL.md) use from force-loaded curated skills to retrieval from a 34k real-world pool, plus skill refinement.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Skill benefits measured with hand-curated skills overstate real use: as settings add distractors and retrieval from a large noisy pool, benefits degrade because agents struggle to select, retrieve and adapt skills.",
+   "quote": "- Skill benefits **degrade consistently** as settings become more realistic",
+   "limits": "the repo holds the harness, not the result tables",
+   "candidates": [
+    "skill-gain-falls-with-realistic-access",
+    "skill-load-rate-falls-with-noise",
+    "retrieved-skills-below-no-skill",
+    "one-harness-curated-skills-no-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate skills on a realism ladder: force-loaded upper bound, curated with agent choosing, curated plus distractors, no-skills baseline, and agent-retrieved top-5 from a 34k pool with or without the curated skills.",
+   "quote": "| `curated_w_distractors` | Curated skills + distractor skills from 34k pool |",
+   "limits": null,
+   "candidates": [
+    "skill-load-rate-falls-with-noise",
+    "skill-gain-falls-with-realistic-access",
+    "similar-distractors-hurt-picking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Query-specific skill refinement: an agent attempts the target task using retrieved skills, notes what helped or misled, then composes new task-specific skills rather than copying.",
+   "quote": "using the retrieved skills, observe which parts of the skills help and which \\",
+   "limits": null,
+   "candidates": [
+    "unverified-refinement-needs-good-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Query-agnostic refinement: improve each unique skill once, task-independently, using self-generated test queries and A/B testing, cached per model, then copy it back to every task that uses it.",
+   "quote": "2. Improves each unique skill independently using skill-creator",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "unverified-refinement-needs-good-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill search fuses BM25 and embedding results by reciprocal rank fusion (k = 60, weighted per source); semantic score blends summary and content embeddings with content weight 0.05.",
+   "quote": "rrf_scores[sid] = rrf_scores.get(sid, 0) + keyword_weight / (k + rank + 1)",
+   "limits": null,
+   "candidates": [
+    "agentic-hybrid-skill-search",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agentic skill retrieval as a skill: split the task into sub-tasks, query keyword/semantic/hybrid search per sub-task, inspect 100-word snippets or full details, select 10 skills.",
+   "quote": "Break the task into concrete sub-tasks. For example, \"build a REST API with auth and tests\" becomes:",
+   "limits": null,
+   "candidates": [
+    "agentic-hybrid-skill-search",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure skill use from trajectories by counting non-error Skill tool calls plus Read calls on skill paths; score skill-set coverage of a task 1-5 with an LLM judge returning covered and gaps.",
+   "quote": "2. Read tool calls on skill-related file paths",
+   "limits": null,
+   "candidates": [
+    "skill-read-from-trace",
+    "absent-available-told-arms",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report mean and std across runs by randomly assigning each task's trials (seed 42) to n runs, averaging per run, and taking std with ddof=1.",
+   "quote": "Groups trials by task, randomly splits into runs, computes per-run averages,",
+   "limits": null,
+   "candidates": [
+    "seed-spread-on-coding-agent-runs",
+    "ten-run-spread-coding-agent",
+    "store-trial-count-per-cell"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score skill retrieval on its own before any end-task run: compare retrieved lists to a ground-truth task-to-skill mapping by recall@k, precision@k and MRR, and sweep hybrid weights against it.",
+   "quote": "\"\"\"Evaluate skill retrieval performance (recall@k, precision@k, MRR).",
+   "limits": null,
+   "candidates": [
+    "retrieval-fixture",
+    "retrieval-diagnostics-diverge-from-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run skill finding as its own sandboxed agent task before the real task: write up to 10 ranked skill ids to a file under an always-pass verifier, cut to top-k, copy the folder into every agent's skill path.",
+   "quote": "\"Read the task description in task_instruction.md. Find relevant skills for \"",
+   "limits": null,
+   "candidates": [
+    "agentic-hybrid-skill-search",
+    "retrieval-diagnostics-diverge-from-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimize skill descriptions for triggering: split evals by should_trigger into train and a 0.4 holdout, run each query 3 times against a 0.5 trigger threshold, up to 5 rewrites, pick best by test score.",
+   "quote": "# Find the best iteration by TEST score (or train if no test set)",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "near-miss-negative-tasks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill description rewriter is told to generalize failures into categories of user intent, not list queries, since descriptions load into every query, and to stay about 100-200 words under a 1024-character limit.",
+   "quote": "Concretely, your description should not be more than about 100-200 words, even if that comes at the cost of accuracy.",
+   "limits": null,
+   "candidates": [
+    "when-to-use-in-description-only",
+    "always-loaded-descriptions-collapsed",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill-writing guidance: models tend to undertrigger skills, so descriptions should be a little pushy; skills load in three levels: metadata always, body on trigger, bundled resources as needed.",
+   "quote": "Note: currently Claude has a tendency to \"undertrigger\" skills -- to not use them when they'd be useful.",
+   "limits": null,
+   "candidates": [
+    "when-to-use-in-description-only",
+    "small-always-loaded-layer",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When iterating on a skill, explain the why instead of ALWAYS/NEVER rules, and bundle a script when test transcripts show every run independently writing the same helper.",
+   "quote": "If you find yourself writing ALWAYS or NEVER in all caps, or using super rigid structures, that's a yellow flag",
+   "limits": null,
+   "candidates": [
+    "flag-strong-rules-no-hook-backs",
+    "reasoned-suppressions-unfired-rules"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill evals run with-skill and baseline side by side; the grader also critiques the evals, and assertions that pass in both configurations are flagged as not differentiating skill value.",
+   "quote": "A passing grade on a weak assertion is worse than useless — it creates false confidence.",
+   "limits": null,
+   "candidates": [
+    "absent-available-told-arms",
+    "no-plugin-arm-flags-model-defaults",
+    "skill-conformance-gain-cost-tokens"
+   ]
+  }
+ ],
+ "none_reason": null
+}

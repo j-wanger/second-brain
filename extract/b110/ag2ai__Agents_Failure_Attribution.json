@@ -1,0 +1,22 @@
+{"source": "sources/repos/ag2ai__Agents_Failure_Attribution.md", "in_scope": true,
+ "summary": "Repo study of the Who&When failure-attribution benchmark code: LLM judges name the responsible agent and decisive error step in failed multi-agent traces; no quotable result numbers.",
+ "items": [
+  {"kind": "instance", "text": "Failure attribution framed as a labelled task: each failed multi-agent trace annotated with responsible agent, decisive error step and a natural-language reason; 184 tasks. (unmeasured)",
+   "quote": "The failure-responsible agent (who failed),", "limits": "Headline results only in images and paper PDF; no numbers quotable from repo text.",
+   "candidates": ["label-first-unrecoverable-step", "failure-labels-cost-expert-hours", "decisive-error-before-lock-in-before-signal"]},
+  {"kind": "technique", "text": "Three LLM-judge protocols to locate the decisive error: all-at-once over the whole log, step-by-step with a Yes/No verdict per step stopping at first Yes, and binary search over log halves.",
+   "quote": "Analyzes chat history step by step, asking the model at each step if an error occurred.", "limits": null,
+   "candidates": ["whole-trace-read-beat-stepwise", "narrow-then-walk-attribution", "critical-step-detection-weak", "label-first-unrecoverable-step"]},
+  {"kind": "technique", "text": "Because the step-by-step judge stops at the first flagged step, its prompt tells it not to be overly critical and to flag only errors that clearly derail the process.",
+   "quote": "Note: Please avoid being overly critical in your evaluation. Focus on errors that clearly derail the process.", "limits": null,
+   "candidates": ["whole-trace-read-beat-stepwise", "label-first-unrecoverable-step", "narrow-then-walk-attribution"]},
+  {"kind": "technique", "text": "Binary-search attribution asks the judge which half of a log segment holds the most critical error and recurses; if the reply names neither half, a half is chosen at random.",
+   "quote": "Randomly choosing a half.", "limits": null,
+   "candidates": ["whole-trace-read-beat-stepwise", "critical-step-detection-weak", "narrow-then-walk-attribution"]},
+  {"kind": "instance", "text": "All three attribution judge prompts include the task's ground-truth answer, which a deployed debugger would not have; the code comment flags it as removable. (unmeasured)",
+   "quote": "# Included as per original code - remove if ground truth shouldn't be used in prompt", "limits": null,
+   "candidates": ["attribution-code-leaks-ground-truth"]},
+  {"kind": "technique", "text": "Attribution scored by exact match on agent name and step number, with accuracy divided by all labelled files, so traces whose prediction failed to parse count as wrong.",
+   "quote": "agent_accuracy = (correct_agent / total_files) * 100 if total_files > 0 else 0.0", "limits": null,
+   "candidates": ["planned-denominator-strict-variant", "count-infra-failures-apart", "attribution-code-leaks-ground-truth"]}
+ ], "none_reason": null}

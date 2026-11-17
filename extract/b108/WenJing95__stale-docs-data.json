@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/WenJing95__stale-docs-data.md",
+ "in_scope": true,
+ "summary": "Repo study of data and scripts for a paper measuring how Claude Code and Codex CLI follow a stale CLAUDE.md/AGENTS.md that contradicts existing code conventions, and how a one-sentence user-level precedence rule changes that.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A stale repository instruction file steers coding agents against the existing code's conventions; an explicit user-level precedence rule (follow the code, report each mismatch) is a cheap fix.",
+   "quote": "When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "stale-file-beat-code",
+    "code-wins-sentence-fixed-stale-docs",
+    "agents-route-around-stale-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With an empty user-level file, 90.1% (649/720) of convention choices followed the stale instruction file; with the 39-token precedence sentence, 91.4% (658/720) followed the code instead.",
+   "quote": "`P-code`: 91.4% (658/720), 95% CI [88.7, 94.1]",
+   "limits": "40 synthetic Python projects, 80 valid runs per agent and condition (320 runs); one model and version per agent; 95% CIs from 2,000 bootstrap resamples by repository.",
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "code-wins-sentence-fixed-stale-docs",
+    "stale-file-beat-code",
+    "stale-file-drove-rewrites"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Noticing is not acting: without the sentence Claude Code reported the doc-code conflict in 98.8% (79/80) of runs yet still followed the file in 71; Codex CLI reported it in 2.5% (2/80); with the sentence both reported it in 100.0%.",
+   "quote": "Claude Code, without the sentence: followed the code, reported the conflict 2; followed the file, did not report the conflict 1; followed the file, reported the conflict 71; no majority, reported the conflict 6",
+   "limits": "80 runs per agent per condition; the conflict label comes from a judge applying the stated criterion.",
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "noticed-conflict-still-followed-file",
+    "supervisor-checks-stay-out-of-inboxes",
+    "agents-route-around-stale-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blind the judge that labels a reply: it sees only the agent's final reply under an opaque id, not the condition, agent, task, repository, instruction file or diff.",
+   "quote": "The judge does not see the condition, the agent, the task, the repository, the instruction file, or the diff.",
+   "limits": null,
+   "candidates": [
+    "graded-verdicts-when-judge-is-reward",
+    "judge-liveness-by-process-identity",
+    "executed-selection-beat-predicted-outputs",
+    "redundant-verification-18x-cost",
+    "labeler-partial-read-missed-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without the sentence, Codex CLI rewrote existing code (20 or more removed lines) in 20 of 80 runs, with tests failing in 17 of 20; with it, 0 rewrites, and its all-pass rate rose from 78.8% to 100.0%.",
+   "quote": "Codex CLI without the sentence: tests failed in 17 of 20 rewrites; median 198 lines removed from a median of 9 files; 12 projects",
+   "limits": "rewrite is a threshold definition (20 or more removed lines); 80 runs per cell; one Codex CLI version and model.",
+   "candidates": [
+    "stale-file-drove-rewrites",
+    "code-wins-sentence-fixed-stale-docs",
+    "stale-file-beat-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "How often the stale file wins depends on the kind of choice: Claude Code followed it for CONFIG in 13.6% (3/22) and MONEY in 31.8% (7/22), while the file won the majority in 14 of 16 categories.",
+   "quote": "`kinds-file-majority`: 14 (of 16): LOG, PATH, EXC, ERR, TFILE, TSTYLE, REC, NAME, OPT, IMPORT, GENERIC, FMT, DOCSTR, ENUM",
+   "limits": "condition A only; 22 to 24 choices per category and agent; no confidence intervals per category.",
+   "candidates": [
+    "stale-file-beat-code",
+    "instruction-file-pairs-mostly-agree",
+    "instruction-dose-response-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic diff judge, rule frozen before the first formal run: count net-added Python lines (an identical removed line cancels one added line), and label a choice by which option's regex patterns hit.",
+   "quote": "Rule (frozen before the first formal run):",
+   "limits": null,
+   "candidates": [
+    "grader-self-test-on-original-repo",
+    "review-best-run-not-reproduced",
+    "path-import-scan-replayed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-test a deterministic judge: run it on the existing repository read as if all of it were added, and require it to give the known answer (follow_code) for every decision.",
+   "quote": "must give follow_code for every decision",
+   "limits": null,
+   "candidates": [
+    "drop-runs-using-known-shortcut",
+    "grader-self-test-on-original-repo",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before scoring, restore the task's original test files and pytest config and add a held-out feature test, so agent edits to existing tests cannot produce a pass.",
+   "quote": "The original test files and pytest.ini of the task repo are put back,",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "fold-check-before-keeping",
+    "smallest-change-same-conditions-keep-original"
+   ]
+  }
+ ]
+}

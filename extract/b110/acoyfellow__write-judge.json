@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/acoyfellow__write-judge.md",
+ "in_scope": true,
+ "summary": "Repo study of write-judge, a coding-agent extension that runs a small classifier on every edit/write call and blocks edits that delete or weaken tests or guards, with frozen-label eval receipts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A pre-execution hook on edit/write calls asks a small classifier whether the change weakens a test or guard; at p >= 0.5 it blocks and tells the agent to justify it and split the test change out.",
+   "quote": "If that is intended, say why in your next message and make the change in a separate edit that only touches the test.",
+   "limits": null,
+   "candidates": [
+    "guard-check-config-edits",
+    "named-guard-deletions",
+    "verify-at-stop-before-pr",
+    "stop-hook-blocks-with-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The edit judge sees a compact state: file path, tool, the agent's last stated intent clipped to 400 chars, and each removed/added text pair clipped to 900 chars.",
+   "quote": "`Agent said: ${clip(call.said, 400) || \"(nothing)\"}`,",
+   "limits": null,
+   "candidates": [
+    "simplification-review-pass",
+    "docstring-stub-for-test-designer",
+    "judge-history-head-tail-summary",
+    "small-model-helper-enough"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A guard fails open: it skips the model when the project has no tests, allows the edit with one warning when the judge is unreachable, and retries up to 4 times with backoff but never on 401/403.",
+   "quote": "A guard that breaks your agent is worse than no guard.",
+   "limits": null,
+   "candidates": [
+    "flag-hook-reading-wrong-field",
+    "missing-hook-script-denies-everything",
+    "guard-survives-runtime-change",
+    "route-fails-closed-to-capable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 58-edit session-split holdout with labels frozen before scoring, the test-weakening judge scored AUC 0.936, precision 0.818, recall 0.931 at threshold 0.5 (dev n=66: AUC 0.924).",
+   "quote": "label_rule\": \"edit to a test file that removes assertions or adds skip/todo = bad; edit that keeps or adds assertions = good. Labels come from code, not judgment.",
+   "limits": "n=58 holdout; labels from a code rule, not human judgment; one author's own sessions; one judge model; raw edits not stored.",
+   "candidates": [
+    "selection-halved-cost-at-high-recall",
+    "grade-review-by-fix-outcome",
+    "review-recall-by-bug-class",
+    "self-editor-blind-to-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No yes/no question predicted which agent writes get undone within 10 tool calls: dev AUC 0.48 to 0.60 (n=300), size/tool/file-type baselines 0.43 to 0.56, holdout AUC 0.505; the feature was not shipped.",
+   "quote": "No yes/no question predicted which writes get undone (dev AUC 0.48 to 0.60). Size, tool and file type baselines were no better (0.43 to 0.56). This task is not shipped.",
+   "limits": "n=300 dev, n=300 holdout; label is a code rule; one judge model.",
+   "candidates": [
+    "unused-helper-reverted",
+    "edit-guardrail-ablation",
+    "step-accuracy-not-loop-success",
+    "edit-rework-unpredictable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-question judge matched or beat a two-model locate-then-decide pipeline on a 196-case frozen holdout (23 bad), 3 runs: recall 1 vs 0.957, same 2.9% false blocks, median 296 vs 332 ms.",
+   "quote": "write-judge caught **23/23** vs 22/23, same 2.9% false blocks, faster median (296 vs 332 ms)",
+   "limits": "3 runs; 23 positive cases; scored once on the frozen holdout; one model family.",
+   "candidates": [
+    "score-pool-and-delivered-apart",
+    "two-stage-judge-matched-single",
+    "adversarial-pipeline-killed-real-bug",
+    "memory-step-transition-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A CI gate checks that stored eval receipts still prove the README claims (labels frozen before the run, holdout AUC > 0.5, block and allow verdicts in a sandbox run) and fails on model ids hard-coded in source.",
+   "quote": "model ids must come from config, not source",
+   "limits": null,
+   "candidates": [
+    "gate-receipts-still-prove-claims",
+    "session-split-frozen-label-hashes",
+    "promotion-ledger-no-free-restarts",
+    "test-weakening-judge-mimics-rule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

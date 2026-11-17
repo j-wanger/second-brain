@@ -1,0 +1,116 @@
+{
+ "source": "sources/repos/ace-agent__ace.md",
+ "in_scope": true,
+ "summary": "Repo study of ACE (Agentic Context Engineering): an LLM improves on tasks by evolving a sectioned bullet-point playbook in its prompt through a Generator/Reflector/Curator loop instead of fine-tuning.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Update an agent's learned context with incremental, localized delta edits rather than full rewrites, because iterative rewriting erodes accumulated detail (context collapse) and favors brevity.",
+   "quote": "This design prevents the **context collapse** problem where iterative rewriting erodes details over time.",
+   "limits": null,
+   "candidates": [
+    "delta-ops-merged-by-code",
+    "full-rewrite-context-collapsed",
+    "recovery-by-stall-cause",
+    "required-merge-check-not-just-ci"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context is ID-tagged bullets with helpful/harmful counters; the generator returns the bullet IDs it used, a reflector tags each helpful/harmful/neutral, and the counters are incremented.",
+   "quote": "tag can be ['helpful', 'harmful', 'neutral'] (for the generator to generate the correct answer)",
+   "limits": null,
+   "candidates": [
+    "prune-bullets-by-harm-margin",
+    "bullet-use-counters",
+    "instruction-bullets-as-rule-ids",
+    "playbook-beat-prompt-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A curator LLM emits only ADD operations (section plus content) and code assigns IDs and appends; update, merge and delete are unimplemented, contrary to the README's claimed de-duplication and pruning.",
+   "quote": "Do NOT regenerate the entire playbook - only provide the additions needed",
+   "limits": null,
+   "candidates": [
+    "delta-ops-merged-by-code",
+    "prune-bullets-by-harm-margin",
+    "search-replace-blocks-code-builds-diff",
+    "snippet-pairs-applied-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optional dedup pass embeds playbook bullets, groups pairs at cosine >= 0.90, and has an LLM merge each group into the first ID with summed counters (off by default).",
+   "quote": "Enable bulletpoint analyzer for playbook deduplication and merging",
+   "limits": null,
+   "candidates": [
+    "embedding-gate-then-model-merge",
+    "hindsight-ranked-trace-embeddings",
+    "entity-merge-without-model",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a wrong answer, run up to max_num_rounds (default 3) reflect-then-regenerate rounds, stopping at the first correct answer; correct answers are still reflected on to credit helpful bullets.",
+   "quote": "# For correct answers - still run reflector to tag helpful bullets",
+   "limits": null,
+   "candidates": [
+    "fault-versus-bad-answer",
+    "reflect-failures-and-successes-apart",
+    "fail-loud-on-truncated-reply",
+    "practice-on-self-made-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Batched curation: split reflections into floor(sqrt(n)) groups, run curator proposals in parallel against one playbook snapshot, then a reducer LLM dedups them and the result is applied once, so order cannot matter.",
+   "quote": "Only the",
+   "limits": null,
+   "candidates": [
+    "curator-proposals-never-applied",
+    "green-on-main-keeps-queue-head",
+    "majority-vote-review-passes",
+    "up-front-scope-plan-cleaned-merges"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The playbook token budget (default 80000) is only text in the curator prompt; no code measures or enforces it, so growth is bounded only by the curator's judgment (unmeasured).",
+   "quote": "- Total token budget: {token_budget} tokens",
+   "limits": null,
+   "candidates": [
+    "deterministic-memory-validator",
+    "forked-review-agent",
+    "equipped-agent-inherited-false-limit",
+    "resume-at-stated-reset-time"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Learned context is model-selected like weights: offline mode keeps the playbook with best validation accuracy; online mode tests each window before training on it (unmeasured).",
+   "quote": "# STEP 1: TEST on window with current playbook (before training)",
+   "limits": null,
+   "candidates": [
+    "reflect-on-train-select-on-val",
+    "topic-disjoint-split",
+    "judge-error-becomes-block",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ACE reports +10.6% on agent tasks (AppWorld) and +8.6% on domain benchmarks; offline -82.3% latency and -75.1% rollouts vs GEPA; online -91.5% latency and -83.6% token cost vs Dynamic Cheatsheet.",
+   "quote": "- **Offline (AppWorld)**: -82.3% latency and -75.1% rollouts vs GEPA",
+   "limits": "Numbers summarized from the paper without trial counts or model versions; the repo ships no AppWorld harness, and the shipped curator applies only ADD operations, so it may differ from the evaluated system.",
+   "candidates": [
+    "playbook-beat-prompt-optimizer",
+    "harness-only-evolution-frozen-small-model",
+    "harness-run-profiler-beat-prompt",
+    "world-model-memory-beat-baselines-on-drifting-streams"
+   ]
+  }
+ ],
+ "none_reason": null
+}

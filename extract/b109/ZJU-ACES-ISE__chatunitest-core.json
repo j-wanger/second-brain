@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/ZJU-ACES-ISE__chatunitest-core.md",
+ "in_scope": true,
+ "summary": "Repo study of the ChatUniTest core library, an LLM Java unit-test generator built as a generate-validate-repair loop with pluggable phases.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generate-validate-repair loop: generate a test, compile and run it, feed compiler/runtime errors back for repair, up to maxRounds (default 5) rounds, with testNumber (default 5) independent attempts per method.",
+   "quote": "public int maxRounds = 5;",
+   "limits": null,
+   "candidates": [
+    "repair-prompt-per-failure-type",
+    "sample-then-debug-on-public-tests",
+    "error-lines-to-budget",
+    "paper-repair-loop-code-votes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget error text in repair prompts: add error lines one by one while they fit max(prompt-token cap minus test+context tokens, a minimum error budget); the cap defaults to 2/3 of the model context.",
+   "quote": "int allowedTokens = Math.max(config.getMaxPromptTokens() - promptTokens, config.getMinErrorTokens());",
+   "limits": null,
+   "candidates": [
+    "error-lines-to-budget",
+    "model-syntax-repair-then-code-cut",
+    "size-code-map-to-window",
+    "fresh-start-at-decay-point"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce runtime errors to one line per stack frame inside the generated test class (test name, line number, exception), so the repair prompt carries locations instead of full stack traces.",
+   "quote": "errors.add(\"Error in \" + failure.getTestIdentifier().getLegacyReportingName()",
+   "limits": null,
+   "candidates": [
+    "lint-errors-in-enclosing-scope",
+    "deterministic-log-shaping",
+    "repair-prompt-per-failure-type",
+    "failing-line-beat-full-test-body"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run cheap deterministic fixes before any LLM repair: rename the test class, fix package and imports from the parsed source, and wrap a bare test method in a generated class skeleton.",
+   "quote": "code = repairImports(code, promptConstructorImpl.getPromptInfo().getClassInfo().getImports());",
+   "limits": null,
+   "candidates": [
+    "repair-ladder-rules-then-model",
+    "deterministic-test-suite-repair",
+    "repair-prompt-per-failure-type",
+    "flag-patch-that-reverts-breaking-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Partial salvage: delete generated test methods that fail at runtime, recompile and rerun the rest, keep the surviving subset; assertion-only failures go to repair unless pruning is enabled.",
+   "quote": "if (config.isEnablePrune() || !isOnlyAssertionError(errors)) {",
+   "limits": null,
+   "candidates": [
+    "generated-test-oracles-fail-last",
+    "repair-prompt-per-failure-type",
+    "assertion-failures-predict-fail-to-pass",
+    "ask-the-most-splitting-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assemble context by static dependency analysis: focal method source, class fields and constructors, only same-class methods it invokes, and dependency classes followed to a configurable depth.",
+   "quote": "// only add the methods in focal class that are invoked",
+   "limits": null,
+   "candidates": [
+    "reflection-hid-dependencies-from-selection",
+    "separate-fields-for-injected-guidance",
+    "state-field-coverage",
+    "trust-profile-by-source-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Obfuscate project identifiers in context, test and error text before sending the prompt, then de-obfuscate the model's output.",
+   "quote": "code = obfuscator.deobfuscateJava(code);",
+   "limits": null,
+   "candidates": [
+    "model-syntax-repair-then-code-cut",
+    "prompt-carries-only-checked-identifiers",
+    "judge-error-becomes-block",
+    "hard-history-window-steepened-decay"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verifier hole: when test execution times out the run is counted as success and the method skipped, so reported success rates include unverified tests. (unmeasured)",
+   "quote": "return true;//如果超时了直接当做成功跳过这个方法",
+   "limits": null,
+   "candidates": [
+    "reference-judge-matched-execution-training",
+    "flaky-rates-differ-by-test-order",
+    "test-count-or-unverified",
+    "planned-tests-fewer-broken"
+   ]
+  }
+ ]
+}

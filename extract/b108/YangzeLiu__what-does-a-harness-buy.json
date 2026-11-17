@@ -1,0 +1,141 @@
+{
+ "source": "sources/repos/YangzeLiu__what-does-a-harness-buy.md",
+ "in_scope": true,
+ "summary": "Repo study of data and analysis for the paper 'What Does a Harness Buy? Tokens, Mostly.', which holds the model fixed and swaps Claude Code, mini-SWE-agent and OpenCode on SWE-bench Verified with reruns to calibrate noise.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With the model fixed, swapping the coding-agent harness flipped as many task outcomes as rerunning the same harness (13% each on 45 hard tasks), while cost per task differed by up to 3x.",
+   "quote": "swapping the harness flips as many task outcomes as rerunning the same harness, 13% in both cases, while cost per task differs by up to 3x.",
+   "limits": "SWE-bench Verified only; hard45 subset with five models, pool447 with two Qwen models; specific harness versions; raw trajectories not released.",
+   "candidates": [
+    "generation-unit-size-matters",
+    "harness-moved-cost-more-than-success",
+    "rule-count-mattered-less-than-choice",
+    "harness-prefix-5-30x-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness cost gaps come from resent context: system prompt plus tool schemas run from about 800 tokens (mini-SWE-agent) to about 16,600 (Claude Code) per call; the preamble is about a quarter of the per-step input gap, longer history the rest.",
+   "quote": "The system prompt and tool schemas are resent with every step, from about 800 tokens in mini-SWE-agent to about 16,600 in Claude Code.",
+   "limits": "GLM-5.3-Flash on hard45, 45 runs per harness; preamble is a residual; reasoning resend is inferred from a fit; Claude Code reconstruction is an upper bound because of auto-compaction.",
+   "candidates": [
+    "tokens-track-turns",
+    "agent-intrinsic-complexity",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Steps count twice in cost, since each step is another call and lengthens every later call; Claude Code ran 88.1 steps per run vs 80.2 (mini) and 55.1 (OpenCode), and auto-compacted in 8 of 45 runs vs 0.",
+   "quote": "The number of steps counts twice, since each step is another call and makes every later call longer.",
+   "limits": "GLM-5.3-Flash on hard45, 45 runs per harness; compaction thresholds differ by harness.",
+   "candidates": [
+    "trajectory-rewritten-every-step",
+    "retry-unparsed-output-warmer",
+    "preamble-times-steps-sets-bill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The one harness effect beyond noise was a loss: on 447 tasks with Qwen3.8-27B OpenCode trailed mini-SWE-agent by 9.2 points and Claude Code by 7.9 (p<.001); on one model half the gap sat in output-cap cutoffs.",
+   "quote": "The one harness effect that clears the noise is a loss: OpenCode trails by up to 9 points on the large pool, and on one model half of that gap sits in runs its output cap cut short.",
+   "limits": "two local Qwen models on pool447, one run per cell.",
+   "candidates": [
+    "harness-losses-from-caps",
+    "standing-order-safeguards",
+    "token-level-compression-raised-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An output-length cut ended OpenCode runs but not Claude Code's: OpenCode trials with a cut passed 7.9 % (34 of 38 ended on it) vs 75.9 % without; Claude Code injected 64 resumes and its cut trials passed 69.2 %.",
+   "quote": "pass rate with a cut    : 7.9 % [2.7, 20.8] (3/38)",
+   "limits": "one model on pool447, one run per harness; observational, cut trials are not a random sample.",
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "per-tool-plan-injection-cost",
+    "procedure-masked-truncation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cutoff-recovery transplant: after a run, if the last step ended on the output length limit or the repo is unmodified, send up to N continue turns with a recovery prompt (resume directly, no recap, smaller pieces).",
+   "quote": "Output token limit hit. Resume directly — no apology, no recap of what you were doing.",
+   "limits": null,
+   "candidates": [
+    "continue-truncated-reply-by-prefill",
+    "resume-at-stated-reset-time",
+    "continuation-past-output-limit-raised-score"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The recovery transplant did not significantly help: on 41 tasks mean reward went 0.5854 to 0.6341 (Wilcoxon p = 0.2891) at 1.301x input tokens; the selecting cut recurred in only 3/41 on rerun vs 33/41 originally.",
+   "quote": "Wilcoxon signed-rank: non-zero diffs 8, two-sided p = 0.2891",
+   "limits": "Qwen3.8 with OpenCode, 41 tasks, 2 attempts per task; tasks selected on a post-hoc trigger that rarely recurred; marked a mechanism check, not a causal estimate.",
+   "candidates": [
+    "half-trace-kept-accuracy",
+    "escape-list-of-missed-tests",
+    "resume-at-stated-reset-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bash-only, no-shell, or a year-older Claude Code (1.0.100) moved Claude Opus 5 hard45 results within about twice rerun noise (34 to 37 of 45; floor 6/135 = 4.4% flips); 1.0.100 cost 0.73 vs 1.83 USD/trial.",
+   "quote": "so no setting here separates itself from rerun noise by more than about a factor of two.",
+   "limits": "one run per row (Bash-only twice), 45 tasks, no web access; USD is self-reported list-price cost, an effort index not spend; 1.0.100 predates extended thinking on by default.",
+   "candidates": [
+    "count-shell-writes-as-edits",
+    "edit-late-validate-more-across-agents",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turning thinking off at the server hurt mini-SWE-agent by 11.1 points (p 0.04) but not Claude Code (+2.2) or OpenCode (+3.4) with Qwen3.6-35B-A3B on hard45.",
+   "quote": "This is one $k{=}2$ observation on 45 tasks.",
+   "limits": "one k=2 observation on 45 tasks; 9 attempts lost to verifier faults; OpenCode arms ran without pre-placed ripgrep.",
+   "candidates": [
+    "scaffold-self-improvement-varies-by-task",
+    "mixed-token-accounting-headline",
+    "repeats-shrank-search-provider-lead",
+    "reenabled-tests-mostly-unchanged"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness comparisons need large task sets: at the observed rerun discordance, 45 tasks catch a 13-point gap only half the time, while 447 tasks resolve 5 points.",
+   "quote": "The rerun data also give the resolution a harness comparison needs: at the observed discordance, 45 tasks catch a 13-point gap only half the time, and 447 tasks resolve 5 points.",
+   "limits": "derived from the paper's own rerun discordance on SWE-bench Verified for its models and harnesses.",
+   "candidates": [
+    "few-tasks-detect-only-huge-effects",
+    "effort-regressions-were-rerun-noise",
+    "act-marker-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The no-difference result transferred to Terminal-Bench 2.1 with Qwen3.6-35B: Claude Code 39.6%, mini-SWE-agent 39.2%, OpenCode 38.5% on 53 offline tasks.",
+   "quote": "TABLE A1 — TERMINAL-BENCH 2.1 (offline-53): pass rate % (passes/usable tasks) [Wilson 95%], no-web, seed 1",
+   "limits": "one model, seed 1, one run; 53 tasks after removing network-needing and broken tasks.",
+   "candidates": [
+    "harness-moved-cost-more-than-success",
+    "branched-harness-search-held-out-gains",
+    "harness-gaps-inside-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scoring separates infrastructure from agent failure: a trial lost to one of 14 infrastructure exception types is void and leaves the denominator, step or time-limit endings count as failures, and retries prefer a usable trial, ties to the latest.",
+   "quote": "A trial lost to one of 14 infrastructure exception types is void and leaves the denominator, and a trial that ends at a step or time limit is scored as a failure.",
+   "limits": null,
+   "candidates": [
+    "count-infra-failures-apart",
+    "tri-state-gate-result",
+    "identical-errors-flag-infra"
+   ]
+  }
+ ]
+}

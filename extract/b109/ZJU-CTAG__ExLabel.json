@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/ZJU-CTAG__ExLabel.md",
+ "in_scope": true,
+ "summary": "Repo study of an LLM labeller for SWE datasets that builds a self-curating experience bank of reflections from a labelled training split and retrieves/reranks them at inference; no numbers in repo text.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build experience memory from graded attempts: predict, compare to the human label, then have an LLM write a success or failure reflection (perspective, experience, mistakes) keyed by an abstract query.",
+   "quote": "prompt_type = \"successful_experience\" if is_correct else \"failed_experience\"",
+   "limits": null,
+   "candidates": [
+    "reflection-bank-with-mistakes-field",
+    "measure-import-graph-before-rules",
+    "plan-as-retrieval-query",
+    "review-misses-become-eval-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a retrieved experience is used, the LLM emits insert/modify/delete operations against the bank instead of always appending, so memory is refined, replaced or pruned as cases arrive.",
+   "quote": "Your task is to generate a list of operations to update the experience knowledge base based on the Previous model judgment:",
+   "limits": null,
+   "candidates": [
+    "reflection-bank-with-mistakes-field",
+    "delta-ops-merged-by-code",
+    "experience-copying",
+    "agents-skip-test-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid memory retrieval: LLM-abstracted keys (issue type plus short description) scored 0.5 cosine + 0.5 BM25 after max-normalizing each, top 10 candidates, then an LLM reranker picks top-k to inject.",
+   "quote": "normalized_bm25_scores = [s / max_bm25_score for s in bm25_scores]",
+   "limits": null,
+   "candidates": [
+    "verify-top-memory-or-inject-nothing",
+    "rerank-and-depth-moved-raw-retrieval",
+    "date-cutoff-on-memory-retrieval",
+    "reflection-bank-with-mistakes-field"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show rerank candidates to the LLM under short spreadsheet-style aliases (A, B, ..., AA) instead of long real IDs, mapping back after parsing, because short labels are easier for the model to reproduce.",
+   "quote": "# A, B, ..., Z, AA, AB, ... -- short labels are less error-prone for",
+   "limits": null,
+   "candidates": [
+    "short-id-aliasing",
+    "expand-hits-to-whole-units",
+    "validator-rejects-by-named-categories",
+    "reproduce-flake-under-load"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reflections are forced to be abstract and free of code entities so they transfer across tasks rather than memorizing one instance. (unmeasured)",
+   "quote": "- Perspectives and experiences should be abstract and generalizable, not tied to specific code entities",
+   "limits": null,
+   "candidates": [
+    "compare-within-one-judge-paired",
+    "generated-instances-stay-distinct",
+    "specforge-solve-and-transfer",
+    "frozen-self-tests-trailed-revisable"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Ablation harness isolates each memory component: no bank, no rerank, mask the experience field, mask the mistakes field, or both. (unmeasured in repo text)",
+   "quote": "for ablation in disable_kb disable_rerank mask_experience mask_mistakes mask_both; do",
+   "limits": null,
+   "candidates": [
+    "mistakes-field-carried-signal",
+    "reflection-bank-with-mistakes-field",
+    "harness-component-gains-not-additive",
+    "failure-lessons-mixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap each pipeline step in a retry that fires on None or empty results as well as exceptions, treating malformed or empty LLM output as a retryable failure.",
+   "quote": "if retry_on_empty and isinstance(result, (list, dict, str)) and len(result) == 0:",
+   "limits": null,
+   "candidates": [
+    "bounded-jittered-retry",
+    "confirm-eval-miss-on-retry",
+    "benchmark-failure-mode-counters",
+    "one-line-on-success-full-on-failure"
+   ]
+  }
+ ]
+}

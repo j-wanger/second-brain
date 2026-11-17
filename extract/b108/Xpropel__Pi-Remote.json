@@ -1,0 +1,66 @@
+{
+ "source": "sources/repos/Xpropel__Pi-Remote.md",
+ "in_scope": true,
+ "summary": "Repo study of Pi-Remote, a remote mirror and control surface for the pi terminal coding agent that relays session events to a self-hosted relay and injects browser messages back into the local agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Buffer remote messages sent while the agent is busy and inject them only at turn boundaries: turn end releases steer messages, agent settled releases follow-ups, stopping at the first blocked item to keep order.",
+   "quote": "turn_end 只放行 steer；agent_settled/空闲时按数组顺序放行全部。",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "steer-or-queue-never-drop",
+    "compaction-reinjects-user-messages",
+    "struggle-gated-evicted-injection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Since steering lands only after the current tool finishes, a send-now first aborts the run, polls for idle up to 10000 ms, re-checks the message was not cancelled meanwhile, then injects it.",
+   "quote": "真正的“立即”必须先 abort，等会话空闲后再发送。",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "notify-owner-only-when-needed-or-ended",
+    "resume-at-stated-reset-time",
+    "register-waiter-before-send",
+    "recheck-cancel-at-acceptance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an agent's send-message API is fire-and-forget, confirm delivery by registering a watch before sending and waiting for the user message to appear in the event stream.",
+   "quote": "送达观察必须先注册：sendUserMessage 可能同步触发 message_start，注册晚了这条就永远等不到确认。",
+   "limits": null,
+   "candidates": [
+    "event-stream-omits-system-prompt",
+    "register-waiter-before-send",
+    "message-ledger-before-delivery"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remote shell access on the agent's machine is off unless a local environment flag enables it, and its working directory must fall inside a session directory or registered project.",
+   "quote": "远程 shell（默认关闭：需 PI_REMOTE_ALLOW_BASH=1）",
+   "limits": null,
+   "candidates": [
+    "reenabled-tests-mostly-unchanged",
+    "disabled-tests-rarely-return",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Remote control of a coding agent keeps the agent, model keys and conversation on the local machine; the relay only forwards and holds no credentials, and a device is reachable only while a local attach window runs. (unmeasured)",
+   "quote": "Holds no model credentials and no local files",
+   "limits": null,
+   "candidates": [
+    "internal-network-key-gateway",
+    "credentials-held-by-proxy",
+    "keyless-agent-budget-gateway"
+   ]
+  }
+ ]
+}

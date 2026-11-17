@@ -1,0 +1,148 @@
+{
+ "source": "sources/repos/YawLabs__ctxlint.md",
+ "in_scope": true,
+ "summary": "A repo study of ctxlint, a linter that checks agent context files against the codebase and audits recorded agent session transcripts for defects such as unsupported pass claims, loops and costly reads.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Scan session transcripts and flag a claim that a lint/test/build gate passed when that gate command errored or printed nothing within 12 events, unless nearby text labels it unverified or crashed.",
+   "quote": "The generalisable defect is an agent treating a failed or silent gate as",
+   "limits": null,
+   "candidates": [
+    "flag-pass-claim-after-silent-gate",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An errored or empty verifier output says nothing about cleanliness: a runner that crashed before printing diagnostics looks the same as one that found none, so re-run the gate or report it as unverified.",
+   "quote": "that dies before emitting diagnostics looks exactly like one that found none.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "missing-report-means-did-not-run",
+    "grader-surfaces-uncertainty",
+    "write-every-output-even-empty",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Statically flag verification commands in context files and skills whose pipeline hides the verifier's exit status (a pipe into head then echo clean), because copied verification snippets spread the masking.",
+   "quote": "the `&&` fires and prints `tsc clean` over a real type error.",
+   "limits": null,
+   "candidates": [
+    "flag-masked-exit-status",
+    "deny-piped-test-without-pipefail",
+    "verification-evidence-ledger",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 739 whole-file Reads in 149 transcripts, Read output averaged a median 13.5 tokens per line (interquartile 10.9-20.0), so 4,000 tokens is about 300 lines; a chars/4 estimate gives 12.2 tokens per line, about 330 lines.",
+   "quote": "The threshold: across 739 whole-file Reads in a real corpus of 149 transcripts, Read output (line-number prefixes included) ran at a median 13.5 tokens per line, so 4,000 tokens is roughly 300 lines.",
+   "limits": "One real transcript corpus; token counts are proxy-tokenizer estimates (tiktoken or chars/4), not Claude's tokenizer; cl100k_base diverges from Claude's tokenizer by roughly 10-20% on prose.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "large-read-gate-cut-cost-above-floor",
+    "file-split-cuts-naive-reads-only",
+    "unbounded-tool-line-inflated-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting transcript records instead of API message ids roughly doubles turn counts (one transcript: 1,338 assistant records for 640 ids), and 25 of 150 transcripts compacted, so ignoring compaction overstates context carry.",
+   "quote": "counting records instead of message ids roughly doubles every carry (one measured transcript held 1,338 assistant records for 640 ids)",
+   "limits": "Single corpus; the 1,338/640 ratio comes from one transcript.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "snapshot-records-bloated-session-logs",
+    "long-runs-mostly-context-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cost a large whole-file Read as its tokens times the later turns that re-send it, stopping at the next compaction; where continued sessions duplicate a read, keep the smaller carry so the estimate is a floor.",
+   "quote": "so the true carry is the sum of both; the smaller is kept, which keeps the",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "judge-missed-identical-repeat",
+    "large-read-gate-cut-cost-above-floor",
+    "chunked-file-reading-discipline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect agent loops from command history: the same command 3 or more times in a row, or a cycle of length 2-3 repeated 2 times, split per session and at 30-minute gaps, over at most the latest 5000 entries.",
+   "quote": "const SESSION_GAP_MS = 30 * 60 * 1000;",
+   "limits": null,
+   "candidates": [
+    "flag-repeated-commands-in-transcripts",
+    "deterministic-baseline-first",
+    "score-process-from-the-log",
+    "base-command-loop-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Warn when an agent's memory index file exceeds the harness's load cap (200 lines or 25KB), because entries past the cap are silently dropped and never seen by the agent.",
+   "quote": "Claude Code loads the first 200 lines OR 25KB of MEMORY.md at session",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "inline-memory-head-tail-over-budget",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Transcript audits read a bounded slice (5 most recent transcripts, 200000 lines) and report the truncation with the result, so a check never declares clean from data it did not read.",
+   "quote": "silently -- a check that reports \"clean\" off a truncated read would be",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "missing-report-means-did-not-run",
+    "grader-surfaces-uncertainty",
+    "estimated-from-truncated-reads"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Checking for fixed temp paths an agent writes then restores found 6 genuine write-then-restore pairs in a 59 MB transcript corpus; in one, a concurrent session reused the path and the restore wrote another package's manifest into the repo.",
+   "quote": "it now reads the transcript (see Added) and finds 6 genuine write-then-restore pairs in a real 59 MB corpus",
+   "limits": "One corpus; no false-positive rate stated.",
+   "candidates": [
+    "atomic-session-registry-with-owner-pid",
+    "resolve-temp-root-once",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag context-file lines telling the agent what it can already infer from the project manifest, such as naming a framework that is a listed dependency, as wasted always-loaded tokens.",
+   "quote": "Content the agent can already infer (e.g. \"We use React\" when react is in package.json)",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "pack-effect-needs-non-inferable-rules",
+    "note-what-the-record-lacks",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tool server's instructions string carries only routing guidance (which tool covers which file class, which one writes, which is the cheap probe) and leaves per-tool detail to each tool's description. (unmeasured)",
+   "quote": "Routing guidance only: which tool covers which file class, which one",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "server-instructions-from-live-tools",
+    "consolidate-tools-by-task"
+   ]
+  }
+ ],
+ "none_reason": null
+}

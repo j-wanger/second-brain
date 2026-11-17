@@ -1,0 +1,106 @@
+{
+ "source": "sources/repos/ZhiqiEliWang__compaction-integrity.md",
+ "in_scope": true,
+ "summary": "Repo study of the code and benchmark (COMPINT/ConPACT) for the paper 'Lost in Context Compaction', which measures whether context compactors keep session-scoped user constraints and tests an SC-aware registry extractor.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Context compaction can silently drop user constraints set earlier in a session; the agent then violates them without signalling that anything was lost.",
+   "quote": "The agent honors the constraint, loses it to compaction, then violates it",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "constraints-stored-outside-summary",
+    "process-and-scope-rules-lost-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evaluated compactors retain 17% of injected side constraints on average; GPT-5.4-mini ranges 6.7% to 98.0% by dataset and prompt; most compactors reduce compliance versus the uncompacted context.",
+   "quote": "Current compactors retain only 17% of injected SCs on average,",
+   "limits": "Open-weight compactors and baselines at 100K tokens, N = 750; GPT-5.4-mini at 220K tokens, N = 300, effective retention unavailable for it; retention scored by a single LLM judge; 15 hand-written SCs injected into three datasets.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "constraints-stored-outside-summary",
+    "process-and-scope-rules-lost-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Constraints stated later in the context survive compaction better, tracking proximity to the compaction instruction; process constraints are retained least, and no SC type exceeds 36% retention averaged over three datasets.",
+   "quote": "process constraints are retained least across compactors, and no SC type exceeds 36%",
+   "limits": "Benchmark setup only: 100K-token contexts, injected hand-written SCs, LLM-judge retention.",
+   "candidates": [
+    "process-and-scope-rules-lost-most",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An SC-aware extractor (Qwen3.5-9B) beside the compactor reaches 93.7% / 95.1% / 90.3% registry retention on Hermes Agent / OpenResearcher / WildChat, at 0.03 to 12.93 seconds per 100K-token context.",
+   "quote": "Hermes Agent 93.7%, OpenResearcher 95.1%, WildChat 90.3%",
+   "limits": "Registry retention only (constraint appears in the registry, LLM-judged), not compliance; single training-free extractor model; Hermes Agent latency not reported.",
+   "candidates": [
+    "constraints-stored-outside-summary",
+    "rule-registry-reappended-after-summary",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each user turn a small model appends persistent constraints to a registry held outside the conversation history; at compaction the rendered registry is appended to the compacted context under a fixed header. Uncertain candidates are not extracted.",
+   "quote": "If you are unsure, do not extract it. Uncertainty maps to empty output.",
+   "limits": null,
+   "candidates": [
+    "rule-registry-reappended-after-summary",
+    "constraints-stored-outside-summary",
+    "rule-registry-reinject-then-enforce",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each extracted constraint must quote evidence found in the user turn, checked sentence by sentence after quote and case normalization; items without matching evidence or already in the registry are dropped.",
+   "quote": "if self.verify_evidence and not evidence_in_turn(item[\"evidence\"], user_turn):",
+   "limits": null,
+   "candidates": [
+    "fold-then-fuzzy-quote-check",
+    "quote-bound-judgment",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score compaction two ways: retention by an LLM judge, and compliance by a forced-choice A/B probe with seeded option swap, across four conditions (full+SC, full without SC, compacted, upper bound restating the SC); effective retention normalises by the margin.",
+   "quote": "compaction compliance minus no-SC compliance, as % of the upper bound's margin",
+   "limits": null,
+   "candidates": [
+    "effective-retention-four-conditions",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a single LLM judge against blind human labels on a deterministic class-balanced sample (n = 50, 25 YES and 25 NO); the analysis script refuses to report until every row is labeled.",
+   "quote": "Balancing is used so both directions of the judge's decision are stress-tested;",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "independent-verifier",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A prompt-only fix appends an instruction to preserve every session-level user constraint explicitly to the baseline compaction prompt, compared against it (unmeasured in this note).",
+   "quote": "Additionally, preserve every user-provided session-level constraint or requirement that should continue to govern future responses.",
+   "limits": null,
+   "candidates": [
+    "prompt-fixes-kept-under-40-percent",
+    "compaction-dropped-constraint-text",
+    "persist-state-before-context-loss"
+   ]
+  }
+ ],
+ "none_reason": null
+}

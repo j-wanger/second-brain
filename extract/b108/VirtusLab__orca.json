@@ -1,0 +1,226 @@
+{
+ "source": "sources/repos/VirtusLab__orca.md",
+ "in_scope": true,
+ "summary": "Repo study of Orca, a Scala library and CLI that drives CLI coding agents through deterministic plan, implement, review-and-fix and PR stages, with ADRs and run-cost research holding measurements from its own runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Put process requirements such as review by another agent, formatting, committing and opening PRs in deterministic code that drives the agents, rather than instructing agents to do them.",
+   "quote": "reviewed by another agent, don't try to coerce the agents; just express that",
+   "limits": null,
+   "candidates": [
+    "record-activities-replay-orchestration",
+    "deterministic-test-suite-repair",
+    "commit-blocked-until-steps-settled"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-assessed severity labels on review findings informed nothing: across 205 findings in six runs, zero were Critical and 80% Info, and the fixer declined none of 64 findings received; severity and confidence gates were removed.",
+   "quote": "produced zero Critical and 80% Info, and the fixer declined none of the 64",
+   "limits": "six runs of orca's own flows; no model or version named.",
+   "candidates": [
+    "reviewer-false-positives-marked-severe",
+    "finding-tool-rejects-out-of-scope",
+    "find-all-then-filter-downstream"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Unfiltered review loop: every finding reaches the fixer, which fixes or declines each with a reason; re-review gets the declines but not the fixed claims; the loop halts when a fix turn fixes nothing or a round cap hits.",
+   "quote": "its finding was fixed is handed the answer it exists to work out for itself.",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "grade-review-by-fix-outcome",
+    "open-findings-block-merge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anti-deference reviewer prompt: a planned or deliberate decision is evidence of intent, not of correctness, so it is never a reason to withhold a finding.",
+   "quote": "deliberate or planned choice is evidence of intent, not of correctness:",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "plan-versus-diff-buckets",
+    "unrelated-error-flipped-reviewer",
+    "stop-decision-in-tested-transition-table"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the reviewer name the assumptions a change relaxes (a value that can now be absent, a bound removed, an order no longer guaranteed) and read the code that still relies on each.",
+   "quote": "Name the assumptions this change relaxes — a value that could not be absent and",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "list-unnamed-inputs-prompt",
+    "collect-out-of-diff-context-first",
+    "restore-config-from-trusted-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer roster: an LLM picker chooses reviewers once per loop, later rounds narrow to reviewers that reported something last round, with a floor that re-runs the original pick rather than reviewing nothing.",
+   "quote": "val narrowed = active.filter(e => reported.exists(_.id == e.id))",
+   "limits": null,
+   "candidates": [
+    "stacked-default-reviewers-added-little",
+    "fix-rounds-breed-next-findings",
+    "review-runs-share-few-issues"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each specialist reviewer a negative scope stating what it should not review, so reviewers stay out of each other's territory and do not produce duplicate findings.",
+   "quote": "reviewers from drifting into each other's territory and producing",
+   "limits": null,
+   "candidates": [
+    "review-only-the-anomalies",
+    "reviewer-union-lowered-f1",
+    "reviewers-habituate-to-agent-prs",
+    "other-vendor-reviewer-found-after-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review each task once, then run a final whole-branch review-and-fix loop over everything since the run's start commit to catch cross-task interactions, capped at 5 rounds, listing leftover findings in the PR body.",
+   "quote": "leaves open is now listed in the PR body, so a round cut on cost is a finding",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "whole-delta-gauntlet-found-more",
+    "date-cutoff-on-memory-retrieval",
+    "review-delta-carry-findings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One agent-workflow run cost $44.64 (21 sessions, ~340 turns, 36.5M prompt tokens); cache writes 46%, cache reads 40%, output 14%; caching already saved ~77%, so the remaining levers are prefix size and turn count.",
+   "quote": "cache writes 46%, cache reads 40%, output 14%, uncached input ~0%.",
+   "limits": "one baseline run (outcome failed) plus one killed run; the doc says run-to-run noise exceeds most savings.",
+   "candidates": [
+    "cache-credited-input",
+    "tokens-track-turns",
+    "cache-was-most-of-the-bill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single-turn session preamble measured 32,119 prompt tokens (mean of five), only ~2.0k from the orchestrator and 83% the CLI's own system prompt and tool schemas, resent per API call; reviewers made 9 to 20 API calls each.",
+   "quote": "A single-turn reviewer session measured **32,119 prompt",
+   "limits": "five single-turn sessions for the size; one further run in the same repository for call counts; Claude Code backend.",
+   "candidates": [
+    "agent-intrinsic-complexity",
+    "tokens-track-turns",
+    "first-call-tokens-by-harness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When each turn is a fresh CLI process, background commands die at the turn boundary: 7/7 interrupt events followed orphaned-background notifications, backgrounded builds were killed, and the agent reported fixes it never verified.",
+   "quote": "**7/7** `[Request interrupted by user]` events landed 21–63 ms after an",
+   "limits": "two runs (baseline and a killed run); the ~$8–12/run saving is an estimate.",
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "teammates-ended-turn-with-command-running",
+    "turn-end-check-cannot-block",
+    "fail-run-on-effort-downgrade"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the agent in its system prompt that background work is abandoned when its turn ends and never to report a result it has not observed.",
+   "quote": "Never report a result you have not observed.",
+   "limits": null,
+   "candidates": [
+    "gate-report-shows-previous-result",
+    "ask-for-dissimilar-tests",
+    "checkers-shared-one-direction-blind-spot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Approval modes did not enforce read-only; only removing the capability did: Claude plan mode advertised the same tools and one run made 199 Bash calls with zero denials, while sandbox or disabled-tool backends blocked writes.",
+   "quote": "Backends that **remove the capability** enforce it. Backends that **set an",
+   "limits": "claude 2.1.222 for the reproduction; pi and gemini unverified.",
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "refuse-run-on-escape-surfaces",
+    "deny-silently-discarded-by-harness",
+    "route-fails-closed-to-capable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 1016 reviewer Bash calls, 64% were search, file reads and listings; 82% of git use re-derived the change set the prompt already carried, so two narrow git tools could replace shell access.",
+   "quote": "82% of git use re-derives the change set",
+   "limits": "reviewer transcripts plus 16 live probe runs (claude 2.1.222, one model, $1.17 total).",
+   "candidates": [
+    "consolidate-tools-by-task",
+    "scope-model-reviewer-to-narrow-checks",
+    "bounded-tools-with-narrowing-note",
+    "published-stuck-rule-fired-on-most-sessions",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving reviewers diff coordinates instead of the inlined diff cost +32% turns, +27% tool calls and 3x the git calls per round, so the diff stays inlined.",
+   "quote": "*instead of* the diff was measured and rejected: +32% turns, +27% tool calls,",
+   "limits": "the underlying study used transcripts of eight recorded runs; an adversarial critique overturned parts of its first analysis.",
+   "candidates": [
+    "diff-only-review-misses-outside-knowledge",
+    "summary-hides-the-gap",
+    "inline-small-diffs-fetch-large",
+    "counter-triggered-memory-review",
+    "required-findings-only-reach-worker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound a diff inlined into a prompt (128 KiB for review) by whole file sections, with a trailer naming every file left out, so a large change still yields a sendable prompt and no reviewer judges a file fragment.",
+   "quote": "as many whole file sections as fit, in the sample's file order, then a",
+   "limits": "cap chosen so ~96% of change sets over the repo's last 200 commits are inlined whole.",
+   "candidates": [
+    "hand-listed-test-script-skipped-file",
+    "list-what-was-cut",
+    "scope-check-on-diff-at-stop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume a lost agent session by re-seeding it with an author-composed seed plus a progress preamble from the stage log, not by transcript replay, and tell the agent to read files rather than assume what earlier stages left.",
+   "quote": "The seed is a single composed blob, not a transcript replay: cheap,",
+   "limits": null,
+   "candidates": [
+    "checkpoint-at-milestones",
+    "fresh-model-done-judge",
+    "seed-workspace-from-committed-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a structured-output parse failure, re-prompt with the parser error and the failed response, asking for the result through a structured-output tool call.",
+   "quote": "Your previous response did not deliver a result matching the required schema.",
+   "limits": null,
+   "candidates": [
+    "one-parser-for-retry-and-verdict",
+    "redact-tainted-error-feedback",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Formatting runs as a script inside the review loop at each round start, so reviewers never spend turns on whitespace; telling the coder to format was rejected as unreliable and token-costly. (unmeasured)",
+   "quote": "README's stance is that formatting is the script's job, not the agent's.",
+   "limits": null,
+   "candidates": [
+    "formatter-audit-prompt",
+    "commit-hook-fails-with-prompt",
+    "dont-edit-tests-prompt-ignored"
+   ]
+  }
+ ]
+}

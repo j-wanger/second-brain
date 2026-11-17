@@ -1,0 +1,115 @@
+{
+ "source": "sources/repos/YujunZhou__tellonce.md",
+ "in_scope": true,
+ "summary": "Repo study of a hook-based coding-agent plugin that turns user corrections into a local rule store, injects rules each turn and enforces them at Stop with deterministic blocks and an optional judge (TRACE paper artifact).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With a Mem0 memory layer, 57.5% of applicable preference checks were still violated on tasks derived from anonymized real-user friction cases.",
+   "quote": "of applicable preference checks were still violated** on tasks derived from",
+   "limits": "Simulated user-in-the-loop evaluations; README summary of the paper; models, task counts and trials not stated.",
+   "candidates": [
+    "rule-file-in-context-still-broken",
+    "named-requirement-still-violated",
+    "policy-channel-rules-held",
+    "multi-domain-halved-first-turn-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compiled preference enforcement (TRACE) cut held-out preference violations from 100% to 2.0% out-of-distribution and from 100% to 37.6% in-distribution.",
+   "quote": "TRACE reduces held-out preference violation from **100% to 2.0%** on",
+   "limits": "Simulated user-in-the-loop evaluations; README summary of the paper; models, task counts and trials not stated.",
+   "candidates": [
+    "regularized-search-gains-in-and-out",
+    "fixed-plus-fresh-iteration-set",
+    "denial-reason-next-step-lifted-compliance",
+    "built-agents-fit-dev-cases"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Recalling a correction is not honoring it: a memory layer that surfaces a user's rule does not make the agent act on it, so preferences need a compliance check at output time, not only retrieval.",
+   "quote": "Memory recalls the correction; nothing",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "simulated-user-stops-when-satisfied",
+    "separate-retrieval-from-use",
+    "os-guard-beat-tool-layer-guards"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the author's own use a correction-rule library grew to ~280 rules in two months, then new-rule creation fell by 97%; 88% of rules were right on the first write.",
+   "quote": "use — then **new-rule creation fell by 97%** under continued daily work",
+   "limits": "One user (the author), self-reported daily use; no control.",
+   "candidates": [
+    "no-new-information-forces-new-strategy",
+    "format-bans-fell-little-over-turns",
+    "rule-text-grew-add-only",
+    "learned-rules-claimed-pass4-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every memory mutation the model proposes must cite exact quotes (at most 8, each at most 500 chars) from the current user turn; unmatched quotes reject it, so context or tool output cannot create a rule.",
+   "quote": "- Only the Complete user turn can authorize persistence. Optional conversation",
+   "limits": null,
+   "candidates": [
+    "compile-overseer-inputs-from-cited-turns",
+    "quote-bound-judgment",
+    "per-file-context-budgets",
+    "per-turn-rule-beat-startup-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject a one-line index of all saved rules each turn and let the main model judge which apply; above a cap of 20, pin tier-1 rules, rotate the rest by a persisted cursor, and disclose the truncation.",
+   "quote": "would permanently starve everything sorted after the cap.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "tier-actions-before-the-judge",
+    "match-findings-by-location-first",
+    "tool-output-inventory-reminder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook blocks a reply violating a registered deterministic rule so the agent fixes it in the same turn, but auto-bypasses a rule after it fires 3 times in a row in a session.",
+   "quote": "# Safety valve: once the same atomic_id fires >= STREAK_BYPASS times in a row",
+   "limits": null,
+   "candidates": [
+    "host-caps-stop-continuations",
+    "stop-on-repeated-failure-signature",
+    "stop-hook-gate-with-release",
+    "capped-stop-hook-then-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An optional LLM judge checks each final reply against recorded rules but never blocks; it is gated by a daily cost cap, a confidence threshold, a 24h per-rule alert rate limit and a rolling alert cap of 3.",
+   "quote": "user's recorded rules that the deterministic checks miss. It NEVER blocks",
+   "limits": null,
+   "candidates": [
+    "advisory-call-breaker-never-blocks",
+    "confidence-from-outcome-records",
+    "confidence-by-signal-rule",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regex-redact secrets (private keys, API keys, tokens) from user turns before persisting them to logs or sending them to the model that writes memory.",
+   "quote": "A detached worker sends a redacted copy of each",
+   "limits": null,
+   "candidates": [
+    "match-known-private-values-first",
+    "private-config-for-agent-cli",
+    "keep-private-values-out-of-context",
+    "local-pattern-provider"
+   ]
+  }
+ ]
+}

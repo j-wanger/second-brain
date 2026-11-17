@@ -1,0 +1,219 @@
+{
+ "source": "sources/repos/VectorSpaceLab__AgentSWE.md",
+ "in_scope": true,
+ "summary": "Repo study of AgentSWE, a benchmark and harness where coding agents build, edit or optimize agents whose frozen delivery is scored on held-out cases, with detailed judge and infrastructure-attribution machinery.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Coding agents asked to build agents do poorly: 50 Creation runs average 11.2 of 100 with 20 scoring zero; on Optimization no builder closes more than 5% of the remaining gap on average.",
+   "quote": "The 50 Creation runs average 11.2 out of 100 and 20 of them score zero.",
+   "limits": "five builders, all in the Codex harness; 25 tasks (10 Creation, 10 Editing, 5 Optimization); 2 development and 6 held-out cases per Creation/Editing task; builders had network access; README states single builds vary.",
+   "candidates": [
+    "few-visible-examples-for-builders",
+    "built-agents-fit-dev-cases",
+    "set-cover-inputs-held-out-half",
+    "test-check-shortcuts-on-held-out-cases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Builder trajectories show three recurring failure modes: overfitting to the visible cases, hollow runtimes behind code that looks complete, and completion claims that the run records contradict.",
+   "quote": "failure modes: overfitting to the visible cases, hollow runtimes behind code that looks complete, and claims of",
+   "limits": "qualitative trajectory analysis; counts are in the paper, not the repo.",
+   "candidates": [
+    "hedged-claim-never-contradicted",
+    "false-done-claims-all-success",
+    "cheating-higher-on-repo-tasks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Judge an agent as a commission: the builder sees the requirement and a few example cases, iterates, and its frozen delivery is then scored on held-out cases covering the rest of the requirement. (unmeasured)",
+   "quote": "The builder sees the requirement and a few example cases. Its frozen delivery is",
+   "limits": null,
+   "candidates": [
+    "few-visible-examples-for-builders",
+    "invented-rules-predate-summary",
+    "built-agents-fit-dev-cases",
+    "named-requirement-still-violated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge scores only final artifacts and observed behaviour: hard validity gates zero the total first, every deduction cites concrete evidence, success is never inferred from the agent's report, and implementation and prompts are ignored.",
+   "quote": "For partial behavior, use independently named test methods/subtests and measured thresholds; never infer success from a report claim.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "skill-judge-failed-own-format",
+    "severity-capped-without-evidence",
+    "overseer-evidence-ranking-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check that a released scorer matches the original by replaying archived judge outputs through it, never by re-judging, because judges are stochastic.",
+   "quote": "Score equivalence is checked by replay, never by re-judging (judges are stochastic):",
+   "limits": null,
+   "candidates": [
+    "executed-selection-beat-predicted-outputs",
+    "reviewer-bots-missed-most-runtime-defects",
+    "mention-scorer-inflated-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying archived judge outputs through the released scorer gave identical score contracts in 66 of 66 archived Creation cases.",
+   "quote": "Score equivalence is checked by replay, never by re-judging (judges are stochastic):",
+   "limits": "covers three Creation tasks only (11 archived runs); Editing and Optimization releases carry adaptations that can change scores; the released GUI evaluator differs from the published one.",
+   "candidates": [
+    "group-samples-by-output",
+    "batch-variance-drives-temperature-zero-drift",
+    "rubric-level-count-moved-scores"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One evaluator-owned broker per role is the only holder of the provider key; agents get placeholder tokens, and the broker makes exactly one upstream submission per request so the agents' retry, budget and counter logic keeps its meaning.",
+   "quote": "the only process that holds a provider key, and the only place that knows which provider, wire,",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "few-leaked-secrets-had-provider-shape",
+    "credentials-held-by-proxy",
+    "empty-tool-description-rejected"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At reasoning effort high, reasoning took about 40% of each OSWorld action call's tokens and smoke episodes ran out of their 100,000-token budget before finishing, so the default became no reasoning.",
+   "quote": "reasoning took about 40% of each action call's tokens and the smoke episodes ran out of their 100,000-token budget",
+   "limits": "smoke runs only, with deepseek-flash as runtime when no profile is set; 'about 40%', no sample size stated.",
+   "candidates": [
+    "requested-effort-resolved-differently",
+    "higher-effort-raised-first-try-perfect",
+    "review-peer-effort-tier-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness's tool surface can differ silently by model: in Codex either multi-agent switch alone still exposed spawn_agent (extra rollouts, invalid runs), and a model without a catalog entry silently got no apply_patch.",
+   "quote": "`spawn_agent` (measured), which yields extra rollouts and invalid runs. Without a catalog entry Codex",
+   "limits": "Codex 0.144.1 only; 'measured' with no counts given.",
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "judge-harness-changes-on-weaker-models",
+    "consolidate-tools-by-task",
+    "feature-off-and-outside-baseline-arms",
+    "same-setting-two-tables-disagree",
+    "glob-error-disabled-every-reservation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify every executed case as infrastructure_invalid, unresolved, candidate_zero or scoreable; a candidate zero needs evaluator-observed attribution evidence, and only scoreable or candidate_zero outcomes consume a submission round.",
+   "quote": "return verdict(\"unresolved\", \"Candidate fatal gate has no concrete attribution evidence\")",
+   "limits": null,
+   "candidates": [
+    "count-infra-failures-apart",
+    "identical-errors-flag-infra",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute budget exhaustion by scope: exhausting a disclosed per-case call or token budget is the candidate's policy violation, exhausting a shared suite budget is infrastructure error; an agent that ran but made zero successful calls is a candidate failure.",
+   "quote": "return \"candidate_policy_violation\", \"actual case exhausted its disclosed model-call/token budget\"",
+   "limits": null,
+   "candidates": [
+    "concurrent-run-failure-classes",
+    "model-output-code-poorly-tested",
+    "escalate-tool-cut-runaway-and-unsafe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run hidden cases only after an immutable freeze: each case gets a fresh writable copy of the frozen agent, the hidden broker must start at zero calls, and per-case broker-stat deltas are recorded.",
+   "quote": "gets a fresh writable copy of the frozen Candidate tree, a fresh DeepTutor",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "isolate-the-retry",
+    "fixed-plus-fresh-iteration-set",
+    "bind-frozen-harness-to-hashes",
+    "runner-ignores-workspace-config"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind an LLM-judge score to a hash of its inputs, judge source, model and effort; a scoring directory allows one invocation, reuses a completed response and refuses to resample an interrupted one.",
+   "quote": "directory is immutable by input identity and may make at most one invocation.",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "novelty-rejection-before-evaluation",
+    "score-cache-keyed-by-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge retry policy: retry only connect timeouts and HTTP 429/502/503/504, at most 4 attempts; never resample an uncertain delivery that may have completed server-side; resample once only for a provider-complete truncated or unparseable answer; judge schema-disagreeing valid JSON.",
+   "quote": "# not resample an unobserved result; retain the uncertain attempt.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-only-unsent-requests",
+    "request-id-idempotent-retry",
+    "retry-delete-only-transient-own-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When only the judge's arithmetic is wrong, recompute its total from valid dimension scores and record the repair; reject any total above an evidence-backed per-case score ceiling.",
+   "quote": "# Every component is valid and only the model's addition disagrees. The total",
+   "limits": null,
+   "candidates": [
+    "rederive-flags-at-read",
+    "recompute-report-numbers-from-data",
+    "no-erasure-rankings-froze"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge context-overflow fallback: send the full prompt first; on an overflow HTTP 400, send one reduced prompt under a 900,000-token estimate (dedupe repeats, mark binaries and non-deliverable files) with a receipt; still too large is infrastructure error.",
+   "quote": "the provider answers HTTP 400 with no message, and an upper estimate of the prompt is above 900,000 tokens.",
+   "limits": "the token estimate counts typical prompts 2 to 4 times high.",
+   "candidates": [
+    "docs-as-one-line-directory-index",
+    "strict-majority-split-is-ambiguous",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the builder agent its dev loop as a tool: a submit call snapshots the workspace, runs public cases asynchronously and returns evaluator feedback; identical digests do not consume a round, and passing does not auto-freeze.",
+   "quote": "Passing the two public dev cases is feedback, not an instruction to stop.",
+   "limits": null,
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "escalation-tool-fixed-receipt",
+    "gate-submit-on-budget-used",
+    "gate-corpus-two-error-rates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Selectable strategy priors appended to the builder prompt: one gives an architecture prior (staged pipeline, validation, repair loop); another makes the builder write its own synthetic cases, run its agent on them and judge outputs itself.",
+   "quote": "Do not optimize only against `dev_001` and `dev_002`.",
+   "limits": null,
+   "candidates": [
+    "refine-to-green-overfits",
+    "few-visible-examples-for-builders",
+    "bad-runs-become-regression-cases",
+    "shortcut-taxonomy-audit",
+    "seeded-visible-holdout-split",
+    "search-picked-lookup-table-hack"
+   ]
+  }
+ ]
+}

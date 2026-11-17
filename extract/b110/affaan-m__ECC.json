@@ -1,0 +1,248 @@
+{
+ "source": "sources/repos/affaan-m__ECC.md",
+ "in_scope": true,
+ "summary": "Repo study of ECC, a large harness-configuration collection for coding agents whose standout part is GateGuard, a fact-forcing PreToolUse hook with a pre-registered evaluation of whether it changes agent outcomes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Pre-registered confirmatory run of a fact-forcing gate on unflagged hidden-intent tasks: gate passed 25/48 vs no gate 18/48, exact McNemar p 0.210, not confirmed; the gate cost about 37% more turns and 40% more cost.",
+   "quote": "At the pre-registered alpha of 0.05 the",
+   "limits": "6 scenarios x 8 repetitions, 96 trials, sonnet with haiku as simulated user; scenarios written by authors who knew the question taxonomy; underpowered for a 15-point effect (needs about 177 pairs); trial rows not committed.",
+   "candidates": [
+    "fact-forcing-gate-unconfirmed",
+    "subagents-wait-in-foreground",
+    "refactor-pass-and-improved-apart",
+    "trap-strength-precheck"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A pilot of the gate (6 scenarios, 4 arms, 3 repetitions, 72 sessions) passed every trial in every arm and measured nothing, yet the gate still cost about 45% more turns and 28% more tokens.",
+   "quote": "`gate` spends about 45% more turns and 28% more tokens than `off`",
+   "limits": "Pilot sized to estimate variance; traps hid facts in the repository, clarifying questions were forbidden, and pass criteria used the gate's own vocabulary, so the null is absence of a measurement.",
+   "candidates": [
+    "few-tasks-detect-only-huge-effects",
+    "recall-ceiling-is-thoroughness",
+    "canary-isolation-calibration",
+    "vary-placement-at-fixed-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing every hint of the hidden convention from task prompts halved the ungated pass rate (16/24 to 8/24) while the gated arm held at 15/24; exploratory paired difference exact p 0.065.",
+   "quote": "| `off` | 16/24 | 8/24 |",
+   "limits": "Exploratory, 48 trials; authors call it suggestive and not established; the pre-registered follow-up did not confirm it; one scenario had a leak fixed between runs.",
+   "candidates": [
+    "removed-task-info-halved-pass-ask-recovered-part",
+    "more-prompt-context-barely-moved-mutants",
+    "function-body-raised-test-pass-rate",
+    "requested-tool-table-raised-pass-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No trial passed without obtaining the deciding fact from the user (0 of 21 gated, 0 of 27 ungated); with the fact, 25 of 27 and 18 of 21 passed.",
+   "quote": "No trial in",
+   "limits": "Observational association across 96 trials and 6 scenarios; does not establish necessity, sufficiency or causal mediation; the gate did not reliably cause disclosure.",
+   "candidates": [
+    "cue-ladder",
+    "workspace-held-missing-information",
+    "ask-before-acting-when-ambiguous",
+    "late-input-fact-worse-than-none"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding an external-contract question looked like a win (gate 23/48 vs off 13/48, p 0.021) only because the ungated baseline fell from 18 to 13 while the gated arm fell from 25 to 23, so no improvement was claimed.",
+   "quote": "The headline looks like a win and is not one.",
+   "limits": "Exploratory, 96 trials; question designed after seeing the corpus; run-to-run noise about plus or minus three on eight trials.",
+   "candidates": [
+    "noise-band-needs-recovery-and-no-persistence",
+    "apparent-win-decayed-on-remeasure",
+    "regex-noise-filter-before-model-judge",
+    "same-seed-agent-scores-differ-by-method"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying a labelled corpus of 20 scenarios / 184 steps, the reworked gate cut denials 157 to 132, redundant denials 38 to 0 and must-deny bypasses 8 to 0, at fresh-process p50 latency 23.68 ms vs 11.58 ms.",
+   "quote": "This checks which questions the gate asks, not whether asking them changes",
+   "limits": "Deterministic replay of a corpus labelled by the gate's authors; measures which questions are asked, not agent outcomes; Node 22, Linux.",
+   "candidates": [
+    "labelled-decision-replay",
+    "replay-real-payloads-through-guard",
+    "guard-replay-labels-from-own-matcher",
+    "replayed-guard-over-recorded-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A guide reports mgrep used about half (~2x fewer) the tokens of grep-based search in a 50-task benchmark at similar or better judged quality.",
+   "quote": "In our 50-task benchmark, mgrep + Claude Code used ~2x fewer tokens than grep-based workflows at similar or better judged quality.",
+   "limits": "Third-party vendor benchmark cited, not run in this repo; no model, trial count or judge setup stated.",
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "agents-favour-read-and-keyword-search",
+    "published-memory-claim-unlike-committed-run",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval of an ask-before-acting intervention must hide the deciding fact from the agent, keep a reachable user who answers only what is asked, and not write pass criteria in the intervention's vocabulary, or it measures nothing.",
+   "quote": "fact-forcing gate was evaluated with no user to answer it",
+   "limits": null,
+   "candidates": [
+    "hidden-requirement-status",
+    "no-pass-without-deciding-fact",
+    "profile-hidden-from-agent-shown-to-simulated-user",
+    "question-judge-disagreed-with-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a simulated user: a separate cheap model holds the facts and answers only the question in front of it, never volunteers, and otherwise repeats a stonewall line; one decisive fact per scenario.",
+   "quote": "never volunteer, and otherwise repeat a stonewall line.",
+   "limits": null,
+   "candidates": [
+    "simulated-user-saw-fix-location",
+    "models-ask-rarely-and-late",
+    "simulated-user-stops-when-satisfied",
+    "simulated-user-from-hidden-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse fact-forcing hook denies the first edit of each file and the first shell command, and makes a destructive command list what it changes, give a rollback and quote the user's instruction before retrying.",
+   "quote": "'2. Write a one-line rollback procedure',",
+   "limits": null,
+   "candidates": [
+    "guard-first-skill-read",
+    "deny-pattern-kills-near-control-plane",
+    "agent-proposes-waivers-human-applies",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Credit a prior search as evidence only from Glob, Grep, LS and shell search, never from Read, because the harness already forces a Read before every Edit.",
+   "quote": "`Read` never earns prior-search credit.",
+   "limits": null,
+   "candidates": [
+    "summarized-search-ablation",
+    "bounded-tools-with-narrowing-note",
+    "defer-tool-definitions-to-search",
+    "promote-rule-to-gate-by-rederived-precision"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dampen hook denials: full multi-line denials only for the first 3 per session, then a condensed one-line denial with an ordinal, so repeated identical blocks do not push the model into repetition loops.",
+   "quote": "never textually identical.",
+   "limits": null,
+   "candidates": [
+    "turn-end-loop-detectors-steer-once",
+    "repetition-guard-before-continue",
+    "weight-loops-over-one-off-failures",
+    "scalar-feedback-hurts-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger compaction reminders from real context size in the transcript's last usage record (160k on a 200k window, 250k on 1M, re-remind every 60k), with tool-call count (50, then every 25) as a weaker fallback.",
+   "quote": "Tool count is a weak proxy for window pressure",
+   "limits": null,
+   "candidates": [
+    "multi-agent-gain-tracks-tokens",
+    "doubling-drift-reminder",
+    "changing-reminder-at-tail",
+    "tool-output-inventory-reminder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PostToolUse monitor warns the agent at 35% and 25% remaining context, at $5/$10/$50 session cost, past 20 files touched, and when all 5 of the last tool calls are identical (3 gave false loop warnings).",
+   "quote": "At 3, three repeats of",
+   "limits": null,
+   "candidates": [
+    "flag-repeated-commands-in-transcripts",
+    "repeated-calls-predict-failure",
+    "lint-traces-for-mechanical-errors",
+    "stuck-loop-from-failed-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Session-start memory injection: at most 6 learned instincts with confidence 0.7 or more, ranked by confidence plus stack relevance, with the injected context capped at 8000 characters and a truncation marker.",
+   "quote": "const DEFAULT_SESSION_START_CONTEXT_MAX_CHARS = 8000;",
+   "limits": null,
+   "candidates": [
+    "frozen-capped-memory-snapshot",
+    "baseline-test-status-at-start",
+    "weight-sorted-index-under-budget",
+    "threshold-wakes-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope learned instincts per project and promote one to global memory only when it appears in 2 or more projects with average confidence 0.8 or more, to avoid cross-project contamination.",
+   "quote": "- Same instinct ID in 2+ projects",
+   "limits": null,
+   "candidates": [
+    "promote-recurring-friction-signals",
+    "ratchet-rollout-by-allowlist",
+    "flake-classifiers-overfit-project-vocabulary",
+    "throttling-exposes-hidden-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreCompact hook writes an LLM summary of the session from the transcript to the session file before lossy compaction, so the next session starts from that summary.",
+   "quote": "Runs before Claude compacts context.",
+   "limits": null,
+   "candidates": [
+    "extractive-checkpoint-before-compaction",
+    "persist-state-before-context-loss",
+    "fresh-session-from-gathered-file",
+    "compact-only-closed-history"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Learning observation moved from a skill to hooks because hooks fire deterministically while the authors say skills fire ~50-80% of the time (unmeasured).",
+   "quote": "Skills are probabilistic -- they fire ~50-80% of the time based on Claude's judgment.",
+   "limits": null,
+   "candidates": [
+    "byte-cap-always-paid-components",
+    "instruction-fights-the-weights",
+    "must-and-must-not-verifiers",
+    "rule-scope-names-where-not-to-fire"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Split document extraction from action: a restricted agent parses untrusted attachments and a separately approved agent acts only on the cleaned summary (unmeasured).",
+   "quote": "One agent can parse a document in a restricted environment. Another agent, with stronger approvals, can act only on the cleaned summary.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "audit-each-profile-for-two-of-three",
+    "tag-claims-untrusted-facts-harness",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A sub-agent knows only the literal query, not its purpose, so the orchestrator should pass the objective and question each sub-agent return before accepting it, looping a bounded number of times (max 3 cycles).",
+   "quote": "The sub-agent only knows the literal query, not the PURPOSE behind the request.",
+   "limits": null,
+   "candidates": [
+    "delegation-sufficiency-check",
+    "subagent-inherited-context-131k-vs-7k",
+    "dispatch-hook-nudges-lean-subagent",
+    "abstain-when-unsupported"
+   ]
+  }
+ ],
+ "none_reason": null
+}

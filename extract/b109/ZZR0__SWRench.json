@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/ZZR0__SWRench.md",
+ "in_scope": true,
+ "summary": "Repo study of SWRBench, a 1,000-PR benchmark for LLM/agent code review with mined ground truth, review baselines and an LLM-as-judge scorer; it reports no result numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mine code-review ground truth from PR history: an LLM extracts defects introduced by an early commit in the PR, raised by a non-author reviewer and later fixed; code drops entries whose defect commit postdates PR creation.",
+   "quote": "A **reviewer** (not the PR author) must explicitly point out the change/defect in a review comment or general PR comment.",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "unmatched-finding-not-fabricated",
+    "mine-bugs-at-peak-release"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Requiring the LLM annotator to agree across repeated runs filtered out too many PRs, so the dataset instead keeps PRs whose max defect severity is at least 3 (unmeasured).",
+   "quote": "max_severity = max([defect['severity_assessment']['severity_level'] for defect in pr_info['defects']])",
+   "limits": null,
+   "candidates": [
+    "trace-likert-scores-unstable",
+    "find-all-then-filter-downstream"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review judge returns strict JSON-schema output, fields are validated in code with up to 3 retries; TP/FP/FN computed per point, each ground-truth change hit by at most one predicted point.",
+   "quote": "A ground truth change should only be marked as hit by *one* predicted point at most.",
+   "limits": null,
+   "candidates": [
+    "hit-matching-json-grader",
+    "deterministic-parse-cascade",
+    "strict-parse-typed-error-fallback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score clean (defect-free) PRs with a separate judge prompt: did the review approve it, and how severe (1-10) is each false-positive issue raised, so over-flagging is penalised.",
+   "quote": "Determine if the predicted review correctly identifies the PR as clean/good.",
+   "limits": null,
+   "candidates": [
+    "clean-items-count-false-positives",
+    "score-task-and-unnamed-defects-apart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pack PR diffs under a token budget: largest files first, keep a 1500-token soft and 1000-token hard output reserve, list overflow files by name only, estimate tokens as chars/3.",
+   "quote": "MORE_MODIFIED_FILES_ = \"Additional modified files (insufficient token budget to process):\\n\"",
+   "limits": null,
+   "candidates": [
+    "list-what-was-cut",
+    "tiered-byte-budget-brief",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review self-ensemble: shuffle several draft reviews, strip think blocks, have an aggregator dedupe to 0-3 issues while keeping any credible concern raised by even one draft.",
+   "quote": "However, if even one report raises a credible concern, it should be included.",
+   "limits": null,
+   "candidates": [
+    "merged-review-runs-raised-f1"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a model call fails, cut the context budget by 4000 tokens and rebuild the prompt, up to 5 attempts.",
+   "quote": "set_max_tokens(get_max_tokens(args.model) - 4000)",
+   "limits": null,
+   "candidates": [
+    "shrink-proposer-input-on-overflow",
+    "keep-loaded-context-small",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid review feeds static-analyzer (pylint) output into the review prompt, capped near 100000 chars, and asks the model to separate analyzer findings from its own observations.",
+   "quote": "Clearly differentiate between issues raised by the static analyzer and your own observations.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "degrade-to-estimate-never-fake"
+   ]
+  }
+ ],
+ "none_reason": null
+}

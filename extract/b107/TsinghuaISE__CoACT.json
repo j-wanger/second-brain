@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/TsinghuaISE__CoACT.md",
+ "in_scope": true,
+ "summary": "Repo study of CoACT, a small trained model that compresses each coding-agent tool observation, trained so the agent's next action stays the same as with the raw observation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Tool observations are the largest share of a coding agent's token spend: 45.7% of total tokens on SWE-bench Verified and up to 67.8% on Terminal-Bench.",
+   "quote": "observation tokens account for **45.7%** of total token consumption on SWE-bench Verified and up to **67.8%** on Terminal-Bench.",
+   "limits": "none stated (models and run counts not given in the README)",
+   "candidates": [
+    "tool-output-dominates-event-storage",
+    "tool-output-dominates-agent-tokens",
+    "action-preserving-compression-cut-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge an observation compressor by next-action preservation: if the compressed observation leads to the same next action as the raw one, needed information survived; a dense per-step proxy for sparse end-of-task success.",
+   "quote": "If replacing a raw observation with a compressed one induces the same next action, the compression likely preserves the information needed for the agent to continue solving the task.",
+   "limits": null,
+   "candidates": [
+    "shortened-context-keeps-next-action",
+    "search-on-denser-proxy",
+    "action-reward-ablation-pass-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select compressor training data: teacher samples 8 compressions per step, scores each by similarity of the induced action to 8 anchor actions at temperature 0.7 (top-3 mean), drops below 0.6, keeps the 4 shortest.",
+   "quote": "min_similarity: 0.6                 # action_reward quality gate (behavior-preservation floor)",
+   "limits": null,
+   "candidates": [
+    "action-preserving-compression-labels",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When no compression candidate preserves the next action, give the step a synthetic unchanged target so the compressor learns to leave hard observations alone.",
+   "quote": "The fallback teaches the compressor to leave the output alone when the",
+   "limits": null,
+   "candidates": [
+    "shortened-context-keeps-next-action",
+    "trim-by-what-the-next-step-used",
+    "leave-output-raw-when-saving-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent states what it needs from each command in an optional context_focus_question argument that steers compression; omitting it returns the full uncompressed output as a recovery path.",
+   "quote": "\"Describe the specific information you need from this command's \"",
+   "limits": null,
+   "candidates": [
+    "focus-question-per-tool-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress code output by listing omit line ranges with short summaries instead of rewriting; kept lines stay verbatim and omitted spans become (compressed N lines: summary) markers.",
+   "quote": "- Entry format: `\"N:summary\"` or `\"N-M:summary\"`. Lines not covered by omit ranges are kept verbatim for the agent.",
+   "limits": null,
+   "candidates": [
+    "omit-line-ranges-keep-verbatim",
+    "viewer-returns-line-ranges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip compression for tool outputs at or under 512 tokens.",
+   "quote": "skip_compression_max_tokens: 512",
+   "limits": null,
+   "candidates": [
+    "leave-output-raw-when-saving-small",
+    "threshold-triggered-compression",
+    "omit-line-ranges-keep-verbatim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compress each new observation once before it enters the trajectory, rather than rewriting history, so the prompt prefix stays stable and KV-cache reuse is kept.",
+   "quote": "CoACT shortens each new observation before it enters the trajectory while preserving valuable prefix KV-cache reuse.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "history-rewrite-breaks-cache-savings",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Next-action-preserving compression cut average total tokens 33.0% across three agent models on SWE-bench Verified; for one model 3.795M to 2.428M tokens per instance with pass@1 57.0% to 60.5%.",
+   "quote": "On SWE-bench Verified, CoACT reduces average total token consumption by **33.0%** across three agentic models while keeping task-solving effectiveness close to the uncompressed agent.",
+   "limits": "none stated (runs and seeds not given); compressor is Qwen3.5-4B, scaffold mini-swe-agent, bash-only",
+   "candidates": [
+    "action-preserving-compression-cut-tokens",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A compressor trained on one agent's trajectories transferred to another: 74.5% pass@1 at 0.863M tokens vs 75.0% at 0.868M for a compressor trained on the target agent.",
+   "quote": "compressors trained from different agentic models achieve similar performance when transferred across agents.",
+   "limits": "single example pair shown; runs and seeds not given",
+   "candidates": [
+    "action-preserving-compression-cut-tokens",
+    "shortened-context-keeps-next-action"
+   ]
+  }
+ ],
+ "none_reason": null
+}

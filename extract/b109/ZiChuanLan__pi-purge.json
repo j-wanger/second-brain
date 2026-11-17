@@ -1,0 +1,50 @@
+{
+ "source": "sources/repos/ZiChuanLan__pi-purge.md",
+ "in_scope": true,
+ "summary": "Repo study of pi-purge, an extension for the pi coding-agent harness that rewrites or replaces the system prompt per session, framed as a prompt-experiment tool and in code as a jailbreak switch.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Edit harness system-prompt sections only by exact anchor strings; if an anchor is not found, leave the prompt intact, fall back to the least invasive mode, and report what was actually cut rather than guessing boundaries.",
+   "quote": "If a pi update rewords them, it leaves the prompt intact rather than cutting the wrong text",
+   "limits": null,
+   "candidates": [
+    "give-the-located-target",
+    "guard-fails-closed",
+    "send-only-changed-prompt-sections"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Because tool schemas travel in the API tools parameter, not the system prompt, the system prompt can be replaced wholesale without breaking tool use (unmeasured).",
+   "quote": "Tool schemas are passed through the API `tools` parameter rather than the system prompt, so tools keep working in every mode, including `strict`.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In prompt A/B experiments, appended instructions give a weak signal because the rest of the harness prompt still carries weight; other extensions and load order change what the model sees, so record the effective prompt state with results (unmeasured).",
+   "quote": "`append` is the least invasive mode and usually the weakest signal: later sections of the harness prompt still carry a lot of weight, so differences can be small.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "rule-channel-changes-compliance",
+    "check-a-setting-by-its-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A prompt-overriding hook is off by default and session-scoped: its state lives only in memory, every session start resets it to disabled, and nothing persists to later sessions.",
+   "quote": "enabled = false;",
+   "limits": null,
+   "candidates": [
+    "clamp-session-env-overrides",
+    "agent-inherits-ambient-capabilities"
+   ]
+  }
+ ],
+ "none_reason": null
+}

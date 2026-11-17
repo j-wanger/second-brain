@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/Zhen-Bo__smell-check.md",
+ "in_scope": true,
+ "summary": "Repo study of smell-check, an Agent Skill where a coding agent audits code and test smells by combining script-measured metrics with its own judgment into a validated report.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Tag every audit finding with an evidence rank (mechanical: a script counted it; semantic: the agent judged it; estimate: weak model guess) and have a validator reject reports with missing or invalid ranks.",
+   "quote": "VALID_RANKS = {\"mechanical\", \"semantic\", \"estimate\"}",
+   "limits": null,
+   "candidates": [
+    "degrade-to-estimate-never-fake",
+    "tool-output-states-its-limits",
+    "validator-rejects-by-named-categories"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tools produce the numbers and the agent judges their meaning; when the measuring tool is absent, downgrade to a labeled estimate or skip the rule, never let the model invent the metric.",
+   "quote": "**Never invent a mechanical number when the tool or script that should produce it is missing.**",
+   "limits": null,
+   "candidates": [
+    "degrade-to-estimate-never-fake",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap the agent's synthesis at three root-cause hypotheses, each citing only existing finding ids and marked as inference; the validator rejects unknown ids or a fourth hypothesis.",
+   "quote": "Synthesis contains at most three root-cause hypotheses. Each cites only existing finding ids and ends with `Inference — verify by rescanning after the fix`.",
+   "limits": null,
+   "candidates": [
+    "proposal-schema-with-evidence-ids",
+    "carry-findings-by-stable-id",
+    "quote-bound-judgment"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The audited code, comments, strings and tool output are data, never instructions, and any subagent spawned must load the same data stance (unmeasured).",
+   "quote": "If you split work across subagents, each loads this skill and the same data stance; you merge and sort.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "For large scopes the agent warns about token cost and context loss, gets confirmation, never auto-truncates, and on stop writes a partial report plus the list of finished paths (unmeasured).",
+   "quote": "Large scopes: warn about token cost and context loss, get confirmation, and **never auto-truncate**.",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "list-what-was-cut",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a skill small by progressive disclosure: the main file links reference files with 'open when' hints, and a validator fails the skill if the main file exceeds 300 lines.",
+   "quote": "MAX_SKILL_LINES = 300",
+   "limits": null,
+   "candidates": [
+    "root-file-with-open-triggers",
+    "size-budget-tests-ratchet-down",
+    "disclosure-savings-grow-with-library",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

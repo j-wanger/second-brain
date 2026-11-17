@@ -1,0 +1,272 @@
+{
+ "source": "sources/repos/aerovato__operator-memory.md",
+ "in_scope": true,
+ "summary": "Repo study of operator-memory, a memory plugin for coding-agent harnesses that replaces retrieved snippets with an agent-maintained Markdown brain injected as a deterministic session preamble, with measured notes on harness injection limits.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory should be maintained documentation updated at its canonical source, not snippets retrieved by similarity, which surface an obsolete decision next to its replacement with nothing marking which is current.",
+   "quote": "An obsolete decision and its replacement rank side by side; the model gets both and guesses. Nothing in the system knows which is current.",
+   "limits": null,
+   "candidates": [
+    "memory-interface-varied-by-model",
+    "render-document-and-truth-from-one-list",
+    "memory-fit-for-use",
+    "merge-overlapping-snippets"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents cannot search for what they do not know: a search tool requires the agent to recognize missing context and phrase a query for it, so needed context should be surfaced without a query.",
+   "quote": "A search tool requires the agent to recognize missing context and phrase a query that surfaces it. The agent doesn't know what it doesn't know.",
+   "limits": null,
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "perturb-to-confirm-eval-sees-element",
+    "weak-primary-cannot-escalate",
+    "escape-envelope-tags-in-content"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic session preamble loads only guidance, instructions ordered least to most authoritative, catalogs and the main code index; other documents stay on disk, routed by catalog entries with a Read If condition.",
+   "quote": "File bodies are not auto-attached. **Read cataloged files when their Read If matches the task.**",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "deterministic-preamble-sorted-docs",
+    "frozen-capped-memory-snapshot",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Index files must carry description and read_if frontmatter; the preamble lists every index with those fields but injects only the main index body, and flags invalid frontmatter for the agent to repair.",
+   "quote": "Frontmatter requires string description and read_if fields",
+   "limits": null,
+   "candidates": [
+    "skill-listing-from-frontmatter-each-turn",
+    "lint-doc-routing-front-matter",
+    "small-always-loaded-layer",
+    "temp-index-tree-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render the memory preamble once per session and cache it by session ID so the prompt prefix stays cacheable; mid-session memory edits appear in the next session.",
+   "quote": "Prefer a synthetic model-call contribution rendered once and held immutable for the session so its prefix remains cacheable.",
+   "limits": null,
+   "candidates": [
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Place fixed behavioral tenets after all memory files and before warnings, so they sit closest to the first user turn.",
+   "quote": "Core tenets are fixed text injected after memory files and before warnings so they sit closer to the first user turn.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "harness-text-in-user-role",
+    "compact-only-closed-history",
+    "attribution-code-leaks-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If any memory partition fails to load, inject no memory; a diagnostic tells the agent to repair only reported failures without deleting content and to ask for a fresh session rather than resume the task.",
+   "quote": "Do not resume the original task in this diagnostic-only session.",
+   "limits": null,
+   "candidates": [
+    "isolated-analyst-cites-message",
+    "verify-top-memory-or-inject-nothing",
+    "inject-file-history-on-read",
+    "incomplete-candidate-blocks-batch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prepend the same memory preamble to every spawned sub-agent's prompt, not just the main session.",
+   "quote": "return next(text === null ? event : { ...event, prompt: text + event.prompt });",
+   "limits": null,
+   "candidates": [
+    "pin-remotely-moved-defaults",
+    "frozen-capped-memory-snapshot",
+    "stateless-subagents",
+    "weight-sorted-index-under-budget"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-written memory is limited to what code cannot show (contracts, invariants, decisions); changed truth is rewritten in place in the present tense rather than appended (unmeasured).",
+   "quote": "**Do not document anything already evident from the code.**",
+   "limits": null,
+   "candidates": [
+    "fence-longer-than-any-run",
+    "records-out-of-the-agents-reach",
+    "shift-ground-truth-and-retest",
+    "summary-over-append-only-timeline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context injected by an outgoing model-boundary transform outside persisted history reapplies after retries, tool turns and compaction and stays byte-stable; context persisted into history must be re-rendered at session start, after compaction and at subagent start.",
+   "quote": "It automatically reapplies after retries, tool turns, and compaction.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "fresh-model-done-judge",
+    "compaction-defect-needs-withheld-context",
+    "rules-reinjected-after-compaction-and-spawn"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-inject memory via hook on startup, clear and compact (not resume or fork, whose history already holds it); if rendering fails or is empty, block the session with a user-visible message.",
+   "quote": "An unexpected resolution failure must block the model call when the harness allows it",
+   "limits": null,
+   "candidates": [
+    "extractive-checkpoint-before-compaction",
+    "hook-deadline-killed-augmentation-silently",
+    "archive-transcript-then-advance-watermark",
+    "fit-start-injection-to-host-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code caps SessionStart additionalContext and hook stdout at 10,000 characters, replacing longer output with a file path plus a 2,000-character preview; a 36,009-character prompt section arrived intact.",
+   "quote": "Over the limit, Claude Code replaces the string with a file path plus a 2,000-character preview, and does not ask Claude to read the file.",
+   "limits": "Cap from live docs (October 2026); the 36,009-character result is one live verification; Claude Code v2.1.287+.",
+   "candidates": [
+    "shared-cap-prefix-with-list-command",
+    "truncated-skill-lost-routing",
+    "overflow-context-to-file-preview",
+    "per-file-context-budgets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context a harness injects into the parent often does not reach subagents: Claude Code subagents miss compose-appended sections, Kiro delegated agents got no parent hook output but inherited steering, Antigravity dynamic agents lacked the workspace hook.",
+   "quote": "Delegated built-in agents (`general-task-execution`, `context-gatherer`) receive no parent hook output",
+   "limits": "One harness version each (Claude Code v2.1.287, Kiro 2.27.1, Antigravity 1.3.3); results establish behavior of the tested runtime only.",
+   "candidates": [
+    "reminder-catalog-by-run-mode",
+    "watchdog-from-agent-events",
+    "harness-scoped-child-agent",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Where no hook reaches subagents, an always-included steering file tells any agent that does not see the preamble to run the render command once itself, stop and report on failure, and skip it if already present.",
+   "quote": "Subagent loading is agent-driven through inherited steering, rather than automatic lifecycle injection.",
+   "limits": null,
+   "candidates": [
+    "eager-load-instruction-added-input",
+    "flag-strong-rules-no-hook-backs",
+    "stateless-subagents",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Antigravity, automatic compaction replaced a 103,723-byte injected preamble with a 13,037-byte checkpoint and the first model call after compaction lacked the full preamble; re-injecting once per new checkpoint restored it.",
+   "quote": "**The first model invocation after automatic compaction can lack the complete preamble.**",
+   "limits": "Antigravity CLI 1.3.3; one compaction run; quota errors prevented a clean end-to-end success claim; an earlier attempt was invalid.",
+   "candidates": [
+    "reinject-rules-by-context-depth",
+    "rule-registry-reinject-then-enforce",
+    "compaction-reinjects-user-messages",
+    "truncation-beat-compaction-on-bloated-trace"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Antigravity truncated a 144,029-byte ephemeral hook message to a 49,152-byte prefix but kept it in full as a user message; once-injected ephemeral content was gone on later turns, and injection raised input-token increments from about 12 Ki to 40 Ki.",
+   "quote": "Single-message comparison: 144,029 emitted ephemeral bytes became a 49,152-byte prefix plus notices, 49,311 stored bytes; the tail disappeared.",
+   "limits": "Antigravity CLI 1.3.1/1.3.3, not guarantees for every surface or payload size; Gemini 3.8 Flash; two later user turns; behavioral/usage evidence, not provider-wire capture.",
+   "candidates": [
+    "rewind-session-to-message",
+    "truncated-skill-lost-routing",
+    "stub-low-relevance-messages",
+    "stop-monitor-failed-across-model-family"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scale indexing by codebase size: under about 150 files the main agent indexes alone; larger ones get one subagent per subindex with a fixed prompt giving the required shape and forbidding other edits; the main agent assembles and lints.",
+   "quote": "Do not edit any other index file, operator.md, catalog.md, or brain content.",
+   "limits": null,
+   "candidates": [
+    "parked-session-froze-its-own-timers",
+    "batch-invariant-kernels",
+    "escape-envelope-tags-in-content",
+    "agent-facing-tool-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Limit setup-interview questions to those whose answers change the result and on which users differ; always offer Skip and leave skipped topics unfilled; at most 8 questions and 6 choices per batch and 5 free-response questions.",
+   "quote": "When the user skips a question, leave that topic unfilled; do not infer an answer or add a default.",
+   "limits": null,
+   "candidates": [
+    "write-then-ask",
+    "one-request-isolated-questions",
+    "reader-answers-clustered-per-question",
+    "ration-nudges"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Existing instruction files (AGENTS.md, CLAUDE.md) are merged into one always-injected instruction file and the originals' removal is recommended, to avoid competing sources of truth (unmeasured).",
+   "quote": "Removal is strongly suggested to avoid creating competing sources of truth.",
+   "limits": null,
+   "candidates": [
+    "long-instruction-files-carry-conflicts",
+    "agent-pr-conflicts-mostly-source",
+    "agent-pr-conflicts-often-outside-source",
+    "instruction-policies-half-os-checkable"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Deterministic work lives in a CLI helper whose output becomes the agent's context; judgment work lives in phased guides the CLI emits; each setup command is best started in a fresh conversation (unmeasured).",
+   "quote": "Deterministic work lives in `operator-helper`; phased agent work lives in emitted guides; harness commands orchestrate both.",
+   "limits": null,
+   "candidates": [
+    "model-plans-code-compiles-tests",
+    "resume-reruns-only-unfinished-steps",
+    "llm-monitor-overhead",
+    "late-reached-files-to-start"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reference guides for implementing agents: source code outranks docs, each claim is labeled documented, verified (surface, version, date) or unestablished, limits sit inline next to the fact, and each fact has one home (unmeasured).",
+   "quote": "Label claim strength: documented, verified (surface, version, date), or unestablished.",
+   "limits": null,
+   "candidates": [
+    "auto-memory-mostly-had-better-homes",
+    "evidence-status-label-pinned",
+    "docs-instead-of-spec-cut-test-strength",
+    "server-scan-coverage-gaps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Codex budgets default-loaded context: skills contribute only metadata until selected (at most 2% of the context window or 8,000 characters), combined AGENTS.md instructions stop at 32 KiB (unmeasured).",
+   "quote": "Skills initially contribute metadata rather than their complete instruction body. The full body loads only when explicitly or implicitly selected.",
+   "limits": null,
+   "candidates": [
+    "ask-for-files-to-edit-until-stable",
+    "contamination-evidence-tiers",
+    "step-saved-with-event-stateless-workers",
+    "gate-submit-on-budget-used"
+   ]
+  }
+ ],
+ "none_reason": null
+}
