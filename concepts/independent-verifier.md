@@ -227,3 +227,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b97: refined with ccpocket; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b98: withhold-threshold-from-judge (technique) attached from METR inspect-agents; statement unchanged
+- 2026-11-17 f-b96: learner-cannot-loosen-own-limits (technique) attached (verifier b96, log 14029); statement unchanged

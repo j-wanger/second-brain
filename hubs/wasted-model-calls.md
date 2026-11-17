@@ -9,13 +9,16 @@ When a model call does work that code, or idle time before the question, could d
 ## Ideas
 - adaptive-eval-gain-is-early
 - answers-code-reads-go-through-typed-tools
+- better-contract-over-more-reasoning
 - code-structure-sets-agent-cost
+- cost-penalty-within-reward-tier
 - coverage-then-selection
 - deliver-before-the-human-acts
 - deterministic-baseline-first
 - early-stop-pays-above-break-even
 - edit-rework-unpredictable
 - gate-only-when-checks-pay
+- incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
 - precompute-before-the-question
 - provision-sandbox-on-demand

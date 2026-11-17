@@ -10,8 +10,9 @@ Over four identical runs per task of one coding agent, the max/min cost ratio av
 
 ## Sources
 - notes/items/arxiv-org-abs-2604-22750.md: Section 3, Figure 2; one harness on one benchmark, eight models
-- sources/repos/LongjuBai__agent_token_consumption_analysis.md: the paper's analysis repo; README summary only, no numbers: usage varies across repeated runs, and human difficulty labels track cost weakly
+- sources/repos/LongjuBai__agent_token_consumption_analysis.md: the paper's analysis repo; README summary only, no numbers: usage varies across repeated runs
 
 ## History
 - 2026-11-16 b9: created from the agent token consumption paper
 - 2026-11-17 b98: Sources line from the paper's analysis repo
+- 2026-11-17 f-b98: the human-difficulty rider removed from the analysis repo's Sources line (verifier b98, missed item, log 14218); it is now an Implementations line on human-time-is-a-chosen-difficulty-scale

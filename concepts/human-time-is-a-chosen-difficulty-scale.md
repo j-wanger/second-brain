@@ -12,6 +12,8 @@ Task difficulty measured as human completion time depends on which humans set it
 
 ## Implementations
 - notes/items/arxiv-org-abs-2503-14499.md: METR rates 170 tasks by skilled-human time and checks the scale against maintainer time and 16 messiness factors
+- sources/repos/LongjuBai__agent_token_consumption_analysis.md: the token-consumption analysis repo reports that human difficulty labels only weakly track model cost: some easy tasks are expensive and many hard ones cheap (unmeasured in the repo)
 
 ## History
 - 2026-11-17 b79: created from the METR time horizon paper; no idea said a human-time difficulty scale is relative to its reference humans
+- 2026-11-17 f-b98: refined with the token-consumption analysis repo (verifier b98, missed item, log 14218); statement unchanged

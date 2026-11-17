@@ -1,5 +1,6 @@
 ---
 name: Agents missed skill steps even after loading the skill
+status: dropped
 kind: finding
 attached_to:
   - {to: score-each-demand, as: evidence+}
@@ -12,3 +13,4 @@ Across eight models and two harnesses the best skill-use score was 0.613; on tra
 
 ## History
 - 2026-11-17 b96: created from the Skill-Use-Bench repo
+- 2026-11-17 f-b96: dropped (verifier b96, log 14084): each clause is already stored from the same benchmark's paper (read-skills-third-of-steps-skipped, skill-boundaries-beat-steps, skill-use-rank-flips-by-harness); the repo is added as a Sources line on each

@@ -91,3 +91,6 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 b95: scoped-regression-test-tool (technique) attached from the Issue-Test-Localizer repo study; statement unchanged
 - 2026-11-17 b97: refined with the Memory Transfer Learning code repo; statement unchanged
 - 2026-11-17 b98: refined with the Absolute Zero Reasoner repo study; executor-self-play-beat-curated-data and self-play-gain-grew-with-model-size attached; statement unchanged
+- 2026-11-17 f-b95: user-reactions-as-labels made a child (verifier b95, log 14005); statement unchanged
+- 2026-11-17 f-b96: verdict-free-refinement-missed-form-errors detached (verifier b96, log 14055): neither arm had an external verdict; statement unchanged
+- 2026-11-17 f-b98: self-play-gain-grew-with-model-size detached (verifier b98, log 14196): every arm had the executor; statement unchanged

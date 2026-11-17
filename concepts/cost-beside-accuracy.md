@@ -156,3 +156,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b97: equal-tests-four-times-cost (evidence+) attached from AsynCodeBench; statement unchanged
 - 2026-11-17 b98: split-run-cost-into-phases and regress-accuracy-on-cost-rank (techniques) attached from the agent token consumption analysis repo; statement unchanged
 - 2026-11-17 b98: same-tier-turn-penalty (technique) attached from the ExecCritic repo; statement unchanged
+- 2026-11-17 f-b98: same-tier-turn-penalty detached (verifier b98, log 14275): a reward-shaping penalty does not report cost beside accuracy; statement unchanged

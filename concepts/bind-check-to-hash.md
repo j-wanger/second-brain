@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: quote-bound-judgment, type: supports, why: both tie a verdict to evidence code can re-check}
   - {to: score-decisions-as-made, type: supports, why: a verdict belongs to the state it judged}
-  - {to: carry-verification-across-changes, type: contrasts, why: "that idea keeps a result across an unrelated change when its reason is recorded; this one voids it on any write"}
+  - {to: propagate-invalidation, type: contrasts, why: "that idea invalidates only what depends on a change, so a result can carry across an unrelated one; this one voids it on any write"}
 ---
 Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
 
@@ -48,6 +48,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/gh-hamelsmu-claude-review-loop.md: the implementer picks which review findings to fix and nobody re-reviews the fixes, so the revision that ships was never reviewed (the case to avoid)
 - notes/items/gh-winnin-farol.md: the review comment job posts only if the pull request still sits at the analyzed commit (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's Meta-Harness search digests each stored candidate's files and marks one changed after storage as tampered, never evaluated or selected again
+- sources/repos/K9i-0__ccpocket.md: the repo's agent instructions choose verification by the change's scope and risk, and do not repeat a passed check without a new change, failure or open concern (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -126,3 +127,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b85: refined with farol; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 f-b94: contrasts relation to the new carry-verification-across-changes (verifier b94, log 13866); statement unchanged
+- 2026-11-17 f-b97: refined with ccpocket's AGENTS.md verification rule (verifier b97, missed item 7); statement unchanged
+- 2026-11-17 f-fix-b95: contrasts relation repointed from carry-verification-across-changes to propagate-invalidation, into which it merged (verifier fix-b95, log 14325); statement unchanged

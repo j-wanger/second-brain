@@ -26,6 +26,7 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: each model runs with and without the constraint in the prompt, and both functional and constraint tests are graded in both conditions (unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: each rubric rule carries a provenance tag; skill and generic rules are scored as compliance and boundary buckets, task completion is reported apart, and gate rules only mark a trace evaluable
+- sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: the survey calls for failure definitions extended beyond task completion to constraint fulfillment, alignment and safety, and multi-dimensional rather than binary evaluation (position, unmeasured)
 
 ## History
 - 2026-11-16 b5: created from One Skill Too Many; partial overlap with no-weighted-composite-score
@@ -54,3 +55,5 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 f-b80: 'per track' removed from the rule-compliance line (verifier b80, log 12239): project vocabulary; statement unchanged
 - 2026-11-17 b91: Implementations line from SWE-Gate
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
+- 2026-11-17 f-b95: refined with the trajectory-analysis survey's multi-dimensional failure position (verifier b95, missed item); statement unchanged
+- 2026-11-17 f-b96: skill-use-low-even-when-loaded dropped (verifier b96, log 14084), a duplicate of read-skills-third-of-steps-skipped; statement unchanged

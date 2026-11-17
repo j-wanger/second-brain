@@ -176,3 +176,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b97: per-condition-return-lines and oracle-invalid-and-unmatched-to-human (technique) attached from open-agent-harness; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 f-b91: Implementations line from the SWE-Gate repository, moved from named-infra-failure-classes (verifier b91, log 13553)
+- 2026-11-17 f-b97: per-condition-return-lines detached (verifier b97, log 14161): a worker's report format, not a grader's uncertain label; statement unchanged

@@ -1,0 +1,17 @@
+---
+name: Incremental indexing work scales with new content, not history
+aliases: [bounded incremental indexing, do not re-embed the prefix]
+kind: principle
+parent: null
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: raw-value-summary-key, type: supports, why: "indexing raw history stays affordable as it grows only if each update redoes just the new part"}
+---
+When an index over a growing history is updated as content arrives, make each update's work depend on the new content and a bounded tail, not on reprocessing the whole prefix.
+
+## Implementations
+- sources/repos/Litmeb__RAW-RAG.md: source of the freeze-full-chunks-reembed-tail technique; no separate instance
+
+## History
+- 2026-11-17 f-b98: created (verifier b98, log 14205): no idea covered keeping incremental indexing work bounded by new content, so the technique could not attach to raw-value-summary-key (return raw text, not summaries); placed under wasted-model-calls, the closest hub

@@ -60,7 +60,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/Ark0N__Codeman.md: a long skill tells the agent to run the fast path in section 1 and stop, since reading later sections to be thorough turns a ten-second run into minutes (unmeasured)
 - sources/repos/DataDog__dd-trace-js.md: the per-harness instruction file is a one-line pointer to a shared AGENTS.md that routes task types to skills, one skill set symlinked for several harnesses (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: agent mail lives in a per-project Git archive and is pulled on demand through read-only resources and inbox tools, not held in context (unmeasured)
-- sources/repos/Infini-AI-Lab__hermit.md: Hermit's learner assumes agents given an optional channel back to memory will mostly never use it, so the pushed briefing must carry the load alone (unmeasured)
+- bound: sources/repos/Infini-AI-Lab__hermit.md: Hermit's learner assumes agents given an optional channel back to memory will mostly never use it, so the pushed briefing must carry the load alone (unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: both harnesses expose only each skill's name and description, and the model must read the skill file itself, so discovery is measured with execution
 
 - sources/repos/ImprintLab__git-context-controller.md: the README claims about 50 tokens per index entry against about 500 in the earlier version, and about 50 for a summary against about 2500 (stated estimates, unmeasured)
@@ -147,3 +147,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b95: refined, Implementations line from the git-context-controller repo study
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
+- 2026-11-17 f-b96: Hermit line marked bound: (verifier b96, log 14042): agents mostly not fetching on request is a case where this idea fails, not an instance; statement unchanged

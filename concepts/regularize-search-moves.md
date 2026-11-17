@@ -7,6 +7,7 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: misleading-scores, role: also}
 relations:
+  - {to: optimizer-prompts-omit-measurement, type: overlaps, why: "shared: both shape how a harness search edits; differs: that one sets what the editor is told, this one edit count, noise and cost"}
   - {to: many-comparisons-inflate-the-best, type: overlaps, why: "shared: accepting gains inside noise promotes chance wins; differs: this constrains each step of the search (edit count, cost, removal), not only the final pick"}
   - {to: holdout-matches-the-claim, type: supports, why: "the overfitting it guards against shows only on data the search never saw"}
 ---
@@ -25,8 +26,8 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE drops a prompt only if a no-costlier one shares 8+ scored samples with it and beats it on a paired bootstrap lower bound; other pairs stay undecided; held-out gain not significant
 - notes/items/arxiv-org-abs-2511-12884.md: since context files grow by accretion, give the search a mutation operator that deletes a section beside additions (unmeasured)
 - notes/items/arxiv-org-abs-2604-19821.md: JTPRO merges each draft into the best instructions with a model that never deletes a rule unless contradicted, a growing playbook (the case to avoid; unmeasured)
-- sources/repos/Infini-AI-Lab__hermit.md: Hermit's Harness² splits editing into a session for how the agent works and one for what a practitioner knows, and keeps benchmark, grader and score words out of editor prompts (unmeasured)
-- sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO promotes a harness candidate only at +1.0 over the best kept one, with more tasks gained than lost and its mechanism acting at least once; one run per candidate, margin not checked against noise (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's Harness² splits editing into a session for how the agent works and one for what a practitioner knows (unmeasured)
+- sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO promotes a harness candidate only at +1.0 over the best kept one, with more tasks gained than lost and its mechanism acting at least once; a McNemar p is recorded (unmeasured)
 
 - sources/repos/Human-Agent-Society__reef.md: the compare policy scores candidate and head on the same (task, repeat) pairs and publishes when wins minus losses, or the mean gap, exceed a set margin; floor and none are weaker gates (unmeasured)
 ## History
@@ -67,3 +68,5 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b98: refined with the Self-HPO repo study; statement unchanged
+- 2026-11-17 f-b96: measurement-words clause of the Hermit line moved to the new idea optimizer-prompts-omit-measurement, with an overlaps relation (verifier b96, log 14058); the INV/DOM split stays here; statement unchanged
+- 2026-11-17 f-b98: Self-HPO line limited to what the repo note says (verifier b98, log 14259): 'one run per candidate, margin not checked against noise' came from the paper note, not this source; statement unchanged

@@ -21,3 +21,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-17 f-b67: statement and name reworded (verifier b67, log 10507): the survey states a comparison, not an order; 'before the model weights' was a sequencing rule the source does not give
 - 2026-11-17 b86: refined with EvoAgentX's SEW optimizer; statement unchanged
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
+- 2026-11-17 f-b96: harness-adapter-evolution-officeqa detached (verifier b96, log 14024): the table has no weight-edit arm; statement unchanged

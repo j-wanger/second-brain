@@ -17,6 +17,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - merge-variants-by-behaviour
 - mix-agent-training-data
 - mutation-reads-the-population
+- optimizer-prompts-omit-measurement
 - promote-loosely-select-at-the-end
 - refine-callees-before-callers
 - reflect-only-on-fixable-failures
@@ -27,6 +28,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - search-memory-as-tested-factors
 - search-on-denser-proxy
 - select-changes-with-the-deployed-agent
+- self-improvement-gain-tracks-base-model
 - state-task-rules-in-the-seed
 - steer-stalls-with-questions
 - weight-parents-by-descendants
