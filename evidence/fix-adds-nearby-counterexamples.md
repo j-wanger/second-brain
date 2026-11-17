@@ -2,7 +2,7 @@
 name: A fix adds regression cases and nearby counterexamples
 kind: technique
 attached_to:
-  - {to: bad-runs-become-regression-cases, as: technique}
+  - {to: lesson-states-the-class-not-the-case, as: technique}
 ---
 When fixing a skill, add regression cases and nearby counterexamples, so the fix is not tailored to one prompt.
 
@@ -11,3 +11,4 @@ When fixing a skill, add regression cases and nearby counterexamples, so the fix
 
 ## History
 - 2026-11-17 b81: created from Alibaba's skill-up
+- 2026-11-17 f-b81: moved from bad-runs-become-regression-cases to lesson-states-the-class-not-the-case (verifier b81, log 12383): nearby counterexamples keep a fix from fitting one case and failing its siblings

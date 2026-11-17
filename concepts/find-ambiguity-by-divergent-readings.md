@@ -26,7 +26,7 @@ Applied to finding the gap: produce several independent readings of the task, su
 - notes/items/arxiv-org-abs-2404-10100.md: 100 sampled programs and 50 generated tests per task are cross-executed; disagreement among programs marks what the intent leaves open
 - bound: notes/items/arxiv-org-abs-2404-10100.md: pruning candidates hard on one answer lets a single wrong answer delete every correct candidate; rank them instead (unmeasured)
 - notes/items/arxiv-org-abs-2601-20789.md: an independent agent given only a brief could rebuild a known reference patch, and line recall against it would score whether the brief carries enough intent (inferred, untested)
-- notes/items/arxiv-org-abs-2603-17150.md: a prompt-only form: the test designer lists points in the intent where two reasonable implementations would differ, then writes at least one test per point (inferred; the paper gives no evidence for it)
+- notes/items/arxiv-org-abs-2603-17150.md: a prompt-only form: one designer lists points where two reasonable implementations would differ, with no independent readings (the case to avoid; inferred, the paper gives no evidence)
 
 ## History
 - 2026-11-16 b26: created from SpecFix; child of ask-before-acting-when-ambiguous (detection of the specific unknown before asking)
@@ -38,3 +38,4 @@ Applied to finding the gap: produce several independent readings of the task, su
 - 2026-11-17 b75: refined with the SERA paper; statement unchanged
 - 2026-11-17 b79: refined with the Intent Formalization paper; statement unchanged
 - 2026-11-17 b79: rated-ambiguity-did-not-predict-accuracy (evidence+) attached from the business-requirements oracle pilot; statement unchanged
+- 2026-11-17 f-b79: Intent Formalization line recast as the case to avoid (verifier b79, log 12147): a prompt-only list from one designer drops the independent readings; statement unchanged

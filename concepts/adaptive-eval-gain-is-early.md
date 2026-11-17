@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: cost-beside-accuracy, type: supports, why: "an adaptive scheme earns its machinery only against random or uniform selection at the same budget"}
 ---
-In agent evaluation, a predicted ability prior saved about the first ten items; adaptive item choice showed no reliable gain over uniform sampling. Whether random selection catches up within tens of items varies by study; weigh the machinery against that.
+In agent evaluation, a predicted ability prior saved about the first ten items; methods converged by about 40, with no reliable adaptive gain over uniform sampling. Whether random selection catches up varies by study; weigh the machinery against that.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2604-00594.md: computerized adaptive testing picks the next task by Fisher information with a predicted ability as prior
@@ -23,3 +23,4 @@ In agent evaluation, a predicted ability prior saved about the first ten items; 
 - 2026-11-17 b79: refined with the fluid-benchmarking repo (bound line); statement unchanged
 - 2026-11-17 f-b76: statement reworded (verifier b76, logs 11731, 11755): the early saving is present before any item is chosen, so it is credited to the ability prior; uniform-query-competitive shows no adaptive rule beat uniform
 - 2026-11-17 m-b79: union merge kept both lanes' statements (b79 and f-b76 reworded the same one); joined into one: f-b76's credit to the prior and no adaptive gain, b79's study-dependent catch-up after fluid-beat-random-at-100-items
+- 2026-11-17 f-m-b79: statement reworded (verifier m-b79, log 12644): the m-b79 join had dropped f-b76's sourced 'methods converged by about 40'; restored, and 'within tens of items' trimmed instead

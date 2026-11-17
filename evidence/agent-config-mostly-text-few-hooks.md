@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b82, logs 12460 and 12461: an adoption census neither supports nor limits enforce-advice-at-action-points"
 name: Most configured repos steer agents with text files; few register hooks
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Context files appeared in 4,463 of 4,738 repos that configure a coding agent, ho
 
 ## History
 - 2026-11-17 b82: created from the coding-agent configuration dataset (arXiv 2605.08435); an adoption count, not an effect
+- 2026-11-17 f-b82: dropped (verifier b82, logs 12460 and 12461: an adoption census neither supports nor limits enforce-advice-at-action-points)

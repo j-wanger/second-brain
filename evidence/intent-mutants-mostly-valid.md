@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b79, log 12154: mutant validity is a property of the intent-mutation technique's yield, not support for measure-checker-on-a-panel; the numbers are folded into intent-mutation's Sources"
 name: Intent mutants were mostly valid and far larger than token mutants
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Of 2357 intent mutants, 91% were valid (1524 killed, 620 alive), against 27.6% o
 
 ## History
 - 2026-11-17 b79: created from the intent-based mutation testing paper
+- 2026-11-17 f-b79: dropped (verifier b79, log 12154: mutant validity is a property of the intent-mutation technique's yield, not support for measure-checker-on-a-panel; the numbers are folded into intent-mutation's Sources)

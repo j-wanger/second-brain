@@ -4,7 +4,7 @@ kind: technique
 attached_to:
   - {to: check-the-scoring-instrument, as: technique}
 ---
-Compute each item's catch rate over archived runs, a trivial baseline's rate, and point-biserial correlation with total. Never caught suggests a dead item; baseline-caught adds no signal.
+Per item over archived runs: pass or catch rate, fixed trivial baseline's rate, point-biserial correlation with total. Never caught suggests a dead item; baseline-caught adds no signal.
 
 ## Sources
 - notes/items/arxiv-org-abs-2505-15055.md: the note's deterministic adaptation of PSN-IRT, inferred and untested; rates are noise below about 20 runs
@@ -20,3 +20,4 @@ Compute each item's catch rate over archived runs, a trivial baseline's rate, an
 - 2026-11-17 b79: Sources line from the fluid-benchmarking repo
 - 2026-11-17 b80: Sources line from the tinyBenchmarks repo
 - 2026-11-17 m-b79: over the body cap after the union merge of lanes b79 and b80: statement trimmed (same three counts) and the Fluid Benchmarking gloss shortened, wording only; no source dropped
+- 2026-11-17 f-m-b79: statement restores 'pass or catch rate' and 'fixed' (verifier m-b79, log 12645); the shortened Fluid Benchmarking Sources line could not be restored here, since its earlier wording is not in the working tree

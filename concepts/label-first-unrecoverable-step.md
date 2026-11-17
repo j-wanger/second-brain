@@ -32,3 +32,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-17 b84: statement restored to the signed-off text (lint: signed-off statement changed); b42's 'if any' filed with ./sb propose
 - 2026-11-17 b85: statement restored to the signed-off text (lint: the b42 "if any" rewording postdated nothing the owner signed); that rewording filed with ./sb propose
 - 2026-11-17 b86: statement restored to the signed-off text (lint); the b42 ', if any,' wording filed with ./sb propose
+- 2026-11-17 f-b82: signed-off statement restored to the signed text (lint); the b42 wording with 'if any' filed with ./sb propose for the owner

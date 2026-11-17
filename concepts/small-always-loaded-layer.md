@@ -53,7 +53,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/gh-trailofbits-claude-code-config.md: a short global instruction file plus rule files with paths front matter that load only when a matching file is touched (unmeasured)
 - notes/items/gh-wedow-ticket.md: a task tracker stores one markdown file per ticket so an agent greps and reads only the ticket it needs; the README says agents had dumped ten-thousand-character JSONL lines into context (unmeasured)
 - notes/items/arxiv-org-abs-2609-35692.md: the harness forces a pick from the frontmatter index on every task, unlike an optional pull the model must decide on; the note splits on-request into those two forms and logs whether the body was read (inferred reconciliation)
-- bound: notes/items/arxiv-org-abs-2609-35692.md: below about 20 items on-request loading buys little, so cutting always-loaded text beats restructuring it into on-demand pieces (inferred threshold)
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: a memory repo loads a short MEMORY.md each session holding only every-session facts and an index of links; every other entry sits in topic files reached by grep or link (spec only, unmeasured)
 - notes/items/gh-bubbleptr-awesome-pi.md: a pi package, pi-jev-skill-picker, replaces the always-on skill catalog with skill_search and skill_load tools called on request (README description, unverified)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note on the same spec; a short entry file holding only every-session facts plus links, the rest reached by grep or links (unmeasured)
@@ -129,3 +128,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b81: refined with the Awesome Pi index; statement unchanged
 - 2026-11-17 b81: binary-serves-version-matched-skill (technique) attached from vercel-labs/agent-browser; statement unchanged
 - 2026-11-17 b86: refined with a second AgentMemoryRepo note; statement unchanged
+- 2026-11-17 f-b81: progressive-disclosure bound removed (verifier b81, log 12340): small-library-no-disclosure-gain already holds the N=5 result as evidence-; the inferred threshold moved to its Sources; statement unchanged

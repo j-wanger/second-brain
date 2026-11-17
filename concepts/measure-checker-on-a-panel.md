@@ -59,7 +59,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2511-00197.md: gold-patch localisation is a poor grader of fixes, since only about 27% of successful patches touch the gold function; grade with hidden tests instead (unmeasured advice)
 - notes/items/arxiv-org-abs-2610-35297.md: the authors note test smells and coverage do not measure fault detection, which argues for scoring a suite by the planted bugs it catches (unmeasured here)
 - notes/items/arxiv-org-abs-2505-08638.md: TRAIL's location and joint accuracy count only recall, so a judge naming extra spans is never penalized and one that sprays many pairs scores higher (inferred from the code, unmeasured)
-- notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies: soundness (accepts every correct test) and completeness (rejects mutated outputs) (position paper, unmeasured)
+- notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies (position paper, unmeasured)
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
 - notes/items/arxiv-org-abs-2606-05391.md: reviewers stop reading code once tests pass, so test quality decides oversight quality (the note's inference from interviews, no numbers)
 
@@ -248,3 +248,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b79: testers-sense-fault-miss-defect (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 f-b75: filtered-training-tasks-raised-resolve detached (verifier b75, log 11583); independent-implementation-and-exact-string-grep attached (log 11579); statement unchanged
 - 2026-11-17 b84: refined with the human oversight interview study; statement unchanged
+- 2026-11-17 f-b79: Intent Formalization line cut to the agenda claim (verifier b79, log 12140): the soundness and completeness definitions are already the mutate-expected-outputs Sources line from the same source; statement unchanged

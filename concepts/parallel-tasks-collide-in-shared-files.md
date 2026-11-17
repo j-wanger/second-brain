@@ -93,3 +93,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b83: refined with AgenticFlict; unmerged-agent-prs-conflict-rate and conflict-rate-rises-with-churn (evidence+) and parse-conflict-regions (technique) attached; statement unchanged
 - 2026-11-17 b84: refined with mergiraf; statement unchanged
 - 2026-11-17 b84: refined with MCP Agent Mail; file-reservation-leases (technique) attached; statement unchanged
+- 2026-11-17 f-b82: weave replay line moved to the consumption layer (verifier b82, log 12511): the five refused merges are a project's own land records; statement unchanged

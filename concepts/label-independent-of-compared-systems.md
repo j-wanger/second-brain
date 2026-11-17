@@ -29,6 +29,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/gh-withmartian-code-review-benchmark.md: any fixed gold set is incomplete, so a real bug the annotators missed scores as a false positive; sample unmatched findings first and investigate when several strong tools agree against the gold set (unmeasured)
 - notes/items/arxiv-org-abs-2604-13759.md: Cognitive Companion trains its hidden-state probe on labels from the model companion it is compared with, scoring AUROC 0.840 on 35 examples (the case to avoid)
 - notes/items/arxiv-org-abs-2601-10343.md: checklists generated from a reference agent's trajectories risk turning what that agent happened to do into required rules (inferred)
+- notes/items/arxiv-org-abs-2609-00081.md: CAT grows its ground truth by pooling the confirmed reports of several strong models, systems of the kind the benchmark then ranks, until no new bug appears (the case to avoid)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -58,3 +59,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-17 f-b74: verifier b74 (log 11431): Cognitive Companion probe recorded as a case-to-avoid line instead of an evidence+ finding; statement unchanged
 - 2026-11-17 b79: pool-reports-until-no-new-bug (technique) attached from the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
+- 2026-11-17 f-b79: CAT pooling recorded as the case to avoid (verifier b79, log 12183); pool-reports-until-no-new-bug dropped as a technique; statement unchanged

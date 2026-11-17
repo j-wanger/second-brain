@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b79, log 12173: the predictive features come from the gold fix, which no run-time router has, so it does not support match-compute-to-difficulty; the AUCs are folded into static-difficulty-bands' Sources"
 name: Gold-fix and repository features predicted task success; issue syntax barely did
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ Static features of the gold patch (AUC 0.846) and repository (0.839) predicted w
 
 ## History
 - 2026-11-17 b79: created from the issue-resolution difficulty paper
+- 2026-11-17 f-b79: dropped (verifier b79, log 12173: the predictive features come from the gold fix, which no run-time router has, so it does not support match-compute-to-difficulty; the AUCs are folded into static-difficulty-bands' Sources)

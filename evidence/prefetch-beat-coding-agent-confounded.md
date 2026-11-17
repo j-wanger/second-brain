@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b80, log 12248: the note says not to read the comparison as agents retrieving badly (one-line prompt, likely a format gap), so it cannot be evidence- on agent-search-over-memory-backend"
 name: A one-shot grep pre-fetch beat a coding agent's own search, confounded by format
 kind: finding
 attached_to:
@@ -11,3 +13,4 @@ On sampled completion sets with the same backbone, a one-shot grep pre-fetch bea
 
 ## History
 - 2026-11-17 b80: created from GrepRAG
+- 2026-11-17 f-b80: dropped (verifier b80, log 12248: the note says not to read the comparison as agents retrieving badly (one-line prompt, likely a format gap), so it cannot be evidence- on agent-search-over-memory-backend)
