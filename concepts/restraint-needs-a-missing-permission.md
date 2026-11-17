@@ -18,7 +18,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/arxiv-org-abs-2603-03456.md: a rule telling the agent to do less than its training pushes it to do is the kind that erodes over a session, so it belongs in a tool first (the note's inference)
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: a repo's only defences against test deletion are prose rules and running all tests, which cannot catch it, since a deleted test cannot fail (the case to avoid)
 - notes/items/arxiv-org-abs-2610-31895.md: ImpasseBench gives a blocked coding agent an escalate tool that ends the run and files a ticket, plus an instruction that handing off is acceptable; tool and instruction tested together
-- +8 more like these: notes/items/gh-kkkkhazix-agent-autoloop.md (avoid); notes/items/gh-gepa-ai-gepa.md (isolation by convention; avoid); notes/items/arxiv-org-abs-2604-25850.md (rollback by prompt; avoid); notes/items/gh-openai-openai-agents-python.md (command allowlist on remote mounts, unmeasured); notes/items/arxiv-org-abs-2603-05344.md (planner schema lacks write tools, unmeasured); notes/items/arxiv-org-abs-2605-18583.md (scope by harness and diff check, not text); notes/items/arxiv-org-abs-2507-16459.md; notes/items/gh-resharma-contextcov.md
+- +6 more like these: notes/items/gh-kkkkhazix-agent-autoloop.md (avoid); notes/items/gh-gepa-ai-gepa.md (isolation by convention; avoid); notes/items/arxiv-org-abs-2604-25850.md (rollback by prompt; avoid); notes/items/gh-openai-openai-agents-python.md (command allowlist on remote mounts, unmeasured); notes/items/arxiv-org-abs-2603-05344.md (planner schema lacks write tools, unmeasured); notes/items/arxiv-org-abs-2605-18583.md (scope by harness and diff check, not text)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -51,3 +51,9 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b43: evidence attached from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged
 - 2026-11-16 b44: text-rule-yields-to-authority-claim (evidence+) and authority-claim-pressure-arm (technique) attached; statement unchanged
 - 2026-11-16 b44: read-only-by-prompt-verifier-wrote (evidence+) attached from the each::labs post; statement unchanged
+- 2026-11-16 f-b39: refined with Nx sync generators, moved from the dropped technique keep-disable-hint-out-of-agent-text (verifier b39, log 5543); statement unchanged
+- 2026-11-16 f-b39: Nx entry taken back out (body at its 250-word cap); moved to guard-the-boundary-out-of-reach, the verifier's alternative; statement unchanged
+- 2026-11-16 f-b41: arxiv-org-abs-2507-16459 entry marked the case to avoid (verifier b41, log 5660); statement unchanged
+- 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5704); statement unchanged
+- 2026-11-16 f-b41: arxiv-org-abs-2507-16459 entry removed after all: the body is at its 250-word cap, so the avoid gloss (guard read-only by prompt convention; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged
+- 2026-11-16 f-b41: gh-resharma-contextcov entry removed after all: the body is at its 250-word cap, so the avoid gloss (bypass variable printed to the agent; avoid, inferred) cannot be added, and a bare path reads as an instance; statement unchanged

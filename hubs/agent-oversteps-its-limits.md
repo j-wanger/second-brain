@@ -15,6 +15,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - limits-outside-the-agent
 - required-set-from-pinned-source
 - restraint-needs-a-missing-permission
+- self-granted-gate-exceptions-pile-up
 
 ## Also relevant
 - handoff-keeps-words-loses-force

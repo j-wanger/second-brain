@@ -19,3 +19,4 @@ When testing a change, ignore failures that predate it on the base and recently 
 - 2026-11-16 b37: Sources line from nirecom agents
 - 2026-11-16 b40: Sources line from Slack's flaky-test post
 - 2026-11-16 b45: Sources line from dotnet Build Analysis Known Issues
+- 2026-11-16 f-b40: Sources line from slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression removed (verifier b40, log 5759): Rules A and B are the note's design for a project's CI records, held as an applies line

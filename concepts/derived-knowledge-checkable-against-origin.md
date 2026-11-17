@@ -22,6 +22,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - +7 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid); notes/items/arxiv-org-abs-2607-03100.md (judge sees only the recorded trace)
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: mark a rule tool-held only after reading the tool's code and a test of its real entry point; the author's prose claimed guards that never shipped
 - notes/items/gh-nodejs-node-pull-65562.md: an agent helped triage flaky tests, and every count it posted is re-checkable from the linked reports
+- +6 more like these: notes/items/earendil-com-posts-compaction-in-pi.md (grading reads the raw session file, never the compaction summary, unmeasured); notes/items/gh-china-qijizhifeng-agentic-harness-engineering.md (editor reads unverified LLM trace digests before raw traces, case to avoid); notes/items/gh-langfuse-langfuse.md; notes/items/gh-akitaonrails-ai-memory.md; notes/items/gh-basicmachines-co-basic-memory.md; notes/items/gh-ark0n-codeman.md (fix in one copy only; avoid)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -59,3 +60,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 m-b39: rtk line (fix lane) moved up to the 8th counted slot and the b39 Nx bound line moved below it (27 words, uncounted); lane count line rebuilt from the fix-lane entries plus b42's 2607-03100, restoring codeman's 'avoid)' lost in the code merge; statement unchanged
 - 2026-11-16 b44: refined with the rulestack rule vs hook post; statement unchanged
 - 2026-11-16 b46: refined with Node PR 65562; statement unchanged
+- 2026-11-16 f-b42: 2607-03100 entry removed (verifier b42, log 5912): a judge citing paths code resolves is quote-bound-judgment; that idea is at its 250-word cap, so the entry is held only in the log; statement unchanged

@@ -20,7 +20,6 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2610-10619.md: run every generated test against an empty or stub implementation; one that passes there checks nothing and counts as vacuous (the note's application, unmeasured)
 - notes/items/gh-saphan-ai-proven.md: a reviewer that reports only proven findings trades recall for precision; precision-only reporting hides the recall loss, so keep a recall measure beside it (unmeasured)
 - notes/items/gh-swe-bench-swe-bench.md: resolved only when every fail-to-pass test (the obligation) passes and no pass-to-pass test (the guard) breaks; a skipped fail-to-pass test fails, a skipped pass-to-pass test does not
-- notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md: a changed-file check that finds no matching files exits 0, a pass that checked nothing; an unstaged-only mode sees nothing once work is committed (the case to avoid)
 - notes/items/arxiv-org-abs-2610-06193.md: report a trigger rate beside each rule-compliance rate, since agents that do less work trigger fewer rules (unmeasured)
 - notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: one goal metric (P75 time in review) paired with one guardrail (eyeball time), because speed can come from less scrutiny
 
@@ -46,3 +45,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b43: evidence attached from Omission-Safe Conditional Contracts; statement unchanged
 - 2026-11-16 b44: refined with Meta's code review time post; nudges-cut-review-time-guardrails-held (evidence+) attached; statement unchanged
 - 2026-11-16 b44: zero-weight-trivial-claims attached from the reverify repo; statement unchanged
+- 2026-11-16 f-m-b39: Evil Martians line removed again (verifier m-b39, missed item): f-b35 moved it to guard-fails-closed (log 4834), where it still is; the code merge brought it back

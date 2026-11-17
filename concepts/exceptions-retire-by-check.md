@@ -25,6 +25,7 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - notes/items/gh-nodejs-node-blob-main-test-parallel-parallel-status.md: per-platform status files list known-bad tests under issue links; FLAKY entries still run, SKIP entries do not
 - notes/items/gh-nodejs-node-blob-main-test-parallel-parallel-status.md: the note's lesson: the list works, its unchecked parts (links, dead entries, age) rot; give each entry a date and fail on one naming no test
 - notes/items/gh-oven-sh-bun-blob-main-scripts-runner-node-ts.md: the runner's expectations file warns one substring entry silently deletes a whole file's coverage on matching platforms (the case to avoid)
+- +2 more like these: notes/items/factory-ai-using-linters-to-direct-agents.md (rules never retired; avoid); notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md (ticketed, no checked exit; avoid)
 
 ## History
 - 2026-11-16 b8: created from Bun's flaky-tests list; child of note-is-a-bet (adds a retirement condition checked by code)
@@ -65,3 +66,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-16 b45: Implementations line from dotnet Build Analysis Known Issues; statement unchanged
 - 2026-11-16 b46: refined with Node's parallel.status (two lines); flake-entry-links-went-stale and flake-list-accreted-dead-entries (evidence+), drop-exception-with-the-fix (technique) attached; statement unchanged
 - 2026-11-16 b46: refined with Bun's runner script; statement unchanged
+- 2026-11-16 f-b40: Slack entry marked the case to avoid (verifier b40, logs 5753, 5754): suppressions carry a ticket but no checked exit, and the expiry was the note's proposal for a project; statement unchanged

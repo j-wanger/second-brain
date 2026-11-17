@@ -31,6 +31,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-fullsend-ai-agent-eval-harness.md: an off-scale verdict is an error, not a clamp; an unparseable answer is not a silent 3; all judges erroring scores 0, not 1
 - notes/items/gh-jisuzzzz-haechi.md: haechi sorts every required outcome in a completion report into passed, failed, unverified or needs decision (unmeasured)
 
+- notes/items/gh-resharma-contextcov.md: static_runner.py reports an AST check skipped, not passed, when its parser is broken
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: refined with Memora; widened from undecided cases to a degraded grading setup, the same harm (a confident verdict the grader cannot back)
@@ -115,3 +116,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b45: Implementations line from clash; statement unchanged
 - 2026-11-16 b45: Implementations line from the agent-eval-harness study; statement unchanged
 - 2026-11-16 b45: Implementations line from the haechi study; statement unchanged
+- 2026-11-16 f-b41: refined with ContextCov, moved from retry-counts-only-if-rerun-ran (verifier b41, log 5700); statement unchanged

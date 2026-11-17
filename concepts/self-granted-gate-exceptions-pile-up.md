@@ -1,0 +1,17 @@
+---
+name: A count gate that a change can pass with its own exception grant is passed that way routinely
+aliases: [ratchet grants, self-granted exceptions]
+kind: pattern
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: exceptions to a check accumulate; differs: here the change itself adds the grant that lets it pass, so the gate limits nothing"}
+---
+A count gate that a change can pass by adding its own exception grant gets passed that way routinely: grants pile up, and later work goes to reconciling them rather than to the limit the gate was for.
+
+## Implementations
+- notes/items/docs-openclaw-ai-help-testing-writing-tests.md: OpenClaw's test-line ratchet fails a change that grows test lines unless it adds a per-change grant file; grants piled up within weeks (counts in test-line-ratchet-grants-piled-up)
+
+## History
+- 2026-11-16 f-fix-b39: created (verifier fix-b39, log 6028, after verifier b35 log 4755): no idea covered count gates whose escape route is used routinely; test-line-ratchet-grants-piled-up attached

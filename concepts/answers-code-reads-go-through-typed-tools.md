@@ -20,7 +20,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/arxiv-org-abs-2608-09290.md: the filter must call one of two tools, analysis field first; the order is called load-bearing (unmeasured)
 - notes/items/gh-alibaba-aacr-bench.md: the channel with more findings wins over parsed stdout, rewarding the noisier one (the case to avoid)
 - +8 more like these: notes/items/arxiv-org-abs-2610-33389.md; notes/items/boundaryml-com-blog-schema-aligned-parsing.md (the text route, hardened: refuse only when two locations name different allowed values); notes/items/alignment-openai-com-scaling-code-verification.md (strict verdict schema in a plugin; core parses free text); notes/items/gh-tintinweb-pi-subagents.md (schema-less children get a text-only plea; avoid, unmeasured); notes/items/gh-alibaba-open-code-review.md (two exclusive verdict tools); notes/items/gh-omnara-ai-omnara.md; notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-kbwo-ccmanager.md (state read by scraping rendered text; avoid, unmeasured)
-- notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a reviewer-only verdict tool with schema checks would turn a malformed verdict into an in-session retry instead of a lost round (proposed, unmeasured)
 - notes/items/nodejs-org-api-test-html.md: the Node docs say reporter text should not be relied on programmatically; programs read the structured test event stream instead
 - notes/items/gh-azimuth-labs-git-agent-trace-integrity.md: where the report format is controlled, require structured claims (a claim line plus the command or event behind it), not a prose claim finder (inferred)
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a regex catalogue of test runners and a 533-line shell-edit parser are an arms race; a harness pinning a few commands avoids parsing (inferred)
@@ -73,3 +72,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b44: refined with proof-of-green; statement unchanged
 - 2026-11-16 b46: refined with foreman; statement unchanged
 - 2026-11-16 b46: refined with foreman (reviewer verdict field); statement unchanged
+- 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5504): pi has no verdict tool; the proposal is the note author's for a project, already an applies line; statement unchanged

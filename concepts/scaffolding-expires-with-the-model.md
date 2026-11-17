@@ -62,3 +62,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b43: refined with Lessons Outlive Their Failures; rule-text-grew-add-only, replayed-lessons-mostly-inert, replay-rule-absent-vs-present and lesson-register-with-retest-date attached; statement unchanged
 - 2026-11-16 b45: Implementations line from the Cyrus study
+- 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5503): pi's reversals added features as conditions changed, not an aid removed once a model outgrew it; statement unchanged

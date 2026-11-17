@@ -2,7 +2,7 @@
 name: Most JavaScript flaky-test fix commits changed only test code
 kind: finding
 attached_to:
-  - {to: time-bound-measures-the-platform, as: evidence+}
+  - {to: flaky-defect-sits-in-the-test, as: evidence+}
 ---
 Of 358 JavaScript flaky-test commits, developers labelled 295 (82%) fixes, 23 improvements, 26 skips, 8 quarantines and 6 removals; 350 changed only test code and 8 touched the code under test.
 
@@ -11,3 +11,4 @@ Of 358 JavaScript flaky-test commits, developers labelled 295 (82%) fixes, 23 im
 
 ## History
 - 2026-11-16 b41: created from the JavaScript flaky-test study
+- 2026-11-16 f-b41: moved from time-bound-measures-the-platform to the new idea flaky-defect-sits-in-the-test (verifier b41, log 5603): test-only fix counts do not support the timing claim

@@ -18,3 +18,4 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 ## History
 - 2026-11-16 b39: created from GitHub's flaky-builds post; no idea covered which flaky tests to fix; flaky-head-long-tail, small-ci-flake-long-tail and flake-impact-score-auto-issue attached; bounded by the hidden-race point from the post's comments
 - 2026-11-16 b39: flaky-cost-lands-on-attention and more-reruns-weekly-review-few-reruns-needed (evidence+) attached from the flaky-test cost case study; statement unchanged
+- 2026-11-16 f-b41: restarted-prs-merged-slower (evidence+) attached, moved from retry-only-on-the-cause (verifier b41, logs 5596, 5597); statement unchanged

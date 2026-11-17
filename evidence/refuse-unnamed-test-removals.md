@@ -8,9 +8,6 @@ Diff the change range, list removed test calls and removed assertion lines per f
 
 ## Sources
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: proposed by the note, not built; a deleted test cannot fail, so running all tests never catches it
-- notes/items/gh-uber-piranha.md: proposed for removal lanes: list test cases the diff removes and fail on any the brief does not name; not built
-- notes/items/arxiv-org-abs-2601-00753.md: proposed: report deleted test files and cases at the first build against the brief's allowed-deletion list; the paper finds a test-touch flag adds signal beyond size
-- notes/items/uber-com-us-en-blog-ai-code-cleanup.md: proposed land-time check: list deleted test files and removed test titles, refuse unless the brief's may-delete list names each; not built
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"
@@ -19,3 +16,6 @@ Diff the change range, list removed test calls and removed assertion lines per f
 - 2026-11-16 b39: Sources line added from the Piranha study
 - 2026-11-16 b41: Sources line from the agent PR review-effort paper
 - 2026-11-16 b40: Sources line from Uber's AutoClean post
+- 2026-11-16 f-b39: Piranha Sources line removed (verifier b39, log 5406): Piranha does not do this; the note author proposal is held as the a project applies line
+- 2026-11-16 f-b40: Sources line from uber-com-us-en-blog-ai-code-cleanup removed (verifier b40, log 5809): the land-time check is the note's plan for a project; Uber does not do it
+- 2026-11-16 f-b41: 2601-00753 Sources line removed (verifier b41, log 5676): reporting deleted tests is the note author's proposal, not a refuse rule from the paper; as f-b27 did

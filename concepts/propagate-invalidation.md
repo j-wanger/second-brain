@@ -28,3 +28,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-16 b36: suspect-link-stamps (technique) attached from Doorstop; statement unchanged
 - 2026-11-16 b44: refined with the reverify repo; statement unchanged
 - 2026-11-16 b46: refined with git-filter-repo; statement unchanged
+- 2026-11-16 f-b40: typed-versioned-record-names (technique) attached, moved from answers-code-reads-go-through-typed-tools (verifier b40, log 5729); statement unchanged

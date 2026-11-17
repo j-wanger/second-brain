@@ -2,13 +2,13 @@
 name: Test the code that reads model output against real response shapes
 aliases: [LLM-dependent harness code, contract-faithful fakes, model-output readers]
 kind: pattern
-parent: answers-code-reads-go-through-typed-tools
+parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: passing-code-still-erodes, type: overlaps, why: "shared: a pass rate or coverage number hides weak code; differs: that one tracks structure over iterations, this one how the harness code that reads model output is tested"}
 ---
-Applied to testing the code that consumes model output: such code is often under-tested, and its tests check presence or shape. Fake responses should keep the real response shapes and sit at the real call binding.
+Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake responses in its tests should keep real response shapes at the real binding.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-04921.md: a study of ten agent harnesses and a test generator whose contract rules keep real response shapes and put fakes at the real binding
@@ -16,3 +16,5 @@ Applied to testing the code that consumes model output: such code is often under
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
 - 2026-11-16 b44: hook-factory-drifted-from-schema (evidence+) and contract-test-per-hook-event (technique) attached from the hookify plugin; statement unchanged
+- 2026-11-16 f-b42: statement corrected and parent removed (verifier b42, log 5981): the source says the code's branches, not its tests, check presence or shape; the idea does not specialise answers-code-reads-go-through-typed-tools
+- 2026-11-16 f-b42: contract-test-generator-found-past-bugs (evidence+) attached (verifier b42, log 5987); statement unchanged by this line

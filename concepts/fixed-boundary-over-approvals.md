@@ -28,6 +28,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - +6 more from lanes b39-b42 (listed without their own line): notes/items/anthropic-com-engineering-claude-code-auto-mode.md (a judge is not a sandbox); notes/items/arxiv-org-abs-2408-08435.md (exec in the host, avoid); notes/items/arxiv-org-abs-2503-18666.md; notes/items/arxiv-org-abs-2603-00822.md; notes/items/gh-resharma-contextcov.md; notes/items/arxiv-org-abs-2606-22721.md (approval gate weakens with exposure)
 - notes/items/gh-clash-sh-clash.md: clash's pre-edit hook answers ask, which stops an unattended agent until a person answers (the case to avoid, unmeasured)
 
+- +5 more from lanes b39-b42 (listed without their own line): notes/items/anthropic-com-engineering-claude-code-auto-mode.md (a judge is not a sandbox); notes/items/arxiv-org-abs-2408-08435.md (exec in the host, avoid); notes/items/arxiv-org-abs-2503-18666.md (per-action stdin approval; avoid); notes/items/arxiv-org-abs-2603-00822.md (exec of model-written checks with user rights; avoid); notes/items/gh-resharma-contextcov.md (exec of model-written checks with user rights; avoid)
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
 - 2026-11-16 b20: bounded with antfu/dev-container; statement unchanged
@@ -70,3 +71,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
 - 2026-11-16 b43: evidence attached from the Claude Code agent view docs; statement unchanged
 - 2026-11-16 b45: Implementations line from clash; statement unchanged
+- 2026-11-16 f-b41: arxiv-org-abs-2503-18666 entry marked the case to avoid (verifier b41, log 5646); statement unchanged
+- 2026-11-16 f-b41: arxiv-org-abs-2603-00822 entry marked the case to avoid (verifier b41, log 5693); statement unchanged
+- 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5705); statement unchanged
+- 2026-11-16 f-b42: 2606-22721 entry removed (verifier b42, log 5894): it restated the attached finding reviewers-habituate-to-agent-prs; statement unchanged

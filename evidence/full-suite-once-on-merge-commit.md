@@ -18,3 +18,4 @@ Every push runs a cheap subset; the full matrix runs once per merge, on the exac
 - 2026-11-16 b35: Sources line added from the Datadog Test Impact Analysis docs
 - 2026-11-16 b39: Sources line added from Mill's selective-testing post
 - 2026-11-16 b44: Sources line added from the SubmitQueue paper
+- 2026-11-16 f-b39: Mill Sources line removed (verifier b39, log 5525): Li accepts breaks reaching main and reverts them, a different policy; now its own technique select-before-merge-revert-after

@@ -9,8 +9,8 @@ A compaction prompt with a dedicated constraints slot kept 24-38% of side rules 
 ## Sources
 - notes/items/arxiv-org-abs-2608-11242.md: retention judged by a model judge checked on 50 human labels; 100K-token histories
 - conflicts with: compaction-dropped-constraint-text
-- notes/items/arxiv-org-abs-2608-11242.md: rules stated later in the history survived better; strict wording and repetition helped only a little
 
 ## History
 - 2026-11-16 b42: created from the side-constraint compaction paper; conflicts with compaction-dropped-constraint-text, where a keep-verbatim prompt kept most constraints
 - 2026-11-16 b42: position and wording observations from the same source added
+- 2026-11-16 f-b42: second Sources line removed (verifier b42, log 5933): rule position and wording are not compaction prompt fixes

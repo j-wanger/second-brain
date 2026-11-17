@@ -21,6 +21,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: reports 12 of 15 flaky tests fixed beside 4 to 5 hours and 100k to 200k tokens each, but no dollar cost or baseline (self-report)
 - +10 more like these: notes/items/anthropic-com-engineering-building-c-compiler.md; notes/items/harnesstax-github-io.md; notes/items/arxiv-org-abs-2610-03675.md (score per dollar); notes/items/arxiv-org-abs-2610-36114.md (extra work first); notes/items/arxiv-org-abs-2611-07238.md (waste apart from bill); notes/items/gh-maximerobeyns-self-improving-coding-agent.md; notes/items/gh-openai-symphony.md; notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md (given hardware, run all tests; unmeasured); notes/items/anthropic-com-engineering-building-effective-agents.md (voting scored on efficiency, inferred); notes/items/arxiv-org-abs-2611-09802.md (dead-path calls beside flat pass rate)
 - +1 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2608-28281.md (race a fixed restatement arm)
+- notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md: per-task review gates cost 30 to 120 minutes per PR, with no defect count or token cost (the case to avoid, unmeasured)
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
 - 2026-11-16 b9: run-cost-varies-2x and failing-runs-spend-more (evidence+) attached from the agent token consumption paper; statement unchanged
@@ -79,3 +80,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b42: refined with the runtime-controller benchmark (counted line); statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b44: exploration-share-as-context-measure (technique) attached from the each::labs post; statement unchanged
+- 2026-11-16 f-b39: local-selection-orders-ci-decides (technique) attached, moved from measure-checker-on-a-panel (verifier b39, log 5458); statement unchanged
+- 2026-11-16 f-b39: select-before-merge-revert-after (technique) attached from the Mill post (verifier b39, log 5525); statement unchanged
+- 2026-11-16 f-b41: refined with the speed-for-correctness post, moved from the dropped finding review-gate-cost-without-defect-count (verifier b41, log 5564); statement unchanged

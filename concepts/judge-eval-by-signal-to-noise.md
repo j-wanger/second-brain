@@ -18,6 +18,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - bound: notes/items/arxiv-org-abs-2505-15055.md: with tens of examinees, a four-parameter-per-item fit is badly underdetermined; simple per-item statistics are the usable form (unmeasured)
 - notes/items/gh-gair-nlp-openswe.md: items every compared variant passes or every variant fails give no discordant cells; keep the band where variants can differ (inferred)
 - notes/items/gh-anthropics-skills.md: skill-creator's analyzer flags assertions that pass in both arms as non-discriminating, and flags high-variance evals (unmeasured)
+- notes/items/anthropic-com-engineering-multi-agent-research-system.md: evaluation started with about 20 real queries because early effect sizes were large (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -30,3 +31,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-16 f-b26: PSN-IRT bound line removed (verifier b26, log 3246): the limit is on the four-parameter fitting technique, not on the idea; moved to a Sources line on fit-item-response-model; statement unchanged
 - 2026-11-16 b31: refined with anthropics/skills; statement unchanged
 - 2026-11-16 b35: anchored-scorer-cut-variance (evidence+) attached from Factory's linters post; statement unchanged
+- 2026-11-16 f-b41: refined with the multi-agent research system post, moved from the dropped finding twenty-queries-while-effects-large (verifier b41, log 5588); statement unchanged

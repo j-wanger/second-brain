@@ -306,7 +306,7 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - orphan-scan-before-removal: commit 95f20f3e deleted review-timeline.mjs and its test but left review-findings.mjs (166 lines) and review-timeline-config.mjs (14 lines) with no importer; a map:check for unreached modules waits for a second stranded-library cut
 - test-shares-its-librarys-fate: a cut lane checks both ways: tests of a removed subject go, and a deleted test whose subject stays reachable is flagged; the import edge does the matching
 - keep-list-for-unlogged-code: extend the code map config's ignore and launchAlwaysRun rather than adding a block-list file (inferred); hooks, pi children and Windows runs go on it
-- refused-lands-mostly-races: since 2026-11-01, 86 lands and 41 refusals (18 not-ancestor, 8 generated-file conflicts, 7 lane red, 3 red main); median landed-tip CI 27.7 minutes; cut the shared generated files every lane rewrites
+- parallel-tasks-collide-in-shared-files: since 2026-11-01, 86 lands and 41 refusals (18 not-ancestor, 8 generated-file conflicts, 7 lane red, 3 red main); median landed-tip CI 27.7 minutes; cut the shared generated files every lane rewrites
 - three-check-tiers-with-revert: when a red land is still main's tip, a revert restores a reviewed green tree; watch another week of red-main refusals before building the nana-land mode
 - refuse-unnamed-test-removals: "never delete a test your brief does not name" lives only in builder-preamble.md; a land-path check listing deleted test files and test( / it( titles against a may-delete line, about 60-100 lines, replaces reviewer attention
 - passing-code-still-erodes: a no-additions count for cut lanes reports added non-test source lines against a brief allowance, as a report only; it will miss additions disguised as rewrites
@@ -388,3 +388,6 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - chained-diffs-name-modifying-check: the builder-stop pack can snapshot the worktree before the pack and after each check (git status --porcelain with untracked files plus git diff --binary), fail the check that changed it and hand the diff to the resumed builder
 - declare-trigger-paths-or-always-run: each stop-pack check names its trigger paths or says always; the code map, trace and README checks are always-run
 - bind-check-to-hash: requirements-tree --check reads the committed file with no existence check, so the decision 2 lane needs a guard; the stop pack runs check or render modes, never --write
+- judge-part-changes-by-whole-run: assign test files to shards longest-first from recorded per-file seconds rather than by file count (proposed, Linear CI study).
+- restraint-needs-a-missing-permission: keep the config line that disables a check out of builder-facing failure text; the escape hatch stays with the seat (Nx sync generators study, unobserved).
+- selective-repair: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).

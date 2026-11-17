@@ -24,6 +24,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (expiration dates hide stale facts at read, unmeasured); notes/items/addyosmani-com-blog-audit-your-agent-files.md (stale memory outlived cleaned rule files, one case)
 - notes/items/gh-cyrusagents-cyrus.md: Cyrus's root CLAUDE.md still describes procedures removed months earlier (the case to avoid, unmeasured)
 
+- +1 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (expiration dates hide stale facts at read, unmeasured)
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
 - 2026-11-15 b2: refined with PAHF; statement now says stale memory can be worse than none and allows replace as well as remove
@@ -41,3 +42,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 b43: evidence attached from When Do Summaries Become Instructions?; statement unchanged
 - 2026-11-16 b45: Implementations line from the Cyrus study
+- 2026-11-16 f-b40: entry from addyosmani-com-blog-audit-your-agent-files removed (verifier b40, log 5857): the one case is a project's memory, not Osmani's; statement unchanged

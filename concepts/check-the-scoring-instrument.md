@@ -152,3 +152,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b44: read-checker-exit-status-directly (technique) attached from betterleaks issue 347; statement unchanged
 - 2026-11-16 b44: claimed-fail-open-was-wrapper (evidence+) attached from betterleaks issue 383; statement unchanged
 - 2026-11-16 b46: refined with tool-gate-hook; statement unchanged
+- 2026-11-16 f-b42: judges-weakest-on-owner-field (evidence+) attached, moved from deterministic-baseline-first (verifier b42, log 5949); statement unchanged
+- 2026-11-16 f-b42: judge-added-disagreement-over-oracle (evidence+) attached, moved from deterministic-baseline-first (verifier b42, log 5869); statement unchanged

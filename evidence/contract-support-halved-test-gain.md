@@ -8,8 +8,8 @@ Removing contract support halved a test generator's coverage gain on model-outpu
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-04921.md: authors ran the evaluation and judged matches by hand
-- notes/items/arxiv-org-abs-2610-04921.md: on 250 past bugs the generator found 43 against 2 for the best baseline, at $1.80 per bug; 88 new bugs, 69 confirmed by developers
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper
 - 2026-11-16 b42: bug-finding results from the same source added
+- 2026-11-16 f-b42: past-bug Sources line removed (verifier b42, log 5987): it measures the whole generator, not contract support; now its own finding contract-test-generator-found-past-bugs

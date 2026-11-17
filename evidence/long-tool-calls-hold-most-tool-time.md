@@ -8,8 +8,8 @@ In nine months of two coding agents' traffic, tool calls over 1 minute were 4% o
 
 ## Sources
 - notes/items/arxiv-org-abs-2606-30560.md: pools human approval waits and subagent calls; shell time not split by executable, so it does not show tests or builds dominate
-- notes/items/arxiv-org-abs-2606-30560.md: within a request tools took 59.8% of response time and generation 41.0%; human idle was 92.3% of session wall time
 
 ## History
 - 2026-11-16 b42: created from TraceLab
 - 2026-11-16 b42: time split per request from the same source added
+- 2026-11-16 f-b42: second Sources line removed (verifier b42, log 5906): the response and session time split does not support the long-call statement

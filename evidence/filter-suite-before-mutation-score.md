@@ -19,3 +19,4 @@ Before computing mutation score, exclude generated tests that fail on the refere
 - 2026-11-16 b34: Sources line from the Atlassian flakiness post
 - 2026-11-16 b40: Sources line from Slack's flaky-test post
 - 2026-11-16 b44: Sources line added from Dropbox's Athena post
+- 2026-11-16 f-b40: Sources line from slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression removed (verifier b40, log 5761): Slack does no mutation scoring; the plan is held as an applies line

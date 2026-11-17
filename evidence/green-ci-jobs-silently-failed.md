@@ -1,5 +1,5 @@
 ---
-name: Many re-run green CI jobs had silently failed, mostly through artifacts, caches and ignored exit codes
+name: Many re-run green CI jobs had silently failed; in public issues, the top causes were artifacts, caches and ignored exit codes
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
@@ -11,3 +11,4 @@ Of 100 sampled green CI jobs rerun at the same commit, 58% were confirmed or lik
 
 ## History
 - 2026-11-16 b41: created from the silent CI failures study
+- 2026-11-16 f-b41: renamed (verifier b41, log 5664): the causes come from 92 public issues, not the 100 sampled jobs

@@ -41,6 +41,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-newren-git-filter-repo.md: a history rewriter refuses unless the repo looks like a fresh clone (one pack, one remote, clean tree, branches equal origin); --force overrides
 - notes/items/gh-pre-commit-pre-commit.md: SKIP and --no-verify make local git hooks advisory, so the contract belongs in the launcher and CI (unmeasured)
 
+- +2 more from lanes b39-b42 (listed without their own line): notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md (gate opens the PR anyway; avoid); notes/items/arxiv-org-abs-2604-04978.md
+- notes/items/nx-dev-docs-concepts-sync-generators.md: a failed sync generator's message names the config line that disables it, inviting an agent to switch the check off (the case to avoid, unmeasured)
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -127,3 +129,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b46: refined with tool-gate-hook; installer-never-replaces-foreign-hook (technique, agentsview) attached earlier in b46; statement unchanged
 - 2026-11-16 b46: refined with git-filter-repo; scan-every-identity-surface (technique) attached; statement unchanged
 - 2026-11-16 b46: refined with pre-commit; statement unchanged
+- 2026-11-16 f-b39: Sentry Knip entry removed (verifier b39, log 5435): the quoted reasoning is the note author's about a public repo, held as a a project applies line; statement unchanged
+- 2026-11-16 f-b39: refined with Nx sync generators, moved from the dropped technique keep-disable-hint-out-of-agent-text (verifier b39, log 5543); statement unchanged
+- 2026-11-16 f-b40: entry from public-inbox-org-readme-html removed (verifier b40, log 5727): public-inbox runs no check before publishing; the private-from-first-commit point is the note's plan, held as an applies line; statement unchanged
+- 2026-11-16 f-b41: alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude entry marked the case to avoid (verifier b41, log 5565); statement unchanged

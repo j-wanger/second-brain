@@ -31,6 +31,11 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/gh-eunomia-bpf-actplane.md: the note tags each instruction rule as single action, ordering or freshness, content (a linter) or judgment, to find which can move into tools (unmeasured)
 - notes/items/gh-fullsend-ai-agent-eval-harness.md: the case-generation rule that expected files must reference real files is stated only in the prompt; no code checks it (the case to avoid)
 
+- +8 more from lanes b39-b42 (listed without their own line): notes/items/kiro-dev-blog-software-factory-1000-prs.md (parsing held by the tool, unmeasured); notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/arxiv-org-abs-2503-18666.md; notes/items/arxiv-org-abs-2603-00822.md; notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (prose MUST rule an agent can skip; avoid); notes/items/addyosmani-com-blog-audit-your-agent-files.md; notes/items/arxiv-org-abs-2605-29442.md (restated rule as tool candidate, inferred); notes/items/arxiv-org-abs-2610-06193.md (route rules by kind)
+- notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear put the opt-in shared-state test rule into agent skills; no check enforces the opt-in comment (the case to avoid, unmeasured)
+- notes/items/linear-app-now-ci-bottleneck-reworked.md: agent skills updated so generated tests follow the suite constraints by default, with no check behind them (the case to avoid, unmeasured)
+- bound: notes/items/arxiv-org-abs-2507-16459.md: a pre-call guard cannot force a missing call (paper Limitations)
+- bound: notes/items/gh-resharma-contextcov.md: a stateless check on one command cannot hold a rule that needs state across steps (the note's reading)
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; a code-only check at the action point
@@ -145,3 +150,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b45: Implementations line from the Cyrus study (text rules)
 - 2026-11-16 b45: Implementations line from the ActPlane study
 - 2026-11-16 b45: Implementations line from the agent-eval-harness study
+- 2026-11-16 f-b39: flag-strong-rules-no-hook-backs (technique) attached from ctxlint (verifier b39, log 5414); statement unchanged
+- 2026-11-16 f-b39: refined with both Linear CI notes (verifier b39, logs 5484, 5491), moved from the dropped technique test-rules-in-agent-skills; statement unchanged
+- 2026-11-16 f-b41: 2507-16459 entry replaced by a bound line (verifier b41, log 5655): the paper's stated limit; the re-expression as a later precondition is the note's inference, left out; statement unchanged
+- 2026-11-16 f-b41: ContextCov repo entry replaced by a bound line (verifier b41, log 5697): history said one was a bound but both entries were bare; statement unchanged
+- 2026-11-16 f-b41: path-shim-command-check (technique) attached, moved from guard-the-boundary-out-of-reach (verifier b41, log 5691); statement unchanged

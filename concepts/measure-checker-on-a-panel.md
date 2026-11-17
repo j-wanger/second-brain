@@ -26,6 +26,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a passing test run is not evidence the right tests passed; a filtered run that tests nothing still passes (unmeasured)
 - notes/items/gh-jisuzzzz-haechi.md: haechi's mutation check flips one operator or literal at a time on changed lines, masking strings and comments first, and reports survivors (unmeasured)
 
+- +6 more from lanes b39-b42 (listed without their own line): notes/items/mill-build-org-blog-3-selective-testing-html.md (selectors judged as checkers, unmeasured); notes/items/arxiv-org-abs-2509-14347.md (count match is not assertion); notes/items/arxiv-org-abs-2603-00822.md (checks validated only by not crashing; avoid); notes/items/gh-resharma-contextcov.md (checks validated only by not crashing; avoid); notes/items/arxiv-org-abs-2604-04978.md (planted guard actions with expected block/allow, unmeasured); notes/items/arxiv-org-abs-2609-04167.md
+- notes/items/arxiv-org-abs-2507-16459.md: each generated rule check is tested with one compliance and one violation example only (the case to avoid, unmeasured)
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
 - 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
@@ -148,3 +150,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b44: trace-checker-planted-recall (evidence+) attached from agent-trace-integrity; statement unchanged
 - 2026-11-16 b44: refined with proof-of-green; statement unchanged
 - 2026-11-16 b45: Implementations line from the haechi study; statement unchanged
+- 2026-11-16 f-b41: arxiv-org-abs-2603-00822 entry marked the case to avoid (verifier b41, log 5688); statement unchanged
+- 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5701); statement unchanged
+- 2026-11-16 f-b41: refined with the tool-guard paper, moved from the dropped technique one-compliance-one-violation-test (verifier b41, log 5652); statement unchanged

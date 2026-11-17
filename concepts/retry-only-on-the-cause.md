@@ -105,3 +105,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b45: Implementations line from the gotestsum study; statement unchanged
 - 2026-11-16 b46: refined with Kubernetes' flaky-test policy; uncapped-rerun-bot-17-retests (evidence+) attached; statement unchanged
 - 2026-11-16 b46: refined with Node issue 31710; statement unchanged
+- 2026-11-16 f-b41: flake-symptom-hash-skips-rerun (technique) attached from the SAP HANA paper (verifier b41, log 5607); statement unchanged
