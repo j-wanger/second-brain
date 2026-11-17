@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/KKKKhazix__agent-autoloop.md",
+ "in_scope": true,
+ "summary": "Study of a local hub that runs CLI agents in the background on events and cron rules, with a deterministic event-sourced kernel, receipt-based agent interface and human question cards.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "External event text never enters the prompt: it goes to a context file marked as data, while the prompt gets only character-checked source, type, identifier subject and link; events with unknown or control fields are rejected.",
+   "quote": "Issue titles, bodies, and other external text are written only to a local data file, never into the prompt",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "redact-tainted-error-feedback",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A hop counter bounds agent-triggers-agent chains: emitted events inherit the run's hops plus one, agents cannot reset it, and past 8 hops the kernel records the event, dispatches nothing and notifies the human.",
+   "quote": "Past 8 hops, the kernel records the event, stops dispatching, and sends you a notice card.",
+   "limits": null,
+   "candidates": [
+    "no-progress-circuit-breaker",
+    "liveness-as-pure-functions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent never blocks waiting for a human: it ends the round with a question and a note to its future self; the answer resumes the same session, told to re-check current facts first; no process runs while waiting.",
+   "quote": "The process exits while waiting for your call, and the waiting state lives in SQLite, so the agent does not stay alive.",
+   "limits": null,
+   "candidates": [
+    "question-card-resumes-session",
+    "session-supervisor-restarts-and-reaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent's whole interface to the hub is its final message: a first-line outcome with FAILED or NOTHING prefixes and an optional fenced JSON receipt, so it needs no tool, key or connection.",
+   "quote": "The hub asks only one thing of an agent: **put your result in your final message**.",
+   "limits": null,
+   "candidates": [
+    "render-structured-only-message",
+    "per-attempt-receipt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An unparseable receipt triggers one repair turn in the same session that forbids redoing work or calling tools and asks only for the last message rewritten; if that fails, the conclusion stands and the human is told.",
+   "quote": "If the JSON is invalid, the hub has the agent rewrite just that final message in the same session, without repeating completed work.",
+   "limits": null,
+   "candidates": [
+    "repair-unoffered-tool-calls",
+    "bounded-correction-rounds",
+    "structured-output-rerun-equal-or-better"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Questions and notices to the human are rationed and written for a reader who sees neither the code nor the conversation.",
+   "quote": "ask 和 notice 会打断人，能不发就不发。写给不看代码、也看不到这一轮对话的人：",
+   "limits": null,
+   "candidates": [
+    "cut-context-reader-with-writer",
+    "model-shaped-test-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Core changes are reviewed by an agent that did not write them, given only the code and not the author's conclusions, and asked three fixed questions.",
+   "quote": "合并前让一个没写这段代码的 Agent 审一遍：只给它代码，不给作者的结论。",
+   "limits": null,
+   "candidates": [
+    "recompute-report-numbers-from-data",
+    "review-lineage-label"
+   ]
+  }
+ ]
+}

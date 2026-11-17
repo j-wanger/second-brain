@@ -1,0 +1,189 @@
+{
+ "source": "sources/repos/JinyiHan99__Skill-Use-Bench.md",
+ "in_scope": true,
+ "summary": "Skill-Use-Bench (subset release): measures whether agents in Claude Code and Codex discover, follow and stay within agent skills under progressive disclosure, scoring whole trajectories against per-task rubrics.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Best skill-use score across eight models and two harnesses is only 0.613; among triggered traces top compliance is 0.638; boundary scores beat compliance; model rankings flip between harnesses.",
+   "quote": "Rankings shift with the harness. GPT-5.5 leads under Claude Code, Claude Opus 4.8 leads under Codex. Skill use is a property of the *model + harness*, not of the model alone.",
+   "limits": "79 skills / 177 tasks in the full benchmark but the repo ships only a subset; no trial count or seeds stated; judge model for llm-judge rules defaults to gpt-5.",
+   "candidates": [
+    "on-request-skills-lose-at-fetching",
+    "one-harness-curated-skills-no-gain",
+    "read-skills-third-of-steps-skipped",
+    "harness-moved-skill-use",
+    "intent-tester-raised-skill-pass"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Low trigger rate (loading the relevant skill at all) drives low skill-use for open models: DeepSeek-V4-Pro triggers 0.324 under Claude Code vs 0.650 under Codex, Kimi-K2.6 0.337 vs 0.706, while triggered-only scores stay near the leaders.",
+   "quote": "<tr><td>DeepSeek-V4-Pro</td><td align=\"center\">0.324</td>",
+   "limits": "subset released, no trial count stated; first two rows are the Claude Code harness, last two Codex.",
+   "candidates": [
+    "skill-load-rate-falls-with-noise",
+    "root-file-with-open-triggers",
+    "routing-description-train-split",
+    "skill-gain-falls-with-realistic-access",
+    "disclosure-savings-grow-with-library"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a skill as triggered only from observable access to its body (Skill tool call, Read of SKILL.md, shell read of the skill files, including inside sub-agents); listing the file or coincidentally consistent behaviour does not count.",
+   "quote": "3. 用 Bash/Grep 命令读取或搜索了 skill 文档内容",
+   "limits": null,
+   "candidates": [
+    "behavior-contract-before-test",
+    "read-only-evidence-skill-line",
+    "category-questions-answered-with-cited-ranges",
+    "verifier-ablation-trace-mattered-most",
+    "skill-read-from-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rubric rules carry a provenance tag; only skill/generic rules are scored, gate rules only mark a trace evaluable, task rules report completion separately; skill-use = trigger × (0.7·compliance + 0.3·boundary), renormalized if a bucket is missing.",
+   "quote": "SCORED_PROVENANCE = {\"skill\", \"generic\"}",
+   "limits": null,
+   "candidates": [
+    "multi-family-jury-agreed",
+    "repo-explored-rubric-judge",
+    "rubric-judge-missed-source-quality",
+    "weights-change-only-printed-score",
+    "version-evaluator-identity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make skill-following distinguishable from default behaviour by writing 'exclusive' skill rules that contradict the model's prior (e.g. pdftk only, alphabetical merge order, batches of at most 4), recording how the default diverges.",
+   "quote": "exclusive: \"Model tends to merge in the order listed in the user's message\"",
+   "limits": null,
+   "candidates": [
+    "invert-instruction-benchmark",
+    "few-written-rules-have-built-in-control",
+    "instruction-benchmark-mostly-boilerplate",
+    "instruction-dose-response-probe",
+    "four-cell-test-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-judge rules ask one YES/NO question over bounded context: serialized tool calls, the first N tool results truncated to 500 chars, and the final answer truncated to 2000 chars; unparsable verdicts fail.",
+   "quote": "Question to answer (output ONLY \"YES\" or \"NO\" on the first line, then",
+   "limits": null,
+   "candidates": [
+    "rubric-per-question-type",
+    "undo-prediction-at-chance",
+    "skill-smell-detector-low-recall",
+    "rule-match-classifier-overcredited",
+    "graded-verdicts-when-judge-is-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A rubric check can forbid partial reads of the skill document: Read calls with offset/limit or head/tail/sed -n/awk range commands on the named file fail the rule.",
+   "quote": "return False, f\"range (offset/limit) used while reading {base}\"",
+   "limits": null,
+   "candidates": [
+    "large-read-gate-cut-cost-above-floor",
+    "scan-whole-changed-files",
+    "size-budget-tests-ratchet-down",
+    "skill-keep-or-cut-by-reads-and-edits",
+    "activation-code-proves-read"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Harness parity for progressive disclosure: expose only skill name and description in both harnesses and require the model to read SKILL.md itself, so discovery is measured along with execution.",
+   "quote": "channel measures the full skill-following ability: discovery + execution.",
+   "limits": null,
+   "candidates": [
+    "when-to-use-in-description-only",
+    "no-skills-beat-skills-untrained",
+    "static-checks-for-skill-files",
+    "small-always-loaded-layer",
+    "disclosure-savings-grow-with-library"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test over-triggering with negative tasks topically close to a skill that should not use it; any access to the skill's content scores trigger 0 ('over-triggered'), avoiding it scores 1.",
+   "quote": "- Core test point: a negative example. The materials and topic are both Slack/Bolt-surface-related, but the user wants a briefing for non-engineering colleagues, not to build a Slack app.",
+   "limits": null,
+   "candidates": [
+    "solver-refinement-trades-error-types",
+    "learned-context-pays-after-six-tasks",
+    "test-skill-against-cli-help",
+    "prose-regex-linter-false-positive-tax",
+    "unfiltered-reminders-drew-negative-verdicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To measure following of one skill in isolation, disable the harness's bundled skills so they cannot appear in the trace's skill list.",
+   "quote": "ENV CLAUDE_CODE_DISABLE_BUNDLED_SKILLS=1",
+   "limits": null,
+   "candidates": [
+    "explicit-context-per-arm",
+    "triage-failures-before-skill-edit",
+    "harness-moved-skill-use",
+    "one-harness-curated-skills-no-gain",
+    "section-built-skills"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each (skill, task, model) in a fresh non-root container, skill mounted read-only, 20 max turns, 900 s timeout; relabel a run exiting 0 with an empty trace or missing meta as silent failure (rc 90).",
+   "quote": "echo \"[$(date -u +%H:%M:%S)Z] silent-fail: trace.jsonl empty\" >> \"${LAUNCH_LOG}\"",
+   "limits": null,
+   "candidates": [
+    "single-file-container-egress-proxy",
+    "rerun-in-fresh-container-flake-check",
+    "detect-redundant-test-reruns",
+    "carry-only-workspace-between-checkpoints",
+    "six-run-baseline-subtraction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confine LLM-judge rubric questions to tool-call evidence within a window (e.g. before the first plan write) and tell the judge to ignore path mentions, filename-only searches and the agent's own prose claims.",
+   "quote": "Do not count mere path mentions, Glob/Grep filename-only search, or the agent's prose claims.",
+   "limits": null,
+   "candidates": [
+    "graded-acceptance-levels",
+    "diagnosis-rubric-with-confident-error-rate",
+    "grade-by-world-evidence",
+    "lost-tool-results-leave-claims-unjudged",
+    "validator-rejects-by-named-categories"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rubric rules record who proposed and challenged them and a consensus level (some 'low'), but the scorer reads only the judge question, so low-consensus rules count like any other.",
+   "quote": "challenged_by: [\"reviewer_A\", \"reviewer_B\"]",
+   "limits": null,
+   "candidates": [
+    "rubric-judge-missed-source-quality",
+    "benchmark-validity-rubric",
+    "rubric-writer-over-judge-strength",
+    "version-evaluator-identity",
+    "multi-family-jury-agreed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate evaluator scores outcome, adherence and process at weights 0.30/0.50/0.20, with adherence = max(0, must-do hits minus must-not hits) over must-do count; pass needs total of at least 0.70 and adherence at least 0.6.",
+   "quote": "self.adherence_score = max(0.0, (md_hit - mn_hit) / md_total)",
+   "limits": null,
+   "candidates": [
+    "score-process-from-the-log",
+    "instruction-dose-response-probe",
+    "files-and-ranges-graded-by-f1",
+    "per-task-consistency-score",
+    "process-ranking-echoed-outcome"
+   ]
+  }
+ ]
+}

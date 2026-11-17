@@ -1,0 +1,77 @@
+{
+ "source": "sources/repos/METR__eval-analysis-public.md",
+ "in_scope": true,
+ "summary": "Repo study of METR's analysis code for the time-horizon metric: the human-expert task length at which an agent succeeds with a given probability.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure agent capability as a time horizon: fit success probability against log2 of human-expert completion time and report the task length where the fit crosses a threshold such as 50% or 80%.",
+   "quote": "4. Extracting the **\"time horizon\"** - the task duration where the model hits a success threshold",
+   "limits": null,
+   "candidates": [
+    "time-horizon-logistic-fit",
+    "human-time-is-a-chosen-difficulty-scale",
+    "geometric-horizon-decay-fit-most-cells",
+    "messy-tasks-scored-lower",
+    "task-length-depends-on-the-human",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AI agent time horizons have doubled roughly every 7 months.",
+   "quote": "AI agent time horizons have been doubling approximately every 7 months.",
+   "limits": "None stated in the repo; setup and caveats are in the cited paper; v1.1 uses an updated task suite.",
+   "candidates": [
+    "interactive-setup-agent-doubled-success",
+    "judges-rarely-find-first-mistake",
+    "quarantine-pile-doubled",
+    "hop-task-collapsed-by-sixteen-steps",
+    "turn-tail-grew-median-flat",
+    "high-reliability-horizon-much-shorter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Weight runs so repeats and big task families do not dominate: each run gets 1/(runs in task * sqrt(tasks in family)), normalized to sum to 1.",
+   "quote": "- invsqrt_task_weight: each run is 1 / (n_run_in_task * sqrt(n_task_in_family))",
+   "limits": null,
+   "candidates": [
+    "weight-tasks-not-runs",
+    "hierarchical-bootstrap-nested-levels",
+    "weight-prefixes-by-run-length",
+    "judge-families-lean-opposite-ways",
+    "prediction-interval-stopping-rule",
+    "sign-flip-over-items"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Get confidence intervals from a hierarchical bootstrap that resamples task families, then tasks, then runs, refitting the curve each time (1_000 resamples).",
+   "quote": "Perform hierarchical bootstrapping of the data.",
+   "limits": null,
+   "candidates": [
+    "hierarchical-bootstrap-nested-levels",
+    "stratified-bootstrap-over-runs",
+    "geometric-mean-cost-ratio",
+    "compare-within-one-judge-paired",
+    "non-inferiority-bound",
+    "same-task-peer-ratio"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed continuous scores into a binary logistic fit by splitting each fractional run into a weighted 0 and a weighted 1, preserving total weight and weighted mean.",
+   "quote": "# For any fractional y values, split into weighted 0s and 1s",
+   "limits": null,
+   "candidates": [
+    "ppi-mean-with-tuned-weight",
+    "time-horizon-logistic-fit",
+    "precision-stop-saved-most-trials",
+    "interquartile-mean-aggregate",
+    "repo-explored-rubric-judge",
+    "check-ranking-by-order"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "source": "sources/repos/LeapLabTHU__Absolute-Zero-Reasoner.md",
+ "in_scope": true,
+ "summary": "Repo study of Absolute Zero Reasoner, self-play RL where one LLM proposes and solves code-reasoning tasks verified by a Python executor, with no curated data.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A code executor can be the single ground truth for a self-improving model: it validates the tasks the model proposes and checks the model's solutions, replacing curated data and learned reward models.",
+   "quote": "Tasks are validated with Python execution and assigned a learnability reward.",
+   "limits": null,
+   "candidates": [
+    "label-free-playbook-gains-vanished",
+    "end-state-equals-goal-state",
+    "anchored-evaluators-beat-fixed",
+    "learned-check-stays-advisory",
+    "data-checked-from-code-visuals-by-judge",
+    "outcome-clarification-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward task proposals by learnability: sample the solver 8 times; the proposer gets 1 minus the solve rate, or 0 if nothing solves it, so both trivial and impossible tasks score 0.",
+   "quote": "rewards[uid]['accuracy'] = (1 - accuracies[uid]) if accuracies[uid] > 0 else 0.0",
+   "limits": null,
+   "candidates": [
+    "target-low-nonzero-solve-rate",
+    "difficulty-band-reward",
+    "asymmetric-bandit-over-mutators",
+    "cited-cause-full-rewrite-proposals",
+    "screen-for-discriminative-tasks",
+    "regret-against-per-task-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject self-generated tasks that fail execution checks: AST filtering of banned imports (random, time, datetime, subprocess and others) and a determinism check that reruns the code and compares output hashes.",
+   "quote": "def check_determinism(code: str, inputs: str, executor, prev_output: str = None, n_runs: int = 1):",
+   "limits": null,
+   "candidates": [
+    "hash-check-copied-grader-code",
+    "gate-proposed-tasks-run-twice",
+    "repeat-and-shuffle-suite",
+    "planted-bug-consistency-gates",
+    "deterministic-test-suite-repair",
+    "doc-gardening-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With 0 curated examples, self-play on Qwen2.5-7B-Coder reached 50.4 total average (+10.2; code 61.6, math 39.1), above CodeR1-12k (47.4, 10k examples) and AceCoder-RM (47.9, 22k).",
+   "quote": "<td><b>50.4</b> <span style=\"color:#00AA00\">+10.2</span></td>",
+   "limits": "Seeds and trial counts not stated; baselines use a different base model (Ins vs Coder); README says main branch is under testing and the paper branch reproduces results.",
+   "candidates": [
+    "test-only-bug-generation-drifts",
+    "fine-tuned-small-localizer-near-frontier",
+    "real-bug-anchor-steered-repair",
+    "attribution-falls-with-trace-length",
+    "self-preference-tracks-quality",
+    "agentcoder-fewer-tokens-than-role-play"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-play gains grew with model size on Qwen2.5 Coder: total average +5.7 (3B), +10.2 (7B), +13.2 (14B); Llama3.1-8b gained only +3.2 (16.0 to 19.2).",
+   "quote": "<td>53.3 <span style=\"color:#00AA00\">+13.2</span></td>",
+   "limits": "Seeds and trial counts not stated; four base models only; main branch under testing.",
+   "candidates": [
+    "test-only-bug-generation-drifts",
+    "rule-text-grew-add-only",
+    "blind-spot-grows-with-maker",
+    "real-bug-anchor-steered-repair",
+    "eager-skill-loading-collapsed-with-size",
+    "subagent-gains-only-on-longest-tasks"
+   ]
+  }
+ ]
+}

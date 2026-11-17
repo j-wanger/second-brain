@@ -1,0 +1,133 @@
+{
+ "source": "sources/repos/MITIBM-FastCoder__PerfAgent.md",
+ "in_scope": true,
+ "summary": "Repo study of PerfAgent, a harness around mini-swe-agent with profiling, an intercepted STOP loop and selective test validation for repository-level performance optimization.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With GPT-5.1, a profiling harness that intercepts STOP raised hack-adjusted Opt@1 from 19.6% to 41.2% on GSO and from 26% to 74% on SWE-fficiency-Lite over OpenHands; Codex scored 17.7 and 39.",
+   "quote": "improving from 19.6% to 41.2% on GSO and from 26% to 74% on SWE-fficiency-Lite.**",
+   "limits": "GPT-5.1 only; GSO 102 tasks, SWE-fficiency-Lite a 100-task subset; timing is hardware-sensitive with some run variance; no trial count stated.",
+   "candidates": [
+    "harness-run-profiler-beat-prompt",
+    "pdb-tool-raised-strong-models",
+    "bank-level-skill-evolution-raised-f1",
+    "test-feedback-alone-made-agent-timid",
+    "branched-harness-search-held-out-gains",
+    "max-effort-no-gain-over-xhigh"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reporting only the first timed run instead of the average over the profiling loop cut flagged reward hacks from 18 to 3 in one ablation, by removing the payoff for caching across iterations.",
+   "quote": "In one ablation, this change dropped flagged reward hacks from 18 to 3.",
+   "limits": "Single ablation; model and benchmark not stated.",
+   "candidates": [
+    "pattern-monitor-in-reward-cut-hacks",
+    "loop-shaping-no-accuracy-gain",
+    "repro-loop-ablation-execution-dominates",
+    "monitor-pressure-hides-hacks",
+    "self-test-quality-rose-over-iterations",
+    "action-reward-ablation-pass-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intercept the agent's submit: rebuild, test, re-profile and report measured speedup and new hotspots, then let it continue for up to 5 attempts, keeping every validated attempt and outputting the fastest.",
+   "quote": "4. Intercept STOP: when the agent tries to end the run, the harness catches it instead of exiting.",
+   "limits": null,
+   "candidates": [
+    "review-turn-at-submit",
+    "record-only-passing-attempts",
+    "classify-attempt-and-reprompt",
+    "spend-before-the-run",
+    "retried-count-is-not-flake-count",
+    "three-fixture-shapes-for-flake-labeler"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a resubmitted diff identical to an already-measured attempt without spending an attempt; a second identical submission right after the rejection ends the run.",
+   "quote": "This submission did not consume one of your optimization attempts.",
+   "limits": null,
+   "candidates": [
+    "record-only-passing-attempts",
+    "submission-checks-as-tool-output",
+    "review-turn-at-submit",
+    "cadence-diff-reviewer",
+    "oracle-gated-retry-stages",
+    "grounded-test-lines-fixed-reviewers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summarize raw profiler output with a separate tool-less LLM call before it enters the agent's context, charging the summary cost to the run budget.",
+   "quote": "\"\"\"Make a call to LLM to summarize profiler output. Pass in tools=[] to prevent the model from emitting tool calls.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "summary-ranks-below-rebuilt-prompt",
+    "compact-only-closed-history",
+    "harness-run-profiler-beat-prompt",
+    "raw-long-log-cost-more-no-better",
+    "masking-matched-summary-at-lower-cost",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Branch feedback on measured speedup: below 1.0 restore the best state and diagnose; below 1.2 suspect the changed code is never reached and verify that; otherwise continue.",
+   "quote": "A near-no-op result often means your changed code is never reached on this workload — verify that first (a quick probe or counter suffices).",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "llm-tests-beat-random-generator-coverage",
+    "roll-back-to-best-snapshot",
+    "refiner-blind-to-observed-values",
+    "replay-from-flagged-step",
+    "force-each-branch-outcome"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace command outputs of 10000 chars or more with the first 5000 and last 5000 chars, an elided-character count, and advice to use head, grep or a file redirect.",
+   "quote": "{% if output.output | length < 10000 -%}",
+   "limits": null,
+   "candidates": [
+    "trim-trajectory-for-judge",
+    "base-command-loop-detector",
+    "offload-large-results-to-file",
+    "per-file-context-budgets",
+    "truncate-old-output-with-rerun-marker",
+    "budget-marker-names-the-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate selectively: run only tests whose coverage overlaps the agent's change (pytest testmon force-select) and return failures to the agent.",
+   "quote": "runs only the tests whose coverage overlaps the agent's changes. A failing test is returned to the agent as feedback.",
+   "limits": null,
+   "candidates": [
+    "tracer-change-broke-per-test-attribution",
+    "coverage-selection-with-safety-rules",
+    "coverage-selection-misses-import-time-code",
+    "selected-tests-passed-full-suite-failed",
+    "reorder-before-deselect",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A structured string-replace editor tool was added for a model that struggled to edit files through bash alone (unmeasured).",
+   "quote": "because we found that Kimi-K2 struggled with editing files through bash.",
+   "limits": null,
+   "candidates": [
+    "string-replace-beat-diff-edits",
+    "architect-editor-split-raised-edit-scores",
+    "full-tools-helped-small-bash-won-large",
+    "small-model-helper-enough",
+    "bounded-tools-with-narrowing-note",
+    "answer-in-prose-then-convert"
+   ]
+  }
+ ]
+}

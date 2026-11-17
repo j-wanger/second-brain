@@ -1,0 +1,194 @@
+{
+ "source": "sources/repos/Intelligent-CAT-Lab__Agent-Planner.md",
+ "in_scope": true,
+ "summary": "LivePlan: a rule-engine monitor over a coding agent's trajectory phases that injects canned guidance or calls an LLM advisor for one next step when rules fire, evaluated with SWE-agent on SWE-bench Verified and Pro.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Separate when to intervene in an agent run (cheap deterministic trajectory rules) from what to advise (an LLM called only when rules fire) to keep supervision cost low.",
+   "quote": "The two components work together: the monitor detects *when* intervention is needed; the advisor generates *what* to advise next.",
+   "limits": null,
+   "candidates": [
+    "periodic-advisor-more-regressions",
+    "blocker-monitor-ticket-template",
+    "step-monitor-synthetic-score-collapsed",
+    "rule-compaction-beat-llm-summarizer",
+    "trajectory-summary-hurt-monitor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map actions to phases (navigate/reproduce, patch, validate); fire rules on skipped phases (blocking), 7 steps dwelling in one phase (non-blocking), action or thought loops (blocking) and re-viewing a location (non-blocking).",
+   "quote": "\"threshold\": 7",
+   "limits": null,
+   "candidates": [
+    "block-or-nudge-rules-on-next-action",
+    "command-regex-then-model-confirm",
+    "phase-machine-named-failure-codes",
+    "weight-loops-over-one-off-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a proposed action before it runs; if a blocking rule fires, skip the action, roll back monitor state, drop the assistant turn from history and leave only the monitor message as a user turn.",
+   "quote": "# If monitor blocked execution, don't add assistant's action to history",
+   "limits": null,
+   "candidates": [
+    "block-or-nudge-rules-on-next-action",
+    "plan-block-injected-not-stored",
+    "block-test-weakening-edits",
+    "cheap-prefilter-before-hook-parse",
+    "block-before-delete"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The advisor LLM sees the issue, only the trajectory since the last trigger, the rule message as a hint and its previous guidance; it may not emit commands or paths, outputs exactly one next step, at most every 5 steps.",
+   "quote": "- Do NOT output shell commands, code edits, file paths, or git operations.",
+   "limits": null,
+   "candidates": [
+    "chained-tasks-dropped-pass-rate",
+    "rule-triggered-advice-raised-resolve",
+    "periodic-advisor-more-regressions",
+    "beta-interval-per-rate",
+    "advisor-gets-forked-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against no intervention, rule-triggered LivePlan turned unresolved into resolved far more often than the reverse (Verified/DeepSeek-V3: 76 gained, 21 lost; Pro/DeepSeek-V3: 35 gained, 3 lost); a periodic advisor on Pro lost 16 for 35 gained.",
+   "quote": "Total: 264 for SWE-bench Pro, 500 for SWE-bench Verified.",
+   "limits": "incomplete instances counted as unresolved; baselines other than LivePlan reported only on SWE-bench Pro (264 instances); executors DeepSeek-V3, Gemini-2.5-Flash, MiniMax-M2.5; number of runs per config not stated; the authors' own case-study guide lists execution non-determinism and vanilla success \"by chance\" as possible causes of transitions.",
+   "candidates": [
+    "periodic-advisor-more-regressions",
+    "commit-memory-ablation",
+    "submit-rate-far-above-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LivePlan cut average steps (Verified 47.6 to 39.8) but raised average total cost ($0.27 to $0.31 Verified, $0.35 to $0.48 Pro); the advisor itself cost $0.03 to $0.04 per instance.",
+   "quote": "**LivePlan**: Avg Steps: 39.8, Avg Total Cost: $0.31, Avg Executor Cost: $0.28, Avg Advisor Cost: $0.03",
+   "limits": "averages over three executor models; per-model rows vary (MiniMax-M2.5 Verified cost fell $0.30 to $0.25; DeepSeek-V3 Pro rose $0.04 to $0.15); refiner latency 5.8 to 39.5 s per call.",
+   "candidates": [
+    "periodic-advisor-more-regressions",
+    "llm-monitor-overhead",
+    "advisor-call-gain-at-lower-cost",
+    "time-only-the-agent-process",
+    "learned-allocator-cut-evaluations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Blocking intervention sharply reduced action oscillation, e.g. Verified/DeepSeek-V3 from 252 (50.4%) to 10 (2.0%) instances, while non-blocking dwell/repeat patterns stayed similar or rose.",
+   "quote": "252 (50.4%) | 10 (2.0%)",
+   "limits": "pattern counts come from the same rule detectors that trigger the intervention, so blocking rules partly suppress what they measure; none stated by the source.",
+   "candidates": [
+    "ignored-guidance-led-nudge-failures",
+    "event-driven-capped-reminders",
+    "network-block-held-hook-ignored",
+    "dispatch-hook-nudges-lean-subagent",
+    "idle-lane-nudge-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only 130/605 (21.5%) of advisor guidances were judged followed by the next action; about half the misses were the agent skipping a suggested review/navigate step and going straight to an edit.",
+   "quote": "**Result**: 130/605 (21.5%) follow guidance",
+   "limits": "one executor model; LLM judge instructed to judge \"primarily based on the action\"; authors call the judge strict and propose a two-tier metric; not a measure of guidance quality.",
+   "candidates": [
+    "drift-reported-as-compliance",
+    "skill-edit-steered-package-choice",
+    "agent-skipped-doc-upkeep",
+    "effort-raises-answer-lookup",
+    "editor-only-gate-missed-changes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Attribute advisor-induced regressions to four causes: misleading or secondary-issue guidance, run non-determinism, the executor not acting on guidance, and the baseline succeeding by chance.",
+   "quote": "2. Execution non-determinism? In the new run, the agent may have taken a different path and failed for reasons that never occurred in the vanilla trajectory.",
+   "limits": null,
+   "candidates": [
+    "nudge-recovery-rates",
+    "agent-tests-more-flaky-candidates",
+    "multi-answer-inputs-look-incomplete",
+    "attention-matched-reminder-arm",
+    "screen-for-discriminative-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap supervisor nudges so they cannot trap the agent: report each skipped-phase violation once, and after 5 repeats of the same loop warning escalate once to 'stop or submit'; counts survive rollback of blocked actions.",
+   "quote": "\"message\": \"If you cannot make further progress, stop or submit your patch.\"",
+   "limits": null,
+   "candidates": [
+    "nag-then-stop-on-repeated-call",
+    "stop-on-repeated-failure-signature",
+    "limits-outside-the-agent",
+    "hard-cap-by-default",
+    "pre-failure-features-or-escalate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trajectory steps shown to an advisor LLM keep thought, action and observation, but cut any observation over 5000 characters to its first and last 2500 characters with a truncation marker.",
+   "quote": "obs = obs[:2500] + \"\\n\\n... [truncated] ...\\n\\n\" + obs[-2500:]",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-clip-with-marker",
+    "head-tail-cut-memory-writer-input",
+    "staged-elision-thresholds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vanilla and advisor runs had already diverged before the first intervention: over 326 Verified/DeepSeek-V3 instances the pre-intervention prefix's action-level LCS averaged 0.34964195211750654 vs phase-level 0.7093175395575306.",
+   "quote": "This isolates divergence caused by execution non-determinism rather than by the refiner itself.",
+   "limits": "one run (run_id 1) of one executor (deepseek-chat-v3-0324) on SWE-bench Verified; action tokens compared strictly (type plus full argument); only instances with an intervention included.",
+   "candidates": [
+    "diff-repeated-runs-for-first-divergence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score plan compliance continuously as the geometric mean of three parts: extra phase types outside the expected alphabet, coverage of required phases, and order of the phases' first appearances (revisits allowed).",
+   "quote": "Final Score = Geometric Mean(S1, S2, S3) = (S1 * S2 * S3)^(1/3)",
+   "limits": null,
+   "candidates": [
+    "stage-hooks-discover-and-validate",
+    "inject-the-active-plan-phase",
+    "rule-reinjection-null-result",
+    "score-process-from-the-log",
+    "stop-on-plan-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tune monitor rules offline by replaying stored trajectories through the same pre-emptive check, counting which rules would fire and block, without calling the advisor or affecting a run.",
+   "quote": "would be satisfied using check_step_pre_emptively. Does not actually trigger",
+   "limits": null,
+   "candidates": [
+    "stop-monitor-failed-across-model-family",
+    "stop-monitor-caught-few-failures",
+    "tune-judge-at-divergences",
+    "half-trace-kept-accuracy",
+    "judge-distilled-from-execution-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify shell actions into phases with heuristics instead of an LLM: test-like commands before the first patch are reproduction; after it, test files created this run are tracked apart from pre-existing regression tests.",
+   "quote": "Paths for test files first created this run.",
+   "limits": null,
+   "candidates": [
+    "tell-agent-pre-existing-failures",
+    "llm-assist-no-gain-in-inspection",
+    "harvest-bugs-from-feature-work",
+    "action-spectrum-fault-localization",
+    "ask-for-dissimilar-tests"
+   ]
+  }
+ ]
+}

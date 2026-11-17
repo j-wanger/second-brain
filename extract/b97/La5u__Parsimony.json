@@ -1,0 +1,88 @@
+{
+ "source": "sources/repos/La5u__Parsimony.md",
+ "in_scope": true,
+ "summary": "Repo study of Parsimony, a static analyzer and leaderboard measuring how much code coding agents add in published benchmark patches by counting AST coding units.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge coding agents on code footprint as well as pass rate, but compare footprint only on the same solved tasks, since task size and each model's solved-task mix confound raw code-size averages.",
+   "quote": "Some tasks need far more code than others, and each model solves a different set. So each model is ranked by **the net coding units it added on the tasks it solved, divided by what the other models added",
+   "limits": null,
+   "candidates": [
+    "passing-code-still-erodes",
+    "same-task-peer-ratio",
+    "edit-size-ratio-to-reference",
+    "compare-like-windows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Same-task net ratio: denominator is leave-one-out mean of other models' per-task net units; count a task only with at least 3 other models; ratio of sums; 1000-draw task bootstrap interval when at least 5 tasks.",
+   "quote": "SAME_TASK_MIN_MODELS = 3",
+   "limits": null,
+   "candidates": [
+    "same-task-peer-ratio",
+    "small-gaps-need-intervals",
+    "stratified-bootstrap-over-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Smaller code footprint goes with lower solve rate: Spearman 0.33–0.60 between solved-only footprint and Solved on every board with 26+ models; the same-task ratio removes the small-task part but not a model's tendency to write less.",
+   "quote": "Smaller footprint still goes with lower solve rate: Spearman 0.33–0.60 between the solved-only footprint and Solved on every board with 26+ models (2026-10-13)",
+   "limits": "boards with 26+ models only, measured 2026-10-13; agent harness differs across benchmarks; pass/fail taken from benchmarks, tests not rerun",
+   "candidates": [
+    "more-code-solves-more",
+    "passing-code-still-erodes",
+    "match-tasks-on-difficulty-proxy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A code-size metric rewards reward-hacking-like patches: hardcoding a test's input costs 12 units vs 14 for the general fix, and removing required validation scores −14 net; size cannot detect this without a separate check.",
+   "quote": "**Hardcoding a test's input is cheaper than fixing the bug.** The special case costs 12 units, the general fix 14.",
+   "limits": "synthetic constructed test cases, analyzer 0.5.1-beta; semantic equivalence, cross-file refactors and code in excluded directories not tested",
+   "candidates": [
+    "footprint-misreads-crafted-edits",
+    "measure-checker-on-a-panel",
+    "passing-code-still-erodes",
+    "paired-visible-and-external-metric"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 10 shared SWE-bench Verified tasks with mini-SWE-agent v2.0.0, median net units ranged +2 to +20.5 across models, but bootstrap 95% intervals spanned roughly 16 to 28 points and overlapped across the top six; no model top in more than 31% of resamples.",
+   "quote": "Paired-task bootstrap 95% intervals (`python -m parsimony.sensitivity`) span roughly 16 to 28 points per model and overlap across the top six. No model is the top scorer in more than 31% of resamples",
+   "limits": "10 tasks only; a pipeline demo, not a model ranking; sample too small for robust model-superiority claims",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "bootstrap-rank-stability-biased"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze the evaluation population (dataset hash, task IDs, base commits, analyzer commit, Python version) before looking at candidate scores, and refuse to release from a dirty analyzer checkout.",
+   "quote": "Freeze the task population **before** looking at candidate scores:",
+   "limits": null,
+   "candidates": [
+    "freeze-experiment-then-seal",
+    "first-run-is-the-score",
+    "pin-metric-tool-version",
+    "session-split-frozen-label-hashes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Missing or unparseable agent attempts are reported as unknown rather than zero-filled, and failure requires explicit evidence, not mere absence from the resolved list.",
+   "quote": "Missingness can bias comparisons; unavailable attempts are not zero-footprint attempts.",
+   "limits": "unmeasured",
+   "candidates": [
+    "required-set-from-pinned-source",
+    "tri-state-gate-result",
+    "evidence-fields-gate-before-judge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

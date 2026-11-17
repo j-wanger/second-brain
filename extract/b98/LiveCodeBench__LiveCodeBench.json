@@ -1,0 +1,119 @@
+{
+ "source": "sources/repos/LiveCodeBench__LiveCodeBench.md",
+ "in_scope": true,
+ "summary": "Repo study of LiveCodeBench, a continuously refreshed, date-stamped contest-problem code benchmark with an execution-based grader.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Control contamination by time window: tag each problem with its release date and score only problems released after a cutoff such as the model's training date.",
+   "quote": "In our paper, to counter contamination in the DeepSeek models, we only report results on problems released after August 2023.",
+   "limits": null,
+   "candidates": [
+    "dated-items-cumulative-releases",
+    "post-cutoff-scores-dropped",
+    "post-cutoff-and-leak-filter",
+    "date-cutoff-on-memory-retrieval",
+    "benchmark-contamination",
+    "paired-leaked-control-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-repair prompt feeds back execution results: error type, failing input, generated and expected output, each truncated to 300 chars keeping head and tail.",
+   "quote": "def truncatefn(s, length=300):",
+   "limits": null,
+   "candidates": [
+    "truncated-failure-code-feedback",
+    "offload-large-results-to-file",
+    "half-life-tool-output-view",
+    "head-tail-clip-with-marker",
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-memory-writer-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute pass@k with the unbiased estimator 1 - C(n-c,k)/C(n,k) over n samples, counting a sample correct only if every test passes.",
+   "quote": "\"\"\"Calculates 1 - comb(n - c, k) / comb(n, k).\"\"\"",
+   "limits": null,
+   "candidates": [
+    "pass-at-k-estimator",
+    "pass-hat-k-estimator",
+    "codex-pass-at-100-far-above-pass-at-1",
+    "cheap-estimator-near-full",
+    "sample-then-debug-on-public-tests",
+    "pairwise-outcome-conflict-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run model code under a reliability guard (memory rlimits, nulled destructive os/shutil/subprocess functions) that is explicitly documented as not a security sandbox.",
+   "quote": "This function is NOT a security sandbox. Untrusted code, including, model-",
+   "limits": null,
+   "candidates": [
+    "destructive-call-inside-the-guard",
+    "judgment-only-narrows-the-guard",
+    "guard-matches-option-prefixes",
+    "side-effect-call-diff-hard-fail",
+    "guard-corpus-by-bucket",
+    "liveness-as-pure-functions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Execution time limits alone cause under 0.5 points of variation in pass@1 and pass@5; larger swings indicate too much evaluation parallelism or too short timeouts.",
+   "quote": "Note that time limits can cause slight (`< 0.5`) points of variation in the computation of the `pass@1` and `pass@5` metrics.",
+   "limits": "None stated (no trial count, model or hardware given).",
+   "candidates": [
+    "repro-loop-ablation-execution-dominates",
+    "keep-eval-tasks-comparable-in-size",
+    "faster-search-barely-moved-wall-clock",
+    "time-bound-measures-the-platform",
+    "repo-injection-rates-small-coders",
+    "naming-target-path-hurt-most"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Single-reference graders mark correct answers wrong when a problem accepts several outputs; the benchmark keeps an errata list of such and broken-test problems rather than silently dropping them (unmeasured).",
+   "quote": "Thus some correct solutions may be marked as incorrect and can add noise to the benchmark results.",
+   "limits": null,
+   "candidates": [
+    "multi-answer-items-failed-correct-answers",
+    "benchmark-graders-faulty",
+    "keep-problems-few-models-solve",
+    "finding-filter-keeps-on-judge-failure",
+    "flag-speculation-in-reports",
+    "training-on-blind-rejects-collapsed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Evaluate code models across several tasks because rankings change between tasks and a single benchmark like HumanEval may reflect overfitting (unmeasured in the repo).",
+   "quote": "find that relative performances of models do change over tasks (left).",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-scores-dropped",
+    "benchmark-contamination",
+    "ten-run-spread-coding-agent",
+    "lineage-weighted-search-beat-dgm",
+    "more-code-solves-more",
+    "architect-editor-split-raised-edit-scores"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prune test cases to make a cheaper lite eval claimed to give similar estimates much faster (unmeasured).",
+   "quote": "offering similar performance estimation much faster.",
+   "limits": null,
+   "candidates": [
+    "extreme-mutation-cheap-but-coarse",
+    "claimed-wins-below-detectable-effect",
+    "prune-by-chance-still-hidden",
+    "self-edit-gain-mostly-faster-editing",
+    "prune-saturated-dev-cases",
+    "judge-a-change-by-its-measured-effect"
+   ]
+  }
+ ]
+}

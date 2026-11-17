@@ -1,0 +1,42 @@
+{
+ "source": "sources/repos/LLM4SoftwareTesting__TestEval.md",
+ "in_scope": true,
+ "summary": "Repo study of TestEval, benchmark code for LLM unit-test generation on 210 LeetCode Python programs scored by execution and line/branch/path coverage; paper numbers not in repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "For N diverse outputs, keep one conversation: append each generated test and a turn demanding the next be different and cover different statements and branches, rather than sampling N independent completions.",
+   "quote": "Your answer must be different from previously-generated test cases, and should cover different statements and branches.",
+   "limits": null,
+   "candidates": [
+    "earlier-tests-shown-beat-ask-different",
+    "cluster-plans-for-diversity",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-step targeted test generation: first ask the model for the conditions that make a target line execute (code annotated with line numbers), then a test satisfying those conditions, as two separate calls.",
+   "quote": "Identify when executing funtion twoSum, what conditions need to be satisfied if line 12 is to be executed.",
+   "limits": "the main loop uses two separate calls, not the defined multi-turn helper",
+   "candidates": [
+    "conditions-first-small-coverage-gain",
+    "plan-tests-before-test-code",
+    "naming-target-line-helped-strong-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade generated tests by execution: compile for syntax, exec under a 5-second timeout where an AssertionError still counts as executable, measure coverage with pytest-cov, average coverage@k over random groups of k passing tests.",
+   "quote": "except AssertionError: #assertionerror is considered as executable",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "diff-coverage",
+    "coverage-blind-to-correctness",
+    "llm-tests-beat-random-generator-coverage"
+   ]
+  }
+ ],
+ "none_reason": null
+}

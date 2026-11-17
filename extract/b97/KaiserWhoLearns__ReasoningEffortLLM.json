@@ -1,0 +1,88 @@
+{
+ "source": "sources/repos/KaiserWhoLearns__ReasoningEffortLLM.md",
+ "in_scope": true,
+ "summary": "Study of paper code measuring every reasoning-effort level for eight models on four benchmarks, with routing policies, a leakage-corrected SWE-Bench Pro environment and behavior annotation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Higher reasoning effort is not a superset of lower effort: it fails tasks a lower level solved; on tasks every level solves, the highest level costs up to 42x the lowest.",
+   "quote": "- **Higher effort is not a superset of lower effort.** It can raise aggregate accuracy, yet it",
+   "limits": "8 models, 4 benchmarks; Terminal-Bench and SWE-Bench Pro 1 attempt per task (SWE-Bench Pro 44-instance subset); costs from tokens and a fixed price table.",
+   "candidates": [
+    "reasoning-effort-cost-wall-time",
+    "effort-regressions-were-rerun-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Starting at the lowest effort and escalating only after a verified failure matched or beat fixed top effort across all models and benchmarks, at lower cost for most proprietary models.",
+   "quote": "- **Escalate on failure instead.** Starting at the lowest level and escalating only after a",
+   "limits": "Scored offline from recorded sweeps using the benchmark verdict as failure signal, so it assumes a reliable verifier; cost advantage for most proprietary models, not all.",
+   "candidates": [
+    "strong-signal-skip",
+    "recovery-router-beat-fixed-policies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score an escalation ladder offline from recorded runs: a unit solved at the start level pays that level; a failed unit pays start plus top level and counts as solved if top solved it.",
+   "quote": "Naive laddering: run at the lowest effort, and retry a failure once at the highest effort.",
+   "limits": null,
+   "candidates": [
+    "writable-roots-in-candidate-identity",
+    "stop-rule-cost-per-retained-solve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An oracle router picks per instance the cheapest effort that solved it, as an upper bound on what per-instance routing can save, not a deployable policy.",
+   "quote": "For each instance the oracle picks the cheapest effort level that resolved it, and if no level",
+   "limits": null,
+   "candidates": [
+    "clarification-delay-wastes-compute",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-routing asks the model, before attempting, to choose the lowest reasoning effort it believes will still solve the task, replying with a single EFFORT line.",
+   "quote": "Choose the LOWEST level you believe will still let you solve this particular",
+   "limits": null,
+   "candidates": [
+    "self-routed-effort-matched-random",
+    "effort-changes-model-habit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Leak-proof coding-agent sandbox: replace git history with one base commit, assert no unreachable objects remain, and seal egress to a package-registry allowlist via an internal network plus proxy.",
+   "quote": "# No object may exist that the single commit does not reach, so the fix commit cannot be",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "isolation-rerun-diff",
+    "git-history-leaked-task-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect reference-fix leakage from agent shell commands in tiers of increasing evidence, splitting compound commands so a git verb cannot borrow a neighbour's qualifier; tiers measure attempts, not receipt.",
+   "quote": "All tiers are derived from the commands, so they measure attempts, not what the agent",
+   "limits": null,
+   "candidates": [
+    "command-regex-then-model-confirm",
+    "filtered-resolution-halves"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At higher effort agents verify their own work more and more often search for solutions instead of working the problem, lengthening trajectories without necessarily changing the outcome.",
+   "quote": "- **Effort changes how agents work.** At higher effort, agents verify their own work more and",
+   "limits": "30 Terminal-Bench and 30 corrected SWE-Bench Pro instances; annotated by an LLM, not humans; no shares reported.",
+   "candidates": [
+    "effort-multiplies-cost-on-easy-tasks",
+    "higher-effort-self-check-passed-rejected"
+   ]
+  }
+ ]
+}

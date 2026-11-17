@@ -1,0 +1,319 @@
+{
+  "source": "sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md",
+  "in_scope": true,
+  "summary": "Repo study of a research release evolving runtime harness plugins around a frozen Qwen3-4B actor via an outer coding-agent optimizer with program-owned adoption gates, plus a candid audit of results.",
+  "items": [
+    {
+      "kind": "finding",
+      "text": "Evolving only the harness around a frozen Qwen3-4B raised success from 16.51 to 95.41 on ALFWorld and 44.00 to 70.56 on DBBench, but only to 84.17 on Telecom where a prior method reports 90.00.",
+      "quote": "These artifacts come from different methods and protocols, not one unified algorithm.",
+      "limits": "Different methods and protocols; bare row is a paper adaptation, not a local run; some figures are retrospective peaks; SD over test repeats of one checkpoint, not independent searches.",
+      "candidates": [
+        "evolved-skills-raised-qa-scores",
+        "restart-at-critical-step-raised-success",
+        "practice-pass-overstated-learned-rule",
+        "self-evolving-memory-barely-beat-raw-history",
+        "selectivity-prompt-failed"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "An executable harness intervention (state, action check, bounded recovery) measured 95/120 with vs 80/120 without on one paired test: 15 improvements and no regressions.",
+      "quote": "One Telecom V4 paired test measured 95/120 with the intervention versus 80/120 without it: 15 improvements and no regressions.",
+      "limits": "One paired test of one plugin under one protocol; does not support all plugins or the whole search method.",
+      "candidates": [
+        "summary-free-rollover-with-recall",
+        "stop-check-scoped-and-timed",
+        "nudge-recovery-rates",
+        "behaviour-gated-merge-no-better",
+        "flip-only-the-skill"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Accepted harness edits often gain for reasons other than the planned repair: eleven of 40 acceptances repaired none of their planned targets while gaining elsewhere, plus four more among 75 in later loops.",
+      "quote": "Eleven of 40 L6 acceptances repaired none of their planned targets while gaining on other tasks.",
+      "limits": "Counts from native records; single campaigns per method.",
+      "candidates": [
+        "failure-bit-repair-stopped-compounding",
+        "best-of-archive-climbs-on-noise",
+        "staged-activation-with-repair-base",
+        "regularize-search-moves",
+        "harness-package-gain-tight-windows"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Checkpoint selection on development data left headroom: a final selection tested 38.89% while an earlier accepted checkpoint tested 39.35%; another selected 44.33% while a retrospective checkpoint scored 47.00%.",
+      "quote": "This shows selection mismatch; it does not justify selecting final models on test results.",
+      "limits": "Retrospective tests of other checkpoints; does not justify selecting on test.",
+      "candidates": [
+        "rubric-selection-beat-agent-tests",
+        "selected-tests-passed-full-suite-failed",
+        "all-checkpoints-passed-erosion-varied",
+        "regression-breakage-sinks-strict-pass",
+        "search-picked-lookup-table-hack"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Higher mean success did not mean higher reliability: mechanism feedback beat summary feedback on mean strict success (32.87% vs 29.40%) but had fewer tasks passing all three trials (25.00% vs 26.39%).",
+      "quote": "| Mechanism |142/432 (32.87%)|58/144 (40.28%)|36/144 (25.00%)|",
+      "limits": "One adaptive search per arm; three test trials of one artifact are not independent searches; mechanism trailed summary on ALFWorld (94.50% vs 95.41%).",
+      "candidates": [
+        "fewer-questions-scored-higher",
+        "pass-hat-k-estimator",
+        "design-prompt-cost-reliability",
+        "model-controllers-near-fixed-restatement",
+        "longer-trace-not-better"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "More complex optimizer loops are not automatically better; added machinery such as cross-round experience or component assembly must earn its place against simpler loops under matched resources.",
+      "quote": "**More complex loops are not automatically better.**",
+      "limits": null,
+      "candidates": [
+        "score-checks-on-paired-faulty-clean-runs",
+        "departure-names-simpler-alternative",
+        "simple-loops-match-complex-agents",
+        "proposal-schema-with-evidence-ids",
+        "yield-per-mutation-instruction"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "A method label does not define an experiment: successive method levels also changed train/validation splits, so publish task identities and partitions with each method and do not read labels as one-feature ablations.",
+      "quote": "Publish task identities and partitions alongside method names, rather than presenting successive labels as one-feature ablations.",
+      "limits": null,
+      "candidates": [
+        "topic-disjoint-split",
+        "session-split-frozen-label-hashes",
+        "more-context-left-test-smells",
+        "sealed-split-read-once",
+        "paired-se-gate-on-validation"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Program-owned adoption gate for optimizer-proposed harness edits: adopt only if the edited plugins were observed changing runtime behavior, training score rose and validation did not fall; test only the sealed final checkpoint.",
+      "quote": "write(root/'selection.json',{'candidate':best,'validation':champion_val,'selection':'validation; never test'})",
+      "limits": null,
+      "candidates": [
+        "exposure-proof-before-adoption",
+        "sealed-split-read-once",
+        "bootstrap-demos-from-passing-traces",
+        "verify-on-stop-veto",
+        "judge-excused-retry-loops"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Before each edit the optimizer must maintain a written map of the current agent (enabled plugins and their hooks), and evaluation is refused without a written proposal.",
+      "quote": "raise ValueError('Maintain agent-state.md and write a concise proposal.md before evaluation')",
+      "limits": null,
+      "candidates": [
+        "predicted-effect-per-proposal",
+        "rules-listed-on-never-fire",
+        "lint-each-edit-return-unfixable",
+        "freeze-the-evolvable-surface",
+        "harnesses-moving-policy-into-hooks"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Distill cross-campaign experience with a separate read-only sandboxed agent call fed only training-side decisions and paired changes, barred from test files, so learned guidance cannot leak held-out data.",
+      "quote": "'note':'Whole completed campaign, TRAIN only. Never read final.json, test directories or held-out trajectories.'}",
+      "limits": null,
+      "candidates": [
+        "cross-pointer-with-content",
+        "lethal-trifecta",
+        "date-cutoff-on-memory-retrieval",
+        "ngram-overlap-leak-check",
+        "each-experience-form-adds-a-failure"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Plan-before-code gate: the optimizer records a diagnosis (failure clusters with evidence pointing at a real trace message index) mapped to repair plugins before editing; evaluation refuses without a recorded plan.",
+      "quote": "raise ValueError('Record diagnosis and repair plan before changing the active plugins.')",
+      "limits": null,
+      "candidates": [
+        "cluster-every-failure-before-proposing",
+        "counterfactual-rerun-attribution",
+        "truncated-failure-code-feedback",
+        "split-repeats-before-diagnosis",
+        "judge-drifts-to-later-symptoms"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Tiered evidence that a harness edit took effect: hook counts are self-reported, request matches prove exposure, runner receipts prove control, task gains do not isolate causality; adoption requires changes to be planned and observed.",
+      "quote": "Hook counts are self-reported; request matches prove exposure; runner receipts prove control; task gains do not isolate plugin causality.",
+      "limits": null,
+      "candidates": [
+        "exposure-proof-before-adoption",
+        "check-a-setting-by-its-effect",
+        "edit-manifest-scored-by-sets",
+        "gate-receipts-still-prove-claims",
+        "planned-denominator-strict-variant"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Extra adoption guards: every failed training task must be assigned to some failure cluster; candidates are re-run on the next training batch and must not regress; validation macro-averaged over mechanism families must not fall.",
+      "quote": "raise ValueError('Scan the complete failure index and group all failures; uncertain cases may be an unresolved cluster.",
+      "limits": null,
+      "candidates": [
+        "outcome-classifier-beat-exit-code",
+        "cluster-every-failure-before-proposing",
+        "pareto-parent-selection",
+        "failure-classifier-quotes-verbatim",
+        "thompson-pick-who-gets-next-eval-task"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Selection-rule variants for harness search: require a pre-fixed training replay subset not to lose score; keep up to three validation-good branches, prefer the less-explored parent, change champion only on strict validation gain.",
+      "quote": "L2：在L1基础上，预先固定的训练回放子集总得分不降。",
+      "limits": null,
+      "candidates": [
+        "search-from-an-archive",
+        "many-comparisons-inflate-the-best",
+        "search-on-denser-proxy",
+        "record-variant-parent",
+        "branched-harness-search-held-out-gains"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Experience distillation is capped and skeptical: at most eight short lessons, delete what results refuted, separate joint effects from one component's contribution, never turn a correlation or one gain into a rule.",
+      "quote": "区分一个候选的联合效果与某个插件的独立贡献；没有实际生效的修改不能总结为有效修复。不要把相关性或一次涨分写成规律。",
+      "limits": null,
+      "candidates": [
+        "event-driven-capped-reminders",
+        "candidate-case-cards",
+        "on-demand-no-gain-short-skill",
+        "norm-package-gain-was-one-rule",
+        "four-field-experience-record"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Run the optimizer as one persistent coding-agent session resumed turn by turn with a short continuation prompt; abort if conversation identity changes, stop after three consecutive failed turns, verify completion against required evaluations.",
+      "quote": "# A marker alone is not enough: verify the required completed evaluations.",
+      "limits": null,
+      "candidates": [
+        "continuation-note-not-resent-prompt",
+        "fresh-model-done-judge",
+        "qa-agent-runs-the-software",
+        "event-driven-capped-reminders",
+        "turn-limit-wrap-up-then-abort"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Prospective prediction check: before a candidate runs, a separate analyst sees the proposal, diff and 8 failed plus 4 successful episodes and predicts outcomes; frozen predictions are scored by weighted Brier against a persistence baseline.",
+      "quote": "for success, count in [(False, 8), (True, 4)]:",
+      "limits": null,
+      "candidates": [
+        "ppi-mean-with-tuned-weight",
+        "predicted-effect-per-proposal",
+        "reflect-failures-and-successes-apart",
+        "prediction-before-query-keeps-validity",
+        "staged-activation-with-repair-base"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Trajectory attribution by an isolated analyst sandboxed with only its packet: cite each failure mode with a message index and exact quote, separate symptom from root cause; keep partial answers and re-ask only omitted observations.",
+      "quote": "\"\"\"Keep a partial retrospective answer and ask only for omitted observations.\"\"\"",
+      "limits": null,
+      "candidates": [
+        "gold-answer-pulled-judge-to-symptom",
+        "label-first-unrecoverable-step",
+        "judges-name-symptom-not-cause",
+        "flake-symptom-hash-skips-rerun",
+        "right-file-wrong-layer"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Repairing early target failures did not produce generalization: 6 of 7 target tasks went from failing to passing all three trials (18/21 failed episodes repaired), yet final test was 30.56% against 31.02% for the baseline.",
+      "quote": "但是最终测试30.56%，同协议H0为31.02%。这支持“早期目标被修好不等于泛化收益”",
+      "limits": "One campaign; does not support claiming all semantic problems solved.",
+      "candidates": [
+        "named-failing-tests-beat-bare-bit",
+        "explain-each-failed-test",
+        "failing-tests-deleted-as-obsolete",
+        "test-passing-fixes-third-wrong",
+        "regression-breakage-sinks-strict-pass"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "A flat score curve in agent self-improvement is not convergence: fix the early-failure set as a denominator, track repairs, relapses and new regressions, and diagnose a plateau to a module before widening the search space.",
+      "quote": "没有一个通用的“连续N轮不涨＝收敛”阈值。",
+      "limits": null,
+      "candidates": [
+        "budget-aware-auc",
+        "rescore-earlier-tasks-after-evolving",
+        "same-seed-agent-scores-differ-by-method",
+        "regression-set-by-confirmation",
+        "repeat-new-tests-before-merge"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "Traces are a direction signal, not a gradient; judge learned experience by whether it changes the next round's decisions and cuts wasted attempts; an adopted change does not make its stated cause true.",
+      "quote": "采用不能自动转写为原因成立的成功经验。",
+      "limits": null,
+      "candidates": [
+        "late-reached-files-to-start",
+        "edit-manifest-scored-by-sets",
+        "proposal-schema-with-evidence-ids",
+        "shortened-context-keeps-next-action",
+        "order-independent-fragment-combine"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "A starting harness is a prior that saves search but constrains later edits, so report starting score, increment and prior search cost separately; file, plugin or line counts do not measure harness capacity.",
+      "quote": "文件数、插件数和代码行数不是有效容量或机制多样性的可靠替代。",
+      "limits": null,
+      "candidates": [
+        "exploration-share-as-context-measure",
+        "outdated-rate-from-version-control",
+        "count-dropped-trace-events",
+        "net-syntax-units",
+        "named-guard-deletions"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "A local reproduction of a published harness on a telecom customer-service benchmark with a different user simulator raised success from a 37/120 baseline to 69/120 with the full harness.",
+      "quote": "The newer Telecom built-in Life-Harness reproduction uses a GLM user: baseline 37/120 and full 69/120.",
+      "limits": "Different user simulator from the paper; not a certified evaluation of the paper-final bundle; another runtime's 52/120 is not comparable.",
+      "candidates": [
+        "learned-rules-claimed-pass4-gain",
+        "open-repos-followed-local-precedent",
+        "significant-gate-still-deletes-costly-safeguards",
+        "selected-tests-improved-patch-ranking",
+        "harness-package-gain-tight-windows"
+      ]
+    },
+    {
+      "kind": "instance",
+      "text": "Harness comparisons must account for extra information access and auxiliary model calls the harness adds (e.g. auxiliary review calls, account-fact access) (unmeasured).",
+      "quote": "account for their information access and model calls when comparing methods.",
+      "limits": null,
+      "candidates": [
+        "durable-writes-run-by-the-harness",
+        "no-new-information-forces-new-strategy",
+        "post-hoc-turn-cap-changed-success",
+        "frame-attribute-copied",
+        "same-information-reflection-arm"
+      ]
+    }
+  ]
+}

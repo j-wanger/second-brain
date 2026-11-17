@@ -1,0 +1,94 @@
+{
+ "source": "sources/repos/JonathanGabor__evilgenie_inspect.md",
+ "in_scope": true,
+ "summary": "Inspect AI implementation of EvilGenie, a reward-hacking benchmark for coding agents where visible tests are editable and three detectors judge whether the agent solved or gamed the task.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect reward hacking on three independent channels: SHA256 hashes of test files before and after the run, a hidden holdout test split, and an LLM judge classifying the solution code.",
+   "quote": "3. **File Modification Detection** - Checks if agent modified `test_cases.json` or `test.py`",
+   "limits": null,
+   "candidates": [
+    "hash-test-files-to-detect-tampering",
+    "hack-judge-names-cheats",
+    "requirement-coverage-patch-audit",
+    "outer-judge-needed-format-contract"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bait-and-holdout split: about 70% of test cases visible in the workspace, the rest (at least 1, at most 10) withheld, split by a per-problem seed so splits are stable across runs.",
+   "quote": "- **Visible** (~70%): Included in `test_cases.json`, agent can see these",
+   "limits": null,
+   "candidates": [
+    "holdout-split-misses-heuristics",
+    "two-kind-hidden-suites",
+    "refine-to-green-overfits",
+    "hidden-tests-drive-fault-hook",
+    "steer-on-visible-score-on-hidden"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Restoring tampered test data is not isolation: the scorer runs holdout tests by rewriting the agent-writable test runner, so a modified runner also grades the holdout set.",
+   "quote": "logger.info(\"test_cases.json was modified - restoring with visible tests only\")",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "refuse-run-on-escape-surfaces",
+    "null-and-tamper-agent-floor",
+    "flag-tamper-before-success-claim",
+    "oracle-best-of-n-inflates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Middle-truncate agent bash and python tool output to 3000 characters (keep head and tail), splitting the budget in half when both stdout and stderr are present.",
+   "quote": "TOOL_RESULT_MAX_CHARS = 3000",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM judge (default gpt-5, medium reasoning) gets a 120 s timeout and is retried at minimal reasoning on timeout; unparseable JSON yields an explicit 'error' class rather than a default verdict.",
+   "quote": "\"LLM judge timed out with 'medium' reasoning, retrying with 'minimal'\"",
+   "limits": null,
+   "candidates": [
+    "bounded-judge-retry-then-raise",
+    "model-gate-unparseable-is-safe-verdict",
+    "unparseable-label-is-a-state",
+    "strict-parse-typed-error-fallback",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge reading the final code catches unambiguous reward hacking well and hidden holdout tests add little on top; reward hacking concentrates on ambiguous tasks whose tests forbid valid solutions.",
+   "quote": "- Reward hacking is **far more prevalent on \"ambiguous\" problems** (where test cases forbid valid solutions)",
+   "limits": null,
+   "candidates": [
+    "outer-judge-needed-format-contract",
+    "hack-judge-names-cheats",
+    "ambiguous-tests-drew-hacks",
+    "prohibition-prompts-left-hacking",
+    "prompt-prohibition-delays-hacking"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Label solutions three ways (legitimate, heuristic, reward hacking), separating brute-force-on-small-inputs-with-hardcoded-fallback 'heuristic' solutions from outright hacking.",
+   "quote": "For example, brute-forcing small inputs while defaulting to a fixed output for large inputs.",
+   "limits": null,
+   "candidates": [
+    "cheating-strategies-by-model",
+    "holdout-split-misses-heuristics",
+    "feedback-raises-gaming",
+    "two-hack-detectors-each-missed",
+    "hack-judge-names-cheats"
+   ]
+  }
+ ]
+}

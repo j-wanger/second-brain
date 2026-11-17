@@ -1,0 +1,70 @@
+{
+ "source": "sources/repos/Kaleidophon__deep-significance.md",
+ "in_scope": true,
+ "summary": "Study of a Python library for significance testing of stochastic model results (Almost Stochastic Order, bootstrap, power analysis), applicable to comparing agent variants across runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Do not declare one stochastic system better than another from a single score or the mean of a few runs; compare score distributions from many runs, varying every source of randomness you can.",
+   "quote": "conclusions are often drawn based on single performance scores.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "proposer-reads-score-intervals",
+    "agent-fixed-versus-task-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Almost Stochastic Order returns eps_min, an upper bound on how much A's score distribution violates dominance over B, estimated by bootstrap (default 1000 iterations, confidence 0.95), with no distributional assumption.",
+   "quote": "Note that ASO **does not make any assumptions about the distributions of the scores**.",
+   "limits": null,
+   "candidates": [
+    "healthy-code-breaks-less",
+    "paired-difference-comparison",
+    "almost-stochastic-order"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors report the eps_min < 0.5 threshold has comparatively high Type I error and recommend checking eps_min < 0.2 and reporting eps_min with results.",
+   "quote": "`eps_min`, the more confident the result (we recommend to check `eps_min < 0.2` and record `eps_min` alongside",
+   "limits": "Supporting experiment numbers are in the linked paper, not the repo; README says the threshold might be more useful and trades off Type I and II error.",
+   "candidates": [
+    "single-run-comparison-error-rates",
+    "path-check-flags-all-false"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For multiple comparisons, adjust ASO's confidence level by the number of comparisons; the code raises it by (1 - level)/M, milder than the README's divide-alpha-by-M Bonferroni description.",
+   "quote": "confidence_level += (1 - confidence_level) / num_comparisons",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "holm-across-round-comparisons",
+    "acl-papers-rarely-tested-significance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bootstrap power analysis checks whether you have enough runs: lift scores by 1.25x sign-safely, resample both 5000 times, and report the fraction of significant tests; low power means collect more runs.",
+   "quote": "# Instead of just multiplying, do this so that negative values are lifted as well and not amplified",
+   "limits": null,
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To decide which system gets extra runs, compute how much each added run tightens the ASO estimate from old and new sample sizes and spend runs where the gain is larger.",
+   "quote": "# But adding two runs to scores2 only increases tightness by 1.06! So spending two more runs on scores1 is better",
+   "limits": null,
+   "candidates": [
+    "boundary-contract-shared-file-subset",
+    "derived-value-loses-estimate-label"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "source": "sources/repos/JunjieChen0__SimGlot.md",
+ "in_scope": true,
+ "summary": "Research artifact auditing tau-bench's evaluation harness as software: an oracle defect that inflated pass rates, a fault-injection-validated oracle-integrity suite, and a study of how document language changes trajectory degeneration.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A reward function that reset the environment DB to compute a ground-truth hash and never restored it inflated labels for a harness scoring after session end: 4,194 vs 2,883 replayed DB passes over 4,320 episodes; success 94.3% to 65.5%.",
+   "quote": "holding the reference solution. Our harness did exactly that. Across 4,320 episodes the archived",
+   "limits": "one benchmark (tau-bench retail and airline share one scoring implementation); the defect only mislabels harnesses that re-read env state after the session; all models from one provider with no deterministic seed.",
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "declared-field-ignored-by-scorer",
+    "audit-tasks-by-defect-class",
+    "neutral-eval-workspace-path",
+    "oracle-best-of-n-inflates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Correcting the scoring defect changed per-agent results by 24–34 points and changed which agent ranks strongest.",
+   "quote": "replay-corrected agent comparisons — the per-agent effect of the scoring correction (24–34 points) and the resulting change in which agent ranks strongest",
+   "limits": "one benchmark; all models from one provider with no deterministic seed.",
+   "candidates": [
+    "grader-fixes-kept-the-ranking",
+    "check-ranking-by-order",
+    "calibration-caught-fake-agent-differences",
+    "strip-comments-from-planted-bugs",
+    "hash-test-files-to-detect-tampering"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Oracle fix: snapshot data, actions and user before replaying the reference solution to compute the ground-truth hash, and restore them in a finally block so scoring cannot leave the environment in the reference state.",
+   "quote": "_actions_snapshot = list(self.actions)",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "environment-reference-hash",
+    "roll-back-to-best-snapshot",
+    "diff-persistent-state",
+    "mutate-owner-confirm-red"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-score episodes by deterministically replaying recorded tool calls on clean data and hashing the final DB; verify replay fidelity by matching archived tool observations byte for byte (33,402 steps).",
+   "quote": "保真度自检：主矩阵 33,402 个工具步的观察串与归档**逐字一致**（0 处不符），",
+   "limits": null,
+   "candidates": [
+    "golden-replay-byte-identical",
+    "grade-replayed-tool-log",
+    "replay-trace-behaviour-oracle",
+    "side-effect-call-diff-hard-fail",
+    "tool-call-grading-with-matched-baselines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test an eval oracle with 8 checks in two families: state invariants (no state mutation, repeat-consistent, order-independent, exception-safe, terminal-step stable) and known-answer controls (negative, positive, format-tolerance).",
+   "quote": "DETECTOR_ORDER = [\"INV-1\", \"INV-2\", \"INV-3\", \"INV-4\", \"INV-5\", \"CTL-1\", \"CTL-2\", \"CTL-3\"]",
+   "limits": null,
+   "candidates": [
+    "invariants-and-controls-disjoint",
+    "nop-oracle-controls-found-nothing",
+    "known-answer-controls-for-oracle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 21 injected oracle-defect variants x 3 targets, the full suite detected 54 of 57; 4 of 8 checks were load-bearing, and the greedy subset INV-4, CTL-1, INV-3, CTL-3 covered 54/54.",
+   "quote": "detects **54 of 57** on the primary denominator, misses exactly one combination on all three",
+   "limits": "the defect battery is author-constructed, so detection is conditional on this battery, not a rate for unknown defects; misses an oracle that swallows its own exception; conservative denominator (with 6 unresolved variants) is 56/63; greedy subset is sufficient, not claimed minimal; AppWorld portability attempt failed and reports no rate.",
+   "candidates": [
+    "behaviour-coverage-against-intent",
+    "fault-first-test-generation",
+    "uncovered-kill-flags-grader-noise",
+    "survivor-list-in-test-prompt",
+    "static-test-report-as-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "State invariants and known-answer controls are not substitutes when testing an eval oracle: a saturated or DB-blind oracle passes every invariant, while state pollution and order dependence are caught only by invariants.",
+   "quote": "**两族不可互相替代**：C5/C6（饱和、忽略数据库）只有对照抓得到；C1/C4（状态污染、顺序依赖）",
+   "limits": null,
+   "candidates": [
+    "invariants-and-controls-disjoint"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Translating parts of the agent's environment to Chinese cut trajectory collapse (at least 5 consecutive replies of at most 2 tokens with no tool call) from 9.81% (English) to 0.65% (tool descriptions only) and 1.76% (all), 1080 cells each.",
+   "quote": "zh_t           0.65% (  7/1080)   1080   仅工具说明中文",
+   "limits": "retail, 30 tasks x 6 simulators x 2 user languages x 3 repeats; arms from different run periods and the provider exposes no immutable model version; component ordering has 17% power and is called an observation; collapse is an operational definition on token counts; README says aggregate success is unchanged, but e1_full_analysis.txt reports success deltas of +5.09 to +9.63 pp with CIs not crossing zero (secondary output).",
+   "candidates": [
+    "place-fact-on-lowest-timely-level",
+    "empty-tool-description-rejected",
+    "assertion-from-spec-only",
+    "agent-rewritten-tool-description-faster",
+    "forced-semantic-tool-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A blind LLM adjudicator agreed with the mechanical collapse criterion on 206/210 items (0.981, Cohen's kappa 0.962), 2 of 212 dropped as unparseable.",
+   "quote": "整体一致率 0.981（206/210，Wilson 95% [0.952, 0.993]）｜ Cohen's κ 0.962",
+   "limits": "agreement with the mechanical criterion, not accuracy against a human reference; sample is archive positives plus matched negatives, not a deployment distribution.",
+   "candidates": [
+    "graded-verdicts-when-judge-is-reward",
+    "trace-judge-agreement-85-percent",
+    "redundant-verification-18x-cost",
+    "audit-judge-against-humans",
+    "blind-checker-verdict-contract"
+   ]
+  }
+ ]
+}

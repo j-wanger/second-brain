@@ -1,0 +1,72 @@
+{
+  "source": "sources/repos/HarnessTax__HarnessTax.github.io.md",
+  "in_scope": true,
+  "summary": "Repo study of the HarnessTax blog site measuring how the coding-agent harness (Claude Code, Codex CLI, Pi) changes cost and success for the same model on SWE-bench Lite and Terminal-Bench 2.0.",
+  "items": [
+    {
+      "kind": "finding",
+      "text": "Harness choice moved cost far more than success: one model solved 97.8% in Claude Code vs 96.7% in Pi at $1.33 vs $0.67; Claude Code cost 2.0x Pi on SWE-bench Lite while success effects stayed within about ±2%/±5%.",
+      "quote": "The same model can achieve similar success rates at up to 5x costs.",
+      "limits": "21 model-harness pairs, 30 randomly sampled tasks per benchmark, 3 attempts per task, 100-turn cap; possible training exposure to the two open-source benchmarks.",
+      "candidates": [
+        "harness-moved-cost-more-than-success",
+        "graph-added-little-over-name-search",
+        "same-model-scaffold-swings-solve-rate",
+        "harness-releases-raise-tokens-not-resolve",
+        "harness-moved-library-score"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "First-call context differs by harness: on SWE-bench Lite about 27010 tokens with 23 tools for Claude Code, 11308 for Codex, 1972 with 4 tools for Pi (n=630 each), over 10x between largest and smallest.",
+      "quote": "Claude Code\\u2019s mean initial context is over 10\\u00d7 Pi\\u2019s, with longer instructions and larger tool schemas.",
+      "limits": "SWE-bench Lite only; first main model call input tokens; total spending also depends on caching, generated tokens and later calls.",
+      "candidates": [
+        "four-tool-harness-on-frontier",
+        "first-call-tokens-by-harness",
+        "read-context-differs-from-kept",
+        "harness-moved-cost-more-than-success",
+        "agent-tool-payloads-shift"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "A minimal four-tool harness (read, write, edit, bash) sits on the cost-success Pareto frontier on both benchmarks; with similar turns (15.4 vs 15.3) a heavier harness cost about twice as much for a 1.1% success gain.",
+      "quote": "Pi reaches the Pareto frontier on both benchmarks by providing just four tools: read, write, edit, and bash",
+      "limits": "Turn definitions vary across harnesses; same 30-task, 3-attempt, 100-turn-cap setup.",
+      "candidates": [
+        "four-tool-harness-on-frontier",
+        "heavier-frameworks-double-tokens",
+        "harness-prefix-5-30x-cost",
+        "fixed-harness-board-cost-and-calls",
+        "cost-accuracy-hull-with-origin"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Models often do best outside their provider's own harness: an alternative harness had the highest success in nine of twelve comparisons (e.g. 83.3% in Pi vs 78.9% in Codex at $0.42 vs $0.76).",
+      "quote": "an alternative harness achieves the highest observed success rate in nine of twelve comparisons",
+      "limits": "Six Anthropic and OpenAI models, two benchmarks, 30 tasks with 3 attempts each; possible training-set exposure.",
+      "candidates": [
+        "non-native-harness-often-best",
+        "constraint-items-rare-but-clearest",
+        "plateau-merge-timing-best",
+        "agents-patch-own-fix-errors",
+        "success-decays-with-horizon"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "Evaluate a model together with its harness: compare the same model's cost and success across common harnesses, and treat harness complexity (more tools, longer instructions) as an empirical trade-off, not a default good.",
+      "quote": "Harness complexity should therefore be treated as an empirical trade-off.",
+      "limits": null,
+      "candidates": [
+        "harness-moved-cost-more-than-success",
+        "feature-off-and-outside-baseline-arms",
+        "harness-failure-pattern-held-across-models",
+        "harness-moved-one-model-7-points",
+        "harness-parts-moved-cost-not-passes"
+      ]
+    }
+  ]
+}

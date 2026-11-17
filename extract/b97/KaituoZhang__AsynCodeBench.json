@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/KaituoZhang__AsynCodeBench.md",
+ "in_scope": true,
+ "summary": "Study of a benchmark of 19 repository-level coding tasks run under five single- and multi-agent protocols, scoring when cross-agent dependencies resolve, not only final tests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Final pass/fail hides multi-agent coordination quality; instrument dependency state at checkpoints during the run to see when cross-agent contracts resolve and how much recovery was needed.",
+   "quote": "Final pass/fail hides async coordination quality. AsynCodeBench exposes when",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "fail-exit-with-live-child",
+    "rules-with-owner-only-exit-never-retire"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On cachetools with gpt-5.4-mini all four protocols passed 215/215 tests, but caid_manager cost $1.0728 and 4.66M tokens vs $0.2369 and 0.97M for async_private, with 8 subagent attempts, 2 merge conflicts, 1 scope violation.",
+   "quote": "8 subagent attempts, 5 non-merged attempts under the current accounting,",
+   "limits": "One task, one model, apparently one run per mode; a pre-bundle pilot, not an official result table.",
+   "candidates": [
+    "multi-agent-hurt-strongest-single-agents",
+    "tests-passed-contracts-unresolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook denies every specialist tool call whose arguments name paths outside its private worktree, the integrated repo (by path or basename), other workspace paths, or bare cd ..",
+   "quote": "Block specialist tool calls that escape their private worktree.",
+   "limits": null,
+   "candidates": [
+    "hook-pins-checker-path",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook denies pkill, killall and kill 1 or -1, because the agent's shell shares a container with the agent server and pattern kills can take down the control plane.",
+   "quote": "process termination can therefore kill the Python control plane along",
+   "limits": null,
+   "candidates": [
+    "spawn-depth-cap-in-control-plane",
+    "turn-end-check-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When committing a specialist's worktree, stage only files under its assigned paths and log the rest as ignored, so out-of-scope edits never enter integration.",
+   "quote": "if not self._is_under_assigned_path(path, allowed_file_paths)",
+   "limits": null,
+   "candidates": [
+    "move-commit-shows-only-renames",
+    "instruction-files-only-grow"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score unresolved dependencies as checkpoint count + 1 rather than dropping them, so averaging only over resolved cases cannot make a system look strong.",
+   "quote": "`unresolved` is a valid failure outcome, not missing data. Do not drop",
+   "limits": null,
+   "candidates": [
+    "search-on-denser-proxy",
+    "canonicalizer-hid-unresolved-citations",
+    "performance-profile-and-improvement-probability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Aggregate results fail closed: a run enters the table only if valid on six eligibility flags; infrastructure failures are rerun under a new ID, while valid model failures are kept and never rerun to cherry-pick.",
+   "quote": "3. do not rerun a valid model failure to select a better trajectory;",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "edit-apply-literal-to-flexible"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent budget counts model responses, not tool calls, capped at 100, and the hidden evaluator is deliberately not a stopping oracle so evaluation feedback does not leak into the task.",
+   "quote": "- hard cap: 100 model responses per model-facing agent run;",
+   "limits": null,
+   "candidates": [
+    "stop-repeats-on-the-decision",
+    "shared-stored-output-fakes",
+    "inject-missing-fact-at-fixed-points"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The online manager never writes to the integrated repo or worker worktrees; it edits a private worktree and the harness validates, commits and fast-forwards each patch so every change is attributable.",
+   "quote": "The manager never writes directly to the integrated repository or specialist",
+   "limits": null,
+   "candidates": [
+    "tests-own-their-data",
+    "agents-fall-back-on-shared-defaults",
+    "concurrent-agents-conflict-through-reads",
+    "curator-writes-only-memory-and-commits",
+    "claim-task-by-lock-commit"
+   ]
+  }
+ ]
+}

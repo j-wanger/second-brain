@@ -1,0 +1,72 @@
+{
+  "source": "sources/repos/IBM__Issue-Test-Localizer.md",
+  "in_scope": true,
+  "summary": "Repo study of TestLoc, an LLM-plus-coverage pipeline that selects existing regression tests relevant to an issue, gives them to coding agents as a tool, and uses them to rank candidate patches.",
+  "items": [
+    {
+      "kind": "technique",
+      "text": "Give a coding agent a curated regression-test tool scoped to the issue, make a baseline run mandatory before edits, and forbid running tests by other means so the agent cannot pick wrong commands.",
+      "quote": "IMPORTANT: You MUST use this tool to run regression tests. Do NOT try to run tests manually",
+      "limits": null,
+      "candidates": [
+        "mandatory-regression-runs-raised-resolution",
+        "count-shell-writes-as-edits",
+        "reproduction-test-kept-if-reproduces",
+        "issue-test-subset-by-set-cover",
+        "run-the-change-to-verify"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Submit-time review hook: on first submit the agent sees its full diff and is told to rerun regression tests and revert any edited test files before submitting again.",
+      "quote": "2. If you have modified any TEST files, please revert them to the state they had before you started fixing the issue.",
+      "limits": null,
+      "candidates": [
+        "review-turn-at-submit",
+        "regression-gate-on-base-passes",
+        "regression-feedback-after-first-edit",
+        "repeat-new-tests-before-merge",
+        "collect-out-of-diff-context-first"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Select tests by greedy set cover over per-test line coverage of LLM-localized suspicious functions; an LLM breaks ties only when more than 3 tests tie.",
+      "quote": "\"\"\"Handle tie-breaking: if <= 3 candidates, keep all; else use LLM.\"\"\"",
+      "limits": null,
+      "candidates": [
+        "issue-test-subset-by-set-cover",
+        "redundant-means-no-unique-kill",
+        "set-cover-inputs-held-out-half",
+        "augment-tests-keep-originals",
+        "set-cover-suite-reduction"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Select among many agent patches: rank by regression tests passed, keep only patches passing a reproduction test verified to fail on the clean repo, fall back to the most frequent normalized patch.",
+      "quote": "if not repro_data[\"repro_fails_on_clean\"]:",
+      "limits": null,
+      "candidates": [
+        "test-filtered-patch-vote",
+        "execution-first-best-of-n",
+        "test-filters-raised-patch-selection",
+        "generated-test-passes-overfit-patches",
+        "code-selects-with-reason-string"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Patch ranking with selected regression tests resolved 278 of 500 SWE-bench Verified instances and 135 of 300 SWE-bench Lite instances.",
+      "quote": "\"resolved_instances\": 278,",
+      "limits": "Raw evaluation logs only; no baseline or ablation; model version not named; results vary across runs due to nondeterminism.",
+      "candidates": [
+        "augmented-tests-expose-passing-patches",
+        "sbfl-hints-single-run-gain",
+        "checks-beat-prompt-and-critic",
+        "aci-beat-shell-only",
+        "mandatory-regression-runs-raised-resolution"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+ "source": "sources/repos/Infini-AI-Lab__hermit.md",
+ "in_scope": true,
+ "summary": "Hermit: a framework for training and deploying harness adapters, an external learnable layer of context, skills, memory, tools and sub-agents over a fixed black-box agent harness, with several harness-evolution methods.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Learn in an external adapter layer (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving harness and model unchanged, so learned changes survive closed harnesses.",
+   "quote": "Just as a **model adapter** adapts a model, a harness adapter adapts an existing agent to new scenarios **without modifying its original harness or model.**",
+   "limits": null,
+   "candidates": [
+    "layer-on-off-trivial-probe",
+    "absent-everything-control",
+    "replay-recorded-model-run",
+    "single-harness-changes-shift-outcomes",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On OfficeQA (172 test questions, GLM 5.3 Flash), adapter evolution raised accuracy from 0.541 (no skill) and 0.576 (initial skill) to 0.580 GEPA, 0.600 SkillOpt, 0.634 ReHarness, 0.640 Meta-Harness Adapter, 0.651 Harness².",
+   "quote": "the fixed final adapter on 172 test questions. Accuracies are means of four independent trainings, with one",
+   "limits": "one pass over 172 questions; GEPA/SkillOpt means of four trainings, Meta-Harness Adapter one training; Continual Harness and Harness² are test-streaming scores measured during adaptation, not on a held-out split; ReHarness stream paired vs initial skill +5.8 points with 95% interval [−1.2, +13.4].",
+   "candidates": [
+    "hill-climbed-skill-beat-gepa-claim",
+    "evolution-erased-earlier-gains",
+    "evolved-prompts-mixed-per-benchmark",
+    "fixed-plus-fresh-iteration-set",
+    "harness-run-profiler-beat-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With GPT-5.6-Luna on OfficeQA, nearly all of every method's gain over no skill is answer form: the share of answers with the right value stays 0.66–0.71 in every cell.",
+   "quote": "form: a check of every answer finds the share with the right value at 0.66–0.71 in every cell of the column. What",
+   "limits": "OfficeQA, exact-match scoring, one pass; same protocol as the GLM column with only the model changed.",
+   "candidates": [
+    "exact-match-grader-failed-format",
+    "normalized-max-over-gold-scoring",
+    "added-prompt-test-sometimes-broke-answer",
+    "scalar-feedback-hurts-transfer",
+    "reader-answers-clustered-per-question"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On CL-Bench database exploration (40-question stream with schema drift), the MWM world-model adapter scored 0.795 and ReHarness reflection bank 0.780, vs 0.400 stateless, 0.580 ICL and 0.470 prompt-only rewriting.",
+   "quote": "Host: GLM 5.3 Flash (reasoning effort high), unlimited queries, five orders of the stream, one run per order.",
+   "limits": "five stream orders, one run per order; GLM 5.3 Flash; no paired differences because stateless and ICL rows are clbench's own systems; ReHarness per-order sd 0.041.",
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "append-only-memory",
+    "measure-forward-transfer",
+    "per-step-compaction-loops",
+    "query-rewriting-lowered-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ServeLearnBench retail_l3 (hidden policy changing across windows), MWM scored 45.3 on hidden-policy tests vs 18.8 prompt-only, 28.7 best leaderboard method, 4.5 no learning and 89.2 oracle.",
+   "quote": "retail_l3: 624 serving requests in 8 windows, 537 held-out tests. Host: GLM 5.3 Flash (reasoning effort high),",
+   "limits": "one run each; leaderboard rows are the benchmark's published numbers, not rerun here; GLM 5.3 Flash only.",
+   "candidates": [
+    "prompt-sentence-steers-compaction",
+    "admit-item-only-if-needed",
+    "assert-served-model",
+    "argument-provenance-policy-gate",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse to deploy a learned AGENTS.md larger than the host reads (Codex project_doc_max_bytes, 32 KiB default) instead of letting the host silently truncate it.",
+   "quote": "- The Codex deployment refuses an `AGENTS.md` longer than Codex reads (`project_doc_max_bytes`, 32 KiB unless set),",
+   "limits": null,
+   "candidates": [
+    "overflow-read-becomes-retry-notice",
+    "size-budget-tests-ratchet-down",
+    "stop-block-for-hand-off",
+    "benchmark-harness-leaks-found",
+    "control-died-cheaper"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The learner may not edit the adapter's own metadata and limits: a spec check flags any change under .hermit/ and repair restores it from the template root, so an adapter cannot loosen its constraints.",
+   "quote": "parent). Because `structure` and `check` are always read from the template root, an adapter cannot loosen its own",
+   "limits": null,
+   "candidates": [
+    "split-enforced-by-the-run-tool",
+    "hash-grading-files-at-setup",
+    "regression-set-by-confirmation",
+    "anchored-evaluators-beat-fixed",
+    "self-edited-scaffold-reported-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The trainer warns (never blocks) on settings that undermine trust in a self-improvement run: unsandboxed learner, inherited env keys, open network, and validation data that may hold answers.",
+   "quote": "\"Evolver may overfit to the validation split.\")",
+   "limits": null,
+   "candidates": [
+    "split-enforced-by-the-run-tool",
+    "regrade-matched-archive",
+    "backend-conformance-suite",
+    "paper-pareto-code-scalar"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When one broad tool return floods context and evicts working state, make the tool ration its own output (paging, hard cap, narrow-or-next-page hint); asking the agent to request less does not hold over long interactions.",
+   "quote": "ruinous. The fix makes the TOOL ration its own output; asking the actor",
+   "limits": null,
+   "candidates": [
+    "unbounded-tool-line-inflated-tokens",
+    "model-shaped-test-output",
+    "hard-context-cap-dropped-root-cause",
+    "verifier-runs-gave-no-verdict",
+    "bounded-tools-with-narrowing-note"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A context budget stated only in the prompt drifted (briefs reached 30,170 chars against a 30000 cap), so enforce the cap where text is served: truncate with a visible seam and leave trimming to the learner.",
+   "quote": "to 30,170 chars against a promise with no enforcement behind it. The",
+   "limits": null,
+   "candidates": [
+    "instruction-length-cap",
+    "late-nudges-redundant-or-costly",
+    "overflow-read-becomes-retry-notice",
+    "tool-metrics-point-to-fixes",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learner-built tools can hurt the acting agent invisibly: episodes calling a meta-agent-built tool scored 55–77% vs 86–100% for episodes that read memory, since a wrong branch in a tool is invisible to the host.",
+   "quote": "obeyed it (measured 2026-09-15, banking b4: episodes that called a",
+   "limits": "one venue (banking) and one block (b4), single measurement date; episode counts not stated; observational (episodes self-select into calling the tool).",
+   "candidates": [
+    "attribute-commits-to-ai-tool",
+    "unique-match-edit-tool",
+    "improve-scaffold-before-weights",
+    "validate-tool-args-return-errors",
+    "cited-tool-selection-drops"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-channel memory: push a catalog of one authored brief line per entry (300 chars max, up to 100 entries, most recently edited first) into context; pull full entries by id on demand; editing an entry raises its priority.",
+   "quote": "authored `brief:` line (up to CATALOG_MAX_ENTRIES, most recently edited",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "trim-view-score-full-state",
+    "memory-trades-accuracy-for-cost",
+    "memory-index-retrieve-read",
+    "recall-paths-then-read-at-depth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Learned memory entries carry a last_confirmed_t stamp bumped only on re-verification, never on edit; entries unconfirmed for over 40% of the run are listed so staleness is treated as risk.",
+   "quote": "`last_confirmed_t` honestly; treat staleness as risk, not safety.",
+   "limits": null,
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "session-file-named-by-timestamp",
+    "memory-citations-checked-before-use",
+    "lint-out-done-advice",
+    "raw-output-per-session-not-transcribed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Admit to learned memory only claims checkable against the environment, never advice about model behaviour; store unknowns as one hypothesis per quantity so a verdict on one does not void a whole rule.",
+   "quote": "judged against the ENVIRONMENT alone. Facts about the environment: yes.",
+   "limits": null,
+   "candidates": [
+    "raw-windows-beat-extracted-memory",
+    "pre-action-checklist",
+    "lint-out-done-advice",
+    "requirement-coverage-patch-audit",
+    "facts-from-evidence-shapes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A failure refutes only the submitted action in the observed state: keep the surviving readings, and separate 'entry was wrong', 'environment moved' and 'host mis-executed' before editing memory.",
+   "quote": "A failed episode refutes exactly the ACTION SUBMITTED in exactly the",
+   "limits": null,
+   "candidates": [
+    "label-failure-layer-pick-update-kind",
+    "simplify-traces-before-reflection",
+    "replay-from-flagged-step",
+    "delivered-memory-rarely-acted-on",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deployed rule silences its own counter-evidence: once agents obey a prohibition the forbidden action stops being tried, so silence after deployment is not confirmation.",
+   "quote": "the evidence that could refute it stops being produced. Silence after",
+   "limits": null,
+   "candidates": [
+    "one-trigger-one-action-rules",
+    "learned-rules-claimed-pass4-gain",
+    "learned-allocator-cut-evaluations",
+    "default-correctness-bias",
+    "tag-rules-by-deciding-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep uncertainty in the memory store but serve the acting agent a labelled working default; exporting 'unresolved' turns the learner's uncertainty into the agent's coin flip.",
+   "quote": "must act on ships a WORKING DEFAULT — that reading — labelled as working,",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "abstaining-mechanical-checker",
+    "state-the-score-rule",
+    "summary-free-rollover-with-recall",
+    "dispatched-agent-own-worktree"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Learned rules need explicit exclusion scopes: a rule that fixes hard cases but does not say where it must not fire is applied to cases already handled correctly and pays back its gains.",
+   "quote": "scope does not say where it must NOT fire will be applied there too.",
+   "limits": null,
+   "candidates": [
+    "invented-rules-predate-summary",
+    "lesson-states-the-class-not-the-case",
+    "lenses-stand-down-for-scanners",
+    "one-trigger-one-action-rules",
+    "plan-the-failing-assertion"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents execute every sentence they read, hedges included ('do not assume X' reads as a ban on X), so context should state evidence, not advice; a briefing compressed for its own sake loses routes, so evict to a store instead.",
+   "quote": "sentence they read, hedges included — \"do not assume X\" reads to a host",
+   "limits": null,
+   "candidates": [
+    "compactor-keeps-negations",
+    "each-fixed-context-policy-fails",
+    "optimized-compression-kept-accuracy",
+    "prompt-prohibition-delays-hacking",
+    "invert-instruction-benchmark"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not rely on an agent pulling from an optional channel: most never ask, so pushed context must carry the load on its own.",
+   "quote": "channel back to the world model: most will never use it, and anything that",
+   "limits": null,
+   "candidates": [
+    "optional-analysis-hints",
+    "pull-status-not-pushed-nudges",
+    "reviewer-has-no-write-tools",
+    "bounded-read-only-search-subagent",
+    "all-caps-tool-push-death-spiral"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Split learner session memory by lifecycle: a rolling journal (last five entries in full, older collapse to a digest line) and a never-rolling docket of open investigations so open questions are not lost.",
+   "quote": "- `meta/cases/` — the DOCKET. Never rolls: one file per open",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "read-only-follower",
+    "memory-folder-raised-clbench-reward",
+    "stop-reuse-at-first-input-mismatch",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choose the form of learned knowledge by its specification: exact input-to-output work becomes a tested tool, multi-step judgement a sub-agent, drifting knowledge dated prose; tools return negative verdicts as values and raise only when they cannot run.",
+   "quote": "moving) stays prose, dated. The litmus for tool vs delegate: write the steps",
+   "limits": null,
+   "candidates": [
+    "answer-in-prose-then-convert",
+    "tool-less-edit-subagent",
+    "cited-tool-selection-drops",
+    "return-bound-to-host-records",
+    "thought-action-result-steps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Learned tools carry a repair counter; on the third repair the tool is deleted with every briefing line that routes to it, and its content returns to prose.",
+   "quote": "TOOL.md. The third time, delete it instead — its directory, and every",
+   "limits": null,
+   "candidates": [
+    "requested-tool-table-raised-pass-rate",
+    "one-repair-counter-across-sources",
+    "tool-error-circuit-breaker",
+    "tool-failure-streak-escalation",
+    "tool-exposure-timing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Match mechanism strength to failure cost and certainty: text fact < callable tool < tool the context routes to for a named situation; stronger costs more to build and to be wrong with.",
+   "quote": "Stronger is not better — it is more expensive to build and to be wrong",
+   "limits": null,
+   "candidates": [
+    "tool-failure-streak-escalation",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "framework-instruction-enough-for-strong-model",
+    "pre-failure-features-or-escalate",
+    "flag-strong-rules-no-hook-backs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When early state stops influencing late decisions in long interactions, append a compact state echo (open items, counts, last action) to every tool return; advice to re-read a worksheet decays.",
+   "quote": "decays; state that arrives unasked, riding the output of whatever",
+   "limits": null,
+   "candidates": [
+    "recite-the-plan-at-the-end",
+    "context-usage-readout",
+    "nudge-skips-long-output",
+    "resume-from-results-ledger",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gate irreversible actions with a preflight tool holding per-action prerequisite lists in code, where every failure mode (unparseable facts, unknown action) resolves to NO-GO.",
+   "quote": "Three commitments: every failure mode resolves to NO-GO; the GO line",
+   "limits": null,
+   "candidates": [
+    "probe-served-model-backend",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "side-effect-call-diff-hard-fail",
+    "gate-delegation-out-warn-on-return",
+    "pre-action-checklist"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When late decisions in long interactions go wrong and same-context re-checks keep agreeing, delegate verification to a sub-agent that never saw the host's reasoning and answers in one parseable verdict line.",
+   "quote": "Before the step, the host delegates: a sub-agent that has not seen the",
+   "limits": null,
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "independence-classes-by-risk",
+    "verifier-gain-from-context-not-provider",
+    "fan-out-only-for-separable-work",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Delegated sub-tasks should carry raw material verbatim rather than a retelling; the sub-agent trusts the attachment over the retelling and reports contradictions instead of silently resolving them.",
+   "quote": "Attach sources verbatim — the requester's exact words, tool outputs as",
+   "limits": null,
+   "candidates": [
+    "verbatim-check-on-proposed-facts",
+    "raw-value-summary-key",
+    "one-content-set-only-wiring-varies",
+    "start-summaries-and-raw-traces-no-gain",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Move classification and running arithmetic out of the model into tools: a strict-grammar classifier that refuses paraphrased records, and a batch planner whose accepted lines carry copy-ready write arguments.",
+   "quote": "Accepted lines carry copy-ready write arguments — the actor",
+   "limits": null,
+   "candidates": [
+    "show-required-line-by-example",
+    "deterministic-parse-cascade",
+    "tool-folder-per-group",
+    "keep-frequent-tools-static",
+    "test-count-or-unverified"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The learner ends each session with a mechanical audit that every path, link and advertised tool in the agent's context exists and passes its test, removing any promise the reader cannot reach.",
+   "quote": "If a check fails, fix it or remove the promise. Do not end the session with a",
+   "limits": null,
+   "candidates": [
+    "dangling-marker-fails-build",
+    "instruction-file-drifted-after-refactor",
+    "context-file-smells-lint-leakage",
+    "binary-serves-version-matched-skill",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "ReHarness reflection memory: retrieve top-k reflections for a new input, revise each from its own source trajectory using the new trajectory as feedback, then write a new reflection using the revised ones as demonstrations.",
+   "quote": "content, the new trajectory tau_t only feedback. The revised texts replace the retrieved ones; the rest of the",
+   "limits": null,
+   "candidates": [
+    "reflection-bank-with-mistakes-field",
+    "distilled-lessons-below-no-memory",
+    "distilled-lessons-beat-raw-trajectories",
+    "refuse-over-cap-not-truncate",
+    "memory-update-delete-off-helped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Revised reflection memories grow: on a 40-question CL-Bench stream reflections reached about 7 K characters each (longest 21 K), so five retrieved add about 35 K characters to context; about 3 % of replies were not the requested JSON.",
+   "quote": "average after the stream (the longest 21 K), so the five retrieved ones add about 35 K characters to the decision",
+   "limits": "GLM 5.3 Flash, CL-Bench database venue, 40 questions per stream; stated as planning figures.",
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "context-edit-growth-gate",
+    "append-jsonl-not-rewrite-array",
+    "long-context-degrades",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Label-free trajectory refinement misses errors that leave clean trajectories: with the stronger model Continual Harness scored 0.477 vs 0.390 initial and 0.611 Harness²; with Flash it scored 0.634 vs 0.651 at about a quarter of the cost.",
+   "quote": "that model gets wrong is mostly the answer's form, which leaves a clean trajectory, so without the verdict the",
+   "limits": "OfficeQA 172 test questions as one stream, one run per configuration; paired intervals as given; the Luna run is on a ChatGPT login.",
+   "candidates": [
+    "objective-climbed-as-grader-agreement-fell",
+    "judge-grader-on-anchor-not-downstream",
+    "stickiness-ratio",
+    "agents-patch-own-fix-errors",
+    "judge-distilled-from-execution-labels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On CL-Bench exploitable poker (opponent strategy changes along the stream), the MWM world-model adapter won 3.08 bb/hand vs 2.51 in-context learning, 1.76 stateless and 1.65 prompt-only rewriting.",
+   "quote": "Host: GLM 5.3 Flash (reasoning effort high), five orders of the stream, one run per order.",
+   "limits": "five stream orders, one run per order; GLM 5.3 Flash; ReHarness has no reported number on this venue; baselines are clbench's own systems.",
+   "candidates": [
+    "gain-was-answer-form",
+    "measure-forward-transfer",
+    "score-cache-keyed-by-context",
+    "memory-trades-accuracy-for-cost",
+    "reminder-into-model-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard a proposer that can write its own state: digest each stored candidate's files, and mark any changed after storage as tampered so it is never evaluated or selected again.",
+   "quote": "sandbox can write state/, so a candidate changed in place is marked tampered and never handed back.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "hash-test-files-to-detect-tampering",
+    "bind-frozen-harness-to-hashes",
+    "content-hash-eval-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Harness² splits harness editing into an editor for how the agent works and one for what a practitioner knows, and keeps measurement vocabulary (benchmark, grader, score) out of editor prompts.",
+   "quote": "upstream refuses the words benchmark, evaluation, grader, rubric and score there. Spell out the deliverable's exact",
+   "limits": null,
+   "candidates": [
+    "qa-pass-small-share-caught-stubs",
+    "stall-slot-for-untried-component",
+    "prompt-search-moves-only-format-errors",
+    "optimizer-cost-is-evaluation",
+    "extra-optimization-round-hurt"
+   ]
+  }
+ ]
+}

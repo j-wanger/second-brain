@@ -1,0 +1,77 @@
+{
+ "source": "sources/repos/METR__task-standard.md",
+ "in_scope": true,
+ "summary": "Repo study of METR's (unmaintained) task standard for agent eval tasks: a container environment, instructions, and a scorer, with a reference Docker driver.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Define an agent eval task as a sandboxed environment with declared internet access, an instruction string, and an optional automatic scorer over the submission and final environment state (unmeasured).",
+   "quote": "2. A string of instructions for the agent, describing what it's supposed to accomplish.",
+   "limits": null,
+   "candidates": [
+    "success-as-observable-conditions",
+    "dns-channel-open-under-proxy-block",
+    "end-state-equals-goal-state",
+    "abstaining-mechanical-checker",
+    "offline-validation-on-fresh-trees",
+    "before-after-none-skill-eval"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evaluated agent sees only the instructions, never task data, and runs unprivileged; hidden checkers run as root processes the agent can call but not inspect (unmeasured).",
+   "quote": "In particular, the agent MUST NOT see the data returned by `get_tasks`.",
+   "limits": null,
+   "candidates": [
+    "harden-grader-against-agent-code",
+    "hide-the-evaluated-design",
+    "selection-view-eligibility",
+    "hidden-permission-ledger",
+    "count-live-children-for-slots",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Without explicit full internet permission, the task environment reaches only an LLM API or proxy and a hardened local progress server (unmeasured).",
+   "quote": "Otherwise, the primary machine and aux VM MUST NOT have internet access, except to a small number of the following kinds of destinations:",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "dns-channel-open-under-proxy-block",
+    "internal-network-key-gateway",
+    "what-does-not-count-list",
+    "local-selection-orders-ci-decides",
+    "egress-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate scoring with a protected group: the agent can read and run a read-only scorer against a validation set, while official scores run against held-out data and log to a file the agent cannot write.",
+   "quote": "Calls to `TaskFamily#intermediate_score()` can use that exact same logic to score",
+   "limits": null,
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "unread-context-scores-as-absent",
+    "path-mention-guard-blocked-reads",
+    "oracle-mode-shields-correct-code",
+    "dual-execution-agreement",
+    "regex-scorer-first-scores-wrong"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A task scores either once at the end from a submitted string or by intermediate scoring of environment state with aggregation, never both (unmeasured).",
+   "quote": "A TaskFamily MUST NOT implement both `score` and `intermediate_score`, or both `score` and `aggregate_scores`.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "intermediate-gold-edits-passed",
+    "skill-compression-cut-input",
+    "typed-submit-ends-run",
+    "ledger-ablation-either-half",
+    "regex-scorer-first-scores-wrong"
+   ]
+  }
+ ]
+}

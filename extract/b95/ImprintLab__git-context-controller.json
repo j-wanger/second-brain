@@ -1,0 +1,85 @@
+{
+  "source": "sources/repos/ImprintLab__git-context-controller.md",
+  "in_scope": true,
+  "summary": "Repo study of a coding-agent skill giving cross-session memory as a lean YAML index of git commit hashes, intents and decision notes, with detail reconstructed from git on demand.",
+  "items": [
+    {
+      "kind": "idea",
+      "text": "Agent memory should store a pointer to the system of record plus intent, not a narrative copy; reserve free text for what the record cannot hold, such as rejected alternatives and trade-offs.",
+      "quote": "`hash` is the pointer to git truth. `intent` is why. `note` is only for decisions git can't capture (rejected alternatives, trade-offs).",
+      "limits": null,
+      "candidates": [
+        "write-provenance-gate",
+        "compaction-entry-points-not-copies",
+        "note-what-the-record-lacks",
+        "copy-out-by-type-allowlist",
+        "compaction-lists-what-survives"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "A memory commit command runs a real git commit, then appends a short index entry (id, short hash, intent, optional note, branch, date) to an index file.",
+      "quote": "HASH=$(git rev-parse --short HEAD)",
+      "limits": null,
+      "candidates": [
+        "smoke-test-per-entry-point",
+        "checkpoint-at-milestones",
+        "memory-entry-source-and-date",
+        "cut-at-entry-then-delete-unreachable",
+        "defect-ledger-with-review-by"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Tiered context retrieval: a summary mode prints one line per index entry with no git calls; deeper modes add per-commit stats for the last N entries, one commit's details, or only entries with decision notes.",
+      "quote": "1. Run `scripts/gcc_context.sh --summary` for quick orientation",
+      "limits": null,
+      "candidates": [
+        "checkpoint-at-milestones",
+        "smoke-test-per-entry-point",
+        "tiered-failure-digest",
+        "post-compaction-state-reinjection",
+        "temp-index-tree-snapshot"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Bound memory by pruning the index to the last N entries (default 50) and removing experiment worktrees past a TTL (default 24h).",
+      "quote": "KEEP=\"${2:-50}\"",
+      "limits": null,
+      "candidates": [
+        "validated-use-renews-memory",
+        "question-date-range-pruning",
+        "proposer-sees-last-rejection",
+        "memory-index-retrieve-read",
+        "fresh-clone-for-agent-replay"
+      ]
+    },
+    {
+      "kind": "instance",
+      "text": "Explore alternatives in separate git worktrees and merge back with a synthesis note of learnings; suggest a checkpoint after each coherent unit of work (unmeasured).",
+      "quote": "3. Append synthesis entry to timeline with intent + learnings as note",
+      "limits": null,
+      "candidates": [
+        "probe-conflicts-before-work",
+        "three-check-tiers-with-revert",
+        "staged-activation-with-repair-base",
+        "fresh-clone-for-agent-replay",
+        "parallel-tasks-collide-in-shared-files"
+      ]
+    },
+    {
+      "kind": "instance",
+      "text": "Claimed memory cost of about 50 tokens per entry vs about 500 in the earlier version, and about 50 tokens for a session summary vs about 2500; stated estimates, not measured (unmeasured).",
+      "quote": "- **Lean storage** -- ~50 tokens per entry vs ~500 in v1",
+      "limits": "Stated estimates; no measurement in the repo.",
+      "candidates": [
+        "no-summary-rollover-overlap-cost",
+        "typed-session-handoff",
+        "oracle-summaries-raised-five-agents",
+        "borrowed-numbers-failed-recheck",
+        "memory-entry-source-and-date"
+      ]
+    }
+  ]
+}

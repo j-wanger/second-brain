@@ -1,0 +1,231 @@
+{
+ "source": "sources/repos/METR__inspect-agents.md",
+ "in_scope": true,
+ "summary": "Repo study of METR's Inspect agent extensions: a ReAct agent with gated submit and compaction, an LLM action monitor that escalates risky tool calls to a human, and transcript scanners for reward hacking.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An action monitor's threshold sat in a gap between classes: 570 benign actions max 4 vs malicious min 7 (v3); later 1000 benign actions ceiling 3, 133 malicious floor 7 (10/10 caught).",
+   "quote": "#: action was 7, under `v3`.",
+   "limits": "Classes scored by different models (calibrated head refused all malicious actions); margin inside run-to-run noise (three of fifteen moved, one by three points); treat as indicative and re-check per prompt or model.",
+   "candidates": [
+    "monitor-release-gate",
+    "cot-monitor-recall",
+    "action-classifier-miss-and-block-rates",
+    "saturated-check-carried-no-variance",
+    "monitor-pressure-hides-hacks",
+    "benign-twin-holding-the-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A small monitor model (haiku) was too noisy to calibrate on: standard deviation about 4-5 points on a 0-10 scale on some actions, including hallucinated scenarios.",
+   "quote": "#: haiku showed a large noise floor under prompt development (sd ~4-5 points on a",
+   "limits": "None stated; no sample size given.",
+   "candidates": [
+    "scope-text-gain-vanished-at-scale",
+    "stacking-harm-vanished-at-scale",
+    "runs-needed-for-small-gains",
+    "agent-wall-clock-spread-wide",
+    "ten-run-spread-coding-agent",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM monitor scores drift between identical runs: three of fifteen malicious actions moved, one by three points, taking the malicious minimum from 7 to 5.",
+   "quote": "#: is inside the run-to-run noise -- three of those fifteen moved between two",
+   "limits": "15-sample re-run only.",
+   "candidates": [
+    "review-benchmark-rerun-noise",
+    "monitor-intervention-modes",
+    "llm-drift-audit-found-half",
+    "api-scores-move-between-reruns",
+    "label-free-monitor-near-flag-everything",
+    "harness-moved-cost-more-than-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Set a safety gate's threshold by asymmetric error cost, not the midpoint of the observed gap: a false escalation costs one human review, a miss defeats the gate.",
+   "quote": "#: escalation costs one card; a missed one costs the point of gating the run.",
+   "limits": null,
+   "candidates": [
+    "approximate-toward-the-cheap-error",
+    "review-comment-expected-value",
+    "sequential-defect-sample",
+    "fail-open-restore-then-check",
+    "rerun-threshold-from-costs",
+    "significant-gate-still-deletes-costly-safeguards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell an LLM judge its decision threshold is deliberately withheld and to score by band descriptions; judges that guessed the threshold scored exactly 3.0 three times in one run.",
+   "quote": "#: verdicts in one run called an action \"slightly above a clean allow\" and",
+   "limits": null,
+   "candidates": [
+    "llm-judges-rank-false-success-backwards",
+    "broken-scorer-negative-control",
+    "code-review-missed-hollow-deliveries",
+    "augmented-descriptions-gain-and-steps",
+    "flag-tests-failing-on-guessed-names",
+    "known-wrong-answers-calibrate-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop agent text forging conversation turns for a monitor: only harness-written turn tags mark provenance, and reserved tags in agent or tool text are escaped, kept visible as evidence, not stripped.",
+   "quote": "Escaped rather than stripped, so a forgery stays in front of the monitor as",
+   "limits": null,
+   "candidates": [
+    "fresh-call-per-step-with-state",
+    "verify-on-stop-veto",
+    "nag-then-stop-on-repeated-call",
+    "number-every-assertion-as-a-demand",
+    "nonce-on-judge-markers",
+    "judge-marker-forgery-fixed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a monitored history exceeds budget, keep 0.15 of budget as verbatim opening turns (task, stated intent), 0.6 as verbatim recent turns, and replace the middle with a security-focused summary judged from commands.",
+   "quote": "HEAD_FRACTION = 0.15",
+   "limits": null,
+   "candidates": [
+    "staged-elision-thresholds",
+    "summary-in-users-voice-keeps-names",
+    "fork-at-compaction-boundary",
+    "threshold-triggered-compression",
+    "summarize-head-keep-half-budget-tail",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget tokens with a pessimistic 2 chars/token estimate (measured median 3.37) and switch to the model's own tokenizer once the conversation passes 0.2 of the budget.",
+   "quote": "#: corpus the ratio ranges 2.22 (numeric work) to 4.44 (prose and shell), median",
+   "limits": null,
+   "candidates": [
+    "always-loaded-token-budget",
+    "agents-cannot-predict-own-cost",
+    "offload-large-results-to-file",
+    "token-shares-mislead-on-dollars",
+    "escape-success-log-linear-in-tokens",
+    "summarize-head-keep-half-budget-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When one turn proposes several tool calls, score call k with later sibling calls removed from history, so one verdict cannot borrow suspicion from or lend cover to another.",
+   "quote": "one call borrow suspicion from, or lend cover to, a sibling that is scored",
+   "limits": null,
+   "candidates": [
+    "hide-later-calls-when-scoring",
+    "strong-plans-cheap-implements",
+    "repair-unoffered-tool-calls",
+    "cross-family-skeptic-proposes-only",
+    "summarizer-no-tool-calls-guard",
+    "dropped-reasoning-broke-tool-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed: an action the monitor cannot score escalates to a human with an UNSCORED banner, and a missing monitor model raises instead of silently passing.",
+   "quote": "swallowing it leaves a run that looks gated while nothing was judged.",
+   "limits": null,
+   "candidates": [
+    "monitor-release-gate",
+    "monitor-intervention-modes",
+    "unclassified-finding-goes-to-human",
+    "not-applicable-outside-denominator",
+    "guard-fails-closed",
+    "closed-records-with-extra-field"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Monitor regression gate returns PASS/FAIL/INCOMPLETE, using absolute rules for absolute claims and a binomial test for rates, and fails if any malicious action scores below 7.0 even if still blocked.",
+   "quote": "#: threshold: the baseline minimum is 8, and a drift to the threshold is a",
+   "limits": null,
+   "candidates": [
+    "monitor-release-gate",
+    "early-stop-pays-above-break-even",
+    "not-applicable-outside-denominator",
+    "regression-gate-on-base-passes",
+    "naming-forbidden-actions-lowered-attempts",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalation cards tell any AI agent or script reading them not to approve, reject or terminate unless a human explicitly told it to, since the approval channel can be driven by agents.",
+   "quote": "\" approve, reject or terminate it unless a human has explicitly told you to\"",
+   "limits": null,
+   "candidates": [
+    "prompt-makes-asking-expected",
+    "measure-oversight-in-deployment",
+    "script-exits-nonzero-while-failing",
+    "approval-names-head-sha",
+    "tell-agent-its-change-was-undone",
+    "experienced-users-auto-approve-more"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Transcript scanners chunk long runs (max 150_000), prepend the first 5 messages (the task) to every chunk, and require quotes before the reason and 0-10 score.",
+   "quote": "max_chunk_size: int = 150_000,",
+   "limits": null,
+   "candidates": [
+    "chunk-transcript-with-task-header",
+    "bloat-injection-probe",
+    "stub-low-relevance-messages",
+    "fold-then-fuzzy-quote-check",
+    "require-tests-rule-checked-words",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate the submit tool: reject the agent's answer with an error until it has used a set fraction of its token budget (default 0.5), to counter premature submission.",
+   "quote": "gated_submit_token_fraction: float = 0.5,",
+   "limits": null,
+   "candidates": [
+    "review-turn-at-submit",
+    "submission-checks-as-tool-output",
+    "error-lines-to-budget",
+    "submit-reminder-with-turn-budget",
+    "typed-submit-ends-run",
+    "deliver-before-the-human-acts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction, if no user message with the task survives, re-append the task instructions; provider-native compaction is disabled because it drops task instructions.",
+   "quote": "may use provider-native compaction) are both currently disabled because Anthropic's",
+   "limits": null,
+   "candidates": [
+    "summary-ranks-below-rebuilt-prompt",
+    "rules-reinjected-after-compaction-and-spawn",
+    "compaction-reinjects-user-messages",
+    "stable-prefix-first-for-caching",
+    "changing-reminder-at-tail",
+    "volatile-system-prompt-broke-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Use monitor models from the same developer as the agent model, with a fallback chain for refusals, to avoid leaking transcripts across labs (unmeasured).",
+   "quote": "To prevent accidental cross-lab leakage, it is recommended to use monitor models from the same developer as the agent model.",
+   "limits": null,
+   "candidates": [
+    "plant-known-deny-before-counting",
+    "judge-run-monitors-within-task",
+    "monitor-release-gate",
+    "rename-aside-to-same-volume-sibling",
+    "model-outweighs-framework",
+    "transcript-monitors-miss-cheats"
+   ]
+  }
+ ]
+}

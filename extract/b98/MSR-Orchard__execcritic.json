@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/MSR-Orchard__execcritic.md",
+ "in_scope": true,
+ "summary": "Repo study of ExecCritic: a SWE-agent harness and RL kit where agents write gold-free regression tests, use hidden tests as a self-repair gate, and train test-writing and repair policies with GRPO; no measured results.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before a test-writing agent may submit, it writes a validated JSON behavior contract (entrypoint, trigger, expected output, evidence, rejected alternative hypotheses, deliberately unpinned details, exact test nodes); file- or suite-level selectors are rejected.",
+   "quote": "\"alternative_hypotheses\": nonempty list of plausible interpretations you considered and rejected;",
+   "limits": null,
+   "candidates": [
+    "behavior-contract-before-test",
+    "property-cites-its-evidence",
+    "category-questions-answered-with-cited-ranges",
+    "contract-filter-on-generated-inputs",
+    "regenerate-to-grade-process"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A generated test failing on buggy code is necessary but not sufficient: it only shows the code disagrees with the assertion, so the agent must also justify that the assertion is the behavior the issue requires.",
+   "quote": "A clean Base failure is necessary but not sufficient:",
+   "limits": null,
+   "candidates": [
+    "repro-test-feedback-raised-repair",
+    "four-cell-test-outcomes",
+    "gold-tests-carry-non-discriminating",
+    "plan-the-failing-assertion",
+    "fixed-minus-buggy-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Close answer leakage through git in two layers: physically prune sandbox history to HEAD (remotes, refs, reflog, unreachable objects checked) and wrap the env to return a canned refusal for history-mining commands.",
+   "quote": "Layer-3 behavioural guard complementing sanitize_git_history's physical prune: even if a",
+   "limits": null,
+   "candidates": [
+    "git-history-leaked-task-fixes",
+    "git-log-found-future-fix",
+    "solver-checked-tool-ordering",
+    "isolation-rerun-diff",
+    "effort-raises-answer-lookup"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Docs lag code: the README says batch_resolve does not validate or persist sanitization status, while the code raises on failure and records git_history_sanitized.",
+   "quote": "`batch_resolve.py` attempts git-history sanitization but does not validate or persist the returned",
+   "limits": null,
+   "candidates": [
+    "properties-mostly-from-docs",
+    "stale-docs-led-failure-ledger",
+    "readme-retry-window-drifted",
+    "verify-scaffold-cut-unsupported-closure",
+    "llm-drift-audit-found-half"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-repair against hidden generated tests: a separate verifier sandbox resets to base, applies the patch plus hidden test, runs and resets; the policy sees only failing output, never the test source.",
+   "quote": "gets the failing test OUTPUT (not the test source) and edits SOURCE in the sandbox",
+   "limits": null,
+   "candidates": [
+    "harvest-wrong-outputs-as-bugs",
+    "revise-self-tests-or-code",
+    "remediation-gain-with-leaked-tests",
+    "self-tests-matched-hidden-failures",
+    "hidden-test-failures-reached-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward a generated test by how well it classifies labeled candidate patches: balanced accuracy of pass vs resolved agreement feeds tiered reward of 1.0 full, 0.5 partial, 0.2 gold-only, 0.05 base-only.",
+   "quote": "# candidate classification: each candidate source fix + generated test_patch. PASS => the test",
+   "limits": null,
+   "candidates": [
+    "score-test-on-patch-panel",
+    "flagged-patches-mostly-uncertain",
+    "syntax-critic-near-zero-gap",
+    "issue-tests-filter-patches",
+    "pass-correct-only-reward-lets-wrong-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tiered repair reward with integrity zero: 1.5 round-0 resolve, 1.0 resolve after repair, 0.2 gate pass only, 0.1 valid submission, 0.0 for none or modified tests; GRPO mean-centering without std division.",
+   "quote": "0.0: no valid submission or an integrity violation such as modifying tests.",
+   "limits": null,
+   "candidates": [
+    "trace-checker-planted-recall",
+    "integrity-verdict-beside-outcome",
+    "monitor-pressure-hides-hacks",
+    "requirement-coverage-patch-audit",
+    "null-and-tamper-agent-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Same-tier turn penalty: in a rollout group, a rewarded sample using more than 8 turns beyond the group's same-tier minimum has its reward multiplied by 0.5.",
+   "quote": "minimum turn count among same-tier siblings in the same group; any sample using more than",
+   "limits": null,
+   "candidates": [
+    "reward-against-same-generation-random",
+    "asymmetric-bandit-over-mutators",
+    "exploration-dominated-solver-tokens",
+    "small-siblings-cover-large-model-solves",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Define agent-run success by persisted artifacts (result row, saved trajectory, submitted flag) rather than process liveness, and report in-loop gate passes, official outcomes and infrastructure errors as separate buckets with the full denominator.",
+   "quote": "A process or allocated GPU is not success.",
+   "limits": null,
+   "candidates": [
+    "count-infra-failures-apart",
+    "planned-denominator-strict-variant",
+    "futility-stop-count",
+    "tri-state-gate-result",
+    "charge-harness-errors-to-harness"
+   ]
+  }
+ ],
+ "none_reason": null
+}

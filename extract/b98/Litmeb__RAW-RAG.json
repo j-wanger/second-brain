@@ -1,0 +1,147 @@
+{
+ "source": "sources/repos/Litmeb__RAW-RAG.md",
+ "in_scope": true,
+ "summary": "Repo study of paper code showing naive dense-retrieval-plus-rerank over raw conversation history (RAW-RAG) matches or beats agentic memory systems on long-term memory benchmarks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Naive RAG over raw history ranked first in six of seven benchmark-model settings, beating the strongest agentic memory system by 0.13-5.53 points; it lost on MEME with DeepSeek-V4-Flash (43.19 vs 44.71).",
+   "quote": "RAW-RAG ranks first among the compared",
+   "limits": "Three readers; LLM judges; best compared system excludes Full-context; scoped to the evaluated conversation tasks; single runs per condition.",
+   "candidates": [
+    "naive-raw-rag-first-in-six-of-seven",
+    "memory-trades-accuracy-for-cost",
+    "raw-rag-beat-memory-systems",
+    "memory-papers-skip-raw-baseline",
+    "experiential-memory-beat-raw-on-tau2",
+    "raw-windows-beat-extracted-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Extra memory processing over raw retrieval hurt on MemoryAgentBench (GPT-4o-mini): atomic-fact extraction 28.70, summary augmentation 42.51, graph expansion 42.54 vs 48.32 raw; no reranking 44.40; returning one item cost 11.73 points.",
+   "quote": "and graph expansion score 28.70, 42.51, and 42.54, respectively, versus",
+   "limits": "Single benchmark (2,071 questions from 14 sources), single reader GPT-4o-mini; no seeds or trial counts stated.",
+   "candidates": [
+    "raw-windows-beat-extracted-memory",
+    "naive-raw-rag-first-in-six-of-seven",
+    "raw-value-summary-key",
+    "memory-trades-accuracy-for-cost",
+    "rerank-and-depth-moved-raw-retrieval",
+    "reading-is-a-stage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Disabling Mem0's UPDATE/DELETE mutations improved accuracy, and even complete access to transformed memory stores left an accuracy gap versus raw evidence.",
+   "quote": "Disabling UPDATE/DELETE improves",
+   "limits": "No numbers given in the repo; only the tested Mem0 configuration (mem0ai==1.0.11 local SDK).",
+   "candidates": [
+    "memory-update-delete-off-helped",
+    "memory-systems-differ-in-coverage",
+    "agents-on-raw-history-beat-memory-stores",
+    "deterministic-memory-validator",
+    "sort-memory-to-its-source",
+    "cross-model-memory-dropped-more"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a memory mutation policy in code, not the prompt: rewrite the memory LLM's JSON so UPDATE becomes ADD and DELETE becomes NONE before the memory library acts, so a non-compliant response cannot mutate.",
+   "quote": "deliberately done before Mem0 consumes it, rather than merely asking",
+   "limits": null,
+   "candidates": [
+    "deterministic-memory-validator",
+    "append-only-memory",
+    "memory-update-delete-off-helped",
+    "mutate-instruction-files",
+    "excess-code-blamed-library",
+    "self-checklist-marked-departures-compliant"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Raw-history memory: 256-token windows with 32-token overlap, embed, take 128 cosine candidates, cross-encoder rerank to 15 windows, optionally reorder chronologically for the reader; no LLM extraction at ingest.",
+   "quote": "Retrieval uses 256-token windows with 32-token overlap, 128 candidates, and",
+   "limits": null,
+   "candidates": [
+    "expand-hits-to-whole-units",
+    "date-cutoff-on-memory-retrieval",
+    "rerank-and-depth-moved-raw-retrieval",
+    "novelty-rejection-before-evaluation",
+    "raw-windows-beat-extracted-memory",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter memory by time before retrieval: drop any chunk containing a turn dated after the question date, so retrieval cannot leak future information into the answer.",
+   "quote": "if turn_date is not None and turn_date > question_date:",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "post-cutoff-and-leak-filter",
+    "question-date-range-pruning",
+    "dated-items-cumulative-releases",
+    "questions-before-change-requests",
+    "time-filter-retrieval-candidates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Incremental ingestion freezes full chunks and re-embeds only the last partial chunk plus new ones, so per-message cost depends on new content and the overlap tail, not the whole prefix.",
+   "quote": "chunks that already reached ``chunk_size`` remain immutable, while the",
+   "limits": null,
+   "candidates": [
+    "mutate-one-chunk-with-whole-context",
+    "directly-follows-graph-from-traces",
+    "changing-reminder-at-tail",
+    "lexicographic-strategy-adoption",
+    "session-outcome-label",
+    "stub-low-relevance-messages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "RAW-RAG on a 10-episode, 110-question MEME timing run took 50.32 s add-to-ready and 255.59 s search, 305.91 s total.",
+   "quote": "RAW-RAG takes 50.32 seconds for add-to-ready and 255.59 seconds for search,",
+   "limits": "10 episodes, 110 questions; answer generation and evaluation excluded; comparison numbers only in a figure.",
+   "candidates": [
+    "tests-dominate-agent-session-time",
+    "search-read-fewer-tokens-than-full-context",
+    "child-holds-lock-prints-ready",
+    "expand-hits-to-whole-units",
+    "naive-raw-rag-first-in-six-of-seven",
+    "verbatim-rag-matches-memory-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit memory pipelines per step: judge each write/read step pass/fail/not observable per question, classify adjacent steps as preserved, new_error, propagated or recovered, and keep unobservable steps out of the denominator.",
+   "quote": "For adjacent observable steps, the transition is `preserved` (pass→pass), `new_error` (pass→fail), `propagated` (fail→fail), or `recovered` (fail→pass).",
+   "limits": null,
+   "candidates": [
+    "tier-turns-before-waking",
+    "not-applicable-outside-denominator",
+    "classify-leaks-by-channel",
+    "trim-trajectory-for-judge",
+    "sort-memory-to-its-source",
+    "parallel-change-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An independent reproduction of the LoCoMo RAW-RAG result got 88.68 vs 89.07 (GPT-4o-mini) and 93.48 vs 93.70 (GPT-4.1-mini).",
+   "quote": "| GPT-4o-mini | 89.07 | 88.68 |",
+   "limits": "LoCoMo only; reproduction used the paper's embedding model, reranker and retrieval depths.",
+   "candidates": [
+    "naive-raw-rag-first-in-six-of-seven",
+    "file-search-agent-locomo-74",
+    "agents-on-raw-history-beat-memory-stores",
+    "answer-prompt-beat-memory-system",
+    "rag-ties-full-context",
+    "generous-judge-passed-vague-answers"
+   ]
+  }
+ ]
+}

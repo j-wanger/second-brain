@@ -1,0 +1,105 @@
+{
+ "source": "sources/repos/LongjuBai__agent_token_consumption_analysis.md",
+ "in_scope": true,
+ "summary": "Repo study of analysis scripts for a study of token and dollar consumption of a coding agent on SWE-bench across models and repeated runs; results are not in the repo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Spending more tokens on an agentic coding run does not buy accuracy; within a task the costlier runs are often less accurate, so token spend is not a proxy for useful effort.",
+   "quote": "3. Higher token usage usually does not improve accuracy; higher-cost runs are often less accurate.",
+   "limits": null,
+   "candidates": [
+    "failing-runs-spend-more",
+    "cost-beside-accuracy",
+    "status-side-query-sixth-of-spend",
+    "token-cuts-raised-billed-cost",
+    "agents-skip-test-cleanup",
+    "pooled-auc-measures-difficulty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In agentic coding, input context tokens dominate consumption and cost even with caching; early turns are context-construction heavy and later ones generation heavy, so cost control targets context first.",
+   "quote": "5. Input tokens dominate overall consumption and cost, even with caching.",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "history-reread-dominates-cost",
+    "compaction-costs-success-and-tokens",
+    "judge-part-changes-by-whole-run",
+    "stable-prefix-for-cache",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent token usage varies widely across models and across repeated runs of one task, and human difficulty labels track cost only weakly, so budgets must allow per-run variance.",
+   "quote": "2. Token usage is highly variable across models and even across repeated runs of the same task.",
+   "limits": null,
+   "candidates": [
+    "run-cost-varies-2x",
+    "judge-run-monitors-within-task",
+    "agents-optimistic-about-own-budget",
+    "trajectory-length-sign-flips",
+    "repeated-calls-predict-failure",
+    "normalize-per-task-deviation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-execution cost self-prediction: the agent explores the repo with its normal tools but must not fix anything, and ends with JSON predicting input and output tokens, confidence and a per-phase breakdown.",
+   "quote": "but instead of implementing a fix, you must OUTPUT A FINAL TOKEN COST ESTIMATE for completing the task with this agent.",
+   "limits": null,
+   "candidates": [
+    "outcome-prediction-cut-eval-steps",
+    "discard-malformed-output-rerun",
+    "discouraging-self-tests-cut-cost",
+    "agents-cannot-predict-own-cost",
+    "merged-suites-cost-four-times-tokens",
+    "validated-anchored-review-notes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's self-predicted token cost is a weak-to-moderate signal, best for output tokens: usable for rough budgeting, not precise forecasting.",
+   "quote": "7. Self-prediction provides a weak-to-moderate signal (especially for output tokens), useful for rough budgeting but not precise forecasting.",
+   "limits": null,
+   "candidates": [
+    "overlay-restart-raised-resolve-at-token-cost",
+    "code-structure-sets-agent-cost",
+    "complexity-smells-predict-fix-cost",
+    "token-level-compression-raised-steps",
+    "few-leaked-secrets-had-provider-shape",
+    "token-cuts-raised-billed-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decompose cost by phase: split each trajectory's rounds into 5 equal phases and price each round by token type (non-cached input, cache write, cache read, output).",
+   "quote": "PHASES = ['early', 'early_mid', 'mid', 'later_mid', 'later']",
+   "limits": null,
+   "candidates": [
+    "normalize-usage-across-providers",
+    "log-tokens-not-dollars",
+    "cache-credited-input",
+    "state-token-summing-rules",
+    "history-reread-dominates-cost",
+    "first-call-context-ledger-row"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test cost versus accuracy within task: rank repeated runs of a task into cost levels and regress accuracy on cost level with a model fixed effect, the cheapest run as reference.",
+   "quote": "formula = 'value ~ C(cost_level, Treatment(reference=\"MinCost\")) + C(model)'",
+   "limits": null,
+   "candidates": [
+    "failing-runs-spend-more",
+    "agent-fixed-versus-task-fixed",
+    "reasoning-gain-small-at-cost",
+    "hierarchical-bootstrap-nested-levels",
+    "redundant-verification-18x-cost",
+    "repeat-runs-forty-effective-tasks"
+   ]
+  }
+ ]
+}

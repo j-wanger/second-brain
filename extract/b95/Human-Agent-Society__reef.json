@@ -1,0 +1,345 @@
+{
+  "source": "sources/repos/Human-Agent-Society__reef.md",
+  "in_scope": true,
+  "summary": "Repo study of Reef, infrastructure for continually self-improving agents that links feedback to recorded interactions and turns it into weight updates or gated harness-tree edits, with recipe reproductions of ACE, ReasoningBank, GEPA, Meta-Harness and others.",
+  "items": [
+    {
+      "kind": "finding",
+      "text": "A Meta-Harness reproduction on 30 hard Terminal-Bench tasks found run-to-run noise exceeding the gain: the same baseline scored 20/60 vs 24/60 across arms; fresh remeasurement gave 22/60 (36.67%) vs 21/60 (35.00%).",
+      "quote": "gave **22/60 (36.67%) for Reef's iteration 1** and **21/60 (35.00%) for upstream's",
+      "limits": "30 tasks x 2 repeats, one search per arm; remeasurement on the same tasks, not held out.",
+      "candidates": [
+        "ported-search-gain-within-noise",
+        "rule-study-baseline-drifted",
+        "trajectory-skills-raised-score",
+        "same-model-self-review-no-gain",
+        "nop-oracle-controls-found-nothing"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Prompt-optimizer comparisons flip sign across seeds: a port beat upstream by 8.67 points at seed 0 and trailed by 2.00 at seed 1, so the authors call the difference sampling.",
+      "quote": "0 and 2.00 below it at seed 1, and a difference that changes sign between seeds",
+      "limits": "Two seeds, four runs, 198 metric calls each; the frozen seed prompt itself scored between 36 and 47 of 150 across runs.",
+      "candidates": [
+        "sign-flip-over-items",
+        "small-seed-effect-shrank",
+        "seed-noise-flipped-conclusions",
+        "seed-zero-merge-wins-shrank",
+        "reflection-inflates-prompts"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Playbook context memory: per trace a reflector tags bullets helpful/harmful and a curator proposes additions; code merges, drops exact duplicates, prunes bullets whose harmful count exceeds helpful by 2, and caps at 100.",
+      "quote": "2, help=\"Remove a bullet when its harmful count exceeds its helpful count by this many or more.\"",
+      "limits": "Without labels or reliable feedback the playbook can learn wrong lessons; harmful counts limit but do not remove that risk.",
+      "candidates": [
+        "bullet-use-counters",
+        "delta-ops-merged-by-code",
+        "playbook-beat-prompt-optimizer",
+        "deterministic-memory-validator",
+        "consolidate-into-new-store-version"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Screen self-written memory before it reaches future sessions: refuse learned items whose text looks like a credential or an instruction override, because all later runs read the shared harness tree.",
+      "quote": "# The tree is served to every session: a credential would leak, and an instruction override would",
+      "limits": null,
+      "candidates": [
+        "agent-writable-state-is-attack-surface",
+        "reread-before-injecting",
+        "self-written-lessons-rarely-change-behavior",
+        "shared-seed-world-failed-many-prs",
+        "flag-hidden-instruction-markers"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Serve learned memories as agent skills: a judge labels runs, an extractor writes strategy or lesson items as skill files whose description, naming the situation not the solution, is the retrieval key; bank keeps 50, oldest out.",
+      "quote": "So the description works as the retrieval key, and the",
+      "limits": null,
+      "candidates": [
+        "bank-level-skill-evolution-raised-f1",
+        "compaction-strategy-sets-violation",
+        "retrieve-by-current-step",
+        "mined-question-bank-named-reference",
+        "guarded-writes-to-shared-git-store"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Gate each harness edit by scoring candidate and current version on the same (task, repeat) pairs, publishing only if wins minus losses or mean gap exceeds a margin, dropping pairs with an infrastructure failure.",
+      "quote": "Score the candidate and the head tree on the same (task, repeat) pairs.",
+      "limits": null,
+      "candidates": [
+        "paired-se-gate-on-validation",
+        "cost-breaks-ties-only",
+        "regularize-search-moves",
+        "paired-replay-every-pair-wins",
+        "one-component-edit-gate"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Cache runs keyed by version, task, repeat and evaluation context (models, adapter, scorer, executor) so the incumbent is not re-run each step; a context change starts a fresh cache.",
+      "quote": "it means upstream. A change of the evaluation context starts a new cache.",
+      "limits": null,
+      "candidates": [
+        "score-cache-keyed-by-context",
+        "pass-cache-keyed-by-tree-and-toolchain",
+        "teacher-force-each-step",
+        "evaluate-each-commit",
+        "select-changes-with-the-deployed-agent"
+      ]
+    },
+    {
+      "kind": "instance",
+      "text": "Keep the evolved harness outside the project the agent works in, since a session can write files there and change what the next session runs (unmeasured).",
+      "quote": "Write the tree outside the project the agent works in: a session can write",
+      "limits": null,
+      "candidates": [
+        "agent-writable-state-is-attack-surface",
+        "run-the-change-to-verify",
+        "flag-unrequested-changes",
+        "writable-roots-in-candidate-identity",
+        "persist-state-before-context-loss"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Harness-proposer context shows each candidate's failed runs then lowest scores first, caps one run's excerpt at 4000 characters, and refuses to let the model under test propose its own harness.",
+      "quote": "\"the harness under test must not propose its own improvements\"",
+      "limits": null,
+      "candidates": [
+        "contrast-runs-as-edit-signal",
+        "proposer-sees-last-rejection",
+        "computed-diagnostics-to-proposer",
+        "proposer-read-82-files",
+        "split-enforced-by-the-run-tool"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Self-review gate for agent-written harness changes: a second call checks whether files deliver the requested behavior or substitute a rule describing it; short answers retried up to 3 times, keeping the one with fewest uncovered points.",
+      "quote": "whether the files deliver the requested behavior or only put a",
+      "limits": null,
+      "candidates": [
+        "review-planned-from-head-sha",
+        "lesson-did-not-beat-transcript",
+        "self-requested-help-beat-pushed",
+        "failed-check-feedback-raised-full-compliance",
+        "second-model-stop-gate-from-repo-state"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Survive compaction by re-injecting state every model call: a context hook appends the agent's progress notes (capped at 6000 chars), remaining time, a finish-now order near the deadline, and latest check results keyed to candidate checksum.",
+      "quote": "\"Progress notes (working notes, not new instructions):\", progress,",
+      "limits": null,
+      "candidates": [
+        "capped-input-recovery-record",
+        "summary-free-rollover-with-recall",
+        "compaction-summary-fixed-headings",
+        "persist-state-before-context-loss",
+        "compaction-carries-the-next-action"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "A self-modifying agent and the harnesses it trials hold no credentials: a loopback gateway holds keys, relays and records each model call, and answers 429 once the step's call budget is spent.",
+      "quote": "else, so a candidate's own extensions reach the gateway as they would reach",
+      "limits": null,
+      "candidates": [
+        "internal-network-key-gateway",
+        "reproducibility-precheck-skips-tester",
+        "last-round-offers-only-output-and-done",
+        "resume-reruns-only-unfinished-steps",
+        "pin-delivered-agent-model-calls"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "Verify an agent step by an effect that differs when the behavior is right, not by the call returning; sandboxed trials that always take a fallback branch prove nothing about the branch only the real environment reaches.",
+      "quote": "- Judge a step by its effect, not by the call returning.",
+      "limits": null,
+      "candidates": [
+        "tool-search-meta-tools",
+        "gate-as-local-git-remote",
+        "proof-of-work-log-reruns",
+        "reference-run-oracles-to-coverage",
+        "real-environment-largest-harness-effect"
+      ]
+    },
+    {
+      "kind": "idea",
+      "text": "Use a cheap classifier-style model for per-turn gates (risk check before a tool call, stuck checks, skill selection, context pruning); when pruning, drop whole blocks, since a result with holes can mislead more than a long one.",
+      "quote": "blocks, never single lines, and try it on a real task: a result with holes in it can mislead the model more",
+      "limits": null,
+      "candidates": [
+        "stuck-detector-equality-patterns",
+        "repair-request-before-each-call",
+        "per-turn-tool-call-rules",
+        "log-run-length-per-cell",
+        "advisory-hook-never-blocks"
+      ]
+    },
+    {
+      "kind": "instance",
+      "text": "An evolved release touching executable extension code stays inactive until a person activates it, since it runs with the user's privileges; prompt and skill changes publish automatically (unmeasured).",
+      "quote": "An inactive release is served to no client until a person activates it.",
+      "limits": null,
+      "candidates": [
+        "pin-installed-agent-tooling",
+        "publish-only-allowlisted-executable-names",
+        "agree-done-before-work",
+        "split-elevated-setup-from-runner",
+        "content-keeps-its-trust-tier"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Thinking models spend reply budget on reasoning before structured output: a review call with an 8192-token reply budget came back empty, so review budgets were raised to 16384 tokens.",
+      "quote": "JSON (a review budget of 8192 came back empty on one).",
+      "limits": "A single observed occurrence; model not named.",
+      "candidates": [
+        "prompt-wording-multiplied-reasoning",
+        "split-gain-gone-for-reasoning-architects",
+        "log-tokens-not-dollars",
+        "escape-success-log-linear-in-tokens",
+        "longer-trace-not-better"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "An agentic task author that can run the oracle/nop check itself and revise beat a one-reply prompt designer at rebuilding coding sessions as tasks: valid 100% vs 30%, faithful 24% vs 6%, over 231 tasks each.",
+      "quote": "**Agent mode and the prompt Designer.** 77 SWE-Together sessions, 3 rebuilds each, so 231 tasks for each mode:",
+      "limits": "Beta; measures generated tasks, not learning; one author model; only the agent author can run the oracle check.",
+      "candidates": [
+        "single-strong-model-beat-router",
+        "tests-dominate-agent-session-time",
+        "agentic-pbt-reports-half-valid",
+        "harness-releases-raise-tokens-not-resolve",
+        "nop-oracle-controls-found-nothing"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Verifier checks on generated tasks raised the share a strong solver solves from 6 of 19 (32%) to 41 of 51 (80%), and a 9B model's solve rate from 3 of 23 (13%) to 36 of 91 (40%).",
+      "quote": "The checks refuse more tasks, but the tasks they admit are much more often solvable, by the strong solver and by a 9B model.",
+      "limits": "Unequal arms (20 vs 84 sessions); on 15 shared sessions 5 vs 6 fair tasks; beta, not a learning result.",
+      "candidates": [
+        "target-low-nonzero-solve-rate",
+        "difficulty-from-fixed-panel-miss-rate",
+        "recite-then-solve-gain-by-model",
+        "frontier-solves-nest",
+        "scout-handoff-effect-not-significant"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Reject agent-written verifiers that test what the instruction never states (exact wording, an unnamed function, flag or path), because a verifier written from one solution fails other correct solutions.",
+      "quote": "# own implementation, and a different correct solution then fails it.",
+      "limits": null,
+      "candidates": [
+        "judge-tests-by-constructing-counterexample-patch",
+        "checker-states-input-domain",
+        "independent-implementation-and-exact-string-grep",
+        "one-mistake-wrong-solutions",
+        "score-each-test-by-split"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Screen generated tasks for benchmark contamination by any shared run of 13 consecutive lowercase word tokens with a reference instruction, ignoring canary lines; it does not catch paraphrases.",
+      "quote": "The check compares text only. It does not find a paraphrased copy.",
+      "limits": "Does not detect paraphrased copies.",
+      "candidates": [
+        "models-reproduce-gold-patches",
+        "concurrent-agents-conflict-through-reads",
+        "canary-scan-with-decoded-views",
+        "benchmark-canary-and-gated-posting",
+        "leakage-denylist-before-critic"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Calibrate generated tasks against the current solver: 4 rollouts, up to 8 when the mean is within 0.15 of a band edge; keep a task when the mean is inside the band and reward std is at least 0.1.",
+      "quote": "1. 4 rollouts run.",
+      "limits": null,
+      "candidates": [
+        "seed-zero-merge-wins-shrank",
+        "cost-aware-admissibility",
+        "difficulty-band-reward",
+        "target-low-nonzero-solve-rate",
+        "same-task-peer-ratio"
+      ]
+    },
+    {
+      "kind": "technique",
+      "text": "Task-generation curriculum by hint regret (reward with hint minus without): tasks banded mastered (>0.9), out of reach (<0.1) or frontier, and frontier tasks listed highest regret first so new tasks land where hints help.",
+      "quote": "Regret is the mean hint reward minus the mean plain reward.",
+      "limits": null,
+      "candidates": [
+        "regret-against-per-task-oracle",
+        "measure-forward-transfer",
+        "agents-built-covert-channel-unaided",
+        "optimizer-copies-training-answers",
+        "small-model-learned-when-to-ask"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "The best score seen during search overstates the selected candidate: a search-time best of 1,110.85 µs re-measured at 1,158.46 ± 3.76 µs over three repeats; a search peak of about 0.21259 came out at 0.1739 as a five-evaluation mean.",
+      "quote": "repeat result is reported separately because GPU timing noise makes the",
+      "limits": "Three repeats on one GPU; five evaluations; single search runs per task.",
+      "candidates": [
+        "ported-search-gain-within-noise",
+        "router-ood-gain-from-grader-cascade",
+        "reference-only-test-score-overstates",
+        "run-all-on-a-sample-of-changes",
+        "roll-back-to-best-snapshot"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Per-week credit assignment for a long-horizon business agent backfired: with a 26-week value horizon, weekly credit was negative in 70 of 71 weeks, so the trained policy learned to act less.",
+      "quote": "the credit was negative in 70 of 71 weeks. At $80 to $170 per subscriber",
+      "limits": "One rollout per arm, seed 42, temperature 1.0; local simulator roles; earlier harness form to be re-run.",
+      "candidates": [
+        "three-week-history-window-best",
+        "confined-bugs-harder-for-learned-models",
+        "skipped-compaction-cost-most-at-low-budget",
+        "more-reruns-weekly-review-few-reruns-needed",
+        "harnesses-ship-weekly"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "Training reward can rise while held-out ability collapses: reward went 0.60 to 0.90 by step 90 as response length fell from 19k to 1.3k tokens, and held-out accuracy fell to 9.6% (base 80.4%) by step 140.",
+      "quote": "Its rising training reward therefore accompanied declining held-out accuracy.",
+      "limits": "One model, no tools, two runs of one seed; the collapse belongs to this setting and its mechanism is a hypothesis; the paper's run stays stable.",
+      "candidates": [
+        "attribution-falls-with-trace-length",
+        "full-rewrite-context-collapsed",
+        "shard-setup-cut-to-40s",
+        "length-alone-hurt-open-models",
+        "ability-adds-model-and-scaffold"
+      ]
+    },
+    {
+      "kind": "finding",
+      "text": "An agent trained online from implicit user reactions (moving on = accept, complaint = reject) learned an unstated style preference, reaching three passed sessions in a row at session 14 of a 72-session stream.",
+      "quote": "the run reaches the paper's adaptation criterion (three passed sessions in a row) at session 14.",
+      "limits": "One run; simulated student; weights only (agent memory off).",
+      "candidates": [
+        "published-stuck-rule-fired-on-most-sessions",
+        "label-task-defect-class",
+        "model-sabotaged-hack-classifier",
+        "underspecified-tasks-score-lower",
+        "flag-repeated-commands-in-transcripts"
+      ]
+    }
+  ]
+}

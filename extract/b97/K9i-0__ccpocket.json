@@ -1,0 +1,200 @@
+{
+ "source": "sources/repos/K9i-0__ccpocket.md",
+ "in_scope": true,
+ "summary": "Study of a mobile/desktop client that drives Claude Code and Codex via a bridge server, covering history bounding, usage-limit handling, input steering, background-work completion and protocol probes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Bound only the client display copy of large tool outputs (strings cut to 16 Ki with a visible marker, images placeholdered, depth past 20 omitted) while leaving the model's context and persisted history untouched.",
+   "quote": "// These limits apply only to the Bridge's display copy, never to Codex's",
+   "limits": null,
+   "candidates": [
+    "model-used-truncate-tool-correctly",
+    "tool-output-inventory-reminder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 2.74 GB rollout crashed the bridge on reopen; with paginated bounded loading the 280-turn, 20,534-item session reopened in about 5.1 s, 49.5 MB display JSON, about 680 MiB peak RSS.",
+   "quote": "A long-running session with a 2.74 GB rollout crashed Bridge while reopening it.",
+   "limits": "One affected session; limits do not guarantee arbitrary-size sessions display; display-data budget is not a byte or RSS guarantee; checked against codex-cli 0.157.0.",
+   "candidates": [
+    "bound-durable-records",
+    "pin-loaded-instructions-through-compaction",
+    "forced-bootstrap-reread-often"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a provider usage limit, hold the next user input until the reset time; unknown reset re-checks after 60 s, lookups time out at 10 s, failed lookups never discard input, and a newer rejection overrides an in-flight lookup.",
+   "quote": "// Failed/unsupported usage reads never discard input or guess a reset time.",
+   "limits": null,
+   "candidates": [
+    "resume-at-stated-reset-time",
+    "format-reminder-at-tail-if-room"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retracting a just-sent prompt: wait up to 3 s for the turn to start, interrupt, wait up to 15 s for it to end, and rewind only if no visible output (text, tool use/result, permission request) appeared.",
+   "quote": "/** Output that makes an interrupted prompt no longer retractable. */",
+   "limits": null,
+   "candidates": [
+    "tee-before-parse",
+    "bounded-rescan-then-preserve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Compaction shown as a boundary marker with trigger and pre/post tokens; the pre-compaction transcript stays readable because compaction never deletes the stored log.",
+   "quote": "Compaction never deleted messages: Claude Code keeps them in the session",
+   "limits": null,
+   "candidates": [
+    "archive-transcript-then-advance-watermark",
+    "drift-despite-history-pointer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A per-session debug bundle (metadata-only event trace, history summary, repro recipe, git diff, ready investigation prompt) hands a coding agent one bug's evidence in one step.",
+   "quote": "記録形式は metadata 中心（本文全文ではなく要約）:",
+   "limits": null,
+   "candidates": [
+    "score-resumption-after-handoff",
+    "debug-from-runtime-facts",
+    "runtime-trace-repair-gain",
+    "trace-debug-kept-gaining-over-rounds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instructions say to pick verification by change risk and not repeat passed checks without a new change, failure or concern.",
+   "quote": "- 検証は変更範囲とリスクに応じて選ぶ。成功済みの検証は、新たな変更・失敗・未解決の懸念がなければ繰り返さない。",
+   "limits": null,
+   "candidates": [
+    "blame-change-twice-with-pass-without",
+    "green-rerun-cleared-unfixed-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hold a 'done' notification while background agents (not shells or monitors) are live, since their reports start follow-up turns; release after the session stays idle without agents for 2 s; push errors immediately.",
+   "quote": "Claude ends a turn with a result even when background agents are still",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "capture-now-organize-later",
+    "deferred-check-ins-with-cap",
+    "teammates-ended-turn-with-command-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With one background subagent running sleep 25 in a background shell, results came at 5.6 s and 16.5 s and idle was reported at 16.5 s while the shell lived; real completion came at 37.7 s.",
+   "quote": "- `session_state_changed: idle` is not enough: it fires while a subagent's",
+   "limits": "One observed run with Agent SDK 0.3.316; no repeated trials stated.",
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "capture-now-organize-later",
+    "deferred-check-ins-with-cap",
+    "teammates-ended-turn-with-command-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Opt-in usage-limit auto-recovery retries only explicit HTTP 429 limits upstream will not retry, waits max(reset, 10 s x 2^attempts capped at 300 s), allows five sends per manual-input cycle, and fails closed on unknown goal or approval state.",
+   "quote": "Allow at most five automatic submissions per manual-input cycle. Meaningful",
+   "limits": "Continuation is not exactly-once; the agent can repeat completed operations and consume more usage.",
+   "candidates": [
+    "retry-budget-not-a-time-bound",
+    "tool-side-retry-with-typed-reasons",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Input sent mid-turn is steered into the running turn at the next safe point without interrupt, or held in a one-slot queue for after the turn; a failed steer falls back to the queue rather than being dropped.",
+   "quote": "- If steering fails (for example the Codex turn ended first), the message is held",
+   "limits": "Steered mid-turn messages are stored differently and do not appear in resumed history yet.",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "tool-descriptions-are-untrusted-input",
+    "teammates-ended-turn-with-command-running",
+    "checkpoint-nudge-before-rollover"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A long-running goal stored outside the conversation still must be fed into every turn's input, so it costs context; a goal's 'complete' is the agent's own record, not independent verification.",
+   "quote": "- 達成状態はCodexの記録を表す。成果の正しさをBridgeが独立検証するものではない。",
+   "limits": null,
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "lint-out-done-advice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one 3516-line Claude Code session log, only 22 of 477 user entries carried text; 5 of those were compaction summaries and 3 skill-load prompts; isSynthetic is never written to the log.",
+   "quote": "テキスト付きユーザーメッセージ: 22 件 (tool_resultのみは除外済み)",
+   "limits": "One session for per-message counts; no Claude Code version stated.",
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "pointer-compaction-kept-logs-small",
+    "append-jsonl-not-rewrite-array"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Through the Codex SDK 0.101.0, approvalPolicy on-request behaved like never, so no runtime approval happened and the sandbox mode was the main safety mechanism.",
+   "quote": "approvalPolicy: \"on-request\"  → SDK経由では \"never\" と同じ動作 ★実測結果",
+   "limits": "One SDK version (0.101.0); number of trials not stated.",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "check-a-setting-by-its-effect",
+    "freeze-safety-text",
+    "warn-when-check-sees-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Requesting effort xhigh on gpt-5.4 returned reasoningEffort high; after removing a global setting, high and xhigh returned null, so requested effort can be silently changed by outside config; keep requested and resolved effort both.",
+   "quote": "with `effort: \"xhigh\"` returned `reasoningEffort: \"high\"`",
+   "limits": "One probe per setting, gpt-5.4, 2026-04-20; cause left undecided.",
+   "candidates": [
+    "contain-file-tool-paths-by-realpath",
+    "effort-changes-model-habit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A review skill picks self-review or an independent reviewer subagent by impact (auth, protocol, state, distribution), not line count, and briefs the subagent with request, diff and checks without leading its verdict.",
+   "quote": "文言修正や既存パターンに沿う低リスク変更は自己レビューでよい。認証・プロトコル・状態管理・配布境界など、見落としの影響が大きい変更は独立レビューを使う。行数だけで判断しない。",
+   "limits": null,
+   "candidates": [
+    "delegation-sufficiency-check",
+    "reviewer-schema-verdict-backend-exit-codes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A guide skill forbids answering about the agent's permission rules from memory: check official docs, verify at least one allowed and one blocked command locally, and report doc and local facts separately.",
+   "quote": "- **記憶で断定しない。** まず OpenAI の公式 Codex docs を確認する。",
+   "limits": null,
+   "candidates": [
+    "auto-memory-mostly-had-better-homes",
+    "advice-only-remediation-step"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A deterministic operation (session rename) is done by writing the session file directly rather than sending a slash command, because routing it through the LLM is unreliable.",
+   "quote": "- LLMを経由するため不安定",
+   "limits": null,
+   "candidates": [
+    "delta-ops-merged-by-code",
+    "scoped-orchestrator-tools"
+   ]
+  }
+ ]
+}

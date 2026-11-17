@@ -1,0 +1,115 @@
+{
+ "source": "sources/repos/JetBrains-Research__the-complexity-trap.md",
+ "in_scope": true,
+ "summary": "A SWE-agent fork for a paper comparing coding-agent context management (none, observation masking, LLM summarization, hybrid) on SWE-bench Verified for cost and solve rate.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For coding agents, masking old tool observations matches LLM summarization of history on solve rate while cutting cost about as much, so summarization's added complexity does not pay off by default.",
+   "quote": "2. The more recent LLM-Summary strategy is unable to consistently or significantly outperform a simple Observation Masking baseline, raising concerns about the optimality of the LLM-Summary strategy.",
+   "limits": null,
+   "candidates": [
+    "masking-matched-summary-at-lower-cost",
+    "context-management-lost-to-raw-once",
+    "search-observation-with-ancestor-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Observation masking: replace all but the last n=10 tool observations with a placeholder giving the omitted line count; never remove the first observation (the task); update the cutoff only periodically to keep the prompt-cache prefix stable.",
+   "quote": "# Note: We never remove the first observation, as it is the instance template",
+   "limits": null,
+   "candidates": [
+    "mask-in-steps-for-cache",
+    "collapse-old-observations",
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching",
+    "last-five-observations-beat-full-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-Summary: once n=21 unsummarized turns plus the last 10 kept turns accumulate, summarize the oldest 21 into one checkpoint conditioned on the previous checkpoint (or the problem statement); static checkpointing keeps only the latest summary.",
+   "quote": "\"\"\"If enabled we only keep the most recent summary and dynamically update it every n turns to the",
+   "limits": null,
+   "candidates": [
+    "checkpoint-at-milestones",
+    "never-compact-a-compaction",
+    "summary-plus-history-pointer",
+    "compaction-summary-fixed-headings",
+    "flag-done-work-listed-as-pending"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The summarizer prompt (from OpenHands) asks for a structured state record with fixed fields: user context, completed, pending, current state, and for code tasks code state, tests, changes, deps and version-control status.",
+   "quote": "CODE_STATE: (File paths, function signatures, data structures)",
+   "limits": null,
+   "candidates": [
+    "summary-monitors-near-chance",
+    "compaction-summary-fixed-headings",
+    "objective-survives-replay",
+    "verdict-consistency-checks",
+    "summary-ranks-below-rebuilt-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the per-instance API call limit is exhausted, skip summarization and insert a placeholder checkpoint instead of the raw turns, so the summarizer cannot overrun the budget.",
+   "quote": "\"content\": f\"Checkpoint for the last {summarized_turns} turns: (Summary skipped due to API call limit)\",",
+   "limits": null,
+   "candidates": [
+    "submit-reminder-with-turn-budget",
+    "summarizer-saw-capped-tool-results",
+    "small-model-learned-when-to-ask",
+    "empty-tool-description-rejected",
+    "summarizer-no-tool-calls-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified (500 instances) with Gemini 2.5 Flash, raw history solved 0.328; observation masking 0.356 at under half the raw mean cost; LLM-Summary 0.36 at a mean cost between the two.",
+   "quote": "gemini_2.5_flash-agent-t_0.8-baseline_N_1_M_10.0-verified-500,500,0.356,0.314,0.398",
+   "limits": "single run per configuration, agent temperature 0.8, bootstrapped confidence intervals overlap (masking 0.314-0.398, summary 0.32-0.40205); cost in the repo's cost units per instance.",
+   "candidates": [
+    "masking-matched-summary-at-lower-cost",
+    "context-management-lost-to-raw-once",
+    "in-task-tools-raised-verified"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With Qwen3-Coder 480B on SWE-bench Verified, raw history (499 instances) solved 0.533066132264529; masking 0.548 and LLM-Summary 0.538, each at under half the raw mean cost.",
+   "quote": "local-Qwen3-Coder_480B_A35B_Instruct_FP8-baseline_N_1_M_10.0-verified-500,500,0.548",
+   "limits": "locally hosted model, so cost is computed post hoc rather than billed; the raw run covers 499 not 500 instances; single run per configuration.",
+   "candidates": [
+    "masking-matched-summary-at-lower-cost",
+    "repro-loop-ablation-execution-dominates",
+    "impacted-test-feedback-cut-regressions",
+    "summaries-lengthened-agent-runs",
+    "scaffold-cost-depends-on-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context management is not free for every model: with Gemini 2.5 Flash (Thinking), both LLM-Summary (p 0.0) and observation masking (p 0.0406) significantly lowered solve rate versus raw history, while both cut cost.",
+   "quote": "the README's headline claim of no significant degradation does not hold for this model in the repo's own data.",
+   "limits": "paired bootstrap on 500 common instances, single run each; the README's headline claim of no significant degradation does not hold for this model in the repo's own data.",
+   "candidates": [
+    "context-management-lost-to-raw-once"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Combining LLM-Summary with observation masking cut cost 7% versus masking alone and 11% versus LLM-Summary alone.",
+   "quote": "4. Our novel combination of LLM-Summary and Observation Masking results in 7% and 11% cost reductions compared to just Observation Masking and LLM-Summary respectively.",
+   "limits": "none stated in the repo; model, run count and solve-rate effect of the hybrid are not given in the README.",
+   "candidates": [
+    "staged-elision-cheapest",
+    "masking-matched-summary-at-lower-cost",
+    "mask-then-summarize-hybrid",
+    "context-management-lost-to-raw-once"
+   ]
+  }
+ ]
+}

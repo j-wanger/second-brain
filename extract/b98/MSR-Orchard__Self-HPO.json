@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/MSR-Orchard__Self-HPO.md",
+ "in_scope": true,
+ "summary": "Repo study of Self-HPO: alternating LLM-proposed harness search and RL training of a SWE coding agent, where the policy itself can propose harness changes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Qwen3.5-35B-A3B averaged 57.8 across SWE-Verified/Multi/Pro with the seed harness; alternating harness search plus RL reached 66.3 with Opus 4.8 proposing harnesses and 64.8 with the policy proposing its own.",
+   "quote": "HPO uses Claude Opus 4.8 to propose harness revisions, while Self-HPO uses the current policy itself.",
+   "limits": "No run counts, seeds or split of harness vs RL contribution in the README; each row changes both policy weights and harness.",
+   "candidates": [
+    "improve-scaffold-before-weights",
+    "aggregate-denials-into-policy-proposals",
+    "harnesses-moving-policy-into-hooks",
+    "harness-and-policy-gains-compound",
+    "raw-traces-beat-summaries-for-optimizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Promote a harness candidate only if its search-set average beats the best kept harness by 1.0 point, it gains more tasks than it loses vs seed, and its mechanism acted on at least one task.",
+   "quote": "promoted = avg >= anchor + PROMOTE_MARGIN and len(gained) > len(lost) and len(acted) > 0",
+   "limits": null,
+   "candidates": [
+    "act-marker-split",
+    "flips-to-reverse-margin",
+    "funded-candidate-wealth",
+    "regularize-search-moves",
+    "memory-null-within-run-spread"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each harness mechanism records a marker only when it actually acts; gains and losses are split into acted vs not-acted tasks, treating not-acted differences as sampling noise.",
+   "quote": "\"mechanism did not act, so gains and losses there mostly come from run-to-run sampling variation.\"},",
+   "limits": null,
+   "candidates": [
+    "act-marker-split",
+    "silent-compaction-cut-looked-complete",
+    "harness-losses-from-caps",
+    "effort-regressions-were-rerun-noise",
+    "memory-null-within-run-spread"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness proposals must add exactly one mechanism on the parent; a check rejects candidates that drop a parent method or keep under 0.85 of the parent's code lines.",
+   "quote": "Keep its code verbatim and only APPEND your new method + a few wiring lines.",
+   "limits": null,
+   "candidates": [
+    "merge-variants-by-behaviour",
+    "validity-gate-before-scoring",
+    "weighted-parents-and-bandit-beat-greedy",
+    "count-tests-before-judge",
+    "delta-ops-merged-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before costly evaluation, a gate statically rejects mechanisms touching local files instead of the remote sandbox, runs the candidate on 3 real tasks requiring its marker to fire, and returns rejections to the proposer for up to 5 fixes.",
+   "quote": "LOCAL FILE ACCESS -> your mechanism will silently no-op on EVERY task. Found: ",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "cheap-tier-first-break-even",
+    "gate-only-when-checks-pay",
+    "gate-halved-cheap-model-merge-errors",
+    "review-cascade-code-before-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed the harness proposer machine-computed failure diagnostics without an LLM: missed required source files, failures that touched every required file, and diffs lost between trajectory and final submission.",
+   "quote": "experience/submission_loss.md   failures with a `diff --git` in the trajectory but none in the final patch",
+   "limits": null,
+   "candidates": [
+    "computed-diagnostics-to-proposer",
+    "predicted-effect-per-proposal",
+    "cadence-diff-reviewer",
+    "grounded-instruction-proposer",
+    "proposer-read-82-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each later harness-search round uses as its search set the training tasks the policy never solved in the previous RL rollouts.",
+   "quote": "The tasks it never solves become the search set of the next H-step.",
+   "limits": null,
+   "candidates": [
+    "harness-and-policy-gains-compound",
+    "self-made-practice-memory-gains",
+    "contrastive-failure-set",
+    "unregularized-search-overfit-evolve-set",
+    "selected-adapter-fell-on-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Submission-guard harness mechanisms: hold the first submission for a one-time test-contract grounding check, bounce empty submissions, inject a submit-now rescue 15 steps or 150 s before budget, and replace non-applying patches with the live diff.",
+   "quote": "submission held — a one-time test-contract grounding check was triggered; ",
+   "limits": null,
+   "candidates": [
+    "submission-checks-as-tool-output",
+    "review-cascade-code-before-reviewer",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "harness-and-policy-gains-compound",
+    "capture-diff-in-finally"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A policy-proposed harness audits explored vs submitted files and swallows the first submit, but uses a git diff form the proposer prompt warns returns nothing for unstaged changes: self-proposed mechanisms can carry known bugs.",
+   "quote": "`git diff --cached HEAD` alone returns nothing when the changes are not staged.",
+   "limits": null,
+   "candidates": [
+    "predicted-effect-per-proposal",
+    "instruction-length-cap",
+    "proposer-read-82-files",
+    "self-made-tasks-and-critic-errs",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the trained policy serves as harness proposer through a proxy, a pre-call hook strips reasoning/thinking blocks from the assistant history.",
+   "quote": "litellm proxy pre-call hook: strip reasoning/thinking from the assistant history.",
+   "limits": null,
+   "candidates": [
+    "strip-code-from-feedback",
+    "split-gain-gone-for-reasoning-architects",
+    "prompt-wording-multiplied-reasoning",
+    "strip-harness-injected-text-before-routing",
+    "reasoning-gain-small-at-cost"
+   ]
+  }
+ ],
+ "none_reason": null
+}
