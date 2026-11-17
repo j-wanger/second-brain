@@ -43,6 +43,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/swebench-com-bash-only-html.md: a leaderboard runs every model in one fixed minimal harness (one bash tool, fixed prompt, same caps and images) so scores compare models rather than harnesses
 - notes/items/anthropic-com-research-code-execution-with-mcp.md: record in each run's manifest whether code mode, tool calls through scripts, was on, so results stay comparable (unmeasured)
 
+
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
 - 2026-11-16 b11: refined with Repairs for Whom; overlaps relation to select-changes-with-the-deployed-agent; statement unchanged
@@ -145,3 +146,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b80: refined with the code-execution-with-MCP post; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11555): agent-trace automata line removed; one-automaton-fit-four-models, attached here, already carries the claim; statement unchanged
 - 2026-11-17 f-b78: verifier b78 (log 11918): Harbor format-pinning line removed; a run-record format version does not change an agent's quality or cost; statement unchanged
+- 2026-11-17 b83: harness-moved-wall-time (evidence+) attached from the Artificial Analysis index; statement unchanged

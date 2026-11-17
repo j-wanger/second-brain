@@ -15,6 +15,7 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
 - notes/items/doi-org-10-1145-3180155-3180164.md: the flaky label's errors are false flaky labels on real regressions (1.5% in the paper), so the label informs and never waives a red
 - notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: each finer test selector adds a class of missed tests, so the note prefers one full run per change over a finer dependency graph (unmeasured)
+- notes/items/greptile-com-blog-make-llms-shut-up.md: a reviewer's learned suppression never suppresses security and logic issues; the note says only demote non-blocking findings, since one suppressed real finding lets a defect past the review gate (unmeasured)
 
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
@@ -22,3 +23,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-16 b64: exact-cache-key-no-prefix-fallback (technique) attached from the actions/cache study; statement unchanged
 - 2026-11-16 b64: refined with Danjou's CI-for-agents post; statement unchanged
 - 2026-11-17 b81: rewriting-proxy-fails-open (technique) attached from CliffCompaction; statement unchanged
+- 2026-11-17 b83: refined with Greptile; statement unchanged

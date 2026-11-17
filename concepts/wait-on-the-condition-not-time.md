@@ -45,3 +45,4 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-17 b79: act-then-settle-compact-outcome (technique) attached and a bound line added from chrome-devtools-mcp; statement unchanged
 - 2026-11-17 f-b78: statement reworded (verifier b78, logs 11962, 11963): settled-state-wait-beat-sleeps (evidence-) shows a longer sleep can be the most reliable fix, only far costlier
 - 2026-11-17 f-b78: verifier b78 (log 11967): WEFix swallowed-timeout line moved to guard-fails-closed; a wait that cannot confirm its condition and passes is a fail-open guard; statement unchanged
+- 2026-11-17 b83: output-or-exit-readiness-wait (technique) attached from the Playwright child-process fixture study; statement unchanged

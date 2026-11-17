@@ -206,3 +206,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b81: heading-coverage-not-intent (evidence+) attached from the instruction-file template study; statement unchanged
 - 2026-11-17 b82: refined with the agentic refactoring study (per-entity delta); statement unchanged
 - 2026-11-17 b82: refined with the agentic refactoring study (keyword intent regex); statement unchanged
+- 2026-11-17 b83: keyword-severity-score-false-hits (evidence+) attached from the MSR '26 code review agents study; statement unchanged

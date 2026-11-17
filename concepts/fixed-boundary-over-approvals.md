@@ -49,6 +49,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-superradcompany-microsandbox.md: each sandbox is a microVM with its own kernel, not a shared-kernel container, reached only through fixed virtio devices; the guest agent can only answer the host (beta, read not run)
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: choose the isolation layer by threat model; containers share the host kernel, microVMs and gVisor guard against kernel escape, and for honest contamination rather than hostile escape a container is enough (the note's judgment)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: agent tooling can ship telemetry on by default (usage statistics, CrUX lookups), so run data leaves the box unless a flag or the network boundary stops it (unmeasured)
+- notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta warns about blind confirmation; the note reads it as approval working only when prompts are rare, not on every push (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -121,3 +122,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b78: refined with Willison's sandbox field guide post; statement unchanged
 - 2026-11-17 b79: refined with chrome-devtools-mcp; statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11857): gVisor line marks the agent-code aim as the note's inference; statement unchanged
+- 2026-11-17 b83: refined with Meta's Agents Rule of Two; statement unchanged

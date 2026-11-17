@@ -17,6 +17,7 @@ A pass on one platform does not show the code works on another: a wrong form can
 - notes/items/gh-testing-library-user-event.md: a test firing one synthetic event passes against code that breaks in a browser; user-event fires the whole chain, and its maintainers now advise real-browser tests where possible (unmeasured)
 - notes/items/gh-isaacs-node-graceful-fs-blob-main-polyfills-js.md: graceful-fs gates its rename retry to win32 and its test pins only the give-up path, so the retry path runs only on Windows and no test proves it; platform-free helpers run the path everywhere (the case to avoid)
 - notes/items/gh-isaacs-node-graceful-fs-blob-main-polyfills-js.md: an environment variable can force the Windows code path on any machine; the note prefers an injected seam for testing it (unmeasured)
+- notes/items/nodejs-org-api-deprecations-html-dep0190.md: split Windows-only failures into platform behaviour and runtime-version skew, seen on runtime upgrades (unmeasured)
 
 ## History
 - 2026-11-16 b46: created from Node issue 31710; no idea covered a check that passes on the development platform and fails on the target (key-pass-by-environment, a technique on bind-check-to-hash, was the nearest)
@@ -28,3 +29,4 @@ A pass on one platform does not show the code works on another: a wrong form can
 - 2026-11-17 b82: refined with the graceful-fs rename polyfill study (platform-gated path); statement unchanged
 - 2026-11-17 b82: refined with the graceful-fs rename polyfill study (forcing the platform path); statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11842): uv runner-layout line moved to the new idea hosted-runner-layout-not-a-contract; one platform changing is not one platform differing from another; statement unchanged
+- 2026-11-17 b83: refined with Node DEP0190; statement unchanged

@@ -23,3 +23,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 b69: refined with HAPI; statement unchanged
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 f-b69: HAPI line removed (verifier b69, log 10694): relaying every prompt and approval to a phone is remote control, not a rule on when to notify; statement unchanged
+- 2026-11-17 b83: filtered-reminders-cut-overdue-time and unfiltered-reminders-drew-negative-verdicts (evidence+) and remind-the-holder-once (technique) attached from the Nudge paper; statement unchanged

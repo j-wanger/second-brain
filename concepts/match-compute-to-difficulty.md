@@ -20,6 +20,7 @@ The best way to spend extra inference compute (parallel samples, search against 
 - notes/items/arxiv-org-abs-2604-07494.md: Triage proposes routing each software task to a model tier by a precomputed code-health score, the worst touched file deciding, erring toward the expensive tier (proposal, no results)
 - notes/items/gh-aaif-goose-goose.md: goose's lead/worker cascade let a strong model plan the first turns, a cheaper one execute, and the strong one return after repeated failures; it was removed about eight months later with no stated reason or measured win
 
+
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
 - 2026-11-16 b18: strong-plans-cheap-implements and cheap-model-until-stall (technique) attached from FrugalEvo; statement unchanged
@@ -40,3 +41,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 b75: refined with goose; statement unchanged
 - 2026-11-17 b79: fix-structure-predicted-task-success (evidence+) attached from the issue-resolution difficulty paper; statement unchanged
 - 2026-11-17 b81: regret-against-per-task-oracle (technique) and router-beat-fixed-model-in-distribution (evidence+) attached from the Agent-as-a-Router paper; statement unchanged
+- 2026-11-17 b83: max-effort-no-gain-over-xhigh (evidence+) attached from the Artificial Analysis index; statement unchanged

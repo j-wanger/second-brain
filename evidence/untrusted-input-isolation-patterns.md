@@ -14,9 +14,12 @@ Once untrusted input is read, it must not trigger consequential actions: fix too
 - notes/items/arxiv-org-abs-2506-08837.md: the paper itself, Section 3.1: plan-then-execute, LLM map-reduce with boolean or number outputs, dual LLM with a code orchestrator passing symbols, code-then-execute; no measured numbers
 - notes/items/gh-google-research-camel-prompt-injection.md: CaMeL: the privileged model sees only the query and tool signatures; a tool-less quarantined model fills a schema the planner chose and raises an error when it lacks information
 - +1 more like these: notes/items/arxiv-org-abs-2503-18813.md (CaMeL's privileged model writes the plan as code before any tool output; a tool-less quarantined model parses untrusted text into a schema; values carry capabilities, and strict mode taints branches on untrusted data)
+- notes/items/ai-meta-com-blog-practical-ai-agent-security.md: Meta's worked cases: a browsing assistant sandboxed with no preloaded session data; an internal coder filtering untrusted content out of its context by author lineage
+
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post
 - 2026-11-16 b55: Sources line from the design-patterns paper itself; also attached as technique to untrusted-input-cannot-choose-actions
 - 2026-11-17 b71: Sources line from CaMeL
 - 2026-11-17 b72: Sources line from CaMeL
 - 2026-11-17 f-m-b71: verifier m-b71 (logs 11517, 11518): b72's CaMeL repo line and b71's CaMeL paper line restored verbatim; the paper line kept as an uncounted '+1 more' line so the body fits without loss; statement unchanged
+- 2026-11-17 b83: Sources line added from Meta's Agents Rule of Two

@@ -8,6 +8,8 @@ Rewrite the agent's shell commands through per-command filters that condense out
 
 ## Sources
 - notes/items/gh-rtk-ai-rtk.md: one CLI's filters; read, not run; the note infers trimming may drop the exact line a fix needs, which must be measured
+- notes/items/gh-vincentkoc-tokenjuice.md: tokenjuice keeps 130 per-command JSON rules (match, skip and keep regexes, head and tail counts, a larger failure window), overridable by user and project layers, and a compound command drops to the generic fallback
 
 ## History
 - 2026-11-16 b14: created from rtk
+- 2026-11-17 b83: Sources line added from tokenjuice

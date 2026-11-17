@@ -15,3 +15,4 @@ A reviewer given only a change's diff misses defects whose needed knowledge lies
 
 ## History
 - 2026-11-17 f-fix-b75: created (verifier fix-b75, log 12041): f-b74's store_gap said no idea states this, which makes the outcome new; CR-Bench line moved here from checker-sees-intent-not-code
+- 2026-11-17 b83: ai-review-gave-no-knowledge-transfer (evidence+) attached from Zhong et al.; statement unchanged

@@ -185,3 +185,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b81: refined with the Awesome Pi index (two lines); statement unchanged
 - 2026-11-17 b81: deterministic-copy-task-scoring (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b81: normalized-max-over-gold-scoring (technique) attached from the MemoryAgentBench repo; statement unchanged
+- 2026-11-17 b83: learned-predictor-near-constant (evidence+) attached from the Nudge paper; statement unchanged

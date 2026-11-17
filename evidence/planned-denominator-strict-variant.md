@@ -11,8 +11,10 @@ The denominator is all planned instances, so a missing answer scores zero. Infra
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench score.py and docs/metrics.md
 - notes/items/gh-swe-bench-swe-bench.md: an advisory, read-only infra classifier labels logs post hoc and never changes the score denominator
 - notes/items/gh-codeintegrity-ai-mutahunter.md: Mutahunter drops timeouts and crashes from the score as unexpected, so its denominator moves with test-runner noise (the case to avoid)
+- notes/items/artificialanalysis-ai-agents-coding-agents.md: three attempts per task, averaged per task then across tasks; errors, timeouts and safety blocks score zero, while missing telemetry is left out of averages
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench
 - 2026-11-16 b23: Sources line from the SWE-bench harness; statement unchanged
 - 2026-11-17 b70: Sources line added, from Mutahunter
+- 2026-11-17 b83: Sources line added from the Artificial Analysis index

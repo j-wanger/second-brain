@@ -34,6 +34,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - notes/items/gh-gastownhall-beads.md: Beads cuts capped injected memories at whole items with a banner saying how many were dropped and how to read the rest, and an unreadable store prints an unavailable banner, so empty and down look different
 - notes/items/arxiv-org-abs-2601-10112.md: a graph pasted into the prompt as 'structured metadata' is treated by agents as authoritative, per the paper (unmeasured)
 - notes/items/gh-wedow-ticket.md: a computed ready list silently hides an item whose dependency points at a missing ticket, with no warning, so a reader takes the list as complete (inferred, the case to avoid)
+- notes/items/gh-vincentkoc-tokenjuice.md: the note asks that every output cut put the exit code first, give an inline omission count and point to the raw output; keep filters that drop lines with no marker are to avoid (unmeasured)
+- notes/items/gh-vincentkoc-tokenjuice.md: a compaction footer telling the model not to rerun the command or change flags to recover omitted content blocks recovery when the cut was wrong (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -66,3 +68,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b81: overlaps relation added to summary-hides-the-gap (created from CliffCompaction); statement unchanged
 - 2026-11-17 b81: evidence-status-label-pinned (technique) attached from the Awesome Pi index; statement unchanged
 - 2026-11-17 b81: stale-ref-reported-not-refound and hit-test-before-click (technique) attached from vercel-labs/agent-browser; statement unchanged
+- 2026-11-17 b83: refined with tokenjuice; silent-compaction-cut-looked-complete (evidence+) attached; statement unchanged

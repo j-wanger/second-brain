@@ -17,3 +17,4 @@ Whether an AI tool speeds up its users is measured, not asked: randomize tasks b
 ## History
 - 2026-11-16 b62: created from METR's early-2025 developer RCT; no idea covered judging an AI tool's value by measurement rather than user perception
 - 2026-11-17 b80: refined with the agent-configuration census; statement unchanged
+- 2026-11-17 b83: review-bot-slowed-closure (evidence+) attached from the Beko case study; statement unchanged
