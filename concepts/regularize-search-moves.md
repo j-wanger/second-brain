@@ -23,6 +23,8 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - notes/items/gh-langchain-ai-deepagents.md: better-harness keeps a change if train plus holdout passes strictly rise, with the holdout hidden from the proposer; on small splits this accepts noise (the case to avoid, inferred)
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX's SEW and AFlow let a model rewrite whole workflows, changing many elements at once, so the note says a gain cannot be traced to one (the case to avoid, unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE drops a prompt only if a no-costlier one shares 8+ scored samples with it and beats it on a paired bootstrap lower bound; other pairs stay undecided; held-out gain not significant
+- notes/items/arxiv-org-abs-2511-12884.md: since context files grow by accretion, give the search a mutation operator that deletes a section beside additions (unmeasured)
+- notes/items/arxiv-org-abs-2604-19821.md: JTPRO merges each draft into the best instructions with a model that never deletes a rule unless contradicted, a growing playbook (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -54,3 +56,5 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-16 b60: refined with Deep Agents; statement unchanged
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
+- 2026-11-17 b70: refined with Agent READMEs; statement unchanged
+- 2026-11-17 b70: refined with JTPRO; statement unchanged

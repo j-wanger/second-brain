@@ -9,6 +9,8 @@ A multi-agent coding paper describes test errors fed back to the programmer, but
 ## Sources
 - notes/items/arxiv-org-abs-2312-13010.md: read from src/programmer_humaneval.py and test_executor; inferred
 - conflicts with: agentcoder-loop-rounds-added-points
+- notes/items/gh-huangd1999-agentcoder.md: the HumanEval path resends the identical prompt; the only feedback formatter, fix_bug in the MBPP path, is never called
 
 ## History
 - 2026-11-16 b55: created, from the AgentCoder paper note
+- 2026-11-17 b70: Sources line added, from the AgentCoder repo

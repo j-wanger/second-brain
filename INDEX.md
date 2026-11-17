@@ -3,6 +3,7 @@
 18 problem hubs, 218 ideas, 4531 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 18 problem hubs, 217 ideas, 4483 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 18 problem hubs, 218 ideas, 4533 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
+18 problem hubs, 217 ideas, 4507 evidence items. Each idea: slug: statement [evidence: count attached]. Indent = child idea; (x: hub) = parent sits in another hub. Read a file in full before deciding.
 
 ## agent-changes-what-steers-it
 When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.
@@ -19,7 +20,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 ## agent-misuses-its-tools
 An agent picks the wrong tool, passes malformed arguments, floods its context with tool output, or misreads what the output says.
 
-- tool-interface-is-context: A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts. [evidence: 37]
+- tool-interface-is-context: A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts. [evidence: 40]
   - consolidate-tools-by-task: Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools distract the agent. [evidence: 7]
 
 ## agent-oversteps-its-limits
@@ -83,6 +84,7 @@ When test ground truth is decided after the fact or checked at one moment, you c
 - evaluate-memory-over-time: Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale. [evidence: 5]
 - label-independent-of-compared-systems: Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared. [evidence: 9]
 - planted-ground-truth: Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly. [evidence: 66]
+- planted-ground-truth: Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly. [evidence: 74]
 - also relevant: separate-retrieval-from-use
 
 ## memory-recall-misses
@@ -110,6 +112,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - count-feedback-rounds: Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth. [evidence: 18]
 - check-the-scoring-instrument: The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record. [evidence: 215]
 - cost-beside-accuracy: Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy. [evidence: 142]
+- cost-beside-accuracy: Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy. [evidence: 138]
 - count-feedback-rounds: Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth. [evidence: 19]
 - count-only-held-work: When agents file the work, edit the checks and merge, merge counts overstate progress. Count a change only once an evaluator the agents cannot edit judges it correct, after a fixed audit window. [evidence: 3]
 - error-analysis-before-evaluators: Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain. [evidence: 26]
@@ -123,6 +126,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - judge-run-monitors-within-task: A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty. [evidence: 10]
 - measure-tool-benefit-not-perceived: Whether an AI tool speeds up its users is measured, not asked: randomize tasks between with and without it, and time them. Users' own sense of benefit can be wrong in sign and survive the experience. [evidence: 2]
 - no-weighted-composite-score: Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another. [evidence: 37]
+- no-weighted-composite-score: Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another. [evidence: 40]
 - obligations-before-prohibitions: Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition. [evidence: 20]
 - open-output-over-multiple-choice: Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes. [evidence: 1]
 - pass-on-one-platform-not-another: A pass on one platform does not show the code works on another: a wrong form can be valid where it was checked and fail only on the target. Check on each target, or make the local platform fail alike. [evidence: 4]
@@ -151,7 +155,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - test-model-output-readers-with-real-shapes: Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake responses in its tests should keep real response shapes at the real binding. [evidence: 11]
 - test-under-users-conditions: Do not stop flakes by making the test environment kinder than the users' (a warm cache, a filesystem lacking a failure mode): CI then stops seeing failures users still hit. Inject the hard condition in tests instead. [evidence: 1]
 - trivial-baseline-beside-skewed-scores: When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate. [evidence: 8]
-- understanding-not-editing-limits-agents: A coding agent's difficulty tracks how much code it must read and understand more than how much it edits, so lines edited is a poor gauge of task difficulty. The measured link to failure is weak so far. [evidence: 4]
+- understanding-not-editing-limits-agents: A coding agent's difficulty tracks how much code it must read and understand more than how much it edits, so lines edited can be a poor gauge of task difficulty. The measured link to failure is weak so far. [evidence: 7]
 - also relevant: behaviour-coverage-against-intent, checker-states-input-domain, coverage-then-selection, grader-surfaces-uncertainty, judge-grader-on-anchor-not-downstream, label-independent-of-compared-systems, measure-checker-on-a-panel, record-harness-version, regularize-search-moves, required-set-from-pinned-source, rescore-earlier-tasks-after-evolving
 
 ## missing-information
@@ -165,6 +169,8 @@ When the information an agent needs was never given or the request is ambiguous,
 - agents-fall-back-on-shared-defaults: Where the code holds no precedent to copy, coding agents fall back on their own implementation defaults, and agents from different providers share the same ones. [evidence: 1]
 - build-on-what-the-workspace-holds: When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it often guesses and constructs its own state instead. [evidence: 29]
 - give-the-located-target: When an edit's target can be located in advance, give the agent its exact location and extent, not only an instruction. Agents often know what to do but miss where it is or where it ends. [evidence: 15]
+- build-on-what-the-workspace-holds: When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it often guesses and constructs its own state instead. [evidence: 30]
+- give-the-located-target: When an edit's target can be located in advance, give the agent its exact location and extent, not only an instruction. Agents often know what to do but miss where it is or where it ends. [evidence: 14]
 - notify-owner-only-when-needed-or-ended: An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles. [evidence: 1]
 - same-model-swarms-fail-together: Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy barely change this; the model does. [evidence: 10]
 - scope-permission-wording: State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules. [evidence: 2]
@@ -179,9 +185,9 @@ When the information an agent needs was never given or the request is ambiguous,
 ## repeated-mistakes
 When an agent has failed, been corrected, or solved a similar task before, it repeats the same mistake or re-derives the same fix.
 
-- enforce-advice-at-action-points: An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back. [evidence: 157]
+- enforce-advice-at-action-points: An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back. [evidence: 158]
 - (self-correction-needs-external-signal: unchecked-verdicts)
-  - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 88]
+  - feedback-names-the-failure: The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number. [evidence: 90]
 - fix-the-class-at-a-shared-point: When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived. [evidence: 7]
 - freeze-accepted-stages: In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing. [evidence: 5]
 - (capture-now-organize-later: store-fills-with-the-wrong-things)
@@ -215,6 +221,9 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - search-memory-as-tested-factors: When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form. [evidence: 11]
 - search-on-denser-proxy: When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end. [evidence: 8]
 - select-changes-with-the-deployed-agent: A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge. [evidence: 35]
+- search-memory-as-tested-factors: When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form. [evidence: 10]
+- search-on-denser-proxy: When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end. [evidence: 9]
+- select-changes-with-the-deployed-agent: A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge. [evidence: 34]
 - state-task-rules-in-the-seed: A prompt optimizer rarely invents a task rule that the seed prompt does not state. Write such rules into the seed rather than relying on search to find them. [evidence: 1]
 - steer-stalls-with-questions: A stalled agent can lack direction, a hypothesis about where the remaining gap is, rather than information. A short question carrying no answer, asked at a decision point such as a plateau or a claimed limit, can supply it. [evidence: 4]
 - write-tools-during-the-task: Instead of searching offline for a better harness, prompt the agent to write small task-specific tools while it works, reminding it after each tool result. Whether this helps depends on the model: weak models can loop on tool-making. [evidence: 5]
@@ -238,7 +247,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
   - checks-judged-by-action: Applied to checks: count a finding nobody acts on as a false positive, whether or not it is technically right. Track that rate per check, and reword, demote or retire checks whose findings go unacted. [evidence: 104]
   - exceptions-retire-by-check: An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover. [evidence: 46]
   - gate-writes-by-expected-lifespan: The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything. [evidence: 2]
-  - record-why-each-instruction-exists: Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not. [evidence: 10]
+  - record-why-each-instruction-exists: Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not. [evidence: 11]
 - also relevant: induce-routines-from-successes, knowledge-moves-between-layers, search-from-an-archive, write-provenance-gate
 
 ## unattributed-results
@@ -273,6 +282,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - green-steps-or-the-agent-cheats: When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change. [evidence: 12]
 - grow-the-harness-from-agent-asks: Build the harness an agent checks its work with (tools to run and test code, context on booting it, rules) as needs appear: ask the agent in real sessions what it needs, and build each ask, not all up front.
 - independent-verifier: Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early. [evidence: 146]
+- independent-verifier: Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early. [evidence: 144]
   - agree-done-before-work: Applied to defining done: before work starts, the maker proposes what done means and how it will be checked, and the checker reviews it until both agree in writing. The checker then grades against that agreement. [evidence: 5]
   - checker-sees-intent-not-code: A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help. [evidence: 42]
     - brief-generators-by-fault-family: Applied to briefing a test or input generator: per fault family, say why it survives and what input exposes it, plus the input limit correct code survives. In one study this beat a plain prompt; concrete faults did no better. [evidence: 3]
@@ -288,6 +298,8 @@ When the agent that did the work, or an unaudited model judge, decides whether i
   - judge-criteria-over-judge-model: Applied to a model judge: in one study, criteria written by a strong model with the repository in view made judging more accurate and stable, while the judge model mattered little. Spend the strong model on the criteria. [evidence: 8]
   - measure-checker-on-a-panel: Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass. [evidence: 253]
     - behaviour-coverage-against-intent: Applied to judging a test suite: list the behaviours its intent documents and check that some test validates each one. Line coverage and mutation score grade against the code, so a suite can max both and leave behaviours untested. [evidence: 10]
+  - measure-checker-on-a-panel: Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass. [evidence: 253]
+    - behaviour-coverage-against-intent: Applied to judging a test suite: list the behaviours its intent documents and check that some test validates each one. Line coverage and mutation score grade against the code, so a suite can max both and leave behaviours untested. [evidence: 13]
     - check-new-tests-for-flakiness: Applied to admitting a new test: run it several times, under load, before it counts as a check. Most flaky tests are flaky from the commit that adds them, so one green run lets them in. [evidence: 5]
     - judge-grader-on-anchor-not-downstream: Applied to a grader that drives an agent's learning: judge it on locked labelled items it never reads, not by how much the agent improves. Learning loops tolerate bad grades, so a grader passing everything can look as good. [evidence: 4]
   - self-correction-needs-external-signal: When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons. [evidence: 53]
@@ -329,6 +341,7 @@ When a model call does work that code, or idle time before the question, could d
 - coverage-then-selection: Extra samples raise coverage, the chance that some sample is right, but the result depends on a selector picking it without the hidden tests. Measure coverage and selection separately; an oracle pick overstates what ships. [evidence: 4]
 - deliver-before-the-human-acts: An automated fix or answer for a person has value only if it arrives before they start doing the work themselves. Measure how soon they act after the trigger, and keep the agent's latency under it. [evidence: 2]
 - deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 156]
+- deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 155]
   - answers-code-reads-go-through-typed-tools: When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure. [evidence: 52]
 - deterministic-baseline-first: Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step. [evidence: 153]
   - answers-code-reads-go-through-typed-tools: When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure. [evidence: 53]

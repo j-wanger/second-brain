@@ -25,6 +25,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - notes/items/gh-fallow-rs-fallow.md: a tool's 0-100 health score is not a fitness signal, since its weighting is the authors' choice and not tied to the outcome selected for (unmeasured)
 - notes/items/arxiv-org-abs-2604-08455.md: KnowU-Bench keeps three proactive rates apart (acts when it should, stays silent when it should, stops after rejection), since one blended score hides opposite failure profiles
 - notes/items/arxiv-org-abs-2609-32662.md: AsynCodeBench separates whether agents' pieces fit together (arcs resolved) from final test pass rate, which mixes coding skill with integration
+- notes/items/arxiv-org-abs-2401-04621.md: report debugging results split by bug kind, since feedback that helps only shallow bugs is averaged away in one score (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -62,3 +63,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b57: refined with fallow; statement unchanged
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with AsynCodeBench; statement unchanged
+- 2026-11-16 b70: refined with DebugBench; statement unchanged

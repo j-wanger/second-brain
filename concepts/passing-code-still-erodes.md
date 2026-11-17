@@ -32,6 +32,8 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: pass/fail rewards do not punish poor structure, so nothing pushes against bad design (unmeasured)
 - notes/items/knip-dev-features-production-mode.md: code reached only by a builder's own tests counts as dead surface, a cheap deterministic measure of agent-built code (proposal, unmeasured)
 - notes/items/arxiv-org-abs-2601-20109.md: the study's claim that merge success hides a second axis; it counts new static-analyzer issues on merged agent bug-fix PRs, normalized by churn
+- notes/items/gh-arieslab-jnose.md: JNose's per-smell syntax-tree checks (assertion roulette, eager test, duplicated setup) could grade test design deterministically beside the kill score; one visitor class per smell, one row per instance with line range (unmeasured)
+- notes/items/gh-jhonatanmizu-snuts-js.md: SNUTS.js's 15 detectors, each a pure function from syntax tree to line ranges with its own fixture test, suggest a small smell check logged beside the mutant-kill score on every test-designer output (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -69,3 +71,5 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-16 b64: batch-fix-degraded-health-more (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b64: complexity-smells-predict-fix-cost (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b66: refined with the post-merge quality study of agent PRs; statement unchanged
+- 2026-11-17 b70: refined with JNose; statement unchanged
+- 2026-11-17 b70: refined with SNUTS.js; statement unchanged

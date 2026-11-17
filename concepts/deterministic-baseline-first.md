@@ -32,6 +32,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-cryer-agent-eval.md: agent-eval orders assertions cheap and deterministic first (output match, tool called, turns, cost, exit code, file-count cap); the LLM judge is one more assertion (unmeasured)
 - notes/items/gh-peteromallet-desloppify.md: a model-judged subjective pool carries 75% of the overall code-quality score, with anti-gaming patches around that choice (the case to avoid, unmeasured)
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: agent-scan judges tool descriptions with a remote closed classifier after running the servers it scans, rather than a local deterministic rule (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2511-12884.md: start with mechanical context rules whose adherence code can count; an indent rule's violating lines fell from 60.8% to 11.0% (two cases, no control)
+- notes/items/gh-chenyi6758-source-mutest.md: mutest's optional model judge of each generated test runs before the empirical check that decides the same question deterministically and for free (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -157,3 +159,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-16 b69: refined with Desloppify; statement unchanged
 - 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged
+- 2026-11-17 b70: refined with Agent READMEs; statement unchanged
+- 2026-11-17 b70: refined with mutest; statement unchanged

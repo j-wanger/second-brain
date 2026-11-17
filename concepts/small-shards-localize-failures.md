@@ -25,6 +25,8 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/arxiv-org-abs-2610-21914.md: the CodeHealth study's authors recommend keeping refactoring in its own change and giving a fix pass no code-quality target, after batch fixes degraded health more than improved it (unmeasured as a rule)
 - notes/items/docs-mergify-com-merge-queue-two-step.md: a merge queue tests several queued changes in one run and, on failure, bisects into cumulative prefixes, recursing into the first failing part with a cap on rounds
 - bound: notes/items/docs-mergify-com-merge-queue-two-step.md: a bisection that re-runs only the previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that
+- notes/items/gh-chenyi6758-source-mutest.md: mutest deletes the whole generated test file when one test fails on the original, discarding good tests; per-test checks would be cheaper (the case to avoid; unmeasured)
+- notes/items/gh-huangd1999-agentcoder.md: AgentCoder scores each build pass or fail per whole test set, so one wrong assert discards nine good ones and tester error mixes with builder error; grade per assert (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -48,3 +50,5 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 b64: bundled-ci-change-two-fail-open-bugs (evidence+) attached from the Zed CI refactor study; statement unchanged
 - 2026-11-16 b65: overlaps relation to the new idea small-diffs-for-review; statement unchanged
 - 2026-11-16 b65: refined and bounded with Mergify's two-step CI docs; statement unchanged
+- 2026-11-17 b70: refined with mutest; statement unchanged
+- 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged

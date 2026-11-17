@@ -13,6 +13,10 @@ Applied to judging a test suite: list the behaviours its intent documents and ch
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-10417.md: bFinder extracts expected behaviours from each method's Javadoc and code and maps each test to the behaviours it validates; untested behaviours are the set difference
+- notes/items/arxiv-org-abs-2408-01894.md: AutoE2E scores generated end-to-end tests by feature coverage, the share of ground-truth user features, each an ordered chain ending in a visible outcome, that some test exercises
+- bound: notes/items/arxiv-org-abs-2408-01894.md: exercising every feature or clause is not fault detection, since a test can cover each step and assert nothing; keep mutant kill as the main score (unmeasured)
 
 ## History
 - 2026-11-16 b56: created from Beyond Coverage and Kill Scores; a child of measure-checker-on-a-panel, since it adds a measure against intent rather than against candidates
+- 2026-11-16 b70: refined with AutoE2E; statement unchanged
+- 2026-11-16 b70: bound line added from AutoE2E
