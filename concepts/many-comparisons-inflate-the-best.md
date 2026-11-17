@@ -26,6 +26,8 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/evanmiller-org-sequential-ab-testing-html.md: the note warns that several one-change variants each tested against one champion are several tests, so alpha is divided by the variant count (unmeasured)
 - notes/items/evanmiller-org-sequential-ab-testing-html.md: the note links peeking to reruns: retrying until the wanted outcome appears inflates it, so reruns stay a fixed, capped number of looks and N is never extended (inferred)
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX's MAP-Elites keeps a config after one noisy score, with no repeat or significance test, which the note says admits lucky configs (the case to avoid, unmeasured)
+- notes/items/gh-cryer-agent-eval.md: blocking when either McNemar or a bootstrap interval fires gives two chances at a false positive, so the real alpha exceeds the stated 0.05; keep one pre-registered test (unmeasured)
+- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE tests many pairs each generation with per-pair percentile bootstrap intervals and no correction; the authors note no simultaneous or anytime-valid guarantee
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -55,3 +57,5 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b67: refined with Evan Miller's sequential A/B testing post; statement unchanged
 - 2026-11-16 b67: refined with Evan Miller's sequential A/B testing post; statement unchanged
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
+- 2026-11-16 b68: refined with agent-eval; statement unchanged
+- 2026-11-17 b68: refined with PACE; statement unchanged

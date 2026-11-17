@@ -23,6 +23,7 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - notes/items/arxiv-org-abs-2604-20779.md: 100 gold labels: pushback judge 0.74 (four-class) against human kappa 0.83; humans agreed on session success only at ICC 0.50
 - notes/items/arxiv-org-abs-2605-29442.md: human checks: extraction precision 0.93, annotation 0.82, weakest on cause (0.72) and damage (0.64)
 - notes/items/arxiv-org-abs-2503-13657.md: MAST o1 failure-mode annotator: 94% accuracy, kappa 0.77 against humans, 0.79 on two unseen systems
+- notes/items/gh-cryer-agent-eval.md: agent-eval scores its LLM judge against a human-labelled golden set: accuracy, Cohen's kappa, FPR and FNR
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -44,3 +45,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-16 b42: source added from SWE-chat
 - 2026-11-16 b42: source added from the coding-agent misalignment study
 - 2026-11-16 b50: Sources line from MAST; statement unchanged
+- 2026-11-16 b68: Sources line from agent-eval

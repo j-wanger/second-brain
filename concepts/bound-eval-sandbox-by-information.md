@@ -24,6 +24,7 @@ Applied to the eval environment: decide what information the question permits an
 - notes/items/gh-smol-machines-smolvm.md: networking off by default, egress only to listed hosts, LAN and cloud metadata blocked, so the machine record states what was reachable
 - notes/items/arxiv-org-abs-2601-20404.md: a local model wrote each task from the merged PR's diff, which can leak the answer into the prompt; acceptable for a cost study, not for scoring correctness (unmeasured)
 - notes/items/gh-anthropics-claude-agent-sdk-python.md: leaving the SDK's setting_sources unset lets user-level memory and rules load into a graded run's context; the note sets it explicitly (inferred default)
+- notes/items/gh-microsoft-swe-bench-live.md: SWE-bench-Live forbids future commits and fetching the PR, enforced only by human review of submitted trajectories, while reusing an image built at a later commit may carry later git history (inferred; the case to avoid)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -80,3 +81,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-16 b63: benchmark-harness-leaks-found (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-16 b67: refined with the AGENTS.md efficiency paper; statement unchanged
 - 2026-11-16 b67: refined with the Claude Agent SDK for Python; statement unchanged
+- 2026-11-17 b68: refined with SWE-bench-Live; statement unchanged

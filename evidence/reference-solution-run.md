@@ -19,6 +19,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - notes/items/arxiv-org-abs-2507-02825.md: ABC II.7-II.8
 - notes/items/gh-benchflow-ai-skillsbench.md:
 - notes/items/gh-egnaro9-evalmut.md: green baseline before mutating
+- notes/items/gh-malusamayo-crbugbench.md: each task ships an oracle review restating the ground truth, only to check the grading wiring scores 1.0
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -37,3 +38,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 f-b27: Sources line from evalmut, merged from green-baseline-before-mutating (verifier b27, log 3531): the same known-good-run control; statement unchanged
 - 2026-11-16 f-b27: arxiv-org-abs-2610-36952 Sources gloss shortened for room (wording only)
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
+- 2026-11-17 b68: Sources line from CRBugBench

@@ -17,6 +17,7 @@ Before trusting a paired test of a variant, run the current system against itsel
 - notes/items/gh-allenai-signal-and-noise.md: proposed: k champion repeats as noise term; untested
 - notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md: proposed: per-cell flip rate over k unchanged runs
 - notes/items/vercel-com-blog-agents-md-outperforms-skills-in-our-agent-evals.md: three A/A batches set the noise floor before the A/B wording test, judged by Fisher's exact test
+- notes/items/gh-lloydjf-ratchet.md: each contested pair is replayed once with the unchanged parent skill; if that control also diverges, the pair passes as a noisy task
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -29,3 +30,4 @@ Before trusting a paired test of a variant, run the current system against itsel
 - 2026-11-16 b19: Sources line added from the prompt-search null-result paper; older Sources lines shortened for room, content kept
 - 2026-11-16 b20: Sources line from the signal-and-noise repo
 - 2026-11-16 b25: Sources line from Thinking Machines' nondeterminism post; one earlier gloss shortened for room
+- 2026-11-17 b68: Sources line from Ratchet

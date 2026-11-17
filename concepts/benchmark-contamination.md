@@ -19,6 +19,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-evalplus-evalplus.md: HumanEval+ and MBPP+ are widely published, so contamination is likely for current models (inferred, unmeasured)
 - notes/items/gh-stryker-mutator-stryker-js.md: models have read public mutation-operator tables, so tests can be tuned to the known operators; plant bugs outside them rather than score on a public tool's mutants (inferred)
 - notes/items/arxiv-org-abs-2506-12286.md: The SWE-Bench Illusion compares probe success on SWE-bench Verified with newer issues and outside repos; the authors infer recall from the gaps and cannot separate it from learned common patterns
+- notes/items/gh-multi-swe-bench-multi-swe-bench.md: Multi-SWE-bench's PRs, issues and test patches are public since April 2025, so the note infers newer models have seen them and prefers freshly planted bugs (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -36,3 +37,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-16 b27: refined with EvalPlus; statement unchanged
 - 2026-11-16 b28: refined with StrykerJS; statement unchanged
 - 2026-11-16 b67: refined with The SWE-Bench Illusion; statement unchanged
+- 2026-11-17 b68: refined with Multi-SWE-bench; statement unchanged

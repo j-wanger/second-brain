@@ -8,6 +8,8 @@ On later pushes, review only the change since the last reviewed state and carry 
 
 ## Sources
 - notes/items/cognition-com-blog-multi-agents-working.md: Devin Review docs; unmeasured
+- notes/items/gh-google-elephant-goldfish-model.md: a zero-findings exit never converged because fresh reviewers re-raise contested findings; the note proposes confirming only the change since the last round
 
 ## History
 - 2026-11-16 b52: created from Cognition's multi-agents-working post
+- 2026-11-17 b68: Sources line from Elephant-Goldfish Model

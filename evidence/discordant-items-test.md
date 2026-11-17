@@ -18,6 +18,7 @@ For two systems scored on the same items, test only the discordant items (one ri
 - notes/items/arxiv-org-abs-2610-10263.md: exact McNemar with Holm across agents on matched sequential and parallel runs
 - notes/items/arxiv-org-abs-2602-07900.md: exact McNemar tests on paired per-task outcomes between prompt variants
 - notes/items/neurips-cc-virtual-2026-169590.md: reports discordant pairs and an exact paired McNemar test on about 90 tasks
+- notes/items/gh-cryer-agent-eval.md: agent-eval's merge gate replays one case suite on base and PR and runs exact McNemar on the flipped cases; unmeasured
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -33,3 +34,4 @@ For two systems scored on the same items, test only the discordant items (one ri
 - 2026-11-16 b27: Sources line from the independent verifier study; one earlier gloss tightened to fit the body cap
 - 2026-11-16 b43: Sources line from the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b50: Sources line from the agent-written tests study; statement unchanged
+- 2026-11-16 b68: Sources line from agent-eval

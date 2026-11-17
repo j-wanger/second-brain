@@ -24,6 +24,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: one goal metric (P75 time in review) paired with one guardrail (eyeball time), because speed can come from less scrutiny
 - notes/items/arxiv-org-abs-2603-17973.md: TDAD: coding agents are scored on whether they resolve the issue, so pass-to-pass regressions are measured as the guard beside resolution
 - notes/items/gh-zhen-bo-smell-check.md: smell-free tests are not tests that catch bugs; a designer could game smell counts while missing bugs, so bugs caught stays the primary score (unmeasured)
+- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE's no-oracle-leak test flips hidden cells in a copy it then discards, so both policy calls see identical state and the test cannot fail (code reading; the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -52,3 +53,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
 - 2026-11-16 b54: lint-tests-that-check-nothing (technique) attached from eslint-plugin-jest; statement unchanged
 - 2026-11-16 b57: refined with smell-check; statement unchanged
+- 2026-11-17 b68: refined with PACE; statement unchanged

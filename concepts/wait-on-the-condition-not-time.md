@@ -17,6 +17,8 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - notes/items/arxiv-org-abs-2603-25226.md: web test agents mistook transient rendering delays and async updates for failures, tied to rarely using the wait tool; the prompt called any deviation a FAIL with no waiting rule (authors' trace reading, unmeasured)
 - bound: notes/items/gh-testing-library-dom-testing-library.md: a polling wait on a condition with a default timeout can still hide timing bugs, so a grader needs deterministic timing rather than a condition wait (the note's opinion, unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-92264.md: raising the stall timeout hides the symptom and disables real stall detection (unmeasured)
+- notes/items/gh-e2b-dev-e2b.md: sandbox start gated on a ready command, not a delay (unmeasured)
+- notes/items/gh-nodejs-node-pull-63361.md: a deflake swapped interval and sleep for a listener on a line the fixture already prints; validated locally only
 
 ## History
 - 2026-11-16 f-b35: created (verifier b35, log 4795): no idea covered tests that wait on time instead of the produced state; time-bound-measures-the-platform holds only process launches; async-wait-leads-flake-causes moved here
@@ -29,3 +31,5 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-16 b55: refined, Implementations line from WebTestBench
 - 2026-11-16 b57: bound from DOM Testing Library; statement unchanged
 - 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged
+- 2026-11-16 b68: refined with E2B; statement unchanged
+- 2026-11-17 b68: refined with Node PR 63361; statement unchanged

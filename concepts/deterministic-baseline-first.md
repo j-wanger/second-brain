@@ -29,6 +29,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: AgentRx synthesizes constraints and writes an auditable violation log in code, then lets an LLM localize the failure (survey summary)
 - notes/items/gh-acoyfellow-write-judge.md: the judge's labels come from a regex rule, so the rule is the inferred ceiling the model approximates; run the rule as the guard (inferred, no receipt compares them)
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover splices each model-written test in and keeps it only if the test command passes and coverage strictly rises, rolling the file back otherwise
+- notes/items/gh-cryer-agent-eval.md: agent-eval orders assertions cheap and deterministic first (output match, tool called, turns, cost, exit code, file-count cap); the LLM judge is one more assertion (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -151,3 +152,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-16 b66: refined with write-judge; statement unchanged
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
+- 2026-11-16 b68: refined with agent-eval; statement unchanged

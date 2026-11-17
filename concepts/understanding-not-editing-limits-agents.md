@@ -12,6 +12,8 @@ A coding agent's difficulty tracks how much code it must read and understand mor
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-10610.md: count Read and Analyze tool calls before the first edit, per run, as a cheap trace diagnostic from rules on tool names (the note's inference, unmeasured)
+- notes/items/gh-multi-swe-bench-multi-swe-bench.md: the note judges that issue tasks in big repos such as svelte and material-ui measure repository navigation more than the capability under test (unmeasured)
 
 ## History
 - 2026-11-16 b63: created from CABRA (Code Understanding is a Bottleneck for Coding Agents); no idea covered what makes a coding task hard for agents
+- 2026-11-17 b68: refined with Multi-SWE-bench; statement unchanged

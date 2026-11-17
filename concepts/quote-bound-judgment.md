@@ -22,6 +22,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/arxiv-org-abs-2607-26819.md: RepoComplianceBench runs a mechanical pass first, then an LLM judge with per-rule rubrics whose answers cite trajectory evidence and fail closed
 - notes/items/arxiv-org-abs-2607-27080.md: MemSecBench gives the judge a per-checkpoint evidence pack; it may cite only admissible evidence IDs, and code gates admissibility, ordering and completeness
 - notes/items/arxiv-org-abs-2608-18167.md: proposed by the note: a must-fix finding stands unless the rebuttal cites code or a test run that refutes it, so a confident uncited rebuttal cannot make a reviewer drop a real bug (unmeasured)
+- notes/items/gh-google-elephant-goldfish-model.md: an author contesting a review finding must cite a file the reviewer could read; counter-evidence outside those files goes to the human (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -54,3 +55,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 f-fix-b43: 2607-03100 entry added as the 9th Implementations line, uncounted (verifier fix-b43, log 6880), and its descriptive pipeline comparison as a context line in place of the dropped finding grounded-judge-traded-recall-for-precision (verifier fix-b43, log 6881); statement unchanged
 - 2026-11-16 f-m-b47b: lines reordered to fit the cap with every uncounted line at 30 words or fewer (verifier m-b47b; the df40e62 shortest-first reorder had no log or History line): the +8 count line moved into the first 8 so TestHelix and NeurIPS 172912 (33 words each) are counted; RepoComplianceBench and MemSecBench placed after it; text unchanged
 - 2026-11-16 b64: refined with Qiu and Gill's Adversarial Review paper; uncited-critic-confirmed-fabrications (evidence+), critic-disagrees-with-citation-or-concern and uncited-disagreement-downgraded (technique) attached; statement unchanged
+- 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged

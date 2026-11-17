@@ -9,7 +9,9 @@ Seed a redactor with real values from the owner's own data (databases, fixtures,
 ## Sources
 - notes/items/gh-lemonadesaltbagel-veil.md: veil's known-value detector and git source; bots and AI co-authors are skipped
 - notes/items/blog-gitguardian-com-the-state-of-secrets-sprawl-2026.md: before copy-out of a sandbox holding a live model API key, exact-match the injected key values against every copied-out file and record; no pattern library, no false positives (proposed, not built)
+- notes/items/gh-gitleaks-gitleaks.md: the note's proposal: for a sandbox's known keys, search copy-out and transcript for each value plus its base64, hex and percent-encoded forms
 
 ## History
 - 2026-11-16 b46: created from veil
 - 2026-11-16 b63: Sources line from GitGuardian's 2026 secrets sprawl report
+- 2026-11-16 b68: Sources line from gitleaks

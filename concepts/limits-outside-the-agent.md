@@ -37,6 +37,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/anthropic-com-engineering-managed-agents.md: a session can carry a hard cost budget set by the caller; at the limit it goes idle with stop reason budget_reached (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-92264.md: a parked worker runs no timers and holds notifications, so a park defeats a timer wake and a notification wake together; the wake must live outside that process (inferred)
 - notes/items/arxiv-org-abs-2606-00198.md: BAGEN finds models' own finish estimates optimistic and late to recognise failure, so the note rests stop decisions on a deterministic cap or independent judge unless a false-abort rate is measured (inferred)
+- notes/items/gh-e2b-dev-e2b.md: E2B sets a hard sandbox lifetime at create time, capped by plan, rather than a watchdog added later, which bounds a stuck agent run (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -116,3 +117,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b65: refined with the Claude Code idle-session park issue; statement unchanged
 - 2026-11-16 f-b62: Ralph supervisor line, moved from the dropped technique restart-on-silence-or-context-errors (verifier b62, log 9597); statement unchanged
 - 2026-11-16 b67: refined with BAGEN; statement unchanged
+- 2026-11-16 b68: refined with E2B; statement unchanged

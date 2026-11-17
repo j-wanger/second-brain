@@ -21,6 +21,7 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - notes/items/gh-openai-symphony.md: workspaces persist across retries, which suits a product but in an experiment leaks state between attempts (the note's reading; the case to avoid)
 - notes/items/gh-smol-machines-smolvm.md: warm one machine, park it at a ready point, and branch many identical live children from that frozen checkpoint, each on private disk overlays
 - bound: notes/items/gh-smol-machines-smolvm.md: a live RAM fork resumes the source's running processes, so state the warm-up left in memory reaches every variant; for scoring, boot each variant fresh from a frozen disk (unmeasured)
+- notes/items/gh-e2b-dev-e2b.md: E2B forks many sandboxes from one warmed sandbox, so every variant starts from identical prepared state; worth it only once setup time is shown to matter (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -33,3 +34,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-16 b21: refined with container-use; statement unchanged
 - 2026-11-16 b22: refined with Symphony; statement unchanged
 - 2026-11-16 b63: refined with smolvm; statement unchanged
+- 2026-11-16 b68: refined with E2B; statement unchanged

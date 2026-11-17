@@ -44,6 +44,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/arxiv-org-abs-2604-08455.md: the hybrid grader's model judge returns 0.5 on judge error, a silent fallback score (the case to avoid)
 - notes/items/arxiv-org-abs-2605-22534.md: a study of agent PRs labels each rejection agent fault, project or environment cause, or unknown, since a merge or rejection label says little about the agent
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX scores any exception during a run as 0.0, the same as a wrong answer, so a harness crash reads as a weak candidate (the case to avoid)
+- notes/items/gh-google-elephant-goldfish-model.md: a reviewer that failed twice is recorded as not run, never as zero findings, and makes the round unclean (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -146,3 +147,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
 - 2026-11-16 b66: refined with the agent-PR merge and rejection study; statement unchanged
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
+- 2026-11-17 b68: refined with Elephant-Goldfish Model; statement unchanged
