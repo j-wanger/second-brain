@@ -19,6 +19,8 @@ Applied to work longer than one context window: an outside list of small units w
 - notes/items/ghuntley-com-ralph.md: repomirror's fresh-process loop made about 1,100 commits across six ports for under $800 (field report; quality unmeasured)
 - notes/items/gh-gastownhall-beads.md: Beads replaces markdown TODO plans with an issue database plus dependency edges; the agent asks for unblocked work, claims an item and closes it, with blocked state recomputed on every write (no outcome evaluation)
 - notes/items/gh-automazeio-ccpm.md: CCPM keeps numbered task files with status and depends_on frontmatter, synced to issues, so any session, agent or human can pick up a task (unmeasured)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: vendor docs give the multisession pattern: initializer writes a progress log, feature checklist and startup-script pointer; each session reads them first, updates the log before ending, marks a feature done only after end-to-end verification (unmeasured)
+Implementations
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -28,3 +30,5 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-16 f-b62: loop-agents-declared-done-demos-failed attached as evidence- (Ralph loop agents declared ports done while demos failed), so the statement drops 'or declares done early', which the loop did not prevent; repomirror line moved here from the dropped finding fresh-loop-ports-cheap (verifier b62, logs 9599, 9600)
 - 2026-11-17 b72: refined with Beads; statement unchanged
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
+- 2026-11-17 b74: ready-list-from-dependency-graph (technique) attached from tk (wedow/ticket); statement unchanged

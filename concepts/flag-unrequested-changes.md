@@ -20,3 +20,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-17 f-b66: statement and name reworded to what the source states (verifier b66, log 10247): 'a passing task hides them' and 'beside the pass result' were not in this source
 - 2026-11-17 b72: refined with NP-Bench; statement unchanged
+- 2026-11-17 b74: agents-over-modify-against-gold (evidence+) and edit-size-ratio-to-reference (technique) attached from the SWE-bench Verified patch audit; statement unchanged

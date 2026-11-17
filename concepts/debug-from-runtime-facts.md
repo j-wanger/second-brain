@@ -20,3 +20,4 @@ Applied to debugging: give the model what the code actually did, such as variabl
 - 2026-11-16 b49: created from LDB; self-correction-needs-external-signal is the general case, this adds runtime facts in checkable pieces
 - 2026-11-16 b53: refined with the LDB repo; statement unchanged
 - 2026-11-16 f-b53: runtime-trace-beat-no-debugger dropped as a copy of runtime-trace-repair-gain (verifier b53, log 7974); statement unchanged
+- 2026-11-17 b74: pdb-tool-raised-strong-models (evidence+ and evidence-: hurt GPT-4o), pdb-no-gain-on-simple-functions (evidence-) and debugger-as-persistent-agent-tool (technique) attached from debug-gym; statement unchanged, since it prescribes what to give, not that it always helps

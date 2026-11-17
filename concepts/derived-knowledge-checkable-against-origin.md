@@ -91,3 +91,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b71: refined with Go's generated-code convention; statement unchanged
 - 2026-11-17 b72: refined with Beads; statement unchanged
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b74: store-one-direction-derive-reverse (technique) attached from tk (wedow/ticket); statement unchanged
+- 2026-11-17 b74: evidence-backed-map-validator (technique) attached from RIG; statement unchanged

@@ -43,6 +43,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/gh-automazeio-ccpm.md: CCPM splits an issue into streams including tests, all from one analysis, so the test stream is not independent of the code (the case to avoid, unmeasured)
 - notes/items/gh-zju-aces-ise-chatunitest.md: ChatUniTest sees the focal method's source and deletes generated tests that fail on the current code, so its tests confirm existing behaviour (the case to avoid)
 - notes/items/kentcdodds-com-blog-testing-implementation-details.md: a separate tester agent should test the builder's work only through its public interface, or it gives false-negative feedback on every refactor (the note's inference, unmeasured)
+- notes/items/arxiv-org-abs-2603-11078.md: reviewer recall dropped where the needed knowledge lived outside the diff (usability, functional suitability), which argues for giving reviewers intent and interface, not just the diff (no numbers in the note)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -97,3 +98,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
 - 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
 - 2026-11-17 b73: refined with the testing-implementation-details post; statement unchanged
+- 2026-11-17 b74: refined with CR-Bench; statement unchanged

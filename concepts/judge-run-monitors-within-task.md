@@ -13,7 +13,9 @@ A monitor that predicts whether a run will succeed is judged on runs of the same
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-35971.md: compares pooled and within-task AUC for count, embedding, logistic and fine-tuned monitors on 147,002 recorded coding-agent traces, with cluster bootstrap and permutation controls
+- notes/items/arxiv-org-abs-2511-00197.md: run length is confounded with task difficulty, since harder issues give both longer runs and more failures; the study reports no test, no per-task pairing and no prediction accuracy (the case to avoid)
 
 ## History
 - 2026-11-16 b10: created from the continue-or-restart paper; no idea covered how to score a run-success predictor
 - 2026-11-17 f-b66: undo-prediction-at-chance detached (verifier b66, log 10287); statement unchanged
+- 2026-11-17 b74: refined with the trajectory study (2511.00197); failed-runs-longer-pooled attached; statement unchanged

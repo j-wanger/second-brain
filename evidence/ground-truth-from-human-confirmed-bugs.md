@@ -9,7 +9,9 @@ Take review ground truth from bugs humans confirmed: those flagged in review bef
 ## Sources
 - notes/items/arxiv-org-abs-2610-13668.md: Section 3; 37 of 40 sampled bugs were valid; findings matched by a three-model LLM panel; precision not measured
 - notes/items/gh-malusamayo-crbugbench.md: CRBugBench's 995 tasks take ground truth from a later issue and fix (500) or a human review comment (495); source paper not found
+- notes/items/arxiv-org-abs-2603-11078.md: git blame on the lines an issue fix removed finds the adding commits, each mapped to one PR; bugs spanning several PRs dropped
 
 ## History
 - 2026-11-16 b65: created from the code review agent bug-detection benchmark
 - 2026-11-17 b68: Sources line from CRBugBench
+- 2026-11-17 b74: Sources line from CR-Bench

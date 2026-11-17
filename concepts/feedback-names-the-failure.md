@@ -121,3 +121,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
 - 2026-11-17 b71: refined with tsDetect; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
+- 2026-11-17 b74: test-output-in-start-prompt (technique) attached from debug-gym; statement unchanged

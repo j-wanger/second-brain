@@ -58,3 +58,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
 - 2026-11-17 b72: refined with Spec Kit Agents; statement unchanged
+- 2026-11-17 b74: loop-shaping-no-accuracy-gain attached as evidence+ from SWE-Protege; statement unchanged

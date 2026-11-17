@@ -172,3 +172,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b72: refined with Dockerless; reference-judge-matched-execution-training (evidence-) and execution-beat-static-verifier-on-compiled-code (evidence+) attached; statement unchanged
 - 2026-11-17 b72: refined with the epho CI review post; statement unchanged
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b74: graph-from-build-metadata (technique) attached from RIG; statement unchanged
+- 2026-11-17 b74: llm-monitor-overhead attached as evidence+ from the Cognitive Companion paper; statement unchanged

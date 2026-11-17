@@ -75,6 +75,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/gh-javierbrea-eslint-plugin-boundaries.md: eslint-plugin-boundaries states layering as a checked lint config that its AGENTS.md calls ground truth over prose; the note proposes giving violations as templated lint errors right after each edit (unmeasured)
 - notes/items/go-dev-s-generatedcode.md: a do-not-edit header naming the generator command and source commit puts the rule in the file when it is read, in place of a repeated brief instruction (inferred, untested)
 - notes/items/gh-disler-claude-code-hooks-mastery.md: the builder agent's own PostToolUse hooks lint and type-check only the edited file after each write and return a block with the error (unmeasured)
+- notes/items/arxiv-org-abs-2512-23738.md: the same policy sat in the system prompt and also arrived at the moment of violation as a deny with its reason; the note infers the gain comes from that timing, not the solver (inferred)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -240,3 +241,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b66: few-rulings-are-one-call-patterns attached as evidence- (verifier b66, log 10181): few rulings fit a per-call pattern check; statement unchanged
 - 2026-11-17 b71: refined with Go's generated-code convention; statement unchanged
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
+- 2026-11-17 b74: refined with Agent-C; runtime-ordering-check-raised-conformance and deny-resample-then-explain attached; statement unchanged

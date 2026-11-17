@@ -31,6 +31,8 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/arxiv-org-abs-2601-20404.md: the AGENTS.md study measured time and tokens but not correctness, so a faster run may have done less; the note says cost should only break ties where quality holds (unmeasured)
 - notes/items/gh-princeton-pli-hal-harness.md: HAL harness runs every agent through one runner with one cost ledger and reports accuracy next to dollar cost, for a fair leaderboard (unmeasured)
 - notes/items/hal-cs-princeton-edu.md: HAL's site states the problem: accuracy alone cannot tell whether a 2% gain is worth 10x the spend, so every agent is reported as accuracy against dollars
+- notes/items/arxiv-org-abs-2509-25873.md: compare agent arms only under equal budgets; a 50-turn agent against a two-try system, best-of-N runs and best variant per model all inflate the comparison (unmeasured advice)
+- notes/items/arxiv-org-abs-2207-10397.md: sampling about 100 solutions to vote is cheap for short functions but a large cost multiplier when each sample is an agent run costing minutes and dollars (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -120,3 +122,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-16 b69: refined with the HAL harness repo; statement unchanged
 - 2026-11-17 b69: refined with the HAL site note; statement unchanged
 - 2026-11-17 b72: stage-hooks-added-half-the-time (evidence+) attached from Spec Kit Agents; statement unchanged
+- 2026-11-17 b74: refined with Lita; lita-polyglot-best-variant-shown and lita-win-from-turn-budget attached; statement unchanged
+- 2026-11-17 b74: refined with CodeT; statement unchanged

@@ -34,3 +34,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-16 b67: refined with Triage; statement unchanged
 - 2026-11-17 f-fix-b63: search-strategies-no-difference-mle attached as evidence- (verifier fix-b63, log 10365): the choice of search method made no significant difference; statement unchanged
 - 2026-11-17 b72: small-siblings-cover-large-model-solves (evidence+) attached from the code-model cascade paper; statement unchanged
+- 2026-11-17 b74: small-model-learned-when-to-ask (evidence+) and ask-expert-tool (technique) attached from SWE-Protege; statement unchanged

@@ -26,6 +26,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: if agents write docs during scored runs, later runs read earlier runs' output; the note keeps doc writing outside the scored loop (inferred)
 - notes/items/arxiv-org-abs-2602-08146.md: AdverTest's mutator sometimes plants mutants on lines that exist only in the fixed version, which leaks a hint (the case to avoid)
 - notes/items/gh-yzhao062-agentpile.md: public agent-trace datasets such as TRAIL hold gold answers and patches, so showing them to an agent under test would leak test information (unmeasured)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: a memory folder surviving between independently scored cells would carry hints about hidden planted bugs to the next cell and break the sign test's independence; each cell gets a fresh empty store (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -77,3 +78,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-16 f-b55: refined with AdverTest's mutant-placement leak (verifier b55, missed item at log 8469); statement unchanged
 - 2026-11-17 b69: refined with agentpile; statement unchanged
+- 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged

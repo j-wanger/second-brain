@@ -39,6 +39,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V lists model, runtime and tool versions as invalidators of a prior check; the note proposes keying stored scores by model, runtime and grader digest (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: one shared CI review agent instead of each developer's local agent, since local reviews differ by each laptop's memories, skills and credentials (vendor opinion, unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: a practitioner holds that models improved while the harness around them did not, and that benchmarks measure models rather than agents (opinion, unmeasured)
+- notes/items/arxiv-org-abs-2503-21557.md: o1 and o3-mini scored about 10% with a minimal rewrite agent, unusually low, suggesting the minimal agent and prompt rather than the model was the bottleneck (inferred)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -128,3 +129,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b71: refined with the Agile-V paper; statement unchanged
 - 2026-11-17 b72: refined with the epho CI review post; statement unchanged
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
+- 2026-11-17 b74: refined with debug-gym; statement unchanged
+- 2026-11-17 b74: attribute-commits-to-ai-tool (technique) attached from the AI commit debt study; statement unchanged

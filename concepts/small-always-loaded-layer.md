@@ -51,6 +51,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/gh-badlogic-pi-skills.md: pi-skills folders load only name and description; the body, with its tool-use advice, is read when the agent opens the skill (unmeasured; the repo has no evaluation)
 - notes/items/gh-yamadashy-repomix.md: Repomix's MCP read and grep tools turn a packed repo into an artifact the agent searches on request, not a start-of-session dump (unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: a short global instruction file plus rule files with paths front matter that load only when a matching file is touched (unmeasured)
+Implementations
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -117,3 +118,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b71: refined with pi-skills; statement unchanged
 - 2026-11-17 b71: refined with Repomix; statement unchanged
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
+notes/items/gh-wedow-ticket.md: a task tracker stores one markdown file per ticket so an agent greps and reads only the ticket it needs; the README says agents had dumped ten-thousand-character JSONL lines into context (unmeasured)

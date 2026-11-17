@@ -56,6 +56,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-peteromallet-desloppify.md: a resolve step requires the agent to type 'I have actually' and 'not gaming'; it checks that a string was typed, not that work was done (the case to avoid, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: agent teams docs admit task status can lag: teammates forget to mark tasks done and block dependents, and the lead stops early or does the work itself (documented limit, unmeasured)
 - notes/items/gh-trailofbits-claude-code-config.md: an instruction-file line tells the agent to audit each claim it makes against a tool result from the current session (unmeasured)
+- notes/items/gh-mdalexandre-claude-code-lean-agents.md: agents label claims OBSERVED, COMPUTED, JUDGMENT or UNKNOWN with no checker behind the labels; without a validator they are wording, not evidence (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2512-23738.md: rule checks read live tool state through owner-supplied functions because the call trace lacked the facts the rule needed; tie the evidence to live state, not the transcript (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -193,3 +195,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b72: refined with Claude Code agent teams docs; completion-hook-blocks-done (technique) attached; statement unchanged
 - 2026-11-17 b72: reviewer-repo-and-data-access-caught-more (evidence+) attached from the epho CI review post; statement unchanged
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
+- 2026-11-17 b74: refined with claude-code-lean-agents; statement unchanged
+- 2026-11-17 b74: refined with Agent-C; statement unchanged

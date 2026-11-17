@@ -26,6 +26,8 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: tool capability and adoption are separate; count calls per session and check whether a call changed a decision, since an offered tool may never be used (unmeasured)
 - notes/items/gh-badlogic-pi-skills.md: pi-skills scripts print plain key: value text and short failure lines that name the next command to run (unmeasured)
 - notes/items/arxiv-org-abs-2602-18914.md: an agent picks a tool from its name, description and schema alone, never the code, so description quality is a measurable cause of wrong or missed selection
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: the model's built-in description says create overwrites while the reference handler errors on an existing file; the docs call both valid, so results can vary with the model's guess unless one behaviour is pinned (inferred, unmeasured)
+Implementations
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -45,3 +47,6 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-16 b63: all-caps-tool-push-death-spiral (evidence+) attached and refined with Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-17 b71: refined with pi-skills; statement unchanged
 - 2026-11-17 b73: refined with the MCP description-smells paper; statement unchanged
+- 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
+- 2026-11-17 b74: normalize-agent-input-quirks (technique) attached from tk (wedow/ticket); statement unchanged
+- 2026-11-17 b74: terminal-only-tools-cost-by-model and string-replace-beat-diff-edits attached from Lita; statement unchanged

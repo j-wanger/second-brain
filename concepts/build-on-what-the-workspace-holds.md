@@ -49,3 +49,5 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 f-b52: local-precedent-count-drove-adoption and open-repos-followed-local-precedent changed to evidence- and agents-shared-defaults-without-precedent dropped (verifier b52, logs 7854, 7859, 7860); rewording proposed; statement unchanged pending sign-off
 - 2026-11-17 b73: refined with the aider repo study; statement unchanged
 - 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
+- 2026-11-17 b74: agent-prs-more-semantic-redundancy (evidence+) and max-similarity-redundancy-score (technique) attached from the agent PR redundancy study; statement unchanged
+- 2026-11-17 b74: undefined-reference-dominates-ai-correctness-issues attached as evidence+ from the AI commit debt study; statement unchanged

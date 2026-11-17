@@ -9,6 +9,7 @@ relations:
   - {to: small-always-loaded-layer, type: overlaps, why: "shared: preload vs fetch on request; differs: this is the whole schedule axis, including never and on a trigger"}
   - {to: memory-index-retrieve-read, type: supports, why: timing is a choice at each operation}
   - {to: retrieve-by-current-step, type: overlaps, why: "shared: memory acts on a trigger; differs: that idea also sets the key, the current step"}
+  - {to: tool-exposure-timing, type: overlaps, why: "shared: the schedule of exposure (at start, after an event) is a design choice apart from the content; differs: here the thing exposed is memory, there a tool"}
 ---
 Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules.
 
@@ -63,3 +64,5 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-16 b58: refined with Repoformer; retrieval-need techniques and findings attached; statement unchanged
 - 2026-11-16 b58: overlaps relation to retrieve-by-current-step added; statement unchanged
 - 2026-11-16 b66: refined with OpenAI's GPT-6 prompt caching guide; statement unchanged
+- 2026-11-17 b74: overlaps relation added to tool-exposure-timing (new, from debug-gym); statement unchanged
+- 2026-11-17 b74: self-requested-help-beat-pushed attached as evidence+ from SWE-Protege; statement unchanged

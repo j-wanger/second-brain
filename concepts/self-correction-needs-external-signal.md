@@ -79,3 +79,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 f-b65: refined with the silent semantic failures preprint (verifier b65, missed item): resume with evidence, not a nudge; statement unchanged
 - 2026-11-17 b71: refined with LangMem; statement unchanged
+- 2026-11-17 b74: same-model-companion-no-effect and companions-hurt-loop-prone-task attached as evidence+ from the Cognitive Companion paper; statement unchanged

@@ -44,3 +44,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-16 b59: refined with the AGENTS.md smells paper; statement unchanged
 - 2026-11-16 b63: gepa-merge-split-by-model (evidence+) attached from the GEPA merge diagnostic; statement unchanged
 - 2026-11-16 b63: compaction-threshold-hurt-one-model and compaction-strategy-changes-hurt-some-models (evidence+) attached from the compaction-friendly benchmarks paper; statement unchanged
+- 2026-11-17 b74: spliced-expert-calls-below-baseline attached as evidence+ from SWE-Protege; statement unchanged

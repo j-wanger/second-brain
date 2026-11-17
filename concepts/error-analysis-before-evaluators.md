@@ -28,6 +28,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - notes/items/arxiv-org-abs-2601-19287.md: tag each review finding with one of about eight fixed themes, by hand or rule rather than a model at a scale of tens, to see which kinds of finding tests miss (the note's plan)
 - notes/items/gh-nodejs-node-pull-63361.md: the note declines a sweep or lint over 13 fixed sleeps in live tests, ruling on one only after a real-run failure (unmeasured)
 - notes/items/arxiv-org-abs-2606-19380.md: ClayBuddy sorts each coding-agent safety failure into underspecification, capability or harness, and gives each stage a matching fix (unmeasured)
+- notes/items/arxiv-org-abs-2511-00197.md: the study reads logged trajectories, segmented into diagnosis, reproduction, hypothesis, implementation and verification phases, to show signal beyond pass or fail (nine runs hand-read)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -56,3 +57,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b66: refined with the MSR review-themes study; statement unchanged
 - 2026-11-17 b68: refined with Node PR 63361; statement unchanged
 - 2026-11-17 b73: refined with ClayBuddy; statement unchanged
+- 2026-11-17 b74: refined with the trajectory study (2511.00197); thought-action-result-steps attached; statement unchanged
