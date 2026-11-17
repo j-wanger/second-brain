@@ -8,6 +8,8 @@ Put a table in the always-loaded instruction file with one line per skill naming
 
 ## Sources
 - notes/items/blog-langchain-com-evaluating-skills.md: skills/CLAUDE.md; no number given for the improvement
+- notes/items/arxiv-org-abs-2602-20478.md: two trigger tables in the always-loaded file map "touching or researching X" to an agent marked MUST invoke and "after modifying files in dir Y" to a post-change reviewer; unmeasured
 
 ## History
 - 2026-11-16 b30: created from LangChain's Evaluating Skills
+- 2026-11-16 b58: Sources line from Codified Context; statement unchanged

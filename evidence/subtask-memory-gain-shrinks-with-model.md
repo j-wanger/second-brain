@@ -1,0 +1,14 @@
+---
+name: Step-keyed memory raised SWE-bench pass rate, less for stronger models
+kind: finding
+attached_to:
+  - {to: retrieve-by-current-step, as: evidence+}
+  - {to: memory-can-raise-task-outcomes, as: evidence+}
+---
+On SWE-bench Verified, subtask-keyed memory raised average Pass@1 across four backbones from 51.4 to 56.0; per backbone +5.6, +6.8, +3.9 and +2.3, shrinking as the model got stronger.
+
+## Sources
+- notes/items/arxiv-org-abs-2602-21611.md: one benchmark and scaffold, three seeds over shuffled orders; no token, cost or latency reported
+
+## History
+- 2026-11-16 b58: created from the subtask-level memory paper (arXiv 2602.21611)

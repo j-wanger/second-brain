@@ -44,6 +44,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-fission-ai-openspec.md: validating an agent-written spec's format, then a human review, says nothing about behaviour without a link from its scenarios to tests (unmeasured)
 - notes/items/gh-github-spec-kit.md: the gap check states outright that completion claims are not evidence and compares the code to the spec instead (unmeasured)
 - notes/items/gh-obra-superpowers.md: a fresh implementer per task returns only a status with its report in a file; the reviewer reads brief, report and diff and is told not to trust the report (unmeasured)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: ask the agent for evidence of completion, the command plus its output, not a claim such as "all tests pass" (vendor judgement, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -164,3 +165,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b57: refined with OpenSpec; statement unchanged
 - 2026-11-16 b57: refined with Spec Kit; statement unchanged
 - 2026-11-16 b57: refined with Superpowers; statement unchanged
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged

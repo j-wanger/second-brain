@@ -31,6 +31,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/code-claude-com-docs-en-hooks.md: a pre-compact hook's output (up to 10,000 chars) steers the compaction summary, and a compact-matched session-start hook adds its output to the compacted context (documented, unmeasured)
 - notes/items/arxiv-org-abs-2603-17104.md: ProjectGuard keeps durable design commitments in an external store outside the context and briefs the agent before each turn across a long session with compaction
 - notes/items/gh-obra-superpowers.md: a per-plan progress ledger file survives compaction, against controllers re-running completed tasks (unmeasured)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: structured note-taking: the agent writes a to-do list or NOTES.md outside the window and reads it back after a reset (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -73,3 +74,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 f-b43: hooks-reference compaction hook points moved here from post-compaction-state-reinjection (verifier b43, log 6312); statement unchanged
 - 2026-11-16 b51: refined with SLUMP; commitments-store-recovered-faithfulness (evidence+) and commitments-brief-from-external-store (technique) attached; statement unchanged
 - 2026-11-16 b57: refined with Superpowers; statement unchanged
+- 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged

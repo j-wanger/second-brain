@@ -1,0 +1,15 @@
+---
+name: Any rule file, even random rules, beat no rules
+kind: finding
+attached_to:
+  - {to: ablation-ladder, as: evidence+}
+---
+On 58 discriminative SWE-bench Verified tasks, every rule-file condition beat the 50.0% no-rule baseline (56.9-63.8%); random rules equalled curated ones (63.8%), and shuffled or wrong-domain rules also helped.
+
+## Sources
+- notes/items/arxiv-org-abs-2604-11088.md: Exp. 1; no pairwise test significant, the claim rests on a sign test (p=0.008); Claude Code with Opus 4.6
+- conflicts with: off-topic-text-hurts
+
+## History
+- 2026-11-16 b58: created from "Guardrails Beat Guidance" (arXiv 2604.11088)
+- 2026-11-16 b58: conflict line added: equal-length off-topic text lowered scores in a skill study

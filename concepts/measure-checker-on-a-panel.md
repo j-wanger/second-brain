@@ -40,6 +40,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2610-15964.md: mutation-optimised tests pin incidental details (separators, defaults, exception type), which the note gives as the cause of 4% false alarms on behaviour-preserving rewrites (unmeasured)
 - notes/items/gh-ast-grep-ast-grep.md: each ast-grep lint rule ships a test file of valid code it must not fire on and invalid code it must fire on, plus snapshots (unmeasured)
 - notes/items/kiro-dev-docs-specs-concepts.md: Kiro's docs warn that generated property tests are not proof: a weak property can pass while the behaviour is still wrong (unmeasured)
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: LLM-written property tests often run but assert too little (type checks, "sorted" without "permutation"), so PROBE makes test strength the target, not tests that execute (unmeasured motive)
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: nothing checks that an adversary's wrong version is really wrong; an equivalent survivor would push toward a property the real code also fails, so re-running on correct code is the guard (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -188,3 +190,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b56: refined with TeSearch; statement unchanged
 - 2026-11-16 b56: refined with ast-grep; statement unchanged
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
+- 2026-11-16 b58: refined with PROBE (property-based testing); adversary-raised-property-mutation-score and adversary-ablation-cost-points (evidence+) attached; statement unchanged

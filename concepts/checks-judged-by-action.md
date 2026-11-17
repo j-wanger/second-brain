@@ -32,6 +32,9 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/news-ycombinator-com-item-id-50366117.md: a reviewer almost always finds something wrong (self-report, unmeasured)
 - notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: a finding counts as acted on when the item's next revision changes the file it names, matched by path, no model judge (the note's proposal)
 - notes/items/gh-fallow-rs-fallow.md: fallow kept only three review-brief categories with a deterministic signal and cut four as confirmed noise, so its type cannot represent them (unmeasured, no counts given)
+- notes/items/red-anthropic-com-2026-property-based-testing.md: an agentic property-testing bug finder found volume easy and precision hard, so results are reported as the share of reports valid and the share worth reporting to maintainers
+- notes/items/testsmells-org.md: later work, as the note recalls, found test-smell detectors disagree and developers often do not see flagged smells as problems (recalled, unverified)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: a reviewer asked to find problems always finds something, and fixing every finding adds needless abstraction and tests for impossible cases; review the diff against the spec and skip style (vendor judgement, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -92,3 +95,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b54: pseudo-tested-signal-partly-acted (evidence+) attached from the pseudo-tested methods study; statement unchanged
 - 2026-11-16 f-b48: HN 50366117 line: 'whatever it is shown' removed (verifier b48, log 7127); statement unchanged
 - 2026-11-16 b57: refined with fallow; statement unchanged
+- 2026-11-16 b58: refined with the Anthropic red team property-based testing post; statement unchanged
+- 2026-11-16 b58: refined with the testsmells.org catalogue; statement unchanged
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged

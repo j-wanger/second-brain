@@ -8,6 +8,8 @@ With harness and model fixed, adding two code-index tools raised resolve from 41
 
 ## Sources
 - notes/items/arxiv-org-abs-2606-22417.md: vendor grading its own feature; one model, ten unadjusted tests; the tools were called about 1.4 times per run, so rare use still moved localization
+- conflicts with: bash-scaffold-matched-graph-tools
 
 ## History
 - 2026-11-16 b17: created from Code Isn't Memory
+- 2026-11-16 b58: conflict line added for bash-scaffold-matched-graph-tools (CodeScout); statement unchanged

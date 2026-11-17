@@ -13,6 +13,7 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 - memory-index-retrieve-read
 - memory-timing-schedule
 - reading-is-a-stage
+- retrieve-by-current-step
 
 ## Also relevant
 - raw-value-summary-key

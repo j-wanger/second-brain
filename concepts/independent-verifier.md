@@ -25,6 +25,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/arxiv-org-abs-2608-25202.md: when one agent writes the spec, the code and the tests, a single misunderstanding spreads to all three; human effort goes to acceptance criteria, not reading code (unmeasured)
 - notes/items/gh-github-spec-kit.md: requirement-quality checklists the authoring agent may not tick itself; only a reviewer can (unmeasured)
 - notes/items/gh-github-spec-kit.md: analyze, checklist and converge gates are prompts to the same model that wrote the work, and its coverage number is computed by the model, not code (the case to avoid)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: a fresh reviewer helps because it has not seen the reasoning, which differs from delegating to get a better answer (vendor judgement, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -157,3 +158,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-16 b56: refined with the spec-driven development study; statement unchanged
 - 2026-11-16 b57: refined with Spec Kit; statement unchanged
 - 2026-11-16 b57: refined with Spec Kit; statement unchanged
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged

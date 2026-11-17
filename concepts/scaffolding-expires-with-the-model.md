@@ -27,6 +27,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/gh-cyrusagents-cyrus.md: Cyrus removed fixed issue classification, subroutines and a four-retry structured-output loop for five plain skills and one stop hook (unmeasured)
 - notes/items/news-ycombinator-com-item-id-50366117.md: many people moved back to defaults as models improved; the top answer dropped all skills and set effort to medium (self-reports)
 - notes/items/arxiv-org-abs-2405-15793.md: the authors' current default drops the windowed viewer and lint editor for bash plus a string-replace editor (inferred: the gain moved into the model)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: the vendor retires advice for newer models: ALL CAPS emphasis causes over-application, "loop until done" causes over-work, "think harder" gives way to an effort setting (vendor judgement, unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -68,3 +69,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b49: Implementations line, context-anxiety-changed-by-model and harness-removal-kept-planner from Anthropic's harness-design post; statement unchanged
 - 2026-11-16 b49: Implementations line from SWE-agent; statement unchanged
 - 2026-11-16 f-b49: effective-harnesses count entry removed, +5 to +4 (verifier b49, log 7229): held as a Sources line on harness-removal-kept-planner; statement unchanged
+- 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged

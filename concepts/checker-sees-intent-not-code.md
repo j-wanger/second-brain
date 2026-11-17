@@ -35,6 +35,9 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/gh-sohailtsm-requirements-as-the-oracle.md: a test-refinement loop that sees what a buggy service returned rewrites its expectations to the buggy output, which the authors call bug adaptation
 - notes/items/gh-testing-library-dom-testing-library.md: tests that reach into internals break on every refactor and still miss real bugs, so queries touch only what a user can perceive (unmeasured)
 - notes/items/neurips-cc-virtual-2026-171477.md: spec-driven property testing: properties derived from the implementation inherit its choices and test what the code does, not what it should do (abstract only)
+- notes/items/playwright-dev-docs-test-agents.md: Playwright's healer may change assertions and expected values to make a failing test pass, so tests agree with what the code does now (the case to avoid, unmeasured)
+- notes/items/playwright-dev-docs-test-agents.md: Playwright's generator journals each executed browser action with its exact code and writes assertions from what it saw the live app do, so the implementation is the oracle (the case to avoid, unmeasured)
+- notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: PROBE's adversary edits the real source; where the tester must not see code, a white-box adversary would leak the implementation into its context, so the adversary works from intent and interface (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -78,3 +81,5 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b57: refined with requirements-as-the-oracle; statement unchanged
 - 2026-11-16 b57: refined with DOM Testing Library; statement unchanged
 - 2026-11-16 b57: refined with Spec-Driven PBT; statement unchanged
+- 2026-11-16 b58: refined with Playwright's test agents (two lines: the healer and the journal-built generator); statement unchanged
+- 2026-11-16 b58: refined with PROBE (property-based testing); statement unchanged
