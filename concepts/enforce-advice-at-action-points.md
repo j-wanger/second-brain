@@ -82,6 +82,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/AntoGA__agents-contract.md: each agent mistake becomes a one-line rule in a Lessons section of the always-loaded rules file, held as text rather than a check; the authors call it the most valuable part over time (unmeasured)
 - sources/repos/Bande-a-Bonnot__Boucle-framework.md: enforce-hooks moves instruction-file rules that decay as context grows and compacts into checks on each tool call; hooks cannot see intent-level rules (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: a rule that depends on the agent remembering it is also run by a post-push hook; the written rule stays for agents without hooks (unmeasured)
+- sources/repos/DylanZSZ__Memory-Collapse-Eval.md: a curator model ignored a soft word cap in its instructions (cheatsheets over 10k characters), so the harness cuts memory to the last N characters (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -264,3 +265,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 f-b84: format-bans-fell-little-over-turns changed from evidence+ to evidence- (verifier b84, log 12754); statement unchanged: formatting bans that mostly held do not dispute that a correction held only in text is often repeated
 - 2026-11-17 f-b84: SEQUOR line removed (verifier b84, log 12772): it repeats the attached rules-stated-once-decayed-over-50-turns plus the idea's own claim; statement unchanged
+- 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged

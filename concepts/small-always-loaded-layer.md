@@ -58,6 +58,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: sources/repos/Agile-V__agile_v_skills.md: Agile V notes that a section index does not prove a host loads only the selected sections, and a path reference defers content but does not keep project-scale context cost constant
 - sources/repos/AlexParamonov__pi-subagents-lite.md: second note on pi-subagents-lite: sub-agent tools carry a one-dot description to cut per-turn schema tokens, and usage is taught once through an on-demand briefing message (unmeasured)
 - sources/repos/Ark0N__Codeman.md: a long skill tells the agent to run the fast path in section 1 and stop, since reading later sections to be thorough turns a ten-second run into minutes (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: agent mail lives in a per-project Git archive and is pulled on demand through read-only resources and inbox tools, not held in context (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -134,3 +135,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b87: refined with a second pi-subagents-lite note; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
+- 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged

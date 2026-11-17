@@ -54,6 +54,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/BillHuang2001__evogit.md: EvoGit ships a bubblewrap runner with all namespaces unshared, yet its web experiment sets enable_sandbox=False, so generated programs run unconfined (the case to avoid)
 - sources/repos/BloopAI__vibe-kanban.md: Vibe Kanban's approvals mode routes every tool but read-only ones to a human, while plan mode sends only plan exit and questions to a human and auto-approves the rest (unmeasured)
 - bound: sources/repos/ChromeDevTools__chrome-devtools-mcp.md: a flag disables every entry point for caller-provided JavaScript, yet the docs say it is not a sandbox, since page scripts and scripts triggered by clicks still run (unmeasured)
+- sources/repos/DreamFallenFlowers__OpenRQGM.md: evolved agent code runs in a container with no network, a read-only root, 256m memory, 0.5 CPU, 64 pids, all capabilities dropped and a non-root user (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -132,3 +133,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b89: Implementations line from the evogit repo note
 - 2026-11-17 b89: Implementations line from the vibe-kanban repo note
 - 2026-11-17 b90: bound from the chrome-devtools-mcp repo; statement unchanged
+- 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged

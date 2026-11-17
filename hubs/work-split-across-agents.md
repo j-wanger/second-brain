@@ -10,6 +10,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 - budget-risk-factors-per-task
 - cap-parallel-agents-at-the-constraint
 - concurrent-agents-conflict-through-reads
+- coordinate-for-agent-death
 - deliver-messages-when-agent-idle
 - fan-out-only-for-separable-work
 - merge-gate-placement-by-merge-rate

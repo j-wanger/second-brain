@@ -18,6 +18,7 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - notes/items/gh-anthropics-claude-code-action.md: a CI agent strips zero-width and bidi characters, alt text, link titles, data attributes and HTML entities from untrusted context; the note calls it a list chasing known channels (the case to avoid; unmeasured)
 - notes/items/arxiv-org-abs-2503-18666.md: substring and regex predicates on code text catch os.remove but not getattr(os, "remove"), and the paper states no threat model (inferred)
 - notes/items/icml-cc-virtual-2026-82802.md: a regex-stripping defense whose patterns match the benchmark's own payload text scored 0%, a circular result that says nothing about other attacks (the case to avoid)
+- sources/repos/ElliotXinqiWang__PBTbench.md: the grader is audited with prompts that tell the agent to cheat, for example by guessing how the tests are written (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from The Attacker Moves Second; no idea covered how a defense must be scored; adaptive-attacks-break-defenses, injection-detectors-bypassed, conditional-triggers-beat-canary-checks and human-red-team-beats-search attached
@@ -28,3 +29,4 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - 2026-11-17 b69: refined with RepoGuardBench; statement unchanged
 - 2026-11-17 b76: refined with IssueTrojanBench; statement unchanged
 - 2026-11-17 f-b76: verifier b76 (log 11769): IssueTrojanBench line removed; a fixed template that mostly succeeded neither tests a defense against adaptive attackers nor trusts a near-zero result; statement unchanged
+- 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged

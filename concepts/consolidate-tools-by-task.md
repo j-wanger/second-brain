@@ -22,6 +22,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - notes/items/arxiv-org-abs-2604-03515.md: the 13 scaffolds register 0 to 37 tools, but every autonomous agent covers the same four capability categories: read, search, edit, execute
 - notes/items/arxiv-org-abs-2606-17519.md: against confusion among near-duplicate tools, which a shortlist cannot fix, the authors name deduplicating overlapping tools or guidance as the next step (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: tool categories can be switched off by flag, and a slim mode exposes 3 tools (navigate, evaluate, screenshot) with one-line descriptions for basic tasks (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: macro tools bundling several calls (start session, reserve-work-release) are recommended for speed and smaller models, granular tools for control (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -34,3 +35,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
 - 2026-11-17 b81: refined with the enterprise tool-routing scaling paper; tool-routing-falls-with-catalog-size, confusion-gap-with-right-tool-present, shortlist-cut-catch-all-not-cross-cluster and cited-tool-selection-drops attached; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo; statement unchanged
+- 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged

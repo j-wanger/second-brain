@@ -10,8 +10,10 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: Claude Code cap cited by the post
 - notes/items/gh-openautocoder-live-swe-agent.md: Live-SWE-agent cuts output over 10,000 characters to head and tail and suggests building a viewer tool
 - notes/items/swebench-com-bash-only-html.md: output over 10,000 characters cut to the first and last 5,000, with a warning to narrow the command
+- sources/repos/EuniAI__ContextBench.md: context-aware mini-SWE-agent config replaces output over 10000 characters with a warning to narrow the command, the first 5000 characters and an elided count
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
 - 2026-11-16 b53: Sources line from Live-SWE-agent
 - 2026-11-17 b78: Sources line from the SWE-bench Bash Only board
+- 2026-11-17 b92: Sources line from the ContextBench repo study

@@ -26,6 +26,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo's history compiler mixes evidence sessions with ShareGPT, UltraChat and simulated filler and assigns timestamps, so difficulty scales by adding filler
 - notes/items/arxiv-org-abs-2606-14066.md: an explorer trained on file and line F1 against reference-patch ranges suggests scoring whether an agent's cited evidence covers planted fault lines, beside catch rate (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2505-03275.md: RAG-MCP's stress test presents one correct tool schema among N distractors, N from 1 to 11,100, and varies the correct tool's position
+- sources/repos/ElliotXinqiWang__PBTbench.md: each problem is checked in a container before use: the ground-truth property test fails on the buggy library and passes once each bug's patch is reversed (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -87,3 +88,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b79: inject-failure-into-passing-run and drop-leaky-or-obvious-constructed-items (technique) and injected-labels-mostly-accepted (evidence+) attached from Who&When Pro; statement unchanged
 - 2026-11-17 b80: refined with RAG-MCP; statement unchanged
 - 2026-11-17 b81: low-overlap-needle-with-labelled-distractors (technique) attached from Chroma's context-rot repo; statement unchanged
+- 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
