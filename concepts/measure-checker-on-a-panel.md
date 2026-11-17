@@ -61,6 +61,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2505-08638.md: TRAIL's location and joint accuracy count only recall, so a judge naming extra spans is never penalized and one that sprays many pairs scores higher (inferred from the code, unmeasured)
 - notes/items/arxiv-org-abs-2603-17150.md: Intent Formalization argues only the user can check a spec, so spec quality needs automated proxies: soundness (accepts every correct test) and completeness (rejects mutated outputs) (position paper, unmeasured)
 - notes/items/arxiv-org-abs-2607-10277.md: the requirement-oracle pilot scores agreement accuracy only and never checks that an oracle passes the fixed version and fails the buggy one, the measure that shows bug detection (the case to avoid)
+- notes/items/arxiv-org-abs-2606-05391.md: reviewers stop reading code once tests pass, so test quality decides oversight quality (the note's inference from interviews, no numbers)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -246,3 +247,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b79: refined with the business-requirements oracle pilot; statement unchanged
 - 2026-11-17 b79: testers-sense-fault-miss-defect (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 f-b75: filtered-training-tasks-raised-resolve detached (verifier b75, log 11583); independent-implementation-and-exact-string-grep attached (log 11579); statement unchanged
+- 2026-11-17 b84: refined with the human oversight interview study; statement unchanged

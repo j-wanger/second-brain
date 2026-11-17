@@ -16,6 +16,8 @@ Many copies of one model acting together fail in correlated ways: they make the 
 ## Implementations
 - notes/items/anthropic-com-research-multiagent-systems.md: the authors note two opposite epistemic pulls in agent groups, too much trust in one possibly lying source and too much deference to consensus (unmeasured)
 - notes/items/gh-openautocoder-agentless.md: a majority vote over one model's samples rewards common answers, not correct ones; a shared blind spot locks in the shared error (inferred, unmeasured)
+- notes/items/arxiv-org-abs-2606-05391.md: developers count two agents agreeing as extra confidence; same-lineage models share blind spots, so agreement is not verification (the note's reasoning, unmeasured)
+- notes/items/arxiv-org-abs-2608-21311.md: a same-family builder-reviewer warning keys on model family, not product or runtime, since one product can run several models (rests on cited self-preference work, unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's multi-agent systems survey; no idea covered correlated failure of same-model swarms
@@ -25,3 +27,5 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-17 f-b64: second-same-model-reviewer-added-little attached as evidence- beside its evidence+ (verifier b64, log 9892); statement unchanged; its 'prompted roles barely change this' is now disputed in part
 - 2026-11-17 f-b64: statement hedged (verifier b64, log 9892): 'barely change this' became 'mostly change this little', since evidence- now shows a prompted same-model pair gaining
 - 2026-11-17 f-b65: one-model-wrong-patches-alike detached (verifier b65, log 10009): independent runs, not agents acting together; statement unchanged
+- 2026-11-17 b84: refined with the human oversight interview study; statement unchanged
+- 2026-11-17 b84: refined with the AI-to-AI code review study; statement unchanged

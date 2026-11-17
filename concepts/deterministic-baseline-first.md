@@ -41,6 +41,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2607-09996.md: since model judges' error-type labels are mostly wrong and biased toward reasoning, feed a grader or reflective optimizer deterministic per-item outcomes, not a judge's causal story (the note's inference)
 - notes/items/gh-bubbleptr-awesome-pi.md: a cluster of pi packages puts a small judge model on every tool call, the ecosystem trend in late 2026, with no deterministic baseline shown (the case to avoid, unmeasured)
 - notes/items/gh-bubbleptr-awesome-pi.md: live LSP, lint and type-check feedback after edits is listed as a deterministic feedback source, a cheap baseline arm before paying for a separate tester agent (inferred, unmeasured)
+- notes/items/arxiv-org-abs-2605-06353.md: rules checkable by code, such as character limits or capitals, are graded by deterministic checks rather than an LLM judge (unmeasured advice)
+- notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build governs agent rules files like packages and CI with deterministic code above the harness rather than more LLM judging (described, not evaluated)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -185,3 +187,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b81: refined with the Awesome Pi index (two lines); statement unchanged
 - 2026-11-17 b81: deterministic-copy-task-scoring (technique) attached from Chroma's context-rot repo; statement unchanged
 - 2026-11-17 b81: normalized-max-over-gold-scoring (technique) attached from the MemoryAgentBench repo; statement unchanged
+- 2026-11-17 b84: refined with SEQUOR; rule-judge-flagged-compliant-answers (evidence+) attached; statement unchanged
+- 2026-11-17 b84: refined with the Rel(AI)Build control plane paper; statement unchanged

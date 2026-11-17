@@ -1,0 +1,13 @@
+---
+name: Mixed-model team gains shrank against the best single team at matched cost
+kind: finding
+attached_to:
+  - {to: cost-beside-accuracy, as: evidence+}
+---
+Gains of planner-executor teams mixing models fell from +44 to +8 points (SWE-bench) and +28 to +7 (MCP-Atlas) when compared with the best single-model team at matched cost instead of a straight-line interpolation.
+
+## Sources
+- notes/items/arxiv-org-abs-2606-20629.md: AgentCARD Appendix B.4; 60-150 task subsets; strict-baseline gains sit inside the CI band
+
+## History
+- 2026-11-17 b84: created from AgentCARD

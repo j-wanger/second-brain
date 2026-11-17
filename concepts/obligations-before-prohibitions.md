@@ -27,6 +27,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE's no-oracle-leak test flips hidden cells in a copy it then discards, so both policy calls see identical state and the test cannot fail (code reading; the case to avoid)
 - notes/items/arxiv-org-abs-2604-05278.md: a 99.7-100% test compatibility metric shows only that existing tests still pass, not that the new feature works (the case to avoid, unmeasured)
 - notes/items/gh-marabesi-smelly-test.md: a test designer can lower its smell count by writing fewer tests, so smells are scored per test with kill rate held fixed or reported beside it (unmeasured)
+- notes/items/arxiv-org-abs-2604-20911.md: checks confirming what an agent did can look healthy while it breaks what it was told not to do, so bans are scored beside requirements (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -61,3 +62,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 b74: loop-shaping-no-accuracy-gain attached as evidence+ from SWE-Protege; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (log 11021): eslint-plugin-playwright line removed; the item is the lint-tests-that-check-nothing technique, where it now sits as a Sources line
 - 2026-11-17 b80: refined with smelly-test; statement unchanged
+- 2026-11-17 b84: refined with the omission-versus-commission rule decay paper; statement unchanged

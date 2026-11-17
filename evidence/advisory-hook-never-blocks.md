@@ -1,0 +1,13 @@
+---
+name: An advisory context hook never blocks and exits quietly on error
+kind: technique
+attached_to:
+  - {to: approximate-toward-the-cheap-error, as: technique}
+---
+A hook that only adds context, such as search hits before a search tool, never blocks: it exits 0 silently on any error or deadline. Count separately whether its context arrived, since the silence hides failure.
+
+## Sources
+- notes/items/gh-deusdata-codebase-memory-mcp.md: src/cli/hook_augment.c; this silence hid a 0 of 24 delivery failure
+
+## History
+- 2026-11-17 b84: created from codebase-memory-mcp

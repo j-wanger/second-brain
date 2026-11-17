@@ -1,0 +1,14 @@
+---
+name: Showing only the next needed tool beat all tools, given an oracle goal
+kind: finding
+attached_to:
+  - {to: tool-exposure-timing, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
+---
+On 102 synthetic tasks over four models, all tools gave 0.83 success at 24,569 tokens per task, keyword top-5 0.61, state-aware 0.65, and one tool per step on the causal path 0.99 at 2,405 tokens.
+
+## Sources
+- notes/items/arxiv-org-abs-2606-06284.md: CMTF; the goal state is a hand-written oracle, distractors label themselves, mocks ignore arguments, gold chains align with contracts by construction
+
+## History
+- 2026-11-17 b84: created from the causal minimal tool filtering paper

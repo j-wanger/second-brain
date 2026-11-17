@@ -79,6 +79,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2504-15228.md: SICA's overseer, an LLM on a timer, reads the call graph and events, inlines a notification into a running agent and can cancel it after at least one warning; no taxonomy, effect unmeasured
 - notes/items/arxiv-org-abs-2601-10343.md: from the conflict and turn results, the note reads that a rule which must hold belongs in a tool that fires at the moment, not in instruction-file text (unmeasured)
 - notes/items/gh-alibaba-skill-up.md: skill-up's evolution discipline (triage, smallest change, no-regression acceptance) is prose in a skill that nothing checks, so an agent can skip any rule unseen; the note keeps selection in code (unmeasured)
+- notes/items/arxiv-org-abs-2605-06353.md: a rule said once decays with turn count, while a check at the moment of action needs no memory (the note's inference)
+- notes/items/arxiv-org-abs-2608-11392.md: even intact rule text failed to fire 23-38% of the time on replay, so a check that rule text survived compaction is not a safety audit; enforce at the moment instead
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -251,3 +253,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b79: never-mock-rule-broken (evidence+) attached from the over-mocking study; statement unchanged
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
 - 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged
+- 2026-11-17 b84: refined with SEQUOR; rules-stated-once-decayed-over-50-turns, added-rules-decayed-most and restated-rule-recovered-then-fell-faster (evidence+) attached; statement unchanged
+- 2026-11-17 b84: refined with the guardrail survival under self-summarization paper; rule-residues-let-forbidden-action-through (evidence+) attached; statement unchanged

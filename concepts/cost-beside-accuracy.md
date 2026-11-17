@@ -33,6 +33,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/hal-cs-princeton-edu.md: HAL's site states the problem: accuracy alone cannot tell whether a 2% gain is worth 10x the spend, so every agent is reported as accuracy against dollars
 - notes/items/arxiv-org-abs-2207-10397.md: sampling about 100 solutions to vote is cheap for short functions but a large cost multiplier when each sample is an agent run costing minutes and dollars (unmeasured)
 - notes/items/arxiv-org-abs-2601-20789.md: SERA's '26x cheaper' compares making training data and training against RL by scaling-law extrapolation, not inference cost, so the headline ratio is not what a deployer pays (the case to avoid)
+- notes/items/gh-deusdata-codebase-memory-mcp.md: a README quotes 10x fewer tokens and leaves out the quality drop, so a token-savings claim is not accepted without the quality result beside it (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -132,3 +133,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b78: fixed-harness-board-cost-and-calls (evidence+) attached from the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11332): Lita line removed; it restated lita-win-from-turn-budget and lita-polyglot-best-variant-shown, already attached here
 - 2026-11-17 b81: memory-build-time-apart (technique) attached from the MemoryAgentBench repo; statement unchanged
+- 2026-11-17 b84: refined with codebase-memory-mcp; code-graph-agent-cheaper-but-less-accurate (evidence+) attached; statement unchanged
