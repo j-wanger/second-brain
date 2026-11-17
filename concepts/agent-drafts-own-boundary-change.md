@@ -19,3 +19,4 @@ Applied to widening the boundary: the agent may draft the narrowest change it ne
 ## History
 - 2026-11-17 b100: created from the OpenShell repo study; no idea covered an agent proposing its own boundary change while approval stays outside its reach
 - 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged
+- 2026-11-17 f-b100: policy-decisions-two-thirds-approved dropped (verifier b100, log 14436); statement unchanged

@@ -241,3 +241,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 f-b96: learner-cannot-loosen-own-limits (technique) attached (verifier b96, log 14029); statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the ccr repo study (fresh-session review; verifiers that see one worker's findings each); statement unchanged
+- 2026-11-17 f-b100: same-product-review-not-quieter dropped (verifier b100, log 14451); signed-off statement unchanged

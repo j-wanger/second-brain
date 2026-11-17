@@ -162,3 +162,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged
 - 2026-11-17 f-b96: Hermit line marked bound: (verifier b96, log 14042): agents mostly not fetching on request is a case where this idea fails, not an instance; statement unchanged
 - 2026-11-17 b104: refined with the RepoNorm repo study; statement unchanged
+- 2026-11-17 f-b100: keep-ask-tool-out-of-deferral (technique) attached, moved from prompt-makes-asking-expected (verifier b100, log 14470); signed-off statement unchanged

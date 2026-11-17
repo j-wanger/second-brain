@@ -1,5 +1,6 @@
 ---
 name: A new orchestrator skill version beat the deployed one on two cases
+status: dropped
 kind: finding
 attached_to:
   - {to: select-changes-with-the-deployed-agent, as: evidence+}
@@ -11,3 +12,4 @@ Run against the deployed version on the same inputs, with criteria committed bef
 
 ## History
 - 2026-11-17 b99: created from the foreman repo study
+- 2026-11-17 f-b99: dropped (verifier b99, log 14335): one agent running two skill versions does not test whether a change's value depends on the agent running it; a release verdict with no idea it supports

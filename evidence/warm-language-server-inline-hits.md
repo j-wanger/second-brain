@@ -2,7 +2,7 @@
 name: Warm the language server and return reference hits with context lines
 kind: technique
 attached_to:
-  - {to: tool-output-states-its-limits, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Before an episode, open every source file in the language server so its lazy cross-file reference resolution is complete, and return each reference hit with two source lines either side, like grep -C.
 
@@ -11,3 +11,4 @@ Before an episode, open every source file in the language server so its lazy cro
 
 ## History
 - 2026-11-17 b102: created from the LSP-vs-grep repo study
+- 2026-11-17 f-b102: moved from tool-output-states-its-limits to tool-interface-is-context (verifier b102, log 14687): the warmup makes the output complete; it does not make the output state a limit

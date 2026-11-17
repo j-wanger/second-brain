@@ -174,3 +174,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study (stall watchdog; retry only provider errors); statement unchanged
+- 2026-11-17 f-b102: agent-budget-control router line moved to match-compute-to-difficulty, where the same router's finding and technique sit; lines past the first 8 are not counted, so room was not a reason (verifier b102, log 14720); signed-off statement unchanged

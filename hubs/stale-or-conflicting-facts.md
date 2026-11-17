@@ -7,6 +7,7 @@ status: agreed
 When stored facts change or disagree, the agent acts on the old, false or wrong-condition one, and facts derived from it stay live.
 
 ## Ideas
+- check-own-instructions-current
 - drop-stale-before-exposure
 - judge-liveness-by-process-identity
 - memory-fit-for-use

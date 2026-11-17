@@ -46,3 +46,5 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 f-b81: refined with Agent-as-a-Router (verifier b81, log 12301); router-gained-from-past-pass-rates (evidence+) and single-strong-model-beat-router (evidence-) moved here from route-on-early-turn-evidence (logs 12302, 12305); statement unchanged
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 f-b97: laddering-matched-top-effort-cheaper (evidence+) attached (verifier b97, log 14135); statement unchanged
+- 2026-11-17 f-b102: refined with the agent-budget-control router, moved from retry-only-on-the-cause (verifier b102, log 14720); signed-off statement unchanged
+- 2026-11-17 f-b102: agent-budget-control router line not kept (verifier b102, log 14720): the same project's router is already held here as the CodeRescue paper line, the finding recovery-router-beat-fixed-policies (with a Sources line from this repository) and the technique lambda-cost-knob; one design counted once, and the 8th counted line would exceed the body cap; signed-off statement unchanged

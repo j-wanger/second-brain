@@ -165,3 +165,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 f-b95: harness-only-evolution-frozen-small-model (evidence+) attached (verifier b95, log 13956): harness-only changes moved a frozen model's success by up to 79 points
 - 2026-11-17 f-b96: skill-use-low-even-when-loaded dropped (verifier b96, log 14084), a duplicate of skill-use-rank-flips-by-harness; statement unchanged
 - 2026-11-17 f-b96: Skill-Use-Bench bundled-skills line removed (verifier b96, log 14093): disabling bundled skills records no version; held as a Sources line on explicit-context-per-arm; statement unchanged
+- 2026-11-17 f-b101: planning-skill-effect-differs-by-runner detached (logs 14627, 14628) (verifier b101, log 14628); signed-off statement unchanged

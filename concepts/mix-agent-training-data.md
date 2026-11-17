@@ -18,3 +18,4 @@ When fine-tuning a model for agent work, mix trajectories from many datasets rat
 ## History
 - 2026-11-17 b76: created from the Agent Data Protocol paper; no idea covered training agent models on mixed trajectory data
 - 2026-11-17 f-b76: unified-trajectories-finetune-gain detached and dropped (verifier b76, log 11707); statement unchanged
+- 2026-11-17 f-b100: reasoning-sft-lost-tool-calling dropped (verifier b100, log 14477); statement unchanged

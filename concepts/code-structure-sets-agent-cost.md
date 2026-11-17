@@ -18,3 +18,4 @@ In one observational study, the structure of the code an agent works in predicte
 - 2026-11-17 f-b64: created (verifier b64, logs 9899, 9902): complexity-smells-predict-fix-cost and file-size-absorbed-health-effect say which code structure sets agent cost, which no idea held; both and code-health-predicted-review-tokens attached
 - 2026-11-17 b74: overlaps relation added to healthy-code-breaks-less (new, from the CodeHealth refactoring study); statement unchanged
 - 2026-11-17 f-fix-b67: statement and name hedged (verifier fix-b67, log 10936): 'sets' asserted a causal claim from one observational study whose main measure stopped mattering once file size was controlled; file-size-absorbed-health-effect now attached as evidence-
+- 2026-11-17 f-b100: file-split-cuts-naive-reads-only also attached as evidence- (verifier b100, log 14468); statement unchanged

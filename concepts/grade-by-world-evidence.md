@@ -69,6 +69,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/BekirEfeoglu__proof-of-green.md: proof-of-green's stop gate reads the commands run and their real exit codes, never text the agent wrote; a gate trusting an agent-written VERIFIED line can be faked
 - sources/repos/HarminChee__WitnessGym.md: WitnessGym's agent prompt forbids claiming success from a hypothetical edit and requires the final JSON to match the repository state; the pipeline also rejects an empty diff (unmeasured)
 - sources/repos/K9i-0__ccpocket.md: a long-running goal's 'complete' is shown as the agent's own record; the client states it does not verify the outcome independently (the case to avoid, disclosed; unmeasured)
+- sources/repos/OthmanAdi__planning-with-files.md: the plan-attestation doc says a checked box in the plan is a progress claim, not evidence of completed work (unmeasured)
 
 - sources/repos/Human-Agent-Society__reef.md: an agent's rules file says to judge a step by something that differs when the behaviour is right, not by exit zero or a 200, and that sandbox trials always taking the fallback branch show nothing (unmeasured)
 - sources/repos/MarioMagdy__foreman.md: the orchestrator verifies every piece from git and by running it, never delegating the check to the worker, since workers report false success and false failure (unmeasured)
@@ -246,3 +247,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 f-b97: per-condition-return-lines (technique) attached (verifier b97, log 14161); statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the Large Language Monkeys repo study; statement unchanged
+- 2026-11-17 f-b101: refined with the planning-with-files attestation doc (verifier b101, missed item); signed-off statement unchanged

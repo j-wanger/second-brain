@@ -19,7 +19,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - notes/items/gh-mem0ai-mem0.md: over-fetch by embedding, drop below a similarity floor, add normalized BM25 and an entity boost damped for common entities, and return each signal's score (unmeasured)
 - notes/items/arxiv-org-abs-2608-21208.md: keep one spec as semantic blocks (rules, dependencies, decisions, open questions) and give each agent the blocks its current object needs, picked by dependency links rather than text similarity (untested)
 - bound: notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: small codebase or localized fix: keyword search suffices
-- sources/repos/Poytr1__lsp-vs-grep-token-study.md: the study proposes routing to the language server only when a probe grep's hit density looks noisy, rather than always combining or choosing by language (router proposed, unmeasured)
+- bound: sources/repos/Poytr1__lsp-vs-grep-token-study.md: the study proposes routing to the language server only when a probe grep's hit density looks noisy, rather than always combining or choosing by language (router proposed, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -39,3 +39,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 b81: refined with Cursor's semantic search posts; hindsight-ranked-trace-embeddings (technique) attached; statement unchanged
 - 2026-11-17 f-b81: Cursor semantic-search line removed (verifier b81, log 12370): semantic-search-gain-on-large-repos already holds that result with this note's Sources line; statement unchanged
 - 2026-11-17 b102: refined with the LSP-vs-grep repo study; statement unchanged
+- 2026-11-17 f-b102: LSP-vs-grep line marked bound (verifier b102, log 14688): routing to one signal per query is not ranking by several at once; signed-off statement unchanged

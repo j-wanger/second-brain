@@ -30,6 +30,8 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's attached-delegation pattern attaches the requester's exact words and tool outputs verbatim; the sub-agent trusts the attachment over any retelling and reports contradictions (unmeasured)
 - sources/repos/Qijia-He__agent-budget-control.md: escalation to the strong model is a cold restart with the plain prompt and no error context; a variant showing the weak model's code and error is kept only as an experiment (unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: two vendored proposer setups disagree: one bans subagents because constraints get lost, another delegates analysis and implementation to one subagent each (unmeasured)
+- sources/repos/Qijia-He__agent-budget-control.md: escalation to the strong model is a cold restart with the plain prompt and no error context; a variant showing the weak model's code and error is kept only as an experiment (unmeasured) (the case to avoid)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator quotes the user's exact approval words in a worker's prompt, since the worker's safety check sees only its own transcript (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -53,3 +55,5 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b102: refined with the agent-budget-control repo; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-17 f-b102: agent-budget-control cold-restart line marked the case to avoid (verifier b102, log 14724): withholding the earlier trace is the message-only handoff the idea argues against; signed-off statement unchanged
+- 2026-11-17 f-b102: refined with the claude-code-system-prompts coordinator prompt (verifier b102, missed item at log 14654); signed-off statement unchanged
