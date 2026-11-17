@@ -20,6 +20,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - notes/items/gh-basicmachines-co-basic-memory.md: the unit of form is a one-line observation, '- [category] text #tag (context)', plus typed relation lines between notes, found by syntax (unmeasured)
 - notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench varies form (full trajectory or a 217-token summary) and selection (oracle, retrieved, absent) as independent axes
 - notes/items/arxiv-org-abs-2610-27377.md: REM treats experience memory as control: stored form, recall timing and eviction are separate decisions, each ablated on end-task resolution rather than retrieval accuracy
+- notes/items/gh-xiaowu0162-longmemeval.md: the repo splits a memory system into indexing, retrieval and reading and tests design choices per stage (index expansion, time-aware pruning, chain-of-note)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -32,3 +33,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-16 b40: write-back-queries-and-evidence (technique) attached from Memory Tax; statement unchanged
 - 2026-11-16 b50: refined with SWE Context Bench; statement unchanged
 - 2026-11-16 b59: refined with REM; statement unchanged
+- 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged

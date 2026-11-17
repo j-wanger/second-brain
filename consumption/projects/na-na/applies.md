@@ -704,3 +704,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - green-steps-or-the-agent-cheats: once builders can write tests, flag any builder edit that lowers a test file's assertion count or adds skip, todo or only, as a ledger field and optional block (from write-judge)
 - feedback-names-the-failure: gene candidate: render tester failures to the builder in the anchored file, line, code, comment shape after a failed test run, against absent (from Vibe Kanban)
 - tool-interface-is-context: gene candidate: did-you-mean on failed lookups (five nearest names instead of an error) in tools handed to pi, exposed after the event (from LocAgent)
+- blind-scorer-to-target: strip scores, thresholds and the author's expected verdict from any LLM grading packet such as seat-preflight's brief reader, and record the packet hash with the verdict; check first whether it sees a score today (from Desloppify)
+- claims-open-until-rescan: in the seat report checker, a builder's "resolved" claim stays failing until the evidence check passes (from Desloppify, inferred fit)
+- show-only-next-queued-item: gene candidate: builder sees one failing tester signal at a time versus the full list at start (from Desloppify)
+- hash-tool-surface-per-run: hash every context element pi exposes (tool schema, skills, AGENTS, extensions) into the run manifest and refuse to score a cell whose hashes differ from the champion except for the gene under test (from Snyk Agent Scan and Invariant Labs)

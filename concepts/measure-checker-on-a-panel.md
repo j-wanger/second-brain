@@ -45,6 +45,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, a one-sided check this idea says overrates a suite (the case to avoid)
 - notes/items/gh-anthropics-claude-code-security-review.md: a security-review action ships exclusion lists and an eval harness with no labelled ground truth or precision and recall code, so its filters are unmeasured (the case to avoid)
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's tests cover plumbing against a fake reviewer, not finding rates, so it shows the mechanism, not that the reviewer works (the case to avoid)
+- notes/items/gh-peteromallet-desloppify.md: a static test-health score counts which modules a test file imports, rewarding a test file existing next to a module, not tests that catch bugs (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2310-02407.md: BugFarm argues conventional mutants are easy for learned bug detectors because a bigger edit makes buggy code look less like the original, so it plants small confined bugs (the authors' rationale)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -200,3 +202,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b64: unit-tests-caught-few-unsafe-refactors (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
 - 2026-11-16 b64: evidence-skeptic-passed-canaries (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
 - 2026-11-16 b64: replay-scanner-on-labelled-history (technique) attached from the skill-evolution mining study; statement unchanged
+- 2026-11-16 b69: refined with Desloppify; statement unchanged
+- 2026-11-17 b69: refined with BugFarm; statement unchanged

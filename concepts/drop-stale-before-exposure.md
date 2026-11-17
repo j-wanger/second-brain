@@ -27,6 +27,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - notes/items/arxiv-org-abs-2610-36188.md: Skill Dreaming: repository skills go stale as code changes; append-only learners and per-task retrieval build nothing that tracks the repo, so stale skills are superseded or marked in conflict
 - notes/items/gh-homy-xu-memtrace.md: MemTrace names two failures after a context refresh, forgetting what is done and recalling evidence that no longer matches changed code (unmeasured)
 - notes/items/arxiv-org-abs-2608-25202.md: keep archived change records out of the agent's working tree, since outdated intent distracts agents (unmeasured)
+- notes/items/gh-xiaowu0162-longmemeval.md: the paper's time-aware results suggest dated memory entries matter for knowledge-update questions (the note's inference)
 
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
@@ -51,3 +52,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-16 b53: refined with MemTrace; statement unchanged
 - 2026-11-16 b56: refined with the spec-driven development study; statement unchanged
 - 2026-11-16 f-b52: code-wins-sentence-fixed-stale-docs (evidence-) attached (verifier b52, log 7842); rewording proposed; statement unchanged pending sign-off
+- 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged

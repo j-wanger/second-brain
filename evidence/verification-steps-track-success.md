@@ -8,6 +8,8 @@ In leaderboard logs, explicit verification steps went with 13-87% higher success
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-11977.md: Holistic Agent Leaderboard log analysis; correlation only, and what counted as verification is not stated in the note
+- notes/items/hal-cs-princeton-edu.md: the same HAL log analysis; correlational, from model-read logs
 
 ## History
 - 2026-11-16 b16: created from the Holistic Agent Leaderboard
+- 2026-11-17 b69: attached the HAL site note

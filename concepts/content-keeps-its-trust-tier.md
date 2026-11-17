@@ -45,3 +45,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b52: bounded with the stale instruction files paper; statement unchanged
 - 2026-11-16 b60: refined with the Claude Code system-prompts corpus; statement unchanged
 - 2026-11-16 f-b59: overlaps relation to the new rule-channel-changes-compliance (verifier b59, log 9127); statement unchanged
+- 2026-11-17 b69: Snyk Agent Scan line (added earlier this batch) moved to the new child tool-descriptions-are-untrusted-input; statement unchanged

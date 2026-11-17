@@ -28,6 +28,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2411-04444.md: RefactoringMirror uses the model's edit only to detect which refactorings were made; a tested engine re-applies them to the original code, so the model decides and code performs the change
 - notes/items/gh-icyfeather233-awesome-llm-agent-trajectory-analysis.md: AgentRx synthesizes constraints and writes an auditable violation log in code, then lets an LLM localize the failure (survey summary)
 - notes/items/gh-acoyfellow-write-judge.md: the judge's labels come from a regex rule, so the rule is the inferred ceiling the model approximates; run the rule as the guard (inferred, no receipt compares them)
+- notes/items/gh-peteromallet-desloppify.md: a model-judged subjective pool carries 75% of the overall code-quality score, with anti-gaming patches around that choice (the case to avoid, unmeasured)
+- notes/items/invariantlabs-ai-blog-mcp-security-notification.md: agent-scan judges tool descriptions with a remote closed classifier after running the servers it scans, rather than a local deterministic rule (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -149,3 +151,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-16 b64: memory-write-tool-went-missing (evidence+) attached from the Cursor Memories thread; statement unchanged
 - 2026-11-16 b66: refined with the trajectory-analysis survey; statement unchanged
 - 2026-11-16 b66: refined with write-judge; statement unchanged
+- 2026-11-16 b69: refined with Desloppify; statement unchanged
+- 2026-11-17 b69: refined with Invariant Labs' MCP post; statement unchanged

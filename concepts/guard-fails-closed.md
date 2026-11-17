@@ -58,6 +58,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: the common hook-rule failure is a rule that loads, lists as on and does nothing; the note calls the cure deterministic and cheap (unmeasured)
 - notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: do not install a safety guard in a form older tool versions silently ignore, such as config-defined git hooks before 2.54; that is a fail-open safety line (unmeasured)
 - notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through when there are no tests, the user is logged out, offline or the API fails, with one warning per session (the case to avoid)
+- notes/items/gh-snyk-agent-scan.md: Snyk's guard hook posts every hook event to a backend with a 60 s timeout and fails open, a silent pass when the backend is unreachable (the case to avoid, read from code)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -194,3 +195,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b66: refined with the hookify repo study (silent never-firing rules as the common class); statement unchanged
 - 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged
 - 2026-11-16 b66: refined with write-judge; statement unchanged
+- 2026-11-16 b69: refined with Snyk Agent Scan; statement unchanged

@@ -32,6 +32,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-humanlayer-12-factor-agents.md: one function returns a typed union keyed by intent and ordinary code decides what to run (unmeasured)
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's adversarial review returns a strict JSON schema: verdict approve or needs-attention, findings with severity, file, line range, confidence and recommendation, no additional properties
 - notes/items/anthropic-com-engineering-managed-agents.md: every run ends with a typed stop_reason, and every outcome check with an enum (satisfied, needs_revision, max_iterations_reached, failed, interrupted), never a parsed sentence (unmeasured)
+- notes/items/gh-smtg-ai-claude-squad.md: Claude Squad reads agent state by scraping the terminal and sends prompts as keystrokes with a 100 ms sleep; the note prefers the agent's RPC mode (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -90,3 +91,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b58: refined with RepairAgent; statement unchanged
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
 - 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
+- 2026-11-16 b69: refined with Claude Squad; statement unchanged
