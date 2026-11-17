@@ -1,0 +1,22 @@
+---
+name: Pair each guide with a sensor
+aliases: [feedforward and feedback, guides and sensors, harness controls]
+kind: principle
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+  - {hub: repeated-mistakes, role: also}
+relations:
+  - {to: enforce-advice-at-action-points, type: overlaps, why: "shared: advice in text alone is not enough; differs: this one splits every control into before-the-act guides and after-the-act sensors and asks for both"}
+  - {to: feedback-names-the-failure, type: supports, why: "a sensor is what returns the failure the agent corrects from"}
+---
+Steer an agent with guides that act before it acts (instructions, examples) and sensors that check after (tests, linters, reviewers). Guides alone never learn whether they worked; a sensor lets the agent self-correct.
+
+## Implementations
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: two axes, guides versus sensors and computational (tests, linters; seconds) versus inferential (review agents, judges; slower, non-deterministic); a framework with no measurements
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: fast computational sensors run on every change beside the agent, expensive ones (mutation testing, broad review) after integration, drift and runtime sensors continuously (unmeasured)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: stacked sensors (a trained critic before push, a review agent, a QA agent, an iterate loop) let the agent fail early so humans see only changes worth merging (vendor claim)
+
+## History
+- 2026-11-16 b48: created from Böckeler's harness-engineering article; no idea split harness controls into guides and sensors
+- 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged

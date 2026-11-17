@@ -32,6 +32,9 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - notes/items/gh-jisuzzzz-haechi.md: haechi sorts every required outcome in a completion report into passed, failed, unverified or needs decision (unmeasured)
 
 - notes/items/gh-resharma-contextcov.md: static_runner.py reports an AST check skipped, not passed, when its parser is broken
+- notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: red then green at the same commit proves a flake; red then red does not prove a real fault, so it stays blocking (the note's reading)
+- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: one exit code for 'real failure' and 'failed only because flaky' left reporters unable to explain why a run with no failures failed (the case to avoid)
+
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: refined with Memora; widened from undecided cases to a degraded grading setup, the same harm (a confident verdict the grader cannot back)
@@ -117,3 +120,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-16 b45: Implementations line from the agent-eval-harness study; statement unchanged
 - 2026-11-16 b45: Implementations line from the haechi study; statement unchanged
 - 2026-11-16 f-b41: refined with ContextCov, moved from retry-counts-only-if-rerun-ran (verifier b41, log 5700); statement unchanged
+- 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study; statement unchanged
+- 2026-11-16 b48: refined with the Playwright failOnFlakyTests note; statement unchanged

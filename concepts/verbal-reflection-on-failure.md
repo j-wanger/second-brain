@@ -21,6 +21,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - notes/items/konghq-com-blog-engineering-how-we-used-agentic-ai-to-fix-kong-gateways-flakiest.md: on a recurrence a fresh fixer gets the new failure logs plus every earlier fixer's theory summary, up to an attempt cap (unmeasured)
 - notes/items/gh-ace-agent-ace.md: ACE's reflector writes error, root cause, correct approach and key insight against ground truth, and tags each used bullet helpful, harmful or neutral
 - notes/items/gh-kayba-ai-agentic-context-engine.md: an agent, evaluate, reflect, update, deduplicate pipeline learns a persistent rule store from traces without fine-tuning; the reflector writes error, root cause, correct approach and key insight (unmeasured)
+- notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: secondhand: one orchestrator per flaky test; each fresh fixer forms one hypothesis and passes a summary forward; a cheap verifier polls CI reruns for a pass streak
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -43,3 +44,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b31: refined with the Agentic Context Engine repo; statement unchanged
 - 2026-11-16 b44: known-false-list attached from the reverify repo; statement unchanged
 - 2026-11-16 f-b41: agent-rewritten-tool-description-faster (evidence+) attached, moved from practice-on-self-made-tasks (verifier b41, log 5587); statement unchanged
+- 2026-11-16 b48: refined with Tian Pan's flaky-tests post; statement unchanged

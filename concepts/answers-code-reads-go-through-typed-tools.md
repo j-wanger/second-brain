@@ -5,7 +5,8 @@ kind: pattern
 parent: deterministic-baseline-first
 hubs:
   - {hub: wasted-model-calls, role: primary}
-relations: []
+relations:
+  - {to: separate-solving-from-formatting, type: overlaps, why: "shared: a strict output format is a cost on the model; differs: this one picks typed tool calls for answers code reads, that one moves format work to a second call"}
 ---
 When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.
 
@@ -73,3 +74,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b46: refined with foreman; statement unchanged
 - 2026-11-16 b46: refined with foreman (reviewer verdict field); statement unchanged
 - 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5504): pi has no verdict tool; the proposal is the note author's for a project, already an applies line; statement unchanged
+- 2026-11-16 b48: overlaps relation to separate-solving-from-formatting (Aider architect post); statement unchanged

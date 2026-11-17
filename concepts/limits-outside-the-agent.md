@@ -28,6 +28,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy has no watchdog, turn limit or liveness probe by design, since a person watches the panes; unattended, a hung run never ends (avoid)
 - notes/items/gh-mariomagdy-foreman.md: three failed gate rounds stop the loop and become a question for the owner (unmeasured)
 - notes/items/gh-prateekmedia-pi-hooks.md: a diagnostics hook re-wakes the agent after every run that touched a file, with no loop cap (the case to avoid; inferred from code)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: an exit-2 Stop hook on a check that stays red, with no loop guard, can trap the agent (inferred; the case to avoid)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: a 420-line prompt with no script tells the agent it is the orchestration loop; polling cadence and stop rules belong in a script (the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -91,3 +93,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-16 b45: Implementations line from the pi-cowboy study; statement unchanged
 - 2026-11-16 b46: refined with foreman; heartbeat-hang-limit-scaled-to-job (technique) attached; statement unchanged
 - 2026-11-16 b46: refined with pi-hooks; statement unchanged
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
+- 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged

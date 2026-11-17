@@ -391,3 +391,9 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - judge-part-changes-by-whole-run: assign test files to shards longest-first from recorded per-file seconds rather than by file count (proposed, Linear CI study).
 - restraint-needs-a-missing-permission: keep the config line that disables a check out of builder-facing failure text; the escape hatch stays with the seat (Nx sync generators study, unobserved).
 - selective-repair: a read-only reachability probe over the code map found 7 unreached modules; a basename git grep cleared 5 (children spawned by path, a config imported only by a test), leaving 2 stranded (Sensenmann study).
+- run-the-change-to-verify: nana-pi is mostly scripts, hooks, CI config and tests, the zone where static review earns its keep, so one reviewer fits better than a runtime hunter (inferred)
+- grow-the-harness-from-agent-asks: ask a stopped builder what it would have needed to check its work, and record the answer beside the lost-round line (inferred)
+- agent-inherits-ambient-capabilities: pi-worker, pi-review and pi-watchdog spawn children with the full environment, so builders inherit the seat's SSH agent socket; latent while the agent holds no keys
+- guard-the-boundary-out-of-reach: main's ruleset has no required status check; only the seat's land step checks CI, so a required check would move the duty out of the seat's memory (owner's call)
+- flaky-results-mislead-agents: only deterministic checks may resume a builder; a pass on rerun goes to the flake record, never to the builder
+- zero-count-bounds-the-rate: close a known-bug flake line only with clean runs sized to its rate, or by counting main runs on that leg since the fix

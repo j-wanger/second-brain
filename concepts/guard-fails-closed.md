@@ -35,6 +35,10 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-prateekmedia-pi-hooks.md: a checkpoint error silently disables checkpointing for the session, and a diagnostics timeout reads as clean (the case to avoid; read in code)
 
 - +5 more from lanes b39-b42 (listed without their own line): notes/items/kodus-io-en-ai-code-review-recall.md (limit: fail-open only where a human reads later); notes/items/arxiv-org-abs-2507-16459.md (pass stub and unguarded tools, avoid); notes/items/arxiv-org-abs-2603-00822.md (router parse error drops the rule silently; avoid); notes/items/gh-resharma-contextcov.md (command, reviewer and graph checks pass on their own errors; avoid); notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (newest-folder fallback when the session ID is missing; avoid, inferred)
+- notes/items/news-ycombinator-com-item-id-50366117.md: a supervisor treats a missing CI check as not passed; on red, a fresh agent gets the failing check names, at most three times (unmeasured)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: the iterate loop counts a check layer the repo lacks as passing, which is fail-open; a gate must refuse when CI is missing (the case to avoid)
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a hook that exits 0 on any error suits advice, not a guard (unmeasured)
+
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -141,3 +145,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 f-b40: entry from stripe-dev-blog-selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-m removed (verifier b40, log 5766): the always-run rule is the note's design for a project's Windows tests, held as an applies line; statement unchanged
 - 2026-11-16 f-b41: arxiv-org-abs-2603-00822 entry marked the case to avoid (verifier b41, log 5689); statement unchanged
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5703); statement unchanged
+- 2026-11-16 b48: refined with the HN agentic-setup thread (claudeflow); statement unchanged
+- 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
+- 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged

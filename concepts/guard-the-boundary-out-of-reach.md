@@ -42,6 +42,9 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md (gate opens the PR anyway; avoid); notes/items/arxiv-org-abs-2604-04978.md
 - notes/items/nx-dev-docs-concepts-sync-generators.md: a failed sync generator's message names the config line that disables it, inviting an agent to switch the check off (the case to avoid, unmeasured)
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: instructions, permission denies and tool hooks only reduce an agent's attempts to skip checks; a required check on merge enforces the result (unmeasured)
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: agents can skip git hooks by --no-verify, -n, SKIP, core.hooksPath, absolute git paths, aliases, scripts or MCP commit tools, so command-pattern denies miss cases (unmeasured)
+
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -132,3 +135,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 f-b39: refined with Nx sync generators, moved from the dropped technique keep-disable-hint-out-of-agent-text (verifier b39, log 5543); statement unchanged
 - 2026-11-16 f-b40: entry from public-inbox-org-readme-html removed (verifier b40, log 5727): public-inbox runs no check before publishing; the private-from-first-commit point is the note's plan, held as an applies line; statement unchanged
 - 2026-11-16 f-b41: alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude entry marked the case to avoid (verifier b41, log 5565); statement unchanged
+- 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
+- 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide (skip routes); statement unchanged

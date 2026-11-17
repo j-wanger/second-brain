@@ -35,6 +35,10 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: agent skills updated so generated tests follow the suite constraints by default, with no check behind them (the case to avoid, unmeasured)
 - bound: notes/items/arxiv-org-abs-2507-16459.md: a pre-call guard cannot force a missing call (paper Limitations)
 - bound: notes/items/gh-resharma-contextcov.md: a stateless check on one command cannot hold a rule that needs state across steps (the note's reading)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: no agent as linter; a Stop hook runs formatter, lint and type check, skips during a merge, and exits 2 with output only on failure (unmeasured)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: conditional instruction blocks are still text the model must judge; a tool that acts is deterministic and preferred (unmeasured)
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: asking the agent in AGENTS.md or a skill to run sensors was quite unreliable; a pre-commit hook forces it (anecdote)
+
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; a code-only check at the action point
@@ -154,3 +158,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 f-b41: 2507-16459 entry replaced by a bound line (verifier b41, log 5655): the paper's stated limit; the re-expression as a later precondition is the note's inference, left out; statement unchanged
 - 2026-11-16 f-b41: ContextCov repo entry replaced by a bound line (verifier b41, log 5697): history said one was a bound but both entries were bare; statement unchanged
 - 2026-11-16 f-b41: path-shim-command-check (technique) attached, moved from guard-the-boundary-out-of-reach (verifier b41, log 5691); statement unchanged
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (conditional blocks); statement unchanged
+- 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged

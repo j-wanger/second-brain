@@ -30,6 +30,11 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - notes/items/gh-gotestyourself-gotestsum.md: an exit code from the last attempt alone lets a pass hide the red, and each extra rerun attempt turns more real low-rate failures green (unmeasured)
 - notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: Kubernetes bans automatic test retries inside a job, since they let flakes hide in some jobs and block others; visible whole-job reruns stay allowed (unmeasured)
 - notes/items/gh-nodejs-node-issues-31710.md: a Windows-only path failure is deterministic, so a rerun stays red; a flake record could mark such error codes so nobody files them as flakes (inferred)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: three quiet reruns per commit record nothing; a real bug failing half the time gets through 15 times in 16 (avoid, arithmetic)
+- notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: retrying tests labelled flaky and passing them when one run passes wastes machines and can hide real failures, so the aim is fixing flakes in source (unmeasured)
+- notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: allow one rerun only; a second turns the flake record into rerun-until-green (the note author's judgment)
+- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: by default a flaky run exits 0, so retries hid flakes; users asked for eleven months to see them in the verdict (the case to avoid)
+- bound: notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: each extra retry attempt raises the chance a real intermittent bug passes (stated, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -106,3 +111,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 b46: refined with Kubernetes' flaky-test policy; uncapped-rerun-bot-17-retests (evidence+) attached; statement unchanged
 - 2026-11-16 b46: refined with Node issue 31710; statement unchanged
 - 2026-11-16 f-b41: flake-symptom-hash-skips-rerun (technique) attached from the SAP HANA paper (verifier b41, log 5607); statement unchanged
+- 2026-11-16 b48: refined with OpenHands' verification-stack post (counted line); statement unchanged
+- 2026-11-16 b48: refined with Google's Flakiness Debugger paper (counted line); statement unchanged
+- 2026-11-16 b48: refined with Tian Pan's flaky-tests post (counted line); statement unchanged
+- 2026-11-16 b48: refined with the Playwright failOnFlakyTests note (counted line); statement unchanged
+- 2026-11-16 b48: bounded with the Playwright failOnFlakyTests note (counted line); statement unchanged

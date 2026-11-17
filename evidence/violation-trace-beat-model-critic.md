@@ -9,6 +9,8 @@ Fed back after each attempt, a model critic left 50.3% of patches clean against 
 
 ## Sources
 - notes/items/arxiv-org-abs-2603-00822.md: single study; the compliance headline is partly circular
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: cited second-hand as a deterministic violation trace beating an LLM critic, 88.3% to 50.3%
 
 ## History
 - 2026-11-16 b41: created from the ContextCov paper
+- 2026-11-16 b48: Sources line added from OpenHands' verification-stack post

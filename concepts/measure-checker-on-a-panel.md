@@ -27,6 +27,10 @@ Applied to a test suite or other checker: passing one reference and failing the 
 
 - +6 more from lanes b39-b42 (listed without their own line): notes/items/mill-build-org-blog-3-selective-testing-html.md (selectors judged as checkers, unmeasured); notes/items/arxiv-org-abs-2509-14347.md (count match is not assertion); notes/items/arxiv-org-abs-2603-00822.md (checks validated only by not crashing; avoid); notes/items/gh-resharma-contextcov.md (checks validated only by not crashing; avoid); notes/items/arxiv-org-abs-2604-04978.md (planted guard actions with expected block/allow, unmeasured); notes/items/arxiv-org-abs-2609-04167.md
 - notes/items/arxiv-org-abs-2507-16459.md: each generated rule check is tested with one compliance and one violation example only (the case to avoid, unmeasured)
+- notes/items/heal-dev-verification-harness.md: one agent ask built a bed of injected bugs to check that the end-to-end suite finds them (unmeasured)
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: spec plus AI-written tests puts too much faith in the generated tests, so behaviour is the weak spot of a harness (opinion)
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: whether a silent sensor means good quality or weak detection is open, and harness coverage is hard to measure (open question)
+
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
 - 2026-11-16 b8: refined with SWE-Skills-Bench; statement unchanged
@@ -152,3 +156,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 f-b41: arxiv-org-abs-2603-00822 entry marked the case to avoid (verifier b41, log 5688); statement unchanged
 - 2026-11-16 f-b41: gh-resharma-contextcov entry marked the case to avoid (verifier b41, log 5701); statement unchanged
 - 2026-11-16 f-b41: refined with the tool-guard paper, moved from the dropped technique one-compliance-one-violation-test (verifier b41, log 5652); statement unchanged
+- 2026-11-16 b48: refined with Heal's verification-harness post; statement unchanged
+- 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
+- 2026-11-16 b48: refined with Böckeler's harness-engineering article (silent sensors); statement unchanged

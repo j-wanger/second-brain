@@ -17,6 +17,7 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/arxiv-org-abs-2610-39241.md: a green re-run must not erase the first attempt's failed files; judge the re-run against the same required list, a missing leg red (inferred)
 - notes/items/gh-gotestyourself-gotestsum.md: every attempt stays in the record, and a rerun report writes one sorted line per rerun test, such as 3 runs, 1 failures
 - notes/items/gh-mikepenz-action-junit-report.md: check_retries turns a red green and records the failure only in an opt-in table; read in code, a fail-then-pass can vanish (avoid, unverified)
+- notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: retry with attribution: record 'failed, then passed on identical code' rather than silently passing (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -32,3 +33,4 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b46: Sources line from action-junit-report
 - 2026-11-16 f-m-b39: line from gh-mictx-spec-harness removed again (verifier m-b39, missed item): f-b37 (log 5069) replaced this line; the code merge left both
 - 2026-11-16 f-m-b39: spec-harness and 2003-11772 Sources lines swapped in order, unchanged, so the counted first 6 lines are the same set as before the duplicate removal and the 150-word cap holds
+- 2026-11-16 b48: Sources line added from Tian Pan's flaky-tests post

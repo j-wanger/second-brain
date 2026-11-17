@@ -24,6 +24,8 @@ When a full record already exists, such as git history, rebuild views from it an
 
 - +8 more like these: notes/items/gh-tencent-skillhone.md (decision records, unmeasured); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/code-claude-com-docs-en-remote-control.md (owner status line built from tool output, unmeasured); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (committed derived copies go stale); notes/items/dikrana-dev-blog-agent-memory-revisited.md (rationale in commit and PR text, unmeasured); notes/items/factory-ai-using-linters-to-direct-agents.md (check the invariant, commit no map); notes/items/gh-adamtornhill-code-maat.md; notes/items/gh-strictdoc-project-strictdoc.md (trace views generated into an ignored folder)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/public-inbox-org-readme-html.md (indexes rebuilt from git, unmeasured); notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (decisions and why committed for teammates' agents, unmeasured)
+- notes/items/openhands-dev-blog-20260506-the-verification-stack.md: committed PR-only derived files need a refresh step on every fix push and a cleanup workflow on main; not committing them removes both (the note's reading)
+
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
 - 2026-11-15 s1: supports relation to derived-knowledge-checkable-against-origin turned into parent; sibling overlap with raw-value-summary-key dropped; project content moved to consumption layer
@@ -54,3 +56,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 b45: Implementations line from changesets; statement unchanged
 - 2026-11-16 f-m-b39: count line split (verifier m-b39, log 6135): the 8 pre-lane entries under "+8 more like these", public-inbox and seroter as "+2 more from lanes b39-b42"; statement unchanged
+- 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
