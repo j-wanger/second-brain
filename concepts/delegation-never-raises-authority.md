@@ -1,0 +1,19 @@
+---
+name: A delegated agent never holds more authority than its delegator
+aliases: [delegation attenuation, child authority bound by parent]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+  - {hub: work-split-across-agents, role: also}
+relations:
+  - {to: judgment-only-narrows-the-guard, type: overlaps, why: "shared: a later layer may only narrow what was allowed, never widen it; differs: here the narrowing layer is a delegated agent, not model judgment beside a code guard"}
+  - {to: limits-outside-the-agent, type: overlaps, why: "shared: the limit is checked outside the agent that would exceed it; differs: this bounds a child's scope, risk and side effects by its parent's, not budget and stop"}
+---
+When an agent delegates work to another agent, the child may keep or reduce the delegator's scope, risk level and side effects, never raise them. Check it outside the agents at each handoff.
+
+## Implementations
+- sources/repos/Agile-V__agile_v_skills.md: Agile V's delegation contract states that delegation may preserve or reduce authority but never increase it, for multi-agent handoffs (unmeasured)
+
+## History
+- 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique

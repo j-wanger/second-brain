@@ -1,0 +1,17 @@
+---
+name: A guard moved to another agent runtime can fail open silently
+aliases: [hook payloads differ across runtimes, runtime-neutral guard]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: check-a-setting-by-its-effect, type: overlaps, why: "shared: a guard can look wired while it never acts; differs: here the cause is a second runtime's different hook events, tool names and fields"}
+---
+A guard written for one agent runtime can fail open silently under another whose hook events, tool names and payload fields differ. Do not count on hook and tool names matching.
+
+## Implementations
+- notes/items/learn-chatgpt-com-docs-hooks.md: checked against a second runtime's hook source, a project's Stop and question guards would never fire and only one guard would carry over, failing open (inferred, not run)
+
+## History
+- 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13483): f-b85 dropped runtime-neutral-guard-core on a 'no idea covers keeping a guard working across agent runtimes' store_gap, which PROCESS resolves as new; the technique restored and attached here

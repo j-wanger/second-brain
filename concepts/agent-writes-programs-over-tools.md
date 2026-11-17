@@ -1,0 +1,18 @@
+---
+name: Let the agent write a small program over its tools each turn
+aliases: [code as action, tool combinators, model out of the hot loop]
+kind: pattern
+parent: null
+hubs:
+  - {hub: agent-misuses-its-tools, role: primary}
+  - {hub: wasted-model-calls, role: also}
+relations:
+  - {to: tool-interface-is-context, type: overlaps, why: "shared: how tools are offered shapes how the agent uses them; differs: this one changes the unit of action from one call to a program over calls"}
+---
+Let an agent write and run a small program over its tools each turn, sequencing, looping and combining calls, instead of one tool call per model turn, so the model is not in every iteration of a loop.
+
+## Implementations
+- sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
+
+## History
+- 2026-11-17 f-b90: created (verifier b90, log 13358): b90's own store_gap said no idea states code-as-action, which makes the outcome new, not an Implementations line on tool-interface-is-context; the BAML line moved here

@@ -36,7 +36,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: a commenter notes nobody measures time and tokens for one task with plain chat against their custom harness; the note proposes three to five tasks run both ways, comparing hours, review rounds and tokens (unmeasured)
 - notes/items/artificialanalysis-ai-agents-coding-agents.md: a public coding agent index ranks a harness, a model and an effort setting together, each with a score, API cost per task and agent wall time per task
 - notes/items/gh-deusdata-codebase-memory-mcp.md: a README quotes 10x fewer tokens and leaves out the quality drop, so a token-savings claim is not accepted without the quality result beside it (the case to avoid)
-- sources/repos/Aider-AI__aider.md: aider keeps its agency narrow, with no RAG, web search or unilateral code execution, to avoid long delays, high token cost and repeated user review of wrong solutions (unmeasured)
 - sources/repos/AlexITC__portfolio.md: the reviewer-gates post reports 30 to 120 minutes per gated PR over 50+ PRs, judged satisfying with no defect count or ungated comparison; gates are skipped for prototypes (the case to avoid, unmeasured)
 - sources/repos/BoundaryML__baml.md: the prompt optimizer takes a weight for accuracy against prompt tokens, completion tokens or latency, so cost is part of the objective (unmeasured)
 
@@ -144,3 +143,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b87: refined with the aider repo note; statement unchanged
 - 2026-11-17 b87: refined with the portfolio repo note; statement unchanged
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
+- 2026-11-17 f-b87: verifier b87 (log 13108): aider narrow-agency line removed; a design rationale that reports no cost and compares nothing is not an instance; statement unchanged

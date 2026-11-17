@@ -2,7 +2,7 @@
 name: An orchestrating agent may act only on sessions it started
 kind: technique
 attached_to:
-  - {to: limits-outside-the-agent, as: technique}
+  - {to: guard-the-boundary-out-of-reach, as: technique}
 ---
 Let an agent prompt, interrupt or delete only sessions it started, never its own, with the allowlist held in process memory so a restart forgets it and fails closed; keep waits under the client's tool timeout.
 
@@ -11,3 +11,4 @@ Let an agent prompt, interrupt or delete only sessions it started, never its own
 
 ## History
 - 2026-11-17 b88: created from the Codeman repo
+- 2026-11-17 f-b88: verifier b88 (log 13232): moved from limits-outside-the-agent (budget and stop switch) to guard-the-boundary-out-of-reach: an allowlist of the sessions an agent may prompt or delete is a check before an irreversible action, held where the agent cannot switch it off

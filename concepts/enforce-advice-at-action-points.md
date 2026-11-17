@@ -79,7 +79,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/Aaronontheweb__dotnet-slopwatch.md: Slopwatch runs as a post-edit hook over git-dirty files and, on a violation, prints a required-action message and exits 2 so the agent sees it at the edit (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard's README sets deterministic guards run before each tool call against policy appended to the system prompt, which it calls non-deterministic and unscalable (unmeasured)
 - sources/repos/AlexITC__portfolio.md: the reviewer-gates post, as published in the author's site repo: rules in CLAUDE.md or skills are suggestions, so each becomes a blocking reviewer that stops work being marked complete (unmeasured)
-- sources/repos/AntoGA__agents-contract.md: each agent mistake becomes a one-line rule in a Lessons section of the always-loaded rules file, held as text rather than a check; the authors call it the most valuable part over time (unmeasured)
+- sources/repos/AntoGA__agents-contract.md: each agent mistake becomes a one-line rule in a Lessons section of the always-loaded rules file, held as text rather than a check; the authors call it the most valuable part over time (the case to avoid, unmeasured)
 - sources/repos/Bande-a-Bonnot__Boucle-framework.md: enforce-hooks moves instruction-file rules that decay as context grows and compacts into checks on each tool call; hooks cannot see intent-level rules (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: a rule that depends on the agent remembering it is also run by a post-push hook; the written rule stays for agents without hooks (unmeasured)
 
@@ -264,3 +264,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 f-b84: format-bans-fell-little-over-turns changed from evidence+ to evidence- (verifier b84, log 12754); statement unchanged: formatting bans that mostly held do not dispute that a correction held only in text is often repeated
 - 2026-11-17 f-b84: SEQUOR line removed (verifier b84, log 12772): it repeats the attached rules-stated-once-decayed-over-50-turns plus the idea's own claim; statement unchanged
+- 2026-11-17 f-b88: verifier b88 (log 13182): agents-contract Lessons line marked the case to avoid (text rules in the loaded file are what the idea says fail); statement unchanged

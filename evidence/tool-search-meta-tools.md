@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b89, log 13317: a rival of defer-tool-definitions-to-search, which already states agent search by description with core tools loaded; held there as a Sources line"
 name: Expose search, schema and call meta-tools instead of every tool
 kind: technique
 attached_to:
@@ -11,3 +13,4 @@ Expose three meta-tools instead of every tool: search by description returning o
 
 ## History
 - 2026-11-17 b89: created from the litellm repo note
+- 2026-11-17 f-b89: dropped (verifier b89, log 13317): held instead as a Sources line on defer-tool-definitions-to-search

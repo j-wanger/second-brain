@@ -8,10 +8,11 @@ hubs:
 relations:
   - {to: notify-owner-only-when-needed-or-ended, type: overlaps, why: "shared: interrupt a person only when needed; differs: that one picks which of an unattended agent's events reach its own owner, this one which person a service reminds about stalled work"}
 ---
-Remind people about stalled work only when nothing on it has moved recently, and only the party who must act next. Reminders that ignore recent activity or reach the wrong person draw rejection.
+Remind people about stalled work only when nothing on it has moved recently, and only the party who must act next. In one trial, reminders that ignored recent activity drew most of the rejections.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2011-12468.md: Nudge, a pull-request reminder service across thousands of repositories; the paper says it moves nudged work earlier and does not reduce effort (section 9.2)
 
 ## History
 - 2026-11-17 f-b83: created (verifier b83, logs 12722, 12723, 12725): b83's store_gap said no idea covers automated reminders to people about stalled work, which makes the outcome new; filtered-reminders-cut-overdue-time, unfiltered-reminders-drew-negative-verdicts and remind-the-holder-once moved here from notify-owner-only-when-needed-or-ended; placed in missing-information as the closest hub, listed under the proposed hub owner-attention-misspent
+- 2026-11-17 f-fix-b87: verifier fix-b87 (log 13446): rejection claim cut back to what was measured (reminders that ignored recent activity drew most rejections); holder identification was measured only together with the activity filter

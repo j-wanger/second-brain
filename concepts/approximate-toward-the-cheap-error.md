@@ -19,8 +19,8 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - notes/items/arxiv-org-abs-2606-06284.md: narrowing visible tools or selected tests on hand-declared contracts fails silently by over-filtering when a contract is wrong, so a full fallback stays behind it (the note's reading, unmeasured)
 - notes/items/greptile-com-blog-make-llms-shut-up.md: a reviewer's learned suppression never suppresses security and logic issues; the note says only demote non-blocking findings, since one suppressed real finding lets a defect past the review gate (unmeasured)
 - notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
-- sources/repos/BerriAI__litellm.md: duplicate-issue triage returns null when in doubt, since a false flag costs more than a miss (unmeasured)
-- sources/repos/CapeOfGoodCode__prepush-ci.md: if a local pass lets CI skip a commit, a missing service fails the check, never skips tests (unmeasured)
+- sources/repos/BerriAI__litellm.md: triage prompt says null when in doubt: false flags cost a maintainer more than misses (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: a missing service must fail the local check, never skip tests, or pull request CI skips unchecked code (unmeasured)
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
 - 2026-11-16 b64: fail-open-restore-then-check (technique) attached from the actions/cache study; statement unchanged
@@ -32,3 +32,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b84: refined with codebase-memory-mcp; advisory-hook-never-blocks (technique) attached; statement unchanged
 - 2026-11-17 b89: Implementations line from the litellm repo note
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
+- 2026-11-17 f-m-b87: verifier m-b87 (log 13500): litellm line again reports a prompt instruction and names the maintainer, and prepush-ci line again carries its 'must' rule and consequence (CI skips unchecked code), both lost in the m-b87 trim; reworded to fit the 250-word cap; statement unchanged

@@ -8,6 +8,8 @@ Read in code, an evolutionary coding system accepted a child whenever "good" app
 
 ## Sources
 - notes/items/arxiv-org-abs-2506-02049.md: EvoGit `llm_diff_compare`; inferred from reading the code, not run
+- conflicts with: binary-diff-judge-unknown-is-bad
 
 ## History
 - 2026-11-17 b76: created from EvoGit
+- 2026-11-17 f-b89: verifier b89 (log 13328): conflicts-with line added for binary-diff-judge-unknown-is-bad (same judge, unknown reply counted as bad)

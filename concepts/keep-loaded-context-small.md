@@ -59,10 +59,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md: agent messaging allows explicit recipients only and rejects broadcast, keeping other agents' chatter out of each window (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's core skill keeps the orchestrator near 10-15% of context, passes file paths not contents and sizes each task to half the window or less; its quality zones are asserted, not measured (unmeasured)
 - sources/repos/Aider-AI__aider.md: aider's troubleshooting docs say past about 25k tokens most models get distracted and follow the system prompt less, so add only the files to edit (unmeasured)
-Implementations
-History
-- sources/repos/Balanov__uncut.md: short fixed system prompt (inspect, run checks, no success claim without evidence) plus AGENTS.md in full (unmeasured)
-- sources/repos/BerriAI__litellm.md: gateway skills for providers without native support append each requested skill's whole SKILL.md to the system prompt up front, unlike progressive disclosure (unmeasured)
+- sources/repos/Aric3__an-implementation-of-chatrepair.md: the authors drop cloze-style padding markers for deletion fixes, arguing the markers give the repair model extra information that can misdirect it (unmeasured)
+- sources/repos/BerriAI__litellm.md: gateway skills for providers without native support append each requested skill's whole SKILL.md to the system prompt up front, unlike progressive disclosure (the case to avoid, unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: hook output that would fill an agent's context is cut at the source: a summary or quiet check, or the push piped through tail -n 40 (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: image tokens scale with dimensions, not encoded bytes, so screenshot width and height limits, not JPEG or WebP compression, cut context (unmeasured)
 
@@ -207,3 +205,6 @@ History
 - 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged
 - 2026-11-17 b90: refined with the chrome-devtools-mcp repo (image size); statement unchanged
 - 2026-11-17 f-b84: causal-one-tool-filter-on-oracle-goal also attached as evidence- (verifier b84, log 12787): a keyword-filtered smaller tool set lost 22 points against all tools; statement unchanged, since it says what is loaded stays small, not that any filter keeps the right part
+- 2026-11-17 f-b88: verifier b88 (log 13186): ChatRepair cloze-marker line copied from below History into ## Implementations (the History copy stays, since History is append-only), stray bare 'Implementations'/'History' lines deleted; statement unchanged
+- 2026-11-17 f-b89: verifier b89 (log 13281): uncut line removed; the note never ties its short prompt to context cost, and AGENTS.md is appended in full; statement unchanged
+- 2026-11-17 f-b89: verifier b89 (log 13325): litellm whole-SKILL.md preload line marked the case to avoid; statement unchanged

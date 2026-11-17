@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: agents-add-more-test-doubles, type: overlaps, why: "shared: agent changes add tests more often than other changes; differs: there the doubles inside new tests, here modifying and deleting existing tests"}
 ---
-Within repositories, coding agents add tests more often than people but modify or delete existing ones less, though repositories vary more than this average gap. Report which existing tests exercise a change and whether it updated them.
+Within repositories, coding agents add tests more often than people but modify or delete existing ones less, most in cleanup-only changes, though repositories vary more than this gap. Report which existing tests a change exercises and whether it updated them.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-35297.md: within-repository comparison of agent-supported and human Java PRs; it measures whether a PR adds, modifies or deletes tests, not suite growth; the reporting advice is the paper's section 6.4
@@ -16,3 +16,4 @@ Within repositories, coding agents add tests more often than people but modify o
 ## History
 - 2026-11-17 f-fix-b79: created (verifier fix-b79, log 12558): the f-b75 store_gap said no idea states how agents maintain test suites, so the outcome is new; agent-prs-add-tests-skip-cleanup restored as its evidence
 - 2026-11-17 f-fix-b83: name and statement corrected (verifier fix-b83, log 13044): the odds ratios give no absolute rate, so 'rarely' is gone; the statement now says the comparison is within repositories and that the between-repository spread exceeds the average effect
+- 2026-11-17 f-fix-b87: verifier fix-b87 (log 13493): restored the supported clause that the gap is largest in cleanup-only changes, which the f-fix-b83 refine dropped unasked; wording tightened to stay within 40 words

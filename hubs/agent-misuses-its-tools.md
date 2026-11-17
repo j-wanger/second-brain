@@ -7,8 +7,9 @@ status: proposed
 An agent picks the wrong tool, passes malformed arguments, floods its context with tool output, or misreads what the output says.
 
 ## Ideas
+- agent-writes-programs-over-tools
 - consolidate-tools-by-task
-- repair-unoffered-tool-calls
+- keep-own-reasoning-in-turn-history
 - represent-prompt-data-for-the-model
 - tool-exposure-timing
 - tool-interface-is-context

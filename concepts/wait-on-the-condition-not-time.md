@@ -23,7 +23,7 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - notes/items/arxiv-org-abs-2103-02669.md: the paper says adding or increasing a delay lowers the chance of failure without fixing the cause (unmeasured)
 - notes/items/arxiv-org-abs-2402-09745.md: a wait helper returns false on timeout instead of throwing, so a wait that never resolves passes silently into the assertion (the case to avoid)
 - bound: notes/items/gh-chromedevtools-chrome-devtools-mcp.md: a quiet-window settle rule says nothing changed lately, not that the action caused what changed; late timers and slow fetches slip past it (the note's caution, unmeasured)
-- sources/repos/Ark0N__Codeman.md: a turn's end is confirmed by silence lasting the 75th percentile of the last 20 idle-detection durations plus 20%, clamped to bounds (a tuned time wait, unmeasured)
+- sources/repos/Ark0N__Codeman.md: a turn's end is confirmed by silence lasting the 75th percentile of the last 20 idle-detection durations plus 20%, clamped to bounds (a tuned time wait; the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b35: created (verifier b35, log 4795): no idea covered tests that wait on time instead of the produced state; time-bound-measures-the-platform holds only process launches; async-wait-leads-flake-causes moved here
@@ -48,3 +48,4 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-17 f-b78: verifier b78 (log 11967): WEFix swallowed-timeout line moved to guard-fails-closed; a wait that cannot confirm its condition and passes is a fail-open guard; statement unchanged
 - 2026-11-17 b83: output-or-exit-readiness-wait (technique) attached from the Playwright child-process fixture study; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; register-waiter-before-send (technique) attached; statement unchanged
+- 2026-11-17 f-b88: verifier b88 (log 13224): Codeman percentile silence-wait line marked the case to avoid; statement unchanged

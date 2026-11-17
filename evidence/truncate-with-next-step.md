@@ -10,8 +10,10 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: Claude Code cap cited by the post
 - notes/items/gh-openautocoder-live-swe-agent.md: Live-SWE-agent cuts output over 10,000 characters to head and tail and suggests building a viewer tool
 - notes/items/swebench-com-bash-only-html.md: output over 10,000 characters cut to the first and last 5,000, with a warning to narrow the command
+- sources/repos/BoundaryML__baml.md: describe_command.rs; a soft default budget on an agent-facing CLI, whose marker gives lines shown, the total and the exact budget value that shows everything
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
 - 2026-11-16 b53: Sources line from Live-SWE-agent
 - 2026-11-17 b78: Sources line from the SWE-bench Bash Only board
+- 2026-11-17 f-b90: verifier b90 (log 13347): Sources line from BAML's describe CLI, which b90 had filed as the rival technique budget-marker-names-the-flag; that file removed
