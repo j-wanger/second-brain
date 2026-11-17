@@ -23,7 +23,10 @@ class Doc:
             head, _, rest = s.partition('\n'); self.sections[head.strip()] = [l for l in rest.split('\n') if l.startswith('- ')]
         # Lines past the first 8 Implementations / 6 Sources are kept verbatim but not counted:
         # the Atlas shows the first ones and a count, so the cap never forces rewriting other sources' lines.
-        self.overflow = self.lines('Implementations')[8:] + self.lines('Sources')[6:]
+        # "+N more" summary lines list other sources and never count either.
+        cnt = lambda ls: [l for l in ls if l.startswith('- +')]
+        own = lambda ls: [l for l in ls if not l.startswith('- +')]
+        self.overflow = own(self.lines('Implementations'))[8:] + own(self.lines('Sources'))[6:] + cnt(self.lines('Implementations')) + cnt(self.lines('Sources'))
         self.body_words = len(body.split('## History')[0].split()) - sum(len(l.split()) for l in self.overflow)
     @property
     def live(self): return not self.fm.get('status') in ('dropped',) and not self.fm.get('merged_into')
