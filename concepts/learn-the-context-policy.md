@@ -17,6 +17,7 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - notes/items/arxiv-org-abs-2609-37725.md: injected or self-written instructions can persist in an editable context, a risk the authors name (unmeasured)
 - notes/items/arxiv-org-abs-2610-22732.md: TokenEconomizer: a controller outside the agent learns per repository which facts, tools and turn budget to give, from the agent's own traces, using only levers the CLI exposes
 - notes/items/gh-microsoft-tokeneconomizer.md: the released plugin reads each finished session log and keeps per-repository state, cutting repeated waste without touching the agent
+- bound: notes/items/gh-championswimmer-pi-context-prune.md: model-chosen pruning (the agent calls a prune tool on a prompt heuristic of 8-12 calls) depends on model discipline, and its README calls it less predictable than event-triggered pruning (unmeasured)
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
@@ -25,3 +26,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-16 b53: refined with Live-SWE-agent; statement unchanged
 - 2026-11-16 b54: harness-gain-vanished-wide-window (evidence+) attached from Same Model, Different Harness; statement unchanged
 - 2026-11-16 f-b53: Live-SWE-agent line removed (verifier b53, log 8031): writing tools within one task is runtime tool creation, held by write-tools-during-the-task, not a learned context policy; per-step-tool-reminder-raised-solve and self-tooling-hurt-weak-models detached (logs 8032, 8034); statement unchanged
+- 2026-11-16 b59: bounded with pi-context-prune; statement unchanged

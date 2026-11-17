@@ -8,6 +8,7 @@ When everything the agent might need competes for a fixed context window, loadin
 
 ## Ideas
 - bound-durable-records
+- compaction-carries-the-next-action
 - generation-unit-size-matters
 - keep-loaded-context-small
 - knowledge-moves-between-layers

@@ -19,6 +19,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - notes/items/arxiv-org-abs-2606-30306.md: always-on agents survey adds validate, audit and rollback to the lifecycle and six per-item axes (authority, scope, mutability, provenance, recoverability, actionability)
 - notes/items/gh-basicmachines-co-basic-memory.md: the unit of form is a one-line observation, '- [category] text #tag (context)', plus typed relation lines between notes, found by syntax (unmeasured)
 - notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench varies form (full trajectory or a 217-token summary) and selection (oracle, retrieved, absent) as independent axes
+- notes/items/arxiv-org-abs-2610-27377.md: REM treats experience memory as control: stored form, recall timing and eviction are separate decisions, each ablated on end-task resolution rather than retrieval accuracy
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -30,3 +31,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-16 b31: refined with Basic Memory; statement unchanged
 - 2026-11-16 b40: write-back-queries-and-evidence (technique) attached from Memory Tax; statement unchanged
 - 2026-11-16 b50: refined with SWE Context Bench; statement unchanged
+- 2026-11-16 b59: refined with REM; statement unchanged

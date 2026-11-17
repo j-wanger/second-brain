@@ -1,0 +1,13 @@
+---
+name: Popular skill files nearly all carried advice smells, and kept them
+kind: finding
+attached_to:
+  - {to: hand-notes-hold-what-rarely-changes, as: evidence+}
+---
+Of 238 popular SKILL.md files, 237 had at least one smell taken from grey-literature advice (mean 10.5); Rationalization Loophole appeared in 94%. Rerun on every commit of 142 skills, smells were almost never removed.
+
+## Sources
+- notes/items/arxiv-org-abs-2607-01456.md: RQ2 and RQ4; smells are absence checks against blog consensus, not measured harms
+
+## History
+- 2026-11-16 b59: created from the SKILL.md smells paper

@@ -17,6 +17,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - notes/items/gh-tobi-qmd.md: qmd fuses keyword and vector results with RRF (k=60) and reranks the top 30 with a small model (unmeasured beyond the author's fixture)
 - notes/items/gh-kayba-ai-agentic-context-engine.md: learned rules retrieved by fusing BM25 and embedding ranks with reciprocal rank fusion (k=60) plus a keyword-overlap bonus (unmeasured)
 - notes/items/gh-mem0ai-mem0.md: over-fetch by embedding, drop below a similarity floor, add normalized BM25 and an entity boost damped for common entities, and return each signal's score (unmeasured)
+- notes/items/arxiv-org-abs-2608-21208.md: keep one spec as semantic blocks (rules, dependencies, decisions, open questions) and give each agent the blocks its current object needs, picked by dependency links rather than text similarity (untested)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -30,3 +31,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-16 b40: refined with the mem0 repo; statement unchanged
 - 2026-11-16 b50: refined with SWE Context Bench; statement unchanged
 - 2026-11-16 f-b50: SWE Context Bench line removed (verifier b50, log 7509); statement unchanged
+- 2026-11-16 b59: refined with the spec portability paper; statement unchanged

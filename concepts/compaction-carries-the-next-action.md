@@ -1,0 +1,17 @@
+---
+name: A compaction summary must carry the next action, not only the facts
+aliases: [progress over facts, facts kept but progress lost]
+kind: principle
+parent: persist-state-before-context-loss
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: handoff-keeps-words-loses-force, type: overlaps, why: "shared: a summary keeps the content while losing what drives the next step; differs: that one is a blocker's force across agents, this one is working progress within one run"}
+---
+Applied to a compaction summary: keeping the relevant facts is not keeping the working progress. It must carry the decision made and the next action, or an agent holding the right file and code can still fail to finish.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-31710.md: Compact-Bench forks one run at a compaction boundary into full history and summary only; summaries that named the right file and code strings still lost repairs
+
+## History
+- 2026-11-16 b59: created from Compact-Bench as a child of persist-state-before-context-loss; adds what the saved state must hold (decision and next action), with an overlap to handoff-keeps-words-loses-force

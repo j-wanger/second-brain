@@ -56,6 +56,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/testsmells-org.md: a test-smell checklist shown after the agent's first test file, with the detector's flags on it, is judged more useful than the same list at start, being concrete feedback (untested)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: each instruction is either read by the model or enforced by the harness; if added emphasis still misses, move the rule to a hook, and delete a hook that only encodes a preference (vendor judgement, unmeasured)
 - notes/items/arxiv-org-abs-2507-11538.md: each rule moved from prompt text into a check that acts at the moment drops out of the simultaneous-instruction count that degrades adherence (inferred link; the benchmark tests keyword inclusion, not dormant rules)
+- notes/items/arxiv-org-abs-2611-03223.md: re-state hard rules verbatim right after a compaction event instead of trusting the summary to carry them (the note's inference, untested)
+- notes/items/arxiv-org-abs-2611-04367.md: the best wording of a rule did not carry across models, so must-hold rules move into hooks and guards that act the same for every model (the note's inference)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -199,3 +201,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b58: refined with IFScale; statement unchanged
 - 2026-11-16 f-b53: Breunig 'fighting the weights' line moved to the new idea instruction-fights-the-weights (verifier b53, log 7944); statement unchanged
 - 2026-11-16 f-m-b51: validate-examples-against-specs (technique) attached, moved from derived-knowledge-checkable-against-origin (verifier m-b51, log 8338); statement unchanged
+- 2026-11-16 b59: refined with ARCBench; statement unchanged
+- 2026-11-16 b59: refined with the AGENTS.md wording paper; statement unchanged

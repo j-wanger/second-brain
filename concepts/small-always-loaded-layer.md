@@ -35,6 +35,10 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/arxiv-org-abs-2602-20478.md: a 679-line always-loaded constitution routes to 19 specialist agent specs and 34 subsystem specs served on demand by an MCP server, built when one instructions file stopped being enough on a 108k-line codebase (experience report, no controls)
 - notes/items/arxiv-org-abs-2602-20478.md: its author claims long, domain-heavy on-demand specs beat short generic ones; over half of each specialist spec is domain knowledge (unmeasured)
 - bound: notes/items/arxiv-org-abs-2605-15184.md: load-bearing facts go inline, since a weaker model may not open and use a file it is pointed to; file delivery is a variant to test (inferred, untested)
+- notes/items/arxiv-org-abs-2606-15828.md: a smell catalogue names rarely needed procedures loaded every session (Skill Leakage) and says they belong on request; nobody has measured it (unmeasured)
+- notes/items/cursor-com-blog-dynamic-context-discovery.md: one harness over many models gives names up front and bodies in files (tool output, history, skills, tool descriptions) for the agent to search, betting a capable model finds what it needs
+- bound: notes/items/cursor-com-blog-dynamic-context-discovery.md: a history pointer helps only when the agent knows a detail is missing; a forgotten practice does not feel missing, so standing practices belong in the tool that acts (inferred from one drift case)
+- notes/items/docs-continue-dev-reference-deprecated-codebase.md: Continue took embeddings retrieval that pushed snippets into the prompt out of its defaults; in agent mode the model pulls context itself with read, grep, glob and ls tools (product judgement, no published measurement)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -86,3 +90,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b58: refined with Anthropic's context engineering post; statement unchanged
 - 2026-11-16 b58: refined with Codified Context (two lines); statement unchanged
 - 2026-11-16 b58: bound added from the grep-vs-vector harness paper; file-delivery-cut-accuracy attached; statement unchanged
+- 2026-11-16 b59: refined with the AGENTS.md smells paper; statement unchanged
+- 2026-11-16 b59: refined with Cursor's dynamic context discovery post; statement unchanged
+- 2026-11-16 b59: refined with Continue's deprecated @Codebase page; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: The stored form carried most of an experience memory's gain
+kind: finding
+attached_to:
+  - {to: memory-index-retrieve-read, as: evidence+}
+---
+A phased experience document alone resolved 26.9% against 24.9% without memory; a second, struggle-gated record added only 0.7 points, so the stored form carried most of the gain.
+
+## Sources
+- notes/items/arxiv-org-abs-2610-27377.md: REM Table 3; not significant at n=99
+
+## History
+- 2026-11-16 b59: created from REM
