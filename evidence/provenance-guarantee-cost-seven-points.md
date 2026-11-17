@@ -1,4 +1,5 @@
 ---
+merged_into: camel-utility-cost
 name: A provenance-gated injection defense cost about 7 points of task success
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ A defense that fixes the plan before reading data and gates tool calls on argume
 
 ## History
 - 2026-11-17 b72: created from CaMeL
+- 2026-11-17 m-b71: merged into camel-utility-cost (b71, the same CaMeL AgentDojo result of 77% with the guarantee vs 84% undefended)

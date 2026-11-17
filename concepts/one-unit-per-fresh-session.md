@@ -12,14 +12,12 @@ relations:
 Applied to work longer than one context window: an outside list of small units with done flags drives a loop of fresh sessions, each orienting from it and finishing one unit; otherwise the agent attempts everything at once.
 
 ## Implementations
-Implementations
-
 - notes/items/ghuntley-com-ralph.md: repomirror's fresh-process loop made about 1,100 commits across six ports for under $800 (field report; quality unmeasured)
 - notes/items/gh-humanlayer-12-factor-agents.md: keep each agent to about 3-10 steps, at most about 20, inside a mostly deterministic workflow, since models lose focus as context grows (asserted, unmeasured)
-- notes/items/gh-automazeio-ccpm.md: CCPM keeps numbered task files with status and depends_on frontmatter, synced to issues, so any session, agent or human can pick up a task (unmeasured)
+- notes/items/gh-automazeio-ccpm.md: CCPM: numbered task files with status and dependencies (unmeasured)
 - notes/items/arxiv-org-abs-2610-36254.md: scheduled agents with standing objectives each read a shared board (issues, PRs, checks, reviews), do one bounded task and exit; only board traces carry over, with no dedicated orchestrator (unmeasured sufficiency claim)
-- notes/items/gh-gastownhall-beads.md: Beads replaces markdown TODO plans with an issue database plus dependency edges; the agent asks for unblocked work, claims an item and closes it, with blocked state recomputed on every write (no outcome evaluation)
-- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: vendor docs give the multisession pattern: initializer writes a progress log, feature checklist and startup-script pointer; each session reads them first, updates the log before ending, marks a feature done only after end-to-end verification (unmeasured)
+- notes/items/gh-gastownhall-beads.md: Beads: agents claim unblocked items from a dependency-tracked issue database (unmeasured)
+- notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: vendor docs: sessions read a progress log and checklist first; features close only after end-to-end verification (unmeasured)
 - notes/items/anthropic-com-engineering-effective-harnesses-for-long-running-agents.md: an initializer writes a 200+ test JSON feature list, init script and progress file; each later fresh session implements one feature, flips its flag and commits; JSON chosen because the model edits it less freely (unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph loop reruns the agent as a new process each pass, loading the same specs, plan and agent file and working one item, never compacting; a plugin variant re-feeding the prompt through a Stop hook in one session accumulates context instead (inferred from secondary sources)
 ## History
