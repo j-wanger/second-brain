@@ -12,6 +12,8 @@ When a model call does work that code, or idle time before the question, could d
 - coverage-then-selection
 - deliver-before-the-human-acts
 - deterministic-baseline-first
+- early-stop-pays-above-break-even
+- edit-rework-unpredictable
 - gate-only-when-checks-pay
 - match-compute-to-difficulty
 - precompute-before-the-question

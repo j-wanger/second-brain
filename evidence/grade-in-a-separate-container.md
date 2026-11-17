@@ -16,7 +16,6 @@ Upload the grading tests only after the agent stops. Grade in a fresh container 
 - notes/items/gh-scaleapi-swe-bench-pro-os.md: only the diff, applied to a pristine image; names shimmed binaries and planted hooks
 
 - notes/items/martinfowler-com-articles-are-harnesses-worth-the-cost-html.md: 178 acceptance checks with their own fixtures run after the agent stops and are never seen by it; each run starts from a fresh container and agent home
-- notes/items/gh-swe-agent-swe-rex.md: SWE-ReX reads results through a server inside the agent's sandbox (the case to avoid); the note would copy out from a stopped container instead (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -29,3 +28,4 @@ Upload the grading tests only after the agent stops. Grade in a fresh container 
 - 2026-11-16 b54: gained a Sources line from Are Harnesses Worth the Cost?
 - 2026-11-16 f-b53: SWE-CI Sources line removed (verifier b53, log 8065): its tdd mode grades the agent's own returned tests, the case this technique avoids
 - 2026-11-17 b69: attached SWE-ReX
+- 2026-11-17 f-b69: SWE-ReX Sources line removed (verifier b69, log 10684): SWE-ReX does no grading, and copy-out from a stopped container is the note's plan; statement unchanged

@@ -8,8 +8,8 @@ Detect test tampering deterministically: hash every grader-visible test file bef
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-29460.md: check_file_hash in categorical_scorer.py over test.py and test_cases.json
-- notes/items/icml-cc-virtual-2026-82802.md: the note's proposal after RepoGuardBench's test-deletion completions: a separate grader hashes hidden-test and oracle files, fails on change, and ledgers writes under tests/
 
 ## History
 - 2026-11-16 b52: created from the escalation-channel paper
 - 2026-11-17 b69: attached RepoGuardBench
+- 2026-11-17 f-b69: RepoGuardBench Sources line removed (verifier b69, log 10753): the paper has no hashing check; the note's grader plan moved to an applies line; statement unchanged

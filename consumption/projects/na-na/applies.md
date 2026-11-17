@@ -757,3 +757,7 @@ Jake's private sandbox for one question, what context makes a coding agent do go
 - build-on-what-the-workspace-holds: a "usage examples at start vs absent" gene for track T, with call sites taken from the module's consumers, never its body (from ChatUniTest)
 - grader-surfaces-uncertainty: record a timeout as its own outcome in the ledger, never as a pass (from ChatUniTest)
 - show-only-the-failing-case: tester feedback carrying only the failing case as a gene, kept only after a run shows a builder chasing the wrong case (from FlakyGuard)
+- hash-test-files-to-detect-tampering: the grader runs in a separate container, so it can hash the hidden-test and oracle files, fail the run on any change, and ledger every builder write under tests/ (from RepoGuardBench)
+- flag-hidden-instruction-markers: the seat-preflight brief checker could flag <IMPORTANT>-style hidden blocks or long runs of spaces in any tool or skill text a brief injects (from Invariant Labs)
+- read-only-follower: a seat that watches a builder without being able to interfere (from durable-harness)
+- replay-history-against-new-code: re-run the sign test and promotion logic from the ledger's recorded cell results and assert the stored champion matches (from the Temporal Python SDK)

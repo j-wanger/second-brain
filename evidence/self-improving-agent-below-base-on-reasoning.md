@@ -2,7 +2,7 @@
 name: A self-improving coding agent scored below its base model on reasoning tasks
 kind: finding
 attached_to:
-  - {to: cost-beside-accuracy, as: evidence+}
+  - {to: scaffold-self-improvement-varies-by-task, as: evidence+}
 ---
 On AIME and GPQA the self-improvement loop gave little, and the whole system scored below its base reasoning model used alone.
 
@@ -11,3 +11,4 @@ On AIME and GPQA the self-improvement loop gave little, and the whole system sco
 
 ## History
 - 2026-11-16 b67: created from the SICA paper
+- 2026-11-17 f-b67: moved from cost-beside-accuracy to scaffold-self-improvement-varies-by-task (verifier b67, log 10432): the finding involves no cost, and b67's store_gap said no idea covered it; statement unchanged

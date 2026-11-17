@@ -45,6 +45,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V binds every evidence item to the subject digest and a frozen policy digest, not the ref alone, and rechecks both just before merge or deploy (design paper, unmeasured)
 - notes/items/gh-yongjip-mergetrain.md: mergetrain blocks the push unless HEAD equals the gated SHA on a clean tree, and reuses a validation only when base, head, tree, gate-policy and environment hashes all match (read in code)
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: the agent should do only what was approved and ask again if the command or resolved target changes (spec rule, unmeasured)
+- notes/items/gh-snyk-agent-scan.md: an MCP scanner's pin hashed only each tool's description, not its input schema, so a changed parameter or a renamed tool under the same key would go unflagged (the case to avoid; read from code, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -117,3 +118,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b71: refined with the Agile-V paper; statement unchanged
 - 2026-11-17 b71: refined with mergetrain; statement unchanged
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
+- 2026-11-17 f-b69: Snyk description-only pin line added (verifier b69, log 10675), replacing the dropped finding description-only-pin-missed-schema; statement unchanged

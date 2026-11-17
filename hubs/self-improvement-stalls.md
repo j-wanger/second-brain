@@ -18,6 +18,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - reflect-only-on-fixable-failures
 - regularize-search-moves
 - rescore-earlier-tasks-after-evolving
+- scaffold-self-improvement-varies-by-task
 - search-from-an-archive
 - search-memory-as-tested-factors
 - search-on-denser-proxy

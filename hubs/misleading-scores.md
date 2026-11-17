@@ -21,6 +21,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - isolate-the-retry
 - judge-eval-by-signal-to-noise
 - judge-run-monitors-within-task
+- keep-eval-tasks-comparable-in-size
 - keep-refactors-apart-from-fixes
 - many-comparisons-inflate-the-best
 - measure-tool-benefit-not-perceived
@@ -37,11 +38,13 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-each-demand
 - score-final-state
 - score-resumption-after-handoff
+- sequential-test-trades-samples
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions
+- thresholds-need-provenance
 - trivial-baseline-beside-skewed-scores
 - understanding-not-editing-limits-agents
 - vary-noise-sources-across-repeats

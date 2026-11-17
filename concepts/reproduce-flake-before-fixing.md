@@ -12,6 +12,8 @@ Reproduce a flaky failure, for example by repeating it under stress, before fixi
 
 ## Implementations
 - notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md: owners spend an hour to half a day reproducing an assigned flake, never close an unreproduced one, and close only after three months with no recurrence (unmeasured)
+- notes/items/gh-nodejs-node-pull-63361.md: a Node watch-mode deflake was validated only by 'Both tests pass locally', with no stress run, and its open issue stayed open; the note wants a slowed or repeated run on the failing system (the case to avoid)
 
 ## History
 - 2026-11-16 f-fix-b47: created (verifier fix-b47, log 7605): the f-b46 drop's store_gap said no idea covers reproducing a flaky failure before fixing it, which makes it new; stress-repeat-with-per-run-timeout restored and attached here; checked against reproduce-flake-under-load, a technique under small-gaps-need-intervals
+- 2026-11-17 f-b68: refined with Node PR 63361 (verifier b68, log 10637), moved from prove-flake-fix-with-forcing-delay; statement unchanged

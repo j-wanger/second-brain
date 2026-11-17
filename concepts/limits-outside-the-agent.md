@@ -40,6 +40,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/gh-e2b-dev-e2b.md: E2B sets a hard sandbox lifetime at create time, capped by plan, rather than a watchdog added later, which bounds a stuck agent run (unmeasured)
 - notes/items/arxiv-org-abs-2605-11495.md: Hedwig denies an edit with a reason to narrow it and defers to the human after 2 denials per session and file (unmeasured)
 - notes/items/arxiv-org-abs-2604-13759.md: a degradation monitor should stay quiet while work progresses, fire on a deterministic event rather than a periodic model check, and nudge before it kills the run (the note's reading, unmeasured)
+- notes/items/gh-tiann-hapi.md: HAPI's PR follow-through wait window, round cap of 100 and stop conditions live only in AGENTS.md text the agent reads (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -123,3 +124,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b71: refined with Hedwig; statement unchanged
 - 2026-11-17 b74: base-command-loop-detector (technique) attached from SWE-Protege; statement unchanged
 - 2026-11-17 b74: refined with the Cognitive Companion note; monitor-intervention-modes attached; statement unchanged
+- 2026-11-17 f-b69: HAPI line added (verifier b69, log 10702), replacing the dropped technique bounded-pr-follow-through; statement unchanged

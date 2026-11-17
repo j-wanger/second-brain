@@ -1,5 +1,5 @@
 ---
-name: Prompt caching cut a long-horizon agent's cost by a third to four fifths
+name: Prompt caching cut a long-horizon agent's cost by about a quarter to four fifths
 kind: finding
 attached_to:
   - {to: stable-prefix-for-cache, as: evidence+}
@@ -11,3 +11,4 @@ In a deep-research agent with a 10,000-token system prompt, provider prompt cach
 
 ## History
 - 2026-11-16 b67: created from Don't Break the Cache
+- 2026-11-17 f-b67: name corrected (verifier b67, log 10450): the low end in the source is 28%, below a third; statement unchanged

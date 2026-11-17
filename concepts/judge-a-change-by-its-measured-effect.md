@@ -11,7 +11,8 @@ relations:
 Applied to changes made for a stated purpose, such as a security fix: count one as effective only when a measure shows the effect, and check first that the measure can see that kind of fix.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2611-04456.md: security intent rarely showed as measured effect, so replay the scanner on labelled past leaks and clean commits and count catches before and after each rule change (the note's inference, unmeasured)
+- notes/items/arxiv-org-abs-2611-04456.md: a study of skill edits labels why each commit was made, then runs two scanners before and after each security-motivated commit to see whether the risk they report changed
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9911): b64's store_gap said no idea states that a change made for a motive must show its effect on a measure, which makes the outcome new; security-commits-rarely-cut-scanned-risk moved here from compare-like-windows
+- 2026-11-17 f-fix-b67: the replay-before-enabling line replaced (verifier fix-b67, log 10949): it restated the technique replay-scanner-on-labelled-history from the same note and was the note's plan for its own hook; the line now states what the paper did; statement unchanged

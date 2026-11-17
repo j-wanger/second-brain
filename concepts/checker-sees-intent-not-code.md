@@ -99,3 +99,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged
 - 2026-11-17 b73: refined with the testing-implementation-details post; statement unchanged
 - 2026-11-17 b74: refined with CR-Bench; statement unchanged
+- 2026-11-17 f-b70: 2606-18168 line removed (verifier b70, log 10836): it cited arXiv 2410.21136, already this idea's own source; statement unchanged

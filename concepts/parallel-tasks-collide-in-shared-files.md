@@ -79,3 +79,4 @@ Implementations
 - 2026-11-17 b71: refined with mergetrain; statement unchanged
 - 2026-11-17 b72: refined with NP-Bench; declared-scope-merge-plan (technique), up-front-scope-plan-cleaned-merges and exact-contract-notice-fixed-migration (evidence+) attached; statement unchanged
 notes/items/gh-wedow-ticket.md: field edits run read, sed into a temp file, then move over the original with no locking, so two parallel agents can overwrite each other's edits; needs one writer per file or per-run folders (inferred, the case to avoid)
+- 2026-11-17 f-b69: Claude Squad line removed (verifier b69, log 10665): separate worktrees with human diff review show neither the merge-conflict failure nor this idea's remedy; statement unchanged

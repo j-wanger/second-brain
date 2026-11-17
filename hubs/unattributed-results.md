@@ -17,6 +17,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - judge-part-changes-by-whole-run
 - label-first-unrecoverable-step
 - record-harness-version
+- replay-diff-regression-noise-or-drift
 - separate-retrieval-from-use
 - small-shards-localize-failures
 - tests-own-their-data

@@ -32,7 +32,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-cryer-agent-eval.md: agent-eval orders assertions cheap and deterministic first (output match, tool called, turns, cost, exit code, file-count cap); the LLM judge is one more assertion (unmeasured)
 - notes/items/gh-peteromallet-desloppify.md: a model-judged subjective pool carries 75% of the overall code-quality score, with anti-gaming patches around that choice (the case to avoid, unmeasured)
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: agent-scan judges tool descriptions with a remote closed classifier after running the servers it scans, rather than a local deterministic rule (the case to avoid, unmeasured)
-- notes/items/arxiv-org-abs-2511-12884.md: start with mechanical context rules whose adherence code can count; an indent rule's violating lines fell from 60.8% to 11.0% (two cases, no control)
+- notes/items/arxiv-org-abs-2511-12884.md: start with mechanical context rules whose adherence code can count (unmeasured)
 - notes/items/gh-chenyi6758-source-mutest.md: mutest's optional model judge of each generated test runs before the empirical check that decides the same question deterministically and for free (the case to avoid; unmeasured)
 - notes/items/gh-getzep-graphiti.md: Graphiti's model returns indices of duplicate and contradicted facts from lists it was shown; code bounds-checks them and applies the date rule for the write; a regex guard, not another prompt, fixes future-tense dates (read in code)
 - notes/items/arxiv-org-abs-2606-28436.md: Dockerless needs a reference patch and trails execution on compiled languages; the note judges AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
@@ -174,3 +174,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
 - 2026-11-17 b74: graph-from-build-metadata (technique) attached from RIG; statement unchanged
 - 2026-11-17 b74: llm-monitor-overhead attached as evidence+ from the Cognitive Companion paper; statement unchanged
+- 2026-11-17 f-b70: the two case studies moved out of the Agent READMEs line into the finding context-rule-cases-fewer-violations (verifier b70, log 10817); statement unchanged

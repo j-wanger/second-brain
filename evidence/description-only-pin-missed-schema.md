@@ -1,5 +1,6 @@
 ---
 name: "A tool pin that hashed only the description missed schema changes"
+status: dropped
 kind: finding
 attached_to:
   - {to: bind-check-to-hash, as: evidence+}
@@ -11,3 +12,4 @@ An MCP scanner's pin hashed only each tool's description, not its input schema, 
 
 ## History
 - 2026-11-16 b69: created from Snyk Agent Scan
+- 2026-11-17 f-b69: dropped (verifier b69, log 10675): nothing was observed going unflagged; an unmeasured defect read in code is an Implementations line, now on bind-check-to-hash

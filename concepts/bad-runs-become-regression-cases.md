@@ -1,0 +1,17 @@
+---
+name: Turn bad real runs into test cases and re-run them
+aliases: [span to dataset, production failures as regression cases]
+kind: principle
+parent: null
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+relations:
+  - {to: error-analysis-before-evaluators, type: overlaps, why: "shared: both start from real traces of what went wrong; differs: that idea names failure categories before building checks, this one keeps the bad runs themselves as cases to re-run"}
+---
+Turn real runs of an agent or LLM app that went wrong into test cases, and re-run later versions against them.
+
+## Implementations
+- notes/items/gh-arize-ai-phoenix.md: Phoenix copies chosen trace spans into versioned dataset examples linked back to the span, and runs experiments over a pinned dataset version (unmeasured)
+
+## History
+- 2026-11-17 f-b68: created (verifier b68, missed item at log 10541): b68's store_gap said no idea states that failed production runs should become regression cases, which makes the outcome new

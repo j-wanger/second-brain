@@ -502,3 +502,4 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - check-the-scoring-instrument: deterministic status scripts over task files need their own tests; CCPM's next and blocked scripts read as wrong while looking authoritative (from CCPM)
 - rerun-validated-fixes-half-refused: a cheap diff check that a test-fix lane removed no assertions, added only after a real lane weakens a test (from FlakyGuard)
 - watchdog-on-child-cpu: the builder's flat-CPU stall watchdog samples only its own pid and killed two builds whose suite ran detached; count CPU across child processes if the kill recurs (from the arXiv 2604.13759 note)
+- records-outside-source-keyed-by-commit: Machinist moved its event journal from public issue comments to a private local store with the same replayable reducer; GitHub holds published work while prompts, handoffs, events and reviews stay local, a precedent for moving review, build and land records (from Machinist)

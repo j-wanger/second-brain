@@ -31,9 +31,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/arxiv-org-abs-2610-35767.md: the note infers that every harness cap (steps, output tokens, timeouts) must be checked against real-run failures, not set by guess, since caps dropped answers outright (inferred)
 - notes/items/arxiv-org-abs-2607-17598.md: context-exposure results differed by harness and model, so record each result per harness and model pin and never carry it across (the note's inference)
 - notes/items/code-claude-com-docs-en-monitoring-usage.md: joins to an agent tool's transcript files are version-specific because the transcript format is internal; keep the official export as a fallback (unmeasured)
-- notes/items/gh-anative-lab-evoagentx.md: EvoAgentX caches scores per (combination, example) so no combination is rescored on an example it already has; the key holds no harness or model version
 - notes/items/gh-anthropics-claude-agent-sdk-python.md: every run setting (tools, allowed and disallowed tools, max turns, budget, model, permission mode, setting sources) is an explicit CLI argument, so the resolved list can be logged as the run's manifest
-- notes/items/gh-snyk-agent-scan.md: in a pinned eval, hashing the whole tool surface each run exposes is useful for comparability between runs, not security (unmeasured)
 - notes/items/gh-xiaowu0162-longmemeval.md: memory-benchmark scores across papers are often not comparable: the dataset was re-cleaned, the judge model is configurable, and version and judge go unstated (inferred from README news and judge code)
 - notes/items/arxiv-org-abs-2607-22585.md: the authors treat the harness and model pair as the unit, with tokens per solved task, idle turns and failure classes beside pass rate (unmeasured)
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V lists model, runtime and tool versions as invalidators of a prior check; the note proposes keying stored scores by model, runtime and grader digest (unmeasured)
@@ -131,3 +129,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
 - 2026-11-17 b74: refined with debug-gym; statement unchanged
 - 2026-11-17 b74: attribute-commits-to-ai-tool (technique) attached from the AI commit debt study; statement unchanged
+- 2026-11-17 f-b67: EvoAgentX score-cache line removed (verifier b67, log 10530): the source never discusses harness or model versions; the missing version was the resolver's critique; statement unchanged
+- 2026-11-17 f-b69: Snyk line removed (verifier b69, log 10679): it restated the rationale of hash-tool-surface-per-run from the same note on this idea; the rationale moved to that technique's Sources line; statement unchanged

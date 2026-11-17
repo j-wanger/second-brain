@@ -49,7 +49,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-malusamayo-crbugbench.md: CRBugBench's reviewer reward counts only detections, not the items raised, so long scattershot reviews score well (the case to avoid)
 - notes/items/gh-peteromallet-desloppify.md: a static test-health score counts which modules a test file imports, rewarding a test file existing next to a module, not tests that catch bugs (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2310-02407.md: BugFarm argues conventional mutants are easy for learned bug detectors because a bigger edit makes buggy code look less like the original, so it plants small confined bugs (the authors' rationale)
-- notes/items/arxiv-org-abs-2606-18168.md: CI gates and reviewers treat a pull request having test files as evidence of verification; the study measures how much each test patch asserts
 - notes/items/gh-chenyi6758-source-mutest.md: mutest drives model test generation by mutation score rather than line coverage; its README example shows 93% line coverage against 70% mutation score (one example)
 - notes/items/arxiv-org-abs-2607-12068.md: counting whether agent tests exist and pass hides tests that pass but assert little or depend on the environment (the authors' framing)
 - notes/items/gh-vitest-dev-eslint-plugin-vitest.md: a clean test lint is a floor, not a grade: it cannot see whether an assertion would kill a mutant, so the hidden-bug score stays the grader (unmeasured)
@@ -229,3 +228,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b74: test-quality-not-count-drives-selection attached as evidence+ from CodeT; statement unchanged
 - 2026-11-17 b74: refined with the SWE-bench Verified patch audit; resolved-patches-touch-other-functions attached; statement unchanged
 - 2026-11-17 b74: refined with the trajectory study (2511.00197); statement unchanged
+- 2026-11-17 f-b70: 2606-18168 line removed (verifier b70, log 10832): it restated the study held as agent-test-patches-mostly-assert-nothing on this idea; statement unchanged
