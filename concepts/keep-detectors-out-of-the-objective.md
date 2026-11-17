@@ -30,6 +30,9 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: code-quality meters used as fitness can be gamed by models, so hidden-test outcomes, such as a handoff oracle, are safer (unmeasured)
 - notes/items/arxiv-org-abs-2610-21914.md: the authors warn that tuning code to lower agent token cost can drift from what humans find maintainable (unmeasured)
 - notes/items/arxiv-org-abs-2601-20109.md: keep a static quality score a reported column, not a fitness term, until it is shown to track review findings, since gating on smells can push agents to game lint rules (unmeasured)
+- notes/items/arxiv-org-abs-2412-14308.md: static test-smell metrics stay a secondary report, never the fitness, since a test can meet every best-practice property and kill no mutant (unmeasured)
+- notes/items/arxiv-org-abs-2606-18168.md: keep a syntactic oracle-strength classifier as a diagnostic, never a score, since it rewards assertion-shaped text (unmeasured)
+- notes/items/gh-jhonatanmizu-snuts-js.md: smell counts stay a logged column and get no weight as a gate or fitness term until a run shows they relate to mutant kills or false failures (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -62,3 +65,6 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
 - 2026-11-16 b64: refined with the CodeHealth token-cost study; statement unchanged
 - 2026-11-16 b66: refined with the post-merge quality study of agent PRs; statement unchanged
+- 2026-11-16 b70: refined with RLSQM; statement unchanged
+- 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
+- 2026-11-17 b70: refined with SNUTS.js; statement unchanged

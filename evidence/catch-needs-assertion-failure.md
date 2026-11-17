@@ -12,6 +12,7 @@ Count a test as catching a bug, as a kill or a reproduction, only when an assert
 - notes/items/gh-stamp-project-pitest-descartes.md: Descartes note: a stub that throws on misuse can look like a kill (inferred)
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: the note's inference: a test ledger records a crashed run as did not run, its own state, not as a kill
 - notes/items/arxiv-org-abs-2610-32548.md: ObligBench: only an assertion failure kills; a crash scores 0
+- notes/items/arxiv-org-abs-2412-14308.md: RLSQM note: flag setup-only tests that crash on mutants (inferred)
 
 ## History
 - 2026-11-16 b28: created, from the SWT-Bench repo
@@ -19,3 +20,4 @@ Count a test as catching a bug, as a kill or a reproduction, only when an assert
 - 2026-11-16 b28: Sources line added, from Descartes
 - 2026-11-16 b44: Sources line added from betterleaks issue 347
 - 2026-11-16 b56: Sources line from ObligBench; statement unchanged
+- 2026-11-16 b70: Sources line added, from RLSQM

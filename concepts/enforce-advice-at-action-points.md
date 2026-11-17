@@ -70,6 +70,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2610-02163.md: since prompt rules did not make the model compact, the harness triggers compaction on an event, such as the first passing targeted test, rather than the model (inferred, untested)
 - notes/items/gh-anthropics-claude-code-issues-100595.md: ending a turn while a started command still runs was measured at 89%, a default behaviour that a prompt rule cannot hold; only a check at exit can (unmeasured remedy)
 - notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify turns a chat correction into a rule file (name, switch, event, warn or block, pattern, message) that one generic hook evaluates at each matching tool call (unmeasured)
+- notes/items/gh-arieslab-jnose.md: show the test writer a smell checker's report on its first draft, as feedback after the event rather than a smell list at start (proposed, unmeasured)
+- notes/items/gh-javierbrea-eslint-plugin-boundaries.md: eslint-plugin-boundaries states layering as a checked lint config that its AGENTS.md calls ground truth over prose; the note proposes giving violations as templated lint errors right after each edit (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -227,3 +229,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b65: refined with the Claude Code subagent background-stall issue; statement unchanged
 - 2026-11-16 b66: refined with the hookify repo study (corrections become rule files read by one generic hook); statement unchanged
 - 2026-11-16 f-b61: Huntley add-a-hook-only-after-a-failure line moved here from admit-rule-into-gate-criteria (verifier b61, log 9482); continue-with-time-left attached as a technique (log 9473); statement unchanged
+- 2026-11-17 b70: refined with JNose; statement unchanged
+- 2026-11-17 b70: refined with eslint-plugin-boundaries; statement unchanged

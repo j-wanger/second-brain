@@ -33,6 +33,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2607-12428.md: the judge prompt alone defaults the secrets category to critical, so the paper's 99.6% critical-smells-are-secrets headline mostly restates the prompt (inferred)
 - notes/items/arxiv-org-abs-2610-29143.md: a model judge's process verdict partly scores how a change is presented, so it must not be used to compare builders or lanes
 - notes/items/arxiv-org-abs-2604-08455.md: the simulated user is told whether the persona has the routine and accepts about 90% on that basis, so consent grading partly tests whether the agent asks at all (the case to avoid; inferred from code)
+- notes/items/gh-arieslab-jnose.md: a detector's thresholds, such as Verbose Test at 30 statements, are chosen constants with no measurement; require provenance before copying one into a grader (unmeasured)
+- notes/items/gh-chenyi6758-source-mutest.md: mutest states its scoring rules in code: a timeout counts as killed, harness errors leave the denominator, and a red baseline refuses the run (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -178,3 +180,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b65: refined with the agent pull-request security-debt paper; statement unchanged
 - 2026-11-16 b65: refined with the VeeReview paper; statement unchanged
 - 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
+- 2026-11-17 b70: refined with JNose; statement unchanged
+- 2026-11-17 b70: refined with mutest; statement unchanged

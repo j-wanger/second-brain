@@ -32,6 +32,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/gh-litmeb-raw-rag.md: raw retrieval is the simplest memory, so it is the control arm any richer memory design must beat to stay (unmeasured)
 - notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: a searched harness reports 76.4% on Terminal-Bench 2.0 with no ablation, on a strong inherited base, so no single mechanism can be credited (the case to avoid)
 - notes/items/gh-othmanadi-planning-with-files.md: planning-with-files' first eval tests check its own files' headings, so they measure the skill obeying itself, not task benefit (the case to avoid)
+- notes/items/arxiv-org-abs-2604-19821.md: a free-text model merge of candidates changes many things at once, so no test can credit one element; compose named units instead (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -128,3 +129,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-16 b60: refined with the Terminal-Bench 2 artifact study; statement unchanged
 - 2026-11-16 b63: one-content-set-only-wiring-varies (technique) attached from the progressive-disclosure paper; statement unchanged
 - 2026-11-16 b63: search-arm-confounded-small-gain (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
+- 2026-11-17 b70: refined with JTPRO; statement unchanged

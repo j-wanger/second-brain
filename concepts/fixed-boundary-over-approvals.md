@@ -36,6 +36,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - notes/items/gh-nolabs-ai-nono.md: sandbox profiles allow network by default, so a profile left unlocked lets the agent reach anything; set block or an explicit allowlist and probe it (the case to avoid)
 - notes/items/gh-smol-machines-smolvm.md: a per-workload VM with its own kernel is the boundary, not a prompt, so a coding agent can run with full permissions inside it
 - notes/items/arxiv-org-abs-2610-10610.md: agents run in Docker with a fresh temp workdir bind mount, non-root uid, all capabilities dropped and no-new-privileges, trace copied out after; its bridge network left egress open (the case to avoid for network)
+- notes/items/gh-leaplabthu-absolute-zero-reasoner.md: AZR's executor is a Python process with an AST import ban that a determined program can evade; containment belongs at the isolation layer (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -93,3 +94,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-16 b63: refined with nono; statement unchanged
 - 2026-11-16 b63: refined with smolvm; statement unchanged
 - 2026-11-16 b63: refined with CABRA; statement unchanged
+- 2026-11-17 b70: refined with Absolute Zero Reasoner; statement unchanged

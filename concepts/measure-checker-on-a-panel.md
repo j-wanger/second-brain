@@ -45,6 +45,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, a one-sided check this idea says overrates a suite (the case to avoid)
 - notes/items/gh-anthropics-claude-code-security-review.md: a security-review action ships exclusion lists and an eval harness with no labelled ground truth or precision and recall code, so its filters are unmeasured (the case to avoid)
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's tests cover plumbing against a fake reviewer, not finding rates, so it shows the mechanism, not that the reviewer works (the case to avoid)
+- notes/items/arxiv-org-abs-2606-18168.md: CI gates and reviewers treat a pull request having test files as evidence of verification; the study measures how much each test patch asserts
+- notes/items/gh-chenyi6758-source-mutest.md: mutest drives model test generation by mutation score rather than line coverage; its README example shows 93% line coverage against 70% mutation score (one example)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -200,3 +202,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b64: unit-tests-caught-few-unsafe-refactors (evidence+) attached from Liu et al.'s LLM refactoring study; statement unchanged
 - 2026-11-16 b64: evidence-skeptic-passed-canaries (evidence+) attached from Qiu and Gill's Adversarial Review paper; statement unchanged
 - 2026-11-16 b64: replay-scanner-on-labelled-history (technique) attached from the skill-evolution mining study; statement unchanged
+- 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
+- 2026-11-17 b70: refined with mutest; statement unchanged

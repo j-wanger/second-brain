@@ -37,6 +37,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/playwright-dev-docs-test-agents.md: Playwright's healer may change assertions and expected values to make a failing test pass, so tests agree with what the code does now (the case to avoid, unmeasured)
 - notes/items/playwright-dev-docs-test-agents.md: Playwright's generator journals each executed browser action with its exact code and writes assertions from what it saw the live app do, so the implementation is the oracle (the case to avoid, unmeasured)
 - notes/items/preview-aclanthology-org-ingest-acl-2026-findings-acl-683.md: PROBE's adversary edits the real source; where the tester must not see code, a white-box adversary would leak the implementation into its context, so the adversary works from intent and interface (inferred, unmeasured)
+- notes/items/arxiv-org-abs-2606-18168.md: cites a study finding that model-written oracles encode the code's actual behaviour rather than the expected one (cited, not measured here)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -85,3 +86,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 f-b51: intent-tester-raised-skill-pass detached (verifier b51, log 7663): no arm gives a tester the code; statement unchanged
 - 2026-11-16 f-b57: requirements-as-the-oracle line removed (verifier b57, log 8748): the finding refiner-copied-observed-values already carries bug adaptation on this idea; statement unchanged
 - 2026-11-16 b63: shadow-mount-hides-paths (technique) attached from Gondolin; statement unchanged
+- 2026-11-17 b70: refined with All Smoke, No Alarm; statement unchanged
