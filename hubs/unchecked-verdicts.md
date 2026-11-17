@@ -14,6 +14,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - behaviour-coverage-against-intent
 - bind-check-to-hash
 - brief-generators-by-fault-family
+- carry-verification-across-changes
 - check-new-tests-for-flakiness
 - check-properties-over-the-trace
 - checker-sees-intent-not-code
@@ -46,6 +47,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - repaired-variants-as-differential-oracle
 - review-checks-correctness-not-need
 - review-only-the-anomalies
+- review-whole-change-after-slices
 - revise-self-tests-or-code
 - run-the-change-to-verify
 - scope-model-reviewer-to-narrow-checks

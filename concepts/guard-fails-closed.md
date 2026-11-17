@@ -81,7 +81,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: the guard never treats elapsed analysis time or an oversized extracted command as proof a command is safe; unverified is kept apart from safe (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: a supervisor treats an agent missing from its bounded roster snapshot as unknown, never dead, and evidence lost to buffer pressure makes an outcome inconclusive, never successful (unmeasured)
-- sources/repos/FailproofAI__failproofai.md: five review rounds tried to stop attackers hiding text past a cap and each next spelling got through, since a bounded view of an unbounded string drops what the attacker picks; a cut now only removes clears
 - sources/repos/FailproofAI__failproofai.md: hook evaluation denies when the evaluator daemon is unreachable or its protocol mismatches, but prompt submission only instructs, so the agent that could fix the guard is not locked out (unmeasured)
 - bound: sources/repos/GitGuardian__ggshield.md: ggshield's agent hook allows the action when it cannot scan (no token, server down) and warns through the agent, since agents read a non-zero exit as a block and the user never learns scanning broke (unmeasured)
 - sources/repos/HKUDS__nanobot.md: nanobot's rule: a configured shell sandbox backend that cannot start must fail, not run the command without isolation (unmeasured)
@@ -259,3 +258,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b94: bound from the ggshield AI-hook repo note; statement unchanged
 - 2026-11-17 b94: refined with the nanobot repo note; statement unchanged
+- 2026-11-17 f-b93: one failproofai repository line removed (verifier b93, log 13751): it restated the reason behind truncation-only-withdraws-clears, already stored as a technique on this idea; statement unchanged

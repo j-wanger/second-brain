@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: quote-bound-judgment, type: supports, why: both tie a verdict to evidence code can re-check}
   - {to: score-decisions-as-made, type: supports, why: a verdict belongs to the state it judged}
+  - {to: carry-verification-across-changes, type: contrasts, why: "that idea keeps a result across an unrelated change when its reason is recorded; this one voids it on any write"}
 ---
 Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
 
@@ -122,3 +123,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b78: rename-aside-reclaim-double-winners (evidence+) attached from Vitest issue 11901; statement unchanged
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
 - 2026-11-17 b85: refined with farol; statement unchanged
+- 2026-11-17 f-b94: contrasts relation to the new carry-verification-across-changes (verifier b94, log 13866); statement unchanged

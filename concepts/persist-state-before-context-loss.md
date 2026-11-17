@@ -45,6 +45,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's human-gate pause appends a checkpoint row with a resume token before ending the turn and resumes only from file state with a matching token (unmeasured)
 - sources/repos/Ark0N__Codeman.md: the respawn cycle has the agent write a progress summary to CLAUDE.md before /clear and /init re-read it, and skips cycles during a usage-limit pause so /clear cannot wipe it (unmeasured)
 - sources/repos/Ark0N__Codeman.md: the controller, not the agent, keeps the user's last 50 prompts and stated goals per owner and directory, so they survive /clear and respawns (unmeasured)
+- sources/repos/Fission-AI__OpenSpec.md: a multi-hundred-turn session re-reads its durable roadmap files each turn and trusts them over possibly compacted memory, doing one coherent unit per turn (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -102,3 +103,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
+- 2026-11-17 f-b93: Implementations line from the OpenSpec repository, moved from one-unit-per-fresh-session (verifier b93, log 13783); statement unchanged

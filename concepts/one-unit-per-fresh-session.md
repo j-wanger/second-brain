@@ -20,7 +20,6 @@ Applied to work longer than one context window: an outside list of small units w
 - notes/items/ghuntley-com-ralph.md: the Ralph loop reruns the agent as a new process each pass, loading the same specs, plan and agent file and working one item, never compacting; a plugin variant re-feeding the prompt through a Stop hook in one session accumulates context instead (inferred from secondary sources)
 - +1 more like these: notes/items/gh-automazeio-ccpm.md (CCPM keeps numbered task files with status and depends_on frontmatter, synced to issues, so any session, agent or human can pick up a task (unmeasured))
 - +1 more like these: notes/items/gh-gastownhall-beads.md (Beads replaces markdown TODO plans with an issue database plus dependency edges; the agent asks for unblocked work, claims an item and closes it, with blocked state recomputed on every write (no outcome evaluation))
-- sources/repos/Fission-AI__OpenSpec.md: a multi-hundred-turn run re-reads its roadmap files each turn, trusting them over possibly compacted memory, does one coherent unit, and ends with a status block for the goal evaluator (unmeasured)
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
 - 2026-11-16 f-b52: fresh-session-per-task-beat-one-session (evidence+) attached from Gungnir (verifier b52, missed item); statement unchanged
@@ -33,3 +32,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 b74: ready-list-from-dependency-graph (technique) attached from tk (wedow/ticket); statement unchanged
 - 2026-11-17 f-m-b71: verifier m-b71 (logs 11514-11516): the CCPM, Beads and memory tool docs lines restored verbatim, losing no claim; CCPM and Beads kept as uncounted '+1 more' lines so the body fits the cap; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
+- 2026-11-17 f-b93: OpenSpec repository line removed (verifier b93, log 13783): one long session that survives compaction realizes the parent persist-state-before-context-loss, not this fresh-session loop; moved there

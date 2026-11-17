@@ -1,5 +1,6 @@
 ---
 name: Carry verification forward only with the reason it still applies
+status: dropped
 kind: technique
 attached_to:
   - {to: bind-check-to-hash, as: technique}
@@ -11,3 +12,4 @@ After a change, rerun the checks whose assumptions it touched or whose relevance
 
 ## History
 - 2026-11-17 b94: created from the nanobot repo note
+- 2026-11-17 f-b94: dropped (verifier b94, log 13866): wrong kind; the item is an idea that contrasts with bind-check-to-hash, not a technique for it; restated as the idea carry-verification-across-changes

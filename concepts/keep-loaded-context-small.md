@@ -63,7 +63,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/BerriAI__litellm.md: gateway skills for providers without native support append each requested skill's whole SKILL.md to the system prompt up front, unlike progressive disclosure (the case to avoid, unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: hook output that would fill an agent's context is cut at the source: a summary or quiet check, or the push piped through tail -n 40 (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: image tokens scale with dimensions, not encoded bytes, so screenshot width and height limits, not JPEG or WebP compression, cut context (unmeasured)
-- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: coordination is addressed, threaded mail with no broadcast, since agents given broadcast overuse it and reply-all traffic burns every agent's context (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -210,3 +209,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 f-b88: verifier b88 (log 13186): ChatRepair cloze-marker line copied from below History into ## Implementations (the History copy stays, since History is append-only), stray bare 'Implementations'/'History' lines deleted; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13281): uncut line removed; the note never ties its short prompt to context cost, and AGENTS.md is appended in full; statement unchanged
 - 2026-11-17 f-b89: verifier b89 (log 13325): litellm whole-SKILL.md preload line marked the case to avoid; statement unchanged
+- 2026-11-17 f-b92: mcp_agent_mail_rust repository line removed (verifier b92, log 13604): the b84 line from the same repository already records the no-broadcast rule; statement unchanged

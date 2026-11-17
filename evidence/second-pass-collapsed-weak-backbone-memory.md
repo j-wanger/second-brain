@@ -12,3 +12,4 @@ Feeding the same WebShop experience a second time drove a rewritten cheatsheet t
 
 ## History
 - 2026-11-17 b92: created from the Memory-Collapse-Eval repo study
+- 2026-11-17 f-b92: both attachments kept; rewording of the signed-off append-only-memory filed with ./sb propose, since this evidence- disputes its second sentence (verifier b92, log 13639)

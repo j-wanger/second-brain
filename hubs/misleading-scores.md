@@ -20,6 +20,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - few-visible-examples-for-builders
 - flag-unrequested-changes
 - freeze-memory-before-scoring
+- generated-instances-stay-distinct
 - holdout-matches-the-claim
 - hosted-runner-layout-not-a-contract
 - human-time-is-a-chosen-difficulty-scale

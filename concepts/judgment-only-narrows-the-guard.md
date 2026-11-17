@@ -9,7 +9,7 @@ relations:
   - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: text never gains authority it did not come with; differs: this governs how a model judgment layer combines with a code guard"}
   - {to: deterministic-baseline-first, type: supports, why: "exact limits stay in code and the model covers only judgment code cannot state"}
 ---
-Applied to adding model judgment beside a code guard: the judgment layer may only narrow what the guard allows, such as turning an action into an approval request, never widen it. Text it reads supplies facts, never authority.
+Applied to adding model judgment beside a code guard: by default the judgment only narrows what the guard allows; letting it widen cut over-blocking in one study but let more attacks through. Text it reads supplies facts, never authority.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-01043.md: narrow() can only turn an execution into an approval request; the hard layer checks facts the fuzzy layer extracts against an authoritative source
@@ -22,3 +22,4 @@ Applied to adding model judgment beside a code guard: the judgment layer may onl
 - 2026-11-17 b71: refined with Hedwig; statement unchanged
 - 2026-11-17 b81: refined with the Awesome Pi index; statement unchanged
 - 2026-11-17 b91: Implementations line from RepoGuardBench
+- 2026-11-17 f-b93: statement hedged (verifier b93, log 13747): with model-clear-of-regex-deny-tradeoff attached as evidence-, 'never widen it' may not stand as settled; the approval-request example cut for the word cap
