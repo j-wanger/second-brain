@@ -1,0 +1,157 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-03515.md",
+ "in_scope": true,
+ "summary": "Study note on a source-code taxonomy of 13 open-source coding agent scaffolds along 12 dimensions (control loop, tools, compaction, memory), with no performance data.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To separate scaffold effects from model effects, hold the model fixed and vary one scaffold dimension at a time in controlled experiments.",
+   "quote": "The aim is controlled experiments that hold the model fixed and vary one scaffold dimension (Sections 1, 5.3, 5.5).",
+   "limits": "Taxonomy only; no performance data.",
+   "candidates": [
+    "model-scaffold-interaction",
+    "vary-only-the-topology",
+    "one-flag-per-context-element",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 13 scaffolds, 11 combine several of five loop primitives (ReAct, generate-test-repair, plan-execute, multi-attempt retry, tree search); seven use a plain sequential ReAct loop.",
+   "quote": "five composable loop primitives (ReAct, generate-test-repair, plan-execute, multi-attempt retry, tree search); 11 of 13 agents combine several. Seven use a plain sequential ReAct loop.",
+   "limits": "Single-author, self-verified; analysis documents not public.",
+   "candidates": [
+    "simple-loops-match-complex-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scaffolds register 0 to 37 tools, but every autonomous agent covers four capability categories: read, search, edit, execute.",
+   "quote": "0 to 37 registered tools, but every autonomous agent covers four capability categories: read, search, edit, execute.",
+   "limits": "Single-author, self-verified.",
+   "candidates": [
+    "consolidate-tools-by-task",
+    "agents-favour-read-and-keyword-search"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context compaction strategies fall into prevention (bound context structurally: per-node message scoping, round caps, single-turn calls) and cure (summarise at a token threshold).",
+   "quote": "\"Prevention\" bounds context structurally: per-node message scoping, round caps, single-turn calls (Agentless). \"Cure\" summarizes at a token threshold.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "persist-state-before-context-loss",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "OpenCode prunes old tool outputs beyond the latest 40k tokens before it summarizes.",
+   "quote": "OpenCode prunes old tool outputs beyond the latest 40k tokens before it summarizes.",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "mask-then-summarize-hybrid",
+    "staged-elision-cheapest"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Codex CLI reinjects the initial context at a fixed position after compaction.",
+   "quote": "Codex CLI reinjects the initial context at a fixed position after compaction.",
+   "limits": null,
+   "candidates": [
+    "compaction-carries-the-next-action",
+    "rules-reinjected-after-compaction-and-spawn",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Gemini CLI runs a probe turn after compaction to check the summary lost nothing.",
+   "quote": "Gemini CLI runs a \"Probe\" turn to check the summary lost nothing.",
+   "limits": "Note author advises against it: adds a model call and a neural judge.",
+   "candidates": [
+    "compaction-carries-the-next-action",
+    "log-compaction-summaries-before-fixing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "SWE-agent changes truncation only every N steps (a polling parameter), keeping the prompt-cache prefix stable.",
+   "quote": "SWE-agent has a `polling` parameter that changes truncation only every N steps, which keeps the prompt-cache prefix stable.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "mini-swe-agent has no compaction and crashes on context overflow.",
+   "quote": "mini-swe-agent has no compaction and crashes on overflow.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent memory designs range from none, static instruction files, LLM-written rules (Cline new_rule, Gemini save_memory), a full SQLite session store, to a background extract-then-consolidate pipeline with usage ranking and stale pruning (Codex CLI).",
+   "quote": "a background extract-then-consolidate pipeline with usage ranking and stale pruning (Codex CLI `memories/README.md`).",
+   "limits": null,
+   "candidates": [
+    "memory-index-retrieve-read",
+    "drop-stale-before-exposure",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A self-verification pass over 296 LLM-assisted file:line claims found 267 correct, 19 corrected (mostly line offsets) and 10 simplified.",
+   "quote": "a self-verification pass checked 296 claims and found 267 correct, 19 corrected (mostly line offsets), and 10 simplified (Section 6.1).",
+   "limits": "Self-verified by the same single author.",
+   "candidates": [
+    "quote-near-cited-line",
+    "quote-bound-judgment",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report single-attempt and multi-attempt scores separately; sampling can hide weak single attempts.",
+   "quote": "report single-attempt and multi-attempt scores separately (Section 5.5). Sampling can hide weak single attempts.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "codex-pass-at-100-far-above-pass-at-1"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Aider's inner loop re-prompts with lint and test errors up to max_reflections: a deterministic generate-test-repair loop with no second agent.",
+   "quote": "Aider's inner loop re-prompts with lint/test errors up to `max_reflections` (`base_coder.py:932`).",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "stop-hook-lint-loop",
+    "repair-feedback-loop-more-fixes",
+    "test-gain-confounded-with-lint-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prometheus and AutoCodeRover scope tools per phase or graph node, exposing a tool only where it applies.",
+   "quote": "Prometheus and AutoCodeRover scope tools per phase or graph node.",
+   "limits": null,
+   "candidates": [
+    "tool-exposure-timing",
+    "phase-tool-lists",
+    "consolidate-tools-by-task"
+   ]
+  }
+ ],
+ "none_reason": null
+}

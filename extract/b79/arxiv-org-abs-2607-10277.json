@@ -1,0 +1,74 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-10277.md",
+ "in_scope": true,
+ "summary": "Paper study: pilot on whether LLMs given only a plain-language requirement write test oracles that encode intended rather than implemented behaviour, on 10 Defects4J bugs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM oracles written from a requirement alone agreed slightly more with intended behaviour than with the implementation for four of five models (e.g. DeepSeek-V3 0.889 vs REQ, 0.859 vs SUT); the gap is about 0.02-0.03.",
+   "quote": "Four of five models agree more with intent than with the implementation. The gap is small, about 0.02-0.03.",
+   "limits": "10 Defects4J Lang bugs; hand-written requirements, gold oracles and inputs; non-compiling oracles excluded; no intervals on the gap, likely noise.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "assertion-from-spec-only",
+    "invariants-before-reading-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-bug spread dwarfed per-model spread in requirement-derived oracle accuracy: one bug got F1 1.00 for all models, another 0.20-0.55.",
+   "quote": "Per-bug spread is large: bug 8 gets F1 1.00 for all models, and bug 3 gets F1 0.20-0.55.",
+   "limits": "n=10 bugs.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "sign-flip-over-items",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-rated ambiguity and technicality of requirements showed no correlation with oracle accuracy; every confidence interval includes zero.",
+   "quote": "Ambiguity and technicality show no correlation with accuracy, and every confidence interval includes zero.",
+   "limits": "n=10 with an LLM rater and no agreement check; too weak to rule out an effect.",
+   "candidates": [
+    "models-detect-ambiguity-poorly",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score an oracle three ways, against the implementation (SUT), a requirement-derived reference oracle, and the LLM oracle, to tell whether it encodes intent or the code.",
+   "quote": "They run each input through three standards: SUT, REQ and the LLM oracle. That gives three agreement comparisons: REQ vs SUT, LLM vs REQ, and LLM vs SUT.",
+   "limits": "Hand-built gold oracle and inputs introduce author interpretation.",
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "differential-oracle-against-reference",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Oracle agreement accuracy does not show bug detection; check that an oracle passes the fixed version and fails the buggy one.",
+   "quote": "It never tests whether an oracle passes on the fixed version and fails on the buggy one, which is the measure that matters for bug detection.",
+   "limits": "Note's critique; unmeasured.",
+   "candidates": [
+    "four-cell-test-outcomes",
+    "measure-checker-on-a-panel",
+    "fixed-minus-buggy-overlap",
+    "witness-fails-with-expected-signature"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Excluding non-compiling outputs from metrics inflates weak models; count output that does not run as a failure.",
+   "quote": "Dropping non-compiling outputs from metrics. It inflates weak models. na-na should count a non-running test file as a failure.",
+   "limits": "Note's critique; unmeasured.",
+   "candidates": [
+    "preregister-runs-keep-failures",
+    "grader-surfaces-uncertainty",
+    "crash-means-undefined"
+   ]
+  }
+ ],
+ "none_reason": null
+}

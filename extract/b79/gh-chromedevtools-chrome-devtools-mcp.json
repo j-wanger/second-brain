@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/gh-chromedevtools-chrome-devtools-mcp.md",
+ "in_scope": true,
+ "summary": "Repo study: Chrome DevTools MCP server that lets coding agents drive Chrome and read compact summaries of console, network and performance.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Tool design for agents: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets. Unmeasured.",
+   "quote": "token-optimized summaries (\"LCP was 3.2s\", not 50k lines of JSON), small composable tools, actionable errors, and file paths for heavy assets.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "bound-durable-records",
+    "scripts-summarize-logs-for-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A reduced --slim tool set returning plain text lines, added by the authors, suggesting a full set of about 20 tool files crowds agent context. Unmeasured.",
+   "quote": "The authors added `--slim` themselves, which suggests the full set crowds agent context (inferred).",
+   "limits": "Inferred motive.",
+   "candidates": [
+    "consolidate-tools-by-task",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Address page elements by uid from a text accessibility-tree snapshot, keyed on loader and node id, instead of CSS selectors; uids go stale after navigation.",
+   "quote": "The agent clicks by uid, not by CSS selector. A uid goes stale after navigation because the loader id changes.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "search-observation-with-ancestor-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Act then settle: register dialog/popup handlers before an action, wait up to 100 ms for navigation, then for a DOM quiet for 100 ms capped at 3 s, scaled by throttle multipliers; return only a compact outcome.",
+   "quote": "It then waits for a \"stable DOM\": a MutationObserver that resolves after 100 ms with no mutation, capped at 3 s. All times scale by CPU and network throttle multipliers.",
+   "limits": "A quiet window does not prove causality; late timers and slow fetches slip past it.",
+   "candidates": [
+    "wait-on-produced-state",
+    "close-flake-after-quiet-window",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collect console, network and error events in buckets per main-frame navigation with stable ids, newest first, keeping the last 3 navigations.",
+   "quote": "It stamps each item with a stable id and stores them in buckets per main-frame navigation, newest first. It keeps the last 3 navigations",
+   "limits": "Does not link an action to the events it caused.",
+   "candidates": [
+    "bucket-items-by-transition",
+    "carry-findings-by-stable-id",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A settle heuristic (quiet window) says nothing changed lately, not that an action caused the observed changes; do not treat it as proof of causality.",
+   "quote": "A 100 ms quiet window says \"nothing changed lately\". It does not say \"this click caused these changes\". Late timers and slow fetches slip past it.",
+   "limits": "Note's caution; unmeasured.",
+   "candidates": [
+    "wait-on-produced-state",
+    "close-flake-after-quiet-window"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent tooling can send telemetry by default; disable it inside an isolated harness or run data leaves the box. Unmeasured.",
+   "quote": "Telemetry and CrUX are on by default** (README). If anyone runs it inside the harness, pass `--no-usage-statistics` and `--no-performance-crux`, or set `CI`.",
+   "limits": null,
+   "candidates": [
+    "quiet-env-for-observations",
+    "offline-dependency-closure",
+    "fixed-boundary-over-approvals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

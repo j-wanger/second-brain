@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-09185.md",
+ "in_scope": true,
+ "summary": "AIDev dataset paper: a large mined record of coding-agent pull requests on GitHub, the MSR 2026 Mining Challenge dataset.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Identify agent pull requests by a per-agent signature (branch prefix, bot author, or body footer) via the search API, split into time windows to stay under the 1,000-result cap.",
+   "quote": "Queries are split into time windows to stay under the 1,000-result search cap.",
+   "limits": null,
+   "candidates": [
+    "review-caught-few-leaked-secrets",
+    "bot-yields-to-human-commits",
+    "green-on-main-keeps-queue-head",
+    "failed-rebuild-never-silent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A branch prefix alone matches non-agent Copilot PRs, so the account was also required; the Claude footer check claims 99.8% recall on a 160k-PR sample.",
+   "quote": "The Claude footer check claims 99.8% recall on a 160k-PR sample.",
+   "limits": null,
+   "candidates": [
+    "agents-overedit-tests",
+    "solver-traces-drive-heuristics",
+    "merge-lessons-keep-exact-names",
+    "agent-review-precise-pipeline-broad"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reported merge rates: Claude Code 88.0%, Codex 86.2%, Copilot 69.9%, Cursor 57.4%, Devin 59.6%.",
+   "quote": "Claude Code 88.0%, Codex 86.2%, Copilot 69.9%, Cursor 57.4%, Devin 59.6%.",
+   "limits": "Inferred: high rates partly reflect developers merging their own PRs.",
+   "candidates": [
+    "full-suite-fails-plausible-patches",
+    "full-windows-set-caught-nothing-extra",
+    "untrusted-code-job-read-only",
+    "fresh-context-review-before-pr"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Merge rate or PR acceptance is a weak quality label for agent work, because developers self-merge their own agents' PRs.",
+   "quote": "Self-merging makes it noisy, and we grade on hidden planted bugs for a reason.",
+   "limits": "Self-merge explanation is the note's inference.",
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "untrusted-code-job-read-only",
+    "reviewer-loaded-from-base-branch",
+    "fresh-context-review-before-pr"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dataset versions v3 and v4 cut per-PR comments, reviews, commits and timelines at 30 items because fetches were unpaginated, so studies on that thread data inherit the truncation.",
+   "quote": "v3 and v4 cut per-PR comments, reviews, commits and timelines at 30 items, because the fetches were unpaginated.",
+   "limits": null,
+   "candidates": [
+    "compaction-vs-truncation-split-by-scenario",
+    "unknown-gaps-need-always-loaded-pointers",
+    "mined-question-bank-named-reference",
+    "secret-scanners-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify PR task type with a regex for a Conventional Commits title prefix first, falling back to a small LLM with a strict JSON schema (reason, type, confidence).",
+   "quote": "It falls back to gpt-4.1-mini with a strict JSON schema (reason, type enum, confidence 1-10).",
+   "limits": "Dropped from v4 onward because the data grew too large to classify.",
+   "candidates": [
+    "regex-trajectory-symbols",
+    "first-match-regex-misclassified-failure",
+    "repair-ladder-rules-then-model",
+    "quote-locates-line"
+   ]
+  }
+ ],
+ "none_reason": null
+}

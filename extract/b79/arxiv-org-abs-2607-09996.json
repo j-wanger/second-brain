@@ -1,0 +1,110 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-09996.md",
+ "in_scope": true,
+ "summary": "Paper study: Who&When Pro, a large failure-attribution benchmark built by injecting failures into passing agent runs, measuring how well LLM judges locate and classify errors.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build failure-attribution labels by construction: inject a bad action at one step of a passing run, replay the prefix byte-identically (cached tool observations), keep the trace only if it now fails; that step is the decisive error.",
+   "quote": "Reverting the one injected step restores the passing seed, so that step is the decisive error by definition.",
+   "limits": "Injection pipeline and full data not yet released; only evaluation harness in repo.",
+   "candidates": [
+    "planted-ground-truth",
+    "label-first-unrecoverable-step",
+    "counterfactual-rerun-attribution",
+    "replay-from-flagged-step"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Re-running an agent from scratch to reproduce a prefix drifts before the point of interest, which adds label noise; replay the recorded prefix exactly instead.",
+   "quote": "Re-running from scratch drifts before the injection point, which they name as the label-noise flaw in AEGIS and AgenTracer.",
+   "limits": "Stated by the authors; not separately measured in the note.",
+   "candidates": [
+    "replay-diff-regression-noise-or-drift",
+    "recoverability-replay",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter constructed failure traces: drop those whose content leaks construction artifacts (e.g. mentions of the injection prompt) and those where the right answer is already obvious before the injected step.",
+   "quote": "they drop traces whose content leaks construction artifacts, such as text that mentions the injection prompt. They also drop traces where the right answer is already obvious in context before the injected step.",
+   "limits": null,
+   "candidates": [
+    "strip-comments-from-planted-bugs",
+    "stealth-and-headroom-gate",
+    "planted-ground-truth",
+    "scan-outputs-for-oracle-values"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human annotators accepted 94% of step labels and 90% of agent and error labels on 100 stratified injected traces.",
+   "quote": "on 100 stratified traces, annotators accepted 94% of step labels and 90% of agent and error labels.",
+   "limits": "Rests on a 100-trace human sample.",
+   "candidates": [
+    "planted-ground-truth",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM judges reach at best 73.9% exact-step accuracy but only 15 to 40% error-mode macro-F1; planning, verification and coordination errors are mislabelled as reasoning because judges name the visible symptom, not the cause.",
+   "quote": "the best exact-step accuracy is 73.9% on text. Error-mode macro-F1 is only 15 to 40%.",
+   "limits": null,
+   "candidates": [
+    "llm-step-attribution-accuracy-low",
+    "judge-drifts-to-later-symptoms",
+    "label-first-unrecoverable-step",
+    "critical-step-detection-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge step accuracy falls from 94% on traces under 3K tokens to 50% above 12K tokens.",
+   "quote": "Step accuracy falls from 94% on traces under 3K tokens to 50% above 12K.",
+   "limits": null,
+   "candidates": [
+    "llm-step-attribution-accuracy-low",
+    "keep-loaded-context-small",
+    "instruction-following-falls-past-250"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For failure attribution, reading the whole trace at once beat step-by-step reading (which commits too early) and binary search, and was cheapest.",
+   "quote": "Reading the whole trace at once beats step-by-step reading (which commits too early) and binary search, and is cheapest.",
+   "limits": null,
+   "candidates": [
+    "critical-step-detection-weak",
+    "binary-score-search-random",
+    "counterfactual-rerun-attribution"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the attribution judge the gold answer helped on perception errors but hurt on reasoning errors: the judge shortcuts to answer comparison and blames a later symptom.",
+   "quote": "Giving the judge the gold answer helps on perception errors. It hurts on reasoning errors, because the judge shortcuts to answer comparison and blames a later symptom (Appendix C).",
+   "limits": null,
+   "candidates": [
+    "judge-drifts-to-later-symptoms",
+    "freeze-memory-before-scoring",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not rely on an LLM judge to classify failure causes for grading or for a reflective optimizer; feed deterministic per-item outcomes instead, since judge error-type labels are mostly wrong and biased.",
+   "quote": "Do not use an LLM judge to label or classify failures in na-na grading. The paper's numbers say error-type labels are mostly wrong, and they are wrong in a biased direction (\"reasoning\").",
+   "limits": "Note's own recommendation, inferred transfer.",
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "label-first-unrecoverable-step",
+    "grade-by-world-evidence",
+    "first-broken-stage-labeler"
+   ]
+  }
+ ],
+ "none_reason": null
+}

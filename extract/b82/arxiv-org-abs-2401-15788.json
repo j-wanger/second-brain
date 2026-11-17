@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/arxiv-org-abs-2401-15788.md",
+ "in_scope": true,
+ "summary": "Empirical evaluation of classifying CI test failures as flaky or true by matching against labelled past failures (230,439 failures, 22 Java projects).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rerunning confirmed only 23% of flaky failures in Maven, and ignoring all failures of known flaky tests would have missed 76% of Chromium's true regressions.",
+   "quote": "Maven's rerun confirmed only 23% of flaky failures (cited in the introduction). Ignoring all failures of known flaky tests would have missed 76% of Chromium's true regressions.",
+   "limits": "Both numbers are cited from prior work.",
+   "candidates": [
+    "reproduce-flake-before-fixing",
+    "few-reruns-miss-flakes",
+    "reruns-rarely-reproduce-known-flakes",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Flaky failures repeat: only 123 of 80,530 flaky failures never matched another flaky failure in the same project, with 763 distinct flaky signatures.",
+   "quote": "Only 123 of 80,530 flaky failures never matched another flaky failure in the same project. There were 763 distinct flaky signatures.",
+   "limits": "22 Java projects; one code revision.",
+   "candidates": [
+    "fix-the-flaky-head",
+    "stop-on-repeated-failure-signature",
+    "flake-label-by-cross-pr-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact failure-signature matching labelled flakes at roughly 81% precision, 46% recall and 94% specificity overall, but 8,587 true failures matched flake signatures and some projects hit 0% precision.",
+   "quote": "That is roughly 81% precision, 46% recall and 94% specificity, computed from the table totals. Per project it ranges from 100% specificity to 0% precision.",
+   "limits": "True failures are mutants, which likely differ more from flakes than real regressions; per-project spread is wide.",
+   "candidates": [
+    "known-flake-pattern-table",
+    "flake-symptom-hash-skips-rerun",
+    "precise-flake-classifier-missed-faults",
+    "flaky-results-mislead-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Signature matching fails on low-information failures such as AssertionError and NullPointerException, where a flake and a real bug fail the same way; the fix is richer failure output.",
+   "quote": "`AssertionError` and `NullPointerException` carry too little information. One assertion line fails the same way for a flake and for a real bug.",
+   "limits": null,
+   "candidates": [
+    "precise-flake-classifier-missed-faults",
+    "one-test-flaky-and-real",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a failure signature from exception type plus normalised stack frames, dropping the message and run-varying frames; label flaky only if it matches a past flake and no true failure, else send to a developer.",
+   "quote": "a failure counts as flaky if it matches an earlier flaky failure and matches no true failure. Anything else goes to a developer.",
+   "limits": null,
+   "candidates": [
+    "masked-failure-reason-signature",
+    "flake-symptom-hash-skips-rerun",
+    "stop-on-repeated-failure-signature",
+    "deterministic-log-shaping"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The TF-IDF flaky classifier's headline (79,428 true positives, 1,437 false positives) comes from a split where identical failures sit in both training and test folds, so it is inflated.",
+   "quote": "`TFIDF.ipynb` repeats each failure row by its frequency (`index.repeat(FailureFreq)`), then runs a shuffled stratified 10-fold split. Identical failures therefore sit in both the training and test folds.",
+   "limits": "Inflation is inferred, not re-measured.",
+   "candidates": [
+    "check-the-scoring-instrument",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confirm a planted-bug kill by rerunning the failing test repeatedly (the paper uses 20 reruns, keeping it only if it fails every time) before counting it.",
+   "quote": "Each mutant kill was rerun 20 times and kept only if it failed every time.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "confirm-failure-before-repair",
+    "one-mutant-killed-needs-failing-count",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a ledger of red CI runs (test, leg, error class, frame, outcome) as a seen-before lookup that decides rerun-first versus read-the-log, never an auto-ignore.",
+   "quote": "a \"seen before\" lookup, never an auto-ignore.",
+   "limits": "Proposed; fails the note's subtraction test at low flake counts.",
+   "candidates": [
+    "known-flake-pattern-table",
+    "exceptions-retire-by-check",
+    "fix-the-flaky-head"
+   ]
+  }
+ ],
+ "none_reason": null
+}

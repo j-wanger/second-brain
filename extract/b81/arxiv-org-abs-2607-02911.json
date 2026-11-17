@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-02911.md",
+ "in_scope": true,
+ "summary": "Paper and code (CoACT) training a tool-output compressor for coding agents, supervised by whether the agent's next action is preserved, and keeping the prefix cache intact.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge a compressed or shortened observation by whether the agent's next action under it matches its next action under the raw observation; if it holds at every step the trajectory is unchanged.",
+   "quote": "A compressed observation is acceptable if the agent's next action under it matches its next action under the raw observation.",
+   "limits": "Measures sameness, not goodness.",
+   "candidates": [
+    "exact-model-input-per-step",
+    "block-reason-names-the-way-out",
+    "windowed-view-with-state-line",
+    "ranked-capped-search-output",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build compression labels: a teacher writes 8 candidates, the agent samples 8 reference actions on raw output, candidates scoring under 0.6 similarity are dropped, the 4 shortest kept; if none pass, the raw output is the label.",
+   "quote": "Candidates under 0.6 are dropped, and the 4 shortest survivors are kept. If none pass, the raw output is the training label, so the compressor learns to leave hard cases alone.",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "optimized-compression-kept-accuracy",
+    "typed-moves-kept-retention",
+    "retrievable-compression-marker",
+    "validator-rejects-by-named-categories"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tree-sitter-parsed bash-command similarity (verb, target files, patterns, line ranges) agreed with human labels 80% of the time on 100 pairs.",
+   "quote": "On 100 pairs it agreed with human labels 80% of the time",
+   "limits": "Modest agreement; 100 pairs.",
+   "candidates": [
+    "publish-only-allowlisted-executable-names",
+    "shell-grammar-classifies-commands",
+    "stable-rule-check-still-wrong",
+    "audit-judge-against-humans",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress tool output by omitting line ranges with a one-line summary each while keeping other lines verbatim, mark the output as compressed, and skip outputs of 512 tokens or fewer.",
+   "quote": "The kept lines are verbatim, and each omitted range shows as `(compressed N lines: summary)`. A header line says the output was compressed.",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "viewer-returns-line-ranges",
+    "compaction-launders-forged-user-lines",
+    "check-snippet-for-duplicates-before-writing",
+    "tool-output-inventory-reminder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the agent state the specific fact it is looking for on each tool call; the compressor uses it, and omitting it returns the full raw output as an escape hatch.",
+   "quote": "The agent prompt asks the agent to state a `context_focus_question` on every bash call. That question goes to the compressor. If the agent leaves it out, it gets the full raw output.",
+   "limits": "Not ablated in the paper; part of the gain may come from this instruction.",
+   "candidates": [
+    "raw-value-summary-key",
+    "route-tool-output-by-content-type",
+    "surface-permission-denials",
+    "recall-paths-then-read-at-depth",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Action-preserving compression cut total tokens 33% on average across three models and raised pass@1 2.0 pp on 200 SWE-bench Verified tasks.",
+   "quote": "Total tokens fell 33% on average across three models, and pass@1 rose 2.0 pp on average.",
+   "limits": "One bash-only scaffold, 200 tasks, no variance or significance reported; 2 pp is likely within noise.",
+   "candidates": [
+    "subtask-memory-gain-shrinks-with-model",
+    "branched-harness-search-held-out-gains",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "in-task-tools-raised-verified",
+    "execution-state-layer-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token-level compression (LLMLingua-2) on coding-agent tool output raised steps 111% and total tokens 172% and dropped pass@1 7 pp.",
+   "quote": "LLMLingua-2 on Qwen raised steps by 111% and total tokens by 172%, and dropped pass@1 7 pp.",
+   "limits": null,
+   "candidates": [
+    "codegraph-cut-reads-raised-cost",
+    "single-harness-changes-shift-outcomes",
+    "token-cuts-raised-billed-cost",
+    "distilled-record-gain-within-noise",
+    "caps-dropped-diagnosis-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the action-preservation reward dropped pass@1 from 60.5% to 50.0%; a second training pass on already-compressed trajectories raised it from 56.0% to 60.5%.",
+   "quote": "Removing the action reward dropped pass@1 from 60.5% to 50.0%.",
+   "limits": null,
+   "candidates": [
+    "monitor-pressure-hides-hacks",
+    "pattern-monitor-in-reward-cut-hacks",
+    "curated-skills-raised-every-setup",
+    "drop-runs-using-known-shortcut",
+    "removed-task-info-halved-pass-ask-recovered-part"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "History-rewriting methods (sliding window, AgentDiet) cut tokens about 40% but cut cost only 8.6% or raised it 10.6%, because they break the prefix cache.",
+   "quote": "Sliding-window and AgentDiet cut tokens about 40% but cut cost only 8.6% or raised it 10.6%, because they break the cache.",
+   "limits": null,
+   "candidates": [
+    "cache-credited-input",
+    "history-reread-dominates-cost",
+    "trajectory-pruning-cut-input-tokens",
+    "fix-prefix-across-variants-log-cache",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure steps and cached versus uncached tokens per run, not only total tokens, so a change that looks cheaper per call cannot hide extra recovery steps or cache breaks.",
+   "quote": "Our ledger should record steps per run so a gene that \"saves tokens\" cannot hide extra recovery steps.",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-for-cache",
+    "log-tokens-not-dollars",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-screen a change meant to be neutral (a rewording, a trimmed doc) by replaying a fixed prefix and checking whether the next action changes, instead of a full graded run.",
+   "quote": "For a gene that should be neutral, such as a shorter rewording or a trimmed doc, we can replay a fixed prefix and check whether the next action changes.",
+   "limits": "Only fits neutral-by-design changes; for changes meant to improve behaviour a changed action is the point.",
+   "candidates": [
+    "prefix-cut-dropped-late-fields",
+    "replay-merges-to-count-conflicts",
+    "skill-wording-little-effect",
+    "replay-code-diff-to-score-test-selector",
+    "place-dependent-reds-passed-pre-merge"
+   ]
+  }
+ ]
+}

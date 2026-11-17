@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/gh-hamelsmu-claude-review-loop.md",
+ "in_scope": true,
+ "summary": "Study note on claude-review-loop, a Claude Code Stop-hook plugin that blocks ending a turn until a Codex cross-model review file exists.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A Stop hook enforces cross-model review: the coding agent cannot end its turn until another model family's review of the task exists.",
+   "quote": "The author wanted every Claude Code task reviewed by another model family before the user accepts it, without having to ask.",
+   "limits": null,
+   "candidates": [
+    "cross-provider-review-hit-rate",
+    "cross-family-skeptic-proposes-only",
+    "cross-family-judge-panel",
+    "model-judge-stop-hook-false-done",
+    "turn-end-check-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate the agent's stop on evidence, not its claim: the hook checks that one artifact keyed by the run ID exists before allowing the turn to end.",
+   "quote": "The hook does not trust the agent's claim; it checks that one artifact keyed by run ID exists.",
+   "limits": null,
+   "candidates": [
+    "success-as-observable-conditions",
+    "verify-on-stop-veto",
+    "verify-at-stop-before-pr",
+    "precondition-held-in-tool-hook",
+    "self-written-evidence-passes-fabrication"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep blocking hooks fast: move long jobs out of the hook so it only writes files and the agent runs the long job as a visible command; hook timeout fell from 900 s to 30 s.",
+   "quote": "The hook timeout dropped from 900 s to 30 s. The hook only writes files; the agent runs the long job as a visible Bash command.",
+   "limits": null,
+   "candidates": [
+    "non-gating-writes-off-critical-path",
+    "jobs-in-equals-jobs-out",
+    "hook-crash-denies-timeout-allows",
+    "ranked-expiring-status-evidence",
+    "dispatch-hook-nudges-lean-subagent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hook state not keyed to the run let a retry counter outlive cancellation, so the next loop failed open on its first miss and skipped review silently.",
+   "quote": "Open PR #14 shows the retry counter outlived `/cancel-review`, so the next loop failed open on its first miss and skipped review silently.",
+   "limits": "Single reported bug.",
+   "candidates": [
+    "prepush-reads-head-not-pushed-refs",
+    "review-rounds-until-nothing-new",
+    "retry-counts-only-if-rerun-ran",
+    "rerun-deleted-gate-state",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Key every hook counter and state to the run ID, and keep user text out of files a hook parses, since a task line could rewrite parsed fields.",
+   "quote": "Key every counter to the run ID; keep user text out of files a hook parses.",
+   "limits": null,
+   "candidates": [
+    "stop-block-needs-progress-since-last",
+    "show-required-line-by-example",
+    "gate-model-test-rewrite-by-code",
+    "bind-run-ids-outside-tool-args",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A review gate that fails open after a failed reviewer run lets work through unreviewed with only a log line, so it is not a gate.",
+   "quote": "After one failed Codex run the session ends with no review and only a log line.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "reviewer-schema-verdict-backend-exit-codes",
+    "retire-doc-lines-by-failure-log",
+    "cap-consecutive-blocks",
+    "gate-audit-line-per-call"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting the implementer choose which review findings to fix, with no re-review of the fixes, leaves revisions unreviewed.",
+   "quote": "The implementer picks which findings to fix, and nobody re-reviews the fixes.",
+   "limits": null,
+   "candidates": [
+    "fix-rounds-breed-next-findings",
+    "fix-plan-review-held-one-round",
+    "fix-loop-escalates-to-fresh-stronger",
+    "steps-to-skill-thinking-to-prompt",
+    "plan-sanity-gate-polished-false-premises"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A whole-project review on every change pushes generic asks unrelated to the change, causing scope growth and token cost; scope review to the change.",
+   "quote": "It pushes generic asks (an AGENTS.md in every folder, telemetry, OWASP lists) unrelated to the change: scope growth and token cost.",
+   "limits": "Unmeasured observation.",
+   "candidates": [
+    "one-review-round-then-ship",
+    "review-delta-carry-findings",
+    "incident-set-as-reviewer-eval",
+    "quick-suite-always-slow-tiers-by-path",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Shrink the machine-read part of a review: have the reviewer write its verdict as a one-field file instead of parsing one word out of prose.",
+   "quote": "Inferred alternative: the reviewer writes the verdict as its own one-field file.",
+   "limits": "Inferred; whether the shape can be enforced is unverified.",
+   "candidates": [
+    "empty-findings-list-is-pass",
+    "stop-decision-in-tested-transition-table",
+    "closed-verdict-grammar-with-malformed-state",
+    "regex-severity-parser-broke-twice",
+    "verdict-ground-code-beside-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Synchronous review gating idles the session 1 to 4 minutes per review, an argument for running reviewers asynchronously.",
+   "quote": "Synchronous gating idles 1 to 4 minutes per review",
+   "limits": "From an issue report.",
+   "candidates": [
+    "fast-presubmit-predicts-rest",
+    "single-run-gate-ended-worse",
+    "private-repos-scored-lower-for-review",
+    "reviewers-habituate-to-agent-prs",
+    "generated-review-comments-rarely-published"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a hook never emit invalid output: an error trap approves on any error and every JSON call has a plain-print fallback.",
+   "quote": "An ERR trap approves exit on any error. Every `jq` call has a `printf` fallback so the hook never prints non-JSON.",
+   "limits": null,
+   "candidates": [
+    "lenient-in-strict-out-hook",
+    "strict-parse-typed-error-fallback",
+    "gate-audit-line-per-call",
+    "evidence-backed-map-validator",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Eight hand-checked paths covered a 444-line hook with no automated tests, and a stale-state bug slipped through.",
+   "quote": "Eight hand-checked paths cover a 444-line hook, though the stale-state bug below slipped through.",
+   "limits": null,
+   "candidates": [
+    "crawlers-covered-few-features",
+    "pre-push-range-scan",
+    "planted-bug-per-behaviour-line",
+    "model-output-branches-mostly-shape-checks",
+    "reviewed-auto-deletions-still-slipped"
+   ]
+  }
+ ],
+ "none_reason": null
+}

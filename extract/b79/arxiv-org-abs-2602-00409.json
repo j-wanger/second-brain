@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-00409.md",
+ "in_scope": true,
+ "summary": "MSR 2026 study mining 2,168 repos with agent config files to compare how often agent commits add tests and test doubles versus other commits.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "23% of agent commits touch tests against 13% of other commits, and 36% of agent test commits add test doubles against 26%.",
+   "quote": "23% of agent commits touch tests, against 13% of other commits. 36% of agent test commits add doubles, against 26%.",
+   "limits": "Measures frequency only, not defects caught or harm; no control for task type.",
+   "candidates": [
+    "agents-flag-humans-confirm-task-audit",
+    "agent-tests-static-proxies-mixed",
+    "tests-dominate-agent-session-time",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Within a repo, the agent vs other gap in test-double use is negligible below 50 agent commits (Cliff's delta 0.002); at 50 or more it is 36% vs 28%, a small effect (delta 0.252).",
+   "quote": "Within one repo, the gap is negligible below 50 agent commits (Cliff's delta 0.002). At 50 or more it is 36% against 28%, a small effect (delta 0.252).",
+   "limits": null,
+   "candidates": [
+    "rerun-baseline-beside-candidate",
+    "sequential-test-trades-samples",
+    "repetition-cut-from-one-prompt",
+    "repo-injection-rates-small-coders"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents use \"mock\" in 95% of repos with agent mock commits; they use \"fake\" in 32% and \"dummy\" in 19%, against 57% and 40% for other commits.",
+   "quote": "agents use \"mock\" in 95% of repos with agent mock commits. They use \"fake\" in 32% and \"dummy\" in 19%, against 57% and 40% for other commits.",
+   "limits": null,
+   "candidates": [
+    "regex-assertion-strength-tiers",
+    "command-regex-then-model-confirm",
+    "must-and-must-not-verifiers",
+    "agent-closes-one-mutant-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About 91% of CLAUDE.md files mention tests and about 12% mocks; in one repo whose file says never mock except the LLM, 2 of 5 agent mock commits fell outside that exception.",
+   "quote": "The browser-use CLAUDE.md says never mock except the LLM; the authors judge 2 of its 5 agent mock commits outside that exception.",
+   "limits": "Single example; the paper does not check compliance elsewhere and gives no evidence that config lines change behaviour.",
+   "candidates": [
+    "stale-file-beat-code",
+    "per-turn-rule-beat-startup-file",
+    "review-instruction-file-edits",
+    "noticed-conflict-still-followed-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Identify agent commits by substring match of agent names in the author or Co-authored-by trailer; 100% precise on 500 hand checks.",
+   "quote": "This gave 48,563 agent commits, 100% precise on 500 hand checks.",
+   "limits": null,
+   "candidates": [
+    "attribute-commits-to-ai-tool",
+    "session-id-commit-trailer",
+    "review-lineage-label",
+    "agents-loosened-their-own-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect test-double commits by identifiers containing dummy, stub, spy, mock, fake or monkeypatch present in added lines and absent from deleted lines; 94% precision on 100 hand checks.",
+   "quote": "A hand check of 100 commits gave 94% precision.",
+   "limits": null,
+   "candidates": [
+    "net-syntax-units",
+    "identifier-uptake-probe",
+    "command-regex-then-model-confirm",
+    "ai-commits-net-issue-balance"
+   ]
+  }
+ ],
+ "none_reason": null
+}

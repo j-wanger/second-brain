@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/gh-felipemaiapolo-tinybenchmarks.md",
+ "in_scope": true,
+ "summary": "Repo study of tinyBenchmarks, which estimates full-benchmark LLM accuracy from about 100 items per scenario using IRT and anchor points fitted on past models.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Scoring about 100 items per scenario, chosen with past-model results, predicted full-benchmark accuracy with mean absolute error 0.010 to 0.029.",
+   "quote": "mean absolute error is 0.010 to 0.029 across scenarios, with 100 items each. The README notes that HELM Lite's test set has only three models, which makes its error \"not meaningful\".",
+   "limits": "Relies on 395 previously scored models; error not meaningful where only three test models exist (HELM Lite).",
+   "candidates": [
+    "item-subsets-raise-variance",
+    "fit-item-response-model",
+    "clean-small-beats-noisy-large"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick representative eval items by clustering items on their correctness pattern across past models; take the item nearest each centroid, weighted by its cluster's share.",
+   "quote": "KMeans with k=100 clusters the items, weighted so MMLU subjects count equally. The item nearest each centroid is the anchor. Its weight is the share of item mass in its cluster.",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance",
+    "fit-item-response-model",
+    "per-item-catch-statistics"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval item that every variant passes, or none passes, carries no signal between variants; per-item catch rate and discrimination expose dead-weight items.",
+   "quote": "A bug that every variant catches, or that none catches, tells us nothing between variants.",
+   "limits": "Inferred by the note author; unmeasured.",
+   "candidates": [
+    "per-item-catch-statistics",
+    "difficulty-from-fixed-panel-miss-rate",
+    "drop-flaky-items-from-selection-split",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Item response models need hundreds of scored subjects; fitted on tens of correlated variants they produce noise that looks like rigor.",
+   "quote": "Their model needs hundreds of subjects. Their own README calls 3 test models not meaningful.",
+   "limits": null,
+   "candidates": [
+    "fit-item-response-model",
+    "item-subsets-raise-variance"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Subsampling eval items saves cost only when grading is the expense; when the agent run is the cost and grading is cheap, fewer items just add variance to selection.",
+   "quote": "Grading a finished test suite against all 72 mutants is deterministic and cheap. Scoring fewer bugs saves almost nothing and adds variance to a selection rule that is already low-power.",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Blend weights tuned on the same population they are then applied to are overfitting; a held-out audit split is what catches it.",
+   "quote": "They are fitted on the same leaderboard population. That is the shape of overfitting our audit split exists to catch.",
+   "limits": null,
+   "candidates": [
+    "holdout-matches-the-claim",
+    "sealed-split-read-once",
+    "cross-fit-select-and-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stratify eval splits by clustering items on their catch pattern and spreading each cluster across all splits, instead of splitting at random.",
+   "quote": "Each cluster would then be spread across anchor, training, promotion and audit, instead of a random split.",
+   "limits": "Inferred benefit; worth it only once enough runs exist.",
+   "candidates": [
+    "topic-disjoint-split",
+    "time-ordered-splits",
+    "sealed-split-read-once"
+   ]
+  }
+ ],
+ "none_reason": null
+}

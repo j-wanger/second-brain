@@ -1,0 +1,68 @@
+{
+ "source": "notes/items/arxiv-org-abs-2505-03275.md",
+ "in_scope": true,
+ "summary": "Study note on RAG-MCP, a short paper that retrieves a few MCP tool schemas by task text instead of putting every schema in the prompt, plus a tool-count stress test.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Showing an agent every tool schema at once bloats the prompt and worsens tool choice; retrieving a few task-relevant tools before the model call keeps the rest out of context.",
+   "quote": "When an agent sees every MCP tool schema at once, the prompt grows and the model picks the wrong tool more often.",
+   "limits": "Benefit expected only once the catalogue is large (roughly over 30 items, inferred).",
+   "candidates": [
+    "tool-exposure-timing",
+    "keep-loaded-context-small",
+    "consolidate-tools-by-task",
+    "defer-tool-definitions-to-search",
+    "tool-search-cut-overhead-raised-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a tool-count stress test, selection succeeded above 90% below about 30 tools, was mixed at 31-70, and mostly failed beyond about 100.",
+   "quote": "They report above 90% success below about 30 tools, mixed results at 31-70, and mostly failure beyond about 100.",
+   "limits": "Results paragraph is broken in the published HTML, so unclear whether Figure 3 shows the baseline or RAG-MCP's own retrieval; web-search tasks only.",
+   "candidates": [
+    "long-context-degrades",
+    "similar-distractors-hurt-picking",
+    "tool-exposure-timing",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the MCPBench web-search subset with qwen-max-0125, accuracy was 43.13% with retrieved tools, 18.20% with keyword pre-filtering and 13.62% with all tools; prompt tokens 1084, 1646, 2134.",
+   "quote": "Accuracy is 43.13% for RAG-MCP, 18.20% for keyword pre-filtering (\"Actual Match\") and 13.62% for all tools in the prompt (\"Blank\"). Average prompt tokens are 1084, 1646 and 2134.",
+   "limits": "20 trials per method, one base model, one task family; tool pool size N not stated; two different judges named; no confidence intervals or ablation of k; 57% still wrong.",
+   "candidates": [
+    "tool-search-cut-overhead-raised-accuracy",
+    "defer-tool-definitions-to-search",
+    "tool-exposure-timing",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stress-test exposure by planting one correct item among N distractors, varying N and the correct item's position, to find the catalogue size where showing everything at start starts to hurt.",
+   "quote": "On WebSearch tasks they present N schemas (one correct, N-1 distractors drawn from about 4,400 mcp.so servers). N ranges from 1 to 11,100 across 26 intervals, and the position of the correct tool varies.",
+   "limits": null,
+   "candidates": [
+    "planted-ground-truth",
+    "long-context-degrades",
+    "similar-distractors-hurt-picking",
+    "shuffled-haystack-beat-ordered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When injecting retrieved items, use top-k with small k rather than top-1: with a single item, a retrieval miss leaves the model with nothing, and misses grow with pool size.",
+   "quote": "Do not inject only the single top item. With top-1, a retrieval miss leaves the model with nothing, and their own heatmap shows misses grow with pool size. Top-k with small k is safer (inferred).",
+   "limits": "Inferred by the note author; not tested in the paper (no ablation of k).",
+   "candidates": [
+    "verify-top-memory-or-inject-nothing",
+    "reading-is-a-stage",
+    "hybrid-retrieval"
+   ]
+  }
+ ],
+ "none_reason": null
+}

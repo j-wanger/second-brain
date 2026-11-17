@@ -1,0 +1,88 @@
+{
+ "source": "notes/items/cursor-com-blog-semsearch.md",
+ "in_scope": true,
+ "summary": "Study note on Cursor's posts measuring a semantic search tool added beside grep for its coding agent, and how its codebase index is built and synced.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Adding a semantic search tool beside grep raised answer accuracy on an internal codebase-question bench by 12.5% on average, from 6.5% to 23.5% depending on the model.",
+   "quote": "Semantic search raised answer accuracy by 12.5% on average, from 6.5% to 23.5% depending on the model.",
+   "limits": "Private bench, vendor-chosen metrics, no variance; the post does not say whether these are relative or absolute points.",
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "hybrid-retrieval",
+    "forced-semantic-tool-hurt",
+    "grep-baseline-near-embedding-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an online same-model A/B, semantic search raised code retention 0.3% overall and 2.6% on codebases of 1,000 files or more; dissatisfied follow-ups were 2.2% higher without it.",
+   "quote": "Code retention rose by 0.3% overall with semantic search. It rose by 2.6% on codebases of 1,000 files or more. Dissatisfied follow-up requests were 2.2% higher without semantic search.",
+   "limits": "No confidence intervals, sample sizes or durations are given.",
+   "candidates": [
+    "semantic-search-gain-on-large-repos",
+    "search-arm-confounded-small-gain",
+    "agents-favour-read-and-keyword-search"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Semantic retrieval is a complement to grep for coding agents, not a replacement; its measured gain is on top of grep and concentrates in large repositories.",
+   "quote": "The post defends semantic search as a complement to grep. It does not argue that semantic search should replace grep.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "semantic-search-gain-on-large-repos",
+    "grep-beat-lsp-on-renames",
+    "grep-baseline-near-embedding-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train a retrieval embedding from agent traces: take sessions where the agent searched and opened files before finding what it needed, have an LLM rank in hindsight what would have helped each step, and fit similarity to those rankings.",
+   "quote": "An LLM ranks, in hindsight, which content would have helped most at each step. The embedding model is trained so that its similarity scores match those rankings.",
+   "limits": null,
+   "candidates": [
+    "retrieval-fixture",
+    "mined-question-bank-named-reference",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan finished run traces for files or facts the agent reached only late, after wasted steps, and propose exposing them at start in the next variant; the first-touch step is a deterministic signal.",
+   "quote": "Look at a finished run and find the files or facts the agent fetched late, after wasted steps. Those are candidates for \"at start\" exposure in the next generation.",
+   "limits": "Inferred proposal by the note author; not measured.",
+   "candidates": [
+    "usage-counts-pick-on-request",
+    "tool-exposure-timing",
+    "memory-timing-schedule",
+    "thought-action-result-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Syntactic chunking, content-keyed embedding cache, Merkle-tree sync and reuse of a similar clone's index (clones about 92% alike) cut median time to first query from 7.87 s to 525 ms and p99 from 4.03 h to 21 s.",
+   "quote": "Median time to first query fell from 7.87 s to 525 ms, and p99 fell from 4.03 h to 21 s.",
+   "limits": "Vendor-reported latency, no methodology given.",
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "score-cache-keyed-by-context",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cursor's online test holds the model fixed and toggles one tool between arms, a one-variable ablation of a tool's effect.",
+   "quote": "Cursor's design changes one tool and holds the model fixed.",
+   "limits": null,
+   "candidates": [
+    "paired-with-without-aid-arms",
+    "rerun-baseline-beside-candidate",
+    "random-tool-names-isolate-description"
+   ]
+  }
+ ],
+ "none_reason": null
+}

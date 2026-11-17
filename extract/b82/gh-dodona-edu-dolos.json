@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/gh-dodona-edu-dolos.md",
+ "in_scope": true,
+ "summary": "Study note on Dolos, a tree-sitter fingerprinting tool that ranks file pairs by structural similarity, and its possible use for consolidation and contamination checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "For rename-tolerant code similarity, tokenize the syntax tree as named node types only, dropping identifiers, literals and operators.",
+   "quote": "The walk emits `(`, the node type and `)` for named nodes only. Identifier names, literal values and operators (anonymous nodes) never become tokens.",
+   "limits": "Matches shape, not meaning.",
+   "candidates": [
+    "procedural-bug-transforms",
+    "structure-tool-returns-id-tree",
+    "erosion-and-verbosity-metrics",
+    "parse-and-dedupe-model-mutants",
+    "dedupe-assertions-by-ast"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fingerprint token streams with a rolling hash over k-grams (k=23) and winnowing (minimum hash per window of 17), index hash to files, and rank every file pair by covered overlap.",
+   "quote": "A Rabin-Karp rolling hash over k-grams of tokens (default k=23), then winnowing (Schleimer, Wilkerson and Aiken 2003) keeps the minimum hash per window of 17 k-grams.",
+   "limits": null,
+   "candidates": [
+    "reuse-pass-only-at-identical-inputs",
+    "input-fingerprint-forces-rebuild",
+    "change-coupling-from-log",
+    "summary-free-rollover-with-recall",
+    "hash-test-files-to-detect-tampering"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove boilerplate from similarity scores with a template whose fingerprints never count and a cap on how many files, or what fraction, may share a fingerprint.",
+   "quote": "an ignore file (`-i template.js`) whose fingerprints never count, and a cap on how many files (`-m`) or what fraction of files (`-M`) may share a fingerprint.",
+   "limits": null,
+   "candidates": [
+    "count-kept-model-outputs",
+    "spawn-depth-cap-in-control-plane",
+    "scan-guard-counts-visited",
+    "hand-audit-automatic-matcher",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Structural similarity is not a consolidation verdict: erasing operators and literals matches shape, not meaning, so same-skeleton scripts give false positives.",
+   "quote": "Erasing operators and literals matches shape, not meaning.",
+   "limits": "Inferred; nothing was run.",
+   "candidates": [
+    "shape-match-recreated-functions",
+    "path-check-flags-all-false",
+    "shape-check-after-decode",
+    "contract-support-halved-test-gain",
+    "guard-corpus-by-bucket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contamination cross-check: compare agent output with two hidden independent correct implementations; their mutual similarity is the baseline, and a candidate far above it is a flag, not proof.",
+   "quote": "Compare builder output with the two hidden correct implementations. Their similarity to each other is the baseline for independent work. A candidate far above that baseline is a flag, not proof.",
+   "limits": "Inferred and untested; small modules may all look alike; secondary signal at most.",
+   "candidates": [
+    "diff-references-for-spec-gaps",
+    "find-ambiguity-by-divergent-readings",
+    "novelty-rejection-before-evaluation",
+    "named-technique-copied-in-form",
+    "paired-replay-every-pair-wins"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Containment (share of each side covered) finds a small helper copied into a big module better than symmetric similarity.",
+   "quote": "the left and right covered columns give containment, which finds a small helper copied into a big module better than symmetric similarity does.",
+   "limits": "Inferred.",
+   "candidates": [
+    "small-model-helper-enough",
+    "clustered-standard-errors",
+    "paired-peer-transcripts-for-reflector",
+    "hybrid-retrieval",
+    "missed-reuse-needs-symbol-path"
+   ]
+  }
+ ],
+ "none_reason": null
+}

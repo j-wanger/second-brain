@@ -1,0 +1,56 @@
+{
+ "source": "notes/items/gh-testing-library-user-event.md",
+ "in_scope": true,
+ "summary": "Repo study of user-event, which simulates full user event chains in jsdom; maintainers now point users to real browsers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tests that fire one synthetic event instead of the realistic chain pass against code that breaks in production and fail against code that works.",
+   "quote": "Tests built on one event pass against code that breaks in a browser, and fail against code that works.",
+   "limits": "Design rationale; unmeasured.",
+   "candidates": [
+    "live-only-when-run-on-real-product",
+    "success-as-observable-conditions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The simulation library's own maintainers advise running tests in a real browser when possible, retreating from simulation.",
+   "quote": "if tests can run in a real browser, prefer Vitest Browser Mode or Playwright.",
+   "limits": null,
+   "candidates": [
+    "live-only-when-run-on-real-product"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Every convenience action compiles down to one primitive input language rather than having its own implementation; a reuse example.",
+   "quote": "So every convenience call is a thin wrapper over one primitive (`pointer` or `keyboard`), not a separate implementation.",
+   "limits": null,
+   "candidates": [
+    "missed-reuse-needs-symbol-path"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mutants that reorder or drop a step are invisible to final-state assertions; asserting an ordered chain log catches that class.",
+   "quote": "Mutants that reorder or drop a step in a chain are invisible to final-state assertions. A chain-log assertion is a cheap way to catch that class.",
+   "limits": "Inferred; useful only where the module has ordered effects.",
+   "candidates": [
+    "assertions-plus-trace-markers",
+    "mutant-strategy-groups",
+    "thread-as-typed-event-log"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A chain log should not become a full snapshot; assert counts per event and a few targeted orderings, since full snapshots break on harmless changes.",
+   "quote": "Full snapshots couple tests to incidental order and break on harmless changes; the user-event tests mostly assert counts per event and a few targeted orderings, which is the better pattern.",
+   "limits": null,
+   "candidates": [
+    "assert-weakest-guaranteed-property"
+   ]
+  }
+ ],
+ "none_reason": null
+}

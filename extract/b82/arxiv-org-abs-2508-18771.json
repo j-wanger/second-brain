@@ -1,0 +1,73 @@
+{
+ "source": "notes/items/arxiv-org-abs-2508-18771.md",
+ "in_scope": true,
+ "summary": "Study of whether AI code review comments from GitHub Actions lead to code changes before merge, versus human comments.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Valid-and-addressed rate was 60% for human review comments against 19.2% for the best AI review action and 0.9% for the worst; hunk-level tools scored 6.5-19.2%, file-level 0.9-4.2%.",
+   "quote": "Valid and addressed: humans 60%. The best AI tool (coderabbit ai-pr-reviewer, hunk-level) reached 19.2%; the worst reached 0.9%.",
+   "limits": "2023-2024 diff-only actions without repo access or tests; coderabbit wrote 534 of the 689 hunk-level comments; humans aim 79% of comments at newcomers.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "checks-judged-by-action",
+    "generated-review-comments-rarely-published"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AI review comments that were over half code were addressed 23.2% of the time, against 4.2% with no code.",
+   "quote": "When over half the comment was code, AI comments were addressed 23.2% of the time, against 4.2% with no code (Table XV).",
+   "limits": "Associational, from a random forest read with SHAP.",
+   "candidates": [
+    "show-machine-fix-to-who-acts",
+    "grade-review-by-fix-outcome",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Manually triggered AI reviews were addressed 14.4% vs 9.0% for automatic; authors with 1,000+ prior commits acted on 3.3% vs newcomers 16%; 64% of 50 replies to unaddressed comments defended the code.",
+   "quote": "Manual trigger 14.4% vs automatic 9.0% (only 104 manual, p=0.05).",
+   "limits": "Only 104 manual cases; associations, not causes.",
+   "candidates": [
+    "checks-judged-by-action",
+    "llm-review-resolution-below-human",
+    "acceptance-rate-depends-on-review-ui"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score whether a review comment was addressed deterministically first: if the reviewed file never changed after the comment, it is not addressed; this settled 65% of comments, leaving the rest to a two-stage LLM label.",
+   "quote": "Deterministic shortcut: if the reviewed file never changed after the comment, it is \"not addressed\". That settles 65% of comments, correct by construction",
+   "limits": "LLM stage scored 91.5% against 150 human labels (kappa 0.67-0.76).",
+   "candidates": [
+    "deterministic-baseline-first",
+    "grading-cascade",
+    "two-stage-judge-matched-single"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge review findings by outcome, whether the code at the cited location changed, rather than by how good the comment reads; but addressed is not quality, since right findings can be rejected.",
+   "quote": "Treating \"addressed\" as quality. A right finding can be rejected.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "grade-review-by-fix-outcome",
+    "sort-review-comments-by-response"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A review tool tracks the last reviewed commit so later rounds review only the change since then.",
+   "quote": "That matches coderabbit tracking the last reviewed commit.",
+   "limits": null,
+   "candidates": [
+    "review-delta-carry-findings",
+    "re-review-findings-need-disposition"
+   ]
+  }
+ ],
+ "none_reason": null
+}

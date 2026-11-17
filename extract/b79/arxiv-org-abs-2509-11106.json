@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/arxiv-org-abs-2509-11106.md",
+ "in_scope": true,
+ "summary": "Fluid Benchmarking paper: IRT-based ability estimates with adaptive item selection to get cheap, low-variance, non-saturating LM benchmark scores.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An item's evaluation value depends on the model's capability: easy items say nothing about a strong model, so informative items sit near the model's ability.",
+   "quote": "They argue that an item's value depends on how capable the model is: easy items say nothing about a strong model.",
+   "limits": null,
+   "candidates": [
+    "one-axis-size-benchmark",
+    "adaptive-compute-4x-cheaper",
+    "loaded-rule-value-peaks-then-falls",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score models with a 2PL item-response model per benchmark (discrimination and difficulty per item), estimate ability by MAP, and pick the next item with maximum Fisher information at the current ability.",
+   "quote": "The next item is the unused one with the most Fisher information, a^2 p(1-p), at the current theta.",
+   "limits": "Item model fit on 102 leaderboard models; the item model must be refit as models improve.",
+   "candidates": [
+    "item-subsets-raise-variance",
+    "fit-item-response-model",
+    "adaptive-kept-item-count",
+    "spec-first-pbt-more-bugs-per-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At 100 items, Fluid Benchmarking beat random sampling: rank distance 8.7 vs 16.9, total variation 6.1 vs 19.8, saturation correlation 0.85 vs 0.64.",
+   "quote": "At 100 items, Fluid had a rank distance of 8.7 and random sampling 16.9. Total variation was 6.1 against 19.8, and saturation correlation 0.85 against 0.64.",
+   "limits": "All experiments on English pretraining checkpoints; the released code simulates adaptive testing offline.",
+   "candidates": [
+    "executed-selection-beat-predicted-outputs",
+    "item-subsets-raise-variance",
+    "more-adaptive-rounds-wider-val-test-gap",
+    "adaptive-kept-item-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation split the credit: the ability estimate gave most of the validity gain, adaptive selection most of the variance cut, and IRT on random items sometimes had more variance than plain accuracy.",
+   "quote": "The ability estimate gives most of the validity gain. Adaptive selection gives most of the variance cut, and IRT on random items sometimes had more variance than plain accuracy.",
+   "limits": null,
+   "candidates": [
+    "reference-executable-raised-validity-only",
+    "tool-search-cut-overhead-raised-accuracy",
+    "adversary-raised-property-mutation-score",
+    "agent-benchmarks-mostly-invalid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mislabeled MMLU items were almost never picked by adaptive selection (0.01 vs 0.75 per run), because they get low or negative discrimination.",
+   "quote": "Mislabeled MMLU items were almost never picked (0.01 against 0.75 per run), because they get low or negative discrimination.",
+   "limits": null,
+   "candidates": [
+    "item-subsets-raise-variance",
+    "invert-instruction-benchmark",
+    "failure-mode-names-its-detector",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separate item model per benchmark worked better than one model over all benchmarks or 2-5 dimension models.",
+   "quote": "A single model over all benchmarks did worse, and so did 2-5 dimension models.",
+   "limits": null,
+   "candidates": [
+    "fit-item-response-model",
+    "per-item-catch-statistics",
+    "non-native-harness-often-best",
+    "no-skills-beat-skills-untrained"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop testing once the ability estimate's standard error drops below the average ability gap between neighbouring models; this took about 20 to over 80 items for one model.",
+   "quote": "Testing stops once theta's standard error drops below the average ability gap between neighbouring leaderboard models.",
+   "limits": "Demo only, in section 6.",
+   "candidates": [
+    "models-ask-too-few-and-stop-at-one-gap",
+    "population-evidence-beat-parent-only",
+    "complexity-law-gap-shrinks-claimed",
+    "web-testing-agents-gold-checklist-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit evaluation items by discrimination: an item passed by all or none carries no signal, and one whose success correlates negatively with total success is suspect (broken grader or mislabel).",
+   "quote": "A bug whose catch correlates negatively with a variant's total catches is suspect.",
+   "limits": "Note's inferred transfer to planted bugs; not tested.",
+   "candidates": [
+    "mutation-score-also-size-confounded",
+    "trial-metric-passively-first",
+    "gate-on-new-finding-set",
+    "simplicity-gamed-without-correctness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Adaptive item selection saves money only when each item is expensive to run; when grading all items is cheap and variance comes from run-to-run noise, it saves almost nothing.",
+   "quote": "The paper saves money because every item is a model call.",
+   "limits": "Note's inference for its own setting.",
+   "candidates": [
+    "adaptive-eval-allocation-matched-uniform",
+    "gate-only-when-checks-pay",
+    "thompson-pick-who-gets-next-eval-task",
+    "adaptive-attacks-break-defenses"
+   ]
+  }
+ ],
+ "none_reason": null
+}

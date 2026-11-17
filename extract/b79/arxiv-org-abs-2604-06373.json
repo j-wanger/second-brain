@@ -1,0 +1,63 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-06373.md",
+ "in_scope": true,
+ "summary": "Paper study: design-quality static analysis of 10 large projects built by Cursor under a feature-driven human-in-the-loop process.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Ten Cursor-built projects (mean 16,965 lines) met a mean 91% of requirements (85-96%), yet static analysis found 1,305 CodeScene issues and 3,193 SonarQube issues after false-positive removal; working code was not well-designed code.",
+   "quote": "The mean was 91% (range 85-96%). There were 16 incomplete requirements: 11 missing and 5 logic errors. Projects averaged 16,965 lines and 114 files.",
+   "limits": "10 projects, one operator, Cursor automatic model (unknown, mixed), no control arm, no human baseline; correctness judged by hand against tool-written requirements.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "code-structure-sets-agent-cost",
+    "complexity-smells-predict-fix-cost",
+    "tests-pass-structure-fails"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Top design issues in agent-built projects were code duplication (28.4%), complex methods (27.9%, mean cyclomatic complexity about 17) and large methods (12.6%) per CodeScene; framework best-practice violations led SonarQube (35.3%).",
+   "quote": "The top CodeScene categories were Code Duplication (28.4%), Complex Method (27.9%, mean cyclomatic complexity about 17) and Large Method (12.6%).",
+   "limits": "Same 10-project sample; categories are tool-defined.",
+   "candidates": [
+    "passing-code-still-erodes",
+    "complexity-smells-predict-fix-cost",
+    "code-structure-sets-agent-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two static analyzers barely agreed: only 133 issues overlapped, all complexity issues; SonarQube had 33.5% false positives that needed manual filtering.",
+   "quote": "Only 133 issues overlapped between the two tools. All of those were complexity issues that SonarQube rates Critical.",
+   "limits": "False-positive judgement made by the authors by hand.",
+   "candidates": [
+    "review-false-positives-from-missing-context",
+    "judged-false-positives-often-real",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A pilot on small generated projects (under 1k lines) produced almost no design findings, so design-quality signal may need larger projects to appear.",
+   "quote": "A pilot on MetaGPT's SoftwareDev prompts gave projects under 1k lines with almost no findings.",
+   "limits": "Pilot only; not quantified beyond \"almost no findings\".",
+   "candidates": [
+    "passing-code-still-erodes",
+    "keep-eval-tasks-comparable-in-size"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Feature-driven human-in-the-loop building: plan without coding, agent writes requirements and a feature-ordered task list a human corrects, scaffold, then one feature at a time validating the backend/API before the frontend. Unmeasured.",
+   "quote": "then one feature at a time, backend and database first, checked with curl or Postman, then frontend, then manual black-box testing with bug-fix prompts.",
+   "limits": "Anecdote, no measured effect.",
+   "candidates": [
+    "agree-done-before-work",
+    "plan-tests-before-test-code",
+    "one-unit-per-fresh-session"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/anthropic-com-research-code-execution-with-mcp.md",
+ "in_scope": true,
+ "summary": "Study of Anthropic's code-execution-with-MCP post plus Cloudflare Code Mode and the advanced tool use post: agents call tools through code to cut token cost.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Instead of loading every tool schema up front, expose tools as a browsable file tree so definitions arrive on request (progressive disclosure).",
+   "quote": "The agent lists folders and reads only the files it needs. This is progressive disclosure: definitions arrive on request, not at the start.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "on-request-definition-lookup",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the agent write a script that loops, filters and handles errors in a sandbox, so only what the script prints enters the model's context.",
+   "quote": "The agent writes a script that loops, filters and handles errors in the sandbox. The model sees only what the script prints.",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one worked example, code execution cut tokens from 150,000 to 2,000 (98.7%).",
+   "quote": "The main figure is 150,000 to 2,000 tokens (98.7%) in one Drive-to-Salesforce example. That is a single worked example, not a benchmark.",
+   "limits": "Single worked example, not a benchmark.",
+   "candidates": [
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool search with deferred loading cut tool overhead from about 77K to 8.7K tokens; MCP-eval accuracy rose 49% to 74% (Opus 4) and 79.5% to 88.1% (Opus 4.5).",
+   "quote": "Tool Search with `defer_loading`: about 77K to 8.7K tokens of overhead. MCP-eval accuracy went from 49% to 74% on Opus 4 and from 79.5% to 88.1% on Opus 4.5.",
+   "limits": "Vendor numbers from internal evals with no public harness.",
+   "candidates": [
+    "tool-search-cut-overhead-raised-accuracy",
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Programmatic tool calling cut tokens from 43,588 to 27,297 (37%) and raised GAIA accuracy from 46.5% to 51.2%.",
+   "quote": "Programmatic tool calling: tokens fell from 43,588 to 27,297 (37%). GAIA accuracy went from 46.5% to 51.2%.",
+   "limits": "Vendor numbers from internal evals with no public harness; Claude models only.",
+   "candidates": [
+    "tool-search-cut-overhead-raised-accuracy",
+    "token-cuts-raised-billed-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding tool use examples raised complex-parameter accuracy from 72% to 90%.",
+   "quote": "Tool use examples: complex-parameter accuracy went from 72% to 90%.",
+   "limits": "Vendor numbers from internal evals with no public harness.",
+   "candidates": [
+    "tool-input-examples-raised-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A tool-search tool takes a detail-level parameter returning name only, name and description, or the full schema.",
+   "quote": "A detail-level parameter returns the name only, the name and description, or the full schema.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "response-format-switch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The client swaps personal data for placeholder tokens before the model sees it and restores real values when data passes to the next tool.",
+   "quote": "The client can swap personal data for tokens such as `[EMAIL_1]` before the model sees it. It restores the real values when data moves to the next tool.",
+   "limits": null,
+   "candidates": [
+    "pseudonymize-private-values-in-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save working code as a function and add a SKILL.md to turn it into a reusable skill.",
+   "quote": "Working code can be saved as a function, and adding a SKILL.md turns it into a reusable skill.",
+   "limits": null,
+   "candidates": [
+    "verified-code-skill-library"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool calling through code requires a sandbox, resource limits and monitoring, an operational cost that direct tool calls do not have.",
+   "quote": "You need a sandbox, resource limits and monitoring. That operational cost does not exist with direct tool calls.",
+   "limits": null,
+   "candidates": [
+    "provision-sandbox-on-demand",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cloudflare Code Mode gives the model one code-running tool; each snippet runs in a fresh isolate with no network, tools via bindings, credentials kept in the supervisor.",
+   "quote": "Each snippet runs in a fresh V8 isolate with no network, and tools are reached through bindings. Credentials stay in the supervisor.",
+   "limits": "Reports no measurements.",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A coding agent harness ships a code-mode tool running JavaScript in a sandbox with no file system or network, reaching tools only through bindings.",
+   "quote": "The `codemode` tool runs JavaScript in a QuickJS sandbox with no file system or network.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On-demand tool definition loading saves little when the agent has only a handful of tools; the saving comes from large catalogs.",
+   "quote": "The headline saving comes from loading definitions on demand. With eight tools that saving is close to zero for us",
+   "limits": "Inferred from tool list size; unmeasured.",
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "on-demand-no-gain-short-skill",
+    "hide-tools-the-client-has"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For simple tasks a scripting layer adds failure modes, such as script errors and partial side effects not undone, without clear benefit.",
+   "quote": "A scripting layer adds a way to fail (script errors, partial side effects that are not undone) but no clear benefit.",
+   "limits": "Unmeasured.",
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Record in each run's manifest whether code mode was on, so results across runs stay comparable.",
+   "quote": "The harness should record whether codemode was on in each run's manifest, so results stay comparable.",
+   "limits": null,
+   "candidates": [
+    "hash-tool-surface-per-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-15689.md",
+ "in_scope": true,
+ "summary": "Single-author vendor bake-off of five LLMs as diff-only code reviewers on synthetic mutants and real bug-fix PRs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Haiku 4.5 beat Sonnet 4.6 on F1 (0.365 vs 0.343) by making more findings (186 vs 135), with lower precision (0.486 vs 0.558); Sonnet won severity-weighted F1 (0.543 vs 0.485).",
+   "quote": "on all 150 samples Haiku has F1 0.365 against Sonnet's 0.343. Haiku's recall is 0.293 against 0.248, and its precision is 0.486 against 0.558.",
+   "limits": "No significance tests and no repeated runs; lead is 12 extra true positives; diff-only, no tools.",
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "cheap-samples-beat-one-strong",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Taking the union of two reviewer models' findings lowered F1 in every pair.",
+   "quote": "A union of two reviewers' findings lowered F1 in every pair.",
+   "limits": "Single run, no significance tests.",
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "stacked-default-reviewers-added-little",
+    "matched-call-union-and-overlap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review F1 on real bug-fix PRs was 0.007 to 0.066 for every model, far below synthetic mutants, suggesting synthetic bug sets overstate review quality; recall on performance bugs was about 0%.",
+   "quote": "Real-only F1 is 0.007 to 0.066 for every model. A union of two reviewers' findings lowered F1 in every pair. Recall on performance bugs is about 0%.",
+   "limits": "Real-PR labels are auto-derived fix hunks, model input unclear, Opus judge; diff size confounded with synthetic vs real.",
+   "candidates": [
+    "planted-ground-truth",
+    "mirror-past-fixes-as-bugs",
+    "keep-only-observable-planted-bugs",
+    "harvest-wrong-outputs-as-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Match review findings to ground truth deterministically first (file path, line overlap within \u00b15, compatible type), and send only the remainder (about 70% settled) to an LLM judge.",
+   "quote": "File path, line overlap within \u00b15 and a compatible type must all hold. The authors say it settles about 70% of cases.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grading-cascade",
+    "trace-judge-agreement-85-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a judge timeout or unparseable output as an explicit error counted apart and retried, never as a non-match, pass or block.",
+   "quote": "A timeout or a JSON parse failure becomes an explicit error. It is counted apart, never as a non-match.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "tri-state-gate-result",
+    "bounded-judge-retry-then-raise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require each review finding to state a concrete failing input, making it checkable and convertible into a test.",
+   "quote": "asking the reviewer for an input that breaks the code makes each blocking finding checkable.",
+   "limits": "The paper does not measure this.",
+   "candidates": [
+    "material-finding-test-for-reviewer",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare reviewer models by replaying real past changes with known findings and using an exact sign test on cases where models disagree, not synthetic mutants or single-run F1.",
+   "quote": "replay real past lanes with known findings, and use an exact sign test on the lanes where the models disagree.",
+   "limits": "Proposed habit, unmeasured.",
+   "candidates": [
+    "discordant-items-test",
+    "ordered-sign-test-ladder",
+    "many-comparisons-inflate-the-best",
+    "mirror-past-fixes-as-bugs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

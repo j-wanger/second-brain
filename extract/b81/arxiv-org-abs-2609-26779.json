@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-26779.md",
+ "in_scope": true,
+ "summary": "Paper and code (CliffCompaction) on rare, LLM-free threshold compaction for long coding-agent sessions to preserve the prefix cache, with a finding that dropped content triggers re-reads.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Every edit to past context breaks the prefix cache and forces an expensive re-prefill, so compaction should change the context rarely rather than continuously.",
+   "quote": "Any context edit breaks the prefix cache and forces an expensive re-prefill (5-6x the cached price).",
+   "limits": "Savings depend on provider prefix caching and long sessions.",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "mask-in-steps-for-cache",
+    "mask-tools-not-remove",
+    "fix-prefix-across-variants-log-cache",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cliff compaction: let context grow untouched until a token threshold, then compact once, keeping the cache valid between compactions.",
+   "quote": "let the context grow untouched until a token threshold, then compact once. The cache stays valid between compactions, so the token curve looks like a cliff.",
+   "limits": null,
+   "candidates": [
+    "sequential-defect-sample",
+    "quality-gated-size-pressure",
+    "keep-prompt-cache-warm",
+    "uuid-cache-breaker-control",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact without an LLM: drop tool results over 500 chars, keep shorter ones verbatim, reduce tool calls to one-line signatures cut at 150 chars, and keep system prompt, task and last 3 turns untouched.",
+   "quote": "tool results over 500 chars are dropped entirely, shorter ones kept verbatim.",
+   "limits": "Constants were chosen, not tuned.",
+   "candidates": [
+    "half-life-tool-output-view",
+    "collapse-old-observations",
+    "untrusted-input-isolation-patterns",
+    "agent-truncates-middle-tool-outputs",
+    "repair-request-before-each-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never compact a compaction: drop the previous summary block instead of folding it in, so each new block covers only turns since the last compaction and summaries do not drift.",
+   "quote": "the old summary block is detected by its header and dropped, not folded in. Each new block covers only the turns since the last cliff.",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "log-compaction-summaries-before-fixing",
+    "compaction-reinjects-user-messages",
+    "handover-transcript-since-compaction",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Terminal-Bench 2.0 with GLM 5.1, tool results were 56.0% of context tokens and tool calls 28.0%.",
+   "quote": "tool results were 56.0% of context tokens and tool calls 28.0%.",
+   "limits": null,
+   "candidates": [
+    "long-runs-mostly-context-replay",
+    "pbt-tool-cost-by-model",
+    "grader-port-changed-the-bar",
+    "offload-large-results-to-file",
+    "regularized-search-gains-in-and-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Terminal-Bench 2.0 with Kimi K2.6, rule-based compaction scored 61.42% at 32K and 16K vs 59.16% full context and 55.45% for the scaffold's LLM summarizer; in Claude Code, 76.69% vs 70.97% native auto-compaction.",
+   "quote": "Terminal-Bench 2.0, Kimi K2.6: 59.16% full context, 61.42% at 32K and 16K; at 16K the scaffold's own LLM summarizer scored 55.45%.",
+   "limits": "A few points on a small task set; seed counts unconfirmed, so whether they beat noise is unverified.",
+   "candidates": [
+    "compaction-damage-varies-by-summarizer",
+    "trained-compaction-raised-resolve",
+    "self-edited-context-results",
+    "handoff-style-compaction-prompt-best",
+    "summarizer-no-tool-calls-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified at 16K all four compaction methods were within 2.6 points, and rule-based compaction was about 21-23% cheaper than full context.",
+   "quote": "SWE-bench Verified at 16K (section 6): all four methods within 2.6 points; Cliff is about 21-23% cheaper than full context.",
+   "limits": null,
+   "candidates": [
+    "trained-compaction-raised-resolve",
+    "minimal-agent-trails-on-swe-bench",
+    "managed-context-gain-shrinks-with-window",
+    "masking-matched-summary-at-lower-cost",
+    "asking-recovered-most-of-full-issue"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every drop-based compaction made the agent re-read files it had already opened, adding more than four steps per SWE-bench task; LLM summaries caused the fewest re-reads.",
+   "quote": "Every drop-based method made the agent re-read files it had already opened. LLM summaries caused the fewest re-reads",
+   "limits": "Re-read cost matters on step-budgeted runs.",
+   "candidates": [
+    "compaction-erased-obeyed-policy",
+    "forced-skills-rarely-move-pass-rate",
+    "edit-site-only-access-cut-resolve",
+    "mutation-reads-the-population",
+    "late-nudges-redundant-or-costly"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An explicit gap in context sends the agent back to ground truth, while a plausible paraphrase satisfies it and stops it checking; prefer pointers and verbatim excerpts over prose summaries in briefs and handoffs.",
+   "quote": "An explicit gap sends the agent back to ground truth; a plausible paraphrase does not.",
+   "limits": "The handoff application is the note's inference.",
+   "candidates": [
+    "presence-grounding-flags-paraphrase",
+    "bound-durable-records",
+    "checker-blind-to-unencoded-demands",
+    "shift-ground-truth-and-retest",
+    "compaction-dropped-constraint-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A proxy that rewrites model requests should fail open: on any parse or match failure, send the request verbatim.",
+   "quote": "It fails open: any parse or match failure sends the request verbatim.",
+   "limits": null,
+   "candidates": [
+    "proxy-zero-leaks-author-runs",
+    "verify-at-stop-before-pr",
+    "distinct-outcome-words",
+    "bundled-ci-change-two-fail-open-bugs",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At a message boundary between agents, keep short results (exit codes, failing test names) verbatim and replace long logs with a re-runnable command.",
+   "quote": "keep short results (exit codes, failing test names) verbatim and drop long logs to a re-runnable command.",
+   "limits": "Proposed by the note, not tested.",
+   "candidates": [
+    "exit-code-precedence-over-parsed-results",
+    "text-log-parsing-misattributes",
+    "reward-counts-word-in-stdout",
+    "logged-command-wrapper",
+    "lint-message-names-the-fix"
+   ]
+  }
+ ]
+}

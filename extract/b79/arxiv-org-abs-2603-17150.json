@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2603-17150.md",
+ "in_scope": true,
+ "summary": "Microsoft Research position paper arguing for checkable specifications (intent formalization) between user intent and agent-written code, with proxy metrics for spec quality.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent-written code is plausible but not correct by construction; put checkable specifications between intent and code, and since only the user can check a spec, use automated proxy metrics for spec quality.",
+   "quote": "nobody can check a specification except the user, so we need automated proxy metrics for specification quality.",
+   "limits": null,
+   "candidates": [
+    "clarify-with-a-concrete-test",
+    "explicit-intent-criteria-inferred-intent-hint",
+    "no-pass-without-deciding-fact",
+    "constraint-violation-top-visible-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge a spec with tests only: soundness means it accepts every correct test; completeness means it fails when a test's expected output is replaced by a mutated output.",
+   "quote": "Completeness: the spec fails when a test's expected output is replaced by a mutated output. Both need only tests, not an implementation.",
+   "limits": "The released mutation is crude and unseeded, so the score is not reproducible run to run.",
+   "candidates": [
+    "mutate-expected-outputs",
+    "contracts-raised-verification-soundness",
+    "group-samples-by-output",
+    "solver-checked-tool-ordering"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The automated completeness check caught 3 spec mislabels that expert human reviewers missed, such as an implication that should have been a bi-implication.",
+   "quote": "The automated metric caught 3 mislabels that humans missed.",
+   "limits": null,
+   "candidates": [
+    "reject-edit-raising-parse-errors",
+    "generated-review-comments-rarely-published",
+    "fail-open-restore-then-check",
+    "verify-cleanup-with-blocking-matcher"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score postconditions against both artificial operator mutants and natural mutants (wrong LLM-sampled solutions), and report union completeness: the share killed by the union of all samples.",
+   "quote": "kill rate on artificial mutants, kill rate on \"natural\" mutants (wrong solutions sampled from LLMs",
+   "limits": "Note infers the two kinds may rank variants differently; untested.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "natural-mutants-harder-than-seeded",
+    "rewrite-from-signature-bugs",
+    "first-suites-missed-clause-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "TiCoder: sample several candidate implementations, generate tests at inputs where candidates disagree, and ask the user yes/no/undefined.",
+   "quote": "sample several candidate implementations, generate tests at inputs where candidates disagree, ask the user yes/no/undefined.",
+   "limits": null,
+   "candidates": [
+    "clarify-with-a-concrete-test",
+    "diff-references-for-spec-gaps",
+    "find-ambiguity-by-divergent-readings",
+    "pickaxe-label-dead-candidates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a 15-developer TiCoder user study, correct evaluation of AI code went from 40% to 84%.",
+   "quote": "The user study had 15 developers. Correct evaluation of AI code went from 40% to 84%, on benchmark problems only.",
+   "limits": "Benchmark problems only; 15 people.",
+   "candidates": [
+    "docs-instead-of-spec-cut-test-strength",
+    "names-carry-intent",
+    "outcome-clarification-gain",
+    "spec-first-pbt-more-bugs-per-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check assertion strength without planted bugs: replace each test's expected value with a mutated one and check the test fails; a surviving assertion is weak.",
+   "quote": "replace its expected value with a mutated one, and check that the test fails. A test whose assertion survives is weak",
+   "limits": "Inferred; note expects most of this signal is already in bug kill rate.",
+   "candidates": [
+    "junk-test-patterns",
+    "oracle-strength-weak-by-construct",
+    "test-misses-are-information-gaps",
+    "agent-tests-green-under-no-op-stub"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt the test designer to list points in the intent where two reasonable implementations would differ, then write at least one test per point.",
+   "quote": "list the points in the intent where two reasonable implementations would differ, then write at least one test per point.",
+   "limits": "Inferred; the paper gives no evidence for this prompt-only form.",
+   "candidates": [
+    "reread-before-injecting",
+    "delegation-sufficiency-check",
+    "cut-instead-question-on-fixes",
+    "compare-only-where-event-fired"
+   ]
+  }
+ ],
+ "none_reason": null
+}

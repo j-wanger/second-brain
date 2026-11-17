@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-14499.md",
+ "in_scope": true,
+ "summary": "METR paper and code measuring agent capability as the human task length an agent completes half the time, with trend fit and validity checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Measure agent capability as a time horizon: rate each task by skilled-human completion time, fit a logistic of binary success on log2 human minutes per agent, and invert the curve at a success rate.",
+   "quote": "a logistic regression of binary success on log2 human minutes. It uses sklearn with near-zero regularization",
+   "limits": "Fit is unreliable at high success rates and with few points.",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "fit-attempt-decay-curve",
+    "author-difficulty-moderate",
+    "library-as-time-series-eval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across agents and release dates, the 50% time horizon doubles about every 207 days (95% CI 166 to 240); the 80% horizon is 4 to 6 times shorter.",
+   "quote": "The 50% horizon doubles about every 207 days (95% CI 166 to 240). The 80% horizon is 4 to 6 times shorter.",
+   "limits": "Frontier trend on a 170-task suite; TH1.1 post-2023 figure of 131 days comes from search snippets only.",
+   "candidates": [
+    "exhaustive-prohibitions-scored-worse",
+    "rotate-and-audit-approval-streaks",
+    "deferred-check-ins-with-cap",
+    "codeact-beat-reflexion-on-underspecified-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Weight each run by 1 over runs per task and divide by the square root of the task family size, so one large family cannot dominate an aggregate score.",
+   "quote": "each run weighs 1 over runs per task. The main variant also divides by the square root of tasks in the family, so one big family cannot dominate.",
+   "limits": null,
+   "candidates": [
+    "weight-tasks-not-runs",
+    "dual-execution-agreement",
+    "weight-parents-by-descendants",
+    "one-axis-size-benchmark"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate uncertainty with a hierarchical bootstrap that resamples task families, then tasks, then runs, with assertions that each level nests in the one above.",
+   "quote": "a hierarchical bootstrap resamples families, then tasks, then runs. It asserts that each level nests inside the one above.",
+   "limits": null,
+   "candidates": [
+    "hierarchical-bootstrap-nested-levels",
+    "stratified-bootstrap-over-runs",
+    "proposer-reads-score-intervals",
+    "geometric-mean-cost-ratio"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put assertions in statistics code, such as weights summing to 1 and resampling levels nesting, since bootstrap code is notoriously buggy.",
+   "quote": "Weights are normalized to sum to 1, and an assertion checks this.",
+   "limits": null,
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "passing-llm-assertions-weak-kill",
+    "rescoring-same-reviews-moved-catch-rate",
+    "small-diffs-for-review"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents did worse on messier tasks of equal human length (16 messiness factors), but the horizon trend slope was similar on messy tasks.",
+   "quote": "Agents do worse on messy tasks of equal length, but the trend slope is similar.",
+   "limits": null,
+   "candidates": [
+    "tool-eval-on-realistic-multistep-tasks",
+    "subagent-gains-only-on-longest-tasks",
+    "trajectory-length-sign-flips",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Task length depends on which human sets it: contractors took 5 to 18 times longer than repo maintainers on internal pull requests, and agent results matched contractor time better.",
+   "quote": "On internal pull requests, contractors took 5 to 18 times longer than repo maintainers. Agent results matched contractor time better than maintainer time.",
+   "limits": null,
+   "candidates": [
+    "self-edit-gain-mostly-faster-editing",
+    "faster-search-barely-moved-wall-clock",
+    "llm-step-attribution-accuracy-low",
+    "extreme-mutation-cheap-but-coarse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the failure taxonomy, the two main agent failures were abandoning a task too early and repeating a failed action.",
+   "quote": "Agents abandoned too early, or repeated a failed action.",
+   "limits": null,
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "rerun-as-measurement-still-failed",
+    "explain-each-failed-test",
+    "handoff-view-failure-modes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

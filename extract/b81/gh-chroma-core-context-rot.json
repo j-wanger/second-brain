@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/gh-chroma-core-context-rot.md",
+ "in_scope": true,
+ "summary": "Study note on Chroma's Context Rot replication code: tests that hold task difficulty fixed and vary input length or irrelevant context, with recounted GPT-4.1 results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Model performance drops as input length grows even on tasks that stay trivially easy; standard needle tests hide this because the needle shares words with the question.",
+   "quote": "The authors wanted to show that models do not treat the 100th token and the 10,000th token alike, even on tasks that are trivially easy at short length.",
+   "limits": null,
+   "candidates": [
+    "long-context-degrades",
+    "context-rot-no-stable-onset",
+    "shuffled-haystack-beat-ordered"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the same 306 LongMemEval questions, GPT-4.1 got 267 correct (87%) with only the relevant turns (about 270 tokens) and 191 (62%) with the full ~113k-token history.",
+   "quote": "LongMemEval: focused 267 of 306 correct (87%); full 191 of 306 (62%). Same questions, 25 points lost to irrelevant history.",
+   "limits": "One model; graded by a GPT-4.1 judge grading GPT-4.1, with signs of light label cleanup.",
+   "candidates": [
+    "long-context-degrades",
+    "memory-trades-accuracy-for-cost",
+    "agents-on-raw-history-beat-memory-stores",
+    "rag-ties-full-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For one low-overlap needle-question pair, GPT-4.1 was 11 of 11 correct at 500, 1k and 5k tokens, 2 of 11 at 10k, and 1 to 5 of 11 from 50k to 900k.",
+   "quote": "11 of 11 correct at 500, 1k and 5k tokens; 2 of 11 at 10k; 1 to 5 of 11 from 50k to 900k. The cliff sits between 5k and 10k tokens for this low-overlap pair.",
+   "limits": "One pair and one model, so this is an anecdote, not a curve (88 rows).",
+   "candidates": [
+    "context-rot-no-stable-onset",
+    "long-context-degrades",
+    "shuffled-haystack-beat-ordered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure the cost of irrelevant context by holding the task fixed and toggling only the irrelevant material: a focused prompt with only relevant content versus the full history.",
+   "quote": "LongMemEval holds the task fixed and toggles only irrelevant context.",
+   "limits": null,
+   "candidates": [
+    "paired-with-without-aid-arms",
+    "distractor-probe",
+    "length-matched-placebo-text",
+    "distractor-skill-cost-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build long-context probes with low lexical overlap between needle and question so the model must match on meaning, insert at fixed depths, and add near-miss distractors, labeling which distractor a wrong answer picked.",
+   "quote": "The needle-question pair is chosen to have low lexical overlap, so the model must match on meaning.",
+   "limits": null,
+   "candidates": [
+    "distractor-probe",
+    "similar-distractors-hurt-picking",
+    "shuffled-haystack-beat-ordered"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The report says shuffled haystacks scored better than coherent ones and that distractors hurt more as length grows.",
+   "quote": "The report (not re-read in full here; claims from the README and code) also says shuffled haystacks scored better than coherent ones, and that distractors hurt more as length grows.",
+   "limits": "The note author did not verify those numbers.",
+   "candidates": [
+    "shuffled-haystack-beat-ordered",
+    "similar-distractors-hurt-picking",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score copy-style long-context tasks deterministically (normalized Levenshtein, presence and position of the unique word, word-count delta, refusal filter) and keep an LLM judge only for open answers.",
+   "quote": "Scoring in `evaluate_repeated_words.py` is deterministic: normalized Levenshtein, whether the unique word is present, whether it is at the right position, word-count delta, and a refusal filter.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "grading-cascade",
+    "evidence-predicate-judge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/doi-org-10-1145-3468264-3468609.md",
+ "in_scope": true,
+ "summary": "Study note on an ESEC/FSE 2021 empirical study of how Java developers disable tests, how often they come back, and why.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 3,017 disabled Java tests, 41% were still disabled at the window's end, 30% re-enabled and 28% deleted; median 39 days to re-enable, 92 to delete, 793 for those still off.",
+   "quote": "of 3,017 disabled tests, 41% were still disabled at the end of the window, 30% were re-enabled and 28% deleted. Median days: 39 to re-enable, 92 to delete, 793 for those still off.",
+   "limits": "Right-censored; 15 Java systems, 2015 to 2020, no agents, unconditional disables only.",
+   "candidates": [
+    "obsolete-tests-outlive-their-code",
+    "redundant-test-deletion-lost-coverage",
+    "failing-tests-deleted-as-obsolete",
+    "passing-deleted-tests-quarter-lost-coverage",
+    "restated-rule-still-broken-without-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The main reason tests were disabled was hiding failures (40.6%), including 42 flaky tests of which only 7 came back; work-in-progress 23.8%; moved to manual runs 11.6%.",
+   "quote": "Hiding failures 40.6%, including 42 flaky tests, of which only 7 came back. Work-in-progress precautions 23.8%. Moved to manual runs 11.6%, mostly tests needing keys or databases.",
+   "limits": "338 sampled tests, two coders, kappa 0.7.",
+   "candidates": [
+    "ignored-guidance-led-nudge-failures",
+    "vendor-main-failures-mostly-transient",
+    "retry-ban-reverted-on-release-branches",
+    "fix-the-flaky-head",
+    "throttling-exposes-hidden-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Linking a disabled test to an issue did not bring it back: 68% of still-disabled samples stayed off after their issue was fixed, and 22% never had an issue.",
+   "quote": "of 141 still-disabled samples, 68% stayed off after their issue was fixed, and 22% never had an issue.",
+   "limits": "141 samples.",
+   "candidates": [
+    "teammates-ended-turn-with-command-running",
+    "issue-and-mark-state-unlinked",
+    "settings-call-silently-dropped",
+    "repair-complaints-flaky-or-fixed",
+    "reproduce-flake-before-fixing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 4,971 disabling-related changes, 62.5% disabled, 20.3% re-enabled and 17.1% deleted a disabled test; 58% of re-enables changed nothing in the test.",
+   "quote": "Of 4,971 disabling-related changes, 62.5% disable, 20.3% re-enable and 17.1% delete a disabled test. 58% of re-enables changed nothing in the test.",
+   "limits": "Tool precision 97% on 584 commits; recall not measured.",
+   "candidates": [
+    "test-state-machine-files-and-closes-tickets",
+    "stop-gate-on-unrun-flow-or-weakened-asserts",
+    "flaky-fixes-71-percent-test-only",
+    "neutral-eval-workspace-path",
+    "in-source-suppression-raised-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect test disabling by tracking each test's status across commits, counting four forms (ignore annotation, enabled=false, removing the test annotation, commenting out) and pairing renamed tests so they are not read as deletions.",
+   "quote": "Sec 3.1 defines four ways to disable a test: add `@Ignore`, set `@Test(enabled=false)`, delete `@Test`, or comment out the whole method or class.",
+   "limits": "Java-only; heavy tooling.",
+   "candidates": [
+    "noisy-tests-skip-presubmit-still-count",
+    "rules-listed-on-never-fire",
+    "flaky-mark-earned-by-counted-evidence",
+    "test-weakening-false-alarm-rules",
+    "flake-list-accreted-dead-entries"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test skipped with no end condition rarely returns; a test that runs nowhere is not kept coverage and should be deleted rather than left skipped.",
+   "quote": "A skip with no end condition rarely returns, and resolved skips end about as often in deletion as in re-enable.",
+   "limits": "Paper studies unconditional disables; platform-conditional skips transfer only partly.",
+   "candidates": [
+    "unknown-diff-runs-the-suite",
+    "passing-deleted-tests-quarter-lost-coverage",
+    "hack-diff-scan",
+    "test-count-or-unverified",
+    "debloaters-cut-needed-or-kept-bloat"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a builder agent by comparing test count and skip count before and after its build, matched by test title, to catch it disabling tests to turn red to green.",
+   "quote": "disabling or commenting out a test is a cheap way for a builder agent to turn red to green. Grading could compare test count and skip count before and after a build, matched by test title.",
+   "limits": "Inferred; unverified that builders do this.",
+   "candidates": [
+    "inconclusive-mutants-out-of-count",
+    "compare-test-writers-at-matched-size",
+    "baseline-test-status-at-start",
+    "rerun-gates-before-retrying-tests",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Join skip records from every platform leg and fail when one check is skipped on all legs, catching a platform-skip reason that has gone false.",
+   "quote": "join the SKIP lines from the macOS, Linux and Windows legs, and fail when one check is skipped on every leg.",
+   "limits": "Inferred value; not built, no recorded case.",
+   "candidates": [
+    "count-flakes-per-run-not-leg",
+    "retry-counts-only-if-rerun-ran",
+    "atomic-session-registry-with-owner-pid",
+    "declared-skip-not-early-return",
+    "rerun-proves-it-ran-what-failed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

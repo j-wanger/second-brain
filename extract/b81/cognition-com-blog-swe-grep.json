@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/cognition-com-blog-swe-grep.md",
+ "in_scope": true,
+ "summary": "Cognition engineering post on SWE-grep, an RL-trained fast retrieval subagent that returns only files and line ranges to the main coding agent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Put code search in a separate subagent that returns only a bounded, checkable artifact (files with line ranges), so the main model never sees the search trail.",
+   "quote": "It hands the main agent only a list of files with line ranges. The main model never sees the search trail.",
+   "limits": null,
+   "candidates": [
+    "viewer-returns-line-ranges",
+    "stateless-subagents",
+    "blind-checker-verdict-contract",
+    "folded-subagent-fewer-calls",
+    "tool-less-edit-subagent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For retrieved context, weight precision over recall: context pollution costs more than missing some context.",
+   "quote": "They state context pollution hurt more than missing some context.",
+   "limits": "Stated belief encoded as F0.5; not separately measured.",
+   "candidates": [
+    "some-gap-kinds-rarely-asked",
+    "review-filter-traded-recall",
+    "quote-anchored-failure-records",
+    "context-file-smells-lint-leakage",
+    "symptom-matching-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a retrieval subagent a fixed small budget (up to 8 parallel calls per turn, at most 4 turns) and a restricted read-only tool set (grep, glob, read).",
+   "quote": "Up to 8 parallel tool calls per turn, at most 4 turns (3 explore, 1 answer).",
+   "limits": null,
+   "candidates": [
+    "submit-reminder-with-turn-budget",
+    "self-set-budget-under-hard-termination",
+    "seed-fake-prior-turns",
+    "nag-then-stop-on-repeated-call",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Raising parallel tool calls per turn from 4 to 8 cut the turns needed from 6 to 4 at similar retrieval quality.",
+   "quote": "Going from 4 to 8 parallel calls per turn cut needed turns from 6 to 4 at similar quality.",
+   "limits": "Internal unreleased eval; cannot be checked.",
+   "candidates": [
+    "harness-prefix-5-30x-cost",
+    "seed-fake-prior-turns",
+    "submit-reminder-with-turn-budget",
+    "tests-dominate-agent-session-time",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make retrieval output gradeable: score files plus line ranges against labels with weighted F1 averaged over files and lines, give malformed calls zero reward, and drop a separate format reward.",
+   "quote": "Reward is the average of weighted F1 over files and over lines. Malformed tool calls or answers get zero reward.",
+   "limits": null,
+   "candidates": [
+    "viewer-returns-line-ranges",
+    "score-file-via-exit-trap",
+    "validate-each-rpc-event-line",
+    "agents-over-modify-against-gold",
+    "response-format-switch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-reported: coding-agent trajectories often spent more than 60% of the first turn retrieving context; embedding search missed multi-hop questions and agentic CLI search took 10 to 20 sequential round trips.",
+   "quote": "They report that trajectories often spent more than 60% of the first turn on retrieving context.",
+   "limits": "Self-reported from their products, no published method; first turn only.",
+   "candidates": [
+    "merge-queue-pilot-recovery-cost",
+    "agent-time-mostly-local-work",
+    "snippet-scores-miss-repo-retrieval",
+    "fix-rounds-breed-next-findings",
+    "bullet-use-counters"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With Sonnet 4.5 as main model on a hard SWE-Bench Verified subset, the fast retrieval subagent solved the same number of tasks in less time.",
+   "quote": "solved the same number of tasks in less time.",
+   "limits": "Numbers cannot be checked; Claude Code/Cursor comparison is an informal demo.",
+   "candidates": [
+    "per-step-tool-reminder-raised-solve",
+    "harness-swap-flips-like-rerun",
+    "self-spawned-subagents-cost-more-solve-less",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "distilled-lessons-beat-raw-trajectories"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure context-pollution cost directly: add a variant that puts irrelevant but plausible files in the agent's starting context and count the change in held-out passes.",
+   "quote": "one variant adds irrelevant but plausible files to the builder's context, and we count the change in hidden-holdout passes.",
+   "limits": "Proposed by the note, not run.",
+   "candidates": [
+    "exploration-share-as-context-measure",
+    "distractor-probe",
+    "wrong-fix-failed-the-streak",
+    "held-if-no-fix-within-window",
+    "seed-context-pilot"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A retrieval or helper subagent should return paths and ranges rather than a free-form summary, because summaries are hard to grade.",
+   "quote": "If we add a retrieval step, it should return paths and ranges, not a summary.",
+   "limits": null,
+   "candidates": [
+    "checked-facts-ledger-not-summary",
+    "raw-windows-beat-extracted-memory",
+    "validated-anchored-review-notes",
+    "presence-grounding-flags-paraphrase",
+    "context-minimization-pattern"
+   ]
+  }
+ ]
+}

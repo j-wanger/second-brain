@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-17519.md",
+ "in_scope": true,
+ "summary": "Paper on enterprise agent routing over 584 tools: measures degradation as the catalog grows, splits it into retrieval and confusion gaps, and recovers with an embedding shortlist.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Flat tool routing over a growing catalog (51 to 584 tools) fell from 58.2% to 42.1% F1 on implicit queries, mostly through recall loss, with an elbow at 40 to 60 agents on all three models.",
+   "quote": "flat GPT-5.4 routing falls from 58.2% to 42.1% F1. The loss is mostly recall (55% to 37%).",
+   "limits": "Synthetic GPT-4o queries; explicit queries stay above 90% F1; the threshold is catalog-specific per the authors.",
+   "candidates": [
+    "linear-ci-wait-flat-as-suite-grew",
+    "agents-left-far-breaking-tests",
+    "instruction-decay-shape-by-model-class",
+    "prune-unused-tools-with-reaudit",
+    "style-prose-worse-than-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diagnose selection failure with an oracle shortlist: always include every valid option plus random distractors. Loss that remains is confusion between similar options; the distance to the practical shortlist is the retrieval gap.",
+   "quote": "an oracle shortlist always contains every valid tool plus random distractors up to 20 slots. Its ceiling still falls from 79.0% to 68.8%. That 10-point fall is the \"confusion gap\".",
+   "limits": "Random distractors are easier than real near-duplicates, so true confusion is likely larger.",
+   "candidates": [
+    "run-every-option-not-short-circuit",
+    "long-context-degrades",
+    "typed-approval-subject",
+    "similar-distractors-hurt-picking",
+    "reading-is-a-stage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With every valid tool always present, the oracle ceiling still fell from 79.0% to 68.8% as the catalog grew (a 10-point confusion gap), and the practical shortlist sat 16 points below the oracle (retrieval gap).",
+   "quote": "The 16-point distance between the oracle and the practical shortlist is the \"retrieval gap\".",
+   "limits": "Random distractors are easier than real near-duplicates; oracle bounds inflated about 4 points by rank-1 placement.",
+   "candidates": [
+    "length-alone-hurt-open-models",
+    "constraint-fact-timing-mixed",
+    "visible-gap-grows-with-size",
+    "agents-script-around-code-size",
+    "retrieval-diagnostics-diverge-from-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Many similar options confuse an agent's choice even when the right one is in front of it; retrieval cannot fix that, so deduplicate overlapping tools or guidance.",
+   "quote": "Deduplicating overlapping guidance is the paper's own suggested next step.",
+   "limits": "Transfer from tool routing to instructions is the note's inference.",
+   "candidates": [
+    "count-flakes-per-run-not-leg",
+    "open-output-over-multiple-choice",
+    "similar-distractors-hurt-picking",
+    "tool-search-missed-plain-requests",
+    "rival-skill-diverts-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An embedding top-20 shortlist before routing regained 10 to 11 F1 points at full scale (10 to 17 on production traffic), reaching 93% recall at 3.4% of the catalog; BM25 and base e5 shortlists were worse than none.",
+   "quote": "Gains of 10 to 11 points at full scale on all three models, 10 to 17 on production traffic.",
+   "limits": "F1 plateaus at k of 10 or more; only text-embedding-3-large helped.",
+   "candidates": [
+    "repo-level-bm25-vs-embedders",
+    "pooled-labels-favour-lexical",
+    "date-cutoff-on-memory-retrieval",
+    "scope-text-gain-vanished-at-scale",
+    "retrieval-fixture"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shortlisting cut catch-all-tool absorption errors from 19% to 4% but left cross-cluster confusion unchanged.",
+   "quote": "Shortlisting cuts \"catch-all tool absorbs the request\" errors from 19% to 4%, but cross-cluster confusion does not change.",
+   "limits": null,
+   "candidates": [
+    "small-n-paired-clustered-undercover",
+    "lost-context-shows-as-extra-work",
+    "offloading-cut-prompt-and-cost",
+    "newer-model-shifted-misbehavior",
+    "on-request-skills-lose-at-fetching"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Richer tool metadata improved tool-level routing by under 1 point.",
+   "quote": "Richer tool metadata helps under 1 point at tool level.",
+   "limits": null,
+   "candidates": [
+    "allowlist-task-metadata",
+    "judge-fork-gain-confounded",
+    "metadata-prefix-helped-router",
+    "runs-needed-for-small-gains",
+    "high-snr-subsets-decide-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Order within a ranked shortlist matters: primacy bias added about 2 points, and oracle bounds were inflated about 4 points because the answer sat at rank 1.",
+   "quote": "ranked shortlists gain about 2 points from primacy bias; oracle bounds are inflated about 4 points because the answer sits at rank 1.",
+   "limits": null,
+   "candidates": [
+    "weights-change-only-printed-score",
+    "replay-mrr-gain-within-noise",
+    "orchestration-sign-by-model-habit",
+    "instruction-errors-mostly-omissions",
+    "resampling-matches-evolution"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule out a mix shift when a metric degrades at scale by rerunning a fixed cohort of the same queries at every scale.",
+   "quote": "A fixed cohort of 731 queries shows the same drop, ruling out query mix as the cause",
+   "limits": null,
+   "candidates": [
+    "save-record-in-finally",
+    "fewer-tools-same-model-faster",
+    "record-and-replay-model-calls",
+    "bug-policy-hysteresis-and-reopen",
+    "review-verdict-flips-on-rerun"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited work reports 7 to 85% tool-selection drops at 49 to 741 tools, and about half of agent failures over 527 tools attributed to retrieval errors.",
+   "quote": "Kate et al. 2025 report 7 to 85% drops at 49 to 741 tools; LiveMCPBench attributes about half of agent failures to retrieval errors over 527 tools.",
+   "limits": "Second-hand through this paper; single-step routing benchmarks, not multi-step coding; spread too wide to set a threshold.",
+   "candidates": [
+    "mutated-references-exposed-false-passes",
+    "state-the-score-rule",
+    "reviewer-rationale-contradicts-cited-line",
+    "tool-search-missed-plain-requests",
+    "keyword-baseline-over-half"
+   ]
+  }
+ ]
+}

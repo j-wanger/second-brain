@@ -1,0 +1,94 @@
+{
+ "source": "notes/items/arxiv-org-abs-2511-04824.md",
+ "in_scope": true,
+ "summary": "Empirical study of refactoring by AI coding agents in open-source Java PRs (AIDev), v2 in TOSEM.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Only 26.1% of agent commits state refactoring intent, and 36.6% of refactoring instances sit in commits with no refactoring wording, so agent refactorings are tangled with other changes.",
+   "quote": "26.1% of commits carry intent. 36.6% of all refactoring instances sit in commits with no refactoring wording, so changes are tangled.",
+   "limits": "Mostly Codex (89.3%), Java only.",
+   "candidates": [
+    "keep-refactors-apart-from-fixes",
+    "small-diffs-for-review",
+    "refactor-pass-and-improved-apart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents rarely state duplication removal (1.1%) or reuse (4.6%) as refactoring purposes, against 13.7% and 12.9% for humans; maintainability 52.5% and readability 28.1% dominate.",
+   "quote": "Duplication is 1.1% and reuse 4.6%, against 13.7% and 12.9% for humans.",
+   "limits": "Populations and labelers differ (2014 Microsoft survey vs 2025 PR text).",
+   "candidates": [
+    "missed-reuse-needs-symbol-path",
+    "check-snippet-for-duplicates-before-writing",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent refactorings left smell counts unchanged (median 0.00, effect about -0.03); medium-level changes cut the refactored class's lines by a median -15.25, measured only on entities present before and after.",
+   "quote": "Smell counts: median change 0.00 (effect size about -0.03). Medium-level class lines of code: median -15.25.",
+   "limits": "Per-entity delta skips new and deleted classes, so net change is invisible.",
+   "candidates": [
+    "keep-refactors-apart-from-fixes",
+    "refactor-pass-and-improved-apart",
+    "passing-code-still-erodes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The v1 claim that agents are dominated by low-level edits was withdrawn in v2: high-level 52.4% vs human 54.9%, low-level 27.6% vs 24.4%.",
+   "quote": "Levels: high 52.4% against human 54.9%, low 27.6% against 24.4%.",
+   "limits": null,
+   "candidates": [
+    "keep-refactors-apart-from-fixes",
+    "refactor-pass-and-improved-apart"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure a code-reduction change at repository level (net lines), not per file or class, since extraction shrinks one entity and grows another.",
+   "quote": "Keep the reduction measure at repo level. Extraction shrinks one class and grows another, and the paper's pipeline cannot see net change.",
+   "limits": null,
+   "candidates": [
+    "net-change-from-two-tree-counts",
+    "passing-code-still-erodes",
+    "judge-a-change-by-its-measured-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For structural cleanup, the human diagnoses and the agent executes: the brief names the modules to merge or delete plus a net-lines target, not \"improve structure\".",
+   "quote": "So the brief lists the modules to merge or delete plus a net-lines target, not \"improve structure\".",
+   "limits": "Inferred from section 6.2.",
+   "candidates": [
+    "keep-refactors-apart-from-fixes",
+    "agree-done-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "At land time, check deterministically that any test file a change deletes appears in the brief's named list.",
+   "quote": "test files the lane deletes must appear in the brief's named list.",
+   "limits": "The note's inference, not a paper result.",
+   "candidates": [
+    "named-removal-list-checked-at-end",
+    "refuse-unnamed-test-removals",
+    "path-gate-let-test-deletion-through",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Classifying commit intent by message keywords is unreliable: broad stems such as add*, fix*, chang* make \"intent\" close to \"contains a refactoring\".",
+   "quote": "The regex matches \"Add\", \"Fix\" and \"Change\" anywhere, so \"intent\" is close to \"contains a refactoring\".",
+   "limits": "Inferred from section 4.2.4 and the code.",
+   "candidates": [
+    "regex-claim-labels-beat-model",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

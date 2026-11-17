@@ -1,0 +1,85 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-00081.md",
+ "in_scope": true,
+ "summary": "Paper study: CAT/CATJudge/CATTest, a benchmark for agents that find bugs in AI-built web apps without a checklist.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Checklist-free web-app testing agents found few specific bugs: best R-score 42.6 and best P-score 48.6, while binary not_pass recall was often above 90; agents sense something is wrong but miss the defect.",
+   "quote": "Binary not_pass recall is often above 90 while R-score is below 40. Models sense that something is wrong but miss the specific defect.",
+   "limits": "Scored by an LLM matcher (Gemini-3-Flash) checked against humans on two models; five repeats only for one model.",
+   "candidates": [
+    "discovery-not-repair-limits-bug-finding",
+    "web-testing-agents-gold-checklist-gap",
+    "browser-testing-token-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Code review alone (no app interaction) kept bug recall near 36 but precision fell to 10.6, a flood of speculative reports; a recall-only score rewards over-reporting.",
+   "quote": "Code review alone (Developer-Side) keeps R near 36 but P falls to 10.6, a flood of speculative reports.",
+   "limits": "LLM-matched scores.",
+   "candidates": [
+    "effort-grew-speculative-review-findings",
+    "reviewer-f1-hid-opposite-profiles",
+    "high-recall-reviewer-mostly-unmatched",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing the QA-oriented project document (features, key state, interaction surface) dropped bug recall and precision by more than five run-to-run standard deviations.",
+   "quote": "Removing the project document drops R and P by more than five run-to-run standard deviations",
+   "limits": "Ablation ran once; exact values not recoverable.",
+   "candidates": [
+    "removed-task-info-halved-pass-ask-recovered-part",
+    "test-output-in-start-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observed testing-agent failure patterns: mirage reasoning (explaining away visible evidence), insufficient interaction coverage, and spec hallucination (treating its own priors as requirements).",
+   "quote": "Mirage reasoning: the agent explains away visible evidence. Insufficient interaction coverage: it never builds the drag or edge gesture the bug needs. Spec hallucination: it treats its own priors about the app class as binding requirements.",
+   "limits": "Taxonomy without reported shares in the note.",
+   "candidates": [
+    "agents-fall-back-on-shared-defaults",
+    "mast-failure-mode-shares",
+    "checker-states-input-domain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confirmation pass: a second agent replays each reported bug's reproduction steps and marks it confirmed or rejected; only confirmed bugs survive.",
+   "quote": "That agent replays each reported bug's steps and marks it confirmed or rejected. Only confirmed bugs survive.",
+   "limits": "Optional flag; effect not measured in the note.",
+   "candidates": [
+    "verify-finding-before-severity",
+    "validation-pass-rejected-half-of-candidates",
+    "independent-verifier",
+    "reproduce-flake-before-fixing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool-competition pooling to build ground truth: run several strong models, confirm or reject every new report, and stop when no new non-duplicate bug appears.",
+   "quote": "several strong models ran CATJudge, every new report was confirmed or rejected, and the loop stopped when no new non-duplicate bug appeared.",
+   "limits": "Ambiguous bugs were deleted and specs rewritten until annotators agreed, tuning the set to annotators.",
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "ground-truth-from-human-confirmed-bugs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Push a screenshot to a testing agent after every turn and keep only the latest in history, to fight mirage reasoning. Unmeasured.",
+   "quote": "A screenshot is pushed after every turn, and only the latest one is kept in history. The authors push screenshots to fight \"mirage reasoning\".",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "keep-loaded-context-small",
+    "debug-from-runtime-facts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

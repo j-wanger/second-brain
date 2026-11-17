@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-isaacs-node-graceful-fs-blob-main-polyfills-js.md",
+ "in_scope": true,
+ "summary": "Study note on graceful-fs's win32 rename retry for antivirus locks: backoff, destination guard, test gaps and documentation drift.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Retry a rename that fails with EACCES, EPERM or EBUSY using a linear backoff (10 ms more per try, 100 ms cap) bounded by elapsed time (60 seconds) rather than attempt count.",
+   "quote": "Backoff starts at 0 ms and grows 10 ms per try to a 100 ms cap. The window is 60 seconds from the first call, so up to about 600 tries.",
+   "limits": "A 60-second window makes a real permission error look like a stall.",
+   "candidates": [
+    "retry-delete-only-transient-own-path",
+    "cleanup-failure-code-to-cause",
+    "no-unbounded-waits-unattended",
+    "stall-by-obligation-not-elapsed-time",
+    "explore-then-commit-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before retrying, check the world is as expected: retry the rename only when the destination does not exist, otherwise return the original error at once.",
+   "quote": "It retries only when the destination does not exist. If anything is already there, it returns the original error at once.",
+   "limits": null,
+   "candidates": [
+    "bounded-jittered-retry",
+    "contain-file-tool-paths-by-realpath",
+    "fold-check-before-keeping",
+    "unique-match-edit-tool",
+    "retry-barely-flaky-to-keep-label-honest"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A lock-retry loop should yield to the scheduler; a busy loop can starve the lock holder.",
+   "quote": "It yields to the scheduler on purpose; a busy loop can starve the lock holder.",
+   "limits": null,
+   "candidates": [
+    "scheduler-controls-async-order",
+    "isolate-retries-in-a-fresh-worker",
+    "retry-delete-only-transient-own-path",
+    "cleanup-failure-code-to-cause",
+    "block-reason-names-the-way-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "graceful-fs's README says the retry lasts up to one second while the code allows 60 seconds: documentation drifted from code.",
+   "quote": "The README says the retry lasts \"up to one second\". The code says 60 seconds.",
+   "limits": null,
+   "candidates": [
+    "mirrored-detector-thresholds-drifted",
+    "block-stop-once-by-host-flag",
+    "report-each-doc-code-inconsistency",
+    "oracle-gated-retry-stages",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The rename polyfill's test pins only the give-up path; the retry path has no test.",
+   "quote": "It pins only the give-up path; the retry path has no test.",
+   "limits": null,
+   "candidates": [
+    "contain-file-tool-paths-by-realpath",
+    "resolve-named-paths-suggest-renames",
+    "test-asserts-its-own-precondition",
+    "retry-delete-only-transient-own-path",
+    "docstring-stub-for-test-designer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gating a fix to one platform means its path runs and is tested only there; platform-free retry helpers run the path everywhere and remove a source of platform-only misses.",
+   "quote": "graceful-fs gates its fix to win32, so the retry path runs only on Windows, and their test skips it.",
+   "limits": "Inferred.",
+   "candidates": [
+    "key-pass-by-environment",
+    "pass-on-one-platform-not-another",
+    "test-admission-gate",
+    "scope-mutants-to-pure-logic",
+    "same-brief-relaunch-repeated-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not retry silently: a longer retry must report its count so flakes are recorded.",
+   "quote": "Do not retry silently. graceful-fs logs retries only under NODE_DEBUG.",
+   "limits": null,
+   "candidates": [
+    "record-first-failure-before-retry",
+    "in-run-retry-flake-definition-misses",
+    "retried-count-is-not-flake-count",
+    "clear-flake-on-touch-then-clean-runs",
+    "retry-known-flakes-on-clean-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the error code and operation from the first failing line in each flake record, so lock-error flakes route to a shared helper fix instead of a per-test retry.",
+   "quote": "Make the per-file flake record keep the error code and the operation from the first failing line.",
+   "limits": "Inferred; lock errors may be rare.",
+   "candidates": [
+    "record-first-failure-before-retry",
+    "label-known-and-new-flakes",
+    "fix-the-class-at-a-shared-point",
+    "prove-flake-fix-with-forcing-delay",
+    "one-issue-per-flake-by-title"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For testability, inject a seam rather than adding an environment variable that forces a platform.",
+   "quote": "An injected seam, as nana-pi has, is simpler than an environment variable that forces a platform.",
+   "limits": null,
+   "candidates": [
+    "environment-evidence-scale",
+    "environment-reference-hash",
+    "key-pass-by-environment",
+    "local-hook-fails-like-target",
+    "debloaters-dropped-environment-guards"
+   ]
+  }
+ ],
+ "none_reason": null
+}

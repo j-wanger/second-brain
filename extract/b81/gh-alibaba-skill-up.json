@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/gh-alibaba-skill-up.md",
+ "in_scope": true,
+ "summary": "Study note on Alibaba's skill-up: a declarative test runner for agent skills with deterministic judges, with/without comparison, and a prose-only skill-evolution workflow.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before editing a skill after eval failures, classify each failure as a skill defect, an invalid eval, an infrastructure error, or uncertain, and fix wrong evals separately, re-running both versions on the corrected suite.",
+   "quote": "classify each failure as a skill defect, an invalid eval, an infrastructure error, or uncertain;",
+   "limits": "Prose instruction only; not enforced in code.",
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "grader-mutation-outcome-classes",
+    "suite-run-three-outcomes",
+    "classify-run-ends-before-grading"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When fixing a skill, add regression cases and nearby counterexamples so the fix is not tailored to one prompt.",
+   "quote": "add regression cases and \"nearby counterexamples\" so a fix is not tailored to one prompt;",
+   "limits": "Prose instruction only; not enforced in code.",
+   "candidates": [
+    "bad-runs-become-regression-cases",
+    "regression-set-by-confirmation",
+    "verifier-checks-objective-and-edge-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State the smallest change and the behaviour it should change before editing; compare original and candidate skill under identical engine, model, inputs and judges, repeat on intermittent outcomes, accept only without regressions; keeping the original is valid.",
+   "quote": "compare original and candidate under identical engine, model, inputs and judges, repeating on intermittent outcomes; (7) accept only without regressions, and treat \"keep the original\" as a valid outcome.",
+   "limits": "Prose instruction only; not enforced in code.",
+   "candidates": [
+    "rerun-baseline-beside-candidate",
+    "localize-the-edit-site",
+    "count-net-not-apparent-gain",
+    "replay-cases-where-changed-skills-fired"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "skill-up runs the case set with and without the skill and reports the delta as a plain difference of means in pass rate, time and tokens, with no significance test.",
+   "quote": "runs the case set with and without the skill and reports the delta as a plain difference of means (pass rate, time, input and output tokens). There is no significance test.",
+   "limits": "No significance test.",
+   "candidates": [
+    "paired-with-without-aid-arms",
+    "paired-difference-comparison",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prefer deterministic rule-based judges over agent judges, including per-turn trace checks that a tool was or was not called in a given turn.",
+   "quote": "Rule types in `schema.go` lines 230-240 are deterministic: `output_contains`, `output_matches`, `exit_code`, `tool_called`, `files_exist`/`files_not_exist`, per-turn response checks, and `tool_called_in_turn` / `tool_not_called_in_turn`.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "trajectory-span-checks",
+    "tool-call-grading-with-matched-baselines"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Flakiness analysis is only sampling each case N times and labeling it flaky if more than one status was seen.",
+   "quote": "labels a case \"flaky\" if it saw more than one status. That is the whole stability analysis.",
+   "limits": "Note judges this weaker than an exact sign test on discordant cells.",
+   "candidates": [
+    "repeat-runs-cut-unknown-mutants",
+    "significance-in-k-of-n-runs",
+    "flake-label-by-cross-pr-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Capture real skill use as observations and turn each into a candidate regression case, written only after the user approves the specific observation and the shown candidate.",
+   "quote": "The user must approve the specific observation ID and the shown candidate before anything is written.",
+   "limits": null,
+   "candidates": [
+    "bad-runs-become-regression-cases",
+    "regression-set-by-confirmation",
+    "free-observation-then-cluster"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An evolution or acceptance discipline written only as prose for an agent can be skipped without anyone noticing; selection must be enforced in code.",
+   "quote": "Prose-only evolution. An agent following Step 8 can skip any rule, and nothing checks it. Our selection must stay in code.",
+   "limits": "Note author's judgment; unmeasured.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "deterministic-baseline-first",
+    "force-first-search-end-on-answer-tool"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,68 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-03071.md",
+ "in_scope": true,
+ "summary": "State Field Coverage paper: a cheap static metric of how much object state a test oracle reads, proposed as a proxy for oracle quality.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "State Field Coverage: count the object fields (and loop-traversed iterable fields) that any statement reachable from an oracle reads, divided by all reachable fields, and name the unread ones as actionable feedback.",
+   "quote": "SFC = covered labels / coverable labels.",
+   "limits": "Return values are not counted, stateless classes score 0%, data flow into assertions is not tracked; Java only.",
+   "candidates": [
+    "oracle-strength-weak-by-construct",
+    "weak-tester-hurts",
+    "direct-order-scope-in-object",
+    "review-remerge-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SFC correlated with property count at r = 0.54 on Korat invariants and with mutation score at r about 0.45 on Defects4J assertions as suites grow.",
+   "quote": "Korat invariants: Pearson r = 0.54 with property count.",
+   "limits": "The per-project r > 0.96 figure is within one growing suite and likely inflated by a monotone growth curve.",
+   "candidates": [
+    "assert-removal-moved-mutation-not-coverage",
+    "mutation-score-beats-coverage-on-real-faults",
+    "self-test-quality-rose-over-iterations",
+    "unique-coverage-score-tracks-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Selecting tests by SFC beat random in many projects but lost overall to plain statement-coverage selection; on real faults it beat random ordering in 17 of 27 versions.",
+   "quote": "Test selection by SFC beat random in many projects but lost to plain statement-coverage selection overall.",
+   "limits": null,
+   "candidates": [
+    "early-stop-metric-credits-useless-critic",
+    "hybrid-coverage-separated-flakes-better",
+    "mutation-score-beats-coverage-on-real-faults",
+    "assert-removal-moved-mutation-not-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SFC costs about 6 s per assertion against more than 300 h of mutation analysis; static and dynamic variants agreed exactly in 40% of cases and differed by under 10% otherwise.",
+   "quote": "Cost: about 6 s per assertion, against more than 300 h of mutation analysis.",
+   "limits": "The paper's own totals do not fully reconcile.",
+   "candidates": [
+    "cheap-tier-first-break-even",
+    "gate-only-when-checks-pay",
+    "vibe-coding-cost-more-per-kept-line",
+    "test-gain-confounded-with-lint-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A correlation measured along one growing suite is inflated by its monotone growth curve and does not show correlation across independent suites.",
+   "quote": "it measures correlation along one growing suite, not across independent suites.",
+   "limits": "Note's inference.",
+   "candidates": [
+    "budget-aware-auc",
+    "mutant-generator-swap-barely-moved",
+    "spec-by-retrieval-on-both-fronts",
+    "simulated-user-saw-fix-location"
+   ]
+  }
+ ],
+ "none_reason": null
+}

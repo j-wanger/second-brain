@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-libuv-libuv-blob-v1-x-src-win-process-c.md",
+ "in_scope": true,
+ "summary": "Study note on libuv's Windows kill-on-close job object: which children die with the parent, breakaway gaps, and Windows kill semantics.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "On Windows, put children in a kill-on-close job object whose handle only the parent holds, so the kernel ends them when the parent exits.",
+   "quote": "Only this process holds the handle, so when it exits the kernel ends the job's members.",
+   "limits": "Direct children only; fires only on parent death.",
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "leave-folder-before-removing",
+    "count-flakes-per-run-not-leg",
+    "balancing-shards-off-critical-path",
+    "per-test-file-temp-folder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "libuv swallows a failed job assignment under an outer job that cannot nest, so that child silently loses kill-on-parent-death.",
+   "quote": "An `ACCESS_DENIED` failure (an outer job that cannot nest, before Windows 8) is swallowed, and that child silently gets no kill-on-parent-death.",
+   "limits": "Before Windows 8.",
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "diagnosed-problem-statement-then-self-edit",
+    "peer-spawn-needs-remit-and-kill-switch",
+    "watchdog-on-child-cpu",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The first non-libuv process in a chain (cmd.exe, Git's bash.exe wrapper) creates children that break away from every libuv job above, so they outlive the root.",
+   "quote": "The first non-libuv hop (`cmd.exe`, Git's `bash.exe` wrapper) creates children that break away from every libuv job above.",
+   "limits": "Inferred from Microsoft docs plus the code.",
+   "candidates": [
+    "validate-copy-out-paths",
+    "logged-command-wrapper",
+    "read-checker-exit-status-directly",
+    "rerun-gates-before-retrying-tests",
+    "hardened-container-flags"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reaping child processes is reliable only when you own the boundary and nothing in it may break away; a convenience mechanism like libuv's job is not a boundary.",
+   "quote": "Reaping is reliable only when you own the boundary and nothing in it may break away. libuv's job is a convenience, not a boundary.",
+   "limits": null,
+   "candidates": [
+    "boundary-scan-false-success-paths",
+    "four-questions-before-unattended-run",
+    "watchdog-on-child-cpu",
+    "phantom-failure-broke-passing-tests",
+    "inherited-stdin-hang-windows-only"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Kill-on-parent-death is not a timeout kill; a tree kill is still needed while the parent lives.",
+   "quote": "Do not treat kill-on-close as a timeout kill. It fires only on parent death",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "bound-every-child-wait",
+    "multi-source-liveness",
+    "perfect-kill-score-still-gaps",
+    "guarded-process-tree-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Windows, SIGTERM, SIGINT, SIGKILL and SIGQUIT all hard-terminate one process; SIGQUIT can first write a full-memory dump.",
+   "quote": "`SIGTERM`, `SIGINT`, `SIGKILL` and `SIGQUIT` all call `TerminateProcess(handle, 1)` on one process.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "bound-every-child-wait",
+    "seccomp-closes-side-channels",
+    "online-memory-trails-early",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Launching a child detached forfeits the kernel kill-on-parent-death guarantee, so a watcher can only wait for it.",
+   "quote": "A detached direct builder forfeits the kernel guarantee, so on Windows the watcher can only wait.",
+   "limits": "Inferred; needs one Windows run.",
+   "candidates": [
+    "bound-every-child-wait",
+    "watchdog-on-child-cpu",
+    "kill-the-tree-while-the-child-lives",
+    "peer-spawn-needs-remit-and-kill-switch",
+    "parent-resumes-on-child-result"
+   ]
+  }
+ ],
+ "none_reason": null
+}

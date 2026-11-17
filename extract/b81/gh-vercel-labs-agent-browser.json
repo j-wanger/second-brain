@@ -1,0 +1,101 @@
+{
+ "source": "notes/items/gh-vercel-labs-agent-browser.md",
+ "in_scope": true,
+ "summary": "Study note on vercel-labs/agent-browser: a Rust CLI with a per-session daemon that gives coding agents compact ref-tagged browser snapshots, action checks, diffs and version-matched skills.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A browser CLI for agents uses a persistent daemon and terse text output to cut context cost versus MCP browser servers, and ships an eval comparing CLI and MCP context footprint.",
+   "quote": "Their answer is a persistent daemon plus terse text output. Their own evals compare the context footprint of CLI against MCP (`evals/context-footprint.ts`), so token cost was a stated design driver.",
+   "limits": "No footprint numbers reported in the note.",
+   "candidates": [
+    "browser-testing-token-cost",
+    "search-observation-with-ancestor-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render the accessibility tree as a compact text tree tagging elements with refs; optionally keep only interactive nodes plus ancestors, and add elements that act clickable without an ARIA role.",
+   "quote": "`-i` keeps only interactive nodes. It also scans for elements that act clickable but carry no ARIA role, such as `cursor:pointer`, `onclick` or `tabindex` (`find_cursor_interactive_elements`).",
+   "limits": null,
+   "candidates": [
+    "search-observation-with-ancestor-path",
+    "observation-summary-plus-file-link"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a cached element ref is gone, report it as stale rather than silently re-finding a node by role and name, which can act on the wrong element.",
+   "quote": "Silently re-finding a node by name can act on the wrong element. If we ever use the tool, prefer strict mode, where a stale ref is an error.",
+   "limits": "Note author's recommendation; unmeasured.",
+   "candidates": [
+    "validate-target-before-agent-work",
+    "tool-error-shows-correct-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a click, hit-test the target; if an overlay would take the click or the target is hidden or disabled, fail with a named blocker instead of reporting false success.",
+   "quote": "If a banner or overlay would take the click, or the target is hidden or disabled, the command fails with a named blocker. It does not report a false success.",
+   "limits": null,
+   "candidates": [
+    "boundary-scan-false-success-paths",
+    "tool-error-shows-correct-input",
+    "warn-when-check-sees-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After an action, return a diff of the before and after snapshots (and a pixel-mismatch percentage for screenshots) so the agent sees what changed without rereading the page.",
+   "quote": "So an agent can see \"what changed after my action\" without rereading the page.",
+   "limits": null,
+   "candidates": [
+    "diff-persistent-state",
+    "hash-tree-per-action",
+    "counterexample-feedback-not-test-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap tool output with a max-output flag that truncates it.",
+   "quote": "A `--max-output` flag (`cli/src/flags.rs`) truncates output.",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship a thin skill stub that tells the agent to ask the binary for instructions bundled with that version, with detailed references fetched one at a time on request.",
+   "quote": "It tells the agent to run `agent-browser skills get core`, which prints instructions bundled with that binary version (`cli/src/skills.rs`, `skill-data/`). References load one at a time (`--ref commands`).",
+   "limits": null,
+   "candidates": [
+    "stub-plus-fetch",
+    "pointer-line-to-tool-help",
+    "acting-tool-refreshes-its-rule-block",
+    "on-demand-blocks-cut-input"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The repo's evals check with LLM runs that agents load the right skill and form valid commands, with an optional 1-5 LLM judge.",
+   "quote": "`evals/` grades mostly on whether the right command was produced, with an optional LLM judge on a 1-5 scale.",
+   "limits": "Note judges this weaker than hidden-mutant scoring.",
+   "candidates": [
+    "path-shim-valid-first-call",
+    "read-skills-third-of-steps-skipped"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A dogfood skill runs exploratory QA in init, auth, orient, explore and document steps and writes a report with screenshots and repro steps per issue.",
+   "quote": "It runs init, auth, orient, explore and document steps, and writes a report with screenshots and repro steps for each issue.",
+   "limits": null,
+   "candidates": [
+    "evaluator-drives-running-app"
+   ]
+  }
+ ],
+ "none_reason": null
+}

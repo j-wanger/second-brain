@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-35692.md",
+ "in_scope": true,
+ "summary": "Short industry report measuring progressive disclosure (frontmatter index plus on-demand load) versus eager loading of agent skills, for tokens, latency and picking the right skill.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Loading only skill frontmatter and fetching one body on demand saved 58 to 82% of tokens at 20 or more skills, but only 0.5 to 41% at 5; eager loading overflowed 32k context in every rollout at 100 skills.",
+   "quote": "PD saves 58 to 82% of tokens at N >= 20. At N=5 it saves 0.5 to 41%. EL overflows in every rollout at N=100.",
+   "limits": "Small open models (7-14B), non-thinking, 32k context.",
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "on-demand-no-gain-short-skill",
+    "on-demand-blocks-cut-input",
+    "no-skills-beat-skills-untrained",
+    "on-request-skills-lose-at-fetching"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Eager-loading success fell fast with library size (Qwen3-14B from 1.00 at 5 skills to 0.13 at 50), failing mostly on wrong skill names caused by hard distractors.",
+   "quote": "EL success falls fast with N; for example, Qwen3-14B drops from 1.00 at N=5 to 0.13 at N=50.",
+   "limits": "72 correlated rollouts per cell (24 tasks x 3 seeds); only token savings were significance-tested.",
+   "candidates": [
+    "similar-distractors-hurt-picking",
+    "flat-skill-retrieval-degrades-with-size",
+    "retrieval-diagnostics-diverge-from-success",
+    "skill-gain-falls-with-realistic-access",
+    "library-as-time-series-eval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Progressive disclosure success ranged 0.38 to 1.00 and was non-monotonic; one setting reversed (Qwen3-8B at 20 skills: 0.68 eager vs 0.38 on demand); latency rose 15% at 50 skills.",
+   "quote": "One setting reverses: Qwen3-8B at N=20 scores 0.68 under EL and 0.38 under PD.",
+   "limits": "Distractor draw variance likely large; probe measures picking a skill, not following it.",
+   "candidates": [
+    "named-clause-feedback-lifts-compliance",
+    "freeze-safety-text",
+    "root-file-with-open-triggers",
+    "trained-selective-invocation",
+    "eager-load-instruction-added-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At 5 skills every model scored 1.00 under both eager and on-demand loading.",
+   "quote": "At N=5 every model scores 1.00 under both regimes, and the token gain is small.",
+   "limits": null,
+   "candidates": [
+    "on-demand-no-gain-short-skill",
+    "pin-loaded-instructions-through-compaction",
+    "eager-load-instruction-added-input",
+    "no-skills-beat-skills-untrained",
+    "curated-skills-raised-every-setup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove a loaded instruction body was actually read by planting a random activation code in it that the task answer must include.",
+   "quote": "The model must answer `RESULT[<skill-name>]: <activation-code>`, which it can do only if the right body is in context.",
+   "limits": "The note prefers logging file reads as simpler.",
+   "candidates": [
+    "event-stream-omits-system-prompt",
+    "inject-clock-and-seed-from-history",
+    "canary-isolation-calibration",
+    "loading-probe-tokens",
+    "must-hold-rules-first"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On-request loading has two forms: a harness-forced pick from an index helps, while an optional pull the model must decide on can go unused; log whether the body was read, since an unread body is absent in effect.",
+   "quote": "PD wins when the harness forces the pick and loses when the model must notice its own gap.",
+   "limits": "Inferred reconciliation across two sources.",
+   "candidates": [
+    "absent-available-told-arms",
+    "unread-context-scores-as-absent",
+    "small-always-loaded-layer",
+    "on-demand-files-opened-rarely",
+    "event-stream-omits-system-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In Vercel's evals, where loading a skill was optional, the skill went unopened in 56% of runs and scored like no docs.",
+   "quote": "The skill went unopened in 56% of runs and scored like no docs at all.",
+   "limits": "Second-hand from another note.",
+   "candidates": [
+    "docs-index-in-agents-file-beat-skill",
+    "telling-model-its-memory-is-wrong",
+    "one-paragraph-instruction-engaged-more",
+    "acting-tool-refreshes-its-rule-block",
+    "must-invoke-wording-anchored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Below about 20 always-on items, lazy loading buys little; cutting always-on text beats restructuring it into on-demand pieces.",
+   "quote": "Below about 20 items (inferred from N=5 against N=20), lazy loading buys little, so cutting always-on text beats restructuring it.",
+   "limits": "Inferred threshold.",
+   "candidates": [
+    "on-demand-no-gain-short-skill",
+    "count-loaded-tokens-apart",
+    "cap-total-rule-words",
+    "pin-loaded-instructions-through-compaction",
+    "cheap-tier-first-break-even"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fixed one-line bracket answer format gave zero crashes in 1,512 non-overflow rollouts on 7-14B models.",
+   "quote": "A fixed one-line bracket format, `RESULT[name]: code`, gave zero crashes in the 1,512 rollouts that did not overflow, on 7-14B models.",
+   "limits": "Malformed output is counted with overflow, so this is inferred, not separately reported.",
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "executors-disagree-on-best-repair",
+    "repair-feedback-format-ablation",
+    "priciest-rarely-on-frontier",
+    "closed-verdict-grammar-with-malformed-state"
+   ]
+  }
+ ]
+}

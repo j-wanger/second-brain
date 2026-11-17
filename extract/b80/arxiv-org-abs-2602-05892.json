@@ -1,0 +1,118 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-05892.md",
+ "in_scope": true,
+ "summary": "Study note on ContextBench, a benchmark that scores coding agents' context retrieval against expert gold code regions separately from Pass@k.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Score what code an agent retrieved separately from whether it passed: an agent can pass through trial and error, or fail despite reading the right code, so Pass@k hides retrieval.",
+   "quote": "An agent can pass through trial and error, or fail despite reading the right code. They wanted a per-task gold \"context\", the code regions a fix needs, so retrieval can be scored on its own.",
+   "limits": null,
+   "candidates": [
+    "separate-retrieval-from-use",
+    "retrieval-diagnostics-diverge-from-success",
+    "reading-is-a-stage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build gold context by tracing dependencies out from the gold patch (about 40 minutes per task); count it sufficient if a model given only that context produces a passing patch in one of five tries.",
+   "quote": "A context counted as sufficient if GPT-5, given only that context, produced at least one of five patches that passed the tests.",
+   "limits": "Gold set not claimed minimal; sufficiency depends on a model; costly to annotate.",
+   "candidates": [
+    "planted-ground-truth",
+    "oracle-arm",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute retrieval recall and precision at three granularities (file, AST definition block, line range) over merged line or byte intervals.",
+   "quote": "Both are computed per level on merged line or byte intervals (`contextbench/core/intervals.py`).",
+   "limits": null,
+   "candidates": [
+    "multi-level-f1-for-localization",
+    "block-granularity-beat-line-and-function",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trajectory retrieval metrics: AUC-coverage as mean cumulative recall over steps rewards early finds; redundancy as 1 minus union read over the sum of per-step reads measures re-reading.",
+   "quote": "AUC-coverage is the mean cumulative recall over steps, so early finds score higher. Redundancy is 1 minus the size of the union read, divided by the sum of per-step reads.",
+   "limits": null,
+   "candidates": [
+    "budget-aware-auc",
+    "separate-retrieval-from-use",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With GPT-5, Pass@1 ranged from 0.452 (Agentless) to 0.512 (Prometheus), and the plain mini-SWE-agent matched or beat heavier scaffolds on context metrics.",
+   "quote": "with GPT-5, Pass@1 ranges from 0.452 (Agentless) to 0.512 (Prometheus). The plain mini-SWE-agent matches or beats the heavier scaffolds on context metrics.",
+   "limits": null,
+   "candidates": [
+    "simple-loops-match-complex-agents",
+    "dont-prescribe-the-investigation",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across models, retrieval recall correlated with Pass@1, models favoured recall over precision, and extra context cost reasoning.",
+   "quote": "Across models, recall correlates with Pass@1, models favour recall over precision, and extra context costs reasoning.",
+   "limits": "Note author: recall correlates with success only loosely, and the gold set is not minimal.",
+   "candidates": [
+    "separate-retrieval-from-use",
+    "keep-loaded-context-small",
+    "retrieval-diagnostics-diverge-from-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Sonnet 4.5 had the highest retrieval efficiency (0.658) but also the highest redundancy (0.708); Gemini 2.5 Pro and Devstral 2 showed the largest drop between context read and context kept.",
+   "quote": "Claude Sonnet 4.5 scored the highest efficiency (0.658) but also the highest redundancy (0.708). Gemini 2.5 Pro and Devstral 2 show the largest usage drop.",
+   "limits": null,
+   "candidates": [
+    "reading-is-a-stage",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive an agent's read set deterministically from its tool-call logs (path, offset, limit into line intervals) rather than prompting the agent to self-report what it read, which changes the measured context and adds a task it can fail.",
+   "quote": "Asking the agent to emit `<explore_context>` tags changes the context we are measuring, and it adds a task the agent can fail. Our logs can capture reads directly.",
+   "limits": "Proposed by the note author; inferred that logs carry enough detail.",
+   "candidates": [
+    "check-properties-over-the-trace",
+    "bucket-agent-time-from-logs",
+    "grade-by-world-evidence",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the read set as an isolation probe: for an agent that must not see some paths (a test writer barred from the implementation), any read inside those paths has a precision target of zero.",
+   "quote": "The test designer must never read the implementation, so any read inside the implementation paths has a gold-precision target of zero.",
+   "limits": "Proposed by the note author; supports but does not replace isolation evidence.",
+   "candidates": [
+    "isolation-probe-controls",
+    "checker-sees-intent-not-code",
+    "test-writer-tool-refuses-outside-test-dirs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not use retrieval scores as the optimisation target: recall tracks success only loosely and the gold set is not minimal, so optimising precision could punish useful exploration.",
+   "quote": "Using retrieval scores as fitness. Recall correlates with success only loosely, and the gold set is not minimal. Optimising precision could punish useful exploration.",
+   "limits": "Note author's judgment.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "search-on-denser-proxy",
+    "separate-retrieval-from-use"
+   ]
+  }
+ ],
+ "none_reason": null
+}

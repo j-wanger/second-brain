@@ -1,0 +1,50 @@
+{
+ "source": "notes/items/gh-guidepup-virtual-screen-reader.md",
+ "in_scope": true,
+ "summary": "Repo study of a virtual screen reader library that turns accessibility behaviour into an ordered, assertable log of spoken phrases.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Make hidden behaviour testable: drive the system only through public commands, record each observable effect in one ordered log, and assert the sequence.",
+   "quote": "Drive the system through public commands, record each observable effect into one ordered string log, and assert the whole log with one `toEqual`.",
+   "limits": "Unmeasured; expected to help on ordering and missing-call mutants, little on value mutants.",
+   "candidates": [
+    "thread-as-typed-event-log",
+    "assertions-plus-trace-markers",
+    "handoff-points-by-observable-events"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a known-failures file mapping each excluded test to a status and a one-line reason, so exclusions are recorded rather than silently dropped.",
+   "quote": "`to-run.yaml` is a plain mapping of test file to `[status, reason]`.",
+   "limits": null,
+   "candidates": [
+    "outcome-blind-exclusion-ledger",
+    "raw-findings-kept-before-grouping"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log a trace entry only when the observed state changes, keeping traces short and free of duplicates.",
+   "quote": "Logging only on a change is a small idea that keeps traces short and stable.",
+   "limits": null,
+   "candidates": [
+    "no-change-no-record",
+    "deterministic-log-shaping"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Whole-trace equality assertions break on harmless wording changes; trace assertions should cover only behaviour the interface promises, or correct code fails.",
+   "quote": "Whole-log `toEqual` assertions are brittle to harmless wording changes. In T, a test that fails on a correct implementation counts as a false failure, so trace assertions must stay on behaviour the interface promises.",
+   "limits": null,
+   "candidates": [
+    "assert-weakest-guaranteed-property",
+    "designer-self-runs-on-one-correct-impl",
+    "checker-sees-intent-not-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

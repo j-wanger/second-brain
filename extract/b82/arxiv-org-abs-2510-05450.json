@@ -1,0 +1,63 @@
+{
+ "source": "notes/items/arxiv-org-abs-2510-05450.md",
+ "in_scope": true,
+ "summary": "Atlassian short paper on which categories of LLM reviewer comments developers resolve, using line-touch resolution in production.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM reviewer comment resolution by type: readability 43.3%, bugs 41.9%, maintainability 36.2%, design 28.6%; overall 1,571/4,000 (39.3%).",
+   "quote": "Readability: 586/1,354 resolved (43.3%).",
+   "limits": "No significance tests in the paper; note's z-tests: design lower than others (p < 0.01), readability vs bugs p = 0.51; one company, two months, no data released.",
+   "candidates": [
+    "checks-judged-by-action",
+    "llm-review-resolution-below-human",
+    "resolution-rate-at-merge",
+    "review-comment-expected-value"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge classifying review comment type from the comment text alone agreed with settled human labels at kappa 0.42, against inter-human kappa 0.80 and 0.86.",
+   "quote": "On 100 bot comments, two human annotators agreed with kappa 0.80 and 0.86. The judge agreed with their settled labels at kappa 0.42, which is moderate.",
+   "limits": "100 comments; judge never saw the code.",
+   "candidates": [
+    "audit-judge-against-humans",
+    "judge-criteria-over-judge-model",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The LLM reviewer wrote proportionally more bug comments than humans (18.2% vs 6.5%) and fewer readability comments (33.2% vs 46.0%) on internal PRs.",
+   "quote": "Internally, bugs made up 18.2% of bot comments against 6.5% of human ones. Readability made up 33.2% against 46.0%.",
+   "limits": "Taxonomy categories blur; no inter-rater agreement on taxonomy.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "review-comment-expected-value"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a review comment as resolved when a later commit modifies the exact line the comment sits on.",
+   "quote": "They counted a comment as resolved when a later commit modified the exact line the comment sat on.",
+   "limits": "Counts incidental edits and misses fixes elsewhere; biased against design comments.",
+   "candidates": [
+    "outdated-rate-from-version-control",
+    "anchored-review-comments-follow-up",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Line-touch resolution rate is a biased proxy for a reviewer's value: it favours cheap nits and penalises design comments, so optimising a reviewer for it would push toward nits.",
+   "quote": "Optimising a reviewer for resolution rate would push it toward nits.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "checks-judged-by-action",
+    "keep-detectors-out-of-the-objective",
+    "search-on-denser-proxy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

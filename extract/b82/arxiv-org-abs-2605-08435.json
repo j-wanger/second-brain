@@ -1,0 +1,83 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-08435.md",
+ "in_scope": true,
+ "summary": "Dataset paper censusing coding-agent configuration files (context files, skills, hooks, MCP, etc.) across open-source repos, plus the note's own hook counts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Context files appear in 4,463 of 4,738 configured repos, hooks in 101 and MCP in 124; most repos use context files only.",
+   "quote": "context files in 4,463 of 4,738 configured repos; hooks in 101; MCP in 124. Most repos use context files only.",
+   "limits": "Public repos only; March 2026 snapshot; engineered-project label is an unvalidated LLM label.",
+   "candidates": [
+    "load-only-what-the-agent-cannot-derive",
+    "context-files-add-cost-not-success",
+    "harnesses-moving-policy-into-hooks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "95 repos register Claude Code hooks (3.8% of 2,525 Claude repos); PostToolUse leads (55), formatters after edits are the commonest kind, and only 6 of 195 hooks are model-judged prompt hooks.",
+   "quote": "95 repos register Claude Code hooks: 3.8% of 2,525 Claude repos, and 31% of the 308 that commit a Claude settings file. There are 195 hook entries.",
+   "limits": "Misses user and settings.local.json hooks; kinds classified by keyword.",
+   "candidates": [
+    "harnesses-moving-policy-into-hooks",
+    "checks-beat-prompt-and-critic",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 80 of 96 hook repos the hook arrived after the first context file, with a median gap of 96 days; half the hook files have one commit.",
+   "quote": "in 80 of 96 hook repos, the hook arrived after the first context file, with a median gap of 96 days.",
+   "limits": "Shows a common order, not a cause.",
+   "candidates": [
+    "executable-findings-only-become-checks",
+    "harnesses-moving-policy-into-hooks",
+    "record-why-each-instruction-exists"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "18% of context files (1,731 of 9,470) were first committed by an AI tool.",
+   "quote": "18% of context files (1,731 of 9,470) were first committed by an AI tool.",
+   "limits": "AI-commit detection by regex is a lower bound.",
+   "candidates": [
+    "review-instruction-file-edits",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make stop-time checks short and bounded: scope them to changed files and give them a hard timeout.",
+   "quote": "Copy two habits: scope the check to changed files, and give it a hard timeout.",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "scoped-hook-scan-capped-feedback",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check that swallows its own failure (e.g. `|| true`) costs time on every run and never fails, so it gives no protection.",
+   "quote": "Avoid stop checks that swallow failure. One sample runs `golangci-lint ... || true`, which costs time on every stop and never fails.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "prior-driven-checks-cannot-fail",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A repo runs a generated-files guard before every edit so committed generated rule files are not hand-edited.",
+   "quote": "one repo runs `generated-files-guard.sh` before every edit, and ten commit generated rule files (`zz_generated.*.mdc`).",
+   "limits": null,
+   "candidates": [
+    "records-out-of-the-agents-reach",
+    "check-agent-config-in-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

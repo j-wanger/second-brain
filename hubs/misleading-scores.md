@@ -20,8 +20,8 @@ When a single reported score is taken at face value, it overstates the system (l
 - flag-unrequested-changes
 - freeze-memory-before-scoring
 - holdout-matches-the-claim
-- human-time-is-a-chosen-difficulty-scale
 - hosted-runner-layout-not-a-contract
+- human-time-is-a-chosen-difficulty-scale
 - isolate-the-retry
 - judge-eval-by-signal-to-noise
 - judge-run-monitors-within-task

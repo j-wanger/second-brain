@@ -1,0 +1,53 @@
+{
+ "source": "notes/items/gh-allenai-fluid-benchmarking.md",
+ "in_scope": true,
+ "summary": "Repo study: Fluid Benchmarking code, IRT plus Fisher-information adaptive item selection for small LM eval subsets.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On MMLU, fluid benchmarking (2PL IRT ability plus adaptive item choice) gave higher validity and lower variance with fifty times fewer items; IRT mapping drove validity, adaptive selection drove variance reduction.",
+   "quote": "on MMLU they get higher validity and lower variance with fifty times fewer items. They split the gain in two: mapping scores to a latent ability (IRT) improves validity, and adaptive item choice reduces variance.",
+   "limits": "Authors' claim from the abstract; experiments replay precomputed responses rather than live item-by-item evaluation.",
+   "candidates": [
+    "item-subsets-raise-variance",
+    "high-information-items-rank-better",
+    "fit-item-response-model",
+    "adaptive-kept-item-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adaptive eval loop: fit a 2PL item model, then repeatedly pick the unused item with highest Fisher information (a^2*P*(1-P)) at the current ability estimate, re-estimate ability by MAP/MLE, until n_max items.",
+   "quote": "Pick the unused item with the highest Fisher information at the current ability estimate. Read its 0/1 response, re-estimate ability, repeat until `n_max` items.",
+   "limits": "2PL needs many subjects per item.",
+   "candidates": [
+    "fit-item-response-model",
+    "audit-items-by-fitted-parameters",
+    "high-information-items-rank-better"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a per-item pass-rate table across all archived runs and flag items at 0% or 100% as saturated, so they can be retired or replaced.",
+   "quote": "a per-bug catch-rate table across all archived runs, flagging bugs at 0% or 100% as saturated.",
+   "limits": "Note's proposal; premature until enough runs exist.",
+   "candidates": [
+    "per-item-catch-statistics",
+    "screen-for-discriminative-tasks",
+    "known-failures-with-retire-when"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Adaptive item selection only saves cost when grading each item is expensive; it also needs many subjects for the IRT fit and reorders items per subject, which can break fixed splits.",
+   "quote": "Do not fit IRT on the current data. 2PL needs many subjects per item.",
+   "limits": "Note's reasoning; unmeasured.",
+   "candidates": [
+    "adaptive-kept-item-count",
+    "fit-item-response-model",
+    "judge-part-changes-by-whole-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

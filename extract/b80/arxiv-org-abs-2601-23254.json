@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2601-23254.md",
+ "in_scope": true,
+ "summary": "Study note on GrepRAG, an index-free grep-based retrieval method for repository-level code completion with BM25 reranking and snippet merging.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On CrossCodeEval Python with DeepSeek-V3.2, exact match was 15.6 with no retrieval, 25.0 BM25, 36.6 RLCoder, 38.6 naive grep retrieval, 42.3 grep plus rerank and merge.",
+   "quote": "On CrossCodeEval Python with DeepSeek-V3.2, exact match goes: no RAG 15.6, BM25 RAG 25.0, RLCoder 36.6, Naive GrepRAG 38.6, GrepRAG 42.3.",
+   "limits": "Next-line completion with a fixed 4,096-token budget, not agentic editing; benchmarks the backbones may have seen in training, which the authors admit.",
+   "candidates": [
+    "graph-added-little-over-name-search",
+    "bm25-beat-most-neural-zero-shot",
+    "hybrid-retrieval",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: merging overlapping same-file snippets alone added 3.3 exact-match points; BM25 reranking alone added 0.5 (significant by McNemar). Most gain came from removing repeated and cut-up context.",
+   "quote": "Merging alone adds 3.3 points of exact match. BM25 reranking alone adds 0.5, which a McNemar test calls significant. Most of the gain comes from removing repeated and cut-up context, not from better ranking.",
+   "limits": "Same benchmark caveats as the headline numbers.",
+   "candidates": [
+    "reading-is-a-stage",
+    "keep-loaded-context-small",
+    "raw-value-summary-key"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before spending context budget on retrieved code or text, merge overlapping or adjacent snippets from the same file into one block and drop repeats; this can matter more than better ranking.",
+   "quote": "Merging overlapping or adjacent snippets from the same file is worth more than clever ranking. Any gene that injects retrieved code or text should merge line ranges and drop repeats before it spends budget.",
+   "limits": "Measured only on next-line code completion.",
+   "candidates": [
+    "reading-is-a-stage",
+    "keep-loaded-context-small",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM reads the code before the cursor and writes up to 10 rg commands as strict JSON, each a different angle; hits are BM25-reranked against local context, same-file ranges merged, then greedily packed into a 4,096-token budget.",
+   "quote": "An LLM reads the code before the cursor and writes up to 10 `rg` commands as strict JSON.",
+   "limits": null,
+   "candidates": [
+    "agent-search-over-memory-backend",
+    "hybrid-retrieval",
+    "graph-added-little-over-name-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grep retrieval fails when common identifiers such as init flood results, and overlapping context windows from different commands repeat lines and cut them oddly; BM25 IDF reranking pushes common identifiers down.",
+   "quote": "Common words such as `init` flood the results with noise. Overlapping `-C` windows from different commands repeat the same lines and get cut at odd places.",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "keyword-baseline-over-half",
+    "compound-terms-as-phrases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Index-free grep was far cheaper than graph retrieval: GraphCoder needs about 91 s to build a 100K-line repo graph and 7 s per query; grep takes about 0.02 s, command generation about 5 s.",
+   "quote": "GraphCoder needs about 91 s to build a graph for a 100K-line repo, then 7 s per query.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "deterministic-baseline-first",
+    "graph-added-little-over-name-search",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-shot grep pre-fetch beat Claude Code v2.1.98 on the same backbone on sampled completion sets; Claude Code's edit similarity was about 55 against 80.",
+   "quote": "Claude Code's edit similarity is far lower (about 55 against 80). Inferred: much of that gap is output-format mismatch with a one-line prompt, not worse retrieval.",
+   "limits": "Sampled sets; the gap is likely output-format mismatch with a one-line prompt, not worse retrieval (inferred).",
+   "candidates": [
+    "agent-search-over-memory-backend",
+    "agentic-card-search-beat-one-shot-rag",
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not execute model-written shell command strings; build the search tool's argument list yourself from model-chosen keywords only, since an unchecked command string can escape isolation.",
+   "quote": "Do not run model-written shell strings with `shell=True` as the repo does. Build the `rg` argument list ourselves from keywords only, as the distilled variant does (Sec. 6).",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "answers-code-reads-go-through-typed-tools",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,62 @@
+{
+ "source": "notes/items/arxiv-org-abs-2609-35797.md",
+ "in_scope": true,
+ "summary": "Workshop paper on what policy changes binary LLM-judge rubric verdicts cannot see when used as RL reward.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When binary judge verdicts are an optimisation reward, any monotone stretch that keeps the cutoff fixed changes no verdict; three grades remove that blind spot, and one binary criterion reopens it.",
+   "quote": "Any monotone transform that keeps the cutoff fixed changes no verdict.",
+   "limits": "Requires optimisation with about 1,000 samples per step; one-factor Gaussian model.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "judge-per-dimension-with-insufficient-label",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "All 14 constructed single-criterion stretches had total variation 0 under binary verdicts and 0.023-0.115 under three grades; a test given both laws had at least 96.5% power at n=1,024.",
+   "quote": "All 14 constructed single-criterion stretches had total variation 0 under binary verdicts and 0.023-0.115 under three grades.",
+   "limits": "Constructed stresses, one judge, one author, no human validation.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "judge-criteria-over-judge-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Four searches found no natural blind attack in ordinary GRPO training, though a constructed exploit had a predicted 18.25-point gold gap with an identical grade table.",
+   "quote": "A constructed exploit had a predicted 18.25-point gold gap yet an identical grade table. Four searches found no natural blind attack in ordinary training.",
+   "limits": "Constructed exploit; one model and judge.",
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "hack-judge-names-cheats",
+    "monitor-pressure-hides-hacks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A lift that moves every judged criterion in proportion looks exactly like real improvement at any grade resolution; only external evidence (gold labels, an independent judge, a person) can separate them.",
+   "quote": "A mean shift that moves every criterion in proportion to its loading looks exactly like \"the model got better\". The author calls it the sycophancy-shaped lift. No finer scale removes it; only external evidence can.",
+   "limits": null,
+   "candidates": [
+    "self-correction-needs-external-signal",
+    "judge-grader-on-anchor-not-downstream",
+    "keep-detectors-out-of-the-objective"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use at least three grades {0, 0.5, 1}, monitor grade margins and pairwise tables, and treat any departure, including an emptying middle grade, as a trigger for gold, an independent judge or human reading.",
+   "quote": "Keep at least three grades {0, 0.5, 1}. Monitor grade margins and pairwise tables. Treat any departure as a trigger for gold, an independent judge, or a person reading outputs.",
+   "limits": null,
+   "candidates": [
+    "three-zone-probability-policy",
+    "grader-surfaces-uncertainty",
+    "rubric-ranks-not-grades"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,52 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-05149.md",
+ "in_scope": true,
+ "summary": "Paper study: intent-based mutation testing, which mutates natural-language task intents and has an LLM implement them to create mutants.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Intent-based mutation: mask each token of the task description, let BERT fill it to get a perturbed intent, then have an LLM implement the perturbed intent; failing results are mutants modelling spec misreadings.",
+   "quote": "take the natural-language task description and mask each alphanumeric token in turn, one masked intent per token.",
+   "limits": "No equivalent-mutant filter; prompts unpublished; no code released.",
+   "candidates": [
+    "llm-mutants-reproduced-real-bugs",
+    "assertion-from-spec-only",
+    "planted-ground-truth",
+    "brief-generators-by-fault-family"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Intent mutants (muIntMut) were 91% valid of 2357 generated, 1524 killed and 620 alive, versus 27.6% valid of 3608 for token-level muBert; intent mutants are far larger edits (1-BLEU 0.67 vs 0.03).",
+   "quote": "muIntMut generated 2357 mutants, 91% valid, 1524 killed, 620 alive. muBert: 3608 generated, 27.6% valid, 879 killed.",
+   "limits": "29 small HumanEval-x Java problems; weak baseline (no PIT/Major/Stryker); no equivalent-mutant filter, so alive mutants may be equivalent.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "parse-and-dedupe-model-mutants",
+    "real-faults-mostly-coupled-to-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Subsuming mutation score was 0.817 for intent mutants vs 0.77 for muBert; tests built to kill muBert mutants missed about 23% of the combined fault set.",
+   "quote": "Subsuming mutation score: muIntMut 0.817, muBert 0.77. Tests built to kill muBert mutants miss about 23% of the combined fault set.",
+   "limits": "Headline \"55% not subsumed\" not reconciled with body; text and Table V disagree on one count (17 vs 12); assumes HumanEval+ tests complete.",
+   "candidates": [
+    "real-faults-mostly-coupled-to-mutants",
+    "fault-exposing-test-few-extra-kills",
+    "behaviour-coverage-against-intent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Using alternative LLM implementations of the unchanged intent as mutants (ooIntMut) gave the weakest mutants: score 0.66, 7.2% subsuming contribution.",
+   "quote": "The \"ooIntMut\" variant (alternative correct-attempt implementations) gave the weakest mutants (score 0.66, 7.2% subsuming contribution).",
+   "limits": "Same 29-problem sample.",
+   "candidates": [
+    "llm-mutants-realistic-but-less-valid",
+    "repaired-variants-as-differential-oracle"
+   ]
+  }
+ ],
+ "none_reason": null
+}

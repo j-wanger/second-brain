@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-ataraxy-labs-weave.md",
+ "in_scope": true,
+ "summary": "Study note on weave, a tree-sitter entity-level git merge driver for parallel agents with fail-closed verification, plus a paper replay against recorded refused merges.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Merge at entity level: parse base and both sides with tree-sitter, match entities by name, type and scope, take one-sided changes, and three-way merge only entities both sides changed.",
+   "quote": "It matches entities once by name, type and scope (`match_phase.rs`). A one-side change wins. A both-sides change tries an inner three-way merge.",
+   "limits": "Self-reported results only.",
+   "candidates": [
+    "structure-tool-returns-id-tree",
+    "test-weakening-false-alarm-rules",
+    "entity-merge-without-model",
+    "dedup-ladder-model-last",
+    "merge-tree-pair-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed on automated merges: check every clean result with language-free line rules (kept lines survive, no excess duplicates, no extra bindings, still parses) and turn any failure into a conflict.",
+   "quote": "Every line both sides kept must survive. No line may appear more than `o + t - n` times.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "deterministic-log-shaping",
+    "lint-changed-lines-only",
+    "maintainer-only-instruction-comments",
+    "neutralize-forged-result-lines"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The certifier that marks a merge proven must be independent of the merge code, forbidden from importing it, so it cannot share the merger's bugs.",
+   "quote": "PROVEN needs an independent certifier (`crates/weave-certify`) that may not import merge code.",
+   "limits": null,
+   "candidates": [
+    "parallel-queues-for-independent-changes",
+    "reviews-found-blocking-in-finished-work",
+    "count-only-held-work",
+    "open-findings-block-merge",
+    "test-change-is-its-own-reviewed-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Behind weave's deterministic gate, a cheap model's merges were wrong 9.5% of the time, against 22.0% without the gate.",
+   "quote": "A `land.rs` comment says a cheap model's merges behind the gate were wrong 9.5% of the time, against 22.0% without.",
+   "limits": "Self-reported in a code comment; unverified.",
+   "candidates": [
+    "cheap-tier-first-break-even",
+    "reviewer-approved-half-wrong",
+    "gate-only-when-checks-pay",
+    "answers-without-looking-wrong",
+    "agents-drove-code-health-to-max"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying 4,971 real file merges, weave produced 344 wins and 86 regressions against git, with 33 to 72% human match; its 31 of 31 headline is on hand-made scenarios.",
+   "quote": "Replaying 4,971 real file merges gave 344 wins and 86 regressions, with 33 to 72% human match.",
+   "limits": "Self-reported, unverified.",
+   "candidates": [
+    "replay-merges-to-count-conflicts",
+    "generated-docs-held-most-merge-hunks",
+    "up-front-scope-plan-cleaned-merges",
+    "merge-replay-conflicts-by-file",
+    "change-coupling-from-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep two inserts at one point of a list a conflict unless the container is explicitly declared a set.",
+   "quote": "Two inserts at one point of a list or section stay a conflict, unless a `weave-set` attribute declares the container a set.",
+   "limits": null,
+   "candidates": [
+    "state-as-file-location",
+    "conflicting-checks-drove-repair-loop",
+    "test-only-claimed-properties",
+    "one-privacy-key-list-two-callers",
+    "audit-withholding-by-declared-inputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a merge tool by replaying recorded refused merges and comparing its result with the resolution that actually landed.",
+   "quote": "any future merge-tool trial should replay recorded refusals against the resolution that landed, as `weave stats --repo` does.",
+   "limits": null,
+   "candidates": [
+    "replay-merges-to-count-conflicts",
+    "merge-replay-conflicts-by-file",
+    "generated-docs-held-most-merge-hunks",
+    "replayed-guard-over-recorded-calls",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Advisory claims stored per git worktree are invisible to agents in other worktrees, so they cannot coordinate parallel agents; a brief-time check of a task's files against open tasks is cheaper.",
+   "quote": "Lanes live in separate worktrees, so they never see each other's claims.",
+   "limits": "Inferred; weave's own authors demoted claims to experimental.",
+   "candidates": [
+    "probe-conflicts-before-work",
+    "worktree-hook-never-runs",
+    "parallel-tasks-collide-in-shared-files",
+    "parallel-queues-for-independent-changes",
+    "chained-diffs-name-modifying-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Some parallel-agent merge conflicts are overlapping work on the same change, which no merge tool should settle automatically.",
+   "quote": "Two were overlapping work no merge tool should settle.",
+   "limits": "Small replay (5 refusals), judged by reading rules, weave not run.",
+   "candidates": [
+    "probe-conflicts-before-work",
+    "replay-merges-to-count-conflicts",
+    "shared-changelog-conflicts",
+    "up-front-scope-plan-cleaned-merges",
+    "generated-files-drove-lane-conflicts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

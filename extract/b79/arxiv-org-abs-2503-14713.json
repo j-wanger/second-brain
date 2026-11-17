@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/arxiv-org-abs-2503-14713.md",
+ "in_scope": true,
+ "summary": "TestForge paper: a single OpenHands agent loop that generates a test file per source file from a zero-shot seed with test-output and coverage feedback.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 1210 files, the agentic loop beat zero-shot GPT-4o: pass@1 84.3% vs 64.0%, line coverage 44.4% vs 34.8%, mutation score 33.8% vs 18.4%, at $0.63 per file.",
+   "quote": "pass@1 84.3% vs 64.0% zero-shot; line coverage 44.4% vs 34.8%; mutation score 33.8% vs 18.4%. Cost $0.63 per file",
+   "limits": "One model (GPT-4o), no repeated runs or variance reported, Python only; on a 45-program xarray subset the gap to zero-shot is not significant (p = 0.07).",
+   "candidates": [
+    "planned-tests-fewer-broken",
+    "test-suite-failure-mix",
+    "merged-suites-cost-four-times-tokens",
+    "zero-shot-agent-loops-often"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coverage gains from the test-generation agent loop flatten after about 10 iterations, at about $0.04 per iteration.",
+   "quote": "Coverage gains flatten after about 10 iterations (Fig 4).",
+   "limits": null,
+   "candidates": [
+    "self-set-budget-under-hard-termination",
+    "success-flat-after-40-iterations",
+    "explain-each-failed-test",
+    "stop-grader-fails-unconfirmed-criteria"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Starting the agent from a zero-shot seed test file helped: removing the seed cost 5.3 points of pass@1 and 2.3 of coverage.",
+   "quote": "Removing the seed costs 5.3 points of pass@1 and 2.3 of coverage (Table 3).",
+   "limits": "Mutation score was not reported for the ablation.",
+   "candidates": [
+    "cheap-baselines-before-crediting-search",
+    "dispatched-agent-own-worktree",
+    "preview-mass-change-diffs",
+    "same-seed-agent-scores-differ-by-method"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed a test-writing agent the full test output plus a coverage report listing every missed line at once, so it can plan several tests per turn rather than one item at a time.",
+   "quote": "Unlike CoverUp, it gets all missed lines at once, so it can plan several tests per turn.",
+   "limits": null,
+   "candidates": [
+    "uncovered-lines-feedback",
+    "diff-coverage",
+    "unique-line-coverage-score",
+    "union-of-sampled-suites"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the action log, edit and run-tests actions dominated while navigation was rare and early; the authors infer the edit-run loop matters more than dependency analysis.",
+   "quote": "edit and run-tests dominate. Navigation is rare and early.",
+   "limits": "Authors' inference from action frequencies, not an ablation.",
+   "candidates": [
+    "same-snapshot-replay-arms",
+    "affected-tests-per-edit-full-suite-at-end",
+    "understanding-not-editing-limits-agents",
+    "label-failure-layer-pick-update-kind"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Filtering generated tests that fail against the real code assumes the code is correct, so the code under test becomes its own oracle and existing bugs get enshrined.",
+   "quote": "It assumes the code is correct, which is the oracle problem they admit in Sec 6.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "repaired-variants-as-differential-oracle",
+    "locations-with-intended-behavior",
+    "test-only-bug-generation-drifts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

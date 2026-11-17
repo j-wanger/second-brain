@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-06950.md",
+ "in_scope": true,
+ "summary": "Study note on a single-author paper ranking commits by bug risk for budgeted CI/AI review, testing call-graph context for an AI reviewer, and a call-graph plus naming test selector.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Ranking commits by a git-feature risk model caught 64.6% of bug-inducing commits in the top 20% budget, versus 49.5% for biggest-diff-first and 19.6% random, across 20 Java projects.",
+   "quote": "at a 20% budget, 64.6% coverage in 20 Java projects against 49.5% for \"biggest diff first\" and 19.6% random.",
+   "limits": "Upper-bound metric: assumes heavy work catches the bug; SZZ labels; 49-64% across 155 projects in 11 languages.",
+   "candidates": [
+    "coverage-flake-labels-accurate",
+    "calibration-caught-fake-agent-differences",
+    "selection-halved-cost-at-high-recall",
+    "ground-truth-from-human-confirmed-bugs",
+    "static-test-selection-against-run-all"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Commit size alone gave two thirds of the risk model's gain over random; extra features, tuning, stricter labels and graph embeddings changed nothing, and static AST detectors were no better than method length.",
+   "quote": "Size alone gives two thirds of the gain over random.",
+   "limits": null,
+   "candidates": [
+    "reminder-alone-gave-third-of-feedback-gain",
+    "chunking-beat-retrieval-for-mutants",
+    "spec-by-retrieval-on-both-fronts",
+    "judges-favor-own-output",
+    "one-axis-size-benchmark"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving an AI reviewer callers, callees and co-changed methods besides the diff raised exact bug finds from 26% to 32%; it helped on local bugs (+14 points) but not when the fix lay elsewhere.",
+   "quote": "diff only found 26% exactly, graph context 32% (+6 points, interval +1 to +12). Graph context helps when the fix stays in methods the commit touched (+14 points).",
+   "limits": "98 bug commits; lower bound +1 point; 65% of bugs missed by all four slices; no help for non-local fixes.",
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "real-bug-anchor-steered-repair",
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "reference-executable-raised-validity-only",
+    "exact-spans-beat-delete-instruction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The AI reviewer raised at least one finding on 60% of clean commits; a 0.7 confidence threshold cut false alarms to 0.02 per clean commit but dropped recall to about 9%.",
+   "quote": "60% of clean commits drew at least one finding. At confidence 0.7 or higher, false alarms fell to 0.02 per clean commit, but recall fell to about 9%.",
+   "limits": "AI-judged precision estimate on 36 samples, same-family judges, no human check.",
+   "candidates": [
+    "recall-ceiling-is-thoroughness",
+    "clean-items-count-false-positives",
+    "secret-scanners-mostly-false-alarms",
+    "write-then-ask-gain-and-false-alarms",
+    "subcommand-parser-cut-false-blocks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For test selection, a depth-2 call-graph walk found the fix's test 61% of the time, the naming convention 57%, and their union 85%, while running a median 2.3% of the suite.",
+   "quote": "call graph depth 2 found 61%, naming found 57%, the union 85%. Each cheap signal misses a different class.",
+   "limits": "67 fix commits; ground truth is partly circular.",
+   "candidates": [
+    "search-found-result-early",
+    "dynamic-selection-time-vs-run-all",
+    "model-guided-call-graph-context",
+    "transition-prediction-recall-vs-random",
+    "union-of-cells-covers-more-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select tests by walking the name-resolved call graph back from changed methods to tests at depth 2, unioned with tests matched by the FooTest naming convention.",
+   "quote": "walk the name-resolved call graph back from changed methods to tests (depth 2), union the FooTest naming convention.",
+   "limits": null,
+   "candidates": [
+    "keep-newest-unless-clearly-worse",
+    "reverse-dependency-test-selection",
+    "interface-hints-for-hidden-tests",
+    "test-shares-its-librarys-fate",
+    "model-guided-call-graph-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review slice: give the reviewer the diff plus six context methods (callers, callees, co-changed), cap it at four findings each with evidence and confidence, and score each with a second model against the later fix.",
+   "quote": "the diff plus six context methods (callers, callees, co-changed methods). At most four findings with evidence and confidence; a second model scores each against the later fix.",
+   "limits": "About $0.04 per review; 98 bug commits.",
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "cadence-diff-reviewer",
+    "lint-changed-lines-only",
+    "review-loop-round-cap",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Static import or call-graph test selection misses tests with no code edge to the change (repo-wide tests, tests building paths in pieces); pair the impact set with a fixed always-run list rather than refining the graph.",
+   "quote": "Tests that build paths in pieces are invisible to an import walk. Repo-wide map and ledger tests have no import edge to the change.",
+   "limits": "Inferred by the note author, not measured.",
+   "candidates": [
+    "escape-list-of-missed-tests",
+    "selective-traversal-fixed-most-flakes",
+    "one-hop-static-reach-test-baseline",
+    "coverage-selection-misses-import-time-code",
+    "declare-trigger-paths-or-always-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Further gains in commit risk prediction need CI failure and log data rather than more git-derived features.",
+   "quote": "the author says further gains need CI failures and logs, not more git features.",
+   "limits": "Author's claim, not measured.",
+   "candidates": [
+    "change-coupling-from-log",
+    "pre-failure-features-or-escalate",
+    "orient-and-retest-before-new-work",
+    "chained-diffs-name-modifying-check",
+    "run-log-as-git-notes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

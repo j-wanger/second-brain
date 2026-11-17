@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-microsoft-playwright-cli.md",
+ "in_scope": true,
+ "summary": "Study note on microsoft/playwright-cli: a shell CLI with a daemon over Playwright MCP's tool backend that keeps agent-facing output small and turns actions into test code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Write a large tool result (an accessibility snapshot) to a file and return only a link in the reply; the agent reads the file only if it needs it.",
+   "quote": "By default the accessibility snapshot is written to `.playwright-cli/page-<timestamp>.yml`, and the reply carries only a markdown link to it. The agent reads the file only if it needs it.",
+   "limits": "Token-efficiency claim is unmeasured in the repo.",
+   "candidates": [
+    "observation-summary-plus-file-link",
+    "offload-large-results-to-file",
+    "long-output-to-file-not-truncated",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound the output folder: when it passes a size cap delete the oldest artifact files, never one written in the current call.",
+   "quote": "`_enforceOutputBudget` deletes the oldest artifact files when the output folder passes `outputMaxSize`, but never a file written in this call.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "unbounded-compaction-retries-filled-disk"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Warn when the installed skill file differs byte for byte from the copy bundled with the pinned tool version.",
+   "quote": "`skillCheck.js` compares the installed `.claude/skills/playwright-cli/SKILL.md` byte for byte with the copy bundled in the pinned `playwright-core`. It warns on any mismatch.",
+   "limits": null,
+   "candidates": [
+    "diff-installed-hook-config",
+    "committed-copies-drifted",
+    "hook-install-doctor",
+    "canonical-skill-directory-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An unattended triage agent must reproduce the issue as a test and leave a patch file and PR body in an output folder; a separate publish job opens the draft PR, so the agent never pushes.",
+   "quote": "It must reproduce the issue as a test, then leave `fix.patch` and `pr-body.md` in an output folder. A separate publish job opens the draft PR. The agent never pushes.",
+   "limits": null,
+   "candidates": [
+    "reproducer-before-patch",
+    "validated-write-requests",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Browser control via a CLI plus skill is claimed more token-efficient than MCP, which put large tool schemas and full accessibility trees in context on every call.",
+   "quote": "Their README says this directly: CLI plus a skill is \"more token-efficient\" than MCP.",
+   "limits": "The README gives no measurement; unverified.",
+   "candidates": [
+    "browser-testing-token-cost",
+    "search-observation-with-ancestor-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let the agent grep a large snapshot with a few lines of context instead of loading the whole tree.",
+   "quote": "`find` greps the snapshot with three lines of context, so the agent can avoid loading the whole tree.",
+   "limits": null,
+   "candidates": [
+    "search-observation-with-ancestor-path",
+    "on-request-definition-lookup"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test loop that heals failing tests to match observed behaviour, or generates tests from recorded actions, records what the code does, not what the intent says, so it stops catching bugs.",
+   "quote": "a test that heals toward the implementation stops catching planted bugs. Codegen from observed actions has the same flaw. It records what the code does, not what the intent says.",
+   "limits": "Note author's reasoning; unmeasured.",
+   "candidates": [
+    "generator-plus-checker",
+    "two-sided-spec-score-caught-real-bugs",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The CLI is a second transport over the same tool definitions the MCP server uses, not a new engine.",
+   "quote": "The CLI is a different transport over the same tools, not a new engine.",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-18280.md",
+ "in_scope": true,
+ "summary": "Paper study: model-free difficulty prediction for issue-resolution tasks from patch, repo and issue-text features over 45,769 tasks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Over 45,769 tasks with up to 8 runs each by one agent, 49.8% always passed, 32.5% always failed and only 17.7% were mixed.",
+   "quote": "49.8% of tasks always pass, 32.5% always fail, and only 17.7% are mixed.",
+   "limits": "One agent (Qwen3-Coder-480B in OpenHands), one scaffold, Python repos only.",
+   "candidates": [
+    "screen-for-discriminative-tasks",
+    "target-low-nonzero-solve-rate",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gold-patch structure (AUC 0.846) and repo features (0.839) predicted task success; syntactic issue-text features alone reached only 0.599, and adding them to patch plus repo moved AUC from 0.861 to 0.863.",
+   "quote": "Adding the prompt group to patch plus repo moves AUC from 0.861 to 0.863.",
+   "limits": "Prompt features measure syntax only, not meaning; split is by task not repo, so repo-only AUC is probably inflated; patch features use the gold patch; one agent, Python only.",
+   "candidates": [
+    "understanding-not-editing-limits-agents",
+    "pooled-auc-measures-difficulty",
+    "diff-structure-first-patch-on-request"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The strongest difficulty predictors were lines deleted, hunk count and mean gap between hunks, all pushing toward failure; the first issue-text feature ranked 16th.",
+   "quote": "The top SHAP features are lines deleted, hunk count and mean hunk gap, and all three push toward failure. The first prompt feature ranks 16th.",
+   "limits": "Same single-agent, Python-only data.",
+   "candidates": [
+    "understanding-not-editing-limits-agents",
+    "open-process-patches-larger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Weaker effects (issue-text features) show up mostly for mid-difficulty tasks, where outcomes are not already decided.",
+   "quote": "In the mid band, tasks near the mean prediction, a prompt feature appears in the top five SHAP contributors for more tasks than at the extremes (section 4.3.2).",
+   "limits": "Syntactic features only.",
+   "candidates": [
+    "difficulty-band-reward",
+    "screen-for-discriminative-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each eval task a deterministic, model-free difficulty score from static features of its fix and repo, and report results per difficulty band.",
+   "quote": "The authors want a deterministic, model-free difficulty score per issue-resolution task, so benchmarks can be audited and results reported per difficulty band.",
+   "limits": "Needs the gold patch, so usable for grading and benchmark design, not run-time routing.",
+   "candidates": [
+    "difficulty-from-fixed-panel-miss-rate",
+    "difficulty-band-reward",
+    "match-compute-to-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark items that every compared variant passes or every variant fails with an anchor pass, and focus later run budget on the informative items.",
+   "quote": "A one-time anchor pass that marks those bugs lets later generations focus the budget on informative cells.",
+   "limits": "Note's proposal; changes item splits.",
+   "candidates": [
+    "screen-for-discriminative-tasks",
+    "per-item-catch-statistics",
+    "keep-eval-tasks-comparable-in-size"
+   ]
+  }
+ ],
+ "none_reason": null
+}

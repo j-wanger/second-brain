@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-20426.md",
+ "in_scope": true,
+ "summary": "Study note on Trace-Free+, a small model fine-tuned to rewrite tool descriptions from schema alone, with a guideline-only rewrite baseline and a distractor-count scaling test.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tool descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies) cause agent tool failures, and the failure grows as more similar candidate tools sit in context.",
+   "quote": "Agents fail on tools whose descriptions were written for humans: vague scope, unstated parameter formats, unnamed upstream dependencies. The failure grows as more candidate tools sit in context, because badly described tools look alike.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "tuned-tool-descriptions-raised-success",
+    "similar-distractors-hurt-picking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite tool descriptions to five patterns: selection scope including when not to use it, cross-tool dependencies, output description, parameter constraints, cross-parameter dependencies.",
+   "quote": "They are selection scope including when not to use the tool, cross-tool dependencies, output description, parameter constraints, and cross-parameter dependencies.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "six-part-tool-description-rubric",
+    "deterministic-tool-description-smells",
+    "tool-description-for-a-new-hire"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Original tool descriptions covered under 12% of tools in any of the five pattern categories; the rewriter reached 97.2% on scope and 94.2% on parameter constraints.",
+   "quote": "Original descriptions cover under 12% of tools in any category; Trace-Free+ reaches 97.2% on scope and 94.2% on parameter constraints.",
+   "limits": "Coverage, not correctness: inferred constraints' precision was not measured.",
+   "candidates": [
+    "tool-interface-is-context",
+    "deterministic-tool-description-smells"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On RestBench TMDB, query-level success was 74.9 with the trained rewrite, 58.0 with a fixed guideline rewrite, 49.5 with original descriptions; on single-step queries the trained rewrite did not beat the guideline rewrite.",
+   "quote": "RestBench TMDB query-level 74.9 (Trace-Free+) vs 58.0 (D1 guideline rewrite) vs 49.5 (original). On single-step queries (G1) it does not beat D1",
+   "limits": "REST lookups with GPT-4.1, not coding agents; transfer unverified.",
+   "candidates": [
+    "tuned-tool-descriptions-raised-success",
+    "augmented-descriptions-gain-and-steps",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With 0 to 150 added distractor tools (10% related, 90% random) exposed end to end, rewritten descriptions cut the drop in query success by 29.23% relative to originals and improved on the guideline rewrite by 60.89% on average.",
+   "quote": "Over this range Trace-Free+ cuts the drop in query-level success by 29.23% relative to original descriptions and improves on D1 by 60.89% on average",
+   "limits": "Both percentages are relative, not absolute gains; per-point numbers only in a figure.",
+   "candidates": [
+    "tool-exposure-timing",
+    "similar-distractors-hurt-picking",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Step-wise teacher forcing: execute the correct action at each step whatever the agent chose, so a failure is attributed to the current step's context rather than an earlier mistake.",
+   "quote": "the correct API is executed each step whatever the agent chose, so a failure is attributed to the current description, not an earlier mistake.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "first-mistake-sticks",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dose-response sweep for tool count: add fixed numbers of distractor tools with a stated related/random mix and score the same tasks, since a small tool set may hide a description effect.",
+   "quote": "Vary added tools at fixed points (for example 0, 5, 20) with a stated related/random mix, and score on the same hidden-bug cells.",
+   "limits": "Proposed by the note author; inferred.",
+   "candidates": [
+    "tool-exposure-timing",
+    "planted-ground-truth",
+    "similar-distractors-hurt-picking"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A model that rewrites tool descriptions may invent constraints (such as value ranges) the tool does not enforce; a wrong constraint steers the agent confidently wrong.",
+   "quote": "The authors say the model may invent value ranges the server does not enforce, and they did not measure precision. A wrong constraint in a tool description would steer the agent confidently wrong.",
+   "limits": "Precision of inferred constraints not measured.",
+   "candidates": [
+    "unsourced-constraint-diff",
+    "tool-interface-is-context",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train a description rewriter with a curriculum that starts with mostly trace-carrying inputs and shifts to trace-free inputs, so it learns to infer constraints it would otherwise read from traces.",
+   "quote": "A curriculum starts with mostly trace-carrying inputs and shifts toward trace-free inputs, so the model learns to infer constraints it would otherwise read from traces.",
+   "limits": null,
+   "candidates": [
+    "ground-examples-from-agent-traces",
+    "failure-count-curriculum-hurt"
+   ]
+  }
+ ],
+ "none_reason": null
+}

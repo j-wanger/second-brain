@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/arxiv-org-abs-2602-14690.md",
+ "in_scope": true,
+ "summary": "Study note on a census of repo-level configuration mechanisms (context files, skills, subagents, hooks, etc.) committed for AI coding tools across 2,853 open-source repos.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Of 2,853 repos with agent configuration, 90.6% have context files, often the only mechanism; no other mechanism tops 20% except Cursor rules (72.8%) and Gemini settings (62.3%).",
+   "quote": "Context files appear in 90.6% of repos. They are often the only mechanism.",
+   "limits": "Presence-only detection; says nothing about effect.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "load-only-what-the-agent-cannot-derive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "601 skills sit in 158 repos (median 2), and 85.5% have no scripts, references or assets; 450 subagents in 131 repos, none using subagent persistent memory.",
+   "quote": "601 skills sit in 158 repos, with a median of 2 per repo. 85.5% of skills have no scripts, references or assets.",
+   "limits": "Presence only.",
+   "candidates": [
+    "skill-file-smells-persist",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Repos keep a tool-specific instruction file that only points to a shared core file (CLAUDE.md points to AGENTS.md 301 times of 497 pointer pairs): one shared core plus thin adapters.",
+   "quote": "There are 497 pointer pairs between files. CLAUDE.md points to AGENTS.md 301 times.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "small-always-loaded-layer",
+    "agents-md-delivery-flat"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Configuration mechanisms co-occur: settings and hooks pair at Cramér's V=0.36, subagents with commands at V=0.23.",
+   "quote": "Settings and hooks pair at V=0.36, and subagents with commands at V=0.23.",
+   "limits": "Presence co-occurrence only.",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Cited companion study (10 repos, 124 PRs): with AGENTS.md, median runtime fell 28.6% and output tokens 16.6%, with comparable task completion.",
+   "quote": "With AGENTS.md, median runtime fell 28.6% and output tokens fell 16.6%. Task completion was comparable.",
+   "limits": "Note author read only that study's abstract; 10 repos, 124 PRs.",
+   "candidates": [
+    "agents-md-cut-time-not-total-tokens",
+    "context-files-add-cost-not-success",
+    "cost-beside-accuracy",
+    "load-only-what-the-agent-cannot-derive"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Adoption of an agent configuration mechanism is not evidence that it helps: presence of files shows what is cheap to write, not what improves results.",
+   "quote": "Do not treat adoption as evidence of value. The paper measures presence of files, not effect. Popularity of context files tells us what is cheap to write, not what helps.",
+   "limits": null,
+   "candidates": [
+    "judge-a-change-by-its-measured-effect",
+    "measure-tool-benefit-not-perceived",
+    "exposure-proof-before-adoption"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Layered context files risk redundant or conflicting instructions; a deterministic conflict check across them could catch this.",
+   "quote": "The paper warns that layered context files risk redundant or conflicting instructions. A deterministic conflict check across the seat's briefs and rules would fit seat-preflight. (Inferred extension.)",
+   "limits": "The check is an inferred extension, untested.",
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "long-instruction-files-carry-conflicts",
+    "context-file-smells-lint-leakage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Score runtime and output tokens alongside task completion, so a change that saves tokens at equal success is visible.",
+   "quote": "The Lulla companion study scores runtime and output tokens alongside completion.",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "tokens-to-success",
+    "log-tokens-not-dollars"
+   ]
+  }
+ ],
+ "none_reason": null
+}

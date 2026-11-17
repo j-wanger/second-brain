@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/arxiv-org-abs-2508-00408.md",
+ "in_scope": true,
+ "summary": "ULT benchmark paper: a decontaminated, high-complexity Python function set for LLM unit test generation, with a leaked control set.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On high-complexity decontaminated functions, 12 open models scored far lower than on TestEval: Pass@1 12.69% vs 57.74%, LCov@5 45.10% vs 92.18%, BCov@5 30.22% vs 82.04%, Mut@5 40.21% vs 49.69%.",
+   "quote": "ULT scores Pass@1 12.69%, LCov@5 45.10%, BCov@5 30.22% and Mut@5 40.21%. TestEval scores 57.74%, 92.18%, 82.04% and 49.69%.",
+   "limits": "12 open models of 7B to 33B with greedy decoding; README claims 41.32% accuracy, so text and tables disagree.",
+   "candidates": [
+    "pdb-no-gain-on-simple-functions",
+    "plant-in-test-reached-functions",
+    "simple-harnesses-beat-rca-agents",
+    "unlabelled-flakes-inflated-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure contamination with a paired split: a decontaminated set plus a superset control that keeps the flagged functions, and compare scores.",
+   "quote": "PLT, with 18,169 tasks, keeps the flagged functions as a superset control.",
+   "limits": "Decontamination is a name-match text search, which cannot prove absence from training data.",
+   "candidates": [
+    "architect-editor-split-raised-edit-scores",
+    "ten-pairs-catch-only-lopsided",
+    "paired-with-without-aid-arms",
+    "scaffold-leaked-benchmark-examples"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A name-match search for existing tests is not proof of no leakage; it misses renamed or paraphrased tests.",
+   "quote": "Avoid a name-match search as proof of no leakage. It misses renamed or paraphrased tests.",
+   "limits": null,
+   "candidates": [
+    "encrypt-shared-traces",
+    "repair-fixes-match-developer-patches",
+    "benchmark-canary-and-gated-posting",
+    "probe-isolation-with-real-connect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Showing the model all its earlier tests between rounds beat only asking for a different test.",
+   "quote": "showing earlier tests beats asking only for \"a different test\". Only two models were tested.",
+   "limits": "Only two models were tested; coverage only.",
+   "candidates": [
+    "reference-run-oracles-to-coverage",
+    "varied-prompts-beat-temperature-samples",
+    "examples-pass-defects-into-generated-tests",
+    "executed-selection-beat-predicted-outputs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A test that passes on the code under test only confirms current behaviour, bugs included; treating the code as its own oracle inflates test correctness.",
+   "quote": "A test that passes on the code under test only confirms the current behavior, bugs included.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "buggy-variants-still-gave-oracles",
+    "test-only-bug-generation-drifts",
+    "buggy-code-warning-did-not-help"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Averaging a score only over tasks that passed a baseline step hides failures and flatters weak models; score failing suites as zero or report the failure rate beside it.",
+   "quote": "Avoid conditional averaging. A mutation score taken over \"tasks that passed baseline\" hides failures.",
+   "limits": null,
+   "candidates": [
+    "failed-runs-longer-pooled",
+    "adoptions-on-flat-test-scores",
+    "open-output-over-multiple-choice",
+    "personalized-failures-mostly-unasked"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ULT Pass@1 correlated with BigCodeBench at r=0.79, more strongly than other test-generation benchmarks did.",
+   "quote": "ULT Pass@1 correlates with BigCodeBench at r=0.79. The other benchmarks correlate more weakly.",
+   "limits": null,
+   "candidates": [
+    "val-test-correlation-near-zero",
+    "grader-fixes-kept-the-ranking",
+    "benchmark-validity-rubric",
+    "more-code-solves-more"
+   ]
+  }
+ ],
+ "none_reason": null
+}

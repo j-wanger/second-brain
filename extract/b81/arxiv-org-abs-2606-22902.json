@@ -1,0 +1,98 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-22902.md",
+ "in_scope": true,
+ "summary": "Paper and code on per-task model routing for coding (CodeRouterBench/ACRouter), with the note's code reading showing the OOD gain relies on grader-selected best-of-N.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Model routers fail more from missing information than from weak reasoning; giving the deciding model per-category past performance stats improves its picks.",
+   "quote": "Their framing claim is that routers fail from missing information, not weak reasoning.",
+   "limits": null,
+   "candidates": [
+    "late-input-fact-worse-than-none",
+    "replay-cases-where-changed-skills-fired",
+    "path-scoped-reviewer-rules",
+    "location-answers-helped-weak-models",
+    "assert-next-intent-on-fixed-thread"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Sonnet 4.6 router scored 41.4 zero-shot and 47.7 when its prompt also held per-dimension pass rates from a probing set, a 15.3% relative gain.",
+   "quote": "A Sonnet 4.6 router scored 41.4 zero-shot. It scored 47.7 when the prompt also held per-dimension pass rates from a probing set, which is a 15.3% relative gain",
+   "limits": null,
+   "candidates": [
+    "router-gain-came-from-handoff",
+    "no-submit-reminder-scored-near-zero",
+    "ambiguous-requirements-cut-pass",
+    "harness-pass-rates-indistinguishable",
+    "metadata-prefix-helped-router"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report cumulative regret against a per-task oracle (best choice per task) alongside the mean, with reward as score minus a cost weight, to show what a fixed choice leaves on the table.",
+   "quote": "The metric is cumulative regret against a per-task oracle, with reward = score - 0.1 x USD",
+   "limits": null,
+   "candidates": [
+    "budget-aware-auc",
+    "reward-similarity-to-real-bugs",
+    "geometric-mean-cost-ratio",
+    "archive-beats-greedy-search",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In-distribution, the router scored 49.98 vs 47.50 for a per-dimension prior and 43.83 for always-Opus; OOD it scored 62.50 vs 57.14 for always-Opus at $53 vs $89.",
+   "quote": "OOD, it scores 62.50 against 57.14 for always-Opus, at $53 against $89.",
+   "limits": "OOD gain is about 9 tasks out of 176; in released code it comes from best-of-N with grader selection.",
+   "candidates": [
+    "recovery-router-beat-fixed-policies",
+    "small-model-learned-when-to-ask",
+    "cheap-tier-first-break-even",
+    "unregularized-search-overfit-evolve-set",
+    "all-flaky-model-scored-high-f1"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For agentic coding, a single stronger model beat the router: GPT-5.4 alone resolved 75.0% of the OOD set; ranking followed base capability.",
+   "quote": "In Appendix D.7, a later GPT-5.4-alone run resolves 75.0% of the same OOD set. That beats ACRouter outright.",
+   "limits": "176 OOD tasks.",
+   "candidates": [
+    "harness-and-policy-gains-compound",
+    "scaffold-cost-depends-on-model",
+    "stronger-model-learned-from-feedback-alone",
+    "no-best-description-part-set",
+    "recovery-router-beat-fixed-policies"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The released OOD pipeline is a fixed cascade that stops at the first model whose grading-test verdict is resolved, so the reported number is best-of-up-to-five with the grader as selector, contradicting the paper's no-oracle claim.",
+   "quote": "So the OOD number is best-of-up-to-five, with the grader acting as the selector. That conflicts with the \"no ground-truth tests\" claim in A.1.",
+   "limits": "Inferred from reading the code; not run.",
+   "candidates": [
+    "selector-recall-against-random-same-size",
+    "reference-only-test-score-overstates",
+    "oracle-invariants",
+    "zero-tests-scored-resolved",
+    "strict-reward-file-contract"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verify-and-escalate loop that selects using the grading tests is test leakage: the evaluation's verdict must never reach the agent's or router's selection.",
+   "quote": "Do not copy the verify-and-escalate pattern with the grader in the loop. That is test leakage.",
+   "limits": null,
+   "candidates": [
+    "empty-selection-is-not-green",
+    "pre-failure-features-or-escalate",
+    "refine-to-green-overfits",
+    "test-bug-verdict-must-quote-spec",
+    "coverage-selection-misses-import-time-code"
+   ]
+  }
+ ]
+}

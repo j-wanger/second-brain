@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/docs-github-com-en-repositories-working-with-files-managing-files-customizing-ho.md",
+ "in_scope": true,
+ "summary": "Study note on GitHub's linguist-generated .gitattributes marker, CPython's generated-file macro and regen check, and whether hiding generated diffs helps agent reviewers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Hide a file from reviewers only when a deterministic regenerate-and-compare check owns it, so a hand edit to a hidden file still fails.",
+   "quote": "Rule worth keeping: hide a file from reviewers only when a deterministic regenerate-and-compare check owns it.",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-grade-process",
+    "regenerate-to-temp-and-compare",
+    "severity-by-cost-of-miss",
+    "hash-grading-files-at-setup",
+    "check-builds-cleanly-not-matches-copy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin generated files in CI by regenerating them all and failing if the working tree then shows any change.",
+   "quote": "run `make regen-all`, then fail if `git status --porcelain` shows changes.",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-temp-and-compare",
+    "suite-leaves-clean-tree",
+    "diff-against-starter-tree",
+    "test-change-is-its-own-reviewed-commit",
+    "handoff-by-working-tree-and-note"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag generated paths with a gitattributes macro that sets both linguist-generated and a diff driver, then set the driver to binary so local git diffs show one line per generated file.",
+   "quote": "It defines a macro: `[attr]generated linguist-generated=true diff=generated`, then tags about 60 paths `generated`.",
+   "limits": null,
+   "candidates": [
+    "write-command-plus-diff-check",
+    "diff-view-from-two-builds",
+    "scan-every-identity-surface",
+    "note-what-the-record-lacks",
+    "detect-change-by-content-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "linguist-generated only changes GitHub's web view; git diff, git merge and gh pr diff ignore it, so it never reaches agent reviewers that run git themselves.",
+   "quote": "Plain git ignores `linguist-generated` for diffs and merges. It changes nothing in `git diff`, `git merge` or `gh pr diff`.",
+   "limits": "Checked locally with git 2.50 and gh 2.91.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "validate-target-before-agent-work",
+    "write-command-plus-diff-check",
+    "count-only-failures-the-change-caused",
+    "merge-probe-fast-found-generated-conflicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use an attribute pathspec to exclude or select generated files in any git command, letting the same tag trim reviewer context or drive a guard check.",
+   "quote": "The pathspec `':(exclude,attr:linguist-generated=true)'` drops tagged files from any git command, so the attribute can also drive a check.",
+   "limits": "Not tested with a model reviewer.",
+   "candidates": [
+    "guard-stage-error-or-budget-denies",
+    "untracked-file-changed-merge-result",
+    "branch-check-diffs-from-main",
+    "outcome-blind-exclusion-ledger",
+    "generated-files-drove-lane-conflicts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep one list of generated paths; a second copy in another config will drift.",
+   "quote": "Do not keep two lists of generated paths. The land config list and `.gitattributes` would drift.",
+   "limits": null,
+   "candidates": [
+    "path-check-flags-all-false",
+    "compaction-lists-what-survives",
+    "always-protected-write-paths",
+    "one-privacy-key-list-two-callers",
+    "frozen-acceptance-fields-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Collapsed diffs hide risk: a collapsed lockfile let a one-line dependency change pull in about 27,800 unseen lines, per Socket.dev.",
+   "quote": "Socket.dev notes collapsed lockfiles let a one-line dependency change pull in about 27,800 unseen lines.",
+   "limits": "Cited third-party claim; no documented attack abusing linguist-generated specifically found.",
+   "candidates": [
+    "net-change-from-two-tree-counts",
+    "diff-size-and-mix-lowered-detection",
+    "test-line-ratchet-grants-piled-up",
+    "anchored-scorer-cut-variance",
+    "instruction-file-prefetch-checks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-hust-ai-hyz-memoryagentbench.md",
+ "in_scope": true,
+ "summary": "Study note on MemoryAgentBench: a benchmark feeding context to memory agents in chunks over turns and testing retrieval, test-time learning, long-range understanding and conflict resolution.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Memory should be tested as it arrives incrementally over turns, and include conflict resolution: answering from the newest version of a fact when an older contradicting version is also in memory.",
+   "quote": "It tests whether an agent answers from the newest version of a fact when an older, contradicting version is also in memory.",
+   "limits": null,
+   "candidates": [
+    "evaluate-memory-over-time",
+    "drop-stale-before-exposure",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On FactConsolidation, best single-hop accuracy was 78 (GPT-5-mini, long context) and no method passed 28 on multi-hop; o4-mini scored 100 single-hop at 6K but 61 at 32K; MemGPT scored 28 single-hop and 3 multi-hop.",
+   "quote": "best single-hop accuracy 78 (GPT-5-mini, long context); no method passes 28 on multi-hop. o4-mini scores 100 on single-hop at 6K but 61 at 32K.",
+   "limits": "The query prompt states the resolution rule (larger serial number wins), so it tests rule following in one prompt, not unaided noticing of revisions.",
+   "candidates": [
+    "drop-stale-before-exposure",
+    "stale-use-probe",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across memory agent families, RAG won on plain retrieval while long-context models won on test-time learning and whole-document understanding.",
+   "quote": "RAG wins on plain retrieval; long context wins on learning and whole-document understanding;",
+   "limits": null,
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "naive-raw-rag-first-in-six-of-seven",
+    "rag-ties-full-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject once, query many: build each agent's memory from a long context once, then ask all of that context's questions, writing results after every query so a rerun resumes.",
+   "quote": "The authors call this \"inject once, query multiple times\": one long context serves many questions, so the expensive memory-building step is paid once.",
+   "limits": "Fits only read-only probes, not runs that change state (note's inference).",
+   "candidates": [
+    "memory-build-pays-back-late",
+    "price-build-with-break-even"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade short answers deterministically: normalize text, then score exact match, substring match and token F1, taking the max over gold answers; use an LLM judge only for open summaries.",
+   "quote": "It normalizes text (lowercase, strip punctuation and articles, collapse whitespace), then scores exact match, substring match (the gold answer appears inside the prediction) and token F1, taking the max over multiple gold answers.",
+   "limits": "Strict exact match marks \"label: 43\" wrong against \"43\".",
+   "candidates": [
+    "grading-cascade",
+    "lenient-matchers-passed-empty-answers",
+    "deterministic-baseline-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When probing superseded facts, substring match rewards answers listing both values; score correct only when the new value is present and the old one absent.",
+   "quote": "Any probe we copy needs the stale value to count as a failure too: score correct only when the new value is present and the old one absent.",
+   "limits": null,
+   "candidates": [
+    "stale-use-probe",
+    "lenient-matchers-passed-empty-answers",
+    "grading-cascade"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A probe whose prompt states the conflict-resolution rule measures rule following within one prompt, not whether an agent notices a revision unaided.",
+   "quote": "That tests rule following inside one prompt, not whether an agent notices a revision unaided.",
+   "limits": "Note author's critique; unmeasured.",
+   "candidates": [
+    "stale-use-probe",
+    "probe-recognize-resist-act",
+    "drop-stale-before-exposure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record memory-construction time separately from query time for each memory agent.",
+   "quote": "Each handler records memory-construction time separately from query time.",
+   "limits": null,
+   "candidates": [
+    "memory-build-pays-back-late",
+    "price-build-with-break-even",
+    "memory-trades-accuracy-for-cost"
+   ]
+  }
+ ],
+ "none_reason": null
+}

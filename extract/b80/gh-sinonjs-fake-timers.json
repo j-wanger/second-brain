@@ -1,0 +1,66 @@
+{
+ "source": "notes/items/gh-sinonjs-fake-timers.md",
+ "in_scope": true,
+ "summary": "Repo study of sinonjs/fake-timers, a virtual clock with deterministic timer ordering and an infinite-loop guard.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "For deterministic tests of timing behaviour, have the module take an injected clock or scheduler through its interface rather than hijacking globals.",
+   "quote": "The cleanest form is for the module's public interface to take an injected `now()`/scheduler, which our own standards already ask for.",
+   "limits": null,
+   "candidates": [
+    "inject-clock-and-seed-from-history",
+    "scheduler-controls-async-order"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Loop guard: count work cheaply on every run, start capturing expensive evidence only near the cap, then fail with that evidence; applies to runaway agents.",
+   "quote": "Count work per run, cheaply; only near the cap start capturing expensive evidence (stacks), then fail with that evidence. That maps to runaway-agent detection",
+   "limits": "Mapping to agents is the note author's inference.",
+   "candidates": [
+    "stuck-loop-from-failed-repeats",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order runs and records totally, with tie-breakers down to a unique id, so two items never compare equal by accident.",
+   "quote": "is a good rule for our ledger and archive ordering: never let two runs or genes compare equal by accident.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Tests of timing behaviour run against real time flake, and flaky grades corrupt paired comparisons between variants; grade timing code under a fake clock.",
+   "quote": "If a hidden mutant changes timing (an off-by-one delay, `<` vs `<=` on expiry), real-time tests flake and would corrupt the discordant-cell sign test.",
+   "limits": "Inferred; applies only if a module has timing behaviour.",
+   "candidates": [
+    "drop-flaky-items-from-selection-split",
+    "reproduce-flake-under-load",
+    "tag-timing-failures-load-bound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep fake time inside the test process only; faking time in the grader breaks run timestamps and timeouts, and modes tied to real time reintroduce nondeterminism.",
+   "quote": "Faking it in the grader process would break run timestamps and timeouts; keep fakes inside the test process only.",
+   "limits": null,
+   "candidates": [
+    "harden-grader-against-agent-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A usage note given to the agent on request or after the first timing-related failure, compared against absent or at-start exposure.",
+   "quote": "exposed on request or after the first flaky or timing-related test failure.",
+   "limits": "Unmeasured candidate.",
+   "candidates": [
+    "tool-exposure-timing",
+    "memory-timing-schedule"
+   ]
+  }
+ ],
+ "none_reason": null
+}

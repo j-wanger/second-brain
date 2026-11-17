@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-05716.md",
+ "in_scope": true,
+ "summary": "Study note on a single-author factorial study of five system-prompt components across all 32 subsets, claiming that subsets beat the full stack, with the note author's critique.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Stacking more prompt components does not always help: a subset of scaffolding blocks can beat the full stack, so test removals, not only additions.",
+   "quote": "Agent builders stack prompt components on the assumption that more helps. The author wanted to test that with a full factorial design instead of one-at-a-time ablations.",
+   "limits": "Effect shrinks with model scale and vanishes at Haiku; not tested on coding tasks.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "scaffolding-expires-with-the-model",
+    "six-hundred-skills-hurt-agents",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Llama-8B HotpotQA over 10 seeds, the Tool Use block alone scored F1 0.233 and the full five-block stack 0.177 (paired t-test p = 0.023).",
+   "quote": "Tool Use alone scored F1 0.233 and the full stack 0.177. The paired t-test over 10 seeds gives p = 0.023.",
+   "limits": "Only this cell has 10 seeds; everything else is single-seed; Tool Use bundles the Finish answer protocol.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "six-hundred-skills-hurt-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The subset-over-full-stack gap was 32% at 8B, 19% at 70B (p = 0.13) and about 0% on Haiku, where all configurations fell within F1 0.395 to 0.398.",
+   "quote": "the gap is 32% at 8B, 19% at 70B (p = 0.13) and about 0% on Haiku. All Haiku configurations fall within F1 0.395 to 0.398.",
+   "limits": "70B result not significant; Haiku numbers reported inconsistently in the paper.",
+   "candidates": [
+    "scaffolding-expires-with-the-model",
+    "complexity-law-gap-shrinks-claimed",
+    "prompt-search-null-on-strong-reasoners"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the output or answer protocol fixed in the base context, never as an ablated component: a bundled protocol swamps attribution, since configurations without it score near zero.",
+   "quote": "Keep the output protocol fixed in the base context, never as a gene. The Finish-protocol confound shows how one bundled protocol swamps attribution.",
+   "limits": null,
+   "candidates": [
+    "one-flag-per-context-element",
+    "state-task-rules-in-the-seed",
+    "ablation-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact Shapley attribution gave Tool Use about 70% of the value, but most of that share is access to the bundled Finish answer protocol, not capability.",
+   "quote": "Configurations without it score near zero, so most of Tool Use's 70% share is protocol access, not capability.",
+   "limits": null,
+   "candidates": [
+    "one-flag-per-context-element"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A length-matched filler control replaces a prompt block with neutral text of the same length, separating 'this content hurts' from 'this length hurts'; real blocks beat filler 6 to 9 times.",
+   "quote": "a length-matched padding control shows real blocks beat filler 6 to 9 times. So the effect comes from content, not token count.",
+   "limits": null,
+   "candidates": [
+    "length-matched-placebo-text",
+    "whitespace-pad-to-match-length",
+    "content-free-turn-control"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three paraphrases of the blocks kept the headline result, but configuration rankings barely correlated (Spearman 0.14 to 0.49), and block ordering alone moved scores by up to 62%.",
+   "quote": "Three paraphrases keep \"T beats All-In\", but configuration rankings barely correlate (Spearman 0.14 to 0.49). Block ordering alone moves scores by up to 62%.",
+   "limits": "Ordering effect is preliminary.",
+   "candidates": [
+    "paraphrase-fixed-task-prompts",
+    "few-run-rankings-flipped",
+    "vary-placement-at-fixed-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hold prompt block order fixed and record it, so a presence change is never confounded with an order change.",
+   "quote": "Hold block order fixed and record it, so a presence change is never confounded with an order change.",
+   "limits": null,
+   "candidates": [
+    "one-flag-per-context-element",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Picking the best of 32 configurations on the same 100 items overstated it: seed 42 gave the winner 0.284, but its 10-seed mean was 0.233 (winner's curse).",
+   "quote": "Seed 42 gave T = 0.284; the 10-seed mean was 0.233. That drop is a winner's-curse effect.",
+   "limits": null,
+   "candidates": [
+    "many-comparisons-inflate-the-best",
+    "validation-overstates-held-out-gain",
+    "promote-loosely-select-at-the-end"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A main-effects regression explained R² 0.916 and beat a pairwise model on BIC; 183 of 325 triples violated submodularity, but that rate's interval overlaps 50%.",
+   "quote": "A 6-parameter main-effects regression explains R² 0.916 and beats a pairwise model on BIC. 183 of 325 triples violate submodularity, but that rate's CI overlaps 50%.",
+   "limits": "Non-submodularity claim rests on one selection-biased seed on GSM8K at 8B.",
+   "candidates": [
+    "harness-component-gains-not-additive",
+    "rule-pairs-not-additive",
+    "pruning-and-guidance-not-additive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a champion configuration holds several components, add leave-one-out arms that remove one component each, as a cheap alternative to a full factorial.",
+   "quote": "A leave-one-out variant removes one gene from the champion.",
+   "limits": "Proposed by the note author.",
+   "candidates": [
+    "ablation-ladder",
+    "one-component-edit-gate",
+    "one-flag-per-context-element"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A full factorial over prompt components at 100 items per arm gives confidence intervals of about ±0.1, and paraphrase alone reshuffles rankings, so with fewer items 2^k arms would be noise.",
+   "quote": "The paper shows 100 items per arm gives CIs of about ±0.1, and paraphrase alone reshuffles rankings.",
+   "limits": null,
+   "candidates": [
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "many-comparisons-inflate-the-best"
+   ]
+  }
+ ],
+ "none_reason": null
+}
