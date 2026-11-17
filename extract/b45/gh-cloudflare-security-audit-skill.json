@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-cloudflare-security-audit-skill.md",
+ "in_scope": true,
+ "summary": "A study of Cloudflare's security-audit agent skill: coverage ledger, critics, refuting verifiers and code validators that make LLM audit claims checkable.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The README says one audit run found about half of what repeated runs found in total; no data is in the repo.",
+   "quote": "The README says one run found about half of what repeated runs found in total.",
+   "limits": "The claim is in the README with no data in the repo; treat as unverified.",
+   "candidates": [
+    "spec-audit-changed-a-sixth-of-features",
+    "one-harness-curated-skills-no-gain",
+    "peer-agents-score-below-solo",
+    "data-sampling-largest-noise-source",
+    "repeat-runs-forty-effective-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track audit coverage in a ledger of stable units (surface by boundary by attack class), each with status, owner, reviewed paths and checks, enforced by a code validator.",
+   "quote": "seeds `coverage-ledger.json` with stable units (surface by boundary by attack class). Each unit has a status",
+   "limits": null,
+   "candidates": [
+    "mutate-owner-confirm-red",
+    "deletion-ledger",
+    "test-authoring-questions",
+    "freeze-the-evolvable-surface",
+    "owner-fault-caught-mocked-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each worker wave, a fresh read-only critic returns missing units; full coverage is claimed only when a second, separate final critic also finds nothing; a silent cap never counts as coverage.",
+   "quote": "Full coverage is claimed only when a second, separate \"final-clean\" critic also finds nothing. A silent cap never counts as coverage.",
+   "limits": null,
+   "candidates": [
+    "missing-verdict-pauses-not-rejects",
+    "silent-handoff-reads-as-nothing-found",
+    "answer-file-is-the-gate",
+    "selected-tests-passed-full-suite-failed",
+    "net-syntax-units"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Findings take one of three verdicts with code-checked shapes: confirmed needs an entrypoint-to-sink trace, an observed result and remediation; severity cannot exceed demonstrated impact; unvalidated findings carry no severity.",
+   "quote": "A confirmed record needs a trace that starts at an entrypoint and ends at a sink, a visible observed result and a remediation. Its overall severity cannot exceed its demonstrated impact.",
+   "limits": null,
+   "candidates": [
+    "regression-set-by-confirmation",
+    "verdict-consistency-checks",
+    "observation-checks-caught-failures",
+    "facts-from-evidence-shapes",
+    "fail-level-on-reported-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each candidate goes to a fresh verifier told it did not write it and should refute it; it never sees another verifier's conclusion.",
+   "quote": "The prompt opens \"You did not write this candidate. Try to refute it\".",
+   "limits": null,
+   "candidates": [
+    "three-channel-action-audit",
+    "cross-family-skeptic-proposes-only",
+    "verifier-gain-from-context-not-provider",
+    "optimizer-sees-aggregates-only",
+    "unverified-refinement-needs-good-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Discard malformed or prose-wrapped agent output instead of repairing it, and re-run a fresh agent.",
+   "quote": "Malformed or prose-wrapped output is discarded, never repaired, and a fresh verifier re-runs it.",
+   "limits": null,
+   "candidates": [
+    "generators-discard-bug-finding-tests",
+    "submission-checks-as-tool-output",
+    "verify-on-stop-veto",
+    "guarded-process-tree-kill",
+    "witness-fails-with-expected-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "If a final verifier proposes a stronger verdict or material rewrite, a third agent that touched nothing earlier verifies the replacement; validators re-run after every change.",
+   "quote": "If that verifier proposes a stronger verdict or a material rewrite, a third agent who touched nothing earlier must verify the replacement.",
+   "limits": null,
+   "candidates": [
+    "recheck-fix-on-touched-packages",
+    "verifier-free-harness-edits-gained",
+    "trajectory-rewritten-every-step",
+    "bounded-correction-rounds",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget as a count of agent invocations, with critic and verifier calls reserved before workers launch; if the reserve runs out the run ends incomplete with a named reason, never silently thinned.",
+   "quote": "If the reserve runs out, the run ends `incomplete` with a named reason, never a silent thinning.",
+   "limits": null,
+   "candidates": [
+    "refuse-unnamed-test-removals",
+    "closed-exit-status-set",
+    "coverage-from-the-trace",
+    "turn-budget-from-successes",
+    "regrade-from-recorded-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Only the parent agent writes shared files; sub-agents write to their own scratch folders, and parent code promotes files with a no-follow copy (link count one, size checked twice).",
+   "quote": "The parent agent is the only writer of shared files. Each sub-agent gets its own `agents/<id>/scratch/` folder.",
+   "limits": null,
+   "candidates": [
+    "count-leftover-scratch-lines",
+    "planner-worker-handoff",
+    "always-protected-write-paths",
+    "guard-holds-mostly-scratch-deletes",
+    "write-every-output-even-empty"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Named failure modes of LLM audits: reporting checklist gaps as bugs, undeduplicable prose, claiming more than observed, and treating one pass as full coverage.",
+   "quote": "Agents report checklist gaps as bugs. They write prose that cannot be deduplicated. They claim more than they observed. They treat one pass as full coverage.",
+   "limits": null,
+   "candidates": [
+    "test-pruning-collateral",
+    "criteria-barely-beat-random-on-llm-bugs",
+    "test-suite-failure-mix",
+    "coverage-blind-to-correctness",
+    "passing-llm-assertions-weak-kill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The builders' own tests caught 0 of 18 findings that a separate reviewer found.",
+   "quote": "Our evidence, that builders' tests caught 0 of 18 findings, fits their premise that the finder must not judge its own work.",
+   "limits": "Owner's own evidence cited in passing; sample size 18.",
+   "candidates": [
+    "required-findings-only-reach-worker",
+    "unverified-list-never-gates",
+    "gold-set-mostly-from-two-producers",
+    "grade-review-by-fix-outcome",
+    "independent-verifier-caught-more-seeded-faults"
+   ]
+  }
+ ],
+ "none_reason": null
+}

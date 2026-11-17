@@ -1,0 +1,87 @@
+{
+ "source": "notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md",
+ "in_scope": true,
+ "summary": "Meta's post and NudgeBot paper on choosing P75 Time In Review as a code review metric and a randomized experiment nudging reviewers of stale diffs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Joining each developer's survey answer to their own P75 time in review showed dissatisfaction rising steadily with P75, with no sharp cliff, so P75 became the north-star metric.",
+   "quote": "Dissatisfaction rose steadily with P75, with \"no sharp cliff\". So P75 became the north-star metric.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Pair each goal metric with a guardrail metric, because speed can come from less scrutiny.",
+   "quote": "Eyeball Time exists because speed can come from less scrutiny.",
+   "limits": null,
+   "candidates": [
+    "variant-experiment-with-guardrails",
+    "keep-detectors-out-of-the-objective",
+    "no-weighted-composite-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer a fixed staleness threshold over a prediction model for durations; Microsoft's completion model had 32.6 hours average error and Meta failed to model time in review.",
+   "quote": "Microsoft's model of completion time had an average error of 32.6 hours, as Meta reports it. Meta also failed to model time in review. So Meta used one fixed rule",
+   "limits": null,
+   "candidates": [
+    "threshold-wakes-the-agent",
+    "deterministic-baseline-first",
+    "prediction-interval-stopping-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ration nudges: one batched silent message a day listing at most three stale items, once per item, skipping already-busy recipients; fewer than 1% opted out.",
+   "quote": "The message lists at most three stale diffs, cut from ten after complaints. It nudges each developer once per diff. It skips reviewers with 40 or more actions in 7 days. Fewer than 1% opted out.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "deferred-check-ins-with-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a 28-day cluster-randomized trial (15k test, 16k control, over 330k diffs), nudging cut time in review 6.8% (p=0.049), diffs over 3 days 11.89%, time to first action 9.9%; guardrails did not move.",
+   "quote": "Results: time in review -6.8% (p=0.049), diffs over 3 days -11.89% (p=0.004), time to first action -9.9% (p=0.010). Neither guardrail moved (p=0.43, p=0.39).",
+   "limits": "6.8% at p=0.049 sits at the edge of significance even with 330k diffs.",
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Discard the warm-up window after a change (Meta dropped the first 7 days) to skip transient effects like queue draining.",
+   "quote": "The first 7 days were discarded to skip the queue-draining effect",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Randomise by clusters of interacting people to limit spillover between test and control.",
+   "quote": "Randomisation was by reviewer clusters, to limit spillover.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Report the tail beside the median: in 55 agent work lanes (median 2.22 h) the slowest quarter held 64% of all lane hours, which a median-only target hides.",
+   "quote": "The slowest quarter of lanes holds 64% of all lane hours, or 123 of 192 h. A median-only target hides where most hours go.",
+   "limits": "55 lanes; descriptive only.",
+   "candidates": [
+    "report-repeat-success",
+    "cost-beside-accuracy",
+    "efficiency-report-fields"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The slowest quarter of agent lanes had a median of 5 build starts against 2 for the rest, suggesting the duration tail is driven by rework.",
+   "quote": "The slowest quarter had a median of 5 build starts per lane, against 2 for the rest.",
+   "limits": "Build starts may include resumes, so this is inferred, not settled.",
+   "candidates": [
+    "count-feedback-rounds"
+   ]
+  }
+ ]
+}

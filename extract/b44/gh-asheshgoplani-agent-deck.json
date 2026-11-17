@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-asheshgoplani-agent-deck.md",
+ "in_scope": true,
+ "summary": "Go repo for supervising a fleet of coding-agent sessions in tmux, with hook-derived status, a strict done sentinel, tiered wakes and model-free standing-order checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Derive agent session status from the agents' own lifecycle hooks; use terminal-pane scraping only as a fallback.",
+   "quote": "Claude, Codex and pi hooks call `agent-deck hook-handler`, which maps each event to running, waiting or dead",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source",
+    "post-compaction-state-reinjection",
+    "own-the-copy-out",
+    "deny-piped-test-without-pipefail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Status detection by scraping spinner glyphs and prompts from the tmux pane is 'occasionally wrong' and grew to 22k source and 33k test lines.",
+   "quote": "The README calls this \"occasionally wrong\"; the folder holds 22k source and 33k test lines.",
+   "limits": null,
+   "candidates": [
+    "verdict-parser-grew-per-format",
+    "agent-self-trim-weakest",
+    "per-step-compaction-loops",
+    "status-signals-labelled-by-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stamp each status event with a turn counter and launch generation so a late event from an old process cannot overwrite newer state.",
+   "quote": "A turn counter and a launch generation stop a late event from an old process overwriting a newer one.",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source",
+    "watchdog-from-agent-events"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive status in one pure function taking tool, prior status, payload and an injected clock, after three separate copies of the logic drifted apart.",
+   "quote": "It applies a freshness window per tool. Its doc says three earlier copies drifted apart.",
+   "limits": null,
+   "candidates": [
+    "liveness-as-pure-functions",
+    "watchdog-from-agent-events",
+    "one-selection-function-for-preview-and-run",
+    "committed-copies-drifted"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Workers end with a strict completion sentinel: one marker, a closed status set {ok, fail}, last valid line wins; anything else is no verdict rather than guessed.",
+   "quote": "`internal/session/done_sentinel.go` rejects a line without the marker or with a status outside {ok, fail}, \"rather than guessed at\". The last valid line wins.",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "status-marker-on-settled-event",
+    "verdict-from-validated-findings",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tier worker turns before waking a supervisor: sentinels, errors and questions are urgent; other new text waits for a digest; repeats are dropped.",
+   "quote": "A sentinel, an error or a question is urgent and wakes the parent. Other new text is info and waits for a digest. A repeat is noise and is dropped.",
+   "limits": null,
+   "candidates": [
+    "threshold-wakes-the-agent",
+    "ci-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Standing orders replace agent polling: a timer runs shell checks with a 60 s timeout and no model, and wakes the supervising agent only when the output fingerprint changes.",
+   "quote": "Each due order runs a shell `check:` with a 60 s timeout and no model. The conductor is woken only when the output's fingerprint changes.",
+   "limits": null,
+   "candidates": [
+    "threshold-wakes-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Standing-order safeguards: advance next_check before running, record a baseline on first run without waking, save state only after delivery, cap wakes at 6 per day, skip concurrent ticks via flock.",
+   "quote": "`next_check` moves forward before the check runs, so a slot never runs twice.",
+   "limits": null,
+   "candidates": [
+    "threshold-wakes-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A large agent tool shows test-per-bug accretion: 415k lines of Go source, 545k lines of tests, and 465 test file names carrying an issue or PR number.",
+   "quote": "465 test file names carry an issue or PR number.",
+   "limits": null,
+   "candidates": [
+    "deletion-sensitive-tests",
+    "size-budget-tests-ratchet-down"
+   ]
+  }
+ ]
+}

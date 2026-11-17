@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/chromium-googlesource-com-chromiumos-repohooks-refs-heads-main-blocked-terms-txt.md",
+ "in_scope": true,
+ "summary": "ChromiumOS's pre-upload hook that blocks listed terms in added lines and commit messages, with per-project allowlists and a ratchet rollout.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Check only the lines a change adds, so pre-existing text never triggers the check and repos can adopt it without first cleaning old content.",
+   "quote": "Only added lines are checked. `_get_file_diff` (about line 393) keeps the `+` lines of `git show -p`, so old text never fires.",
+   "limits": null,
+   "candidates": [
+    "exposure-proof-before-adoption",
+    "existing-tool-precedent-at-plan-time",
+    "changed-lines-mostly-unrun",
+    "triage-red-test-by-ordered-rules",
+    "exposure-status-per-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Roll out a new check as a ratchet: start with an allowlist that permits everything, let each project delete entries as it cleans up, then empty the global allowlist.",
+   "quote": "Rollout ran as a ratchet. The global unblocked file began as a symlink to the blocked list, so every term was allowed. Projects copied it and deleted the words they had cleared.",
+   "limits": null,
+   "candidates": [
+    "empty-list-nearly-deleted-all",
+    "fix-backlog-before-blocking",
+    "harness-scoped-child-agent",
+    "newest-run-per-check-name",
+    "invoke-skip-branch-pairs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 14 commits that tuned a regex term list over three and a half years, about half narrowed a pattern after a substring false positive, mostly in the first three months.",
+   "quote": "14 commits touched `blocked_terms.txt` from 2020-08 to 2024-02. About half narrow a regex after a false positive.",
+   "limits": "One repo's history; counted by the note author.",
+   "candidates": [
+    "half-followed-skill-worse-than-none",
+    "lsp-gain-tracks-grep-false-positives",
+    "screen-scrape-state-detector-churned",
+    "post-merge-regeneration-costs",
+    "label-sampled-hits-fix-fp-classes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An inline bypass marker that the author of the scanned text can write lets any agent skip the check; keep exemptions in a config file a reviewer sees.",
+   "quote": "The author of the scanned text controls this bypass, and any agent can type it. nana-pi's allowlist lives in a config file that a reviewer sees.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-edit-rules",
+    "agent-writable-state-is-attack-surface",
+    "review-lineage-label",
+    "filters-carry-inline-tests",
+    "done-signal-never-read"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A client-side git hook is not a boundary: --no-verify skips it, so CI or the landing tool must remain the real check.",
+   "quote": "`git push --no-verify` skips a pre-push hook, just as `--no-verify` skips repo upload. CI or the land tool stays the real check (inferred).",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "local-hook-is-skippable",
+    "check-edit-boundary-on-real-diff",
+    "enforce-advice-at-action-points",
+    "probe-text-then-check-behaviour"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the content scanner over commit messages and author and committer metadata too, not only changed files, since those also go public on push.",
+   "quote": "It checks each changed text file, then the commit message.",
+   "limits": null,
+   "candidates": [
+    "guard-blind-to-metadata",
+    "email-push-block-tip-only",
+    "allowlisted-commit-identity",
+    "flake-record-keeps-messages",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For secret or identity terms, a plaintext blocklist is itself the leak; store digests of the terms instead.",
+   "quote": "For identity words, the list itself is the leak. nana-pi's sha256 digest config is the right shape.",
+   "limits": null,
+   "candidates": [
+    "compound-terms-as-phrases",
+    "keep-private-values-out-of-context",
+    "per-commit-walk-not-net-diff",
+    "secret-hook-blocks-mostly-false-alarms",
+    "guard-blind-to-metadata"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove a blocked term only by an allowlist entry spelled exactly like it, so a typo keeps blocking and the exemption fails safe.",
+   "quote": "Exact-spelling removal fails safe: a typo keeps blocking.",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "split-gain-between-within-task",
+    "allowlist-dns-resolver",
+    "strict-whole-rule-match",
+    "cut-at-entry-then-delete-unreachable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a unit test with blocked and allowed example lines for each tricky pattern in a term list.",
+   "quote": "`blocked_terms_unittest.py` holds blocked and unblocked example lines for each tricky regex.",
+   "limits": null,
+   "candidates": [
+    "deny-list-sandbox-leaked-answer",
+    "egress-log-as-isolation-evidence",
+    "overfit-patches-less-covered",
+    "contract-filter-on-generated-inputs",
+    "uncovered-lines-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resolve per-directory overrides by taking the nearest config file up the tree, with no merging of files.",
+   "quote": "The nearest file replaces the others; nothing merges.",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "glob-table-review-dispatch",
+    "dropped-context-tied-skeletons",
+    "agent-pr-conflicts-often-outside-source",
+    "temp-index-tree-snapshot"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-nodejs-node-blob-main-test-parallel-parallel-status.md",
+ "in_scope": true,
+ "summary": "A study of Node.js core's per-platform .status files that mark known flaky or skipped tests, their reader in tools/test.py, and how the lists rot.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Keep a checked-in list of known-bad tests keyed by platform, each entry with an issue link; FLAKY entries still run while SKIP entries do not.",
+   "quote": "The status file is a checked-in list of known bad tests per directory, keyed by platform, each with an issue link.",
+   "limits": null,
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "flaky-list-from-base-commit",
+    "exceptions-retire-by-check",
+    "retry-only-failed-tests-with-caps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a re-run as a measurement: re-run a failing test N times and print how often it failed, while the test still counts as failed.",
+   "quote": "`--measure-flakiness N` re-runs any failing test N times and prints \"failed k out of N+1\". The test still counts as failed.",
+   "limits": null,
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "retry-counts-only-if-rerun-ran",
+    "model-shaped-test-output",
+    "cleanup-failure-lists-leftovers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a test flaky deterministically when it failed more than one unrelated PR in the last 100 CI runs; mark it only after a month with an issue open.",
+   "quote": "a daily report ranks tests that failed more than one PR in the last 100 CI runs. A test is marked flaky only after a month of flaking with nobody on it, and only with an issue open.",
+   "limits": null,
+   "candidates": [
+    "shared-seed-world-failed-many-prs",
+    "retry-ten-times-to-label-flakes",
+    "same-commit-group-flake-label",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse a re-run to green when the failure output names files the change touched.",
+   "quote": "a `resume-ci` re-run is refused when failure output names files the PR changed.",
+   "limits": null,
+   "candidates": [
+    "guarded-failed-part-rerun",
+    "hash-grading-files-at-setup",
+    "rerun-and-env-change-states",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Issue links on flaky entries did not track ownership: of 11 linked issues checked, 9 were closed by the stale bot and only one was open, yet the entries remained.",
+   "quote": "I checked 11 linked issues. Nine were closed \"not planned\" by the stale bot, plus one 2022 close. Only one (39683, from 2021) is open.",
+   "limits": "11 issues sampled.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "hand-kept-flake-list-grows",
+    "history-filters-dropped-runs",
+    "quarantine-still-runs-and-prints"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without an age cap or dead-entry check, the exemption list accreted: the IBM i section held 36 entries back to 2019, and renamed tests left entries matching nothing until a hand cleanup.",
+   "quote": "The IBM i section holds 36 entries; the oldest link is a 2019 PR. Without an age cap the list becomes a silent second suite.",
+   "limits": null,
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "exceptions-retire-by-check",
+    "skip-nothing-when-skip-list-fails",
+    "apparent-flake-was-data-bug"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An exemption list for known-bad tests works only if its entries are checked: each carries a date with an age limit, and an entry naming no existing test fails the suite.",
+   "quote": "Node's data shows the list works and the unchecked parts (links, dead entries, age) rot.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "apparent-flake-was-data-bug",
+    "stage-copy-out-from-manifest",
+    "cut-at-entry-then-delete-unreachable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remove a test's flaky or skip entry in the same commit that fixes the test in source.",
+   "quote": "commit 8e51a6122 (2026-09-30) fixes a test's timing and deletes its status lines together.",
+   "limits": null,
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "rerun-failures-on-same-code",
+    "same-commit-group-flake-label",
+    "regrade-flip-count"
+   ]
+  }
+ ],
+ "none_reason": null
+}

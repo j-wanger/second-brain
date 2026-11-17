@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-clash-sh-clash.md",
+ "in_scope": true,
+ "summary": "A study of clash, a Rust CLI that predicts merge conflicts between parallel git worktrees before an agent edits a file.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Check for merge conflicts with other parallel worktrees or with moved main early, before work is spent, not only at merge time.",
+   "quote": "Conflicts show up only at merge time, after the work is spent. Clash tells an agent, before it edits a file, whether that file already conflicts with another worktree.",
+   "limits": null,
+   "candidates": [
+    "replay-merges-to-count-conflicts",
+    "merge-replay-conflicts-by-file",
+    "parallel-tasks-collide-in-shared-files",
+    "shared-changelog-conflicts",
+    "generated-files-drove-lane-conflicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a failed conflict probe distinct from a clean result: an error carries its own field, and its empty file list is never trusted as 'no conflicts'.",
+   "quote": "A failed pair gets an `error` field, and the code says its empty file list must not be trusted.",
+   "limits": null,
+   "candidates": [
+    "structured-validation-feedback",
+    "filters-carry-inline-tests",
+    "fault-versus-bad-answer",
+    "exit-code-precedence-over-parsed-results",
+    "exit-codes-split-terminal-from-broken"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An in-memory merge-tree probe of a branch against main took 0.01 to 0.16 s; a branch 589 commits behind returned 5 conflicting files, two of them committed generated files.",
+   "quote": "each probe took 0.01 to 0.16 s. `feat/builder-drop`, 589 commits behind main, returned 5 conflicting files.",
+   "limits": "One scratch clone of one repo; nothing in clash itself was run.",
+   "candidates": [
+    "untracked-file-changed-merge-result",
+    "post-merge-regeneration-costs",
+    "generated-files-drove-lane-conflicts",
+    "generated-docs-held-most-merge-hunks",
+    "merge-replay-conflicts-by-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probe for conflicts against freshly fetched remote main, not the local checkout's HEAD, which goes stale.",
+   "quote": "It goes stale if the seat has not pulled. ci-wait fetches first for this reason.",
+   "limits": null,
+   "candidates": [
+    "loading-probe-tokens",
+    "local-hook-is-skippable",
+    "untracked-file-changed-merge-result",
+    "pre-push-range-scan",
+    "per-commit-walk-not-net-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An early conflict probe runs the same merge call the landing step runs, so the two cannot disagree.",
+   "quote": "The stop probe must run the same git call land runs, so the two cannot disagree.",
+   "limits": null,
+   "candidates": [
+    "merge-tree-pair-replay",
+    "untracked-file-changed-merge-result",
+    "one-gate-two-callers",
+    "generated-docs-held-most-merge-hunks",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A clean textual merge says nothing about semantic breakage; CI on the merged result still decides.",
+   "quote": "A clean textual merge also says nothing about semantic breakage, so CI on the merge still decides.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "untracked-file-changed-merge-result",
+    "code-survival-label",
+    "prune-by-chance-still-hidden",
+    "suite-passed-with-guard-removed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A pre-edit hook that answers 'ask' halts an unattended agent until a person responds (the case to avoid for unattended runs).",
+   "quote": "It stops an unattended builder until a person answers, which breaks the adopted \"builders run without the owner watching\".",
+   "limits": null,
+   "candidates": [
+    "precondition-held-in-tool-hook",
+    "local-hook-is-skippable",
+    "guard-check-config-edits",
+    "fact-forcing-gate-unconfirmed",
+    "commit-blocked-until-steps-settled"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A conflict-prediction tool shipped with an untested core (one trivial test) and open path bugs (unmeasured quality signal).",
+   "quote": "Untested core, open Windows path bug, no commits since February.",
+   "limits": null,
+   "candidates": [
+    "per-item-catch-statistics",
+    "text-log-parsing-misattributes",
+    "novelty-by-tool-path-overlap",
+    "shuffled-split-inflated-flake-prediction",
+    "ambiguity-raises-output-disagreement"
+   ]
+  }
+ ],
+ "none_reason": null
+}

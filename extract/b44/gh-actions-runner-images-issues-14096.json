@@ -1,0 +1,74 @@
+{
+ "source": "notes/items/gh-actions-runner-images-issues-14096.md",
+ "in_scope": true,
+ "summary": "GitHub runner-images issue on slow first process starts on fresh Windows runners caused by a cold disk cache, closed with a warm-up workaround.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On fresh Windows CI runners the first compile took 4 to 60 s and the next two under 1 s; turning Defender off changed nothing; maintainers attribute it to a cold disk cache.",
+   "quote": "The first compile took 4 to 60 s; the next two took under 1 s.",
+   "limits": null,
+   "candidates": [
+    "windows-runner-disk-gap",
+    "time-bound-measures-the-platform"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a warm-up step that runs each tool once before the real step, so it finds files cached; this moves the cost earlier, it does not remove it.",
+   "quote": "a warm-up step that runs the tool once with the same inputs, so the real step finds the files cached.",
+   "limits": null,
+   "candidates": [
+    "take-launches-out-of-timed-window",
+    "time-bound-measures-the-platform"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not widen timeout margins against cold starts: a 4 to 60 s spread means no fixed margin is safe.",
+   "quote": "The issue shows a 4 to 60 s spread for one cold launch, so no fixed margin is safe.",
+   "limits": null,
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "timeout-as-normal-result"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests of time limits should inject slowness rather than depend on a warm runner, so warm-ups do not hide limits users hit on cold starts.",
+   "quote": "Tests of those limits should inject slowness, as the ci-flakes lanes did, and not depend on a warm runner.",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-under-load",
+    "time-bound-measures-the-platform"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not change the CI environment in a way that hides a failure class users still hit, such as moving to a filesystem without short names.",
+   "quote": "On ReFS, CI would stop seeing them while users on NTFS still hit them.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Warm the image before scored agent runs with timeouts, otherwise the first cell of each generation is biased against whichever variant runs first.",
+   "quote": "A scored run with a timeout should warm the image first. Otherwise the first cell of each generation is biased against whichever variant runs first.",
+   "limits": "Inferred.",
+   "candidates": [
+    "take-launches-out-of-timed-window",
+    "time-bound-measures-the-platform",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a mitigation measure itself: print each first-launch time and delete the step if all are under about 1 s.",
+   "quote": "If every first launch is under about 1 s, delete the step.",
+   "limits": null,
+   "candidates": [
+    "prune-set-for-removal"
+   ]
+  }
+ ]
+}

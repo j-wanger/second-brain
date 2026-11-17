@@ -1,0 +1,68 @@
+{
+ "source": "notes/items/gh-nodejs-node-issues-31710.md",
+ "in_scope": true,
+ "summary": "A study of Node issue 31710 (absolute-path ESM imports fail only on Windows) plus a replay of a static check and a runtime hook that catch the bug class.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A platform bug can hide on the platforms developers use because the wrong form happens to be valid there; POSIX paths are valid relative URLs, so raw-path imports fail only on Windows.",
+   "quote": "A POSIX path `/x/y` is a valid relative URL that resolves to `file:///x/y`. So the bug hides on macOS and Linux and only shows on Windows.",
+   "limits": null,
+   "candidates": [
+    "test-asserts-its-own-precondition",
+    "four-cell-test-outcomes",
+    "take-launches-out-of-timed-window",
+    "test-aware-mutant-generation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A two-regex static check, replayed on pre-fix commits of four lost rounds, flagged all 5 lines the fixes changed; on the current tree it gave 3 hits, all in frozen archives, 0 in live code.",
+   "quote": "On the pre-fix commits of the four rounds, it flagged all 5 lines the fixes changed (5 of 5).",
+   "limits": "Retrospective replay on one repo, four rounds, check written by the author for those shapes.",
+   "candidates": [
+    "recurring-class-scan-replayed",
+    "replay-code-diff-to-score-test-selector",
+    "observation-checks-caught-failures",
+    "selection-caught-all-saved-little"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the development platform fail the way the target platform does: a small resolve hook rejecting single-slash specifiers caught raw imports on macOS, at about 33 ms per process.",
+   "quote": "It added about 33 ms per node process (28.6 ms to 61.7 ms, 10 runs, Node 22.22.2, macOS).",
+   "limits": "10 runs, one machine; children spawned with a clean env would bypass it (inferred).",
+   "candidates": [
+    "test-authoring-questions",
+    "catch-needs-assertion-failure",
+    "planted-bug-consistency-gates",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write static checks only for shapes that actually failed: a general rule fires on correct code, and sibling traps get rules only after one fails for real.",
+   "quote": "Do not flag `import(someVariable)` in general. Live tests hold URLs in variables like `GATE`, `CONFIG`, `PATHS` and `shim`, so such a rule would fire on correct code.",
+   "limits": null,
+   "candidates": [
+    "observation-checks-caught-failures",
+    "admit-rule-into-gate-criteria",
+    "place-checks-by-false-positive-bar",
+    "path-check-flags-all-false"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deterministic failure should not be re-run or recorded as a flake; a flake record can mark known deterministic error codes so they are not filed as flakes.",
+   "quote": "this failure is deterministic on Windows, so a re-run will stay red. That is correct behaviour.",
+   "limits": "Marking deterministic codes in the flake record is inferred, untested.",
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "record-first-failure-before-retry",
+    "record-which-rerun-turned-green",
+    "tag-timing-failures-load-bound"
+   ]
+  }
+ ],
+ "none_reason": null
+}

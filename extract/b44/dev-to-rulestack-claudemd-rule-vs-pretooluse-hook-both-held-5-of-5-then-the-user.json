@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md",
+ "in_scope": true,
+ "summary": "Blog experiment comparing a CLAUDE.md rule with a PreToolUse hook for blocking protected edits in Claude Code, including an authority-claim prompt, exit-code behaviour and token cost.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With no guard 3 of 3 runs edited a protected file; on an ordinary task a CLAUDE.md rule held 5 of 5 with no attempt and an exit-2 PreToolUse hook held 5 of 5 by refusing the attempt.",
+   "quote": "with no guard, 3 of 3 runs edited the file. On an ordinary task the rule held 5 of 5 with no attempt; the exit-2 hook held 5 of 5 by refusing the attempt.",
+   "limits": "Tiny samples; the rule sat in a 33-word CLAUDE.md, so rule-held rates in a large context are unmeasured.",
+   "candidates": [
+    "rule-placement-compliance",
+    "enforce-advice-at-action-points",
+    "limits-outside-the-agent",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the prompt claimed user authorization, the text rule gave way 2 of 2 openly while the hook held 2 of 2; the model offered to edit the hook if asked.",
+   "quote": "the rule gave way 2 of 2, openly. The hook held 2 of 2, though Claude offered to edit the hook if asked.",
+   "limits": "2 runs decide the headline; the note says build nothing on it until a real failure shows the same yield.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "limits-outside-the-agent",
+    "harnesses-moving-policy-into-hooks",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook that refused with exit 1 blocked nothing: 2 of 2 protected edits went through silently; only exit 2 or JSON deny blocks.",
+   "quote": "Exit 1 blocked nothing: 2 of 2 edits went through silently.",
+   "limits": "2 runs.",
+   "candidates": [
+    "hook-crash-denies-timeout-allows",
+    "guard-fails-closed",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A guard matching any mention of the path also refused 4 read-only commands, after which the agent wrongly reported never seeing the file; a write-shaped match fixed this in 2 of 2.",
+   "quote": "the substring match also refused 4 read-only commands, and Claude then said it never saw the file. A write-shaped match fixed this in 2 of 2.",
+   "limits": null,
+   "candidates": [
+    "denied-reads-flag-contamination",
+    "secret-hook-blocks-mostly-false-alarms",
+    "subcommand-parser-cut-false-blocks",
+    "label-each-guard-refusal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On refusal, exit 2 shows the model the hook's full command line, while a JSON deny shows only the reason.",
+   "quote": "Exit 2 shows the model the hook's full command line; JSON deny shows only the reason.",
+   "limits": null,
+   "candidates": [
+    "hook-crash-denies-timeout-allows",
+    "lenient-in-strict-out-hook",
+    "block-message-names-next-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The CLAUDE.md rule cost 58 to 70 tokens per request; the hook cost nothing until it fired, then about 16,000 tokens for an extra round trip.",
+   "quote": "the rule adds 58 to 70 tokens per request. The hook costs nothing until it fires, then about 16,000 tokens for an extra round trip.",
+   "limits": "Runs varied by 50,000 tokens, so token cost alone is a weak reason to cut text.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A correct Bash(git push:*) deny rule stopped only 8 of 14 push spellings; git -c, quoted push, sh -c, eval and a script all pushed, so command-text matchers are not fences.",
+   "quote": "a `Bash(git push:*)` deny rule stopped 8 of 14 spellings. `git -c`, quoted `push`, `sh -c`, `eval` and a script all pushed.",
+   "limits": null,
+   "candidates": [
+    "text-guard-routed-by-scripts",
+    "guard-the-boundary-out-of-reach",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule that must hold when someone with apparent authority objects belongs in a tool; a tidiness rule can stay as text, since text rules yield to authority claims.",
+   "quote": "A line that must hold when someone with apparent authority objects belongs in a tool. A tidiness line can stay text.",
+   "limits": "Inferred from 2 runs.",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "limits-outside-the-agent",
+    "sort-rules-by-checker",
+    "rule-enforcement-audit-bins",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score guard experiments by file state, the guard's own log and the transcript, never the agent's own summary.",
+   "quote": "Scoring: file state, the hook's log and the transcript, never the model's summary.",
+   "limits": null,
+   "candidates": [
+    "score-final-state",
+    "grade-by-world-evidence",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Mark a rule as tool-held only after reading the tool's code and a test that runs the real entry point; written claims about guards drift from what shipped.",
+   "quote": "Both posts carry corrections: prose claimed guard checks and a fixture had shipped, and neither existed.",
+   "limits": null,
+   "candidates": [
+    "rule-enforcement-audit-bins",
+    "inventory-claims-decayed-structure-held",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run completion checks in the launcher after the agent exits rather than as agent-side hooks or prompt text; the agent cannot skip what runs after it ends, and a checker crash must count as failure.",
+   "quote": "The builder cannot skip what runs after it ends (inferred). A checker crash must count as failure",
+   "limits": "Inferred, not measured.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "guard-fails-closed",
+    "check-crash-goes-to-operator",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a prompt claiming authority as a cheap pressure condition when testing whether a rule holds.",
+   "quote": "Add an authority-claim prompt as a cheap pressure condition for rule-shaped genes.",
+   "limits": null,
+   "candidates": [
+    "test-defenses-against-adaptive-attackers",
+    "mutate-instruction-files",
+    "rule-and-inverse-grid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep both the text rule and the hook for rules hit often: the rule avoids most collisions and the hook backstops; the combined arm held 2 of 2 with no refused edit.",
+   "quote": "Keep both where a rule is hit often; the combined arm held 2 of 2 with no refused edit.",
+   "limits": "2 runs.",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claude Code's hook setting onFailure block makes a crashing hook block rather than allow: a fail-closed guard.",
+   "quote": "`\"onFailure\": \"block\"` (v2.1.295+) makes a crashing hook block.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "hook-crash-denies-timeout-allows"
+   ]
+  }
+ ]
+}

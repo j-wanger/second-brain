@@ -1,0 +1,95 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-issues-78346.md",
+ "in_scope": true,
+ "summary": "Claude Code issue proposing review of a written fix plan before code edits, plus the author's memory repo showing the gate was retired in three days.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In long multi-agent review campaigns (12, 9, 8 and 5+ rounds), most correctness findings in round N were defects introduced by round N-1's fixes.",
+   "quote": "Across long multi-agent review campaigns (12, 9, 8 and 5+ rounds), round N's correctness findings were mostly defects that round N-1's fixes had introduced.",
+   "limits": "Self-reported by one maintainer, no control.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "flag-only-fixable-introduced-bugs",
+    "review-turn-at-submit",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After gating fixes with a two-lens fix-plan review, findings per round ran 15, 6, 6, 4, 4; only the first round after gated fixes had zero fix-caused findings.",
+   "quote": "Counts ran 15, 6, 6, 4, 4. Only the first round after gated fixes had zero findings caused by prior fixes. Self-reported, no control.",
+   "limits": "Self-reported, no control; zero held for one round only.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-round-stop-rules",
+    "few-memory-cards-did-most-harm",
+    "coordination-talk-fixes-where-not-what"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separate fix-plan sanity agent was retired after three days: judging plans against cited source never questioned the design frame, so it polished plans built on false premises.",
+   "quote": "The workflow judged plans against cited source and never asked whether the design frame was wrong. It polished plans resting on two false premises.",
+   "limits": "One author's campaign records.",
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "review-agents-skip-design"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fixes vetted by the plan-sanity gate still produced 3 of the next round's review findings in one campaign.",
+   "quote": "sanity-vetted fixes in one campaign still produced 3 of the next round's findings.",
+   "limits": "One campaign.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mapping data flow before coding and design-reviewing a plan before implementation converged in 3 and 6 review rounds, against 9 to 12 rounds without.",
+   "quote": "Mapping data flow before coding, and design-reviewing a plan before implementation, converged in 3 and 6 rounds against 9 to 12.",
+   "limits": "Self-reported lessons, no control.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-agents-skip-design",
+    "view-before-patch-guard",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sibling sweep: for each confirmed finding, state the root cause in one sentence that omits the location, then grep sibling sites (other branch, other client, mirror function).",
+   "quote": "For each confirmed finding it names the root cause \"in one sentence that doesn't mention the location\", then greps siblings: the other branch, the other client, the mirror function.",
+   "limits": null,
+   "candidates": [
+    "finding-versus-lead-bar"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Review tooling is expansionary by construction: filing every finding turns each fix into an issue generator, and nothing pushes scope down unless a contracting rule (e.g. one review round then ship) exists.",
+   "quote": "review tooling and the sanity pass are \"expansionary by construction\"; nothing in the tooling pushes scope down.",
+   "limits": null,
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-round-stop-rules",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For bug-fix branches, run one review round, then ship, instead of reviewing and filing every finding.",
+   "quote": "for bug-fix branches, one review round, then ship. Review plus filing every finding had turned each fix into an issue generator.",
+   "limits": null,
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-round-stop-rules",
+    "verdict-from-severity-counts-with-round-cap",
+    "not-useful-rate-probation"
+   ]
+  }
+ ]
+}

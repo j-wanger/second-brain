@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md",
+ "in_scope": true,
+ "summary": "A study of dotnet Build Analysis Known Issues: tracking issues carry error-message patterns that attribute, count and optionally retry known CI failures.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Attribute known CI failures by a match pattern stored in an open tracking issue; only open issues match, so closing the issue retires the pattern.",
+   "quote": "An issue labelled `Known Build Error` carries JSON: `ErrorMessage` or `ErrorPattern`, `BuildRetry`, `ExcludeConsoleLog`. Only open issues match; closing retires the pattern.",
+   "limits": null,
+   "candidates": [
+    "known-flake-pattern-table",
+    "text-log-parsing-misattributes",
+    "equivalent-pattern-prefilter",
+    "first-match-regex-misclassified-failure",
+    "mass-action-tripwire"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a failure pattern is created, run it against the build that motivated it and record the result; refuse a pattern that does not match its evidence.",
+   "quote": "The bot runs the pattern against the build linked in the issue and writes the result into the body",
+   "limits": null,
+   "candidates": [
+    "known-flake-pattern-table",
+    "verdict-record-rules",
+    "suite-run-three-outcomes",
+    "test-dominance-rule",
+    "refuse-out-of-bounds-written-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry a matched failure only after the first attempt, because a repeat failure may have another cause and retries cost.",
+   "quote": "a matched failure is retried only after the first attempt. Stated reasons: a repeat failure may have another cause, and retries cost.",
+   "limits": null,
+   "candidates": [
+    "retry-known-flakes-on-clean-machine",
+    "memory-on-retry",
+    "verbal-reflection-on-failure",
+    "record-first-failure-before-retry",
+    "simple-loops-match-complex-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep hit counts per failure class over 24-hour, 7-day and 1-month windows to order fixes worst-first.",
+   "quote": "The issue body holds matched builds and 24-hour, 7-day and 1-month hit counts.",
+   "limits": null,
+   "candidates": [
+    "estimate-campaign-before-launch",
+    "label-sampled-hits-fix-fp-classes",
+    "recurring-class-scan-replayed",
+    "same-day-noise-and-provider-drift",
+    "platform-fixes-mostly-cross-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show failures also seen on the target branch apart from failures unique to the change.",
+   "quote": "Failures also seen on the target branch are shown apart from those unique to the PR",
+   "limits": null,
+   "candidates": [
+    "grade-removal-incomplete-vs-invalid",
+    "flakes-share-of-master-failures",
+    "count-only-failures-the-change-caused",
+    "edit-ledger-for-proposer",
+    "editor-only-gate-missed-changes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A known-failure match should label and count a failure, never turn a gate green; letting matches pass the gate is quarantine, and known issues pile up.",
+   "quote": "A match should label and count, never pass a gate.",
+   "limits": null,
+   "candidates": [
+    "known-flake-pattern-table",
+    "known-green-known-red-harness-check",
+    "collected-equals-executed",
+    "turn-budget-from-successes",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Where matched known issues let the merge gate pass, dotnet/runtime had 321 open known issues and 2,389 in total.",
+   "quote": "dotnet/runtime has 321 open known issues, 2,389 total (gh search, 2026-11-09)",
+   "limits": null,
+   "candidates": [
+    "removed-merge-gate-broke-main",
+    "auto-report-issues-unread",
+    "two-se-gate-passes-real-drops",
+    "embedding-gate-then-model-merge",
+    "frugal-search-beat-baselines-per-dollar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Group flaky failures by a normalised first error line (paths and digits stripped) so one cause across many files shows as one class.",
+   "quote": "Group the flake report by file and by a normalised first error line, paths and digits stripped",
+   "limits": "Proposed by the note (inferred), not measured.",
+   "candidates": [
+    "group-failures-by-first-line",
+    "same-commit-group-flake-label",
+    "group-tests-by-failing-run-set",
+    "poka-yoke-tool-arguments",
+    "first-match-regex-misclassified-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hand-written failure patterns over-match when generic (a bare test name), and including the console log attributes every failure in it to one issue (unmeasured).",
+   "quote": "The guide warns about generic strings, such as a bare test name, that over-match.",
+   "limits": null,
+   "candidates": [
+    "known-flake-pattern-table",
+    "first-match-regex-misclassified-failure",
+    "failure-classifier-quotes-verbatim",
+    "text-log-parsing-misattributes",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A gate bypass command requiring a reason exists because pattern matching misses often enough (unmeasured).",
+   "quote": "`/ba-g` exists because matching misses often enough to need it.",
+   "limits": null,
+   "candidates": [
+    "anomaly-only-global-approver",
+    "visible-bypass",
+    "line-gate-undercounted-reviews",
+    "pattern-monitor-in-reward-cut-hacks",
+    "local-pattern-provider"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A new or edited failure pattern back-scans the last 24 hours, then every later failure.",
+   "quote": "A new or edited issue scans the last 24 hours, then every later failure.",
+   "limits": null,
+   "candidates": [
+    "flag-new-uses-of-removed",
+    "staged-activation-with-repair-base",
+    "fork-state-per-stage",
+    "edit-before-create",
+    "load-proof-by-hash"
+   ]
+  }
+ ],
+ "none_reason": null
+}

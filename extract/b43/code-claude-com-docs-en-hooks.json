@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/code-claude-com-docs-en-hooks.md",
+ "in_scope": true,
+ "summary": "Claude Code hooks reference: lifecycle events whose handlers can block, allow, rewrite or add context, with a stdout/exit-code verdict contract and compaction behaviour.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Run policy as code at fixed points in the agent's lifecycle, where a handler can block, allow, rewrite or add context, rather than as text the model must remember.",
+   "quote": "Anthropic wants policy to run as code at fixed points in the agent's life, not as text the model must remember.",
+   "limits": null,
+   "candidates": [
+    "rewrite-scratchpad-not-append",
+    "policy-ablation-differs-by-domain",
+    "same-writer-full-input-control",
+    "learn-the-context-policy",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hook guards fail open by default: any exit other than 0 or 2, a timeout or bad JSON is a non-blocking error and the action goes ahead; a fail-closed option does not apply to stop or async hooks.",
+   "quote": "Any other exit, a timeout (600 s default) or bad JSON is a non-blocking error, so the action goes ahead.",
+   "limits": "Documented behaviour, not measured.",
+   "candidates": [
+    "hook-crash-denies-timeout-allows",
+    "lenient-in-strict-out-hook",
+    "pre-push-range-scan",
+    "exit-codes-split-terminal-from-broken",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a guard a strict verdict contract: exactly one JSON object on stdout with exit 0, exit 2 to block with the reason on stderr; any stray output breaks the parse.",
+   "quote": "Exit 0 with exactly one JSON object on stdout applies the fields. Exit 2 blocks, with stderr as the reason.",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "strict-parse-typed-error-fallback",
+    "parse-ladder-keyed-object",
+    "exit-cuts-piped-output",
+    "write-every-output-even-empty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound a stop hook that forces the agent to continue: pass a flag saying a stop hook is already active, and end the turn anyway after 8 continuations in a row.",
+   "quote": "After 8 continuations in a row, Claude Code ends the turn anyway.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "retry-flag-never-set",
+    "stop-on-repeated-failure-signature",
+    "reissue-dropped-turn-capped",
+    "child-session-limits-held-by-server"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When combining guard decisions on a tool call (allow, deny, ask, defer), deny wins.",
+   "quote": "Returns allow, deny, ask or defer; deny wins.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "fixed-index-approval-form",
+    "deny-piped-test-without-pipefail",
+    "three-outcome-tool-guardrail",
+    "guard-dead-after-strict-reparse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After compaction, instruction files, rules, memory, skill descriptions and the plan reload from disk, but context that hooks added earlier is only summarized.",
+   "quote": "these come back from disk: the root CLAUDE.md, unscoped rules, auto memory, skill descriptions and the plan. Up to five recent files are re-read. Context that hooks added earlier is only summarized.",
+   "limits": "Documented behaviour, not measured.",
+   "candidates": [
+    "keep-core-rules-move-the-rest",
+    "compaction-reinjects-user-messages",
+    "forked-review-agent",
+    "recovery-note-after-compaction",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Steer compaction with a pre-compact hook whose output, up to 10,000 chars, becomes instructions for the summary, and re-add context with a post-compaction session-start hook.",
+   "quote": "PreCompact stdout, up to 10,000 chars, becomes instructions for the summary.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "crash-snapshot-at-next-start",
+    "per-file-context-budgets",
+    "status-query-start-brief",
+    "compaction-summary-fixed-headings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write injected context as facts, not commands; text framed as system commands can trip prompt-injection defenses.",
+   "quote": "Write facts, not commands: text framed as system commands can trip prompt-injection defenses.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "self-injected-compaction-summaries",
+    "volatile-system-prompt-broke-cache",
+    "learn-the-context-policy",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap injected context per hook at 10,000 chars and send longer text to a file the agent sees as a 2,000-char preview.",
+   "quote": "`additionalContext` and plain stdout are capped at 10,000 chars each. Longer text goes to a file, and Claude sees a 2,000-char preview.",
+   "limits": null,
+   "candidates": [
+    "per-file-context-budgets",
+    "log-rendered-start-context",
+    "reminder-catalog-by-run-mode",
+    "fence-longer-than-any-run",
+    "unlogged-firing-left-probe-inconclusive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building re-injection after compaction, log each compaction summary with its time and check later drift cases against it to see what was actually lost.",
+   "quote": "Add a PostCompact hook that appends `compact_summary` and the time to a file outside git.",
+   "limits": "The note author's proposal; not run.",
+   "candidates": [
+    "self-injected-compaction-summaries",
+    "compaction-dropped-constraint-text",
+    "persist-state-before-context-loss",
+    "constraint-text-loss-no-violations",
+    "summary-plus-history-pointer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

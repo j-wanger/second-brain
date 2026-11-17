@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/chromium-googlesource-com-chromium-src-main-docs-infra-cq-md.md",
+ "in_scope": true,
+ "summary": "Chromium's commit-queue doc and recipe code on separating change-caused test failures from flaky or pre-broken ones via same-config retry and a without-patch rerun.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Blame a change for a test failure only if the test failed twice with the change (original run plus a same-config retry) and passed when rerun without the change at tip of tree.",
+   "quote": "A suite fails the change only if a test failed twice with the patch and passed without it.",
+   "limits": null,
+   "candidates": [
+    "rerun-and-env-change-states",
+    "retry-counts-only-if-rerun-ran",
+    "retry-known-flakes-on-clean-machine",
+    "guarded-failed-part-rerun",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry the whole failed shard in the exact same configuration, never the failing test alone, because a test run alone often behaves differently.",
+   "quote": "the doc warns that retrying a failing test alone \"often produces different behavior\". So they retry the whole shard.",
+   "limits": null,
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "label-known-and-new-flakes",
+    "build-on-what-the-workspace-holds",
+    "stated-flake-and-failing-criteria",
+    "record-first-failure-before-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skipping retries and blaming the change when 5 or more suites fail gave 2.2% better p90 cycle time against 0.15% more false rejections.",
+   "quote": "if 5 or more suites fail, they skip retries and blame the change. The 5 came from a study: 2.2% better p90 cycle time against 0.15% more false rejections.",
+   "limits": "One study inside Chromium's CQ; method and sample not given in the note.",
+   "candidates": [
+    "unknown-diff-runs-the-suite",
+    "llm-review-resolution-below-human",
+    "single-run-comparison-error-rates",
+    "high-information-items-rank-better",
+    "recovery-prompt-did-not-help-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip the baseline comparison run when the change edits the test configuration the baseline would read, and never let an invalid baseline result exonerate a change.",
+   "quote": "the without-patch run is skipped when the change edits the test specs the builder reads. Invalid without-patch results never exonerate",
+   "limits": null,
+   "candidates": [
+    "named-guard-deletions",
+    "shadow-runs-on-live-sample",
+    "forced-skills-rarely-move-pass-rate",
+    "quick-suite-always-slow-tiers-by-path",
+    "finding-fingerprint-tuple"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop failures already flagged flaky by a history service before retrying, but still retry barely-flaky tests so the flaky label keeps being re-checked and does not drift.",
+   "quote": "failures already flagged flaky by the history service are removed before retry. Barely-flaky tests are still retried, so the label does not drift.",
+   "limits": null,
+   "candidates": [
+    "retry-ten-times-to-label-flakes",
+    "quarantine-still-runs-and-prints",
+    "crashes-never-forgiven-by-retry",
+    "effort-changes-model-habit",
+    "unlabelled-flakes-inflated-recall"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Exonerating a change whenever the baseline run shows any non-pass lets a change that turns an occasionally flaky test into a constant failure land unblamed.",
+   "quote": "Exonerating on any non-pass at main. A change that turns a 5% flaky test into a constant failure would pass.",
+   "limits": "The note author's analysis of Chromium's loose exoneration rule, not a measured case.",
+   "candidates": [
+    "flaky-detectors-fell-to-constant",
+    "exit-code-precedence-over-parsed-results",
+    "coverage-selection-misses-import-time-code",
+    "repeat-new-tests-before-merge",
+    "rerun-and-env-change-states"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run tests that are new to the flakiness history many times before trusting them: 20 runs each, at most 40 sampled tests, in 20-minute shards.",
+   "quote": "tests new to history run 20 times, at most 40 sampled tests, 20-minute shards.",
+   "limits": null,
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "shared-seed-world-failed-many-prs",
+    "dry-run-rule-over-history",
+    "shadow-full-suite-for-selector",
+    "repeat-new-tests-before-merge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Admit a check to the pre-merge gate only if it catches enough real failures and fits the cycle-time budget; a check that fails once every couple of weeks is not worth its cost.",
+   "quote": "a builder joins the queue only if it catches enough failures. Median cycle must stay under 40 minutes, p90 near an hour.",
+   "limits": null,
+   "candidates": [
+    "forecast-then-admit-budget",
+    "one-gate-two-callers",
+    "critic-hook-fails-open",
+    "suite-gate-gold-base-bound-mutants",
+    "check-builds-cleanly-not-matches-copy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Automatic retries let flaky tests land: Chromium's tip of tree carries about 20,000 unique flaky tests.",
+   "quote": "Chromium's commit queue must block regressions while tip of tree carries about 20,000 unique flaky tests",
+   "limits": "Count from the doc; no breakdown of how many entered through retries.",
+   "candidates": [
+    "flaky-tests-also-reveal-faults",
+    "fault-tests-lack-flake-history",
+    "few-reruns-miss-flakes",
+    "unique-kills-add-no-coverage",
+    "isolation-hides-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Offer opt-in deeper pre-merge checks for risky changes, and print the footer that enables them in failure summaries.",
+   "quote": "CI-only tests run before submit on request, and failure summaries print the footer that enables them. \"Mega CQ\" runs everything for risky changes.",
+   "limits": null,
+   "candidates": [
+    "one-gate-two-callers",
+    "propagate-invalidation",
+    "pre-action-checklist",
+    "aggregate-denials-into-policy-proposals",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reuse a passing build result across trivial rebases for up to 800 commits or 24 hours instead of rerunning it.",
+   "quote": "a pass is reused across trivial rebases for up to 800 commits or 24 hours.",
+   "limits": null,
+   "candidates": [
+    "build-on-what-the-workspace-holds",
+    "reuse-pass-only-at-identical-inputs",
+    "fix-the-class-at-a-shared-point",
+    "pin-every-input-to-a-commit",
+    "score-removal-by-false-removal-and-retention"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,174 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-17724.md",
+ "in_scope": true,
+ "summary": "Paper and code for Sauron, a verifier that admits an agent-run criterion only on evidence atoms whose locators resolve and are checked mechanically or by an isolated checker.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A verifier of agent runs should accept a claim only after reading its source in state or trace, never because the agent said it was done; unresolved criteria count as unmet.",
+   "quote": "\"State is the source of truth.\" \"Never award a criterion solely because the agent claimed it was done.\"",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "fork-state-per-stage",
+    "spend-before-the-run",
+    "verifier-blocked-false-done",
+    "done-signal-never-read",
+    "audit-loop-exits-from-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each claim becomes an atom of closed type with a locator; the atom is rejected at propose time if the locator does not resolve, then checked mechanically or by an isolated LLM seeing only claim and cited slice.",
+   "quote": "Admission happens at propose time (`EvidenceStore.propose`). The locator must resolve, or the atom is rejected.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "keep-detectors-out-of-the-objective",
+    "induce-routines-from-successes",
+    "rejection-blocks-repeat-without-new-evidence",
+    "facts-from-evidence-shapes",
+    "strict-parse-typed-error-fallback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Canonical-claim rule: a mechanical check certifies a claim only when the claim text equals the exact fact the check proves; any extra clause goes to the slower checker.",
+   "quote": "a mechanical check certifies a claim only when its text equals the exact fact the check proves (`canonical_deterministic_claims`). Any extra clause falls through to the LLM checker.",
+   "limits": null,
+   "candidates": [
+    "score-decisions-as-made",
+    "refine-to-green-overfits",
+    "write-provenance-gate",
+    "input-controls-stopped-faults",
+    "triage-doc-lines-after-enforcing",
+    "abstaining-mechanical-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed: a criterion still open at budget end is unmet with reason evidence_missing; an unparseable checker reply counts as rejection.",
+   "quote": "A criterion still open at budget end becomes unmet with `evidence_missing`.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "grader-surfaces-uncertainty",
+    "limits-outside-the-agent",
+    "cumulative-coverage-floor-diet",
+    "unmet-list-every-step",
+    "missing-verdict-pauses-not-rejects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sauron reached F1 0.96 versus 0.92 for the best baseline on 2,586 human-labelled criteria at 23% lower cost.",
+   "quote": "F1 is 0.96 against 0.92 for the best baseline on 2,586 human-labelled criteria, at 23% lower cost.",
+   "limits": "one agent, one domain, an internal corpus",
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "attribute-by-run-boundary",
+    "promote-loosely-select-at-the-end",
+    "unregularized-search-overfit-evolve-set",
+    "anchor-gated-evaluator-replacement",
+    "review-tools-union-beats-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 637 paired faulty and clean runs, detection was 0.97 with 0.02 false alarms versus 0.74 and 0.07 for the best full-trace baseline; reordering faults were weakest at 0.69.",
+   "quote": "On 637 paired faulty and clean runs across 13 fault families, detection is 0.97 and false alarms 0.02. The best baseline given the full trace scores 0.74 and 0.07. Reordering faults were the weakest family, at 0.69.",
+   "limits": "one agent, one domain, an internal corpus",
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "share-full-traces-between-agents",
+    "scanner-misses-from-silent-skips",
+    "secret-hook-blocks-mostly-false-alarms",
+    "subcommand-parser-cut-false-blocks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablations: removing the trace cost 0.15 F1, removing claim verification 0.03, removing mechanical checks zero.",
+   "quote": "Ablations (section 6.1): no trace cost 0.15 F1; no claim verification 0.03; no mechanical checks zero.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "evaluate-memory-over-time",
+    "memory-fit-for-use",
+    "review-guidelines-mattered-most",
+    "harness-library-ablation",
+    "file-selection-outweighed-the-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 62 of 65 disagreements with human labels, the dispute was how to read the criterion, not the evidence.",
+   "quote": "In 62 of 65 disagreements with humans, the dispute was how to read the criterion, not the evidence.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "separate-retrieval-from-use",
+    "grader-surfaces-uncertainty",
+    "two-sided-spec-score-caught-real-bugs",
+    "erosion-rose-in-most-trajectories",
+    "ordered-sign-test-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test each mechanical verification shortcut on held-out real cases before keeping it; one was reverted after 2 false positives in 18.",
+   "quote": "Code comments show each mechanical shortcut tested on held-out real atoms. One was reverted after 2 false positives in 18.",
+   "limits": null,
+   "candidates": [
+    "memory-fit-for-use",
+    "holdout-matches-the-claim",
+    "many-comparisons-inflate-the-best",
+    "place-checks-by-false-positive-bar",
+    "artifact-retrieval-survived-hardening",
+    "judged-false-positives-often-real"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a proposed check on paired faulty and clean runs, as detection minus false alarms, so it must earn its place on both.",
+   "quote": "Run the proposed stop checks on both. Score detection minus false alarms. A check must earn its place on both.",
+   "limits": "proposed application, not measured by the note",
+   "candidates": [
+    "selective-repair",
+    "small-n-needs-exact-intervals",
+    "obligations-before-prohibitions",
+    "per-check-run-log",
+    "scanner-misses-from-silent-skips",
+    "yield-per-mutation-instruction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Stop asking workers for claims a tool can produce; have the tool record receipts (commit, command, exit code) instead of checking the worker's report.",
+   "quote": "do not check the builder's report. Replace its claims. The launcher records the tip, each check command and its exit code.",
+   "limits": "inferred application",
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "note-what-the-record-lacks",
+    "hand-notes-hold-what-rarely-changes",
+    "run-log-as-git-notes",
+    "planner-worker-handoff",
+    "step-saved-with-event-stateless-workers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Authors say the verifier as RL reward is untested against a policy tuned to fool it.",
+   "quote": "The RL-reward framing; the authors say it is untested against a policy tuned to fool the verifier.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "learn-the-context-policy",
+    "match-compute-to-difficulty",
+    "prm-search-exploits-verifier",
+    "sealed-verifiers-held-against-exploits",
+    "judge-cascade-with-untrusted-capabilities"
+   ]
+  }
+ ]
+}

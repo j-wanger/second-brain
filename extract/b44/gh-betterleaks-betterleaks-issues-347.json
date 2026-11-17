@@ -1,0 +1,102 @@
+{
+ "source": "notes/items/gh-betterleaks-betterleaks-issues-347.md",
+ "in_scope": true,
+ "summary": "betterleaks issue asking for distinct exit codes for findings versus tool error, plus a merged PR whose hook mode skipped malformed input and reported a clean scan.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A check must distinguish 'ran and found a problem' from 'did not run'; if both share an exit code, a gate that keeps failing correctly hides a checker that stopped working.",
+   "quote": "a gate that keeps failing \"correctly\" hides a scanner that stopped scanning.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "scan-error-reads-no-leaks",
+    "unparseable-output-is-error-not-zero",
+    "stale-test-command-ran-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a checker distinct, documented and tested exit codes: 0 clean, 2 findings, 1 error.",
+   "quote": "The proposal is 0 clean, 2 findings, 1 error, documented and tested.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "masked-failure-reason-signature",
+    "verdict-from-exit-code",
+    "fail-level-on-reported-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the checker write a report state (complete or incomplete), and have wrappers treat a missing report as 'did not run'.",
+   "quote": "So a wrapper must treat a missing report as \"did not run\".",
+   "limits": null,
+   "candidates": [
+    "reread-before-each-write",
+    "incomplete-candidate-blocks-batch",
+    "hook-pins-checker-path",
+    "grade-removal-incomplete-vs-invalid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook mode that skipped unparseable input lines with continue, then logged no commits and exited 0, made malformed input read as a clean scan.",
+   "quote": "So malformed hook input reads as a clean scan.",
+   "limits": "Read from the patch, not run.",
+   "candidates": [
+    "guard-dead-after-strict-reparse",
+    "scan-error-reads-no-leaks",
+    "range-scan-silent-scope-gaps",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrappers should call the checker in process or read its exit status directly, never pipe it through another command that can mask the code.",
+   "quote": "Call `runLeakScan` in process, or `spawnSync` and read `status` directly. Never pipe the scanner through another command.",
+   "limits": null,
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "stale-test-command-ran-nothing",
+    "exit-cuts-piped-output",
+    "verification-evidence-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed on malformed input: an unparseable line or invalid id exits with an error code instead of being skipped.",
+   "quote": "a malformed line or non-hex id exits 2. Do not skip it.",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "guard-fails-closed",
+    "report-unfiltered-pass",
+    "exit-codes-split-terminal-from-broken"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In a mutation or test ledger, record a crashed run as 'did not run', its own state, not as a failure that counts as a kill.",
+   "quote": "The ledger should still record \"did not run\" as its own state, like `scan.state`, not as a kill.",
+   "limits": "Inferred.",
+   "candidates": [
+    "catch-needs-assertion-failure",
+    "repeat-runs-cut-unknown-mutants",
+    "per-bug-kill-record"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not parse log text to tell outcomes apart; exit codes or structured report state are the stable contract.",
+   "quote": "Parsing log text to tell outcomes apart; the issue rightly calls it an unstable contract.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "harness-writes-progress-block",
+    "unparseable-output-is-error-not-zero",
+    "recovery-note-after-compaction"
+   ]
+  }
+ ]
+}

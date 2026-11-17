@@ -1,0 +1,129 @@
+{
+ "source": "notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md",
+ "in_scope": true,
+ "summary": "Dropbox's 2019 post on Athena, an automated system that detects flaky tests, quarantines them and identifies breaking commits, with notes from a Facebook GTAC talk.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mark a test noisy when it fails more than once within a few hours post-submit; ignore it in pre-submit so unrelated authors are not blocked, but keep it counting toward post-submit status.",
+   "quote": "A test failing more than once within a few hours post-submit becomes \"noisy\": cause unknown. Noisy tests are ignored in pre-submit, so unrelated authors are not blocked.",
+   "limits": null,
+   "candidates": [
+    "quarantine-still-runs-and-prints",
+    "probation-for-new-checks",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect flakes by rerunning on a commit where the test passed before; a flip across several hosts means quarantine; suspected environment failures rerun on the latest all-green commit.",
+   "quote": "Rerun on a commit where the test passed before; a flip across several hosts means quarantine. Suspected environment failures (date, month end) rerun on the latest stable commit, where all tests passed.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "same-commit-group-flake-label",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find a breaking commit by walking back to the last pass, bisecting candidates, running the suspect ten times, then confirming a pass on the stable commit.",
+   "quote": "Walk back to the last pass, bisect the candidates, run the last one ten times, then confirm a pass on the stable commit.",
+   "limits": "Bisect suits many commits between runs; with CI on every push the last change is the only candidate.",
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "One pass after a fail at the same commit already proves nondeterminism; ten reruns only prove a consistent break, so a single rerun suffices to classify a flake.",
+   "quote": "One pass after a fail at the same commit proves nondeterminism. Ten only prove a consistent break, and a red rerun already blocks.",
+   "limits": "Athena chose up to ten retries after experimentation.",
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "non-flaky-label-needs-sized-reruns",
+    "few-reruns-miss-flakes",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After Athena, quarantines doubled within months and manual quarantining ended; rate-limiting Selenium to once per ten minutes shrank the cluster about 8%.",
+   "quote": "Quarantines doubled within months and manual quarantining ended. Rate-limiting Selenium to once per ten minutes shrank the cluster about 8%.",
+   "limits": "The post never says how a test leaves quarantine.",
+   "candidates": [
+    "test-line-ratchet-grants-piled-up",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Inaccurate notifications train people to ignore them, and automatic decisions end arguments; an opaque bot invites doubt about whether it does anything.",
+   "quote": "Inaccurate notifications train people to ignore them. Automatic decisions end arguments. An opaque bot earned \"is it actually doing anything?\".",
+   "limits": null,
+   "candidates": [
+    "secret-hook-blocks-mostly-false-alarms",
+    "scanner-misses-from-silent-skips",
+    "topic-word-scanner-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post a failure report only after a rerun; the rerun result chooses between filing an issue and recording a flake, avoiding false alarms.",
+   "quote": "Post only after the rerun.",
+   "limits": null,
+   "candidates": [
+    "rerun-failures-on-same-code",
+    "record-which-rerun-turned-green",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a test first flakes on a commit that changed it or code it spawns, label it a breakage candidate, since a green rerun can hide a race the change introduced.",
+   "quote": "A green rerun can hide a race the latest land added. Inferred check: when a file first flakes on a commit that changed it, or code it spawns, label it a breakage candidate.",
+   "limits": "Inferred.",
+   "candidates": [
+    "label-flake-by-changed-code-coverage",
+    "wrong-fix-failed-the-streak"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Quarantine needs an exit rule; without one the quarantined pile grows.",
+   "quote": "The post never says how a test leaves quarantine, while quarantines doubled.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "known-failures-with-retire-when",
+    "quarantine-still-runs-and-prints"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stress-run new tests several times before they can block others; flakiness can come from production code, not only the test.",
+   "quote": "New tests are stress-run before they can block others.",
+   "limits": "From an unverified third-party summary of a Facebook talk.",
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "repeat-new-tests-before-merge",
+    "probation-for-new-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before scoring, run each generated test several times against correct implementations and drop tests that flip, so a flaky test is not counted as a catch.",
+   "quote": "run each generated test a few times against both correct implementations and drop tests that flip before scoring.",
+   "limits": "Inferred.",
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "filter-suite-before-mutation-score"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Athena does not auto-revert breaking commits and messages the author instead, because a broken post-submit result does not block pre-submit.",
+   "quote": "No auto-revert. Athena messages the author and owning team.",
+   "limits": "The note argues revert-first is right where a red main blocks all landing.",
+   "candidates": []
+  }
+ ]
+}

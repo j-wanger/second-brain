@@ -1,0 +1,62 @@
+{
+ "source": "notes/items/gh-mikepenz-action-junit-report.md",
+ "in_scope": true,
+ "summary": "Study of action-junit-report's retry dedupe and flaky table, as a source for a per-file flake-labeling rule.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Label flakes by merging repeated test results under a key (name, class, file): fail then pass is a flake, fail every time is a real failure; report flaky separately from failed.",
+   "quote": "A file that fails on attempt 1 and passes on attempt 2 is a flake. A file that fails on both is a real red.",
+   "limits": null,
+   "candidates": [
+    "same-commit-group-flake-label",
+    "rerun-failures-on-same-code",
+    "half-pass-earns-flake-mark",
+    "suite-run-three-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay three fixture shapes against a flake labeler: fail then pass, fail then fail, and the same name under a different class or file.",
+   "quote": "Fixtures in `test_results/flaky_retries/` cover three shapes: all attempts fail, success first then failures, and the same test name in a different class or file.",
+   "limits": null,
+   "candidates": [
+    "near-identical-pair-fixture"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A retry that turns a red into green must always write a flake record; the action turns red to green while recording the failure only in an opt-in table, so a flake can vanish.",
+   "quote": "`check_retries` turns a red into a green at test level, and the record of the failure appears only in the opt-in flaky table.",
+   "limits": "the vanishing case is inferred from code, not verified by running",
+   "candidates": [
+    "record-which-rerun-turned-green",
+    "record-first-failure-before-retry",
+    "flake-record-keeps-messages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The action's retried output is not a flake count: it includes tests that failed every time and excludes Surefire flakyFailure cases.",
+   "quote": "`outputs.retried` is not a flake count. It includes tests that failed every time.",
+   "limits": "inferred from code",
+   "candidates": [
+    "stated-flake-and-failing-criteria",
+    "retry-ten-times-to-label-flakes",
+    "unlabelled-flakes-inflated-recall",
+    "quarantine-still-runs-and-prints"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A per-run report sees only the latest attempt, so it cannot detect flakes across separate re-run attempts.",
+   "quote": "It cannot see across attempts. In a GitHub re-run, the action sees only attempt 2's XML.",
+   "limits": null,
+   "candidates": [
+    "first-attempt-and-twin-runs",
+    "step-monitor-synthetic-score-collapsed",
+    "record-which-rerun-turned-green"
+   ]
+  }
+ ]
+}

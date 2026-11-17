@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/cs-gmu-edu-winglam-publications-2020-lametal20issre-pdf.md",
+ "in_scope": true,
+ "summary": "Lam et al. (ISSRE 2020) rerun 26 Java modules 4,000 times each to measure flaky-test failure rates, streaks, order dependence and isolation effects, plus the note author's recomputation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Flaky tests had mean failure rate 2.7%, median below 0.5%; 87.8% never failed more than 5 times in a row and 90.6% never more than 7, though seven order-dependent tests failed 100 in a row.",
+   "quote": "mean failure rate 2.7%, median below 0.5%. 87.8% of tests never failed more than 5 times in a row; 90.6% never more than 7.",
+   "limits": "26 Java Maven modules, 107 flaky tests, back-to-back runs on one VM per batch can inflate streaks.",
+   "candidates": [
+    "retry-ten-times-to-label-flakes",
+    "benchmark-graders-faulty",
+    "flake-fixes-add-condition-waits",
+    "randomize-and-rerun-each-in-ci",
+    "flaky-tests-fail-in-groups"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "70 of 98 flaky tests had significantly different failure rates across test orders, so detection should run more orders with fewer runs each.",
+   "quote": "70 of 98 tests had significantly different failure rates across orders. Guideline: run more orders with fewer runs each.",
+   "limits": null,
+   "candidates": [
+    "repeat-new-tests-before-merge",
+    "throttling-exposes-hidden-flakes",
+    "same-commit-group-flake-label",
+    "loops-regress-passed-units",
+    "coverage-flake-labels-accurate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Run alone, only 50 of 107 flaky tests ever failed; of those 50, 28 failed more often alone (median +7.4 points, max +67.4). 57 never failed alone in 4,000 runs.",
+   "quote": "alone, only 50 of the 107 tests ever failed. Of those 50, 28 failed more often alone (median +7.4 points, max +67.4).",
+   "limits": "Java projects; rates differ by isolation in both directions.",
+   "candidates": [
+    "isolation-hides-flakes",
+    "group-tests-by-failing-run-set",
+    "few-tests-ever-catch-breaks",
+    "few-reruns-miss-flakes",
+    "obsolete-tests-outlive-their-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Whole-suite reruns reproduce at least 82% of flaky failures within 2 reruns; running the test alone needs 5 reruns to reach 82%.",
+   "quote": "The \"at least 82% within 5 reruns\" figure is the alone case; whole-suite reruns reach 82% within 2.",
+   "limits": null,
+   "candidates": [
+    "few-reruns-miss-flakes",
+    "reproduce-flake-under-load",
+    "non-flaky-label-needs-sized-reruns",
+    "most-ci-reruns-were-flaky",
+    "exact-power-table-before-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "5.4% of suite runs had a flaky failure on average; in 21% to 57% of suites with several flaky tests, the flaky tests failed together.",
+   "quote": "5.4% of suite runs had a flaky failure, averaged over modules. In 21% to 57% of suites with several flaky tests, the flaky tests failed together.",
+   "limits": null,
+   "candidates": [
+    "benchmark-graders-faulty",
+    "reduced-suites-miss-real-failures",
+    "unknown-diff-runs-the-suite",
+    "coverage-flake-labels-accurate",
+    "flaky-tests-fail-in-groups"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recomputed: 63 of 107 flaky tests (58.9%) never failed twice in a row; red suite runs were followed by green at median 100%, mean 87.4% per module; three of 25 modules sat at 0% to 25%.",
+   "quote": "63 of 107 tests (58.9%) never failed twice in a row.",
+   "limits": "Note author's recomputation; same-VM back-to-back runs; the outlier modules had a port leak, order dependence or a dubbo module.",
+   "candidates": [
+    "flaky-tests-fail-in-groups",
+    "repeat-and-shuffle-suite",
+    "tests-pass-gate-runs-suite",
+    "isolation-hides-flakes",
+    "coverage-deps-include-mocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove a flaky-test fix by inserting a delay that makes the test fail every time, then showing the fix passes, instead of about 300 clean runs for a 1% flake.",
+   "quote": "A 1% flake needs about 300 clean runs for 95% confidence. The authors' cheaper route: insert a delay that makes the test fail every time, then show the fix passes.",
+   "limits": null,
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "flag-only-feedback-still-overfits",
+    "wait-on-produced-state",
+    "prune-by-chance-still-hidden",
+    "label-known-and-new-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observed flaky-test root causes: a 1,500 ms timeout passing only after earlier tests warm the JIT, shared thread caches, a port pool leaked through /tmp files, a 95-second hourly failure window, missed thread notify.",
+   "quote": "a 1,500 ms timeout that passes only after earlier tests warm the JIT, shared thread caches, a port pool leaked through /tmp files, a 95-second failure window each hour, and missed thread notify.",
+   "limits": null,
+   "candidates": [
+    "second-label-missed-by-readers",
+    "pass-set-diff",
+    "per-test-file-temp-folder",
+    "flaky-tests-fail-in-groups",
+    "report-co-failing-tests-together"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Green on rerun is not harmless: a flake can hide a real race, and a commit that removed a sleep to speed up tests made them flakier.",
+   "quote": "A flake can hide a real race (inferred); in one module, a \"Speed up tests\" commit removed a sleep and made tests flakier.",
+   "limits": null,
+   "candidates": [
+    "wrong-fix-failed-the-streak",
+    "first-attempt-green-rate",
+    "randomize-and-rerun-each-in-ci",
+    "record-which-rerun-turned-green",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Label a test that fails twice in a row at the same commit as a probable real failure, not a flake, since most flaky tests never fail twice running.",
+   "quote": "Record \"red twice at one commit\" as its own label. Treat it as a probable real failure, not a flake.",
+   "limits": "Note author's inference from the streak data.",
+   "candidates": [
+    "same-commit-group-flake-label",
+    "label-flake-by-changed-code-coverage",
+    "breaks-repeat-flakes-do-not",
+    "rerun-failures-on-same-code",
+    "unlabelled-flakes-inflated-recall"
+   ]
+  }
+ ],
+ "none_reason": null
+}

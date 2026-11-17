@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-gotestyourself-gotestsum.md",
+ "in_scope": true,
+ "summary": "A study of gotestsum's rerun-failed-tests feature and the guards meant to stop a rerun from turning a real break green.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before rerunning failed tests, abort on build errors, an exit code above 1, or a suspected panic (always on, since a panic means some tests never ran), and run the check again after every rerun.",
+   "quote": "The panic guard is always on, because a panic means some tests never ran.",
+   "limits": null,
+   "candidates": [
+    "coverage-from-the-trace",
+    "retry-counts-only-if-rerun-ran",
+    "rule-in-the-cache-key",
+    "retry-only-cited-error-codes",
+    "env-barriers-in-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A count gate skips the rerun and reports red when leaf failures exceed a maximum (default 10).",
+   "quote": "If the count exceeds `--rerun-fails-max-failures` (default 10), it reports the first run red with no rerun.",
+   "limits": "The code gives no reason for 10.",
+   "candidates": [
+    "breaks-repeat-flakes-do-not",
+    "retry-known-flakes-on-clean-machine",
+    "retry-only-cited-error-codes",
+    "group-failures-by-first-line",
+    "exact-power-table-before-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep every attempt in the record and write one line per rerun test, such as 'pkg.Test: 3 runs, 1 failures', so a green-on-rerun is never silent.",
+   "quote": "`--rerun-fails-report <file>` writes one sorted line per rerun test: `pkg.Test: 3 runs, 1 failures`.",
+   "limits": null,
+   "candidates": [
+    "record-which-rerun-turned-green",
+    "tests-pass-gate-runs-suite",
+    "rerun-failures-on-same-code",
+    "non-flaky-label-needs-sized-reruns",
+    "few-reruns-miss-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A subtest calling FailNow on its parent stops its siblings; the rerun tool reruns only the failures it saw and exits 0 while reporting 3 failures, missed by its incomplete-run guard.",
+   "quote": "gotestsum reruns only the failures it saw and exits 0 under \"DONE 2 runs, 9 tests, 3 failures\". The incomplete-run guard misses this signal.",
+   "limits": null,
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "retry-counts-only-if-rerun-ran",
+    "swe-bench-passes-leak-or-weak",
+    "verifier-gain-from-context-not-provider",
+    "flag-passes-that-hit-stubs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A user saw race and goroutine-leak failures always pass on rerun, suspected to come from a neighbouring test absent when a test runs alone.",
+   "quote": "a user saw race and goroutine-leak failures always pass on rerun. The maintainer suspected a neighbouring test's leak, absent when a test runs alone.",
+   "limits": "Unconfirmed: the posted log showed no rerun.",
+   "candidates": [
+    "isolation-hides-flakes",
+    "diff-filter-scope",
+    "interaction-contrast",
+    "open-output-over-multiple-choice",
+    "self-inflicted-retry-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Summaries showing failures while the exit code is 0 'eroded the trust' of one team; the maintainer advises posting the rerun report.",
+   "quote": "#423 and #281: summaries show failures while the exit code is 0; one team said this \"eroded the trust\".",
+   "limits": null,
+   "candidates": [
+    "exit-zero-hides-provider-failure",
+    "record-first-failure-before-retry",
+    "bounded-jittered-retry",
+    "retry-only-on-the-cause",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Taking the exit code from the last attempt alone lets a pass hide the red, and each extra rerun attempt turns more real low-rate failures green.",
+   "quote": "Exit code from the last attempt alone. It lets a pass hide the red.",
+   "limits": null,
+   "candidates": [
+    "half-pass-earns-flake-mark",
+    "retry-known-flakes-on-clean-machine",
+    "retry-only-on-the-cause",
+    "flaky-builds-shipped-more-crashes",
+    "unexecutable-hooks-went-unseen"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one project, all 58 first-attempt file failures since 2026-10-08 passed on rerun.",
+   "quote": "Run 5 found all 58 first-attempt file failures since 2026-10-08 passed on rerun",
+   "limits": "One project's CI; no split of real vs flaky.",
+   "candidates": [
+    "stated-flake-and-failing-criteria",
+    "rerun-failures-on-same-code",
+    "rerun-kind-not-count",
+    "precise-flake-classifier-missed-faults",
+    "pass-streak-accepts-flake-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun the whole leg on the same commit rather than the failed test alone, so neighbours stay and a pass is a fairer flake label.",
+   "quote": "A same-commit leg rerun keeps the neighbours, so a pass is a fairer flake label.",
+   "limits": "Inferred; rests partly on an unconfirmed issue.",
+   "candidates": [
+    "routing-description-train-split",
+    "harness-swap-flips-like-rerun",
+    "known-flake-pattern-table",
+    "scope-mutants-to-pure-logic",
+    "model-scaffold-interaction"
+   ]
+  }
+ ],
+ "none_reason": null
+}

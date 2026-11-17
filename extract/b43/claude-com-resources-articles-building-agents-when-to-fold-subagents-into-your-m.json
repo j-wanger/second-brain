@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md",
+ "in_scope": true,
+ "summary": "Anthropic post and companion kit arguing that folding specialist subagents into one agent loop often wins, with an audit rubric and small recorded runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "One agent loop, with skills for procedure and tools for hard limits, often beats a router over many specialist subagents: handoffs lose context, prompts accumulate conflicting rules, and evals cover parts, not the whole.",
+   "quote": "Handoffs lost context, prompts piled up conflicting rules, and evals covered parts, not the whole. The post argues one loop, with skills for procedure and tools for hard limits, often wins.",
+   "limits": "No quality or cost numbers in the post.",
+   "candidates": [
+    "poka-yoke-tool-arguments",
+    "note-is-a-bet",
+    "reminder-catalog-by-run-mode",
+    "rules-as-checks-beat-missable-prose",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A separate subagent context is earned only by large reads the caller does not need, parallel or independent work such as blind checking, or measured tool confusion; an owner, persona, long prompt or fixed steps do not earn one.",
+   "quote": "A separate context is earned only by reading tens of thousands of tokens the caller does not need, by parallel or independent work",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "benchmark-validity-rubric",
+    "threshold-wakes-the-agent",
+    "gate-writes-by-expected-lifespan",
+    "long-runs-mostly-context-replay"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool choice degrades past 30 to 50 tools.",
+   "quote": "tool choice degrades past 30 to 50 tools",
+   "limits": "Stated in the post without method or data.",
+   "candidates": [
+    "flat-skill-retrieval-degrades-with-size",
+    "event-driven-capped-reminders",
+    "decision-first-schema-locked-choice",
+    "long-prompt-worth-less-on-stronger-model",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort every prompt line five ways: procedure to a skill, hard limit into the tool, reference into a lookup, persona and older-model instructions deleted; give each rule moved into a tool one direct-call test.",
+   "quote": "Procedure goes to a skill, a hard limit into the tool, reference into a lookup. Persona and older-model instructions are deleted. A rule moved into a tool gets one direct-call test.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "cheapest-component-ladder",
+    "context-usage-readout",
+    "forked-review-agent",
+    "summary-ranks-below-rebuilt-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Change agent architecture one step per eval run, require an eval task on every chain a change touches, and read the routes taken, not only scores.",
+   "quote": "one change per eval run; no change without an eval task on every chain it touches; read routes, not only scores.",
+   "limits": null,
+   "candidates": [
+    "model-call-bridge-logs-every-call",
+    "evaluate-each-commit",
+    "mutation-reads-the-population",
+    "one-mistake-wrong-solutions",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail a check when a production chain has no eval task, and flag single-repetition pass/fail flips as possible noise when comparing runs.",
+   "quote": "fails when a production chain has no eval task. `compare.py` flags single-rep flips as possible noise.",
+   "limits": null,
+   "candidates": [
+    "count-per-task-when-seeds-share-noise",
+    "interleave-arms-in-one-batch",
+    "repeated-calls-predict-failure",
+    "one-mistake-wrong-solutions",
+    "before-after-none-skill-eval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Folding a returns subagent into the main loop went from 22/24 to 23/24 passes, latency 27.3 s to 19.4 s, model calls 152 to 116; a neighbouring task newly failed one rep; an as-tool change went 32/34 to 31/34.",
+   "quote": "The returns fold went from 22/24 to 23/24 passes, latency 27.3 s to 19.4 s, model calls 152 to 116.",
+   "limits": "One person, one model, two reps; the authors removed their findings and the note author tallied results.",
+   "candidates": [
+    "child-trace-left-out-of-count",
+    "stateless-subagents",
+    "skill-judge-failed-own-format",
+    "unbounded-compaction-retries-filled-disk",
+    "reproduce-flake-under-load"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One customer ran about 2x faster after folding subagents into one loop.",
+   "quote": "one customer ran about 2x faster",
+   "limits": "Single unnamed customer; no quality or cost numbers.",
+   "candidates": [
+    "exact-match-overstates-fabrication",
+    "not-useful-loop-kept-rate-low",
+    "fold-then-fuzzy-quote-check",
+    "extreme-mutation-cheap-but-coarse",
+    "fine-selection-slower-than-run-all"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound a reference agent loop with turn and token budgets, a batch cap, a required write gate, and a verifier that allows one retry before withholding the answer.",
+   "quote": "turn and token budgets, a batch cap, a required write gate, and a verifier allowing one retry before withholding the answer.",
+   "limits": null,
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "retry-only-failed-tests-with-caps",
+    "retry-only-on-the-cause",
+    "watched-honeypot-folder",
+    "completeness-query-before-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not restructure an agent system without an eval score; without one, the migration is a matter of opinion.",
+   "quote": "Without a score, a migration is a matter of opinion.",
+   "limits": null,
+   "candidates": [
+    "trajectory-span-checks",
+    "memory-can-raise-task-outcomes",
+    "nested-vm-sandbox",
+    "holdout-matches-the-claim",
+    "repo-activated-verify-tool"
+   ]
+  }
+ ],
+ "none_reason": null
+}

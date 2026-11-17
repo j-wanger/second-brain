@@ -1,0 +1,56 @@
+{
+ "source": "notes/items/gh-newren-git-filter-repo.md",
+ "in_scope": true,
+ "summary": "A study of git-filter-repo, a history rewriter built to make an irreversible rewrite hard to misuse, read for leak-scan and remediation lessons.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Before an irreversible operation, refuse unless deterministic preconditions hold (here: the repo looks like a fresh clone), with an explicit force override.",
+   "quote": "the tool refuses unless the repo looks like a fresh clone. It checks for one pack, one remote named origin, one reflog entry per ref, a clean tree, branches equal to origin, and one worktree.",
+   "limits": null,
+   "candidates": [
+    "view-before-patch-guard",
+    "guard-the-boundary-out-of-reach",
+    "precondition-held-in-tool-hook",
+    "admit-rule-into-gate-criteria"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A leak or identity scan must cover every surface where text lives: blob contents, file paths, commit and tag messages, author and committer identity, and ref names.",
+   "quote": "Identity lives on five separate surfaces, and each has its own flag.",
+   "limits": null,
+   "candidates": [
+    "guard-blind-to-metadata",
+    "email-push-block-tip-only",
+    "pre-push-range-scan",
+    "server-scan-coverage-gaps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rewriting public history does not remove a leaked secret: forks, clones and forge caches keep old objects, so only rotating the credential fixes it.",
+   "quote": "Forks, clones, `refs/pull/*` and cached commit pages keep old objects until GitHub acts. Only rotation fixes a credential.",
+   "limits": null,
+   "candidates": [
+    "gate-model-test-rewrite-by-code",
+    "rewrite-from-signature-bugs",
+    "scrub-history-abort-if-dirty",
+    "strip-rejected-calls-before-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify a remediation with the same matcher that blocks: case-sensitive literal replacements miss case variants the blocking scanner would catch.",
+   "quote": "A replace file of plain literals would miss case variants, so write `regex:(?i)` lines and judge the result with the scanner.",
+   "limits": null,
+   "candidates": [
+    "block-before-delete",
+    "one-to-one-finding-matching",
+    "verify-record-bound-to-tree-fingerprint",
+    "detector-change-only-adds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

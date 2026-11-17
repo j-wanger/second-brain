@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-agent-of-empires-agent-of-empires.md",
+ "in_scope": true,
+ "summary": "Agent of Empires, a Rust daemon, TUI and web app for supervising many coding agents, with ranked status evidence, expiring hook writes and rationed phone pushes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Determine agent status by a ranked vote of evidence rules (screen regions, hook status file), where the highest-priority match wins and live screen evidence outranks hook writes.",
+   "quote": "A rule names a state, a screen region, a priority and a matcher; the highest match wins",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "record-marks-own-completion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let status evidence expire: a running hook write counts strongly for 30 s, weakly up to 900 s, then not at all, because some turns end without a terminating hook.",
+   "quote": "count a `running` write strongly for 30 s, weakly up to 900 s, then not at all, because \"a turn that ends on a tool result fires no terminating hook\".",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "drop-stale-before-exposure",
+    "status-marker-on-settled-event"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ration notifications: require a state to dwell (5 s waiting, 2 s idle), a 60 s cooldown, silence while the user is active, and a re-read of state just before sending.",
+   "quote": "Waiting must hold 5 s, Idle or Error 2 s. A 60 s per-session cooldown follows each push.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "deferred-check-ins-with-cap",
+    "reread-before-injecting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort the session list by attention: waiting first, then error, unread promoted, snoozed or archived last.",
+   "quote": "The list sorts by attention",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce a slow CI leg's OS-specific failure class on the fast leg, such as pointing TMPDIR at a symlink, after a macOS-only bug broke main twice.",
+   "quote": "A macOS-only temp-symlink bug broke main twice, and the macOS leg runs only after merge, so the fast Linux leg now points `TMPDIR` at a symlink.",
+   "limits": null,
+   "candidates": [
+    "per-test-file-temp-folder",
+    "reproduce-flake-under-load",
+    "fix-the-class-at-a-shared-point"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Include the event name in CI concurrency groups so push, PR and merge-queue runs never cancel each other.",
+   "quote": "Concurrency groups include the event name, so push, PR and merge-queue runs never cancel each other",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Agent test rules: every test passes alone, pick the cheapest test that can catch the regression, no tests of constants or getters, table cases, no fixed sleeps.",
+   "quote": "every test passes alone; pick the cheapest test that can catch the regression; do not test constants or getters; use table cases in one test; no fixed sleeps.",
+   "limits": null,
+   "candidates": [
+    "one-test-per-belief"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tool for one person supervising many coding agents from laptop or phone, showing which agent needs attention.",
+   "quote": "One person runs many coding agents (Claude Code, Codex, pi and others) and needs to know which one wants them, from a laptop or a phone.",
+   "limits": null,
+   "candidates": []
+  }
+ ]
+}

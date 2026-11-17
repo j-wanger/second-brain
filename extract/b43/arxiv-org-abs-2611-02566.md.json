@@ -1,0 +1,97 @@
+{
+ "source": "notes/items/arxiv-org-abs-2611-02566.md",
+ "in_scope": true,
+ "summary": "CR-Bench-v2 paper scoring AI code-review agents by whether they hit a known defect per PR, alongside a usefulness rate, with multiple LLM judges.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge a code reviewer by whether it finds known defects, tracked separately from how useful or plausible its comments look; volume and plausibility are not detection.",
+   "quote": "Gemini Code Assist: 78% useful comments but 8.1% KDDR.",
+   "limits": null,
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "checks-judged-by-action",
+    "review-checks-correctness-not-need",
+    "review-ensemble-gain-raised-volume",
+    "invariants-and-controls-disjoint",
+    "grade-review-by-fix-outcome"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Best known-defect detection rate was about 33% (GPT-5.2 Reflexion 33.0, GPT-5-mini Reflexion 33.7); Gemini Code Assist had 78% useful comments but 8.1% KDDR.",
+   "quote": "best KDDR about 33% (GPT-5.2 Reflexion 33.0, GPT-5-mini Reflexion 33.7).",
+   "limits": "Python-only, 11 repos; SWE-Bench code likely in training data; one known defect per instance",
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "spec-guided-oracle-gain-capped",
+    "oracle-follows-buggy-code",
+    "mixed-outcome-subset-inflates-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A second 'find missed bugs' Reflexion pass beat single-shot on every backbone, significant in 8 of 12 backbone-judge pairs; gain 3 to 12 points, smallest on the strongest model.",
+   "quote": "Reflexion beat single-shot on every backbone, significant in 8 of 12 backbone-judge pairs.",
+   "limits": "no cost or latency reported; not significant on GPT-5.2",
+   "candidates": [
+    "select-changes-with-the-deployed-agent",
+    "curated-skills-raised-every-setup",
+    "edit-site-and-repeat-runs-ablation",
+    "union-of-cells-covers-more-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Second review pass: after the first review, prompt to find missed bugs while keeping prior valid issues.",
+   "quote": "a Reflexion pass whose prompt is \"find missed bugs\", keep prior valid issues",
+   "limits": "cost of extra pass not reported",
+   "candidates": [
+    "label-independent-of-compared-systems",
+    "grade-by-world-evidence",
+    "decouple-tests-from-reference",
+    "union-of-cells-covers-more-bugs",
+    "review-round-stop-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM judges agreed on direction but not level: GPT-5.4 gave 99.1% usefulness where DeepSeek gave 77.8% for the same comments; expert pairwise agreement was only 0.48 to 0.75.",
+   "quote": "Judges agree on direction but not level; GPT-5.4 gave 99.1% usefulness where DeepSeek gave 77.8% for the same comments.",
+   "limits": "60 human-labelled comments",
+   "candidates": [
+    "layer-coding-agreed-but-often-undetermined",
+    "judges-agree-two-thirds",
+    "injected-bugs-pass-as-historical"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare review strategies paired by instance within one judge, with permutation tests and bootstrap intervals, not absolute scores across judges.",
+   "quote": "Strategy comparisons are paired by instance with permutation tests.",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "small-gaps-need-intervals",
+    "small-n-needs-exact-intervals",
+    "geometric-mean-cost-ratio",
+    "stratified-bootstrap-over-runs",
+    "small-n-paired-clustered-undercover"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Seed review targets with planted bugs and match a hit deterministically when the finding names the planted file and a line inside the planted hunk, instead of an LLM judge.",
+   "quote": "A hit can be matched deterministically: the finding names the planted file and a line inside the planted hunk.",
+   "limits": "inferred to work for small modules",
+   "candidates": [
+    "planted-ground-truth",
+    "give-the-located-target",
+    "completeness-query-before-work",
+    "glob-table-review-dispatch",
+    "flag-only-fixable-introduced-bugs",
+    "retention-over-lifespan"
+   ]
+  }
+ ]
+}

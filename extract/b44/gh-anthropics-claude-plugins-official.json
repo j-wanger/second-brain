@@ -1,0 +1,89 @@
+{
+ "source": "notes/items/gh-anthropics-claude-plugins-official.md",
+ "in_scope": true,
+ "summary": "Code reading of Anthropic's hookify plugin, which turns natural-language 'don't do X' rulings into markdown rule files enforced by hooks, and its many defects.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Turn a natural-language ruling into a data record (event, matcher, warn or block, message) written by a slash command and re-read on every tool call, so it takes effect without restart.",
+   "quote": "A rule is one markdown file. A slash command writes it from a sentence or from frustration signals in the conversation. It takes effect on the next tool call.",
+   "limits": null,
+   "candidates": [
+    "precondition-held-in-tool-hook",
+    "rules-as-checks-beat-missable-prose",
+    "sort-rules-by-checker"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rulings delivered by a hook at the moment the matching action happens reach the model then, and so survive context compaction.",
+   "quote": "The words reach the model when the matching action happens, so they survive context compaction.",
+   "limits": "Inferred; nobody has measured which rulings were forgotten.",
+   "candidates": [
+    "precondition-held-in-tool-hook",
+    "rules-as-checks-beat-missable-prose",
+    "edit-time-guard-no-gain-over-prose",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "hookify's warn rules return only systemMessage, shown to the user, so the model never sees the warning; its denies omit the reason, so the model sees a deny without the rule text.",
+   "quote": "Warn rules return only `systemMessage`, which the docs call a \"Warning message shown to the user\". Claude never sees the warning",
+   "limits": "From reading code against docs and issues; not run.",
+   "candidates": [
+    "hook-crash-denies-timeout-allows",
+    "no-plugin-arm-flags-model-defaults",
+    "structured-validation-feedback",
+    "sort-rules-by-checker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook rule factory with no boundary tests accumulated 71 open issues; it drifts from the host's schema, and generated regexes never replayed against past commands invite false blocks.",
+   "quote": "71 open issues carry \"hookify\" in the title (gh api, 2026-11-09). A rule factory with no boundary tests drifts from the host's schema, and unreplayed generated regexes invite false blocks.",
+   "limits": null,
+   "candidates": [
+    "subcommand-parser-cut-false-blocks",
+    "secret-hook-blocks-mostly-false-alarms",
+    "block-stop-once-by-host-flag",
+    "scanner-misses-from-silent-skips"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One contract test per hook event, checking that the message reaches the model and that the payload field exists.",
+   "quote": "One contract test per hook event would have caught its worst defects: does the message reach the model, and does the payload field exist.",
+   "limits": "Inferred.",
+   "candidates": [
+    "behavior-contract-before-test",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "hookify's shipped require-tests rule checks that test words appear in the transcript, not that tests ran, and its not_contains regex alternation is compared literally so it always fires.",
+   "quote": "It also checks that test words appear in the transcript, not that tests ran.",
+   "limits": "From code reading; not run.",
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "self-written-evidence-passes-fabrication",
+    "expected-test-names-exactly-once",
+    "lint-task-image-for-test-leaks",
+    "one-trigger-one-action-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver a non-blocking reminder through PreToolUse additionalContext, which is added to the model's context, rather than a user-facing message.",
+   "quote": "The new part would be a non-blocking reminder through PreToolUse `additionalContext`, which the hooks docs say is added to Claude's context.",
+   "limits": null,
+   "candidates": [
+    "reminder-catalog-by-run-mode",
+    "compaction-reinjects-user-messages",
+    "seed-context-pilot",
+    "bounded-correction-rounds"
+   ]
+  }
+ ]
+}

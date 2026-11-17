@@ -1,0 +1,91 @@
+{
+ "source": "notes/items/gh-lemonadesaltbagel-veil.md",
+ "in_scope": true,
+ "summary": "Study of veil, a local proxy that pseudonymizes PII and secrets in coding-agent requests before they reach the model provider, with an outbound decoding guard and leak harness.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Replace real PII and secrets with deterministic HMAC pseudonyms in the original's shape before the request leaves, so prompt-cache prefixes stay byte-stable, and restore real values only in local tool calls.",
+   "quote": "They are deterministic, so prompt-cache prefixes stay byte-stable.",
+   "limits": null,
+   "candidates": [
+    "reviewer-without-secrets",
+    "loading-probe-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Redact every string in every request field by default rather than a known-field list, because agents send data in undocumented fields; a redaction error blocks the request.",
+   "quote": "Every string in every request field is redacted except a few config keys, because Claude Code sent the home directory in an undocumented field. A redaction error returns 502.",
+   "limits": null,
+   "candidates": [
+    "hook-crash-denies-timeout-allows",
+    "email-push-block-tip-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a second, structure-blind leak guard over the exact outgoing body that does not share the redactor's field list and also checks decoded views (base64, rot13, hex, reversal, escapes).",
+   "quote": "A second, structure-blind pass runs over the exact outgoing body (veil/guard.py). It deliberately does not share the redactor's field list.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Seed the redactor with known real values from the developer's own data (databases, fixtures, git authors) and match them exactly, including JSON-escaped, URL-encoded and NFD forms, before falling back to regex patterns.",
+   "quote": "Real values are seeded from the developer's own databases, fixtures, schema annotations and git history",
+   "limits": null,
+   "candidates": [
+    "known-flake-pattern-table"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors' first leak checker reported 15 of 20 bypasses contained; once it decoded every transform, only 9 were. They fixed the checker before the product.",
+   "quote": "The README says their first leak checker reported 15 of 20 bypasses contained. Once it decoded every transform, only 9 were. They fixed the checker before the product.",
+   "limits": "author's own runs, unverified",
+   "candidates": [
+    "swe-bench-passes-leak-or-weak",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The author's own runs report 0 leaks over 71 live requests and 21 of 21 bypasses contained.",
+   "quote": "Headline numbers are the author's own runs, unverified: 0 leaks over 71 live requests, 21 of 21 bypasses contained.",
+   "limits": "author's own runs, unverified",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code ignores a hook's rewritten output when its shape is wrong, so redaction in a hook fails open.",
+   "quote": "veil's own README says Claude Code ignores a hook's rewritten output when its shape is wrong, so hook redaction fails open.",
+   "limits": "reported by the project README, not verified in the note",
+   "candidates": [
+    "critic-hook-fails-open",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plant canary strings in hidden tests or mutants, then scan agent transcripts with plain, URL, JSON-escaped and base64 views; a hit is direct contamination evidence.",
+   "quote": "Plant canary strings in hidden mutants and holdout tests. Then scan the pi session transcript with plain, URL, JSON-escaped and base64 views.",
+   "limits": "the note's proposal, about 100 lines inferred, not built",
+   "candidates": [
+    "benchmark-canary-and-gated-posting",
+    "host-canary-outside-mounts",
+    "hidden-body-placeholders"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Audit lines name path, kind and token, never the secret value itself.",
+   "quote": "Audit lines name path, kind and token, never the value.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "unverified-list-never-gates"
+   ]
+  }
+ ]
+}

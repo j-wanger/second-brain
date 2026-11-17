@@ -1,0 +1,76 @@
+{
+ "source": "notes/items/gh-betterleaks-betterleaks-issues-383.md",
+ "in_scope": true,
+ "summary": "betterleaks issue claiming exit 0 on config-load failure, not reproduced by a commenter, pointing at wrapper masking as the real fail-open layer.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A claimed exit 0 on config-load failure was not reproduced: every config-load failure exited 1 across builds and six log levels; the likely cause is a wrapper masking the code, e.g. tee without pipefail.",
+   "quote": "Every config-load failure exited 1, across six log levels. Their leading explanation is a wrapper that masked the code, such as a pipe into `tee` without `pipefail`.",
+   "limits": "Cause inferred; reporter has not answered.",
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "masked-failure-reason-signature",
+    "logged-command-wrapper",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test the wrapper layer where fail-open happens: point the hook at stub checkers that exit 2 and then 1, and expect the push to fail both times.",
+   "quote": "Point it at a stub scanner that exits 2, then one that exits 1. Expect `git push` to fail both times.",
+   "limits": null,
+   "candidates": [
+    "logged-command-wrapper",
+    "exit-codes-split-terminal-from-broken",
+    "pre-push-range-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write hooks as exec of the checker with no pipe, no `|| true` and no `set +e`, so the caller reads the checker's own exit status.",
+   "quote": "Hook shape: `exec node <scanner> ...`, with no pipe, no `|| true` and no `set +e`.",
+   "limits": null,
+   "candidates": [
+    "verification-evidence-ledger",
+    "deny-piped-test-without-pipefail",
+    "per-attempt-receipt",
+    "closed-exit-status-set"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A checker that loads config or allowlists from the content it scans lets that content set its own exemptions; run the checker and its config from a trusted checkout.",
+   "quote": "v1 loads `.betterleaks.toml` or `.gitleaks.toml` from the scanned folder (`findConfigFile`), so scanned content can set its own allowlist.",
+   "limits": null,
+   "candidates": [
+    "hook-pins-checker-path",
+    "restore-config-from-trusted-base",
+    "perturb-to-confirm-eval-sees-element",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the process exit function injectable so tests can assert exit codes and the incomplete report state on failure.",
+   "quote": "v2 tests swap the exit function (`root.runtime.exit = func(code int) {...}`).",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "verdict-from-exit-code",
+    "harness-writes-progress-block",
+    "masked-failure-reason-signature"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A runner should refuse to record a result row unless the check exits 0, pinned by one test that breaks the check and expects no row.",
+   "quote": "The runner should refuse to write a ledger row on anything but 0. One test: break the check, expect no ledger row.",
+   "limits": null,
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "verification-evidence-ledger"
+   ]
+  }
+ ]
+}

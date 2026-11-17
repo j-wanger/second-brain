@@ -1,0 +1,80 @@
+{
+ "source": "notes/items/gh-prateekmedia-pi-hooks.md",
+ "in_scope": true,
+ "summary": "A study of pi-hooks, a pi extension pack with per-turn git checkpoints, LSP diagnostics fed back at agent end, and permission levels.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Checkpoint the worktree at each turn start without touching the real index or branch: temp GIT_INDEX_FILE, add all, write-tree, commit-tree, update-ref under a private ref.",
+   "quote": "It points `GIT_INDEX_FILE` at a temp index, runs `read-tree HEAD`, then `add --all` on tracked and filtered untracked paths. Then `write-tree`, `commit-tree`, and `update-ref refs/pi-checkpoints/<session>-turn-<n>-<ts>`.",
+   "limits": null,
+   "candidates": [
+    "hook-pins-checker-path",
+    "temp-index-tree-snapshot",
+    "fresh-clone-for-agent-replay",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before restoring a checkpoint, save a before-restore checkpoint so the restore itself can be undone.",
+   "quote": "It first saves a \"before-restore\" checkpoint.",
+   "limits": null,
+   "candidates": [
+    "diff-persistent-state",
+    "reread-before-each-write",
+    "trigger-snapshot-is-stale",
+    "explore-change-run-tree"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed compiler diagnostics back at agent end: skip aborted or errored runs, scope to files the agent touched, and deliver as one follow-up turn rather than a tool error.",
+   "quote": "Default mode runs on `agent_end`. It skips aborted or errored runs, and runs that are not idle or have pending messages.",
+   "limits": null,
+   "candidates": [
+    "cadence-diff-reviewer",
+    "lint-changed-lines-only",
+    "per-turn-reinjection-cost",
+    "reviewer-blind-outside-touched-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Counterexample of failing closed: a checkpoint error silently disables checkpointing, and a diagnostics timeout reads as clean.",
+   "quote": "A checkpoint error sets `checkpointingFailed` for the session with no notice. A diagnostics timeout reads as clean.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-gate-runs-suite",
+    "block-stop-once-by-host-flag",
+    "unknown-identity-read-as-reuse",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Whole-file diagnostics after an edit invite edits outside the brief because old errors trigger fix requests; compare against the base so the agent fixes only what it broke.",
+   "quote": "Old errors in a touched file trigger \"please fix\", which invites edits outside the brief.",
+   "limits": null,
+   "candidates": [
+    "reported-test-edits-against-diff",
+    "recovered-errors-count-as-failure",
+    "matched-frozen-agent-baseline",
+    "label-mutants-by-differential-outputs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A feedback hook that re-wakes the agent with no loop cap fires after every run that touched a file; only the agent ceasing to edit stops it.",
+   "quote": "No loop cap. The follow-up can fire after every run that touched a file.",
+   "limits": "Inferred from code.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "dedupe-feedback-by-signature",
+    "stop-reuse-at-first-input-mismatch",
+    "fresh-model-done-judge"
+   ]
+  }
+ ],
+ "none_reason": null
+}

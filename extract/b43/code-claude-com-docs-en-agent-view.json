@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/code-claude-com-docs-en-agent-view.md",
+ "in_scope": true,
+ "summary": "Claude Code docs page on agent view: a supervisor for background sessions with a closed state vocabulary, worktree isolation and delete safety.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Expose agent session status as one closed enum through one supported reader, and reserve 'blocked' for 'needs a human'; a finished turn reads 'done', never 'blocked'.",
+   "quote": "`blocked` means only \"needs you\"; a finished turn reads `done`, never `blocked`.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "deletion-manifest-for-reviewer",
+    "status-signals-labelled-by-source",
+    "closed-exit-status-set",
+    "lint-out-done-advice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Derive status signals (PR checks, review state) from tool output, not from the model's prose; model-written summaries are not a deterministic signal.",
+   "quote": "Colour comes from checks and review state, read from tool output, not the model's prose.",
+   "limits": null,
+   "candidates": [
+    "submission-checks-as-tool-output",
+    "status-signals-labelled-by-source",
+    "model-tests-rarely-failing-and-correct",
+    "search-replace-blocks-code-builds-diff",
+    "summaries-lost-behavior-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent session under a supervisor that restarts a process that exits unexpectedly, stops idle finished ones after about an hour, and resumes from the transcript after a recent shutdown.",
+   "quote": "It restarts a process that exits unexpectedly and stops a finished, unattached one after about an hour (pin keeps it).",
+   "limits": null,
+   "candidates": [
+    "question-card-resumes-session",
+    "multi-source-liveness",
+    "post-compaction-state-reinjection",
+    "extractive-checkpoint-before-compaction",
+    "budget-aware-auc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Move a dispatched agent into its own worktree before its first edit; on finishing it commits and pushes its branch, may open a draft PR, and never pushes main or merges.",
+   "quote": "a dispatched session moves into `.claude/worktrees/` before its first edit. On finishing it commits, pushes the branch, may open a draft PR, and never pushes main or merges.",
+   "limits": null,
+   "candidates": [
+    "prepush-guard-fails-open",
+    "review-remerge-diff",
+    "loop-guard-by-commit-title",
+    "instruction-file-edit-rules",
+    "agent-prs-overlap-and-conflict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make deletion refuse when there are unpushed commits, and let a second delete discard only what the refusal showed.",
+   "quote": "a delete refuses on unpushed commits; a second delete discards only what the refusal showed.",
+   "limits": null,
+   "candidates": [
+    "must-read-before-write-gate",
+    "over-deletion-despite-spans",
+    "delete-only-reflection-filter",
+    "deletion-ledger",
+    "strong-model-writes-frozen-harness"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Model-written status summaries in a session dashboard are convenience text, not a deterministic signal to gate on.",
+   "quote": "Haiku row summaries are model-written status, not a deterministic signal.",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "summaries-lost-behavior-signal",
+    "denied-reads-flag-contamination",
+    "self-injected-compaction-summaries",
+    "model-tests-rarely-failing-and-correct"
+   ]
+  }
+ ],
+ "none_reason": null
+}

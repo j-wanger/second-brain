@@ -1,0 +1,140 @@
+{
+ "source": "notes/items/gh-oven-sh-bun-blob-main-scripts-runner-node-ts.md",
+ "in_scope": true,
+ "summary": "A study of Bun's CI test runner script: retry-then-label flake handling, a hand-kept flaky list, narrow spawn retries and duration sharding.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Retry failing test files and label a fail-then-pass as flaky, but never forgive crashes, sanitizer errors or SIGKILL.",
+   "quote": "`isAlwaysFailure` (about line 3886) never forgives crashes, sanitizer errors or SIGKILL.",
+   "limits": null,
+   "candidates": [
+    "crashes-never-forgiven-by-retry",
+    "retry-only-unsent-requests",
+    "retry-counts-only-if-rerun-ran",
+    "pause-on-auth-and-quota-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a retry pass, report whether the file is a known listed flake or a new one, and rank new flakes higher.",
+   "quote": "A listed file passing on retry shows as \"flaky\"; an unlisted one as \"flaky-new\", ranked higher.",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "second-label-missed-by-readers",
+    "retry-known-flakes-on-clean-machine",
+    "retry-ten-times-to-label-flakes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Making a failure final for unlisted files was reverted after four days because it failed builds on main and PRs for flakes not yet on the list.",
+   "quote": "On Sep 3, #41204 made a failure final for unlisted files. Four days later Bun reverted it: \"that fails builds on main and PRs for flakes that are not on the list yet.\"",
+   "limits": null,
+   "candidates": [
+    "label-known-and-new-flakes",
+    "flaky-build-categories",
+    "flaky-tests-also-reveal-faults",
+    "fault-tests-lack-flake-history"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of the hand-kept flaky list removed 44 of 153 entries unseen in 500 builds and found two scripts blind to the new-flake label.",
+   "quote": "On Oct 13, #45137 removed 44 of 153 entries unseen in 500 builds. It found two scripts blind to \"flaky-new\". It admits a skipped test looks like a fixed one.",
+   "limits": "A skipped test looks like a fixed one, so unseen entries may be skipped rather than fixed.",
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "exceptions-retire-by-check",
+    "change-coupling-from-log",
+    "guard-first-skill-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retries plus a list that only labels, with no fix trigger, made red normal: over 100 flaky files, one flaking in 36 of 80 builds, and merged-PR builds usually reporting failed.",
+   "quote": "Bun carries over 100 flaky files; one flaked in 36 of 80 builds. Its own skill says merged-PR builds \"usually report failed because of flaky tests\".",
+   "limits": null,
+   "candidates": [
+    "loaded-by-relevance-share",
+    "flaky-list-from-base-commit",
+    "flaky-tests-hid-product-bugs",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerun a file that failed in a parallel batch alone; a pass alone classes it as an interference (parallel-mode) flake.",
+   "quote": "A file that fails in the parallel batch and then passes alone is reported as a parallel-mode flake",
+   "limits": null,
+   "candidates": [
+    "change-coupling-from-log",
+    "asymmetric-flake-rule",
+    "one-mutant-killed-needs-failing-count",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only on infrastructure errors where no test ran (spawn EBUSY or UNKNOWN), with growing waits, so a retry forgives nothing about the test.",
+   "quote": "retries only spawn errors EBUSY and UNKNOWN, up to five times with growing waits. No test ran, so nothing is forgiven.",
+   "limits": null,
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "retry-only-unsent-requests",
+    "agents-seldom-run-right-regressions",
+    "pause-on-auth-and-quota-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shard tests by bin-packing files longest first using committed per-platform median durations, so every shard computes the same split; new files cost the mean of their siblings.",
+   "quote": "bin-packs files, longest first, by committed per-platform median durations. Every shard computes the same split.",
+   "limits": null,
+   "candidates": [
+    "filter-after-sharding",
+    "busy-folder-was-a-leak",
+    "small-shards-localize-failures",
+    "wait-on-produced-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A generator refuses to write output far smaller than expected (here under 1,000 paths) as a floor against truncated runs.",
+   "quote": "takes a median of five builds, and refuses to write under 1,000 paths.",
+   "limits": null,
+   "candidates": [
+    "evaluator-agent-read-not-ran",
+    "test-writing-injector-gamed-reward",
+    "must-read-before-write-gate",
+    "weak-suites-small-and-shape-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A committed generated durations table drifted: header ten weeks old and 511 of 7,749 entries were round thousands, 504 of them under aot/, likely hand guesses.",
+   "quote": "Yet 511 of 7,749 entries are round thousands, 504 of them under `aot/`. Inferred: feature PRs added guesses by hand.",
+   "limits": "Cause (hand guesses) is inferred.",
+   "candidates": [
+    "hand-notes-hold-what-rarely-changes",
+    "draft-generated-output-in-ci-summary",
+    "generated-files-drove-lane-conflicts",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A substring-matched quarantine file is dangerous: one entry silently deletes a whole file's coverage on matching platforms.",
+   "quote": "`test/expectations.txt` warns that one entry silently deletes a whole file's coverage on matching platforms.",
+   "limits": null,
+   "candidates": [
+    "exceptions-retire-by-check",
+    "known-failures-with-retire-when",
+    "skip-rules-hid-tests",
+    "tracer-change-broke-per-test-attribution"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,159 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-32578.md",
+ "in_scope": true,
+ "summary": "Single-case study of one repo's rules for AI coding agents: failure ledger, rule growth, LLM drift audit and counterfactual replay to test if lessons still matter.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agent rule text grew add-only: AGENTS.md went 916 to 3,543 words in 14 days; a size cap moved rules into skills, total rule text grew 3.5x, a hand pass cut 32%, then it grew 27% again in 21 days.",
+   "quote": "AGENTS.md grew 916 to 3,543 words in 14 days. A size cap cut it, but rules moved into skills; total rule text grew 3.5x, a hand pass cut 32%, then it grew 27% again in 21 days.",
+   "limits": "single case",
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "tool-output-states-its-limits",
+    "keep-loaded-context-small",
+    "instruction-length-cap",
+    "skill-growth-triggers-diet",
+    "agent-kept-ledger-grew-fast"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap total rule words across always-loaded and on-demand files in a lint check, so retiring a lesson is required before adding one.",
+   "quote": "`scripts/lint.py` check 17 caps total rule words (\"retire a lesson before adding one\")",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "small-always-loaded-layer",
+    "keep-loaded-context-small",
+    "rules-as-checks-beat-missable-prose",
+    "loaded-by-relevance-share",
+    "count-loaded-tokens-apart"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Lessons added to an agent harness should be retested and retired, especially after a model upgrade; many no longer change outcomes.",
+   "quote": "after a lesson enters the harness, is it still doing anything, especially after a model upgrade?",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "record-harness-version",
+    "note-is-a-bet",
+    "self-written-lessons-rarely-change-behavior",
+    "harness-input-dwarfs-prompt",
+    "shadow-then-rollback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Counterfactual replay of a rule: two throwaway clones, state before the fix and the same with only the fix cherry-picked, same neutral prompt, several headless runs each.",
+   "quote": "two throwaway clones: A = state before fix, B = same with only the fix cherry-picked, same neutral commit message. Three headless runs each.",
+   "limits": null,
+   "candidates": [
+    "localize-the-edit-site",
+    "state-precedence-between-instruction-files",
+    "select-changes-with-the-deployed-agent",
+    "replay-with-runs-before-cutoff",
+    "replay-code-diff-to-score-test-selector",
+    "replay-from-flagged-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Sonnet 5.5, three of four finished replayed tasks never failed with or without their fix; only the stale-count failure recurred, 3/3 without its lint check and 0/2 with it.",
+   "quote": "On Sonnet 5.5, three of four finished tasks never failed with or without the fix. Only the stale-count failure recurred (3/3 without its lint check, 0/2 with it).",
+   "limits": "three runs per cell; 3/3 vs 0/2 gives Fisher p of about 0.1",
+   "candidates": [
+    "feedback-names-the-failure",
+    "exceptions-retire-by-check",
+    "retry-only-on-the-cause",
+    "encountered-loaded-consulted-recurred",
+    "recurring-class-scan-replayed",
+    "lesson-adds-work-on-unrelated-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prose rule on time estimates changed nothing on Sonnet 4.5 (2/3 vs 2/3); code checks with specific error messages stopped failures, prose rules did not.",
+   "quote": "A prose rule on time estimates changed nothing on Sonnet 4.5 (2/3 vs 2/3).",
+   "limits": "three runs per cell",
+   "candidates": [
+    "feedback-names-the-failure",
+    "time-bound-measures-the-platform",
+    "drop-stale-before-exposure",
+    "edit-time-guard-no-gain-over-prose",
+    "lint-changed-lines-only",
+    "weak-model-ignored-loaded-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A one-run LLM drift audit found about 50% of real stale-doc drift and three pooled runs 64%, precision 0.93 to 1.00; history-only and semantic drift were mostly missed.",
+   "quote": "One Sonnet 5.5 run finds about 50% of real drift; three pooled runs 64%. Precision 0.93 to 1.00.",
+   "limits": "47-item key plus 20 planted errors",
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "evaluate-memory-over-time",
+    "undetected-mutants-mostly-real",
+    "stale-history-selection-degraded",
+    "test-pruning-collateral"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replay confound: clones read the host clock, so old deadlines looked close and a focus-guard skill made the agent decline 7 of 30 runs; pin or shift dates.",
+   "quote": "the clones read the host clock, so old deadlines looked close and a focus-guard skill made the agent decline 7 of 30 runs.",
+   "limits": null,
+   "candidates": [
+    "agent-writable-state-is-attack-surface",
+    "select-changes-with-the-deployed-agent",
+    "agent-output-is-hostile-at-copy-out",
+    "pin-metric-tool-version",
+    "harness-moved-skill-use",
+    "fresh-clone-for-agent-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lessons register: each lesson records file, anchor text, motivating model, fix type, since date and retest date; lint warns when the anchor left its file or the retest date passed.",
+   "quote": "check 18 warns when an active lesson's anchor text has left its file or its retest date has passed.",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "feedback-names-the-failure",
+    "induce-routines-from-successes",
+    "refuse-incomplete-lessons",
+    "defect-ledger-with-review-by",
+    "post-cutoff-and-leak-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 118 logged failures, 48 were stale documentation, but 35 came from one audit day (13 of 83 without it); fixes were 23 prose rules, 38 code, 57 direct record edits.",
+   "quote": "Drift (stale docs) is 48 of 118, but 35 of those came from one audit day; without it, drift is 13 of 83. Fixes: 23 prose rules, 38 code, 57 direct record edits.",
+   "limits": "LLM-coded ledger; one heavy audit day makes the drift share fragile",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "drop-stale-before-exposure",
+    "note-what-the-record-lacks",
+    "agent-kept-ledger-grew-fast",
+    "retained-proposals-task-specific",
+    "scanner-misses-from-silent-skips"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A null replay that never reached the trigger says nothing about a rule; confirm the trigger was exercised before reading 'did not recur' as 'rule useless'.",
+   "quote": "A null replay that never exercises the trigger says nothing; na-na scenarios must confirm the trigger was reached.",
+   "limits": null,
+   "candidates": [
+    "memory-timing-schedule",
+    "drop-stale-before-exposure",
+    "oracle-mutated-state-graded-reference",
+    "replay-real-payloads-through-guard",
+    "rule-deletion-passed-sampled-gate"
+   ]
+  }
+ ]
+}

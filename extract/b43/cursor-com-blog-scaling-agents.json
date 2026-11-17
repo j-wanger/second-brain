@@ -1,0 +1,164 @@
+{
+ "source": "notes/items/cursor-com-blog-scaling-agents.md",
+ "in_scope": true,
+ "summary": "Cursor posts on running hundreds of coding agents for weeks on one codebase: failed flat and single-executor designs, a recursive planner/worker design, and prompt lessons.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Flat peer agents claiming tasks from a shared file under locks held locks too long, forgot to release them or wrote without them; 20 agents ran at the throughput of 1 to 3.",
+   "quote": "They held locks too long, forgot to release them, or wrote without them; 20 agents ran at the throughput of 1 to 3.",
+   "limits": "Anecdotal; no method or numbers beyond this.",
+   "candidates": [
+    "shared-changelog-conflicts",
+    "claim-task-by-lock-commit",
+    "parallel-tasks-collide-in-shared-files",
+    "agents-md-delivery-flat",
+    "evolution-erased-earlier-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Optimistic concurrency removed lock waiting but not confusion; with no owner, agents took small safe changes and avoided hard tasks.",
+   "quote": "Optimistic concurrency removed waiting, not confusion. With no owner, agents took small safe changes and avoided hard tasks.",
+   "limits": "Anecdotal.",
+   "candidates": [
+    "claim-task-by-lock-commit",
+    "small-n-paired-clustered-undercover",
+    "prompt-cuts-reverse-on-hard-tasks",
+    "right-file-wrong-layer",
+    "generated-tests-trigger-not-detect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single continuous executor holding planning, spawning, review, merging and judging slept, did work itself, merged badly and claimed premature completion: too many roles.",
+   "quote": "It slept, did work itself, merged badly and claimed premature completion: \"too many roles\", says the follow-up.",
+   "limits": "Anecdotal.",
+   "candidates": [
+    "lone-agent-claimed-done-early",
+    "repo-context-lowered-review-f1",
+    "agentic-reviewer-gain-and-regressions",
+    "merge-recheck-head-and-ci-run-floor",
+    "evaluator-agent-read-not-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split roles: planners own a scope and write no code, spawning sub-planners recursively; each worker owns one task in its own repo copy, talks to nobody, and ends with one handoff of done, notes, concerns, deviations and findings.",
+   "quote": "A worker owns one task in its own repo copy, talks to nobody, and ends with one handoff: what was done, plus notes, concerns, deviations and findings.",
+   "limits": null,
+   "candidates": [
+    "planner-worker-handoff",
+    "answer-file-is-the-gate",
+    "evaluator-agent-read-not-ran",
+    "required-findings-only-reach-worker",
+    "last-round-offers-only-output-and-done"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single integrator for quality and merges became one gate for hundreds of workers and was removed; the judge role was removed too.",
+   "quote": "An integrator for quality and merges became one gate for hundreds of workers and was removed.",
+   "limits": "Holds at hundreds of workers; anecdotal.",
+   "candidates": [
+    "removed-merge-gate-broke-main",
+    "scope-judge-vetoed-then-dropped",
+    "single-run-gate-ended-worse",
+    "recovery-note-after-compaction",
+    "lone-agent-claimed-done-early"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Requiring every commit green serialized a many-agent system, with workers leaving scope to fix unrelated breakage; accepting a small steady error rate plus a later green-branch fixup pass restored throughput.",
+   "quote": "Requiring every commit green serialized the system; workers left scope to fix unrelated breakage and piled onto the same error.",
+   "limits": "Peak about 1,000 commits per hour; no test pass rate or per-commit build rate given.",
+   "candidates": [
+    "removed-merge-gate-broke-main",
+    "recheck-fix-on-touched-packages",
+    "fresh-clone-for-agent-replay",
+    "single-writer-agents",
+    "outdated-rate-from-version-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an agent's scratchpad rewritten rather than appended, and still restart agents fresh periodically against drift.",
+   "quote": "A scratchpad.md is rewritten, not appended; periodic fresh starts are still needed against drift.",
+   "limits": null,
+   "candidates": [
+    "rewrite-scratchpad-not-append",
+    "self-memory-scratchpad-below-retrieval",
+    "fresh-from-description-operator",
+    "spend-before-the-run",
+    "sort-memory-to-its-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In agent prompts, state constraints rather than instructions ('No TODOs, no partial implementations') and give numeric ranges rather than vague scope ('Generate 20-100 tasks').",
+   "quote": "Constraints beat instructions (\"No TODOs, no partial implementations\"). Numeric ranges beat vague scope (\"Generate 20-100 tasks\").",
+   "limits": "Unmeasured claim.",
+   "candidates": [
+    "incomplete-candidate-blocks-batch",
+    "holdout-fixed-before-training",
+    "same-task-peer-ratio",
+    "terminal-bench-tasks-mostly-flawed",
+    "known-wrong-answers-calibrate-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each agent workstream an explicit owns / does-not-own row and a list of what does not count as progress, against drift into side work.",
+   "quote": "nine workstreams, each with an \"owns / does NOT own\" row, and a \"What does NOT count\" list against drift into tooling work.",
+   "limits": null,
+   "candidates": [
+    "what-does-not-count-list",
+    "checkpoint-at-milestones",
+    "split-task-payload-by-side",
+    "charge-harness-errors-to-harness",
+    "handoff-tickets-omit-progress"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every agent command under a hard external timeout and scope test runs to one crate or test binary.",
+   "quote": "Every command must run under `timeout -k` through scripts/cargo_agent.sh, and test runs must be scoped to one crate or test binary.",
+   "limits": null,
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "logged-command-wrapper",
+    "gate-in-worktree-before-cleanup",
+    "shortcut-taxonomy-audit",
+    "score-cache-keyed-by-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Models differed by role over long runs: GPT-5.2 held focus, Opus 4.5 stopped early and took shortcuts, GPT-5.2 planned better than GPT-5.1-Codex.",
+   "quote": "GPT-5.2 held focus over long runs. Opus 4.5 stopped early and took shortcuts. GPT-5.2 planned better than GPT-5.1-Codex.",
+   "limits": "Anecdotal; no numbers.",
+   "candidates": [
+    "loaded-description-replaced-looking",
+    "early-hint-helped-one-model",
+    "deletion-skill-over-deleted",
+    "quit-and-false-success-claims",
+    "unsolvable-tasks-faked-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A written agent rule not wired to a check drifted: the rules file said never create new test files and targeted exactly 2; HEAD had 38, and the guard script existed but no workflow called it.",
+   "quote": "fastrender's AGENTS.md says \"NEVER create new tests/*.rs files\" and targets exactly 2. HEAD has 38, and progress/test_cleanup_inventory.md lists 36 pending moves.",
+   "limits": "One repo, verified by the note author.",
+   "candidates": [
+    "instruction-file-drifted-after-refactor",
+    "rule-match-classifier-overcredited",
+    "superseded-tip-guard",
+    "lint-changed-lines-only",
+    "per-file-context-budgets"
+   ]
+  }
+ ],
+ "none_reason": null
+}

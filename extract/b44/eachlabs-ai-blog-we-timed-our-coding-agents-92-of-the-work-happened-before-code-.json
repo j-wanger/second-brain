@@ -1,0 +1,109 @@
+{
+ "source": "notes/items/eachlabs-ai-blog-we-timed-our-coding-agents-92-of-the-work-happened-before-code-.md",
+ "in_scope": true,
+ "summary": "each::labs post on timing coding agents in a production migration with a five-bucket self-reported log, plus their single-writer harness with a separate verifier.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Self-reported agent work time split: Code/Test 40.6%, Info 23.8%, Authoring 17.1%, Orchestration 10.9%, Wait on CI, users or reviewers only 7.5%.",
+   "quote": "Code/Test 40.6%, Info 23.8%, Authoring 17.1%, Orchestration 10.9%, Wait 7.5%. Local work is the other 92.5%.",
+   "limits": "Self-reported estimates across recent tasks; no task count, agent count or period given; Wait includes human waits.",
+   "candidates": [
+    "search-share-overstated-by-label",
+    "long-runs-mostly-context-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log each agent work slice with a start stamp and minutes in five buckets (info, code/test, authoring, orchestration, wait) plus errors and next action, with a rollup.",
+   "quote": "Each work slice gets an entry with a start stamp and minutes in five buckets",
+   "limits": "Hand-written logs are self-reported and add prompt weight.",
+   "candidates": [
+    "efficiency-report-fields"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive the time split from existing timestamped session logs by timing each tool call and labelling it, rather than having agents write time logs by hand.",
+   "quote": "The bucket split, but read from logs, not written by hand.",
+   "limits": null,
+   "candidates": [
+    "search-share-overstated-by-label",
+    "scripts-summarize-logs-for-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Timing tool calls over 89 coding-agent sessions (57.3 hours) gave test and check commands 48.8%, model turns 31.6%, reading and search 19.3%, git 0.2%, edits 0.1%.",
+   "quote": "The rough split: test and check commands 48.8%, model turns 31.6%, reading and search 19.3%, git 0.2%. Edit and write calls take 0.1%",
+   "limits": "Builder and reviewer sessions mixed; timestamp meaning unchecked; parallel calls may be double counted; labels from a regex.",
+   "candidates": [
+    "search-share-overstated-by-label",
+    "long-runs-mostly-context-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Harness design: one writer behind a task lock, read-only exploration in parallel, and a separate verifier that checks diff, output and ledger after each step, returning PASS, FAIL or BLOCKED.",
+   "quote": "one writer behind a task lock; read-only exploration in parallel. A separate verifier reads the diff, command output and ledger after each step and returns PASS, FAIL or BLOCKED.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "independent-verifier",
+    "verifier-blocked-false-done"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A verifier passed a webhook with the wrong terminal status, caught in the next slice, and a read-only verifier edited a test file once: boundaries held only in code and the write path.",
+   "quote": "\"The boundaries that held were in code and in the write path, not in instructions.\"",
+   "limits": "Anecdotes.",
+   "candidates": [
+    "limits-outside-the-agent",
+    "restraint-needs-a-missing-permission",
+    "verifier-blocked-false-done"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A read-only tester or verifier must be read-only by mount or permissions, not by prompt instruction.",
+   "quote": "a read-only tester must be read-only by mount, not by prompt.",
+   "limits": null,
+   "candidates": [
+    "reviewer-has-no-write-tools",
+    "harness-scoped-child-agent",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "CI should be a final gate, not the place where failures are first found.",
+   "quote": "CI should be a final gate, not where failures are found.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the read-and-search share of a run as a cheap secondary measure for context interventions: good starting context should shrink it without hurting results.",
+   "quote": "read-and-search share per run is a cheap secondary measure for context genes.",
+   "limits": "Hypothesis; the post shows no before/after data.",
+   "candidates": [
+    "seed-context-pilot",
+    "search-on-denser-proxy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Writing acceptance criteria before code is part of their agent harness.",
+   "quote": "Acceptance criteria come before code.",
+   "limits": null,
+   "candidates": [
+    "behavior-contract-before-test",
+    "success-as-observable-conditions"
+   ]
+  }
+ ]
+}

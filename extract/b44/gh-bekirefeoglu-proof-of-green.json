@@ -1,0 +1,103 @@
+{
+ "source": "notes/items/gh-bekirefeoglu-proof-of-green.md",
+ "in_scope": true,
+ "summary": "JavaScript hook plugin that blocks an agent's turn end when code changed and no passing test ran after the last edit, judged from real exit codes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Stop-time evidence gate: block turn end when code was edited and no passing test ran after the last edit, judged from recorded commands and real exit codes, never the agent's text.",
+   "quote": "The gate reads what the agent actually ran and the real exit codes. It never runs tests and never trusts the agent's own text about them.",
+   "limits": null,
+   "candidates": [
+    "verify-on-stop-veto",
+    "harness-writes-progress-block",
+    "lint-changed-lines-only",
+    "refuse-pass-without-run-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block the stop only once, so an agent that cannot get green can still finish by explaining why.",
+   "quote": "It blocks once, so an agent that cannot get green can still finish by saying why.",
+   "limits": "Not proof: an agent can stop twice and leave untested code; a nudge, not enforcement.",
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "lint-changed-lines-only",
+    "block-reason-names-the-way-out",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an append-only, sequence-numbered ledger of edits and commands per session; accept only test runs whose sequence comes after the last edit.",
+   "quote": "Find the last edit's sequence number and take the test commands after it. If the latest passed, allow.",
+   "limits": null,
+   "candidates": [
+    "fresh-check-ledger-before-judge",
+    "edit-ledger-for-proposer",
+    "verification-evidence-ledger",
+    "before-after-none-skill-eval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Masking rule: a test command counts as passing only if later segments are joined by && and pipes only under pipefail; `cmd; echo` or `cmd | tail` hide the exit code.",
+   "quote": "So `npm test; echo` or `npm test | tail` does not count as a pass.",
+   "limits": null,
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "stale-test-command-ran-nothing",
+    "logged-command-wrapper",
+    "agent-rpc-over-pipes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A passing test run is not evidence that the right tests passed; a filtered run that tests nothing still passes.",
+   "quote": "\"A test passed\" is not \"the right tests passed\". `npm test -- -t nothing` passes.",
+   "limits": null,
+   "candidates": [
+    "generated-test-passes-overfit-patches",
+    "post-cutoff-passes-mostly-wrong",
+    "agents-miss-stale-tests",
+    "suite-passed-with-guard-removed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fail-open on internal error suits a convenience hook but not a guard that must block a push or land.",
+   "quote": "Fail-open on any error is right for a convenience hook. It is wrong for a seat guard that must block a push or land.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "pre-push-range-scan",
+    "reviewer-has-no-write-tools",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Provide a dry-run status command that replays the ledger and prints the verdict the gate would give without changing anything.",
+   "quote": "A `status` command replays the ledger and prints the verdict the gate would give, without changing anything",
+   "limits": null,
+   "candidates": [
+    "seed-each-resample-from-run-seed",
+    "gate-passes-only-on-literal-true",
+    "dry-run-rule-over-history",
+    "defect-ledger-with-review-by"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Regex catalogues of test runners and shell-edit parsers are an arms race against honest variation; pinning a small allowlist of commands avoids it.",
+   "quote": "The regex runner catalogue and the 533-line shell-edit parser are an arms race against honest variation.",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-guard-arms-race",
+    "condense-command-output",
+    "command-regex-then-model-confirm",
+    "before-after-none-skill-eval"
+   ]
+  }
+ ]
+}

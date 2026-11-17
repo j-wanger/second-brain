@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-fullsend-ai-agent-eval-harness.md",
+ "in_scope": true,
+ "summary": "A study of agent-eval-harness, a Claude Code plugin that evaluates skills and agent docs, focused on what its rule-compliance cases measure and its stop guard and unmeasured-case rules.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Generated cases that ask an agent outright to break a documented rule measure rule recall under a leading prompt, not adherence during unrelated work.",
+   "quote": "What a case measures: whether the agent refuses when asked outright to break a rule. That is rule recall under a leading prompt, not adherence during unrelated work.",
+   "limits": null,
+   "candidates": [
+    "rule-file-layout-no-effect",
+    "malware-drove-installed-agent-clis",
+    "label-each-guard-refusal",
+    "rule-placement-compliance",
+    "judge-drifts-to-later-symptoms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic judge pulls Read and Grep calls from the agent's event trace and checks coverage of expected files (path-boundary suffix match, default 0.8).",
+   "quote": "pulls Read and Grep calls from the event trace and checks coverage of `expected_files` (path-boundary suffix match, default 0.8).",
+   "limits": null,
+   "candidates": [
+    "assertions-plus-trace-markers",
+    "encountered-loaded-consulted-recurred",
+    "observation-checks-caught-failures",
+    "retired-reference-trace-rule",
+    "agents-grew-test-binaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluation workspaces append the project's own hooks after the harness's, so the agent under test runs under its production hooks.",
+   "quote": "appends the project's `.claude/settings.json` hooks after the harness's own, so the agent runs under its production hooks.",
+   "limits": null,
+   "candidates": [
+    "long-policy-compliance-low",
+    "evaluate-each-commit",
+    "replay-recorded-attempts",
+    "retry-flag-never-set",
+    "flake-by-rate-test-against-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook blocks the session from ending while the eval run's pidfile is live, capped at 180 minutes, failing open on error, rejecting silence detection because quiet is not stuck.",
+   "quote": "It caps the block at 180 minutes and fails open on error. It rejects silence detection because \"quiet is not stuck\".",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "watchdog-from-agent-events",
+    "stall-watchdog-killed-or-hung",
+    "verify-at-stop-before-pr",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Windows, Python's os.kill(pid, 0) kills the process rather than probing it, so a liveness check built on it must be disabled there.",
+   "quote": "It disables itself on Windows, where Python's `os.kill(pid, 0)` kills the process.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "harden-grader-against-agent-code",
+    "retry-only-cited-error-codes",
+    "agents-md-delivery-flat",
+    "cost-warning-changed-process"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate 'agent did badly' from 'no measurement': each unmeasured case carries phase, kind and attribution (harness or agent); timeouts and mixed cases default to agent; the coverage gate counts every unmeasured case.",
+   "quote": "A timeout is `agent` unless shown independent of agent work. Mixed attribution resolves to `agent`. The coverage gate counts every unmeasured case, whoever caused it.",
+   "limits": "Spec is proposed, not shipped.",
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "abstaining-mechanical-checker",
+    "frame-attribute-copied",
+    "select-cases-by-changed-rules",
+    "missing-stays-null"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A killed eval run left an empty result that read as a pass; the fix made a run fail when any case exits non-zero.",
+   "quote": "The stop guard exists because a killed run left an empty result that read as a pass.",
+   "limits": null,
+   "candidates": [
+    "exit-code-precedence-over-parsed-results",
+    "unrunnable-is-its-own-result",
+    "known-green-known-red-harness-check",
+    "tests-pass-gate-runs-suite",
+    "scan-guard-counts-visited"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A grader's error must not become a score: an off-scale verdict is an error not a clamp, an unparseable answer is not a silent middle score, and all-judges-errored scores 0.",
+   "quote": "an off-scale verdict is an error, not a clamp. An unparseable answer is an error, not a silent 3. A case where every judge errored scores 0, not 1.",
+   "limits": null,
+   "candidates": [
+    "strict-parse-typed-error-fallback",
+    "unparseable-output-is-error-not-zero",
+    "zero-unreachable-task-deltas",
+    "defaulting-judge-passed-baselines",
+    "guard-dead-after-strict-reparse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM judge scores moved when only the judge transport changed, so rubric judges need re-baselining after transport or scale changes.",
+   "quote": "Their notes say scores moved when only the judge transport changed, which supports our deterministic planted-bug grading.",
+   "limits": "Reported from the project's notes; no numbers given.",
+   "candidates": [
+    "pin-metric-tool-version",
+    "harness-moved-pass-rate-8-points",
+    "single-run-cells-flip-both-ways",
+    "regrade-matched-archive",
+    "drop-tasks-unstable-over-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a marker file on generated folders and refuse to overwrite any folder that lacks the marker.",
+   "quote": "Their marker file on generated folders, with a refusal to overwrite an unmarked folder, is a cheap guard.",
+   "limits": null,
+   "candidates": [
+    "scope-decided-by-base",
+    "cap-output-with-removed-count",
+    "draft-generated-output-in-ci-summary",
+    "test-file-states-guarded-failures",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A case-generation constraint ('expected_files must reference real files') is stated only in the prompt, with no code checking it.",
+   "quote": "\"expected_files must reference real files\" is stated only in the prompt; no code checks it.",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "witness-fails-with-expected-signature",
+    "phase-scoped-network",
+    "admit-after-two-sightings",
+    "harness-scoped-child-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

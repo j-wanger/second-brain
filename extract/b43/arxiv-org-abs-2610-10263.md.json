@@ -1,0 +1,184 @@
+{
+ "source": "notes/items/arxiv-org-abs-2610-10263.md",
+ "in_scope": true,
+ "summary": "Paper measuring self-spawned parallel sub-agents in three coding agents against forced-sequential runs, with a failure taxonomy of concurrent trajectories.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Letting coding agents spawn parallel sub-agents used 1.41 to 3.31 times the tokens, raised runtime in 14 of 15 agent-benchmark pairs, and cut Claude Code from 83% to 59% on bounded SWE-bench Verified tasks.",
+   "quote": "concurrency used 1.41 to 3.31 times the tokens. Runtime rose in 14 of 15 agent-benchmark pairs. On bounded SWE-bench Verified tasks, Claude Code fell from 83% to 59% resolved.",
+   "limits": "one run per cell; 354 tasks, five benchmarks, three agents; significant pooled declines only for Claude Code and Kimi",
+   "candidates": [
+    "keep-loaded-context-small",
+    "limits-outside-the-agent",
+    "union-of-checkers-catches-more",
+    "evidence-gate-raised-resolve",
+    "scaffold-cost-depends-on-model",
+    "agent-auditors-undercount-broken-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Parallel sub-agent gains appeared only on the longest tasks, up to 14.3 points; bounded tasks lost.",
+   "quote": "Gains appeared only on the longest tasks, up to 14.3 points.",
+   "limits": "one run per cell",
+   "candidates": [
+    "bound-durable-records",
+    "green-steps-or-the-agent-cheats",
+    "rescore-earlier-tasks-after-evolving",
+    "ten-run-spread-coding-agent",
+    "personal-config-tax",
+    "self-made-practice-memory-gains"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Parallel sub-agents pay off only for complementary parts with clear owners, alternative attempts with selection, or independent validation; on small bounded tasks fan-out raises cost and lowers success.",
+   "quote": "Benefits (section 7): complementary parts with clear owners, alternative attempts with selection, independent validation.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "keep-loaded-context-small",
+    "report-repeat-success",
+    "run-all-on-a-sample-of-changes",
+    "reflect-on-train-select-on-val",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coding 1,062 concurrent trajectories found 804 failure instances; the largest were Fan-out Budget Exhaustion (154), Early Sub-Agent Termination (128), Deliverable Overwrite (120) and Artifact Leakage (54).",
+   "quote": "They found 804 instances: 4 categories, 13 subcategories, 28 patterns. The largest are Fan-out Budget Exhaustion (154), Early Sub-Agent Termination (128), Deliverable Overwrite (120) and Artifact Leakage (54).",
+   "limits": "sub-agents sharing one workspace inside one run; kappa 0.77",
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "freeze-memory-before-scoring",
+    "load-proof-by-hash",
+    "gates-caused-most-forgetting",
+    "own-reproducer-pass-often-wrong"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrying a failed sub-agent with the same brief and no checkpoint repeated failure: four relaunches with the same brief delivered only Cargo.toml (Checkpoint-Free Retry, 25 instances).",
+   "quote": "In one Claude case, four relaunches with the same brief delivered only Cargo.toml.",
+   "limits": "single case cited; the fix (carry failing check output into the resume) is the note's inference",
+   "candidates": [
+    "freeze-accepted-stages",
+    "retry-only-on-the-cause",
+    "practice-on-self-made-tasks",
+    "retry-ten-times-to-label-flakes",
+    "group-failures-by-first-line",
+    "scope-mutants-to-pure-logic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A resumed or retried agent should receive the failing check output and a narrowed next step, not the same brief again.",
+   "quote": "The resume should carry the failing check output and a narrowed next step (inferred transfer).",
+   "limits": "inferred transfer, not measured",
+   "candidates": [
+    "agent-output-is-hostile-at-copy-out",
+    "feedback-names-the-failure",
+    "mutation-reads-the-population",
+    "trim-by-what-the-next-step-used",
+    "bounded-correction-rounds",
+    "deterministic-parse-cascade"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Parallel runs showed Unverified Global Completion (18) and No Assembly Owner (2): agents declared the whole done without checks, or no one assembled the parts.",
+   "quote": "Smaller ones that matter to us: Checkpoint-Free Retry (25), Unverified Global Completion (18), Merge after Verification (7), No Assembly Owner (2).",
+   "limits": null,
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "green-steps-or-the-agent-cheats",
+    "capture-now-organize-later",
+    "stuck-agent-deleted-tests",
+    "claim-task-by-lock-commit",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When parallel workers stop writing shared generated outputs, one named owner must build them and the final check must read that output.",
+   "quote": "Once lanes stop writing those files, one place must build them, and the land check must read that output. Name it in the plan.",
+   "limits": "inferred from Deliverable Overwrite and No Assembly Owner classes",
+   "candidates": [
+    "single-writer-agents",
+    "parallel-tasks-collide-in-shared-files",
+    "error-analysis-before-evaluators",
+    "per-change-fragments-compiled-once",
+    "write-command-plus-diff-check",
+    "known-answer-controls-for-oracle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under Missing Interface Contract, a test-writing sub-agent and an implementer disagreed on a return type, giving nine failures; a tester needs the same interface contract as the builder.",
+   "quote": "under Missing Interface Contract, a test-writing sub-agent and an implementer disagreed on a return type, giving nine failures.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "build-on-the-surviving-parent",
+    "behavior-contract-before-test",
+    "test-authoring-questions",
+    "workspace-held-missing-information"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Guessed timeouts misfired: one sub-agent had a two-hour timeout inside a 40-minute overall budget.",
+   "quote": "In one case, a two-hour sub-agent timeout sat inside a 40-minute budget.",
+   "limits": "single case",
+   "candidates": [
+    "spend-before-the-run",
+    "gate-in-worktree-before-cleanup",
+    "capture-diff-in-finally",
+    "flag-tests-failing-on-guessed-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Failure-record format for replaying lost runs: label, file:line evidence anchor, contrast anchor in a matched good run, realized consequence, outcome-changing or process-only, and the nearest rejected label with a reason.",
+   "quote": "One record per lost round holds the label, an evidence anchor, what was seen instead, the consequence, outcome-changing or not, and the nearest rejected label.",
+   "limits": null,
+   "candidates": [
+    "hand-notes-hold-what-rarely-changes",
+    "preregister-runs-keep-failures",
+    "note-what-the-record-lacks",
+    "outcome-blind-exclusion-ledger",
+    "one-report-call-per-finding",
+    "line-gate-undercounted-reviews"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With one run per cell, 'unique successes' are unreliable: Codex solved nine unique tasks each way at equal totals, which looks like run-to-run flips.",
+   "quote": "With one run per cell, Codex solved nine unique tasks each way at equal totals. That looks like run-to-run flips (inferred)",
+   "limits": "flip interpretation is inferred",
+   "candidates": [
+    "practice-on-self-made-tasks",
+    "many-comparisons-inflate-the-best",
+    "run-disagreement-rate",
+    "skill-effect-flips-across-harnesses",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare agent configurations on matched task pairs with exact McNemar tests and Holm correction.",
+   "quote": "Exact McNemar tests with Holm correction found Claude Code's and Kimi's pooled declines significant.",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "count-feedback-rounds",
+    "report-repeat-success",
+    "multi-agent-gain-ends-at-capability",
+    "sign-flip-over-items",
+    "discordant-items-test"
+   ]
+  }
+ ]
+}

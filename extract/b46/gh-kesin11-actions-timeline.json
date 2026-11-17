@@ -1,0 +1,44 @@
+{
+ "source": "notes/items/gh-kesin11-actions-timeline.md",
+ "in_scope": true,
+ "summary": "Study of actions-timeline, a GitHub Action that charts job and step timing, plus a one-off measurement of queue, setup and test time across a project's CI runs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split each CI job's time into queue (created to started), setup (start to test step) and work from one jobs-API call, to find the critical path before optimizing.",
+   "quote": "Queue time is `job.created_at` to `job.started_at`, placed at its offset from `run_started_at`.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Over about a dozen CI runs, queue was negligible (2 to 7 s per job, one 306 s outlier); one slowest job set run time, and shards were imbalanced (492 to 704 s vs 253 to 360 s).",
+   "quote": "Queue time is not a cost. It was 2 to 7 s per job, with one 306 s outlier on a macOS install check.",
+   "limits": "one project's CI, about a dozen runs; splitting the slow job is inferred, not tried",
+   "candidates": [
+    "filter-after-sharding",
+    "small-shards-localize-failures",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a re-run, reading jobs with filter=latest showed job started_at before created_at by about 1,200 s, so queue arithmetic must read per attempt.",
+   "quote": "with `filter=latest` on a re-run, I saw job `started_at` before `created_at` by about 1,200 s. Queue math has to read per attempt",
+   "limits": "single observation",
+   "candidates": [
+    "per-attempt-receipt",
+    "stamp-attempt-of-budget"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Running a large third-party action bundle with the job token for a chart nobody reads fails a subtraction test; borrow the arithmetic instead of the tool.",
+   "quote": "Verdict: borrow the arithmetic, skip the action.",
+   "limits": null,
+   "candidates": [
+    "existing-tool-precedent-at-plan-time"
+   ]
+  }
+ ]
+}

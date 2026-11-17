@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-failproofai-failproofai.md",
+ "in_scope": true,
+ "summary": "A study of failproofai, one policy-hook API across 12 coding-agent harnesses, focused on how honestly it records which harness events actually enforce a deny.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The same deny verdict blocks in one agent harness and is silently discarded in another; docs claimed a subagent-stop gate worked while upstream discarded it, so policies on that event enforced nothing for months.",
+   "quote": "The same verdict blocks in one tool, and another tool silently discards it. Their own prose docs claimed a gate worked on Hermes `subagent_stop`. Upstream discarded the verdict, so customer policies on that event enforced nothing for months.",
+   "limits": null,
+   "candidates": [
+    "guard-dead-after-strict-reparse",
+    "network-block-held-hook-ignored",
+    "harnesses-moving-policy-into-hooks",
+    "skill-effect-flips-across-harnesses",
+    "auto-claimed-handoff-hit-wrong-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an evidence table per (tool, event) saying whether a deny blocks or only observes, each row citing a source line, doc or live probe and the version checked; a missing row means unknown.",
+   "quote": "records, for each (tool, event), whether a deny is `block` or `observe`. Each row cites a source line, a vendor doc, or a recorded live probe, and the tool version it was checked on.",
+   "limits": null,
+   "candidates": [
+    "hook-install-doctor",
+    "cheapest-component-ladder",
+    "harness-component-gains-not-additive",
+    "paired-noisy-variant",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Daily, install every supported harness at its latest version and assert a deny appears in the hook log; a silent allow turns the run red.",
+   "quote": "installs all 12 tools at their latest versions each day in Docker. It asserts a DENY appears in the hook log; a silent allow turns the run red.",
+   "limits": null,
+   "candidates": [
+    "abandon-unstopped-trial",
+    "isolation-probe-controls",
+    "probe-reads-back-isolation-settings",
+    "frame-attribute-copied",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one agent harness, the turn-end event has no result type, so a turn-end check cannot block; it can only be injected as an instruction at the next turn's start.",
+   "quote": "The pi row says `agent_end` has no result type. `pi-extension/index.ts` stores the deny and appends it to the system prompt at the next `before_agent_start`.",
+   "limits": "Checked on pi 1.4.0.",
+   "candidates": [
+    "block-reason-names-the-way-out",
+    "lint-changed-lines-only",
+    "block-stop-once-by-host-flag",
+    "stop-hook-gate-with-release",
+    "block-message-names-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A CI-green gate filters runs to HEAD's exact SHA and keeps the newest run per workflow name, so a re-run replaces a stale failure.",
+   "quote": "The CI gate lists the last 20 runs and keeps only runs for HEAD's SHA. It keeps the newest run per workflow name, so a re-run replaces a stale failure.",
+   "limits": "It treats cancelled as not failing, which the note warns turns a cancelled run into a green signal; every check fails open on error.",
+   "candidates": [
+    "merge-recheck-head-and-ci-run-floor",
+    "newest-run-per-check-name",
+    "keep-newest-unless-clearly-worse",
+    "wait-ends-when-head-moves",
+    "review-planned-from-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed only for declared guards: an absent policy manifest means a fresh machine, a present but unreadable one means failure, and the deny covers only events the missing policies declared.",
+   "quote": "an absent manifest means a fresh machine, while a present but unreadable one means failure. The deny then covers only the events the missing policies declared.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "scan-guard-counts-visited",
+    "unparsed-command-fails-closed",
+    "catch-needs-assertion-failure",
+    "prepush-guard-fails-open"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An always-on policy denies the agent pausing, uninstalling, or writing the guard tool's own state.",
+   "quote": "An always-on policy denies pausing, uninstalling, or writing the tool's own state.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "install-without-lifecycle-scripts",
+    "guard-the-boundary-out-of-reach",
+    "block-reason-names-the-way-out",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge tier may clear regex denies, but a failed review never loosens the regex result.",
+   "quote": "lets an LLM tier clear regex denies, but a failed review never loosens the regex result.",
+   "limits": null,
+   "candidates": [
+    "turn-budget-from-successes",
+    "glob-table-review-dispatch",
+    "admit-rule-into-gate-criteria",
+    "record-first-failure-before-retry",
+    "judge-refused-transcripts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Policies return one of three verdicts: allow, deny with a message, or instruct, which allows the call and adds context.",
+   "quote": "Three verdicts exist: `allow`, `deny(msg)`, and `instruct(msg)`, which allows the call and adds context.",
+   "limits": null,
+   "candidates": [
+    "lenient-in-strict-out-hook",
+    "post-compaction-state-reinjection",
+    "stop-hook-gate-with-release",
+    "network-block-held-hook-ignored",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Turn-end gates are plain git and gh checks: require commit, push, PR, no conflicts and CI green before the agent may stop.",
+   "quote": "has `require-commit/push/pr/no-conflicts/ci-green-before-stop`.",
+   "limits": null,
+   "candidates": [
+    "reissue-dropped-turn-capped",
+    "stop-hook-gate-with-release",
+    "lint-changed-lines-only",
+    "score-final-state",
+    "uncapped-stop-guard-looped"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,99 @@
+{
+ "source": "notes/items/gh-k9i-0-ccpocket.md",
+ "in_scope": true,
+ "summary": "A study of CC Pocket, a phone client and bridge for answering coding agents' prompts remotely, focused on its push rules, resume protocol and CI shape.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Notify the human only on needs-you events (permission, question, plan ready), session end and goal transitions; dedupe by tool-use id, and never notify on the first snapshot after a reconnect.",
+   "quote": "Dedupe: a per-session set of notified tool-use ids. A first snapshot of a stopped goal never notifies, so reconnects replay no old alerts.",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "stop-on-repeated-failure-signature",
+    "block-before-delete",
+    "dedupe-feedback-by-signature",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hold a 'done' notification while background sub-agents still run, releasing it after 2 s of idle; shells and monitors do not hold it since they may run forever.",
+   "quote": "holds a \"done\" push while background sub-agents still run. It releases the latest held one only after the session stays idle for 2 s.",
+   "limits": null,
+   "candidates": [
+    "print-state-only-on-change",
+    "done-signal-never-read",
+    "green-steps-or-the-agent-cheats",
+    "child-trace-left-out-of-count",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Number every history entry; a reconnecting client gets the delta since its cursor, or a snapshot marked compacted when the cursor predates kept history; client message ids make resends idempotent.",
+   "quote": "returns a delta, or a full snapshot marked \"compacted\" when the cursor predates kept history. Client message ids make resends idempotent.",
+   "limits": null,
+   "candidates": [
+    "recovery-note-after-compaction",
+    "fresh-model-done-judge",
+    "unbounded-compaction-retries-filled-disk",
+    "snapshot-records-bloated-session-logs",
+    "rescore-earlier-tasks-after-evolving"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze legacy and current protocol JSON fixtures and parse both in one contract test.",
+   "quote": "parses frozen legacy and current JSON fixtures from `test/fixtures/protocol/v1/`.",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "bind-frozen-harness-to-hashes",
+    "behavior-contract-before-test",
+    "recorded-fixtures-not-model-calls",
+    "prompt-search-moves-only-format-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A CI shard that receives zero test files fails, and a fan-in job asserts each upstream result equals success, giving one required check.",
+   "quote": "a shard with zero files fails. A fan-in job with `if: always()` asserts each upstream result equals success, giving one required check.",
+   "limits": null,
+   "candidates": [
+    "aggregate-job-counts-skips-as-failures",
+    "skip-nothing-when-skip-list-fails",
+    "three-trial-test-admission",
+    "empty-selection-is-not-green",
+    "default-fail-evidence-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Letting agents run only the tests matching a change works only when CI runs the full suite on every change.",
+   "quote": "It works for ccpocket only because CI runs everything on each pull request.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "repeat-and-shuffle-suite",
+    "cost-warning-changed-process",
+    "shadow-full-suite-for-selector",
+    "set-cover-suite-reduction"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A project lets agents push to main without asking and sends risky changes to a same-family code-reviewer subagent.",
+   "quote": "agents push to main without asking. Risky changes get a same-family `code-reviewer` subagent.",
+   "limits": null,
+   "candidates": [
+    "cross-provider-review-hit-rate",
+    "layer-coding-agreed-but-often-undetermined",
+    "closed-verdict-grammar-with-malformed-state",
+    "prompt-compression-gain-model-specific",
+    "interaction-contrast"
+   ]
+  }
+ ],
+ "none_reason": null
+}

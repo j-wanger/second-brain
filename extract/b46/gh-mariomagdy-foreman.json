@@ -1,0 +1,117 @@
+{
+ "source": "notes/items/gh-mariomagdy-foreman.md",
+ "in_scope": true,
+ "summary": "Study of foreman, an agent skill and scripts for overnight multi-agent plan execution with event logs, compaction reminders, hang detection, typed gates and scenario evals.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "On session start after compaction or resume, a hook prints at most 1,500 bytes of run state: each stage's last event and time, unanswered owner questions, and a reminder to re-arm the monitor.",
+   "quote": "When `_runs/ACTIVE` names this session's run, it prints at most 1,500 bytes: the run folder, each stage's last event and time, unanswered owner questions, the last event",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "recovery-note-after-compaction",
+    "extractive-checkpoint-before-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a hung worker from a heartbeat written by a per-tool-call hook, independent of the model, plus a progress file; hung when neither grew for max(2 × expected minutes, 20).",
+   "quote": "A job counts as hung when neither file grew for max(2 × expected minutes, 20).",
+   "limits": null,
+   "candidates": [
+    "per-test-hang-watchdog"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record every hand-off as one JSON line in a per-actor events file with one writer per file; tracker, review packet and reminders derive from it.",
+   "quote": "Every hand-off is one JSON line in `_coord/events/<actor>.jsonl`, one writer per file",
+   "limits": null,
+   "candidates": [
+    "pure-decide-over-event-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Workers end with a fixed STATUS line (DONE, UNSURE, TOO_HARD, BLOCKED) parsed by one anchored regex where the last match wins; a missing line is recorded, not refused.",
+   "quote": "a fixed `STATUS: DONE|UNSURE|TOO_HARD|BLOCKED` line, parsed by one anchored regex where the last match wins.",
+   "limits": null,
+   "candidates": [
+    "exit-code-precedence-over-parsed-results"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A deterministic gate reports bar, got, previous and pass, because a check that has never failed proves nothing.",
+   "quote": "a deterministic gate reports `bar · got · previous · PASS` (\"a check that has never failed proves nothing\")",
+   "limits": null,
+   "candidates": [
+    "exposure-status-per-change"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Builders who ran checks only on touched folders missed failures elsewhere; a stage gate should run what CI runs.",
+   "quote": "\"A stage gate runs what CI runs\": builders who ran only touched folders missed failures elsewhere.",
+   "limits": "lesson recorded by the project, no count",
+   "candidates": [
+    "one-gate-two-callers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate an orchestrator with scenario evals: build a workspace frozen at one decision point, stub workers as JSON lines, run one turn, and score only the files that turn left.",
+   "quote": "It builds a git workspace at one decision point, stubs workers as JSON lines, runs one foreman turn, and scores only the files that turn left.",
+   "limits": null,
+   "candidates": [
+    "decision-accuracy-pair-order"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Orchestrator scenario evals: 8 turns all passed at 156k to 199k tokens each, mostly reading the skill; the old version caught the same regression without gate nodes, so gates added the record, not the catch.",
+   "quote": "records 8 turns, all passing, at 156k to 199k tokens each, \"most of it reading the skill\". It records an honest negative: the old version caught the same regression without gate nodes",
+   "limits": "8 turns, author's rehearsal",
+   "candidates": [
+    "short-loaded-prose-held",
+    "edit-time-guard-no-gain-over-prose",
+    "rules-as-checks-beat-missable-prose",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Three failed gate rounds become a question for the owner.",
+   "quote": "Three failed rounds become an owner question.",
+   "limits": null,
+   "candidates": [
+    "tool-failure-streak-escalation",
+    "escalate-tool-cut-runaway-and-unsafe"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reviewer verdicts are read through a structured field written by the orchestrator model's reading of the report, not a parse of it (the case to avoid).",
+   "quote": "That field is a model's reading of the report, not a parse of it.",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "marker-strings-graded-by-grep",
+    "judges-agree-two-thirds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Failures the system was built against: workers report false success, the orchestrator forgets its run after compaction, finished jobs sit unseen, agents merge on vague owner words.",
+   "quote": "workers report false success, the orchestrator forgets its run after compaction, finished jobs sit unseen for hours, and agents merge on vague owner words.",
+   "limits": null,
+   "candidates": [
+    "recovery-note-after-compaction",
+    "boundary-scan-false-success-paths",
+    "compaction-loss-hidden-by-success",
+    "compaction-costs-success-and-tokens"
+   ]
+  }
+ ]
+}

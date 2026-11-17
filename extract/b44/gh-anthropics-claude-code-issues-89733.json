@@ -1,0 +1,136 @@
+{
+ "source": "notes/items/gh-anthropics-claude-code-issues-89733.md",
+ "in_scope": true,
+ "summary": "Claude Code issue with one user's 163-session self-audit showing CLAUDE.md and memory rules regress, especially after compaction, plus the seatbelt re-injection plugin.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rules acknowledged and saved to CLAUDE.md or memory kept regressing, each needing 2 to 5 teachings; the one rule turned into a repo test failing on the banned pattern stopped regressing.",
+   "quote": "Every \"I will remember this\" rule regressed; the one test-backed rule did not.",
+   "limits": "One user; counts are a model's self-audit with no published method.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "sort-rules-by-checker",
+    "weak-model-ignored-loaded-prose",
+    "edit-time-guard-no-gain-over-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model's audit of 163 transcripts found 208 rule-violation entries, about 60 real corrections over eight weeks after removing duplicates re-captured by handoff summaries.",
+   "quote": "It counted 208 rule-violation entries and 99 other errors. After removing duplicates that handoff summaries re-captured, about 60 real corrections remained over eight weeks.",
+   "limits": "Model-made counts; no method published.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule violations clustered right after compaction and off-topic turns; communication rules regressed more than procedural ones; the model could restate a rule and break it in the same session.",
+   "quote": "violations cluster right after compaction and after off-topic turns. Communication rules regress more than procedural ones. The model can restate a rule and break it in one session.",
+   "limits": "Reported patterns from one user.",
+   "candidates": [
+    "per-edit-judge-mostly-false-blocks",
+    "rules-as-checks-beat-missable-prose",
+    "cue-once-requirements-lost-in-compaction",
+    "weak-model-ignored-loaded-prose"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule being findable in context is not the same as it being obeyed; a compaction summary stating a past agreement can outrank the live rule.",
+   "quote": "A commenter separates \"findable\" from \"obeyed\", and warns that a summary saying \"we agreed X\" can outrank the live rule.",
+   "limits": null,
+   "candidates": [
+    "self-injected-compaction-summaries",
+    "agreement-held-by-next-actions",
+    "compaction-reinjects-user-messages",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The seatbelt plugin, which re-injects CLAUDE.md on compaction, resume and deep context, reports a null result on whether re-injection improves adherence.",
+   "quote": "Its README reports a null result on whether re-injection improves adherence.",
+   "limits": null,
+   "candidates": [
+    "self-injected-compaction-summaries",
+    "post-compaction-state-reinjection",
+    "persist-state-before-context-loss",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-inject project rules on compaction and resume, and on prompt submit past about 100K estimated tokens then every 50K.",
+   "quote": "It also re-injects on UserPromptSubmit past about 100K estimated tokens, then every 50K.",
+   "limits": "Its own README reports a null result on adherence.",
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "compaction-reinjects-user-messages",
+    "recovery-note-after-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook answers 'ask' rather than 'deny' when a shell command matches a user-written guard pattern.",
+   "quote": "A PreToolUse hook answers \"ask\", never \"deny\", when a shell command matches a user-written `[guard: pattern]`.",
+   "limits": null,
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "guard-first-skill-read",
+    "text-guard-routed-by-scripts",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook's SessionStart injection was a silent no-op for a release due to wrong JSON nesting; a live trace found it while unit tests did not.",
+   "quote": "its SessionStart injection was a silent no-op for a release (wrong JSON nesting); a live trace found it, unit tests did not.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "exposure-status-per-change",
+    "logs-showed-shortcuts-scores-hid",
+    "injection-detectors-bypassed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Transcript byte size is a poor context-depth measure: a compaction summary of about 190 KB inflated the plugin's byte-based depth estimate.",
+   "quote": "v0.4.1: the compaction summary (about 190 KB) inflated its byte-size depth estimate.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "never-larger-than-raw",
+    "snapshot-records-bloated-session-logs",
+    "count-loaded-tokens-apart"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claude Code re-injects project CLAUDE.md, unscoped rules and auto memory from disk after compaction, while context added earlier by hooks is summarized away.",
+   "quote": "project CLAUDE.md, unscoped rules and auto memory are re-injected from disk. Context that hooks added earlier is summarized away.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "persist-state-before-context-loss",
+    "compaction-reinjects-user-messages",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When counting rule compliance from transcripts, dedupe items re-captured by summaries and count tool calls, not text mentions, since loaded rule text also matches.",
+   "quote": "Count tool calls, not mentions: a plain grep for the writing check also hits the loaded rule text.",
+   "limits": null,
+   "candidates": [
+    "per-rule-compliance-falls-with-load",
+    "style-prose-worse-than-tool",
+    "process-identity-before-signal",
+    "mention-scorer-inflated-arm"
+   ]
+  }
+ ]
+}

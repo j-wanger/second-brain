@@ -1,0 +1,93 @@
+{
+ "source": "notes/items/gh-kubernetes-community-blob-main-contributors-devel-sig-testing-flaky-tests-md.md",
+ "in_scope": true,
+ "summary": "Kubernetes SIG Testing's flaky-test policy: no in-job retries, visible whole-job reruns, quarantine with an owned issue, and a method for reproducing flakes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Do not retry failed tests automatically inside a job: hidden retries let flakes hide in some jobs while blocking others. Whole-run reruns stay allowed because they are visible.",
+   "quote": "the retry let flakes \"hide in some jobs, while causing merge-blocking or release-blocking pain in others\"",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After Kubernetes removed in-job retries in 2019, release branches got the retry back within four days, and leftover retries were still being removed in 2024.",
+   "quote": "Release branches got the retry back within four days (PR 15616). Leftover retries were still being removed in 2024 (PR 32475).",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "With uncapped visible reruns (a bot retests failing PRs every 20 minutes), one PR needed 17 retests; cheap reruns let flakes pile up.",
+   "quote": "The announcement thread cites one PR that needed 17 retests.",
+   "limits": "no per-PR cap seen, inferred from the bot's query",
+   "candidates": [
+    "uncapped-stop-guard-looped",
+    "report-rare-class-miss-rate",
+    "rerun-failures-on-same-code",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Quarantine a flaky test by tag so it leaves blocking jobs but still runs in a dedicated job, only with an urgent issue assigned to its owner; it ends in a fix or deletion.",
+   "quote": "Quarantine requires an urgent `kind/flake` issue assigned to the owning group. It ends in a fix that restores the test, or deletion when other tests cover it.",
+   "limits": null,
+   "candidates": [
+    "quarantine-still-runs-and-prints"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one issue per flake with a fixed title prefix as a lookup key; search by test name first, paste the whole failing log and link durable artifacts.",
+   "quote": "Search by test name first; comment if 90% sure it is the same. Titles start \"[Flaky test]\".",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Never close an unreproduced flake; add logging so each recurrence narrows the cause, and close only after three months with no recurrence.",
+   "quote": "Never close an unreproduced flake; add logging so each recurrence narrows the cause (\"monotonic progress\"). Close after three months with no recurrence.",
+   "limits": null,
+   "candidates": [
+    "auto-close-by-silence",
+    "pass-streak-accepts-flake-fix",
+    "gate-membership-by-catches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reproduce a flake by bypassing the test cache, enabling race detection, and repeating under stress with a per-run timeout; insert sleeps to force a suspected race to fail.",
+   "quote": "Bypass the test cache, enable race detection, and repeat the test under `stress` with a per-run timeout.",
+   "limits": "stress has no timeout by default",
+   "candidates": [
+    "reproduce-flake-under-load",
+    "flaky-tests-fail-in-groups",
+    "wait-on-produced-state"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before a generated test counts a planted bug as caught, run it several times against correct implementations with a timeout; a test that flips is a flake, not a catch.",
+   "quote": "Before a generated test counts a planted bug as caught, run it several times against both correct implementations, with a timeout. A test that flips there is a flake, not a catch.",
+   "limits": "the note's own proposal, untested",
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "filter-suite-before-mutation-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep flaky or costly suites in non-blocking informing jobs, out of the merge-blocking set.",
+   "quote": "Kubernetes keeps flaky or costly suites in informing jobs, out of the blocking set.",
+   "limits": null,
+   "candidates": [
+    "probation-for-new-checks",
+    "most-ci-reruns-were-flaky"
+   ]
+  }
+ ]
+}

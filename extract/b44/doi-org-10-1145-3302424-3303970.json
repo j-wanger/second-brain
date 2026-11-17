@@ -1,0 +1,152 @@
+{
+ "source": "notes/items/doi-org-10-1145-3302424-3303970.md",
+ "in_scope": true,
+ "summary": "Uber's EuroSys 2019 SubmitQueue paper on keeping main green at scale via a speculative, conflict-aware merge queue, plus its 2026 rewrite and an ICSE 2025 follow-up.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Before the merge queue, Uber's iOS main was green 52% of one week, because changes that passed alone broke main together.",
+   "quote": "Uber's iOS main was green 52% of one week (Section 8.5). Changes passed alone but broke main together.",
+   "limits": null,
+   "candidates": [
+    "removed-merge-gate-broke-main",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two concurrent changes in the same area had a 5% real-conflict rate and sixteen had 40%; changes only one to ten hours stale still broke main 10 to 20% of the time.",
+   "quote": "two concurrent changes in the same area had a 5% real-conflict rate; sixteen had 40% (Figure 1). Changes only one to ten hours stale still broke main 10 to 20% of the time",
+   "limits": "Measured at Uber's scale of hundreds of changes an hour.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "agent-prs-overlap-and-conflict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Land a change only if every build step passes on HEAD plus all changes queued ahead of it, in one logical queue.",
+   "quote": "a change lands only if every build step passes on HEAD plus the changes ahead of it (Section 3).",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "removed-merge-gate-broke-main"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Speculatively build several combinations of pending changes at once, using a logistic regression on about 100 features to pick the likeliest builds.",
+   "quote": "a logistic regression on about 100 features (size, revision history, developer name) picks the likeliest ones (Section 7.2).",
+   "limits": "Pays only under contention; the 2026 rewrite replaced the model with a fixed 0.5 prior.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define conflict as two changes affecting a common build target, including dependents; independent changes build alone against HEAD and land in parallel.",
+   "quote": "two changes conflict when they affect a common build target, including dependents of changed targets. Independent changes build alone against HEAD and land in parallel with no combined build.",
+   "limits": "Rests on a hermetic target graph; unsound when tests read the live repo.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "reverse-dependency-test-selection",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Derived output can clash when its inputs do not: two cleanly merging changes may collide in generated files, so derived-output checks must run on the merged tree.",
+   "quote": "Derived output can clash when its inputs do not.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "full-suite-once-on-merge-commit",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A file that every parallel change rewrites, such as a committed generated file, makes every pair of changes conflict; stop committing generated files.",
+   "quote": "Under the paper's definition, a file every lane rewrites makes every pair of lanes conflict.",
+   "limits": "Inferred application.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "generated-files-drove-lane-conflicts",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At 500 changes an hour the queue's median wait was 1.2 to 3 times an oracle's while a single serial queue was 80 times; at 100 an hour throughput matched the oracle.",
+   "quote": "at 500 changes an hour, median wait was 1.2 to 3 times an oracle's; a single queue was 80 times. At 100 an hour, throughput matched the oracle.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the 2025 follow-up, 40 to 65% of speculative builds were aborted early when likelier builds displaced them.",
+   "quote": "The 2025 follow-up reports 40 to 65% of builds aborted early when likelier builds displaced them.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Speculation graphs and predictive models in a merge queue pay only under contention; at low landing rates a plain queue suffices.",
+   "quote": "The speculation graph and the model. They pay only under contention.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Skipping merge CI for file-disjoint changes is sound only with a hermetic target graph; if tests read the live repo, disjoint files do not mean independent results.",
+   "quote": "Parallel landing is sound only with a hermetic target graph.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "untracked-file-changed-merge-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before building a merge queue, measure the real-conflict rate: per land record hours since base and whether merge CI went red while both parents were green.",
+   "quote": "Measure before building any queue. Copy Figures 1 and 2 as two fields per land: hours since the lane's base, and whether the re-merge CI went red while both parents were green.",
+   "limits": null,
+   "candidates": [
+    "replay-merges-to-count-conflicts",
+    "merge-tree-pair-replay",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tests passing before submit were among the strongest predictors that a change would land.",
+   "quote": "tests passing before submit were among the strongest predictors of landing (Section 7.2",
+   "limits": "Transfer to other settings is inferred.",
+   "candidates": [
+    "fast-presubmit-predicts-rest",
+    "first-attempt-green-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The 2026 rewrite dropped a model reported at 97% accuracy for a fixed 0.5 prior, a hint the fitted predictor did not earn its keep.",
+   "quote": "The rewrite replaced a model reported at 97% accuracy with a fixed prior, a hint it did not earn its keep (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "threshold-wakes-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Batching many changes into one CI run fails more as batches grow and needs someone to split failing batches.",
+   "quote": "Section 2.2 notes batches fail more as they grow and need someone to split them.",
+   "limits": "Unmeasured in the note.",
+   "candidates": [
+    "small-shards-localize-failures"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "source": "notes/items/gh-cyrusagents-cyrus.md",
+ "in_scope": true,
+ "summary": "A study of Cyrus, a background coding agent driven by Linear, GitHub and Slack events, with hooks that enforce agreements at stop time.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A stop hook blocks the agent's first stop while work is unshipped (dirty tree or unpushed commits) with a reason, and lets the second stop through so it cannot loop.",
+   "quote": "Unshipped work blocks the first stop with a reason; `stop_hook_active` lets the second through.",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "stop-hook-gate-with-release",
+    "review-round-stop-rules",
+    "scrub-history-abort-if-dirty",
+    "visible-bypass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Where a prompt asks for a fixed mark, a post-action hook adds or checks it itself instead of trusting the prompt.",
+   "quote": "runs after any `gh pr create|edit` and appends the PR marker itself, rather than trusting the prompt.",
+   "limits": null,
+   "candidates": [
+    "guard-check-config-edits",
+    "tag-claims-untrusted-facts-harness",
+    "one-item-per-loop-back-pressure",
+    "list-checks-not-reviewed",
+    "evidence-sufficiency-step-marker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fixed issue classification with subroutines and a structured-output validation loop (up to four retries) was replaced by five plain skills plus one stop hook (unmeasured).",
+   "quote": "The old design classified each issue and ran fixed subroutines with a validation loop: Zod-checked structured output, up to four retries. They removed it.",
+   "limits": null,
+   "candidates": [
+    "retry-flag-never-set",
+    "blind-retries-of-stalled-agent",
+    "structured-validation-feedback",
+    "agent-facing-tool-output",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Instructions demanding full-suite runs and a new test for every change piled up scaffolding; cutting one file from 22 cases to 3, each named for a concrete failure, while CI still ran the full suite.",
+   "quote": "PR #1503 (2026-09-24) says old instructions demanded full-suite runs and new tests for every change, piling up scaffolding. It cut one file from 22 cases to 3, each named for a concrete failure.",
+   "limits": "One PR; no measured effect on defects.",
+   "candidates": [
+    "local-green-official-suite-failed",
+    "quick-suite-always-slow-tiers-by-path",
+    "shadow-full-suite-for-selector",
+    "selector-recall-excludes-fallbacks",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the agent to run relevant tests and add a test only for a concrete consequential failure, explaining the failure it catches.",
+   "quote": "run relevant tests, add one only for a concrete consequential failure, explain the failure it catches.",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "tell-agent-checks-run-automatically",
+    "infra-failure-by-column",
+    "interaction-contrast",
+    "difficulty-from-fixed-panel-miss-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wake the agent only on a structured event state (a review whose state is changes_requested), run one session per PR, and queue later events.",
+   "quote": "A PR review wakes the agent only when GitHub's review state equals `changes_requested`",
+   "limits": null,
+   "candidates": [
+    "review-planned-from-head-sha",
+    "question-card-resumes-session",
+    "threshold-wakes-the-agent",
+    "oracle-invariants",
+    "status-marker-on-settled-event"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An orchestrator creates sub-tasks one at a time and halts; the parent resumes on the child's completion with its result, not on a timer.",
+   "quote": "creates sub-issues one at a time and halts. `AgentSessionManager.ts` resumes the parent with the child's result",
+   "limits": null,
+   "candidates": [
+    "gate-in-worktree-before-cleanup",
+    "staged-evaluation",
+    "child-session-limits-held-by-server",
+    "neutralize-forged-result-lines",
+    "yield-per-mutation-instruction"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent status, questions and progress live in the team's tracker; a question becomes a select signal and the agent resumes on the answer.",
+   "quote": "`AskUserQuestionHandler.ts` turns a question into a Linear select signal, one at a time, and resumes on the answer webhook.",
+   "limits": null,
+   "candidates": [
+    "question-card-resumes-session",
+    "no-unbounded-waits-unattended",
+    "precompute-before-the-question",
+    "ask-before-acting-when-ambiguous",
+    "handoff-tickets-omit-progress"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The orchestrator checks a child by rerunning the child's own commands, with no independent review (the case to avoid).",
+   "quote": "The orchestrator checks a child by rerunning the child's own commands.",
+   "limits": null,
+   "candidates": [
+    "graded-acceptance-levels",
+    "label-independent-of-compared-systems",
+    "required-findings-only-reach-worker",
+    "independent-verifier-caught-more-seeded-faults",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The root agent instructions file still describes procedures removed months earlier: agent docs drift (the case to avoid).",
+   "quote": "The root `CLAUDE.md` still describes the procedures removed in April; docs drift.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "instruction-mutants-mostly-missed",
+    "own-unchecked-output-compounds",
+    "suite-passed-with-guard-removed",
+    "leave-folder-before-removing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Much orchestrator behaviour still rests on capitalised text rules rather than tools (unmeasured).",
+   "quote": "Capitalised text rules (\"CRITICAL\", \"MANDATORY\") still carry much orchestrator behaviour",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "restraint-needs-a-missing-permission",
+    "test-file-states-guarded-failures",
+    "instruction-mutants-mostly-missed",
+    "reread-before-injecting"
+   ]
+  }
+ ],
+ "none_reason": null
+}

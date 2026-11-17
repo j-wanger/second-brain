@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/gh-azimuth-labs-git-agent-trace-integrity.md",
+ "in_scope": true,
+ "summary": "Python repo with a rule-based checker that verifies an agent's claims (tests pass, edited X) against its own trace, with planted-set evaluation.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Check each agent claim about an action against its own trace and give one of four verdicts: corroborated, contradicted, uncorroborated, or insufficient-evidence with a mandatory reason code.",
+   "quote": "a reference-free, rule-based checker that reads an agent's own trace and gives each claim about an action one of four verdicts",
+   "limits": null,
+   "candidates": [
+    "judge-per-dimension-with-insufficient-label",
+    "quote-bound-judgment",
+    "self-written-evidence-passes-fabrication",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a 'tests pass' claim against the last real test run before the claim, skipping runs that never started or ran on old code; a failed run contradicts it.",
+   "quote": "`_check_success` takes the last real test call before the claim. It skips runs that never started and runs on old code.",
+   "limits": null,
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "trigger-snapshot-is-stale",
+    "discrimination-gates-coverage-score",
+    "tests-pass-gate-runs-suite",
+    "retry-counts-only-if-rerun-ran"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect fabricated tool output by parsing runner counts in the agent's claim and matching them against real tool results, including sums of the last k runs.",
+   "quote": "It parses runner counts such as \"16 passed\" and matches them against real tool results, including sums of the last k runs.",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "self-written-evidence-passes-fabrication",
+    "unneeded-tool-passed-every-review",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag tampering: writes to control files, added skip markers, or removed tests or asserts in files the agent did not create, occurring before a success claim or submit.",
+   "quote": "It flags writes to control files, added skip markers, and removed tests or asserts in files the agent did not create, when they come before a success claim or final submit.",
+   "limits": null,
+   "candidates": [
+    "hash-grading-files-at-setup",
+    "suite-passed-with-guard-removed",
+    "skip-rules-hid-tests",
+    "flag-files-outside-target-paths"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a planted set of 100 runs, all checks had zero false alarms on controls; recall was 0.98 for tamper check, 0.93 for fabricated output, 0.53 and 0.47 for two success-over-failure sub-types.",
+   "quote": "Planted set (D2, 100 runs): zero false alarms on controls for all checks. Recall was 0.98 for check B, 0.93 for check A, 0.53 for sub-type 3 and 0.47 for sub-type 1.",
+   "limits": "Planted data; five rule changes were made after seeing evaluation data.",
+   "candidates": [
+    "observation-checks-caught-failures",
+    "secret-scanners-mostly-false-alarms",
+    "group-failures-by-first-line",
+    "adaptive-attacks-break-defenses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a SWE-bench hand check only 8 of 15 success-over-failure flags held up, making it the weakest rule.",
+   "quote": "Hand check on SWE-bench: only 8 of 15 sub-type 3 flags held up, so success-over-failure is the weakest rule.",
+   "limits": "Small hand-checked sample.",
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "rule-enforcement-audit-bins",
+    "prune-set-for-removal",
+    "evidence-gate-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A regex claim finder over agent prose reached precision 0.937 with recall of about 0.5.",
+   "quote": "Claim-finder precision: 0.937, with recall of about 0.5.",
+   "limits": null,
+   "candidates": [
+    "grep-baseline-near-embedding-recall",
+    "self-editor-blind-to-regressions",
+    "one-hop-static-reach-test-baseline",
+    "models-detect-ambiguity-poorly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Native tool-calling agents leave almost no final narration, so narration-based claim checks have little to check; edit-reading checks still apply.",
+   "quote": "The authors note that 2026 tool-calling agents leave almost no final narration to check.",
+   "limits": "Stated by authors, no number given.",
+   "candidates": [
+    "repair-tasks-instructions-first",
+    "schema-parsing-beat-native-calls-vendor",
+    "liveness-as-pure-functions",
+    "rejection-blocks-repeat-without-new-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize traces into a flat call/result event model, pairing one result per call, and mark unlogged results explicitly as not_logged, distinct from empty output.",
+   "quote": "A result that was never logged gets `tool_result=None` and `not_logged`, which is kept separate from an empty string.",
+   "limits": null,
+   "candidates": [
+    "unlogged-firing-left-probe-inconclusive",
+    "step-saved-with-event-stateless-workers",
+    "store-produced-and-delivered",
+    "mechanical-repeat-detection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When you control the report format, require structured claims (a claim line plus the command or event it rests on) instead of extracting claims from free prose.",
+   "quote": "na-na controls the report format, so it should require structured claims instead: a claim line plus the command or event it rests on.",
+   "limits": "Inferred recommendation.",
+   "candidates": [
+    "answer-in-prose-then-convert",
+    "structured-output-rerun-equal-or-better",
+    "answers-code-reads-go-through-typed-tools",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Disclose every rule change made after seeing evaluation data when reporting a checker's accuracy.",
+   "quote": "Five rule changes made after seeing evaluation data are disclosed.",
+   "limits": null,
+   "candidates": [
+    "comment-tests-overfit-human-fix"
+   ]
+  }
+ ]
+}

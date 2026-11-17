@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-msv-lab-specfix.md",
+ "in_scope": true,
+ "summary": "Study of SpecFix (ASE 2025 artifact), which detects ambiguous task descriptions by clustering sampled programs on behaviour and repairs the wording.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure ambiguity in a spec as disagreement among independent samples, judged by behaviour, not by asking a judge whether the text is clear.",
+   "quote": "the core idea is \"ambiguity = disagreement among independent readers, measured by behaviour, not by asking a judge if the text is clear\"",
+   "limits": null,
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "ambiguity-raises-output-disagreement",
+    "models-detect-ambiguity-poorly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample N programs (default 20) from the description, run all on model-written inputs, cluster by output tuple; ambiguous if normalized entropy over clusters is above 0 or weighted consistency with the task's examples is below 1.",
+   "quote": "ambiguous if entropy > 0 or weighted consistency is below 1",
+   "limits": "fixed thresholds suit tiny benchmark functions; entropy brittle to trivial output differences",
+   "candidates": [
+    "cluster-sampled-programs-by-output",
+    "accept-rewrite-if-divergence-drops",
+    "find-ambiguity-by-divergent-readings",
+    "ambiguity-raises-output-disagreement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair a spec by showing the model the reference program, rival programs and inputs where they diverge, asking it to name the ambiguous wording, then rewrite; accept if consistency rose or tied with lower entropy.",
+   "quote": "Otherwise keep the rewrite only if consistency rose, or stayed equal with lower entropy",
+   "limits": null,
+   "candidates": [
+    "random-cuts-lost-quarter-of-kills",
+    "paired-gate-suppressed-drift",
+    "models-detect-ambiguity-poorly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Test-based clusters agreed with CrossHair symbolic-execution clusters at Rand index 0.947 on MBPP.",
+   "quote": "test-based clusters agree with CrossHair symbolic-execution clusters at Rand index 0.947 on MBPP",
+   "limits": "number from their README, not rerun",
+   "candidates": []
+  },
+  {
+   "kind": "idea",
+   "text": "Do not take the majority cluster of model outputs as truth: repairing toward the largest cluster can lock in a popular wrong reading; the reference must be the owner's intent or a hidden oracle.",
+   "quote": "That can lock in a popular wrong reading. For us, the reference must stay the owner's intent or a hidden oracle, never majority vote.",
+   "limits": null,
+   "candidates": [
+    "strict-majority-split-is-ambiguous",
+    "pickers-plateau-below-coverage",
+    "majority-vote-review-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check a brief by having K cheap readers answer the same concrete questions, cluster answers by exact match, and flag any question with more than one cluster.",
+   "quote": "have K cheap readers each answer the same concrete questions from the brief (which files change, what the done-check is, what the output looks like), then cluster the answers by exact match",
+   "limits": "inferred, not measured",
+   "candidates": [
+    "open-output-over-multiple-choice",
+    "fixed-index-approval-form"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a test designer the inputs on which sampled implementations disagree, since behaviour is least pinned there.",
+   "quote": "Give the test designer the inputs on which sampled implementations disagree.",
+   "limits": "inferred, untested",
+   "candidates": [
+    "find-ambiguity-by-divergent-readings",
+    "diff-references-for-spec-gaps",
+    "contrastive-spec-repair"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A cross-model experiment checks that a description repaired with one model also helps a different model.",
+   "quote": "A cross-model experiment (`experiment_results/cross_model/`) checks that a description repaired with one model also helps a different model.",
+   "limits": "no number given in the note",
+   "candidates": [
+    "spec-phase-found-most-faults",
+    "spec-first-then-mutants-verifier"
+   ]
+  }
+ ]
+}

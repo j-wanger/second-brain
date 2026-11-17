@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/gh-electric-dragon-80000v-pi-cowboy.md",
+ "in_scope": true,
+ "summary": "A study of pi-cowboy, a pi extension that runs several coding agents in terminal panes and copy-on-write worktrees with handover between harnesses.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A sub-agent's run settles when its result file, at a path both sides derive from the run id, is non-empty and unchanged across one poll.",
+   "quote": "A run settles only when the file is non-empty and its content and mtime are unchanged across one poll. Both sides derive the path from the run id",
+   "limits": null,
+   "candidates": [
+    "derive-variant-then-unit-diff",
+    "write-every-output-even-empty",
+    "arrival-not-pointer-localization",
+    "strict-reward-file-contract",
+    "block-reason-names-the-way-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the child agent to write its complete final answer once and to verify before writing, not after.",
+   "quote": "write your complete final answer, once ... Verify before you write, not after",
+   "limits": null,
+   "candidates": [
+    "verify-on-stop-veto",
+    "index-tree-unchanged-check",
+    "completeness-query-before-work",
+    "message-ledger-before-delivery",
+    "reread-before-injecting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool results carry cues that restate the required next step at the moment an agent spawns, queues or settles, so compaction cannot erase it.",
+   "quote": "They restate the next step at that moment: \"do not poll\", \"do NOT re-delegate\", \"merge, then cleanup\".",
+   "limits": null,
+   "candidates": [
+    "agreement-held-by-next-actions",
+    "commit-blocked-until-steps-settled",
+    "check-run-against-own-observations",
+    "pointer-compaction-kept-logs-small",
+    "observation-checks-caught-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "No watchdog, turn limit or liveness probe, by design, because a human watches the panes; unattended runs need a hung run to end on its own.",
+   "quote": "There is deliberately no watchdog, turn limit or liveness probe.",
+   "limits": null,
+   "candidates": [
+    "stall-watchdog-killed-or-hung",
+    "watchdog-from-agent-events",
+    "turn-budget-from-successes",
+    "limits-outside-the-agent",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize git worktree creation per repository, because concurrent adds hit a half-written commondir file.",
+   "quote": "serializes `git worktree add` per repository, because concurrent adds hit a half-written `commondir` file.",
+   "limits": null,
+   "candidates": [
+    "worktree-hook-never-runs",
+    "parallel-tasks-collide-in-shared-files",
+    "temp-index-tree-snapshot",
+    "read-only-overlays-on-writable-mounts",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clone the working tree for each agent with copy-on-write, untracked files included, and never degrade to a byte copy.",
+   "quote": "with `clonefile(2)` on APFS or `cp --reflink=always` on Linux. It never degrades to a byte copy.",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "capture-diff-in-finally",
+    "suite-leaves-clean-tree",
+    "lint-changed-lines-only",
+    "verify-record-bound-to-tree-fingerprint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit agent runs through concurrency caps per global, harness, provider and model, with a FIFO queue.",
+   "quote": "caps runs per global, harness, provider and model, with a FIFO queue.",
+   "limits": null,
+   "candidates": [
+    "noise-rises-with-concurrency",
+    "full-suite-once-on-merge-commit",
+    "generated-test-filter-chain",
+    "reference-solution-run",
+    "frame-attribute-copied"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cleanup never removes a dirty worktree and deletes a branch only once merged.",
+   "quote": "never removes a dirty worktree and deletes a branch only once merged.",
+   "limits": null,
+   "candidates": [
+    "cleanup-failure-code-to-cause",
+    "gate-in-worktree-before-cleanup",
+    "staged-activation-with-repair-base",
+    "post-compaction-state-reinjection",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hand a task to another agent product by converting its native transcript into a shared record set from the last compaction summary; refuse handover when over 50% of records are unparseable.",
+   "quote": "The transcript starts at the last compaction summary. Handover is refused when over 50% of records are unparseable",
+   "limits": null,
+   "candidates": [
+    "record-marks-own-completion",
+    "claim-task-by-lock-commit",
+    "snapshot-records-bloated-session-logs",
+    "compaction-dropped-constraint-text",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent branches merge into the main checkout with no review or CI gate (the case to avoid).",
+   "quote": "`merge_cowboy_branch` merges into the main checkout with no review or CI gate.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "untracked-file-changed-merge-result",
+    "pin-every-input-to-a-commit",
+    "removed-merge-gate-broke-main",
+    "range-scan-silent-scope-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Name environment-dependent tests by file suffix so a partial test run can print what it skipped.",
+   "quote": "Tests needing Windows or a repo-wide scan get a suffix such as `*.win.test.mjs`. A builder's touched-test run can then print what it skipped.",
+   "limits": "Inferred; makes the gap visible, only CI closes it.",
+   "candidates": [
+    "filters-carry-inline-tests",
+    "key-pass-by-environment",
+    "debloaters-dropped-environment-guards",
+    "retry-counts-only-if-rerun-ran",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fire releases only after a green push run and check out that exact commit sha.",
+   "quote": "Releases fire on `workflow_run` after a green push run and check out that exact `head_sha`.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "full-suite-once-on-merge-commit",
+    "egress-locked-no-push-pod",
+    "superseded-tip-guard",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The pre-commit hook exports the staged index to a ramdisk and runs unit tests there, testing what is committed rather than the working tree.",
+   "quote": "The pre-commit hook exports the staged index to a macOS ramdisk and runs unit tests there.",
+   "limits": null,
+   "candidates": [
+    "hook-pins-checker-path",
+    "index-tree-unchanged-check",
+    "rerun-failures-on-same-code",
+    "suite-leaves-clean-tree",
+    "staged-activation-with-repair-base"
+   ]
+  }
+ ],
+ "none_reason": null
+}

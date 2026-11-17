@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-mykytastel-repopilot.md",
+ "in_scope": true,
+ "summary": "A study of RepoPilot, a Rust CLI that deterministically flags how a code change weakened its own tests and CI gates, with a stop-hook loop for agents.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A reviewer, human or agent, should get a deterministic list of ways a change weakened the checks that judge it: skipped tests, removed assertions, relaxed CI gates.",
+   "quote": "Give a reviewer, human or agent, a deterministic list of ways a change weakened the checks that judge it, with no model calls.",
+   "limits": null,
+   "candidates": [
+    "hack-diff-scan",
+    "replay-from-flagged-step",
+    "evaluator-agent-read-not-ran",
+    "send-back-announced-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse CI workflow and tool configs and compare key by key, flagging only new relaxations: continue-on-error, if: false, removed check steps, || true, lowered thresholds.",
+   "quote": "Workflow YAML and tool configs are parsed and compared key by key. It flags a new `continue-on-error` or `if: false`, a removed check step or job, a run line newly ending in `|| true`",
+   "limits": null,
+   "candidates": [
+    "replay-from-flagged-step",
+    "flag-new-uses-of-removed",
+    "flag-files-outside-target-paths",
+    "run-by-default-skip-needs-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut false alarms in test-weakening detection: compare whole files not changed lines, treat a test name moving files as a move, ignore skips in newly added tests.",
+   "quote": "Whole files are compared, not changed lines, so moved code is not a change.",
+   "limits": null,
+   "candidates": [
+    "secret-hook-blocks-mostly-false-alarms",
+    "more-prompt-context-barely-moved-mutants",
+    "subcommand-parser-cut-false-blocks",
+    "topic-word-scanner-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A checker reports new entries in its own mute or allow list, so a change cannot silence the review.",
+   "quote": "New entries in its own mute file are reported, so a change cannot silence the review.",
+   "limits": null,
+   "candidates": [
+    "annealed-edit-budget",
+    "guard-check-config-edits",
+    "path-check-flags-all-false",
+    "outcome-blind-exclusion-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent stop hook reviews the change since a session baseline, blocks only once, then lets the agent stop; each finding is raised once per session.",
+   "quote": "The Stop hook reviews since that baseline and blocks with exit 2 only for weakening signals. It lets the agent stop when `stop_hook_active` is set, so it pushes back once.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "block-stop-once-by-host-flag",
+    "stop-on-repeated-failure-signature",
+    "visible-bypass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot a dirty worktree as a commit through a temporary GIT_INDEX_FILE and pin it under a private ref, to diff exactly what an agent changed without touching the user's index.",
+   "quote": "For a dirty tree, `src/commands/snapshot/baseline.rs` commits it through a temporary `GIT_INDEX_FILE` and pins it under `refs/repopilot/snapshot`.",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "hook-pins-checker-path",
+    "fresh-clone-for-agent-replay",
+    "worktree-hook-never-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 198 merged PRs (84 by agents), 0 were truly weakened after maintainer review; precision was 43.5% for test-removed and 20% for assertions-removed.",
+   "quote": "198 merged PRs, 84 by agents. After maintainer review, 0 of 198 were truly weakened. Precision was 43.5% for test-removed and 20% for assertions-removed.",
+   "limits": "One labeler, the same model that wrote the detectors; production precision listed as \"Open\".",
+   "candidates": [
+    "effort-grew-speculative-review-findings",
+    "raw-reviewer-effort-flat-score",
+    "shared-seed-world-failed-many-prs",
+    "one-hop-static-reach-test-baseline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Low-precision heuristic signals should feed the reviewer rather than gate: most flagged changes were justified, and real weakening was rare (0 to 5% of PRs).",
+   "quote": "Do not gate on these signals. Most flagged changes were justified, and precision ran 20 to 70% per signal on small samples. Feed the reviewer instead.",
+   "limits": "Small samples; precision 20 to 70% per signal.",
+   "candidates": [
+    "effort-grew-speculative-review-findings",
+    "raw-reviewer-effort-flat-score",
+    "agent-review-precise-pipeline-broad",
+    "review-filter-traded-recall"
+   ]
+  }
+ ],
+ "none_reason": null
+}

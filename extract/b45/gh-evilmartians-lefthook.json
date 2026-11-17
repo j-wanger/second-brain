@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-evilmartians-lefthook.md",
+ "in_scope": true,
+ "summary": "A study of lefthook, a git hook manager that also installs coding-agent hook entries, focused on its fail-open shim and pre-push file-selection gaps.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On one hook manager, a pre-push run job with no file template is skipped when push files are empty; an open issue shows three pushes passing with every job skipped or fed wrong files.",
+   "quote": "Issue #1612 (open, filed 2026-10-24, no replies) shows three pushes that pass with every `run` job skipped or fed the wrong files.",
+   "limits": "Open issue with no replies; script jobs sit outside the skip.",
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-guard-fails-open",
+    "prepush-reads-head-not-pushed-refs",
+    "hook-pins-checker-path",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hook manager's shim exits 0 with a warning when its binary is missing, so hooks fail open by default; it blocks only when an opt-in assert setting is on.",
+   "quote": "When none is found it prints \"Can't find lefthook in PATH\" and exits 0. It fails only when `assert_lefthook_installed: true` is set.",
+   "limits": null,
+   "candidates": [
+    "cumulative-coverage-floor-diet",
+    "guard-fails-closed",
+    "hook-install-doctor",
+    "unparsed-command-fails-closed",
+    "default-fail-evidence-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-push hook reads git's stdin ref lines and scans each local sha against the remote sha (or main when the remote sha is zero), skipping delete lines.",
+   "quote": "A plain pre-push hook reads git's stdin lines: local ref, local sha, remote ref, remote sha. For each line it calls the existing `scanCommitRange` with the local sha as tip.",
+   "limits": "Proposed by the note, not built; size estimate inferred.",
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-guard-fails-open",
+    "local-hook-is-skippable",
+    "prepush-reads-head-not-pushed-refs",
+    "hook-pins-checker-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install git hooks into the common git dir so every linked worktree shares one hook; warn when core.hooksPath is set.",
+   "quote": "resolves hooks through `git rev-parse --git-path hooks --git-common-dir`, so linked worktrees share one hook (inferred from git semantics).",
+   "limits": "Inferred from git semantics.",
+   "candidates": [
+    "worktree-hook-never-runs",
+    "fresh-clone-for-agent-replay",
+    "own-the-copy-out",
+    "hook-pins-checker-path",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Name each regression test after the issue it pins, so a rule to keep failure-pinning tests is checkable from the file name.",
+   "quote": "Ten are named after the issue they pin, for example `env_overwrite_issue_1137.txt`.",
+   "limits": null,
+   "candidates": [
+    "test-admission-gate",
+    "generated-test-passes-overfit-patches",
+    "fixed-field-failure-diagnosis",
+    "open-agent-dirs-by-descriptor",
+    "label-sampled-hits-fix-fp-classes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A common git hook tool now maps coding-agent events (Stop, PreToolUse) to hooks beside git events, in one config.",
+   "quote": "map agent events, such as Claude Code `Stop` or `PreToolUse`, to lefthook hooks.",
+   "limits": null,
+   "candidates": [
+    "worktree-hook-never-runs",
+    "read-only-overlays-on-writable-mounts",
+    "retry-flag-never-set",
+    "rebuild-repo-as-one-commit",
+    "precondition-held-in-tool-hook"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any git hook can be skipped by the pusher (--no-verify, an env switch), so a hook-based check stays advisory, not an enforced gate.",
+   "quote": "Any git hook is skipped by `git push --no-verify`, and lefthook adds `LEFTHOOK=0`. The hook stays advisory",
+   "limits": null,
+   "candidates": [
+    "local-hook-is-skippable",
+    "guard-the-boundary-out-of-reach",
+    "worktree-hook-never-runs",
+    "allowlisted-commit-identity",
+    "injection-detectors-bypassed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fetching hook configuration from another repository at install time adds a supply-chain path into a repo's hooks.",
+   "quote": "Remote configs (`remotes:` fetches config from another repo at install). That adds a supply-chain path into a public repo's hooks.",
+   "limits": null,
+   "candidates": [
+    "malware-drove-installed-agent-clis",
+    "egress-log-as-isolation-evidence",
+    "agent-writable-state-is-attack-surface",
+    "install-without-lifecycle-scripts",
+    "web-access-fetched-fix"
+   ]
+  }
+ ],
+ "none_reason": null
+}

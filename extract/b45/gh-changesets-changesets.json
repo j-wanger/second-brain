@@ -1,0 +1,125 @@
+{
+ "source": "notes/items/gh-changesets-changesets.md",
+ "in_scope": true,
+ "summary": "A study of the changesets CLI: each contributor writes one uniquely named change file, and one later step folds them into shared outputs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When many contributors change a repo in parallel, each writes one small uniquely named file instead of editing a shared aggregate; one later step reads all files, writes the shared outputs and deletes them.",
+   "quote": "So each contributor writes one small file with a unique name. One later step reads all the files, writes the shared outputs and deletes the files.",
+   "limits": null,
+   "candidates": [
+    "per-change-fragments-compiled-once",
+    "green-steps-or-the-agent-cheats",
+    "parallel-tasks-collide-in-shared-files",
+    "claim-task-by-lock-commit",
+    "shared-changelog-conflicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make combining fragments order-independent (pending changes flatten to the highest bump), so fragment files never need merging.",
+   "quote": "Order does not matter, so files never need merging.",
+   "limits": null,
+   "candidates": [
+    "per-change-fragments-compiled-once",
+    "distinct-outcome-words",
+    "parallel-tasks-collide-in-shared-files",
+    "pin-metric-tool-version",
+    "low-kill-tests-held-the-defects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generated aggregates are recomputed from main by one actor on every push, never merged by hand.",
+   "quote": "Nobody merges generated files by hand; they are recomputed from main.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "guard-the-boundary-out-of-reach",
+    "write-command-plus-diff-check",
+    "hand-notes-hold-what-rarely-changes",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Safe fold: build all outputs in memory first so a failure touches nothing, then delete only the fragment ids actually read, not by glob, and commit exactly the touched paths.",
+   "quote": "Safe fold, if ever needed: delete by the ids read, not by glob; compute before writing.",
+   "limits": "Writes come before deletes with no rollback; relies on git to undo (inferred).",
+   "candidates": [
+    "listed-paths-must-exist",
+    "cut-at-entry-then-delete-unreachable",
+    "validated-write-requests",
+    "sort-memory-to-its-source",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep state as file presence and location (move consumed files to a folder) instead of a shared list of ids, which would itself be a conflict hotspot.",
+   "quote": "They replaced a shared list with file location.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "records-in-ci-data-built-on-read",
+    "generated-docs-held-most-merge-hunks",
+    "change-coupling-from-log",
+    "plants-disjoint-from-tool-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive a fragment's author from the commit that added it (git log) instead of storing it in the file.",
+   "quote": "finds each file's adding commit with `git log --diff-filter=AC --follow`. The file stores no author.",
+   "limits": null,
+   "candidates": [
+    "change-coupling-from-log",
+    "run-log-as-git-notes",
+    "git-history-leaked-task-fixes",
+    "checkpoint-at-milestones",
+    "guard-blind-to-metadata"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Treating every .md file in a folder as state broke when an AGENTS.md was placed there; use a tight filename pattern, not a deny list.",
+   "quote": "Issue #1906 (2026-03) reports an AGENTS.md in `.changeset/` breaking the parse. The deny list now names it. Use a filename pattern, not \"every .md\".",
+   "limits": null,
+   "candidates": [
+    "denied-reads-flag-contamination",
+    "cleanup-failure-lists-leftovers",
+    "freeze-the-evolvable-surface",
+    "deny-list-sandbox-leaked-answer",
+    "removed-line-left-agents-guessing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The tool's docs advise against blocking a merge on a missing change file and prefer a bot comment; an empty escape would likely become boilerplate (unmeasured).",
+   "quote": "Their docs call blocking on this \"not recommended\" and prefer a bot comment.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "generated-docs-held-most-merge-hunks",
+    "empty-list-nearly-deleted-all",
+    "content-keeps-its-trust-tier",
+    "verdict-from-exit-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Random readable ids suit short-lived fragments but would hurt durable ids that tests and prose cite (unmeasured).",
+   "quote": "Random ids for durable ids. They suit short-lived fragments.",
+   "limits": null,
+   "candidates": [
+    "short-loaded-prose-held",
+    "fragments-clear-appends-not-edits",
+    "cheapest-component-ladder",
+    "short-id-aliasing",
+    "many-loaded-conventions-prose-near-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

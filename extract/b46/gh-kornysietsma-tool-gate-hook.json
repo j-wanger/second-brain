@@ -1,0 +1,92 @@
+{
+ "source": "notes/items/gh-kornysietsma-tool-gate-hook.md",
+ "in_scope": true,
+ "summary": "Study of tool-gate-hook, a Rust PreToolUse rule engine that gates agent tool calls and writes one audit line per call.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Evaluate every rule and keep every match; the decision is the strictest match (deny over ask over allow) regardless of rule order, and the log records which rule decided.",
+   "quote": "every rule is evaluated and every match is kept in file order. The decision is the strictest match (deny over ask over allow), regardless of order",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write one JSONL audit line per tool call, including passthrough: decision, deciding rule, all matches, raw payload cut at 1024 characters with original length; a failed log write never changes the decision.",
+   "quote": "one JSONL line per call holds the time, agent, config path, decision (including passthrough), `decided_by` (rule index and description), every match, the raw payload, any error and the duration.",
+   "limits": null,
+   "candidates": [
+    "per-guard-fire-and-precision",
+    "replay-real-payloads-through-guard",
+    "visible-bypass",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a config error the gate turns every call into ask with the error text, so it is loud but never locks the user out; the note rejects this for unattended runs, which should fail closed.",
+   "quote": "A config error turns every call into `ask` with the error text: loud, never locked out.",
+   "limits": "suits attended use; the note says headless fail-closed suits unattended lanes",
+   "candidates": [
+    "guard-fails-closed",
+    "unparsed-command-fails-closed",
+    "guard-check-config-edits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record the outcome of a gate, not only its decision: a hook that returns ask never learns whether the person allowed it, so overrides cannot be counted.",
+   "quote": "A PreToolUse hook that returns `ask` never learns it, so tool-gate-hook cannot count overrides.",
+   "limits": "inferred",
+   "candidates": []
+  },
+  {
+   "kind": "finding",
+   "text": "Regex gate rules see text, not shell syntax: the author's own deny rule fires on commit messages and heredocs, so a raw refusal count includes false positives; label each hit catch, false positive or override.",
+   "quote": "Regexes see text, not shell syntax. The author's own deny rule fires on commit messages and heredocs",
+   "limits": null,
+   "candidates": [
+    "instruction-file-prefetch-checks",
+    "path-check-flags-all-false"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "One hook's log does not prove every call was seen, because a deny in one hook can stop the others; log at each decision point.",
+   "quote": "One hook's log is not proof of every call, because a deny can stop other hooks. Log at each decision point.",
+   "limits": null,
+   "candidates": [
+    "grader-invocation-witness",
+    "replayed-guard-over-recorded-calls",
+    "suite-passed-with-guard-removed",
+    "decision-point-off-shadow-active"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent tool payloads change between versions, agents and models: Claude's Task became Agent, Glob and Grep arrive as Bash on macOS, Copilot picks tools per model and runs Claude hooks with its own field names.",
+   "quote": "Claude's `Task` became `Agent`; on macOS, Glob and Grep arrive as Bash calls. Copilot picks its tools per model",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Warn when a rule's field path starts with a key the agent never sends, a cheap guard against rules copied between agents.",
+   "quote": "warns when a rule's field path starts with a key the agent never sends, a cheap guard against rules copied between agents.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "instance",
+   "text": "Built-in Bash permission rules did not hold against chained commands like a && b, motivating a separate rule engine.",
+   "quote": "Claude Code's built-in Bash permissions do not hold against `a && b`.",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-guard-arms-race",
+    "unparsed-command-fails-closed"
+   ]
+  }
+ ]
+}

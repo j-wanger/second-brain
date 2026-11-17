@@ -1,0 +1,138 @@
+{
+ "source": "notes/items/gh-eunomia-bpf-actplane.md",
+ "in_scope": true,
+ "summary": "A study of ActPlane, an eBPF information-flow policy engine for agent harnesses, and its paper's results on enforcement and denial feedback.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Rules enforced at the tool-call layer miss actions taken through scripts or hidden paths; enforcement must hold on every path the agent's process tree takes.",
+   "quote": "Tool-call guards see only a tool's arguments, so a `git commit` inside an earlier-written script passes.",
+   "limits": null,
+   "candidates": [
+    "guarded-process-tree-kill",
+    "quick-suite-always-slow-tiers-by-path",
+    "path-shim-valid-first-call",
+    "harness-scoped-child-agent",
+    "novelty-by-tool-path-overlap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 1,361 policies from 64 repos' instruction files, 17% are judgment only and about 45% are OS-checkable: 29% single-action, 16% cross-event.",
+   "quote": "Of 1,361 policies from 64 repos' instruction files, 17% are judgment only. About 45% are OS-checkable: 29% single-action, 16% cross-event.",
+   "limits": null,
+   "candidates": [
+    "checkable-conditions-only",
+    "turn-level-opportunity-verifier",
+    "semantic-search-gain-on-large-repos",
+    "auto-memory-mostly-had-better-homes",
+    "broad-rule-needs-cross-domain-instances"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 38 rules and 190 traces, compliance was 75.8% for OS-level enforcement versus 48.4% LLM filter, 45.3% tool regex, 48.9% FIDES; tool-layer baselines dropped to near-zero on hidden traces.",
+   "quote": "Compliance: ActPlane 75.8%, LLM filter 48.4%, tool regex 45.3%, FIDES 48.9%. The tool-layer baselines \"drop to near-zero on hidden traces\".",
+   "limits": "Synthetic traces from one agent family, five per rule, judged by an LLM, on the authors' own benchmark; not field data.",
+   "candidates": [
+    "drift-over-answered-turns-rewarded-abstention",
+    "read-skills-third-of-steps-skipped",
+    "score-each-demand",
+    "single-harness-changes-shift-outcomes",
+    "per-rule-compliance-falls-with-load"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a generic denial the engine got 27 of 114 violations right; with reason and next step it got 86. Without feedback it detected 75.4%, but only 31.4% of detections led to compliance.",
+   "quote": "with a generic denial got 27 of 114 violations right. With reason and next step it got 86. Without feedback it detected 75.4%, but only 31.4% of detections led to compliance.",
+   "limits": "Same synthetic benchmark.",
+   "candidates": [
+    "named-clause-feedback-lifts-compliance",
+    "block-message-names-next-action",
+    "drift-reported-as-compliance",
+    "step-monitor-synthetic-score-collapsed",
+    "judge-drifts-to-later-symptoms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "False positives were 18 of 76 compliant traces, 17 blamed on rules written too broadly; one rule-revision round recovered 26 of 28 misses.",
+   "quote": "False positives were 18 of 76 compliant traces (about 24%, my arithmetic). The authors blame 17 of them on rules written too broadly. One rule-revision round recovered 26 of 28 misses.",
+   "limits": "A false-refusal rate near 24% would stop one in four compliant actions.",
+   "candidates": [
+    "norm-checks-calibrated-on-planted-violations",
+    "judged-false-positives-often-real",
+    "scanner-misses-from-silent-skips",
+    "stated-rules-recover-most-gain",
+    "hack-judge-too-few-positives"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A denial message names the rule, the operation, the reason, whether retrying unchanged can work, and the next step.",
+   "quote": "writes the rule, operation, reason, whether a retry can work, and a next step.",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "block-reason-names-the-way-out",
+    "fail-loud-on-truncated-reply",
+    "lint-message-names-the-fix",
+    "commit-blocked-until-steps-settled"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A prerequisite check counts only if it ran after the last invalidating change and exited 0; a check must not latch as 'ran once'.",
+   "quote": "the gate holds only if its stamp is later",
+   "limits": null,
+   "candidates": [
+    "fresh-check-ledger-before-judge",
+    "guard-dead-after-strict-reparse",
+    "scan-error-reads-no-leaks",
+    "fold-then-fuzzy-quote-check",
+    "no-erasure-rankings-froze"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag each instruction rule as single action, ordering or freshness, content (linter), or judgment to find which can move into tools.",
+   "quote": "Borrow the four tags for the rulings and seat-guide pass: single action, ordering or freshness, content (linter), judgment.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "instruction-file-edit-rules",
+    "admit-rule-into-gate-criteria",
+    "mechanical-repeat-detection",
+    "instruction-bullets-as-rule-ids"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Only a pre-action hook (BPF-LSM) can block; the fallback can only report or kill after the fact.",
+   "quote": "Only BPF-LSM blocks before an action; the fallback can only report or kill.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "network-block-held-hook-ignored",
+    "deny-piped-test-without-pipefail",
+    "audited-fallback-after-holds",
+    "time-based-promotion-promoted-nothing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "OS-level guards remain bypassable: a custom client evades name matching, and attaching late misses earlier history (unmeasured).",
+   "quote": "It is bypassable: a custom git client evades name matching, and attaching late misses earlier history.",
+   "limits": null,
+   "candidates": [
+    "diff-view-from-two-builds",
+    "history-filters-dropped-runs",
+    "per-commit-walk-not-net-diff",
+    "reflection-hid-dependencies-from-selection",
+    "edit-late-validate-more-across-agents"
+   ]
+  }
+ ],
+ "none_reason": null
+}

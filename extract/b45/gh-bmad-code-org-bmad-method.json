@@ -1,0 +1,177 @@
+{
+ "source": "notes/items/gh-bmad-code-org-bmad-method.md",
+ "in_scope": true,
+ "summary": "A study of the BMAD-METHOD repo's agent code-review workflow: parallel reviewer lenses, triage, routing, deletion check and admission checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before grading, verify each review finding (can the program reach that state?); only real findings get a severity, each verdict carries one sentence of evidence, and rejected findings stay recorded with a reason.",
+   "quote": "Each finding is first verified: can the program reach that state? Only real findings get high, medium or low; others get false or maybe-false. Each verdict carries one sentence of evidence.",
+   "limits": null,
+   "candidates": [
+    "verdict-target-evidence-scores",
+    "extra-verify-stage-mostly-recalibrates",
+    "defect-ledger-with-review-by",
+    "verdict-from-severity-counts-with-round-cap",
+    "approve-policy-change-by-new-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a finding's severity independent of how rare it is, how costly its fix is, or whether the defect predates the change.",
+   "quote": "Severity must not depend on rarity, fix cost, or whether the defect predates the change.",
+   "limits": null,
+   "candidates": [
+    "severity-by-cost-of-miss",
+    "finding-tool-rejects-out-of-scope",
+    "environment-evidence-scale",
+    "approve-policy-change-by-new-findings",
+    "count-feedback-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write every raw reviewer finding to a triage file before deduplication; group by root cause only at the end, so the orchestrator cannot silently drop real findings.",
+   "quote": "`step-03-triage.md` writes every raw finding to a triage file before any deduplication.",
+   "limits": null,
+   "candidates": [
+    "required-findings-only-reach-worker",
+    "finding-versus-lead-bar",
+    "cadence-diff-reviewer",
+    "raw-reviewer-effort-flat-score",
+    "readonly-sandbox-blocked-review-writes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A defect the change itself caused is never deferred to a later list; only pre-existing problems, unverified claims or fixes to agent-context files may be deferred.",
+   "quote": "\"An entry this change caused, with a verified high, medium, or low member, is never defer.\"",
+   "limits": "Prompt text only; nothing enforces the rule.",
+   "candidates": [
+    "always-protected-write-paths",
+    "borrowed-numbers-failed-recheck",
+    "audit-tasks-by-defect-class",
+    "shape-check-after-decode",
+    "pass-cache-keyed-by-tree-and-toolchain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound review rounds deterministically: cap repair loops at 5, decide a follow-up review by arithmetic on patched severities (a high or two mediums), never by patch volume, and keep logged verdicts when location, claim and code are unchanged.",
+   "quote": "On re-review it keeps logged verdicts when location, claim and code are unchanged. It caps repair loops at 5.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-severity-counts-with-round-cap",
+    "unlogged-firing-left-probe-inconclusive",
+    "audit-loop-exits-from-ledger",
+    "weak-tester-hurts",
+    "regex-severity-parser-broke-twice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deletion check: for each removed chunk of code, ask whether it carried a contract the change neither restored nor retired.",
+   "quote": "asks of each removed chunk whether it carried a contract the change neither restored nor retired.",
+   "limits": null,
+   "candidates": [
+    "retired-reference-trace-rule",
+    "exploits-start-mid-run",
+    "mutate-owner-confirm-red",
+    "event-stream-omits-system-prompt",
+    "reviewed-auto-deletions-still-slipped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A separate LLM deletion-check reviewer was retired because its cold-start cost outweighed near-zero yield; the check was folded into another reviewer's turn.",
+   "quote": "CHANGELOG entry #2525 says it was once a separate reviewer, retired for \"cold-start cost for near-zero yield\".",
+   "limits": "Changelog report, not a study.",
+   "candidates": [
+    "rule-deletion-passed-sampled-gate",
+    "language-server-silently-partial",
+    "discriminability-only-items-flat",
+    "token-log-near-zero",
+    "file-selection-outweighed-the-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A rubric of what does not count as a test: source-text assertions, no-throw or snapshot-only checks, and mock-call checks; deleting a source-text assertion is not a coverage gap.",
+   "quote": "lists what does not count as a test: source-text assertions, no-throw or snapshot-only checks, mock-call checks.",
+   "limits": null,
+   "candidates": [
+    "no-snapshots-from-test-designer",
+    "redundant-means-no-unique-kill",
+    "checked-coverage",
+    "agent-closes-one-mutant-gap",
+    "sole-run-files-before-deleting"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After rubric changes, a verification-gap reviewer's false gaps on prompt-only diffs fell from 2/2 to 0/2 over 16 runs.",
+   "quote": "CHANGELOG #2646 reports false gaps on prompt-only diffs fell from 2/2 to 0/2 over 16 runs.",
+   "limits": "The evidence is small changelog samples (7 commits, 16 runs), not a study.",
+   "candidates": [
+    "reviewer-with-execution-fewer-false-alarms",
+    "flag-only-fixable-introduced-bugs",
+    "deletion-manifest-for-reviewer",
+    "test-misses-are-information-gaps",
+    "review-comment-expected-value"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer reads the author's own account of the change only after its own trace, treating it as testimony, not evidence.",
+   "quote": "The reviewer reads the author's narrative only after its own trace, as \"testimony, not evidence\".",
+   "limits": null,
+   "candidates": [
+    "coverage-from-the-trace",
+    "review-lineage-label",
+    "email-push-block-tip-only",
+    "anomaly-only-global-approver",
+    "flag-only-fixable-introduced-bugs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Forcing reviewers to produce a minimum number of findings creates findings that triage must then reject (unmeasured).",
+   "quote": "The finding floor. It forces findings that triage must then reject, against the ruling that reviews block only on material problems.",
+   "limits": null,
+   "candidates": [
+    "planted-bug-consistency-gates",
+    "review-round-stop-rules",
+    "strict-reward-file-contract",
+    "extra-verify-stage-mostly-recalibrates",
+    "flips-to-reverse-margin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review fans out to up to four context-free parallel lenses (diff-only, edge cases, verification gaps, intent alignment), all on the same model.",
+   "quote": "launch up to four context-free lenses in parallel: Blind Hunter (diff only",
+   "limits": null,
+   "candidates": [
+    "reviewer-with-execution-fewer-false-alarms",
+    "one-packet-many-lenses",
+    "majority-vote-review-passes",
+    "cadence-diff-reviewer",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A shared prompt file copied verbatim into three skills and another with three drifting variants: copied prompts drift (the case to avoid).",
+   "quote": "`deletion-check.md` is copied verbatim into three skills, and `edge-case-hunter.md` has three drifting variants.",
+   "limits": null,
+   "candidates": [
+    "neighbour-text-reversed-a-rule",
+    "evolved-prompts-beat-baselines-unmatched",
+    "instruction-bullets-as-rule-ids",
+    "hash-check-copied-grader-code",
+    "share-full-traces-between-agents"
+   ]
+  }
+ ],
+ "none_reason": null
+}

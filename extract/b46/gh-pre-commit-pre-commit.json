@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-pre-commit-pre-commit.md",
+ "in_scope": true,
+ "summary": "A study of pre-commit's fail-on-modify contract, chained per-hook diffs, file filtering and bypasses, read for a builder-stop check pack.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A check that changes any file fails, even if it only fixed something, so the person sees the change rather than having it applied silently.",
+   "quote": "Its contract for every tool: a hook fails if it exits non-zero or changed any file. A fixer that fixes something still fails the commit, so the person sees the change.",
+   "limits": null,
+   "candidates": [
+    "dead-surface-delta",
+    "change-coupling-from-log",
+    "recheck-fix-on-touched-packages",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chain worktree diffs: take one before the first check, and each check's after-diff is the next one's before-diff, so a failure names the check that made the change.",
+   "quote": "One diff is taken before the first hook. Each hook's after-diff becomes the next hook's before-diff (lines 294-300). So a failure names the hook that made the change",
+   "limits": null,
+   "candidates": [
+    "staged-activation-with-repair-base",
+    "snapshot-around-side-call",
+    "hash-bound-doc",
+    "temp-index-tree-snapshot"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Diff-based modification detection misses new files: git diff does not list untracked files, so a hook that creates a file passes, as the maintainer confirmed.",
+   "quote": "Gap: `git diff` does not list untracked files, so a hook that creates a new file passes.",
+   "limits": null,
+   "candidates": [
+    "untracked-file-changed-merge-result",
+    "temp-index-tree-snapshot",
+    "capture-diff-in-finally",
+    "verify-record-bound-to-tree-fingerprint"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stash-and-restore around hooks silently drops a fixer's edits when the saved patch conflicts with them.",
+   "quote": "If the patch conflicts with a fixer's edits, it throws the fixer's edits away and restores the user's",
+   "limits": null,
+   "candidates": [
+    "review-remerge-diff",
+    "detector-throw-silently-dropped",
+    "test-tier-list-check",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Local git hooks are advisory because they can be bypassed (SKIP, --no-verify), and agents bypass hooks; enforce the contract in the launcher and CI.",
+   "quote": "`SKIP` and `--no-verify` make them advisory, and agents are known to bypass hooks. The contract belongs in the builder-stop launcher and CI.",
+   "limits": null,
+   "candidates": [
+    "enforce-no-network-by-principal",
+    "worktree-hook-never-runs",
+    "guard-the-boundary-out-of-reach",
+    "read-only-overlays-on-writable-mounts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each check declares the paths that trigger it or is marked always-run; otherwise a check that reads repo-wide data skips silently when no matching path changed.",
+   "quote": "A check that reads repo-wide data skips silently when no matching path changed, unless it is marked always-run.",
+   "limits": null,
+   "candidates": [
+    "declared-precheck-list",
+    "advisory-selection-before-promotion",
+    "coverage-selection-misses-import-time-code",
+    "reverse-dependency-test-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the same check command locally and in CI, printing the diff on failure.",
+   "quote": "CI runs the same command with `--all-files`.",
+   "limits": null,
+   "candidates": [
+    "check-command-per-subcommand",
+    "test-asserts-its-own-precondition",
+    "write-command-plus-diff-check",
+    "verify-record-bound-to-tree-fingerprint"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fail-on-modify needs deterministic check output: a check that writes a timestamp turns it into a flake.",
+   "quote": "A check that writes a timestamp turns fail-on-modify into a flake (inferred).",
+   "limits": "Inferred.",
+   "candidates": [
+    "diff-against-starter-tree",
+    "flaky-tests-fail-in-groups",
+    "flaky-build-categories",
+    "async-wait-leads-flake-causes"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,190 @@
+{
+ "source": "notes/items/claude-dev-blog-solving-code-review-at-anthropic.md",
+ "in_scope": true,
+ "summary": "Anthropic engineering post on how the Claude Code team reviews mostly agent-written code: verification before review, multi-agent find-and-vote, risk tiers, incident evals and a convergence fix.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Require a coding agent to run something (tests, build, screenshot diff) and show the output before review, rather than claim completion.",
+   "quote": "The agent must run something (tests, build, screenshot diff) and show output, not claim completion.",
+   "limits": null,
+   "candidates": [
+    "review-remerge-diff",
+    "tag-claims-untrusted-facts-harness",
+    "lint-task-image-for-test-leaks",
+    "executed-set-diff-against-last-good",
+    "private-or-post-cutoff-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have a second agent review the diff in a fresh context before the pull request is opened.",
+   "quote": "A second agent reviews the diff in a fresh context before the PR.",
+   "limits": null,
+   "candidates": [
+    "mirror-past-fixes-as-bugs",
+    "verify-at-stop-before-pr",
+    "pr-under-prompter-identity",
+    "shadow-runs-on-live-sample",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find, verify, rank: several agents hunt bugs in parallel, a separate group votes on each finding and posts it only if enough agree, style-only findings are dropped, and survivors are deduplicated and tagged.",
+   "quote": "Several agents hunt bugs in parallel over the diff plus surrounding code. A separate group votes on each finding; it posts only if enough agree.",
+   "limits": "Filters A/B tested internally; the post gives no false-positive rate.",
+   "candidates": [
+    "majority-vote-review-passes",
+    "discovery-not-repair-limits-bug-finding",
+    "batched-reflective-proposals",
+    "rule-blocker-and-comment-dedupe",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read the reviewer's rules from the base branch, never from the change under review, so a change cannot rewrite its own reviewer's rules.",
+   "quote": "Written by code owners, read from the base branch, never from the PR's own changes (docs).",
+   "limits": null,
+   "candidates": [
+    "flaky-list-from-base-commit",
+    "required-findings-only-reach-worker",
+    "coverage-from-the-trace",
+    "review-filter-traded-recall",
+    "review-remerge-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write reviewer guidance short: state what failure looks like in this repo, cap nits, list paths to skip, require file and line as evidence, and say plainly when nothing needs fixing.",
+   "quote": "short, state what failure looks like here (\"for docs it's 'it lies'\"), cap nits, list paths to skip, require file and line as evidence",
+   "limits": null,
+   "candidates": [
+    "require-actions-for-pass",
+    "poka-yoke-tool-arguments",
+    "run-by-default-skip-needs-reason",
+    "severity-capped-without-evidence",
+    "trim-check-output-to-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every review finding must be answered, fixed or closed with a reason; open findings block the merge.",
+   "quote": "Fix it or close the thread with a reason. Open findings block the merge.",
+   "limits": null,
+   "candidates": [
+    "every-item-answered-check",
+    "closed-verdict-grammar-with-malformed-state",
+    "finding-tool-rejects-out-of-scope",
+    "closed-exit-status-set",
+    "verdict-from-validated-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Set required human approvals by the change's risk, not its author; an agent approval never counts, and approvals cover one commit, so an agent push needs re-approval.",
+   "quote": "An agent approval never counts. Approvals cover one commit; an agent push or hand-resolved merge needs re-approval.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "commit-blocked-until-steps-settled",
+    "fixed-boundary-over-approvals",
+    "allowlisted-commit-identity",
+    "fixed-index-approval-form"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Turn engineer-confirmed past incident-causing changes into a reviewer eval run daily, and drop any prompt, tool or model change that does not raise the score.",
+   "quote": "Past incident-causing PRs, confirmed by engineers, form a set the reviewer runs against daily. Any prompt, tool or model change that does not raise the score is dropped.",
+   "limits": null,
+   "candidates": [
+    "known-green-known-red-harness-check",
+    "drop-tasks-unstable-over-reruns",
+    "pin-the-verifier",
+    "raw-reviewer-effort-flat-score",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure reviewer noise by sorting every comment by the response it got (fixed, wrong, intentional, doesn't matter) and by running the reviewer on known-clean changes.",
+   "quote": "Noise is measured by sorting every comment by response (fixed, wrong, intentional, doesn't matter) and by running on known-clean PRs.",
+   "limits": null,
+   "candidates": [
+    "merge-tree-pair-replay",
+    "first-attempt-and-twin-runs",
+    "run-all-on-a-sample-of-changes",
+    "well-formed-but-wrong-on-easy-controls",
+    "harnessed-reviewer-sixth-of-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An unscoped review-fix loop ran more than fifty rounds on one change; git blame showed about 59% of flagged code predated the reviewer's first pass, so it was finding old bugs.",
+   "quote": "One PR ran more than fifty overnight review-fix rounds. `git blame` showed about 59% of flagged code predated the reviewer's first pass: it was finding old bugs.",
+   "limits": "Internal, unaudited figures.",
+   "candidates": [
+    "flag-only-fixable-introduced-bugs",
+    "review-rounds-until-nothing-new",
+    "grade-review-by-fix-outcome",
+    "done-signal-never-read",
+    "audit-loop-exits-from-ledger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A three-round cap, diff-only re-review and no repeated findings raised pass-after-one-round from 65% to 78%, cut five-or-more-round reviews from 8.9% to 1.5%, and mean reviews to pass from 2.08 to 1.32.",
+   "quote": "Results: pass after one round 65% to 78%; five or more rounds 8.9% to 1.5%; mean reviews to pass 2.08 to 1.32.",
+   "limits": "Internal, unaudited; baseline period and PR mix not given.",
+   "candidates": [
+    "cadence-diff-reviewer",
+    "json-format-reask-rare",
+    "review-rounds-until-nothing-new",
+    "self-refine-lowered-pass",
+    "done-signal-never-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reverts per PR fell by more than 40% while merged PRs more than doubled, with agents writing about 90% of the code.",
+   "quote": "They report reverts per PR fell by more than 40% over the same period.",
+   "limits": "Internal metric; baseline period and PR mix not given; not attributed to any single mechanism.",
+   "candidates": [
+    "shared-seed-world-failed-many-prs",
+    "agents-drove-code-health-to-max",
+    "generated-statements-leaked-fix",
+    "agents-build-what-they-cannot-test",
+    "raw-reviewer-effort-flat-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Design review by asking, for each change, what could go wrong and which check, automated or human, is the right one to catch it.",
+   "quote": "what could go wrong with this change, and which check, automated or human, is the right one to catch it?",
+   "limits": null,
+   "candidates": [
+    "deletion-reason-feeds-analysis",
+    "reviewed-auto-deletions-still-slipped",
+    "review-agents-skip-design",
+    "human-red-team-beats-search",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag review findings as pre-existing or introduced by git blame against the change's base, so the author is not pushed to fix code outside the change.",
+   "quote": "Tag findings by `git blame` against the lane's base. The 59% figure says an unscoped reviewer mostly finds old bugs.",
+   "limits": "The note author's proposal, inferred from the post.",
+   "candidates": [
+    "flag-only-fixable-introduced-bugs",
+    "six-run-baseline-subtraction",
+    "pre-push-range-scan",
+    "diff-filter-scope",
+    "grade-review-by-fix-outcome"
+   ]
+  }
+ ],
+ "none_reason": null
+}

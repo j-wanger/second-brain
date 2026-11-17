@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-gitleaks-gitleaks-issues-2129.md",
+ "in_scope": true,
+ "summary": "A study of a gitleaks issue where git stderr output makes a scan read nothing yet report no leaks with exit 0, traced through the code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A secret scanner reports 'no leaks found' with exit 0 when git writes to stderr (git-crypt filters, or a container where git refuses a 'dubious ownership' checkout and ~0 bytes are read).",
+   "quote": "the scan reads ~0 bytes, still exit 0.",
+   "limits": "Open issue; three fix PRs open and unmerged; pre-commit path inferred to share the flaw.",
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "topic-word-scanner-false-alarms",
+    "label-sampled-hits-fix-fp-classes",
+    "refuse-pass-without-run-evidence",
+    "silent-handoff-reads-as-nothing-found"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Classify a subprocess failure by its exit status, not by an allowlist of stderr text; an allowlist fails both ways.",
+   "quote": "It fails both ways: harmless warnings it has not heard of abort the scan, and a failure that prints nothing would pass. The exit status is the contract.",
+   "limits": null,
+   "candidates": [
+    "unsaved-exit-status-voided-records",
+    "verdict-from-exit-code",
+    "verification-evidence-ledger",
+    "status-word-hides-cause",
+    "model-clarify-baselines-hurt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Skipping one bad item is fine, but a 'log and move on' callback must not swallow a whole-source failure; it must reach the exit code.",
+   "quote": "Skipping one bad item is fine, but a failed source must reach the exit code.",
+   "limits": null,
+   "candidates": [
+    "hand-check-low-success-tasks",
+    "pooled-controls-inflate-abstention",
+    "trim-check-output-to-errors",
+    "reflect-failures-and-successes-apart",
+    "swallowed-exception-voided-check"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A checker needs distinct exit codes for 'found problems' and 'tool broke', or a wrapper cannot tell them apart.",
+   "quote": "One exit code shared by \"found leaks\" and \"tool broke\".",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "fail-level-on-reported-findings",
+    "masked-failure-reason-signature",
+    "fail-loud-on-truncated-reply",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report the number of items scanned and fail a check that read zero items, since the count is the only signal separating clean from read-nothing.",
+   "quote": "The commenter's guard shows the count is the only signal that separates \"clean\" from \"read nothing\".",
+   "limits": null,
+   "candidates": [
+    "obligations-before-prohibitions",
+    "known-green-known-red-harness-check",
+    "standing-gradeability-sweep",
+    "mutate-expected-outputs",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hand reproduction came back clean because HOME differed: the environment changed what the scan checked.",
+   "quote": "The commenter's hand reproduction came back clean because `HOME` differed.",
+   "limits": null,
+   "candidates": [
+    "success-as-observable-conditions",
+    "exclude-environment-faults-from-comparisons",
+    "run-disagreement-rate",
+    "selection-halved-cost-at-high-recall",
+    "pass-cache-keyed-by-tree-and-toolchain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read git content through plumbing (diff-tree, cat-file) that runs no textconv filters, and treat any non-zero git exit as 'unavailable'.",
+   "quote": "It reads raw objects through plumbing (`diff-tree --name-only`, `cat-file blob`), which runs no textconv filters, so the git-crypt trigger cannot fire.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "run-log-as-git-notes",
+    "pre-push-range-scan",
+    "trajectory-scans-missed-cheating",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a pre-push check, any ref line that cannot be mapped to a range blocks rather than skips; a delete line pushes no content and may pass.",
+   "quote": "Any line the hook cannot map to a range must block, not skip. A delete line (zero local sha) pushes no content and may pass.",
+   "limits": "Inferred; not built.",
+   "candidates": [
+    "pre-push-range-scan",
+    "prepush-reads-head-not-pushed-refs",
+    "prepush-guard-fails-open",
+    "guard-fails-closed",
+    "hook-install-doctor"
+   ]
+  }
+ ],
+ "none_reason": null
+}

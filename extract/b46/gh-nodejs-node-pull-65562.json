@@ -1,0 +1,104 @@
+{
+ "source": "notes/items/gh-nodejs-node-pull-65562.md",
+ "in_scope": true,
+ "summary": "A study of Node PR 65562, which marked six tests flaky per platform only on a month of counted evidence, and what happened to the marks afterwards.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Earn each flaky mark with counted evidence posted on the tracking issue: window, counting unit (unique PRs, deduplicated jobs), main only, platforms, failure text and report links; scope the mark to those platforms.",
+   "quote": "Each states the window (reports 2026-07-26 to 2026-08-26), the counting unit (unique PRs and unique parent Jenkins jobs, overlapping report windows deduplicated), PRs targeting main only, platforms and host counts, the failure text, and report links.",
+   "limits": null,
+   "candidates": [
+    "log-links-cut-debugging",
+    "same-commit-group-flake-label",
+    "failure-count-curriculum-hurt",
+    "rule-id-in-check-message"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No fixed threshold was used; counts ranged from 15 PRs down to 2, and the floor for a mark was two unrelated changes with one failure signature.",
+   "quote": "The 2-PR case qualified because Linux already carried the same signature. The floor was two unrelated changes with one signature.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "witness-fails-with-expected-signature",
+    "dedupe-feedback-by-signature",
+    "half-pass-earns-flake-mark"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "All six marked tests were fixed in source and unmarked in the fix commit within 6 to 33 days, with no recurrence in reports for 41 to 68 days after.",
+   "quote": "All six tests were fixed in source and unmarked in the fix commit: coverage after 6 days (82fc59d4cb), emit-restarted and WASI pthread after 9 (b273c27404, bb8f1148c4), the debugger test and both cwd watch tests after 33",
+   "limits": "One PR, six tests; reports print only failures hitting two or more PRs; older marks in the same files rotted.",
+   "candidates": [
+    "apparent-flake-was-data-bug",
+    "split-repeats-before-diagnosis",
+    "hash-tree-per-action",
+    "in-run-retry-flake-definition-misses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A quarantine mark blinds monitoring: while marked, failures print as TODO and the report parser drops them, so a marked flake getting worse is invisible.",
+   "quote": "Blind spot: while marked, failures print as TODO and the report parser drops them, so nobody can see a marked flake worsen.",
+   "limits": null,
+   "candidates": [
+    "flaky-builds-shipped-more-crashes",
+    "quarantine-still-runs-and-prints",
+    "retry-only-failed-tests-with-caps",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fix can move a flake rather than remove it: the macOS fix shifted the failure to Windows under a new issue.",
+   "quote": "One fix moved the flake. The macOS cwd fix (ebef774a34, day 21) replaced the macOS section with a Windows one under new issue 66056, removed 12 days later.",
+   "limits": "One case.",
+   "candidates": [
+    "flaky-tests-are-common",
+    "flake-record-keeps-messages",
+    "reproduce-flake-under-load",
+    "key-pass-by-environment"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Issue state and mark state were not linked: two tracking issues stayed open after their marks were removed.",
+   "quote": "Issues 54534 and 63212 stay open with no marks; issue state and mark state are not linked.",
+   "limits": null,
+   "candidates": [
+    "hand-kept-flake-list-grows",
+    "quarantine-still-runs-and-prints",
+    "triage-red-test-by-ordered-rules",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count flake recurrences per run, not per leg: deduplicate by parent job so one run failing on two platforms is one event.",
+   "quote": "Count per run, not per leg. Node deduplicates by parent job.",
+   "limits": null,
+   "candidates": [
+    "aggregate-denials-into-policy-proposals",
+    "flake-record-keeps-messages",
+    "embedding-gate-then-model-merge",
+    "in-run-retry-flake-definition-misses"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-assisted flake triage stays honest when its counts are re-checkable from the underlying reports.",
+   "quote": "An agent helped with Node's triage; the counts are re-checkable from reports, which keeps agent triage honest.",
+   "limits": null,
+   "candidates": [
+    "snapshot-records-bloated-session-logs",
+    "status-signals-labelled-by-source",
+    "derived-knowledge-checkable-against-origin",
+    "behavior-contract-before-test"
+   ]
+  }
+ ],
+ "none_reason": null
+}

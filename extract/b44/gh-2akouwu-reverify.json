@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/gh-2akouwu-reverify.md",
+ "in_scope": true,
+ "summary": "reverify, an MCP server and CLI for binary reverse engineering where model claims count only after deterministic tools verify them, with a ledger of checked facts replacing compaction.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The model proposes, deterministic tools decide: no model claim counts until a tool has checked it against the artifact.",
+   "quote": "The authors want no model claim to count until a deterministic tool has checked it against the artifact.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "verbatim-check-on-proposed-facts",
+    "default-fail-evidence-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Express model claims as typed records, each dispatched to a checker that returns VERIFIED, REFUTED or INCONCLUSIVE with evidence.",
+   "quote": "A dispatch table holds one checker per kind",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "default-fail-evidence-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark any claim whose dependency was refuted as INVALIDATED, so refutations propagate down claim chains.",
+   "quote": "marks any claim whose dependency was refuted as INVALIDATED.",
+   "limits": "Two passes only, so long chains may not settle (inferred).",
+   "candidates": [
+    "propagate-invalidation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give zero weight to claims that restate the given facts, echo tool output or repeat known facts, and require a minimum weight of verified information, since all-verified is gameable with trivial claims.",
+   "quote": "\"all claims verified\" is easy to game with trivial claims, so the score also counts how much the claims say.",
+   "limits": "Rarity and entropy weights are hand-tuned with no recorded calibration.",
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "presence-grounding-flags-paraphrase",
+    "checks-cluster-on-easy-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace model-written compaction summaries with a ledger of only tool-checked facts, so a hallucination cannot carry into the next session as state.",
+   "quote": "they replace model-written compaction summaries with a ledger of only tool-checked facts, so a hallucination cannot travel into the next session as state.",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "persist-state-before-context-loss",
+    "self-injected-compaction-summaries",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show refuted hypotheses to the model as a known-false list it must not propose again.",
+   "quote": "refutations, which are shown to the model as \"KNOWN FALSE ... do not propose again\".",
+   "limits": null,
+   "candidates": [
+    "known-failures-with-retire-when"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Start a fresh session when restated claims make up at least 75% of claims over the last 4 turns, a deterministic drift signal.",
+   "quote": "when restated claims make up at least 75% of claims over the last 4 turns",
+   "limits": null,
+   "candidates": [
+    "same-file-repeat-stuck-signal",
+    "zero-shot-agent-loops-often",
+    "tool-call-fingerprint-loop-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test the verifier as a classifier with known-true and known-false claims of every kind, failing CI on any false accept.",
+   "quote": "runs a known-true and a known-false claim of every kind per system binary, and CI fails on any false VERIFIED.",
+   "limits": null,
+   "candidates": [
+    "measure-checker-on-a-panel",
+    "check-the-scoring-instrument",
+    "known-green-known-red-harness-check",
+    "planted-ground-truth"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The verifier reported 0 false VERIFIED out of 475 known-false claims.",
+   "quote": "The README reports 0 false VERIFIED out of 475 known-false claims.",
+   "limits": "Self-reported in the README.",
+   "candidates": [
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The headline 97% wrong figure comes from a fixed prologue guess applied blind, so it measures a prior, not model behaviour.",
+   "quote": "The headline \"97% wrong\" comes from `prologue_prior.py`, which applies one fixed prologue guess blind, not a real model.",
+   "limits": null,
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ]
+}
