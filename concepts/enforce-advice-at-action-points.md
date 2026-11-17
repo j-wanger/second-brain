@@ -63,6 +63,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: Huntley reports compliance went to ten out of ten after the move; no run count, no baseline, no code (anecdote, unmeasured)
 - bound: notes/items/simonwillison-net-2026-oct-13-geoffrey-huntley.md: a check that sends work back must finish in seconds (no slow test suites in a commit hook) and must let the agent stop and report when it cannot fix the error (unmeasured)
 - notes/items/anthropic-com-engineering-advanced-tool-use.md: keep always-on posture loaded and move each rule that binds one action (push, land, post, launch) into that action's guard or launcher, which speaks again at each action and survives compaction (inferred, unmeasured)
+- notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify turns a chat correction into a rule file (name, switch, event, warn or block, pattern, message) that one generic hook evaluates at each matching tool call (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -213,3 +214,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b61: refined with Willison's quote of Geoffrey Huntley; statement unchanged
 - 2026-11-16 b61: bound added from Willison's quote of Geoffrey Huntley; statement unchanged
 - 2026-11-16 b61: refined with Anthropic's advanced tool use post; statement unchanged
+- 2026-11-16 b66: refined with the hookify repo study (corrections become rule files read by one generic hook); statement unchanged

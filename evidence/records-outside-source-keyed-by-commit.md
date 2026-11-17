@@ -10,6 +10,7 @@ Write agent process records (review briefs, logs) to a separate private records 
 - notes/items/public-inbox-org-readme-html.md: proposed by analogy with public-inbox, where git holds the archive and every index is rebuilt from it; effect unmeasured
 - notes/items/radicle-xyz-guides-protocol.md: records in custom refs of a public repository stay in its object store, public to anyone who fetches; rewritten-away commits stay reachable by SHA, so keeping text out is cheaper than purging (inferred)
 - notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md: Entire CLI keeps transcripts in its own refs or a private repo, a trailer links each commit; a public repo exposes them
+- notes/items/gh-owainlewis-machinist.md: Machinist moved its event journal from public issue comments to a private local SQLite store; the forge keeps issues, specs and PRs (not keyed by commit)
 
 ## History
 - 2026-11-16 b40: created from public-inbox
@@ -17,3 +18,4 @@ Write agent process records (review briefs, logs) to a separate private records 
 - 2026-11-16 b40: Sources line from Seroter's agent-artifact sharing post
 - 2026-11-16 b52: Sources line from the Cockroach Labs pipeline post
 - 2026-11-16 f-b52: CockroachDB Sources line removed (verifier b52, log 7924): an archive branch in the same repo with no stated key shares the topic, not the statement; moved to bound-durable-records
+- 2026-11-16 b66: Sources line added from Machinist

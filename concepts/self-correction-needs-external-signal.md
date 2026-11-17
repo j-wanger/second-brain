@@ -28,6 +28,8 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: a pass/fail check lets the agent close its own loop, on a strictness ladder: prompt, a separate model checking a condition each turn, a stop hook, a fresh reviewer (vendor judgement, unmeasured)
 - notes/items/arxiv-org-abs-2602-21611.md: decide which memory lessons survive by a deterministic graded outcome, not by an extractor grading its own success (unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph loop gets back pressure from per-unit tests after each change, type checkers and static analysers; per-unit tests alone miss cross-cutting tests (the note's caution)
+- notes/items/gh-gersteinlab-locagent.md: LocAgent sends a fixed message asking the model to check dependencies, rerank and finish whenever it stops; a reminder with no outside check, never ablated (unmeasured)
+- notes/items/arxiv-org-abs-2503-09089.md: the LocAgent paper's fixed 'verify, check dependencies, then finish' message on a reply without a tool call is never ablated, so its value is unmeasured
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -68,3 +70,5 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-16 b52: evidence attached from BOBA; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b58: refined with the subtask-level memory paper; statement unchanged
+- 2026-11-16 b66: refined with the LocAgent repo study; statement unchanged
+- 2026-11-16 b66: refined with the LocAgent paper; statement unchanged

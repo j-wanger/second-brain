@@ -25,6 +25,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - +3 more like these: notes/items/arxiv-org-abs-2603-27745.md (unmeasured); notes/items/evilmartians-com-chronicles-stop-writing-rules-in-agents-md-use-agent-hooks-and-.md; notes/items/arxiv-org-abs-2503-13657.md (MAST: grounded-theory coding of 150+ multi-agent traces into 14 failure modes so an intervention shows which failures it removed)
 - notes/items/gh-dotnet-arcade-blob-main-documentation-build-20analysis-knownissues-md.md: the note proposes grouping a flake report by a normalised first error line, paths and digits stripped, so one cause across files is one class (inferred, unmeasured)
 - notes/items/ghuntley-com-ralph.md: the Ralph operator watches the agent's stream and fixes bad behaviour by tuning the prompt, not by adding machinery (unmeasured)
+- notes/items/arxiv-org-abs-2601-19287.md: tag each review finding with one of about eight fixed themes, by hand or rule rather than a model at a scale of tens, to see which kinds of finding tests miss (the note's plan)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -50,3 +51,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-16 b50: refined with MAST (counted line); statement unchanged; mast-failure-mode-shares and annotator agreement attached
 - 2026-11-16 b51: environment-faults-led-first-try-failures (evidence+) attached from the reasoning-effort study; statement unchanged
 - 2026-11-16 b52: evidence attached from the cost-inefficient behaviours paper; statement unchanged
+- 2026-11-16 b66: refined with the MSR review-themes study; statement unchanged

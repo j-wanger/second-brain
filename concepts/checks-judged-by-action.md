@@ -39,6 +39,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/arxiv-org-abs-2411-07091.md: RevMate study argues for an acted-on rate per reviewer finding rather than a count of findings
 - notes/items/gh-anthropics-claude-code-security-review.md: a model security-review action treats alert fatigue, not detection, as the problem: most of its code cuts plausible but low-value findings (unmeasured)
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes' review prompt requires each finding to give a concrete sequence in intended usage, not a hypothetical path (unmeasured)
+- notes/items/rumple-github-io-blog-2026-10-20-asking-llm-for-confidence-html.md: log each checker finding with observable signals and its outcome, confirmed or dropped, so the record gives per-category precision for a model checker (the note's application, unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -103,3 +104,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b58: refined with the testsmells.org catalogue; statement unchanged
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b60: refined with slopcheck-deslop; statement unchanged
+- 2026-11-16 b66: refined with the post on asking an LLM for confidence; statement unchanged

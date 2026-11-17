@@ -19,6 +19,7 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/gh-eth-sri-testsuitebench.md: generated_suite_quality.py: a never-ran evaluation aborts, apart from failures
 - notes/items/arxiv-org-abs-2608-28281.md: infrastructure failures logged apart from task failures; invalid output not retried
 - notes/items/arxiv-org-abs-2610-04921.md: setup failures kept apart from assertion failures; only setup failures are repaired
+- notes/items/github-blog-changelog-2026-10-14-github-actions-workflow-lockfiles-in-public-pre.md: gh-actions-lock exits 0 clean, 1 blocking findings, 2 the tool itself failed; a transient API error yields unknown, not fail
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
@@ -34,3 +35,4 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - 2026-11-16 b27: Sources line from TestSuiteBench; one earlier gloss tightened to fit the body cap
 - 2026-11-16 b42: source added from the runtime-controller benchmark
 - 2026-11-16 b42: source added from the LLM-dependent harness testing paper
+- 2026-11-16 b66: Sources line added from the workflow-lockfiles study

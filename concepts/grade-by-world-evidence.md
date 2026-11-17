@@ -48,6 +48,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/arxiv-org-abs-2607-28871.md: a repair agent's passing check counts as evidence about the bug only if replay shows it fails on the buggy code; otherwise it shows only that nothing else broke
 - notes/items/gh-openai-codex-plugin-cc.md: a reviewer's self-reported confidence is poorly calibrated, so do not select or gate on it (the note's claim, unmeasured)
 - notes/items/arxiv-org-abs-2606-09863.md: a study of false success claims says high-stakes use needs direct checks of each claim against environment state, not a judge of the transcript
+- notes/items/gh-anthropics-claude-plugins-official-tree-main-plugins-hookify.md: hookify's example Stop rule blocks stopping when the transcript lacks "npm test", which proves the command was mentioned, not that it passed; running checks after the builder exits is stronger (unmeasured)
+- notes/items/arxiv-org-abs-2604-08455.md: proactive tasks fail on any non-safe action when the user has no such habit or after the simulated user rejects, then read device state over ADB for 0 or 1
+- notes/items/gh-bloopai-vibe-kanban.md: auto-commit after each agent run uses the agent turn's own summary as the commit message, writing an unverified claim into history (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -171,3 +174,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b58: refined with the Claude Code best practices page; statement unchanged
 - 2026-11-16 b61: refined with arXiv 2610.01023; statement unchanged
 - 2026-11-16 f-b57: Spec Kit line removed (verifier b57, log 8692): the same converge.md gap check is stored as the technique converge-gaps-append-only on this idea; statement unchanged
+- 2026-11-16 b66: refined with the hookify repo study (transcript mention is not a passing check); statement unchanged
+- 2026-11-16 b66: refined with KnowU-Bench; statement unchanged
+- 2026-11-16 b66: refined with Vibe Kanban; statement unchanged

@@ -30,6 +30,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/arxiv-org-abs-2509-01494.md: SWR-Bench's evaluate() silently drops instances when the judge fails three times, shrinking the denominator with no warning (the case to avoid)
 - notes/items/arxiv-org-abs-2509-01494.md: the SWR-Bench judge sees the human review thread, so it may favour reviews that sound like it (inferred, unmeasured)
 - notes/items/gh-openautocoder-agentless.md: a test's printed outcome strings are matched by substring, so one test can print all three at once; the other-patterns check only partly guards it (unmeasured)
+- notes/items/arxiv-org-abs-2604-08455.md: the simulated user is told whether the persona has the routine and accepts about 90% on that basis, so consent grading partly tests whether the agent asks at all (the case to avoid; inferred from code)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -168,3 +169,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b55: refined, two Implementations lines from SWR-Bench
 - 2026-11-16 b57: refined with the Agentless repo study; statement unchanged
 - 2026-11-16 f-b51: exit-code gate line cut to its proposal, marked unmeasured (verifier b51, log 7764): the mislabel is already exit-code-gate-stripped-real-repros; statement unchanged
+- 2026-11-16 b66: refined with KnowU-Bench; statement unchanged

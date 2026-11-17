@@ -15,6 +15,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - checker-sees-intent-not-code
 - checker-states-input-domain
 - completeness-query-before-work
+- confidence-from-outcome-records
 - debug-from-runtime-facts
 - flaky-results-mislead-agents
 - gather-facts-blind-to-the-goal

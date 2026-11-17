@@ -28,6 +28,8 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - +4 more like these: notes/items/gh-meridianlabs-ai-inspect-scout.md; notes/items/gh-transluceai-docent.md (labels never change the ledger); notes/items/st-cs-uni-saarland-de-publications-files-schuler-stvr-2013-pdf.md (self-equality asserts game checked coverage); notes/items/gh-githubnext-gh-cao-issues-1578.md (a visible 10% savings gate drew a change set sized to just clear it; inferred)
 - notes/items/arxiv-org-abs-2610-17724.md: the authors say their verifier, framed as an RL reward, is untested against a policy tuned to fool it (unmeasured)
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: code-quality meters used as fitness can be gamed by models, so hidden-test outcomes, such as a handoff oracle, are safer (unmeasured)
+- notes/items/arxiv-org-abs-2601-20109.md: keep a static quality score a reported column, not a fitness term, until it is shown to track review findings, since gating on smells can push agents to game lint rules (unmeasured)
+
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
 - 2026-11-16 b9: overlaps relation to test-defenses-against-adaptive-attackers; rl-attacker-games-rater (evidence+) attached from The Attacker Moves Second; statement unchanged
@@ -57,3 +59,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 f-fix-b39: test-line-ratchet-grants-piled-up detached (verifier fix-b39, log 6028); statement unchanged
 - 2026-11-16 b56: supports relation to judge-grader-on-anchor-not-downstream added; added-detector-cut-tag-hack (evidence-) attached; statement unchanged
 - 2026-11-16 b60: refined with the HumanLayer context-engineering essays; statement unchanged
+- 2026-11-16 b66: refined with the post-merge quality study of agent PRs; statement unchanged

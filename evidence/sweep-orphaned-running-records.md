@@ -1,0 +1,13 @@
+---
+name: At startup, mark runs still recorded as running as ended
+kind: technique
+attached_to:
+  - {to: preregister-runs-keep-failures, as: technique}
+---
+At startup, find every execution the database still records as running and mark it no longer running, so a crash does not leave run records claiming live work.
+
+## Sources
+- notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban cleanup_orphan_executions; the note would mark such rows failed
+
+## History
+- 2026-11-16 b66: created from Vibe Kanban
