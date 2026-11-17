@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-05391.md",
+ "in_scope": true,
+ "summary": "Study note on a 17-developer interview study of how people oversee coding agents before, during and after runs, and their good-enough review heuristics.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Developers rarely monitor agent runs in real time; they use run length or turn count as drift cues, and mid-run redirection rarely works, so they stop, fix the prompt and restart.",
+   "quote": "Redirecting a drifting agent mid-run rarely works; people stop it, fix the prompt and restart.",
+   "limits": "17 interviews, mostly one company, well-resourced users, small delegated tasks; qualitative.",
+   "candidates": [
+    "flake-notices-in-review-rarely-opened",
+    "spend-before-the-run",
+    "trained-stop-monitor-beat-step-count",
+    "monitor-intervention-modes",
+    "log-run-length-per-cell"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Developers lean on good-enough review heuristics: treating the plan as a proxy, passing tests as a guarantee, eyeballing summaries, and two-agent agreement as extra confidence.",
+   "quote": "Passing tests are treated as a guarantee of correctness. One participant says that if humans own the tests and spec 100%, the source folder can be a black box.",
+   "limits": "17 interviews, mostly one company; qualitative.",
+   "candidates": [
+    "solver-traces-drive-heuristics",
+    "stub-plus-fetch",
+    "judges-favor-own-output",
+    "confidence-from-outcome-records",
+    "aggregate-denials-into-policy-proposals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because reviewers stop reading code once tests pass, test quality decides oversight quality.",
+   "quote": "people stop reading code because tests pass, so test quality decides oversight quality.",
+   "limits": "Inferred from interviews; no numbers.",
+   "candidates": [
+    "reviewers-discount-author-tests-for-ai-prs",
+    "affected-tests-per-edit-full-suite-at-end",
+    "invariants-before-reading-code",
+    "explain-each-failed-test",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Post hoc review of agent code is hard because of cognitive distance from unwritten code and having to re-review everything after each fix round, since the agent edits in many places.",
+   "quote": "Challenges are cognitive distance from code one did not write, and having to re-review everything after each fix round because the agent edits in many places.",
+   "limits": "Qualitative; 17 participants.",
+   "candidates": [
+    "fix-plan-review-held-one-round",
+    "review-delta-carry-findings",
+    "search-replace-beat-unified-diff",
+    "fix-rounds-breed-next-findings",
+    "rule-lists-in-three-places-drifted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "How specific a plan or brief must be is unsolved: participants could not know in advance, and a high-level plan yields high-level code.",
+   "quote": "Challenge: nobody knows in advance how specific to be. \"If you provide a high level plan, you get high level code.\"",
+   "limits": "Qualitative.",
+   "candidates": [
+    "verifier-checks-objective-and-edge-cases",
+    "guard-misread-rule-edge",
+    "swe-bench-170-unsolved-by-all",
+    "give-the-located-target",
+    "human-feedback-raised-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Co-plan with the agent: seed the crux snippet and decompose the task into small, independently testable chunks.",
+   "quote": "drafting plans with the agent, seeding the crux snippet, and decomposing tasks into small, independently testable chunks.",
+   "limits": null,
+   "candidates": [
+    "one-case-per-generator-call",
+    "seed-test-as-setup-and-exemplar",
+    "properties-from-acceptance-criteria",
+    "chunk-transcript-with-task-header",
+    "label-needed-context-from-trace-reads"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agreement between two agents is not verification; same-lineage models share blind spots.",
+   "quote": "Do not treat two-agent agreement as verification (heuristic 4). Same-lineage models share blind spots.",
+   "limits": "Note's own reasoning; unmeasured.",
+   "candidates": [
+    "many-same-lineage-reviewers-missed",
+    "unverified-trajectories-still-teach",
+    "redundant-verification-18x-cost",
+    "agents-fall-back-on-shared-defaults",
+    "population-evidence-beat-parent-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope each confirmation review round to the change since the last round rather than re-reviewing everything.",
+   "quote": "Re-review after each fix round: supports scoping confirmation rounds to the change since the last round",
+   "limits": null,
+   "candidates": [
+    "review-delta-carry-findings",
+    "patch-only-review-accepts-omissions",
+    "coverage-selection-with-safety-rules",
+    "final-gate-audits-review-happened",
+    "one-review-round-then-ship"
+   ]
+  }
+ ],
+ "none_reason": null
+}

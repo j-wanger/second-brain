@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/arxiv-org-abs-2607-21656.md",
+ "in_scope": true,
+ "summary": "A study note on a paper testing cross-model versus same-model LLM code review (Claude Opus 4.7, Codex GPT-5.5) on 116 LiveCodeBench tasks, with the note author's own reanalysis of the frozen records.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Codex solo passed 71.6%, 89.7% with Claude review, 84.5% with Codex self-review; Claude solo 91.4%, dropping to 82.8% under Codex review. The direct cross-order contrast was not significant (p_BH = .144).",
+   "quote": "Codex solo passed 71.6%, rising to 89.7% with Claude review and 84.5% with Codex self-review. Claude solo passed 91.4%. Claude self-review left it unchanged, and Codex review dropped it to 82.8%.",
+   "limits": "One model pair, contest tasks, reviewer forced to emit full replacement program, each arm sampled its own writer draft; direct AO-versus-OA contrast not significant (p_BH = .144); part may be a parser artifact.",
+   "candidates": [
+    "same-session-second-review-worst",
+    "cross-model-review-near-chance",
+    "cheap-reviewer-tier-below-self-review",
+    "rubric-flip-rate-by-writer",
+    "reviewer-ranking-flipped-by-artifact-type",
+    "rubric-writer-over-judge-strength"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Format failures were scored as logic failures: 18 of 33 Codex solo failures had Markdown-fenced code and all failed; reviewed arms had zero fenced finals, so much of the review gain may be format repair (upper bound 87.1%).",
+   "quote": "In 18 of those, the code inside the tag was wrapped in Markdown fences, and all 18 failed. Both reviewed Codex arms have zero fenced finals, because the reviewer re-emits bare code.",
+   "limits": "Inferred; 87.1% is an upper bound, the evaluator was not run.",
+   "candidates": [
+    "one-finding-schema",
+    "strict-bracket-line-no-crashes",
+    "count-form-failures-apart",
+    "json-format-reask-rare",
+    "empty-section-control",
+    "second-model-stop-gate-from-repo-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reviewer that rewrites by habit does harm: Codex as reviewer never returned a Claude draft unchanged (0 of 127) and 102 of 127 fell below 0.6 similarity, while Claude returned the Codex draft verbatim in 62 of 133.",
+   "quote": "Codex as reviewer never returned a Claude draft unchanged (0 of 127 valid records). 102 of its 127 outputs fell below 0.6 text similarity to the draft.",
+   "limits": "Not measured by the paper; inferred by the note author. Some low similarity may be reformatting.",
+   "candidates": [
+    "whole-sheet-rewrite-lost-the-label",
+    "before-after-test-runs-to-reviewer",
+    "retry-whole-shard-same-config",
+    "effort-changes-model-habit",
+    "delta-ops-merged-by-code",
+    "agentic-reviewer-gain-and-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping invalid runs (complete-case) favours the slow model: Claude solo had no valid output on 17 of 82 hard tasks; counting invalid as failure gives Claude solo 67.1%, self-review 73.2%, cross-review 75.6%, reversing the skip-review advice.",
+   "quote": "Counting invalid runs as failures (RESULTS.md, hard slice), Claude solo scores 67.1%, Claude self-review 73.2% and OA 75.6%. On that view, the paper's advice to skip review when Claude writes no longer holds.",
+   "limits": "Hard slice only.",
+   "candidates": [
+    "benign-twin-holding-the-fix",
+    "holm-across-round-comparisons",
+    "inherited-trace-raises-step-cost",
+    "watchdog-from-agent-events",
+    "simple-harnesses-beat-rca-agents",
+    "resolve-only-on-complete-new-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Have reviewers return findings and a verdict and let the builder make the fix; a reviewer forced to replace the code is where the harm came from.",
+   "quote": "the harm came from a reviewer that must replace the code. Our reviewers return findings and a verdict, and the builder makes the fix. Keep that split.",
+   "limits": "Unmeasured: the paper says nothing about findings-only review.",
+   "candidates": [
+    "builder-tests-missed-reviewer-findings",
+    "empty-findings-list-is-pass",
+    "tool-built-reviewer-prompts",
+    "atomic-checked-edit-blocks",
+    "fix-plan-review-held-one-round",
+    "fix-rounds-breed-next-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To measure a reviewer's effect, freeze the upstream draft by digest and branch every arm from that same artifact, instead of letting each arm sample its own draft.",
+   "quote": "First, freeze the upstream artifact by digest and branch every arm from that same artifact.",
+   "limits": null,
+   "candidates": [
+    "per-arc-integration-checkers",
+    "output-folder-byte-cap",
+    "freeze-accepted-stages",
+    "prune-saturated-dev-cases",
+    "outcome-grounded-decision-items",
+    "freeze-experiment-then-seal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record the parse method (tag, codeblock, full) on every run and report format failures apart from logic failures.",
+   "quote": "Second, record a parse method on each run and report format failures apart from logic failures.",
+   "limits": null,
+   "candidates": [
+    "one-report-call-per-finding",
+    "count-infra-failures-apart",
+    "parse-failures-not-the-format-gap",
+    "stop-reason-sensitivity-check",
+    "discard-malformed-output-rerun",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report invalid-as-failure results next to complete-case results, because dropping invalid tasks favours the slow model.",
+   "quote": "Third, report invalid-as-failure next to complete-case, because dropping invalid tasks favours the slow model.",
+   "limits": null,
+   "candidates": [
+    "grade-removal-incomplete-vs-invalid",
+    "bug-policy-hysteresis-and-reopen",
+    "parallel-runs-declared-done-unchecked",
+    "rerun-gates-before-retrying-tests",
+    "test-feedback-after-edit-raised-repair",
+    "missing-report-means-did-not-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

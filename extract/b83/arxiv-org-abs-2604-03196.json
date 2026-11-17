@@ -1,0 +1,72 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-03196.md",
+ "in_scope": true,
+ "summary": "Study of an MSR '26 short paper testing vendor claims about code review bots on the AIDev dataset: merge rates and comment signal ratio.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Among Commented-state PRs, bot-only-reviewed PRs merged 45.2% (127/281) versus 68.4% (804/1,176) for human-only; chi-squared 83.0, p < 0.001.",
+   "quote": "bot-only PRs merge 45.2% (127/281) and close unmerged 34.9%. Human-only PRs merge 68.4% (804/1,176) and close 21.6%.",
+   "limits": "Selection confound: bot-only PRs are ones no human looked at and may be low-priority or abandoned (inferred).",
+   "candidates": [
+    "reviewer-bots-missed-most-runtime-defects",
+    "review-comment-action-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 98 closed bot-only PRs, 60.2% fell in the 0-30% signal band; 12 of 13 bots averaged below 60% signal; Copilot averaged 19.8%.",
+   "quote": "of 98 closed bot-only PRs, 60.2% fall in the 0-30% signal band. 12 of 13 bots average below 60%. Copilot averages 19.8%",
+   "limits": "No control group (merged PRs not scored); keyword substring matching; released data disagrees with paper counts; tiny per-bot samples.",
+   "candidates": [
+    "bot-review-comments-mostly-rejected",
+    "review-comment-three-way-labels",
+    "actionability-classifier-before-fix",
+    "comment-type-judge-moderate-agreement"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade reviewers by the share of their findings that led to a change, not by how many findings they write.",
+   "quote": "The lesson for the seat is to grade reviewers by how many of their findings get acted on, not by how many findings they write.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "grade-review-by-fix-outcome",
+    "outdated-rate-from-version-control"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keyword-based comment quality scores are a weak proxy: they measure whether a comment mentions a severe topic, not whether it is correct, and substring matching gives false hits.",
+   "quote": "It measures whether a comment mentions a severe topic, not whether the comment is correct. Substring matching gives false hits: \"rce\" matches \"source\" and \"force\", \"oom\" matches \"room\" and \"zoom\"",
+   "limits": "Hand-coding reduces but does not remove false hits.",
+   "candidates": [
+    "word-match-on-prose-disagrees",
+    "regex-severity-parser-broke-twice",
+    "heading-coverage-not-intent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give review bots narrow checks rather than general review.",
+   "quote": "the paper's practitioner advice (section 7) is to give review bots narrow checks rather than general review.",
+   "limits": "Practitioner advice, unmeasured.",
+   "candidates": [
+    "glob-table-review-dispatch",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A bot review comment should trigger human review rather than a direct automated fix.",
+   "quote": "Section 7 also says a bot comment should trigger human review rather than a direct fix.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "unclassified-finding-goes-to-human",
+    "actionability-classifier-before-fix"
+   ]
+  }
+ ],
+ "none_reason": null
+}

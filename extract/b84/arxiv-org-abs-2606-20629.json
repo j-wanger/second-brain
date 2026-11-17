@@ -1,0 +1,112 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-20629.md",
+ "in_scope": true,
+ "summary": "Study note on AgentCARD, which measures cost-accuracy of planner-executor teams mixing models per role across five domains.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Mixed-model team gains shrink from +44 to +8 points (SWE-bench) and +28 to +7 (MCP-Atlas) when compared to the best single-model team at matched cost instead of a linear interpolation.",
+   "quote": "There the top gains shrink from +44 to +8 points (SWE-bench) and from +28 to +7 (MCP-Atlas).",
+   "limits": "60-150 task subsets; gains inside the CI band.",
+   "candidates": [
+    "localizer-best-of-n-unbaselined",
+    "multi-agent-helped-only-weak-model",
+    "pruned-waste-kept-solve-rate",
+    "constraint-fact-timing-mixed",
+    "tutorial-skills-cost-without-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Which role is the bottleneck depends on domain: MedAgentBench is planner-critical (29.0 vs 3.0 points), FinanceBench, IMO and MCP-Atlas executor-critical, and SWE-bench flips with model scale.",
+   "quote": "MedAgentBench is planner-critical (planner 29.0 vs executor 3.0 points). FinanceBench, IMO and MCP-Atlas are executor-critical. On SWE-bench at open-weight size, only the planner upgrade helped.",
+   "limits": "Thin one-shot plan-execute harness; small samples.",
+   "candidates": [
+    "removed-task-info-halved-pass-ask-recovered-part",
+    "pruned-waste-kept-solve-rate",
+    "experiential-memory-beat-raw-on-tau2",
+    "mixed-agent-data-beat-in-domain",
+    "constraint-fact-timing-mixed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The executor costs a median 6.3x the planner (range 2.1x to 13.8x) because it re-reads its growing tool transcript every turn.",
+   "quote": "the median executor-to-planner cost ratio is 6.3x overall, ranging from 2.1x to 13.8x. The executor re-reads its growing tool transcript every turn.",
+   "limits": "Planner makes one call with no feedback; executor max 8 turns.",
+   "candidates": [
+    "rebuild-retry-prompt-from-state",
+    "contamination-audit-traces-and-overlap",
+    "tools-declare-read-write-footprint",
+    "per-commit-walk-not-net-diff",
+    "seed-fake-prior-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A plan critic helped only when the verifier model was a better planner than the planner model (83.8 vs 80.4 on MCP-Atlas).",
+   "quote": "It helped only when the verifier model was a better planner than the planner model (83.8 vs 80.4 on MCP-Atlas, one benchmark).",
+   "limits": "One benchmark; verifier code not public.",
+   "candidates": [
+    "orchestration-sign-by-model-habit",
+    "full-tools-helped-small-bash-won-large",
+    "frequent-asker-lowest-gain-per-question",
+    "removed-task-info-halved-pass-ask-recovered-part",
+    "unverified-refinement-needs-good-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan critic with a default-APPROVED stance that flags only a concrete defect a different plan would fix, allowing at most two revisions.",
+   "quote": "a plan critic with a default-APPROVED stance that flags only a \"concrete defect a different plan would fix\", with at most two revisions.",
+   "limits": null,
+   "candidates": [
+    "cross-family-critic-caught-approved-fixes",
+    "two-task-reflection",
+    "route-findings-by-remedy-size",
+    "review-planned-from-head-sha",
+    "missed-reuse-needs-symbol-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a 2x2 grid of weak/strong per role and split the accuracy gain by Shapley value to see which role earns the expensive model.",
+   "quote": "a 2x2 grid (weak or strong planner, weak or strong executor) gives a Shapley split of the accuracy gain between the roles.",
+   "limits": null,
+   "candidates": [
+    "rule-and-inverse-grid",
+    "two-by-two-checker-grid",
+    "value-head-router-after-k-turns",
+    "confidence-sequence-by-betting",
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A team chosen on half the tasks stayed top-1 on the other half in 4 of 5 domains.",
+   "quote": "a team picked on half the tasks was still top-1 on the other half in 4 of 5 domains.",
+   "limits": "Small task subsets.",
+   "candidates": [
+    "set-cover-inputs-held-out-half",
+    "broad-rule-needs-cross-domain-instances",
+    "reviewer-approved-half-wrong",
+    "half-of-benchmarks-saturated",
+    "dns-channel-open-under-proxy-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decision-complete plan: the planner makes every choice so the executor makes no judgment calls.",
+   "quote": "the \"decision-complete plan\" framing (App. C.2). The planner makes every choice, so the executor makes no judgment calls.",
+   "limits": "Unmeasured as a separate arm.",
+   "candidates": [
+    "plan-through-schema-tool-rendered-by-code",
+    "plan-then-validate-names",
+    "well-formed-but-wrong-on-easy-controls",
+    "decision-first-schema-locked-choice",
+    "plan-and-repair-budget-caps"
+   ]
+  }
+ ],
+ "none_reason": null
+}

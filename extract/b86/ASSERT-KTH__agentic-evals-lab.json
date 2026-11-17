@@ -1,0 +1,84 @@
+{
+ "source": "sources/repos/ASSERT-KTH__agentic-evals-lab.md",
+ "in_scope": true,
+ "summary": "Research framework for GRPO/SFT training of LLMs inside a coding-agent scaffold on SWE-Gym, companion to a paper on randomness in agentic evals; reports no benchmark numbers itself.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Repo-repair RL reward: per-file sequence similarity to the oracle diff, divided by max(oracle files, generated files) so the agent cannot earn reward by touching many files.",
+   "quote": "so the agent cannot touch many files to get rewards / if it touches few but should touch many it should also get lower rewards",
+   "limits": null,
+   "candidates": [
+    "flag-unrequested-changes",
+    "note-what-the-record-lacks",
+    "reward-similarity-to-real-bugs",
+    "fix-must-touch-the-corrupted-site",
+    "scan-guard-counts-visited"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Process-shaping reward for shell habits in the trajectory (ls early +0.3, search within first 10 commands +0.4, sed/head/tail +0.3); the training config leaves it commented out and uses diff similarity alone.",
+   "quote": "+0.4 if one of {rg, grep, find} appears within the first 10 successful shell commands",
+   "limits": null,
+   "candidates": [
+    "route-on-early-turn-evidence",
+    "trained-agent-narrowed-to-two-tools",
+    "shell-grammar-classifies-commands",
+    "real-bug-anchor-steered-repair"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mask tool outputs out of the RL loss so the policy trains only on its own tool-call and reasoning tokens, since tool results are unknowable to it; a config flag defaulting to off.",
+   "quote": "The results of the tool outputs or \"unknowable\". We should be training on the tool calling tokens and \"thinking\"",
+   "limits": null,
+   "candidates": [
+    "tool-output-dominates-agent-tokens",
+    "flag-tokens-at-zero-cost",
+    "token-level-compression-raised-steps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Put existing agent scaffolds inside the RL loop by serving the policy behind an OpenAI-compatible endpoint with live weight sync, instead of hand-building context for single generate calls.",
+   "quote": "Rather than building ad-hoc scaffolding from scratch, integrating existing coding agents like Aider directly into the training loop is more efficient.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "consolidate-tools-by-task",
+    "learn-the-context-policy",
+    "patch-region-test-aware-variants",
+    "assert-served-model",
+    "plain-agent-matched-heavier-scaffolds-on-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With more than 8 concurrent agent requests to one vLLM server the model failed tool calls more often and lost coherence; 4 was fine and 8 later judged to work.",
+   "quote": "Find out why 4 concurrent requests to VLLM is fine but >8 is massively unreliable",
+   "limits": "Informal diary observation; no run count, model or vLLM version; cause not identified.",
+   "candidates": [
+    "mix-agent-training-data",
+    "small-model-for-narrow-helpers",
+    "capture-now-organize-later",
+    "interception-recorder-at-model-api",
+    "agent-prs-overlap-and-conflict",
+    "lost-context-shows-as-extra-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep structured tool-call logs so token-expensive commands (cat) can be penalized and token-efficient ones (rg) rewarded downstream in training.",
+   "quote": "like cat (token expensive and \"narrow) and reward rg (token efficient)",
+   "limits": null,
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "training-trajectory-quality-filter",
+    "simplify-traces-before-reflection",
+    "rule-based-compaction-drops-long-results"
+   ]
+  }
+ ],
+ "none_reason": null
+}

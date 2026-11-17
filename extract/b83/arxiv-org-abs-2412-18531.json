@@ -1,0 +1,84 @@
+{
+ "source": "notes/items/arxiv-org-abs-2412-18531.md",
+ "in_scope": true,
+ "summary": "Study of an industrial case study of an LLM pull-request review bot (Qodo PR-Agent on GPT-4) at Beko.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With mandatory comment resolution labels, 73.8% of LLM review-bot comments were Resolved and 21.3% Won't Fix; the Resolved share ranged from 55% in one project to 90% in another.",
+   "quote": "73.8% of bot comments were Resolved and 21.3% Won't Fix.",
+   "limits": "Labels were forced, so people may resolve to clear the queue; 3 of 10 projects analysed; paper has internal inconsistencies.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "acceptance-rate-depends-on-review-ui",
+    "bot-review-comments-mostly-rejected",
+    "resolution-rate-at-merge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Accept or resolve rates are a weak usefulness signal for a reviewer when resolving is mandatory; grade review agents by planted bugs they catch instead.",
+   "quote": "A \"resolved\" label is a weak usefulness signal when resolving is mandatory, because people resolve to clear the queue.",
+   "limits": null,
+   "candidates": [
+    "match-planted-bug-by-location",
+    "grade-review-by-fix-outcome",
+    "acceptance-rate-depends-on-review-ui",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After adopting the LLM review bot, median PR closure time rose from 5h52m to 8h20m (p < 0.001); two projects got slower and one faster.",
+   "quote": "Median closure time rose from 5h52m to 8h20m (p < 0.001). Two projects got slower and one got faster.",
+   "limits": "The conclusion gives contradictory closure times of 50 and 48 minutes.",
+   "candidates": [
+    "patch-shown-to-reviewers-slowed-review"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human comments per PR went from 0.31 to 0.28 (not significant) while the bot averaged 3.65; one project's human comments fell from 0.37 to 0.08, hinting at reviewer complacency.",
+   "quote": "Human comments per pull request went from 0.31 to 0.28, which is not significant. The bot averaged 3.65 comments per pull request. One project's human comments fell from 0.37 to 0.08.",
+   "limits": "Complacency rests on one survey quote and an untested correlation in one project.",
+   "candidates": [
+    "reviewers-habituate-to-agent-prs",
+    "comments-fall-as-approval-rises-drift-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Each fix set off a new bot review, and the later comments were often redundant.",
+   "quote": "Each fix set off a new bot review, and the later comments were often redundant.",
+   "limits": null,
+   "candidates": [
+    "review-round-cap-cut-rounds",
+    "fix-rounds-breed-next-findings",
+    "one-review-round-then-ship"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a tester or reviewer feedback channel a stop rule: comment only on new failures, as a diff against the last round, rather than after every edit.",
+   "quote": "One option is to comment only on new failures, as a diff against the last round.",
+   "limits": "Inferred by the note author; build only after a real run shows redundant loops.",
+   "candidates": [
+    "pass-set-diff",
+    "review-round-cap-cut-rounds",
+    "fix-rounds-breed-next-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "High feedback volume is a cost: the bot produced 3.65 comments per PR against about 0.3 from humans, many out of scope; capping count or limiting to task scope is worth testing.",
+   "quote": "The bot produced 3.65 comments per pull request, against 0.3 from humans, and many were out of scope. Volume is a cost.",
+   "limits": "Unmeasured proposal.",
+   "candidates": [
+    "review-ensemble-gain-raised-volume",
+    "high-recall-reviewer-mostly-unmatched",
+    "sort-review-comments-by-response"
+   ]
+  }
+ ],
+ "none_reason": null
+}

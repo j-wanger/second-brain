@@ -1,0 +1,83 @@
+{
+ "source": "sources/repos/Adkid-Zephyr__resolution-audit.md",
+ "in_scope": true,
+ "summary": "Reproduction package for a paper re-analysing public per-instance SWE-bench results to ask how many instances discriminate between top agents and whether adjacent leaderboard entries are separable.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A benchmark's effective sample size depends on the systems compared: instances every system solves or none solves carry no information about their ordering, yet sit in every score's denominator.",
+   "quote": "Tasks solved by everyone or by no one carry zero information about the ordering of S, yet they sit in the denominator of every reported score.",
+   "limits": null,
+   "candidates": [
+    "judge-eval-by-signal-to-noise",
+    "label-independent-of-compared-systems",
+    "effective-size-per-comparison",
+    "turn-level-opportunity-verifier",
+    "equalize-retrieval-scope"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Among the top 10 SWE-bench Verified submissions, 285 of 500 instances are solved by all and 51 by none, leaving 164 informative instances.",
+   "quote": "assert (n_all, n_none, len(informative)) == (285, 51, 164)",
+   "limits": "Public leaderboard results only (134 submissions); single snapshot; no re-runs.",
+   "candidates": [
+    "leaderboard-top-cannot-be-ordered",
+    "passing-patches-kept-code-to-delete",
+    "swe-bench-170-unsolved-by-all"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The top 30 SWE-bench Verified submissions (79.2% down to 70.4%) fall into 3 tiers of 8/12/10 that an exact McNemar test at alpha 0.05 cannot separate within.",
+   "quote": "A submission joins the current tier if an exact McNemar test cannot",
+   "limits": "Sequential tiering without multiple-comparison correction; tier count an upper bound; top 30 only.",
+   "candidates": [
+    "plans-open-top-down",
+    "leaderboard-top-cannot-be-ordered",
+    "report-tiers-not-ranks",
+    "passing-patches-kept-code-to-delete"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping only the 209 instances informative for the top 20 widens the top-30 score spread from 8.8 to 18.7 pp but separates 0 of 29 adjacent pairs, same as all 500; only 3 adjacent pairs swap rank.",
+   "quote": "Numbers recomputed from data; must match p8 (8.8 -> 18.7 pp, 3 swaps, 0/29).",
+   "limits": "Paired exact McNemar tests at p < 0.05 on adjacent pairs only; SWE-bench Verified top 30 only.",
+   "candidates": [
+    "leaderboard-top-cannot-be-ordered",
+    "mixed-outcome-subset-inflates-selection",
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size a benchmark to separate two systems with the paired McNemar requirement d >= 1.96*sqrt(m) on discordant instances; scaling with similar instances needs k >= 1.96^2 * m / d^2 times more.",
+   "quote": "separation at alpha=.05 needs roughly d >= 1.96*sqrt(m).",
+   "limits": null,
+   "candidates": [
+    "sequential-test-trades-samples",
+    "healthy-code-breaks-less",
+    "small-gaps-need-intervals",
+    "discordant-items-test",
+    "significance-in-k-of-n-runs",
+    "effective-size-per-comparison"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A coding-agent leaderboard score belongs to a (model, scaffold) pair, so reading it as a model ranking is confounded; decompose with replication noise and difference-in-differences on crossed subgrids.",
+   "quote": "That number is produced by a (model, scaffold) pair, but is read as a model ranking.",
+   "limits": null,
+   "candidates": [
+    "scaffold-self-improvement-varies-by-task",
+    "replay-diff-regression-noise-or-drift",
+    "select-changes-with-the-deployed-agent",
+    "model-scaffold-interaction",
+    "ability-adds-model-and-scaffold",
+    "replay-mrr-gain-within-noise"
+   ]
+  }
+ ],
+ "none_reason": null
+}

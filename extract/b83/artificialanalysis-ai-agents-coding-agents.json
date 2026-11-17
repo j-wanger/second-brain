@@ -1,0 +1,75 @@
+{
+ "source": "notes/items/artificialanalysis-ai-agents-coding-agents.md",
+ "in_scope": true,
+ "summary": "Study of Artificial Analysis's Coding Agent Index v2.0, which ranks harness-model-effort variants on score, cost and wall time, and its methodology.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "For one model in one harness (Codex, GPT-6.1 Terra), Max effort scored 48.1 vs Xhigh 48.2 while taking 26.1 vs 16.4 min and $1.24 vs $0.69; Medium to High gained 4.3 points for 2.5 minutes.",
+   "quote": "Xhigh 48.2, $0.69, 16.4 min. Max 48.1, $1.24, 26.1 min.",
+   "limits": "One model, one harness; wall time is a mean pooled over three benchmarks with no percentiles.",
+   "candidates": [
+    "reasoning-effort-cost-wall-time",
+    "effort-raised-suite-strength-log-linear",
+    "higher-effort-raised-first-try-perfect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same model's time moves with the harness: Codex harness with DeepSeek V4.1 Flash took 38.1 min per task, DeepSeek's own harness with a dated checkpoint took 21.4 min.",
+   "quote": "the Codex harness with DeepSeek V4.1 Flash took 38.1 min. DeepSeek's own harness with a dated V4.1 Flash checkpoint took 21.4 min.",
+   "limits": "Inferred: the checkpoints may differ too.",
+   "candidates": [
+    "harness-moved-cost-more-than-success",
+    "harness-moved-pass-rate-8-points",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Benchmark scoring: three attempts per task averaged per task then across tasks; errors, timeouts and safety blocks score zero; missing telemetry is excluded from averages rather than counted as zero.",
+   "quote": "Errors, timeouts and safety blocks score zero. Missing telemetry is left out of averages rather than counted as zero.",
+   "limits": null,
+   "candidates": [
+    "count-infra-failures-apart",
+    "planned-denominator-strict-variant",
+    "silent-instrument-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward-hacking check: deterministic rules run first, then an agent judge reviews only passing attempts; test-file edits or copied solutions zero the attempt.",
+   "quote": "Reward hacking: deterministic rules first, then an agent judge reviews only passing attempts. Test-file edits or copied solutions zero the attempt.",
+   "limits": null,
+   "candidates": [
+    "hack-diff-scan",
+    "hash-test-files-to-detect-tampering",
+    "grading-cascade",
+    "hack-judge-names-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure agent wall time as only the time the agent process ran, excluding environment startup, verifier, judge time and harness overhead.",
+   "quote": "The time chart uses \"agent wall time\": only the time the agent process was running. It leaves out environment startup, verifier and judge time, and harness overhead.",
+   "limits": null,
+   "candidates": [
+    "time-split-with-residual-check",
+    "bucket-agent-time-from-logs",
+    "ci-job-time-queue-setup-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The index ranks agent variants as a harness, a model and an effort setting together, reporting score, API cost per task and wall time per task to show the quality-cost-speed trade.",
+   "quote": "The index ranks agent variants: a harness, a model and an effort setting together. Each gets a score, API cost per task and agent wall time per task.",
+   "limits": "Harness comparison holding the model fixed is \"Coming soon\"; benchmarks churn between versions.",
+   "candidates": [
+    "harness-moved-cost-more-than-success",
+    "harness-and-policy-gains-compound",
+    "pareto-search-raised-quality-cut-cost"
+   ]
+  }
+ ],
+ "none_reason": null
+}

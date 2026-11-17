@@ -1,0 +1,106 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-00947.md",
+ "in_scope": true,
+ "summary": "A study note on Claim Plane, a paper testing deterministic pre-write admission control (static and dynamic) for parallel coding agents on 30 CooperBench pairs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Static pre-write admission raised pair pass from 23.3% to 50.0% and integration from 65.6% to 96.7%, but serialized 96.7% of runs (93.3% of clean pairs) and matched always-serial in every cluster.",
+   "quote": "Static raised pair pass from 23.3% to 50.0% and integration from 65.6% to 96.7%.",
+   "limits": "Seven task clusters, confidence intervals 9.6 to 60.0 points; oracle-localized context from gold patches; one coder model; no wall-clock claim.",
+   "candidates": [
+    "single-writer-agents",
+    "test-admission-gate",
+    "guarded-failed-part-rerun",
+    "self-spawned-subagents-cost-more-solve-less",
+    "multi-agent-15x-chat-tokens",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dynamic admission with fine-grained scope failed closed in 46 of 90 runs and pair pass fell to 22.2%; 45 of the 46 blocks hit a declared file outside the declared lines.",
+   "quote": "However, it failed closed in 46 of 90 runs, and its pair pass dropped to 22.2%.",
+   "limits": "Same study limits: seven clusters, one coder model, frozen planner declarations.",
+   "candidates": [
+    "fine-selection-slower-than-run-all",
+    "judges-agree-two-thirds",
+    "select-cases-by-changed-rules",
+    "verifier-holds-termination",
+    "approximate-toward-the-cheap-error",
+    "exact-line-check-rejected-reformatting"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run work that might overlap in sequence: the admission gate bought exactly what always-serial execution buys, with no extra reliability and more machinery.",
+   "quote": "The gate added nothing over plain serial execution, and its logical critical path was longer (188 s vs 181 s).",
+   "limits": null,
+   "candidates": [
+    "one-writer-per-source-read-only-queries",
+    "per-worktree-queryable-app",
+    "worktree-hook-never-runs",
+    "gate-in-worktree-before-cleanup",
+    "slow-lanes-had-more-build-starts",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hard gate on a model's own scope prediction punishes the agent for finding real work; compare the real diff to declared scope and warn instead of blocking.",
+   "quote": "A hard gate on a model's own scope prediction punishes the agent for finding real work. A warning keeps the signal without the cost.",
+   "limits": "The report-not-block check is the note's proposal, not tested by the paper.",
+   "candidates": [
+    "reported-test-edits-against-diff",
+    "capture-diff-in-finally",
+    "flag-unrequested-changes",
+    "derive-variant-then-unit-diff",
+    "installed-skill-matches-bundled",
+    "time-based-promotion-promoted-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before coding, each worker declares a change intent (base revision, typed resources, committed or contingent operations); admission runs over one shared authority state, and a stale plan raises an error.",
+   "quote": "Every input carries a fingerprint, and a stale plan raises an error instead of being used. SQLite with WAL, leases and fencing tokens back the decisions (README).",
+   "limits": null,
+   "candidates": [
+    "one-reviewer-per-property",
+    "fixture-registry-and-narrow-first-run",
+    "declared-precheck-list",
+    "writable-roots-in-candidate-identity",
+    "merge-gate-placement-by-merge-rate",
+    "docs-instead-of-spec-cut-test-strength"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce write authority with a pre-tool hook that parses patch and simple shell commands, fails closed on opaque shell, and checks the real diff against granted authority after execution.",
+   "quote": "It parses apply-patch and a small set of shell commands. Opaque shell commands fail closed. After execution, the real diff is checked against the granted authority.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "lenient-in-strict-out-hook",
+    "cheap-prefilter-before-hook-parse",
+    "dispatch-hook-nudges-lean-subagent",
+    "scope-check-on-diff-at-stop",
+    "edit-time-guard-no-gain-over-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Experiment design: freeze planner output once, vary only coder seeds, cluster the bootstrap by task, and hash every input and output into a manifest.",
+   "quote": "It freezes the planner output once, varies only coder seeds, clusters the bootstrap by task, and hashes every input and output into a manifest.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "cluster-sampled-programs-by-output",
+    "bind-frozen-harness-to-hashes",
+    "clustered-standard-errors",
+    "partial-credit-sign-test",
+    "input-fingerprint-forces-rebuild"
+   ]
+  }
+ ],
+ "none_reason": null
+}

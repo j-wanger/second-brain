@@ -1,0 +1,132 @@
+{
+ "source": "sources/repos/2akouwu__reverify.md",
+ "in_scope": true,
+ "summary": "Reverify: a binary reverse-engineering toolkit and MCP server where deterministic tools judge model claims, with a verified-fact ledger and a rollover harness replacing compaction.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Let the model propose claims and a deterministic tool judge them against the artifact; a claim becomes fact only when verified, and refutations return real evidence so the model can correct.",
+   "quote": "Reverify makes a deterministic tool the judge — the model proposes a claim, the tool checks it against the actual artifact, and it comes back VERIFIED / REFUTED with evidence",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "known-false-list",
+    "typed-claims-three-way-checker",
+    "tag-claims-untrusted-facts-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Weight verified claims by information content: claims restating the shown fact sheet, duplicates, self-referential claims and echoes of prior tool output score zero; grounded requires nothing refuted and weight at least min_information (default 1.0).",
+   "quote": "zero for claims derivable from the fact sheet the model was shown, for self-referential claims (inline code/data that does not occur in the binary), for duplicates, and for echoes of the tool's own previous output",
+   "limits": null,
+   "candidates": [
+    "weight-parents-by-descendants",
+    "evolve-the-mutation-instructions",
+    "check-ranking-by-order",
+    "zero-weight-trivial-claims",
+    "known-false-list",
+    "self-edited-scaffold-reported-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A blind textbook-prologue prior was wrong on 69/71 Windows binaries (97%); the verifier accepted 0 false claims (95% upper bound 5.1%) and feedback reached the true bytes on 71/71 after one round.",
+   "quote": "prior wrong (hallucination rate): 69/71 = 97%",
+   "limits": "Prior is a fixed textbook answer applied blind, not a live model; entry points only; 0 of N read as an upper bound; round-2 success restates what the tool reported.",
+   "candidates": [
+    "headline-from-blind-prior",
+    "stronger-verifier-over-rejects",
+    "verifier-no-false-accepts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As a classifier the verifier gave 0 false VERIFIED of 475 known-false claims on Windows (95% upper bound 0.8%) and 0 of 2,007 pooled across four platforms, with 0 known-true claims missed.",
+   "quote": "0 false VERIFIED of 475 known-false claims (95% upper bound 0.8%), 0 missed known-true claims.",
+   "limits": "Known-false claims are controlled mutations built by the benchmark; author-run plus CI runs.",
+   "candidates": [
+    "verifier-no-false-accepts",
+    "false-accept-claim-panel",
+    "zero-weight-trivial-claims"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a durable ledger of only tool-verified, observed, proved and refuted facts keyed by artifact hash; show refutations as KNOWN FALSE so a fresh context does not re-propose them; never store free-text notes.",
+   "quote": "Refutations are kept too, so a fresh context does not re-propose the same wrong prior (the negative memory a summary usually drops).",
+   "limits": null,
+   "candidates": [
+    "raw-value-summary-key",
+    "persist-state-before-context-loss",
+    "known-false-list",
+    "checked-facts-ledger-not-summary",
+    "witness-audit-refuted-a-third-of-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show a bounded projection of unbounded state: recent facts with proof-grade facts pinned, a lazily injected one-line index, and a trim ladder that shrinks only the shown view while scoring uses the full sheet.",
+   "quote": "Only the view is trimmed: the caller keeps scoring against the full sheet, so hiding a fact can never make restating it profitable, and everything trimmed stays observable through the tools.",
+   "limits": null,
+   "candidates": [
+    "show-machine-fix-to-who-acts",
+    "writes-may-only-name-shown-handles",
+    "forged-update-broke-pinned-rules",
+    "checked-facts-ledger-not-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rollover instead of compaction: at a token threshold a stop hook blocks once so the model writes a fixed-shape UNVERIFIED hand-off file; a receipt is issued only if the file was really rewritten (fail closed); then a fresh session.",
+   "quote": "On the next stop the guard checks that the file was really rewritten and is well-formed; only then does it write a receipt carrying the transcript's SHA-256 and the user's verbatim first and latest messages.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "one-unit-per-fresh-session",
+    "hand-off-accepted-on-shape-alone",
+    "stop-block-for-hand-off",
+    "capped-stop-hook-then-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reset to a fresh session when restatements (trivial, echoed, already known) make up at least 0.75 of claims over the last 4 turns; the hand-off marks model notes unverified and facts come only from the ledger.",
+   "quote": "roll over when, over the last N judged turns, restatements (trivial + echoed + known) make up at least this share of claims.",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "zero-weight-trivial-claims",
+    "restated-claims-trigger-fresh-session",
+    "known-false-list"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One run with the Claude Agent SDK driver over 2 sessions x 4 turns produced 15 grounded facts, 2 refuted guesses and 0 false accepts, with session 2 starting from the ledger, not a summary.",
+   "quote": "15 grounded facts across the rollover",
+   "limits": "One run on one binary; model version not stated.",
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "compaction-carries-the-next-action",
+    "persist-state-before-context-loss",
+    "known-false-list",
+    "checked-facts-ledger-not-summary",
+    "tests-dominate-agent-session-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With native compaction off and nothing to end the session, one Claude Code session grew to 909k tokens before its owner noticed.",
+   "quote": "with native compaction off the conversation has no ceiling (one measured session reached 909k tokens before its owner noticed)",
+   "limits": "A single observed session.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "stop-block-for-hand-off",
+    "no-summary-rollover-overlap-cost",
+    "post-compaction-state-reinjection"
+   ]
+  }
+ ],
+ "none_reason": null
+}

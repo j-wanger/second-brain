@@ -1,0 +1,82 @@
+{
+ "source": "notes/items/agent-trace-dev.md",
+ "in_scope": true,
+ "summary": "Study of Cursor's Agent Trace RFC 0.1.0, a data format recording which code lines came from AI or humans, plus its reference hook and the git-ai partner tool.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Agent Trace records per-line-range contributor (human, ai, mixed) with model ID and conversation link per file, as an open data spec leaving storage, rebase and merge handling open.",
+   "quote": "Record which lines came from an AI or a human, linked to the model and conversation. It is a data format, not a product. Storage, rebase and merge handling are left open on purpose.",
+   "limits": null,
+   "candidates": [
+    "keep-change-trajectory-with-inverses",
+    "run-record-in-its-commit",
+    "trace-only-what-happened"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Line-range attribution kept in git notes needs about 460 lines of rules for rebase, merge, reset, cherry-pick, stash and amend, and git-ai still recorded a note lost on git pull --rebase.",
+   "quote": "Sections 2.1 to 2.6 (about 460 lines) cover rebase, merge, reset, cherry-pick, stash and amend. Its own `docs/pull-rebase-authorship-loss-analysis-2026-06-21.md` records a note lost on `git pull --rebase`.",
+   "limits": "One tool's own spec and loss analysis; no rate of loss given.",
+   "candidates": [
+    "one-record-per-line-for-union-merge",
+    "records-outside-source-keyed-by-commit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The Agent Trace spec's published schema rejects its own version string 0.1.0, and the reference hook's records omit a required field, so the reference output fails validation.",
+   "quote": "The published schema's version pattern `^[0-9]+\\.[0-9]+$` rejects the spec's own \"0.1.0\" (checked with Python `re`). The reference writes \"1.0\" instead.",
+   "limits": "Checked on one RFC version (0.1.0).",
+   "candidates": [
+    "validate-examples-against-specs",
+    "drop-impossible-checks-by-spec-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-push hook reads every pushed ref on stdin and refuses any ref outside refs/heads/ and refs/tags/, so notes refs carrying emails and transcript paths cannot leak.",
+   "quote": "The hook should refuse any ref outside `refs/heads/` and `refs/tags/`. That is a few lines inside a hook already queued.",
+   "limits": null,
+   "candidates": [
+    "pre-push-range-scan",
+    "guard-the-boundary-out-of-reach",
+    "hook-pins-checker-path"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent provenance records should not hold file:// transcript URLs or raw shell commands, since home paths carry the username and commands can carry tokens.",
+   "quote": "`file://` transcript URLs and raw shell commands in records. Home paths carry the owner's username, and commands can carry tokens.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "content-by-reference-in-traces",
+    "pseudonymize-private-values-in-requests"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Git notes are poor storage for agent process records: they skip branch review and leak scans, need explicit refspecs, and fall off on rebase.",
+   "quote": "Git notes as storage. They skip branch review and the leak scan, need explicit push and fetch refspecs, and fall off on rebase.",
+   "limits": null,
+   "candidates": [
+    "records-outside-source-keyed-by-commit",
+    "guarded-writes-to-shared-git-store",
+    "one-record-per-line-for-union-merge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The reference implementation uses Claude Code PostToolUse and session hooks to append one JSON line per event to a gitignored traces.jsonl file.",
+   "quote": "Claude Code PostToolUse (Write|Edit, Bash) and session hooks run a bun script per event. It appends one JSON line to `.agent-trace/traces.jsonl`, which `.gitignore` excludes.",
+   "limits": "Inferred defect: Write passes content not new_string, so whole-file writes get range 1-1.",
+   "candidates": [
+    "append-jsonl-not-rewrite-array",
+    "archive-transcript-then-advance-watermark"
+   ]
+  }
+ ],
+ "none_reason": null
+}

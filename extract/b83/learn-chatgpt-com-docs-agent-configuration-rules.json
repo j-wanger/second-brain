@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md",
+ "in_scope": true,
+ "summary": "Codex docs and code for prefix_rule command policies whose inline match/not_match examples are checked at load.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Put match and not_match example commands inside each command-policy rule and check them at load, so a wrong rule fails before it takes effect.",
+   "quote": "The authors put example commands inside each rule and check them when the rules load, so a wrong rule fails before it takes effect.",
+   "limits": null,
+   "candidates": [
+    "check-agent-config-in-code",
+    "ruling-as-hook-rule-record",
+    "detector-change-only-adds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When several command-policy rules match, the strictest decision wins: forbidden, then prompt, then allow.",
+   "quote": "When several rules match, the strictest wins: forbidden, then prompt, then allow",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-rule inline examples are not end-to-end tests: they check each rule alone and not the decision, so rule-interaction bugs need a whole-policy case table.",
+   "quote": "Codex checks each rule alone and never checks the decision. A `match` example passes even if another rule's forbidden wins in the merged policy.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On an invalid policy file, a headless agent run exits with an error while the interactive app drops user rules and warns.",
+   "quote": "The interactive app then drops all user and project rules, keeps only the admin policy, and shows a config warning. The headless `codex exec` prints the error and exits 1",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Dropping all user rules on one bad rule silently removes deny rules; falling back to the last valid policy is safer.",
+   "quote": "One stale example silently removes every user deny rule, leaving only a warning. nana's last-valid-policy fallback is safer.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a compound shell script into separate commands for policy checks only when it is a plain chain; judge anything with redirection, substitution or control flow as one opaque command.",
+   "quote": "Anything with redirection, substitution, variables, globs or control flow is judged as one opaque command.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "check-command-per-subcommand",
+    "unwrap-shell-wrappers-before-matching"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefix matching cannot express semantic command guards such as rm outside the working directory; keep those in code with ordinary tests.",
+   "quote": "Prefix matching cannot express \"rm outside the working directory\" or \"interpreter code operand\". Codex keeps those cases in code too.",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "shell-grammar-classifies-commands",
+    "guard-matches-option-prefixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule shown to an agent with one positive and one negative example may be easier to follow than a rule in prose.",
+   "quote": "a rule shown with one positive and one negative example may be easier for an agent to follow than a rule in prose.",
+   "limits": "Inferred, untested.",
+   "candidates": [
+    "match-instruction-form-to-failure",
+    "few-visible-examples-for-builders",
+    "rule-channel-changes-compliance"
+   ]
+  }
+ ]
+}

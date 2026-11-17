@@ -1,0 +1,102 @@
+{
+ "source": "sources/repos/ARiSE-Lab__understanding-apr-agents.md",
+ "in_scope": true,
+ "summary": "Supplementary materials for an empirical study of program-repair agents on SWE-bench Verified with fixed LLM backbones, covering solve rates, patch similarity, self-verification overfitting and temperature.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agent self-verification overstates success: SWE-agent Claude 3.5 claimed 51.0% resolved vs 34.6% ground truth, overfit 26.3%; Agentless overfit only 3.6-4.9%; overfit rate rises with difficulty.",
+   "quote": "Overfitting occurs when an agent's patch passes its own reproducer/verification tests but fails the ground truth SWE-bench tests.",
+   "limits": "One run per agent/backbone, n=447-495; SWE-agent overfitting labelled by an LLM, Agentless by test logs; another README reports 58.5% / 55.2% for the same runs under a different denominator, conflicting with 26.3% / 17.2%.",
+   "candidates": [
+    "judge-labelled-lessons-often-wrong",
+    "anchored-evaluators-beat-fixed",
+    "self-test-rate-is-model-trait"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same backbone, different scaffold changes solve rate a lot: GPT-4o Agentless 36.2% vs SWE-agent 23.2%; Claude 3.5 OpenHands 53.0% vs SWE-agent 33.6%; hard tasks stay near zero.",
+   "quote": "| Agentless | 107/194 (55.2%) | 73/261 (28.0%) | 1/42 (2.4%) | 0/3 (0.0%) | 181/500 (36.2%) |",
+   "limits": "500 instances, single run per configuration; Hard n=42, Very Hard n=3.",
+   "candidates": [
+    "completeness-query-before-work",
+    "score-resumption-after-handoff",
+    "self-tooling-hurt-weak-models",
+    "target-low-nonzero-solve-rate",
+    "no-submit-reminder-scored-near-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents solve far fewer issues with more than one Fail_to_Pass test: Claude 3.5 backbone 50.2% vs 30.6%, GPT-4o 35.7% vs 19.9%; per-agent drops 8.6% to 25.2%.",
+   "quote": "All agents perform significantly worse on multi-test issues - drop ranges from 8.6% to 25.2%",
+   "limits": "Observational stratification; multi-test issues only suggested to indicate more complex bugs.",
+   "candidates": [
+    "obligations-before-prohibitions",
+    "otter-fail-to-pass-and-cost",
+    "stop-monitor-failed-across-model-family",
+    "agents-md-category-subsets-flat"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Interactive agents' correct patches resemble developer patches less: with Claude 3.5, SWE-agent clone rate 33.3% and median Levenshtein 1467 vs Agentless 53.5% and 344.",
+   "quote": "| **Agentless** | 254 | 68 (26.8%) | 22 (8.7%) | 46 (18.1%) | 118 (46.5%) | 53.5% | 344 | 577 |",
+   "limits": "Resolved patches only; clone types assigned by an LLM judge validated on 50 pairs.",
+   "candidates": [
+    "count-only-held-work",
+    "overfit-patches-less-covered",
+    "repair-fixes-match-developer-patches",
+    "issue-tests-filter-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM clone-type classification agreed with humans at kappa 0.81 (86.0% observed) vs human-human kappa 0.92 on 50 patch pairs; main confusion was type-3 vs not-a-clone.",
+   "quote": "| LLM vs Annotator 1 | 86.0% | 25.6% | 0.81 |",
+   "limits": "n=50, two annotators; validated judge (Claude 3.5 Sonnet) may differ from the one used (Claude Sonnet 4).",
+   "candidates": [
+    "human-time-is-a-chosen-difficulty-scale",
+    "comment-type-judge-moderate-agreement",
+    "llm-flake-classification-near-chance",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Raising temperature 0.2 to 1.0 for reproduction-test generation raised distinct error types per issue 2.08 to 2.76 (+32.7%) while success fell 47.3% to 43.2%; 40.8% of issues were insensitive.",
+   "quote": "40.8% of issues are temperature-insensitive: Both diversity and success remain stable",
+   "limits": "40-sample runs on a 50-issue subset (49 complete at T=0.2); diversity counts runtime error types, not distinct fixes.",
+   "candidates": [
+    "reproducers-trigger-bug-half-the-time",
+    "repro-test-feedback-raised-repair",
+    "test-filters-raised-patch-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit long trajectories into an LLM judge by shrinking observation/action fields (10000/5000 chars, x0.7 per pass, floor 1000), then keeping the first and last 40% of steps, recording truncation metadata.",
+   "quote": "Keep first 40% and last 40% of steps",
+   "limits": null,
+   "candidates": [
+    "vary-repeated-context",
+    "instruction-length-cap",
+    "thought-action-result-steps",
+    "nudge-skips-long-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trajectory-judge rubric counts a fix as verified only if the agent re-ran its reproducer and the output showed the bug gone, and requires booleans consistent with the judge's reasoning.",
+   "quote": "Set to TRUE only if: the agent re-ran the reproducer AND the output confirms the fix worked (bug no longer occurs, correct behavior observed)",
+   "limits": null,
+   "candidates": [
+    "tool-output-dominates-agent-tokens",
+    "reproducer-before-patch",
+    "rubric-judge-missed-source-quality"
+   ]
+  }
+ ],
+ "none_reason": null
+}

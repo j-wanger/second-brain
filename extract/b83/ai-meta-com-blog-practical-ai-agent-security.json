@@ -1,0 +1,96 @@
+{
+ "source": "notes/items/ai-meta-com-blog-practical-ai-agent-security.md",
+ "in_scope": true,
+ "summary": "Study of Meta's Agents Rule of Two post on prompt-injection risk, with Simon Willison's response.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Within one session an agent may hold at most two of: processing untrustworthy input, access to sensitive systems or data, and changing state or communicating externally; removing any link breaks the injection chain.",
+   "quote": "Within one session an agent may hold at most two of three properties:",
+   "limits": "Does not address hallucination, excess privilege, spam, or low-consequence injection; a user clicking through every warning defeats it; adds to least privilege, does not replace it.",
+   "candidates": [
+    "lethal-trifecta",
+    "untrusted-input-cannot-choose-actions",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a task truly needs all three properties without a fresh context window, the agent must not run autonomously; it needs human approval or another reliable validation.",
+   "quote": "when a task truly needs all three without a fresh context window, it must not run autonomously; it needs human approval or another reliable validation.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "untrusted-input-isolation-patterns",
+    "scope-permission-wording"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A session may switch configuration one way, for example start with untrusted input and outbound access to browse, then cut off outbound communication before touching internal systems.",
+   "quote": "a session may switch configuration one way, for example start as AC to browse, then cut off outbound communication before touching internal systems.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "untrusted-input-cannot-choose-actions",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Worked configurations: a browsing assistant runs in a sandbox with no preloaded session data; an internal coder filters untrusted content out of its context by author lineage; an email bot only sends to trusted recipients.",
+   "quote": "A browsing research assistant as AC runs in a sandbox with no preloaded session data. An internal coder as BC filters untrusted content out of its context by author lineage.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "trust-tier-channels",
+    "offline-web-copy",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Holding only two of the three properties is lower risk, not safe: untrusted input plus state change can do harm without private data.",
+   "quote": "He disputes the label \"safe\" for AC, since untrusted input plus state change can do harm without private data; Meta changed \"safe\" to \"lower risk\".",
+   "limits": null,
+   "candidates": [
+    "lethal-trifecta",
+    "trifecta-exploits-in-the-wild",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reported secondhand: adaptive attacks beat 12 published prompt-injection defences at over 90% success, and human red-teaming beat all of them.",
+   "quote": "adaptive attacks beat 12 published defences at over 90% success, and human red-teaming beat all of them. That result is reported by Willison; I did not read the paper.",
+   "limits": "Reported by Willison; the note's author did not read the paper.",
+   "candidates": [
+    "injection-detectors-bypassed",
+    "adaptive-attacks-break-defenses",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Human approval as a safeguard only works if prompts are rare; a confirmation on every action produces blind confirmation.",
+   "quote": "Human approval only works if it is rare. Meta itself warns about blind confirmation, which is the failure mode of a prompt on every push.",
+   "limits": null,
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "rotate-and-audit-approval-streaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit each agent container profile against the three properties and check that each shows at most two; e.g. a builder seeing untrusted repo content and writing files holds no credentials.",
+   "quote": "Use A/B/C as a one-row audit per container profile. The builder container sees untrusted repo content (A) and writes files (C), so it must hold no B: no credentials, no owner home mounts, no network to sensitive hosts.",
+   "limits": "Inferred application by the note author, not from Meta.",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "agent-inherits-ambient-capabilities",
+    "lethal-trifecta"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,163 @@
+{
+ "source": "notes/items/gh-xpropel-pi-remote.md",
+ "in_scope": true,
+ "summary": "Repo study of Pi-Remote, a pi extension plus relay and web UI for watching and answering a local coding-agent session from a phone, with lessons from its own test logs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "For a person supervising agents, a three-state glance (waiting, error, done) is enough, and a waiting entry is never evicted.",
+   "quote": "Kinds are `waiting|error|done`, capped at 50. A `waiting` entry is never evicted; only done or error entries can be dismissed.",
+   "limits": null,
+   "candidates": [
+    "exit-codes-split-terminal-from-broken",
+    "notify-owner-only-when-needed-or-ended",
+    "deliver-messages-when-agent-idle",
+    "provision-sandbox-on-demand",
+    "did-you-mean-on-bad-lookup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent an ask-user tool with a bounded timeout that returns 'unanswered: make a reasonable assumption, continue, and state it' and never throws, so the model does not retry.",
+   "quote": "Its `ask_user` tool (line 10618) returns \"unanswered: make a reasonable assumption, continue, and state it\" on cancel or timeout (10-600 s). It never throws, so the model does not retry.",
+   "limits": null,
+   "candidates": [
+    "cap-open-markers-state-assumptions",
+    "many-same-lineage-reviewers-missed",
+    "question-steered-agent-passed-reference",
+    "handoff-names-likely-wrong-assumption",
+    "generated-task-solvable-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never push a broken run as done: an aborted turn sends nothing, and a settle with zero observed messages sends nothing.",
+   "quote": "A settle with zero observed messages sends nothing, so a broken run is never pushed as \"done\".",
+   "limits": null,
+   "candidates": [
+    "false-done-claims-all-success",
+    "empty-output-message",
+    "silent-handoff-reads-as-nothing-found",
+    "record-marks-own-completion",
+    "run-health-rates-beside-resolve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-derive busy state from the idle check on each turn end instead of trusting one settle event, since one missed event would leave it stuck.",
+   "quote": "Busy state is re-derived from `ctx.isIdle()` on `turn_end` and `agent_end`, because one missed `agent_settled` would leave it stuck.",
+   "limits": null,
+   "candidates": [
+    "thread-as-typed-event-log",
+    "trigger-snapshot-is-stale",
+    "nudge-once-then-stop",
+    "issue-and-mark-state-unlinked",
+    "same-file-repeat-stuck-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mirror agent dialogs to remote clients and let the first answer from terminal or phone win.",
+   "quote": "it wraps `ctx.ui.select/confirm/input` and emits `dialog_open`; the first answer from terminal or phone wins.",
+   "limits": null,
+   "candidates": [
+    "fixed-index-approval-form",
+    "laundered-approval-ran-curl-sh",
+    "ration-push-notifications",
+    "glob-table-review-dispatch",
+    "output-vote-filter"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Push notifications from the tool that knows the state, at the moment it changes, so the agreement lives in tools rather than in an agent's memory.",
+   "quote": "Push from the tool that knows, at the moment.",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source",
+    "two-lane-harness-proposals",
+    "context-usage-readout",
+    "print-state-only-on-change",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A baseline suite reported 2,467 passes while 8 test files crashed at import and ran zero cases.",
+   "quote": "A baseline suite reported 2,467 passes while 8 test files crashed at import and ran zero cases.",
+   "limits": null,
+   "candidates": [
+    "local-green-official-suite-failed",
+    "refuse-pass-without-run-evidence",
+    "fresh-check-ledger-before-judge",
+    "agents-left-far-breaking-tests",
+    "new-test-names-its-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A refactor rename made startup throw on every run, so shutdown flush and daily cleanup never ran, under about 2,700 green tests.",
+   "quote": "A refactor rename made startup throw on every run, so shutdown flush and daily cleanup never ran, under about 2,700 green tests.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-drifted-after-refactor",
+    "tests-as-reachability-entries",
+    "test-imports-public-entry-only",
+    "tests-pass-gate-runs-suite",
+    "issue-link-did-not-revive-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A hand-listed test script omitted a test file, so it never ran.",
+   "quote": "The hand-listed `npm test` script omits `test/pi-fix-wave-2026-10-30.test.mjs`, so it never runs (checked by diff).",
+   "limits": null,
+   "candidates": [
+    "ask-the-runner-what-it-collects",
+    "listed-paths-must-exist",
+    "unknown-diff-runs-the-suite",
+    "regenerate-to-temp-and-compare",
+    "diagnostics-at-agent-end-follow-up"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "109 of 169 test files read source text instead of running behavior.",
+   "quote": "109 of 169 test files read source text instead of running behavior.",
+   "limits": "one model-built repo",
+   "candidates": [
+    "self-written-lessons-rarely-change-behavior",
+    "generated-tests-mostly-structural",
+    "deletion-sensitive-tests",
+    "inline-text-cut-file-reads",
+    "intent-statements-matched-pr-titles"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add one smoke test per real entry point that checks it prints its started line, because a green suite after a refactor does not prove the refactored path runs.",
+   "quote": "a green suite after a refactor does not prove the refactored path runs. It costs one short test per command and passes.",
+   "limits": null,
+   "candidates": [
+    "map-then-reuse-audit",
+    "point-of-use-memory-judge",
+    "test-imports-public-entry-only",
+    "tests-as-reachability-entries",
+    "coverage-diet-cut-tests-lost-checks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A public notification topic name works as a password on a third-party service.",
+   "quote": "A public ntfy.sh topic: its name works as a password on a third-party service.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "match-identity-terms-by-digest",
+    "topic-disjoint-split",
+    "topic-word-scanner-false-alarms",
+    "records-outside-source-keyed-by-commit"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/gh-winnin-farol.md",
+ "in_scope": true,
+ "summary": "Repo study of farol, a CLI/GitHub Action that gives a human approver a merge risk score, verdict and file triage after an AI review.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When a person approves agent-written, agent-reviewed code, spread-evenly attention becomes a skim; tell the approver what the change reaches and rank files to read first.",
+   "quote": "A person still approves agent-written, agent-reviewed code, and spread evenly, approval becomes a skim.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "comments-fall-as-approval-rises-drift-signal",
+    "rotate-and-audit-approval-streaks",
+    "review-only-the-anomalies",
+    "gate-held-on-agent-submitted-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute change reach statically: parse base and head without executing, compare declarations by hash so comment-only edits add no risk, and trace from each changed declaration to entry points.",
+   "quote": "Declarations compare by hash, so comment-only edits add no risk (`src/classify/additive.ts`). Reach runs from each changed declaration to entry points",
+   "limits": null,
+   "candidates": [
+    "one-hop-static-reach-test-baseline",
+    "function-length-carried-repair-difficulty",
+    "static-reachability-missed-dynamic-loads",
+    "call-graph-plus-naming-test-selection",
+    "tests-as-reachability-entries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Combine risk items as 100 x (1 - product(1 - w)) so an added item never lowers the score; coverage scales a file's weight by 1 - 0.7 x covered share.",
+   "quote": "The score is `100 x (1 - product(1 - w))`, so an added item never lowers it.",
+   "limits": "hand-set weights",
+   "candidates": [
+    "merge-variants-by-behaviour",
+    "walk-action-to-skill-lines",
+    "weights-change-only-printed-score",
+    "two-sided-spec-score-caught-real-bugs",
+    "score-zero-over-cost-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed in a check: unread code yields unknown, never a pass, and a missing report never counts as passing.",
+   "quote": "Unread code gives \"unknown\", never a pass. A missing report never counts as passing.",
+   "limits": null,
+   "candidates": [
+    "retry-counts-only-if-rerun-ran",
+    "tests-pass-gate-runs-suite",
+    "three-valued-gate-conditions",
+    "pass-set-diff",
+    "unrunnable-is-its-own-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate must-check items (findings, contract breaks, unread code) that need explicit confirmation from items cleared by ticking a file reviewed.",
+   "quote": "\"Must check\" items (findings, contract breaks, unread code) need their own confirmation.",
+   "limits": null,
+   "candidates": [
+    "change-coupling-from-log",
+    "explicit-checklist-guard-at-stop",
+    "named-removal-list-checked-at-end",
+    "notify-owner-only-when-needed-or-ended",
+    "approval-names-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label a commit bad when a later revert names it or a fix-subject commit within 14 days touches its files, then report bad rates per verdict and AUC.",
+   "quote": "`labelCommits` (`src/review/calibration.ts`) marks a commit bad when a later revert names it, or a fix-subject commit within 14 days touches its files.",
+   "limits": "proxy label",
+   "candidates": [
+    "agents-missed-unnamed-defects",
+    "score-task-and-unnamed-defects-apart",
+    "flaky-fixes-mostly-test-only",
+    "passed-before-failed-after-label",
+    "scrub-history-abort-if-dirty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 662 commits from four private repositories, the fast-track verdict had 0 of 56 bad commits and AUC was 0.72 to 0.83; weights were retuned on those histories, so in-sample and unverified.",
+   "quote": "`docs/DECISIONS.md` (2026-10-18) reports 662 commits from four private repositories: fast track 0 of 56, AUC 0.72 to 0.83. The weights were retuned on those histories, so this is in-sample, and unverified.",
+   "limits": "in-sample, weights retuned on same histories, unverified, proxy label",
+   "candidates": [
+    "size-predicts-agent-pr-review-effort",
+    "defect-risk-calibration",
+    "undo-prediction-at-chance",
+    "task-difficulty-predicted-coarsely",
+    "commit-risk-mostly-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the tool in shadow mode: it comments but never blocks, has no write token, and posts only if the pull request still sits at the analyzed commit.",
+   "quote": "`farol-comment.yml` posts only if the pull request still sits at the analyzed commit.",
+   "limits": null,
+   "candidates": [
+    "wait-ends-when-head-moves",
+    "shadow-mount-hides-paths",
+    "dry-run-rule-over-history",
+    "replay-with-runs-before-cutoff",
+    "block-filtering-of-check-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Caching helper output keyed by tool version, helper hash and git tree SHA cut Go analysis from 7.5 s to 0.8 s.",
+   "quote": "Helper output is keyed by tool version, helper hash and git tree SHA; Go fell from 7.5 s to 0.8 s.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "records-outside-source-keyed-by-commit",
+    "score-cache-keyed-by-context",
+    "exact-cache-key-no-prefix-fallback",
+    "typed-versioned-record-names"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Commit generated files only when a reader uses them at a git ref without running the generator; then make CI fail if regenerating changes them.",
+   "quote": "farol shows the one case that justifies committing: a reader uses the file at a git ref without running the generator.",
+   "limits": null,
+   "candidates": [
+    "regenerate-to-grade-process",
+    "regenerate-to-temp-and-compare",
+    "chained-diffs-name-modifying-check",
+    "regen-all-then-clean-tree",
+    "diff-blind-to-new-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A summed risk score at a gate, from hand-set weights combined as if independent and calibrated in-sample on a proxy label, adds noise like an extra judge.",
+   "quote": "Hand-set weights, combined as if independent, calibrated in-sample on a proxy label. Run 5 refuses extra judges at a gate; this adds the same noise.",
+   "limits": null,
+   "candidates": [
+    "uniform-plus-softmax-parent-pick",
+    "quick-suite-always-slow-tiers-by-path",
+    "fact-lifecycle-gate",
+    "commit-risk-mostly-size",
+    "consensus-weighted-self-test-score"
+   ]
+  }
+ ]
+}

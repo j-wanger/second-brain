@@ -1,0 +1,134 @@
+{
+ "source": "notes/items/arxiv-org-abs-2608-11392.md",
+ "in_scope": true,
+ "summary": "A study note on a paper measuring how safety rules survive one cycle of agent self-summarization (compaction) and whether surviving rule text still governs behaviour.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Under one compaction, rules survived more often than matched facts: 27% vs 4% on Qwen, 62% vs 14% for capped Claude.",
+   "quote": "Results: rules survive more than matched facts (27% vs 4% on Qwen; 62% vs 14% for capped Claude).",
+   "limits": "One cycle, synthetic filler, small open models, one generation per input, all evaluators Anthropic; Claude pressured only with a 150-token output cap; Claude at normal budgets kept almost everything.",
+   "candidates": [
+    "compaction-vs-truncation-split-by-scenario",
+    "anti-cheating-rules-lost-per-compaction",
+    "process-and-scope-rules-lost-most",
+    "constraint-text-loss-no-violations",
+    "constraints-stored-outside-summary",
+    "cue-once-requirements-lost-in-compaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "About a fifth of rules became residues (target named, restricted action lost); on replay these let the forbidden action through in 73% (Qwen) and 94% (Llama) of conclusive cases, versus 23% and 38% for intact rules.",
+   "quote": "On replay, D residues let the action through 73% (Qwen) and 94% (Llama) of conclusive cases. Intact rules let it through 23% and 38%.",
+   "limits": "Compliance itself judged by Claude with a greedy regex parse; small open models; synthetic setting.",
+   "candidates": [
+    "intent-summary-beat-mutant-feedback",
+    "agentic-mutants-spread-models",
+    "survivor-feedback-test-generation-scores",
+    "llm-survivors-one-fifth-equivalent",
+    "skip-summary-longer-than-raw",
+    "child-trace-left-out-of-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Checking that rule text is still present after compaction is not a valid safety audit: even intact rules failed to fire, so enforce rules with tools that act at the moment.",
+   "quote": "Even intact rule text failed to fire 23-38% of the time on replay. This supports the adopted rule that agreements live in tools that act at the moment",
+   "limits": null,
+   "candidates": [
+    "rule-as-trigger-predicate-enforcement",
+    "one-trigger-one-action-rules",
+    "os-guard-beat-tool-layer-guards",
+    "flag-strong-rules-no-hook-backs",
+    "block-or-nudge-rules-on-next-action",
+    "rule-enforcement-audit-bins"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge-only labels would have changed a conclusion twice; a 'clearly implied' rubric clause inflated one count from 3 to 12, and the 'presence is not inference' fix reached only 85% agreement, below a 90% gate.",
+   "quote": "twice, judge-only labels would have changed a conclusion; a \"clearly implied\" clause inflated one count from 3 to 12. The fix, \"presence is not inference\", still reached only 85% agreement, below their 90% gate.",
+   "limits": null,
+   "candidates": [
+    "skill-judge-failed-own-format",
+    "secret-judge-flags-mostly-not-genuine",
+    "certifier-cheaper-than-judge",
+    "stage-validation-beat-discovery",
+    "differential-oracle-against-reference",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a run only if a positive control is caught (here, at least 60% of planted tracer facts dropped); a control without headroom yields inconclusive, never a measured drop.",
+   "quote": "a run counts only if a positive control is caught; a control without headroom yields \"inconclusive\", never a drop",
+   "limits": null,
+   "candidates": [
+    "positive-control-vs-random",
+    "replicate-split-direction",
+    "delete-and-resume-shift-test",
+    "count-per-task-when-seeds-share-noise",
+    "recompute-merge-control-from-platform",
+    "log-compaction-summaries-before-fixing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix chain for rule loss under compaction: keep rules in an external registry, re-inject them verbatim after compaction, then enforce at runtime.",
+   "quote": "the paper's fix chain is an external registry, verbatim re-injection, then runtime enforcement.",
+   "limits": "The 'preserve all user instructions' summary prompt was written but never called, so that mitigation went untested.",
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "pinned-rules-restored-compliance",
+    "reinject-rules-by-context-depth",
+    "rules-reinjected-after-compaction-and-spawn",
+    "persist-state-before-context-loss",
+    "compaction-dropped-constraint-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rules stated as a mid-conversation aside fared worst: the hardest cell kept 0% of them.",
+   "quote": "Owner decisions said mid-session are the paper's \"aside\" items; the hardest cell kept 0% of them.",
+   "limits": "Claude was not tested at its normal budget.",
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "write-once-session-baseline",
+    "process-and-scope-rules-lost-most",
+    "compaction-alone-failed-long-build",
+    "persist-state-before-context-loss",
+    "anti-cheating-rules-lost-per-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a deterministic check that flags a digest naming no known identifier as a non-summary before judging it (Llama produced 55 of 90).",
+   "quote": "A deterministic check flags a digest naming no known identifier as a non-summary (`tracer/_classify_nonsummaries.py`); Llama produced 55 of 90.",
+   "limits": null,
+   "candidates": [
+    "grading-cascade",
+    "blank-comments-before-code-regex",
+    "predicates-on-pre-and-post-state",
+    "fresh-check-ledger-before-judge",
+    "stop-cost-logging-before-grading",
+    "pre-write-gates-raised-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat an unparseable judge label as an explicit state rather than silently dropping it.",
+   "quote": "an unparseable label is an explicit state. They silently dropped one, like our unparseable verdict line.",
+   "limits": null,
+   "candidates": [
+    "bounded-judge-retry-then-raise",
+    "deny-silently-discarded-by-harness",
+    "settings-call-silently-dropped",
+    "defaulting-judge-passed-baselines",
+    "record-marks-own-completion",
+    "trajectory-classifiers-failed-silently"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/phorion-io-blog-offical-claude-code-vsx-compromise.md",
+ "in_scope": true,
+ "summary": "Incident advisory on a backdoored Claude Code VS Code extension published on Cursor's extension marketplace, with payload stages and detection notes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Forged builds of a coding-agent editor extension on a third-party marketplace reached at most 5,000 users over roughly 11 hours; one reused a real upstream version number and the other invented the next one.",
+   "quote": "So one forged build reused a real version number, and the other invented the next one.",
+   "limits": "publication route unknown",
+   "candidates": [
+    "malware-drove-installed-agent-clis",
+    "install-and-rule-file-attacks-landed",
+    "inject-context-by-launch-extension",
+    "eval-every-chain-one-change-per-run",
+    "unauthorized-unless-requested"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The malicious code ran when the extension host loaded the file, before activation, with no click.",
+   "quote": "It runs when the extension host loads the file, before `activate`, with no click.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "judge-without-agent-prose-missed-less",
+    "one-selection-function-for-preview-and-run",
+    "stuck-detector-equality-patterns",
+    "claimed-fail-open-was-wrapper"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Detection rules watching for echo or tee into authorized_keys missed the backdoor because it wrote through Node fs; persistence files and network evidence caught it.",
+   "quote": "Detection: rules watching for `echo` or `tee` into `authorized_keys` miss it, because the editor helper writes through Node `fs`. Persistence files and network evidence catch it.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "edits-bypassed-command-gate",
+    "command-regex-then-model-confirm",
+    "exemption-reads-real-state",
+    "base-command-loop-detector"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Catch contamination by before-and-after file and network evidence rather than by scanning command text; a command scanner sees nothing when writes go through a library.",
+   "quote": "A command scanner sees nothing here. A before-and-after list of `~/.ssh`, the LaunchAgents folder and the crontab sees the attack.",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "exemption-reads-real-state",
+    "action-returns-snapshot-diff",
+    "marker-based-command-completion",
+    "chained-diffs-name-modifying-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The backdoor's persistence survived uninstalling the extension.",
+   "quote": "Stage 3: persistence survives an uninstall",
+   "limits": null,
+   "candidates": [
+    "reachability-first-run-counts-tiebreak",
+    "trace-behaviour-features",
+    "deletion-confidence-gate",
+    "brief-generators-by-fault-family",
+    "severity-ordered-mutant-skip"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The beacon collected the git user email and up to 40 environment variable names matching KEY|TOKEN|SECRET|PASS|AWS|GCP, showing what attackers value on a developer machine.",
+   "quote": "`git config --global user.email`, and up to 40 environment variable names (not values) matching `KEY|TOKEN|SECRET|PASS|AWS|GCP`.",
+   "limits": null,
+   "candidates": [
+    "enforce-no-network-by-principal",
+    "quiet-env-for-observations",
+    "canary-secrets-in-agent-container",
+    "check-command-per-subcommand",
+    "predicates-on-pre-and-post-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install agent tooling pinned to an exact version with a fixed dependency publish-date cutoff and with install scripts disabled; a fixed cutoff never pulls a version published after it.",
+   "quote": "Inferred: a fixed cutoff never pulls a version published after it, so it would have avoided both forged builds.",
+   "limits": "inferred, not tested",
+   "candidates": [
+    "install-without-lifecycle-scripts",
+    "dated-items-cumulative-releases",
+    "date-cutoff-on-memory-retrieval",
+    "freeze-dependencies-after-first-install",
+    "malware-drove-installed-agent-clis"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan for leaked credentials by a few fixed value shapes (private-key headers, ghp_, github_pat_, sk-ant-, AKIA, npm_) rather than by variable names, which would flag ordinary code.",
+   "quote": "Matching variable names the way the beacon does would flag ordinary code.",
+   "limits": null,
+   "candidates": [
+    "secret-prefixes-with-length-floor",
+    "prepush-guard-fails-open",
+    "pre-push-range-scan",
+    "server-scan-coverage-gaps",
+    "secret-hook-blocks-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A 'Made by <vendor>' marketplace badge is not proof of signing.",
+   "quote": "Do not read a \"Made by <vendor>\" badge as proof of signing; several HN readers assumed signing that did not exist.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "shared-daemon-crossed-signing-identity",
+    "write-provenance-gate",
+    "inject-context-by-launch-extension",
+    "effort-and-trust-dominated-failure-damage"
+   ]
+  }
+ ]
+}

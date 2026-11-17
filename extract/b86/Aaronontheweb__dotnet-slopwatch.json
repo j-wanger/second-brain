@@ -1,0 +1,54 @@
+{
+ "source": "sources/repos/Aaronontheweb__dotnet-slopwatch.md",
+ "in_scope": true,
+ "summary": "dotnet-slopwatch: a .NET static checker run as a Claude Code post-edit hook or in CI that flags coding-agent reward-hacking shortcuts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A post-edit hook analyzes only git-dirty files and on any warning-or-worse violation writes a remediation message to stderr and exits 2, blocking the edit and telling the agent why.",
+   "quote": "Exits with code 2 on failure (blocking the edit)",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "precondition-held-in-tool-hook",
+    "hook-shim-fails-open-when-missing",
+    "hook-writes-files-agent-runs-job"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect agent reward hacking with static rules over changes: disabled tests, warning suppression, empty catch blocks, delays in tests, project-level warning relaxations and dependency-version overrides.",
+   "quote": "Disabling a failing test immediately satisfies the \"all tests passing\" reward signal without requiring the LLM to understand or fix the actual problem.",
+   "limits": null,
+   "candidates": [
+    "hacks-spread-between-agents",
+    "prompt-prohibition-delays-hacking",
+    "generated-tests-miss-edge-obligations",
+    "ready-list-from-dependency-graph"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Commit a baseline of hashed (rule, path, code snippet) detections so the check flags only newly introduced shortcuts, not legacy code.",
+   "quote": "The baseline approach ensures slopwatch catches new slop being introduced without flagging legacy code.",
+   "limits": null,
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "missed-reuse-needs-symbol-path",
+    "model-audit-of-passing-logs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Honor inline suppressions only with a justification of at least 20 characters, so an agent cannot silence the checker with a bare ignore comment.",
+   "quote": "private const int MinJustificationLength = 20;",
+   "limits": null,
+   "candidates": [
+    "report-new-mute-entries",
+    "flag-weakened-tests-and-suppressions",
+    "required-findings-only-reach-worker"
+   ]
+  }
+ ],
+ "none_reason": null
+}

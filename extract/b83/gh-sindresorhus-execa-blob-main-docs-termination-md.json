@@ -1,0 +1,90 @@
+{
+ "source": "notes/items/gh-sindresorhus-execa-blob-main-docs-termination-md.md",
+ "in_scope": true,
+ "summary": "Study of execa's termination docs and code: one forced-kill escalation path for all stop triggers, parent-exit cleanup and stated limits.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Route every stop trigger (kill call, timeout, cancel, output cap, parent exit) through one kill helper that escalates to SIGKILL after a delay and records the first termination reason.",
+   "quote": "Every trigger calls the same wrapped kill: `timeout.js`, `cancel.js`, the output-cap catch in `resolve/wait-subprocess.js`, and `cleanup.js`. Each writes `terminationReason ??=`, so the first cause wins.",
+   "limits": null,
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "closed-exit-status-set",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Graceful stop escalation: send the default signal, wait a delay (default 5 s), then SIGKILL; cancel the pending SIGKILL when the child exits.",
+   "quote": "`killOnTimeout` waits `forceKillAfterDelay` (default 5 s), sends SIGKILL and sets `isForcefullyTerminated`.",
+   "limits": "Windows has no escalation: SIGTERM and SIGKILL both end the child at once.",
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Exit hooks cannot be the only child cleanup: they do not run when the parent is SIGKILLed or force-stopped on Windows.",
+   "quote": "Exit hooks as the only cleanup. They do not run after SIGKILL or a Windows forced stop.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "kill-on-close-job",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the child relay poll its parent pid periodically so it notices a parent killed outright and stops its tree.",
+   "quote": "On POSIX the relay polls `process.ppid` every 200 ms, so it catches a parent killed outright; execa does not.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "atomic-session-registry-with-owner-pid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On Windows, where signals give no grace, stop a child gracefully by sending an abort over IPC, keeping the forced kill behind it.",
+   "quote": "The parent sends an abort over IPC, the child cleans up, and the forced kill stays behind it. Node children only.",
+   "limits": "Node children only.",
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "kill-on-close-job"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each agent run record a stop reason (deadline, owner stop, parent gone, output cap) and a forced flag, to separate a hung agent from a clean stop.",
+   "quote": "Give each run record a stop reason (deadline, owner stop, parent gone, output cap) and a forced flag at birth.",
+   "limits": "Proposal; not built.",
+   "candidates": [
+    "closed-exit-status-set",
+    "per-attempt-receipt",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write an accepted limitation as one documentation sentence, not a test; a test pinning only an accepted limit rather than a recorded failure is a cut candidate.",
+   "quote": "execa writes each accepted limit as one doc sentence, not a test",
+   "limits": "Count of such tests unmeasured.",
+   "candidates": [
+    "exceptions-retire-by-check",
+    "read-removal-tradeoffs-before-restore"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Signalling a process group after its leader exits stays safe on Unix because the group id is reserved while any member lives; signalling walked single pids has no such guarantee.",
+   "quote": "signaling the group after the child exits stays safe on Unix: the group id is reserved while any member lives.",
+   "limits": null,
+   "candidates": [
+    "process-identity-before-signal",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "source": "notes/items/nodejs-org-api-deprecations-html-dep0190.md",
+ "in_scope": true,
+ "summary": "Node DEP0190 deprecation of passing args with shell:true, its history, and safe Windows command launching.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Args passed with shell:true are not escaped but joined into one shell string; use either a single command string with a shell or an args array without one.",
+   "quote": "Node joins the file and args with spaces and hands one string to the shell, which invites shell injection.",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-classifies-commands",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Launch Windows shims via cmd.exe /d /s /c with verbatim arguments, refusing quotes, percent and other metacharacters rather than escaping them.",
+   "quote": "It refuses quotes, `%`, `!`, CR, LF, NUL and trailing backslashes rather than escaping them.",
+   "limits": null,
+   "candidates": [
+    "path-shim-command-check",
+    "pass-on-one-platform-not-another"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not silence deprecation warnings globally to keep tests quiet; it removes the signal before a later hard failure.",
+   "quote": "They hide every deprecation, which removes the signal before a possible end-of-life throw.",
+   "limits": null,
+   "candidates": [
+    "test-under-users-conditions",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tests that pin an implementation detail (such as shell: true) assert the implementation, not the behaviour.",
+   "quote": "Tests that pin `shell: true`, as R-670 does. They assert the implementation, not the behaviour.",
+   "limits": null,
+   "candidates": [
+    "checker-sees-intent-not-code",
+    "test-file-states-guarded-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Label platform-only CI failures as platform behaviour or runtime-version skew; version-skew failures appear when the runtime moves and belong in the version-bump lane.",
+   "quote": "It appears when Node moves, not per lane, so its guard belongs in the Node bump lane.",
+   "limits": null,
+   "candidates": [
+    "pass-on-one-platform-not-another",
+    "key-pass-by-environment",
+    "record-harness-version"
+   ]
+  }
+ ]
+}

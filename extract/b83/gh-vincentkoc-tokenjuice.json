@@ -1,0 +1,116 @@
+{
+ "source": "notes/items/gh-vincentkoc-tokenjuice.md",
+ "in_scope": true,
+ "summary": "Study of tokenjuice, a rule-based compactor of shell output for coding agents, with notes on what to borrow and avoid.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compact noisy shell output deterministically with rules, not a model, so the agent sees a short repeatable summary instead of wasting context.",
+   "quote": "Agents waste context on noisy shell output. tokenjuice cuts it down without a model, so the agent sees a short, repeatable summary.",
+   "limits": "tokenjuice measures only character savings, never task success.",
+   "candidates": [
+    "deterministic-baseline-first",
+    "condense-command-output",
+    "rule-based-compaction-drops-long-results",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Output-compaction rules as data: per-command match, skip and keep regexes, head and tail counts, a larger window on failure, layered user and project overrides.",
+   "quote": "Each has a match, skip and keep regexes, head and tail counts, a larger failure window and regex counters.",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "cap-persisted-output-head-tail",
+    "deterministic-log-shaping"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Show the agent more output when a command fails and less when it succeeds.",
+   "quote": "Show more on failure, less on success.",
+   "limits": null,
+   "candidates": [
+    "compact-failure-packet-for-model",
+    "recall-line-to-raw-output",
+    "empty-output-message"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Every output cut must say what it cut and where the raw output is: exit code first, an inline omission count, a pointer to the full output.",
+   "quote": "Every cut says what it cut and where the raw is. Put `exit N` first, an inline omission count, and a path to the full output.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "summary-hides-the-gap",
+    "cap-output-with-removed-count",
+    "excerpt-plus-pointer-for-ci-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A compaction rule that dropped a line from a compound command with no marker made an agent act on output that looked complete.",
+   "quote": "Issue #203 is the evidence: silent drops made an agent act on output that looked complete.",
+   "limits": "Single issue report.",
+   "candidates": [
+    "tool-output-states-its-limits",
+    "summary-hides-the-gap",
+    "compaction-dropped-rule-agent-deleted-mail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the raw bytes of every compacted result as an artifact, cite it in the result, and offer a command to bypass compaction once.",
+   "quote": "stores the raw bytes of every rewrite as an artifact.",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "retrievable-compression-marker",
+    "long-output-to-file-not-truncated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Leave output raw when compaction saves little: the fallback must save at least 120 characters and reach a ratio of 0.75 or lower.",
+   "quote": "The generic fallback must save at least 120 characters and reach a ratio of 0.75 or lower.",
+   "limits": null,
+   "candidates": [
+    "retrievable-compression-marker",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not tell the model not to rerun a command to recover omitted output; it blocks recovery when the cut was wrong.",
+   "quote": "It tells the model not to rerun the command or change flags to recover omitted content. That blocks the recovery a builder needs when the cut was wrong.",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "tool-output-states-its-limits",
+    "summary-hides-the-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose which compaction rules to write by ranking commands from stored runs by fallback rate and weak savings.",
+   "quote": "Measure before writing rules. `discover` ranks commands by fallback rate and weak savings from stored runs.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tight character clamp on test failure output starves an agent that must fix the failure.",
+   "quote": "A 1200-character clamp on test failures is too tight for a builder that must fix the failure.",
+   "limits": "Opinion from reading; not measured.",
+   "candidates": [
+    "compact-failure-packet-for-model",
+    "shortened-context-keeps-next-action"
+   ]
+  }
+ ]
+}

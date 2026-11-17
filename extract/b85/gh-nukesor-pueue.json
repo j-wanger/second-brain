@@ -1,0 +1,124 @@
+{
+ "source": "notes/items/gh-nukesor-pueue.md",
+ "in_scope": true,
+ "summary": "Repo study of pueue, a single-user local command queue daemon with groups, parallel limits and dependencies, judged as a concurrency limiter for agent lanes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Enforce a parallel limit in the launcher: start queued work only when the group has fewer live child processes than its limit and all dependencies succeeded.",
+   "quote": "A queued task starts only when its group is running and has fewer live child processes than `parallel_tasks`. Every dependency must also be done with success.",
+   "limits": null,
+   "candidates": [
+    "reread-before-each-write",
+    "deterministic-test-suite-repair",
+    "submit-reminder-with-turn-budget",
+    "heartbeat-hang-limit-scaled-to-job",
+    "control-died-cheaper"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count live work, not records, in slot or lock checks: counting from the live process table means a stale status record cannot hold a slot.",
+   "quote": "The count comes from the live process table, not task status, so a stale record cannot hold a slot.",
+   "limits": null,
+   "candidates": [
+    "record-marks-own-completion",
+    "recheck-staleness-under-the-claim",
+    "rename-aside-reclaim-double-winners",
+    "one-record-per-line-for-union-merge",
+    "select-by-recorded-file-reads"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A concurrency limit must count the right unit: a lane that spans builder, checks, reviewer and CI waits is freed too early by a per-process limit.",
+   "quote": "A pueue group would free the slot between builder and reviewer.",
+   "limits": "inferred from the spawn code and the seat guide",
+   "candidates": [
+    "noise-rises-with-concurrency",
+    "run-caps-per-provider-with-queue",
+    "slowest-quarter-holds-most-hours",
+    "cap-skipped-generated-inputs",
+    "error-carries-observed-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a crash, restore running tasks as killed and pause any group with queued tasks, so a crash never starts old work unasked.",
+   "quote": "On restore, running tasks become `Killed` and any group with queued tasks is paused, so a crash never starts old work unasked.",
+   "limits": null,
+   "candidates": [
+    "debugger-as-persistent-agent-tool",
+    "sweep-orphaned-running-records",
+    "save-record-in-finally",
+    "show-only-next-queued-item",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a dependency fails, mark its dependants dependency-failed unless the group is paused, so a person can fix one link in place.",
+   "quote": "A failed dependency marks its dependants `DependencyFailed`, unless the group is paused, so a user can fix one link in place.",
+   "limits": null,
+   "candidates": [
+    "correct-graph-shallow-traversal",
+    "loops-regress-passed-units",
+    "nearby-dependency-test-selection",
+    "ready-list-from-dependency-graph",
+    "skill-relation-graph"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Kill a task through its process group (Unix) or Job Object (Windows) so the kill reaches grandchildren.",
+   "quote": "Unix uses a process group and Windows a Job Object, so a kill reaches grandchildren.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "descendant-holds-the-handle",
+    "settle-on-exit-plus-bounded-drain",
+    "guarded-process-tree-kill",
+    "cleanup-failure-code-to-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Persist queue state as one file rewritten through a temp file and rename.",
+   "quote": "State is one JSON file, rewritten through a temp file and rename",
+   "limits": null,
+   "candidates": [
+    "atomic-session-registry-with-owner-pid",
+    "contain-file-tool-paths-by-realpath",
+    "rename-aside-to-same-volume-sibling",
+    "temp-index-tree-snapshot",
+    "rename-aside-reclaim-double-winners"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single-instance check that trusts a bare PID failed on Windows: the PID file survived a service stop and a reused PID blocked restart (open issue #681).",
+   "quote": "The single-instance check (`daemon/pid.rs`) trusts a bare PID. Open issue #681 (2026-09-10) shows the Windows result: the PID file survives a service stop, and a reused PID blocks restart.",
+   "limits": "one open issue, Windows",
+   "candidates": [
+    "unknown-identity-read-as-reuse",
+    "recheck-staleness-under-the-claim",
+    "rename-aside-reclaim-double-winners",
+    "forge-identity-to-test-guard",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Snapshotting the whole client environment into a queued task writes it as plain text into the state file, so any token in the shell lands on disk.",
+   "quote": "`Task.envs` is serialized into `state.json` as plain text, so any token in the seat's shell lands on disk.",
+   "limits": "from code reading",
+   "candidates": [
+    "canary-secrets-in-agent-container",
+    "agent-inherits-ambient-capabilities",
+    "malware-drove-installed-agent-clis",
+    "quiet-env-for-observations",
+    "review-caught-few-leaked-secrets"
+   ]
+  }
+ ]
+}

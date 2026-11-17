@@ -1,0 +1,137 @@
+{
+ "source": "notes/items/learn-chatgpt-com-docs-hooks.md",
+ "in_scope": true,
+ "summary": "Study of OpenAI Codex hooks documentation and source, which reuse Claude Code's hook schema, and what that means for guards ported across agent runtimes.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Codex built its hook layer to run existing Claude Code hook scripts and plugins unchanged, reusing Claude Code field names, as ecosystem capture.",
+   "quote": "Codex wanted a deterministic interception layer around its agent loop, and it wanted existing Claude Code hook scripts and plugins to run unchanged.",
+   "limits": null,
+   "candidates": [
+    "execution-state-layer-raised-resolve",
+    "stage-hooks-added-half-the-time",
+    "stop-hook-lint-loop",
+    "interception-recorder-at-model-api",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Event-name compatibility between agent runtimes is not guard compatibility: tool names, input shapes, environment variables and payload extras differ, and each mismatch fails open silently.",
+   "quote": "Do not treat event-name compatibility as guard compatibility. Tool names, `tool_input` shapes, environment variables and payload extras all differ, and every mismatch fails open without a sound.",
+   "limits": "inferred from source, not tested",
+   "candidates": [
+    "launch-refuses-unconfirmed-guards",
+    "fail-closed-for-declared-guards",
+    "benchmark-harness-leaks-found",
+    "token-total-floor-invariant",
+    "test-file-states-guarded-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a guard's decision core runtime-neutral and write a thin adapter per agent runtime, rather than counting on name compatibility.",
+   "quote": "The lesson for any second runtime is to keep the decision core runtime-neutral, as `waking-guards.mjs` already is, and write a thin adapter per runtime. Do not count on name compatibility.",
+   "limits": null,
+   "candidates": [
+    "thin-run-harness-per-domain",
+    "strong-model-writes-frozen-harness",
+    "reference-code-helped-only-thin-docstrings",
+    "thin-oracle-misjudges-specs",
+    "binary-serves-version-matched-skill"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Codex tool hooks fail open: a timeout, unexpected exit code or malformed output marks the hook failed and the tool still runs; the docs call them a guardrail, not an enforcement boundary.",
+   "quote": "Any other exit code, a timeout, or exit 2 with empty stderr is also Failed and fails open. The docs say to treat tool hooks as \"a useful guardrail, not a complete enforcement boundary\".",
+   "limits": null,
+   "candidates": [
+    "launch-refuses-unconfirmed-guards",
+    "hook-factory-drifted-from-schema",
+    "hook-crash-denies-timeout-allows",
+    "per-turn-retrieval-fails-open",
+    "enforcement-table-per-event"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse hook or verdict output three ways: no output abstains, valid output applies, and output that looks structured but fails the strict schema is a loud named failure.",
+   "quote": "Codex separates \"no output\" (abstain), \"valid\" (apply) and \"looks like JSON but malformed\" (loud named failure).",
+   "limits": null,
+   "candidates": [
+    "discard-malformed-output-rerun",
+    "per-block-verdict",
+    "closed-verdict-grammar-with-malformed-state",
+    "verdict-parser-grew-per-format",
+    "one-parser-for-retry-and-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hash each hook declaration; a changed declaration is skipped until someone re-trusts it.",
+   "quote": "each declaration is hashed (event, matcher, group, command). A changed declaration becomes Modified and is skipped until someone re-trusts it through `/hooks`.",
+   "limits": null,
+   "candidates": [
+    "stop-gate-on-run-keyed-artifact",
+    "local-hook-is-skippable",
+    "trust-only-own-prefix-paths",
+    "stale-hook-counter-failed-open",
+    "skipped-malformed-input-read-clean"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unattended agent runs need an install check that proves each hook actually ran, since trust gating can silently skip a changed hook and a bypass flag removes the check.",
+   "quote": "Either way, unattended runs need an install check that proves the hook ran.",
+   "limits": null,
+   "candidates": [
+    "local-hook-is-skippable",
+    "guard-dead-after-strict-reparse",
+    "unattended-agents-codebase-decayed",
+    "ran-flag-and-vacuity-guard",
+    "hook-exit-1-blocked-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When concurrent hooks match, any deny wins; competing input rewrites resolve by completion order, which is not deterministic.",
+   "quote": "Any deny wins. Competing `updatedInput` rewrites resolve by completion order.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "fixed-index-approval-form",
+    "hook-crash-denies-timeout-allows",
+    "always-protected-write-paths",
+    "fail-closed-for-declared-guards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a post-compaction hook point to re-inject priorities after context compaction; Claude Code, Codex and pi all offer one.",
+   "quote": "That makes a \"re-inject priorities after compaction\" gene possible in all three runtimes.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "rules-reinjected-after-compaction-and-spawn",
+    "compaction-reinjects-user-messages",
+    "reinject-rules-by-context-depth",
+    "inject-file-history-on-read"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Codex runs every hook config layer (user, trusted repo, plugins, managed requirements); none replaces another.",
+   "quote": "All layers run; none replaces another.",
+   "limits": null,
+   "candidates": [
+    "harnesses-moving-policy-into-hooks",
+    "private-config-for-agent-cli",
+    "restore-config-from-trusted-base",
+    "layered-reviewers-added-little",
+    "read-only-overlays-on-writable-mounts"
+   ]
+  }
+ ]
+}

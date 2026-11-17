@@ -1,0 +1,120 @@
+{
+ "source": "sources/repos/ALEX-nlp__OpenSkillEval.md",
+ "in_scope": true,
+ "summary": "OpenSkillEval: a benchmark harness that holds tasks fixed and swaps community skill packs (or none) to measure whether skills change artifact-generation quality and cost for coding-agent CLIs.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Community skills rarely help: in every family the worst skill scores below the no-skill baseline; only PPT (+0.20) and Poster (+0.16) best skills clear noise, the rest within ±0.04, and no Data skill beats baseline.",
+   "quote": "picking the wrong skill is strictly worse than skipping skills entirely. PPT and Poster are the only families where the best skill clears noise (+0.20, +0.16); the rest are within ±0.04 of baseline.",
+   "limits": "1-5 rubric means from a VLM judge averaged over models; 82 to 195 cases and 4 to 8 skills per family; standard deviations only in the paper; snapshot at release.",
+   "candidates": [
+    "trivial-baseline-beside-skewed-scores",
+    "vary-noise-sources-across-repeats",
+    "community-skills-cost-tokens",
+    "no-skills-beat-skills-untrained",
+    "ported-search-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across model/agent-CLI pairs the top four overall scores sit within 0.09 points while per-case cost spreads 25x; quality differences are small next to cost differences.",
+   "quote": "The frontier is tight — top four within 0.09 points — but real costs spread 25× across the board.",
+   "limits": "Model and harness confounded per row; cost computed from list token prices; snapshot at release.",
+   "candidates": [
+    "regularize-search-moves",
+    "independent-review-beats-self-gates",
+    "within-task-quality-and-cost-variation",
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill A/B harness: run each case under variants differing only in the mounted skill, in modes force-using, no-force and no-skill; force-using prepends a line naming the skill; invalid pairings fail at startup.",
+   "quote": "force-using  prepend a skill-reference paragraph to instruction.md",
+   "limits": null,
+   "candidates": [
+    "read-only-evidence-skill-line",
+    "absent-available-told-arms",
+    "no-skill-arm-had-skills"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage grading: a separate eval agent reads the generating agent's trajectory and code to check data against ground truth, while a VLM judge scores visual dimensions from the image; overall is the mean of 4 scores.",
+   "quote": "This is NOT a visual quality check. You are not looking at the image. You are reading the agent's code and reasoning about whether the data it fed into the chart matches the ground truth.",
+   "limits": null,
+   "candidates": [
+    "surrogate-scores-cut-eval-labels",
+    "judge-labelled-lessons-often-wrong",
+    "judge-accuracy-band-similar-results",
+    "checker-blind-to-unencoded-demands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Behavioural QA eval agent for generated websites: serves the site, finds elements from a described trigger without hard-coded selectors, judges by actual effects with before/after screenshots; pass rates become weighted score dimensions.",
+   "quote": "Look at the page to find the element described by trigger (do not hardcode CSS selectors — find elements like a real person would)",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "action-returns-snapshot-diff",
+    "fix-must-touch-the-corrupted-site",
+    "perturb-to-confirm-eval-sees-element"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Claim-level fidelity grading: a code-executing eval agent extracts numeric claims from a generated report, recomputes them from the source CSV, flags untraceable conclusions, and maps verified fraction to 1-5 bands (≥95% gives 5, <40% gives 1).",
+   "quote": "Always write and run code — do not guess or estimate. Compute actual values from the CSV.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "label-each-text-with-its-role",
+    "score-each-demand",
+    "static-difficulty-bands",
+    "claim-row-per-reported-number",
+    "regenerate-to-temp-and-compare"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Partition defects across rubric dimensions so each is penalised once: rendering flaws go to Design, a blank chart counts as missing content, present-but-overlapping text counts complete, and completeness checks content, not headings.",
+   "quote": "Text that is overlapping or hard to read but IS present counts as COMPLETE (do not deduct — visual issues are scored under Design).",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "rubric-judge-missed-source-quality",
+    "location-rubric-penalised-reference",
+    "empty-section-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prepare rendered artifacts for a VLM judge: disable chart animations, poll until stable, send a downscaled full-page overview (max 8000 px tall) plus native-resolution detail shots, explain which is which, temperature 0.",
+   "quote": "Elements may appear cut off at page boundaries — this is a screenshot ",
+   "limits": null,
+   "candidates": [
+    "knowledge-moves-between-layers",
+    "three-phase-undoable-tools",
+    "recovery-note-after-compaction",
+    "dynamic-repair-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a judge call fails, discard the whole result so an incremental re-run retries it rather than recording a zero; the note observes the report judge still scores a missing eval-agent report 0 and averages it in.",
+   "quote": "If any dimension fails, the entire judge_result is discarded so the next pipeline run retries it.",
+   "limits": "Inconsistent in the repo: report judge records a missing eval-agent report as score 0.",
+   "candidates": [
+    "generation-unit-size-matters",
+    "abstain-when-unsupported",
+    "judge-part-changes-by-whole-run",
+    "in-run-retry-flake-definition-misses",
+    "killed-run-empty-result-passed",
+    "finding-filter-keeps-on-judge-failure"
+   ]
+  }
+ ],
+ "none_reason": null
+}

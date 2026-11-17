@@ -1,0 +1,58 @@
+{
+ "source": "sources/repos/ASSERT-KTH__vestige.md",
+ "in_scope": true,
+ "summary": "Vestige: trajectory analysis tool for repeated coding-agent SWE-bench runs computing run-to-run variance, pass@k/pass^k and temperature-0 divergence.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across repeated SWE-bench runs the standard deviation of pass@1 ranged from 0.7% (minimum) through 1.5% (median) to 1.8% (maximum); the paper used n=10 runs per agent.",
+   "quote": "{\"std\": 0.015, \"label\": \"Median observed variance (σ = 1.5%)\"},",
+   "limits": "Values hard-coded from an SNR analysis not in the repo; models, scaffolds and subset not stated in the file.",
+   "candidates": [
+    "seed-noise-flipped-conclusions",
+    "planted-bug-consistency-gates",
+    "ten-run-spread-coding-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute runs needed to claim an agent improvement from observed run variance via Cohen's d: n = 2((z_alpha/2 + z_beta)/d)^2, for improvements of 0.01 to 0.10 at power 0.8.",
+   "quote": "n = 2 * ((z_alpha + z_beta) / cohen_d) ** 2",
+   "limits": null,
+   "candidates": [
+    "vary-noise-sources-across-repeats",
+    "precompute-before-the-question",
+    "power-before-running",
+    "sequential-rule-holds-alpha-at-small-n",
+    "runs-needed-for-small-gains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report capability and reliability separately with per-instance unbiased estimators over n runs: pass@k (at least one of k succeeds) and pass^k = C(c,k)/C(n,k) (all k succeed).",
+   "quote": "return comb(c, k) / comb(n, k)",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "count-feedback-rounds",
+    "pass-hat-k-estimator",
+    "pass-at-k-estimator",
+    "pass-at-k-and-pass-hat-k-envelope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Locate temperature-0 non-determinism by pairwise diffing trajectories of the same instance across runs: outcome and patch differences plus the first step where tool-call count or names diverge.",
+   "quote": "diff.first_difference_step = step_idx",
+   "limits": null,
+   "candidates": [
+    "localize-the-edit-site",
+    "tool-exposure-timing",
+    "judges-agree-direction-not-level",
+    "preamble-times-steps-sets-bill",
+    "regex-trajectory-symbols"
+   ]
+  }
+ ],
+ "none_reason": null
+}

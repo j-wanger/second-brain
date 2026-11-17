@@ -1,0 +1,150 @@
+{
+ "source": "notes/items/gh-manaflow-ai-cmux.md",
+ "in_scope": true,
+ "summary": "Repo study of cmux, a macOS terminal that routes human attention across many parallel coding-agent sessions using hook-driven notifications.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "When many agents run in parallel, the bottleneck is human attention routing: which session is blocked on me, which finished, and what it said; cmux builds a terminal around that.",
+   "quote": "The real problem is human attention routing: when N agents run, which one is blocked on me, which one finished, and what did it say.",
+   "limits": null,
+   "candidates": [
+    "closed-session-state-enum",
+    "deny-and-continue-with-block-cap",
+    "defenses-block-only-own-vector",
+    "marker-based-command-completion",
+    "session-supervisor-restarts-and-reaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Get agent state from the agent's lifecycle hooks (session start, stop, permission request, tool use) rather than scraping the screen, and replace the agent's own vague notification.",
+   "quote": "It also sets `preferredNotifChannel: notifications_disabled`, so Claude's own vague banner is replaced.",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source",
+    "reporter-writes-structured-results",
+    "screen-scrape-state-detector-churned",
+    "ranked-expiring-status-evidence",
+    "hooks-failed-silently-despite-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify agent notifications into a few attention categories: needs-permission, turn-complete, idle-reminder; permission requests always ring, turn-complete by policy, idle reminders only when no work is pending.",
+   "quote": "Permission requests always ring if enabled. Turn-complete rings by policy (`always`, `never`, `whenIdle`). Idle reminders ring only when no work is pending.",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "reminder-catalog-by-run-mode",
+    "quote-anchored-failure-records",
+    "deliver-messages-when-agent-idle",
+    "diagnostics-at-agent-end-follow-up"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a session as done only when its background work is drained: if background tasks or pending crons exist at Stop, mark it work-pending and suppress the done ping and idle reminder.",
+   "quote": "If any exist, the session record is marked `backgroundWorkPending` instead of `idle`, so the done-ping and the ~60 s later idle reminder are suppressed.",
+   "limits": null,
+   "candidates": [
+    "block-stop-after-background-launch",
+    "verify-at-stop-before-pr",
+    "stop-gate-on-run-keyed-artifact",
+    "model-judge-stop-hook-false-done",
+    "subagents-wait-in-foreground"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put context in the notification: build the body from the agent's last assistant message, truncated to 200 characters, with the project name.",
+   "quote": "builds the body from the last assistant message in the hook payload, else from the transcript JSONL, truncated to 200 characters",
+   "limits": null,
+   "candidates": [
+    "exit-zero-hides-provider-failure",
+    "teammates-ended-turn-with-command-running",
+    "truncated-message-fails-its-tool-calls",
+    "stall-by-obligation-not-elapsed-time",
+    "seed-fake-prior-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the notification delivery decision a pure, I/O-free function that is table-tested.",
+   "quote": "`agentNotificationShouldDeliver(category, pending, ...)` in the same file is I/O-free and table-tested.",
+   "limits": null,
+   "candidates": [
+    "pure-function-selection-rules",
+    "pure-decide-over-event-log",
+    "guard-logs-rule-that-fired",
+    "one-selection-function-for-preview-and-run",
+    "stop-decision-in-tested-transition-table"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Queue hook events in lifecycle order with bounded size and reserved capacity for terminal transitions (stop, session-end), so high-volume tool telemetry cannot crowd out the finished record.",
+   "quote": "reserves queue capacity for terminal transitions (stop, session-end) so high-volume telemetry like PreToolUse cannot crowd them out.",
+   "limits": null,
+   "candidates": [
+    "drop-events-replay-cannot-reproduce",
+    "checkable-conditions-only",
+    "wake-on-structured-event-state",
+    "agent-rpc-over-pipes",
+    "review-reads-check-tally-from-run-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver messages to an agent only at a turn boundary: queue them, wake an idle session via a hook, and attach queued messages on the next prompt, so they never land in a human's draft.",
+   "quote": "an `inbox-drain` UserPromptSubmit hook that attaches queued messages. The comment says this means messages \"cannot land in a draft\" the human is typing.",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "diagnostics-at-agent-end-follow-up",
+    "order-steers-by-rpc-responses",
+    "bloat-injection-probe",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a structured metadata segment only in exact canonical field order; anything else folds back into plain text, with one grammar shared by sender and parser.",
+   "quote": "The app parser (`Sources/AgentNotificationGate.swift`) accepts only the exact canonical field order; anything else folds back into the plain body.",
+   "limits": null,
+   "candidates": [
+    "shell-grammar-guard-arms-race",
+    "requirement-with-scenarios-grammar",
+    "strict-schema-cut-finder-recall",
+    "replayed-guard-over-recorded-calls",
+    "lift-shared-slot-rules-to-global"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A fallback chain that quietly fills a missing field from another source hides failures; a missing field should be a visible failure instead.",
+   "quote": "For na-na a missing field should be a visible failure, not a quieter message.",
+   "limits": null,
+   "candidates": [
+    "effort-and-trust-dominated-failure-damage",
+    "chain-tasks-on-own-output",
+    "local-defects-detect-structural-weak",
+    "missing-selection-input-is-error",
+    "exit-status-not-stderr-text"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not build attention or orchestration tooling before the pain is measured; with few parallel agents it may be machinery for a problem you do not have.",
+   "quote": "Building attention tooling before a real pain is measured.",
+   "limits": null,
+   "candidates": [
+    "what-does-not-count-list",
+    "one-review-round-then-ship",
+    "dual-executable-specs-before-build",
+    "thresholds-need-provenance",
+    "measure-import-graph-before-rules"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "source": "notes/items/gh-microsoft-playwright-blob-main-tests-config-commonfixtures-ts.md",
+ "in_scope": true,
+ "summary": "Study of Playwright's test fixture for child processes: output-based readiness waits, process-tree kill and per-test child ownership.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Wait for a child process to be ready by matching its output as chunks arrive, with no polling or fixed sleeps.",
+   "quote": "The wait counts matches in ANSI-stripped output and, if short, awaits the next chunk. No polling and no timer.",
+   "limits": "It has no own deadline and ignores child exit, so a child that dies before printing hangs until the per-test timeout.",
+   "candidates": [
+    "wait-on-the-condition-not-time",
+    "child-holds-lock-prints-ready",
+    "marker-based-command-completion",
+    "bound-every-child-wait"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A readiness wait must also resolve when the child exits; otherwise a crashed child costs a full timeout.",
+   "quote": "A readiness wait with no exit check. It turns a crashed child into a full test timeout, which costs lane wall time",
+   "limits": "Inferred benefit; not measured.",
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "bound-every-child-wait",
+    "wait-on-the-condition-not-time",
+    "settle-on-exit-plus-bounded-drain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have assertions read only lines carrying a marker prefix so child process noise cannot break them.",
+   "quote": "Assertions read only lines starting with `%%`, so child noise cannot break them.",
+   "limits": null,
+   "candidates": [
+    "neutralize-forged-result-lines",
+    "marker-based-command-completion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Kill a process tree by walking the process table for descendants and killing every distinct process group, catching grandchildren that started their own group.",
+   "quote": "walks descendants, and kills every distinct process group found. That catches grandchildren that started their own group.",
+   "limits": "Costs a ps call and races with pid reuse.",
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "guarded-process-tree-kill",
+    "descendant-holds-the-handle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test fixture records every child it starts, kills them all at teardown, and prints their output only when the test failed.",
+   "quote": "The `childProcess` fixture records every child, kills all in teardown, and prints their output only when the test did not pass.",
+   "limits": null,
+   "candidates": [
+    "per-test-hang-watchdog",
+    "kill-the-tree-while-the-child-lives",
+    "descendant-holds-the-handle"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Windows orphans whose parent died before the tree kill ran cannot be reached by tree kill; only a Job Object fixes that class.",
+   "quote": "Neither project solves Windows orphans whose parent died before `/T` ran",
+   "limits": "Job Object claim and Node lacking an API are inferred.",
+   "candidates": [
+    "kill-on-close-job",
+    "swallowed-job-assignment-failure",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  }
+ ]
+}

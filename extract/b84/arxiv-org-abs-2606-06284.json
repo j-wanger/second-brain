@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2606-06284.md",
+ "in_scope": true,
+ "summary": "Study note on CMTF, which exposes only the tool causally needed for the next step via requires/produces contracts, on a synthetic 102-task benchmark.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 102 synthetic tasks over four models, all tools gave 0.83 success at 24,569 tokens per task, keyword top-5 0.61, state-aware 0.65, and causal one-tool filtering 0.99 at 2,405 tokens.",
+   "quote": "all tools 0.83 success and 24,569 tokens per task; keyword top-5 0.61; state-aware 0.65; full causal path 0.99; CMTF 0.99 with one tool per step and 2,405 tokens.",
+   "limits": "Goal state is a hand-written oracle; distractors label themselves; mocks ignore arguments; gold chains align with contracts by construction.",
+   "candidates": [
+    "retrieved-tools-beat-all-tools",
+    "frugal-search-beat-baselines-per-dollar",
+    "four-tool-harness-on-frontier",
+    "success-decays-with-horizon",
+    "stated-constraint-cut-functional-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each tool a contract of required and produced state variables, search from current state to the goal, and expose only the next tool on the path.",
+   "quote": "`find_minimal_causal_path` runs breadth-first search from the current state to the task's `goal_state`. `filter_cmtf` exposes only the first tool on that path.",
+   "limits": "No test of wrong or missing contracts or multiple valid paths.",
+   "candidates": [
+    "checkpoint-nudge-before-rollover",
+    "end-state-equals-goal-state",
+    "inject-the-active-plan-phase",
+    "require-actions-for-pass",
+    "explicit-stop-tools-with-goal-id"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Narrowing choices to one tool did not make the model act: all six failures were Claude 3.5 Haiku answering in text instead of calling the single offered tool, with tool choice never forced.",
+   "quote": "All six CMTF failures (from `results/task_metrics_main.csv`) came from Claude 3.5 Haiku answering in text instead of calling the single tool offered. The runner never sets the API's tool-choice field",
+   "limits": "Forcing would likely fix it (inferred).",
+   "candidates": [
+    "open-output-over-multiple-choice",
+    "budget-match-closed-little-gap",
+    "all-caps-tool-push-death-spiral",
+    "elaborate-harness-fragile-per-backbone",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each step as a fresh single-turn call given the query, current state as JSON and visible tools, with no conversation history.",
+   "quote": "Each step is one fresh single-turn call. The model sees the query, the current state as JSON, and the visible tools. No conversation history is kept",
+   "limits": null,
+   "candidates": [
+    "oracle-state-per-turn",
+    "repl-over-query-facade",
+    "random-tool-names-isolate-description",
+    "debug-from-runtime-facts",
+    "trajectory-rewritten-every-step"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Narrowing visible actions on hand-declared contracts fails silently by over-filtering when a contract is wrong; keep a full fallback behind it.",
+   "quote": "Do not narrow on hand-declared contracts without a full fallback. Wrong contracts fail silently by over-filtering.",
+   "limits": "Unmeasured; the paper offers nothing on detecting a bad contract.",
+   "candidates": [
+    "contract-support-halved-test-gain",
+    "declared-scope-merge-plan",
+    "hosted-runner-layout-not-a-contract",
+    "test-tier-list-check",
+    "unknown-property-throws"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Filter tools by causal need for the next step toward the goal, not by semantic relevance to the query.",
+   "quote": "The authors argue that filtering by semantic relevance (keyword or embedding top-k) is the wrong axis. A tool should be visible only if it is causally needed for the next step toward the goal.",
+   "limits": "Benchmark is synthetic with oracle goal state.",
+   "candidates": [
+    "inject-the-active-plan-phase",
+    "truncate-with-next-step",
+    "filter-eligibility-then-rank-by-product",
+    "repl-over-query-facade",
+    "tool-output-names-next-action"
+   ]
+  }
+ ],
+ "none_reason": null
+}

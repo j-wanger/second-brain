@@ -1,0 +1,89 @@
+{
+ "source": "notes/items/arxiv-org-abs-2011-12468.md",
+ "in_scope": true,
+ "summary": "Study of the Nudge paper (Microsoft), a reminder service for overdue pull requests with a randomized three-arm trial.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a randomized trial on overdue PRs, mean completion was 197.2 h with no nudge (n=3,856), 112.6 h with prediction-only nudges (n=4,117), and 77.7 h with prediction plus activity and actor filters (n=4,383).",
+   "quote": "no nudge: mean 197.2 h (n=3,856)",
+   "limits": "Means only, no test, interval or median; the paper's counts slip in several places, so effect sizes are a direction, not precise.",
+   "candidates": [
+    "ration-nudges",
+    "pull-status-not-pushed-nudges",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prediction-only nudges drew 53% negative explicit verdicts; adding activity detection and actor identification raised positive verdicts to about 80%.",
+   "quote": "prediction only: 112.6 h (n=4,117), with 53% of explicit verdicts negative",
+   "limits": "No significance test; a later rollout without control gave 71.5% positive.",
+   "candidates": [
+    "ration-nudges",
+    "notify-owner-only-when-needed-or-ended",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A learned PR-lifetime predictor (gradient boosting, 25 features) had MAE 32.6 h against 36.4 h for a constant mean model, only 11.8% better.",
+   "quote": "MAE is 32.6 h against 36.4 h for a constant mean model, only 11.8% better (section 8.2).",
+   "limits": null,
+   "candidates": [
+    "stall-by-obligation-not-elapsed-time",
+    "transition-prediction-recall-vs-random"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an early version, 86 of 119 negatively resolved nudges ignored recent activity; the fix was to send nothing if commits, comments or votes happened in the last 24 hours.",
+   "quote": "This was measured first: 86 of 119 negatively resolved nudges in an early version ignored recent activity.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "stall-by-obligation-not-elapsed-time"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A stall or liveness check should count activity on any channel as activity; reading one signal misses activity elsewhere, and the fix is more channels, not a better model.",
+   "quote": "This is Nudge's prediction-only failure: one channel misses activity elsewhere. Nudge fixed it by counting any channel as activity, not with a better model.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "watchdog-on-child-cpu",
+    "stall-watchdog-killed-or-hung",
+    "watchdog-from-agent-events"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Identify who holds the stalled item from PR state, votes and unresolved threads, prioritise the author when both owe an action, and deliver one @-mention comment at most once per PR.",
+   "quote": "A flowchart over PR state, votes and unresolved threads names who holds the PR.",
+   "limits": "Hand study of 200 PRs open 14 days or more: 130 waiting on the author, 70 on a reviewer.",
+   "candidates": [
+    "stall-by-obligation-not-elapsed-time",
+    "ration-nudges"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reminders do not reduce effort; they only move nudged work earlier, so they cannot shorten build or CI time.",
+   "quote": "The paper says the service does not reduce effort. It only moves nudged work earlier (section 9.2).",
+   "limits": null,
+   "candidates": [
+    "ration-nudges",
+    "pull-status-not-pushed-nudges"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Avoid giving predicted deadlines, because estimates become self-fulfilling.",
+   "quote": "The authors avoided them because estimates become self-fulfilling (section 9.1).",
+   "limits": null,
+   "candidates": []
+  }
+ ],
+ "none_reason": null
+}

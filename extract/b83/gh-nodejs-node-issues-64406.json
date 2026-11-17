@@ -1,0 +1,61 @@
+{
+ "source": "notes/items/gh-nodejs-node-issues-64406.md",
+ "in_scope": true,
+ "summary": "Open Node.js feature request for a cross-platform subprocess.killTree(), with analysis of why kill() reaches only the direct child.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Killing a child process reaches only the direct child; a shell or build driver leaves grandchildren running, so harnesses need a tree kill.",
+   "quote": "Today `subprocess.kill()` reaches only the direct child. A `shell: true` child or a build driver leaves grandchildren running.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "guarded-process-tree-kill",
+    "descendant-holds-the-handle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Standard tree kill: spawn the child as a POSIX process-group leader and signal the group; on Windows run taskkill /T /F without a shell.",
+   "quote": "the standard design: group leader on POSIX, `taskkill /T /F` without a shell on Windows. It avoids `tree-kill`'s racy pid walk.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "guarded-process-tree-kill",
+    "kill-on-close-job"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tree kill by listing descendant pids then killing them races new spawns and pid reuse; avoid it by spawning children detached as group leaders.",
+   "quote": "Listing pids then killing them races new spawns and pid reuse.",
+   "limits": null,
+   "candidates": [
+    "kill-the-tree-while-the-child-lives",
+    "process-identity-before-signal",
+    "guarded-process-tree-kill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard kill helpers against invalid pids (0, 1, -1), since signalling -1 reaches every process the user owns.",
+   "quote": "The invalid-pid check (pid 0, 1, -1 signal nothing) is a safety line and should stay. On POSIX, `kill(-1, SIGKILL)` signals every process the user owns.",
+   "limits": null,
+   "candidates": [
+    "guarded-process-tree-kill",
+    "process-identity-before-signal"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run the agent inside a container so stopping the container ends the whole process tree, instead of maintaining a tree-kill helper.",
+   "quote": "Stopping the container ends the whole tree. na-na should not copy the helper; the container is the simpler tree boundary.",
+   "limits": null,
+   "candidates": [
+    "guarded-process-tree-kill",
+    "hardened-container-flags",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  }
+ ]
+}

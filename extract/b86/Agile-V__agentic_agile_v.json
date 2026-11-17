@@ -1,0 +1,119 @@
+{
+ "source": "sources/repos/Agile-V__agentic_agile_v.md",
+ "in_scope": true,
+ "summary": "Study of a process scaffold that wraps coding agents in a brief-first, risk-tiered, evidence-gated workflow enforced through lifecycle hooks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A prompt-submit hook denies work unless a task ID resolves and a task brief file exists for it, turning conversation into a written contract before implementation.",
+   "quote": "Conversation is useful for discovery. It should not be the implementation artifact.",
+   "limits": null,
+   "candidates": [
+    "agree-done-before-work",
+    "delegation-sufficiency-check",
+    "statement-cites-events-not-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook blocks the agent from finishing until its evidence bundle validates, with required evidence scaled by risk tier up to L4; it allows completion with a warning if the CLI is absent.",
+   "quote": "A change is not complete because code was generated. It is complete only when the evidence bundle satisfies the required risk level.",
+   "limits": "fails open when the validator CLI is unavailable",
+   "candidates": [
+    "stop-gate-on-run-keyed-artifact",
+    "completion-hook-blocks-done",
+    "stop-hook-blocks-with-reason",
+    "verifier-holds-termination",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook matches every file-touching tool call against allowed paths parsed from the task brief and denies out-of-scope edits.",
+   "quote": "allowed, reason = policy.is_path_allowed('$FILE_PATH')",
+   "limits": null,
+   "candidates": [
+    "flag-unrequested-changes",
+    "flag-files-outside-target-paths",
+    "freeze-the-evolvable-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook on the terminal tool blocks commands matching a regex denylist of destructive patterns (rm -rf /, dd, mkfs, fork bomb, curl piped to sudo).",
+   "quote": "\"curl .* | sudo bash\"",
+   "limits": "denylist only; note gives no measurement",
+   "candidates": [
+    "regex-gate-fires-on-message-text",
+    "bound-eval-sandbox-by-information",
+    "cheap-prefilter-before-hook-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A machine-readable control matrix (data class, tools, model/vendor, cost limit, human gates, rollback, owners) is checked per tool call; fail-open by default, fail-closed only in strict mode.",
+   "quote": "# Default: fail-open (warn only) so that repos without agilev installed are not blocked.",
+   "limits": "default fails open",
+   "candidates": [
+    "guard-fails-closed",
+    "fail-closed-for-declared-guards",
+    "launch-refuses-unconfirmed-guards",
+    "argument-provenance-policy-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Roll out agent guardrails in stages: syntax validation, then warnings with logged decisions, then fail-closed for high-risk tiers, then globally.",
+   "quote": "Fail closed for L3+. Gated/forbidden actions block high-risk tasks.",
+   "limits": "unmeasured design rationale; spec only, no code or evaluation",
+   "candidates": [
+    "guard-fails-closed",
+    "launch-refuses-unconfirmed-guards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log guardrail decisions as append-only JSONL; log write failures go to stderr and never block enforcement.",
+   "quote": "Write failures are logged to stderr but never propagated",
+   "limits": null,
+   "candidates": [
+    "append-jsonl-not-rewrite-array",
+    "three-channel-action-audit",
+    "human-only-precedent-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A session-end hook writes a handoff file listing changed files and next steps for the next session or reviewer.",
+   "quote": "HANDOFF_PATH=\"$TASK_DIR/openhands_handoff.md\"",
+   "limits": null,
+   "candidates": [
+    "typed-session-handoff",
+    "reset-with-structured-handoff",
+    "score-resumption-after-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generated wiki pages used as agent context are stale if any declared source path changed after the manifest's generation time or no longer exists.",
+   "quote": "A page is considered stale if any of its declared source paths (files or",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "propagate-invalidation",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Blocking human-approval red line: no AI-generated hardware design goes to fabrication, customers or production without explicit expert approval and risk-appropriate evidence.",
+   "quote": "This is a BLOCKING GATE.",
+   "limits": "unmeasured design rationale; spec only, no code or evaluation",
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "approval-names-head-sha",
+    "fixed-boundary-over-approvals"
+   ]
+  }
+ ]
+}

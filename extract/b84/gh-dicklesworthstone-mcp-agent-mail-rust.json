@@ -1,0 +1,120 @@
+{
+ "source": "notes/items/gh-dicklesworthstone-mcp-agent-mail-rust.md",
+ "in_scope": true,
+ "summary": "A study note on MCP Agent Mail, a large Rust MCP server giving coding agents in one shared checkout identities, threaded inboxes and leased file reservations.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Coordinate agents in a shared checkout with file reservations as leases: a glob, a holder and an expiry, checked with a symmetric overlap test so a crashed agent cannot hold a lock forever.",
+   "quote": "Leases expire, so a crashed agent cannot hold a lock forever. Overlap is checked symmetrically, so `src/**` conflicts with `src/lib.rs` in either direction.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "shared-changelog-conflicts",
+    "split-work-against-reference-oracle",
+    "cap-parallel-agents-at-the-constraint",
+    "claim-task-by-lock-commit",
+    "skip-work-already-in-open-changes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the reservation guard, a glob compile error was swallowed as 'no match', silently disabling every reservation; a validator pattern that fails to compile must fail closed.",
+   "quote": "a past bug where a glob compile error was swallowed as \"no match\". That silently disabled every reservation, a fail-open in the guard.",
+   "limits": null,
+   "candidates": [
+    "unparsed-command-fails-closed",
+    "guard-logs-rule-that-fired",
+    "guard-dead-after-strict-reparse",
+    "pin-fail-closed-edge-with-broken-checker",
+    "missing-hook-script-denies-everything",
+    "launch-refuses-unconfirmed-guards"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Messaging allows explicit recipients only and rejects broadcast, keeping other agents' chatter out of each agent's window.",
+   "quote": "explicit recipients only, with `broadcast=true` rejected so agents cannot reply-all.",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "bloat-injection-probe",
+    "ration-nudges",
+    "compaction-reinjects-user-messages",
+    "question-steered-agent-passed-reference",
+    "hard-cap-by-default",
+    "summary-hides-the-gap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Commit hooks block paths another agent holds, but the guard is advisory: --no-verify bypasses it.",
+   "quote": "The README admits this is advisory: `--no-verify` bypasses it.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "visible-bypass",
+    "guard-corpus-by-bucket",
+    "scope-check-on-diff-at-stop",
+    "label-known-flakes-in-agent-feedback",
+    "guard-the-boundary-out-of-reach",
+    "findings-turn-advisory-by-round"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep live state in SQLite and every message and reservation as files in a git archive, so the database can be rebuilt from the archive.",
+   "quote": "A per-project Git archive holds every message, reservation and profile as files. A write-behind queue batches Git commits. `am doctor reconstruct` rebuilds SQLite from the archive.",
+   "limits": null,
+   "candidates": [
+    "pure-decide-over-event-log",
+    "archive-transcript-then-advance-watermark",
+    "mark-context-changes-in-trajectory",
+    "commitments-brief-from-external-store",
+    "rebuild-repo-as-one-commit",
+    "check-edit-boundary-on-real-diff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reservations miss the 5 s p99 budget in a 60-agent swarm, at about 15 s p99.",
+   "quote": "Its own limits section says reservations miss the 5 s p99 budget in a 60-agent swarm (about 15 s p99 on v0.3.39).",
+   "limits": "Self-reported by the project.",
+   "candidates": [
+    "up-front-scope-plan-cleaned-merges",
+    "forgetting-search-state-beat-parallel",
+    "exact-contract-notice-fixed-migration",
+    "same-model-swarms-fail-together",
+    "tuned-single-agent-beat-scaling-per-token",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver agent-to-agent findings as thread messages with a subject, body, thread id and an ack-required flag; inbox cursors advance only after a page is handled.",
+   "quote": "A message has a subject, a body, a thread id and an \"ack required\" flag.",
+   "limits": null,
+   "candidates": [
+    "sequential-handoff-beat-parallel-channels",
+    "unpaginated-fetch-truncated-threads",
+    "final-gate-audits-review-happened",
+    "keep-only-closed-loop-fix-records",
+    "report-new-mute-entries",
+    "mutant-workers-thread-bound-no-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The project rejects git worktrees for parallel agents, arguing they create reconciliation debt, and coordinates agents in one shared checkout instead.",
+   "quote": "They deliberately reject git worktrees, saying worktrees create reconciliation debt",
+   "limits": "Unmeasured claim; quality claims come from video and anecdote.",
+   "candidates": [
+    "tests-own-their-data",
+    "probe-conflicts-before-work",
+    "parallel-tasks-collide-in-shared-files",
+    "cap-parallel-agents-at-the-constraint",
+    "handover-transcript-since-compaction",
+    "split-work-against-reference-oracle"
+   ]
+  }
+ ],
+ "none_reason": null
+}

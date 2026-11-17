@@ -1,0 +1,62 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-03551.md",
+ "in_scope": true,
+ "summary": "Study of AgenticFlict, a dataset of textual merge conflicts in coding-agent pull requests built by simulating merges.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Simulated merges of open or closed-unmerged agent PRs conflicted at 27.67% overall; Copilot lowest at 15.2%, OpenAI Codex highest at 31.9%, Claude Code 25.9% on only 779 PRs.",
+   "quote": "overall conflict rate 27.67%. Copilot has the lowest rate at 15.2% and OpenAI Codex the highest at 31.9%. Claude Code sits at 25.9% on only 779 PRs.",
+   "limits": "Merged PRs excluded, biased toward stale work; no control for PR age; agent comparison mixes products and repos; text and table rates disagree.",
+   "candidates": [
+    "agent-prs-overlap-and-conflict",
+    "agent-pr-conflicts-mostly-source",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Conflict rate climbs with churn: about 9.9% at a median of 2 changed lines, about 30% at 25 lines, a plateau of 32-33% at 46-185 lines, dipping slightly for the largest decile.",
+   "quote": "Rate climbs with churn: about 9.9% at a median of 2 changed lines, about 30% at 25 lines, and a plateau of 32-33% at 46-185 lines.",
+   "limits": "Same sample bias; no age control.",
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "up-front-scope-plan-cleaned-merges",
+    "merge-replay-conflicts-by-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keeping parallel lane diffs small may matter more for conflicts than the number of lanes.",
+   "quote": "My inference is that keeping lane diffs small matters more than counting lanes. The paper does not test this.",
+   "limits": "Inferred; not tested by the paper.",
+   "candidates": [
+    "small-diffs-for-review",
+    "parallel-tasks-collide-in-shared-files",
+    "up-front-scope-plan-cleaned-merges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before launching or landing parallel lanes, dry-run a merge of each tip against main and other live tips (git merge-tree --write-tree) and record conflicting files.",
+   "quote": "the seat could dry-run a merge of each lane tip against current main and the other live tips, and record the conflicting files. `git merge-tree --write-tree` does this without touching a work tree.",
+   "limits": "Fails subtraction test without measured conflict problem; textual conflicts only, not semantic breakage.",
+   "candidates": [
+    "probe-conflicts-before-work",
+    "merge-tree-pair-replay",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label conflicts by running git merge --no-commit --no-ff, listing unresolved files with diff-filter=U, and parsing conflict markers into regions with line spans and hashes.",
+   "quote": "run `git merge --no-commit --no-ff <head>`. A clean exit labels the PR `merge_clean`.",
+   "limits": null,
+   "candidates": [
+    "merge-tree-pair-replay",
+    "replay-merges-to-count-conflicts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

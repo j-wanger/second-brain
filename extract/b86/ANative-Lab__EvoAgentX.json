@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/ANative-Lab__EvoAgentX.md",
+ "in_scope": true,
+ "summary": "EvoAgentX: a Python framework that generates multi-agent workflows from a goal and optimizes their prompts and structure against benchmarks with plug-in algorithms.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Optimizing the same agent system raised HotPotQA F1 63.58 to 71.02 (TextGrad), MBPP pass@1 69.00 to 79.00 (AFlow), MATH 66.00 to 76.00 (TextGrad); no optimizer won on all three tasks.",
+   "quote": "| TextGrad | 71.02              | 71.00               | 76.00                    |",
+   "limits": "50 validation and 100 test examples per task, randomly sampled; runs, seeds and model not stated.",
+   "candidates": [
+    "label-each-text-with-its-role",
+    "optimizer-gains-without-variance",
+    "demos-beat-instructions-in-prompt-search",
+    "branched-harness-search-held-out-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "EvoPrompt on four BIG-Bench Hard tasks: differential evolution beat the CoT baseline on all four (ruin_names 0.5150 to 0.7400, +43.7%), while the genetic algorithm lost 6.3% on geometric_shapes.",
+   "quote": "| ruin_names | 0.5150 | 0.6850 | 0.7400 | +33.0% | +43.7% |",
+   "limits": "Four tasks; model, sample size and runs not stated; relative percentages.",
+   "candidates": [
+    "understanding-not-editing-limits-agents",
+    "localized-skill-edits-fewer-regressions",
+    "path-import-scan-replayed",
+    "frugal-search-beat-baselines-per-dollar"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt optimization with rollback: evaluate every n steps and, if the mean metric falls below the best snapshot so far, restore that snapshot before continuing.",
+   "quote": "If the current average score is worse than the best average score, roll back to the best snapshot",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "success-decays-with-horizon",
+    "environment-snapshot-at-start",
+    "prediction-interval-stopping-rule",
+    "rule-gated-fitness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evolve workflow structure by serializing the workflow to text (python, yaml, BPMN...), having an LLM rewrite it under a mutation prompt, and parsing it back.",
+   "quote": "new_graph = graph_scheme.parse_from_scheme(scheme=self.repr_scheme, repr=new_graph_repr)",
+   "limits": null,
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "condense-command-output",
+    "agent-skipped-doc-upkeep",
+    "rewrite-foreign-spec-flips-by-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per model, switch between native function calling (tools as API schema, results as role:tool messages) and prompted tool calls parsed from a textual block, decided by provider support.",
+   "quote": "\"native\": pass tools to the model and exchange structured tool_calls /",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task",
+    "answers-code-reads-go-through-typed-tools",
+    "tool-interface-is-context",
+    "schema-parsing-beat-native-calls-vendor",
+    "interception-recorder-at-model-api",
+    "repair-request-before-each-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-gated memory writes: an LLM returns a JSON add/update/delete decision, validated for required fields, falling back to plain add on invalid reply; the add path passes no retrieved neighbours.",
+   "quote": "Prompt the LLM to decide memory operation (add, update, delete) and return structured JSON.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "score-decisions-as-made",
+    "reading-is-a-stage",
+    "deterministic-memory-validator",
+    "strict-parse-typed-error-fallback",
+    "memory-update-delete-off-helped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "MAP-Elites over agent configs: keep the best config per cell of binned behaviour features, mutate a random elite, and sample a fresh random config with probability 0.2.",
+   "quote": "exploration_ratio: float = 0.2,",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "many-comparisons-inflate-the-best",
+    "lineage-of-elites-to-mutator",
+    "tournament-overwrites-loser",
+    "performance-profile-and-improvement-probability"
+   ]
+  }
+ ],
+ "none_reason": null
+}

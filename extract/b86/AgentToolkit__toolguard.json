@@ -1,0 +1,105 @@
+{
+ "source": "sources/repos/AgentToolkit__toolguard.md",
+ "in_scope": true,
+ "summary": "Study of a library that compiles a natural-language business policy into LLM-generated, test-checked Python guards run before each agent tool call.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Enforce business policy as deterministic guard code run before each tool call, raising on violation, instead of appending policy to the system prompt, which is non-deterministic and does not scale.",
+   "quote": "guards are executed prior to function invocation and raise alerts in case a tool-related policy deem violated.",
+   "limits": "README claim; no measurement in the note",
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "guard-the-boundary-out-of-reach",
+    "guard-misread-rule-edge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-generated guard specs pass through a human review gate before code generation; the two phases are deliberately not chained.",
+   "quote": "As the geneartion involves a non-deterministic language model, the results need to be reviewed by a human.",
+   "limits": "unmeasured design rationale; spec only, no code or evaluation",
+   "candidates": [
+    "agent-proposes-waivers-human-applies",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-first guard generation: LLM writes tests from spec examples, type-checks them over trials a, b, c, then revises the guard until pytest passes, up to 5 improvement rounds.",
+   "quote": "MAX_TOOL_IMPROVEMENTS = 5",
+   "limits": null,
+   "candidates": [
+    "repair-ladder-rules-then-model",
+    "deterministic-test-suite-repair",
+    "generated-asserts-copy-then-err",
+    "examples-pass-defects-into-generated-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When guard generation fails, the generator ships the scaffold stub guard that performs no checks and only logs an error: a fail-open default.",
+   "quote": "initial scaffold (stub) guard, which performs no checks",
+   "limits": "counter-example to fail-closed; observed in code, not measured",
+   "candidates": [
+    "guard-fails-closed",
+    "agent-tests-green-under-no-op-stub",
+    "missing-hook-script-denies-everything"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-consistency filter on LLM-extracted rules: 5 review votes per item; keep only if the mean of relevant-and-validatable votes is strictly above 0.5, so ties and missing votes drop it.",
+   "quote": "An item is kept when the mean of ``is_relevant AND can_be_validated`` across",
+   "limits": null,
+   "candidates": [
+    "strict-majority-split-is-ambiguous",
+    "repeated-votes-reconciled-by-code",
+    "majority-vote-review-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reconcile multiple LLM enrichment votes with pure logic: a tied trigger defaults to the safe pre-call check; votes may only keep or drop references, never add, and an empty result restores the originals.",
+   "quote": "enrich may only **keep or drop**, never add. If that leaves",
+   "limits": null,
+   "candidates": [
+    "repeated-votes-reconciled-by-code",
+    "writes-may-only-name-shown-handles",
+    "delete-only-reflection-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministically repair LLM grounding quotes against the source: exact, case-insensitive, split, then snap to the nearest bullet at ratio 0.6 or drop; items with no reference are rejected.",
+   "quote": "Models do not reliably comply: they paraphrase, drop markdown emphasis, change",
+   "limits": null,
+   "candidates": [
+    "fold-then-fuzzy-quote-check",
+    "quote-bound-judgment",
+    "exact-match-overstates-fabrication"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound each prompt to avoid responses truncated mid-JSON: conflict detection runs pairwise per tool, call i comparing item i with items i+1..n-1.",
+   "quote": "That bounds every prompt by one tool's",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "discard-malformed-output-rerun"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Do not feed a generator its own prior LLM-generated output from the benchmark it is scored on; doing so would also tilt a version comparison.",
+   "quote": "Feeding it back",
+   "limits": "unmeasured design decision",
+   "candidates": [
+    "freeze-memory-before-scoring",
+    "benchmark-contamination",
+    "attribution-code-leaks-ground-truth"
+   ]
+  }
+ ]
+}

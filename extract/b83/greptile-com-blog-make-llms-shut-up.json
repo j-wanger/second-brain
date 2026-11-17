@@ -1,0 +1,115 @@
+{
+ "source": "notes/items/greptile-com-blog-make-llms-shut-up.md",
+ "in_scope": true,
+ "summary": "Greptile vendor post on cutting nit comments from its AI code reviewer: prompting, LLM judge and fine-tuning failed; a per-team embedding filter on feedback raised address rate.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Hand-labelling an AI reviewer's comments found about 19% good, 2% wrong and 79% nits (true but not cared about).",
+   "quote": "They hand-labelled existing comments: about 19% good, 2% wrong, 79% nits (true but not cared about).",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "rejected-review-comments-often-valid",
+    "label-review-comment-severity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No prompt cut reviewer nits without also cutting critical comments; few-shot good and bad examples made it worse, the model copying surface features.",
+   "quote": "No prompt cut nits without also cutting critical comments. Few-shot examples of good and bad comments made things worse.",
+   "limits": "Vendor-reported, no numbers.",
+   "candidates": [
+    "few-visible-examples-for-builders",
+    "reviewer-verdicts-as-generator-examples"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge scoring each review comment's severity 1 to 10, dropping under 7, gave scores nearly random and slowed reviews.",
+   "quote": "A second call scored each comment-plus-diff for severity from 1 to 10 and dropped anything under 7. Scores were \"nearly random\", and the extra call made reviews slow.",
+   "limits": "Current docs suggest a model still assigns severity under a team-owned threshold.",
+   "candidates": [
+    "label-review-comment-severity",
+    "confidence-from-outcome-records",
+    "delete-only-reflection-filter"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter review comments by embedding similarity to a team's past upvoted and downvoted comments; block one matching at least 3 distinct downvoted ones.",
+   "quote": "A comment is blocked if it exceeds a threshold against at least 3 distinct downvoted comments.",
+   "limits": "The threshold value is not given.",
+   "candidates": [
+    "rule-blocker-and-comment-dedupe",
+    "checks-judged-by-action",
+    "pruning-ignored-rules-raised-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After the feedback-similarity filter, address rate for existing users went from 19% to over 55% within two weeks.",
+   "quote": "Result: within two weeks, address rate for existing users went from 19% to over 55%.",
+   "limits": "Vendor-reported, with no control group and no count of useful comments lost.",
+   "candidates": [
+    "checks-judged-by-action",
+    "pruning-ignored-rules-raised-action",
+    "outdated-rate-from-version-control"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge an AI reviewer by address rate: the share of its comments the author acted on.",
+   "quote": "Their success metric was the address rate: the share of bot comments the author acted on, found by scanning later commit diffs.",
+   "limits": "Coarse signal: a later commit touching the file is not proof of action.",
+   "candidates": [
+    "checks-judged-by-action",
+    "outdated-rate-from-version-control",
+    "review-action-rate-varies-by-recipient"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Address rate is a precision ratio that filtering raises even when useful comments are lost; pair it with a miss measure.",
+   "quote": "It is a precision ratio. Filtering raises it even if useful comments are also lost. Pair it with a miss measure",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "evaluate-some-of-what-the-filter-skips",
+    "approximate-toward-the-cheap-error"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never suppress blocking review findings such as security and logic issues; only demote non-blocking ones.",
+   "quote": "Only demote non-blocking findings, for example to an appendix the seat can skim. Greptile's own carve-out for security and logic points the same way.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "approximate-toward-the-cheap-error",
+    "findings-turn-advisory-by-round"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Learned suppression locks in: a suppressed category is never shown again, so never re-judged; keep a small exploration share.",
+   "quote": "A suppressed category is never shown again, so it is never re-judged. Keep a small exploration share",
+   "limits": null,
+   "candidates": [
+    "evaluate-some-of-what-the-filter-skips",
+    "exceptions-retire-by-check",
+    "re-enabling-suppressed-tests-hard"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A filter applied after generation, outside the model's context, is a different lever from in-context instructions or examples.",
+   "quote": "A filter applied after generation, outside the model's context, is a separate gene class worth naming",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "delete-only-reflection-filter"
+   ]
+  }
+ ]
+}

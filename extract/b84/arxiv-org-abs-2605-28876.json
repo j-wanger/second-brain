@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2605-28876.md",
+ "in_scope": true,
+ "summary": "Study note on LogDx-CI, a 35-case benchmark of CI log reduction methods for LLM root-cause diagnosis, with the note's recheck of the code and data.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A grep/tail either-or log router beat plain grep 0.666 vs 0.639 with a 4.5x token cut, but grep was chosen in 32 of 35 cases, so the gain comes from three cases.",
+   "quote": "So the hybrid's gain over grep (0.666 vs 0.639) and its 4.5x token cut come from three cases.",
+   "limits": "n=35; the 120k threshold was tuned on the scored data.",
+   "candidates": [
+    "ladder-gain-partly-second-attempt",
+    "block-filtering-of-check-output",
+    "agent-search-over-memory-backend",
+    "ledger-ablation-either-half",
+    "lazy-sandbox-cut-tail-latency-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With newer models, hybrid, LLM summary, grep and tail log reducers mostly overlap at 95%; only raw and RTK clearly lose; raw long-context scored 0.6155 vs hybrid 0.6620 at about 6.7x cost.",
+   "quote": "Raw in a native long-context mode scored 0.6155 against the hybrid's 0.6620, intervals overlapping, at about 6.7x the cost.",
+   "limits": "Intervals overlap; follow-up says do not declare a winner.",
+   "candidates": [
+    "community-skills-cost-tokens",
+    "no-summary-rollover-overlap-cost",
+    "raw-value-summary-key",
+    "inherited-trace-raises-step-cost",
+    "mask-then-summarize-hybrid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the diagnosing model is a five-turn agent with grep/read/tail tools, quality spread across log reducers falls from 0.42 to 0.059; weak cuts cost more tool calls instead (raw 1.68 vs hybrid 0.97 per case).",
+   "quote": "In the agent loop the spread across reducers falls from 0.42 to 0.059. Weak cuts cost more tool calls instead: raw 1.68 per case, hybrid 0.97.",
+   "limits": "35 cases; one agent setup.",
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "controller-cut-cost-held-pass",
+    "parallel-calls-cut-search-turns",
+    "bound-durable-records",
+    "masking-matched-summary-at-lower-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a failure diagnosis deterministically against required signals, valid quotes and forbidden claims, and report the confident-error rate as its own number.",
+   "quote": "Required signals, forbidden claims and a separate confident-error rate are a deterministic rubric like ours. The confident-error column is worth copying as its own number.",
+   "limits": null,
+   "candidates": [
+    "confidence-from-outcome-records",
+    "signals-seen-alike-acted-on-unlike",
+    "loop-detector-missed-confident-wrong",
+    "compile-overseer-inputs-from-cited-turns",
+    "check-run-against-own-observations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut CI logs by anchoring on the test runner's own failure marker and failed-step output rather than a generic error regex, which test names containing 'error' or 'fails' inflate.",
+   "quote": "Many nana-pi test names contain \"error\", \"fails\" or \"FAIL\". That is the paper's own density-inflation failure mode (section 4.6). Our runner's marker is sharper.",
+   "limits": "Inferred benefit; not measured.",
+   "candidates": [
+    "expected-test-names-exactly-once",
+    "condense-command-output",
+    "recheck-task-oracle-every-run",
+    "trim-check-output-to-errors",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tail of a full CI job log returns runner cleanup, not the failure.",
+   "quote": "Tail of a full job log. It returns runner cleanup, not the failure.",
+   "limits": "Observed on one project's Windows job logs.",
+   "candidates": [
+    "ci-failure-digest",
+    "dedupe-feedback-by-signature",
+    "observation-summary-plus-file-link",
+    "status-word-hides-cause",
+    "same-machine-ab-for-speed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,86 @@
+{
+ "source": "notes/items/arxiv-org-abs-2604-24450.md",
+ "in_scope": true,
+ "summary": "Study note on an MSR'26 mining study of reviewer-bot comments on agent-written pull requests and their link to merge outcome and time.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 7,416 bot comments on 4,532 agentic PRs, more comments per PR correlated with longer resolution (rho 0.19) and lower mean relevance (rho -0.20) and clarity (rho -0.19).",
+   "quote": "Comment count correlates with resolution time (rho 0.19). Count also correlates negatively with mean relevance (rho -0.20) and mean clarity (rho -0.19). The authors call this \"dilution\".",
+   "limits": "Correlational; no control for PR size or complexity; rho about 0.2 is weak; one dataset; 55.5% of comments labelled Other.",
+   "candidates": [
+    "reviewers-habituate-to-agent-prs",
+    "llm-review-resolution-below-human",
+    "bugbot-resolution-rate-rose",
+    "outcome-prediction-cut-eval-steps",
+    "longer-trace-not-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-scored quality of bot review comments showed almost no link to resolution time, and only tiny opposite-direction links to acceptance (relevance rho -0.09, conciseness rho 0.06).",
+   "quote": "Quality scores show almost no link to resolution time. Their links to acceptance are tiny and point in opposite directions (relevance rho -0.09, conciseness rho 0.06).",
+   "limits": "Spearman on a binary outcome; no ground truth on whether comments were right.",
+   "candidates": [
+    "llm-review-resolution-below-human",
+    "resolution-rate-at-merge",
+    "bugbot-resolution-rate-rose",
+    "review-resolution-by-comment-type",
+    "bot-review-comments-mostly-rejected"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GPT-5.1 labels of review comments agreed highly with two human labellers on 200 comments: kappa 0.86-1.0, alpha 0.87-0.95 on scores.",
+   "quote": "two humans labelled 200 comments, with a third settling disagreements. Agreement with GPT-5.1 was high: kappa 0.86-1.0, and alpha 0.87-0.95 on the scores.",
+   "limits": "200-item validation sample.",
+   "candidates": [
+    "comment-type-judge-moderate-agreement",
+    "earliest-error-labels-moderate-agreement",
+    "judge-added-disagreement-over-oracle",
+    "layer-coding-agreed-but-often-undetermined",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a model judges a review finding's relevance, show it the code or document span the finding cites, not the finding alone.",
+   "quote": "the labelling prompt shows the judge the diff hunk next to the comment. If we ever score finding relevance with a model, it should see the brief span the finding cites",
+   "limits": null,
+   "candidates": [
+    "verify-finding-before-severity",
+    "verdict-from-severity-counts-with-round-cap",
+    "severity-capped-without-evidence",
+    "rule-precheck-review-findings",
+    "effort-grew-speculative-review-findings"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cap reviewer feedback passed to a builder to the top k findings rather than all, since many findings may dilute attention.",
+   "quote": "The tester's findings reach the builder either all at once or as the top k only (k chosen, say 3).",
+   "limits": "The paper only motivates it; unmeasured.",
+   "candidates": [
+    "all-failures-in-one-capped-resume",
+    "verifier-holds-termination",
+    "spawn-depth-cap-in-control-plane",
+    "builder-tests-missed-reviewer-findings",
+    "small-ci-flake-long-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Log per checker finding whether it was acted on, then plot findings-per-review against the acted-on share to test dilution on your own data.",
+   "quote": "Labelling each finding \"acted on / not\" in the ledger answers this from our own runs.",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "grade-review-by-fix-outcome",
+    "label-findings-patch-visible",
+    "healthy-code-fewer-turns-per-finding",
+    "online-rate-plus-offline-benchmark"
+   ]
+  }
+ ],
+ "none_reason": null
+}
