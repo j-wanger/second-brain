@@ -8,6 +8,8 @@ One language server returned about a third of cross-file references, and a cold 
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-13568.md: jedi and pyright (warmup_references); a warmed index took about 15 s per episode
+- sources/repos/Poytr1__lsp-vs-grep-token-study.md: the repo's paper; 1 to 14 results once all files were opened, a 40 s wait did not help; the warmup cut one task from 26 turns to 7
 
 ## History
 - 2026-11-16 b30: created from the LSP-versus-grep study
+- 2026-11-17 b102: Sources line from the LSP-vs-grep repo study (paper already stored)

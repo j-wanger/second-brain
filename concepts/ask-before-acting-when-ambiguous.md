@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: drop-stale-before-exposure, type: contrasts, why: stale confident memory suppresses the question}
   - {to: prompt-makes-asking-expected, type: supports, why: "child: the prompt must make asking expected before the question gets asked"}
+  - {to: finish-unblocked-work-before-asking, type: overlaps, why: "shared: when an agent should ask about an unclear task; differs: this one asks one targeted question before acting, that one acts on the likeliest reading and asks first only when none is likeliest"}
 ---
 Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking.
 
@@ -48,3 +49,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
 - 2026-11-17 b85: refined with Pi-Remote; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged
+- 2026-11-17 b102: overlaps relation to finish-unblocked-work-before-asking (partial, from the Claude Code system-prompts archive); statement unchanged

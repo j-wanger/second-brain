@@ -54,6 +54,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's README holds that good tools hand off to code what left-to-right generation does badly: writing diffs, counting, arithmetic, stepping a state machine (unmeasured)
 - sources/repos/OpenAutoCoder__Agentless.md: Agentless's README frames a fixed localize, repair and validate pipeline with no agent autonomy as its approach to issue resolution
 - sources/repos/OpenHands__extensions.md: a review service does intake, checkout and scheduling in code and calls the model only for the review; scans skip heads with red or pending CI and start at most 2 reviews (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: before a command that can destroy uncommitted work, the harness runs git status itself and gives the action classifier that ground truth; the classifier blocks only destructive, hard-to-undo or security-relevant actions (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -217,3 +218,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b100: refined with the Agentless repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands PR reviewer skill; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

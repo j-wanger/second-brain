@@ -25,6 +25,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/gh-google-elephant-goldfish-model.md: an author contesting a review finding must cite a file the reviewer could read; counter-evidence outside those files goes to the human (unmeasured)
 - sources/repos/NJU-LINK__CodeTracer.md: code checks a trajectory judge's output against the source: every labelled step id must exist, required keys be present and reward signals lie in [-1.0, 1.0] (unmeasured)
 - sources/repos/OpenHands__extensions.md: before posting, a review agent re-reads the file, confirms the defect on the current head and checks the line against the workspace, not diff hunk arithmetic; the agent, not code, checks (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a stop-condition judge must quote transcript text, returns not met on insufficient or possibly truncated evidence, and treats the worker's claim that a goal is impossible as evidence, not proof (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -62,3 +63,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-17 b95: isolated-analyst-cites-message (technique) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands code-review skill; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

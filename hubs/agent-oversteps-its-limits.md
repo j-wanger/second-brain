@@ -13,6 +13,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - bound-guard-cost-on-hostile-input
 - check-a-setting-by-its-effect
 - check-agent-config-in-code
+- consent-names-the-dangerous-step
 - delegation-never-raises-authority
 - fixed-boundary-over-approvals
 - govern-agent-config-like-ci

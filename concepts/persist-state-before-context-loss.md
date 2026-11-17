@@ -51,6 +51,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA's overseer is a fresh call each check and carries state through a notes_for_next_iteration field it writes and reads back on the next call (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a detached host keeps the agent provider running across a daemon restart, journals prompts to a file and replays detached output from a bounded buffer with backpressure, so a turn is not lost (unmeasured)
 
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a short compaction variant keeps the user's words close to verbatim while condensing the assistant's own reasoning to what it concluded or produced (unmeasured)
+- sources/repos/Qin-sor__agent-context-lab.md: a summary prompt variant orders every hard constraint in the task kept verbatim, one by one, beside the goal, done steps, key paths and findings, and open items (prompt; its result is compaction-dropped-constraint-text)
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
 - 2026-11-15 b3: bounded with MPBench; statement unchanged; the forced write is also an injection channel
@@ -112,3 +114,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 f-b93: Implementations line from the OpenSpec repository, moved from one-unit-per-fresh-session (verifier b93, log 13783); statement unchanged
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator persistent host; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b102: refined with the agent-context-lab repo note; statement unchanged

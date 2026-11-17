@@ -8,6 +8,8 @@ Three hooks lacked the execute bit, and 72 launch failures went unread while the
 
 ## Sources
 - notes/items/gh-primefoldtools-andon.md: incidents/001-configured-is-not-running.md; fix: test the exact command the harness runs
+- sources/repos/PrimeFoldTools__Andon.md: incidents/001-configured-is-not-running.md; single incident, exposure duration unknown
 
 ## History
 - 2026-11-16 b38: created from Andon
+- 2026-11-17 b102: Sources line from the Andon repo study

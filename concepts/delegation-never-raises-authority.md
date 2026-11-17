@@ -21,3 +21,8 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 - 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique
 - 2026-11-17 b100: overlaps relation to agent-drafts-own-boundary-change added (OpenShell repo study); statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator relay rules; statement unchanged
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: user turns carried into a sub-agent count only as answers to the message shown just before them and never confirm an action the delegating prompt introduces; a trim marker flags missing standing instructions (unmeasured)
+
+## History
+- 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

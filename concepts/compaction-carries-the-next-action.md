@@ -18,6 +18,7 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - notes/items/arxiv-org-abs-2604-03515.md: Gemini CLI runs a probe turn after compaction to check the summary lost nothing; the note judges it an extra model call and judge (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: thread summaries refine a heuristic summary with an LLM on bounded input and append heuristic action items after the LLM's key points, capped at 10 (unmeasured)
 - sources/repos/OpenHands__software-agent-sdk.md: the summarizer prompt demands fixed sections, including task IDs and statuses, completed and pending work, code state, tests and version control status (unmeasured)
+- sources/repos/PromtEngineer__context-rot-lab.md: the compaction prompt asks for a handoff note under 300 words with the task, work done, what was learned and next steps, replacing the whole history (unmeasured prompt)
 
 ## History
 - 2026-11-16 b59: created from Compact-Bench as a child of persist-state-before-context-loss; adds what the saved state must hold (decision and next action), with an overlap to handoff-keeps-words-loses-force
@@ -28,3 +29,4 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - 2026-11-17 b81: overlaps relation added to shortened-context-keeps-next-action (created from CoACT); statement unchanged
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands software agent SDK summarizer prompt; statement unchanged
+- 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged

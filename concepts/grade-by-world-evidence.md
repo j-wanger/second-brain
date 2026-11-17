@@ -77,6 +77,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/OpenHands__OpenHands.md: setup helpers never count as proof that the UI path works, and no route interception or mocked model response may make a live check pass (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a bug-triage agent keeps the human report apart from what it found, labels its material agent-collected evidence, and marks hypotheses as unconfirmed (unmeasured)
 
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator treats a worker's summary as what it intended, not what it did, and checks the actual diff before relaying success (unmeasured)
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
 - 2026-11-15 b2: supports relation to independent-verifier turned into parent (the agent's account is the maker judging itself); statement cut to what it adds
@@ -237,3 +238,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator bug-triage skill; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

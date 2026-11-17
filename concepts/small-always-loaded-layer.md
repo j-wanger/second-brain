@@ -67,6 +67,9 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/NJU-LINK__CodeTracer.md: CodeTracer's system prompt stacks base, complexity, format, memory and budget layers, dropping empty ones, while the full trajectory stays on disk for the agent to query by step id (unmeasured)
 
 - sources/repos/OpenHands__OpenHands.md: AGENTS.md routes to per-area skills loaded only for relevant work and forbids copying their rules back into itself (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: memory consolidation keeps the index as one-line pointers of about 150 characters under a line cap and about 25KB, with content only in topic files (unmeasured)
+- sources/repos/PrimeFoldTools__Andon.md: a prompt-submit hook injects the memory index once per session, capped at 8000 bytes on whole lines, with a pointer to the file for the rest (unmeasured)
+- sources/repos/PromtEngineer__context-rot-lab.md: in place of a 100-tool catalog the agent gets 6 core tools and search_tools, whose keyword matches (up to 5) become callable on the next turn (unmeasured)
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
 - 2026-11-15 b1: refined from MemGPT; added "fetched on request", since MemGPT shows the other half of the idea (lookup instead of preload) and its limit (weak models stop looking)
@@ -152,3 +155,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b96: refined with the Skill-Use-Bench repo; statement unchanged
 - 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged
 - 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b102: refined with the Andon repo study; statement unchanged
+- 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged

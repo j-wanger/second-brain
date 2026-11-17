@@ -42,6 +42,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/JonathanGabor__evilgenie_inspect.md: bash and python tool output is middle-truncated to 3000 characters, head and tail kept, the budget halved between stdout and stderr when both appear
 - sources/repos/MykytaStel__repopilot.md: each RepoPilot finding given to an agent carries an evidence card with source, scope and a Limits line saying what static evidence cannot prove (unmeasured)
 - sources/repos/MykytaStel__repopilot.md: an MCP tool result over 1 MiB becomes a small in-band error naming how to narrow the call (filters, offset and limit, compact detail), and every result carries the workspace revision (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a truncated tool result is followed by a notice to paginate or filter, else tell the user results may be incomplete; truncated file reads are retried in smaller chunks (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -81,3 +82,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b96: refined with the evilgenie_inspect repo; statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study (evidence cards); statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study (result bound); statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

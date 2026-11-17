@@ -1,0 +1,13 @@
+---
+name: Never start the kept tail on a tool result
+kind: technique
+attached_to:
+  - {to: keep-loaded-context-small, as: technique}
+---
+When compaction chooses where the kept recent messages start, never start on a tool message, so an assistant tool call is never separated from its tool result.
+
+## Sources
+- sources/repos/Qin-sor__agent-context-lab.md: harness/context.py tail-start rule
+
+## History
+- 2026-11-17 b102: created from the agent-context-lab repo note

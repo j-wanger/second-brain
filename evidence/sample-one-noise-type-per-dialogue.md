@@ -1,0 +1,13 @@
+---
+name: Sample one realistic noise type per generated dialogue
+kind: technique
+attached_to:
+  - {to: planted-ground-truth, as: technique}
+---
+When generating test dialogues, sample one noise type per conversation: none at 0.25, and at 0.15 each omitted information, a context switch, a briefly contradicted then corrected preference, foreign language, or slang.
+
+## Sources
+- sources/repos/PolarisLiu1__PERMA.md: code/src/complete_dataset_generator.py
+
+## History
+- 2026-11-17 b102: created from the PERMA repo

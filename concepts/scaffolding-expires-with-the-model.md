@@ -43,6 +43,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/Aider-AI__aider.md: aider keeps per-model flags that add a must-fully-implement reminder for lazy models and a stay-in-scope reminder for overeager ones (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: the README warns that rules and skills which helped an older model can hold a newer one back, and outdated skills can make results worse (unmeasured)
 - sources/repos/MITIBM-FastCoder__PerfAgent.md: PerfAgent added a str_replace_editor tool for Kimi-K2 only, recording that this model struggled to edit files through bash (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a lean context-management prompt tells the model not to wrap up or hand off early from a sense of having used many tokens, since compaction handles long sessions (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -102,3 +103,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b98: refined with the PerfAgent repo study; statement unchanged
 - 2026-11-17 b100: overlaps relation to judge-harness-changes-on-weaker-models added (Hermes Agent repo study); statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged

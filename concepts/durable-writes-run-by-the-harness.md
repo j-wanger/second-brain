@@ -14,8 +14,10 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: the agent saved memories through a model tool call; the note infers any kept write path should be a command the orchestrator runs (inferred, unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: supervisor learning rows are written by the server on tool dispatch, a side channel that never changes the tool's result; a shadow mode emits metrics only (unmeasured)
 - sources/repos/OpenHands__extensions.md: when the agent conversation ends, the wrapper commits leftover changes and opens the PR if the agent did not; no commits posts the answer as an ambiguity report (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: a background memory-extraction agent run by the harness may use only the last few messages and must not spend turns verifying them against the code (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands issue-to-PR skill; statement unchanged
+- 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
