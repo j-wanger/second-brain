@@ -13,6 +13,7 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - notes/items/gh-bekirefeoglu-proof-of-green.md: blocks once, so an agent that cannot get green can finish by saying why; the note: a nudge, not proof, since a second stop leaves untested code
 - notes/items/gh-cyrusagents-cyrus.md: buildStopHook blocks the first stop on a dirty tree or unpushed commits with a reason; stop_hook_active lets the second through
 - notes/items/gh-mykytastel-repopilot.md: the stop hook reviews since a session baseline, blocks only for weakening signals, passes once the flag is set, and raises each signal once per session
+- notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a Stop hook checks changed, staged and untracked files and returns failures with exit 2; a stop_hook_active guard allows one corrective attempt
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -23,3 +24,4 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-16 b45: Sources line from the Cyrus study
 - 2026-11-16 b46: Sources line from RepoPilot
 - 2026-11-16 m-b43: body 162 after three lanes each added a Sources line; statement tightened and two redundant glosses trimmed (Evil Martians flag restatement, spec-harness timeout) instead of cutting this round's lane lines
+- 2026-11-16 b48: Sources line added from the pydevtools pre-commit bypass guide

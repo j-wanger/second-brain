@@ -14,8 +14,20 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 ## Implementations
 - notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: GitHub set out to manage the inevitability of flaky tests rather than fix all, scored each by failures, branches, developers and deploys affected, and fixed the tail of heavy failers
 - bound: notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: keeping a build green when a retry passes, with no ledger of flips, can hide a real race that passes 4 runs in 5 (unmeasured)
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: at Stripe (second-hand), a detected flaky test opens a ticket with a button that starts an agent to fix it (unmeasured)
+- notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: rank flake fixes by red builds caused, not by the count of flaky tests (the note's proposal)
+- notes/items/research-google-pubs-de-flake-your-tests-automatically-locating-root-causes-of-f.md: keep the run id and both attempts' logs of a same-commit red-then-green in the flake record before logs expire (the note's proposal)
+- notes/items/uber-com-blog-flaky-tests-overhaul.md: flaky tests are skipped in CI except those marked critical, and the coverage lost while a test is disabled is called a deliberate tradeoff
+- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: a flaky-test budget by count was requested and closed; a count does not scale with suite size (unmeasured)
+- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
 
 ## History
 - 2026-11-16 b39: created from GitHub's flaky-builds post; no idea covered which flaky tests to fix; flaky-head-long-tail, small-ci-flake-long-tail and flake-impact-score-auto-issue attached; bounded by the hidden-race point from the post's comments
 - 2026-11-16 b39: flaky-cost-lands-on-attention and more-reruns-weekly-review-few-reruns-needed (evidence+) attached from the flaky-test cost case study; statement unchanged
 - 2026-11-16 f-b41: restarted-prs-merged-slower (evidence+) attached, moved from retry-only-on-the-cause (verifier b41, logs 5596, 5597); statement unchanged
+- 2026-11-16 b48: refined with Böckeler's harness-engineering article (Stripe); statement unchanged
+- 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study; statement unchanged
+- 2026-11-16 b48: refined with Google's Flakiness Debugger paper; statement unchanged
+- 2026-11-16 b48: refined with Uber's flaky-tests overhaul post; statement unchanged
+- 2026-11-16 b48: refined with the Playwright failOnFlakyTests note; statement unchanged
+- 2026-11-16 b48: refined with the Playwright failOnFlakyTests note (ratchet); statement unchanged

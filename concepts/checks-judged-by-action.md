@@ -29,6 +29,8 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - notes/items/gh-changesets-changesets.md: changesets docs call blocking a merge on a missing change file not recommended and prefer a bot comment; an empty escape would likely become boilerplate (unmeasured)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a hook that returns ask never learns the person's answer, so overrides cannot be counted; record each gate's outcome, not only its decision (inferred)
 - notes/items/gh-nodejs-node-issues-31710.md: a general rule on import(variable) would fire on correct code holding URLs in variables, so the check keeps only the two shapes that failed
+- notes/items/news-ycombinator-com-item-id-50366117.md: a reviewer almost always finds something wrong, whatever it is shown (self-report, unmeasured)
+- notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: a finding counts as acted on when the item's next revision changes the file it names, matched by path, no model judge (the note's proposal)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -84,3 +86,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-16 b45: Implementations line from changesets
 - 2026-11-16 b46: refined with tool-gate-hook; gate-audit-line-per-call (technique) and regex-gate-fires-on-message-text (evidence+) attached; statement unchanged
 - 2026-11-16 b46: refined with Node issue 31710; statement unchanged
+- 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged
+- 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged

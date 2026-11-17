@@ -26,6 +26,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: CLI tools with a README read on demand instead of declared tools; later, tool-server tools stay undeclared until searched, and skills show only name and description
 - notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md: retrieval by an agent reading every session summary works for three sessions, not hundreds (the case to avoid, unmeasured)
 - notes/items/addyosmani-com-blog-audit-your-agent-files.md: only skill names and descriptions load, so an unused skill costs confusion more than tokens (unmeasured)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: task docs live in separate files listed in the root with one-line descriptions; file:line pointers replace pasted snippets, which go stale (unmeasured)
+
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
 - 2026-11-15 b1: refined from MemGPT; added "fetched on request", since MemGPT shows the other half of the idea (lookup instead of preload) and its limit (weak models stop looking)
@@ -68,3 +70,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 f-b36: refined with Factory's lint post (counted line, unmeasured; verifier b36 missed item): grep-able code lets the agent's on-request search find what is not loaded; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged

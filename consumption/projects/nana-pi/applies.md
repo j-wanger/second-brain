@@ -411,3 +411,9 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - done-versus-accepted-phases: a build marks a lane phase done, only the review ledger or CI marks it accepted, and a session-start reader prints the first unaccepted phase (ARIS study, inferred to be mostly a reader).
 - all-failures-in-one-capped-resume: pi-worker runs pi as a child, so the launcher can check after exit, send every failure in one resume and stop; one counter replaces both loop guards (tellonce study, proposed).
 - required-set-from-pinned-source: put the five inline CI checks under one named script that CI and pi-worker both run, read from the base commit at builder stop; then the seat guide's per-brief trace-check line can go (Copilot validation-tools study, waits on the lost-round replay).
+- run-the-change-to-verify: nana-pi is mostly scripts, hooks, CI config and tests, the zone where static review earns its keep, so one reviewer fits better than a runtime hunter (inferred)
+- grow-the-harness-from-agent-asks: ask a stopped builder what it would have needed to check its work, and record the answer beside the lost-round line (inferred)
+- agent-inherits-ambient-capabilities: pi-worker, pi-review and pi-watchdog spawn children with the full environment, so builders inherit the seat's SSH agent socket; latent while the agent holds no keys
+- guard-the-boundary-out-of-reach: main's ruleset has no required status check; only the seat's land step checks CI, so a required check would move the duty out of the seat's memory (owner's call)
+- flaky-results-mislead-agents: only deterministic checks may resume a builder; a pass on rerun goes to the flake record, never to the builder
+- zero-count-bounds-the-rate: close a known-bug flake line only with clean runs sized to its rate, or by counting main runs on that leg since the fix

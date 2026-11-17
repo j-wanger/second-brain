@@ -26,6 +26,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/arxiv-org-abs-2610-32578.md: asks whether a lesson in the harness still does anything after a model upgrade, and retires lessons that no longer move outcomes
 - notes/items/arxiv-org-abs-2610-32578.md: two replays never reached their trigger, so 'did not recur' said nothing about those rules; confirm the trigger was exercised first (unmeasured)
 - notes/items/gh-cyrusagents-cyrus.md: Cyrus removed fixed issue classification, subroutines and a four-retry structured-output loop for five plain skills and one stop hook (unmeasured)
+- notes/items/news-ycombinator-com-item-id-50366117.md: many people moved back to defaults as models improved; the top answer dropped all skills and set effort to medium (self-reports)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -62,3 +63,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 b43: refined with Lessons Outlive Their Failures; rule-text-grew-add-only, replayed-lessons-mostly-inert, replay-rule-absent-vs-present and lesson-register-with-retest-date attached; statement unchanged
 - 2026-11-16 b45: Implementations line from the Cyrus study
 - 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5503): pi's reversals added features as conditions changed, not an aid removed once a model outgrew it; statement unchanged
+- 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged

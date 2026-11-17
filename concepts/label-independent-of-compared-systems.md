@@ -21,6 +21,8 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2504-21798.md, notes/items/gh-swe-bench-swe-smith.md: bugs kept only when the existing suite catches them are bugs that suite finds, so they say nothing of hardness for another tester (the note's reading, unmeasured)
 - notes/items/github-blog-2026-01-14-reviewbench-an-open-benchmark-for-ai-code-review.md: ReviewBench labels each system's unmatched findings afterwards, so augmented recall's denominator depends on the system: a diagnostic, not a ranking (unmeasured)
 - +4 more like these: notes/items/arxiv-org-abs-2609-35841.md (planter from the tester's lineage, unmeasured); notes/items/gh-scaleapi-swe-bench-pro-os.md (hard subset from model failures; avoid, unmeasured); notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md (replay label from baseline reads; avoid); notes/items/gh-alibaba-aacr-bench.md (labels mostly from scored models; avoid)
+- notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: each vendor wins its own reviewer benchmark on the same 50 PRs, so neither ranking should choose a reviewer
+- notes/items/tenki-cloud-blog-benchmarking-ai-code-reviewers.md: precision counts every unmatched comment against the reviewer, even one flagging a real bug the ground truth lacks
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -40,3 +42,5 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-16 b36: refined with AACR-Bench (counted line); one older gloss shortened for room, wording only; statement unchanged
 - 2026-11-16 s3: restored the signed-off text; the b25 rewording (made by a lane that did not know of the sign-off) is filed as proposal label-independent-of-compared-systems@b25 for the owner
 - 2026-11-16 p: owner accepted proposal label-independent-of-compared-systems@b25; statement replaced
+- 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark; statement unchanged
+- 2026-11-16 b48: refined with Tenki's per-bug reviewer benchmark (unlabelled true finds); statement unchanged

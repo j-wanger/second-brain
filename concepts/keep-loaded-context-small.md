@@ -26,6 +26,10 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/gh-resharma-contextcov.md: each instruction segment is compressed by a model into one sentence keeping its heading context, a candidate smaller form of the rules (untested)
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: tool choice degrades past 30 to 50 tools (stated without method, unmeasured)
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/addyosmani-com-blog-audit-your-agent-files.md (rule per mistake, file grows, adherence drops; cut it back); notes/items/arxiv-org-abs-2606-30560.md (start-loaded cost scales with steps, inferred)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: the one file loaded into every session is the harness's highest-leverage part, so it holds only what every task needs (unmeasured)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: more instructions make the model ignore all of them a little more (uniform neglect); the framing that blames depends on the wrapper version (unmeasured)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: the authors' own root instructions file grew from 88 to 278 lines in about a year, after one import commit (the case to avoid)
+
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; a budget applied to task context, not only memory
@@ -103,3 +107,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b43: refined with the fold-subagents post; sort-prompt-lines-five-ways attached; statement unchanged
 - 2026-11-16 b43: evidence attached from the Claude Code hooks reference; statement unchanged
 - 2026-11-16 f-b40: entry from testdino-com-blog-harness-overhead-benchmark removed (verifier b40, log 5774): not gating on a release-moved quantity is not an instance of this idea; statement unchanged
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (uniform neglect); statement unchanged
+- 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (the authors' own file grew); statement unchanged

@@ -27,6 +27,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - notes/items/code-claude-com-docs-en-hooks.md: after compaction, instruction files, rules, memory, skill descriptions and the plan reload from disk, but context hooks added earlier is only summarized
 - notes/items/gh-anthropics-claude-code-issues-89733.md: the harness re-injects the project rule file, unscoped rules and auto memory from disk after compaction, while context hooks added earlier is summarized away
 - notes/items/gh-mariomagdy-foreman.md: built because the orchestrator forgot its run after compaction and finished jobs sat unseen for hours (unmeasured)
+- notes/items/news-ycombinator-com-item-id-50366117.md: instructions to a model are 'squishy' and forgotten after compaction, so work lives in external cards pushed to the agent (one self-report)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -64,3 +65,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-16 b43: refined with the Claude Code hooks reference; statement unchanged
 - 2026-11-16 b44: refined with Claude Code issue 89733; statement unchanged
 - 2026-11-16 b46: refined with foreman; statement unchanged
+- 2026-11-16 b48: refined with the HN agentic-setup thread; statement unchanged

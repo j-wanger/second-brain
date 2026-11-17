@@ -1,0 +1,13 @@
+---
+name: Block the agent from filtering check output
+kind: technique
+attached_to:
+  - {to: feedback-names-the-failure, as: technique}
+---
+A hook refuses commands that pipe check output into head, tail or grep, so the agent cannot cut away the failing lines it needs to see.
+
+## Sources
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: the hook is in the repo but not wired in the committed settings; no measurement
+
+## History
+- 2026-11-16 b48: created from HumanLayer's CLAUDE.md post

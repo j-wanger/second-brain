@@ -11,17 +11,21 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - check-new-tests-for-flakiness
 - checker-sees-intent-not-code
 - completeness-query-before-work
+- flaky-results-mislead-agents
 - grade-by-world-evidence
 - grader-surfaces-uncertainty
 - green-steps-or-the-agent-cheats
+- grow-the-harness-from-agent-asks
 - independent-verifier
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - own-unchecked-output-compounds
+- pair-guides-with-sensors
 - quote-bound-judgment
 - refine-to-green-overfits
 - review-checks-correctness-not-need
 - review-only-the-anomalies
+- run-the-change-to-verify
 - self-correction-needs-external-signal
 - union-of-checkers-catches-more
 

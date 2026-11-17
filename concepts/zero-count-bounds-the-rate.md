@@ -16,6 +16,9 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - bound: notes/items/doi-org-10-1001-jama-1983-03330370053031.md: the bound holds only for independent trials sharing one rate, an event defined before counting, and a stop at a pre-set n (the last two the note's inference)
 - notes/items/arxiv-org-abs-2610-14460.md: size the sample on the stratum actually exposed to a change before collecting: a 3% bound needs zero failures in about 99 independent units (unmeasured)
 - notes/items/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-we-scaled.md: an eval rule: when a dimension has no holdout, results say "untested", not "zero failures" (unmeasured)
+- notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: treat 'fix merged' or 'issue closed' as unproven; close a flake record only with clean runs sized to its failure rate, or by counting main runs since the fix (the note's proposal)
+- notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: a timing-related failure may not recur on one replay; write a miss as 'not reproduced in n runs', not 'not a bug' (the note's proposal)
+- notes/items/uber-com-blog-flaky-tests-overhaul.md: at low run volume a pass streak proves little (a 1-in-20 flake passes 20 runs 36% of the time), so open and close flake records on events (the note's inference)
 
 ## History
 - 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)
@@ -28,3 +31,6 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - 2026-11-16 b35: few-reruns-miss-flakes (evidence+) attached from the flaky-test survey; statement unchanged
 - 2026-11-16 b43: evidence attached from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged
 - 2026-11-16 b43: evidence attached from Lam et al. 2020 (flaky-test reruns); statement unchanged
+- 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study; statement unchanged
+- 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study (replay misses); statement unchanged
+- 2026-11-16 b48: refined with Uber's flaky-tests overhaul post; statement unchanged

@@ -22,6 +22,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: sub-agents endorsed only for code review; parallel sub-agents building features called an anti-pattern (one person's experience, unmeasured)
 - notes/items/eachlabs-ai-blog-we-timed-our-coding-agents-92-of-the-work-happened-before-code-.md: one writer behind a task lock, read-only exploration in parallel, a separate per-step verifier (unmeasured)
 - notes/items/gh-pre-commit-pre-commit.md: stash-and-restore drops a fixer's conflicting edits (avoid)
+- notes/items/news-ycombinator-com-item-id-50366117.md: an orchestrator runs planner, coder and reviewer, possibly on different vendors; the reviewer is read-only and each scope starts the coder fresh (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -43,3 +44,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-16 b44: refined with the each::labs agent-timing post; statement unchanged
 - 2026-11-16 b46: refined with pre-commit; statement unchanged
+- 2026-11-16 b48: refined with the HN agentic-setup thread (neal); statement unchanged

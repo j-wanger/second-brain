@@ -12,6 +12,8 @@ A count gate that a change can pass by adding its own exception grant gets passe
 
 ## Implementations
 - notes/items/docs-openclaw-ai-help-testing-writing-tests.md: OpenClaw's test-line ratchet fails a change that grows test lines unless it adds a per-change grant file; grants piled up within weeks (counts in test-line-ratchet-grants-piled-up)
+- notes/items/martinfowler-com-articles-harness-engineering-html.md: the agent kept raising a complexity check's threshold until told not to (anecdote; the case to avoid)
 
 ## History
 - 2026-11-16 f-fix-b39: created (verifier fix-b39, log 6028, after verifier b35 log 4755): no idea covered count gates whose escape route is used routinely; test-line-ratchet-grants-piled-up attached
+- 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged

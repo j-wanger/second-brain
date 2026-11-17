@@ -15,6 +15,7 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear measured fixed setup per shard before adding shards; at the old setup cost, eight shards would spend 15-19 runner-minutes on setup alone
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: at 110-140 s of setup per shard, eight shards would spend more time on setup than on tests, so setup cuts came first
 - notes/items/arxiv-org-abs-2601-00753.md: a hard size cap forces work splits that each pay fixed CI overhead, so median time per unit can fall while total time rises (the note's inference)
+- notes/items/pureadmin-qub-ac-uk-ws-portalfiles-portal-724967-lean-software-management-bbc-wo.md: a lead time that starts at 'ready' can improve when waiting moves into the unrecorded front end; record the full span when a cap changes (the note's inference)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
@@ -26,3 +27,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-16 b40: queue-arrival-vs-service-rate (technique) attached from Tian Pan's merge-queue post; statement unchanged
 - 2026-11-16 b44: hook-cost-per-firing (evidence+) attached from the rulestack post; statement unchanged
 - 2026-11-16 b44: agent-time-mostly-local-work, tests-dominate-agent-session-time (evidence+) and bucket-agent-time-from-logs (technique) attached from the each::labs post; statement unchanged
+- 2026-11-16 b48: refined with a note on the BBC Worldwide lean case study; statement unchanged

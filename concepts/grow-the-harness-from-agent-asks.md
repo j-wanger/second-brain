@@ -1,0 +1,20 @@
+---
+name: Grow the agent's verification harness one ask at a time
+aliases: [ask the agent what it needs, incremental harness, harness by request]
+kind: process
+parent: null
+io: {input: "real agent sessions and escaped bugs", operation: "ask the agent what it needs to check its work; build each ask or each escape's missing check", output: "tools, context and rules the agent uses to verify its own changes"}
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: error-analysis-before-evaluators, type: overlaps, why: "shared: build checks from real failures, not up front; differs: this one also asks the agent itself what it lacked to check its work"}
+  - {to: independent-verifier, type: borrows_from, why: "the rules part of the harness is a grader the agent does not control"}
+---
+Build the harness an agent checks its work with (tools to run and test code, context on booting it, rules) as needs appear: ask the agent in real sessions what it needs, and build each ask, not all up front.
+
+## Implementations
+- notes/items/heal-dev-verification-harness.md: engineers asked the coding agent in most sessions what it needed to test its code; ten of fifteen asks over about four weeks were built, from seed data to injected-bug beds (unmeasured)
+- notes/items/heal-dev-verification-harness.md: the harness has three parts: tools (tests, the app on seed data, vendor stand-ins), context (how to boot, what was verified) and rules, chiefly a grader the agent does not control
+
+## History
+- 2026-11-16 b48: created from Heal's verification-harness post; no idea held that a harness is grown from the agent's own asks
