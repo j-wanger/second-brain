@@ -92,3 +92,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-16 f-m-b35: aider and DeFlaker counted entries written out as full lines with glosses unchanged, so the counted line sits past the first 8 and no gloss is shortened for room; count +21 to +19
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 f-b41: flake-symptom-hash-skips-rerun (technique) attached from the SAP HANA paper (verifier b41, log 5607); statement unchanged

@@ -22,7 +22,7 @@ The outside check should return the failing case and why it failed, not only a p
 - notes/items/nodejs-org-api-child-process-html-spawning-bat-and-cmd-files-on-windows.md: a failure report names the spawn error code; a bare "exited 1" hid the cause (unmeasured)
 - notes/items/arxiv-org-abs-2402-09171.md: errors fed forward, inferred
 - +11 more like these: notes/items/arxiv-org-abs-2607-03523.md; notes/items/gh-anthropics-sandbox-runtime.md (deny reasons); notes/items/gh-carlrannaberg-claudekit.md (stop checks print the fix); notes/items/lucumr-pocoo-org-2026-6-23-the-coming-loop.md (resume carries check output, inferred); notes/items/gh-algorithmicsuperintelligence-openevolve.md (evaluator stderr, unmeasured); notes/items/gh-infini-ai-lab-hermit.md (full judge return); notes/items/arxiv-org-abs-2410-10762.md (unmeasured); notes/items/aider-chat-docs-usage-lint-test-html.md (lint and test output resent, within 3 reflections); notes/items/blog-aspect-build-bazel-can-write-to-the-source-folder.md (names file and fixing command); notes/items/factory-ai-using-linters-to-direct-agents.md (lint messages name the fix); notes/items/gh-factory-ai-eslint-plugin.md (message never links its rationale; avoid)
-- +3 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2310-06298.md (informative failure output, unmeasured); notes/items/arxiv-org-abs-2503-18666.md; notes/items/arxiv-org-abs-2604-20779.md (unmeasured)
+- +2 more from lanes b39-b42 (listed without their own line): notes/items/arxiv-org-abs-2310-06298.md (informative failure output, unmeasured); notes/items/arxiv-org-abs-2503-18666.md (re-plan sent with an empty critique; avoid)
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
 - 2026-11-15 s1: overlaps turned into parent (it specifies the content of the external signal); project content moved to consumption layer
@@ -82,3 +82,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-16 f-m-b35: nodejs child-process entry unfolded back to its full line with the bare exited 1 contrast (verifier m-b35, log 5376); 2402-09171 entry written out as a full line with its gloss unchanged so the counted line sits past the first 8; count +13 to +11; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 f-b41: arxiv-org-abs-2503-18666 entry marked the case to avoid (verifier b41, log 5645); statement unchanged
+- 2026-11-16 f-b42: 2604-20779 entry removed (verifier b42, log 5878): a tester agent standing in for the inspecting human is independent-verifier; that idea is at its 250-word cap, so the entry is held only in the log; statement unchanged

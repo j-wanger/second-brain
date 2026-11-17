@@ -8,8 +8,9 @@ Each automated deletion carries a human-readable reason the code is dead, and go
 
 ## Sources
 - notes/items/engineering-fb-com-2023-10-24-developer-tools-automating-dead-code-cleanup.md: Meta's SCARF; some languages auto-merge
-- notes/items/yunjeongiya-github-io-posts-035-en.md: silent auto-restore loops hide why the scan was wrong (the case to avoid)
+- notes/items/yunjeongiya-github-io-posts-035-en.md: the build gate restores a wrongly deleted file and records it as a false positive
 
 ## History
 - 2026-11-16 b35: created from Meta's SCARF post
 - 2026-11-16 b40: Sources line from the dead-code slash-command post
+- 2026-11-16 f-b40: Sources line now supports (verifier b40, log 5827): the post's restore records each false positive, so it is not the silent case to avoid

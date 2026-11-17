@@ -50,3 +50,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-16 f-b36: inspect-agents counted entry written out as a full line with its gloss unchanged, so the counted line sits past the first 8; count +5 to +4
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 f-fix-b39: test-line-ratchet-grants-piled-up detached (verifier fix-b39, log 6028); statement unchanged

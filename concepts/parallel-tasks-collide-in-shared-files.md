@@ -21,12 +21,9 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - notes/items/gh-doorstop-dev-doorstop.md: order stored in each item spreads ordering conflicts across files, and one reorder touches all of them (the case to avoid)
 - notes/items/gh-protocolbuffers-protobuf-blob-main-ci-push-auto-update-sh.md: generated files stay committed, but pull requests skip the staleness check, a bot regenerates them on main after each merge, and a scheduled run enforces the check as backstop (unmeasured)
 - notes/items/gh-twisted-towncrier.md: git's union merge on a shared table would keep both versions of an edited row and create duplicate IDs (unmeasured inference)
-- +1 more like these: notes/items/gh-ark0n-codeman.md (shared checkout, worktree per lane sounder; avoid, unmeasured)
-- notes/items/matklad-github-io-2022-03-26-self-modifying-code-html.md: a derived file no change commits needs no freshness check; generating it on read keeps it current by construction (inferred, unmeasured)
 - bound: notes/items/nx-dev-docs-concepts-sync-generators.md: commit a derived file when a foreign tool reads it from disk; generate on read only when your own tools read it
 - notes/items/alatas-dev-blog-ai-agents-made-my-personal-github-repo-need-a-merge-queue-html.md: with up-to-date branches required, each merge moves main and forces a rebase and CI re-run on every other approved PR; the cost is handoff latency (unmeasured)
 - notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: agents make writing changes cheap, not landing them; queue entries, retries and breakage add up (vendor synthesis, unmeasured)
-- notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: cut shared generated files every lane rewrites, so lanes touching disjoint files invalidate each other less (unmeasured)
 - notes/items/gh-ark0n-codeman.md: many agents share one checkout and rules such as never staging everything compensate; a worktree per lane is sounder (the note's view; the case to avoid, unmeasured)
 
 ## History
@@ -48,3 +45,6 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-16 b40: refined with Tian Pan's merge-queue post (two overflow lines); refused-lands-mostly-races (evidence+) and parallel-queues-for-independent-changes (technique) attached; statement unchanged
 - 2026-11-16 f-b38: towncrier Implementations line removed (verifier b38, log 5283): the same mechanism is stored as the technique per-change-fragments-compiled-once
 - 2026-11-16 f-m-b35: Codeman entry unfolded back to its full line (verifier m-b35, log 5397: lines past the first 8 are not counted, so no fold was needed); statement unchanged
+- 2026-11-16 f-b39: line from matklad-github-io-2022-03-26-self-modifying-code-html.md removed (verifier b39, log 5510): generating on read is the note author's option for a project; matklad commits generated files; statement unchanged
+- 2026-11-16 f-b40: line from tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck (cut shared generated files) removed (verifier b40, log 5795): the cut is the note's takeaway for a project's repo, held as an applies line; statement unchanged
+- 2026-11-16 f-m-b39: "+1 more" Codeman fold removed (verifier m-b39, missed item): f-m-b35 (log 5397) unfolded it to the full line, also present, so Codeman was listed twice; statement unchanged

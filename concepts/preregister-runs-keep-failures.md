@@ -68,3 +68,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-16 f-b24: verifier b24 (log 2987): 'read full trajectories' restored to the Microsoft eval-blog gloss, cut by the b24 trim; Dan Luu gloss reworded for room, content kept; statement unchanged
 - 2026-11-16 b32: refined with HarnessTax (counted line); statement unchanged
 - 2026-11-16 f-b32: Microsoft eval-blog counted-entry gloss gets back 'read full trajectories' (verifier b32, log 4202: the b32 refine cut the clause verifier b24 had restored); 2605-10039 line one word shorter, content kept; statement unchanged
+- 2026-11-16 f-b39: refined with Kiro, moved from no-weighted-composite-score (verifier b39, log 5461); statement unchanged
+- 2026-11-16 f-b39: Kiro entry taken back out: the body is at its 250-word cap and no own line can be shortened; statement unchanged

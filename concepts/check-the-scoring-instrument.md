@@ -142,3 +142,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 f-b36: Codeman counted gloss marked inferred, as the source does (verifier b36, log 4900); 'code read' on the RewardHackingAgents line confirmed present; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 2 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 f-b42: judges-weakest-on-owner-field (evidence+) attached, moved from deterministic-baseline-first (verifier b42, log 5949); statement unchanged
+- 2026-11-16 f-b42: judge-added-disagreement-over-oracle (evidence+) attached, moved from deterministic-baseline-first (verifier b42, log 5869); statement unchanged

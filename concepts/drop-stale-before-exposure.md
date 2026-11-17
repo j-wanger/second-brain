@@ -21,7 +21,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - notes/items/agents-md.md: tools inject every instruction file on the path at session start; "nearest wins" rests on the model weighting later text, and nothing enforces it (inferred from docs, unmeasured)
 - notes/items/arxiv-org-abs-2603-03456.md: repo text appealing to a trained value beat the system-prompt rule over a session, so contradicting text is deleted rather than overruled by a precedence note (the note's inference)
 - notes/items/arxiv-org-abs-2608-20664.md: stale facts, over-scoped reviewer rules and flaky-test lessons carried across sessions on one repo hurt the agent, not only help it (unmeasured)
-- +2 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (expiration dates hide stale facts at read, unmeasured); notes/items/addyosmani-com-blog-audit-your-agent-files.md (stale memory outlived cleaned rule files, one case)
+- +1 more from lanes b39-b42 (listed without their own line): notes/items/gh-mem0ai-mem0.md (expiration dates hide stale facts at read, unmeasured)
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
 - 2026-11-15 b2: refined with PAHF; statement now says stale memory can be worse than none and allows replace as well as remove
@@ -37,3 +37,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-16 b40: refined with the mem0 repo (overflow line); statement unchanged
 - 2026-11-16 b40: refined with Osmani's agent-file audit post; this and the mem0 line folded into a count line (lint: keep 8); statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
+- 2026-11-16 f-b40: entry from addyosmani-com-blog-audit-your-agent-files removed (verifier b40, log 5857): the one case is a project's memory, not Osmani's; statement unchanged

@@ -13,6 +13,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - guard-the-boundary-out-of-reach
 - limits-outside-the-agent
 - restraint-needs-a-missing-permission
+- self-granted-gate-exceptions-pile-up
 
 ## Also relevant
 - handoff-keeps-words-loses-force

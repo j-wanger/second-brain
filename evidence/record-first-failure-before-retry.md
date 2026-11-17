@@ -13,9 +13,8 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - notes/items/gh-ukgovernmentbeis-inspect-ai.md: each sample record keeps failed attempts in error_retries, not overwritten, with the limit hit and why
 - notes/items/arxiv-org-abs-2607-09345.md: proposed by the note: latest attempt can stay the verdict if the earlier failing attempt is kept as flake evidence
 - notes/items/atlassian-com-blog-atlassian-engineering-taming-test-flakiness-how-we-built-a-sc.md: silently passing on retry without a record lets flakes pile up (the note's judgement)
-- notes/items/gh-mictx-spec-harness.md: a latest-record-only gate hides flakes (avoid)
-- notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
 - notes/items/gh-mictx-spec-harness.md: runs.jsonl appends every verify attempt while the gate reads only the latest record
+- notes/items/arxiv-org-abs-2003-11772.md: Travis erased the original result on restart, so the authors needed a live crawler to see restarts at all (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from the Gradle test-retry plugin
@@ -26,3 +25,5 @@ Every failure goes to the reports before any retry, and a passing retry changes 
 - 2026-11-16 b37: Sources line from spec-harness
 - 2026-11-16 b41: Sources line from the Travis CI restarted-builds study
 - 2026-11-16 f-b37: spec-harness Sources line no longer marked the case to avoid (verifier b37, log 5069): appending every attempt while the gate reads the latest is this technique's own form
+- 2026-11-16 f-m-b39: line from gh-mictx-spec-harness removed again (verifier m-b39, missed item): f-b37 (log 5069) replaced this line; the code merge left both
+- 2026-11-16 f-m-b39: spec-harness and 2003-11772 Sources lines swapped in order, unchanged, so the counted first 6 lines are the same set as before the duplicate removal and the 150-word cap holds

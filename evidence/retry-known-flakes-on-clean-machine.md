@@ -9,7 +9,6 @@ Retry only known flakes, after the suite ends, on a clean machine: an immediate 
 
 ## Sources
 - notes/items/mill-build-org-blog-4-flaky-tests-html.md: Li Haoyi; one retry turns a 1% flake into 0.01%; Dropbox Changes caps machine retries at 6 steps and 2 machines per job; the note author applies it: a rerun of the same shard at the same parallelism can fail twice from contention, so failing twice is not proof of a real break (unmeasured)
-- notes/items/gh-rwx-research-captain.md: the note: blanket retries would hide deterministic failures such as unselected tests, Windows-only path bugs and hung CI waits (unmeasured)
 - notes/items/mill-build-org-blog-3-selective-testing-html.md: the same author's selective-testing post and its flaky follow-up: retry after the suite ends, ideally on a clean machine; blanket retries make real breaks cost triple runs
 
 ## History
@@ -18,3 +17,4 @@ Retry only known flakes, after the suite ends, on a clean machine: an immediate 
 - 2026-11-16 b38: Sources line from Captain
 - 2026-11-16 b39: Sources line added from Mill's selective-testing post
 - 2026-11-16 f-b38: Captain Sources line removed (verifier b38, log 5250): Captain does none of what the statement says, and the remark is the note author's claim about a project's own failures, now a consumption line
+- 2026-11-16 f-m-b39: line from gh-rwx-research-captain removed again (verifier m-b39, missed item): a verifier removal (f-b38, log 5250) reverted by the code merge

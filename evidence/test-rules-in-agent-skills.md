@@ -1,5 +1,6 @@
 ---
 name: Put test-writing rules in the skills agents write tests with
+status: dropped
 kind: technique
 attached_to:
   - {to: enforce-advice-at-action-points, as: technique}
@@ -13,3 +14,4 @@ When agents write most tests, put the suite's constraints, such as which files m
 ## History
 - 2026-11-16 b39: created from Linear's CI post
 - 2026-11-16 b39: Sources line added from the second Linear note
+- 2026-11-16 f-b39: dropped (verifier b39, log 5484): skill text is prompt advice with no check at the action point; now Implementations lines on enforce-advice-at-action-points marked avoid (logs 5484, 5491)

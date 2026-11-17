@@ -23,7 +23,6 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - notes/items/gh-jameskomo-config-drift-checker.md: keep the check as tripwire
 - notes/items/arxiv-org-abs-2603-29919.md: obsolete rules
 - +3 more like these: notes/items/arxiv-org-abs-2607-10113.md (weaker backbones gain more; graded C, suggestive only); notes/items/arxiv-org-abs-2611-03434.md; notes/items/arxiv-org-abs-2605-10039.md (rule-file compliance 12.8 points apart across models)
-- notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: a never-build list aged within a year: the core held, never became load on demand (unmeasured)
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
 - 2026-11-16 b6: harness-gains-transfer-across-models (evidence-) and harness-tuning-fails-to-transfer (evidence+) attached; statement unchanged
@@ -56,3 +55,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 f-m-b35: Vercel d0 entry unfolded back to its full line (verifier m-b35, log 5390); config-drift-checker and 2603-29919 entries written out as full lines with glosses unchanged so the counted line sits past the first 8; count +6 to +3; statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 f-b39: line from mariozechner-at-posts-2025-11-30-pi-coding-agent.md removed (verifier b39, log 5503): pi's reversals added features as conditions changed, not an aid removed once a model outgrew it; statement unchanged

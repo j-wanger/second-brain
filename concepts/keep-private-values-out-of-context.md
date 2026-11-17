@@ -18,7 +18,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/gh-awslabs-git-secrets.md: a guard that commits unsalted digests of short private words leaves them recoverable by hashing every candidate (inferred, the case to avoid)
 - notes/items/gh-binwiederhier-ntfy.md: a free notification topic is readable by anyone who knows its name, so messages carry a name and state only and the topic URL stays out of the repo (unmeasured)
 - notes/items/gh-jennyzzt-dgm.md: provider API keys pass as environment variables into the container where self-modified code runs; a proxy or scoped key would keep them out (the case to avoid)
-- +4 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold credentials; reference setup inherits all env: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid); notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md (leak scan must read commit messages, inferred)
+- +3 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold credentials; reference setup inherits all env: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -41,3 +41,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b40: refined with Seroter's agent-artifact sharing post (counted line); statement unchanged
 - 2026-11-16 m-b39: restored 1 Implementations lines that a lane collapsed into count lines under the old cap; 1 lane count line(s) merged into one
 - 2026-11-16 m-b39: b40 lane count line folded into the existing count line (+3 to +4); statement unchanged
+- 2026-11-16 f-b40: entry from seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates removed (verifier b40, log 5751): the leak-scan gap is about a project's tool, held as an applies line; statement unchanged

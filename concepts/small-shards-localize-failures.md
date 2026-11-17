@@ -17,8 +17,6 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - notes/items/abseil-io-resources-swe-book-html-ch22-html.md: "cattle versus pets": a failing shard is dropped cheaply and the tool remakes it, rather than repairing it by hand (unmeasured)
 - notes/items/abseil-io-resources-swe-book-html-ch23-html.md: post-submit testing batches changes and splits a failing batch to find the culprit (unmeasured)
 - notes/items/ona-com-stories-knip-automation.md: hand-run bulk dead-code cleanups gave big changes that were risky, slow to review and went stale; one finding per automated change replaced them (unmeasured)
-- bound: notes/items/ona-com-stories-knip-automation.md: per-change review and CI cost does not shrink with diff size, so very small changes lower time per change without raising throughput (inferred)
-- bound: notes/items/tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck.md: batching, bisection and speculative merge groups pay at hundreds of changes a day, not at tens where batching conflicts with per-change review (inferred)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: any failed check abandons the generated change before a person sees it, rather than patching it (unmeasured)
 
 ## History
@@ -32,3 +30,5 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-16 b40: refined and bounded with Ona's Knip automation post; one-root-finding-per-change (technique) attached; statement unchanged
 - 2026-11-16 b40: bounded with Tian Pan's merge-queue post; statement unchanged
 - 2026-11-16 b40: refined with Uber's AutoClean post (overflow line); statement unchanged
+- 2026-11-16 f-b40: bound line from ona-com-stories-knip-automation removed (verifier b40, log 5722): the bound is the note author's inference about a project's lane costs, held as an applies line; statement unchanged
+- 2026-11-16 f-b40: bound line from tianpan-co-blog-2026-07-02-the-merge-queue-is-the-new-bottleneck removed (verifier b40, log 5796): the scale bound is drawn from a project's landing rate, inferred; the post states no threshold; statement unchanged

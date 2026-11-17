@@ -9,7 +9,6 @@ When testing a change, ignore failures that predate it on the base and recently 
 ## Sources
 - notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Google's Rosie; the note warns that silently skipping flaky tests can hide real failures
 - notes/items/gh-nirecom-agents.md: bin/run-tests-baseline re-runs each failing test alone on the branch, then at the merge base in a separate worktree; only failures classed as broken hold the step
-- notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: proposed rule: a change red on a file it did not change that also failed recently on main is a known flake; fail-then-pass at one SHA is flaky (inferred)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post
@@ -17,3 +16,4 @@ When testing a change, ignore failures that predate it on the base and recently 
 - 2026-11-16 f-b16: computational-resources flaky-test Sources line removed (verifier b16: the note advises against adding a throttled CI leg at all; it shares the rationale but does not ignore base-predating or flaky failures)
 - 2026-11-16 b37: Sources line from nirecom agents
 - 2026-11-16 b40: Sources line from Slack's flaky-test post
+- 2026-11-16 f-b40: Sources line from slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression removed (verifier b40, log 5759): Rules A and B are the note's design for a project's CI records, held as an applies line

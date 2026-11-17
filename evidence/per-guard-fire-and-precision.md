@@ -5,7 +5,7 @@ attached_to:
   - {to: checks-judged-by-action, as: technique}
   - {to: scaffolding-expires-with-the-model, as: technique}
 ---
-Report fires and precision per guard, not per bundle; a guard never firing, or overridden, is a removal candidate.
+Report fires and precision per guard; a guard never firing, or whose fires are overridden, is a removal candidate.
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-07405.md: the note's lesson from the per-gate audit
@@ -26,3 +26,4 @@ Report fires and precision per guard, not per bundle; a guard never firing, or o
 - 2026-11-16 f-m-b35: CLEO line's counter-clause and the 'the note's lesson' and 'recommendation:' attributions restored (verifier m-b35, log 5392); statement unchanged
 - 2026-11-16 f-m-b35: statement reworded shorter, meaning kept, and the restored CLEO clause written tightly, so the restored text fits the 150-word cap without shortening any other source's line
 - 2026-11-16 m-b39: union-merge duplicate of the arxiv-2611-03434 line removed (the fix lane's longer wording kept); b41 AgentSpec bare Sources line removed for room: the 150-word cap cannot hold it beside the fix lane's restored text, and AgentSpec's measured always-overruled categories stay in always-overruled-rule-categories; statement unchanged
+- 2026-11-16 f-fix-b39: "or overridden" reworded minimally to "or whose fires are overridden" (and "not per bundle", which the name keeps, dropped for room) (verifier fix-b39, log 6108): the original meant the guard's fires were later overridden; the full original wording does not fit the 150-word cap

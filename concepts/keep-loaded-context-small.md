@@ -24,7 +24,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: pi keeps its system prompt and four tools (read, write, edit, bash) under 1,000 tokens to control exactly what enters context (unmeasured)
 - notes/items/arxiv-org-abs-2408-08435.md: an archive pasted whole into every proposer prompt grows without bound and will crowd the context after tens of entries; cap or summarize it (unmeasured)
 - notes/items/gh-resharma-contextcov.md: each instruction segment is compressed by a model into one sentence keeping its heading context, a candidate smaller form of the rules (untested)
-- +3 more from lanes b39-b42 (listed without their own line): notes/items/testdino-com-blog-harness-overhead-benchmark.md (cache reads cut price, not window use; report overhead, never gate on it, as releases move it); notes/items/addyosmani-com-blog-audit-your-agent-files.md (rule per mistake, file grows, adherence drops; cut it back); notes/items/arxiv-org-abs-2606-30560.md (start-loaded cost scales with steps, inferred)
+- +2 more from lanes b39-b42 (listed without their own line): notes/items/addyosmani-com-blog-audit-your-agent-files.md (rule per mistake, file grows, adherence drops; cut it back); notes/items/arxiv-org-abs-2606-30560.md (start-loaded cost scales with steps, inferred)
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
 - 2026-11-15 b3: refined with Ouroboros; statement unchanged; a budget applied to task context, not only memory
@@ -98,3 +98,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 f-b36: Stripe line gets back 'as the agent walks the tree' and the 2610-11007 gloss its 'under dilution' condition and 'without limit' (verifier b36, log 4867: both were cut for room); statement unchanged
 - 2026-11-16 m-b39: restored 0 Implementations lines that a lane collapsed into count lines under the old cap; 3 lane count line(s) merged into one
 - 2026-11-16 m-b39: count-line entries rebuilt without cutting notes; entries the verifier removed (f-b35..m-b35) left out
+- 2026-11-16 f-b40: entry from testdino-com-blog-harness-overhead-benchmark removed (verifier b40, log 5774): not gating on a release-moved quantity is not an instance of this idea; statement unchanged

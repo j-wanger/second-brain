@@ -41,3 +41,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b30: cited-cause-full-rewrite-proposals (technique) attached from Context Language Models; statement unchanged
 - 2026-11-16 b31: refined with the ACE repo; statement unchanged
 - 2026-11-16 b31: refined with the Agentic Context Engine repo; statement unchanged
+- 2026-11-16 f-b41: agent-rewritten-tool-description-faster (evidence+) attached, moved from practice-on-self-made-tasks (verifier b41, log 5587); statement unchanged
