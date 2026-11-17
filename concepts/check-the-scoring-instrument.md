@@ -201,3 +201,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b79: refined with the METR time horizon paper; statement unchanged
 - 2026-11-17 b79: unpaginated-fetch-truncated-threads (evidence+) attached from the AIDev dataset paper; statement unchanged
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
+- 2026-11-17 b81: heading-coverage-not-intent (evidence+) attached from the instruction-file template study; statement unchanged

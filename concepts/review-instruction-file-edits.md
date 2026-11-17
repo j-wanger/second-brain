@@ -15,3 +15,4 @@ Edits to the instruction files that steer coding agents rarely draw review discu
 ## History
 - 2026-11-17 f-fix-b63: created (verifier fix-b63, log 10321): no idea covered edits to agent instruction files going unreviewed (f-b59 store_gap), which makes the outcome new; instruction-file-prs-rarely-discussed restored and attached
 - 2026-11-17 f-fix-b67: statement and name reworded (verifier fix-b67, log 11005): the paper prescribes no review practice, so 'Review them like code changes' was a rule not in the source, and 'largely unreviewed' overstated 'no real discussion'
+- 2026-11-17 b81: instruction-files-rarely-edited (evidence+) attached from the instruction-file template study; statement unchanged

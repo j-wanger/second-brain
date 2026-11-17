@@ -29,3 +29,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-16 b52: refined with the precedent-or-intent paper; three findings attached; statement unchanged
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-17 b80: refined with the agent-configuration census; statement unchanged
+- 2026-11-17 b81: repos-keep-several-instruction-formats (evidence+) and instruction-file-pairs-mostly-agree (evidence+ and evidence-) attached from the instruction-file template study; statement unchanged

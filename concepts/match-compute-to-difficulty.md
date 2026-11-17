@@ -39,3 +39,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 b75: child route-on-early-turn-evidence created from SWE-Router; statement unchanged
 - 2026-11-17 b75: refined with goose; statement unchanged
 - 2026-11-17 b79: fix-structure-predicted-task-success (evidence+) attached from the issue-resolution difficulty paper; statement unchanged
+- 2026-11-17 b81: regret-against-per-task-oracle (technique) and router-beat-fixed-model-in-distribution (evidence+) attached from the Agent-as-a-Router paper; statement unchanged

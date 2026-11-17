@@ -19,3 +19,4 @@ Applied to behaviour that unfolds across an interaction, such as where focus goe
 - 2026-11-17 b73: created from the accessibility temporal-monitor paper as a child of run-the-change-to-verify (adds: properties over successive states, not one snapshot)
 - 2026-11-17 b80: refined with virtual-screen-reader; statement unchanged
 - 2026-11-17 b80: refined with user-event; statement unchanged
+- 2026-11-17 b81: per-turn-tool-call-rules (technique) attached from Alibaba's skill-up; statement unchanged

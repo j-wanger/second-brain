@@ -15,7 +15,10 @@ Score memory at several points as facts are added, changed and aged out, not in 
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA asks each task at three checkpoints (zero-memory control, right after the relevant sessions, at the end) and at 10% to 100% of history length
 - notes/items/arxiv-org-abs-2604-20006.md: Memora gives each question memory evidence (must appear) and forgetting evidence (deleted or replaced, must not appear), taken from a simulator's memory trace
 - notes/items/arxiv-org-abs-2605-25535.md: PerMemBench Memory Retention Rate samples 20 checkpoints per fact; presence is judged by an LLM over the top-10 similar entries
+- notes/items/gh-hust-ai-hyz-memoryagentbench.md: the harness feeds each context as chunked memorize turns before any question, so memory is tested as it arrives, with conflict resolution as its own skill
+- bound: notes/items/gh-hust-ai-hyz-memoryagentbench.md: a probe whose prompt states the resolution rule (larger serial number wins) measures rule following in one prompt, not whether an agent notices a revision unaided (the note's critique, unmeasured)
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
 - 2026-11-16 b30: library-as-time-series-eval (technique) attached from the skill-library lifecycle survey; statement unchanged
+- 2026-11-17 b81: refined with the MemoryAgentBench repo (one line, one bound); statement unchanged

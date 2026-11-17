@@ -24,3 +24,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
 - 2026-11-17 b73: refined with the agents-contract repo study; statement unchanged; bound on what a config lint shows
 - 2026-11-17 b78: disable-option-never-disabled (evidence-) attached from the agent_summary gist: a well-formed option with no effect passes a form check; statement unchanged, as it does not claim a form check catches every unwired setting
+- 2026-11-17 b81: installed-skill-matches-bundled (technique) attached from microsoft/playwright-cli; statement unchanged

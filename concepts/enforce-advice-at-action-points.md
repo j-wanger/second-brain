@@ -78,6 +78,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/arxiv-org-abs-2512-23738.md: the same policy sat in the system prompt and also arrived at the moment of violation as a deny with its reason; the note infers the gain comes from that timing, not the solver (inferred)
 - notes/items/arxiv-org-abs-2504-15228.md: SICA's overseer, an LLM on a timer, reads the call graph and events, inlines a notification into a running agent and can cancel it after at least one warning; no taxonomy, effect unmeasured
 - notes/items/arxiv-org-abs-2601-10343.md: from the conflict and turn results, the note reads that a rule which must hold belongs in a tool that fires at the moment, not in instruction-file text (unmeasured)
+- notes/items/gh-alibaba-skill-up.md: skill-up's evolution discipline (triage, smallest change, no-regression acceptance) is prose in a skill that nothing checks, so an agent can skip any rule unseen; the note keeps selection in code (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -249,3 +250,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
 - 2026-11-17 b79: never-mock-rule-broken (evidence+) attached from the over-mocking study; statement unchanged
 - 2026-11-17 b80: refined with OctoBench; statement unchanged
+- 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged

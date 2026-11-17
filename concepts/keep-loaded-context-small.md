@@ -54,6 +54,9 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/arxiv-org-abs-2506-02049.md: EvoGit's mutating agent sees only the task, file tree, one marked 64-128 line edit window with about 200 lines around it, and linter output, with no memory (unmeasured)
 - notes/items/arxiv-org-abs-2605-20251.md: ProcCtrlBench names Oversized Rules (a big static prompt prefix) and Ghost Context (large stale segments that persist rarely referenced) as process defects detected from logs
 - notes/items/arxiv-org-abs-2604-03515.md: compaction strategies split into prevention, bounding context structurally (per-node message scoping, round caps, single-turn calls), and cure, summarizing at a token threshold (no performance data)
+- notes/items/gh-chroma-core-context-rot.md: Context Rot holds task difficulty fixed and varies only input length, showing drops on trivially easy tasks that needle tests hide because the needle shares words with the question
+- notes/items/gh-microsoft-playwright-cli.md: browser control through a shell CLI plus skill is claimed more token-efficient than the tool server, which put large schemas and full accessibility trees in context on every call (README claim, unmeasured)
+- notes/items/gh-vercel-labs-agent-browser.md: a browser CLI with a per-session daemon and terse text output is built to cut context cost against tool-server browser drivers, with an eval comparing their context footprint (no numbers in the note)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -177,3 +180,11 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b76: refined with EvoGit; statement unchanged
 - 2026-11-17 b76: refined with ProcCtrlBench; statement unchanged
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
+- 2026-11-17 b81: embedding-shortlist-recovered-routing (evidence+) attached from the enterprise tool-routing paper; statement unchanged
+- 2026-11-17 b81: omit-line-ranges-keep-verbatim and focus-question-per-tool-call (technique), action-preserving-compression-cut-tokens (evidence+) attached from CoACT; statement unchanged
+- 2026-11-17 b81: rule-based-compaction-drops-long-results (technique) and rule-compaction-beat-llm-summarizer (evidence+) attached from CliffCompaction; tool-output-dominates-agent-tokens gained a Sources line; statement unchanged
+- 2026-11-17 b81: eager-skill-loading-collapsed-with-size (evidence+) attached from the progressive-disclosure skills report; statement unchanged
+- 2026-11-17 b81: agents-md-category-subsets-flat (evidence+) attached from the AGENTS.md instruction-categories study; statement unchanged
+- 2026-11-17 b81: refined with Chroma's context-rot repo; statement unchanged
+- 2026-11-17 b81: refined with microsoft/playwright-cli; statement unchanged
+- 2026-11-17 b81: refined with vercel-labs/agent-browser; max-output-flag (technique) attached; statement unchanged

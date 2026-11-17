@@ -46,3 +46,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-16 b64: refined with the Cursor Memories thread; statement unchanged
 - 2026-11-16 b64: save-cache-only-on-success (technique) attached from the actions/cache study; statement unchanged
 - 2026-11-17 b72: keep-only-closed-loop-fix-records (technique) attached from MemGovern; statement unchanged
+- 2026-11-17 b81: memory-entry-source-and-date (technique) attached from the Agent Memory Repo spec; statement unchanged

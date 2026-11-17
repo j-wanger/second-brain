@@ -31,6 +31,7 @@ Implementations
 - notes/items/arxiv-org-abs-2606-15376.md: the authors attribute a tool-table gain to the list acting as a checklist, a tool's name (list_service_ports) suggesting a check the agent would not otherwise make (unmeasured attribution)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
 - notes/items/arxiv-org-abs-2602-20426.md: Trace-Free+ targets descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies), whose failures grow as more similar tools sit in context
+- notes/items/gh-vercel-labs-agent-browser.md: its evals run agents to check they load the right skill and form valid commands, with an optional 1-5 model judge; a check on tool use, not task outcome (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -57,3 +58,5 @@ Implementations
 - 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged
 - 2026-11-17 b79: refined with chrome-devtools-mcp; address-elements-by-snapshot-uid and events-bucketed-per-navigation (technique) attached; statement unchanged
 - 2026-11-17 b80: refined with Trace-Free+; statement unchanged
+- 2026-11-17 b81: richer-tool-metadata-under-a-point (evidence-) attached from the enterprise tool-routing paper; statement unchanged, since it claims tuning by evaluation, not that richer text helps
+- 2026-11-17 b81: refined with vercel-labs/agent-browser; ref-tagged-compact-tree and action-returns-snapshot-diff (technique) attached; statement unchanged

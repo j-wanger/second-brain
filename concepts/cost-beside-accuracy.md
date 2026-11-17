@@ -131,3 +131,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b78: cost-over-every-branch (technique) attached from Harbor's ATIF; statement unchanged
 - 2026-11-17 b78: fixed-harness-board-cost-and-calls (evidence+) attached from the SWE-bench Bash Only board; statement unchanged
 - 2026-11-17 f-b74: verifier b74 (log 11332): Lita line removed; it restated lita-win-from-turn-budget and lita-polyglot-best-variant-shown, already attached here
+- 2026-11-17 b81: memory-build-time-apart (technique) attached from the MemoryAgentBench repo; statement unchanged

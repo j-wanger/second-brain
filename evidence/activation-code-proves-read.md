@@ -1,0 +1,13 @@
+---
+name: A planted activation code proves the body was read
+kind: technique
+attached_to:
+  - {to: separate-retrieval-from-use, as: technique}
+---
+Plant a random activation code in each instruction body and require the task answer to include it, so a correct answer shows the right body was in context.
+
+## Sources
+- notes/items/arxiv-org-abs-2609-35692.md: the probe task; the note prefers logging file reads as simpler
+
+## History
+- 2026-11-17 b81: created from the progressive-disclosure skills report

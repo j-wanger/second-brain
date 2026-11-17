@@ -39,6 +39,9 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - notes/items/gh-yamadashy-repomix.md: a whole-module-packed-at-start arm is the trivial baseline every context-exposure variant must beat (unmeasured)
 - notes/items/arxiv-org-abs-2604-03515.md: a source-code taxonomy of 13 coding-agent scaffolds along 12 dimensions, meant for experiments that hold the model fixed and vary one scaffold dimension at a time (no performance data)
 - notes/items/arxiv-org-abs-2605-05716.md: keep the output or answer protocol fixed in the base context, never as an ablated component, since a bundled protocol swamps attribution (the note's rule)
+- notes/items/arxiv-org-abs-2610-21421.md: treatment texts in a context ablation must be fixed, versioned bytes, not regenerated per run; an LLM-written treatment confounds which content with how well the model summarised this time (the note's rule)
+- notes/items/arxiv-org-abs-2610-21421.md: the note prefers a champion plus one-change variants with paired tests over a 31-subset factorial with one run per cell, which gave mostly noise (unmeasured)
+- notes/items/cursor-com-blog-semsearch.md: Cursor's online test holds the model fixed and toggles one tool between arms, a one-ingredient rung
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -145,3 +148,6 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b79: irt-ablation-split-credit (evidence+) attached from Fluid Benchmarking; statement unchanged
 - 2026-11-17 b80: refined with the scaffold taxonomy; statement unchanged
 - 2026-11-17 b80: refined with the prompt-component factorial study; statement unchanged
+- 2026-11-17 b81: refined with the AGENTS.md instruction-categories study (two lines); generated-context-leaked-excluded-content (evidence+) and pin-context-elements-by-hash (technique) attached; statement unchanged
+- 2026-11-17 b81: refined with Cursor's semantic search posts; statement unchanged
+- 2026-11-17 b81: focused-versus-full-prompt (technique) attached from Chroma's context-rot repo; statement unchanged
