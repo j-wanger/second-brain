@@ -20,6 +20,7 @@ When several instruction files load into one context, state which wins on a conf
 - notes/items/arxiv-org-abs-2602-14690.md: the census authors warn that layered context files risk redundant or conflicting instructions; 497 pointer pairs link files, CLAUDE.md pointing to AGENTS.md 301 times (unmeasured)
 - sources/repos/BoundaryML__baml.md: a handoff ranks its specs by precedence and lets code beat docs on current behaviour (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: memory consolidation lets the checked-in instruction file win over a conflicting memory and flags a newer contradicting memory for the user instead of editing the file; 'the user corrected me' does not prove recency (unmeasured)
+- sources/repos/WenJing95__stale-docs-data.md: the paper's data repo holds the 39-token user-level sentence (follow the existing code when docs disagree, report each inconsistency) and the per-run results behind it
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -34,3 +35,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-17 b81: repos-keep-several-instruction-formats (evidence+) and instruction-file-pairs-mostly-agree (evidence+ and evidence-) attached from the instruction-file template study; statement unchanged
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-17 b108: Implementations line from the stale-docs data repo

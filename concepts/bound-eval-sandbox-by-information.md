@@ -45,6 +45,8 @@ Applied to the eval environment: decide what information the question permits an
 
 - sources/repos/SprocketLab__librarydesignbench.md: the authored library is mounted read-only, and a healthcheck fails the environment if a comparator production library is importable in any other arm (unmeasured)
 - sources/repos/Tencent__SkillHone.md: the docs say limiting a fresh subagent's inherited context does not stop filesystem access to evaluation data, so both backends reject hidden evaluations (unmeasured)
+- sources/repos/YanShuo1992__PCE.md: the PCE repo deletes eval scripts that embed the gold test patch, maps code hosts and search engines to 127.0.0.1 inside agent containers, and seals package indexes after setup (unmeasured)
+
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
 - 2026-11-16 b13: refined with SpecBench; statement unchanged
@@ -125,3 +127,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b104: refined with the SWE-Gym repo study; statement unchanged
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
+- 2026-11-17 b108: Implementations line from the PCE repo

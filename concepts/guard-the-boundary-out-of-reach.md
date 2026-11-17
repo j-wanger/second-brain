@@ -83,6 +83,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/LiveCodeBench__LiveCodeBench.md: second study of the same grader: reliability_guard nulls os.kill and os.system and warns it is NOT a security sandbox, so the boundary must sit outside the process
 - sources/repos/QoderAI__better-harness.md: hooks are the deterministic constraint layer, promoted from log-only to warn, ask and block, and security or blocking hooks are never made async to save latency (unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: harness evolution evolve.py installs a git pre-commit hook that runs the workspace-policy validator on the evolver's commits (unmeasured)
+- sources/repos/Xpropel__Pi-Remote.md: a remote shell on the agent's machine stays off unless a local environment flag enables it, and its working directory must sit inside a session folder or registered project (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -224,3 +225,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b98: refined with a second LiveCodeBench repo study; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-17 b108: Implementations line from the Pi-Remote repo

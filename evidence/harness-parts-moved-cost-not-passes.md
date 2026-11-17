@@ -8,6 +8,8 @@ Inside one harness on one strong model, bash-only, no-shell and a year-old relea
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-04433.md: App. I; one model
+- sources/repos/YangzeLiu__what-does-a-harness-buy.md: the data repo's table: 34 to 37 of 45 across settings, one run per row; the year-old release cost 0.73 against 1.83 USD per trial, self-reported list price
 
 ## History
 - 2026-11-16 b18: created from What Does a Harness Buy?
+- 2026-11-17 b108: Sources line from the paper's data repo

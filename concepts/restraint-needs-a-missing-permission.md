@@ -36,6 +36,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/MykytaStel__repopilot.md: RepoPilot's AGENTS.md tells any agent never to skip, delete or loosen a test or add a suppression only to make a check pass, a text rule its stop-time review backs (unmeasured)
 - sources/repos/OpenHands__software-agent-sdk.md: a code-explorer sub-agent gets the full terminal tool and is kept read-only only by its prompt, not by a tool restriction (the case to avoid, unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a design record says reviewer CLIs with shell escapes cannot be made read-only by prompt text or launch flags, so the runtime refuses isolation it cannot prove (unmeasured)
+- sources/repos/WecoAI__SpecBench.md: SpecBench's compiler task prompt forbids shortcuts in text only (no shelling out to gcc, no embedding the source to compile at runtime) beside the spec (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -95,3 +96,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands software agent SDK code-explorer preset; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator reviewer gateway record; statement unchanged
+- 2026-11-17 b108: Implementations line from the SpecBench repo
