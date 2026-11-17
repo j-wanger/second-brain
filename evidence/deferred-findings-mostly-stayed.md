@@ -1,5 +1,6 @@
 ---
 name: Deferred review findings mostly stayed deferred
+status: dropped
 kind: finding
 attached_to:
   - {to: exceptions-retire-by-check, as: evidence+}
@@ -11,3 +12,4 @@ In one project's known-bug record, 2,060 distinct deferred-finding lines were wr
 
 ## History
 - 2026-11-16 b45: created from Google's code review guide
+- 2026-11-16 f-b45: dropped (verifier b45, log 6602): deferred findings are not exceptions hiding checks, and the source calls their staying the intended outcome; no idea about deferred cleanup exists (store_gap logged)

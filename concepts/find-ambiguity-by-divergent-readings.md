@@ -32,3 +32,4 @@ Applied to finding the gap: produce several independent readings of the task, su
 - 2026-11-16 b46: refined with the SpecFix repo; reader-answers-clustered-per-question (technique) and test-clusters-match-symbolic-clusters (evidence+) attached; statement unchanged
 - 2026-11-16 b49: Implementations line and ask-the-most-splitting-test from TiCoder; statement unchanged
 - 2026-11-16 b49: bound line from TiCoder; statement unchanged
+- 2026-11-16 f-b46: three SpecFix-artifact lines removed (verifier b46, logs 6692, 6694, 6695): the bound and the test-designer line duplicate lines from the SpecFix paper note, and the cross-model experiment is about repair transfer with no result; statement unchanged

@@ -29,7 +29,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-betterleaks-betterleaks-issues-347.md: in a pre-push hook, a malformed ref line or non-hex id exits with the blocking code instead of being skipped (the note's rule, unmeasured)
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: a log-and-move-on callback swallowed a whole-source failure; skipping one bad item is fine, but a failed source must reach the exit code
 - notes/items/gh-gitleaks-gitleaks-issues-2129.md: in a pre-push check, any ref line that cannot be mapped to a range must block, not skip; a delete line pushes no content and may pass (inferred)
-- notes/items/gh-kenn-io-agentsview.md: the commit hook silently does nothing when its command is missing (the case to avoid; read in code)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: a config error turns every call into ask with the error text, loud but never locked out; the note says unattended runs should fail closed instead (unmeasured)
 - notes/items/gh-lemonadesaltbagel-veil.md: one agent CLI ignores a hook's rewritten output when its shape is wrong, so redaction in a hook fails open (the case to avoid; the project's README)
 - notes/items/gh-prateekmedia-pi-hooks.md: a checkpoint error silently disables checkpointing for the session, and a diagnostics timeout reads as clean (the case to avoid; read in code)
@@ -39,6 +38,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: the iterate loop counts a check layer the repo lacks as passing, which is fail-open; a gate must refuse when CI is missing (the case to avoid)
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: a hook that exits 0 on any error suits advice, not a guard (unmeasured)
 
+- notes/items/gh-gitleaks-gitleaks-issues-2129.md: the default leak exit code equals the real-error code, so a wrapper cannot tell found from broke (the case to avoid)
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
 - 2026-11-16 f-b7: primary hub moved to agent-oversteps-its-limits (promoted f-b7, verifier b7); old primary agent-changes-what-steers-it kept as also
@@ -148,3 +148,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-16 b48: refined with the HN agentic-setup thread (claudeflow); statement unchanged
 - 2026-11-16 b48: refined with OpenHands' verification-stack post; statement unchanged
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
+- 2026-11-16 f-b45: gitleaks 2129 shared exit code added as the case to avoid (verifier b45, log 6597), moved from exit-codes-split-terminal-from-broken; statement unchanged
+- 2026-11-16 f-b46: agentsview line removed (verifier b46, log 6639): a provenance-stamping hook guards nothing, so its no-op is not a guard failing open; statement unchanged

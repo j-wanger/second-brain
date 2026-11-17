@@ -60,3 +60,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-16 b44: refined with the rulestack rule vs hook post; statement unchanged
 - 2026-11-16 b46: refined with Node PR 65562; statement unchanged
 - 2026-11-16 f-b42: 2607-03100 entry removed (verifier b42, log 5912): a judge citing paths code resolves is quote-bound-judgment; that idea is at its 250-word cap, so the entry is held only in the log; statement unchanged
+- 2026-11-16 f-fix-b43: the 2607-03100 entry now sits on quote-bound-judgment as its 9th, uncounted line (verifier fix-b43, log 6880); statement unchanged

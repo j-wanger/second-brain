@@ -25,7 +25,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - +3 more from lanes b39-b42 (listed without their own line): notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md; notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md; notes/items/arxiv-org-abs-2605-29442.md
 - notes/items/arxiv-org-abs-2610-17724.md: the verifier's prompt says state is the source of truth and never awards a criterion only because the agent claimed it was done
 - notes/items/arxiv-org-abs-2610-17724.md: stop asking a worker for claims a tool can produce; the launcher records the tip, each check command and its exit code (inferred, unmeasured)
-- notes/items/arxiv-org-abs-2610-28683.md: when agents hold a merge gate's credentials, recompute the control per merge from platform records, never from logs the agents write
 - notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: the agent must run something (tests, build, screenshot diff) and show the output before review, not claim completion
 - notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: guard experiments scored by file state, the hook's own log and the transcript, never the model's summary
 - notes/items/gh-2akouwu-reverify.md: the model proposes, deterministic tools decide; no model claim about a binary counts until a tool has checked it against the artifact
@@ -129,3 +128,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-16 b48: refined with Heal's PR-reviewer benchmark (referee re-runs checks); statement unchanged
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b50: refined with Agentic Rubrics (counted line); statement unchanged
+- 2026-11-16 f-b43: 2610-28683 line removed (verifier b43, log 6203): the same item is the attached technique recompute-merge-control-from-platform; statement unchanged

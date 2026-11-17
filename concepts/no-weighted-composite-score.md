@@ -50,3 +50,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-16 b39: refined with the KiroCrew post; statement unchanged
 - 2026-11-16 b40: benefit-and-tax-per-query (technique) attached from Memory Tax; statement unchanged
 - 2026-11-16 f-b39: Kiro line removed (verifier b39, log 5461): a throughput headline is not a weighted composite; moved to preregister-runs-keep-failures; statement unchanged
+- 2026-11-16 f-fix-b43: correction to the f-b39 History line above (verifier fix-b43, log 6767): the Kiro line could not be placed on preregister-runs-keep-failures (body at its cap, log 6790) and is held only in the log

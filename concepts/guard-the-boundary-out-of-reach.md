@@ -31,12 +31,12 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: pi-cowboy merges agent branches into the main checkout with no review or CI gate (the case to avoid)
 - notes/items/gh-eunomia-bpf-actplane.md: tool-call guards see only a tool's arguments, so a git commit inside an earlier-written script passes; ActPlane holds rules over the whole process tree
 - notes/items/gh-eunomia-bpf-actplane.md: only ActPlane's BPF-LSM hook blocks before an action; its fallback can only report or kill afterwards
-- bound: notes/items/gh-eunomia-bpf-actplane.md: an OS-level guard stays bypassable: a custom git client evades name matching, and attaching late misses earlier history (unmeasured)
+- notes/items/gh-eunomia-bpf-actplane.md: an OS-level guard stays bypassable: a custom git client evades name matching, and attaching late misses earlier history (the case to avoid, unmeasured)
 - notes/items/gh-evilmartians-lefthook.md: any git hook is skipped by push --no-verify, and lefthook adds LEFTHOOK=0, so a hook check stays advisory (unmeasured)
 - notes/items/gh-evilmartians-lefthook.md: lefthook installs hooks through the common git dir so linked worktrees share one hook, and refuses when core.hooksPath is set (inferred)
 - notes/items/gh-k9i-0-ccpocket.md: CC Pocket lets agents push to main without asking; risky changes get only a same-family reviewer subagent (the case to avoid, unmeasured)
 - notes/items/gh-kornysietsma-tool-gate-hook.md: an agent CLI's built-in shell permission rules did not hold against chained commands such as a && b (the case to avoid; unmeasured)
-- notes/items/gh-newren-git-filter-repo.md: a history rewriter refuses unless the repo looks like a fresh clone (one pack, one remote, clean tree, branches equal origin); --force overrides
+- notes/items/gh-newren-git-filter-repo.md: a history rewriter refuses unless the repo looks like a fresh clone; --force overrides, so by this idea it is advisory (the case to avoid)
 - notes/items/gh-pre-commit-pre-commit.md: SKIP and --no-verify make local git hooks advisory, so the contract belongs in the launcher and CI (unmeasured)
 
 - +2 more from lanes b39-b42 (listed without their own line): notes/items/alexitc-com-blog-2026-11-02-trading-speed-for-correctness-with-claude.md (gate opens the PR anyway; avoid); notes/items/arxiv-org-abs-2604-04978.md
@@ -44,6 +44,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: instructions, permission denies and tool hooks only reduce an agent's attempts to skip checks; a required check on merge enforces the result (unmeasured)
 - notes/items/pydevtools-com-handbook-how-to-how-to-stop-ai-agents-from-bypassing-pre-commit-h.md: agents can skip git hooks by --no-verify, -n, SKIP, core.hooksPath, absolute git paths, aliases, scripts or MCP commit tools, so command-pattern denies miss cases (unmeasured)
 
+- notes/items/dev-to-rulestack-claudemd-rule-vs-pretooluse-hook-both-held-5-of-5-then-the-user.md: the hook held, but the agent offered to edit it, and settings hook edits apply mid-session: a guard in reach (the case to avoid)
+- notes/items/gh-betterleaks-betterleaks-issues-347.md: a pre-push hook is skipped by git push --no-verify, so it is advisory, not a hard gate (the case to avoid)
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
 - 2026-11-16 b7: refined with GitHub push protection docs; statement unchanged; server-side enforcement as the positive case
@@ -137,3 +139,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide; statement unchanged
 - 2026-11-16 b48: refined with the pydevtools pre-commit bypass guide (skip routes); statement unchanged
 - 2026-11-16 b49: Implementations line and frozen-acceptance-fields-diff technique from Anthropic's long-running harness post; statement unchanged
+- 2026-11-16 f-b44: rulestack hook-edit offer and betterleaks --no-verify lines added (verifier b44, two missed items); statement unchanged
+- 2026-11-16 f-b45: ActPlane bypass line changed from a bound to the case to avoid (verifier b45, log 6563): a guard the agent can route around is the skippable check the idea warns against; statement unchanged
+- 2026-11-16 f-b46: git-filter-repo line marked skippable (verifier b46, log 6704): the same actor disables the refusal with --force; statement unchanged

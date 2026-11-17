@@ -45,3 +45,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 b44: refined with the each::labs agent-timing post; statement unchanged
 - 2026-11-16 b46: refined with pre-commit; statement unchanged
 - 2026-11-16 b48: refined with the HN agentic-setup thread (neal); statement unchanged
+- 2026-11-16 f-b46: pre-commit line removed (verifier b46, log 6750): a fixer and a person's unstaged changes are not agents, and a restore silently discarding edits is not several agents' choices conflicting; statement unchanged

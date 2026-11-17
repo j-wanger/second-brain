@@ -9,7 +9,7 @@ relations:
   - {to: retry-only-on-the-cause, type: overlaps, why: "shared: a labelled retry keeps a flaky failure from blocking work; differs: this one decides which flaky tests get fixed, that one when a retry is allowed"}
   - {to: fix-the-class-at-a-shared-point, type: supports, why: "a ranked list replaces case-by-case flake fixes with one recurring pass over the worst offenders"}
 ---
-Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, fix the top ones, and contain the rest with labelled retries instead of trying to fix every flaky test.
+Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, and fix the top ones instead of every flaky test; labelled retries alone may not contain the rest.
 
 ## Implementations
 - notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: GitHub set out to manage the inevitability of flaky tests rather than fix all, scored each by failures, branches, developers and deploys affected, and fixed the tail of heavy failers
@@ -31,3 +31,4 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-16 b48: refined with Uber's flaky-tests overhaul post; statement unchanged
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note; statement unchanged
 - 2026-11-16 b48: refined with the Playwright failOnFlakyTests note (ratchet); statement unchanged
+- 2026-11-16 f-b46: statement no longer asserts labelled retries contain the rest (unsigned, minimal rewording), since label-only-flake-list-red-normal is attached as evidence- (verifier b46, log 6734)

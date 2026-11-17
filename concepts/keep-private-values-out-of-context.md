@@ -19,6 +19,8 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/gh-binwiederhier-ntfy.md: a free notification topic is readable by anyone who knows its name, so messages carry a name and state only and the topic URL stays out of the repo (unmeasured)
 - notes/items/gh-jennyzzt-dgm.md: provider API keys pass as environment variables into the container where self-modified code runs; a proxy or scoped key would keep them out (the case to avoid)
 - +4 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold credentials; reference setup inherits all env: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid); notes/items/heal-dev-verification-harness.md (leak-scan recorded fixtures)
+- +3 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold credentials; reference setup inherits all env: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid)
+- notes/items/gh-lemonadesaltbagel-veil.md: audit lines name the token, never the value
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -44,3 +46,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-16 b43: match-identity-terms-by-digest attached from ChromiumOS repohooks; statement unchanged
 - 2026-11-16 f-b40: entry from seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates removed (verifier b40, log 5751): the leak-scan gap is about a project's tool, held as an applies line; statement unchanged
 - 2026-11-16 b48: refined with Heal's verification-harness post, folded into the count line (+3 to +4); statement unchanged
+- 2026-11-16 f-b46: veil audit-line instance added (verifier b46, log 6670), moved from pseudonymize-private-values-in-requests; statement unchanged

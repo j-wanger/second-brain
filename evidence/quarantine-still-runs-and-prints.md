@@ -17,3 +17,4 @@ Run quarantined tests and print them with counts ("2 of 5 failures under quarant
 - 2026-11-16 b40: Sources line from Tian Pan's merge-queue post
 - 2026-11-16 b46: Sources line from Kubernetes' flaky-test policy
 - 2026-11-16 b48: Sources line added from Tian Pan's flaky-tests post
+- 2026-11-16 f-b46: Kubernetes Sources line removed (verifier b46, log 6661): informing jobs support neither printing quarantined failures with counts nor command-only list writes; the fact is already in quarantine-needs-owned-issue

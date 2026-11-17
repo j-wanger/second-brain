@@ -8,10 +8,8 @@ When a model call does work that code, or idle time before the question, could d
 
 ## Ideas
 - answers-code-reads-go-through-typed-tools
-- cap-parallel-agents-at-the-constraint
 - deliver-before-the-human-acts
 - deterministic-baseline-first
-- fan-out-only-for-separable-work
 - gate-only-when-checks-pay
 - match-compute-to-difficulty
 - precompute-before-the-question
@@ -19,6 +17,8 @@ When a model call does work that code, or idle time before the question, could d
 - spend-before-the-run
 
 ## Also relevant
+- cap-parallel-agents-at-the-constraint
+- fan-out-only-for-separable-work
 - retry-only-on-the-cause
 - same-model-swarms-fail-together
 - tool-interface-is-context

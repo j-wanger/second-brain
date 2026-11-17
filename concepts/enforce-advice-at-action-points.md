@@ -39,6 +39,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: conditional instruction blocks are still text the model must judge; a tool that acts is deterministic and preferred (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: asking the agent in AGENTS.md or a skill to run sensors was quite unreliable; a pre-commit hook forces it (anecdote)
 
+- notes/items/arxiv-org-abs-2610-28683.md: of 45 standing corrections at one company, 35 were held as instructions only, 7 partly and 3 by a mechanism (one coder; counts storage form, not repeats; unmeasured)
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
 - 2026-11-15 b3: refined with the always-on agents survey; statement unchanged; a code-only check at the action point
@@ -161,3 +162,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post (conditional blocks); statement unchanged
 - 2026-11-16 b48: refined with Böckeler's harness-engineering article; statement unchanged
+- 2026-11-16 f-b43: 2610-28683 count held as an unmeasured Implementations line (verifier b43, log 6208); the finding standing-corrections-mostly-instructions dropped; statement unchanged

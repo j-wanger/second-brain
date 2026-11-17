@@ -19,6 +19,8 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - notes/items/neurips-cc-virtual-2026-172912.md: check results fed into a judge prompt may anchor it on green, so they are stated as fixed facts and the judge is pointed at what checks cannot read (untested inference)
 - notes/items/arxiv-org-abs-2603-03800.md: a model labels 24 trace features through a forced tool call with a quote per feature; no code check of quotes is described
 - +8 more like these: notes/items/arxiv-org-abs-2609-11028.md (labels, not verdicts); notes/items/gh-meridianlabs-ai-inspect-scout.md, notes/items/gh-metr-inspect-agents.md; notes/items/gh-transluceai-docent.md (unfound spans cut); notes/items/gh-saphan-ai-proven.md; notes/items/gh-google-research-harness2.md; notes/items/arxiv-org-abs-2606-07682.md (unfound quotes rejected); notes/items/arxiv-org-abs-2610-07757.md (quotes grounded)
+- notes/items/arxiv-org-abs-2607-03100.md: fail and warning verdicts must cite evidence_refs paths, and a resolver in code downgrades any that do not resolve; resolving checks form only
+- notes/items/arxiv-org-abs-2607-03100.md: against an earlier pipeline differing in several parts, fail precision rose 23.5% to 41.4% and recall fell 72.7% to 38.7% (descriptive, context only)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -48,3 +50,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-16 b36: quote-locates-line (technique) attached from the ocr repo; statement unchanged
 - 2026-11-16 b43: evidence attached from the Sauron verifier paper; statement unchanged
+- 2026-11-16 f-fix-b43: 2607-03100 entry added as the 9th Implementations line, uncounted (verifier fix-b43, log 6880), and its descriptive pipeline comparison as a context line in place of the dropped finding grounded-judge-traded-recall-for-precision (verifier fix-b43, log 6881); statement unchanged

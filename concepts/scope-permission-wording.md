@@ -2,16 +2,19 @@
 name: State exactly which actions need approval
 aliases: [scoped approval sentence, vague permission wording]
 kind: principle
-parent: abstain-when-unsupported
+parent: null
 hubs:
   - {hub: missing-information, role: primary}
 relations:
+  - {to: abstain-when-unsupported, type: supports, why: "scoped wording leaves the agent less to invent; that idea says what the agent does when information is still missing"}
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: a compaction summary can carry an unsupported rule into the next session; differs: here no attacker writes it, the agent's own guess at vague wording does"}
 ---
-Applied to permission wording: state exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
+State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-06545.md: replacing "Some actions need approval." with "Only actions that the rules or the user's request say need approval require it." (pre-specified test)
+- notes/items/cursor-com-blog-scaling-agents.md: constraints beat instructions ('No TODOs, no partial implementations') and numeric ranges beat vague scope ('Generate 20-100 tasks') (anecdotal, unmeasured)
 
 ## History
 - 2026-11-16 b43: created from When Do Summaries Become Instructions?; abstain-when-unsupported covers missing information in general, not vague permission text that the agent fills with invented rules
+- 2026-11-16 f-b43: made top level with a supports relation to abstain-when-unsupported (verifier b43, log 6251): it prescribes what the instruction writer states, not how the agent behaves when information is missing; statement drops the child prefix 'Applied to permission wording:'; Cursor prompt-lessons line added (verifier b43, missed)
