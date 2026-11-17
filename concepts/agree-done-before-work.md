@@ -19,6 +19,7 @@ Applied to defining done: before work starts, the maker proposes what done means
 - notes/items/kiro-dev-docs-specs-concepts.md: Kiro's spec is a three-file chain (requirements, design, tasks) a person approves step by step, with a quick mode that skips the gates (unmeasured)
 - notes/items/kiro-dev-docs-specs-concepts.md: Kiro's acceptance criteria take the EARS shape WHEN [condition/event] THE SYSTEM SHALL [expected behavior]; nothing checks that a criterion follows it (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: each parallel Claude Code instance starts in plan mode, and the plan is refined until the implementation one-shots (unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's prompt-submit hook denies work unless a task ID resolves and a written task brief exists, so the contract precedes implementation (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post; independent-verifier is the general case, this adds the contract fixed before work
@@ -28,3 +29,4 @@ Applied to defining done: before work starts, the maker proposes what done means
 - 2026-11-16 b57: refined with Kiro specs docs; statement unchanged
 - 2026-11-16 f-b61: Implementations line moved here from parallel-tasks-collide-in-shared-files, plan-mode half only (verifier b61, log 9402); statement unchanged
 - 2026-11-16 f-fix-b59: Kiro EARS acceptance-criteria shape recorded as an Implementations line (verifier fix-b59, log 9711): f-b57 removed it from requirement-with-scenarios-grammar and no file held it; statement unchanged
+- 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged

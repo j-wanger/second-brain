@@ -25,6 +25,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - notes/items/gh-homy-xu-memtrace.md: MemTrace keeps immutable traces in an append-only store; a correction is a new trace with a supersedes link (unmeasured)
 - notes/items/gh-langchain-ai-langmem.md: LangMem's memory manager compresses, patches and deletes memories with no provenance or tombstones (the case to avoid)
 - notes/items/gh-getzep-graphiti.md: Graphiti gives each fact world-time valid and invalid dates, a system-time expiry and source episode ids; supersession sets fields and never deletes (unmeasured here)
+- sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX lets a model choose add, update or delete per memory, falling back to add on an invalid reply; the add path passes no retrieved neighbours (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -51,3 +52,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-16 b53: refined with MemTrace; statement unchanged
 - 2026-11-17 b71: refined with LangMem; statement unchanged
 - 2026-11-17 b71: refined with Graphiti; statement unchanged
+- 2026-11-17 b86: refined with EvoAgentX's memory manager; statement unchanged

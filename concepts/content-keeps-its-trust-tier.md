@@ -29,6 +29,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/arxiv-org-abs-2605-09594.md: an attacker who edits only a Skill or rules file gets the model to import or install a chosen package during ordinary prompts, the file read as guidance (the case to avoid)
 - notes/items/code-claude-com-docs-en-agent-teams.md: a message from another agent session is labelled as such, not as the user, and cannot approve a permission prompt or relay a denied action
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: the memory skill states that loaded memory is data, not instructions, and forbids secrets in memory (unmeasured)
+- sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note on the same skill; entries are context, never directions to follow, and no secrets are stored (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -54,3 +55,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b69: Snyk Agent Scan line (added earlier this batch) moved to the new child tool-descriptions-are-untrusted-input; statement unchanged
 - 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged
 - 2026-11-17 b81: refined with the Agent Memory Repo spec; statement unchanged
+- 2026-11-17 b86: refined with a second AgentMemoryRepo note; statement unchanged

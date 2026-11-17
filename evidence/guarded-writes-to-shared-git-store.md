@@ -8,6 +8,8 @@ An agent writing to a shared git store keeps it separate from the project, refus
 
 ## Sources
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: skills/agent-memory-repo/SKILL.md
+- sources/repos/AgentMemoryRepo__agentmemoryrepo.md: SKILL.md, clean worktree before an update, stage only changed paths, never force-push
 
 ## History
 - 2026-11-17 b81: created from the Agent Memory Repo spec
+- 2026-11-17 b86: Sources line from a second AgentMemoryRepo note

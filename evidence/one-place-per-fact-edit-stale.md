@@ -8,6 +8,8 @@ Keep each fact in one place and link to it from elsewhere; when it goes stale, e
 
 ## Sources
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: SPEC.md rule; unmeasured
+- sources/repos/AgentMemoryRepo__agentmemoryrepo.md: SPEC.md, update or remove stale entries rather than add a contradicting one; unmeasured
 
 ## History
 - 2026-11-17 b81: created from the Agent Memory Repo spec
+- 2026-11-17 b86: Sources line from a second AgentMemoryRepo note

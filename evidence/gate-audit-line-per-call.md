@@ -8,6 +8,8 @@ A tool-call gate appends one JSONL line per call, passthrough included: decision
 
 ## Sources
 - notes/items/gh-kornysietsma-tool-gate-hook.md: tool-gate-hook's auditing module (read in code; unmeasured)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's hooks append guardrail decisions as JSONL; write failures go to stderr and never block enforcement
 
 ## History
 - 2026-11-16 b46: created from tool-gate-hook
+- 2026-11-17 b86: Sources line from the Agile-V repo note

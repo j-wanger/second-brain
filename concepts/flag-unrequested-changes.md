@@ -18,6 +18,7 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - notes/items/gh-hamelsmu-claude-review-loop.md: a whole-project review on every change pushes generic asks unrelated to the change, such as telemetry or an instruction file per folder, driving scope growth and token cost (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build's spec-drift check flags diff files that no acceptance criterion lists; it detects but cannot prevent (unmeasured)
 - notes/items/arxiv-org-abs-2608-00947.md: compare the real diff with the declared files and warn rather than block, since a hard gate on a model's own scope prediction punishes it for finding real work (the note's proposal)
+- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook matches every file-touching call against the allowed paths parsed from the task brief and denies out-of-scope edits (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the MSR '26 study of review themes on agent-authored PRs; the store held findings on unrequested changes (production-misbehavior-prevalence, divergence-types) and a technique (flag-files-outside-target-paths) but no idea stating them
@@ -29,3 +30,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
 - 2026-11-17 b84: refined with the Rel(AI)Build control plane paper; statement unchanged
 - 2026-11-17 b84: refined with Claim Plane; statement unchanged
+- 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged
