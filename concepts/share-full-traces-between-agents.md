@@ -23,6 +23,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - notes/items/cognition-com-blog-multi-agents-working.md: manager agents without codebase context are over-prescriptive and assume children share their state, and children do not report back unless told to (vendor observation, unmeasured)
 - notes/items/arxiv-org-abs-2608-24358.md: what crosses a model boundary is a design variable separate from routing, which only picks the next model; raw, summary and dropped traces were compared
 - notes/items/gh-langchain-ai-deepagents.md: an optional forked subagent replays the parent's compacted history with a preamble saying it is the subagent; without a tool-listing note the model refused to delegate (code comment, unmeasured)
+- notes/items/code-claude-com-docs-en-agent-teams.md: a spawned teammate loads project instructions, MCP servers, skills and the lead's spawn prompt, but not the lead's conversation history
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -38,3 +39,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 b52: refined with Cognition's multi-agents-working post; advisor-gets-forked-context attached; statement unchanged
 - 2026-11-16 b59: refined with The Handoff Tax; raw-trace-hurt-escalation and model-change-disclosure-little-gain (evidence-), raw-trace-helped-downshift and late-requirements-favour-receiver (evidence+) attached; rewording proposed; statement unchanged
 - 2026-11-16 b60: refined with Deep Agents; statement unchanged
+- 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged

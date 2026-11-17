@@ -19,6 +19,7 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
 - notes/items/arxiv-org-abs-2607-13104.md: the survey lists gating expensive model-based evaluations behind cheap invariant checks as an open problem for resource-limited self-improvement (unmeasured)
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: keep lint on agent tests a recorded column, not a hard fail, until it is shown to track mutant kills; a test breaking a style rule can still catch bugs (unmeasured)
+- notes/items/arxiv-org-abs-2405-15842.md: a code-completion cascade accepts a smaller model's answer when its self-test score clears a threshold and escalates otherwise, buying cost-accuracy points from black-box outputs
 
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
@@ -29,3 +30,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-16 f-b62: Implementations line from arXiv 2607.28871, moved from the dropped finding replay-on-buggy-code-cheap (verifier b62, log 9529); statement unchanged
 - 2026-11-16 b67: refined with the self-improving agents survey; statement unchanged
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
+- 2026-11-17 b72: refined with the code-model cascade paper; test-gated-cascade-saved-cost and weak-model-code-and-tests-agreed-wrong (evidence+) attached; statement unchanged

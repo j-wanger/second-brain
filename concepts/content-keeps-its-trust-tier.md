@@ -27,6 +27,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - notes/items/gh-piebald-ai-claude-code-system-prompts.md: the prompt changelog shows summaries later told to count only real user-role turns as user messages (inferred hardening after failures; no failure data shown)
 - notes/items/arxiv-org-abs-2604-03081.md: PoisonedSkills: agents treat code examples in a third-party skill file as trusted reference code, copy them into their output and run them (the case to avoid)
 - notes/items/arxiv-org-abs-2605-09594.md: an attacker who edits only a Skill or rules file gets the model to import or install a chosen package during ordinary prompts, the file read as guidance (the case to avoid)
+- notes/items/code-claude-com-docs-en-agent-teams.md: a message from another agent session is labelled as such, not as the user, and cannot approve a permission prompt or relay a denied action
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -50,3 +51,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-16 b67: refined with PoisonedSkills; statement unchanged
 - 2026-11-16 b67: refined with Trust Me, Import This; statement unchanged
 - 2026-11-17 b69: Snyk Agent Scan line (added earlier this batch) moved to the new child tool-descriptions-are-untrusted-input; statement unchanged
+- 2026-11-17 b72: refined with Claude Code agent teams docs; statement unchanged

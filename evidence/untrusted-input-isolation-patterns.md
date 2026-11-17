@@ -12,8 +12,10 @@ Once untrusted input is read, it must not trigger consequential actions: fix too
 - notes/items/simonwillison-net-2025-jun-16-the-lethal-trifecta.md: design-patterns paper (arXiv:2506.08837): action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute, context-minimization; it accepts general agents are unlikely to get reliable guarantees
 - notes/items/arxiv-org-abs-2506-08837.md: the paper itself, Section 3.1: plan-then-execute, LLM map-reduce with boolean or number outputs, dual LLM with a code orchestrator passing symbols, code-then-execute; no measured numbers
 - notes/items/arxiv-org-abs-2503-18813.md: CaMeL's privileged model writes the plan as code before any tool output; a tool-less quarantined model parses untrusted text into a schema; values carry capabilities, and strict mode taints branches on untrusted data
+- notes/items/gh-google-research-camel-prompt-injection.md: CaMeL: the privileged model sees only the query and tool signatures; a tool-less quarantined model fills a schema the planner chose and raises an error when it lacks information
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post
 - 2026-11-16 b55: Sources line from the design-patterns paper itself; also attached as technique to untrusted-input-cannot-choose-actions
 - 2026-11-17 b71: Sources line from CaMeL
+- 2026-11-17 b72: Sources line from CaMeL

@@ -49,6 +49,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/arxiv-org-abs-2610-31715.md: census of 22,854 popular repos: the median root instruction set is 818 words, p90 3,010 (prevalence and size, not effect)
 - notes/items/anthropic-com-research-components-of-agent-memory.md: the post's keep-injected-context-small advice rests on Claude Code docs (longer files consume more context and reduce adherence; under 200 lines per file), not on its own measurement (unmeasured)
 - bound: notes/items/arxiv-org-abs-2510-05381.md: where pure length costs little, removing loaded text only for its length buys little (inferred)
+- notes/items/gh-gastownhall-beads.md: Beads injects every memory into every session, sorted by key, with no ranking, timestamps or evidence that they help (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -163,3 +164,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-16 b64: unbounded-tool-line-inflated-tokens (evidence+) attached from the CodeHealth token-cost study; statement unchanged
 - 2026-11-17 f-b63: concatenated-merge-bloat-drop detached (verifier b63, log 9819): a single-seed drop that did not reproduce supports nothing here; statement unchanged
 - 2026-11-17 f-b64: file-size-absorbed-health-effect detached (verifier b64, log 9899): per-task file size is not context loaded every turn; statement unchanged
+- 2026-11-17 b72: refined with Beads; statement unchanged

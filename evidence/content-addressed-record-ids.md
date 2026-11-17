@@ -8,6 +8,8 @@ Give each run record an id derived from its content, so ledgers written separate
 
 ## Sources
 - notes/items/radicle-xyz-guides-protocol.md: proposed from Radicle's content-addressed objects; inferred, no ledger conflict on record
+- notes/items/gh-gastownhall-beads.md: Beads issue IDs are a SHA-256 of title, description, creator, time and a nonce, with no central counter, so branches do not collide (unmeasured)
 
 ## History
 - 2026-11-16 b40: created from Radicle's protocol guide
+- 2026-11-17 b72: Sources line from Beads

@@ -37,6 +37,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - notes/items/gh-xiaowu0162-longmemeval.md: memory-benchmark scores across papers are often not comparable: the dataset was re-cleaned, the judge model is configurable, and version and judge go unstated (inferred from README news and judge code)
 - notes/items/arxiv-org-abs-2607-22585.md: the authors treat the harness and model pair as the unit, with tokens per solved task, idle turns and failure classes beside pass rate (unmeasured)
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V lists model, runtime and tool versions as invalidators of a prior check; the note proposes keying stored scores by model, runtime and grader digest (unmeasured)
+- notes/items/epho-io-blog-code-review-agent-in-ci.md: one shared CI review agent instead of each developer's local agent, since local reviews differ by each laptop's memories, skills and credentials (vendor opinion, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -124,3 +125,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 b71: refined with the scaffold-effect paper; statement unchanged; harness-failure-pattern-held-across-models attached
 - 2026-11-17 b71: refined with the Agile-V paper; statement unchanged
+- 2026-11-17 b72: refined with the epho CI review post; statement unchanged

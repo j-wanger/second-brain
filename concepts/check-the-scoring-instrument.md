@@ -192,3 +192,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b70: refined with mutest; statement unchanged
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
 - 2026-11-17 b71: refined with tsDetect; statement unchanged
+- 2026-11-17 b72: regex-scorer-caused-retracted-effect (evidence+) attached from NP-Bench; statement unchanged
+- 2026-11-17 b72: unequal-arms-broke-sequential-error-rate (evidence+) attached from SPRT-z; statement unchanged

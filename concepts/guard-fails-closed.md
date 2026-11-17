@@ -63,6 +63,9 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - bound: notes/items/gh-acoyfellow-write-judge.md: write-judge lets the edit through on no tests, logged out, offline or API failure; the note judges fail-open fine for a user tool but not inside a measured experiment
 - notes/items/arxiv-org-abs-2609-28216.md: Agile-V's contract denies on resolver errors and unknown records, and reuses a prior check only when every invalidator is known unchanged; unknown coverage never counts (design paper, unmeasured)
 - notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime repo passes a level on any one passing test and its stop hook returns allow when the CLI is missing (read in code; the case to avoid)
+- notes/items/gh-aaronontheweb-dotnet-slopwatch.md: in a git worktree nested in its main repo, Slopwatch reports 0 issues and exits 0 so its hook never blocks, while its stats still count every file (open issue; the case to avoid)
+- notes/items/gh-agentclientprotocol-agent-client-protocol.md: approval fails closed: an unknown option id, an unknown outcome, a dismissal or a policy decline all mean not approved, and a cancelled request means the agent must not proceed
+- notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg treats a timeout, an oversized command or an exhausted regex budget as indeterminate, never a clean allow: ask where the client can, otherwise block; an unparseable payload still fails open (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -207,3 +210,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 f-b66: write-judge line made a bound (verifier b66, log 10289): the source says fail-open suits a user tool, a stated condition the 'case to avoid' label dropped; statement unchanged
 - 2026-11-17 b71: refined with the Agile-V paper; statement unchanged
 - 2026-11-17 b71: second line from the Agile-V runtime repo; statement unchanged
+- 2026-11-17 b72: refined with Slopwatch; statement unchanged
+- 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
+- 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged

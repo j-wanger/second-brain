@@ -19,3 +19,10 @@ Defend against injection by construction, not detection: after an agent has read
 ## History
 - 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
 - 2026-11-17 b71: refined with CaMeL; statement unchanged; camel-utility-cost attached
+- notes/items/gh-google-research-camel-prompt-injection.md: CaMeL: a trusted model writes the whole plan as code from the user request alone, untrusted data moves only as values, and each tool call is checked against argument provenance
+- bound: notes/items/gh-google-research-camel-prompt-injection.md: provenance tracked inside an interpreter does not follow data through files, so for coding agents running arbitrary shell commands it is no security boundary; isolation stays at the container (reasoned, untested)
+
+## History
+- 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
+- 2026-11-17 b72: refined with CaMeL; provenance-guarantee-cost-seven-points (evidence+), value-provenance-capabilities, argument-provenance-policy-gate and redact-tainted-error-feedback (technique) attached; statement unchanged
+- 2026-11-17 b72: bound from CaMeL; statement unchanged

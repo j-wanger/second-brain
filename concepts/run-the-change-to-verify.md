@@ -29,3 +29,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-16 b64: reading-missed-selection-boundary-bugs (evidence+) attached from the Zed CI refactor study; statement unchanged
 - 2026-11-16 f-fix-b59: S* Implementations line removed (verifier fix-b59, log 9658): it restated the technique distinguishing-inputs-pairwise-judge and the finding executed-selection-beat-predicted-outputs, both attached here; statement unchanged
 - 2026-11-17 f-b64: reading-missed-selection-boundary-bugs attached as evidence-; 'static review still covers' hedged to 'may cover' (verifier b64, log 9968)
+- 2026-11-17 b72: execution-beat-static-verifier-on-compiled-code (evidence+) attached from Dockerless; statement unchanged

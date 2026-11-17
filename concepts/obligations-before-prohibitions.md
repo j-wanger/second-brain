@@ -26,6 +26,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/gh-zhen-bo-smell-check.md: smell-free tests are not tests that catch bugs; a designer could game smell counts while missing bugs, so bugs caught stays the primary score (unmeasured)
 - notes/items/gh-moonriver0922-dsai6707-pace.md: PACE's no-oracle-leak test flips hidden cells in a copy it then discards, so both policy calls see identical state and the test cannot fail (code reading; the case to avoid)
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: lint agent-written tests before mutant grading for no assertion, conditional or vacuous asserts, focused or skipped tests; a vacuous assert kills nothing (unmeasured)
+- notes/items/arxiv-org-abs-2604-05278.md: a 99.7-100% test compatibility metric shows only that existing tests still pass, not that the new feature works (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -56,3 +57,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b57: refined with smell-check; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b71: refined with eslint-plugin-playwright; statement unchanged
+- 2026-11-17 b72: refined with Spec Kit Agents; statement unchanged

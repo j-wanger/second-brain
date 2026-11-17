@@ -26,6 +26,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - notes/items/letta-com-blog-benchmarking-ai-agent-memory.md: a benchmark prompt carries rules tuned to one dataset, such as date arithmetic from file timestamps, so the comparison partly fits that benchmark (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2610-40758.md: judge a new rule or memory line on an unseen sibling case, not the case that triggered it; handling the trigger is only the practice pass rate (the note's proposal)
 - notes/items/arxiv-org-abs-2310-02407.md: BugFarm's hardness is relative to the model it targets with and was measured on learned detectors, not test suites, so it supports no claim about test writers (the note's judgement)
+- notes/items/arxiv-org-abs-2405-15842.md: gate settings tuned on a 30% validation split keep only Pareto points on cost against pass@1, which are reported on the 70% test split after checking the splits match within 5% greedy accuracy per model
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -76,3 +77,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-16 f-b49: 2306-09896 line moved to refine-to-green-overfits (verifier b49, log 7312); statement unchanged
 - 2026-11-16 b61: refined with Letta's LoCoMo post; statement unchanged
 - 2026-11-17 b69: refined with BugFarm; statement unchanged
+- 2026-11-17 b72: refined with the code-model cascade paper; statement unchanged

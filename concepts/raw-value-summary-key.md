@@ -45,3 +45,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-16 b64: memory-systems-differ-in-coverage (evidence+) attached from the RAW-RAG paper note; statement unchanged
 - 2026-11-17 b69: refined with the LongMemEval repo; statement unchanged
 - 2026-11-17 f-b64: bound from the RAW-RAG paper (verifier b64, missed item): the authors' stated limit that state reconstruction depends on reader strength; statement unchanged
+- 2026-11-17 b72: governed-cards-beat-raw-fix-records (evidence-) attached from MemGovern; statement unchanged

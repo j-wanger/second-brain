@@ -33,6 +33,8 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc's adversarial review returns a strict JSON schema: verdict approve or needs-attention, findings with severity, file, line range, confidence and recommendation, no additional properties
 - notes/items/anthropic-com-engineering-managed-agents.md: every run ends with a typed stop_reason, and every outcome check with an enum (satisfied, needs_revision, max_iterations_reached, failed, interrupted), never a parsed sentence (unmeasured)
 - notes/items/gh-smtg-ai-claude-squad.md: Claude Squad reads agent state by scraping the terminal and sends prompts as keystrokes with a 100 ms sleep; the note prefers the agent's RPC mode (the case to avoid, unmeasured)
+- notes/items/gh-langchain-ai-agent-inbox.md: a paused agent declares which decisions it allows (accept, edit, respond, ignore) and the human returns one typed {type, args} record the agent branches on (unmeasured)
+- notes/items/gh-langchain-ai-agent-inbox.md: agent-inbox guesses among several payload shapes and degrades silently, and turns every edited argument into a string the agent must re-parse; reject unknown shapes and keep JSON types instead (the case to avoid)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -92,3 +94,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-16 b60: refined with 12-Factor Agents; statement unchanged
 - 2026-11-16 b64: refined with Anthropic's Managed Agents post; statement unchanged
 - 2026-11-16 b69: refined with Claude Squad; statement unchanged
+- 2026-11-17 b72: typed-approval-subject (technique) attached from the Agent Client Protocol spec; statement unchanged
+- 2026-11-17 b72: refined with agent-inbox; statement unchanged
+- 2026-11-17 b72: refined with agent-inbox; statement unchanged

@@ -35,6 +35,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/arxiv-org-abs-2511-12884.md: start with mechanical context rules whose adherence code can count; an indent rule's violating lines fell from 60.8% to 11.0% (two cases, no control)
 - notes/items/gh-chenyi6758-source-mutest.md: mutest's optional model judge of each generated test runs before the empirical check that decides the same question deterministically and for free (the case to avoid; unmeasured)
 - notes/items/gh-getzep-graphiti.md: Graphiti's model returns indices of duplicate and contradicted facts from lists it was shown; code bounds-checks them and applies the date rule for the write; a regex guard, not another prompt, fixes future-tense dates (read in code)
+- notes/items/arxiv-org-abs-2606-28436.md: Dockerless needs a reference patch and trails execution on compiled languages; the note judges AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
+- notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -166,3 +168,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-b65: flake-history-rule-matched-classifier attached as evidence+ (verifier b65, log 10000); statement unchanged
 - 2026-11-17 f-b66: write-judge line removed (verifier b66, log 10293): the same inference is in test-weakening-judge-mimics-rule's statement and Sources line on this idea; statement unchanged
 - 2026-11-17 b71: refined with Graphiti; statement unchanged; dedup-ladder-model-last attached
+- 2026-11-17 b72: refined with Dockerless; reference-judge-matched-execution-training (evidence-) and execution-beat-static-verifier-on-compiled-code (evidence+) attached; statement unchanged
+- 2026-11-17 b72: refined with the epho CI review post; statement unchanged

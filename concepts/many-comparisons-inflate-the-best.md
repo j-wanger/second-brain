@@ -59,3 +59,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
 - 2026-11-16 b68: refined with agent-eval; statement unchanged
 - 2026-11-17 b68: refined with PACE; statement unchanged
+- 2026-11-17 b72: wald-two-boundary-stop (technique), sequential-futility-test-kept-error-saved-sample and sequential-sign-test-fewer-pairs (evidence+) attached from SPRT-z; statement unchanged

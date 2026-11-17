@@ -85,3 +85,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-16 f-b59: arXiv 2609.20804 Implementations line keeps only the design framing (verifier b59, log 9089): its result clause restated three attached findings, storing them twice
 - 2026-11-16 f-b61: overlaps relation to record-why-each-instruction-exists (verifier b61, log 9413); statement unchanged
 - 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged
+- 2026-11-17 b72: fix-cards-raised-every-backbone (evidence+) attached from MemGovern; statement unchanged

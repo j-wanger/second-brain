@@ -20,3 +20,4 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 - 2026-11-16 b63: agentic-pack-beat-rerank-rag (evidence+) attached from the progressive-disclosure paper; statement unchanged
 - 2026-11-16 b63: agents-favour-read-and-keyword-search (evidence+) attached from Sourcegraph's large-codebase post; statement unchanged
 - 2026-11-16 f-b61: first Letta Implementations line removed (verifier b61, log 9373): it restated the measured claim already stored as file-search-agent-locomo-74; statement unchanged
+- 2026-11-17 b72: agentic-card-search-beat-one-shot-rag (evidence+) attached from MemGovern; statement unchanged
