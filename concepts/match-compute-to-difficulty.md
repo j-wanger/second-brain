@@ -18,6 +18,7 @@ The best way to spend extra inference compute (parallel samples, search against 
 - notes/items/arxiv-org-abs-2607-19338.md: CodeRescue chooses per failure among repair from the error, a different-approach restart and escalation to a stronger model, rather than always escalating (paper withdrawn)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: a planner model picks the implementation model and escalates to a stronger one when the agent struggles (unmeasured)
 - notes/items/arxiv-org-abs-2604-07494.md: Triage proposes routing each software task to a model tier by a precomputed code-health score, the worst touched file deciding, erring toward the expensive tier (proposal, no results)
+- notes/items/gh-aaif-goose-goose.md: goose's lead/worker cascade let a strong model plan the first turns, a cheaper one execute, and the strong one return after repeated failures; it was removed about eight months later with no stated reason or measured win
 
 ## History
 - 2026-11-16 b16: created from Snell et al. on test-time compute; no idea covered choosing a compute strategy per task
@@ -35,3 +36,5 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 f-fix-b63: search-strategies-no-difference-mle attached as evidence- (verifier fix-b63, log 10365): the choice of search method made no significant difference; statement unchanged
 - 2026-11-17 b72: small-siblings-cover-large-model-solves (evidence+) attached from the code-model cascade paper; statement unchanged
 - 2026-11-17 b74: small-model-learned-when-to-ask (evidence+) and ask-expert-tool (technique) attached from SWE-Protege; statement unchanged
+- 2026-11-17 b75: child route-on-early-turn-evidence created from SWE-Router; statement unchanged
+- 2026-11-17 b75: refined with goose; statement unchanged

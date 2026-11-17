@@ -10,6 +10,7 @@ relations:
   - {to: verbal-reflection-on-failure, type: supports, why: bounds when reflection helps}
   - {to: induce-routines-from-successes, type: supports, why: induction is only as good as its success label}
   - {to: debug-from-runtime-facts, type: supports, why: "child: runtime values per executed block are the outside signal for debugging"}
+  - {to: unverified-trajectories-still-teach, type: contrasts, why: "a student fine-tuned on weakly checked teacher runs did about as well, at small scale; this idea covers an agent learning from its own runs"}
 ---
 When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.
 
@@ -80,3 +81,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 f-b65: refined with the silent semantic failures preprint (verifier b65, missed item): resume with evidence, not a nudge; statement unchanged
 - 2026-11-17 b71: refined with LangMem; statement unchanged
 - 2026-11-17 b74: same-model-companion-no-effect and companions-hurt-loop-prone-task attached as evidence+ from the Cognitive Companion paper; statement unchanged
+- 2026-11-17 b75: contrasts relation to unverified-trajectories-still-teach added (SERA); statement unchanged

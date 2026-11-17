@@ -8,6 +8,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 
 ## Ideas
 - cap-parallel-agents-at-the-constraint
+- concurrent-agents-conflict-through-reads
 - deliver-messages-when-agent-idle
 - fan-out-only-for-separable-work
 - merge-gate-placement-by-merge-rate

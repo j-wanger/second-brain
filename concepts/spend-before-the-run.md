@@ -34,3 +34,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-16 f-b51: Fail-Fast, Restart-Smart Implementations line removed (verifier b51, log 7749): the technique opt-in-diff-overlay-restart already carries it; statement unchanged
 - 2026-11-16 b67: refined with StopLoss; statement unchanged
 - 2026-11-17 f-b67: StopLoss line moved to early-stop-pays-above-break-even (verifier b67, log 10509), and self-called-impossible-stop-replayed, stop-monitor-caught-few-failures and stop-threshold-did-not-transfer detached (verifier b67, logs 10500, 10512, 10514): no cold-restart arm, so they do not test this statement; statement unchanged
+- 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged

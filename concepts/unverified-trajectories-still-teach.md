@@ -1,0 +1,19 @@
+---
+name: Unverified agent trajectories can still teach a fine-tuned model
+aliases: [soft verification, verification-free SFT data, noisy imitation data]
+kind: tradeoff
+parent: null
+hubs:
+  - {hub: unchecked-verdicts, role: primary}
+relations:
+  - {to: self-correction-needs-external-signal, type: contrasts, why: "that one says unchecked labels poison what an agent learns from its own runs; here a student fine-tuned on weakly checked teacher runs did about as well"}
+---
+For a coding agent's fine-tuning data, trajectories kept with weak or no verification taught about as well as strictly filtered ones, at small scale. This says nothing about scorers that select or grade, where a weaker check adds noise.
+
+## Implementations
+- notes/items/gh-allenai-sera.md: SERA keeps teacher trajectories by patch agreement between two rollouts, with no tests run anywhere
+- bound: notes/items/gh-allenai-sera.md: patch agreement used as a gate would reward copying the same edit and punish legitimate alternative fixes (inferred)
+
+## History
+- 2026-11-17 b75: created from SERA; no idea covered how much verification fine-tuning data needs
+- 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged

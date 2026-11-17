@@ -30,6 +30,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - notes/items/gh-metr-eval-analysis-public.md: METR fits each model on its own, so its intervals ignore the pairing and run too wide on a difference; the note wants a paired interval on effect size beside the sign test that selects (inferred, unmeasured)
 - notes/items/gh-mohsenhariri-scorio.md: scorio ranks models from posteriors computed one model at a time, ignoring that compared systems face the same items, so a paired test is stronger (inferred, unmeasured)
 - notes/items/gh-sambowyer-bayes-evals.md: when variants face the same items, comparing them as independent throws away the pairing that makes small n workable (unmeasured)
+- notes/items/gh-allenai-sera.md: running an agent twice under one configuration and measuring line recall between the two patches could flag configurations that make it erratic, as a diagnostic, never a grade (inferred, untested)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -128,3 +129,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
 - 2026-11-17 f-b63: GEPA merge diagnostic Implementations line removed (verifier b63, log 9813): the same observation is attached as merge-config-winners-within-seed-noise; statement unchanged
 - 2026-11-17 b74: repetition-cut-from-one-prompt attached as evidence+ from the Cognitive Companion paper; statement unchanged
+- 2026-11-17 b75: refined with SERA; statement unchanged
+- 2026-11-17 b75: evidence attached from the SERA paper; statement unchanged

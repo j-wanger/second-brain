@@ -27,3 +27,4 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - 2026-11-16 b54: agent-works-on-private-clone (technique) attached from Docker's microVM sandboxes post; statement unchanged
 - 2026-11-16 b63: refined with apple/container; statement unchanged
 - 2026-11-16 b64: refined with the Betterleaks code study; statement unchanged
+- 2026-11-17 b75: evidence attached from revdiff; statement unchanged

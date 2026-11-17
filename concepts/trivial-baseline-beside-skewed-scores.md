@@ -7,6 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: deterministic-baseline-first, type: supports, why: "the trivial rule is the first baseline a model step must beat"}
+  - {to: failure-prediction-needs-outcome-labels, type: supports, why: "a label-free run monitor's precision where most runs fail is the trivial answer's precision"}
 ---
 When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate.
 
@@ -21,3 +22,4 @@ When one label dominates the data, a classifier can score high accuracy or F1 by
 - 2026-11-16 b20: refined with the Chromium execution-failure flakiness paper; precise-flake-classifier-missed-faults (evidence+) attached; statement unchanged
 - 2026-11-16 f-b20: Chromium flakiness Implementations line removed (verifier b20, log 2390: it duplicated precise-flake-classifier-missed-faults and the paper prints no trivial baseline); report-rare-class-miss-rate (technique) attached; statement unchanged
 - 2026-11-17 f-b65: flake-history-rule-matched-classifier detached, moved to deterministic-baseline-first (verifier b65, log 10000); statement unchanged
+- 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged

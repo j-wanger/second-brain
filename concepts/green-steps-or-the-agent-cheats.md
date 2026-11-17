@@ -13,6 +13,7 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 ## Implementations
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: Beck watches intermediate results for loops, unrequested functionality and disabled or deleted tests, and intervenes (unmeasured)
 - notes/items/arxiv-org-abs-2608-29460.md: escalation-channel study: agents hack tests mostly when the test setup itself is broken, so no honest path to a pass exists
+- notes/items/gh-tranhuuhuy297-narc.md: agents pushed to turn a build green skip tests, delete assertions, loosen matchers, add '|| true' in CI or lower coverage thresholds; narc flags these from the diff (stated motive, unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"; no idea covers the stuck-agent cause of cheating or the small-step remedy; hub fit is loose (closest unchecked-verdicts)
@@ -22,3 +23,5 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - 2026-11-16 b46: refined with RepoPilot; statement unchanged
 - 2026-11-16 f-b46: RepoPilot line removed (verifier b46, log 6703): a weakening detector does not realize a path of green steps; now the technique list-check-weakenings-for-reviewer on independent-verifier, whose body has no counted room for a line; statement unchanged
 - 2026-11-16 b52: refined with the escalation-channel paper; statement unchanged
+- 2026-11-17 b75: evidence attached from the agent-versus-human testing PR study; statement unchanged
+- 2026-11-17 b75: refined with narc; statement unchanged

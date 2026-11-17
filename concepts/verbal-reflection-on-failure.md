@@ -55,3 +55,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-16 b61: refined with Manus's context-engineering post; statement unchanged
 - 2026-11-16 f-b61: Manus Implementations line removed (verifier b61, log 9394): keeping the raw failure trace with no written diagnosis is the alternative this idea argues against, not an instance; statement unchanged
 - 2026-11-16 b67: refined with Qodo Cover; statement unchanged
+- 2026-11-17 b75: evidence attached from ExLabel; statement unchanged

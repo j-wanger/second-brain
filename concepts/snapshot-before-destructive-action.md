@@ -19,3 +19,4 @@ Before an action that discards current work, such as a restore that resets the b
 - 2026-11-16 f-b46: created (verifier b46, log 6742): the resolver's store_gap said no idea covers making a destructive action reversible by snapshotting first, which makes it new; the pi-hooks instance held here as an Implementations line and the technique checkpoint-before-restore dropped, since the idea now states it
 - 2026-11-16 b63: refined with nono; statement unchanged
 - 2026-11-16 b69: refined with Claude Squad; statement unchanged
+- 2026-11-17 b75: three-phase-undoable-tools attached from CoAgent; statement unchanged

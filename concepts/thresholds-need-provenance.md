@@ -12,6 +12,10 @@ Do not take a grader's or detector's thresholds as truth: a constant chosen with
 
 ## Implementations
 - notes/items/gh-arieslab-jnose.md: JNose's Verbose Test threshold of 30 statements and duplication at 3 statements are chosen constants with no measurement shown in the code (unmeasured)
+- notes/items/gh-gmatht-pi-deadloop.md: of six hand-tuned loop detectors (Jaccard 0.85 over 4 turns, 10 repeated paragraphs), keep only the exact ones: identical call with full arguments, same path re-read with no edit between (unmeasured judgement)
 
 ## History
 - 2026-11-17 f-b70: created (verifier b70, log 10850): b70's store_gap said no idea states that a grader's thresholds need a measured basis before reuse, which makes the outcome new; the JNose line moved here from check-the-scoring-instrument
+- 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged
+- 2026-11-17 b75: evidence attached from goose; statement unchanged
+- 2026-11-17 b75: refined with pi-deadloop; statement unchanged

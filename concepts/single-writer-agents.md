@@ -10,6 +10,7 @@ relations:
   - {to: share-full-traces-between-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one keeps a single writer, that one passes the earlier decisions along"}
   - {to: independent-verifier, type: supports, why: "a reviewer that adds findings but never edits is an extra agent contributing intelligence, not actions"}
   - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: parallel writers conflict; differs: that one is separate tasks on one repository, this one several agents on one task"}
+  - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: concurrent writers break each other's assumptions; differs: this one keeps one writer, that one orders several writers by rank"}
 ---
 When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.
 
@@ -54,3 +55,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-16 f-b47: overlaps relation to deliver-messages-when-agent-idle mirrored (verifier b47, log 6989); statement unchanged
 - 2026-11-17 b68: refined with LangGraph; statement unchanged
 - 2026-11-17 b73: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b75: overlaps relation to concurrent-agents-conflict-through-reads added; statement unchanged

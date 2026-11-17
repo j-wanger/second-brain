@@ -83,3 +83,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b74: refined with the SWE-bench Verified patch audit; static-quality-deltas-tiny-per-line attached as evidence- (single patches, diluted measure); statement unchanged
 - 2026-11-17 b74: refined with the agent PR redundancy study; agent-human-pr-metrics-similar attached as evidence-; statement unchanged
 - 2026-11-17 b74: refined with the AI commit debt study; ai-commits-introduced-issues, ai-issues-survive-at-head (evidence+) and ai-commits-net-issue-balance (evidence+ and evidence-: smells fixed about as often as added) attached; statement unchanged
+- 2026-11-17 b75: evidence attached from the agent-versus-human testing PR study; statement unchanged

@@ -169,3 +169,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b74: refined with claude-code-lean-agents; subagent-inherited-context-131k-vs-7k and dispatch-hook-nudges-lean-subagent attached; statement unchanged
 - 2026-11-17 b74: agent-intrinsic-complexity (technique) attached from Lita; statement unchanged
 - 2026-11-17 b74: compressed-graph-json-scored-lower attached as evidence- from RIG (weak: a code comment); statement unchanged, no proposal, since it limits how context is shrunk, not that it stays small
+- 2026-11-17 b75: read-few-short-ranges-no-reread attached from FastContext; statement unchanged
+- 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged

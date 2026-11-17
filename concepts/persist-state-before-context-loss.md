@@ -92,3 +92,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b72: refined with Beads; statement unchanged
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
 - 2026-11-17 b74: refined with the Claude memory tool docs; statement unchanged
+- 2026-11-17 b75: evidence attached from goose; statement unchanged
+- 2026-11-17 b75: evidence attached from Posthorse; statement unchanged

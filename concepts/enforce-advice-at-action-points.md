@@ -244,3 +244,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged
 - 2026-11-17 b74: refined with Agent-C; runtime-ordering-check-raised-conformance and deny-resample-then-explain attached; statement unchanged
 - 2026-11-17 f-b67: SICA overseer line added (verifier b67, log 10440), moved from the Sources of async-observer-injects-guidance, whose statement it does not support; statement unchanged
+- 2026-11-17 b75: evidence attached from narc; statement unchanged
+- 2026-11-17 b75: evidence attached from revdiff; statement unchanged

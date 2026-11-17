@@ -41,6 +41,9 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - notes/items/arxiv-org-abs-2605-11495.md: Hedwig denies an edit with a reason to narrow it and defers to the human after 2 denials per session and file (unmeasured)
 - notes/items/arxiv-org-abs-2604-13759.md: a degradation monitor should stay quiet while work progresses, fire on a deterministic event rather than a periodic model check, and nudge before it kills the run (the note's reading, unmeasured)
 - notes/items/gh-tiann-hapi.md: HAPI's PR follow-through wait window, round cap of 100 and stop conditions live only in AGENTS.md text the agent reads (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2608-23670.md: a counter of repeated identical test failures can flag a stuck builder without a trace automaton (inferred)
+- notes/items/developers-googleblog-com-en-meet-jules-sharpest-critic-and-most-valuable-ally.md: Jules lets its critic review again until no further issues remain, with no round cap; a model asked for problems tends to find some, so the loop can churn a correct patch (the case to avoid, unmeasured)
+- notes/items/gh-umputun-revdiff.md: revdiff's loop policy (stop after a review with no annotations, rerun only after files changed) lives in prompt guidelines, not code (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -125,3 +128,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b74: base-command-loop-detector (technique) attached from SWE-Protege; statement unchanged
 - 2026-11-17 b74: refined with the Cognitive Companion note; monitor-intervention-modes attached; statement unchanged
 - 2026-11-17 f-b69: HAPI line added (verifier b69, log 10702), replacing the dropped technique bounded-pr-follow-through; statement unchanged
+- 2026-11-17 b75: refined with the agent-trace automata paper; statement unchanged
+- 2026-11-17 b75: refined with the Jules critic post; statement unchanged
+- 2026-11-17 b75: evidence attached from pi-deadloop; statement unchanged
+- 2026-11-17 b75: refined with revdiff; statement unchanged
