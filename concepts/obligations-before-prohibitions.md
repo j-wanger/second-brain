@@ -23,6 +23,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2610-06193.md: report a trigger rate beside each rule-compliance rate, since agents that do less work trigger fewer rules (unmeasured)
 - notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: one goal metric (P75 time in review) paired with one guardrail (eyeball time), because speed can come from less scrutiny
 - notes/items/arxiv-org-abs-2603-17973.md: TDAD: coding agents are scored on whether they resolve the issue, so pass-to-pass regressions are measured as the guard beside resolution
+- notes/items/gh-zhen-bo-smell-check.md: smell-free tests are not tests that catch bugs; a designer could game smell counts while missing bugs, so bugs caught stays the primary score (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -50,3 +51,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-16 b51: refined with TDAD; impacted-test-feedback-cut-regressions (evidence+) attached; statement unchanged
 - 2026-11-16 b52: evidence attached from LibraryDesignBench; statement unchanged
 - 2026-11-16 b54: lint-tests-that-check-nothing (technique) attached from eslint-plugin-jest; statement unchanged
+- 2026-11-16 b57: refined with smell-check; statement unchanged

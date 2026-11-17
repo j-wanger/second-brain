@@ -8,6 +8,8 @@ Instead of compacting a long session, gather the needed context in a separate se
 
 ## Sources
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: the author's own workflow; unmeasured
+- notes/items/gh-humanlayer-humanlayer.md: each RPI phase writes one numbered artifact and the next phase starts a new session reading only that file (compaction as artifact plus fresh context, inferred by the note author)
 
 ## History
 - 2026-11-16 b39: created from the pi post
+- 2026-11-16 b57: Sources line from HumanLayer RPI

@@ -39,6 +39,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/arxiv-org-abs-2609-22220.md: the KernelBench checker study scores each checking protocol by the share of 7,384 witnessed mutants it kills, so a patch to the checker is priced, not asserted
 - notes/items/arxiv-org-abs-2610-15964.md: mutation-optimised tests pin incidental details (separators, defaults, exception type), which the note gives as the cause of 4% false alarms on behaviour-preserving rewrites (unmeasured)
 - notes/items/gh-ast-grep-ast-grep.md: each ast-grep lint rule ships a test file of valid code it must not fire on and invalid code it must fire on, plus snapshots (unmeasured)
+- notes/items/kiro-dev-docs-specs-concepts.md: Kiro's docs warn that generated property tests are not proof: a weak property can pass while the behaviour is still wrong (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -186,3 +187,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-16 b56: refined with the KernelBench checker study; findings attached; statement unchanged
 - 2026-11-16 b56: refined with TeSearch; statement unchanged
 - 2026-11-16 b56: refined with ast-grep; statement unchanged
+- 2026-11-16 b57: refined with Kiro specs docs; statement unchanged

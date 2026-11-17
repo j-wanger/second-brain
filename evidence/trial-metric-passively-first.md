@@ -13,3 +13,8 @@ Before making a cheap metric a search target, compute it passively on existing r
 ## History
 - 2026-11-16 b28: created, from Descartes
 - 2026-11-16 b55: Sources line added, from the test-smell census note
+- notes/items/gh-kucherenko-jscpd.md: the jscpd note's plan: report a deterministic clone count first, and promote it to selection pressure or a gate only if it varies across agents and correlates with outcomes (proposed)
+
+## History
+- 2026-11-16 b28: created, from Descartes
+- 2026-11-16 b57: Sources line from jscpd

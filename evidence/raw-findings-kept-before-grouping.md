@@ -8,6 +8,8 @@ Write every raw reviewer finding to a triage file before any deduplication; reje
 
 ## Sources
 - notes/items/gh-bmad-code-org-bmad-method.md: BMAD-METHOD step-03-triage.md; prompt text only, unmeasured
+- notes/items/gh-zhen-bo-smell-check.md: dismissed audit findings keep a removal reason in the finding schema, so the auditor can be audited
 
 ## History
 - 2026-11-16 b45: created from BMAD-METHOD
+- 2026-11-16 b57: Sources line from smell-check

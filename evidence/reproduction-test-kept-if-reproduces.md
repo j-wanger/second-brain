@@ -8,6 +8,8 @@ Generate reproduction tests from the issue as scripts that print reproduced, res
 
 ## Sources
 - notes/items/arxiv-org-abs-2407-01489.md: section 3.3, generate_reproduction_tests.py
+- notes/items/gh-openautocoder-agentless.md: repo study: 40 scripts sampled from the issue text alone; kept only if output contains Issue reproduced and neither other string (run_tests.py)
 
 ## History
 - 2026-11-16 b49: created from Agentless
+- 2026-11-16 b57: Sources line from the Agentless repo study

@@ -29,6 +29,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - notes/items/gh-reticlehq-reticle.md: its spec makes a negative control mandatory (form not given)
 - notes/items/arxiv-org-abs-2509-01494.md: SWR-Bench's evaluate() silently drops instances when the judge fails three times, shrinking the denominator with no warning (the case to avoid)
 - notes/items/arxiv-org-abs-2509-01494.md: the SWR-Bench judge sees the human review thread, so it may favour reviews that sound like it (inferred, unmeasured)
+- notes/items/gh-openautocoder-agentless.md: a test's printed outcome strings are matched by substring, so one test can print all three at once; the other-patterns check only partly guards it (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -165,3 +166,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-16 b52: evidence attached from Foresight-SWE; statement unchanged
 - 2026-11-16 f-b47: refined with the reticle study (verifier b47, log 6960: the b47 line was logged but never written); statement unchanged
 - 2026-11-16 b55: refined, two Implementations lines from SWR-Bench
+- 2026-11-16 b57: refined with the Agentless repo study; statement unchanged

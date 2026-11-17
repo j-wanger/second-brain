@@ -15,6 +15,7 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - notes/items/doi-org-10-1145-3476105.md: the note author, reading the flaky-test survey, advises condition waits over longer bounds or more reruns (unmeasured; the survey's cause shares and repairs are attached as findings)
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: from the 2021 post: reproduce a flaky test alone and under CPU stress, repeated, on the failing OS, before and after the fix; a static check bans timed waits in tests
 - notes/items/arxiv-org-abs-2603-25226.md: web test agents mistook transient rendering delays and async updates for failures, tied to rarely using the wait tool; the prompt called any deviation a FAIL with no waiting rule (authors' trace reading, unmeasured)
+- bound: notes/items/gh-testing-library-dom-testing-library.md: a polling wait on a condition with a default timeout can still hide timing bugs, so a grader needs deterministic timing rather than a condition wait (the note's opinion, unmeasured)
 
 ## History
 - 2026-11-16 f-b35: created (verifier b35, log 4795): no idea covered tests that wait on time instead of the produced state; time-bound-measures-the-platform holds only process launches; async-wait-leads-flake-causes moved here
@@ -25,3 +26,4 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-16 f-b43: guessed sub-agent timeout line moved here from fan-out-only-for-separable-work (verifier b43, log 6187); statement unchanged
 - 2026-11-16 f-fix-b47: 2610-10263 sub-agent timeout line removed (verifier fix-b47, log 7541): out of the idea's scope; statement unchanged
 - 2026-11-16 b55: refined, Implementations line from WebTestBench
+- 2026-11-16 b57: bound from DOM Testing Library; statement unchanged

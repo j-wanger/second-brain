@@ -29,6 +29,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: task docs live in separate files listed in the root with one-line descriptions; file:line pointers replace pasted snippets, which go stale (unmeasured)
 - notes/items/aider-chat-2023-10-22-repomap-html.md: aider's repo map shows full text only for files being edited and a signature-only skeleton of the code they call, within a fixed token budget, since the model needs a subsystem's API, not its body (unmeasured)
 - notes/items/gh-ast-grep-ast-grep.md: ast-grep outline lists a file's top-level symbols and signatures, with views from names to expanded and JSON output, stopping at items and members (unmeasured)
+- notes/items/gh-zhen-bo-smell-check.md: an audit skill keeps an 80-line procedure file and loads rule detail from reference files only when the enabled rules need it (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -75,3 +76,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-16 b48: refined with HumanLayer's CLAUDE.md post; statement unchanged
 - 2026-11-16 b54: refined with aider's repository-map post; ranked-signature-repo-map (technique) attached; statement unchanged
 - 2026-11-16 b56: refined with ast-grep; statement unchanged
+- 2026-11-16 b57: refined with smell-check; statement unchanged

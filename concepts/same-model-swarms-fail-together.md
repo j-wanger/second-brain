@@ -15,7 +15,9 @@ Many copies of one model acting together fail in correlated ways: they make the 
 
 ## Implementations
 - notes/items/anthropic-com-research-multiagent-systems.md: the authors note two opposite epistemic pulls in agent groups, too much trust in one possibly lying source and too much deference to consensus (unmeasured)
+- notes/items/gh-openautocoder-agentless.md: a majority vote over one model's samples rewards common answers, not correct ones; a shared blind spot locks in the shared error (inferred, unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's multi-agent systems survey; no idea covered correlated failure of same-model swarms
 - 2026-11-16 b54: many-same-lineage-reviewers-missed (evidence+) attached from Surge AI's harness benchmark; statement unchanged
+- 2026-11-16 b57: refined with the Agentless repo study; statement unchanged

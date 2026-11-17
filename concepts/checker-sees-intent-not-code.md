@@ -30,6 +30,11 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - notes/items/arxiv-org-abs-2610-34487.md: a property-test writer that saw a failure narrowed its generator until the failure left the final test; in the torch.fft.ifftshift case only the report kept it (the case to avoid)
 - bound: notes/items/arxiv-org-abs-2610-34487.md: low observability: a documented property the program's output does not reveal cannot be tested from intent alone
 - notes/items/engineering-fb-com-2025-09-30-security-llms-are-the-key-to-mutation-testing-and-.md: the post names the current-code oracle as ACH's central open problem: its hardening tests guard future regressions but cannot catch faults already present, which needs a real oracle
+- notes/items/gh-dubzzz-fast-check.md: fast-check's test-writing skill warns against a property that reimplements the module's algorithm; such a property is not test design (unmeasured)
+- notes/items/gh-githubnext-testpilot.md: coverage of tests that pass against the real implementation, as a success measure, rewards tests that bless current behaviour, bugs included (unmeasured)
+- notes/items/gh-sohailtsm-requirements-as-the-oracle.md: a test-refinement loop that sees what a buggy service returned rewrites its expectations to the buggy output, which the authors call bug adaptation
+- notes/items/gh-testing-library-dom-testing-library.md: tests that reach into internals break on every refactor and still miss real bugs, so queries touch only what a user can perceive (unmeasured)
+- notes/items/neurips-cc-virtual-2026-171477.md: spec-driven property testing: properties derived from the implementation inherit its choices and test what the code does, not what it should do (abstract only)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -68,3 +73,8 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-16 b55: refined, Implementations line from TrickCatcher
 - 2026-11-16 b56: refined and bounded with the property-test writers study; properties-mostly-from-docs attached; statement unchanged
 - 2026-11-16 b56: refined with Meta's mutation-testing post; statement unchanged
+- 2026-11-16 b57: refined with fast-check; statement unchanged
+- 2026-11-16 b57: refined with the TestPilot repo study; statement unchanged
+- 2026-11-16 b57: refined with requirements-as-the-oracle; statement unchanged
+- 2026-11-16 b57: refined with DOM Testing Library; statement unchanged
+- 2026-11-16 b57: refined with Spec-Driven PBT; statement unchanged

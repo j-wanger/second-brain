@@ -8,6 +8,8 @@ Start with a minimal prompt (the signature); after each weak result, push refine
 
 ## Sources
 - notes/items/arxiv-org-abs-2302-06527.md: generateTests.ts worklist and refiners; snippet matching by name is ambiguous
+- notes/items/gh-githubnext-testpilot.md: repo study: each prompt records parent prompt, test id and refiner name; the worklist dedups by assembled prompt text and the error retry fires once
 
 ## History
 - 2026-11-16 b54: created from TestPilot
+- 2026-11-16 b57: Sources line from the TestPilot repo study
