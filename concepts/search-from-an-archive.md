@@ -27,6 +27,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - notes/items/arxiv-org-abs-2604-11088.md: because rule effects were non-additive, one-change variants from a champion can mislead; keep the archive and test promising pairs together now and then (unmeasured)
 - notes/items/arxiv-org-abs-2504-15228.md: SICA has the single best agent so far edit the next one; its authors report early ideas anchoring later ones and bad ideas being expensive (unmeasured)
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX's MAP-Elites optimizer samples a random config 20% of the time or changes one knob of an archive member, keeping it if it beats its behaviour-metric cell; each config scored once
+- notes/items/gh-zou-group-textgrad.md: TextGrad prompt tuning climbs greedily, one candidate per step on three-example batches, restoring the old prompt when validation accuracy falls; no archive (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -70,3 +71,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-16 b58: refined with the rule-file study; statement unchanged
 - 2026-11-16 b67: refined with the SICA paper; statement unchanged
 - 2026-11-16 b67: refined with EvoAgentX; statement unchanged
+- 2026-11-17 b73: refined with the TextGrad repo study; statement unchanged

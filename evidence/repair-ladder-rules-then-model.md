@@ -8,6 +8,8 @@ Fix broken generated tests with deterministic fix rules first, then a bounded nu
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-08146.md: Sec 3.2, 6 rules then up to 10 LLM rounds
+- notes/items/gh-zju-aces-ise-chatunitest.md: rule-based repair of test name, package and imports first, then compile, then run under JUnit
 
 ## History
 - 2026-11-16 b55: created, from the AdverTest paper note
+- 2026-11-17 b73: Sources line from the ChatUniTest repo study

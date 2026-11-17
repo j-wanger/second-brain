@@ -499,3 +499,5 @@ Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the too
 - pre-push-range-scan: the pre-push leak hook scans every stdin ref line, skips deletes, ranges new refs from their merge-base with main, and refuses refs outside refs/heads and refs/tags; move refs only by git update-ref compare-and-swap.
 - argument-provenance-policy-gate: a per-action field allowlist with default deny for seat-preflight's guarded actions (branch, merge target, brief path must be seat-authored); build after a run shows an argument taken from agent output.
 - freeze-accepted-stages: after a plan, a script lists every path and imported symbol the brief or plan names and reports the missing ones before coding; keep it code, not a model read (proposed from Spec Kit Agents, untested).
+- check-the-scoring-instrument: deterministic status scripts over task files need their own tests; CCPM's next and blocked scripts read as wrong while looking authoritative (from CCPM)
+- rerun-validated-fixes-half-refused: a cheap diff check that a test-fix lane removed no assertions, added only after a real lane weakens a test (from FlakyGuard)

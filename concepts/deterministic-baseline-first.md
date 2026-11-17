@@ -37,6 +37,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - notes/items/gh-getzep-graphiti.md: Graphiti's model returns indices of duplicate and contradicted facts from lists it was shown; code bounds-checks them and applies the date rule for the write; a regex guard, not another prompt, fixes future-tense dates (read in code)
 - notes/items/arxiv-org-abs-2606-28436.md: Dockerless needs a reference patch and trails execution on compiled languages; the note judges AUC 81 fit to rank many trajectories in aggregate, not to gate single cases (unmeasured)
 - notes/items/epho-io-blog-code-review-agent-in-ci.md: do not make a model review a CI pass/fail leg: a same-commit rerun gives a different review, not a flake signal, and a vendor timeout turns main red (unmeasured)
+- notes/items/gh-automazeio-ccpm.md: CCPM's script-first rule answers status, next, blocked and standup with bash over task frontmatter, not the model (unmeasured; two of the scripts read as wrong)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -170,3 +171,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b71: refined with Graphiti; statement unchanged; dedup-ladder-model-last attached
 - 2026-11-17 b72: refined with Dockerless; reference-judge-matched-execution-training (evidence-) and execution-beat-static-verifier-on-compiled-code (evidence+) attached; statement unchanged
 - 2026-11-17 b72: refined with the epho CI review post; statement unchanged
+- 2026-11-17 b73: refined with the CCPM repo study; statement unchanged

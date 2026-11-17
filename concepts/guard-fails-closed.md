@@ -66,6 +66,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/gh-aaronontheweb-dotnet-slopwatch.md: in a git worktree nested in its main repo, Slopwatch reports 0 issues and exits 0 so its hook never blocks, while its stats still count every file (open issue; the case to avoid)
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: approval fails closed: an unknown option id, an unknown outcome, a dismissal or a policy decline all mean not approved, and a cancelled request means the agent must not proceed
 - notes/items/gh-dicklesworthstone-destructive-command-guard.md: dcg treats a timeout, an oversized command or an exhausted regex budget as indeterminate, never a clean allow: ask where the client can, otherwise block; an unparseable payload still fails open (the case to avoid)
+- notes/items/gh-disler-claude-code-hooks-mastery.md: a PreToolUse guard blocking rm -rf and .env access exits 0 on every error, so it fails open (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -213,3 +214,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b72: refined with Slopwatch; statement unchanged
 - 2026-11-17 b72: refined with the Agent Client Protocol spec; statement unchanged
 - 2026-11-17 b72: refined with dcg (Destructive Command Guard); statement unchanged
+- 2026-11-17 b73: refined with the hooks-mastery repo study; statement unchanged

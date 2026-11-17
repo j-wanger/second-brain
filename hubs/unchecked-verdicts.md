@@ -13,6 +13,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - bind-check-to-hash
 - brief-generators-by-fault-family
 - check-new-tests-for-flakiness
+- check-properties-over-the-trace
 - checker-sees-intent-not-code
 - checker-states-input-domain
 - completeness-query-before-work

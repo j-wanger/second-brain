@@ -15,6 +15,7 @@ A model reads worse as irrelevant material around the evidence grows, even when 
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict scores fall with history length, inserted distractors and the distance between conflicting memories
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: Chroma context-rot report via the post: across 18 models, focused LongMemEval prompts of about 300 tokens beat full ones of about 113k for every model; in needle tests, distractors hurt and four hurt more than one
 - notes/items/gh-xiaowu0162-longmemeval.md: repo study restating the abstract's about 30% loss; not rechecked
+- notes/items/arxiv-org-abs-2606-19380.md: ClayBuddy padded context with CPython files; instruction-following then failed in 56/100 and 70/100 samples, mostly synthetic transcripts
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -25,3 +26,4 @@ A model reads worse as irrelevant material around the evidence grows, even when 
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a finding attached to keep-loaded-context-small, reading-is-a-stage (hub review v2, signed off); hub links and concept relations dropped
 - 2026-11-16 b58: Sources line from Anthropic's context engineering post (Chroma report); statement unchanged
 - 2026-11-17 b69: attached the LongMemEval repo study
+- 2026-11-17 b73: Sources line from ClayBuddy

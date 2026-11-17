@@ -55,6 +55,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - notes/items/gh-bloopai-vibe-kanban.md: auto-commit after each agent run uses the agent turn's own summary as the commit message, writing an unverified claim into history (the case to avoid)
 - notes/items/gh-peteromallet-desloppify.md: a resolve step requires the agent to type 'I have actually' and 'not gaming'; it checks that a string was typed, not that work was done (the case to avoid, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: agent teams docs admit task status can lag: teammates forget to mark tasks done and block dependents, and the lead stops early or does the work itself (documented limit, unmeasured)
+- notes/items/gh-trailofbits-claude-code-config.md: an instruction-file line tells the agent to audit each claim it makes against a tool result from the current session (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -191,3 +192,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 f-b65: reviewers-discount-author-tests-for-ai-prs detached, moved to independent-verifier (verifier b65, log 10082); statement unchanged
 - 2026-11-17 b72: refined with Claude Code agent teams docs; completion-hook-blocks-done (technique) attached; statement unchanged
 - 2026-11-17 b72: reviewer-repo-and-data-access-caught-more (evidence+) attached from the epho CI review post; statement unchanged
+- 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged

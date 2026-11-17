@@ -1,0 +1,13 @@
+---
+name: Lint an agent instruction file with code
+kind: technique
+attached_to:
+  - {to: check-agent-config-in-code, as: technique}
+---
+Lint an agent instruction file deterministically: required sections, a test command present, leftover placeholders, secret patterns, and inline-code paths that must exist under the repo root.
+
+## Sources
+- notes/items/gh-antoga-agents-contract.md: scripts/agents_lint.py, stdlib only, exit codes 0/1/2 and a strict mode (unmeasured)
+
+## History
+- 2026-11-17 b73: created from the agents-contract repo study

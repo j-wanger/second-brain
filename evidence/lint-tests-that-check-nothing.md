@@ -12,7 +12,9 @@ Before running tests, lint them statically for oracle defects: no reachable asse
 - notes/items/gh-jest-community-eslint-plugin-jest.md: expect-expect is a reachability check: each test starts unchecked, is cleared when an assertion call matching configurable globs is found inside it, following helpers, and the rest are reported at program exit
 - notes/items/gh-jest-community-eslint-plugin-jest.md: no-conditional-expect flags assertions inside if, switch, catch, ternaries or logical operators, since a conditional assertion can be skipped and the test pass on the wrong path
 - notes/items/arxiv-org-abs-2412-14308.md: RLSQM's analyzer walks each test's syntax tree and counts asserts, trivially true asserts, calls to the focal method, duplicate consecutive asserts, and if/try logic in the test
+- notes/items/gh-vitest-dev-eslint-plugin-vitest.md: Vitest port of these rules
 
 ## History
 - 2026-11-16 b54: created from eslint-plugin-jest
 - 2026-11-16 b70: Sources line added, from RLSQM
+- 2026-11-17 b73: Sources line from the eslint-plugin-vitest repo study

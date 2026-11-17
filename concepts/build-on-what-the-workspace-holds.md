@@ -24,6 +24,8 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - notes/items/arxiv-org-abs-2510-12702.md: NL2Contract adds signatures and docstrings of called functions and surrounding definitions, saying models otherwise invent non-existing code (not ablated)
 - notes/items/gh-fission-ai-openspec.md: before writing a new spec, the agent lists existing capabilities, reads their requirements and reuses existing capability paths rather than inventing near-duplicates (instruction, unmeasured)
 - notes/items/gh-anthropics-claude-code-security-review.md: security reviewer prompt: research the repo's existing security patterns, compare the new code with them, then assess (unmeasured)
+- notes/items/gh-aider-ai-aider.md: aider sends a ranked signature map of code outside the open files so the agent reuses existing functions instead of inventing duplicates (stated purpose, no ablation)
+- notes/items/gh-zju-aces-ise-chatunitest.md: the test-generation prompt carries existing call sites of the focal method beside its source and dependency signatures (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
@@ -45,3 +47,5 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-16 b55: refined, Implementations line from NL2Contract
 - 2026-11-16 b57: refined with OpenSpec; statement unchanged
 - 2026-11-16 f-b52: local-precedent-count-drove-adoption and open-repos-followed-local-precedent changed to evidence- and agents-shared-defaults-without-precedent dropped (verifier b52, logs 7854, 7859, 7860); rewording proposed; statement unchanged pending sign-off
+- 2026-11-17 b73: refined with the aider repo study; statement unchanged
+- 2026-11-17 b73: refined with the ChatUniTest repo study; statement unchanged

@@ -32,6 +32,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - notes/items/arxiv-org-abs-2611-05094.md: in a spec-driven workflow built only from skills and agent files, the reviewer's read-only tool list is the only control the harness enforces; every other gate is an instruction (unmeasured)
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc keeps host discipline (return reviewer output verbatim, never auto-apply fixes) only in prompt text, with nothing in code enforcing it (the case to avoid, unmeasured)
 - notes/items/gh-pooriaarab-benchmark-test-weakening.md: the prompt forbids removing, skipping or loosening tests, yet the grader is built to catch exactly that, trusting no prompt line (unmeasured)
+- notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: docs that ask the model not to read files did not stop an agent sending private keys to providers; the author asks for an OS-level sandbox (anecdote)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -83,3 +84,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-16 b63: read-only-evidence-skill-line (evidence-) attached from the trace-tampering paper; pending proposals @b52 and @f-fix-b47 already cover it; statement unchanged
 - 2026-11-16 b63: agent-bypassed-hook-despite-bans (evidence+) attached from a Claude Code issue on hook bypass; statement unchanged
 - 2026-11-16 b67: refined with the benchmark-test-weakening repo; statement unchanged
+- 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
