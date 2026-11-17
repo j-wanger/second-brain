@@ -8,6 +8,7 @@ hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: context-budget, role: also}
 relations:
+  - {to: represent-prompt-data-for-the-model, type: overlaps, why: "shared: text the model reads is shaped for the model; differs: this one covers a tool's interface and how to tune it, that one any data or schema placed in the prompt"}
   - {to: tool-output-states-its-limits, type: overlaps, why: "shared: tool output text is read as context and steers the agent; differs: that one covers disclosing limits, this one the whole interface and how to tune it"}
   - {to: holdout-matches-the-claim, type: borrows_from, why: "tool revisions are checked on held-out tasks so the tools do not overfit the tuning set"}
 ---
@@ -32,6 +33,9 @@ Implementations
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
 - notes/items/arxiv-org-abs-2602-20426.md: Trace-Free+ targets descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies), whose failures grow as more similar tools sit in context
 - notes/items/gh-vercel-labs-agent-browser.md: its evals run agents to check they load the right skill and form valid commands, with an optional 1-5 model judge; a check on tool use, not task outcome (unmeasured)
+- sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
+- sources/repos/ChromeDevTools__chrome-devtools-mcp.md: design principles: return semantic summaries (LCP was 3.2s, not 50k lines of JSON) and a file path or URI for heavy assets, never the raw stream (unmeasured)
+- sources/repos/ChromeDevTools__chrome-devtools-mcp.md: AGENTS.md checklist: a description states exact behaviour, an error path still returns the partial results the agent needs, and an identifier is issued only if a tool can resolve it later (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -60,3 +64,6 @@ Implementations
 - 2026-11-17 b80: refined with Trace-Free+; statement unchanged
 - 2026-11-17 b81: richer-tool-metadata-under-a-point (evidence-) attached from the enterprise tool-routing paper; statement unchanged, since it claims tuning by evaluation, not that richer text helps
 - 2026-11-17 b81: refined with vercel-labs/agent-browser; ref-tagged-compact-tree and action-returns-snapshot-diff (technique) attached; statement unchanged
+- 2026-11-17 b90: refined with the BAML repo; overlaps relation to represent-prompt-data-for-the-model added; statement unchanged
+- 2026-11-17 b90: refined with the chrome-devtools-mcp repo (design principles); statement unchanged
+- 2026-11-17 b90: refined with the chrome-devtools-mcp repo (review checklist); statement unchanged

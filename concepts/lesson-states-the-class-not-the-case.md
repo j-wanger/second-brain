@@ -15,7 +15,11 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-40758.md: CLR-Bench asks whether self-evolving state learns the hidden rule behind feedback or appends each correction as an exception; tasks let an exception list pass practice, but only the rule passes the test
+- sources/repos/BoundaryML__baml.md: agent-built SDKs needed hand-written docs stating the recursive correctness rules, since no finite set of test cases steered agents to a recursively correct implementation (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: a coach loop may propose a rule change only from the same kind of signal seen at least twice, citing it: a pattern, not a case (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
 - 2026-11-16 f-b62: overlaps relation to induce-routines-from-successes; abstract-over-concrete-memory attached as evidence+ and stronger-model-learned-from-feedback-alone as evidence-; second sentence changed from 'tends to' to 'can', since on the stronger model the methods learned the rule from feedback alone (verifier b62, logs 9530, 9539)
+- 2026-11-17 b90: refined with the BAML repo; statement unchanged
+- 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged

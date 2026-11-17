@@ -36,6 +36,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: a commenter notes nobody measures time and tokens for one task with plain chat against their custom harness; the note proposes three to five tasks run both ways, comparing hours, review rounds and tokens (unmeasured)
 - notes/items/artificialanalysis-ai-agents-coding-agents.md: a public coding agent index ranks a harness, a model and an effort setting together, each with a score, API cost per task and agent wall time per task
 - notes/items/gh-deusdata-codebase-memory-mcp.md: a README quotes 10x fewer tokens and leaves out the quality drop, so a token-savings claim is not accepted without the quality result beside it (the case to avoid)
+- sources/repos/BoundaryML__baml.md: the prompt optimizer takes a weight for accuracy against prompt tokens, completion tokens or latency, so cost is part of the objective (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -138,3 +139,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b83: refined with the personal-software-factories post; statement unchanged
 - 2026-11-17 b83: refined with the Artificial Analysis index; max-effort-no-gain-over-xhigh (evidence+) attached; statement unchanged
 - 2026-11-17 b84: refined with codebase-memory-mcp; code-graph-agent-cheaper-but-less-accurate (evidence+) attached; statement unchanged
+- 2026-11-17 b90: refined with the BAML repo; statement unchanged

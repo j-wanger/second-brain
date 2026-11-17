@@ -15,9 +15,11 @@ Limiting agent lanes in flight can help through queueing at shared constraints, 
 ## Implementations
 - notes/items/pureadmin-qub-ac-uk-ws-portalfiles-portal-724967-lean-software-management-bbc-wo.md: a note applying a lean case study to parallel coding-agent lanes; the transfer to agents is the note author's inference, not measured
 - bound: notes/items/gh-nukesor-pueue.md: a per-process slot, as in pueue's group limit, frees the slot between builder and reviewer when one lane spans builder, checks, reviewer and CI waits; the cap must count the lane (inferred from the code)
+- sources/repos/BretFisher__agent-concurrency.md: agents open stacked PRs faster than CI finishes, so a 10-PR stack runs 10 copies of one workflow; the action cancels runs on lower PRs to cut queueing (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from a note on the BBC Worldwide lean case study; no idea covered how many agent lanes to run at once; no hub fits (closest wasted-model-calls), added to the work-split-across-agents proposal
 - 2026-11-16 m-b47: primary hub moved to work-split-across-agents (b48 named it in the hub proposal the verifier accepted; promoted by f-b43 while b48 ran)
 - 2026-11-16 f-b48: statement hedged (verifier b48, log 7151): no claim that agents lose no switching time; marked inferred from a human-team case
 - 2026-11-17 b85: bound from pueue (count the unit the constraint sees); count-live-children-for-slots (technique) attached; statement unchanged
+- 2026-11-17 b90: refined with the agent-concurrency repo; statement unchanged

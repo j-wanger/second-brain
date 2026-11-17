@@ -58,3 +58,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b68: refined with PACE; statement unchanged
 - 2026-11-17 b70: refined with Agent READMEs; statement unchanged
 - 2026-11-17 b70: refined with JTPRO; statement unchanged
+- 2026-11-17 b90: reflection-inflates-prompts and plateau-gate-off-collapsed (evidence+), reflection-cap-hurt (evidence-) attached; statement unchanged, no rewording proposed since the cap result sits inside the repo's own seed noise

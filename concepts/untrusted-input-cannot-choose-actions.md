@@ -16,6 +16,7 @@ Defend against injection by construction, not detection: after an agent has read
 - notes/items/arxiv-org-abs-2506-08837.md: the authors argue for application-specific agents with clear trust boundaries over general ones, since safe designs cost utility (unmeasured)
 - notes/items/arxiv-org-abs-2503-18813.md: CaMeL: untrusted data never changes control flow, and a policy engine checks every side-effecting tool call against data provenance, denying by default with a reason; its README says the interpreter likely contains bugs
 - bound: notes/items/gh-google-research-camel-prompt-injection.md: provenance tracked inside an interpreter does not follow data through files, so for coding agents running arbitrary shell commands it is no security boundary; isolation stays at the container (reasoned, untested)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: an outside issue may carry instructions for the loops; nobody acts on it until the maintainer restates the defect in a team issue, and work starts from that (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
@@ -23,3 +24,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-17 b72: bound from CaMeL; statement unchanged
 - 2026-11-17 b71: refined with CaMeL; statement unchanged; camel-utility-cost attached
 - 2026-11-17 f-b72: verifier b72 (log 11148): CaMeL repo Implementations line removed; both its clauses are stored as evidence from the same source (untrusted-input-isolation-patterns, argument-provenance-policy-gate)
+- 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged

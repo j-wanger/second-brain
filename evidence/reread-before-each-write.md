@@ -10,6 +10,8 @@ Cancel only work something replaced: re-read the current state, the replacement 
 
 ## Sources
 - notes/items/gh-bretfisher-agent-concurrency.md: the prune action re-reads stack, replacement and candidate attempt before each cancel
+- sources/repos/BretFisher__agent-concurrency.md: src/prune.ts checks the top PR contains every lower head and rechecks stack and runs after collecting jobs, before the write
 
 ## History
 - 2026-11-16 b8: created from agent-concurrency
+- 2026-11-17 b90: Sources line from the agent-concurrency repo

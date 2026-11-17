@@ -9,6 +9,8 @@ Report each asynchronous action as accepted and pending, finished, already finis
 
 ## Sources
 - notes/items/gh-bretfisher-agent-concurrency.md: the prune action's summary
+- sources/repos/BretFisher__agent-concurrency.md: AGENTS.md forbids presenting API acceptance as proof a run stopped; prune.ts requests all cancels, then re-reads each pending outcome
 
 ## History
 - 2026-11-16 b8: created from agent-concurrency
+- 2026-11-17 b90: Sources line from the agent-concurrency repo

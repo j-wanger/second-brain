@@ -50,6 +50,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - notes/items/gh-ataraxy-labs-weave.md: weave marks a merge PROVEN only through a separate certifier crate that may not import merge code, so it cannot share the merger's bugs (unmeasured)
 - notes/items/gh-hamelsmu-claude-review-loop.md: a Stop hook keeps a coding agent from ending its turn until another model family's review of the task exists (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard keeps model-written guard specs and guard code generation as separate steps so a person reviews and edits the specs in between (unmeasured)
+- sources/repos/CapeOfGoodCode__prepush-ci.md: maker and checker are always different loops; the verify loop defaults to reject, reproduces the proof itself and reads test results from the CI platform, not the builder (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -209,3 +210,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b82: refined with claude-review-loop; statement unchanged
 - 2026-11-17 f-b75: verifier b75 (log 11587): Jules same-family-critic line is no longer a bound; a same-family critic not being independent is the idea itself, not a case where it fails; statement unchanged
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
+- 2026-11-17 b90: refined with the prepush-ci repo; statement unchanged

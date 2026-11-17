@@ -9,7 +9,9 @@ When the model stops for length, exit with a distinct code and print no partial 
 ## Sources
 - notes/items/gh-balanov-uncut.md: internal/harness/run.go; length exits 3, step cap exits 4
 - notes/items/gh-ironbee-ai-code-review-benchmarks.md: crbench/runner.py counts a reply cut at the output cap as empty, which reads as no findings (the case to avoid)
+- sources/repos/BoundaryML__baml.md: runner.baml throws max-tokens truncation and refusals as typed errors with the turn on the record, never re-asked as schema failures
 
 ## History
 - 2026-11-16 b20: created from UNCUT
 - 2026-11-16 f-b37: Sources line from the raw LLM code review benchmark, as the case to avoid (verifier b37, log 4990), replacing the technique truncated-reply-scored-empty
+- 2026-11-17 b90: Sources line from the BAML repo
