@@ -56,6 +56,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: the reference document the judge tests against is written by an agent from the source code, told to base every claim on the actual code (the case to avoid, unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's TDD skill tells the agent the expected value comes from an independent source, never from rerunning the production algorithm, and never to weaken a valid test to get green (unmeasured)
 - sources/repos/huangd1999__AgentCoder.md: AgentCoder's test designer is a separate agent given only the signature and docstring, never the candidate code (unmeasured)
+- sources/repos/kenn-io__agentsview.md: agentsview's testing skill tells agents never to compute expected values with the logic under test and to name the production change that should fail each test (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -136,3 +137,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b122: refined with the fast-check repo note; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16967): fast-check repo line removed; the idea already holds the same fast-check skill warning from the earlier note; statement unchanged
 - 2026-11-17 b131: Implementations line from the AgentCoder repo study
+- 2026-11-17 b134: refined with the agentsview repo study; statement unchanged

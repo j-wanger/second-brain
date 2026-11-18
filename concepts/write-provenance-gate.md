@@ -31,6 +31,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/headroomlabs-ai__headroom.md: shared agent memory records which agent and provider saved or updated each fact, and keeps superseded facts in a chain rather than overwriting (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: learned per-project rules go to a personal, gitignored local instruction file by default, not the team-shared one, so machine-specific findings stay out of it (unmeasured)
 - sources/repos/icedreamc__STALE.md: memory writes take at most two state-bearing chunks per session from user turns only; assistant text is never evidence (unmeasured)
+- sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's offline mode learns prompt rules from past conversations, and a human accepts or rejects each suggestion before it becomes a system-prompt version (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -60,3 +61,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-17 b130: second line from the headroom repo study (personal rules file); statement unchanged
 - 2026-11-17 b132: refined with the STALE repository; statement unchanged
 - 2026-11-17 b132: typed-session-graph-human-pins-only (technique) attached from the dsh-soul repository note; statement unchanged
+- 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged

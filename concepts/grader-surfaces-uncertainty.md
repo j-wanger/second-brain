@@ -70,6 +70,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/giampaolo__psutil.md: a malformed labeller decision once read downstream as no labels and poisoned results, so output is re-validated even under a strict schema and a truncated reply aborts (the case to avoid, then the fix; unmeasured)
 - sources/repos/harbor-framework__harbor.md: rewardkit samples a judge several times, takes each criterion's median, reports agreement as one minus mean absolute deviation, drops errored samples and records timeouts as 0.0 with an error (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a security-review skill marks confidence confirmed only when the code path was traced or reproduced, and must state each in-scope area it could not settle rather than imply it is clean (unmeasured)
+- sources/repos/jisuzzzz__haechi.md: the repo study's hooks/rules.md reports implemented work lacking proof as implemented but unverified, and says stopping is not success (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -213,3 +214,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
 - 2026-11-17 b133: skipped-canary-showed-green (evidence+) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-17 b134: Implementations line from the haechi repo study; statement unchanged

@@ -29,6 +29,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - sources/repos/alibaba__skill-up.md: code rejects an agent-judge verdict whose criterion has missing or empty evidence, though it does not check the evidence exists in the material (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: security verifiers may refute a finding only with a mitigation they located and read; a repository comment claiming safety is not a mitigation (unmeasured)
 - sources/repos/fallow-rs__fallow.md: triage claims about cause carry a confidence level from direct to unknown, and 'because' may be written only with a file:line, commit or command output (unmeasured)
+- sources/repos/kenn-io__agentsview.md: agentsview's tool-effectiveness judge must cite message ordinals that were in its prompt, code rejects any other, and it must answer unknown when evidence was cut; one correction prompt names the error (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -74,3 +75,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-17 b125: verdict-required-for-every-candidate (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b126: context line from the flow-a11y repo study
 - 2026-11-17 f-b126: flow-a11y repo context line removed (verifier b126, log 17498): the 2607-03100 context line already holds the same comparison with the same numbers; statement unchanged
+- 2026-11-17 b134: refined with the agentsview repo study; statement unchanged

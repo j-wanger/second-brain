@@ -14,6 +14,7 @@ Clearing old tool results from the context is the lightest form of compaction.
 - sources/repos/aisa-group__compaction.md: prunes backward, skipping the last 2 user turns and protecting the newest 40,000 tokens of tool output and the skill tool; acts only if over 20,000 tokens are freed, leaving a cleared placeholder
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE stubs tool results older than the last 10 iterations at 0.75 of 220000 tokens
 - sources/repos/google-gemini__gemini-cli.md: toolOutputMaskingService.ts protects the newest 50000 tool tokens, and once 30000 prunable tokens build up behind them writes older outputs to files, keeping a 250-character head and tail and the path
+- sources/repos/kayba-ai__agentic-context-engine.md: recursive_agent.py microcompact replaces all but the 3 most recent tool results with a re-inspect placeholder, and model summary runs only if nothing was cleared
 
 ## History
 - 2026-11-16 b58: created from Anthropic's context engineering post
@@ -23,3 +24,4 @@ Clearing old tool results from the context is the lightest form of compaction.
 - 2026-11-17 b111: Sources line from the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b118: Sources line from the AHE repo study; statement unchanged
 - 2026-11-17 b129: Sources line from the Gemini CLI repo study; statement unchanged
+- 2026-11-17 b134: Sources line from the Agentic Context Engine repo study

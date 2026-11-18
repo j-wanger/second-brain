@@ -13,6 +13,7 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - sources/repos/ethz-spylab__agentdojo.md: spotlighting_with_delimiting wraps tool outputs in << and >> and tells the model never to obey instructions between them
 - sources/repos/fullsend-ai__agent-eval-harness.md: score.py wraps judged output in named BEGIN/END markers, escapes markers found inside it, and tells the judge never to obey fenced text
 - sources/repos/hyang0129__onlycodes.md: transcripts sit in fixed sentinel fences declared inert data; injections inside are reported
+- sources/repos/kbwo__ccmanager.md: the auto-approval judge prompt fences terminal output in tags declared untrusted; unmeasured
 
 ## History
 - 2026-11-17 b91: created from the RepoGuardBench repository; the effect is in tags-and-gate-cut-injection and spotlighting-line-no-effect
@@ -21,3 +22,4 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - 2026-11-17 b124: Sources line from the AgentDojo repo study
 - 2026-11-17 b126: Sources line added from the agent-eval-harness repo study
 - 2026-11-17 b131: Sources line from the onlycodes repo study
+- 2026-11-17 b134: Sources line from the CCManager repo study

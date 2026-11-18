@@ -22,6 +22,7 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - sources/repos/OpenHands__extensions.md: a trigger phrase in the input is not authorization (unmeasured)
 - sources/repos/eous__turnstone-memory.md: an output guard takes the maximum of heuristic and model risk, so the model judge can escalate but never lower a regex finding; the agent is never told a judge cleared one (unmeasured)
 - sources/repos/eqtylab__cupcake.md: an optional model judge reviews each call against the rules files and returns allow, confidence and reasoning as a signal; deterministic policies decide, and judge errors default to allow (unmeasured)
+- sources/repos/kbwo__ccmanager.md: CCManager runs a regex blocklist of dangerous commands before its model approval judge, so the judge only decides what the blocklist lets through; git force-push and hard reset are left to the judge (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
@@ -35,3 +36,4 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - 2026-11-17 f-b101: refined with the OpenHands extensions repo (verifier b101, missed item); statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b123: Implementations line from the cupcake repo study
+- 2026-11-17 b134: refined with the CCManager repo study; statement unchanged

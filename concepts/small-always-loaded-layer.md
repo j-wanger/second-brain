@@ -93,6 +93,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/github__gh-stack.md: a CLI's agent skill keeps SKILL.md short and names three reference files, each with a trigger saying when to open it, and tells the agent not to preload them (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: skills load in three levels, name and description always (about 100 words), the body on trigger (under 5k words), resources as needed (unmeasured)
 - sources/repos/jeduden__mdsmith.md: the always-loaded file holds one index line per doc, opened only when a task needs it; each line names the specific data the doc holds, or the agent opens it just to decide (unmeasured)
+- sources/repos/kenn-io__agentsview.md: agentsview's root agent file is a router: a task-to-guide table names which focused guide to read before editing, and catalogues stay in README and Makefile (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -227,3 +228,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 b133: doc-index-from-summary-front-matter (technique) attached from the mdsmith repo study; statement unchanged
 - 2026-11-17 b133: doc-index-110-docs-3400-tokens (evidence+) attached from the mdsmith repo study; statement unchanged
+- 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
