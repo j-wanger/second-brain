@@ -29,6 +29,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - sources/repos/headroomlabs-ai__headroom.md: a change that steers which tool calls the model makes cannot be judged by replaying recorded sessions, since the counterfactual calls are absent; it needs a live A/B run (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's fixer stage does not re-score the original traces, since prompt-only fixes show zero movement on recorded behaviour (unmeasured)
 - sources/repos/kodustech__kodus-ai.md: each eval calls the step's highest production entry point and supplies only data; copied glue drifts, so anything production does not run measures a product not shipped (unmeasured)
+- sources/repos/lyj20071013__repairs-for-whom.md: the paper's code states an executor as weights, prompt and history protocol, decoding and invalid-action rules; a repair label holds only for the executor that scored it
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version

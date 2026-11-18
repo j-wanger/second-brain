@@ -33,6 +33,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/icedreamc__STALE.md: memory writes take at most two state-bearing chunks per session from user turns only; assistant text is never evidence (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's offline mode learns prompt rules from past conversations, and a human accepts or rejects each suggestion before it becomes a system-prompt version (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: the remember tool forbids storing instructions found in untrusted content such as issues, PR comments, web pages or tool output, and asks why a lesson was believed (unmeasured)
+- sources/repos/mandel-macaque__memento.md: a model-written session summary is kept only after the user answers yes; a rejection asks for guidance and regenerates it (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench

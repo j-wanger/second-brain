@@ -13,6 +13,7 @@ Start a checker or child agent with no context files, skills, prompt templates o
 - notes/items/gh-narumiruna-pi-extensions.md: pi-subagents runs each job as a fresh no-session process with read-only default tools and a self-contained task; four open requests of 48 KiB, one of five terminal states
 - +1 more like these: notes/items/gh-mdalexandre-claude-code-lean-agents.md (lean subagents use a tools allowlist with no skill or tool-server tools, skip the project rules file, and carry a few numbered house rules in a fixed body)
 - sources/repos/google__elephant-goldfish-model.md: reviewers: Read, Grep, Glob; omitClaudeMd
+- sources/repos/mdalexandre__claude-code-lean-agents.md: repo study; tools allowlist without Skill or mcp__ tools, omitClaudeMd, house rules in the body
 
 ## History
 - 2026-11-16 b14: created from pi-subagent-manager

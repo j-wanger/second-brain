@@ -15,6 +15,7 @@ Give each agent working in parallel a small subtask in its own working copy and 
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: one agent per small subtask, each in a copy-on-write worktree on its own branch, on the claim that a long list of expectations invites drift (unmeasured)
 - sources/repos/jonwiggins__optio.md: Optio's coding prompt tells each concurrent task to stay on its own branch and worktree, ignore other agents' branches, and stop after opening the PR because the orchestrator owns CI and review (unmeasured)
 - sources/repos/kbwo__ccmanager.md: CCManager runs each agent session in its own git worktree, and a new worktree can copy the source worktree's conversation history (unmeasured)
+- sources/repos/mattpocock__sandcastle.md: forking a primed session isolates only the conversation record; concurrent forks collided on second-granularity branch names and raced the host's git index, so each needs its own branch (unmeasured)
 
 ## History
 - 2026-11-17 b122: created from the pi-cowboy repo note, with the pi repo note's shared-checkout rule as the case to avoid

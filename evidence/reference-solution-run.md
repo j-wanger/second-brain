@@ -25,6 +25,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - sources/repos/harbor-framework__harbor.md: an oracle agent runs each task's reference solution before parity runs, to sanity-check the verifier
 - sources/repos/harbor-framework__terminal-bench-2.md: README says to test the setup by running the dataset's oracle solutions; tasks also had hours of human and LM-assisted validation
 - sources/repos/langchain-ai__skills-benchmarks.md: convert_task.py ships each task with an oracle solve.sh that drops the known-good artifact in place; the verifier writes a binary reward of 1 or 0
+- sources/repos/malusamayo__CRBugBench.md: repo study; solve.sh restates the known defect so every judge scores it detected; an upper bound, not a baseline
 
 ## History
 - 2026-11-16 b8: created from Harbor

@@ -9,6 +9,7 @@ Give the checker the artifact, criteria and paths, never the producer's verdict,
 
 ## Sources
 - notes/items/gh-mdalexandre-claude-code-lean-agents.md: lean-checker agent definition; overall verdict PASS, FAIL or BLOCKED
+- sources/repos/mdalexandre__claude-code-lean-agents.md: repo study of agents/lean-checker.md; the checker quotes the deciding line or output per criterion
 
 ## History
 - 2026-11-17 b74: created from claude-code-lean-agents

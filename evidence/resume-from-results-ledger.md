@@ -8,6 +8,7 @@ Write each task's result to an append-only ledger under its key before moving on
 
 ## Sources
 - notes/items/gh-princeton-pli-hal-harness.md: hal/agent_runner.py get_remaining_tasks; not run
+- sources/repos/lunaryan__drift-benchmark.md: faithfulness_scorer.py appends scores to JSONL and on restart skips component IDs already scored, so an interrupted judge pass does not re-spend tokens
 
 ## History
 - 2026-11-16 b69: created from the HAL harness repo

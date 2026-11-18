@@ -25,6 +25,7 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - sources/repos/championswimmer__pi-context-prune.md: pi-context-prune's summarizer is a separate configurable model call, 1-3 bullets per tool call over results cut to 2000 characters; the README advises the smallest, fastest model on the plan (unmeasured)
 - sources/repos/githubnext__gh-cao.md: a token-optimizer prompt scores prompt sections for offloading to smaller-model sub-agents on independence, small-model adequacy, parallelism and size, recommending at most 3 and only when the gain is material (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview delegates past-conversation recall to a haiku sub-agent with two read tools that returns cited evidence of at most 1,000 words (unmeasured)
+- sources/repos/loversky02__Agent-as-a-Router.md: the router that picks a coding model per task is itself a cheap model, since it should cost less than the models it routes to (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)

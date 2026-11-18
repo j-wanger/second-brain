@@ -93,6 +93,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/langchain-ai__open-swe.md: code mode keeps most tools off the model's list; a search_tools call returns matching operations with their schemas (unmeasured)
 - sources/repos/letta-ai__letta-code.md: core memory files are compiled into the system prompt, sized at 4 bytes per token, and at 30000 estimated tokens the agent is flagged for a context-repair skill (unmeasured)
 - sources/repos/letta-ai__letta-leaderboard.md: a file-navigation agent may hold at most 5 open files with a 12000-character view window each, all closed at start (unmeasured)
+- bound: sources/repos/mdalexandre__claude-code-lean-agents.md: a lean agent knows only what its brief says, so a vague brief gives a worse result than it would to an agent that loaded the rules file (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")

@@ -16,6 +16,7 @@ Before each cell, remove the fix commits from git history, prune unreachable obj
 - sources/repos/SWE-bench__SWE-bench.md: docker_utils.py timesafe clone; CHANGELOG #471 fixed git log leakage in environment images
 - sources/repos/SYSUSELab__RepoNorm.md: runner/task_history.py cuts refs and reflogs, prunes, and raises unless reachable objects equal the base's ancestry
 - sources/repos/TransformerOptimus__supercoder-eval.md: the paper text in the repo; refs deletion alone is not enough since git show recovers reachable objects; the harness itself is not released (unmeasured)
+- sources/repos/malusamayo__CRBugBench.md: repo study; task Dockerfiles delete refs and .promisor markers, repack and prune, and fail the build on any unreachable commit
 
 ## History
 - 2026-11-16 b17: created from Code Isn't Memory

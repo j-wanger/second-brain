@@ -17,6 +17,7 @@ To estimate a full benchmark's rate from a small subset across reruns, stratify 
 - bound: notes/items/arxiv-org-abs-2609-24928.md: a representative subset keeps typical items and drops odd ones on purpose, so it does not suit a gate that must catch any failure (unmeasured)
 - sources/repos/SAILResearch__swe-agent-subset-selection.md: the replication package groups instances by past pass/fail outcome and picks within each group from sanitized trajectory embeddings, for cheap agent regression testing
 - sources/repos/cooperbench__CooperBench.md: the core subset is stratified by repository pair counts with a floor of one per language, seed 42, expected to track the full rate without eval data (the contrasted practice, unmeasured)
+- sources/repos/malusamayo__CRBugBench.md: CRBugBench draws subsets by seeded round-robin across repositories, so large repositories do not dominate (unmeasured; the stratifier this idea advises against)
 
 ## History
 - 2026-11-17 b77: created from the trajectory-aware subset selection paper; no idea covered picking a subset that estimates a full benchmark rate

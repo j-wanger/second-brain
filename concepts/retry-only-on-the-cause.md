@@ -71,6 +71,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/humanlayer__humanlayer.md: model-call middleware retries any primary failure three times on a 250 ms exponential schedule, then a fallback model the same way, with no failure classification (the case to avoid, unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: skills treat 401, 403 and similar authorization errors as terminal: no retry loops or alternative shell flows; they stop and return the drafted PR or issue text for a human to file (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: tool exceptions go back to the model as structured errors, except an unreachable sandbox, which ends the run after telling the person, since every later call would fail too (unmeasured)
+- sources/repos/manaflow-ai__cmux.md: a proposed fan-out of one prompt to N agents is an idempotent operation: a retry returns the existing operation and never starts another child, and the server never silently retries an agent process (unmeasured)
+- sources/repos/mattpocock__sandcastle.md: a runner over agent CLIs it does not own fails fast on provider errors, since blind retry on any non-zero exit would mask bad prompts, auth and config errors (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
