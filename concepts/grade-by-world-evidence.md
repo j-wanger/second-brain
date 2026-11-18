@@ -112,6 +112,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/icip-cas__LiveMCPBench.md: the judge gets the tool-call history and the called tools' descriptions and must fail an answer whose information came from the model's own knowledge rather than a tool call (unmeasured)
 - sources/repos/jennyzzt__dgm.md: ensemble patch selection scores each candidate by the share of tests passing in its own regression run and uses a model judge only to break ties (unmeasured)
 - sources/repos/kenneth-ge__claybuddy.md: a defense screens a command after the model emits the tool call, so a grader keyed on dispatch scored an intercepted dangerous command the same as one that ran (the case to avoid)
+- sources/repos/langchain-ai__skills-benchmarks.md: an upload task is checked by querying the external service for the run's dataset, requiring the remote count to equal the local file, then matching examples by tool-name trajectory (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -321,3 +322,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-17 f-b130: terminal-bench-2 agent-written test log line moved to the child records-out-of-the-agents-reach (verifier b130, log 17979)
 - 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged
+- 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged

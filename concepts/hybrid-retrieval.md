@@ -24,6 +24,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - sources/repos/akitaonrails__ai-memory.md: memory tier, kind and tags act as one bounded multiplier after fusion, not a separate retriever or override, so durable rules win close contests without hiding targeted history (unmeasured)
 - sources/repos/getzep__graphiti.md: memory search fuses BM25 and embedding result lists by reciprocal rank and can expand breadth-first from the first results' source nodes (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the repo study's skill_rendering.py fuses BM25 and embedding ranks (RRF_K = 60), adds 0.25 per matching keyword and returns the top 5 (unmeasured)
+- sources/repos/langchain-ai__langmem.md: the docs say recall should combine similarity with importance and recency-or-frequency strength, but the store manager ranks retrieved memories by search score alone (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -52,3 +53,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
 - 2026-11-17 b132: rank-servers-then-tools (technique) attached from the LiveMCPBench repository; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 b137: refined with the langmem repo study; statement unchanged

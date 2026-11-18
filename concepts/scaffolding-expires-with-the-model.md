@@ -54,6 +54,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/eous__turnstone-memory.md: delegation briefs are set by executor model: the strongest get the problem, constraints and failure modes and design themselves; a weaker model gets exact code (unmeasured)
 - sources/repos/jameskomo__config-drift-checker.md: repo study: a rule the model follows with no plugin loaded is marked a model default; drop it from context but keep its grader as a tripwire for a release that stops the behaviour (unmeasured)
 - sources/repos/jennyzzt__dgm.md: the self-improvement meta-prompt says not to hard-wire tool use into the agent's flow, since the model picks common tools itself; only niche tools need explicit prompt instructions (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: a per-model profile retries a tool-free turn cut off at the output cap once, with reasoning off and a forced tool call, scoped to the one provider where the stall was measured (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -127,3 +128,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b132: self-made-memory-transferred-across-families (evidence-) attached from the DAEDALUS repository; statement unchanged (it says an aid can constrain, not that every aid does)
 - 2026-11-17 b133: refined with the config-drift-checker repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study; statement unchanged

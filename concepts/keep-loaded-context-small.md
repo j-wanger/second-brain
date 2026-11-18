@@ -92,6 +92,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/iSEngLab__ReProAgent.md: pipeline stages pass structured results (suspicious locations, root-cause JSON, hints) as headed sections into the next stage's fresh input, not conversation history (unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: an agent-files rule: these files load into future sessions, so a line pays only if it changes what a future agent does; no status notes, restated code or emphasis; rewrite, not append (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: an always-injected memory core (identity, permanent rules, preferences) has a 64,000-character cap and fails loudly naming the source when over, rather than cutting the tail; facts and episodes come through a recall tool (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: code mode keeps most tools off the model's list; a search_tools call returns matching operations with their schemas (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -303,3 +304,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b133: path-scoped-rule-files (technique) attached from the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-17 b133: per-file-token-budget-lint (technique) attached from the mdsmith repo study; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
+- 2026-11-18 b137: refined with the open-swe repo study (tool search); statement unchanged

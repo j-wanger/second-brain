@@ -16,6 +16,7 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - notes/items/gh-anthropics-claude-agent-sdk-python.md: exclude_dynamic_sections moves working directory, auto-memory and git status from the system prompt into the first user message, keeping the system prompt static and cacheable
 - sources/repos/AlexParamonov__pi-subagents-lite.md: second note on the same repo: the per-agent name tag and instructions follow the shared header, environment and AGENTS.md; inherit mode strips the parent's duplicated scaffolding
 - sources/repos/dariakryvosheieva__agent-psychometrics.md: batched_extractor.py groups judge features by information level, builds one cacheable prefix per level, sends at most 7 features per call, and runs a level's batches in sequence for cache hits
+- sources/repos/langchain-ai__open-swe.md: mda/rt/run_prompt.py orders the system prompt from most-shared to least-shared so a thread's first call can hit a cache another thread wrote; cache TTL 1h since a tool call can outlast 5 minutes; unmeasured
 
 ## History
 - 2026-11-16 b18: created from FrugalEvo
@@ -27,3 +28,4 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - 2026-11-16 b67: Sources line from the Claude Agent SDK for Python
 - 2026-11-17 b87: refined with a second pi-subagents-lite note; statement unchanged
 - 2026-11-17 b121: Sources line from the agent-psychometrics repo study
+- 2026-11-18 b137: Sources line from the open-swe repo study

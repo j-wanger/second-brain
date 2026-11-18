@@ -22,6 +22,7 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - sources/repos/facebookresearch__swe-sweep.md: mini_swe_agent.yaml keeps the first and last 5000 of output over 10000 characters, advising a narrower command or a file to search
 - sources/repos/gastownhall__beads.md: the beads MCP server replaces lists over 20 results with a 5-item preview, the total count and a hint to filter, and serves a light tool catalog with detail on request
 - sources/repos/kucherenko__jscpd.md: MCP tool lists capped at 100 by default with the full count always returned; a cut list notes to pass a higher limit (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: _overflow_clip.py head-slices a trailing read_file result on overflow and appends a notice pointing back to the original file path; other large results are offloaded and stubbed; unmeasured
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
@@ -42,3 +43,4 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - 2026-11-17 b127: Sources line from the beads repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17340): SWE-sweep repo Sources line removed; its mini_swe_agent.yaml is mini-swe-agent's template, already cited
 - 2026-11-18 b136: Sources line added from the jscpd repo study
+- 2026-11-18 b137: Sources line from the deepagents repo study

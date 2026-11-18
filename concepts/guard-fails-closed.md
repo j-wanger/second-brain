@@ -104,6 +104,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/hamelsmu__claude-review-loop.md: an ERR trap approves exit on any hook error, and a second missing review approves exit, so a broken reviewer ends the session unreviewed (the case to avoid)
 - sources/repos/kbwo__ccmanager.md: the repo study's auto-approval helper returns permission-needed on a timeout, a non-zero exit or unparseable output, and any user keypress cancels a pending approval (unmeasured)
 - bound: sources/repos/kornysietsma__tool-gate-hook.md: an interactive gate trades failing closed for never locking the user out: a broken config asks on every call with the error, a malformed payload passes through with a warning (unmeasured)
+- sources/repos/langchain-ai__skills-benchmarks.md: a validator check that returns without recording pass or fail is itself counted as a failure (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -308,3 +309,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 b134: refined with the CCManager repo study; statement unchanged
 - 2026-11-18 b136: bounded with the tool-gate-hook repo study; statement unchanged
+- 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged

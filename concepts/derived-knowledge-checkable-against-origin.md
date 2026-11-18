@@ -56,6 +56,9 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/hexuan21__MemoryTax.md: memory construction always deviates from raw history and harmful deviations cannot all be removed, so keep a lightweight path back to the source to make them recoverable (unmeasured)
 - sources/repos/jeduden__mdsmith.md: AGENTS.md is a generated include of CLAUDE.md, so several agent CLIs read one source, and the linter fails when a generated section drifts from its origin (unmeasured)
 - sources/repos/kyy-logs__code-review-gate-skill.md: probe sub-agents return only their JSON path, checked scope and evidence gaps, and must not restate findings in prose, so the records stay the source the report is built from (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: summarization keeps raw messages in state; a summarization event records the cutoff, summary and archive path and rebuilds the model input as summary plus retained suffix, a view over history rather than a replacement (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: an example LLM wiki keeps immutable raw sources apart from agent-written pages, with an index read first and an append-only log, evolved by ingest, query and lint passes (unmeasured)
+- sources/repos/langchain-ai__langgraph.md: a pre-model hook may return a trimmed or summarized message list used only as the model's input, leaving the stored message history unchanged (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -149,3 +152,6 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 f-b130: AgentSpec line removed (verifier b130, log 17950): a README claiming behaviour the code lacks is not a derived record that failed to point at its origin
 - 2026-11-18 b136: refined with the code-review-gate-skill repo study; statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study (LLM wiki example); statement unchanged
+- 2026-11-18 b137: refined with the langgraph repo study; statement unchanged

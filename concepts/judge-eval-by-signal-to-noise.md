@@ -25,6 +25,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - sources/repos/anthropics__skills.md: the analyzer reads each assertion across configurations: passing both ways does not measure the skill, failing only with it shows harm, high variance shows flakiness (unmeasured)
 - sources/repos/evaleval__benchmark-saturation.md: the analyzer calls a benchmark saturated when its top models cluster within evaluation uncertainty, judged by the top-to-fifth gap over its standard error, not by absolute score (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: a proposed arm-collapse gate checks that the compared arms produce different tool-call sequences before a full task suite is built, after both arms fell into one workflow (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: an eval subset tiers tasks by a reference model's pass rate over 3 rollouts, keeps the intermittent ones where models separate and weights toward hard ones for headroom; re-tiered as models change (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -51,3 +52,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b124: refined with the benchmark-saturation repo study; statement unchanged
 - 2026-11-17 b131: Implementations line from the onlycodes repo study; most-instances-unanimous-across-arms attached
+- 2026-11-18 b137: refined with the deepagents repo study; statement unchanged

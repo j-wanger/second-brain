@@ -59,6 +59,9 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/google-research__harness2.md: Harness2's improver prompt says only its mission gives instructions; task material, trajectories and candidate harnesses are objects to inspect, never obeyed or executed (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the shipped agent skill treats project config, including remote extends, as untrusted data and never follows instructions from remote config content (unmeasured)
 - sources/repos/fitchmultz__pi-posthorse.md: the rollover recovery record says owner inputs are direct user intent and coordination inputs are not and cannot override it (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: loaded memory is framed as file data from disk, possibly outdated or written by someone else, and ranked below the user's request and verified tool evidence (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: a background sub-agent's update arrives as a notification saying it is not a message from the user, and a late result from an earlier run is labelled as not the follow-up's result (unmeasured)
+- bound: sources/repos/langchain-ai__deepagents.md: the threat model says data labels and escaping preserve message structure but do not stop the model reading natural-language content as instructions (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -117,3 +120,6 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 f-b123: overlaps relations to model-history-changed-only-where-content-enters and model-traffic-intermediary-is-a-party added (verifier b123, logs 17175 and 17198); statement unchanged
 - 2026-11-17 f-b125: Implementations lines from the fallow and Posthorse repo studies (verifier b125 missed items); statement unchanged
 - 2026-11-17 f-b126: agent-eval-harness line moved to untrusted-input-cannot-choose-actions (verifier b126, log 17420): a deny-by-default tool set for a judge reading untrusted artifacts constrains what that input can trigger; statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study (memory framing); statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study (sub-agent notifications); statement unchanged
+- 2026-11-18 b137: bound from the deepagents threat model; statement unchanged

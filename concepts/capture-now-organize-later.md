@@ -22,6 +22,7 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - sources/repos/basicmachines-co__basic-memory.md: a scheduled reflection folds recent raw notes into topic notes from the last reflection checkpoint, keeps raw notes, and edits only the revision it read (unmeasured)
 - sources/repos/gastownhall__beads.md: work an agent discovers mid-task is filed as a new task linked by a discovered-from edge, and the main task continues (unmeasured)
 - sources/repos/icyaaaww__dsh-soul.md: storing experience is free, putting it in context is paid, and letting it into a release needs a causal paired check; observing and adopting are separate gates (unmeasured)
+- sources/repos/langchain-ai__langmem.md: the docs say memory written by agent tool calls in the hot path adds latency and burdens tool choice, while reflecting after the conversation does neither and gives higher recall (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -38,3 +39,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
 - 2026-11-17 b132: refined with the dsh-soul repository note; statement unchanged
+- 2026-11-18 b137: refined with the langmem repo study; statement unchanged

@@ -17,6 +17,7 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - sources/repos/VirtusLab__orca.md: Orca's flow, not the agent, commits, branches, pushes and opens PRs; agents are told to leave edits uncommitted, and review by another agent is required in code (unmeasured)
 - sources/repos/affaan-m__ECC.md: learning observation moved from a skill to hooks, since the authors say skills fire about 50-80% of the time on the model's judgment and hooks always fire (unmeasured)
 - sources/repos/github__spec-kit.md: Spec Kit's mandatory extension hooks run only if the agent follows prompt text, so the prompt must say that emitting the hook block does not run it (the case to avoid, unmeasured)
+- sources/repos/langchain-ai__open-swe.md: a completion hook replies for any run ending in error or timeout, so the answer does not depend on the agent remembering (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first
@@ -27,3 +28,4 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - 2026-11-17 b108: Implementations line from the Orca repo
 - 2026-11-17 b110: refined with the ECC repo study; statement unchanged
 - 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
+- 2026-11-18 b137: refined with the open-swe repo study; statement unchanged

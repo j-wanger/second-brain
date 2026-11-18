@@ -21,6 +21,8 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit ranks mechanisms by strength (a fact in text, a callable tool, a tool the briefing routes to for a named situation) and matches strength to the failure's cost and the rule's certainty (unmeasured)
 - sources/repos/BerriAI__litellm.md: litellm's complexity router says worked boundary examples move an LLM classifier's boundary where more prose rules only restate the taxonomy, though in one sweep swapping the criteria moved accuracy more than any examples block (unmeasured)
 - +1 more like these: sources/repos/google-gemini__gemini-cli.md (fragile, error-prone operations or a required sequence get low-freedom instructions: specific scripts, few parameters; unmeasured)
+- sources/repos/langchain-ai__skills-benchmarks.md: one skill section is run as positive framing (use modern patterns) against negative framing (don't use deprecated, naming the helpers) (unmeasured, no results shipped)
+
 ## History
 - 2026-11-16 b57: created from Superpowers; no idea covered how the form of an instruction (ban, recipe, slot) changes whether it works
 - 2026-11-17 b71: refined with LangMem; statement unchanged
@@ -37,3 +39,4 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - 2026-11-17 b132: conditional-pointer-and-positive-instruction (evidence+) attached from the dokimi repository; statement unchanged
 - 2026-11-17 f-b129: Implementations line from the Gemini CLI repo study (verifier b129, missed item 25); statement unchanged
 - 2026-11-17 f-b129: the Gemini CLI line kept as a +1 more line, since the counted lines leave no room under the cap
+- 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged

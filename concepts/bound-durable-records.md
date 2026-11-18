@@ -16,6 +16,8 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - notes/items/gh-openai-codex-issues-24948.md: compression as the fix cuts disk, not writes, and needed locks, materialization and dual-file recovery (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's learner journal keeps only its last five entries in full, older ones collapsing to a digest line, while open investigations sit in a separate docket that never rolls (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: the project wiki's log never grows without limit: above 512,000 bytes the oldest whole entries move to numbered archive files, and lint only lists candidates, never deleting (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: binary blocks are written once to a blob store keyed by SHA-256 and replaced in checkpointed state by a reference, rehydrated for model requests; a missing blob tells the model to re-read the file (unmeasured)
+- sources/repos/langchain-ai__langgraph.md: append-only channels such as message history checkpoint a sentinel and rebuild state by replaying writes, with a full snapshot every 100 updates or 5000 supersteps to bound replay (unmeasured)
 
 ## History
 - 2026-11-16 b38: created from the Codex session-log growth issue; no idea covered how big a durable agent record may grow
@@ -32,3 +34,5 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - 2026-11-17 b97: bounded-load-reopened-huge-session (evidence+) attached from ccpocket; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 b101: tool-output-dominates-event-storage (evidence+) attached from the OpenHands software agent SDK; statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
+- 2026-11-18 b137: refined with the langgraph repo study; statement unchanged

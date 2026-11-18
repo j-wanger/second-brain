@@ -15,6 +15,7 @@ The denominator is all planned instances, so a missing answer scores zero. Infra
 - sources/repos/SWE-bench__SWE-bench.md: infra_failure.py is advisory; a flagged instance stays in the unresolved and error lists, so the denominator is unchanged
 - sources/repos/ag2ai__Agents_Failure_Attribution.md: evaluate.py divides exact matches by all labelled files; unparsed predictions count wrong
 - sources/repos/google-research__rrsi.md: evaluate.py scores a crashed, timed-out or missing trial 0 with the full denominator, so breaking hard tasks cannot raise a score; over 0.2 missing makes the evaluation invalid
+- sources/repos/langchain-ai__deepagents.md: aggregate_shards.py divides capped passes by tasks x rollouts, so missing rollouts count as failures and duplicates cannot inflate a task
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench
@@ -26,3 +27,4 @@ The denominator is all planned instances, so a missing answer scores zero. Infra
 - 2026-11-17 b110: Sources line from the Who&When Pro repo study
 - 2026-11-17 f-b110: Who&When Pro Sources line removed (verifier b110, log 15674): a source that silently drops errored traces contradicts this statement; moved to preregister-runs-keep-failures as the case to avoid
 - 2026-11-17 b129: Sources line from the RRSI repo study; statement unchanged
+- 2026-11-18 b137: Sources line from the deepagents repo study
