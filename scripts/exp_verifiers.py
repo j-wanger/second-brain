@@ -43,5 +43,15 @@ out = {'planted': n, 'runs': sorted(runs), 'single_caught': single, 'pair_caught
        'false_alarms_single_mean': round(sum(len(fa([r])) for r in runs) / len(runs), 2),
        'false_alarms_pair_mean': round(sum(len(fa(list(p))) for p in pairs) / len(pairs), 2) if pairs else None,
        'clean_correct_lines': sum(1 for v in clean.values() if v == 'correct'), 'by_kind': by_kind}
+# control (added after preregistration, reported separately): a run that flags many lines hits planted lines by chance.
+# Base rate = share of unplanted lines the run flags; clean-ok plants = planted lines whose original decision production judged correct.
+ok_planted = {ln for ln in planted if clean.get(ln) == 'correct'}
+unpl = [ln for ln in clean if ln not in planted]
+def base(rs): return sum(1 for ln in unpl if any(hit(runs[r].get(ln)) for r in rs)) / len(unpl) if unpl else None
+out['control'] = {'note': 'not preregistered', 'unplanted_lines': len(unpl), 'clean_ok_planted': len(ok_planted),
+    'single_base_rate_mean': round(sum(base([r]) for r in runs) / len(runs), 3),
+    'pair_base_rate_mean': round(sum(base(list(p)) for p in itertools.combinations(sorted(runs), 2)) / len(pairs), 3) if pairs else None,
+    'single_catch_on_clean_ok_mean': round(sum(len(caught([r]) & ok_planted) for r in runs) / len(runs) / len(ok_planted), 3) if ok_planted else None,
+    'pair_catch_on_clean_ok_mean': round(sum(len(caught(list(p)) & ok_planted) for p in itertools.combinations(sorted(runs), 2)) / len(pairs) / len(ok_planted), 3) if ok_planted and pairs else None}
 json.dump(out, open(os.path.join(d, 'result.json'), 'w'), indent=1)
 print(json.dumps(out, indent=1))
