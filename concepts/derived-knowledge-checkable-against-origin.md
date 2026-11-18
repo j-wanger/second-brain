@@ -47,6 +47,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/OpenHands__extensions.md: a dispatch prompt names the issue instead of pasting its text, since a pasted copy is stale once someone comments; the skill's own description still says the text is pasted (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: a model pass merging cold memory never deletes its sources, records which sources fed each merge, runs dry first and cancels when the operator becomes active (design, unmeasured)
 - sources/repos/anthropics__claudes-c-compiler.md: agent-written READMEs drifted from the code; an audit pass checked each against the source and recorded the false claims it fixed (unmeasured)
+- sources/repos/avtak__divan.md: agent memory is treated as an impression that never outranks a file in git, so the runtime's automatic memory is switched off (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -122,3 +123,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b101: condensation-as-tombstone-event (technique) attached from the OpenHands software agent SDK; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b113: refined with the claudes-c-compiler repository; statement unchanged
+- 2026-11-17 b115: human-intent-apart-from-rebuildable-index (technique) attached from the agent-deck repo study; statement unchanged
+- 2026-11-17 b115: refined with the divan repo study; statement unchanged

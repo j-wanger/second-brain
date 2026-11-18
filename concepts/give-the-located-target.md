@@ -34,3 +34,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-17 b78: naming-target-line-helped-strong-models (evidence+ and evidence-: half the models gained little) attached from TESTEVAL; statement unchanged, as it does not claim every model gains
 - 2026-11-17 b79: qa-doc-removal-dropped-bug-finding (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 f-b102: refined with the claude-code-system-prompts repo study (verifier b102, missed item at log 14637); signed-off statement unchanged
+- 2026-11-17 b115: user-picks-elements-agent-gets-selectors (technique) attached from the pi-skills repo study; statement unchanged

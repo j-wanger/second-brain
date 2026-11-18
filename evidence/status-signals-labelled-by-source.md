@@ -13,6 +13,7 @@ Split an agent's status signals by source: states posted by the agent's own hook
 - conflicts with: ranked-expiring-status-evidence
 - notes/items/gh-anthropics-claude-code-issues-92264.md: take a worker's exit cause from the tool that knows it (its watchdog's stall lines, its output file), never from a harness's notification text, which mislabelled a watchdog kill as a user interrupt
 - notes/items/gh-manaflow-ai-cmux.md: status from the agent's lifecycle hooks, not the screen
+- sources/repos/asheshgoplani__agent-deck.md: hook status is trusted only while fresh (2 minutes, 20 s or 5 s, or 30 s of stream silence, by harness), then falls back to classifying the terminal frame, tested on a golden pane corpus
 
 ## History
 - 2026-11-16 b36: created from Codeman
@@ -23,3 +24,4 @@ Split an agent's status signals by source: states posted by the agent's own hook
 - 2026-11-17 b85: Sources line from cmux
 - 2026-11-17 b91: Sources line added, from dd-trace-js
 - 2026-11-17 f-b91: dd-trace-js line removed (verifier b91, log 13530): it labels no signal definitive or heuristic, it only prefers typed hooks over stream scanning; moved to answers-code-reads-go-through-typed-tools
+- 2026-11-17 b115: Sources line from the agent-deck repo study; statement unchanged

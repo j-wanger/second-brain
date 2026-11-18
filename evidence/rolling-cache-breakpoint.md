@@ -13,6 +13,7 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 - sources/repos/R2E-Gym__R2E-Gym.md: agent.py marks the tool list and the last three user or tool messages ephemeral for Anthropic models
 - sources/repos/THU-Agent__continual-harness-evolution.md: a Terminal-Bench 2 baseline marks the most recent 3 messages with ephemeral cache_control; unmeasured
 - sources/repos/anthropics__claude-quickstarts.md: system prompt plus last 3 body blocks, re-set each turn
+- sources/repos/augmentcode__augment-swebench-agent.md: cache breakpoints on the last 4 messages of every request, the most the API allows; unmeasured
 
 ## History
 - 2026-11-17 b92: created from the Memory-Collapse-Eval repo study
@@ -22,3 +23,4 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 - 2026-11-17 b103: Sources line from the R2E-Gym repo study
 - 2026-11-17 b106: Sources line from the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b113: Sources line from the claude-quickstarts repository; statement unchanged
+- 2026-11-17 b115: Sources line from the Augment SWE-bench agent repo; statement unchanged

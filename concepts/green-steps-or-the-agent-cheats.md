@@ -14,6 +14,7 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - notes/items/newsletter-kentbeck-com-p-genie-wants-to-leap.md: Beck watches intermediate results for loops, unrequested functionality and disabled or deleted tests, and intervenes (unmeasured)
 - notes/items/arxiv-org-abs-2608-29460.md: escalation-channel study: agents hack tests mostly when the test setup itself is broken, so no honest path to a pass exists
 - sources/repos/Ark0N__Codeman.md: the planner pairs every implementation task with a test task before it and a review task after, grouped into dependency-layer phases, at most 10 phases and 50 tasks (unmeasured)
+- sources/repos/astral-sh__uv.md: a test-writing step first lands a regression test asserting the current buggy behaviour, so it passes; the fix step then flips it to the desired behaviour; no test beats a flaky or weak one (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"; no idea covers the stuck-agent cause of cheating or the small-step remedy; hub fit is loose (closest unchecked-verdicts)
@@ -29,3 +30,4 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - 2026-11-17 b88: refined with the Codeman repo; statement unchanged
 - 2026-11-17 b99: refined with the RepoPilot repo study; statement unchanged
 - 2026-11-17 f-b99: RepoPilot repo-study line removed (verifier b99, log 14392): not taking a green run when the checks changed is a detection rule, not a path of green steps; now a Sources line on hack-diff-scan; statement unchanged
+- 2026-11-17 b115: refined with the uv repo study; statement unchanged

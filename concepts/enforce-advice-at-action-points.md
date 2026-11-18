@@ -295,3 +295,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b109: refined with goose goal mode, moved from finish-unblocked-work-before-asking (verifier b109, log 15575); statement unchanged
 - 2026-11-17 f-b110: operator-memory tenet-placement line removed (verifier b110, log 15626): fixed tenets in a preamble are stored text, not advice enforced at the point of action; statement unchanged
 - 2026-11-17 m-b111: aerovato__operator-memory line removed again: f-b110 removed (verifier b110, log 15626) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 b115: edit-hook-names-coupled-docs (technique) attached from the divan repo study; statement unchanged

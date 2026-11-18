@@ -152,3 +152,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the SkyThought line removed; f-b100 marked it bound (verifier b100, log 14479), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 b115: permission-profile-per-agent-step (technique) attached from the uv repo study; statement unchanged

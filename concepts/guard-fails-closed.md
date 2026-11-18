@@ -280,3 +280,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b111: refined with the Agent of Empires repo study; statement unchanged
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
 - 2026-11-17 b114: two Implementations lines from the sandbox-runtime repo study; statement unchanged
+- 2026-11-17 b115: clear-arms-only-on-established-window (technique) attached from the agent-deck repo study; statement unchanged
+- 2026-11-17 b115: check-resumed-session-artifact (technique) attached from the uv repo study; statement unchanged

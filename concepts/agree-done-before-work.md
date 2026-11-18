@@ -21,6 +21,7 @@ Applied to defining done: before work starts, the maker proposes what done means
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: each parallel Claude Code instance starts in plan mode, and the plan is refined until the implementation one-shots (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's prompt-submit hook denies work unless a task ID resolves and a written task brief exists, so the contract precedes implementation (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V freezes requirements and acceptance criteria once proving begins; its learning loop may only propose criteria changes for a new baseline, never edit the current cycle's criteria (unmeasured)
+- sources/repos/asheshgoplani__agent-deck.md: a worker brief carries a gate block whose first gate, the user journey as literal keystrokes, is written and reviewed before any implementation commit; a done report without the verdict file is sent back (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post; independent-verifier is the general case, this adds the contract fixed before work
@@ -32,3 +33,4 @@ Applied to defining done: before work starts, the maker proposes what done means
 - 2026-11-16 f-fix-b59: Kiro EARS acceptance-criteria shape recorded as an Implementations line (verifier fix-b59, log 9711): f-b57 removed it from requirement-with-scenarios-grammar and no file held it; statement unchanged
 - 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
+- 2026-11-17 b115: refined with the agent-deck repo study; statement unchanged

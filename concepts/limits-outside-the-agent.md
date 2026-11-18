@@ -179,3 +179,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the single-agent-loop-kit repo; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the claude-code-system-prompts self-paced loop line removed; f-b102 marked it the case to avoid (verifier b102, log 14659), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 b115: self-check-loop-no-external-done (evidence+), stall-nudge-forces-one-of-three, no-progress-cap-with-backoff and token-budget-excludes-cache-reads (techniques) attached from the agent-deck repo study; statement unchanged

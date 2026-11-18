@@ -47,6 +47,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/ag2ai__whowhen_pro.md: Who&When Pro instead parses free-text judge replies leniently, never raising, taking the first valid taxonomy code anywhere in the reply and logging parse warnings (the alternative this idea argues against, unmeasured)
 - sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
 - sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured; the case to avoid)
+- sources/repos/augmentcode__augment-swebench-agent.md: beside an explicit complete tool, the loop treats any turn with no tool call as task completion, so a plain-text reply ends the task (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -128,3 +129,5 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 f-b106: S1-Arena line removed (verifier b106, log 15188): S1-Arena parses chat models' JSON from free text, and its claim is comparing probability distributions; moved to the new idea score-decisions-with-probabilities; statement unchanged
 - 2026-11-17 b114: two Implementations lines from the structure-gen repo; statement unchanged
 - 2026-11-17 f-b109: GrepRAG repo line removed (verifier b109, log 15512): the paper note's line already records the shell=True case to avoid; statement unchanged
+- 2026-11-17 b115: revalidate-schema-output-before-write (technique) attached from the uv repo study; statement unchanged
+- 2026-11-17 b115: refined with the Augment SWE-bench agent repo; statement unchanged

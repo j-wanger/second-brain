@@ -24,6 +24,8 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/MicTx__spec-harness.md: volatile external facts from model memory are marked for retrieval with source and dates, or stay UNVERIFIED-EXTERNAL rather than carry an invented date (unmeasured)
 - sources/repos/OpenHands__extensions.md: without a fetch tool a citation skill must answer that no official source was found rather than cite URLs from memory it cannot verify (unmeasured)
 - sources/repos/aerovato__operator-memory.md: a setup interview always offers Skip and leaves a skipped topic unfilled rather than inferring an answer or default; it asks only questions whose answers change the result (unmeasured)
+- sources/repos/astral-sh__uv.md: reproduction prompts forbid inferring that a bug reproduces from reading source or a related issue, and require observed behaviour kept apart from hypotheses and no unconfirmed root cause (unmeasured)
+- sources/repos/automazeio__ccpm.md: the changelog says context-generating commands gained self-verification checkpoints and an explicit 'Assumption - requires verification' flag for unverified claims (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -43,3 +45,5 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands evidence-based-citations skill; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b115: refined with the uv repo study; statement unchanged
+- 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
