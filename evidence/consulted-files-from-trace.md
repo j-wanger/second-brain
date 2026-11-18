@@ -8,6 +8,8 @@ A deterministic judge pulls Read and Grep calls from the agent's event trace and
 
 ## Sources
 - notes/items/gh-fullsend-ai-agent-eval-harness.md: agent_eval/judges/process/consulted_docs.py
+- sources/repos/fullsend-ai__agent-eval-harness.md: consulted_docs.py; subagent reads included by default, auto-loaded files count as read
 
 ## History
 - 2026-11-16 b45: created from the agent-eval-harness study
+- 2026-11-17 b126: Sources line added from the agent-eval-harness repo study

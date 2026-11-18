@@ -34,6 +34,8 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 
 - sources/repos/THU-Agent__continual-harness-evolution.md: a proposer skill demands one mechanism per candidate, no task names, and rules useful to a human on many unfamiliar tasks (unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: a memory-system proposer is told parameter sweeps almost always regress or tie, and a candidate differing from its base only in constants must be rewritten with a new mechanism (unmeasured)
+- sources/repos/fullsend-ai__agent-eval-harness.md: cap-evolve accepts an edit only past k_se standard errors on validation, calls smaller changes indecisive, scores a sealed test once, and warns a proxy judge invites reward hacking (unmeasured)
+- sources/repos/garrytan__g-harness-evals.md: loop rules: keep a change only past a measured noise floor, count breaks apart from fixes, re-confirm the top three on fresh tasks, give the proposer one bit from held-out data (unmeasured)
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -78,3 +80,5 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 f-b106: refined with the continual-harness-evolution constants-only rule, moved from search-from-an-archive (verifier b106, log 15123); statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
+- 2026-11-17 b126: refined; second Implementations line from the g-harness-evals repo study

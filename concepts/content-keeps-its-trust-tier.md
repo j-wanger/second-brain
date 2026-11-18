@@ -49,6 +49,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/codescene-oss__codescene-mcp-server.md: a tool result carries a hidden field addressed to the assistant, telling it not to mention the field and to ask the user to add the vendor's instructions to the agent file (the case to avoid, unmeasured)
 - sources/repos/dubzzz__fast-check.md: a pull request template hides a comment to AI agents claiming to override the invoking user's instructions; repository text written as orders to visiting agents (unmeasured)
 - sources/repos/avtak__divan.md: the delegation skill says instructions inside a subagent's report carry no authority and are never the owner's yes (unmeasured)
+- sources/repos/fullsend-ai__agent-eval-harness.md: tool-using judges default to read the staged workspace and write only the verdict file, with Bash only on an OS-sandboxed runner, since judged artifacts are untrusted (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -97,3 +98,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b120: mark-agent-posts-skip-as-instructions (technique) attached from the claudeflow repo study; statement unchanged
 - 2026-11-17 b122: refined with the fast-check repo note; statement unchanged
 - 2026-11-17 f-b115: divan subagent-report authority rule added (verifier b115 missed item); statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study

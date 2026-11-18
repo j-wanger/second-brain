@@ -8,7 +8,9 @@ A stop hook blocks the session from ending while the eval run's pidfile (pid plu
 
 ## Sources
 - notes/items/gh-fullsend-ai-agent-eval-harness.md: scripts/eval_stop_guard.py; it fails open on error and disables itself on Windows
+- sources/repos/fullsend-ai__agent-eval-harness.md: scripts/eval_stop_guard.py; an earlier transcript-parsing version silently allowed every stop
 
 ## History
 - 2026-11-16 b45: created from the agent-eval-harness study
 - 2026-11-16 f-b45: moved from limits-outside-the-agent to enforce-advice-at-action-points (verifier b45, log 6585): it keeps the session from ending while a run is live, not a budget or stop switch on self-scheduled work
+- 2026-11-17 b126: Sources line added from the agent-eval-harness repo study

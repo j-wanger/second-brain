@@ -27,6 +27,7 @@ When several instruction files load into one context, state which wins on a conf
 - sources/repos/anthropics__oncall-kit.md: the on-call agent re-reads its policy and lessons files from disk at the start of every investigation; when channel memory and the files disagree, the files win and the agent says so (unmeasured)
 - sources/repos/chchenhui__frugalevo.md: FrugalEvo quotes the task's system prompt as JSON background in the strategy call and states that its output-format rules apply to implementation calls, not this one (unmeasured)
 - sources/repos/daaain__claude-code-log.md: CLAUDE.md states that code outranks the agent-facing architecture docs (if they disagree, the doc is wrong) and asks for the doc update in the same commit (unmeasured)
+- sources/repos/gabeorlanski__scb-check.md: the root AGENTS.md says each layer's own AGENTS.md wins over anything inferred from surrounding code, and docs change in the same commit as behaviour (unmeasured)
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -48,3 +49,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 b118: refined with the FrugalEvo repo; statement unchanged
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the scb-check repo study
