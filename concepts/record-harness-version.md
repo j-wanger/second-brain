@@ -55,6 +55,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/benchflow-ai__skillsbench.md: benchmark versions are pinned by per-task content digest and never edited; fixes ship as a new version with its own leaderboard, never merged by default (unmeasured)
 - sources/repos/codeprakhar25__context-files-coding-agents.md: only tool calls, wall-clock time and output tokens compare across two agent CLIs; turn counts and prompt-cache tokens are specific to each and must not be compared (unmeasured)
 - sources/repos/eth-sri__testsuitebench.md: run_agents.sh gives every agent CLI identical task inputs, CPU limits, evaluator flags and layout, and each phase keeps a complete trajectory (unmeasured)
+- sources/repos/jameskomo__config-drift-checker.md: repo study: a pinned track (fixed model id and harness version) gates PRs and holds the baseline, apart from a canary track on the alias model and latest harness; every report stamps both (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -181,3 +182,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b119: refined with the context-files-coding-agents repo study; statement unchanged
 - 2026-11-17 b120: non-streaming-upstream-fixed-tool-calls (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b124: refined with the TestSuiteBench repo study; statement unchanged
+- 2026-11-17 b133: same-open-model-differed-by-host (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-17 b133: refined with the config-drift-checker repo study; statement unchanged

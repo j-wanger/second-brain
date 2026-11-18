@@ -54,6 +54,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/google__elephant-goldfish-model.md: a drift-report skill compares each design doc with the current code one document at a time, reports only divergences, and asks for explicit code links to make later checks cheaper (unmeasured)
 - sources/repos/haoyuwang99__AgentSpec.md: the README says invoke_action swaps in a safe alternative, but the class returns the action unchanged; only the code shows it (the case to avoid, unmeasured)
 - sources/repos/harbor-framework__harbor.md: the trajectory RFC marks compaction with a replace boundary; pre-boundary steps stay for audit, and tools rebuilding a later step's input must use the boundary's content (unmeasured)
+- sources/repos/jeduden__mdsmith.md: AGENTS.md is a generated include of CLAUDE.md, so several agent CLIs read one source, and the linter fails when a generated section drifts from its origin (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -143,3 +144,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
+- 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged

@@ -63,3 +63,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 b127: cheap-rollouts-strong-reflector-transfer (evidence-) attached from the GEPA repo study; statement reworded minimally: 'Choose' to 'Confirm', since a cheaper model's runs ranked prompt edits that still gained on the stronger deployed model
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
+- 2026-11-17 b133: neutral-prompt-effect-flipped-by-model (evidence+) attached from the code-review-benchmarks repo study; statement unchanged

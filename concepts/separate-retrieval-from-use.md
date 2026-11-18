@@ -103,3 +103,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 f-b117: per-attempt-canary-skill-load dropped as a duplicate of activation-code-proves-read (verifier b117); statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the gbrain repo study
 - 2026-11-17 b130: refined with the evals-skills repo study; statement unchanged
+- 2026-11-17 b133: skill-discovered-vs-invoked (technique) attached from the config-drift-checker repo study; statement unchanged

@@ -25,6 +25,7 @@ Applied to work longer than one context window: an outside list of small units w
 - sources/repos/gastownhall__beads.md: the skill's test for a task note is whether a fresh instance could resume the work from the description alone; if not, add implementation details (unmeasured)
 - sources/repos/github__spec-kit.md: Spec Kit's docs blame long runs' lost plan and ignored tasks on a filling window; each run is scoped to a task range or phase, finished tasks are marked [X] in tasks.md and the next run resumes (unmeasured)
 - sources/repos/github__spec-kit.md: for a feature too large for one window, Spec Kit's docs escalate: cap tasks per run, then sub-agents, then both, then sub-specs with immutable IDs, recursing only as deep as needed (unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: multi-session work runs from an index and self-contained phase files; each phase first re-reads sources and rewrites the plan, its status line rewritten, never appended, and settled decisions not reopened (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -47,3 +48,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
 - 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17407): Ralph repo line removed; Ralph resumes one session across loops by default, so it is not a loop of fresh sessions; statement unchanged
+- 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged

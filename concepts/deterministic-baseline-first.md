@@ -78,6 +78,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/hamelsmu__evals-skills.md: fix a failure directly first; for one that persists, prefer code checks (regex, parsing, schema validation) for anything objective and an LLM judge only for what needs judgment (unmeasured)
 - sources/repos/haoyuwang99__AgentSpec.md: AgentSpec guard predicates are plain Python functions over user input, tool input and steps so far, mostly regex matches on the code about to run (unmeasured)
 - sources/repos/garrytan__gbrain.md: push execution down into deterministic tools and keep the harness thin, since a model asked to do a deterministic job at scale hallucinates a plausible wrong answer (unmeasured)
+- sources/repos/itsallcode__openfasttrace.md: the FAQ argues against having a model trace requirements itself, since the result is non-deterministic; the deterministic tool is a safety harness and saves tokens (unmeasured)
+- sources/repos/jeduden__mdsmith.md: mechanical prose tells (banned words, phrases, openers) are lint rules with no model; tells needing context stay with a writing skill, and a test keeps the two lists from diverging (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -277,3 +279,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b130: refined with the evals-skills repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
 - 2026-11-17 f-b126: Implementations line from the gbrain repo study (verifier b126 missed item); statement unchanged
+- 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
+- 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged

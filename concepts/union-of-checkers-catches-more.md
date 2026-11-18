@@ -63,3 +63,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b119: overlaps relation to rerun-one-checker-and-merge; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
+- 2026-11-17 b133: complementary-reviewers-union (evidence+) attached from the code-review-benchmarks repo study; statement unchanged

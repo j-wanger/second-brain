@@ -18,3 +18,4 @@ When replaying recorded agent runs to catch regressions, tell a true regression 
 - 2026-11-17 f-b68: created (verifier b68, missed items at log 10598): b68's store_gap said no idea covers separating a regression from a changed world fact when replaying recorded runs, which makes the outcome new
 - 2026-11-17 b79: refined with Who&When Pro; statement unchanged
 - 2026-11-17 b96: refined with the LivePlan repo; statement unchanged
+- 2026-11-17 b133: refusal-shaped-failure-not-drift (technique) attached from the config-drift-checker repo study; statement unchanged

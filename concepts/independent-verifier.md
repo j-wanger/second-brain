@@ -80,6 +80,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/fullsend-ai__agent-eval-harness.md: on judge-human disagreement, fix an underspecified prompt first, then the case, then the judge; downgrade a judge's model only after rechecking alignment, which does not transfer (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: fresh-context reviewers receive the target's linked local files; outside links and URLs need human approval and are saved as local files for the reviewer (unmeasured)
 - sources/repos/harbor-framework__harbor.md: an agent sharing the grading environment could write a reward file the verifier never overwrote; Harbor now deletes reward files before verifying and stops mounting the verifier log folder into the agent's container
+- sources/repos/jennyzzt__dgm.md: an optional, off-by-default diagnosis has a separate model compare before and after logs, patches and test results and score a self-modification's impact from -2 to 2, listing regressions (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -277,3 +278,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17339): SWE-sweep repo line removed; the counted line already lists this repository with the verifier seeing only the diff; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

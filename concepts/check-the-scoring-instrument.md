@@ -264,3 +264,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b130: second Implementations line from the Harbor repo study (trial triage); statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17337): SWE-sweep repo line removed; the micro-average versus unweighted mean is already stored from this repository on no-weighted-composite-score; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17342): SWE-sweep repo line removed; f-b21 already added the base-test rule (one run decides, no re-run) to the counted line; statement unchanged
+- 2026-11-17 b133: judge-panel-agreed-yet-goldens-incomplete (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-17 b133: dedup-step-fell-back-silently (evidence+) attached from the code-review-benchmarks repo study; statement unchanged

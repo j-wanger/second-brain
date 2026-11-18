@@ -21,3 +21,4 @@ A guard written for one agent runtime can fail open silently under another whose
 - 2026-11-17 b110: injected-context-missed-subagents (evidence+) and steering-file-self-load-fallback (technique) attached from the operator-memory repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
 - 2026-11-17 b125: sandbox-globals-against-allowlist (technique) attached from the fallow repo study; statement unchanged
+- 2026-11-17 b133: hook-guards-absent-on-other-clis (evidence+) attached from the config-drift-checker repo study; statement unchanged

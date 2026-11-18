@@ -15,6 +15,7 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - sources/repos/continuedev__continue.md: review checks are markdown prompts kept in the repo, each one concern, such as AI slop in the changed files, editing at most one file and doing nothing if clean (unmeasured)
 - sources/repos/coldteadotai__abide.md: the compile guide phrases each judge question as an existence check on the added lines, since a vague whole-hunk question scores about 0.4 on everything and never fires (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: each reviewer persona states its false positives (planned files are not missing references, general terms are not jargon) and says when it has nothing to report; documents split at a standard header go to different reviewer sets (unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: a PR review skill runs three named perspectives (issue fit, correctness, architecture) as parallel subagents, drops low-confidence findings and posts only as a comment, leaving the verdict to the maintainer (unmeasured)
 
 ## History
 - 2026-11-17 f-b83: created (verifier b83, missed, log 12746): b83's store_gap said no idea covers scoping a model reviewer to narrow checks, which makes the outcome new, not none; unmeasured practitioner advice; placed in unchecked-verdicts
@@ -22,3 +23,4 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - 2026-11-17 b120: refined with the Continue repo study; review-check-as-worktree-patch (technique) attached; statement unchanged
 - 2026-11-17 f-b119: refined with the Abide repo study (verifier b119 missed item: narrow existence questions, not vague whole-hunk ones); statement unchanged
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
+- 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged

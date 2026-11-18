@@ -25,6 +25,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - sources/repos/Litmeb__RAW-RAG.md: second study of the same repo: 128 cosine candidates over raw windows, cross-encoder rerank to 15, optional chronological order for the reader
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: the AHE repo study: a debugger distils over 10M trace tokens per iteration into reports the editor reads as the content; raw traces are a rare fallback (the case to avoid; unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: content handed between agents is stored once and served compressed by default, the original only on request (contrary default, unmeasured)
+- sources/repos/jennyzzt__dgm.md: the Polyglot meta-prompt says not to build error-parsing tools but to hand raw error messages to the agent (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -59,3 +60,5 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-17 f-b118: pi-context-prune repo line removed (verifier b118: the b59 note line already holds the same pruner design); statement unchanged
 - 2026-11-17 f-b118: AHE line marked the case to avoid (verifier b118: the distilled report is read as the content and raw traces a rare fallback, the opposite of this idea); statement unchanged
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
+- 2026-11-17 b133: fact-extraction-rewrote-exact-token (evidence+) attached from the DreamBench-SWE repo study; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

@@ -110,6 +110,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/harbor-framework__terminal-bench-2.md: an anti-mock test opens the port and makes a real gRPC SetVal round-trip rather than checking that implementation files exist
 - sources/repos/enes-alatas__spool.md: an agent review skill built from real wrong approvals says to verify each author claim yourself and cite only what you opened in this review (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
+- sources/repos/jennyzzt__dgm.md: ensemble patch selection scores each candidate by the share of tests passing in its own regression run and uses a model judge only to break ties (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -313,3 +314,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 f-b123: Implementations line from the spool repo study (verifier b123 missed item); statement unchanged
 - 2026-11-17 f-b124: AgentSight line moved here from tool-descriptions-are-untrusted-input (verifier b124, log 17277); statement unchanged
 - 2026-11-17 f-b126: g-harness-evals repo line removed (verifier b126, log 17449): the earlier g-harness-evals note line already records grading world state, never the reply; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

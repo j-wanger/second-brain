@@ -12,8 +12,10 @@ An agent's turn can end while work it started is still pending, such as a schedu
 
 ## Implementations
 - sources/repos/daaain__claude-code-log.md: in one agent CLI a background sub-agent's spawn returns a stub at once, and its final answer arrives later as an injected notification message (documented from transcripts, unmeasured)
+- sources/repos/jeduden__mdsmith.md: a PR-fixup skill waits on CI and review threads by re-invoking itself every minute through a scheduled loop, not a blocking shell loop, and cancels the loop once CI is green and no thread is open (unmeasured)
 
 ## History
 - 2026-11-17 b121: created from the Cyrus repo study
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
 - 2026-11-17 f-b121: verifier b121 (log 16854): outcome is partial of notify-owner-only-when-needed-or-ended (reciprocal overlaps relation added there); Cyrus Implementations line removed, it repeats the technique hold-input-while-work-pending; statement unchanged
+- 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged

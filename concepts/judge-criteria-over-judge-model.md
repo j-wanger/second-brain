@@ -21,3 +21,4 @@ Applied to a model judge: in one study, criteria written by a strong model with 
 - 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged
 - 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged
 - 2026-11-17 b116: judge-model-flipped-one-verdict (evidence-) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b133: judge-swap-overturned-memory-verdict (evidence-) attached from the DreamBench-SWE repo study; statement unchanged

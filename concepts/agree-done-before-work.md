@@ -22,6 +22,7 @@ Applied to defining done: before work starts, the maker proposes what done means
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's prompt-submit hook denies work unless a task ID resolves and a written task brief exists, so the contract precedes implementation (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V freezes requirements and acceptance criteria once proving begins; its learning loop may only propose criteria changes for a new baseline, never edit the current cycle's criteria (unmeasured)
 - sources/repos/asheshgoplani__agent-deck.md: a worker brief carries a gate block whose first gate, the user journey as literal keystrokes, is written and reviewed before any implementation commit; a done report without the verdict file is sent back (unmeasured)
+- sources/repos/itsallcode__openfasttrace.md: a spec-first skill writes requirements, then design, then a per-issue plan, with forced stops for the user to review requirements and design before code (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post; independent-verifier is the general case, this adds the contract fixed before work
@@ -34,3 +35,4 @@ Applied to defining done: before work starts, the maker proposes what done means
 - 2026-11-17 b86: refined with the Agile-V repo note; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b115: refined with the agent-deck repo study; statement unchanged
+- 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged

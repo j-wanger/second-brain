@@ -62,3 +62,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-17 b125: score-question-timing-and-count (technique) attached from the ClarifyCodeBench repo study; statement unchanged
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17316): PAHF repo line removed; the PAHF paper line already records the same ask-then-store-one-sentence step; statement unchanged
+- 2026-11-17 b133: simulated-user-holds-original-spec (technique) attached from the HumanEvalComm repo study; statement unchanged

@@ -14,6 +14,7 @@ Before scoring a variant, a code check drops it if its output lacks the expected
 - notes/items/arxiv-org-abs-2610-22791.md: code gates require all parent methods and 85% of parent lines (one new mechanism, parent verbatim), ban overrides, and require the marker on 3 real tasks
 - notes/items/gh-stanford-iris-lab-meta-harness.md: the repo loop import-checks each candidate, smoke-tests it on one task, then benchmarks it
 - sources/repos/MSR-Orchard__Self-HPO.md: repo: also bans local-file access; rejections return to the proposer for up to 5 fixes
+- sources/repos/jennyzzt__dgm.md: second repo study: each self-modification runs in a fresh container with a 1800 s timeout after replaying its lineage's patches; variants with no non-empty patch or missing results are dropped
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -24,3 +25,4 @@ Before scoring a variant, a code check drops it if its output lacks the expected
 - 2026-11-17 b98: Sources line from the Self-HPO repo study
 - 2026-11-17 b106: Sources line from the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 f-b106: continual-harness-evolution Sources line moved to preregister-runs-keep-failures (verifier b106, log 15121): the rule checks a finished evaluation's completeness, not a variant before paid evaluation
+- 2026-11-17 b133: Sources line from the DGM repo study; statement unchanged
