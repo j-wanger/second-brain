@@ -51,3 +51,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-17 b81: refined with Cognition's SWE-grep post; statement unchanged
 - 2026-11-17 b98: refined with a second RAW-RAG repo study; freeze-full-chunks-reembed-tail (technique) attached; statement unchanged
 - 2026-11-17 f-b98: freeze-full-chunks-reembed-tail detached (verifier b98, log 14205): indexing cost is not returning raw text; statement unchanged
+- 2026-11-17 b116: distilled-observations-help-only-added (evidence+) attached from the Basic Memory repo note; statement unchanged

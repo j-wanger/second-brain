@@ -181,3 +181,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
 - 2026-11-17 f-b109: refined with the ExLabel ablation script, moved from verbal-reflection-on-failure (verifier b109, log 15516); statement unchanged
+- 2026-11-17 b116: fork-builder-for-every-condition (technique) attached from the assure-harness repo note; statement unchanged

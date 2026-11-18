@@ -196,3 +196,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 f-b109: chatunitest-core timeout line removed (verifier b109, log 15505): the earlier ChatUniTest note's line already records it; statement unchanged
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15534): the paper note's line already records the judge's 0.5 fallback; statement unchanged
 - 2026-11-17 f-b110: swe-marathon task-hardness line moved to the new idea task-hardness-by-spent-budget (verifier b110, log 15602): judging task difficulty is not a grader labelling unsettled cases unclear; statement unchanged
+- 2026-11-17 b116: score-eligible-only-clean-rows (technique) attached from the SkillsBench repo note; statement unchanged

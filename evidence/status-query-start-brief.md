@@ -8,6 +8,8 @@ At session start, run bounded status queries (active tasks, open decisions, rece
 
 ## Sources
 - notes/items/gh-basicmachines-co-basic-memory.md: Basic Memory SessionStart hook over note frontmatter (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: hook.py gathers active-task, open-decision and session-checkpoint queries in parallel; MAX_BRIEF_CHARS = 10_000 (unmeasured)
 
 ## History
 - 2026-11-16 b31: created from Basic Memory
+- 2026-11-17 b116: Sources line from the Basic Memory repo note; statement unchanged

@@ -47,3 +47,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b116: abstain-sentinel-scored-on-unanswerable (technique) attached from the Basic Memory repo note; statement unchanged

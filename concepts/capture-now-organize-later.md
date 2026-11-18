@@ -19,6 +19,7 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - notes/items/gh-pydantic-pydantic-ai.md: repo agent docs hold rules mined afterwards from PR review comments, each with a stable ID and a "rule, reason" form (unmeasured)
 - notes/items/gh-affaan-m-ecc.md: hooks watch tool calls and a background model writes per-project instincts with confidence 0.3-0.9, later clustered into skills (unmeasured)
 - bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: the working agent writes the docs while it still holds the full context, with no background curator, on the view that a later pass has lost that context (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: a scheduled reflection folds recent raw notes into topic notes from the last reflection checkpoint, keeps raw notes, and edits only the revision it read (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -32,3 +33,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-16 b31: forked-review-agent (technique) attached from Hermes Agent; statement unchanged
 - 2026-11-16 b35: sort-memory-to-its-source (technique) attached from Agent Memory, Revisited; statement unchanged
 - 2026-11-16 b61: bound added from Liao's agent-memory post; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged

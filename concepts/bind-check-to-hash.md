@@ -55,6 +55,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect's approval design serializes the converted arguments as JSON for the approver, runs what is rebuilt from that JSON, and requires the JSON to serialize back to itself (design doc, unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: clients should reveal or remove bidirectional, zero-width and tag characters in commands, paths, URLs, diffs and permission requests (spec rule, unmeasured)
 - sources/repos/astral-sh__uv.md: a follow-up agent's update to a shared investigation file is dropped if that file's branch moved while it worked; the agent may leave the file unchanged, and any other change fails the run (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: a merge needs the review bot's explicit approval of the latest head; green CI or a clean merge state is not approval, and any push voids it (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -142,3 +143,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 f-b107: refined with the Inspect approval round trip, merged in from approve-exactly-what-runs (verifier b107, log 15355); aliases moved; statement unchanged
 - 2026-11-17 m-b111: refined with the Agent Client Protocol repo study's hidden-character rule, moved from approve-exactly-what-runs (merged into this idea by f-b107 while b111 refined it); statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged

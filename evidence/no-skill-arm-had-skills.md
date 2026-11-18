@@ -9,7 +9,9 @@ Some trials of a no-skill baseline arm still received skills, baked into the ima
 ## Sources
 - notes/items/arxiv-org-abs-2602-12670.md: SkillsBench repo, skill-pollution trial summary; no count given in the note
 - notes/items/gh-benchflow-ai-skillsbench.md: 15 no-skill trials had skills mounted; fix: inject skills per run
+- sources/repos/benchflow-ai__skillsbench.md: skill-pollution-trial-summary.md: 15 trials counted with any skill evidence, 5 of them lower confidence; trials 7, 8 and 12 succeeded skill-assisted
 
 ## History
 - 2026-11-16 b29: created from SkillsBench
 - 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged
+- 2026-11-17 b116: Sources line from the SkillsBench repo note; statement unchanged

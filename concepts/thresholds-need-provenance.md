@@ -19,3 +19,4 @@ Do not take a grader's or detector's thresholds as truth: a constant chosen with
 - 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged
 - 2026-11-17 b75: evidence attached from goose; statement unchanged
 - 2026-11-17 b75: refined with pi-deadloop; statement unchanged
+- 2026-11-17 b116: embedding-swap-at-fixed-cutoff (evidence+) attached from the Basic Memory repo note; statement unchanged

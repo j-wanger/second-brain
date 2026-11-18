@@ -75,3 +75,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 b107: bound line from the CIK-Bench repo; statement unchanged
 - 2026-11-17 b109: refined with the pi-purge repo study; statement unchanged
 - 2026-11-17 f-b109: pi-purge line removed (verifier b109, log 15561): the override switch is set by the user, not written by the agent, so it does not instance agent-written state; statement unchanged
+- 2026-11-17 b116: one-way-note-lock (technique) attached from the Basic Memory repo note; statement unchanged

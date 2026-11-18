@@ -14,3 +14,4 @@ Judge a benchmark task's difficulty by the budget a serious attempt spent, not b
 
 ## History
 - 2026-11-17 f-b110: created (verifier b110, log 15602): the b110 store_gap said no idea covers judging task difficulty by the effort a failed attempt spent, so the outcome is new; the swe-marathon line moved here from grader-surfaces-uncertainty
+- 2026-11-17 b116: timeouts-mostly-under-short-budgets (evidence+) attached from the SkillsBench repo note; statement unchanged

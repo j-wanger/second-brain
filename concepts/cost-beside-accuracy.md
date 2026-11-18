@@ -173,3 +173,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 f-b99: Voyager line removed (verifier b99, log 14376): a cost figure with no accuracy and no baseline realizes neither half; statement unchanged
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b116: tokens-over-all-attempts-per-solve (technique) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: fairness-contract-across-surfaces (technique) attached from the Basic Memory repo note; statement unchanged

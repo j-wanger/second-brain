@@ -67,6 +67,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/arisvas4__codified-context-infrastructure.md: an MCP tool routes a task to a specialist agent by trigger-keyword score, multi-word and rare triggers weighted higher, returning confidence, a should-invoke flag and a tie hint; no model call (unmeasured)
 - sources/repos/astral-sh__uv.md: a post-edit hook formats every file the agent edits with the language's formatter (unmeasured)
 - sources/repos/automazeio__ccpm.md: the skill tells the agent to run a bash script for every read-and-report operation (status, standup, next, blocked, search, validate) and keep the model for writing, parallelism analysis and synthesis (unmeasured)
+- sources/repos/benomahony__testdesiderata.md: a test linter checks 10 of 12 test properties with static rules and gives a model reviewer only the 2 subjective ones, plus the blind spots static analysis states (unmeasured)
+- sources/repos/bitselab__LLM4Refactoring.md: RefactoringMirror detects which refactorings the model performed so a refactoring engine can reapply them; only detection is in the repo code (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -244,3 +246,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b115: heartbeat-only-on-changed-actionable-set (technique) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b116: refined from the testdesiderata repo note; statement unchanged
+- 2026-11-17 b116: refined from the LLM4Refactoring repo note; statement unchanged

@@ -26,6 +26,7 @@ When an agent fails, check first whether it found the needed information and the
 - notes/items/arxiv-org-abs-2602-05892.md: ContextBench scores retrieved code regions against expert gold context apart from Pass@k, since an agent can pass by trial and error or fail despite reading the right code
 - sources/repos/EuniAI__ContextBench.md: the repo scores context an agent viewed per step and declared as used against human-annotated gold context, beside end-to-end Pass@1
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: a rubric rule fails any partial read of the skill file (offset or limit, head, tail, sed or awk ranges), so the whole body must reach context (unmeasured)
+- bound: sources/repos/benchflow-ai__skillsbench.md: skill use counts from the trace only where skills load through a tool call; a harness injecting them as user-role text, with implicit triggers logged elsewhere, makes trace counts undercount (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -94,3 +95,6 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b98: memory-step-transition-audit (technique) attached from the RAW-RAG repo study; statement unchanged
 - 2026-11-17 b98: attribute-answer-by-context-ablation (technique) attached from the ContextCite repo study; statement unchanged
 - 2026-11-17 f-b92: ContextBench repository line removed (verifier b92, log 13684): the b80 paper line already records the same benchmark design; statement unchanged
+- 2026-11-17 b116: recall-leader-lost-on-answers (evidence+) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: synthetic-queries-per-passage (technique) attached from the BEIR repo note; statement unchanged
+- 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged

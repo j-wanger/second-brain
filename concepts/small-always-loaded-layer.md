@@ -78,6 +78,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
 - sources/repos/arisvas4__codified-context-infrastructure.md: hot memory is an always-loaded constitution; cold specs are fetched on demand by plain keyword scoring over a hand-written subsystem index, returning the top 5 subsystems and up to 10 files (unmeasured)
 - sources/repos/avtak__divan.md: instructions split into layers: hooks, an always-loaded file plus skill descriptions, a skill body loaded on trigger, sibling files on demand, because a longer standing prompt weakens each rule (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: the injected brief ends with a recall prompt telling the agent to search memory before recall questions; the design says agents ignore injected context without it (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: the bundled assistant guide has agents fetch the docs index, then one page, and the full documentation only when needed (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -180,3 +182,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b115: refined with the Codified Context companion repo; statement unchanged
 - 2026-11-17 b115: codified-context-quarter-of-code (evidence+) attached from the same repo; statement unchanged
 - 2026-11-17 b115: refined with the divan repo study; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: weaker-model-with-skills-beat-stronger (evidence+) attached from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b116: skill-invocation-46-to-99-percent (evidence+) attached from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b116: stub-only-read-hurt-one-task (evidence+) attached from the SkillsBench repo note; statement unchanged
