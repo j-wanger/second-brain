@@ -51,6 +51,17 @@ def primary_hub(d):
     for h in d.fm.get('hubs') or []:
         if h.get('role') == 'primary': return h.get('hub')
 def also_hubs(d): return [h.get('hub') for h in d.fm.get('hubs') or [] if h.get('role') != 'primary']
+def same_repo_old_note(path):
+    """For a repo study note sources/repos/<owner>__<repo>.md, the older research note on the same repository, if any."""
+    m = re.match(r'sources/repos/(.+)\.md$', path or '')
+    if not m: return None
+    old = 'notes/items/gh-' + m.group(1).replace('__', '-').lower().replace('_', '-').replace('.', '-') + '.md'
+    return old if os.path.exists(os.path.join(NOTES, old)) else None
+
+def independent_sources(doc):
+    """Source paths with an older note and a study note of one repository counted once."""
+    return {same_repo_old_note(s) or s for s in doc.sources()}
+
 def note_text(path):
     p = P(path) if path.startswith('sources/') else os.path.join(NOTES, path)  # repo study notes live in the store
     return open(p).read() if os.path.exists(p) else None
