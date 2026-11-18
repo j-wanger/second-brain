@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/renovatebot__renovate.md",
+ "in_scope": true,
+ "summary": "How the Renovate maintainers harness coding agents on their repo: hooks that provision the environment, deny wrong tools and gate stopping on checks, plus a policy for agent-authored PRs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A stop hook runs the full check on files changed since the merge base and blocks the stop with failure output cut to head and tail of 10_000 chars; it blocks only once, using stop_hook_active.",
+   "quote": "const maxOutputLength = 10_000;",
+   "limits": null,
+   "candidates": [
+    "stop-until-tests-pass-after-last-change",
+    "block-stop-once-by-host-flag",
+    "stop-gate-on-run-keyed-artifact",
+    "lint-changed-lines-only",
+    "verify-at-stop-before-pr"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip re-verification on later stops while a SHA-256 fingerprint of the base commit, changed files and contents and deleted files matches the last passing check; a failed check stores no fingerprint.",
+   "quote": "A failed check stores no fingerprint.",
+   "limits": null,
+   "candidates": [
+    "read-once-cache-with-diffs",
+    "feedback-bound-to-input-fingerprint",
+    "no-progress-cap-with-backoff",
+    "cache-clean-verdict-by-input-hash",
+    "skip-unchanged-injected-view"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook denies shell commands invoking npm, npx or yarn in command position (not inside quoted arguments) and tells the agent to use the project's tool instead.",
+   "quote": "deny('Use pnpm instead of npm/npx/yarn');",
+   "limits": null,
+   "candidates": [
+    "fact-forcing-first-touch-gate",
+    "rule-match-asks-not-denies",
+    "known-attack-command-blocklist-hook",
+    "agent-proposes-waivers-human-applies",
+    "deny-pattern-kills-near-control-plane"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Provisioning hooks: on session start install runtimes and dependencies; on directory change provision a fresh worktree only if it has no installed dependencies, so agent worktrees start runnable.",
+   "quote": "// Only provision a checkout that isn't installed yet (e.g. a fresh worktree).",
+   "limits": null,
+   "candidates": [
+    "clean-config-per-experiment-arm",
+    "refuse-start-on-workspace-leaks",
+    "provision-sandbox-on-demand",
+    "orient-and-retest-before-new-work",
+    "reset-with-structured-handoff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The PR template addresses agents directly: disclose usage and model, say honestly whether a human will answer review comments, and ask the user for the reasoning section instead of writing it. (unmeasured)",
+   "quote": "Do not assume a human will show up.",
+   "limits": null,
+   "candidates": [
+    "agent-test-patches-mostly-assert-nothing",
+    "review-comment-action-rate",
+    "review-caught-few-leaked-secrets",
+    "agent-human-pr-metrics-similar",
+    "golden-spec-from-merged-human-pr"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Using bucket definitions as a classification prompt to auto-label an issue backlog, Opus did better than Sonnet, but ~72% of Opus labels were still low confidence.",
+   "quote": "albeit Opus still had ~72% \"low confidence\" scores",
+   "limits": "informal investigation by one maintainer; no sample size, model versions or confidence method stated",
+   "candidates": [
+    "low-confidence-axis-adds-nothing",
+    "triage-red-test-by-ordered-rules",
+    "judge-returns-verdict-workflow-acts",
+    "pr-review-low-precision",
+    "confidence-from-outcome-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The check runner behind the stop hook prints only failed checks and, for tests, keeps failure-marker lines while dropping passing-test lines, so the failure text reaching the agent is mostly signal.",
+   "quote": "if (line.includes('✓') && !line.includes('failed')) {",
+   "limits": null,
+   "candidates": [
+    "weak-tester-hurts",
+    "failed-check-feedback-raised-full-compliance",
+    "impacted-test-feedback-cut-regressions",
+    "remediation-gain-with-leaked-tests",
+    "check-crash-goes-to-operator"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Maintainers no longer treat 'help wanted' as merging the first PR that solves it, because LLMs and agents lowered the barrier to contributing. (unmeasured)",
+   "quote": "considering the barrier to contribute is considerably lower with widespread access to Large Language Models (LLMs) and AI Agents.",
+   "limits": null,
+   "candidates": [
+    "task-length-depends-on-the-human",
+    "ai-allowed-issues-took-longer",
+    "quiet-env-for-observations",
+    "serve-a-working-default",
+    "stale-if-source-newer-than-generation"
+   ]
+  }
+ ]
+}

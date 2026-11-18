@@ -1,0 +1,150 @@
+{
+ "source": "sources/repos/rladr-org__reviewer-agent.md",
+ "in_scope": true,
+ "summary": "A study note on a hook toolkit that gates every agent git commit behind a separate fail-closed reviewer agent and gates turn ends behind a stop-supervisor agent.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A cheap reviewer gated 3,877 agent commits over four months (about 7,600 reviews): about half rejected at least once, 90% accepted within five attempts, rejection 23% under 50 lines vs 72% over 1,000; coder pushed back on 3 of 693.",
+   "quote": "only 23% of code commits under 50 lines were sent back, but 72% of those over 1,000 lines were initially rejected.",
+   "limits": "one author's own daily use while developing the tool; reviewer \"usually a GPT Luna model\", coding agent Fable or Opus; no control group, no measurement of whether rejections were correct beyond the coding agent's agreement; self-reported.",
+   "candidates": [
+    "outside-reviewer-rejected-half-of-commits",
+    "review-cascade-reviewer-caused-false-rejects",
+    "term-list-narrowed-after-false-positives",
+    "review-precision-claim-not-recomputable",
+    "grace-timeout-after-completion-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-closed commit gate: hash the staged tree before review, compare it just before committing so the commit is exactly what was reviewed; reviewer error, timeout, empty or unparseable verdict blocks the commit.",
+   "quote": "Fail-closed: a reviewer error, timeout, unparseable verdict, or empty response also blocks the commit.",
+   "limits": null,
+   "candidates": [
+    "empty-findings-list-is-pass",
+    "bind-check-to-hash",
+    "sha-bound-review-markers",
+    "model-gate-unparseable-is-safe-verdict",
+    "closed-verdict-grammar-with-malformed-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer findings that rest on an unestablished fact outside the staged diff are demoted to non-blocking suggestions unless the reviewer runs a command to establish them; a separate verdict marks 'could not inspect'.",
+   "quote": "PROOF: a finding resting on a fact OUTSIDE THE STAGED DIFF that you have not established",
+   "limits": null,
+   "candidates": [
+    "unproven-finding-demoted-to-suggestion",
+    "async-risk-reviewer-escalates-to-blocking",
+    "reviewer-verdicts-as-generator-examples",
+    "unevidenced-finding-cannot-block",
+    "detect-redundant-test-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delta re-review: after a rejection, give the reviewer a per-path changed/added/unchanged/removed table with changed diffs inlined (48,000 bytes per path, 96,000 total) and require an explicit disposition for each earlier concern, including withdrawn.",
+   "quote": "then record an explicit DISPOSITION -- fixed, not fixed,",
+   "limits": null,
+   "candidates": [
+    "re-review-findings-need-disposition",
+    "bind-findings-only-on-declared-identity",
+    "re-review-scoped-to-changed-tests",
+    "read-once-cache-with-diffs",
+    "upstream-inconsistency-pauses-review-loop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling the reviewer what changed since its last audit made retry rounds decay from 94k to 36k to 29k tokens; cold turns re-read pulled-in context at about 117k vs 40k warm, so bounding reviewer reads compounds.",
+   "quote": "retry rounds already decay 94k -> 36k -> 29k because staged_change_block tells the",
+   "limits": "cited from a maintainer-local plan not in the tree; sample size, model and how the figures were measured are not stated.",
+   "candidates": [
+    "re-review-findings-need-disposition",
+    "decayed-retention-with-reinforcement",
+    "cold-only-worker-trims-saved-in-replay",
+    "spawn-latency-mostly-model-turns",
+    "cold-turn-after-idle-cost-3x"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one persistent reviewer conversation per project, session and role, briefed once and kept across retries, rotated after 3 audits (stop supervisor every 6), with stop-supervision and commit review in separate sessions to avoid contamination.",
+   "quote": "The split prevents frequent stop-supervision turns from contaminating later commit audits. A stop",
+   "limits": null,
+   "candidates": [
+    "hacking-recurs-in-persistent-context",
+    "gate-session-lessons-before-proposal",
+    "reminder-catalog-by-run-mode",
+    "session-supervisor-restarts-and-reaps",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Relay the human operator's own typed messages (clipped oldest-first at 40000 chars) into every reviewer prompt, so the reviewer can verify claimed authorizations rather than trust agent-authored files.",
+   "quote": "distrust the agent-authored go-file it was offered; it simply had no way to see what the",
+   "limits": null,
+   "candidates": [
+    "reviewer-gets-owner-verbatim-turns",
+    "consent-from-captured-human-prompt",
+    "trust-tier-channels",
+    "drop-oldest-whole-tool-turns",
+    "inbox-envelope-with-sender-id"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate stop-supervisor agent judges each attempted turn end against operator messages and the approved plan, replying stop-ok or a directive to continue; it refuses stops that only ask for already-settled decisions.",
+   "quote": "An agent may not stop merely because it wants to present options, request confirmation, or ask what to do next",
+   "limits": null,
+   "candidates": [
+    "review-loop-ends-on-repeat-class",
+    "host-caps-stop-continuations",
+    "supervised-optimizer-session",
+    "ask-before-acting-when-ambiguous",
+    "status-marker-on-settled-event"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a commit edits the reviewer-skip rules file, review it under the HEAD version so one commit cannot both loosen the rules and hide changes under them.",
+   "quote": "a trojan commit that simultaneously loosens the ignore rules and hides malicious",
+   "limits": null,
+   "candidates": [
+    "learner-cannot-loosen-own-limits",
+    "metadata-filters-abstain-before-agent",
+    "wait-ends-when-head-moves",
+    "split-commit-into-code-and-test-states",
+    "review-planned-from-head-sha"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Answer idle watchdog ticks in a hook instead of a model call when the operator has the turn or background work is pending, since each tick re-sends the whole conversation (about 300K tokens).",
+   "quote": "tick is a full turn that re-sends the whole conversation, about 300K tokens in a long session",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "turn-end-is-not-work-end",
+    "hold-input-while-work-pending",
+    "check-crash-goes-to-operator",
+    "tell-agent-each-turn-replays-history"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Workflow keeps a short handover file (under about 400 lines) holding only status and context needed to restart after compaction, with coding decisions in a separate log so the handover stays uncluttered (unmeasured).",
+   "quote": "very regularly updated file that is kept under 400 lines or so, that only contains status and context sufficient for the agent to continue after compaction",
+   "limits": null,
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "reset-context-to-break-fixation",
+    "reset-with-structured-handoff",
+    "compaction-summary-fixed-headings",
+    "observation-summary-plus-file-link"
+   ]
+  }
+ ]
+}

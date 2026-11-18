@@ -1,0 +1,137 @@
+{
+ "source": "sources/repos/rtk-ai__rtk.md",
+ "in_scope": true,
+ "summary": "A study note on a CLI that compresses shell command output before it enters a coding agent's context via command-rewriting hooks, plus an optional proxy compressing tool results in API traffic.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Never-worse guard: if the filtered output's estimated token count exceeds the raw output's, emit the raw output instead.",
+   "quote": "It guarantees RTK never emits more tokens than the raw command, down to emitting nothing when the command produced nothing.",
+   "limits": null,
+   "candidates": [
+    "never-larger-than-raw",
+    "retrieve-token-threshold",
+    "list-what-was-cut",
+    "label-each-guard-refusal",
+    "oversized-result-becomes-narrowing-error"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a failed command with at least 500 bytes of raw output, store the full output in a content-addressed store and append a one-line recall hint to the compressed output.",
+   "quote": "pub const MIN_FAILURE_BYTES: usize = 500;",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "retrievable-compression-marker",
+    "bound-durable-records",
+    "append-failing-test-source",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reversible compression: replace oversized tool results with a head+tail preview and a content-hash marker, cache the original, and inject a retrieve tool the proxy resolves itself; small results (under 1500 tokens) and file reads are left alone.",
+   "quote": "is replaced by a short head+tail preview plus a marker naming a",
+   "limits": null,
+   "candidates": [
+    "retrievable-compression-marker",
+    "offload-large-results-to-file",
+    "head-tail-cut-memory-writer-input",
+    "head-tail-cut-before-judge",
+    "cache-version-hashes-paths-and-os"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any rewrite applied to blocks already in the conversation must be a pure, deterministic function of the block, identical every turn; otherwise it changes the cached prefix and the whole prefix is re-billed.",
+   "quote": "If RTK treated it differently on one turn than on the previous one, the whole prefix would be re-billed.",
+   "limits": null,
+   "candidates": [
+    "atomic-checked-edit-blocks",
+    "cache-mark-on-last-message",
+    "mask-in-steps-for-cache",
+    "reserialized-reply-rewrote-cache",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compression methods declare cache-stable, deterministic and recovery metadata, and a config validator rejects non-cache-stable methods where they would rewrite history (error E010).",
+   "quote": "is not cache-stable and cannot run under `proxy.request`",
+   "limits": null,
+   "candidates": [
+    "history-rewrite-breaks-cache-savings",
+    "convert-history-for-destination-provider",
+    "stable-prefix-for-cache",
+    "govern-agent-config-like-ci",
+    "fail-open-restore-then-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Compressed output must stay a shorter valid version of the original tool format, respect verbose flags, fall back to raw output, and cap items only with a recovery hint (unmeasured).",
+   "quote": "capping output at N items is only acceptable if accompanied by a hint that lets the agent recover the hidden data.",
+   "limits": null,
+   "candidates": [
+    "graded-fallback-output-cap",
+    "rewrite-memory-told-its-budget",
+    "raw-value-summary-key",
+    "retrievable-compression-marker",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine agent session history for fail-then-corrected command pairs (correction within 3 following commands, confidence at least 0.6) and write them into an agent rules file to prevent repeats.",
+   "quote": "Analyzes Claude Code session history to detect recurring CLI mistakes — commands that fail then get corrected by the agent.",
+   "limits": null,
+   "candidates": [
+    "learn-the-fix-not-the-failure",
+    "mine-failure-then-fix-pairs",
+    "log-all-and-mine-for-repeats",
+    "path-mention-guard-blocked-reads",
+    "weight-loops-over-one-off-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "User-supplied output filters, which can hide what the agent sees, run only after explicit trust recorded as a hash of the file contents; any edit invalidates the trust.",
+   "quote": "Because a filter can rewrite or hide the command output an agent sees, **custom filter files are not applied until you trust them**.",
+   "limits": null,
+   "candidates": [
+    "approve-repo-commands-by-hash",
+    "consent-from-captured-human-prompt",
+    "trust-gate-project-skills",
+    "trust-tier-channels",
+    "credit-only-harness-recorded-pass"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A short awareness prompt tells the agent output is condensed, to treat it as complete, and to bypass compression only when a result is empty, contradicts its exit code or is garbled (unmeasured).",
+   "quote": "dropping costly noise. Treat it as the complete result: run commands",
+   "limits": null,
+   "candidates": [
+    "exit-needs-signal-and-indicators",
+    "write-every-output-even-empty",
+    "reviewer-schema-verdict-backend-exit-codes",
+    "check-crash-goes-to-operator",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool-output reduction dilutes into cost: output is one part of input tokens, which are one part of the bill, so report the output reduction ratio, not a cost saving.",
+   "quote": "A command showing 90% fewer output bytes does not make your session 90% cheaper.",
+   "limits": null,
+   "candidates": [
+    "byte-savings-not-dollar-savings",
+    "token-cuts-raised-billed-cost",
+    "compressor-saved-on-small-model-only",
+    "preamble-times-steps-sets-bill",
+    "tool-output-inventory-reminder"
+   ]
+  }
+ ]
+}

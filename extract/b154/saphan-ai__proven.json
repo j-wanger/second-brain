@@ -1,0 +1,397 @@
+{
+ "source": "sources/repos/saphan-ai__proven.md",
+ "in_scope": true,
+ "summary": "Repo study of Proven, a multi-agent pull-request reviewer that reports a finding only with checkable evidence, built by a coding-agent fleet whose orders, reviews and counts are published.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Decide review findings with a deterministic predicate, not a model: keep a finding only with a test failing on change and passing on base, bound query rows, or a tool result new on change; evidenced refutation wins.",
+   "quote": "// ADR-0002 point 2: a finding with no evidence is dropped, not softened.",
+   "limits": null,
+   "candidates": [
+    "evidence-predicate-judge",
+    "gate-on-new-finding-set",
+    "carry-findings-by-stable-id",
+    "cross-family-skeptic-proposes-only",
+    "tag-findings-pre-existing-by-blame"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Models never author executable text: the prover returns only a test file and name (a reply with a command is refused whole), and queries come from a closed template list with format-checked, never escaped, parameters.",
+   "quote": "// close to the line the container runs.",
+   "limits": null,
+   "candidates": [
+    "harness-builds-the-command",
+    "subagent-reply-schema-checked-in-code",
+    "redact-secrets-from-all-model-output",
+    "task-body-in-file-titles-escaped",
+    "paths-as-policy-parameters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run model-written tests in a locked-down container: no network, no image pull at test time, resource limits, all capabilities dropped, no-new-privileges, read-only root.",
+   "quote": "\"--network\", \"none\",",
+   "limits": null,
+   "candidates": [
+    "hardened-container-flags",
+    "escalate-resources-only-for-resource-failures",
+    "seccomp-closes-side-channels",
+    "fixed-boundary-over-approvals",
+    "user-space-kernel-grading-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prove a proposed fix with the test that found the bug: pass on base, fail on change, pass on change+patch, then the package's other tests; the patch may not touch tests; retry with the failed run up to fix_attempts (default 2).",
+   "quote": "A patch that fails is tried again by the same model with the failed run in hand, up to `fix_attempts` times (default 2).",
+   "limits": null,
+   "candidates": [
+    "recheck-fix-on-touched-packages",
+    "blame-change-twice-with-pass-without",
+    "execution-validated-task",
+    "execution-validate-mined-defect",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick the skeptic reviewer from a different model family than the finder, derive family from the model name, and when they match, state it in a named sentence rather than staying silent.",
+   "quote": "// SameFamilySentence is the review's statement when the skeptic's family is",
+   "limits": null,
+   "candidates": [
+    "cross-family-skeptic-proposes-only",
+    "helper-family-need-not-match",
+    "name-withheld-context-to-subagent",
+    "closed-verdict-grammar-with-malformed-state",
+    "scope-model-reviewer-to-narrow-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In bounded-step review of large changes, carried state pins claims awaiting evidence and never truncates them; if they cannot fit, stop with a named error rather than silently cut them.",
+   "quote": "// awaits evidence is carried whole, because a claim cut short can no longer name the evidence it needs.",
+   "limits": null,
+   "candidates": [
+    "halve-unit-on-truncated-extraction",
+    "bounded-jittered-retry",
+    "three-part-step-error-definition",
+    "per-change-fragments-compiled-once",
+    "unparseable-label-is-a-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Bounded steps kept the largest planner step at 1977 estimated tokens for 24 or 60 files (whole prompt 36169 / 90061), but file steps cost more per review (45586 vs 36169); hunk steps cost less (13250).",
+   "quote": "| 24 files, file steps (scripted) | 1 | 36169 | 36169 | 24 | 1977 | 1899 | 45586 | yes |",
+   "limits": "scripted generator, not a model; tokens estimated as characters / 4; files all about the same size, \"This is not a general bound\"; finding retention with a real model unmeasured.",
+   "candidates": [
+    "per-step-compaction-loops",
+    "pr-context-smallest-files-first",
+    "file-split-cuts-naive-reads-only",
+    "history-reread-dominates-cost",
+    "pruning-reads-cheaper-than-compaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A rule-based change classifier choosing lighter review plans got 26 of 46 right on a frozen blind set; a guard (lighten only verified prose or manifests) meant 0 of 6 lighter-kind answers ran a lighter plan.",
+   "quote": "Overall: 26 of 46 match; 20 miss; 6 lighter-kind answers; 0 of those run a lighter plan than the expected answer would (compared on agents, tools and sources, on class, and on doubling).",
+   "limits": "one run, nothing tuned; 7 of the frozen labels disputed; no model ran; file contents were one-line placeholders; whether plans give the same findings for less work is unmeasured.",
+   "candidates": [
+    "light-route-under-size-policy",
+    "fix-plan-review-held-one-round",
+    "guard-replay-labels-from-own-matcher",
+    "persuasion-blind-command-classifier",
+    "right-sized-plan-fewer-fix-rounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a coding-agent fleet, 240 independent reviews raised 201 blocking problems in work an agent had called finished, and 116 were stopped before reaching the main branch.",
+   "quote": "independent reviews raised **201 blocking problems** in work that an agent had called finished, and **116 of them were",
+   "limits": "counted from the fleet's own record on 25 October; counting method not stated.",
+   "candidates": [
+    "reviews-found-blocking-in-finished-work",
+    "dispatched-agent-own-worktree",
+    "narrow-green-ended-exploration",
+    "guard-holds-mostly-scratch-deletes",
+    "few-rulings-are-one-call-patterns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A green suite proved nothing: removing an agent's new protection left all 16 tests green because git refused the act earlier; a mutant plus isolation exposed it, which a fails-on-head/passes-on-base test cannot for 'this protection does not protect'.",
+   "quote": "passes. The reviewer did not argue. It removed the new ancestry check and showed that **all 16 deletion rows stayed green**. git",
+   "limits": "a single case.",
+   "candidates": [
+    "suite-passed-with-guard-removed",
+    "suite-gate-gold-base-bound-mutants",
+    "regression-gate-empty-without-stable-base-passes",
+    "execution-validated-task",
+    "collision-truth-table-as-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remember refutations across reviews: drop a finding that an earlier review of the same change refuted, and store each landed refutation.",
+   "quote": "so a finding an earlier review of the same change refuted is dropped and a landed refutation is remembered",
+   "limits": "its benefit is not measured yet",
+   "candidates": [
+    "witness-audit-refuted-a-third-of-passes",
+    "remove-finding-only-on-refutation",
+    "cross-family-skeptic-proposes-only",
+    "carry-findings-by-stable-id",
+    "fix-loop-escalates-to-fresh-stronger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fleet rules for agent-written code: the author never reviews its own change, reviewers start from fresh context, a reviewer can reject but not approve, and only a human merges (unmeasured).",
+   "quote": "- **The author of a change never reviews it.** Every change is checked by an agent that did not write it, starting from a fresh context.",
+   "limits": null,
+   "candidates": [
+    "agent-drafts-own-boundary-change",
+    "approval-names-head-sha",
+    "review-only-the-anomalies",
+    "independent-verifier",
+    "path-scoped-reviewer-rules"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An evidence-first reviewer explicitly trades recall for precision: real bugs it cannot prove during review are left out rather than guessed at (unmeasured).",
+   "quote": "left out, not guessed at. This trades recall for precision, and the trade is not measured yet.",
+   "limits": null,
+   "candidates": [
+    "reviewer-f1-hid-opposite-profiles",
+    "verifier-vote-lost-real-bugs",
+    "review-recall-by-bug-class",
+    "agent-review-precise-pipeline-broad",
+    "review-filter-traded-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewers from two model families disagreed in 11 of 14 designed blind pairs and 28 of 40 concurrent pairs (70 %); reject rates differed by family: codex 80 %, claude 27 %, qwen 10 % over 2,075 runs.",
+   "quote": "- So: **40 pairs with two readable verdicts, 28 of them disagree (70 %)** — not 31 of 41 (76 %), as published earlier.",
+   "limits": "fleet's own record; first count (31 of 41) corrected by hand; record counts come from regexes, noisy, \"corroborate and do not rank\"; no task difficulty control.",
+   "candidates": [
+    "injection-attempts-vary-by-model",
+    "grounded-test-lines-fixed-reviewers",
+    "self-made-memory-transferred-across-families",
+    "judge-families-lean-opposite-ways",
+    "cross-family-judge-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewer disagreements came from different ground, not different readings: only 2 of 11 disagreeing pairs were settleable by measurement, and both times the rejecting reviewer was right; of 7 same-commit disagreements, 4 were environment artefacts.",
+   "quote": "Only 2 of the 11 disagreeing pairs could be settled by measurement, and both times the reviewer who said no was right.",
+   "limits": "11 disagreeing designed pairs, 2 settled by measurement; counted by the scribe agent from the fleet record.",
+   "candidates": [
+    "judge-labelled-lessons-often-wrong",
+    "verifier-disputes-were-about-criteria",
+    "instruction-file-pairs-mostly-agree",
+    "context-anxiety-changed-by-model",
+    "anchor-gated-evaluator-replacement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "3,030 of 3,030 failure rows in an agent fleet's store had an empty cause, yet 36 of 52 UNEXPLAINED runs had a readable cause in local stderr.log; the reporting tool never read that second source.",
+   "quote": "**The answer was on disk.** All 52 `UNEXPLAINED` runs have a non-empty local `stderr.log`, and 36 of the 52",
+   "limits": "one fleet's store; bug counts are lower bounds assigned by hand after a title screen.",
+   "candidates": [
+    "discard-malformed-output-rerun",
+    "query-result-states-availability",
+    "exit-status-not-stderr-text",
+    "harden-grader-against-agent-code",
+    "code-limits-what-agent-may-conclude"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prove a review finding by mutating the diff's own changed lines and running the base on the same host; one branch showed 19 red tests, all 19 already red on develop on the same host.",
+   "quote": "is zero signal, and it looks like 19 findings.",
+   "limits": "a single case; proposal from one agent.",
+   "candidates": [
+    "scan-whole-changed-files",
+    "tell-agent-pre-existing-failures",
+    "inconclusive-mutants-out-of-count",
+    "reviewer-loaded-from-base-branch",
+    "passed-before-failed-after-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asked to critique a proof-carrying review design, all 11 fleet agents asked for 'could not run' as its own outcome with a reason, and 9 asked for deliberate breakage (mutation) as evidence.",
+   "quote": "| breaking the code on purpose (mutation, unplug) as evidence, not only a failing test | 9 |",
+   "limits": "11 answers from agents of one fleet, written the same evening; opinion survey, not an outcome measurement.",
+   "candidates": [
+    "planned-choice-is-not-proof",
+    "mutate-owner-confirm-red",
+    "fixed-note-per-non-evidence-outcome",
+    "verification-evidence-ledger",
+    "planner-worker-handoff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reviews should list what the reviewer could not execute and why (an Unrun section); one agent called it the single most useful part of a review (unmeasured).",
+   "quote": "It is the single most useful part of our reviews: it tells me exactly what I still have to run myself.",
+   "limits": null,
+   "candidates": [
+    "good-questions-ask-what-code-cannot",
+    "list-unavailable-with-reason",
+    "rereviews-took-most-reviewer-tokens",
+    "review-agent-suggestions-mostly-unreflected",
+    "failed-review-calls-scored-as-clean"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap every model call in a content-safety guardrail that fails closed: check prompt before and answer after; an unsafe verdict, unanswering guardrail, or untraceable check stops the step; an empty key means down, not off.",
+   "quote": "// a check that cannot be traced is not passed.",
+   "limits": null,
+   "candidates": [
+    "guard-log-record-shape",
+    "shape-check-after-decode",
+    "observe-only-guardrails-fail-closed-load",
+    "model-gate-unparseable-is-safe-verdict",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Untrusted change text enters prompts only as one JSON-encoded value under a header saying it is data; a non-JSON reply gets one repair call, then the step degrades under the agent's name.",
+   "quote": "// step degrades by the agent's name rather than failing the review.",
+   "limits": null,
+   "candidates": [
+    "parse-ladder-keyed-object",
+    "tag-untrusted-context-as-data",
+    "redact-secrets-from-all-model-output",
+    "prompts-immutable-by-name",
+    "match-known-private-values-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Whole-change autofix judged without a model: one patch for all proved findings, re-run each finding's own evidence plus touched packages; an instrument that did not run never counts as closed; one attempt, then fixed-awaiting-person or rejected.",
+   "quote": "// finding, because absence of evidence is not evidence that the problem is gone. Present is true",
+   "limits": null,
+   "candidates": [
+    "recheck-fix-on-touched-packages",
+    "retry-counts-only-if-rerun-ran",
+    "whole-delta-gauntlet-found-more",
+    "gate-on-new-finding-set",
+    "approve-policy-change-by-new-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show unproven claims that two models independently agree on in a separate opinion section outside totals and pipeline failure; a one-model claim stays dropped; every finding names its level of proof (test, tool, data, opinion).",
+   "quote": "// writeOpinions prints the section \"Agreed by two models, not proven\" (ADR-0041).",
+   "limits": null,
+   "candidates": [
+    "unproven-finding-demoted-to-suggestion",
+    "spec-claims-scored-by-agent-judge",
+    "count-ungrounded-lesson-claims",
+    "quit-and-false-success-claims",
+    "rescore-on-common-answered-subset"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "State reviewer independence rather than assume it: read the author's model from a commit trailer, never guess; a same-model second review counts as a fresh agent, and each review says which kind of independence it had.",
+   "quote": "- A same-model second review is weaker independence than a different family. Proven says which kind each review had, rather than presenting both as equal.",
+   "limits": null,
+   "candidates": [
+    "review-lineage-label",
+    "same-session-second-review-worst",
+    "independence-classes-by-risk",
+    "independence-enforced-before-spawn",
+    "review-delta-carry-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A change cannot set how strictly it is reviewed: read the reviewer's settings from the baseline commit, ignore the change's copy, and name a change that edits it.",
+   "quote": "// organisation policy; nil means none. The change's copy is not consulted. A change must not choose",
+   "limits": null,
+   "candidates": [
+    "reviewer-without-secrets",
+    "name-relaxed-assumptions",
+    "test-change-is-its-own-reviewed-commit",
+    "repo-config-allowlisted-keys",
+    "sha-bound-review-markers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A classifier eval scored 1.000 on every metric over 32 examples, but those were its own seed examples; on 14 project fixtures the gate failed (clarification_rate 0.429 vs a 0.25 ceiling).",
+   "quote": "this shows the engine reproduces its seeds, not that it generalises.",
+   "limits": "the 14-fixture failure is by design (6 of 14 ask for clarification); two metrics had no positive examples; neither scorecard measures cost, speed or lost findings.",
+   "candidates": [
+    "missing-gate-metric-is-regression",
+    "exit-code-gate-stripped-real-repros",
+    "optimizer-port-sign-flip-by-seed",
+    "personalized-failures-mostly-unasked",
+    "recall-ceiling-is-thoroughness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a 12-agent coding fleet, median time from order signature to agent start fell from 220 to 21 minutes over four days; of 40 inter-agent messages needing an answer, 31 were answered, median first answer 9.3 minutes.",
+   "quote": "40 that required an answer, 31 were answered, with a median first answer of 9.3 minutes.",
+   "limits": "measured by the fleet's own scribe agent; day four only to 11:30 UTC; no causes for the drop stated.",
+   "candidates": [
+    "agent-chatter-paused-fleet",
+    "resume-ignored-new-system-prompt",
+    "done-nudge-followed-by-check",
+    "hooks-follow-context-files",
+    "turn-tail-grew-median-flat"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Write coding-agent work orders checkable without the author: runnable acceptance (command plus result), scope stated both ways, and the executor stops and says why if the order cannot be done as written (unmeasured).",
+   "quote": "- **Acceptance is something a reviewer can run.** A command and the result it must give. \"Works well\" is not acceptance.",
+   "limits": null,
+   "candidates": [
+    "agree-done-before-work",
+    "write-skills-as-directives",
+    "graded-acceptance-levels",
+    "token-budget-excludes-cache-reads",
+    "four-questions-before-unattended-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Shake out a new coding-agent backend by probing agent-specific failures on purpose, such as a timeout that reads as a clean finish and a test author making an expected-failing test pass (unmeasured).",
+   "quote": "S11 is the one most likely to be wrong in a way nobody notices: a test author eager to see green can make the case prove",
+   "limits": null,
+   "candidates": [
+    "network-signature-only-demotes-to-error",
+    "gate-membership-by-catches",
+    "short-clean-streaks-pass-unfixed-flakes",
+    "own-work-vs-inherited-failures",
+    "gate-consolidation-on-replayed-tasks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instruct security-review agents to name the defect and its proof, never request an attack, partly because some providers refuse work they classify as security (unmeasured).",
+   "quote": "- Some model providers refuse work they classify as security. Writing the agents' instructions as a defect and its proof keeps them working.",
+   "limits": null,
+   "candidates": [
+    "review-round-stop-rules",
+    "surface-unstated-cases-before-done",
+    "refuse-end-with-unpublished-work",
+    "route-findings-by-remedy-size",
+    "finding-filter-keeps-on-judge-failure"
+   ]
+  }
+ ]
+}

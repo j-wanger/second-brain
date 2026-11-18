@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/rohithreddybc__agentstats.md",
+ "in_scope": true,
+ "summary": "A study note on a Python library for agent-benchmark statistics: rerun noise, variance components, runs needed for a claimed gap, and ranking stability.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Every uncertainty estimate for an agent benchmark should state its estimand: the fixed task set (only runs random) or the task population (tasks and runs random); each needs a different resampling scheme.",
+   "quote": "uncertainty of the score on *this* benchmark's task set; only runs are random.",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "holdout-fixed-before-training",
+    "population-mean-start-ability",
+    "thompson-pick-who-gets-next-eval-task",
+    "population-evidence-beat-parent-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fixed-task bootstrap resamples centred residuals within each system-task cell, inflated by sqrt(R_c/(R_c-1)) to remove plain resampling's variance deficit; warn when over 10% of cells have a single run.",
+   "quote": "residuals and inflates them by ``sqrt(R_c / (R_c - 1))`` (Davison & Hinkley 1997, sec. 3.3):",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "run-disagreement-rate",
+    "geometric-mean-cost-ratio",
+    "hierarchical-bootstrap-nested-levels",
+    "clustered-standard-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Runs-needed: choose the smallest runs per task whose design minimum detectable effect at alpha 0.05, power 0.8 is within the gap; a reversal criterion needs about 2.9 times fewer runs; with large per-task variance, more tasks, not runs, are needed.",
+   "quote": "multiplier is 2.80 against 1.645 for ``risk = 0.05``, so ``n_r`` (power) is about 2.9 times",
+   "limits": null,
+   "candidates": [
+    "power-before-running",
+    "underpowered-is-no-verdict",
+    "few-tasks-detect-only-huge-effects",
+    "claimed-wins-below-detectable-effect",
+    "runs-needed-for-small-gains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give claim verdicts from the p-value alone (clear below 0.005, marginal, not distinguishable); report the minimum detectable effect as a design property and drop 'underpowered' verdicts as the post-hoc power fallacy.",
+   "quote": "There is no \"underpowered\" verdict: classifying a result by its observed effect against the",
+   "limits": null,
+   "candidates": [
+    "claimed-wins-below-detectable-effect",
+    "underpowered-is-no-verdict",
+    "power-before-running",
+    "few-tasks-detect-only-huge-effects",
+    "claim-row-per-reported-number"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure rerun agreement by ranking two disjoint run sets against each other; bootstrapping against the full-data ranking is biased upward (identical systems give about 0.5, not 0).",
+   "quote": "That reference is itself noisy, so its tau is **biased upward** (identical systems give",
+   "limits": null,
+   "candidates": [
+    "bootstrap-rank-stability-biased",
+    "split-half-rank-agreement",
+    "run-agreement-under-nine-in-ten",
+    "edit-benchmark-rerun-noise-two-points",
+    "same-task-peer-ratio"
+   ]
+  }
+ ]
+}

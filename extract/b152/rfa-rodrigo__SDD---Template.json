@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/rfa-rodrigo__SDD---Template.md",
+ "in_scope": true,
+ "summary": "A Portuguese spec-driven development template for Claude Code: six stage skills, a read-only reviewer and an isolated executor subagent, artifact templates and a memory file, with a human approval gate per stage; documentation only.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "A read-only reviewer subagent audits each artifact against a closed, numbered defect list per stage (PDR 8 up to TASKS 22); 'no defect found' is the expected answer because an open-ended reviewer always finds something. (unmeasured)",
+   "quote": "PDR com 8 itens, SPEC com 14, PLAN com 15, TASKS com 22, EXEC com 20, ARCHIVE com 9.",
+   "limits": null,
+   "candidates": [
+    "fixed-judge-saturated",
+    "saturation-predicted-by-age-and-size",
+    "scope-model-reviewer-to-narrow-checks",
+    "one-finding-per-class-with-sibling-sites",
+    "per-site-findings-rediscovered-class"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The reviewer gets only the file, not the conversation; anything it cannot understand from the file alone counts as a defect in the file. (unmeasured)",
+   "quote": "O que você não entender lendo apenas o arquivo é defeito do arquivo, não limitação sua.",
+   "limits": null,
+   "candidates": [
+    "rerun-one-checker-and-merge",
+    "call-graph-context-helped-local-bugs",
+    "show-machine-fix-to-who-acts",
+    "model-shaped-test-output",
+    "paraphrase-first-reviewer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each task goes to an isolated executor subagent with only its task block, no spec, plan or conversation; if the task is not self-sufficient that is a task defect; the orchestrator never writes code. (unmeasured)",
+   "quote": "Se a tarefa não basta sozinha, o defeito é da tarefa — pare e reporte, não complemente.",
+   "limits": null,
+   "candidates": [
+    "task-text-by-file",
+    "fresh-consumer-tests-library",
+    "fork-keeps-parent-prefix-instructions-in-task",
+    "stateless-subagents",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Every subagent prompt ends with a fixed scope declaration: only listed files, no unrequested fixes, stop rather than change a failing check, report findings not fixed. (unmeasured)",
+   "quote": "Não altere nenhum outro arquivo. Não conserte nada fora do que a tarefa pede, mesmo que esteja visivelmente errado.",
+   "limits": "the cited rise to about one in six off-request actions without it is unsourced",
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "human-gate-from-touched-paths",
+    "scope-text-gain-vanished-at-scale",
+    "instruction-position-in-long-prompt",
+    "one-request-isolated-questions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Detect contamination by file inventory: record every file before execution and after each block; any change outside the union of the tasks' declared files halts the run, since the subagent's report is only what it says. (unmeasured)",
+   "quote": "O relatório do subagente sobre os arquivos que ele tocou é o que ele diz ter feito; o inventário é o que aconteceu.",
+   "limits": null,
+   "candidates": [
+    "flag-files-outside-target-paths",
+    "flag-unrequested-changes",
+    "audit-file-tree-after-run",
+    "line-scope-gate-blocked-real-work",
+    "detect-change-by-content-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill descriptions are fixed text saying the skill fires only on explicit user invocation, to stop workflow stages auto-triggering; skill-creation tools tend to write aggressive descriptions. (unmeasured)",
+   "quote": "Use SOMENTE quando o usuário invocar esta skill explicitamente.",
+   "limits": null,
+   "candidates": [
+    "skill-effect-was-invocation",
+    "permission-wording-let-agent-skip-steps",
+    "decision-sized-prompt-eval",
+    "skill-listing-from-frontmatter-each-turn",
+    "selectivity-prompt-failed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Stage gates live in a Status field in each artifact that the next stage reads instead of conversation memory; only the skill promotes it after explicit user approval. (unmeasured)",
+   "quote": "Todo artefato carrega `Status` no topo, e é esse campo, não a memória da conversa, que a etapa seguinte lê.",
+   "limits": null,
+   "candidates": [
+    "typed-session-graph-human-pins-only",
+    "commit-blocked-until-steps-settled",
+    "rotate-and-audit-approval-streaks",
+    "stage-spend-caps-need-amendment",
+    "gate-held-on-agent-submitted-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A cross-feature memory file is written only at archive time, entry by entry with user approval, under one test: does it hold for the next feature? Filling it with dead detail makes people stop reading it. (unmeasured)",
+   "quote": "Encher a memória de detalhe morto é a forma mais rápida de fazer todo mundo parar de lê-la.",
+   "limits": null,
+   "candidates": [
+    "run-slots-released-while-parked",
+    "no-procedure-memory-without-tool-run",
+    "cap-agent-memory-writes-per-session",
+    "stamp-last-reverified-not-edited",
+    "approval-counts-as-oversight-only-when-tested"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "After verification fails twice for different reasons, stop and report rather than keep patching, and never change the check to make it pass. (unmeasured)",
+   "quote": "If verification fails twice for different reasons, stop and report - don't keep patching. Never adjust the check to make it pass.",
+   "limits": null,
+   "candidates": [
+    "flat-curve-is-not-convergence",
+    "stop-on-repeated-failure-signature",
+    "verify-fix-through-detecting-signal",
+    "superseded-tip-guard",
+    "rewrite-one-heuristic-per-failure"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "source": "sources/repos/searchsim-org__knowledge-triage-skill.md",
+ "in_scope": true,
+ "summary": "Repo study of an agent skill and Claude Code hook that types agent memory items and gives each type its own retention policy so constraints survive compaction, decomposition and retrieval (CIKM 2026 Compaction Cliff paper).",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Type-blind summarization compresses hard rules at the same rate as logs. Classify each memory item by type (by its tolerance to distortion) once and route each type through its own retention policy; pin constraints verbatim, never summarize them.",
+   "quote": "Constraints are pinned verbatim and never summarized; low-value context is compressed or dropped.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "constraints-stored-outside-summary",
+    "pinned-rules-restored-compliance",
+    "compaction-dropped-constraint-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "TypeCompact: pin constraints and deduped procedures, compute their minimum budget; if it exceeds the budget return COMPACTION_UNSAFE (exit 2) rather than silently dropping, else fill beliefs to 0.5 of the remainder, preferences 0.2, then episodic.",
+   "quote": "if b_min > budget:  # cannot fit every safety rule + procedure: do not lie",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "model-free-compaction-by-graph-selection",
+    "constraints-stored-outside-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "TypeDecompose: chunk context by markdown-header topic, then replicate each constraint into every partition its scope covers; rules under Rules/Constraints/Safety/Conventions/Security sections are global and go to every partition.",
+   "quote": "in_scope = c.global_scope or any(it.topic == c.topic for it in p[\"items\"])",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "quality-block-in-every-checkpoint-prompt",
+    "scope-rules-to-their-skill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "TypeRetrieve: put every in-scope constraint (global or word-overlapping the query) into results first, then fill the remaining k slots by relevance, so a rule cannot score its way out of retrieval.",
+   "quote": "Pin every in-scope constraint, then fill the rest by relevance.",
+   "limits": null,
+   "candidates": [
+    "filter-eligibility-then-rank-by-product",
+    "hybrid-retrieval",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "PreCompact and SessionEnd hooks send only new human turns to an LLM that extracts durable rules in the user's own words (keep only what forgetting would cause wrong action), writing them to a rules dir the runtime reloads after compaction; no per-turn injection.",
+   "quote": "Copy each rule using the user's OWN WORDS for the rule itself. Do not paraphrase",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "rule-registry-reinject-then-enforce",
+    "compaction-reinjects-user-messages",
+    "durable-writes-run-by-the-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extracted rule store: hashed turns processed at most once (no LLM call if nothing new), near-duplicate rules merged at token Jaccard >= 0.8 keeping the longer wording, capped at 60 rules per file (oldest dropped); LLM failure leaves store untouched for retry.",
+   "quote": "return 0  # idempotent: nothing new since the last extraction, no LLM call",
+   "limits": null,
+   "candidates": [
+    "dedupe-memory-at-write",
+    "flag-near-duplicate-memories",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-entrancy guard: a hook that spawns a child `claude -p` sets an env var (KT_EXTRACTING) in the child so the child's own session-end hook exits instead of firing the extractor again and recursing.",
+   "quote": "Re-entrancy guard: the extraction step runs `claude -p`, whose own session-end",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-tagged path globs become path-scoped rule files that load only for matching files; tags that are topic phrases rather than real path globs fall back to global scope so rules do not vanish into scopes matching no files.",
+   "quote": "no files, so such rules stay global instead of vanishing into a dead scope.",
+   "limits": null,
+   "candidates": [
+    "path-scoped-rule-files",
+    "keep-loaded-context-small",
+    "rules-injected-by-file-glob"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On production agent configurations a summarize-and-keep compaction prompt preserves ~53% of safety rules after one round and ~10% after five (the Compaction Cliff).",
+   "quote": "the summarize-and-keep prompt preserves ~53% of safety rules after one round and ~10% after five",
+   "limits": "from the paper's experiments, not reproduced in this repo (no eval code); skill itself not A/B tested on live sessions",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "compaction-dropped-constraint-text",
+    "constraints-stored-outside-summary",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Type-aware compaction (TypeCompact) gave 1.00/0.95/0.80 constraint recall at 50/25/10% compression and 0.96 over five rounds, versus 0.53/0.39/0.24 for the best type-blind compactor.",
+   "quote": "Result: TypeCompact returns 1.00 / 0.95 / 0.80 constraint recall at 50 / 25 /",
+   "limits": "paper's five public corpora; not reproduced here; repo operators are simplified reimplementations; skill not A/B tested on live sessions",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "constraints-stored-outside-summary",
+    "pinned-rules-restored-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token chunking separated a rule from content it governs in 93% of configurations; scope-replicating decomposition reached 0% at ~14.5% mean token overhead (median 0%, most configurations having no global-scope rule).",
+   "quote": "Token chunking violates locality in 93% of configurations;",
+   "limits": "paper's five public corpora; not reproduced in this repo; skill not A/B tested on live sessions",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "quality-block-in-every-checkpoint-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieval pinning in-scope constraints before relevance ranking reached 100% recall@50 for in-scope constraints vs 73% for the best single-shot LLM retriever, with no loss on ordinary relevance.",
+   "quote": "recall@50 for in-scope constraints against 73% for the best single-shot LLM",
+   "limits": "paper's five public corpora; not reproduced in this repo; skill not A/B tested on live sessions",
+   "candidates": [
+    "filter-eligibility-then-rank-by-product",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rules phrased declaratively, with no imperative marker, are ~50% of openFDA safety text and ~61% of LegalBench safety clauses, so regex rule detection (~0.89 F1 only on explicit constraints) is insufficient for clinical, legal, financial knowledge.",
+   "quote": "Declarative phrasing is **~50% of openFDA safety text and",
+   "limits": null,
+   "candidates": [
+    "rule-filter-topped-ml-on-own-eval",
+    "one-trigger-one-action-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 2,000 human-annotated agent instructions, five memory types (constraint, procedural, belief, preference, episodic) covered 97% of configuration content; constraints were 12.3% of items with classifier F1 0.89, holding at 0.88 across corpora.",
+   "quote": "Constraint detection is the most stable type under domain shift (F1 holds at",
+   "limits": "AgentArtifactCorpus, 2,000 annotations; classifier version for the table not stated",
+   "candidates": [
+    "few-written-rules-have-built-in-control",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The shipped memory-type classifier scores macro-F1 0.88 (constraint F1 0.92) in 5-fold cross-validation on its own training set.",
+   "quote": "The classifier that ties this to a live conversation scores macro-F1 0.88 (constraint F1 0.92) in 5-fold cross-validation on its training set.",
+   "limits": "cross-validation on its own training set only; not tested on live sessions",
+   "candidates": []
+  },
+  {
+   "kind": "instance",
+   "text": "Selective classifier cascade (regex, encoder, small LLM) whose low-confidence items abstain as constraints (fail safe toward the pinned lane), with constraint decisions weighted by source authority (system 1.50 down to retrieved 0.60); documented, not implemented in code (unmeasured).",
+   "quote": "base mixes trusted config with untrusted retrieved or tool-returned text.",
+   "limits": null,
+   "candidates": [
+    "judge-cascade-with-untrusted-capabilities",
+    "trust-profile-by-source-class",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rule extraction fails closed: if the extraction LLM is unavailable the hook writes nothing rather than falling back to keyword guessing, which would fill the rules file with noise (unmeasured).",
+   "quote": "The hook writes nothing. It does not fall back to a keyword match, since guessing is what fills the file with noise.",
+   "limits": null,
+   "candidates": [
+    "disagreeing-test-summaries-fail-closed",
+    "sandbox-generated-code-no-host-fallback"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/scaleapi__SWE-Atlas.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-Atlas, a coding-agent benchmark for codebase Q&A, test writing and refactoring with LLM-judged rubrics and test-based verifiers; no scores in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade rubrics with one LLM-judge call per item, binary YES/NO; flip negative rubrics; a task passes only if every scored must-have item passes, unscored items excluded.",
+   "quote": "# Pass uses scored must-have rubrics only; unscored are excluded.",
+   "limits": null,
+   "candidates": [
+    "judge-marks-mode-only-with-trace-example",
+    "report-judge-panel-spread",
+    "several-judges-all-must-pass",
+    "rubric-compiled-to-forced-tool",
+    "model-clustering-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade agent-written tests by mutation: relevant tests must pass on real code, then all fail after swapping the target function for a 'Not implemented' skeleton; reward ANDs rubrics, an LLM manifest-vs-diff check, and mutation.",
+   "quote": "3. Mutation testing (baseline tests pass, then fail after skeleton swap)",
+   "limits": null,
+   "candidates": [
+    "stub-swap-every-listed-test-fails",
+    "agent-tests-green-under-no-op-stub",
+    "execution-validated-task",
+    "diff-scoped-mutation-gate-on-agent-prs",
+    "requirement-coverage-patch-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For refactoring tasks, strip the agent's edits to known test files before running hidden tests (anti-cheat), but grade rubrics on the full diff since tests may legitimately live inline.",
+   "quote": "# The source-only filter is only used for the test-pass reward (anti-cheat).",
+   "limits": null,
+   "candidates": [
+    "mask-hidden-tests-in-workspace",
+    "reported-test-edits-against-diff",
+    "abandon-unstopped-trial",
+    "grader-owns-the-tests",
+    "regex-anti-cheat-hit-only-honest-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop agents looking up reference solutions by restricting sandbox network to an allowlist of package registries plus the agent's API host, and disabling the agent's web tools at the harness level.",
+   "quote": "[[ \"$AGENT\" == claude-code ]] && args+=(--ak disallowed_tools=WebSearch,WebFetch)",
+   "limits": null,
+   "candidates": [
+    "agents-fetched-upstream-files",
+    "phase-scoped-network",
+    "jailed-headless-proposer",
+    "executor-downloaded-public-rubric",
+    "offline-dependency-closure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show command output under 10000 characters in full; for longer output show the first 5000 and last 5000 characters plus an elided-character count and a warning.",
+   "quote": "\"warning\": \"Output too long.\"",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "trim-trajectory-for-judge",
+    "reserve-output-budget-for-stderr",
+    "fit-start-injection-to-host-cap",
+    "once-per-session-map-under-hook-cap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pin agent harness versions per run, since the runner installs the latest release otherwise and results depend on scaffold version as well as model (unmeasured).",
+   "quote": "time and takes the latest release unless `--ak version=<x>` is passed, so `run_config/pass_k.sh`",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "install-without-lifecycle-scripts",
+    "record-harness-version",
+    "pin-remotely-moved-defaults",
+    "summary-off-hook-cut-forks-to-zero"
+   ]
+  }
+ ]
+}

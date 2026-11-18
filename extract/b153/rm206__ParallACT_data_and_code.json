@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/rm206__ParallACT_data_and_code.md",
+ "in_scope": true,
+ "summary": "A study note on a benchmark and harness for coding agents working in parallel on one repository under separate requests, compared with one agent given both requests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Parallel coding agents with separate requests do much worse than one agent given both; on contradictory pairs one harness-model pair fell from 62% to 16%; peer awareness did not help significantly; a message channel recovered little at extra token cost.",
+   "quote": "particularly sharp for contradictory tasks (e.g., from 62% to 16% for Claude Code with Claude Opus 4.8) where merged code typically satisfies only one specification",
+   "limits": "only the README abstract states numbers; per-configuration tables, instance counts per result and trial counts are not in the repo (the dataset holds 58 v1, 27 seed and 70 v2 instances); the communication-channel gain is not quantified here.",
+   "candidates": [
+    "sequential-handoff-beat-parallel-channels",
+    "peer-messages-read-too-late",
+    "self-spawned-subagents-cost-more-solve-less",
+    "pruning-and-guidance-not-additive",
+    "agents-built-covert-channel-unaided"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents given independent requests by different people on one codebase are multi-agent by necessity; judge their merged result against both specifications together, since each may pass alone yet conflict when combined.",
+   "quote": "When this scenario happens, their individual implementations may work separately but conflict when combined.",
+   "limits": null,
+   "candidates": [
+    "bisect-combined-gate-failure",
+    "golden-spec-from-merged-human-pr",
+    "parallel-tasks-collide-in-shared-files",
+    "pair-values-with-checkable-correlate",
+    "failures-correlate-across-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Peer channel for concurrent CLI agents: a send script appends to a locked JSON-lines queue and a receive script reads past a per-agent cursor, optionally blocking up to 90 seconds.",
+   "quote": "``QueueChannel``: one flock'd JSON-lines file, read through a per-agent cursor.",
+   "limits": null,
+   "candidates": [
+    "peer-messages-read-too-late",
+    "blocking-inbox-tool",
+    "dispatch-hook-appends-rule-directive",
+    "long-output-to-file-not-truncated",
+    "ref-tagged-compact-tree"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the coordination protocol in the prompt, not the transport: the same channel framed as mandatory sync points (send plan and interfaces first, read peers' before any interface decision) versus free messaging.",
+   "quote": "Do not finalize an interface decision without running `./recv-msg` first.",
+   "limits": null,
+   "candidates": [
+    "sequential-handoff-beat-parallel-channels",
+    "peer-messages-read-too-late",
+    "normalize-noop-human-edits",
+    "dead-peer-waits-and-false-sends",
+    "redact-tainted-error-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Control what a follow-on agent sees of its predecessor: for state-only handoff, soft-reset to the base and squash prior commits into one so git history reveals nothing.",
+   "quote": "REPO_ONLY: collapse prior commits so the next turn cannot read history.",
+   "limits": null,
+   "candidates": [
+    "prior-edit-history-doubled-overwrites",
+    "git-log-found-future-fix",
+    "mutate-task-parameters",
+    "hop-count-breaker",
+    "branch-check-diffs-from-main"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent its acceptance tests as untracked, git-excluded files plus a helper that runs them on a clean copy, so test scaffolding never leaks into its patch.",
+   "quote": "Write scaffolding and gitignore it so it never appears in a diff.",
+   "limits": null,
+   "candidates": [
+    "strip-gold-tests-from-analysis-copy",
+    "agent-per-working-copy",
+    "stage-inputs-without-references",
+    "cow-worktree-disk-cost",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score parallel agents' combined patches under several merge strategies: plain diff concatenation, git merge where a conflict fails, and git merge with conflict hunks resolved by a small resolver model.",
+   "quote": "then resolve each conflict hunk with the merge-resolver model",
+   "limits": null,
+   "candidates": [
+    "generated-docs-held-most-merge-hunks",
+    "quote-locates-line",
+    "cascade-merge-cheapest-first",
+    "merge-resolver-writes-only-overlaps",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-authored benchmark instances pass a gated loop: execution-based verification, up to 2 correction rounds fed the failing checks, then a separate LLM audit where a missing or unparseable verdict fails.",
+   "quote": "Codex audits the instance for independence and the blind rule.",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "judge-run-by-scope-and-recount",
+    "repair-ladder-rules-then-model",
+    "exit-code-precedence-over-parsed-results",
+    "missing-verdict-pauses-not-rejects"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An orchestrator role is enforced only by prompt: delegate to exactly two subagents and never edit files itself (unmeasured).",
+   "quote": "You MUST NOT implement anything yourself. Do not edit, create, or fix any repository file directly.",
+   "limits": null,
+   "candidates": [
+    "reminder-catalog-by-run-mode",
+    "ask-for-files-to-edit-until-stable",
+    "self-contained-subagent-brief",
+    "single-writer-agents",
+    "harness-scoped-child-agent"
+   ]
+  }
+ ]
+}

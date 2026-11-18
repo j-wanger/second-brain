@@ -1,0 +1,436 @@
+{
+ "source": "sources/repos/reticlehq__reticle.md",
+ "in_scope": true,
+ "summary": "Reticle is an in-app verification layer for coding agents (SDK plus MCP server) returning pass/fail/cannot-tell verdicts with evidence; its bench directory holds candid measurements of tool-surface size, token cost and false greens.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Cutting an MCP server's advertised tools from 48 to a curated 12 with terse definitions moved a gpt-4o agent from 129,882 tokens at 2/5 correct verdicts to 54,930 tokens at 5/5, with no detection capability changed.",
+   "quote": "Reticle advertises **48 tools** by default, and the tool _definitions_ are re-sent to the model **every turn**",
+   "limits": "5 scenarios, one model (gpt-4o), max 14 turns; single 5-cell runs noisy (±1 verdict); historical record",
+   "candidates": [
+    "prefix-stable-template-cache-reuse",
+    "programmatic-tool-calls-cut-tokens",
+    "tool-search-cut-overhead-raised-accuracy",
+    "tool-deferral-cut-tokens-lost-asking",
+    "memory-token-claim-counted-retrieval-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cutting below the hot tool set hurt: an 8-tool surface used 41,202 tokens but scored 3/5, and deferring all tools behind two meta-tools scored 2/5 as gpt-4o bailed early or flailed rediscovering tools.",
+   "quote": "Pure `dynamic` is by far the cheapest per-turn surface, but gpt-4o **bails**",
+   "limits": "gpt-4o only, 5 scenarios, naive chat-completions loop without on-demand scaffolding; authors expect on-demand loading to win with a native client or large catalog",
+   "candidates": [
+    "tool-deferral-cut-tokens-lost-asking",
+    "hidden-tool-drew-hallucinated-calls",
+    "defer-tool-definitions-to-search",
+    "keep-frequent-tools-static",
+    "learner-built-tool-hurt-acting-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate an agent tool with a real model choosing every call, not only a scripted expert recipe; rich outputs that win the scripted ceiling are re-paid every turn and can make the real loop costlier and less accurate.",
+   "quote": "Layer A rewards a tool for seeing everything in one rich look; Layer B punishes exactly that, because the agent pays for the richness again every turn and can drown in it.",
+   "limits": null,
+   "candidates": [
+    "tool-eval-on-realistic-multistep-tasks",
+    "mutate-instruction-files",
+    "recorded-fixtures-not-model-calls",
+    "labeller-overread-human-in-loop",
+    "confusion-gap-with-right-tool-present"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asking narrow questions instead of returning the page cut observation cost: a find+observe+assert loop was ~100 tokens versus ~7,300 for a Playwright MCP snapshot; full tree versus full tree the gap was only ~1.8x.",
+   "quote": "the common Reticle loop is **~73× leaner** than Playwright MCP's per-step snapshot (100 vs ~7,300 tokens).",
+   "limits": "one page, one tool, char/4 token proxy, directional not a benchmark suite; tool-output tokens only",
+   "candidates": [
+    "bounded-recall-with-cursors",
+    "action-returns-snapshot-diff",
+    "search-observation-with-ancestor-path",
+    "observation-summary-plus-file-link",
+    "count-retrieval-by-page-content"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Diffed re-reads: after a one-row change on a 150-row table a delta cost 65 tokens versus 4,246 for a full re-snapshot, and 17 when nothing changed.",
+   "quote": "| `diff:true` after a one-row change |    **65** |",
+   "limits": "one representative dashboard in a regression test, char/4 proxy; numbers are dated readings",
+   "candidates": [
+    "search-observation-with-ancestor-path",
+    "read-once-cache-with-diffs",
+    "action-returns-snapshot-diff",
+    "observation-summary-plus-file-link",
+    "crash-snapshot-at-next-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache snapshots per session, scope and mode and invalidate on route change so no cross-page delta is returned; diff lines keyed without refs but emit the original line with its ref so the agent can act on it.",
+   "quote": "* returns full — never a misleading cross-page delta.",
+   "limits": null,
+   "candidates": [
+    "action-returns-snapshot-diff",
+    "diff-coverage",
+    "diff-persistent-state",
+    "no-erasure-rankings-froze",
+    "compact-failure-packet-for-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a deterministic 88-bug injection benchmark the in-app tool caught 85/88 with 1 false green versus Playwright 59/88 with 29; re-deriving after 615 commits inverted the published bytes-per-bug comparison.",
+   "quote": "Between the two, 615 commits touched the harness, the fixture app, the SDK or the server, and the recorded figures were never re-derived",
+   "limits": "detection only, no LLM in the loop; one controlled fixture app built by the authors; wins only on inside-the-app classes",
+   "candidates": [
+    "mutate-instruction-files",
+    "sync-check-after-every-edit-slow",
+    "invert-instruction-benchmark",
+    "world-model-memory-hidden-policy",
+    "semantic-search-gain-on-large-repos"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying a recorded flow deterministically with no model cost ~175 tokens per clean run (~237 when catching a regression) versus ~30,249 for an LLM re-driving the flow every run.",
+   "quote": "| **Reticle replay (clean pass)** | **~175** |",
+   "limits": "clean flows 4/4, selector-removal regressions 3/3, dead-handler regressions 2/2; competitor figure from the gpt-4o run",
+   "candidates": [
+    "marker-strings-graded-by-grep",
+    "deterministic-scenario-corpus-for-supervisor",
+    "replay-recorded-calls-on-rerun",
+    "pr-review-low-precision",
+    "golden-replay-byte-identical"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Advertise only the hot verify loop plus a discover tool and a run-by-name tool, keeping cold tools one call away; include a tool that can conclude, because without one the loop on a healthy app ran to the turn cap.",
+   "quote": "and none of them can say \"there is nothing more\".",
+   "limits": null,
+   "candidates": [
+    "code-mode-meta-tools",
+    "tools-say-no-change-made",
+    "route-and-execute-meta-tools",
+    "revalidate-run-at-claim",
+    "agent-writes-programs-over-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap tool results by default (200 events) with a cost hint (bytes, dropped count, scoping advice), while contradiction detection runs over the unbudgeted window so trimming for tokens never hides a finding.",
+   "quote": "What the cap changes is how much of the",
+   "limits": null,
+   "candidates": [
+    "output-folder-byte-cap",
+    "unbounded-tool-line-inflated-tokens",
+    "calibrate-token-estimates-on-gated-content",
+    "redact-flagged-tool-output",
+    "split-fullness-measures-dead-zone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A lint guard makes every export on an agent read path declare how it reports data loss (report, marker, signal, none, accepted silent), after three silent-truncation bugs produced false greens.",
+   "quote": "//   Any transform that can drop, truncate, or shape-coerce data on a path an agent reads must",
+   "limits": null,
+   "candidates": [
+    "path-mention-guard-blocked-reads",
+    "sandbox-reset-notice",
+    "denial-points-to-proposal-channel",
+    "halve-unit-on-truncated-extraction",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verdicts are tri-state and only yes passes; a check that cannot decide returns unknown with a reason, and cheaper changes ship only with evidence verdicts stay correct. (unmeasured)",
+   "quote": "Only `yes` is a pass. A check that cannot decide returns `unknown` with the reason. It never gives a quiet green.",
+   "limits": null,
+   "candidates": [
+    "unknown-property-throws",
+    "tool-subagent-or-prose-by-spec",
+    "fallback-retrieval-cannot-authorize",
+    "tool-failures-returned-to-model",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A prompt-submit hook captures each user prompt (redacted) so verdicts are checked against what the user asked, rather than relying on the agent to declare the request. (unmeasured)",
+   "quote": "An agent tells Reticle the request only when it remembers to, so `reticle init` installs a hook that hands over each prompt before the agent reads it.",
+   "limits": null,
+   "candidates": [
+    "capture-first-model-request",
+    "capture-diff-in-finally",
+    "capture-hooks-spool-never-block",
+    "keyless-fake-endpoint-capture",
+    "capture-training-tokens-at-request"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving a fix-it agent the file:line of the failing element cut tool calls from a mean of 22.0 to 12.0 (-45%) with fix rate unchanged at 6/6; adding a structured cause or fix hint (n=1) did not resolve beyond noise.",
+   "quote": "Everything after the pointer — the cause, the fix hint — is at or below what this experiment can resolve.",
+   "limits": "3 bugs x 2 conditions x 2 runs; one well-structured 34-file fixture; C and D n=1; an earlier -61% was withdrawn; doc also quotes -52%",
+   "candidates": [
+    "location-answers-helped-weak-models",
+    "preloaded-graph-left-tool-unused",
+    "repeated-calls-predict-failure",
+    "inject-context-by-launch-extension",
+    "failing-tests-to-prioritized-requirements"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval's hint must be what the tool can actually emit, and bug reports should be derived from the injected fault rather than written by hand, since a wrong hand-written statement silently invalidates the measurement.",
+   "quote": "A bug report should be generated from what `apply()` does, not written from memory of what it was supposed to do.",
+   "limits": null,
+   "candidates": [
+    "intent-statements-matched-pr-titles",
+    "agent-tests-judged-per-test-not-by-author",
+    "generated-statements-leaked-fix",
+    "mutate-task-parameters",
+    "rule-filter-topped-ml-on-own-eval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a model judging four CLI build scenarios cold, plain bash, an inline skill and the verifier tool all caught 3/3 defects with 0 false greens; only the tool arm raised a false positive (1/1) on the healthy control.",
+   "quote": "Any pitch resting on \"agents carelessly believe `exit 0`\" should be retired.",
+   "limits": "three defects and one control per arm; agent had no stake in the outcome, motivated self-verification not tested; model not stated",
+   "candidates": [
+    "pr-under-prompter-identity",
+    "exit-code-gate-stripped-real-repros",
+    "records-in-ci-data-built-on-read",
+    "directly-follows-graph-from-traces",
+    "failure-classes-carry-retryable-flag"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic CLI false-green corpus: trusting the exit code caught 1/8 defects with 7 false greens; a declare-snapshot-run-diff discipline with no package caught 8/8; the adapter caught 6/8, then 8/8 after two fixes.",
+   "quote": "declare the path, snapshot, run, diff, refuse the exit code as evidence. It caught everything.",
+   "limits": "eight defects and two controls, no model in the loop; two arms changed after the first run; corpus has not grown",
+   "candidates": [
+    "check-gated-retry-from-kickoff",
+    "diff-text-is-never-evidence",
+    "outcome-classifier-beat-exit-code",
+    "flag-masked-exit-status",
+    "harness-writes-progress-block"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replacing an LLM exploration driver with a select-only model over deterministically enumerated candidates ran 17.5 s vs 62.7 s and $0.001233 vs $0.2530 per drive, proving 8, 9, 8 actions vs 3, 6, 5; the gap is mostly driver design.",
+   "quote": "**Most of the proved-rate gap is driver DESIGN, not model quality.**",
+   "limits": "one app, n=3 per arm, medians; both arms hit the 24-step budget; weakest evidence grade; historical; first version mispriced",
+   "candidates": [
+    "shuffle-and-vote-selector",
+    "validator-rejects-by-named-categories",
+    "code-selects-with-reason-string",
+    "per-step-action-sampling",
+    "cross-fit-select-and-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The model chooses what to try and a deterministic engine decides what happened; derive the run summary from calls and verdicts, since the driver is the witness with a motive to round unknown up to worked.",
+   "quote": "The model chooses what to _try_; the engine decides what _happened_, from what it recorded.",
+   "limits": null,
+   "candidates": [
+    "successor-sees-only-own-summary",
+    "recorded-fixtures-not-model-calls",
+    "three-valued-outcome-from-attempts",
+    "grade-replayed-tool-log",
+    "tool-call-grading-with-matched-baselines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate predicates on live state before the action; if the declared consequence already held, report UNKNOWN (already_true) instead of a pass, and caveat a green that rests only on hidden elements.",
+   "quote": "One extra query on the act path buys `already_true`, reported as UNKNOWN with the reason",
+   "limits": null,
+   "candidates": [
+    "three-valued-gate-conditions",
+    "rule-as-trigger-predicate-enforcement",
+    "check-generated-code-shape-before-run",
+    "action-reward-ablation-pass-drop",
+    "gate-admission-four-questions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Attaching a coverage, integrity and evidence-grade block to green verdicts took the false-green rate over 4 caveat scenarios from 100% to 0%, with no over-flagging on a clean control, and made greens CI-gateable.",
+   "quote": "**False-green rate over 4 caveat scenarios: v2.1.0 = 100% v2.2.0 = 0%.**",
+   "limits": "four hand-authored scenarios plus one control; deterministic, no agent; the 100% baseline is partly definitional",
+   "candidates": [
+    "grading-cascade",
+    "graded-verdicts-when-judge-is-reward",
+    "subagent-reply-schema-checked-in-code",
+    "flag-passes-that-hit-stubs",
+    "weak-tester-hurts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On six visually broken but DOM-present UI bugs all three tools tied 6/6, competitors authoring probe JS; on UI-versus-store desync only the in-app tool caught 2/2, the others 0/2.",
+   "quote": "**Reticle's unique capability is detecting UI-vs-state desync.**",
+   "limits": "scripted probes, not a model choosing; two desync instances; o200k token proxy",
+   "candidates": [
+    "evaluator-drives-running-app",
+    "tester-gets-app-description",
+    "browser-testing-token-cost",
+    "per-worktree-queryable-app",
+    "retrieve-tools-by-task-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The per-turn tool-definition cost of the default MCP surface fell from 9,797 to 2,832 tokens, the last step by dropping the advertised outputSchema while still returning structuredContent.",
+   "quote": "It began this build at 9,797 (2.63×); a compact predicate took it to 6,559",
+   "limits": "one run per server; not re-run; a later measurement reports 5,378 tokens/turn for an 18-tool default, so figures disagree across dates",
+   "candidates": [
+    "idle-tool-schemas-cost-kilobytes-per-turn",
+    "type-definitions-beat-json-schema",
+    "triangular-token-cost-estimate",
+    "cli-preamble-dominated-reviewer-prompt",
+    "token-waterfall-waste-patterns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval harness must not report a failure the transport could explain: outcomes are pass, fail or INCONCLUSIVE; four of four unreliable gate results were harness artifacts.",
+   "quote": "Four of four were harness artifacts presented as product defects.",
+   "limits": null,
+   "candidates": [
+    "inconclusive-not-unchanged",
+    "tri-state-gate-result",
+    "red-team-grader-with-canary-and-wrongs",
+    "parse-failures-not-the-format-gap",
+    "missing-gate-metric-is-regression"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent-eval graders need a negative control: score the identical transcript against a clean build as a false alarm, set the noise floor from observed run-to-run spread, and report inconclusive with fewer than two runs.",
+   "quote": "A pass that measured nothing must never look like a green.",
+   "limits": null,
+   "candidates": [
+    "broken-scorer-negative-control",
+    "paired-se-gate-on-validation",
+    "hijack-payload-changed-extraction",
+    "self-vs-self-noise-floor",
+    "paired-noisy-variant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Benchmark bugs tend to flatter the author's tool; publish each correction openly, such as a speed claim that inverted to 2.4 s vs 3.6 s and a mispriced 308x that became 205x.",
+   "quote": "That was wrong, in our favour, because the price table carried $3/$15 per MTok",
+   "limits": null,
+   "candidates": [
+    "shadow-then-rollback",
+    "skill-judge-failed-own-format",
+    "mine-session-corrections-for-skills",
+    "distill-then-analyze-own-transcripts",
+    "regex-gate-fires-on-message-text"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claims are published in a per-claim confidence table (HIGH repeated and controlled, MEDIUM once or uncontrolled, LOW argued, NONE tried and could not), and a planned feature was measured and dropped. (unmeasured)",
+   "quote": "**HIGH** means repeated and controlled. **MEDIUM** means measured once, or measured without a control.",
+   "limits": null,
+   "candidates": [
+    "contamination-evidence-tiers",
+    "claim-strength-capped-by-cited-evidence",
+    "diagnosis-rubric-with-confident-error-rate",
+    "norm-record-with-pinned-evidence",
+    "read-time-belief-strength"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In agent-loop cost comparisons every arm gets identical prompt-cache breakpoints; a multi-turn cell with zero cache reads is treated as unmeasured for cost, not as expensive. (unmeasured)",
+   "quote": "treat that run as unmeasured for cost, not as an expensive result.",
+   "limits": null,
+   "candidates": [
+    "prompt-caching-cut-agent-cost",
+    "priciest-rarely-on-frontier",
+    "single-switch-ablation-kept-caching",
+    "split-run-cost-into-phases",
+    "credit-cold-cache-first-turn"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sharing one headless browser across parallel agents via isolated leased contexts ran 16 verification flows in 5.2s instead of 35.4s (6.78x) on 8 contexts; plain Playwright context pooling gets 4.08x.",
+   "quote": "16 verification flows that take **35.4s** one-at-a-time finish in **5.2s** across 8 leased contexts",
+   "limits": "one machine; not a differentiator over Playwright's own pooling",
+   "candidates": [
+    "dom-only-browser-tester",
+    "hacks-spread-between-agents",
+    "learn-off-hot-path-one-writer",
+    "one-line-made-agents-use-the-browser",
+    "evaluator-drives-running-app"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Delegating whole-app verification to a cheap platform harness cost ~$0.15 per run versus $1.41 and $0.99 for a Sonnet agent driving tools itself, but found 2, 4, 2 of 23 planted defects versus 9 and 3.",
+   "quote": "Ground truth: 23 defects",
+   "limits": "one fixture; agent arm two runs, harness three; harness decisions billed elsewhere; judge reads only final report; one run is an anecdote",
+   "candidates": [
+    "whole-delta-gauntlet-found-more",
+    "fixed-harness-board-cost-and-calls",
+    "judge-part-changes-by-whole-run",
+    "tool-results-record-changed-files",
+    "code-index-tools-raised-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Test-first for agents: the expected consequence is an argument of the action call, fixed before the result is seen; the agent must see red first, re-run the same call unchanged, and never assert on absence alone. (unmeasured)",
+   "quote": "An expectation written **after** seeing the result can always be adjusted into agreeing with whatever happened, and an agent is especially good at that adjustment.",
+   "limits": null,
+   "candidates": [
+    "outcome-unknown-run-state",
+    "regression-set-by-confirmation",
+    "property-as-trigger-outcome-observations",
+    "escape-feedback-without-the-diff",
+    "withhold-outcome-from-reasoning-judge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-facing docs: every page is served as raw Markdown with an llms.txt pointer and agent instructions prepended so one fetch orients the agent; agents read the small index before the full dump. (unmeasured)",
+   "quote": "Start with `llms.txt`. It is small enough to read in full and tells you which single page answers the question",
+   "limits": null,
+   "candidates": [
+    "recall-index-timeline-then-records",
+    "docs-as-one-line-directory-index",
+    "narrow-test-agent-roles-shared-plan",
+    "plan-through-schema-tool-rendered-by-code",
+    "docs-index-in-agents-file-beat-skill"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An exploring harness replays every saved flow deterministically first and spends model budget only on unproved journeys; a drive that saved nothing is reported as having proved nothing. (unmeasured)",
+   "quote": "a drive that saved nothing is reported as having proved nothing, however long it ran.",
+   "limits": null,
+   "candidates": [
+    "pin-replay-model-tier",
+    "side-effect-call-diff-hard-fail",
+    "normalize-requests-before-replay-match",
+    "admit-context-by-whole-block",
+    "stage-spend-caps-need-amendment"
+   ]
+  }
+ ]
+}

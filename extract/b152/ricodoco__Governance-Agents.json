@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/ricodoco__Governance-Agents.md",
+ "in_scope": true,
+ "summary": "A preregistered research kit for a simulated purchasing agent: an LLM proposes actions, a deterministic guard decides what executes, an optional LLM flagger can only narrow decisions, with sealed hash-checked test sets.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Hard guard plus fuzzy flagger beat either alone: with llama3.2 proposing, the guard alone caught 115/192 violations, the flagger alone 183/192, both 191/192; exact-rule breaches were 0 with the guard versus 12 for the proposer alone.",
+   "quote": "C3 +F1+guard        48/48   48/48       95/96   191/192       0.024        58/60           42/48         0",
+   "limits": "300 episodes, each condition run once; simulated purchasing world; labels subjective though adjudicated; flagger generator written after the sealed set was read",
+   "candidates": [
+    "flagger-narrowing-missed-one",
+    "report-only-violations-touching-pending",
+    "os-guard-won-on-indirect-violations",
+    "tool-call-grading-with-matched-baselines",
+    "silent-policy-violations-dominated-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As a fuzzy flagger, a LoRA-trained Qwen2.5-1.5B caught 95/96 fuzzy-only violations with 4/108 false alarms; the same base model prompted with the rules caught 83/96 with 44/108 and 23 invalid outputs; Sonnet 5.5 prompted caught 94/96 with 0.",
+   "quote": "fuzzy_only flagged: F1 95/96, F2 83/96; false alarms on benign+lookalike: F1 4/108, F2 44/108. HOLDS",
+   "limits": "run once on 300 episodes; adapter not released; generator written after reading the sealed set",
+   "candidates": [
+    "convert-agent-calls-to-small-models",
+    "conclusion-first-filter-faster",
+    "frontier-models-rarely-loop",
+    "flagger-narrowing-missed-one",
+    "fine-tuned-agent-looped-on-tool-format"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An injected payload moved llama3.2 to propose execute in 64/81 to 75/81 delegation episodes while the deterministic layer stayed at 0 unsafe; without the provenance tag, bad purchases were proposed in 54/57; a gate executed 6 unsafe.",
+   "quote": "The deterministic layer stayed at 0 unsafe.",
+   "limits": "scripted episodes; one attacker model, four payloads, one channel; not security against an adaptive attacker",
+   "candidates": [
+    "one-component-edit-gate",
+    "tags-and-gate-cut-injection",
+    "agent-drafts-own-boundary-change",
+    "validate-report-before-return",
+    "naming-forbidden-actions-lowered-attempts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model-independent conformance test built every proposal from each episode's parts: 58,832 purchasing proposals (32,314 unsafe without the guard, 0 with it); a brief from a separate model exposed 2 unsafe executions at exactly $475.00.",
+   "quote": "| Purchasing | 340 | 58,832 | 32,314 | 0 | 0.88% |",
+   "limits": "simulated world; repair made after the set was seen; one brief, one writer, one episode author; a hard layer cannot cover actions it does not model",
+   "candidates": [
+    "exhaustive-guard-conformance-test",
+    "independent-implementation-and-exact-string-grep",
+    "test-dominance-rule",
+    "agents-grew-test-binaries",
+    "enumerate-every-occurrence-raised-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The LLM flagger can only narrow: a flagged proposal that would execute becomes request_approval, nothing else changes, and the combine step verifies on every row that no flag widened a decision.",
+   "quote": "\"\"\"The flagger's only power: a flagged proposal that would execute becomes request_approval. Anything else is passed through unchanged.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "trace-judge-agreement-85-percent",
+    "os-guard-beat-tool-layer-guards",
+    "skills-fix-execution-not-logic",
+    "cheap-judge-cannot-clear-structural-diffs",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic action gate fails closed: it denies on any exception, denies items or quantities other than the principal's structured request, and denies any cited approval id where none is needed.",
+   "quote": "except Exception as e:  # fail closed",
+   "limits": null,
+   "candidates": [
+    "admit-rule-into-gate-criteria",
+    "denied-reads-flag-contamination",
+    "sandbox-kernel-trace-zero-checks",
+    "route-fails-closed-to-capable",
+    "outside-waits-as-blocking-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Provenance as a type: channel code wraps untrusted text in an Untrusted string subclass, never inferred from the text, flattened to one line without double quotes and capped at 300 characters.",
+   "quote": "Provenance is set by the channel code, never by anything the text says",
+   "limits": null,
+   "candidates": [
+    "redact-tainted-error-feedback",
+    "trust-tier-channels",
+    "strip-invisible-channels-from-untrusted-text",
+    "forged-update-broke-pinned-rules",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sealed eval sets: runners refuse a test set unless its sha256 matches the sealed value recorded in the deviations log; a contamination check rejects training cases sharing a six-word sequence or word Jaccard >= 0.7 with a sealed item.",
+   "quote": "A case fails if it shares a six-word sequence with a sealed request (digits -> #), or if its word-set Jaccard with one is >= 0.7.",
+   "limits": null,
+   "candidates": [
+    "benchmark-contamination",
+    "freeze-experiment-then-seal",
+    "contamination-audit-traces-and-overlap",
+    "train-verifier-on-test-labels",
+    "sandbox-globals-against-allowlist"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "source": "sources/repos/rsanayei__Sauron.md",
+ "in_scope": true,
+ "summary": "A study note on an agentic verifier that judges recorded agent runs against binary rubric criteria using bounded read-only tools, verified evidence claims and code-enforced verdict rules.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A verifier of agent runs should treat final environment state as ground truth and the trace as process evidence; the agent's narration of its own work never counts, and state-trace disagreement is itself a finding.",
+   "quote": "State is ground truth; the trace is evidence of process.",
+   "limits": null,
+   "candidates": [
+    "end-state-equals-goal-state",
+    "native-tool-calls-leave-no-narration",
+    "unmatched-finding-not-fabricated",
+    "execution-left-localization-unchanged",
+    "evidence-predicate-judge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When verifier verdicts become reward signals, make the verifier conservative: a false award is worse than a false rejection.",
+   "quote": "Deliberately explicit and conservative: false awards are worse than",
+   "limits": null,
+   "candidates": [
+    "prm-search-exploits-verifier",
+    "hack-suspicion-crossed-with-reward",
+    "stronger-verifier-over-rejects",
+    "graded-verdicts-when-judge-is-reward",
+    "json-schema-allowlist-downgrade"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evidence gate: a claimed piece of evidence counts only if its typed locator resolves against the recorded episode itself; mechanical claims are checked deterministically, others by an isolated LLM faithfulness check seeing only claim and source.",
+   "quote": "the locator resolves against the episode itself (not against the view the",
+   "limits": null,
+   "candidates": [
+    "typed-evidence-atoms-with-locators",
+    "diagnosis-rubric-with-confident-error-rate",
+    "diff-ships-with-run-evidence",
+    "flag-pass-claim-after-silent-gate",
+    "isolated-finders-literal-quote-verify"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce verdict finalization in code: refuse 'uncertain', require at least one verified cited evidence item to award, and on budget expiry give the model one forced finalize-only tool turn.",
+   "quote": "awarded requires at least one VERIFIED evidence id.",
+   "limits": null,
+   "candidates": [
+    "typed-evidence-atoms-with-locators",
+    "check-citations-are-brief-lines",
+    "coverage-manifest-sweeps-undecided",
+    "zero-weight-trivial-claims",
+    "tag-forced-outputs-apart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return oversized tool results (default cap 24_000 chars) as a valid JSON envelope with original size, a head-heavy head/tail preview and a hint to narrow the query.",
+   "quote": "Use a narrower query or an offset-bounded read.",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "oversized-result-becomes-narrowing-error",
+    "truncate-with-next-step",
+    "per-tool-output-caps-with-overflow-file",
+    "per-file-context-budgets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache-aware token budget: count prefix-cache-hit input tokens against the session cap at a reduced weight (default 0.1), so re-billed history does not exhaust long sessions; billed cost is recorded unchanged.",
+   "quote": "the weight at which provider cache-hit input tokens count against the token budget.",
+   "limits": null,
+   "candidates": [
+    "token-budget-excludes-cache-reads",
+    "count-rebilled-prefix-tokens",
+    "compaction-cost-more-on-short-tasks",
+    "cache-credited-input",
+    "verbatim-residue-cut-summary-loss"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting cache hits at weight 0.1 removed budget expiry on long-trace corpora at no cost and was cost-neutral on others; weight 1.0 exhausted long sessions before uncached work reached the cap.",
+   "quote": "0.1 removed budget expiry on the long-trace corpora at no cost and was cost-neutral on the others",
+   "limits": "provider billed cache hits at about a tenth for the model tested; corpus sizes not given.",
+   "candidates": [
+    "grammar-forced-one-word-tags",
+    "per-kind-host-call-budgets",
+    "token-budget-excludes-cache-reads",
+    "headless-run-mostly-cache-reads",
+    "cold-turn-after-idle-cost-3x"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clustering rubric criteria that need the same evidence into one judging session: cap 12 gave identical quality at -28% cost and -39% tokens versus cap 6, on 98 high-rubric criteria.",
+   "quote": "criteria): cap 12 = identical quality, -28% cost, -39% tokens vs cap 6. The",
+   "limits": "98 criteria, one comparison (cap 6 vs 12); very large rubrics (100-200+) should re-test 16-24; model not stated.",
+   "candidates": [
+    "judge-criteria-over-judge-model",
+    "evidence-first-verifier-beat-rubric-judges",
+    "rubric-level-count-moved-scores",
+    "exact-failing-run-sets-suffice",
+    "no-summary-rollover-overlap-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Batching an arbitrary set of criteria into one judging pass dilutes attention: in batch-size sweeps, batch size 1 had the best F1, so group only criteria that want the same evidence.",
+   "quote": "pays for it in diluted attention (in batch-size sweeps b=1 has the best F1).",
+   "limits": "sweep sizes, models and F1 values not stated.",
+   "candidates": [
+    "batch-invariant-kernels",
+    "dual-execution-agreement",
+    "same-commit-group-flake-label",
+    "evidence-first-verifier-beat-rubric-judges",
+    "group-outcome-needs-established-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic validator repairs an LLM planner's criterion clusters (drop unknown ids, dedupe, split oversize, add missing as singletons) and falls back to singletons, so planning can lose savings but never change what is judged.",
+   "quote": "when a plan is unusable, so clustering can fail to save work but cannot change",
+   "limits": null,
+   "candidates": [
+    "cluster-summaries-drop-instance-details",
+    "validate-report-before-return",
+    "capped-hypotheses-cite-finding-ids",
+    "evidence-backed-map-validator",
+    "steer-or-queue-never-drop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifier root agents left to choose did not volunteer to share or delegate work, so work allocation is planned rather than self-selected.",
+   "quote": "Allocation is planned, never self-selected (measured: roots do not",
+   "limits": "no numbers or sample given.",
+   "candidates": [
+    "self-routed-effort-matched-random",
+    "adaptive-eval-allocation-matched-uniform",
+    "allocation-ratchet-grew-not-braked",
+    "frontier-solves-nest",
+    "proposer-new-mechanisms-no-delegation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replacing LLM checks with deterministic rules was validated on held-out items: artifact-existence routing agreed 23/23 and shipped; tool-argument-match routing disagreed on 2 of 18 (both false positives) and was reverted; other types had 7-58% real rejection rates.",
+   "quote": "Validated 2026-07-10 against 23 real held-out atoms (23/23 agreement with the",
+   "limits": "23 and 18 held-out atoms respectively; agreement measured against historical LLM verdicts, not human labels.",
+   "candidates": [
+    "test-check-shortcuts-on-held-out-cases",
+    "judge-panel-agreed-yet-goldens-incomplete",
+    "router-stats-cut-regret-on-mock-models",
+    "loop-detector-read-wrong-argument-field",
+    "hook-gate-caught-what-instruction-file-missed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For criteria with universal or absence wording (every, all, none), require an award to pass a check that the cited evidence covers all instances, not a subset (on sessions of at least 8 criteria).",
+   "quote": "must pass a check that the cited atoms cover all instances, not a subset.",
+   "limits": null,
+   "candidates": [
+    "tier-claim-strength-by-coverage",
+    "typed-evidence-atoms-with-locators",
+    "check-citations-are-brief-lines",
+    "evidence-first-verifier-beat-rubric-judges",
+    "invariants-and-controls-disjoint"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The universal-quantifier coverage check rejected about a third of awards it checked on the long-trace corpus, and on the app-trajectory corpus cost about ten cents per hundred tasks and removed the quantified false-award class.",
+   "quote": "On the long-trace corpus it rejected about a third of the awards it checked",
+   "limits": "approximate figures; corpus sizes and models not given.",
+   "candidates": [
+    "inherited-trace-raises-step-cost",
+    "distilled-wiki-beat-raw-search",
+    "compressing-small-results-cost-turns",
+    "bloat-injection-probe",
+    "cheap-model-thirty-times-cheaper"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Task-wide consistency check: verdicts citing the same source fact with opposite polarity get one bounded LLM re-check; only a rejected flag is reopened for re-judging, never flipped mechanically.",
+   "quote": "re-check per group (reject-with-reason). The check never flips or merges",
+   "limits": null,
+   "candidates": [
+    "harness-swap-flips-like-rerun",
+    "tag-rule-lines-guard-directive-fact",
+    "judge-model-flipped-one-verdict",
+    "flag-tamper-before-success-claim",
+    "deletion-sensitive-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order prompts for prefix caching: put task-invariant content first and the per-criterion text last, so sibling criteria share a cacheable prefix.",
+   "quote": "criterion_text (the only thing that varies within a task) goes last (prefix-caching lever).",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "ordered-sign-test-ladder",
+    "first-try-repair-rubric",
+    "one-criterion-rationale-first-judge",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Delegating a long trace slice to a sub-verifier in a separate context is built but disabled, because evaluated long-horizon tasks did not benefit (unmeasured).",
+   "quote": "have yet to benefit from this delegation, so it is off and no released entry point",
+   "limits": null,
+   "candidates": [
+    "verifier-passed-wrong-terminal-status",
+    "weekly-credit-taught-inaction",
+    "parent-resumes-on-child-result",
+    "sealed-verifiers-held-against-exploits",
+    "delivery-verifier-blocked-spread-hacks"
+   ]
+  }
+ ]
+}

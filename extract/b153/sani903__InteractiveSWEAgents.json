@@ -1,0 +1,74 @@
+{
+ "source": "sources/repos/sani903__InteractiveSWEAgents.md",
+ "in_scope": true,
+ "summary": "Repo study of the OpenHands fork behind 'Interactive Agents to Overcome Ambiguity in Software Engineering': SWE-bench with summarized issues and an LLM-simulated user; harness and raw results, no aggregate numbers stated.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Evaluate clarification with an LLM-simulated user who holds the full issue and hints while the agent sees a summarized issue; the simulator answers at most 3 turns, then tells the agent to continue.",
+   "quote": "The coder has limited turns to solve the issue. Do not interact with the coder beyond 3 turns.",
+   "limits": null,
+   "candidates": [
+    "simulated-user-from-hidden-spec",
+    "simulated-user-holds-original-spec",
+    "simulated-user-saw-fix-location"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate the value of interaction by running the same tasks in three settings: full issue, hidden (summarized issue, no answers) and interact (summarized issue plus simulated user).",
+   "quote": "Main script to run inference experiments for evaluating impact of interaction.",
+   "limits": null,
+   "candidates": [
+    "three-setting-ask-measurement",
+    "asking-recovered-most-of-full-issue",
+    "split-tasks-by-feedback-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure ambiguity detection as binary classification: prompt with low, medium or high encouragement to ask, compare whether the agent asked against a gold underspecified label, and report precision, recall, F1 and accuracy.",
+   "quote": "recall = gold_1_output_1 / total_gold_1",
+   "limits": null,
+   "candidates": [
+    "seeded-flawed-specs-with-controls",
+    "split-tasks-by-feedback-use",
+    "label-gaps-by-outcomes-over-trials"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score clarifying-question quality by information the answers add: an LLM judge rates new relevant detail 1-5, and embedding cosine distance compares issue alone against issue plus answer.",
+   "quote": "Evaluate the following answer on a scale of 1–5 based on how much new and relevant details it adds to the given GitHub issue",
+   "limits": null,
+   "candidates": [
+    "simulated-user-holds-original-spec",
+    "question-judge-disagreed-with-humans",
+    "question-match-judge-agreed-with-humans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute interaction's value to localization: split resolve rate by whether the simulated user's merged answers name any file the gold patch touches, via regex over the gold file list, and compare.",
+   "quote": "resolved_with_match = results_df[results_df['file_match_count'] == 1]['resolved'].mean()",
+   "limits": "The repo states no aggregate numbers for this split.",
+   "candidates": [
+    "simulated-user-saw-fix-location",
+    "multi-level-f1-for-localization",
+    "asking-recovered-most-of-full-issue"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keyword-triggered knowledge injection: markdown files with YAML frontmatter list trigger words; a case-insensitive substring match in the user message loads that file's guidance, and a file with no triggers is always included.",
+   "quote": "Optional keywords triggering the microagent. If triggers are removed, it will always be included",
+   "limits": null,
+   "candidates": [
+    "inject-guidance-on-prompt-keywords",
+    "loaded-by-relevance-share",
+    "small-always-loaded-layer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

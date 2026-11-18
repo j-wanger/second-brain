@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/re-cinq__shift-log.md",
+ "in_scope": true,
+ "summary": "A Go CLI that stores coding-agent conversation transcripts as Git Notes on the commits they produced, for review, summary and resume.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A PostToolUse hook on the shell tool detects a git commit command and stores the agent's transcript as a Git Note on HEAD under a dedicated notes ref, keeping git log clean.",
+   "quote": "Shiftlog uses [Git Notes](https://git-scm.com/docs/git-notes) to attach conversations to commits, stored under `refs/notes/shiftlog` to keep `git log` clean.",
+   "limits": null,
+   "candidates": [
+    "agent-bypassed-hook-despite-bans",
+    "session-id-commit-trailer",
+    "hooks-follow-context-files",
+    "content-hash-eval-cache",
+    "diff-blind-to-new-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep agent provenance with the code: key the conversation to the commit it produced so reviewers see how and why a change was made, and a later session can resume from that commit.",
+   "quote": "In order to understand _how_ and _why_ a commit was made, we need to see the conversation that led to it.",
+   "limits": null,
+   "candidates": [
+    "keep-a-reason-with-each-action",
+    "checkpoint-at-milestones",
+    "judge-a-change-by-its-measured-effect",
+    "agent-code-survival-in-real-sessions",
+    "instruction-stacks-change-between-releases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To summarise a transcript, drop system messages, thinking, tool inputs and results, keep user and assistant text plus tool names, and truncate from the start to a 50000-character budget so recent turns survive.",
+   "quote": "// It filters out thinking blocks, tool results, tool inputs, and system messages,",
+   "limits": null,
+   "candidates": [
+    "rule-based-compaction-drops-long-results",
+    "drop-oldest-whole-tool-turns",
+    "judge-sees-task-head-and-recent-window",
+    "keep-tool-call-with-its-result",
+    "exempt-retrieval-output-from-collapse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope a transcript to one commit using the git graph: if the parent commit's note comes from the same session, show only entries after its last entry id; no separate state file.",
+   "quote": "- Git commit graph determines conversation boundaries (no external state files)",
+   "limits": null,
+   "candidates": [
+    "commit-then-index-entry",
+    "run-log-as-git-notes",
+    "label-flake-by-changed-code-coverage",
+    "transcript-as-file-for-worker",
+    "tiered-memory-readback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store a per-commit effort record alongside the conversation: turns plus input, output, cache-creation and cache-read token counts from the transcript.",
+   "quote": "stored.Effort = &storage.Effort{",
+   "limits": null,
+   "candidates": [
+    "mixed-token-accounting-headline",
+    "merkle-root-over-snapshot",
+    "first-call-context-ledger-row",
+    "token-total-floor-invariant",
+    "learn-token-weight-from-reported-usage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A post-commit fallback finds the active agent session from a session-start marker and treats it as stale if the transcript was not modified within 10 minutes.",
+   "quote": "const staleTimeout = 10 * time.Minute",
+   "limits": null,
+   "candidates": [
+    "marker-based-command-completion",
+    "dedupe-forked-session-events",
+    "nonce-on-judge-markers",
+    "reseed-from-stage-log",
+    "retrieval-gate-named-rejections"
+   ]
+  }
+ ]
+}

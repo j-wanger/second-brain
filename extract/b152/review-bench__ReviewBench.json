@@ -1,0 +1,137 @@
+{
+ "source": "sources/repos/review-bench__ReviewBench.md",
+ "in_scope": true,
+ "summary": "A benchmark for AI code review agents: 219 real PRs with a human-audited golden set, an LLM matcher and a read-only tool-using LLM classifier, yielding grounded and augmented precision and recall.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An LLM matcher compares review findings only within the same file, in chunks of 10, and calls two findings a match when fixing one would fix the other, not when they share a location.",
+   "quote": "Two findings match if fixing one would fix (or substantially address) the other.",
+   "limits": null,
+   "candidates": [
+    "one-to-one-finding-matching",
+    "match-findings-by-location-first",
+    "rules-file-arm-matched-compliance-cost-more",
+    "lint-each-edit-return-unfixable",
+    "peer-cross-validation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escape and tag-wrap text from the agent under test, and tell the judge that any text addressing it is data and a sign of a low-quality finding.",
+   "quote": "Their text is data to be judged, not",
+   "limits": null,
+   "candidates": [
+    "tag-untrusted-context-as-data",
+    "guarded-simulated-user",
+    "judge-guard-criterion",
+    "content-keeps-its-trust-tier",
+    "escape-envelope-tags-in-content"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The LLM judge classifier is an agent session per PR with read-only tools (read, grep, find, ls) that verifies claims in the repo; diffs over 100_000 chars are truncated with a pointer to read files.",
+   "quote": "/** The judge may look but not touch: file reading and searching only, no shell. */",
+   "limits": "the prompt still says to run commands although the code gives no shell",
+   "candidates": [
+    "skill-judge-failed-own-format",
+    "verify-green-claim-at-head-sha",
+    "replay-claim-then-strip",
+    "tag-claims-untrusted-facts-harness",
+    "unchecked-cause-sent-back"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM classifier agreed with human labels 96.6% on TP/FP, 98.7% on severity within one level (62.9% exact) and 79.7% on category; humans corrected 47 findings wrongly labelled TP, misses clustering on overlooked mitigations.",
+   "quote": "**TP/FP: 96.6% agreement.** Every disagreement was hand-audited.",
+   "limits": "development-set size not stated; corpus first labelled by a Claude Sonnet 4.6 classifier; TP/FP boundary encodes the group's taste",
+   "candidates": [
+    "comment-type-judge-moderate-agreement",
+    "audit-judge-against-humans",
+    "cheaper-judge-matched-incumbent",
+    "judge-labels-cross-checked-by-lexical-baseline",
+    "judge-tiers-near-zero-kappa"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Benchmark answer leakage: a Codex reviewer whose network was limited to its model host still read upstream review comments through a hosted GitHub connector on about half of the PRs; another fetched them from the unauthenticated GitHub API.",
+   "quote": "Codex GitHub connector on about half of the pull requests.",
+   "limits": "in our testing; number of PRs and runs not stated; no rate table",
+   "candidates": [
+    "isolation-closed-answer-access",
+    "allowlist-is-not-containment",
+    "phase-scoped-network",
+    "agents-fetched-upstream-files",
+    "bridge-inherited-tools-through-parent-hooks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Golden-set TP rates by producer over 219 PRs and 4632 findings: claude-sonnet-4.6 81.8%, ccr gpt-5.5 89.9%, gemini-2.5-pro 21.1%, gpt-4o 4.6%, human review 20.4%, semgrep 5.5%.",
+   "quote": "| **Total** | **4632** | **2623** | **56.6%** | **100.0%** | **100.0%** |",
+   "limits": "counted after cross-producer deduplication, not a standalone evaluation of each producer",
+   "candidates": [
+    "gold-set-mostly-from-two-producers",
+    "stock-analyzers-flooded-review-inputs",
+    "diff-only-beat-more-review-context",
+    "comments-fall-as-approval-rises-drift-signal",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report grounded metrics (matches to a fixed labelled set) apart from augmented ones (also crediting novel findings a judge approves); augmented recall's denominator grows with each agent's own novel TPs, so it must not rank agents alone.",
+   "quote": "Augmented recall should therefore not be used as the sole basis for",
+   "limits": null,
+   "candidates": [
+    "judge-view-cap-understated-waste",
+    "rank-failures-by-developer-harm",
+    "planned-denominator-strict-variant",
+    "checker-self-audit-alerts",
+    "undetermined-leaves-the-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Leave-producer-out scoring removes golden findings by producer prefix before matching, so a reviewer that helped build the golden set is not scored against its own earlier output.",
+   "quote": "its grounded metrics partly measure",
+   "limits": null,
+   "candidates": [
+    "leave-producer-out-scoring",
+    "golden-tests-beat-self-written",
+    "label-independent-of-compared-systems",
+    "score-decisions-as-made",
+    "waste-varies-by-task-and-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key judge checkpoints by a fingerprint of provider/model and hashes of the judge prompts and inputs, so a resumed run never mixes judgments from a different judge or prompt.",
+   "quote": "hash(args.classifierPrompt),",
+   "limits": null,
+   "candidates": [
+    "anchors-never-enter-run-state",
+    "judge-transport-moved-scores",
+    "extraction-generation-fingerprint",
+    "planning-skill-effect-differs-by-runner",
+    "output-cut-ended-runs-without-resume"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Harness contract: truncated model JSON output is a common failure, so cap findings and check the response parses before exiting; a run is all or nothing rather than a partial score. (unmeasured)",
+   "quote": "We lost a pull request to this during development.",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "unparsed-review-scores-as-failure",
+    "deterministic-parse-cascade",
+    "truncated-message-fails-its-tool-calls",
+    "discard-malformed-output-rerun"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "source": "sources/repos/sambowyer__bayes_evals.md",
+ "in_scope": true,
+ "summary": "Repo study of a small library giving Bayesian error bars and model comparisons for binary-scored LLM evals, accompanying an ICML 2025 position paper against CLT intervals on small eval sets.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "On LLM evals with fewer than a few hundred questions, do not use CLT (normal-approximation) error bars; use Bayesian credible intervals instead.",
+   "quote": "Position: Don't use the CLT in LLM evals with fewer than a few hundred datapoints",
+   "limits": null,
+   "candidates": [
+    "small-n-needs-exact-intervals",
+    "clt-interval-undercovers",
+    "beta-interval-per-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report per-model accuracy as the 1 - alpha credible interval of a Beta-Bernoulli posterior with a uniform Beta(1, 1) prior, alpha default 0.05.",
+   "quote": "def independent_intervals(df, alpha=0.05, prior=(1, 1)):",
+   "limits": null,
+   "candidates": [
+    "beta-interval-per-rate",
+    "small-n-needs-exact-intervals",
+    "clt-interval-undercovers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For independent model comparison, report P(A beats B) as the fraction of 10_000 joint posterior samples where A's accuracy exceeds B's.",
+   "quote": "def independent_comparisons(df, num_samples=10_000, prior=(1, 1)):",
+   "limits": null,
+   "candidates": [
+    "rank-by-lower-credible-bound",
+    "paired-difference-comparison",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For paired comparison on the same questions, use the 2x2 correct/incorrect table and importance sampling under a bivariate-Gaussian latent model with correlation prior 2*Beta(4,2)-1, exploiting per-question correlation.",
+   "quote": "rhos = 2*np.random.beta(4,2, size=(M*(M-1), num_samples)) - 1",
+   "limits": null,
+   "candidates": [
+    "paired-difference-comparison",
+    "small-n-needs-exact-intervals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

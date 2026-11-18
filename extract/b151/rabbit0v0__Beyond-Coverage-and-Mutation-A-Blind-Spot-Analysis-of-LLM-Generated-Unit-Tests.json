@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/rabbit0v0__Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests.md",
+ "in_scope": true,
+ "summary": "Repo study of research code that generates Java unit tests with LLM pipelines and scores them beyond coverage and mutation score (boundary, control-flow and oracle strength); no headline numbers stated.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Plan-then-generate: one call returns a JSON list of test intentions (category, inputs, expected, assertion, rationale), a second call writes the test file from that plan.",
+   "quote": "system=\"You design precise, concise Java unit-test intentions. Return only JSON.\",",
+   "limits": null,
+   "candidates": [
+    "intended-test-plan-first",
+    "plan-tests-before-test-code",
+    "map-tests-to-behaviours-by-model",
+    "second-call-scores-suggestions",
+    "model-writes-parallel-grep-commands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact verifier feedback before it reaches the model: only SURVIVED or NO_COVERAGE mutants are kept, capped at 20 by default, grouped by behavior category with at most 3 examples each, plus a truncated flag and a repair instruction.",
+   "quote": "\"repair_instruction\": \"Generate targeted assertions/inputs for the grouped surviving or uncovered mutants; do not merely repeat calls.\", \"truncated\": len(interesting) > len(compact),",
+   "limits": null,
+   "candidates": [
+    "intent-summary-beat-mutant-feedback",
+    "heading-coverage-not-intent",
+    "pseudo-tested-mutants-survived",
+    "estimated-from-truncated-reads",
+    "survivor-feedback-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One-shot compile repair: if the generated test fails to compile or run, the model gets one repair call with the tail of the build logs, cut to the last 12000 characters, and the result is rechecked.",
+   "quote": "def read_failure_log(workdir: Path, prompt_name: str, max_chars: int = 12000) -> str:",
+   "limits": null,
+   "candidates": [
+    "accept-test-if-collects-else-revert",
+    "head-tail-cut-test-log",
+    "budget-grader-logs-flag-truncated",
+    "repair-ladder-rules-then-model",
+    "generated-test-oracles-fail-last"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score generated tests by oracle kills, not any failure: a mutant caught by an assertion scores 1.0, one that only crashes the test with an uncaught exception scores 0.0 and stays in the denominator.",
+   "quote": "Under this policy, killed_by_oracle scores 1.0, while survived and killed_incidentally score 0.0 by default.",
+   "limits": null,
+   "candidates": [
+    "split-kills-explicit-implicit",
+    "oracle-strength-weak-by-construct",
+    "catch-needs-assertion-failure",
+    "planned-denominator-strict-variant",
+    "kill-complete-test-metric"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Failed generated tests are kept out of adequacy averages rather than scored zero, and execution/failure counts are reported separately as a funnel (unmeasured).",
+   "quote": "Failed runs are excluded from adequacy averages, not scored as zero.",
+   "limits": null,
+   "candidates": [
+    "planned-tests-fewer-broken",
+    "trace-fallback-to-assertion-output",
+    "generated-tests-miss-edge-obligations",
+    "void-failed-judge-result-for-retry",
+    "execution-beat-judge-for-spec-search"
+   ]
+  }
+ ]
+}

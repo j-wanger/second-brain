@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/reSHARMA__ContextCov.md",
+ "in_scope": true,
+ "summary": "ContextCov compiles rules in agent instruction files into executable checks (static analyzers, import-graph queries, LLM review, command-blocking PATH shims); a paper artifact.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Rules in agent instruction files are only suggestions to the agent; compile each into an executable check routed to the cheapest mechanism that can decide it, and report rules that could not be compiled as unenforced.",
+   "quote": "Rules that could not be compiled into a check are reported so you know they are",
+   "limits": null,
+   "candidates": [
+    "hook-gate-caught-what-instruction-file-missed",
+    "checks-beat-prompt-and-critic",
+    "sort-rules-by-checker",
+    "defensive-slop-rules-with-file-minimum",
+    "deny-answer-key-by-path-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM router with few-shot examples sends each rule to one or more of four enforcement engines (source, process, deterministic architecture, LLM-judge architecture) and returns an empty list for vague rules.",
+   "quote": "- If the constraint is vague or unenforceable (e.g., \"Write clean code\" with no specifics), return {\"strategies\": []}.",
+   "limits": null,
+   "candidates": [
+    "one-trigger-one-action-rules",
+    "sort-rules-by-checker",
+    "os-guard-beat-tool-layer-guards",
+    "rules-declare-their-action-points",
+    "denial-reason-next-step-lifted-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite each markdown section, from its header breadcrumb plus leaf text, into one self-contained constraint with an LLM, falling back to the raw text when the model returns nothing.",
+   "quote": "- Remove anything not relevant to that main instruction (backward slicing).",
+   "limits": null,
+   "candidates": [
+    "rubric-flip-rate-by-writer",
+    "constraint-violation-top-visible-failure",
+    "restartable-living-plan",
+    "late-constraints-survive-compaction",
+    "objective-survives-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key each instruction section by a content hash of its heading path and text, so a re-run after an edit regenerates checks only for changed sections and spends no LLM calls on the rest.",
+   "quote": "each section is keyed by a content hash of its heading",
+   "limits": null,
+   "candidates": [
+    "segment-id-by-heading-and-text",
+    "cache-paid-calls-by-input-hash",
+    "content-hash-eval-cache",
+    "incremental-index-work-bounded-by-new-content",
+    "cache-clean-verdict-by-input-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate LLM-generated check code by parsing it and dry-running it with empty inputs; on failure append the error as a user message and regenerate, by default 1 retry.",
+   "quote": "max_validation_retries: int = 1,",
+   "limits": null,
+   "candidates": [
+    "check-generated-code-shape-before-run",
+    "truncated-failure-code-feedback",
+    "model-syntax-repair-then-code-cut",
+    "overflow-retry-with-fitted-max-tokens",
+    "retry-with-error-fixed-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The check-generation prompt has the model run its draft check against the real repository, look for legitimate files it flags, and narrow its trigger or fail condition before answering.",
+   "quote": "If your draft flags many legitimate files, revise it by (a) narrowing trigger scope and/or (b) tightening fail conditions, then run it again.",
+   "limits": null,
+   "candidates": [
+    "path-check-flags-all-false",
+    "test-check-shortcuts-on-held-out-cases",
+    "judged-false-positives-often-real",
+    "validate-target-before-agent-work",
+    "single-run-comparison-error-rates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A check that cannot be evaluated, such as one whose parser backend is broken, is recorded as skipped, never run with no input, because that would report a pass that was never evaluated.",
+   "quote": "- A check that cannot be evaluated must be reported as skipped, never as passed.",
+   "limits": null,
+   "candidates": [
+    "unapproved-check-reported-skipped",
+    "no-checks-is-not-green",
+    "explore-skipped-at-fixed-rate",
+    "skipped-canary-showed-green",
+    "harness-skipped-service-exited-ok"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce command rules at runtime with PATH shims that run the generated checks on a command's arguments and exit 1 before the real binary runs; the agent is pointed at a wrapping shell.",
+   "quote": "Point your coding agent at `.contextcov/runtime/agent_shell.sh` to run it under",
+   "limits": null,
+   "candidates": [
+    "three-channel-action-audit",
+    "shim-broker-per-command-policy",
+    "path-shim-valid-first-call",
+    "split-only-plain-command-chains",
+    "path-shim-command-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generated checks run via exec() in-process with the user's privileges, so the mapping needs review before enforcement; the command shim fails open, allowing commands when no check database exists.",
+   "quote": "sys.exit(0)  # No DB: allow command",
+   "limits": null,
+   "candidates": [
+    "missing-hook-script-denies-everything",
+    "hook-shim-fails-open-when-missing",
+    "flag-hook-reading-wrong-field",
+    "sha-bound-review-markers",
+    "guard-fails-closed"
+   ]
+  }
+ ]
+}

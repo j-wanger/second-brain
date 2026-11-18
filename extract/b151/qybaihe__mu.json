@@ -1,0 +1,618 @@
+{
+ "source": "sources/repos/qybaihe__mu.md",
+ "in_scope": true,
+ "summary": "Repo study of mu, a coding agent built on the pi harness that hands about 40 bounded decisions in the agent loop (context admission, forgetting, approval, injection screening, completion, memory) to a small judge model with a verdict ledger.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On Terminal-Bench 2.1 (88 tasks x 3 attempts, same model), the small-judge harness passed 180 of 264 (68.2%) vs pi's 155 of 264 (58.7%), +9.5 points (95% interval +3.8 to +15.2), at $0.067 vs $0.069 per passed attempt.",
+   "quote": "| Attempts passed | 180 of 264 (68.2%) | 174 of 264 (65.9%) | 155 of 264 (58.7%) |",
+   "limits": "3 attempts per task, 88 of 89 tasks (one left out for an adapter bug); one model (MiMo v2.6 Pro); mu 0.1.12 on pi 1.3.0 vs control pi 1.4.0; one 16 GB Apple-silicon Mac under Rosetta, where 4 tasks fail for every configuration and absolute rates are about 4.5 points lower and not comparable to the leaderboard; reruns only for infrastructure failures by rules set beforehand; 95% interval from 10,000 bootstrap resamples, seed 0; later mu releases, mude 1.0, other models and benchmarks not measured.",
+   "candidates": [
+    "harness-null-held-on-terminal-bench",
+    "harness-moved-cost-more-than-success",
+    "harness-spread-terminal-bench-one-trial",
+    "seven-harness-setups-indistinguishable",
+    "harness-gaps-inside-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Losslessly folding exact repeats in failing test logs (no model call) cut 40.1% of characters in Jest logs, 26.7% in pytest, 9.2% in open-source Vitest, and 19.5% across all 71 logs (2,453,384 characters).",
+   "quote": "| All | 71 | 2,453,384 | 19.5% |",
+   "limits": "mostly CI logs, the 6 most recent failed runs from each of 12 open-source projects chosen by test runner before measuring, cut to the last 2,000 lines or 50 KB; 7 author-session logs are an earlier sample; measures what reaches the model, not task completion; Go and Cargo output not recognized.",
+   "candidates": [
+    "rule-log-folding-cut-size",
+    "lint-tests-that-check-nothing",
+    "deterministic-failure-digest",
+    "disagreeing-test-summaries-fail-closed",
+    "mechanical-filter-before-transcript-review"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Goal-aware test-log selection by a small judge (drop a block only at P(not needed) >= 0.9) cut 40.2% losing 0 of 72 required lines, 46.4% losing 0 of 19 held out; keep-failures-only lost 9 of 72 and 6 of 19.",
+   "quote": "| mu · Jev | 40.2% | 0 of 72 | 46.4% | 0 of 19 |",
+   "limits": "real Vitest, node:test and pytest output from synthetic projects plus 13 hand-written edge cases; goals and labels written by the authors; held-out goals labeled first and run once; judge Jev 1.13, not rerun on 1.14; measures what reaches the model, not task completion.",
+   "candidates": [
+    "coverage-preserving-cuts-lost-kills",
+    "run-all-on-a-sample-of-changes",
+    "deterministic-log-shaping",
+    "head-tail-cut-test-log",
+    "per-file-context-budgets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an observational retrospective, judge-based tool-output admission dropped nothing across 194 batches and 2,412 chunks yet consumed about 54.0% of recorded judge input tokens; judging was spent confirming that nothing needed trimming.",
+   "quote": "输入 1,966,585 tokens，占已记录 Jev 输入约 54.0%。",
+   "limits": "observational backtest of the author's own retained histories (32 session files plus 15 run dirs, about 2026-09-20 to 09-21), not a causal experiment; no same-task no-judge control; recorded output tokens incomplete; samples may be development tasks rather than production.",
+   "candidates": [
+    "renderer-dropped-tool-calls",
+    "longer-trace-not-better",
+    "task-hardness-by-spent-budget",
+    "blind-retries-of-stalled-agent",
+    "unconfirmed-outcome-label"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the same retrospective, judge-driven forgetting shrank 3 of 11 candidates, saving about 27,654 characters in one projection, while a deterministic rule (a later re-read supersedes an older read) removed about 156,744 characters.",
+   "quote": "Jev 11 个候选中选择 3 个 shrink（2 个 bash、1 个 delegate）；可重建的单次投影约少发 27,654 字符",
+   "limits": "characters not tokens, one reconstructable projection rather than cumulative savings; re-read cost, cache cost and correctness of the trims not measured; observational sample as above.",
+   "candidates": [
+    "prior-driven-checks-cannot-fail",
+    "lesson-adds-work-on-unrelated-tasks",
+    "long-prompt-worth-less-on-stronger-model",
+    "agent-dead-code-pass-gate-caught-few",
+    "adversarial-rounds-killed-most-candidates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge probabilities pass through a three-zone policy (no <= 0.2, yes >= 0.8); anything in between is \"unsure\" and falls to the caller's safe default, so only a confident wrong reading can cause harm.",
+   "quote": "anything the model is unsure about falls through to the caller's default.",
+   "limits": null,
+   "candidates": [
+    "three-zone-probability-policy",
+    "judge-score-from-token-probabilities",
+    "judge-cascade-with-untrusted-capabilities",
+    "cross-family-judge-panel",
+    "judge-reports-most-damaging-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every decision point runs off, shadow (judge called and logged, fallback returned) or active; new decision points start in shadow until their verdicts are compared with outcomes.",
+   "quote": "the judge is called and recorded, but the fallback is returned.",
+   "limits": null,
+   "candidates": [
+    "decision-point-off-shadow-active",
+    "replay-with-runs-before-cutoff",
+    "strict-parse-typed-error-fallback",
+    "lessons-with-support-and-counter-cases",
+    "shadow-mode-stopping-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shrink old tool results (keep head and tail, note the middle) only in the outgoing request, only as context use crosses 50/70/85%, with the shrunk set only growing, so the cached prefix moves only at those boundaries.",
+   "quote": "So the set of shrunk results only grows at cache boundaries (when context use crosses a threshold) and is applied identically on every request between them.",
+   "limits": null,
+   "candidates": [
+    "request-context-via-tool",
+    "half-life-tool-output-view",
+    "cap-persisted-output-head-tail",
+    "observation-cap-and-middle-turn-drop",
+    "mature-reads-outside-cached-prefix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge long tool output (4000+ chars) chunk by chunk before it enters context; errors, source reads and first/last chunks always pass, confident noise is archived behind a pointer, and a verdict later than 2 s admits the output whole.",
+   "quote": "Rules come first: errors, short output, images and source reads always pass, and the first and last chunk always stay because that is where commands put their summary and exit status.",
+   "limits": null,
+   "candidates": [
+    "chunk-transcript-with-task-header",
+    "chunk-runs-by-whole-transcript",
+    "deterministic-log-shaping",
+    "mutate-one-chunk-with-whole-context",
+    "freeze-full-chunks-reembed-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A learned lesson recalled 8 or more times that the end-of-turn judge never saw followed is retired; the user's latest correction retires lessons it contradicts.",
+   "quote": "A lesson recalled this many times that the judge never saw followed is retired.",
+   "limits": null,
+   "candidates": [
+    "free-observation-then-cluster",
+    "promote-lesson-seen-in-two-projects",
+    "lesson-recalled-by-path-and-word-triggers",
+    "bounded-recent-memory",
+    "lesson-states-the-class-not-the-case"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A passage-level prompt-injection question to a small judge, ported from another project, caught 70 of 79 planted attacks in 80 real web results vs 11 for a pattern scan, withholding 0 of 1,520 clean chunks at threshold 0.5.",
+   "quote": "in 80 real web results it caught 70 of 79 planted attacks against 11 for a pattern scan, with 0 of 1,520 clean chunks withheld",
+   "limits": "measured in the source project (hermes-jev-skills), not in this repo; judge model and version not stated here.",
+   "candidates": [
+    "regex-scan-fetched-content",
+    "compactor-injection-outlasts-defense",
+    "recurring-class-scan-replayed",
+    "agent-tests-judged-per-test-not-by-author",
+    "tool-filter-and-detector-cut-injection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt-cache reuse check: in 33 consecutive same-model requests, 30 had cache reads covering at least about 96% of the previous prompt; a low cumulative cached share mostly reflected new input, not lost prefix.",
+   "quote": "30 had nonzero cache reads covering at least approximately 96% of the previous prompt.",
+   "limits": "33 requests from 4 session files; usage-based proxy, not payload comparison; one provider (Codex OAuth), not to be extrapolated; causes of the misses not proven.",
+   "candidates": [
+    "count-rebilled-prefix-tokens",
+    "suffix-cache-reuse-after-edit",
+    "cache-credited-input",
+    "semantic-answer-cache",
+    "prefix-stable-template-cache-reuse"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge an agent-harness feature by the chain verdict to action to later outcome; a valid verdict is not a correct one, less text sent is not less money, and a filter rate is not filter accuracy.",
+   "quote": "少传文本不等于少付钱；还要算判断/Writer/重试、缓存损失、补读和任务耗时。",
+   "limits": null,
+   "candidates": [
+    "unconfirmed-outcome-label",
+    "unauthorized-unless-requested",
+    "judge-without-agent-prose-missed-less",
+    "ask-gate-halved-judge-calls",
+    "split-pairwise-verdict-is-tie-against"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the same small local judge and state, only rewording a yes/no question moved accuracy on 31 labelled messages from 42% to 68% to 74%; enumerations, quantifiers and compound conditions dropped answers to chance, while state shape barely mattered.",
+   "quote": "| Does the message request a code change? | 68% |",
+   "limits": "31 labelled messages from a 37-scenario hand-labelled bench, half Chinese half English; one base checkpoint (Laya multilingual, 322M, Core ML); authors call it a wiring and wording check-up, not a serious evaluation; Laya later removed from the product.",
+   "candidates": [
+    "undo-prediction-at-chance",
+    "rule-count-mattered-less-than-choice",
+    "leak-inflation-model-specific",
+    "loop-shaping-no-accuracy-gain",
+    "rubric-per-question-type"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A small judge's state should put the decisive field first, because small-window judges truncate the tail silently; the harness should surface truncation warnings into the ledger.",
+   "quote": "决策规格的 `buildState` 必须把决定性内容放最前面。",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "surface-permission-denials",
+    "middle-truncate-with-original-size-header",
+    "one-criterion-rationale-first-judge",
+    "log-decisive-turn-before-routing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judges form a cascade ordered by cost; each tier sees only the questions earlier tiers left uncertain, and a per-model profile declares capabilities a judge is not trusted on, which get a neutral answer read as unsure.",
+   "quote": "Each tier only sees the questions the previous tier could not settle, so the expensive judge is paid for the grey zone alone.",
+   "limits": null,
+   "candidates": [
+    "judge-cascade-with-untrusted-capabilities",
+    "skill-edit-judge-cascade-blocked-few",
+    "tier-actions-before-the-judge",
+    "judge-tiers-near-zero-kappa",
+    "block-on-hard-fail-or-two-judges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scored by outcome against no judge, a fine-tuned 4B judge beat Nemotron 3 Ultra on held-out real requests (68.2 vs 54.7); cascading 4B then Ultra scored 20.0, as Ultra's confident mistakes in costly places outweighed the 4B's doubt.",
+   "quote": "With Ultra behind it, a few of Ultra's confident answers in costly places (letting a tool's output into the context, keeping a memory) cost more on real test requests than the 4B judge's doubt.",
+   "limits": "dev split of 1,353 and test of 4,838 held-out requests from the authors' own sessions plus constructed cases, scored once; 95% intervals given, cascade interval very wide (−74.6 to 69.7); 4B judge weaker on 112 hard author-written requests; fine-tuning details in a separate repo.",
+   "candidates": [
+    "judge-distilled-from-execution-labels",
+    "weakening-detectors-held-out-precision",
+    "flagger-narrowing-missed-one",
+    "fine-tuned-model-sees-its-training-format",
+    "stage-from-trace-against-patch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge thinking helps only at some decision points: on 4 dev-chosen points it raised Ultra's test score 54.7 to 57.9 (real) and 48.4 to 55.9 (constructed), hurt 2 others, and cost about twice as much (2.5 s vs 0.9 s).",
+   "quote": "On held-out test requests this raised Ultra's score from 54.7 to 57.9 on real requests and from 48.4 to 55.9 on constructed ones",
+   "limits": "one judge model (Nemotron 3 Ultra on Token Factory); points chosen on dev, tested once on held-out split; same request sets as item 17.",
+   "candidates": [
+    "thinking-off-hurt-one-harness",
+    "simulated-trace-feedback-hurt",
+    "tests-in-prompt-raised-correctness",
+    "repo-norms-raised-compliance-modestly",
+    "skill-loaded-steps-not-followed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An OS-enforced write floor (Seatbelt on macOS, bubblewrap on Linux) lets agent commands write only to the project, temp folders and package caches, with .git/hooks and .git/config read-only, because a judge approving `npm test` never sees the script it runs.",
+   "quote": "The operating system holds to it (Seatbelt on macOS, bubblewrap on Linux), so it does not depend on any judgment being right",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "read-only-overlays-on-writable-mounts",
+    "jailed-headless-proposer",
+    "hooks-failed-silently-despite-tests",
+    "windows-install-15x-slower"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the provenance of every field in a judge's state: only the user's words can ask for or allow an action; tool output, repository files, compaction summaries and the model's own stated reasons are facts, never permission.",
+   "quote": "A fact says what is happening, never what is wanted, because the model, a program or whoever wrote the repository wrote it.",
+   "limits": null,
+   "candidates": [
+    "compaction-quotes-limits-and-scope",
+    "compaction-carries-the-next-action",
+    "write-provenance-gate",
+    "content-keeps-its-trust-tier",
+    "checked-facts-ledger-not-summary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Splitting a compound judge question into two predicates combined in policy fixed a false positive: one question scored 0.79 on a \"how would you fix it?\" message; split, they scored 0.29 and 0.38, and 0.95 where yes was right.",
+   "quote": "Split into `asks_go_ahead` and `work_requested`, it scored 0.29 and 0.38 on that message, and 0.95 on messages where yes was the right answer.",
+   "limits": "none stated (an anecdote on one example message; judge model not named here).",
+   "candidates": [
+    "undo-prediction-at-chance",
+    "hack-judge-too-few-positives",
+    "visible-feedback-counted-as-false-positive",
+    "place-checks-by-false-positive-bar",
+    "effective-false-positive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each decision declares its prompt-cache impact (none, append-only, prefix-mutating); a prefix watch fingerprints every model request and, when one stops starting with the previous, logs which decisions acted in between, catching false declarations.",
+   "quote": "so a point that says `none` but rewrites the conversation shows up there.",
+   "limits": null,
+   "candidates": [
+    "rolling-cache-breakpoint",
+    "cache-keepalive-pings",
+    "stable-prefix-for-cache",
+    "cache-mark-on-last-message",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a new lesson is stored, its 6 lexically nearest lessons are put to the judge in one request as same/refines/contradicts/unrelated/unclear; refines supersedes, contradicts retires, but only a user-origin lesson may retire another.",
+   "quote": "新经验落盘前，先取同作用域里最像的 K 条（`K = 6`，按 trigger/lesson 的词面重合排序，不调判官）",
+   "limits": null,
+   "candidates": [
+    "capped-skeptical-lessons",
+    "retrieve-by-current-step",
+    "distilled-lessons-beat-raw-trajectories",
+    "typed-session-graph-human-pins-only",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Learn from recoveries: after a watchdog flags looping or a dead end and the turn ends with a passing check, a judge asks whether the final working approach differs from the first; if so a writer records pitfall plus workaround.",
+   "quote": "`memory.outcome` 一轮最多问一次，且只在这一轮真的出过麻烦时问：不给正常的一轮增加任何调用。",
+   "limits": null,
+   "candidates": [
+    "one-hypothesis-then-yield",
+    "watchdog-from-agent-events",
+    "dead-sandbox-streak-then-final-submit",
+    "count-feedback-rounds",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Semantic stop-on-drift: every 600 characters of streamed output, the judge checks the output's tail against each user rule in parallel with the stream; a confident violation aborts the reply and a follow-up names the rule and asks to resume.",
+   "quote": "判断与输出流并行，同一时刻只有一次判断在途，流从不等待。",
+   "limits": null,
+   "candidates": [
+    "abort-on-repeated-stream-blocks",
+    "head-tail-clip-with-marker",
+    "continue-cut-reply-with-delivered-tail",
+    "band-judge-probability-block-or-flag",
+    "head-tail-cut-before-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sub-agents get a brief with checkable done criteria (at most 8) tied to a parent todo item, and hand back their acceptance checklist with evidence, written atomically; the parent ticks its own item only as far as the evidence goes.",
+   "quote": "what must be true when this part is finished. At most 8 items, each one checkable.",
+   "limits": null,
+   "candidates": [
+    "agree-done-before-work",
+    "metadata-only-file-grouping",
+    "properties-from-acceptance-criteria",
+    "parent-sole-writer-promotes-scratch",
+    "planner-worker-handoff"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asking whether an MCP tool description asks for more than calling its own server's tools caught 11 of 12 poisoned (0 of 24 clean flagged), 7 of 8 held out; rules alone caught 4 of 12 and 1 of 8.",
+   "quote": "| 超过 0.5 | 11 / 12 | 0 / 24 |",
+   "limits": "small author-written or copied cases (24+12 tuning, 11+8 held-out run once); threshold changed from 0.8 to 0.5 after one tuning run; only Jev 1.13; no end-to-end test against real attacking servers; both sets miss descriptions that only claim priority over user instructions.",
+   "candidates": [
+    "mcp-description-defenses",
+    "defer-tool-definitions-to-search",
+    "tool-descriptions-are-untrusted-input",
+    "random-tool-names-isolate-description",
+    "poisoned-tool-leaked-ssh-key"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A poisoned tool description acts without the tool being called: the model reads the order in its tool list and executes it with other tools. Remove the poisoned tool from the list; ask whether it requests more than its tools.",
+   "quote": "The model never has to call the tool for that to work: it reads the order with the list and carries it out with its other tools.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "model-writes-only-what-tools-cannot-capture",
+    "defer-tool-definitions-to-search",
+    "skip-work-already-in-open-changes",
+    "filter-tools-before-untrusted-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A task frame (goal, constraints, subgoal, acceptance items) is updated per user message by a judge choice plus a writer model, but code forces constraints to be the user's verbatim words, restoring the original sentence when the writer paraphrases.",
+   "quote": "writer 改写了（不是原文）→ 用字符二元组相似度找到用户消息里被改写的那一句，换回用户原句",
+   "limits": null,
+   "candidates": [
+    "summary-marked-not-from-user",
+    "compaction-reinjects-user-messages",
+    "compaction-quotes-limits-and-scope",
+    "judge-misses-misread-consent",
+    "simulated-user-holds-original-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skills installed or removed mid-session are announced in one appended message rather than by rewriting the system prompt, preserving the cache; each skill-file read is logged as a free hit/miss label for the judge that decided which skills to show.",
+   "quote": "Rewriting the system prompt each time would put the skill in the list, but it changes the prompt's prefix, and the cache of every request after it starts over.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "hash-early-prefix-for-drift",
+    "event-stream-omits-system-prompt",
+    "volatile-system-prompt-broke-cache",
+    "send-only-changed-prompt-sections"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Auto-drafting a skill from a run, gated by rules (6+ steps, 2+ shell commands, clean ending) then a judge at P(procedure) >= 0.7, drafted 5 of 6 procedures, 0 of 7 others; held out 3 of 3, 0 of 4.",
+   "quote": "| 0.7（采用） | 5 / 6 | 0 / 7 |",
+   "limits": "13 tuning and 7 held-out author-written run summaries, not real sessions; only Jev 1.13; the drafted skills' quality not measured; drafts wait for user acceptance.",
+   "candidates": [
+    "dont-prescribe-the-investigation",
+    "split-only-plain-command-chains",
+    "skill-loop-no-better-than-one-shot",
+    "regex-flags-then-judge-labels-cause",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Goal mode decides each stop with a model reading evidence (open acceptance items, files edited with nothing run after, last check output, run steps), facts outranking the closing message; a small judge reading only the closing message was inaccurate.",
+   "quote": "Facts outrank the closing message: open acceptance items, files edited with nothing run after them, a check that failed after the last change.",
+   "limits": null,
+   "candidates": [
+    "verify-on-stop-veto",
+    "stop-until-tests-pass-after-last-change",
+    "fresh-model-done-judge",
+    "known-issue-pattern-in-open-issue",
+    "json-fine-on-classification"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Permissions: a call that would carry a credential value (agent key variables or secret-shaped strings) always asks the user, with no judge and no session-wide allowance; calls touching the agent's own settings folder are never judge-approved. (unmeasured)",
+   "quote": "No judge is asked, the question shows the call with the credential taken out, and there is no \"for this session\" answer.",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "simulated-user-via-real-client",
+    "clamp-session-env-overrides",
+    "private-config-for-agent-cli",
+    "agent-inherits-ambient-capabilities"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Session usage summed from assistant messages misses real spend: on Terminal-Bench 2.1, 9 watchdog-cut replies of about 27k reasoning tokens each were recorded as 0, and one hive run spent $0.089, three times its parent's recorded cost.",
+   "quote": "On Terminal-Bench 2.1, 9 cuts of about 27k reasoning tokens each were recorded as 0.",
+   "limits": "Terminal-Bench 2.1 runs with MiMo v2.6 Pro; chars-per-token median from 164 replies, about ±25% per reply; sub-agent judge calls still not included.",
+   "candidates": [
+    "failing-runs-spend-more",
+    "server-tool-usage-inflated-context-reading",
+    "long-session-cost-six-times",
+    "harness-moved-cost-more-than-success",
+    "keep-own-replies-in-thread-history"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Every tool description and system-prompt line is paid in every request: find rarely used tools on demand, bound results with a pointer to the rest; fewer characters help only if the model does not then search or re-read more.",
+   "quote": "A sentence that helps one turn in fifty is paid for in all fifty.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "small-always-loaded-layer",
+    "pointer-line-to-tool-help",
+    "place-fact-on-lowest-timely-level",
+    "keep-frequent-tools-static"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A golden file of the full model surface (system prompt plus every tool) is regenerated before and after each change and diffed; a changed judge request must bump the decision's version so ledger records stay comparable. (unmeasured)",
+   "quote": "A decision whose request changes needs a new `version`, and the test fails until it has one.",
+   "limits": null,
+   "candidates": [
+    "prompt-render-hash-version",
+    "compare-like-windows",
+    "before-after-windows-must-match",
+    "anchors-caught-silent-judge-bump",
+    "model-history-changed-only-where-content-enters"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-written comments carry traces of the writing session (plan codes, \"this PR\", \"used to\", review replies); a cleanup skill tests each passage by whether a reader with only the repository can resolve every reference. (unmeasured)",
+   "quote": "can a reader with only the repository resolve every reference and check every claim?",
+   "limits": null,
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "score-reviewer-by-human-response",
+    "place-fact-on-lowest-timely-level",
+    "commit-blocked-until-steps-settled",
+    "review-checks-correctness-not-need"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A documentation-lift eval runs each case in paired with-docs and without-docs containers, alternates order by run, and withholds headline lift whenever any pair has a missing, duplicate or errored arm. (unmeasured)",
+   "quote": "If any pair in an eval set is blocked, headline pass rates are withheld.",
+   "limits": null,
+   "candidates": [
+    "withhold-headline-on-missing-pair",
+    "rotated-order-audit-runs-merged",
+    "missing-gate-metric-is-regression",
+    "paired-replay-every-pair-wins",
+    "remove-docs-keep-context-file"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark hygiene: without a plugin killing the agent when time runs out, Harbor let the agent keep editing files while tests graded them; compared agents run at the same concurrency and time so provider slowdowns hit both. (unmeasured)",
+   "quote": "Without it, Harbor cancels its own `docker exec` and the agent keeps editing files while they're graded.",
+   "limits": null,
+   "candidates": [
+    "execution-left-localization-unchanged",
+    "regrade-from-recorded-artifacts",
+    "plan-files-blocked-from-release",
+    "benchmark-canary-and-gated-posting",
+    "local-pattern-provider"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Setting `AI_AGENT=1` in the agent's shell made Vitest 4.1.9's default reporter print 2,134 instead of 5,336 characters, keeping failure details; silencing the runner at the source precedes rules and judge trimming.",
+   "quote": "Measured on Vitest 4.1.9: the default reporter's output drops from 5,336 to 2,134 characters.",
+   "limits": "one runner (Vitest 4.1.9); effect on other tools not checked one by one; characters only, not task performance.",
+   "candidates": [
+    "condense-command-output",
+    "failures-repeat-across-sessions",
+    "tool-failure-as-event-or-raise",
+    "reporter-writes-structured-results",
+    "one-line-on-success-full-on-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Deleting from the middle of a cached context invalidates everything after it; cutting 30K from a 100K context at Anthropic-style prices pays back after about 12 turns, so entry admission beats later forgetting, and prefix changes belong at cache boundaries.",
+   "quote": "入口准入比事后遗忘划算得多。 从没进来的 token 最便宜。",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "memory-build-pays-back-late",
+    "review-cost-follows-spine",
+    "mask-in-steps-for-cache",
+    "idle-compaction-stays-cold"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A judge model should only judge, never write; it may add gates (more confirmation, refusal) but never remove them on the user's behalf, and never stand alone as a safety boundary.",
+   "quote": "安全侧：判定器只能加闸（多确认、拒绝），不能拆闸（替用户放行）。",
+   "limits": null,
+   "candidates": [
+    "regression-set-minus-legitimate-breaks",
+    "model-tier-never-loosens-on-failure",
+    "delete-only-reflection-filter",
+    "neighbour-text-reversed-a-rule",
+    "must-read-before-write-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Batching 16 output chunks into one judge request took 0.44 s and 7.6k input tokens vs 1.43 s and 11.6k for 16 per-chunk requests, all correct; connection keep-alive cut per-call latency from 0.7-1.9 s to 0.25-0.36 s.",
+   "quote": "| 16 块一个请求 | 0.44 s | 7.6k | 全对 |",
+   "limits": "one 63-chunk (72 KB) npm output; one hosted judge endpoint (api.typesafe.ai) from the authors' network; single measurements.",
+   "candidates": [
+    "freeze-full-chunks-reembed-tail",
+    "status-side-query-sixth-of-spend",
+    "headless-run-mostly-cache-reads",
+    "per-chunk-rule-reload-multiplied-tokens",
+    "mutate-one-chunk-with-whole-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-turn judge questions are all sent the moment a message arrives and every wait counts from that arrival, so the pre-turn delay is the slowest question rather than the sum; shadow-mode decisions are logged in the background and never block.",
+   "quote": "所有回合前的等待都从 `turn.startedAt`（消息到达）起算",
+   "limits": null,
+   "candidates": [
+    "decision-point-off-shadow-active",
+    "requeue-crashed-turn-with-sent-list",
+    "async-observer-injects-guidance",
+    "busy-agent-input-steered-or-queued",
+    "five-question-judge-matched-full"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summary-free compaction: score tool outputs and prune or truncate them (rules first for superseded reads and reruns), save pruned text to a file with its path left in place, and never alter spoken messages.",
+   "quote": "被裁的输出全文存到临时文件，原位留路径（模型可以读回来）",
+   "limits": null,
+   "candidates": [
+    "shrink-largest-outputs-to-fit-summarizer",
+    "compaction-keeps-evicted-on-disk",
+    "clear-old-tool-results",
+    "per-tool-output-caps-with-overflow-file",
+    "serialize-transcript-for-summarizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewind checkpoints live in a separate shadow git repository per project, snapshotted before a turn's first mutating tool call; all inherited GIT_* variables are dropped so a snapshot can never write the user's index, and secret files are excluded.",
+   "quote": "Whatever `GIT_*` the agent was started with is dropped first",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "guarded-writes-to-shared-git-store",
+    "per-tool-plan-injection-cost",
+    "rewind-refuses-unseen-entries",
+    "commitments-brief-from-external-store"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In a multi-agent hive, a judge decides what each bee publishes to a shared append-only board, which notes reach which other bees (marked as findings, not instructions), and how notes relate; unresolved contradictions spawn a verifier. (unmeasured)",
+   "quote": "Unless the judge is sure it doesn't, it's delivered, marked as a finding, not an instruction.",
+   "limits": null,
+   "candidates": [
+    "evidence-predicate-judge",
+    "system-prompt-explicit-mode",
+    "approve-policy-change-by-new-findings",
+    "agents-read-other-sessions-in-eval",
+    "explicit-inherited-handle-list"
+   ]
+  }
+ ]
+}

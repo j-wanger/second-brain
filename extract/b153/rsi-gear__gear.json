@@ -1,0 +1,267 @@
+{
+ "source": "sources/repos/rsi-gear__gear.md",
+ "in_scope": true,
+ "summary": "A study note on a harness-evolution framework where a meta agent reads trajectories and feedback, edits a target agent's harness, and a runtime ranks and promotes candidates under frozen budgets and a held-out gate.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With model and effort fixed, an automatically optimized harness raised GPT 5.6 Luna medium pass rates 27.0% to 40.0%, 17.0% to 25.0% and 52.8% to 62.9%; GPT 6 Astra max rose 57.0% to 61.0% and 86.7% to 87.6% over Codex.",
+   "quote": "| GPT 5.6 Luna (medium) | DSH + Gear | **40.0%** | **83.9%** | **25.0%** | **81.3%** | **62.9%** |",
+   "limits": "no task counts, seeds or held-out split for this table; the documented Marketing experiment optimized on the same public tasks and reached 36%, not 40%; no independent generalization claim.",
+   "candidates": [
+    "max-effort-no-gain-over-xhigh",
+    "perf-harness-doubled-expert-matches",
+    "evolved-harness-gain-one-seed",
+    "harness-releases-raise-tokens-not-resolve",
+    "medium-effort-reported-partial-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Five meta-agent harness-editing rounds on 100 public tasks raised strict pass rate from 27% to 36% and objective completion from 75.37% to 81.19%; one round fell to 34/100 and was rejected.",
+   "quote": "The original and final full-set pass rates were 27% and 36%, a 9-point observed gain.",
+   "limits": "single run on the optimization set itself (no held-out); a pinned historical version; no generalization claim.",
+   "candidates": [
+    "review-round-cap-cut-rounds",
+    "frozen-harness-selection-set-gain",
+    "named-set-pass-raised-catch-rate",
+    "revert-edit-on-suite-drop",
+    "execution-state-layer-raised-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the same optimized harness on 100 tasks, the small model averaged $0.0568 per task vs $1.1858 for the large one, despite 1,230,874.82 vs 450,295.58 total tokens per task.",
+   "quote": "Averages cover 100 valid task runs per model, including recorded subagent usage.",
+   "limits": "API-equivalent estimates from list prices, not bills; exclude harness optimization, invalid attempts and infrastructure; pass rate 53% vs 57%.",
+   "candidates": [
+    "optimized-compression-kept-accuracy",
+    "repair-fixes-rarely-applied",
+    "evolved-harness-named-benchmark-tasks",
+    "optimized-prompt-small-gain-large-cost",
+    "factory-fixes-escaped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Meta-agent experience memory: one immutable record per candidate paired with its actual parent; before each diagnosis inject at most 3 cards (direct parent first, then records matching current failed tasks and targets), 2048 bytes each.",
+   "quote": "MAX_CARD_BYTES = 2048",
+   "limits": null,
+   "candidates": [
+    "governed-cards-beat-raw-fix-records",
+    "struggle-gated-evicted-injection",
+    "fix-cards-raised-every-backbone",
+    "mutation-reads-the-population",
+    "measure-transcript-records-before-reading"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep raw experiment records as the source of truth and derive bounded, queryable experience cards, instead of having the optimizing agent keep rewriting a global memory file; keep its experience out of the evaluated target harness.",
+   "quote": "不建议让 Meta 反复维护一个全局 `MEMORY.md`，也不需要在第一版引入向量数据库。",
+   "limits": null,
+   "candidates": [
+    "governed-cards-beat-raw-fix-records",
+    "missing-sentinel-stand-in-beside-source",
+    "fix-cards-raised-every-backbone",
+    "blend-coarse-posteriors-for-new-category",
+    "prune-index-and-expire-worktrees"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record negative experience on separate execution and effect axes: a discarded or unpromoted candidate is not evidence its change failed, and an infrastructure failure must never be recorded as zero reward.",
+   "quote": "基础设施异常也不能记为 reward=0，更不能总结成某个修复机制无效。",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "charge-harness-errors-to-harness",
+    "trial-analysis-separates-failure-causes",
+    "incident-origin-gap-fix-fields",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before crediting a harness edit, check native session logs for whether the changed resource was actually read or injected (observed, attempted-failure, not-observed, unknown); missing or partial logs never establish absence.",
+   "quote": "Missing logs, unsupported code execution, mismatched content and removed files never establish absence.",
+   "limits": null,
+   "candidates": [
+    "exposure-status-per-change",
+    "escalate-resources-only-for-resource-failures",
+    "unread-context-scores-as-absent",
+    "read-earns-no-search-credit",
+    "exposure-proof-before-adoption"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Staged candidate promotion with widths 2 then 1: rank candidates on a small local task scope, move up to two to a wider bridge scope and one to the full set; 170 executions per 4-candidate batch at 100 tasks.",
+   "quote": "promotion_widths: tuple[int, ...] = (2, 1),",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "incomplete-candidate-blocks-batch",
+    "grow-suite-with-discordant-tasks",
+    "stage-path-in-system-prompt-recached",
+    "prove-each-defect-with-a-failing-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Held-out task IDs are withheld from the search algorithm and the optimizing agent and are checked only by the final acceptance gate (unmeasured).",
+   "quote": "Held-out protection is checked only by the final gate; its task IDs are absent from algorithm and Meta inputs.",
+   "limits": null,
+   "candidates": [
+    "synthetic-tasks-train-only",
+    "sealed-split-read-once",
+    "single-run-gate-ended-worse",
+    "optimize-related-tasks-together",
+    "skill-finding-as-own-agent-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Starting a fresh session does not by itself shrink context; the saving comes from keeping full history in storage and loading only what recovery needs, at the cost of session rebinding and possible prompt-cache loss.",
+   "quote": "换 session 本身不会减少上下文，减少来自“完整历史留在存储，下一次请求只加载恢复所需内容”。",
+   "limits": null,
+   "candidates": [
+    "compaction-cost-more-on-short-tasks",
+    "warm-cache-only-when-it-pays",
+    "summary-free-rollover-with-recall",
+    "memory-build-pays-back-late",
+    "exploration-share-as-context-measure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The optimizing agent's harness stays fixed and separate from the target it edits, and the authoritative diff of a candidate is computed from the git worktree, never taken from the model's reported file list (unmeasured).",
+   "quote": "模型提交的文件列表或 diff从不作为权威输入。",
+   "limits": null,
+   "candidates": [
+    "staged-activation-with-repair-base",
+    "check-edit-boundary-on-real-diff",
+    "reported-test-edits-against-diff",
+    "missing-stays-null",
+    "guarded-writes-to-shared-git-store"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When some rollouts fail for infrastructure reasons, treat them as missing evidence, not zero; compare baseline and candidate only on cells valid on both sides for every promotion input, and fail closed on an empty pairing.",
+   "quote": "invalid observation 是缺失证据，不是零分，也不是整轮失败。",
+   "limits": null,
+   "candidates": [
+    "pairwise-judge-against-frozen-baseline",
+    "not-applicable-outside-denominator",
+    "count-infra-failures-apart",
+    "empty-collection-is-not-a-pass",
+    "composer-cites-trajectory-evidence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An optimizing agent's claim to have diagnosed a run must rest on evidence it actually read: opening a trajectory's first page proved nothing; require a reconstructed failure bundle, and make failed evidence gates return the next tool call.",
+   "quote": "这只能证明访问过首页，不能证明读取了有效轨迹或 verifier evidence。",
+   "limits": null,
+   "candidates": [
+    "return-what-the-agent-would-forget",
+    "pure-predicate-gates-before-tool-calls",
+    "bisect-combined-gate-failure",
+    "lexical-then-model-retention-cascade",
+    "cascade-failure-signal-read-wrong-message"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Raw event paging is the wrong trajectory view for a diagnosing agent: one run held 103,479 events, 103,321 of them streaming chunks (about 1,035 pages); rebuild the effective request context and step/tool pairs instead.",
+   "quote": "一个包含 103,479 条事件的 run 需要约 1,035 页，其中 103,321 条是 `assistant/chunk`。",
+   "limits": null,
+   "candidates": [
+    "condensation-as-tombstone-event",
+    "inherited-trace-raises-step-cost",
+    "mark-context-changes-in-trajectory",
+    "tool-output-dominates-event-storage",
+    "unbounded-tool-line-inflated-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A proposed harness edit should name the causal gap, the editable mechanism and observations that could disprove it; distinguish missing check, wrong-property check, lost context, ineffective procedure and environment failure; teach reusable behaviour, not answers.",
+   "quote": "A proposed intervention should explain the causal gap, the editable mechanism",
+   "limits": null,
+   "candidates": [
+    "property-as-trigger-outcome-observations",
+    "mutant-writer-told-to-mutate-logic",
+    "check-compaction-summary-for-gaps",
+    "split-learned-rules-agent-vs-harness",
+    "reflect-only-on-fixable-failures"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An evolved harness's workflow guidance writes a source-backed contract before the first write and verifies at the destination by readback, since an API success proves only what it returns (unmeasured).",
+   "quote": "A successful API response proves only what it returns.",
+   "limits": null,
+   "candidates": [
+    "workflow-owns-every-external-write",
+    "editor-only-gate-missed-changes",
+    "allowlist-is-not-containment",
+    "convert-history-for-destination-provider",
+    "thin-run-harness-per-domain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A source-discovery procedure keeps a compact need/source/fact/open-question record, moves to another store after a narrow and a broad query add nothing, and never treats endpoint search as proof of absence (unmeasured).",
+   "quote": "After a narrow query and a broader query add no relevant evidence,",
+   "limits": null,
+   "candidates": [
+    "no-procedure-memory-without-tool-run",
+    "memory-fit-for-use",
+    "promote-memory-by-distinct-people",
+    "scope-model-reviewer-to-narrow-checks",
+    "cheapest-component-ladder"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Parent selection for the next candidate starts from the champion with probability p (default 0.5), else samples from archive weights, using a deterministic resume-stable random generator (unmeasured).",
+   "quote": "P(c) = p × 1[c = h] + (1-p) × q(c)",
+   "limits": null,
+   "candidates": [
+    "search-from-an-archive",
+    "pareto-parent-selection",
+    "mutation-reads-the-population",
+    "fuzz-agent-tui-weighted-actions",
+    "selection-view-eligibility"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The optimizing coding agent runs with an ephemeral config-free home, ignores user config and rules, sees only the candidate copy and seed feedback, and relies on OS sandboxing rather than prompt restrictions (unmeasured).",
+   "quote": "完整项目、原候选目录、其他 operation 日志及 held-out 数据不在读取范围内。",
+   "limits": null,
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "state-task-rules-in-the-seed",
+    "harnesses-moving-policy-into-hooks",
+    "generated-instances-stay-distinct",
+    "runner-ignores-workspace-config"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Resumable agent operations avoid double submission: an unknown submission outcome is never treated as unsubmitted, token totals stay null when a turn is incomplete, and no hard budget is claimed when calls cannot be pre-reserved (unmeasured).",
+   "quote": "An unknown submission outcome is not an unsubmitted operation.",
+   "limits": null,
+   "candidates": [
+    "agent-count-budget-with-reserve",
+    "gate-submit-on-budget-used",
+    "condense-longest-thoughts-for-judge",
+    "unparseable-output-is-error-not-zero",
+    "grader-surfaces-uncertainty"
+   ]
+  }
+ ]
+}
