@@ -28,6 +28,8 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/automazeio__ccpm.md: the changelog says context-generating commands gained self-verification checkpoints and an explicit 'Assumption - requires verification' flag for unverified claims (unmeasured)
 - sources/repos/dangtruong01__swe-cc-arxiv.md: a rule-extraction agent must fetch every page it assesses, never judge from navigation titles or prior knowledge, and mark a failed fetch rather than assert a file's contents (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the shipped agent skill says abstain when evidence is incomplete: an empty result is conclusive only with a complete status, and partial results are never deletion proof (unmeasured)
+- sources/repos/google-research__camel-prompt-injection.md: CaMeL's quarantined model is told wrong data cannot be detected downstream, so it sets have_enough_information to false rather than guess (unmeasured)
+- sources/repos/google__gvisor.md: gVisor's desktop agent instructions require naming the on-screen label an answer was read from and forbid filling a plausible answer from memory (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -52,3 +54,5 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b116: abstain-sentinel-scored-on-unanswerable (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b121: Implementations line from the SWE-CC repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 b129: refined with the CaMeL repo study; statement unchanged
+- 2026-11-17 b129: refined with the gVisor repo study; statement unchanged

@@ -44,6 +44,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/TianyuCodings__S1-Arena.md: S1-Arena's paired item bootstrap stratified by task, the same resampled items for every model, gives 95% intervals and rank intervals per model (unmeasured)
 - sources/repos/dallascard__NLP-power-analysis.md: the companion code estimates power, Type-M and Type-S error before a comparison, since a significant underpowered result tends to overstate the gain or flip its sign (simulated)
 - sources/repos/fullsend-ai__agent-eval-harness.md: configuration comparisons run a full-factorial grid with replications and ANOVA, testing between-configuration variation against within-configuration noise (unmeasured)
+- sources/repos/google__gvisor.md: gVisor's performance skill requires raw benchstat output, run until n of at least 16 per side or p below 0.01, with no-change results included (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -165,3 +166,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b121: refined with the NLP power-analysis repo; statement unchanged; agreement-sets-paired-power, preference-test-power-by-judgments, bleu-gain-power-on-2000-sentences and rater-count-power-in-likert-evals (evidence+) attached
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
 - 2026-11-17 f-b120: verifier b120 (log 16818): agent-eval repo line removed; the same merge gate is already held via discordant-items-test from notes/items/gh-cryer-agent-eval.md; statement unchanged
+- 2026-11-17 b129: refined with the gVisor repo study; statement unchanged

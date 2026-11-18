@@ -12,6 +12,7 @@ Start a checker or child agent with no context files, skills, prompt templates o
 - notes/items/gh-tianyucodings-jevharness.md: the JevHarness reflection proposer runs with no tools, empty MCP config, safe mode and no session persistence, so it can only read the prompt and return JSON
 - notes/items/gh-narumiruna-pi-extensions.md: pi-subagents runs each job as a fresh no-session process with read-only default tools and a self-contained task; four open requests of 48 KiB, one of five terminal states
 - +1 more like these: notes/items/gh-mdalexandre-claude-code-lean-agents.md (lean subagents use a tools allowlist with no skill or tool-server tools, skip the project rules file, and carry a few numbered house rules in a fixed body)
+- sources/repos/google__elephant-goldfish-model.md: reviewers: Read, Grep, Glob; omitClaudeMd
 
 ## History
 - 2026-11-16 b14: created from pi-subagent-manager
@@ -19,3 +20,4 @@ Start a checker or child agent with no context files, skills, prompt templates o
 - 2026-11-16 b24: gained a Sources line from JevHarness
 - 2026-11-16 b53: Sources line from pi-extensions
 - 2026-11-17 f-b74: verifier b74 (log 11313): the gh-mdalexandre-claude-code-lean-agents line written as a bare line after History moved into ## Sources as an uncounted '+1 more' line (five counted lines cannot be reordered to fit), stray heading text removed; statement unchanged
+- 2026-11-17 b129: Sources line from the Elephant-Goldfish repo study; statement unchanged

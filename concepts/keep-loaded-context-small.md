@@ -85,6 +85,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/badlogic__pi-skills.md: a browser screenshot tool always writes the image to a temp file and prints only its path (unmeasured)
 - bound: sources/repos/bmad-code-org__BMAD-METHOD.md: the studies finding context files add cost, not success, measured files that restate the repository, not written context in general (stated limit, second-hand)
 - sources/repos/eous__turnstone-memory.md: a maintainer ruling caps any single tool result or admitted document at a 20% share of the window by default, never 50%, leaving room for siblings and the model's turn (unmeasured)
+- sources/repos/google-research__harness2.md: Harness2's proposer prompt calls always-on prose the expensive option, paid on every run and competing with the output budget, and prefers on-demand components (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -281,3 +282,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 m-b119: merge repair: the context-rot repo README line f-b118 removed, restored by the union merge, removed again; the pre-f-b58 2510.05381 bound version removed, the cut version stays; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b125: deny-unredirected-noisy-output (technique) attached from the fallow repo study; statement unchanged
+- 2026-11-17 b129: refined with the Harness2 repo study; statement unchanged

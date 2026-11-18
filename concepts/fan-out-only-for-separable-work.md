@@ -51,6 +51,8 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/championswimmer__pi-subagent-manager.md: the root prompt's opportunistic mode delegates only parallelizable, long-running or very large work; an orchestration mode instead delegates every task (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: in a planted example, the one subagent kept separate was the one doing a large log read its caller did not need, about 31,200 median input tokens per call (payoff unmeasured; planted example)
 - sources/repos/cyrusagents__cyrus.md: debugger and builder prompts order the agent never to read files directly for exploration, only through sub-agent tasks, loading just the files it edits (unmeasured)
+- sources/repos/google-research__harness2.md: Harness2 tells its proposer a subagent fits one shape, a bounded sub-task with large input and small answer, and is a bad trade when output is as big as input (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: documentation scouts read at most 50,000 bytes per directory and 300 lines per file and return JSON summaries, so the orchestrator never holds raw code (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -95,3 +97,5 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 f-b114: single-agent-loop-kit planted-example line moved here from the dropped large-unneeded-read-justified-subagent (verifier b114, log 16051); statement unchanged
 - 2026-11-17 b120: subagent-fresh-history-last-message-back (technique) attached from the Continue repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
+- 2026-11-17 b129: refined with the Harness2 repo study; statement unchanged
+- 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
