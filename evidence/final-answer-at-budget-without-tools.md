@@ -8,6 +8,8 @@ When the tool-call budget runs out, make one more request with no tools, asking 
 
 ## Sources
 - sources/repos/HKUDS__nanobot.md: utils/runtime.py; unmeasured
+- sources/repos/jkeskikangas__pi-verified-goal.md: repo study, src/index.ts and src/prompts.ts: on a token budget rather than a tool-call budget, tool calls are blocked and one reply summarizes progress without claiming completion (unmeasured)
 
 ## History
 - 2026-11-17 b94: created from the nanobot repo note
+- 2026-11-17 b134: Sources line from the pi-verified-goal repo study; statement unchanged

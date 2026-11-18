@@ -8,6 +8,8 @@ Rate evidence 1 to 5: stated, file and line, traced path, ran a test, reproduced
 
 ## Sources
 - notes/items/gh-jisuzzzz-haechi.md: principles/evidence-levels.md; prompt text only, and the author's prompt-only pilot found no effect
+- sources/repos/jisuzzzz__haechi.md: repo study, principles/evidence-levels.md (unmeasured)
 
 ## History
 - 2026-11-16 b45: created from the haechi study
+- 2026-11-17 b134: Sources line from the haechi repo study

@@ -23,6 +23,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - sources/repos/UCSB-NLP-Chang__Skill-Usage.md: skill search fuses BM25 and embedding ranks by reciprocal rank fusion (k = 60, weighted per source); the embedding score blends summary and content vectors
 - sources/repos/akitaonrails__ai-memory.md: memory tier, kind and tags act as one bounded multiplier after fusion, not a separate retriever or override, so durable rules win close contests without hiding targeted history (unmeasured)
 - sources/repos/getzep__graphiti.md: memory search fuses BM25 and embedding result lists by reciprocal rank and can expand breadth-first from the first results' source nodes (unmeasured)
+- sources/repos/kayba-ai__agentic-context-engine.md: the repo study's skill_rendering.py fuses BM25 and embedding ranks (RRF_K = 60), adds 0.25 per matching keyword and returns the top 5 (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -49,3 +50,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 b116: fuse-max-plus-weighted-min (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b116: retrieve-wide-then-rerank-top-k (technique) attached from the BEIR repo note; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
+- 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged

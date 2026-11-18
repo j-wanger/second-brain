@@ -29,6 +29,7 @@ When an agent fails, check first whether it found the needed information and the
 - bound: sources/repos/benchflow-ai__skillsbench.md: skill use counts from the trace only where skills load through a tool call; a harness injecting them as user-role text, with implicit triggers logged elsewhere, makes trace counts undercount (unmeasured)
 - sources/repos/garrytan__gbrain.md: a postmortem rule: prove a memory research claim with a small matched end-to-end comparison first, scoring construction, retrieval and final answer apart, since a gain in one does not carry to the next (unmeasured)
 - sources/repos/hamelsmu__evals-skills.md: the evaluate-rag skill measures retrieval and generation separately and tunes first-pass retrieval for recall, since an LLM can ignore noise but cannot generate from missing content (unmeasured)
+- sources/repos/kenn-io__agentsview.md: agentsview logs each memory query's ranked and packed entries and a miss reason, and does not treat exposure as proof that an answer used the entry (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -103,3 +104,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 f-b117: per-attempt-canary-skill-load dropped as a duplicate of activation-code-proves-read (verifier b117); statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the gbrain repo study
 - 2026-11-17 b130: refined with the evals-skills repo study; statement unchanged
+- 2026-11-17 b134: refined with the agentsview repo study; statement unchanged

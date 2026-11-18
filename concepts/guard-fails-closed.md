@@ -102,6 +102,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/friedrichor__WebTestBench.md: the tester must execute every checklist item and mark any it could not do FAIL with a concrete reason, never skip it (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: Gemini CLI's per-prompt policy enforcer returns ALLOW when no content generator is configured (the case to avoid)
 - sources/repos/hamelsmu__claude-review-loop.md: an ERR trap approves exit on any hook error, and a second missing review approves exit, so a broken reviewer ends the session unreviewed (the case to avoid)
+- sources/repos/kbwo__ccmanager.md: the repo study's auto-approval helper returns permission-needed on a timeout, a non-zero exit or unparseable output, and any user keypress cancels a pending approval (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -304,3 +305,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 f-b122: verifier b122 (log 16943): hooks-mastery repo line removed; guard-fails-closed already holds the same fail-open guard as the case to avoid from the earlier hooks-mastery note; signed-off statement unchanged
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
+- 2026-11-17 b134: refined with the CCManager repo study; statement unchanged

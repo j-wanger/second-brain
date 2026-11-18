@@ -46,6 +46,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/fullsend-ai__agent-eval-harness.md: configuration comparisons run a full-factorial grid with replications and ANOVA, testing between-configuration variation against within-configuration noise (unmeasured)
 - sources/repos/githubnext__gh-cao.md: a proposed promotion gate for cheaper workflow variants requires the lower confidence bounds of cost saving and quality difference to clear set margins; inconclusive is not non-inferior (proposed, unmeasured)
 - sources/repos/google__gvisor.md: gVisor's performance skill requires raw benchstat output, run until n of at least 16 per side or p below 0.01, with no-change results included (unmeasured)
+- sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's metrics stage labels metrics with denominators under 5 directional-only and keeps them out of priority ranking (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -170,3 +171,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b127: extraction-prompt-probe-gain-gold-flat (evidence+) attached from the Graphiti repo study; statement unchanged
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
+- 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged

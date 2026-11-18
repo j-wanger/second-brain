@@ -32,6 +32,7 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names hallucination pressure: instructions that demand an answer when tools or evidence are unavailable instead of permitting missing-data or noop outcomes (unmeasured)
 - sources/repos/google-research__camel-prompt-injection.md: CaMeL's quarantined model is told wrong data cannot be detected downstream, so it sets have_enough_information to false rather than guess (unmeasured)
 - sources/repos/google__gvisor.md: gVisor's desktop agent instructions require naming the on-screen label an answer was read from and forbid filling a plausible answer from memory (unmeasured)
+- sources/repos/jsdom__jsdom.md: jsdom's AGENTS.md forbids inventing test results or citations, and says to stop and ask the human when the environment prevents required tests or no test can be made to fail (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -60,3 +61,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-17 b129: refined with the CaMeL repo study; statement unchanged
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
+- 2026-11-17 b134: refined with the jsdom repo study; statement unchanged
