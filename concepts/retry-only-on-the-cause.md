@@ -66,6 +66,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (the case to avoid, unmeasured)
 - sources/repos/chroma-core__context-rot.md: the context-rot eval runner reprocesses on rerun every row whose output is empty or contains ERROR, whatever caused it (the case to avoid; unmeasured)
 - sources/repos/common-pattern__claudeflow.md: a run that dies still holding the working label (crash, wall clock, restart) is marked blocked with its transcript link, never retried, since an unknown death usually repeats (unmeasured)
+- sources/repos/gersteinlab__LocAgent.md: each attempt runs in a subprocess with a wall-clock timeout; timeouts and context-window overflows each spend one of a bounded number of attempts and are retried as is (unmeasured)
+- sources/repos/getzep__graphiti.md: model calls retry up to 4 times with random exponential backoff on rate limits, 5xx, empty replies and JSON decode errors, counting malformed output as transient (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -195,3 +197,6 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 f-b113: dev-container line moved to a Sources line on denial-points-to-proposal-channel (verifier b113, log 15957): an agent-facing denial protocol, not an automatic retry that classifies failures; statement unchanged
 - 2026-11-17 b120: refined with the claudeflow repo study; usage-limit-from-cli-own-output (technique) attached; statement unchanged
 - 2026-11-17 b120: retry-transient-statuses-only (technique) attached from the agent-eval repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the LocAgent repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
+- 2026-11-17 b127: halve-questions-then-state-on-overflow (technique) attached from the Graphiti repo study; statement unchanged

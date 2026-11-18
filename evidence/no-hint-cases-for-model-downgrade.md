@@ -8,6 +8,8 @@ To decide whether an agent role can drop to a cheaper model, run a fixed case su
 
 ## Sources
 - notes/items/gh-gastownhall-gastown.md: Gas Town's 94-case promptfoo suite
+- sources/repos/gastownhall__gastown.md: gt-model-eval, 94 cases across 4 patrol roles, an allowed-action check on the JSON, and cost and latency ceilings per test; no results published
 
 ## History
 - 2026-11-16 b31: created from Gas Town
+- 2026-11-17 b127: Sources line from the Gas Town repo study; statement unchanged

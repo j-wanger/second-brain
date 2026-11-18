@@ -45,3 +45,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-17 b105: refined with the ADAS repo study; statement unchanged
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
 - 2026-11-17 b119: refined with the skilled-proposer repo study; statement unchanged
+- 2026-11-17 b127: proposer-inputs-as-files-with-history (technique) attached from the GEPA repo study; statement unchanged

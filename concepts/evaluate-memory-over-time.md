@@ -24,3 +24,4 @@ Score memory at several points as facts are added, changed and aged out, not in 
 - 2026-11-17 b81: refined with the MemoryAgentBench repo (one line, one bound); statement unchanged
 - 2026-11-17 f-b81: MemoryAgentBench harness line removed (verifier b81, log 12402): it asks every question after all chunks are fed, a single end-of-stream snapshot; statement unchanged
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
+- 2026-11-17 b127: memory-reasoning-near-floor (evidence+) attached from the Memora repo study; statement unchanged

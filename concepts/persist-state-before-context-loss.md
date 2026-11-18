@@ -60,6 +60,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/anthropics__claude-agent-sdk-python.md: a session kept in an external store is resumed by writing its transcript into a temporary directory laid out like the agent's local config dir (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: a session-end command reviews the session for missing context and writes one-line learnings into the instruction file (unmeasured)
 - sources/repos/disler__claude-code-hooks-mastery.md: a PreCompact hook can copy the full transcript before compaction, but only with a --backup flag the shipped settings do not pass (the case to avoid)
+- sources/repos/gastownhall__beads.md: beads keeps the agent's plan as a dependency graph of tasks in a database, not markdown TODO lists, so long-horizon work outlives the context (unmeasured)
+- sources/repos/gastownhall__gastown.md: workers are told their session can die at any time and to write findings and decisions to the work record as they go (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -136,3 +138,6 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b120: resume-skips-initial-prompt (technique) attached from the Continue repo study; statement unchanged
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
 - 2026-11-17 b125: recovery-gets-half-the-fresh-window (technique) attached from the Posthorse repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Gas Town repo study; statement unchanged
+- 2026-11-17 b127: reinjection-sized-to-harness (technique) attached from the beads repo study; statement unchanged

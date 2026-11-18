@@ -1,0 +1,13 @@
+---
+name: Thirty annotations drove a large prompt-optimization gain
+kind: finding
+attached_to:
+  - {to: improve-scaffold-before-weights, as: evidence+}
+---
+With 30 expert annotations, reflective prompt optimization raised held-out accuracy on a subjective lead-scoring task by a mean 42.9 points across eleven models, all above 90% consistency over ten runs, at 15.4% higher cost per lead.
+
+## Sources
+- sources/repos/gepa-ai__gepa.md: a vendor guest post on one in-house task; eval-set size not given; the starting prompt was deliberately short
+
+## History
+- 2026-11-17 b127: created from the GEPA repo study

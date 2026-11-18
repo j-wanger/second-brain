@@ -95,3 +95,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-17 b99: refined with the deslop repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator persistent-host research; statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
+- 2026-11-17 b127: eval-server-sole-scoring-path (technique) attached from the GEPA repo study; statement unchanged

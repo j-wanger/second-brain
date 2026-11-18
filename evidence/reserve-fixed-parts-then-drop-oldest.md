@@ -8,6 +8,8 @@ To fit chat history, reserve the system message, tools, the last user or tool-ca
 
 ## Sources
 - sources/repos/continuedev__continue.md: core/llm/countTokens.ts; output reserve min(1000, maxTokens), buffer min(1000, 0.02 of context); unmeasured
+- sources/repos/geniesinc__Memora.md: the full-context baseline reserves a 0.3 safety margin plus 10000 tokens of prompt overhead, caps at 200_000 tokens, and fills sessions newest first, cutting the last one turn by turn (unmeasured)
 
 ## History
 - 2026-11-17 b120: created from the Continue repo study
+- 2026-11-17 b127: Sources line from the Memora repo study; statement unchanged

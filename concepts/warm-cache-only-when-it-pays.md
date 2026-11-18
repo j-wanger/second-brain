@@ -12,6 +12,8 @@ Keeping an idle session's prompt cache alive costs a refresh call, which pays on
 
 ## Implementations
 - sources/repos/earendil-works__pi.md: a refresh is sent only above 0.05 dollars expected saving, using a measured 0.15 chance that a real request arrives before expiry (unmeasured threshold)
+- sources/repos/giampaolo__psutil.md: prompt caching is off for one-shot per-issue calls, since the 5 minute TTL never survives to the next issue and caching would only pay the write (unmeasured)
 
 ## History
 - 2026-11-17 b122: created from the pi repo note
+- 2026-11-17 b127: refined; Implementations line from the psutil repo study; statement unchanged

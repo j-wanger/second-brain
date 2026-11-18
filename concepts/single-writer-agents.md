@@ -38,6 +38,7 @@ When several agents work on one task, only one of them changes the work. Each ac
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a chat front-end agent relays to the project's one live orchestrator and never starts workers itself, since the orchestrator has more context (unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: the plan file is user-owned and agents never edit it; sub-agent returns go to a progress log, and the stop gate never runs commands written in the plan (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator runs read-only research workers in parallel freely but write-heavy implementation one at a time per set of files (unmeasured)
+- sources/repos/gastownhall__gastown.md: a worker that exits without closing its task gets the task reopened and re-dispatched by a patrol; the template reports 6-7 workers on one task (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -79,3 +80,5 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-17 b120: lead-prompt-integration-hard-rule (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: overlaps relation to the new idea shared-work-view-carries-coordination; statement unchanged
 - 2026-11-17 f-b115: CCPM repo prose file-assignment line removed (verifier b115: the gh-automazeio-ccpm note line already records it as the case to avoid); statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Gas Town repo study; statement unchanged
+- 2026-11-17 b127: exclusive-merge-slot (technique) attached from the beads repo study; statement unchanged

@@ -29,6 +29,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - sources/repos/Balanov__uncut.md: UNCUT resends the full history on every call and returns untruncated output, so overflow shows as a provider error (every step, no management)
 - sources/repos/aaif-goose__goose.md: persistent instructions injected every turn are claimed to resist being forgotten and to beat system-prompt instructions for critical guardrails (unmeasured)
 - sources/repos/garrytan__gbrain.md: retrieval placed at session start, after compaction and on a heartbeat with token-budgeted packs; per-message retrieval beyond entity cards called slower than it is useful (observed shape, unmeasured)
+- sources/repos/getzep__graphiti.md: rules shipped for MCP clients tell the agent to search memory before every task and save preferences, procedures and facts at once, adding only what changed (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -73,3 +74,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
 - 2026-11-17 b120: task-list-summary-before-each-call (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the gbrain repo study
+- 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged

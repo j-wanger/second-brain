@@ -163,3 +163,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b122: refined with the pi repo note; statement unchanged
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b123: Implementations line from the cupcake repo study
+- 2026-11-17 b127: jailed-headless-proposer (technique) attached from the GEPA repo study; statement unchanged

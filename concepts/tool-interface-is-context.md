@@ -132,3 +132,4 @@ Implementations
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b123: Implementations line from the eslint rewrite repo study
 - 2026-11-17 b125: runnable-next-steps-in-output and surfaces-return-same-findings (technique) attached from the fallow repo study; statement unchanged
+- 2026-11-17 b127: forbid-copying-schema-descriptions (technique) attached from the Graphiti repo study; statement unchanged
