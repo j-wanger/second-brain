@@ -5,7 +5,7 @@
 # dropped, two ideas merging into each other) are listed for an arbiter and not applied.
 import sys, os, json, glob, subprocess
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
-D = P('review', 'consolidation')
+D = P('review', os.environ.get('CONS_DIR', 'consolidation'))
 props, votes = {}, {}
 for f in sorted(glob.glob(os.path.join(D, 'g*.jsonl'))):
     base = os.path.basename(f)
