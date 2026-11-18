@@ -8,6 +8,7 @@ When the information an agent needs was never given or the request is ambiguous,
 
 ## Ideas
 - abstain-when-unsupported
+- agent-text-stands-alone
 - agents-fall-back-on-shared-defaults
 - ask-before-acting-when-ambiguous
 - build-on-what-the-workspace-holds

@@ -39,6 +39,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/nguyenvuthientrang__cliffcompaction.md: compaction runs in an API proxy the agent never sees; the agent's own compaction must be off, since in-place history rewrites break the prefix matching the proxy relies on (unmeasured)
 - sources/repos/nicobailon__pi-subagents.md: VISION.md rule: a change must not alter earlier history, the system prompt, or tool definitions and their order; new information is appended (unmeasured)
 - sources/repos/opendev-to__opendev.md: docs describe a cached stable prompt part beside an uncached dynamic one, but only a benchmark calls the split composer and the adapter marks only the last user message for caching (the case to avoid, unmeasured)
+- sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; the agent is told a tool-schema load can invalidate the cached prefix before it, so it loads together what the work will need (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -77,3 +78,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-18 b144: refined with the pi-subagents repo; fork-keeps-parent-prefix-instructions-in-task and pin-declared-tool-definitions (techniques), fork-cache-reuse-cut-written-tokens and stage-path-in-system-prompt-recached (evidence+) attached; statement unchanged
 - 2026-11-18 b147: prune-after-cache-expiry (technique) attached from the OpenClaw repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged

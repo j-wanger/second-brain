@@ -1,0 +1,13 @@
+---
+name: No single edit tool won; an agent choosing among them was never worst
+kind: finding
+attached_to:
+  - {to: consolidate-tools-by-task, as: evidence+}
+---
+On four real-file edit tasks, no edit tool won everywhere: a sketch tool took 229 s on a surgical edit, a patch tool was worst on a rewrite (196 s, $0.309), and an agent free to choose always picked right.
+
+## Sources
+- sources/repos/razzant__ouroboros.md: devtools/benchmarks/editbench/README.md; one model, 3 runs per configuration; correctness never differed (63/63)
+
+## History
+- 2026-11-18 b151: created from the Ouroboros repo study

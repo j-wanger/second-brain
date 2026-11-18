@@ -31,6 +31,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - sources/repos/ace-agent__ace.md: ACE offline mode keeps the playbook with best validation accuracy (unmeasured)
 - sources/repos/ace-agent__ace.md: ACE online mode tests each test window with the current playbook, then trains the playbook on that window, so later windows are scored with memory learned from earlier test windows (the case to avoid, unmeasured)
 - sources/repos/benchflow-ai__skillsbench.md: task review rejects skills holding task-unique paths, oracle parameters, answer keys or logic mirroring the tests; prompts never name the skills (unmeasured)
+- sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/METHODOLOGY.md; a failure traced to not seeing the gold tests calls for reasoning from the task contract, not for showing the tests: ask whether a change improves the agent or hands it the oracle (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -91,3 +92,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 f-b110: ACE line split (verifier b110, log 15612): online mode learns from gold labels of test windows that later windows are scored with, marked the case to avoid; offline best-validation selection kept as the instance; statement unchanged
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
 - 2026-11-18 b141: fresh-subagent-for-heldout-answers (technique) attached from the SkillOpt repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
