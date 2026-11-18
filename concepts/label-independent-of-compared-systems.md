@@ -31,6 +31,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2601-10343.md: checklists generated from a reference agent's trajectories risk turning what that agent happened to do into required rules (inferred)
 - notes/items/arxiv-org-abs-2609-00081.md: CAT grows its ground truth by pooling the confirmed reports of several strong models, systems of the kind the benchmark then ranks, until no new bug appears (the case to avoid)
 - sources/repos/DeusData__codebase-memory-mcp.md: an eval plan authors two question sets grep-first (never via the graph tool under test), two graph-first, and labels one set openly as graph-favouring (unmeasured)
+- sources/repos/anthropics__skills.md: eval-audit.md: gold taken from one model's outputs rewards imitating that model, worst in a migration, where it makes the incumbent look best by construction (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -63,3 +64,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-17 f-b79: CAT pooling recorded as the case to avoid (verifier b79, log 12183); pool-reports-until-no-new-bug dropped as a technique; statement unchanged
 - 2026-11-17 b91: Implementations line from codebase-memory-mcp
 - 2026-11-17 f-b91: codebase-memory-mcp line corrected (verifier b91, log 13569): only two sets are grep-first, two are graph-first and unlabelled, and one is labelled graph-favouring
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged

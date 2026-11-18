@@ -52,6 +52,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/Zhen-Bo__smell-check.md: on large scopes the skill warns about token cost, asks for confirmation and never auto-truncates; a stopped run writes a partial report plus the list of finished paths (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: a wiki example's lessons say every layer, answer keys included, made false 'not disclosed' claims, so absence claims are verified mechanically (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: a daily-brief agent keeps a source's bookmark on a failed read and never reports an unreadable source as empty (unmeasured)
+- sources/repos/anthropics__skills.md: node_mcp_server_v2.md caps responses at 25,000 characters by returning fewer items with next_offset pointing at the first item left out, never by cutting text (unmeasured)
+- sources/repos/apple__container.md: a misnamed subcommand prints a service-down error, so the skill tells the agent to check the name before restarting anything and trust that error only when status agrees (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -106,3 +108,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b110: segment-long-trajectory-mark-incomplete (technique) attached from the swe-marathon repo study; signed-off statement unchanged
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged

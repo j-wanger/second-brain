@@ -75,6 +75,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/aerovato__operator-memory.md: the preamble holds guidance, instructions, catalogs and the main code index; other documents stay on disk, read when a catalog entry's Read If matches the task (unmeasured)
 - sources/repos/agentskills__agentskills.md: three tiers: a name and description catalog at session start (about 50-100 tokens per skill), the full body on activation (under 5000 tokens recommended), bundled resources only when referenced (unmeasured)
 - sources/repos/alphaXiv__agent-as-a-router-c4474ce1.md: a root research manifest with a suggested load order lets an agent judge relevance before loading deeper files; claims point to the evidence files to load (unmeasured)
+- sources/repos/anthropics__skills.md: skills load in three levels: name and description always in context (~100 words), the body on trigger, bundled resources and scripts only as needed (unmeasured)
+- sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -171,3 +173,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
 - 2026-11-17 b111: refined with the Agent Skills repo study; statement unchanged
 - 2026-11-17 b112: refined with the agent-as-a-router repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged

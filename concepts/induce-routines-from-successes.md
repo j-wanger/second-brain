@@ -33,6 +33,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit counts repairs on each learned tool and on the third deletes it, with every briefing line routing to it, and puts its content back into prose (unmeasured)
 - sources/repos/NJU-LINK__CodeTracer.md: for an unknown log format a model writes a parser and skill file, the parser is run in a subprocess with errors fed back up to 3 times, and the passing skill is cached for reuse (unmeasured)
 - sources/repos/QoderAI__better-harness.md: distils skills from session paths that recur across similar tasks and are backed by final output and verification, not from the most frequent calls, which are often rereads or retries (unmeasured)
+- sources/repos/anthropics__skills.md: when every test run of a skill has the agent write the same helper script, the script is bundled into the skill and the skill told to use it (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -83,3 +84,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 f-b96: learner-built-tool-hurt-acting-agent changed from evidence+ to evidence- (verifier b96, log 14033); the statement does not assert tools beat prose, so no rewording proposed
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b110: promote-lesson-seen-in-two-projects (technique) attached from the ECC repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged

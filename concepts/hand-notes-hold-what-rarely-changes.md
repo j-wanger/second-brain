@@ -25,6 +25,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - sources/repos/MSR-Orchard__execcritic.md: ExecCritic's README says batch_resolve does not validate or persist sanitization status, while the code raises on failure and records it: hand-written detail lagged the code (the case to avoid, unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: generated contracts and their source win over prose docs for implemented behaviour, and hard rules in the instruction file are enforced by tests (unmeasured)
 - sources/repos/agent-of-empires__agent-of-empires.md: a root glossary (each term with words to avoid) plus decision records is the domain context agents read before exploring; created lazily, and agents proceed silently when absent (unmeasured)
+- sources/repos/apple__container.md: the CLI's agent skill documents command names and surprising behaviour, never infers subcommands from Docker, and sends the agent to --help instead of pasting flag lists that drift (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -45,3 +46,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-17 b98: refined with the ExecCritic repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator documentation map; statement unchanged
 - 2026-11-17 b111: refined with the Agent of Empires repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged

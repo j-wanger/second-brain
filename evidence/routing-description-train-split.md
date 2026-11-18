@@ -12,6 +12,7 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - sources/repos/UCSB-NLP-Chang__Skill-Usage.md: vendored skill-creator run_loop.py; holdout 0.4, 3 runs per query, threshold 0.5, up to 5 iterations, best picked by test score
 - sources/repos/agentskills__agentskills.md: optimizing-descriptions guide; about 20 queries, 8-10 should trigger, near-miss negatives, 3 runs, threshold 0.5, 60/40 split; no measured results
 - sources/repos/anthropics__claude-plugins-official.md: the skill-creator plugin's description optimizer; 60/40 split, 3 runs per query, up to 5 rewrites
+- sources/repos/anthropics__skills.md: skill-creator run_loop.py: split stratified by should_trigger, 3 runs per query, threshold 0.5, up to 5 iterations, best by held-out test score
 
 ## History
 - 2026-11-16 b10: created from the Agent Skills spec
@@ -19,3 +20,4 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - 2026-11-17 b107: Sources line from the Skill-Usage repo
 - 2026-11-17 b111: Sources line from the Agent Skills repo study; statement unchanged
 - 2026-11-17 b113: Sources line from the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 b114: Sources line from the anthropics/skills repo study

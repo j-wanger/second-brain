@@ -89,6 +89,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/alibaba__skill-up.md: results keep requested, applied and observed agent configuration apart; an unobserved value stays unknown, never inferred from what was applied (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: the Ralph loop re-feeds the same prompt until the agent outputs an exact completion promise, which it is told not to fake, or a cap is hit, so closure rests on the agent's claim (the case to avoid)
 - sources/repos/anthropics__claudes-c-compiler.md: agents built a C compiler steered only by human-written tests; the repository's pass claims are agent-written, and its human note says none has been validated (unmeasured)
+- sources/repos/anthropics__single-agent-loop-kit.md: the baseline eval grades what changed in the systems and what the user was told, not which agent or tool ran, since path checks break when the design changes; routing accuracy is not used to compare designs (unmeasured)
+- sources/repos/anthropics__skills.md: build-eval.md grades a coding agent on a throwaway checkout's end state (hidden tests, diff scope, side effect) plus a no-op detector; transcript grading is the weakest signal (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -263,3 +265,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 b113: refined with the claudes-c-compiler repository; statement unchanged
+- 2026-11-17 b114: Implementations line from the single-agent-loop-kit repo; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged

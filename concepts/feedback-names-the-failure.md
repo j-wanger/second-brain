@@ -53,6 +53,8 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/algorithmicsuperintelligence__openevolve.md: evaluator stderr, warnings and model feedback return to the next generation's prompt as artifacts, each cut at 20KB after a regex secret-redaction filter (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: the kernel example's analysis: a model can act on 'this kernel is 15% slower than baseline' but not on 'combined_score = 2.96' (unmeasured beyond the findings)
 - sources/repos/alibaba__open-code-review.md: skill tells the calling agent to write review output to a file and read it in full, since piping through tail or head drops earlier comments (unmeasured)
+- sources/repos/anthropics__sandbox-runtime.md: per-command sandbox violations are appended to the command's stderr in a sandbox_violations block, with optional model-facing deny reasons naming what is blocked and the sanctioned alternative (unmeasured)
+- sources/repos/archiki__UTGenDebug.md: each debug round appends one failing generated test as a user turn, with its input, actual output and expected output, and tests are regenerated for every task whose code was edited (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -167,3 +169,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b111: refined with the OpenEvolve repo study; statement unchanged
 - 2026-11-17 b111: second OpenEvolve line (actionable over aggregate metrics); statement unchanged
 - 2026-11-17 b112: refined with the open-code-review repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the UTGenDebug repo; statement unchanged

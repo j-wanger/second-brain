@@ -46,6 +46,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a lean context-management prompt tells the model not to wrap up or hand off early from a sense of having used many tokens, since compaction handles long sessions (unmeasured)
 - sources/repos/RyanAlberts__best-of-Agent-Harnesses.md: advises thin harnesses that expose what the model cannot do for itself (compaction, a persistent REPL, sub-agents), dropping imposed procedure, and expects the right harness to shrink as models improve (secondhand, unmeasured)
 - sources/repos/SWE-agent__mini-swe-agent.md: the SWE-agent team's minimal agent drops the special tools and interfaces of 2024 for bash only, saying more capable models no longer need them, and suggests it for fine-tuning to avoid overfitting one scaffold (unmeasured)
+- sources/repos/anthropics__skills.md: prompt-audit.md asks of each line whether the model could already know it; workarounds for failures the target model no longer has are removal candidates, reasons behind constraints are kept (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -108,3 +109,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the best-of-Agent-Harnesses repo study; statement unchanged
 - 2026-11-17 b104: refined with the mini-swe-agent repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged

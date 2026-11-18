@@ -30,6 +30,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - notes/items/arxiv-org-abs-2604-20911.md: checks confirming what an agent did can look healthy while it breaks what it was told not to do, so bans are scored beside requirements (unmeasured)
 - sources/repos/T90REAL__PROBE.md: a generated test that passes is still sent back for repair when static checks find pytest.skip, three or more assume() calls or a broad try/except, since it may assert nothing (unmeasured)
 - sources/repos/YeranG30__alignment-decay.md: the TASEF harness counts a response where every must-do rule passes while a must-not rule fails, scoring the two rule types apart; the repo states no result numbers (unmeasured)
+- sources/repos/anthropics__skills.md: eval-audit.md: a behaviour eval needs should-act and should-not-act cases, or an always-act policy scores perfectly (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -68,3 +69,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 b105: refined with the PROBE repo study; statement unchanged
 - 2026-11-17 b108: Implementations line from the TASEF repo
 - 2026-11-17 f-b105: PROBE repo line moved to lint-tests-that-check-nothing (verifier b105, log 15108); statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged

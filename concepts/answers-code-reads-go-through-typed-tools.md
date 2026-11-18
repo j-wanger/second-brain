@@ -46,6 +46,8 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/OrchestratorInc__agent-orchestrator.md: terminal scrollback holds redraws, chrome, approval options and uncommitted chunks, so approvals and messages come from typed protocol events and replayable provider history, with scrollback kept for display (unmeasured)
 - sources/repos/ZJU-ACES-ISE__greprag.md: the repo runs model-written commands with shell=True; the rule that they start with rg lives only in the prompt (the case to avoid, unmeasured)
 - sources/repos/ag2ai__whowhen_pro.md: Who&When Pro instead parses free-text judge replies leniently, never raising, taking the first valid taxonomy code anywhere in the reply and logging parse warnings (the alternative this idea argues against, unmeasured)
+- sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
+- sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured; the case to avoid)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -125,3 +127,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b109: refined with the GrepRAG repo study; statement unchanged
 - 2026-11-17 b110: refined with the Who&When Pro repo study; statement unchanged
 - 2026-11-17 f-b106: S1-Arena line removed (verifier b106, log 15188): S1-Arena parses chat models' JSON from free text, and its claim is comparing probability distributions; moved to the new idea score-decisions-with-probabilities; statement unchanged
+- 2026-11-17 b114: two Implementations lines from the structure-gen repo; statement unchanged

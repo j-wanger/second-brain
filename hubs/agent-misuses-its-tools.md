@@ -15,5 +15,8 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 - tool-exposure-timing
 - tool-interface-is-context
 
+## Also relevant
+- promote-actions-the-harness-must-see
+
 ## History
 - 2026-11-16 f-b49: accepted from hubs/proposed (verifier b49, hub proposal): picking the wrong tool or passing bad arguments is a failure no existing hub sentence covers (context-budget covers only flooding), and tool-interface-is-context and consolidate-tools-by-task sit under it; verifier's neutral wording drops 'shaped for programmers', the source's cause; tool-output-states-its-limits stays in missing-information; unsigned

@@ -23,6 +23,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - guard-the-boundary-out-of-reach
 - judgment-only-narrows-the-guard
 - limits-outside-the-agent
+- promote-actions-the-harness-must-see
 - required-set-from-pinned-source
 - restraint-needs-a-missing-permission
 - rule-channel-changes-compliance

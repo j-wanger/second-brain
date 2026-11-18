@@ -17,6 +17,7 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - notes/items/arxiv-org-abs-2603-25764.md: per-task outcomes are bimodal, so more distinct tasks buy more statistical power than more repeats of the same tasks (inferred)
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: a coding adapter cached one solution per node and counted repeated deterministic test results as separate evidence, so its best-belief was not a valid estimate (the case to avoid)
 - sources/repos/ElliotXinqiWang__PBTbench.md: prompt wording is varied with paraphrase variants of each prompt as a sensitivity check, beside three runs per agent (unmeasured)
+- sources/repos/appier-research__structure-gen.md: each format is evaluated across 9 prompt variants, since a single written prompt would have been biased towards the best-performing format (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from Accounting for Variance in ML Benchmarks as a child of small-gaps-need-intervals (adds: repeats help only when the noise sources vary across them); cheap-estimator-near-full and fresh-seed-per-pair attached
@@ -28,3 +29,4 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - 2026-11-17 f-b65: one-model-wrong-patches-alike attached as evidence+ (verifier b65, log 10009); statement unchanged
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the structure-gen repo; statement unchanged

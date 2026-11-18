@@ -13,3 +13,8 @@ Add negative tasks close in topic to a skill that should not use it; any access 
 ## History
 - 2026-11-17 b96: created from the Skill-Use-Bench repo
 - 2026-11-17 b113: Sources line from the official Claude Code plugins repository; statement unchanged
+- sources/repos/anthropics__skills.md: skill-creator: 8-10 should-not-trigger queries, the most valuable being near-misses sharing keywords with the skill but needing something else
+
+## History
+- 2026-11-17 b96: created from the Skill-Use-Bench repo
+- 2026-11-17 b114: Sources line from the anthropics/skills repo study

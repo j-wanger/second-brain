@@ -27,6 +27,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/Qin-sor__agent-context-lab.md: the study's rule: any prefix rewrite, a volatile system-prompt value or a compaction, pays a cache rebuild, so price cache hits in and compact rarely and fully near the hard limit
 - sources/repos/TsinghuaISE__CoACT.md: CoACT compresses each new tool observation once before it enters the trajectory, never rewriting earlier history, to keep prefix-cache reuse (unmeasured in the repo)
 - sources/repos/aerovato__operator-memory.md: the memory preamble is rendered once per session and cached by session id so the prefix stays cacheable; mid-session memory edits wait for the next session (unmeasured)
+- sources/repos/anthropics__skills.md: prompt-caching.md: keep the system prompt frozen; pass dates, modes and names as message content or a mode tool, never by swapping tools, and serialize tools sorted by name (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -48,3 +49,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 f-b101: OpenHands SDK condenser line marked bound (verifier b101, log 14574): condensation breaks the cached prefix by design; statement unchanged
 - 2026-11-17 b107: Implementations line from the CoACT repo; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
