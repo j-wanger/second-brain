@@ -281,3 +281,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 f-b139: verifier b139 (log 19065): Implementations line from the SWT-Bench repo study, moved from flag-files-outside-target-paths; statement unchanged
+- 2026-11-18 b147: model-audit-of-drop-classifier attached from the OpenQodex repo study; statement unchanged

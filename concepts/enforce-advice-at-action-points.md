@@ -331,3 +331,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b140: Implementations line from the AutoSaddler repo study; statement unchanged
 - 2026-11-18 b142: refined with the Playwright repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b147: deny-repeated-grep-with-reset (technique) attached from the Serena repo study; statement unchanged

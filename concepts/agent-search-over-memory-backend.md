@@ -27,3 +27,4 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 - 2026-11-17 b92: refined with the ContextBench repo study; statement unchanged
 - 2026-11-17 b103: refined with the MemGovern repo study; statement unchanged
 - 2026-11-17 b109: refined with the GrepRAG repo study; model-writes-parallel-grep-commands and distill-query-writer-to-small-model attached; statement unchanged
+- 2026-11-18 b147: code-graph-listed-callers-found-no-more attached from the OpenQodex repo study; statement unchanged

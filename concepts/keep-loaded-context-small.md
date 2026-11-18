@@ -330,3 +330,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 f-b141: one-session-idle-count-mispruned-tools (evidence+) attached (verifier b141, log 19233); statement unchanged
+- 2026-11-18 b147: trim-then-clear-old-tool-results and budgeted-summarizer-input (techniques) attached from the OpenClaw repo study; statement unchanged
+- 2026-11-18 b147: five-stage-compaction-by-fill, live-state-reminders-on-cadence, synthetic-result-for-lost-tool-call and per-tool-truncation-direction (techniques) attached from the OpenDev repo study; statement unchanged

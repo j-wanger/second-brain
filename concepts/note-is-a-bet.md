@@ -29,6 +29,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - sources/repos/OpenHands__extensions.md: learning from review history drops bot and short comments, keeps only categories with 3 or more similar comments, and treats producing nothing as fine (unmeasured)
 - sources/repos/QoderAI__better-harness.md: a learning-loop pattern counts as recurring only after two independent comparable task episodes with the same reviewed signature, each paired with a negative control (unmeasured)
 - sources/repos/kunchenguid__backpass.md: the memory file and skills are edited from what recorded agent sessions show happened, one bounded, human-reviewed step per run, not from what a person remembers (unmeasured)
+- sources/repos/openclaw__openclaw.md: a background review every 10 model iterations saves lessons as learned skills, and learned skills unused for 30 days are archived (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -77,3 +78,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-18 b136: refined with the backpass repo study; statement unchanged
 - 2026-11-18 f-b134: counters-inform-removal-not-trigger dropped as a rival of bullet-use-counters, from the same repository (verifier b134, log 18455); statement unchanged
 - 2026-11-18 b141: consolidating-appendix-recovered (evidence+) attached from the SkillOpt repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenClaw repo study; statement unchanged

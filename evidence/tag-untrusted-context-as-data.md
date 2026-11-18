@@ -15,6 +15,7 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - sources/repos/hyang0129__onlycodes.md: transcripts sit in fixed sentinel fences declared inert data; injections inside are reported
 - sources/repos/kbwo__ccmanager.md: the auto-approval judge prompt fences terminal output in tags declared untrusted; unmeasured
 - sources/repos/mandel-macaque__memento.md: the transcript-summary prompt fences the session as untrusted data with a do-not-follow rule, capped at 2000 characters per message and 24000 per transcript (unmeasured)
+- sources/repos/openqodex__openqodex.md: repository-written instructions reach the reviewer only as quoted lines, labelled as writable by anyone and not a command; in CI they are read from the base branch (unmeasured)
 
 ## History
 - 2026-11-17 b91: created from the RepoGuardBench repository; the effect is in tags-and-gate-cut-injection and spotlighting-line-no-effect
@@ -24,3 +25,4 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - 2026-11-17 b126: Sources line added from the agent-eval-harness repo study
 - 2026-11-17 b131: Sources line from the onlycodes repo study
 - 2026-11-17 b134: Sources line from the CCManager repo study
+- 2026-11-18 b147: Sources line added from the OpenQodex repo study

@@ -13,7 +13,9 @@ Agents fix a named defect far more often than they notice an unnamed one. List t
 ## Implementations
 - notes/items/arxiv-org-abs-2611-01181.md: Foresight-SWE scores whether an agent doing an ordinary task also avoids a defect a later fix exposed, and tests a short appended block that has the agent list inputs the description never names
 - sources/repos/obra__superpowers.md: a builder check replaces a document reviewer: a fresh subagent who cannot ask the author lists, ranked, only questions where a wrong guess would matter; the design is done when none important remain (unmeasured)
+- sources/repos/openai__skills.md: before signing off UI work, the agent maps every requirement, implemented behaviour and planned final claim to a QA check and adds at least 2 off-happy-path scenarios (unmeasured)
 
 ## History
 - 2026-11-16 f-b52: created (verifier b52, log 7891): no idea covered surfacing unstated requirements by self-check; list-unnamed-inputs-prompt re-homed here from ask-before-acting-when-ambiguous, whose action is raising one question, and told-defects-fixed-unnamed-missed attached as its founding finding
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged

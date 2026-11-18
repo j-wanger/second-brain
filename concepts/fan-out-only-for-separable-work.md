@@ -59,6 +59,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/nanocoai__nanoclaw.md: the agent's instructions choose a persistent companion agent when the work needs its own memory over time or must not block the turn, and the stateless one-shot agent tool for one-off lookups (unmeasured)
 - sources/repos/narumiruna__pi-extensions.md: a research note's admission rule keeps a task in one agent unless it has a concrete benefit hypothesis and a credible verification route, starting with at most two concurrent mutating workers (unmeasured)
 - sources/repos/open-inspect__background-agents.md: a multi-repository sweep runs one independent session per repository, each with its own checkout and pull-request flow, and derives the firing's status from the children instead of storing it (unmeasured)
+- sources/repos/opendev-to__opendev.md: the subagent guide asks for parallel subagents in one response with non-overlapping tasks, rules out subagents for work of 1-2 tool calls, and merges results by topic (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -113,3 +114,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenDev repo study; subagent-result-capped-and-flagged (technique) attached; statement unchanged

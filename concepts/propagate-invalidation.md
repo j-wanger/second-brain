@@ -43,3 +43,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-17 b132: refined with the STALE repository; statement unchanged
 - 2026-11-18 f-b132: icedreamc__STALE line removed (verifier b132, log 18210): the same system's design is now an instance twice, from the paper and its repository
 - 2026-11-18 f-b141: verifier b141 (log 19273): Implementations line from the lage repo study, moved from the merged-away carry-verification-across-changes; statement unchanged
+- 2026-11-18 b147: rename-rewrites-references (technique) attached from the Serena repo study; statement unchanged

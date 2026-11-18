@@ -76,6 +76,7 @@ Implementations
 - sources/repos/mksglu__context-mode.md: every tool description follows WHEN, WHEN NOT, RETURNS and EXAMPLE sections, checked by a static test over every registered tool (unmeasured)
 - sources/repos/mozilla__bugbug.md: Hackbot builds each tool's model-visible schema from the function's docstring and parameter descriptions, which its docs call the prompt for that tool, so description and code cannot drift (unmeasured)
 - sources/repos/omnara-ai__omnara.md: system-prompt guidance is assembled only for the tools present, such as the run_command note that a still-running command messages the agent when it ends, so do not poll (unmeasured)
+- sources/repos/openai__skills.md: a tool's companion skill is kept smaller than its README and teaches the path through the tool in the order an agent should use it, not a tour of every feature (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -155,3 +156,7 @@ Implementations
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 f-b142: verifier b142 (log 19311): context-mode line removed; the fixed tool-description sections checked by a static test are a technique, now tool-description-sections-checked-by-test; statement unchanged
+- 2026-11-18 b147: refined with the OpenAI skills catalog repo study; agent-cli-resolves-to-stable-ids, one-named-write-per-command, heading-outline-with-line-ranges and screenshot-in-click-units (techniques) attached; statement unchanged
+- 2026-11-18 b147: answer-unsupported-tool-calls (technique) attached from the Symphony repo study; statement unchanged
+- 2026-11-18 b147: dispatch-absorbs-model-mistakes (technique) attached from the OpenDev repo study; statement unchanged
+- 2026-11-18 b147: symbol-edits-pay-off-by-edit-size (finding) attached from the Serena repo study; statement unchanged

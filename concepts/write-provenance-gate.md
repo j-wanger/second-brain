@@ -73,3 +73,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 f-b140: verifier b140 (missed, log 19159): Implementations line from the Mem0 repo study, the case to avoid; statement unchanged
 - 2026-11-18 f-b142: actor-kind-on-every-action (technique) moved to the new idea record-actor-of-every-action, with an overlaps relation (verifier b142, log 19320); statement unchanged
+- 2026-11-18 b147: least-trusted-origin-wins and recalled-memory-never-re-extracted (techniques) attached from the OpenClaw repo study; statement unchanged

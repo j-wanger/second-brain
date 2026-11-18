@@ -31,6 +31,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - small-always-loaded-layer
 - stable-prefix-for-cache
 - state-budget-standing-each-cycle
+- stop-search-when-evidence-suffices
 - summary-hides-the-gap
 - unknown-gaps-need-always-loaded-pointers
 - unrequested-context-gets-tighter-budget

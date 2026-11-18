@@ -69,6 +69,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/microsoft__playwright.md: an unattended triage agent rewrites its calls file whole and renames it into place, each call a finished result, so a session that runs out of budget still publishes what it wrote (unmeasured)
 - sources/repos/nirecom__agents.md: a finding unrelated to the task is filed as an issue at once, since a finding held only in session context is lost when the session ends (unmeasured)
 - sources/repos/microsoft__Loopsbench.md: when a run ends on its own, the harness starts a fresh session with the full task plus coverage and the completed and remaining requirement slugs, counted from per-requirement commits and diff files, until coverage is complete (unmeasured)
+- sources/repos/openai__symphony.md: the agent keeps all progress in one persistent tracker comment (plan, acceptance criteria, validation, notes) and reconciles it before new edits at the start of every run (unmeasured)
+- sources/repos/opendev-to__opendev.md: the system prompt tells the agent that tool results may be cleared later, so it should write down in its reply anything it will need (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -155,3 +157,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b142: refined with the Playwright repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 f-b140: verifier b140 (log 19177): Implementations line from the LoopsBench repo study, moved from the child one-unit-per-fresh-session; statement unchanged
+- 2026-11-18 b147: refined with the Symphony repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenDev repo study; file-index-survives-compaction and periodic-session-notes-off-context (techniques) attached; statement unchanged

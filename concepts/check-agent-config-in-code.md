@@ -23,6 +23,7 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - bound: sources/repos/anthropics__claude-code-action.md: the hardening check reads only jobs that run the action or name its federation rule, so it cannot see a job calling the model another way
 - sources/repos/codeintegrity-ai__mutahunter.md: the system prompt tells the model to read a provided syntax tree, but the engine never passes one, so the model gets none (the case to avoid, unmeasured)
 - sources/repos/jeduden__mdsmith.md: every skill file is linted as a document kind against a schema prototype (name pattern, non-empty description, typed front-matter keys) and capped at 600 lines (unmeasured)
+- sources/repos/opendev-to__opendev.md: the README advertises a separate self-critique model slot, but the config migration removes it as never consumed by any runtime path (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -48,3 +49,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b122: refined with the seatbelt repo note; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16963): seatbelt line removed; a well-formed hook that never ran belongs on check-a-setting-by-its-effect, which is full; held for an owner ruling; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenDev repo study; prompt-key-mismatch-hid-sections (finding) attached; statement unchanged

@@ -13,6 +13,8 @@ A stall detector that runs inside the loop it guards cannot fire when that loop 
 
 ## Implementations
 - sources/repos/kirodotdev__KiroCrew.md: a tool-stall watchdog sat in the event read loop's except arm; when the consumer parked awaiting a permission answer, the generator froze and the watchdog never ran for the whole turn
+- sources/repos/openai__symphony.md: an orchestrator outside the agent checks each run on every tick, kills one whose event stream has been silent past a stall timeout and queues a retry, and stops runs whose ticket left an active state (unmeasured)
 
 ## History
 - 2026-11-18 b135: created from the KiroCrew repo study
+- 2026-11-18 b147: refined with the Symphony repo study; statement unchanged

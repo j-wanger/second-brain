@@ -211,3 +211,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b141: stage-checked-run-budget (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b144: bound line from the pi-subagents repo; statement unchanged
 - 2026-11-18 f-b142: budget-estimator-probes-and-interval-reward (technique) moved to the new idea agent-predicts-own-remaining-cost, with a contrasts relation (verifier b142, log 19314); statement unchanged
+- 2026-11-18 b147: post-compaction-loop-guard and loop-hash-on-stable-outcome (techniques) attached from the OpenClaw repo study; statement unchanged

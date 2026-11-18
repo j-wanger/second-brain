@@ -37,6 +37,7 @@ When a full record already exists, such as git history, rebuild views from it an
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's project-context files store only what is costly to derive (intent, rationale, rejected options, policy, pitfalls); what the agent can read first-hand is read live, since a stored copy goes stale (unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: where a lint config enforces layering, agent files point at the config as ground truth and state only the intent, rather than paraphrasing the policy in prose (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: a memory row is worth keeping only when it is useful later and cannot be read back from another source such as GitHub, git or a work ledger (a draft design rule, unmeasured)
+- sources/repos/opendev-to__opendev.md: the memory prompt forbids saving code patterns, file paths, git history, fixes already in the code or anything in AGENTS.md, since each can be read from the source (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -84,3 +85,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged
