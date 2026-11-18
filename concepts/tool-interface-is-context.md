@@ -84,6 +84,9 @@ A tool's name, description, parameters, output and error text are context the ag
 - sources/repos/surge-ai__handbook.md: the harness lifts a 50K-character tool-result truncation to 1,000,000 characters so long PDFs and sheets survive, leaving overflow to a summarizing condenser (unmeasured)
 - sources/repos/tianzizhiming-svg__agentbridge.md: every response carries manifest headers and 404, 405 and 500 error bodies carry a discovery field, so any entry point an agent hits leads to the manifest (unmeasured)
 - sources/repos/tobi__qmd.md: a redrawing download progress bar was removed from tool output after it flooded agent transcripts with thousands of tokens (unmeasured)
+- sources/repos/vercel-labs__durable-harness.md: the shell tool's description says where commands run and that a cut-off command may have partly run, matching the recovery semantics (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: shipped agent guidance points at version-matched docs installed with the package and separates look-alike commands agents confuse (vp dev versus vp run dev) (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: in non-interactive mode a missing-argument error prints the full table of valid choices, so an agent can pick one and retry without a separate list command (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -177,3 +180,6 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 b158: HANDBOOK.md truncation-cap line added; statement unchanged
 - 2026-11-18 b159: Implementations line from the agentbridge repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the qmd repo study; statement unchanged
+- 2026-11-18 b162: refined with the durable-harness repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study (error text); statement unchanged

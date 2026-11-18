@@ -8,6 +8,8 @@ Keep one instruction file and one skills folder for all coding agents by making 
 
 ## Sources
 - sources/repos/pnpm__pnpm.md: CLAUDE.md and GEMINI.md link to AGENTS.md, .claude/skills to .agents/skills; Windows clones need core.symlinks=true; unmeasured
+- sources/repos/voidzero-dev__vite-plus.md: packages/cli/src/utils/agent.ts: CLAUDE.md and other agent files are symlinked to one AGENTS.md, copied instead when Windows refuses the symlink with EPERM (unmeasured)
 
 ## History
 - 2026-11-18 b149: created from the pnpm repo study
+- 2026-11-18 b162: Sources line from the Vite+ repo study; statement unchanged

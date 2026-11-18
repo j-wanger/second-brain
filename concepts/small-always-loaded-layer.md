@@ -111,6 +111,9 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/se2p__pynguin.md: CLAUDE.md only points at AGENTS.md, and per-directory AGENTS.md files link to their parent and children (unmeasured)
 - sources/repos/skeeto__prospero.md: Prospero puts a MEMORY.md index, one line per memory, in the system prompt (first 200 lines and 25 KB); the agent reads a memory's file when its line bears on the task (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: description-optimization.md: front-load trigger words before the listing's ~1,536-character cut, fix over-triggering with specificity and named near-misses, not ALL-CAPS, and keep references one level deep (unmeasured)
+- sources/repos/vercel-labs__agent-browser.md: the MCP server lists 28 core tools and defers 14 behind a search tool, keeping the listed tool context at its old size; unchanged screenshots omit the image path (unmeasured)
+- sources/repos/vercel-labs__bash-tool.md: the skill tool's description lists only skill names and descriptions; a call returns that SKILL.md body and file list, and scripts then run through bash (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: the repo AGENTS.md is a task-to-files map and a change-type-to-validation table, preferring source references over duplicated instructions (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -266,3 +269,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b154: Implementations line from the Pynguin repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the Prospero repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
+- 2026-11-18 b162: refined with the bash-tool repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged

@@ -103,6 +103,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/stanford-iris-lab__meta-harness.md: the proposer agent is told it does not run benchmarks; it only writes candidate files, and the outer loop import-checks and scores each on validation (unmeasured)
 - sources/repos/tillmeier__claude-code-guardrails.md: with no independent reviewer backend the review command stops (exit 3, or 4 on backend failure) rather than let the author model review its own diff, which would read as an independent review (unmeasured)
 - sources/repos/trailofbits__skills.md: regression-hunt: one agent reproduces, a fresh one replays the unchanged proof of concept with the whole deployment package, a third adjudicates; validators check structure, people and agents the truth (unmeasured)
+- bound: sources/repos/veriker__relyable.md: where skills are cheaply self-vettable the outside admission gate was redundant, not harmful (authors' Exp 2, no numbers given)
+- sources/repos/vincentkoc__tokenjuice.md: a closeout review by a second model is advisory; each finding is verified against the real code path, fixed and re-reviewed until none is actionable, with no nested reviewers (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -332,3 +334,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b157: refined with the Meta-Harness repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the claude-code-guardrails repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged
+- 2026-11-18 b162: refined with the relyable repo study: a bound line; statement unchanged
+- 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged

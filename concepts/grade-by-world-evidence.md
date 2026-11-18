@@ -134,6 +134,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/stanfordnlp__dspy.md: a release-notes skill treats PR titles as an index, not evidence for behavioural claims; it reads PR bodies, code, tests and docs at the target revision (unmeasured)
 - sources/repos/trailofbits__claude-code-config.md: claude-md-template.md: before reporting progress, audit each claim against a tool result from the session and say what is not yet verified (unmeasured)
 - sources/repos/umputun__revmux.md: the verifier prompt says to judge the finding, not the reviewer: a confident description is not evidence and a hedged one is no reason to reject (unmeasured)
+- sources/repos/veriker__admit-only-what-rederives.md: reads, executions and which convention landed are counted from tool calls and by re-executing every candidate module; self-reports were ignored and lied in both directions
+- sources/repos/veriker__relyable.md: a skill, note or verdict is usable only if re-running it reproduces; whatever cannot be re-derived is dropped, never passed on as a weak signal (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -374,3 +377,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 f-b153: verifier b153 (log 20373): a paper and its own repo is not a second source (verifier precedent, f-b144); the idea already holds the Sauron verifier's state-is-truth, never-award-on-claim rule; rsanayei__Sauron line removed; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
 - 2026-11-18 b161: refined with the revmux repo note; statement unchanged
+- 2026-11-18 b162: refined with a second admit-only-what-rederives note; statement unchanged
+- 2026-11-18 b162: refined with the relyable repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
