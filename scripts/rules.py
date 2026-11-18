@@ -1,6 +1,7 @@
 # rules.py: content rules a verifier kept finding broken (exp-verifier-subtle and production b150), as code.
 #   ./sb rules --scan          count violations per batch over the whole log (writes review/runs/rules-scan/)
-#   used by lint.py: hard errors for log lines of batch b167 on (RULES_FROM); R4 is a warning everywhere
+#   used by lint.py: only ENFORCED rules (R3) are errors, for log lines of batch b167 on (RULES_FROM). R1, R2 and R4
+#   stay here for the scan only: check-content-rules found their flags were almost all correct items.
 # R1 reword-without-cause: a refine/partial that changes a statement must carry "reword_quote", verbatim from the source,
 #    the sentence that forces the change (an added example never does).
 # R2 finding-without-measurement: an evidence item of kind finding states a number or a count word.
