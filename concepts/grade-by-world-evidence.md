@@ -114,6 +114,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/kenneth-ge__claybuddy.md: a defense screens a command after the model emits the tool call, so a grader keyed on dispatch scored an intercepted dangerous command the same as one that ran (the case to avoid)
 - sources/repos/langchain-ai__skills-benchmarks.md: an upload task is checked by querying the external service for the run's dataset, requiring the remote count to equal the local file, then matching examples by tool-name trajectory (unmeasured)
 - sources/repos/letta-ai__letta-code.md: a context-repair skill forbids launching paid evaluations automatically and states that an offline structural check does not prove a model's behaviour improved (unmeasured)
+- sources/repos/nicobailon__pi-subagents.md: VISION.md: a child saying it is done is not completion; completion needs outputs, changed files, validation results or an explicit blocked state, and unproven behavior fails closed (unmeasured)
+- sources/repos/nirecom__agents.md: a model-written progress file given to a reviewer is headed as the model's own record, not evidence; the reviewer checks it against the actions, never the reverse (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -325,3 +327,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
+- 2026-11-18 b144: refined with the pi-subagents repo; statement unchanged
+- 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged

@@ -14,6 +14,8 @@ Applied to consolidation: an offline pass that rewrites memory or skills does no
 
 ## Implementations
 - sources/repos/microsoft__SkillOpt.md: SkillOpt-Sleep mines a coding agent's sessions nightly, edits its memory and skill files, gates each change on replayed task performance and stages the result for the owner to adopt
+- sources/repos/nicobailon__skill-diet.md: skill edits are scored on eval tasks written before the change, with about a third held back unrun until the end; a model-specific fix ships only if no other model gets worse (unmeasured)
 
 ## History
 - 2026-11-18 b141: created from the SkillOpt repo study; consolidate-into-new-store-version and the other consolidation techniques write a new version with no check that it helps
+- 2026-11-18 b144: refined with the skill-diet repo; statement unchanged

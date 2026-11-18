@@ -96,6 +96,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/humanlayer__12-factor-agents.md: second study: the workshop loop runs low-risk tools inline but returns the thread for approval when the model picks divide, resuming by webhook (unmeasured)
 - sources/repos/jkeskikangas__pi-verified-goal.md: the repo study: the objective, verify command and audit settings are set only by the user's goal command and stored in the session, out of reach of the agent's tools and files (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: when an environment variable set the session, agents chose their own session and escaped the gate; session identity now comes from the harness, so a subagent keeps its own gate (observed, unmeasured)
+- sources/repos/nizos__tdd-guard.md: docs/enforcement.md tells users to deny unapproved shell write commands, which skip the edit hook, and to deny reads of the guard's own state folder (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -263,3 +264,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
 - 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18137): same repository's pause between selection and invocation is now on the idea twice
 - 2026-11-18 f-b134: jkeskikangas__pi-verified-goal line removed (verifier b134, log 18411): the same repository's completion gate is now on this idea twice, once as the case to avoid and once as an instance, without reconciling them
+- 2026-11-18 b144: refined with the TDD Guard repo; statement unchanged

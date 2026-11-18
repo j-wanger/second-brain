@@ -47,6 +47,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/enes-alatas__spool.md: the agent never holds its credentials: a hub proxy swaps a per-agent token for the real login, and tool servers are reached through a hub path that adds their secret (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: trace analysis picks the source and privacy mode that answer the question with the least private data, reports sensitive access as a class and path pattern, and hands findings between skills without raw data (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: a code-mode proxy would inject credentials at dispatch so generated code never sees them, but the design review found they would land in session.jsonl and the milestone was dropped (the case to avoid, unmeasured)
+- sources/repos/nolabs-ai__nono.md: the sandboxed credential variable holds a per-session phantom token that also authenticates the child to the proxy and is never accepted upstream; the proxy swaps in the real secret (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -119,3 +120,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
 - 2026-11-18 f-b131: onlycodes line now records that the design review found the proxy's credentials would leak into session.jsonl and dropped the milestone, the case to avoid (verifier b131, log 18195)
 - 2026-11-18 b141: redact-before-truncate (technique) attached from the SkillOpt repo study; statement unchanged
+- 2026-11-18 b144: refined with the nono repo; credentials-held-by-proxy is at its body cap; statement unchanged

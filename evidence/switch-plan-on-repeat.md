@@ -8,6 +8,8 @@ After a failed run, compare the code and error string with every earlier attempt
 
 ## Sources
 - notes/items/arxiv-org-abs-2409-05001.md: decide_direction.py
+- sources/repos/nju-websoft__PairCoder.md: decide_direction.py and pair_programming.py
 
 ## History
 - 2026-11-16 b49: created from PairCoder
+- 2026-11-18 b144: Sources line from the PairCoder repo

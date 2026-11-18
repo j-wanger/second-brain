@@ -96,6 +96,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - bound: sources/repos/mdalexandre__claude-code-lean-agents.md: a lean agent knows only what its brief says, so a vague brief gives a worse result than it would to an agent that loaded the rules file (unmeasured)
 - sources/repos/mem0ai__mem0.md: since a skill's entry file loads in full each time it fires, it stays under 500 lines and the rest moves to references read on demand; one skill went from 620 to 220 lines (unmeasured)
 - sources/repos/microsoft__acon.md: the authors note that also giving the observation compressor the prior history summary made its output worse, so it is off by default (no numbers; unmeasured)
+- sources/repos/nicobailon__skill-diet.md: a skill only the user starts is marked not model-invocable, so its description costs no context until started (unmeasured)
+- sources/repos/nirecom__agents.md: shell output is compressed by an external tool, but the harness's own workflow commands are always exempt so control signals reach the model at full fidelity (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -317,3 +319,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b141: cap-output-per-stream-and-per-line (technique) attached from the SWE-Edit repo study; statement unchanged
 - 2026-11-18 b141: refined with the ACON repo study; statement unchanged
 - 2026-11-18 b141: shrink-limit-on-overflow-error (technique) attached from the debug-gym repo study; statement unchanged
+- 2026-11-18 b144: refined with the skill-diet repo; skill-diet-cut-tokens-kept-results (evidence+) attached; statement unchanged
+- 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged

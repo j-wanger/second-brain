@@ -30,6 +30,7 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - sources/repos/METR__inspect-agents.md: METR's action monitor sets its escalation threshold at 3, below the gap's midpoint, since a false escalation costs one review card and a miss defeats the gate (unmeasured)
 - sources/repos/SprocketLab__slop-code-bench.md: the quality judge must find every occurrence and flag doubtful spans at the lowest of five confidence levels, trading precision for recall (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the schema parses leniently only where a fallback means less (display annotations, metadata); values the receiver acts on stay strict and fail with an error rather than silently doing something else (unmeasured)
+- sources/repos/nirecom__agents.md: a review ledger binds findings across rounds only on declared identity, never similarity, since a wrong bind is silent and permanent while a missed bind is visible and cheap (unmeasured)
 
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
@@ -53,3 +54,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
 - 2026-11-18 b141: unclear-criteria-pass-in-violation-rubric (technique) attached from the AgentRx repo study; statement unchanged
+- 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
