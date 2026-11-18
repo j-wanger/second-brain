@@ -21,6 +21,7 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - sources/repos/anthropics__claude-code-action.md: a review command fans out to specialist reviewers told to report only noteworthy feedback, then posts only what the orchestrator also deems noteworthy (unmeasured)
 - sources/repos/gersteinlab__LocAgent.md: independent runs (default 2, temperature 1) are merged into one ranked list by majority vote or summed reciprocal rank; the merge's effect is not measured
 - sources/repos/razzant__ouroboros.md: devtools/benchmarks/README.md; benchmark sub-agents are same-model decomposition slots inside one task, never independent attempts with selection, so pass@1 claims hold (unmeasured)
+- sources/repos/trailofbits__skills.md: rust-review workers get the severity filter as context only and file every confirmed bug; dedup and a false-positive and severity judge run next, and only report rendering applies the filter (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the S* paper note; no idea split a sampling gain into coverage and selection
@@ -37,3 +38,4 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - 2026-11-17 b115: model-judged-majority-over-diffs (technique) attached from the Augment SWE-bench agent repo study; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the LocAgent repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged

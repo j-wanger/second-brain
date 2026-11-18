@@ -61,6 +61,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - sources/repos/langfuse__langfuse.md: review-agent instructions: look for evidence that disproves each finding, require a reachable trigger and consequence for every bug, allow at most two nits, and repeat no resolved feedback on re-review (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/08-jev-retrospective.md; judge features are reviewed along verdict, action and later outcome: a valid ledger answer is not a correct one, less text sent is not less money, a filter rate is not filter accuracy (unmeasured)
 - sources/repos/terzioglub__invoices-api.md: the review prompt reports a problem only with its input, code path and harm, never theoretical risks or general best practices, and never repeats an earlier thread (unmeasured)
+- sources/repos/tranhuuhuy297__narc.md: docs/ARCHITECTURE.md: precision over recall, since a false cheating accusation kills trust; each rule ships legitimate cases it must not fire on, and doubt lowers severity rather than drops the rule (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -163,3 +164,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-18 b152: script-exists-rule-demoted-at-88-precision and mention-inferred-edges-all-false-flows (evidence+) and model-adjudicates-scanner-hits (technique) attached from the harness-eval repo study; statement unchanged
 - 2026-11-18 b156: classifier-precision-fell-on-real-workflows and acceptance-rounds-and-old-debt-two-repos (evidence+) attached from the code-quality repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the invoices-api experiment repo; statement unchanged
+- 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged

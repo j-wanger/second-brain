@@ -23,6 +23,7 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - bound: sources/repos/anthropics__claude-code-action.md: the hardening check reads only jobs that run the action or name its federation rule, so it cannot see a job calling the model another way
 - sources/repos/codeintegrity-ai__mutahunter.md: the system prompt tells the model to read a provided syntax tree, but the engine never passes one, so the model gets none (the case to avoid, unmeasured)
 - sources/repos/jeduden__mdsmith.md: every skill file is linted as a document kind against a schema prototype (name pattern, non-empty description, typed front-matter keys) and capped at 600 lines (unmeasured)
+- sources/repos/trailofbits__skills.md: the plugin validator rejects agent files declaring the wrong tool-restriction key, since the loader silently ignores it and the agent inherits every tool (unmeasured)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -50,3 +51,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenDev repo study; prompt-key-mismatch-hid-sections (finding) attached; statement unchanged
 - 2026-11-18 f-b147: verifier b147 (log 19758): opendev-to__opendev line removed; a documented, well-formed setting that no runtime path consumes is check-a-setting-by-its-effect's case, not a malformed config; that file's counted body is full (an 8th counted line overruns 250 words), so the line is held for an owner ruling (precedent f-b122); statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged

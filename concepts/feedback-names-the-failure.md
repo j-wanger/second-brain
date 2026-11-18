@@ -62,6 +62,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/smol-machines__smolvm.md: a host blocked by the sandbox allowlist fails as wget 'bad address', with nothing saying denied by policy, and the CLI's hint says to re-open the network (the case to avoid)
 - sources/repos/theoxo__self-repair.md: the repair prompt carries the spec, the failing code, the error the tests actually raised and a textual explanation, after one worked example (unmeasured)
 - sources/repos/thunlp__DebugBench.md: a traceback setting runs the buggy code first and appends its runtime error to the debugging prompt, so execution feedback and static debugging are compared on the same instances
+- sources/repos/trailofbits__claude-code-config.md: pre-tool hooks regex-match the shell command and exit 2 with a message naming the alternative, such as feature branches instead of pushing to main or pnpm instead of npm (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -191,3 +192,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-18 b157: Implementations line from the smolvm repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the self-repair repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the DebugBench repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; block-reason-names-the-way-out was at its body cap; statement unchanged

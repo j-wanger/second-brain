@@ -20,6 +20,7 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - notes/items/neurips-cc-virtual-2026-169590.md: the note's design rule: a memory gate that can abstain logs its reject rate, so a null result shows whether the gate does anything (unmeasured)
 - notes/items/cognition-com-blog-swe-grep.md: SWE-grep scores retrieval by F0.5, weighting precision over recall, on the stated belief that context pollution costs more than missing some context (unmeasured)
 - sources/repos/eous__turnstone-memory.md: for proactive memory injection a reranker's payoff is a score floor, since BM25 always returns something and its scores do not compare across queries; only the floor lets injection send nothing (unmeasured)
+- sources/repos/tobi__qmd.md: the skill says snippets are only leads: fetch the full source and answer from it with path or docid citations (unmeasured)
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
@@ -41,3 +42,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b125: summarize-retrieved-memory-against-task (technique) attached from the PAHF repo study; statement unchanged
 - 2026-11-18 f-b134: memory-gate-required-reads-and-citations detached and dropped; the gate bundled four changes and counts full reads as a pass criterion, so it credits nothing to reading (verifier b134, log 18479); statement unchanged
+- 2026-11-18 b160: Implementations line from the qmd repo study; statement unchanged

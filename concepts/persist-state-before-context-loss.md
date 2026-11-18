@@ -77,6 +77,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/rladr-org__reviewer-agent.md: recommended workflow keeps a HANDOVER.md under about 400 lines with only the status and context to continue after compaction, and coding decisions in a separate log so it stays uncluttered (unmeasured)
 - sources/repos/slopus__happy.md: a recurring maintainer skill ends each session by updating a checkpoint file (done items, follow-ups, priorities); the next session reconciles it against reality first (unmeasured)
 - sources/repos/thedotmack__claude-mem.md: a restarted observer generation gets the session-start memory block, told it is what it already recorded, not to re-record it nor read its absence as work not done (unmeasured)
+- sources/repos/trailofbits__claude-code-config.md: README: path-scoped rules return after compaction only on the next matching read, so unconditional rules go in the always-loaded file and must-hold ones in a hook (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -171,3 +172,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b154: overlaps relation to type-memory-by-distortion-tolerance (new, partial); statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the claude-mem repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged

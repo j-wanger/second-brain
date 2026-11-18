@@ -15,6 +15,7 @@ State exactly which actions need approval. Vague wording such as "some actions n
 - notes/items/arxiv-org-abs-2611-06545.md: replacing "Some actions need approval." with "Only actions that the rules or the user's request say need approval require it." (pre-specified test)
 - sources/repos/Fission-AI__OpenSpec.md: explore mode reads freely but never writes; answering design questions is never consent, so before the first write it names the files and asks yes or no, and consent covers only that scope (unmeasured)
 - sources/repos/strictdoc-project__strictdoc.md: AGENTS.md names the actions to ask before: deleting files, changing public interfaces, broad refactors; agents stop when instructions and repository conflict (unmeasured)
+- sources/repos/trailofbits__mewt.md: always-applied guidelines name one action that needs asking, migrations, after epistemic rules such as not claiming unverified correctness (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from When Do Summaries Become Instructions?; abstain-when-unsupported covers missing information in general, not vague permission text that the agent fills with invented rules
@@ -22,3 +23,4 @@ State exactly which actions need approval. Vague wording such as "some actions n
 - 2026-11-16 f-fix-b47: Cursor prompt-lessons line removed (verifier fix-b47, log 7558): not about approval wording; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the OpenSpec repo study
 - 2026-11-18 b158: StrictDoc scope line added; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits mewt repo study; statement unchanged

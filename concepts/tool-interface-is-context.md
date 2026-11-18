@@ -83,6 +83,7 @@ A tool's name, description, parameters, output and error text are context the ag
 - sources/repos/stanford-iris-lab__meta-harness-tbench2-artifact.md: the command tool's description itself carries operating rules: set a short duration, never wait longer than 60 seconds, poll for intermediate status (unmeasured)
 - sources/repos/surge-ai__handbook.md: the harness lifts a 50K-character tool-result truncation to 1,000,000 characters so long PDFs and sheets survive, leaving overflow to a summarizing condenser (unmeasured)
 - sources/repos/tianzizhiming-svg__agentbridge.md: every response carries manifest headers and 404, 405 and 500 error bodies carry a discovery field, so any entry point an agent hits leads to the manifest (unmeasured)
+- sources/repos/tobi__qmd.md: a redrawing download progress bar was removed from tool output after it flooded agent transcripts with thousands of tokens (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -175,3 +176,4 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 b158: overlaps relation to controlled-language-for-agent-read-text added; statement unchanged
 - 2026-11-18 b158: HANDBOOK.md truncation-cap line added; statement unchanged
 - 2026-11-18 b159: Implementations line from the agentbridge repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the qmd repo study; statement unchanged

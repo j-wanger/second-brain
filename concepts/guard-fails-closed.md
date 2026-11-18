@@ -116,6 +116,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/sisyphuslabs__dori-superagent.md: the merge gate's reviewer must print a VERDICT line; when none parses, no receipt is written, so the merge stays refused (unmeasured)
 - sources/repos/theseus-labs-rsi__SelfImprove-Bench.md: self-refinement stops when the debugger agent returns no diagnosis or exhausts its budget, and model tools run only in bubblewrap with no unsandboxed fallback (unmeasured)
 - sources/repos/tillmeier__claude-code-guardrails.md: repo study: the sibling gitleaks hook returned exit 1 on secrets found, which the host treats as non-blocking, so it never blocked anything (the case to avoid)
+- sources/repos/trailofbits__skills.md: AGENTS.md house rule: a checker that inspects zero items must fail, not pass, and each counting check gets a fixture proving it detects its target; examples were green for months (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -338,3 +339,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 f-b152: verifier b152 (log 20268): the same repository's same claim is already cited on this item: the +5 line already holds notes/items/gh-resharma-contextcov.md (command, reviewer and graph checks pass on their own errors; avoid); the in-process exec is not a guard's handling of its own failure; reSHARMA__ContextCov line removed; statement unchanged
 - 2026-11-18 b159: Implementations line from the SelfImprove-Bench repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the claude-code-guardrails repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged

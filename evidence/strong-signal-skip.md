@@ -9,6 +9,8 @@ Run a cheap keyword probe first and skip model query expansion when the top hit 
 
 ## Sources
 - notes/items/gh-tobi-qmd.md: qmd query's BM25 probe; skipped only when no intent was given
+- sources/repos/tobi__qmd.md: src/store.ts: 0.85 score and 0.15 gap; the bypass is off when the caller gives an intent, since the obvious keyword match may not be what it wants
 
 ## History
 - 2026-11-16 b8: created from qmd
+- 2026-11-18 b160: Sources line from the qmd repo study; statement unchanged
