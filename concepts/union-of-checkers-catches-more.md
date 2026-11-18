@@ -56,3 +56,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b105: refined with the ccr repo study; statement unchanged
 - 2026-11-17 b110: refined with the refute-or-promote repo; statement unchanged
 - 2026-11-17 b114: Implementations line from the bombadil repo; statement unchanged
+- 2026-11-17 b115: rotated-order-audit-runs-merged (technique) attached from the divan repo study; statement unchanged

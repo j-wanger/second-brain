@@ -14,6 +14,7 @@ Before a generated test may judge a fix, run it on the original code; it must fa
 - notes/items/arxiv-org-abs-2605-22175.md: a test claimed to pin a recorded failure must fail on the fix commit's parent; a platform-specific pin needs that platform
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: 'use red/green TDD'; unmeasured
 - +1 more like these: sources/repos/MSR-Orchard__execcritic.md (the test agent's prompt says a clean base failure is necessary but not sufficient; it must argue the assertion is the behaviour the issue requires; unmeasured)
+- sources/repos/astral-sh__uv.md: the fix agent must confirm the regression test fails for the reported reason before changing production code, and leave the checkout unchanged when the fix is speculative or needs a design decision; unmeasured
 
 ## History
 - 2026-11-16 b4: created from ExecCritic
@@ -22,3 +23,4 @@ Before a generated test may judge a fix, run it on the original code; it must fa
 - 2026-11-16 b26: Sources line from SWE-Mutation; statement unchanged
 - 2026-11-16 f-b54: Sources line from Willison's red/green TDD chapter, replacing red-green-phrase (verifier b54, log 8093)
 - 2026-11-17 f-b98: Sources line from the ExecCritic repo study (verifier b98, log 14269), moved from checker-sees-intent-not-code
+- 2026-11-17 b115: Sources line from the uv repo study; statement unchanged

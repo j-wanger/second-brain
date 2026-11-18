@@ -8,6 +8,8 @@ Trigger a compaction reminder from the context size in the transcript's last usa
 
 ## Sources
 - sources/repos/affaan-m__ECC.md: scripts/hooks/suggest-compact.js; few large reads can fill the window in few calls, many tiny calls barely use it (unmeasured)
+- sources/repos/avtak__divan.md: a handover hook reads input plus cache read and cache write tokens from the last assistant usage record and injects one note at 700,000 tokens, then one per 100,000; it never blocks
 
 ## History
 - 2026-11-17 b110: created from the ECC repo study
+- 2026-11-17 b115: Sources line from the divan repo study; statement unchanged

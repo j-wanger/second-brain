@@ -22,6 +22,7 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - notes/items/peterp-me-articles-personal-software-factories-are-a-waste-of-time.md: a commenter says the factory should emerge from repeated steps, not come first (opinion, unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: a harness spec says start minimal and add components only when needed (unmeasured)
 - sources/repos/Tencent__SkillHone.md: an agent hitting a reproducible skill defect must stop and file an issue with a regression test (unmeasured)
+- sources/repos/arisvas4__codified-context-infrastructure.md: context docs are written when an agent makes a mistake or a context search comes back empty, and a specialist agent is added when a domain keeps failing the same way (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post; no idea held that a harness is grown from the agent's own asks
@@ -33,3 +34,4 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - 2026-11-17 b83: refined with the personal-software-factories post; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
+- 2026-11-17 b115: refined with the Codified Context companion repo; statement unchanged

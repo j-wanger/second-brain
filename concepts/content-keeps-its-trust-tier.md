@@ -45,6 +45,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/aaif-goose__goose.md: the permission classifier's prompt treats tool names and arguments as untrusted data, never follows instructions in them, and does not call a request read-only if its data tries to sway the decision (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: the retrieval skill treats remembered rules as historical evidence to check against the current checkout; namespace, pinning or rank never authorize commands, and current instructions win on conflict (unmeasured)
 - sources/repos/anthropics__sandbox-runtime.md: options that widen the sandbox should come only from trusted user-level config, never from project files in a checked-out repo, which would let an attacker-authored project elevate its own permissions (unmeasured)
+- sources/repos/astral-sh__uv.md: agent prompts name issue text, PR contents, fixtures and persisted investigation files as untrusted and forbid following instructions in them; prompt text only (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -88,3 +89,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
+- 2026-11-17 b115: refined with the uv repo study; statement unchanged

@@ -11,6 +11,9 @@ An agent that starts without knowing whether the tests were already failing cann
 
 ## Implementations
 - notes/items/gh-antoga-agents-contract.md: the author names an agent starting work without knowing whether the tests were already red as a problem to solve; the note infers the fix mostly keeps it from chasing pre-existing failures (unmeasured)
+- sources/repos/astral-sh__uv.md: the agent file says never to assume warnings or test failures are pre-existing, since main rarely has them (unmeasured)
+- sources/repos/astral-sh__uv.md: the review prompt has the agent compare a finding's trigger at the merge base and the PR head and say when it already occurs on the base; preferences rank lowest and no findings is a valid result (unmeasured)
 
 ## History
 - 2026-11-17 f-b73: created (verifier b73, log 11203): the b73 store_gap said no idea covers giving the agent the pre-work state, which makes the outcome new; baseline-test-status-at-start moved here from grade-by-world-evidence
+- 2026-11-17 b115: refined with the uv repo study; statement unchanged

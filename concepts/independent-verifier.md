@@ -258,3 +258,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 b115: self-check-loop-no-external-done (evidence+) and worker-verifier-manager-split (technique) attached from the agent-deck repo study; statement unchanged

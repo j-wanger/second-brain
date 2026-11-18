@@ -9,7 +9,9 @@ When a fresh file read breaks the context budget, replace it with a fixed notice
 ## Sources
 - notes/items/gh-hkuds-nanobot.md: context_governance.py; unmeasured
 - sources/repos/HKUDS__nanobot.md: context_governance.py replaces the largest unread read_file results one by one and records the same error for replay
+- sources/repos/augmentcode__augment-swebench-agent.md: a file view over 200000 characters is clipped with a note telling the agent to find line numbers with grep -n and retry; unmeasured
 
 ## History
 - 2026-11-16 b60: created from the nanobot repo study
 - 2026-11-17 b94: Sources line from the nanobot repo note
+- 2026-11-17 b115: Sources line from the Augment SWE-bench agent repo; statement unchanged

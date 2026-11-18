@@ -45,3 +45,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-17 b81: late-reached-files-to-start (technique) attached from Cursor's semantic search posts; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
+- 2026-11-17 b115: debug-heavy-session-cues-doc-update (technique) attached from the Codified Context companion repo; statement unchanged

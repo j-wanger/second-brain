@@ -252,3 +252,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 m-b111: gh-the-pr-agent-pr-agent line removed again: f-fix-b55 removed (verifier fix-b55, log 8998) it, and a parallel-lane merge brought it back; statement unchanged
 - 2026-11-17 m-b111: The-PR-Agent__pr-agent line removed again: f-b106 removed (verifier b106, log 15172) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 b115: outline-detail-by-input-breadth (technique) attached from the ast-grep repo study; statement unchanged
+- 2026-11-17 b115: web-page-as-clean-markdown (technique) attached from the pi-skills repo study; statement unchanged

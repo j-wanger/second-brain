@@ -8,6 +8,8 @@ Check which files a change touched by listing the diff's file names against a pr
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-01265.md: git diff --name-only base..tip against a fixed list (the note's inferred application)
+- sources/repos/astral-sh__uv.md: after a fix agent runs, the workflow rejects the result unless the diff touches only production source and the existing regression test, changes both, spans at most 50 files and has no symlinks or submodules; unmeasured
 
 ## History
 - 2026-11-16 b52: created from the boundary-contracts pilot
+- 2026-11-17 b115: Sources line from the uv repo study; statement unchanged

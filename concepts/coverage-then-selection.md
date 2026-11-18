@@ -32,3 +32,4 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - 2026-11-17 b100: refined with the Agentless repo study; statement unchanged
 - 2026-11-17 b105: refined with the Large Language Monkeys repo study; statement unchanged
 - 2026-11-17 b113: refined with the claude-code-action repository; statement unchanged
+- 2026-11-17 b115: model-judged-majority-over-diffs (technique) attached from the Augment SWE-bench agent repo study; statement unchanged

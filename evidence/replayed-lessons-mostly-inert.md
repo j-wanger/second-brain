@@ -8,6 +8,8 @@ Replaying past failures on a newer model, three of four finished tasks never fai
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-32578.md: three runs per cell; the paper says 3/3 vs 0/2 gives Fisher p of about 0.1; two replays never reached their trigger
+- sources/repos/avtak__divan.md: the repo's own write-up of the replay table; three runs per condition, one repository and owner
 
 ## History
 - 2026-11-16 b43: created from Lessons Outlive Their Failures
+- 2026-11-17 b115: Sources line from the divan repo study; statement unchanged

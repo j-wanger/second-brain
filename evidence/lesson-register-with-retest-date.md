@@ -9,6 +9,8 @@ Register each lesson with its file, anchor text, the model that motivated it, fi
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-32578.md: check 18 and the lessons register in the released template
+- sources/repos/avtak__divan.md: logs/lessons.csv, lint check 18 and the record skill, which also asks for what the lesson should stop and how to see it
 
 ## History
 - 2026-11-16 b43: created from Lessons Outlive Their Failures
+- 2026-11-17 b115: Sources line from the divan repo study; statement unchanged
