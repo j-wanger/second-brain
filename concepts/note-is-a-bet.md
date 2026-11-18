@@ -28,6 +28,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor's rules docs advise adding a rule only after the agent makes the same mistake repeatedly (unmeasured)
 - sources/repos/OpenHands__extensions.md: learning from review history drops bot and short comments, keeps only categories with 3 or more similar comments, and treats producing nothing as fine (unmeasured)
 - sources/repos/QoderAI__better-harness.md: a learning-loop pattern counts as recurring only after two independent comparable task episodes with the same reviewed signature, each paired with a negative control (unmeasured)
+- sources/repos/kunchenguid__backpass.md: the memory file and skills are edited from what recorded agent sessions show happened, one bounded, human-reviewed step per run, not from what a person remembers (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -73,3 +74,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-17 b101: refined with the OpenHands learn-from-code-review skill; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b132: generated-memory-gain-peaked-then-fell (evidence+) attached from the DAEDALUS repository; statement unchanged
+- 2026-11-18 b136: refined with the backpass repo study; statement unchanged

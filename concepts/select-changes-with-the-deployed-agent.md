@@ -28,6 +28,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - sources/repos/eunomia-bpf__agentsight.md: a skill change is promoted only after a frozen held-out A/B against the baseline with positive, untriggered, regression and adversarial tasks, repeated trials and a predeclared rule; one agent may not write, see the oracle and grade (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: a change that steers which tool calls the model makes cannot be judged by replaying recorded sessions, since the counterfactual calls are absent; it needs a live A/B run (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's fixer stage does not re-score the original traces, since prompt-only fixes show zero movement on recorded behaviour (unmeasured)
+- sources/repos/kodustech__kodus-ai.md: each eval calls the step's highest production entry point and supplies only data; copied glue drifts, so anything production does not run measures a product not shipped (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -66,3 +67,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
 - 2026-11-17 b133: neutral-prompt-effect-flipped-by-model (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged

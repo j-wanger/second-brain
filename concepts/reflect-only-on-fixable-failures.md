@@ -25,6 +25,7 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's failure discipline reads a failure as refuting only the submitted action in the observed state, keeps the surviving readings, and separates a wrong entry, a moved environment and host mis-execution before editing memory (unmeasured)
 - sources/repos/anthropics__skills.md: eval-hillclimb.md: once a climb stalls, bucket the remaining failures by cause (artifact gap, grader, harness, structure, variance); only artifact gaps yield to another content round (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's action-plan stage sends a failure to a prompt fix only if the agent had the right tools, data and context, otherwise to a code fix (unmeasured)
+- sources/repos/kunchenguid__backpass.md: VISION.md: a mistake that belongs to the task harness around a session is counted and set aside, never written into the memory surface (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
@@ -43,3 +44,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 b136: refined with the backpass repo study; statement unchanged

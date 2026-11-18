@@ -80,6 +80,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/evalplus__evalplus.md: the repo study; HumanEval+ adds 80x and MBPP+ 35x more tests, and the README reads a bigger score drop under them as more fragile generated code (unmeasured here)
 - sources/repos/fallow-rs__fallow.md: a cleanup audit proves a test misleading by injecting a realistic production fault the old test accepts and its replacement rejects (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a skill eval grades a findings file mechanically and requires a complacent negative fixture, one that sees the sink but rates it info, to fail the rubric, proving the grader rejects wrong output (unmeasured)
+- sources/repos/kodustech__kodus-ai.md: eval cases come in must-act and must-not pairs, and a deliberate break must turn the eval red before it merges (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -311,3 +312,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b132: executable-tests-missed-developer-intent (evidence+) and executability-gates-test-update-score (technique) attached from the TEBench repository; statement unchanged
 - 2026-11-17 b132: red-team-grader-with-canary-and-wrongs (technique) attached from the dokimi repository; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged

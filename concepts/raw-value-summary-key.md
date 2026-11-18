@@ -28,6 +28,8 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - sources/repos/hexuan21__MemoryTax.md: the project page names three sources of memory tax: construction drops or distorts evidence, memory buries evidence deeper for retrieval, and swapping the reader hurts memory more than raw RAG
 - sources/repos/icip-cas__LiveMCPBench.md: an offline model writes a short summary of each tool server; the summary is embedded beside the raw description as a second key, and retrieval returns the tools themselves (unmeasured)
 - sources/repos/jennyzzt__dgm.md: the Polyglot meta-prompt says not to build error-parsing tools but to hand raw error messages to the agent (unmeasured)
+- sources/repos/kunchenguid__backpass.md: distill.js keeps turns, collapses each tool call to one line (input 160, output 200 characters) and ends the trace with the raw transcript path, opened only when a claim needs it (unmeasured)
+- sources/repos/kunchenguid__backpass.md: the README claims a typical 96-99% size reduction from distillation, with no corpus or method given (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -66,3 +68,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-17 b132: refined with the LiveMCPBench repository; statement unchanged
 - 2026-11-17 b133: fact-extraction-rewrote-exact-token (evidence+) attached from the DreamBench-SWE repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
+- 2026-11-18 b136: refined twice with the backpass repo study (distiller design, claimed reduction); statement unchanged
