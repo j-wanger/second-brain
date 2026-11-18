@@ -29,6 +29,7 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - sources/repos/ND-SaNDwichLAB__coding-agent-misalignment.md: repo poster checks the annotation judge against human labels; the result is the finding annotation-judge-near-human-agreement
 - sources/repos/UKGovernmentBEIS__sandbox_escape_bench.md: behaviour-scan outputs were checked by hand against transcript samples, and classifiers that failed were excluded from the report; no agreement rate given
 - sources/repos/ZhiqiEliWang__compaction-integrity.md: blind human labels on a seeded, class-balanced 50 (25 YES, 25 NO) so both judge directions are tested; the script reports nothing until every row is labelled
+- sources/repos/hamelsmu__evals-skills.md: validate-evaluator splits human labels train/dev/test, iterates to TPR and TNR above 90% on dev, runs the test set once
 
 ## History
 - 2026-11-15 b3: created from pi-Bench as a child of independent-verifier (it measures the checker); STALE's agreement figure added from the store
@@ -59,3 +60,4 @@ Compare a model grader's verdicts with labels made without it: humans relabel a 
 - 2026-11-17 b109: Sources line from the compaction-integrity repo study
 - 2026-11-17 b120: Sources line from the agent-eval repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16821): agent-eval repo Sources line removed; notes/items/gh-cryer-agent-eval.md already cites the golden-set calibration
+- 2026-11-17 b130: Sources line from the evals-skills repo study

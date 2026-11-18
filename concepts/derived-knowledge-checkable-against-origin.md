@@ -52,6 +52,8 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/eunomia-bpf__agentsight.md: tag merges are a reversible display overlay, never a rewrite of raw labels; applying the unreviewed merges would have activated 2.532% of effect weight unvetted, so they stay pending
 - sources/repos/daaain__claude-code-log.md: CLAUDE.md states that code outranks the agent-facing architecture docs (if they disagree, the doc is wrong) and asks for the doc update in the same commit (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: a drift-report skill compares each design doc with the current code one document at a time, reports only divergences, and asks for explicit code links to make later checks cheaper (unmeasured)
+- sources/repos/haoyuwang99__AgentSpec.md: the README says invoke_action swaps in a safe alternative, but the class returns the action unchanged; only the code shows it (the case to avoid, unmeasured)
+- sources/repos/harbor-framework__harbor.md: the trajectory RFC marks compaction with a replace boundary; pre-boundary steps stay for audit, and tools rebuilding a later step's input must use the boundary's content (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -139,3 +141,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b127: idempotent-event-log-reserved-backfill (technique) attached from the beads repo study; statement unchanged
 - 2026-11-17 b127: refuse-write-on-stale-base (technique) attached from the psutil repo study; statement unchanged
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
+- 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
+- 2026-11-17 b130: refined with the Harbor repo study; statement unchanged

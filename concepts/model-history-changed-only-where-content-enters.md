@@ -15,7 +15,11 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 ## Implementations
 - sources/repos/eous__turnstone-memory.md: the honest-ledger rule: replay what happened, fabricate an acknowledgment if needed but never an outcome, and transform only new uploads, keeping stored images intact (unmeasured)
 - sources/repos/eous__turnstone-memory.md: at trust boundaries only incoming text (tool results, attachments, other participants) is cleaned; assistant turns, reasoning and tool-call arguments stay as written, and the compaction summarizer's output is saved as written (unmeasured)
+- sources/repos/headroomlabs-ai__headroom.md: compress only the newest blocks, the live zone; system prompt, tools and older turns are never touched, since dropping or summarizing old messages busts the prompt cache on every event (unmeasured)
+- sources/repos/headroomlabs-ai__headroom.md: an analysis ranks admission control at the tool-call boundary (block, redirect, sandbox, externalize) as cheaper than compressing at the API boundary, since it never touches the wire request (unmeasured)
 
 ## History
 - 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered keeping the model's view of its own history unaltered for its own sake
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b130: refined with the headroom repo study; statement unchanged
+- 2026-11-17 b130: second line from the headroom repo study (admission before context); statement unchanged

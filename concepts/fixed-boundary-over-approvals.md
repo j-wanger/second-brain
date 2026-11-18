@@ -66,6 +66,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/earendil-works__pi.md: the security doc says safety comes from limiting files, credentials, processes and network the agent can reach; watching transcripts, project trust and reviewing changes are no boundary (unmeasured)
 - sources/repos/enes-alatas__spool.md: agents run with permission prompts bypassed inside their own container, behind an allowlist proxy that refuses with a 403 naming the host; an unavailable sandbox is refused, never silently downgraded (unmeasured)
 - sources/repos/eqtylab__cupcake.md: a hook-based policy layer states it is mitigation, not containment, since a capable goal-directed agent may find and exploit gaps in it (unmeasured)
+- sources/repos/hamelsmu__claude-review-loop.md: the external reviewer agent runs by default with approvals and sandbox both bypassed; the sandboxed mode is opt-in (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -164,3 +165,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b123: Implementations line from the cupcake repo study
 - 2026-11-17 b127: jailed-headless-proposer (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged

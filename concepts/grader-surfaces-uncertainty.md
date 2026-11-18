@@ -68,6 +68,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/gasper60ti__flow-a11y.md: the judge prompt allows fail only on direct evidence and routes weak keyword or static signals to warning or incomplete (unmeasured)
 - sources/repos/da-123-snake__Mutantion-Generation-Study.md: function.py parses loosely (first [...] block), retries a generation call up to 3 times, and its failure counter needs 5 failures, so exhausted retries go silently uncounted (the case to avoid)
 - sources/repos/giampaolo__psutil.md: a malformed labeller decision once read downstream as no labels and poisoned results, so output is re-validated even under a strict schema and a truncated reply aborts (the case to avoid, then the fix; unmeasured)
+- sources/repos/harbor-framework__harbor.md: rewardkit samples a judge several times, takes each criterion's median, reports agreement as one minus mean absolute deviation, drops errored samples and records timeouts as 0.0 with an error (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -208,3 +209,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 f-b121: case-to-avoid line from the mutant-generation study repo, moved from bounded-judge-retry-then-raise (verifier b121, log 16865); statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the psutil repo study; statement unchanged
 - 2026-11-17 b127: low-confidence-axis-adds-nothing (technique) attached from the psutil repo study; statement unchanged
+- 2026-11-17 b130: refined with the Harbor repo study; statement unchanged

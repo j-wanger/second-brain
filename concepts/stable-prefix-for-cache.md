@@ -31,6 +31,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: each sub-agent's system prompt is compiled in a fixed order starting with a shared prefix, and the task is sent as the first message, never in the system prompt (unmeasured)
 - sources/repos/eous__turnstone-memory.md: never prune or stub old tool results in place, since each edit moves the cache invalidation point forward every turn; append-only injections are cache-safe (unmeasured)
 - sources/repos/facebookresearch__context-language-models.md: the agent prompt teaches that an edit forces everything after it to be re-read, so batch compactions into one and be generous in the summary since the tail is re-read anyway (unmeasured)
+- sources/repos/headroomlabs-ai__headroom.md: a proxy must forward the bytes it received unchanged outside what a transform edits; re-serializing JSON (separators, ASCII escapes) makes every request miss the cache (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -59,3 +60,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 m-b119: merge repair: the pi-context-prune repo line f-b118 removed, restored by the union merge, removed again; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b125: refined with the Context Language Models repo study; statement unchanged
+- 2026-11-17 b130: refined with the headroom repo study; statement unchanged; reserialized-reply-rewrote-cache and moved-breakpoint-grew-uncached-tail (evidence+), mature-reads-outside-cached-prefix, sort-tools-for-cache, warn-on-volatile-prefix-values and hash-early-prefix-for-drift (techniques) attached

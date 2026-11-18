@@ -36,6 +36,9 @@ Before building evaluators, read real traces, note the first thing that went wro
 
 - sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: a survey frames agent failures as embedded in long, language-heavy trajectories rather than deterministic code bugs, so reading trajectories is the route to diagnosis and fixes (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's eval loop reads transcripts, not just grades: several approaches tried means a vague instruction, one misapplied too broad, stalling no default, a helper rewritten each run a script to bundle (unmeasured)
+- sources/repos/hamelsmu__evals-skills.md: the error-analysis skill reviews about 100 traces, lets categories emerge rather than predefining them, stops when the last 20 show no new failure type, and notes only the first thing that went wrong per trace
+- sources/repos/hamelsmu__evals-skills.md: the review-interface skill shows the full trace with intermediate steps collapsed, binary Pass/Fail as the main action and free-text notes, no predefined tags in the first build (unmeasured)
+
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
 - 2026-11-16 b5: refined with the grep-vs-embeddings post; statement unchanged
@@ -75,3 +78,5 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 f-b115: uv transcript-retention line removed (verifier b115: keeping transcripts is a precondition for error analysis, not an instance of it); statement unchanged
+- 2026-11-17 b130: refined with the evals-skills repo study; two-step-synthetic-inputs (technique) attached; statement unchanged
+- 2026-11-17 b130: refined with the evals-skills review-interface skill; statement unchanged

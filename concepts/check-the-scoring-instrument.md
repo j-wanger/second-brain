@@ -56,6 +56,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/fallow-rs__fallow.md: the performance-loop skill requires showing a known slowdown moves the benchmark before freezing it (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: a tool server's own log never sees calls to absent tools or schema-rejected calls, so tool-discipline rates need each harness's session transcript (unmeasured)
 - sources/repos/google-research__reasoning-bank.md: ReasoningBank's scaling inducer labels reward == 0 as success, the opposite of its single-run inducer; the labels reach only an info field, so the effect is unclear (the case to avoid, unmeasured)
+- sources/repos/harbor-framework__harbor.md: a benchmark port must show parity: same pinned agent, model and prompts, overlapping run-score ranges, SEM reported; tasks that differ in every run are systematic error, shuffling ones noise (unmeasured)
+- sources/repos/harbor-framework__harbor.md: harbor analyze has an agent read task source, logs and trajectory and grade each trial for reward hacking and underspecified instructions, then looks for patterns across trials (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -260,3 +262,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
 - 2026-11-17 b129: refined with the ReasoningBank repo study; statement unchanged
+- 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
+- 2026-11-17 b130: second Implementations line from the Harbor repo study (trial triage); statement unchanged

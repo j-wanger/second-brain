@@ -60,6 +60,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/dial481__locomo-audit.md: the audit argues a memory benchmark needs a full-context baseline with the same answer prompt, or prompt and answer-length effects are credited to the memory system (unmeasured)
 - sources/repos/fitchmultz__pi-posthorse.md: the docs say to compare the same workload with the extension loaded and unloaded, automatic compaction on in both, since disabling compaction is not a stock-compaction comparison (unmeasured)
 - sources/repos/githubnext__llmorpheus.md: LLMorpheus compares prompt templates with explanations, instructions or a role system prompt removed, one at a time, over a fixed set of 13 subject packages (unmeasured here)
+- sources/repos/headroomlabs-ai__headroom.md: release benchmarks compare the same build with optimization off and on, paired tasks in random arm order, not against the direct provider path, which changes more than compression; provider failures are inconclusive (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -194,3 +195,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 m-b119: merge repair: the stale +23 count line removed; the +22 line without the Self-Debugging entry f-b49 moved stays; statement unchanged
 - 2026-11-17 b125: refined with the Posthorse repo study; statement unchanged
 - 2026-11-17 b128: refined with the LLMorpheus repo study; statement unchanged
+- 2026-11-17 b130: refined with the headroom repo study; statement unchanged

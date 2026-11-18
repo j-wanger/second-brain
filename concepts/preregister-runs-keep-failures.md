@@ -48,6 +48,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/dagoSte__squadra.md: a reviewer comparison registers its manifest in advance and withholds the oracle until scoring; it asks for repeated samples and controls, and separate cohorts while permission profiles differ (unmeasured)
 - sources/repos/egnaro9__evalmut.md: a holdout hash published by the suite's own author binds but does not hide, so the protocol seals a selection rule over defect reports not yet filed (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: a report standard: preregister before the first trial, a cross-family judge that must agree with labelled examples, never rank rows whose ranges overlap (unmeasured)
+- sources/repos/harbor-framework__harbor.md: one error-policy table maps each exception to a cause; agent timeouts, context overflow and refusals are valid measurements, sandbox and provider failures are not (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -129,3 +130,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 b122: refined with the evalmut repo note; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
+- 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
