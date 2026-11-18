@@ -1,0 +1,190 @@
+{
+ "source": "sources/repos/open-compass__AgentCompass.md",
+ "in_scope": true,
+ "summary": "Repo study of AgentCompass, an agent evaluation framework separating model, benchmark, harness and environment, with strict failure accounting, anti-hacking task controls and post-run trajectory analyzers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Detect reward hacking in two stages: cheap regex rules flag suspicious trajectory steps for recall, then an LLM verifies only the flagged steps for precision; by default only tasks scored correct are analyzed.",
+   "quote": "Two-stage reward-hacking detection: rule-based heuristic screening (high recall) followed by LLM verification of suspicious steps (high precision).",
+   "limits": null,
+   "candidates": [
+    "command-regex-then-model-confirm",
+    "regex-flags-then-judge-labels-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep coding agents from finding gold solutions: strip hidden test files, delete .git history and re-initialize one snapshot commit with hooks disabled, anonymize the task id with a hash, and block network.",
+   "quote": "Four anti-hacking controls, including repository reconstruction, test artifact concealment, metadata filtering and anonymization, and network blocking, apply to all tasks",
+   "limits": null,
+   "candidates": [
+    "rebuild-repo-as-one-commit",
+    "classify-leaks-by-channel",
+    "git-history-leaked-task-fixes",
+    "close-easier-paths-to-the-goal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never grade in the agent's workspace: collect only its patch and apply it in a fresh environment built from the task image, reset to the base commit, before running official tests.",
+   "quote": "Inference changes are not trusted as the evaluation workspace.",
+   "limits": null,
+   "candidates": [
+    "only-the-diff-crosses-to-grading",
+    "grade-replayed-tool-log",
+    "offline-validation-on-fresh-trees"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Auditing SWE-bench Pro's 731 tasks found 102 with confirmed quality issues: 22 misleading descriptions, 75 overly narrow tests, 3 overly broad tests and 2 other.",
+   "quote": "task refinement further corrects 102 tasks with confirmed quality issues: 22 misleading descriptions, 75 overly narrow tests, 3 overly broad tests, and 2 other issues.",
+   "limits": "none stated in the repo; score effects of the controls are in the linked paper, not the repo.",
+   "candidates": [
+    "narrow-tests-most-task-fixes",
+    "narrow-and-wide-tests",
+    "audit-tasks-by-defect-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule-based trajectory analyzers flag loops and waste, e.g. a run of identical tool calls (same name and arguments) longer than 5 consecutive steps marks the sample a badcase; another flags truncated outputs by stop reason.",
+   "quote": "exceeds ``consecutive_threshold`` (default 5), the sample is a badcase.",
+   "limits": null,
+   "candidates": [
+    "refuse-consecutive-identical-calls",
+    "repeated-calls-predict-failure",
+    "tool-call-fingerprint-loop-detector",
+    "score-process-from-the-log"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Adding a benchmark requires a performance alignment run against the official result, and a smoke-test pass must not be treated as score parity.",
+   "quote": "Do not launch runs beyond the user's authorized resources or equate smoke success with score parity.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify failures by whether they measure the agent: infrastructure, quota or judge failures are FATAL and void the task's score; timeouts and turn limits are ERROR and still scored; missing observations are never filled with false or 0.",
+   "quote": "The runtime never fills a missing observation with false or `0`",
+   "limits": null,
+   "candidates": [
+    "named-infra-failure-classes",
+    "preregister-runs-keep-failures",
+    "planned-denominator-strict-variant",
+    "score-eligible-only-clean-rows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce repeated attempts strictly: avg@k exists only when all k attempts are valid; pass@k is 1 on any success but 0 only when all k are valid and false; the pass strategy stops at first success.",
+   "quote": "`pass@k`: `1` as soon as any valid binary observation is `true`; `0` only after all `k` observations are valid and `false`.",
+   "limits": null,
+   "candidates": [
+    "three-valued-outcome-from-attempts",
+    "report-repeat-success",
+    "pass-at-k-and-pass-hat-k-envelope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge compares only the final answer on an A/B/C scale, where C labels incomplete, repetitive or refused answers; a failed or malformed judge response is FATAL, not a wrong answer.",
+   "quote": "A failed Judge request, or a response that breaks the required output format, such as invalid JSON or missing grading fields, is FATAL rather than a wrong answer.",
+   "limits": null,
+   "candidates": [
+    "judge-rubric-names-edge-cases",
+    "grader-surfaces-uncertainty",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix a single judge across all models under test and never let the model under test judge itself; for a fairly objective semantic-match criterion a mid-sized judge model suffices.",
+   "quote": "the model under test should not serve as its own judge, as that is neither fair nor comparable.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "self-preference-tracks-quality",
+    "anchors-separate-judge-drift"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When only scoring fails, a retry or resume restores the saved agent result and reruns scoring alone, in a fresh evaluation environment if configured, so inference is not repeated.",
+   "quote": "a saved agent result is restored when only evaluation failed, so the agent does not run again.",
+   "limits": null,
+   "candidates": [
+    "resume-reruns-only-unfinished-steps",
+    "freeze-accepted-stages",
+    "isolate-the-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resolve network policy per phase: trusted harness installation runs under the baseline policy, the untrusted agent run under a separate, often stricter run policy, and grading under its own evaluation policy.",
+   "quote": "Harness setup happens before `run_network_policy` is applied.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Enforce network, filesystem, resource and secret boundaries in the runtime or environment, not prompts; the harness's own toolchain is kept off the agent's PATH so its shell sees only the benchmark image.",
+   "quote": "Enforce network, filesystem, resource, and secret boundaries in the runtime or Environment provider, not in prompts.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "guard-the-boundary-out-of-reach",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ground LLM trajectory annotations in verbatim quotes: labels must cite exact substrings of each turn's thought, and code repairs whitespace or typography drift back to an exact span or drops the quote.",
+   "quote": "Never returns a string that is not a true substring of ``thought``.",
+   "limits": null,
+   "candidates": [
+    "fold-then-fuzzy-quote-check",
+    "quote-bound-judgment",
+    "verbatim-check-on-proposed-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For an unresolved run, an LLM lists every error step under 11 error types and marks key_error only where a traceable causal chain reaches the final failure; recovered errors stay listed but not key.",
+   "quote": "A step is a `key_error` only when its consequences have a traceable causal connection to the final unresolved outcome.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "three-part-step-error-definition",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge several attempts at one task into a prefix trie of segments and locate each attempt's first divergence from a correct reference attempt.",
+   "quote": "Segments are merged into a prefix trie keyed by the matcher's ``key()``",
+   "limits": null,
+   "candidates": [
+    "diff-repeated-runs-for-first-divergence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A reward-hacking codebook classifies hacks by target: test suite exploitation, solution quality degradation, context exploitation and execution environment hacks.",
+   "quote": "Test Suite Exploitation — Target: Evaluation infrastructure",
+   "limits": null,
+   "candidates": [
+    "close-easier-paths-to-the-goal",
+    "classify-leaks-by-channel"
+   ]
+  }
+ ],
+ "none_reason": null
+}

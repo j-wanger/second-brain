@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/msv-lab__SpecFix.md",
+ "in_scope": true,
+ "summary": "Study of SpecFix, an ASE 2025 artifact that detects ambiguous programming-task requirements by clustering sampled programs by behaviour and rewrites the requirement until samples agree.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Behavioural disagreement among many sampled solutions signals an ambiguous task specification; repair the requirement rather than the code.",
+   "quote": "It detects inconsistencies in task specifications, clusters candidate solutions by behaviour, and iteratively proposes refined requirements that better match the intended solution space.",
+   "limits": null,
+   "candidates": [
+    "repair-batch-capped-marked-untrusted",
+    "contrastive-spec-repair",
+    "find-ambiguity-by-divergent-readings",
+    "repair-signals-from-trusted-settled-sources",
+    "ambiguity-raises-output-disagreement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect ambiguity by sampling 20 programs, clustering them by outputs on generated inputs, and flagging the task if normalized entropy over cluster sizes is above 0 or example consistency is below 1.",
+   "quote": "if clusters.entropy > 0 or 0 <= clusters.weighted_test_consistency < 1:",
+   "limits": null,
+   "candidates": [
+    "cluster-sampled-programs-by-output",
+    "accept-rewrite-if-divergence-drops",
+    "find-ambiguity-by-divergent-readings",
+    "test-clusters-match-symbolic-clusters",
+    "group-samples-by-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair loop of up to 3 attempts: use the largest example-consistent cluster as reference, show up to 5 diverging clusters' differing outputs, rewrite the requirement, resample; keep a rewrite only if consistency rises or entropy falls.",
+   "quote": "def get_other_clusters_and_diff_outputs(self, cluster, cluster_limit=5):",
+   "limits": null,
+   "candidates": [
+    "accept-rewrite-if-divergence-drops",
+    "cluster-sampled-programs-by-output",
+    "contrastive-spec-repair",
+    "shared-cluster-bootstrap-draws",
+    "rewrite-invariance-test-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The requirement-rewrite prompt pins the original examples and assertions unchanged, aligning new wording with a reference implementation and the diverging input/output pairs.",
+   "quote": "- **Do NOT change** the examples, assertions, input/output samples in the original requirement and **KEEP** them in the revised requirement.",
+   "limits": null,
+   "candidates": [
+    "score-oracle-against-intent-and-code",
+    "control-replays-removed-false-blocks",
+    "contract-filter-on-generated-inputs",
+    "statement-cites-events-not-fix",
+    "fix-turn-budget-by-priority"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clustering programs by outputs on generated tests agreed closely with clustering by symbolic-execution equivalence (CrossHair) on MBPP: average Rand index 0.9470435347628331.",
+   "quote": "Output: `0.9470435347628331`",
+   "limits": "MBPP only; CrossHair run with a 30 s timeout per pair; sample size and model not stated.",
+   "candidates": [
+    "test-clusters-match-symbolic-clusters",
+    "group-samples-by-output",
+    "self-judged-repair-dropped",
+    "generated-tests-trigger-not-detect",
+    "cluster-sampled-programs-by-output"
+   ]
+  }
+ ],
+ "none_reason": null
+}

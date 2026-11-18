@@ -1,0 +1,12 @@
+{"source": "sources/repos/neu-se__llmorpheus.md", "in_scope": true,
+ "summary": "Repo study of a research prototype that uses an LLM to propose mutants for JS/TS mutation testing; its LLM-call harness shows generate-then-validate and cache/record-replay patterns.",
+ "items": [
+  {"kind": "technique", "text": "Ask the model for three fenced-code replacements of a placeholder; extract each by regex, discard ones identical to the original or duplicates, and keep only those where the mutated file parses.",
+   "quote": "The LLM fills a PLACEHOLDER with three fenced-code options; each is extracted by regex, discarded if identical or a duplicate, and kept only if the mutated file parses with Babel.",
+   "limits": null,
+   "candidates": ["parse-and-dedupe-model-mutants", "model-syntax-repair-then-code-cut", "repair-model-output-to-parse", "deterministic-parse-cascade"]},
+  {"kind": "technique", "text": "Content-address model calls: key an on-disk cache by a hash of model name, prompt and options, and rebuild a prompt-to-completion map from a recorded run to re-execute non-deterministic experiments.",
+   "quote": "LLM calls are content-addressed: a hash of model name, prompt and options keys an on-disk cache, and a replay model rebuilds a prompt-to-completion map from a recorded run so non-deterministic experiments can be re-executed.",
+   "limits": "README: results are non-deterministic across runs on the same package and machine; replay only reproduces a recorded run.",
+   "candidates": ["record-and-replay-model-calls", "cache-hits-report-zero-tokens", "cache-paid-calls-by-input-hash", "normalize-requests-before-replay-match", "replay-recorded-calls-on-rerun"]}
+ ]}

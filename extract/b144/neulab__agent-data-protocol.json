@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/neulab__agent-data-protocol.md",
+ "in_scope": true,
+ "summary": "Repo study of Agent Data Protocol, a pipeline converting heterogeneous agent-trajectory datasets into one interchange schema and then into agent-specific SFT formats.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Normalize heterogeneous agent trajectories into one intermediate schema, so each dataset needs one converter in and each agent one converter out; dataset-specific normalization stays on the input side.",
+   "quote": "Put dataset-specific normalization in `raw_to_atif.py` or `atif_to_std.py`. Do not add dataset-local `std_to_sft.py` files.",
+   "limits": null,
+   "candidates": [
+    "mix-agent-training-data",
+    "train-only-experience-distiller",
+    "mechanical-repeat-detection",
+    "normalize-usage-across-providers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When converting trajectories for a target agent, render dataset-specific APIs the agent lacks as Python calls inside its generic code-execution tool, after checking the arguments against the API signature.",
+   "quote": "# Default to 'execute_ipython_cell' if api_env is not specified",
+   "limits": null,
+   "candidates": [
+    "render-structured-only-message",
+    "promote-actions-the-harness-must-see",
+    "proxy-turns-text-into-checked-calls",
+    "code-tool-policy-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build condenser training data by replaying each trajectory through the agent's own summarizing condenser trigger logic: n condensations yield n + 1 trajectory segments plus n condenser records holding prompt and generated summary.",
+   "quote": "trajectory produces `n` condensations, the utility emits `n + 1` normal",
+   "limits": null,
+   "candidates": [
+    "plan-only-subagent-tools",
+    "condensation-as-tombstone-event",
+    "mix-agent-training-data",
+    "shared-advantage-across-compaction-segments"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit long web trajectories to a 70000-character limit by blanking accessibility trees in earlier observations and trimming the last observation by the overflow, with an inline trim notice.",
+   "quote": "def trim(conversation: list[dict], max_chars: int = 70000) -> list[dict]:",
+   "limits": null,
+   "candidates": [
+    "trim-trajectory-for-judge",
+    "per-tool-output-caps-with-overflow-file",
+    "trim-json-lists-with-more-counts",
+    "collapse-old-observations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fill tool-call steps that lack reasoning with a synthesized one-sentence thought from o4-mini, given history truncated to 500 characters per step.",
+   "quote": "Based on the history and current tool call, generate a concise reasoning sentence from the agent's perspective.",
+   "limits": null,
+   "candidates": [
+    "thought-action-result-steps",
+    "answer-prompt-beat-memory-system",
+    "trajectory-structure-validators",
+    "fresh-call-per-step-with-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In fine-tuning data, escape function-call markup that appears outside function-call messages, so the model is never taught to emit calls in the wrong role.",
+   "quote": "Messages containing function call patterns MUST use `\"from\": \"function_call\"`",
+   "limits": null,
+   "candidates": [
+    "unverified-trajectories-still-teach",
+    "training-on-blind-rejects-collapsed",
+    "mix-agent-training-data",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Trajectory conversion for training preserves failures, repeated actions and terminal states, and never infers per-instance tool availability from the tools used. (unmeasured)",
+   "quote": "Preserve the raw trajectory semantics when converting: do not drop repeated actions, consecutive tool calls, observations, failures, rewards, or terminal states unless the PR explains and justifies the filtering.",
+   "limits": null,
+   "candidates": [
+    "one-blind-spot-passed-25-patches",
+    "terminal-bench-tasks-mostly-flawed",
+    "conversion-audit-found-dropped-prompt",
+    "query-result-states-availability"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A manual audit of 56 trajectory datasets, each compared with three similar datasets, found real conversion inconsistencies, such as a dropped system prompt and tool definitions with no structured tool calls.",
+   "quote": "Scope: I audited the current 56 dataset directories in the repo, using a local",
+   "limits": "single manual audit dated 2026-07-05 on committed samples; run on a worktree with open normalization PRs merged; several datasets judged consistent only after fixture refresh PRs.",
+   "candidates": [
+    "conversion-audit-found-dropped-prompt",
+    "renderer-dropped-tool-calls",
+    "text-tool-calls-for-non-native-models",
+    "tool-definitions-55k-134k-tokens"
+   ]
+  }
+ ]
+}

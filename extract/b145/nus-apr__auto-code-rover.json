@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/nus-apr__auto-code-rover.md",
+ "in_scope": true,
+ "summary": "Repo study of AutoCodeRover, a research agent that resolves GitHub issues by structure-aware code search then patch writing, checked by reproduction tests, a reviewer agent and regression tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Code search tools return AST-level units such as class signatures without bodies; past 3 hits a tool collapses results to file names only, bounding context per call.",
+   "quote": "Only the signature of the class is returned. The class signature",
+   "limits": null,
+   "candidates": [
+    "search-output-folds-by-result-count",
+    "hierarchical-localization",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The reasoning model answers in free text; a separate proxy call converts it to JSON that is validated against the real search API names and argument counts, retried up to 5 times.",
+   "quote": "def run_with_retries(text: str, retries=5) -> tuple[str | None, list[MessageThread]]:",
+   "limits": null,
+   "candidates": [
+    "proxy-turns-text-into-checked-calls",
+    "reason-in-prose-answer-in-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context retrieval alternates turns that select search calls and turns that analyze results, ending when the model names bug locations; a model-specific prompt patch stops Llama models that keep calling search.",
+   "quote": "NOTE: If you have already identified the bug locations, do not make any search API calls.",
+   "limits": null,
+   "candidates": [
+    "locations-with-intended-behavior",
+    "scaffolding-expires-with-the-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edits are search/replace blocks whose original snippet must match the file exactly; two indentation guesses are tried, the first passing a lint syntax check is kept, else the patch is regenerated (3 retries).",
+   "quote": "This original code snippet MUST match exactly to a continuous block of code in the original program,",
+   "limits": null,
+   "candidates": [
+    "snippet-pairs-applied-by-code",
+    "edit-apply-literal-to-flexible",
+    "atomic-checked-edit-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reviewer agent sees a generated reproduction test's output before and after the patch, treats both patch and test as possibly wrong, and routes feedback to the patch or test writer, for up to 5 rounds.",
+   "quote": "\"NOTE: both the test and the patch may be wrong.\"",
+   "limits": null,
+   "candidates": [
+    "review-patch-and-test-separately",
+    "before-after-test-runs-to-reviewer",
+    "repro-test-base-then-patch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Final patch selection cascades: keep candidates that add no regression failures, take a reviewer-approved one, else majority of 3 LLM selector calls told to prefer the patch with the fewest changes.",
+   "quote": "patches look reasonable, choose the one that makes the least changes.",
+   "limits": null,
+   "candidates": [
+    "code-selects-with-reason-string",
+    "test-filtered-patch-vote",
+    "coverage-then-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Whole-pipeline retries (default 3) rotate through a list of models, each attempt in its own output directory, so a later selector can choose across attempts.",
+   "quote": "model_name_cycle = cycle(model_names)",
+   "limits": null,
+   "candidates": [
+    "coverage-then-selection",
+    "alternate-comparable-models-per-step"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One 300-task SWE-bench-lite run with gpt-4-0125-preview cost 127.79148000000008 USD total, 0.4259716000000003 USD and 36779.8 tokens per task on average, mostly input (33871.2 vs 2908.7 output).",
+   "quote": "\"total_cost\": 127.79148000000008,",
+   "limits": "single run; prices fixed at 1e-05 per input and output token in the stats file; earlier agent version (commit a5f016d) than later README claims.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "input-tokens-dominate-agent-runs",
+    "sbfl-hints-single-run-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Three repeated runs of one configuration resolved 54, 57 and 57 SWE-bench-lite tasks (22.04%, 24.36%, 23.75%), a run-to-run spread of a few tasks.",
+   "quote": "| Yes | 57 | 24.36% |",
+   "limits": "rates use different denominators per run (only instances whose patch applied); configuration of each run not described; 3 runs.",
+   "candidates": [
+    "sbfl-hints-single-run-gain",
+    "seed-spread-on-coding-agent-runs",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding spectrum-based fault localization output to the search context as an optional hint raised resolved tasks from 55 (21.65%) to 66 (25.0%).",
+   "quote": "An external analysis tool has been deployed to identify the suspicious code to be fixed.",
+   "limits": "one run per arm; denominators differ; setup of the two arms inferred from directory names only; gap larger than 3-run variance of about 3 tasks but not tested.",
+   "candidates": [
+    "optional-analysis-hints",
+    "sbfl-hints-single-run-gain",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AutoCodeRover v20240620 self-reports 30.67% pass@1 on SWE-bench lite at under $0.7 and within 7 minutes per task, and 46.20% on SWE-bench Verified.",
+   "quote": "AutoCodeRover achieved this efficacy while being economical - each task costs **less than $0.7** and is completed within **7 mins**!",
+   "limits": "self-reported in README; model not stated alongside the numbers; public version may lag results on the website.",
+   "candidates": [
+    "cost-beside-accuracy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

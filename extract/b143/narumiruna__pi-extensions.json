@@ -1,0 +1,385 @@
+{
+ "source": "sources/repos/narumiruna__pi-extensions.md",
+ "in_scope": true,
+ "summary": "Study of a monorepo of Pi coding-agent extensions: compaction alternatives with a benchmark, summary-free context rollover with recall tools, isolated subagents, goal loops, cache diagnostics and research notes on multi-agent delegation and least privilege.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 50K-token synthetic histories at density 120, Codex Remote V2 compaction retained all answers while Pi-native plaintext compaction retained about half; full-context control scored 675 of 675, evaluator disagreement 0 of 2,025.",
+   "quote": "Density 120 was selected as the shoulder because Codex retained all answers while Pi retained about half.",
+   "limits": "Seed 111 only, diagnostic not confirmatory; single Codex artifact at density 200; synthetic exact-state recall, not coding quality; controlled manual 50K compaction, not automatic near the context limit; nominal 20K retention settings are not equal information capacities.",
+   "candidates": [
+    "rule-compaction-beat-llm-summarizer",
+    "compaction-recovery-beat-larger-summary",
+    "reinject-rules-by-context-depth",
+    "cliff-compaction-cheaper-same-score",
+    "extraction-prompt-probe-gain-gold-flat"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one real 33,815-token engineering conversation, Remote V2 compaction fully answered 8 of 12 question bundles versus 6 of 12 for Pi native, but used more recall input tokens (5,779 vs 4,288).",
+   "quote": "In this case the plugin's measured recall input was larger, not smaller: 5,779 versus 4,288 tokens.",
+   "limits": "One private case, one artifact per method, one combined 12-question response each; no full-context control, repeated probe or blinded reviewer; questions not independent, no significance test; native compaction used different reasoning setting; cache state not controlled.",
+   "candidates": [
+    "compaction-costs-success-and-tokens",
+    "compaction-recovery-beat-larger-summary",
+    "local-embeddings-raised-keyword-recall",
+    "code-graph-agent-cheaper-but-less-accurate",
+    "loaded-tools-cheaper-than-lookup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Native compaction kept only the first 2000 characters of each tool result before summarizing, losing exact values; the alternative sent full input yet still failed to recall five exact values, so full input did not guarantee recall.",
+   "quote": "The plugin avoided that input loss, but full input did not guarantee exact recall: the five host values appeared in its request and were not recovered later.",
+   "limits": "Single case; responses cannot separate checkpoint loss from recall failure.",
+   "candidates": [
+    "serialize-transcript-for-summarizer",
+    "clearing-before-summary-beat-summary-only",
+    "compaction-evidence-appendix",
+    "collapse-repeats-keep-tail",
+    "halve-trace-caps-before-dropping-examples"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A compaction comparison must not treat equal nominal retention settings as equal information capacity, must include an uncompressed full-context control, and must never configure one arm from its paired treatment's observed output.",
+   "quote": "Never configure one arm from the observed output of its paired treatment.",
+   "limits": null,
+   "candidates": [
+    "log-compaction-per-run",
+    "length-matched-placebo-text",
+    "same-model-untargeted-control",
+    "ablation-ladder",
+    "split-fullness-measures-dead-zone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summary-free rollover: at compaction hide the model-visible prefix behind a marker, let the model recall old history via tools, and on a fingerprint mismatch leave context unchanged rather than risk data loss.",
+   "quote": "experimental compaction details. A mismatch leaves Pi's context unchanged rather than risking data",
+   "limits": null,
+   "candidates": [
+    "summary-free-rollover-with-recall",
+    "cancel-compaction-if-record-fails",
+    "no-summary-rollover-overlap-cost",
+    "check-compaction-summary-for-gaps",
+    "compaction-cut-tokens-no-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hard-bound recall tool responses (512-character queries, 20 matches per page, 32 KiB per response), with cursors for more and explicit failure at scan limits instead of unbounded work.",
+   "quote": "an applicable entry-visit, read-scan, search-scan, or response limit is reached instead of continuing",
+   "limits": null,
+   "candidates": [
+    "capped-ranked-tool-rows",
+    "unbounded-tool-line-inflated-tokens",
+    "tool-routing-falls-with-catalog-size",
+    "flag-dead-runs-from-transcripts",
+    "code-tool-for-context-economy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spawn subagents as fresh processes with no session, extensions, skills or prompt templates, only an explicit tool list and attachments; keep history-dependent work in the parent thread.",
+   "quote": "If work depends on substantial history from the current conversation, continue in the current thread instead of copying that history into a new subagent.",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "absent-everything-control",
+    "explicit-inherited-handle-list",
+    "subagent-fresh-history-last-message-back",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Monitor prompt-cache efficiency by comparing consecutive requests within one prefix epoch and counting re-billed tokens: shared prompt prefix not covered by cache reads, resetting across compaction.",
+   "quote": "const rebilledTokens = Math.max(0, reusablePrefixTokens - reusedTokens);",
+   "limits": null,
+   "candidates": [
+    "fix-prefix-across-variants-log-cache",
+    "efficiency-report-fields",
+    "idle-compaction-stays-cold",
+    "cache-credited-input",
+    "keep-cache-warm-across-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An autonomous goal loop pauses after repeated identical tool-free outputs (hash of visible assistant text, default 3) and after an automatic-turn cap (default 25).",
+   "quote": "The no-progress guard pauses repeated tool-free output.",
+   "limits": null,
+   "candidates": [
+    "pause-on-no-progress-counts",
+    "search-picked-lookup-table-hack",
+    "nag-then-stop-on-repeated-call",
+    "nudge-then-stop-on-empty-rounds",
+    "flag-repeated-commands-in-transcripts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Default to one agent; delegate only with a concrete benefit hypothesis and a credible verification route, starting with at most two concurrent mutating workers; agent count is a poor optimization target.",
+   "quote": "**Admission rule:** Keep the task in one agent unless the request exposes a concrete benefit hypothesis and a credible verification route.",
+   "limits": null,
+   "candidates": [
+    "default-approved-plan-critic",
+    "inconclusive-mutants-out-of-count",
+    "exploration-share-as-context-measure",
+    "average-normalized-change",
+    "material-finding-test-for-reviewer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Secondhand: on 168 SWE-bench Lite tasks with GPT-5, five-sample self-consistency scored 57.09% at $286.40 while six automatic multi-agent frameworks scored 27.23% to 55.97% at $83.50 to $998.20.",
+   "quote": "On SWE-bench Lite with GPT-5, self-consistency scores 57.09% at $286.40 while automatic systems score 27.23% to 55.97% at $83.50 to $998.20.",
+   "limits": "Secondhand catalog summary, not independently reproduced; preliminary preprint; does not rule out carefully hand-designed systems.",
+   "candidates": [
+    "pdb-tool-raised-strong-models",
+    "mast-failure-mode-shares",
+    "self-test-rate-is-model-trait",
+    "delayed-debugger-never-worse",
+    "harness-moved-cost-more-than-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Secondhand (CooperBench, 652 tasks, 12 repos): two cooperating agents did worse than one (GPT-5 48% vs 28%, Claude Sonnet 4.5 47% vs 26%); a 46-task subset fell from 68.6% (two) to 46.5% (three) and 30.0% (four).",
+   "quote": "GPT-5 scores 48% solo versus 28% with two agents, Claude Sonnet 4.5 scores 47% versus 26%, and MiniMax-M2 scores 36% versus 14%.",
+   "limits": "Secondhand, not reproduced; teams have more aggregate action capacity, so not an equal-budget parent-subagent test; communication reduced conflicts without significantly improving success.",
+   "candidates": [
+    "peer-agents-score-below-solo",
+    "full-context-beat-memory-agents-on-recommending",
+    "memory-value-depends-on-backbone",
+    "raw-trace-hurt-escalation",
+    "split-gain-gone-for-reasoning-architects"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Secondhand: with the same GLM 5.1 model on 350 issue tasks across 8 languages, a bare direct-diff adapter scored 19.1% and a full repository-editing adapter 73.4%, so harness effects can exceed multi-agent gains.",
+   "quote": "With the same GLM 5.1 model, a bare direct-diff adapter scores 19.1% while a full repository-editing adapter scores 73.4%.",
+   "limits": "One run per cell; secondhand, not reproduced by the repo.",
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "rule-study-baseline-drifted",
+    "harness-swap-moved-scores-secondhand",
+    "world-model-memory-hidden-policy",
+    "same-model-self-review-no-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Secondhand (MASAI, 300 SWE-bench Lite issues): ranking five candidate patches with an independently generated reproduction test resolved 28.33%, vs 23.33% model ranking without the test and 22.28% random selection.",
+   "quote": "Random candidate selection reaches 22.28%, model ranking without the generated test reaches 23.33%, and reproduction-test ranking reaches 28.33%.",
+   "limits": "No same-model equal-budget single-agent or best-of-five control; secondhand.",
+   "candidates": [
+    "checks-beat-prompt-and-critic",
+    "aci-beat-shell-only",
+    "augmented-tests-expose-passing-patches",
+    "selected-tests-improved-patch-ranking",
+    "fixed-pipeline-matched-agents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Worktrees isolate file mutations but not stale premises: reject or quarantine worker results whose base, dependencies or evidence changed, and run acceptance checks on the assembled tree, since a clean merge is not semantic compatibility.",
+   "quote": "A clean merge is not proof of semantic compatibility.",
+   "limits": null,
+   "candidates": [
+    "probe-conflicts-before-work",
+    "evidence-declares-invalidation-dependencies",
+    "entity-level-merge",
+    "parallel-tasks-collide-in-shared-files",
+    "refuse-write-on-stale-base"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model cancellation as a tree rooted at the user request; increment a generation counter before signalling workers, reject results from cancelled generations, and revoke grants before signalling so late work keeps no authority.",
+   "quote": "- Revoke grants before signalling cancellation so late work cannot retain authority.",
+   "limits": null,
+   "candidates": [
+    "typed-turn-end-reasons",
+    "stamp-status-with-launch-generation",
+    "restore-cancelled-turn-next-prompt",
+    "stale-hook-counter-failed-open",
+    "count-dropped-trace-events"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The acting model may propose actions, but authority comes only from a separate trusted mechanism; risk monitors and judges may stop, narrow or escalate but never grant, and untrusted observations never create authority.",
+   "quote": "A judge or probabilistic forecast may stop, narrow, re-plan, or escalate but may never grant authority.",
+   "limits": null,
+   "candidates": [
+    "frontier-judge-stop-monitor-lost-money",
+    "delegation-never-raises-authority",
+    "tier-actions-before-the-judge",
+    "risk-tiered-supervisor-actions",
+    "delegation-only-attenuates"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Least privilege applies to use as well as possession: an agent with an acceptable grant may still choose an unnecessarily powerful available tool.",
+   "quote": "Least privilege applies to both possession and use because an agent may receive an acceptable grant yet choose an unnecessarily powerful available tool.",
+   "limits": null,
+   "candidates": [
+    "per-prompt-least-privilege-policy",
+    "validated-all-or-nothing-edits",
+    "cleared-output-stated-unavailable",
+    "installed-skills-opened-half-the-time",
+    "unverified-trajectories-still-teach"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat compaction as a checkpoint protocol: persist the exact replacement history, rebuild policy/environment context from current state rather than model copies, bound every retained channel, and never infer losslessness from exact persistence.",
+   "quote": "An exactly replayable summary checkpoint can still",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "compaction-as-timeline-event",
+    "summary-ranks-below-rebuilt-prompt",
+    "learn-the-context-policy",
+    "reread-before-each-write"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One documented Codex revision compacts at 90% of the context window, keeping newest-first user messages under an approximate 20,000-token budget plus a summary; assistant messages and tool outputs survive only via the summary. (unmeasured)",
+   "quote": "User-message retention is newest-first under an approximate 20,000-token aggregate budget. If the",
+   "limits": null,
+   "candidates": [
+    "keep-tool-call-with-its-result",
+    "summary-compaction-with-window-fallback",
+    "budget-ends-run-window-compacts",
+    "clear-old-tool-results",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An opaque server-side compaction checkpoint replayed on a second model on the same backend recalled an assistant-only fact; injected into a different provider it failed with HTTP 400 invalid_encrypted_content, fixed by having the issuer summarize to plaintext.",
+   "quote": "After switching to `openai`, normal inference failed with HTTP 400, `invalid_encrypted_content`: the saved compaction item could not be decrypted or parsed.",
+   "limits": "One backend and one model pair; synthetic content; single live chain; issuer summary transfer is lossy and needs the original provider and auth.",
+   "candidates": [
+    "server-tool-usage-inflated-context-reading",
+    "compaction-dropped-injected-preamble",
+    "allow-only-known-protocols-per-flow",
+    "api-routers-injected-and-touched-credentials",
+    "compaction-paid-only-on-long-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound parent-child subagent messaging: at most 4 outstanding requests per job, 48 KiB and 1,992 lines per message; cancelling a job revokes its communication token, and child messages cannot grant capabilities.",
+   "quote": "Cancelling or terminalizing a job revokes its communication token and rejects pending child waits before stale output can replace the terminal state.",
+   "limits": null,
+   "candidates": [
+    "swallowed-job-assignment-failure",
+    "subagents-as-child-sessions",
+    "restricted-agents-cannot-launch-agents",
+    "strip-agent-tools-from-subagents",
+    "parent-marker-isolation-probe"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A delegation skill tells the parent to treat a writer subagent's reports of edits and tests as claims, inspect the actual diff and rerun checks itself, and keep fan-in synthesis in the main agent. (unmeasured)",
+   "quote": "A writer's statements about edits, tests, checks, or correctness are claims rather than proof.",
+   "limits": null,
+   "candidates": [
+    "diff-test-manifest-against-runner",
+    "fixed-input-investigators",
+    "delegation-only-attenuates",
+    "reported-test-edits-against-diff",
+    "check-edit-boundary-on-real-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM merge-conflict resolver gets no tools and only overlapping hunks, returns one JSON result per unit (replacement, whole local/remote unit, or refuse); code assembles all other bytes and fails closed on malformed output.",
+   "quote": "- Model-writable text consists only of overlapping hunks. Code assembles unchanged bytes and independent edits.",
+   "limits": null,
+   "candidates": [
+    "incremental-assembly-beat-one-shot-merge",
+    "closed-verdict-grammar-with-malformed-state",
+    "cascade-merge-cheapest-first",
+    "merge-overlapping-snippets",
+    "generated-docs-held-most-merge-hunks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Structural validation of model output does not prove semantic correctness: a schema-valid answer can violate a required-refusal oracle, so score semantics by a pre-registered evaluation and never add allowed results after seeing responses.",
+   "quote": "Do not add allowed results after seeing responses; report unregistered alternatives separately for review.",
+   "limits": null,
+   "candidates": [
+    "checker-states-input-domain",
+    "shape-check-after-decode",
+    "disclose-post-hoc-rule-changes",
+    "verdict-consistency-checks",
+    "prove-a-guard-with-a-planted-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Selective compaction: a classifier scores each old history unit, tool call and result separately; units at or above 0.5 go to the summarizer, the rest stay as labelled retained history.",
+   "quote": "- Uses explicit `jev-latest` Noul probabilities with a fixed `0.5` summarize threshold.",
+   "limits": null,
+   "candidates": [
+    "drop-oldest-whole-tool-turns",
+    "prompt-assembly-compactor-defenses",
+    "summarizer-saw-capped-tool-results",
+    "learned-tester-reward-matched-labels",
+    "summarizer-no-tool-calls-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache-stable mode switching: register tools once with fixed schemas, append mode changes as a hidden versioned contract message instead of rewriting the system prompt, and block disallowed tools at execution time.",
+   "quote": "Tools named `edit`, `write`, or `update_plan` and deselected tools are blocked at execution time even though active schemas remain visible.",
+   "limits": "Stable schemas preserve a cache-eligible prefix but cannot guarantee a hit.",
+   "candidates": [
+    "stable-prefix-for-cache",
+    "prefix-stable-template-cache-reuse",
+    "stable-prefix-first-for-caching",
+    "hash-early-prefix-for-drift",
+    "system-prompt-explicit-mode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Signal plan completion with a standalone terminating tool call carrying the full plan (up to 50,000 characters, rejected not truncated) rather than inferring it from prose; revisions resend a complete replacement, not a delta.",
+   "quote": "The extension deliberately does not infer completion from phrases such as",
+   "limits": null,
+   "candidates": [
+    "freeze-grader-criterion-names",
+    "unrequested-context-gets-tighter-budget",
+    "cap-output-with-removed-count",
+    "regenerate-plan-from-code-and-specs",
+    "exit-needs-signal-and-indicators"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Side questions run in a tool-less side thread seeded from the main branch and kept out of the main conversation; main-thread updates are imported only on request as JSON-quoted user-role background messages. (unmeasured)",
+   "quote": "Ask questions in a temporary side thread without adding them to the main Pi conversation.",
+   "limits": null,
+   "candidates": [
+    "debounce-memory-extraction-per-thread",
+    "count-model-requests-by-source",
+    "keep-own-replies-in-thread-history",
+    "judge-without-agent-prose-missed-less",
+    "summarize-head-keep-half-budget-tail"
+   ]
+  }
+ ],
+ "none_reason": null
+}

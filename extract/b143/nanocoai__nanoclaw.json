@@ -1,0 +1,307 @@
+{
+ "source": "sources/repos/nanocoai__nanoclaw.md",
+ "in_scope": true,
+ "summary": "Study of nanoclaw, a personal-assistant host routing chat messages to per-session agent containers, with file-based memory, scheduled tasks and a credential gateway on outbound traffic.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Inject only two memory files (index and memory-behaviour definition), each capped at 16k characters with a 'slim this file' truncation notice, only when a fresh context window starts, never on resume; deeper memory is read via links.",
+   "quote": "Only those two files are injected, and each is capped at 16k characters (a",
+   "limits": null,
+   "candidates": [
+    "capped-instinct-injection-at-start",
+    "subagent-preview-degrades-to-tree",
+    "frozen-capped-memory-snapshot",
+    "overflow-read-becomes-retry-notice",
+    "struggle-gated-evicted-injection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-compaction hook tells the summarizer to keep routing tags and attributes and ends with a delivery reminder; providers without such a hook re-inject the same sentences after compaction.",
+   "quote": "'   The message content can be summarized if long, but the XML tags and attributes must remain.',",
+   "limits": null,
+   "candidates": [
+    "constant-reminder-for-cached-providers",
+    "pre-push-refuses-other-refs",
+    "inject-guidance-on-prompt-keywords",
+    "reinjection-sized-to-harness",
+    "summary-plus-history-pointer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scheduled tasks can carry a bash gate script whose last output line decides whether to wake the model; a false decision marks the run handled at zero tokens.",
+   "quote": "`  wakeAgent=false marks the run handled without waking the agent (zero tokens);\\n` +",
+   "limits": null,
+   "candidates": [
+    "code-decides-the-agent-has-work",
+    "cadence-guard-ends-most-firings",
+    "compress-call-and-result-together",
+    "fresh-triage-agent-per-tick",
+    "fix-turn-budget-by-priority"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse ungated recurring tasks above 4 fires per day; failing gate scripts back off 2, 4, 8 up to 60 minutes and the series auto-pauses after 8 consecutive failures.",
+   "quote": "/** 2, 4, 8, 16, 32, 60, 60… minutes for fails = 1, 2, 3… */",
+   "limits": null,
+   "candidates": [
+    "no-progress-cap-with-backoff",
+    "shadow-then-rollback",
+    "gate-session-lessons-before-proposal",
+    "refuse-consecutive-identical-calls",
+    "model-gate-unparseable-is-safe-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optional egress lockdown puts agent containers on an internal network where the credential gateway is the only reachable hop, and refuses to spawn rather than fall back to open egress.",
+   "quote": "* Fail-fast: when the flag is on but the network/gateway can't be set up, throw",
+   "limits": "Lockdown is off by default; egress is open unless opted in.",
+   "candidates": [
+    "internal-network-key-gateway",
+    "probe-reads-back-isolation-settings",
+    "executor-downloaded-public-rubric",
+    "graded-fallback-output-cap",
+    "advisory-call-breaker-never-blocks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents never hold real credentials; a gateway injects them per request at the network boundary, and human approval of held requests denies on every failure path. (unmeasured)",
+   "quote": "Real API credentials **never enter containers**. Outbound requests are proxied",
+   "limits": null,
+   "candidates": [
+    "internal-network-key-gateway",
+    "keep-private-values-out-of-context",
+    "egress-proxy-injects-credentials",
+    "agent-drafts-own-boundary-change",
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip a trailing run of leaked tool-call tags from outbound agent text, anchored to the end so text that discusses the tags is untouched.",
+   "quote": "* Trailing run of orphan harness tags. The model occasionally leaks spurious",
+   "limits": null,
+   "candidates": [
+    "final-turn-single-call-or-zero",
+    "strip-invisible-channels-from-untrusted-text",
+    "typed-submit-ends-run",
+    "tag-untrusted-context-as-data",
+    "force-first-search-end-on-answer-tool"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent system actions go out as structured rows that the host validates and executes deterministically, not as natural language. (unmeasured)",
+   "quote": "This is not natural language — it's a programmatic, structured payload that the host processes deterministically.",
+   "limits": null,
+   "candidates": [
+    "evolved-context-skill-raised-held-out-accuracy",
+    "assertion-from-spec-only",
+    "read-only-overlays-on-writable-mounts",
+    "capped-ranked-tool-rows",
+    "stage-copy-out-from-manifest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver only text inside explicit addressed message blocks; bare text is scratchpad. Unwrapped final text gets one nudge quoting up to 3 prior sends clipped to 200 characters so the model can say it is done.",
+   "quote": "* (including <internal>...</internal>) is scratchpad — logged but not sent.",
+   "limits": null,
+   "candidates": [
+    "empty-output-message",
+    "compact-clipped-edit-judge-input",
+    "last-round-offers-only-output-and-done",
+    "step-budget-band-notes",
+    "user-picks-elements-agent-gets-selectors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A turn woken only by failure notices sends no failure notice of its own, so agent-to-agent or self-addressed failure chains stop after one notice.",
+   "quote": "* run log. A turn woken only by failure notices sends none, so an a2a or",
+   "limits": null,
+   "candidates": [
+    "self-check-loop-no-external-done",
+    "hashed-trace-stall-ladder",
+    "stop-hook-trace-bypassed-redactor",
+    "check-crash-goes-to-operator",
+    "visible-feedback-counted-as-false-positive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Messages copied from the same agent's other sessions render as ambient context blocks that never route replies, never count as commands and never trigger a turn on their own.",
+   "quote": "* - never count as commands (a copied \"/clear\" is inert);",
+   "limits": null,
+   "candidates": [
+    "subagents-as-child-sessions",
+    "deliver-messages-when-agent-idle",
+    "guarded-simulated-user",
+    "model-history-changed-only-where-content-enters",
+    "consent-from-captured-human-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drive the agent SDK with a push-based streaming prompt so new inbound messages enter the live session and background subagents survive the first result; capture every result, not just the first.",
+   "quote": "Every `result` is meaningful — capture each one, not just the first.",
+   "limits": null,
+   "candidates": [
+    "pending-wakeup-lost-at-turn-end",
+    "subagents-wait-in-foreground",
+    "background-work-full-snapshot",
+    "compaction-reinjects-user-messages",
+    "enter-ignored-until-checked"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For providers whose harness keeps no transcript, append each exchange to a per-thread Markdown archive the agent is told to search to recall earlier sessions.",
+   "quote": "The `conversations/` folder in your workspace holds searchable transcripts of past sessions with this group.",
+   "limits": null,
+   "candidates": [
+    "archive-transcript-then-advance-watermark",
+    "compaction-recovery-beat-larger-summary",
+    "search-from-an-archive",
+    "memory-loss-in-capture-not-ranking",
+    "anchor-index-raised-needle-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill install steps carry machine directives a deterministic engine applies; anything it cannot do bounces to the agent with the same prose, never to the human or an abort; removal derives from the apply journal.",
+   "quote": "// Remove is derived from the journal — no hand-written REMOVE.md.",
+   "limits": null,
+   "candidates": [
+    "human-gate-step-with-replay-resume",
+    "smallest-change-same-conditions-keep-original",
+    "checked-facts-ledger-not-summary",
+    "agent-proposes-waivers-human-applies",
+    "turn-level-opportunity-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent-editable memory-behaviour file tells the agent to store the generalisation rather than the episode and to re-read specific facts before answering from memory. (unmeasured)",
+   "quote": "Remember the approach, not the instance. When something seems worth keeping,",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "drop-stale-before-exposure",
+    "restore-managed-block-on-edit",
+    "prompt-to-read-memory-raised-reward",
+    "edit-hook-names-coupled-docs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Choice rule between persistent companion sub-agents with their own memory and the stateless one-shot sub-agent tool for one-off lookups. (unmeasured)",
+   "quote": "The right frame is: does this agent need its own memory and context that builds over time, or does it need to work independently without blocking your turn?",
+   "limits": null,
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "planner-worker-handoff",
+    "conditional-write-per-agent-file",
+    "reading-is-a-stage",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent self-modification (package install, server add) goes through admin approval; package names must match strict regexes, at most 20 per request, and a denied request must not be retried automatically.",
+   "quote": "If denied, you'll get a chat message telling you the request was rejected. Do not retry automatically; explain to the user what was denied.",
+   "limits": null,
+   "candidates": [
+    "match-rules-on-normalized-path",
+    "denial-points-to-proposal-channel",
+    "request-id-idempotent-retry",
+    "diff-scoped-mutation-gate-on-agent-prs",
+    "approval-on-request-acted-as-never"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Changes to the agent's own source go to a separate builder agent, which must refuse tasks over 200 new or 150 modified lines, giving the user a reviewable boundary. (unmeasured)",
+   "quote": "- **Diff size limits.** Reject any change that exceeds 200 new lines or 150 modified lines in a single task.",
+   "limits": null,
+   "candidates": [
+    "dedupe-memory-at-write",
+    "optimization-builders-closed-little-gap",
+    "consolidate-into-new-store-version",
+    "hardened-container-flags",
+    "deterministic-failure-digest"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reserve the blocking ask-user tool for picking among concrete options; for yes/no confirmations where 'no' is the safe default, proceed and let the user interrupt. (unmeasured)",
+   "quote": "- Yes/no confirmations where \"no\" is the safe default — just proceed and let the user interrupt.",
+   "limits": null,
+   "candidates": [
+    "clarify-with-a-concrete-test",
+    "bounded-ask-user-questionnaire",
+    "open-output-over-multiple-choice",
+    "act-only-on-spawned-sessions",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent may report a connection only after a credentialed request succeeds, must not invent authorization links, and is told a bare 403 does not say which layer denied it. (unmeasured)",
+   "quote": "Report success only after a credentialed request succeeds. Present a gateway's",
+   "limits": null,
+   "candidates": [
+    "bind-egress-to-binary",
+    "denial-points-to-proposal-channel",
+    "name-withheld-context-to-subagent",
+    "abstain-when-unsupported",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Channels sharing an agent share its memory, so information crosses between them; a confidentiality boundary between people needs separate agents. (unmeasured)",
+   "quote": "If different people are involved → separate agent groups. Information will cross-pollinate through agent memory if you don't.",
+   "limits": null,
+   "candidates": [
+    "measure-oversight-in-deployment",
+    "hacks-spread-between-agents",
+    "unpack-dependency-sources-for-grep",
+    "agents-found-many-containment-leaks",
+    "conditional-write-per-agent-file"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A learn skill distils a reusable skill from a path, URL, notes or the conversation, treats gotchas as the most valuable part, and refines existing skills in place with dedupe. (unmeasured)",
+   "quote": "- The most valuable content is the **gotchas**, not the happy path.",
+   "limits": null,
+   "candidates": [
+    "specific-follow-up-questions-nudge",
+    "induce-routines-from-successes",
+    "estimate-campaign-before-launch",
+    "localize-the-edit-site",
+    "synthesizer-keeps-reviewer-output-from-root"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Credential-gateway outages close session admission (fail-closed) but must not be terminal: a host permanently refusing to spawn silently drops every message, worse than crashing. (unmeasured)",
+   "quote": "drops every user message with only a log line to show for it, which is strictly",
+   "limits": null,
+   "candidates": [
+    "swallowed-job-assignment-failure",
+    "close-stdin-and-cap-each-command",
+    "close-easier-paths-to-the-goal",
+    "send-before-recording-delivery",
+    "turn-end-is-not-work-end"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/nizos__tdd-guard.md",
+ "in_scope": true,
+ "summary": "Repo study of TDD Guard, a Claude Code hook that uses a second LLM call to judge every file edit and block edits that break test-driven-development discipline.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Pre-tool LLM-judge gate: each file edit is assembled into a prompt with the rules, old and new content, latest captured test output, the agent's todo list and lint results, and a model returns block or allow.",
+   "quote": "A Claude Code hook that uses a second LLM call as a judge on every file edit, blocking edits that break test-driven-development discipline",
+   "limits": null,
+   "candidates": [
+    "judge-error-becomes-block",
+    "count-tests-before-judge",
+    "strongest-verdict-wins",
+    "save-record-in-finally"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the judge as a single-turn call with every tool disallowed, thinking disabled, no settings sources and no persisted session, so it cannot act or be steered by project config.",
+   "quote": "thinking: { type: 'disabled' },",
+   "limits": null,
+   "candidates": [
+    "cli-preamble-dominated-reviewer-prompt",
+    "clean-config-per-experiment-arm",
+    "peer-host-isolated-skill-eval",
+    "eval-copies-outside-memory-folders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a cheap deterministic check before the LLM judge: an edit to a test file that adds exactly one test definition, counted by diffing old and new content, is allowed without a model call.",
+   "quote": "return countAddedTests(operation, language) === 1",
+   "limits": null,
+   "candidates": [
+    "count-tests-before-judge",
+    "diff-test-manifest-against-runner",
+    "closed-choice-needs-escape-option",
+    "diff-from-recorded-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge block reasons must name the violation, explain why, and give the correct next step; when information is insufficient the judge defaults to allow rather than block.",
+   "quote": "**null**: Changes follow TDD principles OR insufficient information to determine",
+   "limits": null,
+   "candidates": [
+    "strategy-ledger-for-strategist",
+    "judge-per-dimension-with-insufficient-label",
+    "fault-family-brief",
+    "explain-each-failed-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test results reach the judge from test-framework reporters writing to a store, not from the agent's own claims; with no captured output the judge is told tests must run first.",
+   "quote": "No test output available. Tests must be run before implementing.",
+   "limits": null,
+   "candidates": [
+    "reporter-writes-structured-results",
+    "reference-solution-run",
+    "consent-from-captured-human-prompt",
+    "grade-in-a-separate-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint issues block the next edit only once tests pass and only once per lint result, recorded by a notified flag, so the agent is pushed to refactor without looping on the same warning.",
+   "quote": "if (hasIssues && !lintData.hasNotifiedAboutLintIssues) {",
+   "limits": null,
+   "candidates": [
+    "one-shot-lint-block",
+    "edit-hook-names-coupled-docs",
+    "tell-agent-checks-run-automatically",
+    "stop-until-tests-pass-after-last-change"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A guard hooked on file-edit tools can be bypassed through shell writes; enforcement needs shell write paths denied and the guard's own state made unreadable to the agent.",
+   "quote": "If your settings allow shell commands without approval, agents can modify files without triggering TDD validation. Block these commands to maintain enforcement:",
+   "limits": null,
+   "candidates": [
+    "guard-sensitive-paths-across-tools",
+    "edits-bypassed-command-gate",
+    "count-shell-writes-as-edits",
+    "guard-protects-its-own-state"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Judge model choice trades speed against reliability; the docs call the smallest model unreliable and the largest best but slowest, defaulting to a mid-tier model. (unmeasured)",
+   "quote": "# Fastest but unreliable results",
+   "limits": null,
+   "candidates": [
+    "skill-edit-judge-cascade-blocked-few",
+    "block-on-hard-fail-or-two-judges",
+    "pr-context-smallest-files-first",
+    "defaulting-judge-passed-baselines"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "source": "sources/repos/openai__openai-agents-python.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenAI's Python Agents SDK: agent loop, tools, handoffs, guardrails, sessions, approvals and sandboxed agents with file-based cross-run memory.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before each model call, replace tool outputs older than the last 2 user turns and over 500 chars with a labeled 200-char preview; recent turns stay full fidelity.",
+   "quote": "Older tool outputs that exceed",
+   "limits": null,
+   "candidates": [
+    "exempt-retrieval-output-from-collapse",
+    "truncate-old-output-with-rerun-marker",
+    "clear-old-tool-results",
+    "stub-low-relevance-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-run memory by progressive disclosure: inject a small summary into the developer prompt; the agent searches an index and opens per-run summaries only when needed, within about 4-6 search steps.",
+   "quote": "Memory reads use progressive disclosure.",
+   "limits": null,
+   "candidates": [
+    "doc-index-110-docs-3400-tokens",
+    "nameless-tool-deferral-searched-blind",
+    "widening-retrieval-per-call",
+    "disclosure-skill-taught-deferral"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write memory in two phases after a session: per-conversation extraction (truncated to 150_000 tokens with an omission marker) then consolidation keeping only the newest 256 raw memories by default.",
+   "quote": "_PHASE_ONE_ROLLOUT_TOKEN_LIMIT = 150_000",
+   "limits": null,
+   "candidates": [
+    "truncated-curator-voided-arm",
+    "rank-observations-into-summary-budget",
+    "dedupe-memory-at-write",
+    "fact-extraction-rewrote-exact-token"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A memory writer should apply a minimum-signal gate and write nothing unless a future agent would act better; outcomes where only the assistant claims success are uncertain.",
+   "quote": "Uncertain: no clear signal, or only the assistant claims success without validation.",
+   "limits": null,
+   "candidates": [
+    "durable-before-visible",
+    "grader-burden-on-pass-critiques-rubric",
+    "gate-writes-by-expected-lifespan",
+    "refusal-apart-from-unknown-outcome"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Decide whether to re-verify a remembered fact by weighing drift risk against verification cost; when answering from unverified memory, say it is memory-derived and may be stale.",
+   "quote": "If a fact is likely to drift and is cheap to verify, verify it before answering.",
+   "limits": null,
+   "candidates": [
+    "promote-rule-to-gate-by-rederived-precision",
+    "verify-credential-withhold-on-overlap",
+    "stale-memory-worse-than-none",
+    "dry-run-overlay-drift-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Middle-truncate by approximate token budget (4 bytes per token), keeping prefix and suffix, inserting a removed-token count, and prepending total line count.",
+   "quote": "APPROX_BYTES_PER_TOKEN = 4",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "agent-truncates-middle-tool-outputs",
+    "truncate-each-prompt-part-from-its-far-end",
+    "shrink-structured-file-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On handoff, collapse the prior agent's tool calls, tool outputs and reasoning into a wrapped history summary instead of forwarding them verbatim.",
+   "quote": "They should not be forwarded verbatim to the next agent to avoid duplication.",
+   "limits": "Opt-in beta, disabled by default.",
+   "candidates": [
+    "dropped-reasoning-broke-tool-format",
+    "keep-own-reasoning-in-turn-history",
+    "threshold-triggered-compression",
+    "exempt-retrieval-output-from-collapse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger session history compaction once 10 or more candidate items (excluding user messages) accumulate.",
+   "quote": "Default decision: compact when >= 10 candidate items exist.",
+   "limits": null,
+   "candidates": [
+    "handoff-from-public-messages-only",
+    "session-log-user-entries-mostly-injected",
+    "send-skill-body-once-per-session",
+    "standing-context-outside-history-or-rerendered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reset a forced tool_choice to auto after a tool call so the forced tool cannot loop forever.",
+   "quote": "The infinite loop is because tool results are sent to the LLM, which then generates another tool call because of `tool_choice`, ad infinitum.",
+   "limits": null,
+   "candidates": [
+    "strict-loop-rule-rarely-fired",
+    "one-offered-tool-answered-in-text",
+    "auto-close-by-silence",
+    "mask-tools-not-remove"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run a cheap guardrail before an expensive agent; blocking mode guarantees no tokens or tool calls are spent on rejected input, parallel mode trades that guarantee for latency.",
+   "quote": "If the guardrail tripwire is triggered, the agent never executes, preventing token consumption and tool execution.",
+   "limits": null,
+   "candidates": [
+    "parallel-batch-meta-tool",
+    "observe-only-guardrails-fail-closed-load",
+    "agents-cannot-predict-own-cost",
+    "spec-first-then-mutants-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Coding agents keep a self-contained living ExecPlan with progress, surprises, decision log and retrospective so work can resume from the plan alone.",
+   "quote": "record decisions and rationale inside the plan so work can be resumed later using only the ExecPlan.",
+   "limits": null,
+   "candidates": [
+    "restartable-living-plan",
+    "agent-time-mostly-local-work",
+    "one-unit-per-fresh-session",
+    "orient-and-retest-before-new-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger compaction at 0.9 of the model's known context window (240_000 tokens when unknown) and drop all context before the compaction item once it arrives.",
+   "quote": "_DEFAULT_COMPACT_THRESHOLD = 240_000",
+   "limits": null,
+   "candidates": [
+    "summary-compaction-with-window-fallback",
+    "compaction-cap-under-price-tier",
+    "compaction-reminder-from-usage-record",
+    "checkpoint-nudge-before-rollover"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send one stable hashed prompt-cache key per conversation, session or group id, reused every model turn and persisted for resume; with no grouping id scope it to the single run.",
+   "quote": "This helper returns the same generated key each",
+   "limits": null,
+   "candidates": [
+    "cache-key-per-conversation",
+    "count-model-requests-by-source",
+    "reused-conversation-stacked-jobs",
+    "cache-mark-on-last-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "List skills only as an index (name, description, path); a load_skill tool materializes one on demand, and rules forbid bulk-loading references or deep reference-chasing.",
+   "quote": "Avoid deep reference-chasing: prefer opening only files directly linked",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "point-of-use-reference-opened",
+    "skill-as-directives-tested-fresh",
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assemble sandbox instructions in a fixed order ending with a workspace tree (depth 3) capped at 5000 characters; on truncation tell the agent to explore with ls before relying on omitted paths.",
+   "quote": "MAX_MANIFEST_DESCRIPTION_CHARS = 5000",
+   "limits": null,
+   "candidates": [
+    "capped-workspace-map",
+    "head-tail-cut-before-judge",
+    "seed-workspace-from-committed-head",
+    "repair-batch-capped-marked-untrusted"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep agent instructions to stable role, workflow rules and success criteria; put one-off task specs and reference material in workspace files and do not restate tool docs the harness injects.",
+   "quote": "restating tool docs that built-in capabilities already inject",
+   "limits": null,
+   "candidates": [
+    "content-by-reference-in-traces",
+    "harness-text-in-user-role",
+    "stable-prefix-first-for-caching",
+    "reinjection-sized-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Forget memory by provenance: consolidated memories cite source rollout ids, so dropping a rollout removes only content it alone supported and keeps shared content.",
+   "quote": "If a `MEMORY.md` block contains both removed and retained rollouts, do not delete the whole",
+   "limits": null,
+   "candidates": [
+    "promote-memory-by-distinct-people",
+    "memory-entry-bound-to-transcript-digest",
+    "write-provenance-gate",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory consolidation should optimize for reducing future user steering, weight user messages and validation evidence over assistant proposals, and keep the source's searchable wording over smoother paraphrase.",
+   "quote": "Optimize for reducing future user steering and interruption, not just reducing future",
+   "limits": null,
+   "candidates": [
+    "one-writer-per-source-read-only-queries",
+    "detect-corrections-by-window-rules",
+    "harness-text-in-user-role",
+    "render-transcript-at-depth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory consolidator promotes procedures that recur more than once into skills that must carry triggers, inputs, procedure, verification and an efficiency plan.",
+   "quote": "A skill must be actionable: triggers + inputs + procedure + verification + efficiency plan.",
+   "limits": null,
+   "candidates": [
+    "skill-extraction-stop-questions",
+    "parent-sole-writer-promotes-scratch",
+    "long-policy-compliance-low",
+    "long-instruction-files-carry-conflicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool guardrails have three outcomes: allow, reject with a model-visible message while the run continues, or halt; checks run before an approval pause run again after approval to revalidate.",
+   "quote": "so time-sensitive checks are revalidated before execution.",
+   "limits": null,
+   "candidates": [
+    "three-outcome-tool-guardrail",
+    "typed-approval-subject",
+    "observe-only-guardrails-fail-closed-load",
+    "approve-repo-commands-by-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return tool failures to the model so the run can recover: timeouts return an error string, and unknown tool names produce an error output and re-run the model instead of raising.",
+   "quote": "return a timeout message to the model so it can recover.",
+   "limits": null,
+   "candidates": [
+    "refusal-apart-from-unknown-outcome",
+    "oversized-result-becomes-narrowing-error",
+    "truncation-specific-retry-message",
+    "lint-traces-for-mechanical-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate model-call retries by replay safety: never retry aborts or failures after user-visible streamed output; stateful requests depending on server-side conversation state fail closed by default.",
+   "quote": "Aborts, and failures that already emitted user-visible streamed output, are absolute",
+   "limits": null,
+   "candidates": [
+    "retry-model-node-not-turn",
+    "tool-side-retry-with-typed-reasons",
+    "retry-only-unsent-requests",
+    "crashes-never-forgiven-by-retry"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Defer large tool surfaces behind a tool-search tool and group them into small namespaces, ideally fewer than 10 functions, so only needed schemas enter context.",
+   "quote": "As a rule of thumb, keep each namespace fairly small, ideally fewer than 10 functions.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "first-request-size-across-harnesses",
+    "keep-ask-tool-out-of-deferral",
+    "long-output-to-file-not-truncated"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When the model writes programs that call tools, keep approval-sensitive or high-impact tools as direct calls so a person reviews each action before it becomes part of a larger program.",
+   "quote": "Approval-sensitive or high-impact tools are usually better kept as direct calls so a person can review each action before it becomes part of a larger program.",
+   "limits": null,
+   "candidates": [
+    "agent-writes-programs-over-tools",
+    "keep-a-reason-with-each-action",
+    "cadence-diff-reviewer",
+    "contrastive-spec-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Human approval pauses a run: tools declare needs_approval, pending calls surface as interruptions, the run serializes to state, is approved or rejected, and resumes later.",
+   "quote": "pause agent execution until a person approves or rejects sensitive tool calls.",
+   "limits": null,
+   "candidates": [
+    "outcome-classed-from-repo-state",
+    "verifier-holds-termination",
+    "timestamp-gap-overstates-tool-time",
+    "human-gate-step-with-replay-resume"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sticky always-approve decisions keyed by tool type and name can carry over to another agent's same-named tool with different permissions after handoff; use per-call approvals when executors differ.",
+   "quote": "an `always_approve=True` decision can apply to another agent's tool of the same type and name after a handoff, even when the executors or editors have different permissions.",
+   "limits": null,
+   "candidates": [
+    "count-repeat-calls-reset-on-mutation",
+    "guard-survives-runtime-change",
+    "loop-detector-read-wrong-argument-field",
+    "handoff-as-tool-span"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Persisted agent state is untrusted input: serialized run snapshots and stored conversation history are not authenticated, and edited history flows into the next agent run.",
+   "quote": "A schema check or a tool-call fingerprint does not authenticate a snapshot.",
+   "limits": null,
+   "candidates": [
+    "reserialized-reply-rewrote-cache",
+    "quantised-clock-keeps-card-byte-stable",
+    "anchors-never-enter-run-state",
+    "fresh-call-per-step-with-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize session writes and track a mutation generation so a pending automatic compaction is skipped if newer history arrived; low-latency apps compact manually between turns.",
+   "quote": "disable auto-compaction and call `run_compaction()` yourself between turns (or during idle time).",
+   "limits": null,
+   "candidates": [
+    "extractive-checkpoint-before-compaction",
+    "flag-done-work-listed-as-pending",
+    "compaction-summary-fixed-headings",
+    "fork-at-compaction-boundary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give conversation state one owner per run: reject combining client-side session persistence with server-managed continuation, since two history writers duplicate context.",
+   "quote": "Mixing client-managed replay or sessions with server-managed continuation can duplicate context unless the implementation explicitly reconciles both owners.",
+   "limits": null,
+   "candidates": [
+    "nameless-tool-deferral-searched-blind",
+    "carry-only-workspace-between-checkpoints",
+    "fresh-call-per-step-with-state",
+    "reserialized-reply-rewrote-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate two history hooks: one merges stored history with the new turn (trimmed old history is never re-persisted), another edits the final payload just before each model call.",
+   "quote": "Reordering or filtering old history therefore does not cause old session items to be saved again as fresh input.",
+   "limits": null,
+   "candidates": [
+    "count-tests-before-judge",
+    "evidence-preserving-truncation",
+    "standing-context-outside-history-or-rerendered",
+    "model-history-changed-only-where-content-enters"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use agents-as-tools for bounded subtasks where the caller keeps the conversation and the nested run has its own turn loop; use handoffs when routing is the workflow and the specialist owns the rest of the turn.",
+   "quote": "Use **agents as tools** when a specialist should help with a bounded subtask but should not take over the user-facing conversation.",
+   "limits": null,
+   "candidates": [
+    "one-conversation-per-turn",
+    "hide-tools-the-client-has",
+    "refusal-shaped-failure-not-drift",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choosing which tools an agent sees does not authorize the arguments the model picks; enforce authorization inside the tool or with guardrails and approvals.",
+   "quote": "they cannot authorize a model-generated argument or resource selection.",
+   "limits": null,
+   "candidates": [
+    "poka-yoke-tool-arguments",
+    "flag-hook-reading-wrong-field",
+    "validate-tool-args-return-errors",
+    "filter-tools-before-untrusted-input"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Default sandbox coding prompt: deeper AGENTS.md files win, do not re-read files after a patch, and cap formatting-fix iterations at 3.",
+   "quote": "Do not waste tokens by re-reading files after calling `apply_patch` on them.",
+   "limits": null,
+   "candidates": [
+    "test-loop-coverage-flat-after-ten",
+    "refuse-over-cap-not-truncate",
+    "editor-sees-only-plan-and-files",
+    "agents-patch-own-fix-errors"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Behavior changes go to an independent reviewer agent with no inherited implementer conversation and no hinted findings; capped at six reviewed revisions, then two after handoff feedback.",
+   "quote": "Launch one independent agent with no inherited implementer conversation (`fork_turns: \"none\"` when supported).",
+   "limits": null,
+   "candidates": [
+    "empty-findings-list-is-pass",
+    "review-whole-change-after-slices",
+    "other-vendor-reviewer-found-after-pass",
+    "diff-view-from-two-builds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Runtime probe skill sets repeat counts by decision weight (repeat-3 to screen, warm-up + repeat-10 for decision-grade latency) and requires a known-good control for suspected regressions.",
+   "quote": "Decision-grade latency or release recommendation: `warm-up + repeat-10`.",
+   "limits": null,
+   "candidates": [
+    "planted-injection-in-eval-fixture",
+    "rerun-on-known-good-commit",
+    "localized-skill-edits-fewer-regressions",
+    "round-trip-spec-grading"
+   ]
+  }
+ ]
+}

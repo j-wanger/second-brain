@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/open-telemetry__semantic-conventions-genai.md",
+ "in_scope": true,
+ "summary": "Repo study of the OpenTelemetry GenAI semantic conventions: span, event and metric specs for tracing LLM inference, agents, tools, memory and MCP.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent telemetry should not capture prompts, outputs and tool payloads by default (cost, regulation, access control); in production store content externally and record references on spans.",
+   "quote": "OpenTelemetry instrumentations SHOULD NOT capture them by default, but SHOULD",
+   "limits": null,
+   "candidates": [
+    "content-by-reference-in-traces",
+    "telemetry-schema-forbids-content",
+    "near-miss-negative-tasks",
+    "handoff-as-tool-span"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A single content-capture switch (NO_CONTENT default, SPAN_ONLY, EVENT_ONLY, SPAN_AND_EVENT) gates prompts, tool payloads, retrieval queries and memory records; invalid values fall back to no content.",
+   "quote": "If an unrecognized or invalid value is provided, instrumentations SHOULD default to `NO_CONTENT`.",
+   "limits": null,
+   "candidates": [
+    "telemetry-schema-forbids-content",
+    "recency-decay-collapsed-memory-recall",
+    "near-duplicates-crowd-semantic-retrieval",
+    "capture-hooks-spool-never-block"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Track token spend with counters that carry breakdowns (modality, cache read/write, reasoning) and per-call token size with one-observation-per-call histograms; splitting histograms by modality corrupts percentiles (example p95 200 vs actual 300).",
+   "quote": "so breakdowns like modality cannot go on the histogram without corrupting percentiles.",
+   "limits": null,
+   "candidates": [
+    "state-token-summing-rules",
+    "first-call-context-ledger-row",
+    "log-tokens-not-dollars",
+    "cold-turn-after-idle-cost-3x"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When a provider gives no per-modality token breakdown, record tokens under an explicit unknown bucket instead of guessing or dropping, so sums across providers equal the total.",
+   "quote": "Summing a counter across `gen_ai.token.modality` must equal the known total, even",
+   "limits": null,
+   "candidates": [
+    "normalize-usage-across-providers",
+    "token-total-floor-invariant",
+    "mixed-token-accounting-headline",
+    "cost-instrument-errors"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent traces distinguish remote from in-process agent invocation, record a handoff tool call as one agent-transfer span, and give skill loading its own tool-span refinement.",
+   "quote": "Describes a tool call that loads a skill into an agent's context.",
+   "limits": null,
+   "candidates": [
+    "handoff-as-tool-span",
+    "judge-only-rubric-skills",
+    "label-target-and-source",
+    "trace-only-what-happened"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-invocation metrics count only an agent's own inference and tool calls; sub-agent calls count on their own invocation so each counts once across the tree; retries count once; provider-side tools excluded.",
+   "quote": "calls made by sub-agents or transferred-to agents are recorded against",
+   "limits": null,
+   "candidates": [
+    "agents-tamper-with-own-traces",
+    "retry-model-node-not-turn",
+    "balance-variants-by-invocation-count",
+    "skill-read-from-trace"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Propagate trace context for MCP calls inside each JSON-RPC message's params._meta, not the transport, since one MCP request can span several HTTP requests and vice versa.",
+   "quote": "MCP and underlying transport (such as HTTP) contexts are independent. One MCP",
+   "limits": null,
+   "candidates": [
+    "retry-only-unsent-requests",
+    "agent-rpc-over-pipes",
+    "label-trace-records-exact-or-inferred",
+    "nudge-then-stop-on-empty-rounds"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Record evaluation results (evaluator name, score, label, explanation) as an event parented to the span of the evaluated GenAI operation, falling back to response ID.",
+   "quote": "This event captures the result of evaluating GenAI output for quality, accuracy, or other characteristics.",
+   "limits": null,
+   "candidates": [
+    "trace-only-what-happened",
+    "rederive-flags-at-read",
+    "candidate-case-cards",
+    "hide-the-evaluated-design"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instrument each operation only at the layer that owns it: a library delegating to another instrumentable library does not instrument that call; a client that only returns tool calls emits no tool spans.",
+   "quote": "library A delegates an operation to another (also instrumentable) library B, do",
+   "limits": null,
+   "candidates": [
+    "read-set-from-tool-logs",
+    "request-id-idempotent-retry",
+    "tool-fixes-helped-weak-model-only",
+    "subagents-as-child-sessions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Conformance runs of reference scenarios against mock servers show thin agent-level telemetry: memory spans only from aws-bedrock-agentcore and google-adk, plan spans only from crewai and langchain, per-invocation call metrics only adk_a2a and google-adk.",
+   "quote": "| [Memory](reports/memory-span.md) | aws-bedrock-agentcore, google-adk |",
+   "limits": "Coverage reflects one small reference scenario per library run against a local mock server, not full library capabilities; no trial counts or versions stated.",
+   "candidates": [
+    "instrumentation-conformance-scenarios",
+    "five-agent-pipeline-unstable-one-call-enough",
+    "trace-only-what-happened",
+    "handoff-as-tool-span"
+   ]
+  }
+ ]
+}

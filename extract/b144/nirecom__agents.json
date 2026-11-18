@@ -1,0 +1,367 @@
+{
+ "source": "sources/repos/nirecom__agents.md",
+ "in_scope": true,
+ "summary": "Repo study of a Claude Code and Copilot harness that encodes a development workflow as a hook-enforced per-session state machine, with cross-provider plan-review loops and a persistent concern ledger.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Encode the agent's process as a state machine the model queries for its next step; a pre-tool hook blocks commit until every required step is complete or explicitly skipped with a reason.",
+   "quote": "Most agent frameworks rely on the model to remember process steps. This framework encodes",
+   "limits": null,
+   "candidates": [
+    "commit-blocked-until-steps-settled",
+    "commit-hook-fails-with-prompt",
+    "keep-a-reason-with-each-action",
+    "hooks-leave-no-background-holder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook detects when the agent stops while the workflow state still says a step is pending, blocks the stop to auto-resume it, and keeps an exemption table for legitimate pauses.",
+   "quote": "// Fires when Claude stops despite next-step returning ACTION=invoke (workflow step pending).",
+   "limits": null,
+   "candidates": [
+    "resume-reruns-only-unfinished-steps",
+    "hold-input-while-work-pending",
+    "human-gate-step-with-replay-resume",
+    "block-stop-on-open-todos"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Step-completion markers are echo sentinels; the user-verification sentinel needs a permission prompt so the model cannot self-mark it, and a hook blocks subagents from emitting any sentinel.",
+   "quote": "subagent cannot emit WORKFLOW sentinels — sentinels are reserved for the orchestrator (main conversation)",
+   "limits": null,
+   "candidates": [
+    "commit-blocked-until-steps-settled",
+    "protected-regions-in-evolved-text",
+    "lost-result-sentinel",
+    "compaction-quotes-limits-and-scope"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When tracking review findings across rounds, prefer identity rules whose failure is visible: a wrong merge of two concerns is silent and permanent, a missed merge is visible and cheap, so bind only on declared identity, never similarity.",
+   "quote": "A wrong bind is silent and permanent: it stamps one concern's history, severity, and round span onto different text, and no later round can detect that it happened.",
+   "limits": null,
+   "candidates": [
+    "one-clean-review-round-not-converged",
+    "fix-rounds-breed-next-findings",
+    "ground-truth-from-human-confirmed-bugs",
+    "find-missed-round-traded-noise-for-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A concern ledger gives each reviewer finding a stable ID across rounds; a finding binds to an existing ID only if the reviewer names it or a frozen 8 hex discriminator over case-folded, token-sorted text matches exactly.",
+   "quote": "The ledger binds a report to an existing ID on exactly two grounds: the producer named the ID, or the concern's frozen discriminator — a hash of its case-folded, token-sorted text — matches exactly.",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "maintainer-only-instruction-comments",
+    "carry-findings-by-stable-id",
+    "search-output-folds-by-result-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A concern a reviewer stopped mentioning is marked resolved only if every producer's round was complete (weaker of self-reported execution and parser readability); otherwise it stays open and flagged stale, since absence may mean not examined.",
+   "quote": "A producer that claims a clean sweep but emits an unreadable report is not complete.",
+   "limits": null,
+   "candidates": [
+    "every-item-answered-check",
+    "resolve-only-on-complete-new-run",
+    "findings-only-scoring-understated-reviewer",
+    "flake-entry-links-went-stale"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under concurrent tool calls Claude Code cancelled slow pre-tool hooks, silently dropping denies; worst ordinary decision about 2.0 s rose to about 8.7 s with 7 parallel sessions, so hooks ask after 10 s, before the 15 s kill.",
+   "quote": "Background: under concurrent tool calls Claude Code cancelled slow hooks at their `timeout`, so a deny silently vanished and an allow turned into a permission dialog.",
+   "limits": "margin before kill is estimated; the original dialog could not be reproduced on the final code; single maintainer's machines",
+   "candidates": [
+    "guard-first-skill-read",
+    "append-jsonl-not-rewrite-array",
+    "hooks-failed-silently-despite-tests",
+    "strongest-verdict-wins"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A post-tool hook scans fetched web content for prompt-injection signals with regexes, blocking high-confidence patterns such as chat-template tags and override phrases, warning on role tags and long base64 blobs, failing open on parse errors.",
+   "quote": "// Claude Code PostToolUse hook: scan WebFetch results for prompt injection signals.",
+   "limits": null,
+   "candidates": [
+    "dispatch-hook-nudges-lean-subagent",
+    "secret-detector-chain-with-severity",
+    "label-sections-flag-injection-phrases",
+    "token-waterfall-waste-patterns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Shell output is compressed by an external tool to cut input tokens, but the harness's own workflow plumbing is always exempt so control signals reach the model at full fidelity. (unmeasured)",
+   "quote": "unconditionally (`isAgentsEmit` guard). This ensures workflow-critical plumbing",
+   "limits": null,
+   "candidates": [
+    "exempt-retrieval-output-from-collapse",
+    "byte-savings-not-dollar-savings",
+    "reinjection-sized-to-harness",
+    "compressor-saved-on-small-model-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-review after a code change sends the reviewer only changed tests plus tests covering changed files, falling back to a full review when no manifest exists or the delta exceeds 50% of staged tests.",
+   "quote": "it falls back to a full review when no manifest exists, an implementation change has no covering test, the header map is unavailable, or the delta exceeds 50% of the staged tests.",
+   "limits": null,
+   "candidates": [
+    "code-gate-before-model-review",
+    "stale-if-source-newer-than-generation",
+    "re-review-findings-need-disposition",
+    "patch-cuts-point-to-the-rest"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cross-provider adversarial planning: one model drafts and another provider's model reviews turn by turn until both agree, with a same-provider reviewer as visible fallback. (unmeasured)",
+   "quote": "The blind spots one model carries, the other catches.",
+   "limits": null,
+   "candidates": [
+    "cross-provider-review-hit-rate",
+    "cross-model-pair-union-beat-same-model-pair",
+    "convert-history-for-destination-provider",
+    "scan-archives-for-model-fallback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Outline planning stays at direction level, 2–3 mutually exclusive approaches with no file paths or step sequences, before a detailed plan is written. (unmeasured)",
+   "quote": "2–3 mutually-exclusive high-level directions (file paths and step sequences explicitly",
+   "limits": null,
+   "candidates": [
+    "inject-the-active-plan-phase",
+    "extract-interface-by-outline",
+    "strip-control-chars-before-pasting",
+    "skip-unchanged-injected-view"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Workflow judgments go first to a cheap typed classifier; only answers below a per-direction confidence threshold go to the LLM judge (skipping a stage needs 0.9, running 0.7), and any failure resolves to the costlier-but-safe side.",
+   "quote": "**Fail-safe direction**: any failure resolves to the costlier-but-safe side —",
+   "limits": null,
+   "candidates": [
+    "judge-returns-verdict-workflow-acts",
+    "route-fails-closed-to-capable",
+    "cheap-stage-then-reasoning-on-flags",
+    "per-criterion-hard-threshold"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A cheap classifier replaced an LLM judge only after a shadow period in which it answered alongside, the LLM's answer was used and agreement was logged; shadow mode remains a data-only rollback. (unmeasured)",
+   "quote": "A shadow period (#2460, under #2457) collected the agreement data",
+   "limits": null,
+   "candidates": [
+    "shadow-then-rollback",
+    "decision-point-off-shadow-active",
+    "redact-flagged-tool-output",
+    "judge-labels-cross-checked-by-lexical-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A circuit breaker on an external classifier splits failures by cause: transport failures share one scope across all call points, bad responses get a per-point scope; 3 consecutive failures open it for 600000 ms, then one trial call.",
+   "quote": "counts in a scope of its own per point, so one point's bad answers never",
+   "limits": null,
+   "candidates": [
+    "advisory-call-breaker-never-blocks",
+    "tool-error-circuit-breaker",
+    "provider-failover-breaker",
+    "no-progress-circuit-breaker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split complexity judgment into signals and routing: the LLM judge may emit only signal IDs, never a level; code maps signals to a model tier per stage, computes countable signals itself, and routes unknown output to the high tier.",
+   "quote": "Emit the signals you observe; never emit a level.",
+   "limits": null,
+   "candidates": [
+    "route-fails-closed-to-capable",
+    "quote-bound-judgment",
+    "judge-matches-code-scores",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope instruction rules by who needs them: rules one skill needs are kept out of automatic injection and read explicitly by that skill, because unconditional rules cost context in every session; a live-loader test confirmed suppression.",
+   "quote": "Unconditional injection is not free: every such rule consumes context in sessions that",
+   "limits": null,
+   "candidates": [
+    "separate-fields-for-injected-guidance",
+    "hook-injection-silent-no-op",
+    "skill-loop-no-better-than-one-shot",
+    "fewer-registered-skills-cut-always-on-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Because general-purpose subagents do not inherit injected rules, a pre-tool hook on subagent dispatch appends a canonical directive to every dispatch prompt telling the subagent to read the shell-command rule.",
+   "quote": "**General-purpose dispatch**",
+   "limits": null,
+   "candidates": [
+    "dispatch-hook-nudges-lean-subagent",
+    "restricted-agents-cannot-launch-agents",
+    "subagent-inherited-context-131k-vs-7k",
+    "allow-rules-exclude-shell-chains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a supervisor reviewer an assembled input instead of the raw transcript, which exceeded the 1,048,576-character limit: user utterances from the whole session, actions only since a cursor; over-limit input fails rather than truncates.",
+   "quote": "rather than truncating: a truncated input would look like a complete review.",
+   "limits": null,
+   "candidates": [
+    "assert-the-whole-assembled-prompt",
+    "once-per-session-map-under-hook-cap",
+    "graded-fallback-output-cap",
+    "overwrite-only-shared-memory-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A periodic reviewer's transcript cursor advances only when the review succeeds, so a failed or skipped run re-reviews the same range: duplication is preferred over a blind spot.",
+   "quote": "A failed or skipped run leaves it in place, so the next run re-reviews the same range — duplication is preferred over a blind spot.",
+   "limits": null,
+   "candidates": [
+    "structured-output-tool-failed-healthy-reviews",
+    "failed-review-calls-scored-as-clean",
+    "reviewer-repo-and-data-access-caught-more",
+    "stop-decision-in-tested-transition-table"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A model-written progress note given to a reviewer must be labelled as the model's own record, not evidence, and checked against observed actions, never the reverse.",
+   "quote": "Its heading line says the model wrote it and it is not evidence: the reviewer checks it against the actions, never the other way round.",
+   "limits": null,
+   "candidates": [
+    "label-trace-records-exact-or-inferred",
+    "count-ungrounded-lesson-claims",
+    "hidden-permission-ledger",
+    "diff-text-is-never-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Carry knowledge across compaction and sessions in two channels: hooks append machine-written handoff records to a state file the model cannot write, while the model rewrites a progress file of current state, decisions and rejected approaches.",
+   "quote": "The state root also stays out of the model's reach: `placement-guard.js` refuses direct writes there, so a misbehaving session cannot rewrite its own gate blocks or audit verdicts.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "append-extracted-ids-to-summary",
+    "auto-record-writes-constant-outcome",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When resuming an interrupted session, write the old transcript tail to a capped file and have a subagent summarize it in at most 15 lines, so the raw transcript never enters the resuming context.",
+   "quote": "The CLI never reads the tail into this conversation — it writes a capped file and returns only the path, so the raw transcript stays out of the resuming session's context.",
+   "limits": null,
+   "candidates": [
+    "synthesizer-keeps-reviewer-output-from-root",
+    "summarize-tool-output-in-side-call",
+    "summarize-retrieved-memory-against-task",
+    "model-writes-parallel-grep-commands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap plan and test review loops at 2 rounds plus 1 extension (3 maximum); a reviewer concern tagged as an upstream inconsistency pauses the loop for a user decision instead of letting the downstream planner settle it.",
+   "quote": "A downstream plan step never settles such a concern alone, so the loop pauses for the user's decision.",
+   "limits": null,
+   "candidates": [
+    "branch-arms-from-frozen-draft",
+    "decision-complete-plan",
+    "review-fix-loop-carries-open-findings",
+    "review-rounds-bounded-by-arithmetic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scan outbound text for private information at every exit; because hooks see only the literal shell command, wrapper scripts that call the forge CLI must scan themselves and treat warnings as blocks.",
+   "quote": "The hook inspects only the literal Bash-tool command string, never what a subprocess does internally.",
+   "limits": null,
+   "candidates": [
+    "logged-command-wrapper",
+    "promote-actions-the-harness-must-see",
+    "fact-forcing-first-touch-gate",
+    "exit-status-not-stderr-text"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Subagent dispatch defaults to parallel in one message; serial dispatch must state its dependency, and an unsure shared target is treated as dependent. (unmeasured)",
+   "quote": "Unsure whether a target is shared → treat as dependent, use SC-S.",
+   "limits": null,
+   "candidates": [
+    "concurrent-agents-conflict-through-reads",
+    "grade-dispatch-from-host-logs",
+    "change-coupling-from-log",
+    "synthesizer-keeps-reviewer-output-from-root"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt files follow style rules: imperative one-line directives, procedures over 3 steps moved into CLIs, at most 2 examples per concept, and every absolute claim backed by the gate that enforces it. (unmeasured)",
+   "quote": "Back every absolute claim (`unconditionally`, `always`, `regardless of`) with the gate or hook that guarantees it, or state the condition it holds under.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-edit-rules",
+    "do-directives-hurt-strong-agent",
+    "examples-obey-their-rules",
+    "general-rule-reflection-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Findings unrelated to the current task are filed as issues immediately rather than deferred, because anything held only in session context is lost when the session ends. (unmeasured)",
+   "quote": "Defer the implementation to a separate session; never defer the filing itself. A finding that exists only in this session's context is lost when the session ends.",
+   "limits": null,
+   "candidates": [
+    "caused-defects-never-deferred",
+    "hook-injection-silent-no-op",
+    "bot-label-missing-from-most-bot-issues",
+    "distractor-probe"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent escalates to the user only when its tool path is blocked, never repeats the same ask, and bundles 2 or more dependent non-destructive steps into one script. (unmeasured)",
+   "quote": "Do NOT repeat the same ask. If repetition seems needed, find a different approach — not a re-packaging of the same blocked action.",
+   "limits": null,
+   "candidates": [
+    "denial-points-to-proposal-channel",
+    "bounded-ask-user-questionnaire",
+    "sidecar-fingerprint-stop-after-three",
+    "stop-on-repeated-failure-signature"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A decomposition rubric scores five structural signals; 2 or more proposes splitting the task, never without user confirmation, and ambiguity fails toward the smaller scope. (unmeasured)",
+   "quote": "Parse failure or ambiguous context → `wf-code` (fail toward smaller scope)",
+   "limits": null,
+   "candidates": [
+    "declarative-structural-checks",
+    "state-check-half-judge-half-strict-pass",
+    "screen-for-discriminative-tasks",
+    "protect-code-from-compression"
+   ]
+  }
+ ]
+}

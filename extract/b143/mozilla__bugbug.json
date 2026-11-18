@@ -1,0 +1,164 @@
+{
+ "source": "sources/repos/mozilla__bugbug.md",
+ "in_scope": true,
+ "summary": "Study of Mozilla's bugbug repo: classic Bugzilla ML plus Hackbot, a platform running Claude-based agents in containers whose write effects are recorded during the run and applied afterwards.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Agents never mutate external systems mid-run: write tools only record intents, which a trusted service applies after the run is known good, one action at a time, never reapplying an applied row.",
+   "quote": "it runs. It calls a tool that **records what it intends to do**; hackbot-api performs it",
+   "limits": null,
+   "candidates": [
+    "replay-fixtures-namespaced-per-run",
+    "privileged-writer-applies-packaged-edits",
+    "planted-injection-in-eval-fixture",
+    "first-call-context-ledger-row",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer several narrow write tools, each taking only its own parameters, over one tool with mode flags, so a wrong optional argument cannot turn an update into a create.",
+   "quote": "parameters its own case needs, so a model cannot create a revision when it meant to update",
+   "limits": null,
+   "candidates": [
+    "min-over-probes-graded-thresholds",
+    "memory-write-cites-user-turn",
+    "agent-writes-programs-over-tools",
+    "lift-shared-slot-rules-to-global",
+    "code-mode-meta-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give write-action tools only to the fix stage of a two-stage agent; the read-only analysis stage cannot submit anything before a verified fix exists.",
+   "quote": "# submit anything before there is a verified fix.",
+   "limits": null,
+   "candidates": [
+    "model-writes-only-what-tools-cannot-capture",
+    "catalog-plus-named-query-tools",
+    "plan-then-validate-names",
+    "curator-agent-edits-live-store",
+    "solver-checked-tool-ordering"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two-stage agents: a read-only analysis stage reaches a verdict, a fix stage runs only if warranted, often on a different model, keeping 'nothing to fix' outcomes cheap. (unmeasured)",
+   "quote": "then a fix stage that only runs if the verdict warrants it. The two stages often use",
+   "limits": null,
+   "candidates": [
+    "head-tail-clip-with-marker",
+    "usage-counts-pick-on-request",
+    "rotated-order-audit-runs-merged",
+    "summary-compaction-with-window-fallback",
+    "population-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-to-agent chaining is a recorded action limited to a code-declared allowlist; any other agent name is refused with a tool error listing the allowed names.",
+   "quote": "f\"{agent!r} cannot be started from this run; allowed: \"",
+   "limits": null,
+   "candidates": [
+    "dependency-allowlist-diff",
+    "hook-crash-denies-timeout-allows",
+    "revalidate-schema-output-before-write",
+    "hide-unusable-choices-from-model",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent container treated as least-trusted component: no durable credentials, keys held by a loopback broker exposing read-only servers, all writes via the recorded-actions path. (unmeasured)",
+   "quote": "The central constraint: **an agent container is the least trusted component in the system.**",
+   "limits": null,
+   "candidates": [
+    "internal-network-key-gateway",
+    "rubric-trusted-self-report-audit",
+    "match-rules-on-normalized-path",
+    "hardened-container-flags",
+    "keyless-agent-budget-gateway"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool's docstring and parameter descriptions are the prompt for that tool; derive the model-visible schema from the function itself so description and code cannot drift.",
+   "quote": "for that tool. They are worth writing carefully — they are what the model reads to decide",
+   "limits": null,
+   "candidates": [
+    "deterministic-tool-description-smells",
+    "five-pattern-tool-descriptions",
+    "six-part-tool-description-rubric",
+    "code-grounding-moved-only-parameter-scores",
+    "tool-description-for-a-new-hire"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-action placeholders resolve at apply time; an unresolvable placeholder is left as-is and logged so the action fails with a readable error instead of posting mangled text.",
+   "quote": "An unresolvable placeholder is **left as-is and logged**, rather than raising. The action",
+   "limits": null,
+   "candidates": [
+    "unique-substitution-placeholders",
+    "neutralize-action-keywords-in-model-text",
+    "skipped-malformed-input-read-clean",
+    "plant-only-where-reached",
+    "provider-errors-fail-the-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject code-review context by path-matching rules, preceded by a manifest recording each item's source, matched rules, trust reason, byte count and SHA-256 digest.",
+   "quote": "manifest excludes the body text and records each item's name, source, source",
+   "limits": null,
+   "candidates": [
+    "attested-plan-injection",
+    "ignore-pinned-to-content-hash",
+    "trust-profile-by-source-class",
+    "environment-reference-hash",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An eval skips examples whose landed fix predates the latest training cutoff among the models used, to avoid training-data contamination.",
+   "quote": "The harness skips examples whose fix",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "post-cutoff-scores-dropped",
+    "benchmark-contamination",
+    "localization-gap-shrank-on-fresh-issues",
+    "bootstrap-demos-from-passing-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter generated review comments with an LLM pass that drops praise, restatement and 'ensure it exists' asks, then score precision/recall split by retained vs excluded comments.",
+   "quote": "- ask if changes are intentional or ask to ensure things exist.",
+   "limits": null,
+   "candidates": [
+    "review-filter-traded-recall",
+    "judge-filtered-review-rejections-trivial-or-wrong",
+    "drop-items-passable-by-transcription",
+    "agent-review-precise-pipeline-broad",
+    "code-only-review-flooded-reports"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An unattended-run prompt tells the agent nobody can answer and gives rules to keep huge outputs out of context: never read whole CI logs, read windows clipped in width. (unmeasured)",
+   "quote": "- Never read or cat a whole CI log; they run to six figures of lines. Read a window",
+   "limits": null,
+   "candidates": [
+    "deterministic-log-shaping",
+    "admit-context-by-whole-block",
+    "restraint-needs-a-missing-permission",
+    "retry-model-node-not-turn",
+    "inline-memory-head-tail-over-budget"
+   ]
+  }
+ ],
+ "none_reason": null
+}

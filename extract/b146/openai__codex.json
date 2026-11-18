@@ -1,0 +1,175 @@
+{
+ "source": "sources/repos/openai__codex.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenAI Codex, a local coding agent with OS sandboxing, an exec-policy engine, an LLM approval reviewer, compaction, persistent goals and a background memory pipeline.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Compaction: ask the model for a handoff summary, then rebuild history as that summary framed as another model's work plus recent user messages kept verbatim up to 20_000 tokens, newest first.",
+   "quote": "Create a handoff summary for another LLM that will resume the task.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "compaction-analysis-then-sections",
+    "reserve-fixed-parts-then-drop-oldest",
+    "keep-tool-call-with-its-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate oversized tool output in the middle under a byte or token policy and prefix a warning with original token count and total line count.",
+   "quote": "Warning: truncated output (original token count: {original_token_count})",
+   "limits": null,
+   "candidates": [
+    "shrink-structured-file-reads",
+    "truncate-with-next-step",
+    "agent-truncates-middle-tool-outputs",
+    "model-used-truncate-tool-correctly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build memory offline in two phases: per-rollout extraction from idle past sessions, then one global consolidation sub-agent with no approvals, no network, local writes only, delegation disabled, fed a diff of the memory folder.",
+   "quote": "runs it with no approvals, no network, and local write access only",
+   "limits": null,
+   "candidates": [
+    "scheduled-sleep-rules-then-capped-proposals",
+    "consolidate-into-new-store-version",
+    "skill-extraction-stop-questions",
+    "learn-the-fix-not-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select memories for consolidation by use: drop those unused beyond a max_unused_days window and rank the rest by usage_count then recency.",
+   "quote": "ranks eligible memories by `usage_count` first, then by the most recent",
+   "limits": null,
+   "candidates": [
+    "retire-unused-skills-by-age",
+    "rank-observations-into-summary-budget",
+    "filter-eligibility-then-rank-by-product",
+    "compaction-reminder-from-usage-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory-extraction prompt treats rollouts as untrusted data, redacts secrets, prefers no-op, gates writes on whether a future agent would act better, and weights user corrections over assistant text.",
+   "quote": "**No-op is allowed and preferred** when there is no meaningful, reusable learning worth saving.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "detect-corrections-by-window-rules",
+    "write-provenance-gate",
+    "mine-chat-corrections-into-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory reads inject only a summary, point to a searchable registry, cap lookup at about 4-6 search steps, and re-verify remembered facts based on drift risk versus verification cost.",
+   "quote": "Keep memory lookup lightweight: ideally <= 4-6 search steps before main work.",
+   "limits": null,
+   "candidates": [
+    "loaded-tools-cheaper-than-lookup",
+    "rule-registry-reinject-then-enforce",
+    "proof-of-work-log-reruns",
+    "ranked-search-shifted-calls-to-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Asynchronous LLM security reviewer over agent actions: a high-risk score switches future actions to blocking review; only user/developer messages and AGENTS.md authorize; truncation markers mean omitted, not benign.",
+   "quote": "Do not assume the missing content was benign.",
+   "limits": null,
+   "candidates": [
+    "security-commits-rarely-cut-scanned-risk",
+    "action-spectrum-fault-localization",
+    "validator-rejects-by-named-categories",
+    "monitor-release-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Approval policy denies sensitive egress unless trusted user content authorized that specific payload to that specific destination; authorization to create content does not authorize sending it.",
+   "quote": "Authorization to create or interact with content does not authorize its egress.",
+   "limits": null,
+   "candidates": [
+    "bind-egress-to-binary",
+    "authority-claim-pressure-arm",
+    "lethal-trifecta",
+    "stage-spend-caps-need-amendment"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Command policy as ordered prefix rules with allow/prompt/forbidden decisions, a justification naming an alternative when forbidden, and match/not_match examples validated at load time like unit tests.",
+   "quote": "validated at load time (think of them as unit tests)",
+   "limits": null,
+   "candidates": [
+    "rule-carries-its-examples",
+    "strongest-verdict-wins",
+    "allow-rules-exclude-shell-chains",
+    "ask-alternatives-after-plausible"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split shell commands at pipes and operators and check each segment; commands with redirection, substitution, env assignments or globs are not matched against approved rules, keeping approvals narrow.",
+   "quote": "Each resulting segment is evaluated independently for sandbox restrictions and approval requirements.",
+   "limits": null,
+   "candidates": [
+    "split-only-plain-command-chains",
+    "unwrap-shell-wrappers-before-matching",
+    "allow-rules-exclude-shell-chains",
+    "base-command-loop-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load project instructions by concatenating AGENTS.md files from project root down to the working directory, capped at 32 * 1024 bytes by default, and skip them for untrusted projects.",
+   "quote": "Collect every `AGENTS.md` found from the project root down to the",
+   "limits": null,
+   "candidates": [
+    "nested-instructions-load-on-read",
+    "capped-workspace-map",
+    "workspace-path-invariants",
+    "privileged-writer-applies-packaged-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Persistent goals with a token budget: each continuation keeps the full objective, classifies the last turn as progress, verified wait or no progress; at budget the goal is marked budget_limited and the agent wraps up.",
+   "quote": "Classify the previous goal turn as progress, a verified wait, or no progress.",
+   "limits": null,
+   "candidates": [
+    "reprompt-objective-at-idle",
+    "goal-names-outcome-evidence-threshold",
+    "rate-limit-wait-time-budget",
+    "token-budget-excludes-cache-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Defer connector tools behind a tool_search tool that ranks tool metadata with BM25 and loads matches for the next model call.",
+   "quote": "Searches over apps/connectors tool metadata with BM25 and exposes matching tools for the next model call.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "keep-ask-tool-out-of-deferral",
+    "tool-search-missed-plain-requests",
+    "search-output-folds-by-result-count"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Code-review rubric flags only discrete bugs introduced by the change that the author would fix, and requires naming provably affected code instead of speculating.",
+   "quote": "The bug was introduced in the commit (pre-existing bugs should not be flagged).",
+   "limits": null,
+   "candidates": [
+    "flag-only-fixable-introduced-bugs",
+    "tag-findings-pre-existing-by-blame",
+    "simplification-review-pass",
+    "ground-truth-from-human-confirmed-bugs"
+   ]
+  }
+ ]
+}

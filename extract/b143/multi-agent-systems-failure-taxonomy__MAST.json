@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/multi-agent-systems-failure-taxonomy__MAST.md",
+ "in_scope": true,
+ "summary": "Study of the MAST repo for 'Why Do Multi-Agent Systems Fail?': a failure taxonomy for multi-agent LLM systems, definitions, sample traces and an LLM-as-judge labelling notebook; no paper numbers in repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "LLM judge for agent traces: one prompt holds the whole trace, all failure-mode definitions and few-shot examples, asks yes/no per mode plus task success, and allows a mode only if the judge cites an example from the trace.",
+   "quote": "Only mark a failure mode if you can provide an example of it in the trace, and specify that in your summary at the end",
+   "limits": null,
+   "candidates": [
+    "more-prompt-context-barely-moved-mutants",
+    "general-rule-reflection-prompt",
+    "bootstrap-demos-from-passing-traces",
+    "trace-guided-differential-test-prompt",
+    "three-attribution-judge-protocols"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When trace plus few-shot examples exceed the judge's input limit, truncate the trace from the end so the examples always fit, keeping the trace head.",
+   "quote": "full_trace_list[i] = full_trace_list[i][:1048570 - len(examples)]",
+   "limits": null,
+   "candidates": [
+    "bootstrap-demos-from-passing-traces",
+    "format-reminder-at-tail-if-room",
+    "cap-persisted-output-head-tail",
+    "head-tail-clip-with-marker",
+    "chunk-runs-by-whole-transcript"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A judge-output parser that silently records 'no' when no format matches biases unparseable judgments toward under-reporting failures. (unmeasured)",
+   "quote": "# If all attempts fail, default to 'no'",
+   "limits": null,
+   "candidates": [
+    "parser-excerpt-plus-saved-output",
+    "verdict-parser-grew-per-format",
+    "skills-fix-execution-not-logic",
+    "discard-malformed-output-rerun",
+    "unparseable-label-is-a-state"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent failures grouped into specification, inter-agent coordination and verification failures, e.g. step repetition, lost history, information withholding, ignoring other agents, action-reasoning mismatch. (unmeasured)",
+   "quote": "This error occurs when an agent or group of agents possesses critical information but fails to share it promptly or effectively with other agents or system components that rely upon this information for their operations.",
+   "limits": null,
+   "candidates": [
+    "mast-failure-mode-shares",
+    "judges-name-symptom-not-cause",
+    "shared-work-view-carries-coordination",
+    "dropped-reasoning-broke-tool-format",
+    "bugfix-reasoning-skips-verification"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verifier that exists but checks only superficially is its own failure class; verification matters most where outputs are checkable by the system itself without a human.",
+   "quote": "Verification is particularly critical in cases where tasks or outputs are readily verifiable by the system itself without human intervention.",
+   "limits": null,
+   "candidates": [
+    "turn-level-opportunity-verifier",
+    "skills-fix-execution-not-logic",
+    "verifier-ablation-trace-mattered-most",
+    "remove-finding-only-on-refutation",
+    "verifier-termination-gain-model-dependent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An orchestrator needs an explicit path for 'worker cannot proceed': a proxy that keeps replying 'Continue' to an agent lacking information burns turns instead of supplying it or terminating.",
+   "quote": "The mathproxyagent either needs to provide the necessary information or acknowledge that it does not have it, thereby appropriately terminating the interaction rather than repeating instructions unnecessarily.",
+   "limits": null,
+   "candidates": [
+    "model-traffic-intermediary-is-a-party",
+    "spawn-latency-mostly-model-turns",
+    "step-saved-with-event-stateless-workers",
+    "question-steered-agent-passed-reference",
+    "egress-proxy-injects-credentials"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The judge prompt and the definitions file number two verification failure codes oppositely, so per-code judge counts and definitions do not line up. (unmeasured)",
+   "quote": "3.2 Weak Verification:",
+   "limits": null,
+   "candidates": [
+    "pin-one-metric-definition",
+    "judge-codes-from-dataset-taxonomy",
+    "test-frame-error-lines",
+    "anchored-review-comments-follow-up",
+    "quote-locates-line"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/noahshinn__reflexion.md",
+ "in_scope": true,
+ "summary": "Repo study of the Reflexion paper code and run logs: after a failed attempt the agent writes a verbal self-reflection kept in episodic memory and fed into its next try.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent can improve across retries without weight updates by turning failure feedback into a short natural-language diagnosis and plan, stored and fed into the next attempt.",
+   "quote": "Your goal is to write a few sentences to explain why your implementation is wrong as indicated by the tests. You will need this as a hint when you try again later.",
+   "limits": null,
+   "candidates": [
+    "cluster-plans-for-diversity",
+    "reflection-beats-rl-rollouts",
+    "verbal-reflection-on-failure",
+    "user-reactions-as-labels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "HotPotQA ReAct agent on 100 sampled questions: without reflection, 34 correct in each of 5 trials; with Reflexion, 32 correct in trial 1, 51 after 5 trials and 53 after 7.",
+   "quote": "Trial summary: Correct: 51, Incorrect: 35, Halted: 13",
+   "limits": "one random sample of 100 questions, one run per configuration; model not recorded in logs (code default gpt-3.5-turbo); retries only on questions judged wrong against the answer key, so the success signal is an oracle.",
+   "candidates": [
+    "skill-library-agent-beat-baselines",
+    "single-trial-reads-reversed",
+    "large-reflection-batch-lossy",
+    "no-pass-without-deciding-fact"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "HotPotQA CoT with context: raw last attempt fed back went 62 to 66 correct, self-reflections 61 to 75 over 8 trials. Without context: base 32 to 33, last attempt 32 to 38, reflexion 32 to 40, both 31 to 35.",
+   "quote": "Trial summary: Correct: 75, Incorrect: 25",
+   "limits": "same 100-question sample, single run each, trial counts differ between configurations (5 to 8); correctness judged against the answer key.",
+   "candidates": [
+    "revised-reflections-grew",
+    "repair-feedback-loop-more-fixes",
+    "one-prompt-overstated-nine-prompt-mean",
+    "verbal-reflection-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound reflection memory: only the 3 most recent reflections for a task are passed into the next attempt and into the next reflection prompt; runs use 10 trials.",
+   "quote": "memory: List[str] = env['memory'][-3:]",
+   "limits": null,
+   "candidates": [
+    "bounded-recent-memory",
+    "large-reflection-batch-lossy",
+    "hierarchical-reflection-groups",
+    "gate-writes-by-expected-lifespan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit previous-trial traces to 1600 tokens by replacing the largest tool observations first with a placeholder, keeping thought and action lines; the agent also halts when its prompt exceeds 3896 tokens.",
+   "quote": "lines[ind] = largest_observation.split(':')[0] + ': [truncated wikipedia excerpt]'",
+   "limits": null,
+   "candidates": [
+    "condense-longest-thoughts-for-judge",
+    "list-what-was-cut",
+    "collapse-old-observations",
+    "one-thought-many-budgets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For code, the agent writes its own unit tests (syntax-checked, randomly sampled), iterates reflect-and-rewrite against them, and checks hidden tests only when internal tests pass or the last iteration is reached.",
+   "quote": "if is_passing or cur_iter == max_iters - 1:",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "sample-one-trial-replay-witness",
+    "unit-tests-missed-tool-change-bug",
+    "green-run-asks-if-tests-enough"
+   ]
+  }
+ ]
+}

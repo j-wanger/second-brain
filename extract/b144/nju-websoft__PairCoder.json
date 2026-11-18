@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/nju-websoft__PairCoder.md",
+ "in_scope": true,
+ "summary": "Repo study of PairCoder (ASE 2024), a two-agent code generator where a Navigator plans and redirects and a Driver writes, tests and fixes code; no numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Planner/executor split on every repair: after a static-analysis or test failure, a navigator agent diagnoses the error and writes fix steps before a driver agent edits the code; total code generations are capped at 10.",
+   "quote": "problem = await navigator.analyze_code_errors(self, problem, prompt_type='runtime')",
+   "limits": null,
+   "candidates": [
+    "test-feedback-after-edit-raised-repair",
+    "memory-files-synced-by-harness",
+    "rule-triggered-advice-cut-steps-raised-cost",
+    "confirm-failure-before-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect a stalled plan and switch: if the newest attempt's code or error string equals any earlier attempt under the same plan, abandon the plan instead of fixing again.",
+   "quote": "if cur_error == attempt['run_results']['error_str']:",
+   "limits": null,
+   "candidates": [
+    "switch-plan-on-repeat",
+    "abandon-unstopped-trial",
+    "clear-flake-on-touch-then-clean-runs",
+    "fresh-start-at-decay-point"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Get diverse plans by clustering: embed candidate solution plans, group them with k-means into 3 clusters, and try the plan nearest each centroid.",
+   "quote": "representative_index = np.argmin(distances)",
+   "limits": null,
+   "candidates": [
+    "cluster-plans-for-diversity",
+    "anchor-items-by-clustering",
+    "centroid-pick-within-stratum",
+    "test-clusters-match-symbolic-clusters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the budget runs out without a passing attempt, return the attempt whose test output is closest to expected (numeric absolute difference, else mismatched lines), not the last attempt.",
+   "quote": "if attempt['run_results']['d_tot'] < best_d:",
+   "limits": null,
+   "candidates": [
+    "status-specific-retry-feedback",
+    "stage-copy-out-from-manifest",
+    "trim-check-output-to-errors",
+    "one-line-on-success-full-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a cheap static-analysis gate before tests, and stop its fix loop when the same error string comes back a second time.",
+   "quote": "if prev_error_strs.count(error_str) > 1:",
+   "limits": null,
+   "candidates": [
+    "test-gain-confounded-with-lint-feedback",
+    "static-reachability-missed-dynamic-loads",
+    "independent-implementation-and-exact-string-grep",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  }
+ ]
+}

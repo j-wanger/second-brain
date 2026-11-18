@@ -1,0 +1,404 @@
+{
+ "source": "sources/repos/obra__superpowers.md",
+ "in_scope": true,
+ "summary": "Repo study of superpowers, a cross-harness skill library imposing a brainstorm-plan-execute methodology on coding agents, whose design specs record measured evals of how skill wording and model tiering change agent behavior.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In opus micro-tests (5 reps each), prohibition \"don't restate the brief\" gave 4.4 re-typed spec values, worse than no guidance (3.6); a positive recipe gave 3.0 with zero variance; recipe plus nuance 3.8; a discrete prohibition held (0/5 vs 3/5).",
+   "quote": "| Dispatch composition (\"don't restate the brief\") | prohibition | **4.4** spec values re-typed — *worse than no guidance* (3.6) |",
+   "limits": "opus only, 5 reps per phrasing, programmatic scoring; one micro-test campaign on one day.",
+   "candidates": [
+    "negative-instruction-worsened-shape",
+    "ban-held-discrete-action",
+    "match-instruction-form-to-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Classify the baseline failure before writing agent guidance: rule-breaking under pressure needs prohibition plus rationalization tables, wrong output shape a positive recipe, omissions a required template slot, conditional behavior an observable predicate; avoid nuance clauses.",
+   "quote": "Positive recipe or contract: state what the output IS — its parts, in order",
+   "limits": null,
+   "candidates": [
+    "match-instruction-form-to-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test agent instructions like code: run a pressure scenario on a subagent without the guidance first, record its verbatim rationalizations, write the guidance, then re-run and close new loopholes.",
+   "quote": "Run pressure scenario with subagent WITHOUT the skill. Document exact behavior:",
+   "limits": null,
+   "candidates": [
+    "drop-assertions-passing-without-skill",
+    "adopt-change-only-where-baseline-fails",
+    "bad-runs-become-regression-cases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving review judgment to cheaper models failed. Under a sonnet controller a planted defect shipped in 4/5 runs vs 5/5 under an opus controller; forced-haiku task reviewers flagged 0 of 10 planted defects at correct severity.",
+   "quote": "per-task haiku cleanly flagged 0 of 10 planted defects at correct",
+   "limits": "N=5 runs per gate on one project (go-fractals, ~$13/run); opus baseline for escalation was 2/2; rungs pre-registered to die on quality regression.",
+   "candidates": [
+    "cheap-reviewer-tier-below-self-review",
+    "smaller-reviewer-won-f1-by-volume",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Cheapen mechanics, never judgment: a cost cut may move only deterministic, scriptable or cheaply verifiable decisions to a cheaper model; judgment stays top-tier or human, since judgment failures are rare, high-blast-radius and invisible to pass/fail gates.",
+   "quote": "**Cheapen mechanics, never judgment.** Every rung must enumerate which",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one ~$13 subagent-driven plan run, the opus controller cost ~6-7 dollars over ~150 turns (46% thinking/narration), implementers ~5-6, task reviewers ~1-1.5; review-loop count (2-4 per run), mostly from plan ambiguity, drove most cost variance.",
+   "quote": "Review-loop count (2-4 per run) is the biggest run-to-run cost variance;",
+   "limits": "one project (go-fractals), final 2026-06-10 config; figures approximate.",
+   "candidates": [
+    "token-shares-mislead-on-dollars",
+    "controller-parts-each-cut-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Resuming after compaction, 25/25 baseline reps refused to adopt a stale foreign progress ledger but spent a mean 9.0 tool calls on forensics; with plan-scoped ledgers all 5 resolved structurally, though calls did not drop (9.6).",
+   "quote": "Read this table honestly: the raw tool-call count did **not** drop (9.6 vs",
+   "limits": "5 fresh sonnet subagents per arm, hand-scored; hypothesized failure did not reproduce, change shipped on structural grounds; GREEN fixture carried more stale material; tool_uses is a coarse proxy.",
+   "candidates": [
+    "rewind-refuses-unseen-entries",
+    "persist-state-before-context-loss",
+    "ledger-summary-no-free-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Codex, 9/9 depth-2 subagent spawns across 4 corpora were implementer-issued reviewers duplicating the controller's review, because \"self-review\" in the worker prompt was reified into a reviewer subagent.",
+   "quote": "\"self-review\" in the implementer prompt gets reified into a",
+   "limits": "Codex harness only; 4 corpora.",
+   "candidates": [
+    "synthesizer-keeps-reviewer-output-from-root",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Codex re-reads SKILL.md about 500 times per long session, so a skill's prose length is a recurring cost; ties between phrasings go to the shorter one.",
+   "quote": "Codex re-reads SKILL.md ~500× per",
+   "limits": null,
+   "candidates": [
+    "forced-bootstrap-reread-often",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A script extracts one task's text from the plan into a workspace file the implementer reads, so task text never passes through the controller's context; each fresh subagent gets only curated context, never the session history.",
+   "quote": "# Extract one task's full text from an implementation plan into a file the",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "self-contained-subagent-brief",
+    "stop-on-plan-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A session-start hook injects the full text of the bootstrap skill as extra context in an EXTREMELY_IMPORTANT tag, telling the agent to load all other skills on demand through the skill tool.",
+   "quote": "your introduction to using skills. For all other skills, use the 'Skill' tool:",
+   "limits": null,
+   "candidates": [
+    "reinjection-sized-to-harness",
+    "post-compaction-state-reinjection",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Autonomous execution decides instead of stalling: the controller records each ruling with its reason and cost-if-wrong in a ledger and stops only for named classes such as irreversible or security-sensitive actions.",
+   "quote": "`Ruling: <what you decided> — <why> — <what it costs if wrong>`, and keep",
+   "limits": null,
+   "candidates": [
+    "log-rulings-stop-only-on-irreversible",
+    "finish-unblocked-work-before-asking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited external study (Meincke et al. 2025, N=28,000 conversations) found persuasion principles raised LLM compliance from 33% to 72%; the repo uses it to justify authority and commitment language in skills.",
+   "quote": "Persuasion techniques more than doubled compliance rates (33% → 72%, p < .001).",
+   "limits": "external study, not measured in this repo; model and setup not stated in the repo.",
+   "candidates": [
+    "pair-values-with-checkable-correlate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merging per-task spec and quality reviewers into one (one diff reading, two verdicts) gave 47.5 min / 15.7M tokens / $13.55 on go-fractals, blind-judged 9/10 vs baseline 7/10; the frozen config reached -32% time, -37% tokens, -27% dollars.",
+   "quote": "Result (go-fractals): 47.5 min / 15.7M / $13.55 — beat baseline on every",
+   "limits": "single runs per config on go-fractals and svelte-todo; a later same-config re-run showed large run-to-run variance.",
+   "candidates": [
+    "inlined-diff-beat-coordinates",
+    "token-shares-mislead-on-dollars"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Identical prompts re-run took 44.4 to 57.1 min and reviewer escape-hatch tool calls swung 1.0 to 6.3 per review, so claims moved to ranges; across 8 same-design runs the worst draw still beat baseline, typical savings ~20-25%.",
+   "quote": "A same-config re-run exposed run-to-run variance (44.4→57.1 min on",
+   "limits": "8 runs on one project (go-fractals); background-dispatch benefit stated to sit below a ±6 min noise floor.",
+   "candidates": [
+    "run-cost-varies-2x",
+    "single-run-cells-flip-both-ways",
+    "small-gaps-need-intervals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A per-task reviewer prompt framed as a merge-readiness review licensed branch-scale work: 7/8 quality reviewers ran repo-wide greps and cost 4-8x spec reviewers, whose \"Only read files in this diff\" guard kept them to 6-16 tool calls.",
+   "quote": "Spec reviewers, whose prompt contains \"Only read files in this diff. Do not crawl the broader codebase,\" stayed tight: 6-16 tool calls, 14-65 seconds.",
+   "limits": "two real local sessions; the field report that first flagged it had numbers that could not be verified.",
+   "candidates": [
+    "inlined-diff-beat-coordinates",
+    "diff-only-review-misses-outside-knowledge",
+    "scope-model-reviewer-to-narrow-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Orchestrating agents ignored optional or prose-only guidance: controllers pasted the diff in 2 of 22 dispatches; prose model guidance decayed so 17 dispatches inherited opus (+$5), one run put all 26 reviewers top-tier; a REQUIRED slot fixed it.",
+   "quote": "Left to choose, controllers stopped naming a model at all — and an unnamed model quietly inherits the session's most expensive one, so one run put all 26 of its reviewers on the top tier.",
+   "limits": "go-fractals eval runs and transcript mining of real sessions; counts per run, not aggregated.",
+   "candidates": [
+    "match-instruction-form-to-failure",
+    "model-controllers-near-fixed-restatement",
+    "gate-beat-guidance-and-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without durable progress on disk, real sessions re-dispatched whole completed task sequences after compaction: 269 dispatches for ~22 tasks, which motivated a progress ledger.",
+   "quote": "completed task sequences after compaction — 269 dispatches for ~22",
+   "limits": "transcript mining of real local sessions; number of sessions not stated.",
+   "candidates": [
+    "persist-state-before-context-loss",
+    "process-and-scope-rules-lost-most",
+    "ledger-summary-no-free-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After compaction Claude Code re-attaches each skill cut at 20,000 characters; one session thereby lost the skill's five-round fix limit and ran 18 fix rounds on one task.",
+   "quote": "In one reported session, subagent-driven development lost its five-round limit and ran 18 fix rounds on one task.",
+   "limits": "one reported session.",
+   "candidates": [
+    "truncated-skill-lost-routing",
+    "refuse-context-file-over-host-limit",
+    "rule-violations-after-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A test fails the build when any skill file reaches 20,000 bytes, the size at which post-compaction re-attachment truncates it; rarely needed content moves to reference files read from disk at the step that needs it.",
+   "quote": "# 20,000 characters (#2481). Anything past the cut is gone from the agent's",
+   "limits": null,
+   "candidates": [
+    "refuse-context-file-over-host-limit",
+    "tool-catalog-byte-budget-test",
+    "truncated-skill-lost-routing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Make review-fix loops convergent: resume the original implementer, scope each re-review to the open findings plus the fix diff, cap at five rounds (three resumes, then two fresh dispatches on a stronger model), and adjudicate only at the cap.",
+   "quote": "Adjudicate only at the cap. Adjudicating earlier to end a loop is",
+   "limits": null,
+   "candidates": [
+    "fix-loop-escalates-to-fresh-stronger",
+    "review-round-cap-cut-rounds",
+    "review-fix-loop-carries-open-findings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A subagent review loop on specs and plans doubled execution time (~25 min) with identical quality scores across 5 versions x 5 trials; an inline self-review checklist caught 3-5 real bugs per run in ~30s.",
+   "quote": "Regression testing across 5 versions with 5 trials each showed identical quality scores regardless of whether the review loop ran.",
+   "limits": "5 versions x 5 trials; model and scoring method not stated; later releases replaced the plan reviewer again.",
+   "candidates": [
+    "independent-verifier",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deleting a skill's prose-rebuttal section cut test-first behavior under \"tests after\" pressure from 8/10 to 5/10 (Claude and Codex); moving each rebuttal into a rationalization-table row kept the arguments without the section.",
+   "quote": "Deleting the section outright measurably degraded test-first behavior under \"just write it, tests after\" pressure (control 8/10 → treatment 5/10, corroborated on Claude and Codex)",
+   "limits": "10 probes per arm; model versions not stated.",
+   "candidates": [
+    "skill-smells-common-and-kept",
+    "deleting-more-work-prose"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Plans that record decisions (signatures, test assertions, spec values) instead of code took a quarter of the time and about a third of the tokens to write, and executed 9/9 against planted-defect probes on Sonnet 5, like full-code plans.",
+   "quote": "Every plan written by the new skill executed 9/9 against planted-defect probes on Sonnet 5, the same result as full-code plans.",
+   "limits": "reproduction of one user report; 9 planted-defect probes on Sonnet 5.",
+   "candidates": [
+    "skill-conformance-gain-cost-tokens",
+    "spec-driven-cost-unproven-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When a task named one test file, agents ran only that file in 11 of 12 probe runs and missed a broken neighboring test; the skill now says the project's whole suite defines green.",
+   "quote": "When a task named one test file, sessions ran only that file in 11 of 12 probe runs, so a broken test next door went unseen.",
+   "limits": "12 probe runs; model not stated.",
+   "candidates": [
+    "new-test-names-its-failure",
+    "tell-agent-pre-existing-failures",
+    "suite-green-with-files-crashed-at-import"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A requirement to write a design doc before building was skipped without asking in 24 of 24 runs of one scenario; after rewording it was skipped in 3 of 24.",
+   "quote": "it skipped the doc without asking in 24 of 24 runs before this change and 3 of 24 after.",
+   "limits": "one test scenario, 24 runs per arm; model not stated.",
+   "candidates": [
+    "agent-skipped-doc-upkeep",
+    "named-requirement-still-violated",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running the orchestrating controller one layer down, as a nested subagent on a mid-tier model, measured about half the cost and wall clock.",
+   "quote": "It measured about half the cost and wall clock.",
+   "limits": "none stated; shipped as opt-in; contrasts with moving review judgment to a cheaper controller, which failed.",
+   "candidates": [
+    "controller-cut-cost-held-pass",
+    "cheaper-tier-slower-wall-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Plans right-sized with per-task interfaces and a global constraints block copied verbatim needed one round of fixes where the control needed two to four, and the control shipped a real bug.",
+   "quote": "In testing, a plan written this way needed one round of fixes where the control needed two to four — and the control shipped a real bug.",
+   "limits": "run count and model not stated.",
+   "candidates": [
+    "fix-plan-review-held-one-round",
+    "keep-only-separable-constraints"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skill description that summarized the workflow (\"code review between tasks\") made the agent follow it and do one review instead of the body's two; a triggers-only description fixed it.",
+   "quote": "A description saying \"code review between tasks\" caused an agent to do ONE review, even though the skill's flowchart clearly showed TWO reviews",
+   "limits": "none stated; run count not given.",
+   "candidates": [
+    "when-to-use-in-description-only",
+    "skill-description-edit-dropped-suite"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A builder check replaces a document reviewer: a fresh subagent playing a builder who cannot ask the author lists, ranked, only questions where a wrong guess would matter; the design is done when nothing important remains.",
+   "quote": "Report only the questions you'd still need answered before you could plan",
+   "limits": null,
+   "candidates": [
+    "paraphrase-first-reviewer",
+    "surface-unstated-cases-before-done"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an agent reads agent transcripts, measure before reading (one record can exceed a megabyte), never print whole records, take line numbers then small fields from specific lines, and narrow any output over 500 characters per record.",
+   "quote": "One transcript record can exceed a megabyte or embed a whole history. Printing",
+   "limits": null,
+   "candidates": [
+    "calibrate-token-estimates-on-gated-content",
+    "read-output-tokens-per-line"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Session diagnosis fans out one analyst subagent per dimension, each returning a fixed finding shape; the controller drops findings lacking path:line and passes exact paths, since a subagent's \"current session\" is its own.",
+   "quote": "The dispatcher discards any finding without a `path:line`, so do not",
+   "limits": null,
+   "candidates": [
+    "isolated-finders-literal-quote-verify",
+    "fixed-input-investigators",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Exporting session data runs a scrub subagent then an independent audit subagent whose only job is finding what the scrub missed, repeated until the audit is clean, then a human review gate.",
+   "quote": "Your only job is to find what it missed.",
+   "limits": null,
+   "candidates": [
+    "rerun-one-checker-and-merge",
+    "adversarial-review-zeroed-tool-false-holes",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A task-closing script runs the test command, keeps full output in a workspace log, prints only the last 5 lines, and appends the completion line to the progress ledger only if the command succeeded.",
+   "quote": "# A failing command records nothing: the task is not complete.",
+   "limits": null,
+   "candidates": [
+    "one-line-on-success-full-on-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Verification must check that the outcome reflects the intended change, not just that the operation succeeded: a subagent reported an OpenAI integration working on status 200 while responses came from a Claude model.",
+   "quote": "checks operations succeed but not that outcomes reflect intended configuration changes.",
+   "limits": null,
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "run-the-change-to-verify",
+    "label-interventions-by-execution"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a harness with no session-start hook, a skill described \"Use when starting any conversation\" bootstrapped the methodology through skill discovery alone, verified across 12 runs on agy 1.3.1.",
+   "quote": "We verified this on agy 1.3.1 across 12 runs",
+   "limits": "12 runs on agy 1.3.1; three prompts.",
+   "candidates": [
+    "skill-invocation-46-to-99-percent",
+    "when-to-use-in-description-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of the last 100 closed PRs on one repo found a 94% rejection rate driven by AI-generated contributions that skipped the PR template, duplicated work or fabricated problem descriptions.",
+   "quote": "An audit of the last 100 closed PRs against this repo showed a 94% rejection rate driven by AI-generated slop",
+   "limits": "100 PRs on one repo; share attributable to agents not separated.",
+   "candidates": [
+    "rejections-split-agent-project-unknown",
+    "undo-comments-on-agent-prs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Account tokens per subagent from a session transcript: sum input, output, cache-creation and cache-read usage for the main session, and group subagent usage by agent id from tool results.",
+   "quote": "if 'usage' in result and 'agentId' in result:",
+   "limits": null,
+   "candidates": [
+    "normalize-usage-across-providers",
+    "state-token-summing-rules",
+    "transcript-waste-report"
+   ]
+  }
+ ],
+ "none_reason": null
+}

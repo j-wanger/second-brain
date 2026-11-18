@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/nguyenvuthientrang__cliffcompaction.md",
+ "in_scope": true,
+ "summary": "Repo study of CliffCompaction, context compaction for coding agents implemented as a transparent HTTP proxy in front of model APIs; no measurements reported.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Context compaction can live outside the agent, as an API proxy that rewrites history in flight, so the agent needs no change; the agent's own compaction must be disabled because in-place rewrites break prefix matching.",
+   "quote": "Point an agent's base URL at it and long sessions stay under a token budget — the agent is unchanged and unaware.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "history-rewrite-breaks-cache-savings",
+    "keep-own-reasoning-in-turn-history",
+    "agent-drafts-own-boundary-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mechanical, no-LLM summary by content class: keep tool results only if 500 characters or less, cut tool calls to signatures, keep assistant text, keep head and recent turns verbatim, drop any prior summary.",
+   "quote": "Kept verbatim iff ≤ 500 chars, dropped otherwise",
+   "limits": null,
+   "candidates": [
+    "rule-based-compaction-drops-long-results",
+    "seed-fake-prior-turns",
+    "judge-history-head-tail-summary",
+    "drop-oldest-whole-tool-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key a store of compacted prefixes by a hash chain over canonicalized messages, excluding volatile fields such as cache_control and thinking signatures; each request substitutes the longest matching original prefix.",
+   "quote": "Head bytes come from the CURRENT request, so volatile fields (cache_control)",
+   "limits": null,
+   "candidates": [
+    "hash-early-prefix-for-drift",
+    "rebuild-conversation-by-prefix-dedup",
+    "pseudonymize-private-values-in-requests",
+    "warn-on-volatile-prefix-values"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalation ladder when still over budget or on a provider context-length error: keep 1 recent turn, then cap assistant text at 300 characters and drop thinking, then truncate the summary keeping its newest parts.",
+   "quote": "# 0 = base config only, 1 = keep_recent=1, 2 = +thought/thinking caps,",
+   "limits": null,
+   "candidates": [
+    "observation-cap-and-middle-turn-drop",
+    "keep-tool-call-with-its-result",
+    "compact-and-retry-on-overflow-error",
+    "trim-long-chat-at-cold-turn"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact a long history that arrives at once by replaying threshold crossings in order with the same size estimator as the trigger, so it yields the same summary incremental compaction would.",
+   "quote": "Every size decision must come through here. The trigger and the replay",
+   "limits": null,
+   "candidates": [
+    "fork-at-compaction-boundary",
+    "compaction-gap-questions",
+    "incremental-index-work-bounded-by-new-content",
+    "compact-and-retry-on-overflow-error"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip harness-injected subagent task notifications from the compacted region, because the next assistant message restates the result and the output paths are temporary.",
+   "quote": "# Harness-injected subagent reports inside user messages. Stripped from the",
+   "limits": null,
+   "candidates": [
+    "anchor-index-at-compaction",
+    "repair-call-result-pairing-after-eviction",
+    "records-double-count-turns",
+    "strip-harness-injected-text-before-routing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Context middleware fails open: any parse, match or store failure passes the request through verbatim, and a shadow mode logs what would be compacted before going active. (unmeasured)",
+   "quote": "**Fail-open contract:** any failure — unparseable body, no prefix match, store error — means verbatim passthrough.",
+   "limits": null,
+   "candidates": [
+    "rewriting-proxy-fails-open",
+    "shadow-runs-on-live-sample",
+    "stop-grader-fails-unconfirmed-criteria",
+    "reviewer-has-no-write-tools"
+   ]
+  }
+ ]
+}

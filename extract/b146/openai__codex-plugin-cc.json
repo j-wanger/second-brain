@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/openai__codex-plugin-cc.md",
+ "in_scope": true,
+ "summary": "Repo study of a Claude Code plugin that calls OpenAI Codex as a second agent for review, adversarial review, delegation, session hand-off and a stop-time review gate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cross-model stop gate: a Stop hook asks a second model to review only the last turn's edits, parses a first-line ALLOW/BLOCK verdict, and blocks on timeout (15 minutes), empty, unparseable or failed output.",
+   "quote": "Do not treat the previous Claude response as proof that code changes happened; verify that from the repository state before you block.",
+   "limits": null,
+   "candidates": [
+    "second-model-stop-gate-from-repo-state",
+    "block-stop-once-by-host-flag",
+    "hook-writes-files-agent-runs-job",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size-gate reviewer context: inline the diff only when at most 2 files and 256 KB, else give a summary and tell the reviewer to collect the diff itself; skip large untracked files with a note.",
+   "quote": "The repository context below is a lightweight summary. Inspect the target diff yourself with read-only git commands before finalizing findings.",
+   "limits": null,
+   "candidates": [
+    "inline-small-diffs-fetch-large",
+    "collect-out-of-diff-context-first",
+    "judge-context-as-files",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adversarial review prompt: aim to break confidence in the change, require material findings with confidence 0 to 1, label inferences explicitly, prefer one strong finding over several weak ones, allow no findings.",
+   "quote": "Your job is to break confidence in the change, not to validate it.",
+   "limits": null,
+   "candidates": [
+    "adversarial-review-prompt-blocks",
+    "carry-findings-by-stable-id",
+    "adversarial-review-zeroed-tool-false-holes",
+    "acted-on-share-against-finding-count"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tighten the prompt contract (one task per run, explicit done state, grounding and verification rules) before raising reasoning effort.",
+   "quote": "Do not raise reasoning or complexity first. Tighten the prompt and verification rules before escalating.",
+   "limits": null,
+   "candidates": [
+    "better-contract-over-more-reasoning",
+    "effort-beat-addon-harnesses",
+    "higher-effort-raised-first-try-perfect",
+    "effort-change-flipped-by-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A delegation subagent is a thin forwarder: it must not do the work itself, returns the delegate's output verbatim, and returns nothing on failure rather than a substitute answer.",
+   "quote": "You are a thin forwarding wrapper around the Codex companion task runtime.",
+   "limits": null,
+   "candidates": [
+    "proposer-new-mechanisms-no-delegation",
+    "delegation-packet-refused-over-cap",
+    "delegation-sufficiency-check",
+    "thin-run-harness-per-domain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Another agent's review output is advisory: the host must stop and ask the user which findings to fix, never auto-apply fixes, and preserve the reviewer's inference/uncertainty labels.",
+   "quote": "Auto-applying fixes from a review is strictly forbidden, even if the fix is obvious.",
+   "limits": null,
+   "candidates": [
+    "unclassified-finding-goes-to-human",
+    "review-round-stop-rules",
+    "review-fix-loop-carries-open-findings",
+    "fix-rounds-breed-next-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Transfer a session between agents by importing the host's JSONL transcript into a resumable thread, restricting source paths by realpath to the host's projects directory.",
+   "quote": "Codex can import Claude sessions only from",
+   "limits": null,
+   "candidates": [
+    "shadow-mount-hides-paths",
+    "generate-host-adapters-from-neutral-source",
+    "raw-output-per-session-not-transcribed",
+    "contain-file-tool-paths-by-realpath"
+   ]
+  }
+ ]
+}

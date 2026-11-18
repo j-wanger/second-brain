@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/nicobailon__skill-diet.md",
+ "in_scope": true,
+ "summary": "Repo study of skill-diet, two agent skills for shrinking SKILL.md files and fixing skills that work worse on weaker models, backed by a before/after eval harness over real agent sessions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Place each fact at the lowest context level that still reaches the agent in time: skill description, SKILL.md, reference files, tool help, then tool replies and errors.",
+   "quote": "Put each fact on the lowest level that still reaches the agent before it needs it.",
+   "limits": null,
+   "candidates": [
+    "place-fact-on-lowest-timely-level",
+    "skill-as-directives-tested-fresh",
+    "binary-serves-version-matched-skill",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dieting real skills cut 70–80% of their tokens with no drop in test results, and surfaced documented commands that no longer worked.",
+   "quote": "On real skills, a diet has cut 70–80% of the tokens with no drop in test results, and found commands the skill documented that no longer worked.",
+   "limits": "number of skills, models and runs not given",
+   "candidates": [
+    "real-test-feedback-beat-generated-tests",
+    "web-page-as-clean-markdown",
+    "drop-assertions-passing-without-skill",
+    "record-only-failures-cut-memory-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For one real CLI's command set, token cost relative to plain usage lines was 1.5× for a markdown table, 1.6× for TypeScript types, 2.8× for JSON Schema and 4.7× for OpenAPI.",
+   "quote": "Commands are written as plain usage lines, the way the agent types them, because that is the cheapest format.",
+   "limits": "one real CLI's command set; tokenizer not stated",
+   "candidates": [
+    "type-definitions-beat-json-schema",
+    "named-set-pass-raised-catch-rate",
+    "auth-status-trusted-bogus-token",
+    "json-schema-allowlist-downgrade"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Weaker models rarely opened a skill; one description change raised Kimi K2.7 Code from 78% to 98% and Claude Haiku 5.5 from 85% to 100% of runs passed, over 924 sessions on four models costing $2.68.",
+   "quote": "In the first trial, on a skill for messaging between agent sessions, Kimi and Haiku rarely opened the skill. One change to its description fixed that:",
+   "limits": "first trial, one skill, four models; the other two models already at 100%",
+   "candidates": [
+    "skill-effect-was-invocation",
+    "do-less-rules-erode-under-pressure",
+    "raised-timeouts-never-shown-to-matter",
+    "injection-attempts-vary-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A skill eval scorer fails a slimmer skill when its pass rate drops by more than 2 standard errors, when a task passes every before run and no after run, or when under half the skilled runs read the skill.",
+   "quote": "// A change within two standard errors is noise at these run counts; a bigger drop is a worse skill.",
+   "limits": null,
+   "candidates": [
+    "before-after-none-skill-eval",
+    "two-se-gate-passes-real-drops",
+    "report-repeat-success",
+    "protected-group-score-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before each eval, three calibration runs check the agent adapter's isolation: quote a random canary line only its skill copy holds, answer no-skill when given none, and run a shell command; a failure stops the eval.",
+   "quote": "the agent quotes a line only its copy of the skill holds, says it has no skill when given none (so an installed copy can't leak in), and runs a shell command.",
+   "limits": null,
+   "candidates": [
+    "canary-isolation-calibration",
+    "before-after-none-skill-eval",
+    "check-gated-retry-from-kickoff",
+    "red-team-grader-with-canary-and-wrongs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A shipped session-log reader went stale as log formats changed: it missed calls inside code-mode scripts and undercounted errors by a third, while agents reading the current logs themselves got both right.",
+   "quote": "Ours did: it missed calls made inside Pi's code-mode scripts and undercounted Claude Code errors by a third. Agents reading today's logs got both right.",
+   "limits": null,
+   "candidates": [
+    "whole-file-readers-hit-17gb",
+    "append-jsonl-not-rewrite-array",
+    "compression-barely-shrank-session-logs",
+    "grade-dispatch-from-host-logs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write eval tasks before changing a skill, hold back about a third untouched until the end, and ship a model-specific fix only if it helps the target model without hurting other models.",
+   "quote": "Write the eval tasks first ([eval.md](eval.md)), while **before** is the only version, so they can't be shaped around the new one.",
+   "limits": null,
+   "candidates": [
+    "write-tools-during-the-task",
+    "wait-on-last-changed-end-state",
+    "read-skills-third-of-steps-skipped",
+    "deliver-messages-when-agent-idle"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill edits stop at the first step that handles the change: fix the tool, skip what the model does unaided, edit rather than append, and re-diet past 10% growth. (unmeasured)",
+   "quote": "**Fix it below the skill.** A mechanical mistake gets a clearer error, a check, or a test in the tool. Prose is for judgment calls.",
+   "limits": null,
+   "candidates": [
+    "edit-ladder-before-adding-a-line",
+    "skill-growth-triggers-diet",
+    "verify-on-stop-veto",
+    "scope-check-on-diff-at-stop"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill only the user starts is marked non-model-invocable so its description stops costing context in every session. (unmeasured)",
+   "quote": "If only the user ever starts the skill, set `disable-model-invocation: true`",
+   "limits": null,
+   "candidates": [
+    "render-transcript-at-depth",
+    "check-own-instructions-current",
+    "place-fact-on-lowest-timely-level",
+    "several-judges-all-must-pass"
+   ]
+  }
+ ]
+}

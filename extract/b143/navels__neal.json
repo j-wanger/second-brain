@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/navels__neal.md",
+ "in_scope": true,
+ "summary": "Study of neal, a TypeScript CLI running a plan-driven planner/coder/reviewer loop with cross-vendor read-only review, bounded consultant escalation and persisted run state.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Coder and reviewer run on different vendors so a second model's blind spots check the first; the coder restarts fresh per scope to avoid drift while the reviewer keeps context across scopes. (unmeasured)",
+   "quote": "The review is genuinely adversarial: a second model with its own blind spots checks the first, instead of one model grading its own work.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "path-scoped-reviewer-rules",
+    "independent-verifier",
+    "scope-check-caught-executor-change",
+    "gates-erode-redundant-safeguards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce reviewer read-only at provider registration, not by prompt: any provider whose reviewer capability declares write or shell access throws when the registry is listed.",
+   "quote": "export function assertStructuredAdvisorReadOnly(definition: NealProviderDefinition): void {",
+   "limits": null,
+   "candidates": [
+    "independence-enforced-before-spawn",
+    "rule-registry-reinject-then-enforce",
+    "atomic-session-registry-with-owner-pid",
+    "spec-only-tests-two-models",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review-loop convergence: classify findings as correctness or verification-hardening; from round 3, a first-occurrence hardening finding is banked as recorded debt instead of forcing another revision; correctness or repeated findings still force a round.",
+   "quote": "plan_review_debt_round_threshold: 3,",
+   "limits": null,
+   "candidates": [
+    "one-clean-review-round-not-converged",
+    "review-fix-loop-carries-open-findings",
+    "review-delta-carry-findings",
+    "carry-findings-by-stable-id",
+    "review-rounds-until-nothing-new"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect stuck review loops by canonical finding id: a finding blocking in 3 or more distinct rounds counts as reopened and blocks the run instead of looping.",
+   "quote": "(`getReopenedCanonical`, ≥3 blocking rounds of one canonical) or stalled",
+   "limits": null,
+   "candidates": [
+    "unanswered-check-blocks-as-retryable",
+    "review-loop-ends-on-repeat-class",
+    "review-round-stop-rules",
+    "weight-loops-over-one-off-failures",
+    "fix-backlog-before-blocking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Input-budget preflight: before any model call, reject an over-limit prompt as a non-retryable input_too_large error naming its size, the limit and the 3 largest sections.",
+   "quote": "// non-retryable `input_too_large` whose message names the prompt size, the",
+   "limits": null,
+   "candidates": [
+    "judge-overflow-reduced-prompt",
+    "compaction-nudge-sized-from-recent-outputs",
+    "unanswered-check-blocks-as-retryable",
+    "evict-sections-and-name-them",
+    "one-call-independent-facets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-owned tool loop guardrails: jail every path argument to the repo lexically and via realpath, truncate every tool result to 16 KiB with a marker, and return tool errors as results so the model can self-correct.",
+   "quote": "*   so the model can self-correct.",
+   "limits": "Path-jailing does not sandbox the shell tool.",
+   "candidates": [
+    "offload-large-results-to-file",
+    "contain-file-tool-paths-by-realpath",
+    "validate-tool-args-return-errors",
+    "cap-persisted-output-head-tail",
+    "inline-memory-head-tail-over-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound the reviewer's context packet: render at most 12 completed scopes, 24 findings and 20 changed files per scope, keeping the full list in run state and stating the count when cut.",
+   "quote": "// scope owned, with an explicit count when the list is cut.",
+   "limits": null,
+   "candidates": [
+    "related-files-prebrief-cut-time-not-tokens",
+    "reviewer-flagged-most-clean-commits",
+    "patch-cuts-point-to-the-rest",
+    "lint-changed-lines-only",
+    "reviewed-paths-coverage-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adversarial reviewer prompt: treat the coder's work as hostile input, try to falsify before crediting, do not anchor on coder narrative or earlier acceptance, and verify in the repo rather than infer from diff absence.",
+   "quote": "Absence from the diff is not evidence of absence from the repository",
+   "limits": null,
+   "candidates": [
+    "falsify-mined-rule-before-accepting",
+    "author-narrative-after-own-trace",
+    "spawn-all-reviewers-before-reading",
+    "diff-only-review-misses-outside-knowledge",
+    "advice-only-remediation-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Version prompts by render hash: a test fails when a prompt's rendered output changes without a version bump; reviewer-prompt changes need before/after recall on labeled fixtures, reading the delta not absolute numbers.",
+   "quote": "rendered output changes without a version bump.",
+   "limits": null,
+   "candidates": [
+    "standing-context-outside-history-or-rerendered",
+    "context-injection-failure-fails-run",
+    "pin-metric-tool-version",
+    "spawn-all-reviewers-before-reading",
+    "order-independent-fragment-combine"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model compatibility sweep over a 90-model OpenRouter pool for planner/coder/reviewer roles: 44 compatible in all roles, 10 borderline, 36 incompatible (failing the provider handshake).",
+   "quote": "## Incompatible (36) - fail the provider handshake",
+   "limits": "Compatibility, not skill; trivial bundled fixtures (coder 2, reviewer 2, planner 1); single runs, fail-once models re-run once; verdicts flipped on re-run at the margin; not comparable to earlier sweeps.",
+   "candidates": [
+    "strong-planner-cheap-executor-won",
+    "role-upgrade-grid-shapley",
+    "independence-enforced-before-spawn",
+    "repair-signals-from-trusted-settled-sources",
+    "run-caps-per-provider-with-queue"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent-loop cost accounting must price cached input separately: loops resend the whole conversation each turn so most input is cached; billing it at full rate overstated input cost about 3.6 times on an 80%-cached turn.",
+   "quote": "whole conversation each turn, so most input is cached: on an 80%-cached turn",
+   "limits": null,
+   "candidates": [
+    "cache-credited-input",
+    "triangular-token-cost-estimate",
+    "normalize-usage-across-providers",
+    "split-run-cost-into-phases",
+    "obvious-fix-recovers-most-loop-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}
