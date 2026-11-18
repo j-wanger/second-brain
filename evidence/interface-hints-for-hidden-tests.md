@@ -9,7 +9,9 @@ List for the solver only the new or changed signatures that the hidden tests cal
 ## Sources
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2 interface hints target implicit naming; no ablation of the hints
 - sources/repos/SWE-rebench__SWE-rebench-V2.md: prompts/annotations/interfaces.j2 keeps only interfaces the test patch calls explicitly; they are appended to the issue text
+- sources/repos/multi-swe-bench__multi-swe-bench.md: a hints field on every instance describes the variables newly defined in the test and fix patches; no ablation
 
 ## History
 - 2026-11-16 b17: created from SWE-rebench V2
 - 2026-11-17 b104: Sources line from the SWE-rebench V2 repo study
+- 2026-11-18 b143: Sources line from the Multi-SWE-bench repo study

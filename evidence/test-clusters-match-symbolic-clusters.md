@@ -8,6 +8,8 @@ Clustering sampled programs by their outputs on generated tests agreed with clus
 
 ## Sources
 - notes/items/gh-msv-lab-specfix.md: the SpecFix artifact's side study README; number not rerun
+- sources/repos/msv-lab__SpecFix.md: experiment/crosshair_cluster_comparison README output 0.9470435347628331; MBPP only, CrossHair 30 s per pair, sample size and model not stated
 
 ## History
 - 2026-11-16 b46: created from the SpecFix repo
+- 2026-11-18 b143: Sources line from the SpecFix repo study

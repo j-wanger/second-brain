@@ -29,6 +29,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-livecodebench-livecodebench.md: date filtering is post-hoc and statistical and shows nothing about a single run, so dates are a second, cheap signal (unmeasured)
 - notes/items/arxiv-org-abs-2508-00408.md: on ULT's decontaminated, high-complexity functions, models scored Pass@1 12.69% against 57.74% on TestEval, but complexity and decontamination changed together, so contamination's share is not separated (confounded)
 - sources/repos/hyang0129__onlycodes.md: task inputs are generated per instance from a hash of its id instead of committed files, so a memorised published answer cannot be reused (unmeasured)
+- sources/repos/mozilla__bugbug.md: the build-repair eval skips examples whose fix landed before the latest training cutoff among the models used (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -59,3 +60,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 b125: refined with the SWE-sweep repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17341): SWE-sweep repo line removed; the b21 SWE-sweep line already records the prompt rule with no recall detection as the case to avoid; statement unchanged
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
+- 2026-11-18 b143: refined with the bugbug repo study; statement unchanged

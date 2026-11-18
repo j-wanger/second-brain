@@ -27,6 +27,7 @@ Applied to work longer than one context window: an outside list of small units w
 - sources/repos/github__spec-kit.md: for a feature too large for one window, Spec Kit's docs escalate: cap tasks per run, then sub-agents, then both, then sub-specs with immutable IDs, recursing only as deep as needed (unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: multi-session work runs from an index and self-contained phase files; each phase first re-reads sources and rewrites the plan, its status line rewritten, never appended, and settled decisions not reopened (unmeasured)
 - sources/repos/microsoft__Loopsbench.md: when a run ends on its own, the harness starts a fresh session with the full task plus completed and remaining requirement slugs, until coverage is complete; a session may work on several units (unmeasured)
+- sources/repos/neul-labs__grite.md: an agent playbook: at startup pull state and list open work, select exactly one issue, post a plan comment before coding, checkpoint after milestones and post verification notes before closing (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -53,3 +54,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18140): the new line is the same factor 10 claim from the same repository
 - 2026-11-18 b140: Implementations line from the LoopsBench repo study; statement unchanged
+- 2026-11-18 b143: refined with the grite repo study; statement unchanged

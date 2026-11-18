@@ -84,6 +84,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/jennyzzt__dgm.md: an optional, off-by-default diagnosis has a separate model compare before and after logs, patches and test results and score a self-modification's impact from -2 to 2, listing regressions (unmeasured)
 - sources/repos/kodustech__kodus-ai.md: the agent harness keeps the in-loop policy that steers each step apart from the post-run verifier that judges each output candidate, so generator and evaluator differ (unmeasured)
 - sources/repos/manaflow-ai__cmux.md: a PR merges when an independent review subagent, given intent, SHAs and the exact diff but not the author's reasoning, passes it (unmeasured)
+- sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the MAST taxonomy counts weak verification, a verifier that exists but covers only some essential aspects, as its own failure, apart from missing verification (unmeasured)
+- sources/repos/navels__neal.md: neal runs coder and reviewer on different vendors so a second model's blind spots check the first; the coder restarts fresh per scope while the reviewer keeps its context (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -289,3 +291,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 f-b129: duplicate google__elephant-goldfish-model line removed (verifier b129, log 17905): a second study of one repository is not a second source; the idea already holds this repository's fresh reviewers that see only the document and a reading list; the link-approval detail does not bear on maker and judge being different
 - 2026-11-17 f-b130: Harbor reward-file line moved to records-out-of-the-agents-reach (verifier b130, log 17961), which states exactly this failure and fix
 - 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged
+- 2026-11-18 b143: refined with the MAST repo study; statement unchanged
+- 2026-11-18 b143: refined with the neal repo study; statement unchanged

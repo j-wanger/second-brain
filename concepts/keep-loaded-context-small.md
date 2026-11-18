@@ -96,6 +96,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - bound: sources/repos/mdalexandre__claude-code-lean-agents.md: a lean agent knows only what its brief says, so a vague brief gives a worse result than it would to an agent that loaded the rules file (unmeasured)
 - sources/repos/mem0ai__mem0.md: since a skill's entry file loads in full each time it fires, it stays under 500 lines and the rest moves to references read on demand; one skill went from 620 to 220 lines (unmeasured)
 - sources/repos/microsoft__acon.md: the authors note that also giving the observation compressor the prior history summary made its output worse, so it is off by default (no numbers; unmeasured)
+- sources/repos/mozilla__bugbug.md: an unattended build-repair prompt says nobody can answer and forbids reading a whole CI log, requiring line windows clipped in width since one log line can be 10 KB (unmeasured)
+- sources/repos/narumiruna__pi-extensions.md: side questions run in a tool-less side thread kept out of the main conversation; only context the user brings back is loaded, as JSON-quoted background messages (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -317,3 +319,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b141: cap-output-per-stream-and-per-line (technique) attached from the SWE-Edit repo study; statement unchanged
 - 2026-11-18 b141: refined with the ACON repo study; statement unchanged
 - 2026-11-18 b141: shrink-limit-on-overflow-error (technique) attached from the debug-gym repo study; statement unchanged
+- 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
+- 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
