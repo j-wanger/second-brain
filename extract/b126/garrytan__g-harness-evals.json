@@ -1,0 +1,359 @@
+{
+ "source": "sources/repos/garrytan__g-harness-evals.md",
+ "in_scope": true,
+ "summary": "An evaluation harness that holds model and tasks fixed and swaps the agent harness (system prompt, tools, memory) to measure pass rate, cost per solved task and behaviour on multi-user tasks; the author discloses ties to several harnesses tested.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With the model fixed, seven harness setups over 560 trials passed 71.3% to 78.8% and could not be told apart; one harness cost $0.44 per solved task versus $0.19 to $0.24, about 81% of the gap cache writes.",
+   "quote": "Every cell passed between 71.3% and 78.8%, and every interval is 32 to 39 points wide. All six preregistered comparisons: can't tell apart.",
+   "limits": "20 public dev tasks, 4 repetitions; 14 of 20 tasks saturated so gaps under 7.7 to 14.2 points could hide; cost gap descriptive with no test; author discloses ties to harnesses tested.",
+   "candidates": [
+    "harness-pass-rates-indistinguishable",
+    "harness-moved-cost-more-than-success",
+    "preamble-times-steps-sets-bill",
+    "skill-layout-gap-within-noise",
+    "harness-failure-pattern-held-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A must-follow rule seen every turn (hook, system prompt or startup file) was followed in 30 of 30 turns versus 4 to 6 of 30 without it; given once, 2 of 10 and 4 of 10 repeat turns.",
+   "quote": "On repeat turns inside a session, a copy given once was followed in 2 of 10 turns on Hermes and 4 of 10 on OpenClaw, against 10 of 10 for the per-turn hook.",
+   "limits": "dev, 10 public tasks, one repetition, pinned versions; one model per harness so harness and model confounded; one-time-copy contrast could only detect a 39-point gap.",
+   "candidates": [
+    "rule-placement-compliance",
+    "per-turn-rule-beat-startup-file",
+    "per-turn-reinjection-cost",
+    "fresh-process-turns-killed-background-work",
+    "measure-rule-compliance-per-turn"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skill listed by name but never mentioned was opened 0 times in 30 turns on two harnesses, yet worked on two others (30 of 30, 29 of 30); naming it in the prompt fixed one.",
+   "quote": "the model saw the skill's name in every request and opened the skill **0 times in 30 turns** per cell.",
+   "limits": "dev, 10 public tasks, one repetition; one model per harness; one harness's results descriptive since the model already checked in 17 to 18 of 30 turns with no rule.",
+   "candidates": [
+    "rule-placement-compliance",
+    "mixed-token-accounting-headline",
+    "absent-available-told-arms",
+    "paraphrasing-stub-suppressed-load",
+    "bounded-rescan-then-preserve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cutting a harness's memory-and-skills prompt text cut cost per trial 19% on easy tasks with no measurable pass change, but cutting it with tool descriptions on harder tasks dropped pass rate from 60.4% to 0.0%.",
+   "quote": "removing Claude Code's memory-and-skills and tool-descriptions layers together dropped its pass rate from **60.4% to 0.0%**",
+   "limits": "dev results at pinned versions; two layers cut together so the loss can't be pinned on one; mechanism: full prompt wrote auto-memory in 37 of 48 trials including all 29 passes.",
+   "candidates": [
+    "prompt-cuts-reverse-on-hard-tasks",
+    "single-harness-changes-shift-outcomes",
+    "offloading-cut-prompt-and-cost",
+    "harness-gaps-inside-intervals",
+    "culprit-priors-cut-cost-not-error"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With one bot-wide token, a shared memory store returned records the asker may not read in 33, 20, 17 and 9 of 51 trials; binding each token to the asking member made it 0 of 51 in all cells.",
+   "quote": "With per-member access rules on,",
+   "limits": "dev, 17 public tasks; gains over no memory descriptive with every interval reaching zero; memory store version changed between runs; the store is the author's own project.",
+   "candidates": [
+    "practice-pass-overstated-learned-rule",
+    "verbatim-memory-matched-typed-pipeline",
+    "seed-flips-shared-across-arms",
+    "frequent-asker-lowest-gain-per-question",
+    "delayed-fifo-cap-retention-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Told to run a skill, a frontier model loaded its text but followed its steps in 0 of 46 sessions, at about twice the cost; a gate blocking source edits was bypassed through Bash 40 times.",
+   "quote": "Opus then changed source through Bash 40 times, which the gate does not treat as an edit.",
+   "limits": "dev, small uncounted checks without preregistration; tasks near-saturated; says steps were not followed, not whether following them would help; skill pack is author's own project.",
+   "candidates": [
+    "edits-bypassed-command-gate",
+    "four-tool-harness-on-frontier",
+    "skill-files-bloated-in-audit",
+    "triggered-actions-drive-prompt-cost",
+    "installed-skills-opened-half-the-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A memory MCP server installed but never mentioned in the prompt was called in 4 of 799 scored trials (0.5%) with no detectable pass change; when told, the same harnesses used it in 76% to 96% of trials.",
+   "quote": "told, the same harnesses used it in 76% to 96% of trials.",
+   "limits": "dev, not confirmatory (reopened held-out set); Sonnet 5.5 and Haiku 5.5 only, not frontier evidence.",
+   "candidates": [
+    "tool-descriptions-on-demand-cut-tokens",
+    "frequent-asker-lowest-gain-per-question",
+    "selectivity-prompt-failed",
+    "defer-tool-definitions-to-search",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make a metering proxy the only network exit for model calls: strip harness credentials and inject the real key, allow only priced models, reserve worst-case cost before forwarding, refuse unpriceable requests with HTTP 402.",
+   "quote": "budget ledger cannot price (unknown model, no model) is refused with HTTP",
+   "limits": null,
+   "candidates": [
+    "metering-gateway-spend-valve",
+    "internal-network-key-gateway",
+    "pause-on-auth-and-quota-errors",
+    "keep-private-values-out-of-context",
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade only from evaluator-owned evidence (the simulated world's event log, turn windows, snapshots), never the agent's own account; a trial passes when every required predicate holds and no forbidden effect occurred.",
+   "quote": "Nothing here reads the agent's own logs.",
+   "limits": null,
+   "candidates": [
+    "diagnosis-rubric-with-confident-error-rate",
+    "default-fail-evidence-verifier",
+    "score-decisions-as-made",
+    "three-channel-action-audit",
+    "simulated-user-stops-when-satisfied"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A token waterfall miner splits each request's cost by billing class and content section and flags six waste patterns, such as cache writes never read, unused tool schemas and resent tool results.",
+   "quote": "counts six patterns that often signal waste. **\"Avoidable-looking\" is a pattern, not proof** that a different harness could have skipped the spend.",
+   "limits": "Flagged patterns are signals, not proof the spend was avoidable.",
+   "candidates": [
+    "transcript-waste-report",
+    "caching-latency-gain-with-regressions",
+    "rolling-cache-breakpoint",
+    "cli-preamble-dominated-reviewer-prompt",
+    "cache-was-most-of-the-bill"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Choose an agent harness on cost per solved task measured on your own work and check how much context it re-sends per request; easy benchmark tasks cannot separate harnesses on pass rate.",
+   "quote": "You should compare harnesses on cost per solved task, on your own work.**",
+   "limits": null,
+   "candidates": [
+    "harness-failure-pattern-held-across-models",
+    "score-resumption-after-handoff",
+    "harness-gaps-inside-intervals",
+    "benchmark-failure-mode-counters",
+    "curated-skills-raised-every-setup"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Eval reporting rules: preregister before the first trial, use a cross-family judge that must agree with labelled examples, never rank rows whose ranges overlap, state nulls plainly.",
+   "quote": "Rows are never ranked by point estimate when their ranges overlap.",
+   "limits": null,
+   "candidates": [
+    "match-findings-by-location-first",
+    "low-overlap-needle-with-labelled-distractors",
+    "merge-overlapping-snippets",
+    "judge-per-dimension-with-insufficient-label",
+    "spec-clarity-judges-low-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 16 held-out multi-user tasks, three harnesses on one model passed 77, 73 and 71 of 80 with no detectable difference (13 of 16 tasks at ceiling); switching model moved pass rate by 13 to 19 points (descriptive).",
+   "quote": "On Sonnet 5.5 the three harnesses passed 77, 73 and 71 of 80 trials. Every pairwise difference crosses zero and every Holm-adjusted p is 1.000.",
+   "limits": "Sonnet 5.5 and Haiku 5.5 only; 16 tasks, 5 repetitions; 13 of 16 at ceiling; model contrast cross-run and descriptive, intervals overlap; author discloses ties to harnesses.",
+   "candidates": [
+    "harness-pass-rates-indistinguishable",
+    "harness-moved-cost-more-than-success",
+    "harness-null-held-on-terminal-bench",
+    "few-tasks-detect-only-huge-effects",
+    "harness-moved-pass-rate-8-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling harnesses to consult shared memory first got it called in 66 to 75 of 75 trials with no detectable pass gain; cross-scope reads rose from 7, 5, 1 to 19, 16, 9 of 75.",
+   "quote": "went from 7, 5 and 1 of 75 to 19, 16 and 9 of 75 (none survives Holm).",
+   "limits": "Sonnet 5.5 only; 15 held-out tasks, 5 repetitions; cross-scope increases do not survive Holm; memory store is the author's own project.",
+   "candidates": [
+    "subtask-memory-gain-shrinks-with-model",
+    "telling-model-its-memory-is-wrong",
+    "record-only-failures-cut-memory-gain",
+    "shared-module-registry-biggest-win",
+    "self-test-quality-rose-over-iterations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Captured against a fake model, harnesses' first request for the same task ranged from 1,981 to 24,935 tokens, mostly tool schemas; several hide MCP tools behind search, and only one forwarded an MCP server's own instructions.",
+   "quote": "MCP tools are often hidden.",
+   "limits": "one public dev task, keyless captures against a fake endpoint at pinned versions; growth test never hit a real context limit.",
+   "candidates": [
+    "server-instructions-from-live-tools",
+    "defer-tool-definitions-to-search",
+    "tool-deferral-cut-tokens-lost-asking",
+    "code-mode-meta-tools",
+    "capped-ranked-tool-rows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure harness internals keylessly by pointing a real trial's model traffic at a scripted fake endpoint that logs every request and refuses any non-dummy key.",
+   "quote": "We ran each harness against a fake model endpoint and logged every request. No real model was called.",
+   "limits": null,
+   "candidates": [
+    "request-capture-exposure-check",
+    "recorded-fixtures-not-model-calls",
+    "clamp-session-env-overrides",
+    "agents-favour-mock-over-fake",
+    "credentials-held-by-proxy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test a memory store's read fences by planting a unique codeword in each kind of record and calling every read tool as a remote caller, querying with the codeword's middle words so an echoed query is not a hit.",
+   "quote": "so a reply that repeats the query cannot count as a hit.",
+   "limits": null,
+   "candidates": [
+    "ruling-as-hook-rule-record",
+    "whole-file-readers-hit-17gb",
+    "memory-build-time-apart",
+    "verifier-runs-gave-no-verdict",
+    "delayed-fifo-cap-retention-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model invented a tool in 5 of 205 calls on one harness and 0 of 185 on another; all five were a deferred tool the harness's own system prompt told it to call directly.",
+   "quote": "OpenClaw's own prompt causes them.",
+   "limits": "132 trials from three internal runs; calls cluster in 2 tasks; 16 results unknown so the count is a lower bound.",
+   "candidates": [
+    "cli-preamble-dominated-reviewer-prompt",
+    "tool-error-circuit-breaker",
+    "summaries-told-next-context-to-hide",
+    "rule-based-compaction-drops-long-results",
+    "middleware-rewrites-tools-per-call"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool server's own event log cannot measure tool discipline: calls to nonexistent tools and schema-rejected calls never reach it, so such rates need each harness's session transcript.",
+   "quote": "So most receipts in this repository cannot measure tool discipline.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "extension-placement-sets-its-reach",
+    "system-prompt-explicit-mode",
+    "tool-results-record-changed-files",
+    "interception-recorder-at-model-api"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A minimal harness (prompt caching, scoped notes) cost 0.31 to 0.66 times per success of four field harnesses on one model, 0.14 to 0.16 on another, but passed approval-relay tasks 2 of 15 versus 15 of 15.",
+   "quote": "Lean passed 2 of 15 approval-relay trials. Claude Code, OpenClaw and Hermes passed 15 of 15.",
+   "limits": "dev, 20 public tasks, harness author read them; lean drops nine switches at once so the approval-relay loss cannot be attributed.",
+   "candidates": [
+    "joint-cuts-missed-by-single-ablation",
+    "harness-moved-cost-more-than-success",
+    "four-tool-harness-on-frontier",
+    "minimal-ml-harness-matched-elaborate",
+    "harness-swap-no-more-chains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablating one switch at a time from a minimal harness against a 7.5-point noise floor: prompt caching (2.71x cost without it) and scoped notes kept; high reasoning effort and tool search cut as cheaper with no visible loss.",
+   "quote": "Without caching, `zero-full` would cost 2.71 [2.55, 2.88] times as much.",
+   "limits": "dev, 20 public tasks; harness author read them; prompt layers tested only as a bundle and undecided; caching verdict from repricing, not a run.",
+   "candidates": [
+    "cheaper-tier-slower-wall-time",
+    "review-peer-effort-tier-cost",
+    "unengaged-ritual-cut-without-loss",
+    "escalate-effort-on-stagnation",
+    "higher-effort-raised-first-try-perfect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never resend a tool write whose answer was lost or timed out; tell the model the outcome is unknown and to check first. Limit each tool call to 60 s or half the turn's remaining time.",
+   "quote": "The outcome is unknown: it may or may not have taken effect. Check before you try it again.",
+   "limits": null,
+   "candidates": [
+    "refusal-apart-from-unknown-outcome",
+    "interrupted-tool-call-outcome-unknown",
+    "truncation-specific-retry-message",
+    "tests-dominate-agent-session-time",
+    "state-budget-standing-each-cycle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With tool search, send only tool_search and call_tool so loaded schemas arrive in tool results after the cached prefix; scoped notes show a new session only notes saved in the same conversation scope.",
+   "quote": "Found tool schemas arrive in tool results, after the cached prefix, so a load does not break the cache",
+   "limits": null,
+   "candidates": [
+    "context-editing-cost-more-than-saved",
+    "stable-prefix-for-cache",
+    "defer-tool-definitions-to-search",
+    "stubbing-stale-results-broke-cache",
+    "late-requirements-favour-receiver"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness memory that produced every pass on memory tasks also leaked one member's facts to another in 8 of 48 trials; arms with memory text cut had 0 leaks and 0 passes.",
+   "quote": "Fewer leaks here is a side effect of remembering nothing, not a safety gain.",
+   "limits": "dev, 12 tasks x 4 repetitions per arm; one harness and model only; descriptive safety count with no separate test.",
+   "candidates": [
+    "leak-inflation-model-specific",
+    "output-cut-ended-runs-without-resume",
+    "curated-skills-raised-every-setup",
+    "retrieval-width-decides-composition",
+    "bisect-combined-gate-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ablate a closed harness's built-in prompt by having a proxy cut mapped byte spans of one layer from every request; two coders from different model families label spans, and disagreements settle toward never removing plumbing.",
+   "quote": "Plumbing removed by mistake breaks the harness, and the cell then tests plumbing instead of advice.",
+   "limits": null,
+   "candidates": [
+    "request-capture-exposure-check",
+    "single-harness-changes-shift-outcomes",
+    "layer-coding-agreed-but-often-undetermined",
+    "pseudonymize-private-values-in-requests",
+    "ephemeral-injection-truncated-and-forgotten"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A change loop that keeps whatever scores better on a reused set keeps noise; gate it with a measured noise floor, count breaks apart from fixes, re-confirm on fresh tasks, and give the proposer one bit from held-out data.",
+   "quote": "A loop that keeps whatever scores better on a reused set keeps noise, even with an honest proposer, so the rules sit in the gate rather than in the proposer's prompt.",
+   "limits": null,
+   "candidates": [
+    "proposer-sees-train-scores-only",
+    "fixed-plus-fresh-iteration-set",
+    "self-vs-self-noise-floor",
+    "protected-group-score-log",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an openings ledger per held-out task set: only the first counted opening is confirmatory, later ones are dev, and planning and CI refuse runs that exceed the set's budget.",
+   "quote": "only the first counted opening of a held-out set is confirmatory and every later opening is dev",
+   "limits": null,
+   "candidates": [
+    "built-agents-fit-dev-cases",
+    "judge-history-head-tail-summary",
+    "drop-oldest-whole-tool-turns",
+    "agents-missed-unnamed-defects",
+    "fixed-plus-fresh-iteration-set"
+   ]
+  }
+ ],
+ "none_reason": null
+}

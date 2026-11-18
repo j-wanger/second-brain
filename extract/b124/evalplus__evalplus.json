@@ -1,0 +1,113 @@
+{
+ "source": "sources/repos/evalplus__evalplus.md",
+ "in_scope": true,
+ "summary": "EvalPlus strengthens HumanEval and MBPP with many more generated test inputs and adds an efficiency benchmark, showing how weak test oracles inflate code-generation scores.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Benchmark test suites are too weak to judge generated code; adding many more tests exposes fragile solutions, and the score drop measures fragility.",
+   "quote": "Less drop means more rigorousness in code generation; while a bigger drop means the generated code tends to be fragile.",
+   "limits": null,
+   "candidates": [
+    "drop-items-reference-tests-miss",
+    "model-tests-rarely-failing-and-correct",
+    "weak-model-handoff-oracle",
+    "dedupe-bugs-by-behaviour"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grow test inputs by asking an LLM for complex and corner-case inputs from seeds plus ground truth, then type-aware mutation; each new input must pass the task contract before joining the pool.",
+   "quote": "Please generate corner case inputs to test the function.",
+   "limits": null,
+   "candidates": [
+    "generator-plus-checker",
+    "patch-region-test-aware-variants",
+    "contract-test-generator-found-past-bugs",
+    "tester-without-interface-contract-failed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Set per-test timeout to max(4s floor, 4x ground-truth runtime) with a 4GB default memory cap; timeouts and OOM count as failures.",
+   "quote": "time_limits = [max(min_time_limit, gt_time_limit_factor * t) for t in ref_time]",
+   "limits": null,
+   "candidates": [
+    "unenforced-test-convention-partial",
+    "mutant-timeout-from-baseline",
+    "grader-timeouts-move-pass-rate",
+    "truncated-failure-code-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The in-process execution guard disables destructive calls and caps memory but says it is not a security sandbox; untrusted model code goes through Docker (unmeasured).",
+   "quote": "This function is NOT a security sandbox. Untrusted code, including, model-",
+   "limits": null,
+   "candidates": [
+    "sandbox-generated-code-no-host-fallback",
+    "guarded-trajectory-constraints",
+    "summary-marked-not-from-user",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sanitize model output by taking the longest syntactically valid line span, then keeping only imports and definitions reachable from the entry point in a dependency graph.",
+   "quote": "reacheable = get_function_dependency(entrypoint, name2deps)",
+   "limits": null,
+   "candidates": [
+    "extract-interface-by-outline",
+    "model-syntax-repair-then-code-cut",
+    "repair-model-output-to-parse",
+    "reachability-first-run-counts-tiebreak"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For chat models, prefill the assistant turn with a response prefix and an open python fence, cut at a magic splitter, so the model continues straight into code.",
+   "quote": "Below is a Python script with a self-contained function that solves the problem and passes corresponding tests:",
+   "limits": null,
+   "candidates": [
+    "continue-truncated-reply-by-prefill",
+    "mask-tools-not-remove",
+    "test-model-output-readers-with-real-shapes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reduce a test suite to a minimal subset by greedy set cover over what each test kills (coverage, mutants, wrong LLM samples); the reduced set is claimed 23+% faster with near-equal effectiveness.",
+   "quote": "achieving almost the same effectiveness of the full version.",
+   "limits": "speed claim stated without measurement setup",
+   "candidates": [
+    "set-cover-suite-reduction",
+    "set-cover-inputs-held-out-half"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score efficiency by Differential Performance Score: match a passing sample's CPU instruction count against graded reference solutions, only on tasks with at least 10 of 100 samples passing.",
+   "quote": "Yet, commonly used avg. speedup is biased towards tasks with larger efficiency gaps.",
+   "limits": null,
+   "candidates": [
+    "average-normalized-change",
+    "drop-items-reference-tests-miss",
+    "perplexity-unlinked-to-code-health",
+    "oracle-mutated-state-graded-reference"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing broken tasks from MBPP+ (399 to 378 tasks) is expected to raise pass@1 by about 4pp, so benchmark defects move scores measurably.",
+   "quote": "~4pp pass@1 improvement could be expected.",
+   "limits": "stated as an expectation; no model, sample count or setup given",
+   "candidates": [
+    "agent-auditors-undercount-broken-tasks",
+    "feedback-raises-gaming",
+    "removed-merge-gate-broke-main",
+    "refactor-pass-and-improved-apart"
+   ]
+  }
+ ],
+ "none_reason": null
+}

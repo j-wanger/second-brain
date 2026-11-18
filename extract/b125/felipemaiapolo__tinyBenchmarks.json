@@ -1,0 +1,55 @@
+{
+ "source": "sources/repos/felipemaiapolo__tinyBenchmarks.md",
+ "in_scope": true,
+ "summary": "Repo study of tinyBenchmarks, a package estimating an LLM's full-benchmark score from a 100-example subset using item response theory fitted on prior models' results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Cut evaluation cost by running only a small set of informative anchor examples and predicting the full-benchmark score with a model fitted on earlier models' per-example results.",
+   "quote": "These anchor points are crucial for estimating the performance of new models on the test set.",
+   "limits": null,
+   "candidates": [
+    "anchor-subset-predicts-full-eval",
+    "hundred-anchor-items-two-percent-error",
+    "joint-cost-search-cuts-cost",
+    "optimized-compression-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit a new model's ability by maximum likelihood on the 100 seen items, blend observed accuracy with IRT-predicted accuracy on unseen items, and mix with the anchor-weighted estimate via a tuned weight.",
+   "quote": "IRTpp = optimal_lambdas[scenario]*IRT + (1-optimal_lambdas[scenario])*IRTp",
+   "limits": null,
+   "candidates": [
+    "fisher-information-item-selection",
+    "irt-ablation-split-credit",
+    "anchor-subset-predicts-full-eval",
+    "ppi-mean-with-tuned-weight"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With 100-example subsets, average score-estimation error on held-out LLMs ranged 0.010 to 0.029 on leaderboard scenarios and 0.012 to 0.020 on AlpacaEval 2.0; no estimator won everywhere.",
+   "quote": "We report in the following tables the average estimation error in the test set (using data from the paper) and standard deviation across LLMs.",
+   "limits": "Each released subset is the best of five seeds on the test set (selection on test); HELM Lite test set has only three models; newer harness versions can diverge from leaderboard numbers.",
+   "candidates": [
+    "hundred-anchor-items-two-percent-error",
+    "equal-weight-per-system-macro-f1",
+    "check-orchestration-regimes",
+    "evolved-team-policy-beat-leaderboard"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Balancing weights make each MMLU subject count equally in the aggregate score instead of weighting by item count (unmeasured).",
+   "quote": "balance_weights[subscenarios_position[scenario][sub]] = N_sce/(n_sub*n_i)",
+   "limits": null,
+   "candidates": [
+    "score-zero-over-cost-cap",
+    "anchor-items-by-clustering",
+    "check-ranking-by-order",
+    "anchor-subset-predicts-full-eval"
+   ]
+  }
+ ]
+}

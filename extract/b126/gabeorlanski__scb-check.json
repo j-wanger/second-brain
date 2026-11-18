@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/gabeorlanski__scb-check.md",
+ "in_scope": true,
+ "summary": "A static-analysis CLI that scores a codebase for verbosity (slop) and complexity concentration (erosion), metrics from a paper on code quality degradation in agent-written code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score verbosity as the union of lines flagged by clone detection, slop rules and structural rules, intersected with source lines and divided by total SLOC, so a line counts once.",
+   "quote": "That union is intersected with `SLOC`, then divided by total `SLOC`. A line flagged by more than one source counts once.",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "retrieval-coverage-curve-and-redundancy",
+    "passing-code-still-erodes",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "outdated-rate-from-version-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score erosion as the share of function mass (complexity times sqrt of SLOC) held by functions with cyclomatic complexity above 10.",
+   "quote": "high-complexity functions have `cyclomatic_complexity > 10`",
+   "limits": null,
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "check-refactor-by-mass-accounting",
+    "ratio-metric-rewards-splitting",
+    "callable-definition-swings-erosion",
+    "agent-project-issues-duplication-complexity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag defensive-code slop in agent output, such as functions with 3+ isinstance-raise checks, None guards or try/except, reporting a rule only above a minimum count per file.",
+   "quote": "these are boundary validations leaking into core logic.",
+   "limits": null,
+   "candidates": [
+    "deterministic-risk-floor",
+    "erosion-and-verbosity-metrics",
+    "per-turn-tool-call-rules",
+    "count-loaded-tokens-apart",
+    "cluster-sampled-programs-by-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A boundary comment inside a function marks it as an input-validation boundary and hides defensive-pattern findings there, allowing validation at edges while flagging it in core logic.",
+   "quote": "By default, ast-grep findings inside that function are hidden",
+   "limits": null,
+   "candidates": [
+    "over-defensive-review-added-complexity",
+    "pattern-monitor-in-reward-cut-hacks",
+    "runtime-neutral-guard-core",
+    "diff-filter-scope",
+    "gate-on-new-finding-set"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Layered agent instructions: a root AGENTS.md points to per-directory AGENTS.md files whose rules override what an agent infers from surrounding code, and docs change in the same commit as behavior.",
+   "quote": "those rules win over anything inferred from surrounding code.",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "docs-as-one-line-directory-index",
+    "unique-match-edit-tool",
+    "hand-notes-hold-what-rarely-changes",
+    "count-introduced-static-findings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

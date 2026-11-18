@@ -1,0 +1,40 @@
+{
+ "source": "sources/repos/evaleval__benchmark-saturation.md",
+ "in_scope": true,
+ "summary": "Companion code for a paper on AI benchmark saturation, computing a statistical saturation index from the top-to-fifth score gap relative to sampling error over time.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A benchmark is saturated when its top models cannot be separated within evaluation uncertainty, so judge saturation by the top-to-fifth score gap relative to its standard error, not absolute score.",
+   "quote": "Higher values indicate stronger saturation (top models are clustered",
+   "limits": null,
+   "candidates": [
+    "half-of-benchmarks-saturated",
+    "benchmark-saturation-index"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute S_index from top score s1 and fifth s5: n_eff = test_size^0.5, SE sqrt(s(1-s)/n_eff), R_norm = (s1-s5)/SE_delta, S_index = exp(-R_norm^2); the README states a different formula.",
+   "quote": "return math.exp(-(r_norm ** 2))",
+   "limits": "the README's stated formula differs from the code",
+   "candidates": [
+    "benchmark-saturation-index",
+    "half-of-benchmarks-saturated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track saturation over time: order models by submission date, compute S_index over the top 5 of all models submitted so far, and take time-to-saturation as the first date S_index reaches 0.7.",
+   "quote": "# Check for time-to-saturation (S_index >= 0.7 for the first time)",
+   "limits": null,
+   "candidates": [
+    "benchmark-saturation-index",
+    "saturation-predicted-by-age-and-size",
+    "same-run-reference-baseline",
+    "annealed-edit-budget"
+   ]
+  }
+ ],
+ "none_reason": null
+}

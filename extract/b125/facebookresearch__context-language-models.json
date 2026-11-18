@@ -1,0 +1,175 @@
+{
+ "source": "sources/repos/facebookresearch__context-language-models.md",
+ "in_scope": true,
+ "summary": "Repo study of research code for Context Language Models: a harness where the model edits a file mirroring its own context, plus skill evolution, an RL advantage for context-edit turns, and a KV-cache serving extension for mid-context edits.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Expose the agent's context as an editable file: mirror every turn after the system prompt and task with numbered turn headers, let the model compact via shell edits, parse it back, keep system prompt and task pinned.",
+   "quote": "The system prompt and the task stay pinned. The edit gate decides whether to accept the",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "summary-compaction-with-window-fallback",
+    "context-usage-readout",
+    "boundary-contract-cut-extra-edits"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Zero-shot context-language-model agents beat state-of-the-art context-management strategies: 11.4% higher accuracy with 21.5% fewer FLOPs on BrowseComp-Plus, 5% higher with 59% fewer FLOPs on 12-hour EdgeBench.",
+   "quote": "context-management strategies across a variety of tasks: 11.4% higher accuracy with 21.5%",
+   "limits": "README summary of the paper; baselines, models, seeds and trial counts not stated in the repo.",
+   "candidates": [
+    "self-edited-context-results",
+    "frugal-search-beat-baselines-per-dollar",
+    "bm25-beat-most-neural-zero-shot",
+    "rule-preserving-compaction-below-baseline"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Under prefix caching an edit to context forces re-reading everything after it, so batch compactions into one and place them where little tail follows; a detailed summary costs little because the tail is re-read anyway.",
+   "quote": "**Be generous in the summary**: the tail is re-read regardless, so a detailed",
+   "limits": null,
+   "candidates": [
+    "context-usage-readout",
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "destructive-call-inside-the-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate the agent's self-edits to context: a 'fit' gate accepts an edit if context still fits the limit, a 'shrink' gate only if it got smaller; rejected edits are not applied and the model gets a fixed explanation.",
+   "quote": "\"\"\"Growth is allowed under the fit gate when the result still fits.",
+   "limits": null,
+   "candidates": [
+    "context-edit-growth-gate",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "format-reminder-at-tail-if-room",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size the urgent-compaction nudge from recent outputs: fire when headroom falls below max(10% of the limit, 2x the largest of the last 3 tool outputs), capped at half the limit, so one big output cannot jump a fixed threshold.",
+   "quote": "need = max(10% of the limit, c x the largest of the last 3 tool outputs), capped at",
+   "limits": null,
+   "candidates": [
+    "retrievable-compression-marker",
+    "context-pressure-on-effective-limit",
+    "clear-old-tool-results",
+    "shrink-largest-outputs-to-fit-summarizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Handle context overflow by rollback instead of ending the run: drop the newest turns until there is room, demand a compaction, name the commands whose output overflowed, and widen the margin after 3 ignored rollbacks.",
+   "quote": "Re-running them will just lose the context again — if you \"",
+   "limits": null,
+   "candidates": [
+    "observation-cap-and-middle-turn-drop",
+    "repair-call-result-pairing-after-eviction",
+    "disclosure-savings-grow-with-library",
+    "shrink-largest-outputs-to-fit-summarizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut overlong tool outputs to the first 5000 and last 5000 characters with a hint to rerun a narrower command or redirect to a file and search it.",
+   "quote": "The output of your last command was too long. Try a command that produces",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "trim-trajectory-for-judge",
+    "head-tail-cut-before-judge",
+    "web-page-as-clean-markdown"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evolve skills from contrastive run pairs (same task success vs failure, or two successes with one cheaper); accept a candidate only if its accuracy gain exceeds one standard error, or ties within it and costs less.",
+   "quote": "otherwise a tie: pass only if the candidate's mean cost is lower, in the same metric.",
+   "limits": "Without held-out dev tasks, selection uses training tasks the proposer has seen; the run warns and records it.",
+   "candidates": [
+    "cost-breaks-ties-only",
+    "paired-se-gate-on-validation",
+    "zero-unreachable-task-deltas",
+    "paired-replay-every-pair-wins"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require a skill proposer to ground every proposed change in a cited episode and step; changes whose rationale cites no step are discarded, not repaired.",
+   "quote": "a concrete step in the evidence, DISCARD that lever; do not optimize a fiction. \"Cite the",
+   "limits": null,
+   "candidates": [
+    "proposer-cites-discarded-attempts",
+    "cited-cause-full-rewrite-proposals",
+    "cited-events-and-vote-quorum",
+    "property-cites-its-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolving the context-management skill text through a standard skill-optimization loop improved held-out accuracy by up to 35.9 points on a context-management task while reducing compute.",
+   "quote": "accuracy by up to 35.9 points on a context-management task while reducing compute.",
+   "limits": "'up to' figure from README summary; task, models and seeds not stated in the repo.",
+   "candidates": [
+    "ngram-overlap-leak-check",
+    "validation-overstates-held-out-gain",
+    "fixed-plus-fresh-iteration-set",
+    "rival-skill-diverts-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual-channel RL advantage: the task reward on all tokens plus an efficiency term (clipped relative FLOPs saving vs sibling rollouts, weight 0.25) applied only to tokens of context-edit turns.",
+   "quote": "- `w_eff`: weight of the efficiency channel (0.25 in our runs).",
+   "limits": null,
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "self-edited-context-results",
+    "shared-advantage-across-compaction-segments",
+    "peer-messages-read-too-late"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Online RL with the dual-channel advantage improved Qwen3.5-9B on BrowseComp-Plus by 47.6% while using 12% fewer FLOPs.",
+   "quote": "CLMs, improving Qwen3.5-9B performance on BrowseComp-Plus by 47.6% while using 12% fewer",
+   "limits": "One base model (Qwen3.5-9B); one epoch on 3,040 prompts; seeds not stated.",
+   "candidates": [
+    "self-edited-context-results",
+    "online-rate-plus-offline-benchmark",
+    "reviewer-with-execution-fewer-false-alarms",
+    "shared-advantage-across-compaction-segments"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make mid-context edits cheap to serve: diff each prompt against the session's previous one, relocate up to K=6 surviving spans by re-rotating cached keys' positions, and prefill only new text.",
+   "quote": "relocates up to K of them, largest first (K=6 by default). For each relocated span such as C,",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "one-survivor-per-prompt",
+    "mask-tools-not-remove",
+    "register-waiter-before-send"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Suffix cache reuse matched standard serving at 65.5% of its prefix-reuse FLOPs (accuracy 60.6% vs 59.0%); on vLLM over 830 questions it cut FLOPs 24.7% and time 12.5%; reasoning stripping gave 5.4 of 7.8 reused points.",
+   "quote": "seeds: it lowers prefix-reuse FLOPs per question by 24.7% and the time per question by 12.5%,",
+   "limits": "Three seeds; one model per serving stack; vLLM accuracy difference +0.08 ± 0.82 points; at concurrency 32 throughput dropped (1.34 vs 0.92 req/s).",
+   "candidates": [
+    "prefix-stable-template-cache-reuse",
+    "stable-prefix-for-cache",
+    "adaptive-compute-4x-cheaper",
+    "self-edited-context-results"
+   ]
+  }
+ ]
+}

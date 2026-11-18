@@ -1,0 +1,163 @@
+{
+ "source": "sources/repos/facebookresearch__swe-sweep.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-sweep, a long-horizon benchmark where a coding agent has up to 12 hours to find and fix as many bugs as possible in a large repo, graded by hidden test patches with a regression gate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade open-ended bug hunting as resolved bugs over accepted bugs, gated to 0 by any regression of previously passing visible tests, after reverting test files the agent touched.",
+   "quote": "hidden test patch; the reward is `resolved bugs / accepted bugs`, gated to 0 by any regression",
+   "limits": null,
+   "candidates": [
+    "planted-bug-consistency-gates",
+    "regression-gate-on-base-passes",
+    "mandatory-regression-runs-raised-resolution",
+    "hidden-tests-drive-fault-hook"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark score is micro-averaged over bugs (weighted by bugs per task); docs warn the harness's default unweighted mean of task rewards is a different number (unmeasured).",
+   "quote": "the 100 tasks). The unweighted mean of the rewards is a different number.",
+   "limits": null,
+   "candidates": [
+    "paper-gamma-score-code-plain-mean",
+    "weights-change-only-printed-score",
+    "no-weighted-composite-score",
+    "split-fractional-scores-for-logistic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate grader failures from agent failures: run the gold fix on the pristine tree as an environment sentinel; if it regresses, mark grader_failed and exclude the task rather than score 0.",
+   "quote": "regression against every agent), reported as an evaluation error (`grader_failed = 1`, per-bug",
+   "limits": null,
+   "candidates": [
+    "exclude-environment-faults-from-comparisons",
+    "charge-harness-errors-to-harness",
+    "first-run-is-the-score",
+    "environment-faults-led-first-try-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the agent offline, capture its changes with a collect hook as a binary git diff, and grade that patch in a separate network-less verifier environment.",
+   "quote": "environment_mode = \"separate\"",
+   "limits": null,
+   "candidates": [
+    "capture-diff-in-finally",
+    "offline-validation-on-fresh-trees",
+    "tag-generated-paths-for-git",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace command output of 10000+ characters with the first and last 5000 characters, an elided count, and a warning to narrow the command or redirect to a file and search it.",
+   "quote": "If you really need to see something from the full command''s output, you can redirect output to a file and then search in that file.",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "trim-trajectory-for-judge",
+    "head-tail-cut-test-log",
+    "collapse-repeats-keep-tail"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A no-hint task prompt defines a bug as one whose expected behavior is evident from the repository alone, bans training-time knowledge and test edits, and threatens zero for breaking passing tests (unmeasured).",
+   "quote": "Your familiarity with this project from training is out of band.",
+   "limits": null,
+   "candidates": [
+    "repo-norms-raised-compliance-modestly",
+    "exposure-checkpoints",
+    "anchor-tests-roll-back-edits",
+    "norm-gain-in-contribution-norms"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each check is decided by a single run with no re-run; flaky or environment-dependent tests are removed from the reference list, treating flakiness as a benchmark defect rather than something the grader absorbs (unmeasured).",
+   "quote": "One run decides each check, as in the paper: the base list already excludes every visible test",
+   "limits": null,
+   "candidates": [
+    "isolation-hides-flakes",
+    "check-new-tests-for-flakiness",
+    "fix-the-flaky-head",
+    "list-unnamed-inputs-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "17 of the 100 tasks have no regression gate because no visible test passes stably at the base commit, so breaking their suite is not penalised.",
+   "quote": "17 tasks have an empty `base_tests.json.gz`: their visible suite reports one aggregate unit that already fails at the base commit",
+   "limits": "A stated limitation of this port; no measure of how often agents exploit it.",
+   "candidates": [
+    "suite-gate-gold-base-bound-mutants",
+    "agents-left-far-breaking-tests",
+    "regression-gate-on-base-passes",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never count 'no tests ran' as a pass: a non-zero exit with no reported test case, or a test filter that matches nothing, marks the grading run as an error.",
+   "quote": "# A filter that matches nothing is not a pass either — the patch names a",
+   "limits": null,
+   "candidates": [
+    "refuse-pass-without-run-evidence",
+    "zero-count-tokens-before-classifying",
+    "one-mutant-killed-needs-failing-count",
+    "expected-test-names-exactly-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep grader logs under budget: clip each invocation to head plus tail with a cut count; once the eval-wide budget is spent keep only the last 2000 characters, always flagged truncated.",
+   "quote": "capped is flagged ``truncated``, so a cut log can never be mistaken for the whole.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "head-tail-cut-test-log",
+    "head-tail-clip-with-marker",
+    "collapse-repeats-keep-tail",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Apply repo-specific test-deselecting flags only to the visible regression suite, never to targeted hidden-test runs, so no flag can deselect the test that proves a bug.",
+   "quote": "deselects tests must not be able to deselect the test that proves a bug.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "refine-to-green-overfits",
+    "hidden-tests-drive-fault-hook",
+    "steer-on-visible-score-on-hidden",
+    "fail-to-pass-validates-synthetic-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make snapshot tests an oracle by disabling snapshot auto-update in the grading image, so drifted output fails instead of being silently recorded as the new expectation.",
+   "quote": "# INSTA_UPDATE=no is what makes the snapshots an oracle rather than a record. `insta`",
+   "limits": null,
+   "candidates": [
+    "fail-run-on-effort-downgrade",
+    "closed-records-with-extra-field",
+    "oracle-invalid-and-unmatched-to-human",
+    "rewrite-expectations-only-on-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In the verifier, a missing agent patch is a harness failure, not an empty diff, and a missing interpreter writes reward 0 with grader_failed set, so harness failure is not scored as agent output.",
+   "quote": "# in a verifier sandbox, where a missing patch is a harness failure, not an empty diff.",
+   "limits": null,
+   "candidates": [
+    "strict-reward-file-contract",
+    "static-test-report-as-feedback",
+    "write-every-output-even-empty",
+    "submission-checks-as-tool-output"
+   ]
+  }
+ ]
+}

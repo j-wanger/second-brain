@@ -1,0 +1,128 @@
+{
+ "source": "sources/repos/eyuansu62__LogDx.md",
+ "in_scope": true,
+ "summary": "LogDx-CI benchmarks CI-log reduction methods by feeding reduced logs to LLM debuggers, single-shot and agentic, scoring root-cause diagnoses on 35 real GitHub Actions failures.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Handing the full log is among the worst options: raw scores 0.353 at 275,248 tokens/case, a grep-else-tail hybrid 0.666-0.670 at 19,753-19,844 tokens, tail-200 alone 0.614 at 6,108 tokens.",
+   "quote": "| 9 | `raw`                       | 0.324 | 0.368 | 0.367 | 0.353 | **0.000** | 275,248 |",
+   "limits": "35 cases; AI-drafted, single-author-verified ground truth; 3 debugger families from 2 vendors; 120k threshold tuned on this corpus",
+   "candidates": [
+    "raw-long-log-cost-more-no-better",
+    "judge-overflow-reduced-prompt",
+    "log-links-cut-debugging",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route log reducers by token budget: use grep output if it fits 120000 tokens, else a second reducer only if untruncated and within budget, else tail; unknown size fails closed.",
+   "quote": "unavailable and the router falls through to the next branch.",
+   "limits": null,
+   "candidates": [
+    "compact-only-closed-history",
+    "router-set-its-own-allowed-skips",
+    "recovery-router-beat-fixed-policies",
+    "budget-match-closed-little-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grep can inflate context past the usable budget on noisy logs (31k lines to 161k tokens; 10k lines to 359k tokens), pushing Sonnet and Haiku to abstain; bounded tail survives.",
+   "quote": "survives by being content-blind and bounded; this is what",
+   "limits": "two named cases; threshold tuned on the same 35-case corpus",
+   "candidates": [
+    "incremental-index-work-bounded-by-new-content",
+    "block-filtering-of-check-output",
+    "excerpt-plus-pointer-for-ci-output",
+    "summary-free-rollover-with-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving the debugger tools over the raw log shrinks the quality spread across reducers 7x (0.42 to 0.059), but weak contexts cost more tool calls: 2.60 tools/case versus 0.97 for the top hybrid.",
+   "quote": "The agent rescues weak contexts via tool calls; `rtk-log` gains",
+   "limits": "one agent model; 5-turn, 180k soft cap exceeded in 18 of 350 rows; 35 cases",
+   "candidates": [
+    "learned-allocator-cut-evaluations",
+    "context-reuse-selection-mattered",
+    "repairagent-ablation-state-machine",
+    "short-repair-conversation-cheapest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A lossy reducer can make the model confidently wrong: rtk-log gave a 0.133 confident-error rate single-shot (about 1 in 8 cases) versus 0.000 for the top hybrid and raw.",
+   "quote": "means it actively misleads downstream LLMs ~1 in 8",
+   "limits": "35 cases; confident error defined by this repo's evaluator",
+   "candidates": [
+    "single-trial-reads-reversed",
+    "lossy-compression-broke-pipe-count",
+    "hiding-explored-outcomes-hurt",
+    "shrink-largest-outputs-to-fit-summarizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same-family summarizer-debugger pairing gave no advantage: a gpt-5-mini summary feeding Haiku scored 0.654 vs 0.583 Haiku-to-Haiku (+0.071); cross-family won on 3 of 4 diagnosers.",
+   "quote": "**Cross-family beats self-pair in 3 of 4 diagnosers.** Specifically:",
+   "limits": "35 cases; two summarizers; scoped to this task; Haiku summarizer cost includes CLI overhead",
+   "candidates": [
+    "cross-family-critic-caught-approved-fixes",
+    "small-siblings-cover-large-model-solves",
+    "fresh-consumer-tests-library",
+    "shared-advantage-across-compaction-segments"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With native ~1M-token context, raw logs no longer collapse (0.6155 vs 0.3513) but did not beat the hybrid reducer (0.6620; difference not established) and cost about 6.7 times as much; all gain came from 14 newly accepted cases.",
+   "quote": "All of the positive full-corpus gain came from the 14 newly accepted cases.",
+   "limits": "experimental, subject to human review; three models, 35 cases; context size not isolated from other serving changes",
+   "candidates": [
+    "compaction-cap-under-price-tier",
+    "raw-long-log-cost-more-no-better",
+    "memory-trades-accuracy-for-cost",
+    "inherited-trace-raises-step-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent prompt defaults to zero tool calls and states the budget: answer on turn 1 if the context names the failure, else at most one targeted grep or tail, within 5 turns and 180,000 input tokens.",
+   "quote": "Tools are expensive — every observation",
+   "limits": null,
+   "candidates": [
+    "approval-mode-did-not-block-writes",
+    "logical-call-budget",
+    "final-answer-at-budget-without-tools",
+    "budget-exhaustion-blamed-by-scope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score diagnoses for grounding and overconfidence: evidence quotes must be substrings of the context the model saw, and a confident error (confidence >= 0.70 with forbidden claim or low match) costs 0.25.",
+   "quote": "- 0.25 * confident_err_bin",
+   "limits": null,
+   "candidates": [
+    "diagnosis-rubric-with-confident-error-rate",
+    "generous-judge-passed-vague-answers",
+    "loop-detector-missed-confident-wrong",
+    "known-wrong-answers-calibrate-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each tuned method declares its calibration leakage in config, e.g. that its token threshold was chosen from diagnosis-eval results, so tuning on the eval set is visible.",
+   "quote": "\"uses_diagnosis_eval\": true,",
+   "limits": null,
+   "candidates": [
+    "repair-fixes-match-developer-patches",
+    "pre-failure-features-or-escalate",
+    "fixture-registry-and-narrow-first-run",
+    "select-cases-by-changed-rules"
+   ]
+  }
+ ],
+ "none_reason": null
+}

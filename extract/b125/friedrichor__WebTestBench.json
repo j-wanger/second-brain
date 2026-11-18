@@ -1,0 +1,78 @@
+{
+ "source": "sources/repos/friedrichor__WebTestBench.md",
+ "in_scope": true,
+ "summary": "Repo study of WebTestBench, a benchmark and evaluation code for computer-use agents doing end-to-end testing of AI-generated web apps, with a Claude Agent SDK plus Playwright MCP baseline tester; no result numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split the testing agent into two stages: write a binary pass/fail checklist from the spec (at most 20 categorized items, 5 turns), then execute it in a browser (150-turn cap).",
+   "quote": "7. Max 20 items total: Prioritize core requirements. Keep only what is necessary to satisfy the instruction.",
+   "limits": null,
+   "candidates": [
+    "instruction-only-checklist-agent",
+    "checker-sees-intent-not-code",
+    "spec-first-then-mutants-verifier",
+    "invariants-before-reading-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ask a testing agent for checks that are specific, binary and debuggable, and that include latent constraints such as permission boundaries and invalid states, not only happy paths.",
+   "quote": "goes beyond standard functional checks to assess latent logical constraints — nuanced behavioral rules such as permission boundaries and business logic that are often invisible in the interface but critical to software quality.",
+   "limits": null,
+   "candidates": [
+    "test-unstated-invariants",
+    "test-names-behaviour-and-target",
+    "testers-sense-fault-miss-defect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Limit the browser testing agent to an allowlist of Playwright MCP tools with screenshots disallowed, verifying via DOM and accessibility attributes in an isolated headless browser, under a stated 100 tool-call budget.",
+   "quote": "DOM-Only: Do NOT use screenshots or visual validation. Rely on DOM attributes (text, id, class, accessibility roles) for verification.",
+   "limits": "The prompt says 100, the code cap is 150 turns; a run over the cap has its result blanked.",
+   "candidates": [
+    "ref-tagged-compact-tree",
+    "address-elements-by-snapshot-uid",
+    "action-returns-snapshot-diff",
+    "evaluator-drives-running-app",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require the testing agent to execute every checklist item and mark any it could not do as FAIL with a concrete reason, writing bug reports inline in the returned checklist.",
+   "quote": "Integrity: Execute all items; never skip. If an item cannot be done, mark FAIL with a concrete reason (no hallucination).",
+   "limits": null,
+   "candidates": [
+    "live-only-when-run-on-real-product",
+    "number-every-assertion-as-a-demand",
+    "grader-surfaces-uncertainty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score by having an LLM align predicted checklist items to human gold items (many-to-one, no forced matches); an uncovered gold bug is a miss and any failing matched prediction counts as the bug found.",
+   "quote": "3. Do NOT force matches: if no gold item cleanly aligns, use None.",
+   "limits": null,
+   "candidates": [
+    "judge-matches-code-scores",
+    "quote-bound-judgment",
+    "web-testing-agents-gold-checklist-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Oracle variant: give the agent the gold checklist (descriptions only; it infers actions and expected behavior) to separate test-planning errors from test-execution errors.",
+   "quote": "Infer Expected Behavior: Based on the test item description, determine what the correct/expected behavior should be.",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "ablation-ladder",
+    "web-testing-agents-gold-checklist-gap",
+    "instruction-only-checklist-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

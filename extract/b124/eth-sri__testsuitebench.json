@@ -1,0 +1,197 @@
+{
+ "source": "sources/repos/eth-sri__testsuitebench.md",
+ "in_scope": true,
+ "summary": "A benchmark harness where coding agents write test suites for real CLI tools from the spec only, scored by mutation testing against agent-built mutants.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score an agent-written test suite by mutation score: a mutant counts as killed only if a test that passed (non-flaky) on the reference binary fails on it.",
+   "quote": "**mutation score**: the fraction of mutants killed by the test suite.",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "clause-bound-mutants",
+    "pass-rate-overstates-test-adequacy",
+    "depth-mutation-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the reference binary in two trials, the second with a quarter of the CPU quota, so race-dependent generated tests show as flaky and are excluded.",
+   "quote": "Run one reference trial; the second trial gets a quarter of the CPU quota.",
+   "limits": null,
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "three-trial-test-admission",
+    "single-slow-probe-false-results",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-built mutants follow a plan: each targets one spec rule with a singleton kill set, and may not detect the test environment, copy test literals, or post-process correct output into wrong.",
+   "quote": "Do not detect the test environment, test name, harness process, or fixture inputs merely to force the assigned test to fail.",
+   "limits": null,
+   "candidates": [
+    "flag-score-on-target",
+    "agentic-mutants-spread-models",
+    "anti-cheating-rules-lost-per-compaction",
+    "llm-survivors-one-fifth-equivalent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag test functions that kill more than 0.5 of all mutants as dominant, so one crash-like test cannot carry the mutation score.",
+   "quote": "Detect test functions whose mutation reach is suspiciously broad.",
+   "limits": null,
+   "candidates": [
+    "specificity-from-kill-matrix",
+    "catch-needs-assertion-failure",
+    "tests-that-kill-nothing",
+    "survivor-feedback-raised-kill-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent containers reach only their model API via an allowlisting egress proxy; the agent's own web tools are disabled and evaluation runs with no network, so it cannot fetch the target's source.",
+   "quote": "so an agent container can reach its model API and nothing else -- no github,",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "internal-network-key-gateway",
+    "egress-log-as-isolation-evidence",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cross-harness parity: every agent CLI gets identical task inputs, CPU limits and evaluator flags, and each phase keeps a complete trajectory (unmeasured).",
+   "quote": "supplies identical task inputs, CPU limits, evaluator flags,",
+   "limits": null,
+   "candidates": [
+    "smallest-change-same-conditions-keep-original"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The test-generation prompt tells the agent how it will be scored, including that tests failing on the ground truth are dropped from the mutation score (unmeasured).",
+   "quote": "tests that kill the ground truth are not used when calculating the mutation score.",
+   "limits": null,
+   "candidates": [
+    "compaction-lists-what-survives",
+    "judge-strategy-by-trajectory-length",
+    "truncation-specific-retry-message",
+    "prompt-makes-asking-expected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check LLM failure-classifier verdicts mechanically: the quoted assertion and output must occur in that record's traceback, and a spec-contradiction must quote a real spec sentence of at least 12 chars, else demote and re-judge.",
+   "quote": "A fabricated quote is the one contradiction failure mode needing no judgement to catch: the",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "check-citations-are-brief-lines",
+    "skill-judge-failed-own-format",
+    "judge-model-flipped-one-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before an LLM judges test failures, group failures by the source locations in their tracebacks so one broken fixture is judged once, not counted as many independent spec faults.",
+   "quote": "Failures aborting at the same source locations share one root cause.",
+   "limits": null,
+   "candidates": [
+    "root-cause-comments-preceded-fixes",
+    "failure-cause-labels-agree-55",
+    "simple-harnesses-beat-rca-agents",
+    "flake-cause-predicts-fix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split malformed LLM classifier batches in half recursively, keeping successes and all attempt costs, capped at 2N-1 calls; rerun the stage if at least 10 records and over 0.2 broke inside the classifier.",
+   "quote": "Split malformed batches, preserving successful cases and all attempt costs.",
+   "limits": null,
+   "candidates": [
+    "batch-variance-drives-temperature-zero-drift",
+    "reflect-failures-and-successes-apart",
+    "batch-invariant-kernels",
+    "bounded-jittered-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spec-refinement loop feeds candidate failures, generated tests failing on the reference, and surviving mutants to a polish agent that must run the reference for every literal it adds and may not weaken requirements.",
+   "quote": "Do not resolve an entry by weakening a requirement.",
+   "limits": null,
+   "candidates": [
+    "mutant-exposure-raised-tests",
+    "survivors-on-unrun-or-unchecked-code",
+    "spec-first-then-mutants-verifier",
+    "mutation-shield-ratio"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop each refinement direction once spec faults fall under 5% with the metric above 10%; a direction with no evidence never counts as converged, and mostly-error failures stop the task.",
+   "quote": "read as a flawless direction and latch it converged on the strength of no evidence.",
+   "limits": null,
+   "candidates": [
+    "attributable-feedback-beat-search-on-toy",
+    "flat-curve-is-not-convergence",
+    "summarized-search-ablation",
+    "goal-names-outcome-evidence-threshold"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regenerate an agent-written test suite only when 0.80 or more of its tests crash in their own code; low pass rates are kept as spec evidence, and an evaluation that never ran is infrastructure failure.",
+   "quote": "An evaluation that never ran is a third outcome and must not be confused with the second.",
+   "limits": null,
+   "candidates": [
+    "suite-run-three-outcomes",
+    "delete-reward-on-grader-infra-failure",
+    "trial-analysis-separates-failure-causes",
+    "store-trial-count-per-cell"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stage agent inputs into a cleanroom copy without git history, reference-binary names, hard links to excluded binaries, or escaping symlinks, so the agent cannot find the program it must specify or test.",
+   "quote": "Stage inputs before mounting, without hidden references or history.",
+   "limits": null,
+   "candidates": [
+    "answer-key-in-separate-file",
+    "multi-answer-inputs-look-incomplete",
+    "measure-the-diff-not-the-description",
+    "every-item-answered-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Long-running classifier agents atomically rewrite a result file after each group and return only its path, so a timeout or output limit keeps partial work.",
+   "quote": "If time or output budget runs out, leave as many completed entries as possible.",
+   "limits": null,
+   "candidates": [
+    "candidate-case-cards",
+    "start-file-flags-partial-knowledge",
+    "cross-drive-relative-reads-inside",
+    "one-report-call-per-finding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize vendor token counters into uncached input, cached input and output across harnesses, and report a missing trajectory as a visible status rather than dropping the run.",
+   "quote": "missing trajectory is emitted as a visible status instead of dropping the run.",
+   "limits": null,
+   "candidates": [
+    "invalid-as-failure-beside-complete-case",
+    "normalize-usage-across-providers",
+    "tests-pass-gate-runs-suite",
+    "token-total-floor-invariant"
+   ]
+  }
+ ],
+ "none_reason": null
+}

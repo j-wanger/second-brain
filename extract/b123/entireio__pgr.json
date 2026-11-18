@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/entireio__pgr.md",
+ "in_scope": true,
+ "summary": "Repo study of pgr, an MCP code-search server for coding agents wrapping ripgrep with ranking and output shaping, with public benchmarks on whether search speed or shaping changes agent behavior.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Faster search alone does not help agents much; what matters is whether a search result helps the model choose a better next action.",
+   "quote": "matters just as much is whether the search result helps the model choose a",
+   "limits": null,
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "shortened-context-keeps-next-action",
+    "write-tools-during-the-task",
+    "pretraining-familiarity-need-not-help",
+    "nudge-skips-long-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cutting median search latency from 14.7ms to 1.7ms moved end-to-end agent wall clock only from 38.57s to 36.99s; tool execution was 0.4% of wall clock.",
+   "quote": "| Tool execution share of wall clock | 0.4% | 0.1% |",
+   "limits": "60 tasks, 1 repeat per condition, claude-sonnet-4-6 only, max 12 turns, one repo; no significance test.",
+   "candidates": [
+    "faster-search-barely-moved-wall-clock",
+    "agent-wall-clock-spread-wide",
+    "agents-md-cut-time-not-total-tokens",
+    "schema-diet-raised-tool-success",
+    "charge-unparseable-calls-to-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ranked, shaped search lowered average agent cost per run from $0.4030 to $0.3698 and search calls from 6.12 to 5.53 vs raw ripgrep, while read calls rose from 8.55 to 9.98.",
+   "quote": "| Avg cost per run | $0.4030 | $0.3797 | $0.3698 |",
+   "limits": "60 tasks, 1 repeat, one model, one repo; no CIs; a 25-task pilot showed fff cheaper than pgr ($0.4161 vs $0.4824), so ordering is not stable.",
+   "candidates": [
+    "ranked-search-shifted-calls-to-reads",
+    "agent-with-tools-flattened-log-cut-gap",
+    "recall-paths-then-read-at-depth",
+    "mutant-detection-gain-from-volume",
+    "search-read-fewer-tokens-than-full-context"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On replayed first agent queries, ranked search raised MRR from 0.3177 to 0.4053 and Hit@1 from 26.0% to 34.0% vs raw ripgrep with far less output, but confidence intervals cross zero.",
+   "quote": "- **MRR pgr vs baseline:** +0.088, 95% CI [-0.007, +0.182]",
+   "limits": "50 query cases; weak labels (files the baseline agent opened); CIs include zero; on 132-case pre-read subset only Hit@3 (+10.4 points, CI [+0.8, +20.0]) excludes zero.",
+   "candidates": [
+    "replay-mrr-gain-within-noise",
+    "retrieval-fixture",
+    "raw-observation-stream-raised-recall",
+    "tool-output-dropping-ratchets",
+    "ranked-search-shifted-calls-to-reads"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Search is a first-order agent activity: 98,555 of 202,142 tool calls (48.8%) in one repo's coding-agent transcripts were search-related, mostly reads, bash search fallback and grep.",
+   "quote": "- Search-related tool calls: `98,555` (`48.8%` of all tool calls)",
+   "limits": "one repository, 1,983 checkpoints across 766 sessions; classification is the authors' own.",
+   "candidates": [
+    "search-share-overstated-by-label",
+    "shell-read-edit-dominate-agent-calls",
+    "ranked-search-shifted-calls-to-reads",
+    "force-first-search-end-on-answer-tool",
+    "reviewer-shell-mostly-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-rank code search results so files with a definition match come first, then source before tests before low-priority paths (vendor, fixtures, examples), using keyword prefixes and path rules, not an index.",
+   "quote": "// 1. Files with ANY definition match sort before files with only references",
+   "limits": null,
+   "candidates": [
+    "ranked-capped-search-output",
+    "hybrid-retrieval",
+    "search-output-folds-by-result-count",
+    "match-known-private-values-first",
+    "match-rules-on-normalized-path"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shape search output to tell the model what to do next: summary header with a best_next_step pointer, per-file reason, lines cut at 180 chars, explicit truncation note, and a no-match message with scope and hint.",
+   "quote": "\"    best_next_step: read {} around line {}\\n\",",
+   "limits": null,
+   "candidates": [
+    "ranked-capped-search-output",
+    "truncation-specific-retry-message",
+    "refactoring-finds-rose-with-type-and-scope",
+    "model-shaped-test-output",
+    "truncate-with-next-step"
+   ]
+  }
+ ],
+ "none_reason": null
+}

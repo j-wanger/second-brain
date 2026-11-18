@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/facebookresearch__PAHF.md",
+ "in_scope": true,
+ "summary": "Repo study of research code for learning personalized agents that store user preferences from pre-action clarification and post-action corrections in a memory bank, evaluated with drifting simulated personas.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Pre-action clarification: the agent may emit an 'ask human' action; a separate call writes the question, a simulated user answers, and the Q&A is condensed to one sentence about the user and stored in memory.",
+   "quote": "You MUST ask for clarification when:",
+   "limits": null,
+   "candidates": [
+    "stonewalling-simulated-user",
+    "simulated-user-saw-fix-location",
+    "three-setting-ask-measurement",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post-action feedback updates memory in stages: check whether feedback is personal, summarize it, check if it changes an earlier preference; if so overwrite or merge the most similar memory, else append.",
+   "quote": "Does this feedback CHANGE a previously stated preference? Look for phrases indicating a transition from one preference to another:",
+   "limits": null,
+   "candidates": [
+    "promote-memory-by-distinct-people",
+    "optimizer-sees-recent-feedback",
+    "dual-executable-specs-before-build",
+    "compaction-evidence-appendix"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "To find the memory a correction supersedes, search with a reconstruction of the old preference rather than the new feedback text, which may share little surface with what it replaces.",
+   "quote": "According to the human feedback, please summarize the previous {name} preference in one brief sentence.",
+   "limits": null,
+   "candidates": [
+    "drop-stale-before-exposure",
+    "tool-output-dropping-ratchets",
+    "plan-as-retrieval-query",
+    "stale-use-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory retrieval augmentation: at write time append task-relevant keywords to each memory; at read time expand the task into 3-4 queries, search each for the top 2, deduplicate, and strip keywords before injecting.",
+   "quote": "Generate 3-4 search queries that would find relevant personal preferences:",
+   "limits": null,
+   "candidates": [
+    "synthetic-queries-per-passage",
+    "agent-search-over-memory-backend",
+    "retrieval-fixture",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieved memories (top 10 by similarity) are not injected raw; an LLM first summarizes them against the current scenario and only that summary enters the acting prompt.",
+   "quote": "context = simple_memory_retrieval(memory, task_query, top_k=10)",
+   "limits": null,
+   "candidates": [
+    "summarize-tool-output-in-side-call",
+    "similarity-floor-skips-retrievals",
+    "judge-memory-content-not-format",
+    "generated-test-oracles-fail-last"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate personalization under preference drift in four phases: learn with feedback, test without feedback, switch to evolved personas and learn again, test again; score learning speed by average cumulative personalization error.",
+   "quote": "enable_post_feedback=False,  # No feedback in test phase",
+   "limits": null,
+   "candidates": [
+    "shift-ground-truth-and-retest",
+    "effective-retention-four-conditions",
+    "user-reactions-as-labels",
+    "hidden-body-placeholders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score whether asking for feedback actually helps by splitting tasks on whether feedback was used; an agent that never asks is judged by its unaided success rate, low success meaning overconfidence.",
+   "quote": "# If success rate is low, it's overconfident behavior",
+   "limits": null,
+   "candidates": [
+    "evaluate-memory-over-time",
+    "peer-agents-score-below-solo",
+    "target-low-nonzero-solve-rate",
+    "seeded-flawed-specs-with-controls"
+   ]
+  }
+ ]
+}

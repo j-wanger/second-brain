@@ -1,0 +1,307 @@
+{
+ "source": "sources/repos/eunomia-bpf__agentsight.md",
+ "in_scope": true,
+ "summary": "An eBPF observability tool for coding agents capturing plaintext LLM traffic and system effects from outside the agent, with semantic flamegraphs and skills for turning trajectories into improvements.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Observe agents from outside their process: self-reported logs and traces are controlled by the observed entity and miss subprocess and file effects.",
+   "quote": "Logs can be incomplete, disabled, or modified",
+   "limits": null,
+   "candidates": [
+    "records-out-of-the-agents-reach",
+    "bullet-use-counters",
+    "material-finding-test-for-reviewer",
+    "replay-trace-behaviour-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Capture agent-LLM traffic in plaintext with eBPF uprobes on SSL_read/SSL_write; for stripped static runtimes locate the functions by byte-prologue search and attach by offset.",
+   "quote": "BoringSSL SSL_read prologue (19 bytes)",
+   "limits": null,
+   "candidates": [
+    "domain-deny-leaked-via-shared-cdn",
+    "capture-hooks-spool-never-block",
+    "count-dropped-trace-events",
+    "excess-code-blamed-library"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "System-level tracing of agents reportedly costs less than 3% CPU overhead.",
+   "quote": "Our evaluation reports less than 3% CPU overhead for typical traced agent workloads.",
+   "limits": "no workload, agent, sample size or hardware given",
+   "candidates": [
+    "plans-open-top-down",
+    "context-pressure-on-effective-limit",
+    "delegation-never-raises-authority",
+    "time-only-the-agent-process"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "To see where agent budget goes, aggregate traces into flamegraphs whose frames are semantic labels (task, phase, action, object) weighted by tokens, time or operations, not span timelines.",
+   "quote": "Once tagged, prompts behave like function names, and repeated activities",
+   "limits": null,
+   "candidates": [
+    "split-run-cost-into-phases",
+    "retry-budget-then-escalate",
+    "check-properties-over-the-trace",
+    "recite-the-plan-at-the-end"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Produce semantic tags with a local LLM grammar-forced to one lowercase word (temperature 0, max_tokens 8), cached by hash, retried once showing the invalid answer, under a cap on uncached calls.",
+   "quote": "Return only one valid word now.",
+   "limits": null,
+   "candidates": [
+    "prompt-only-witness-reviewer",
+    "judge-retry-ladder-billed-by-ledger",
+    "json-mode-skipped-reasoning",
+    "semantic-answer-cache"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Promote a skill or instruction change only after a frozen held-out A/B against baseline with positive, untriggered, regression and adversarial sets, layered grading, repeated trials and a predeclared decision rule.",
+   "quote": "Do not let the same agent generate the candidate, see the hidden oracle, and serve as the only grader.",
+   "limits": null,
+   "candidates": [
+    "agent-refined-tools-beat-hand-written",
+    "branched-harness-search-held-out-gains",
+    "approved-observation-to-regression-case",
+    "watched-honeypot-folder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put a trajectory lesson at the smallest durable level (project doc, regression eval, skill, validator, or observability fix), and make mature skills one-in-one-out so they do not only grow.",
+   "quote": "A skill that only ever grows is itself a capability defect.",
+   "limits": null,
+   "candidates": [
+    "place-fact-on-lowest-timely-level",
+    "distilled-lessons-below-no-memory",
+    "curated-skills-raised-every-setup",
+    "bank-level-skill-evolution-raised-f1"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Trajectory analysis stratifies interactive, delegated child, benchmark/replay and evaluator sessions and keeps parent-child lineage before counting failures (unmeasured).",
+   "quote": "Do not combine interactive work with benchmark, replay, synthetic, or `exec` workloads.",
+   "limits": null,
+   "candidates": [
+    "stratify-by-patch-size-before-crediting",
+    "retry-ten-times-to-label-flakes",
+    "replay-transcripts-through-live-policy",
+    "effort-and-trust-dominated-failure-damage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Analysis skills split by evidence boundary (conversation vs system effects) and exchange only a compact finding record with no raw data (unmeasured).",
+   "quote": "`raw_data_included: false`",
+   "limits": null,
+   "candidates": [
+    "off-workflow-findings-unacted",
+    "verdict-target-evidence-scores",
+    "stop-block-for-hand-off",
+    "phase-stores-with-code-handoff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Check an agent's final summary against observed evidence; claiming validation passed while visible checks failed is high-severity friction (unmeasured).",
+   "quote": "`summary_mismatch`: final summary conflicts with observed evidence.",
+   "limits": null,
+   "candidates": [
+    "diff-ships-with-run-evidence",
+    "final-answer-at-budget-without-tools",
+    "regex-claim-finder-half-recall",
+    "native-tool-calls-leave-no-narration"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Record world-state changes (processes, files, network) alongside model and tool timelines: permission prompts and traces see requests and narratives, not results, and combined file edits can be dangerous.",
+   "quote": "但 permission prompt 观察的是请求，不是结果。",
+   "limits": null,
+   "candidates": [
+    "reread-before-injecting",
+    "cleared-output-stated-unavailable",
+    "classify-test-assertions-by-ast",
+    "approval-prompts-mostly-approved"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-task tracing overhead on Claude Code was 3.4%, 4.9% and 0.4%, averaging 2.9%; two of three tasks exceed the README's less-than-3% claim.",
+   "quote": "**Average overhead: 2.9%**",
+   "limits": "3 runs per condition; one Claude Code version, one repo; the 4.9% task's standard deviation (4.74 s) exceeds the difference, within noise",
+   "candidates": [
+    "full-prompt-rebuild-defeats-cache",
+    "time-only-the-agent-process",
+    "gold-context-from-patch-dependencies",
+    "tool-search-cut-overhead-raised-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 183,714 system effects from 325 sessions, folding without semantic frames put 90.402% of weight in buckets mixing tasks; session tags cut it to 84.407%, prompt tags to 36.722%.",
+   "quote": "| No semantic | 11,967 | 15.352x | 90.402% | 44.716% |",
+   "limits": "one machine's histories; dirty provenance; mechanism only, no user-utility or human tag-adequacy data",
+   "candidates": [
+    "unmeasured-cases-attributed-and-counted",
+    "judge-accuracy-band-similar-results",
+    "mixed-agent-data-beat-in-domain",
+    "falsify-mined-rule-before-accepting"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Local 0.6B, 1.1B and 3B-class models all gave 900/900 grammar-valid one-word tags (stability 299/300, 279/300, 285/300), yet the 1.1B model mostly emitted one word, so valid and stable is not semantically good.",
+   "quote": "说明“稳定合法”不能等同“语义好”。",
+   "limits": "300 fragments from one machine, 3 repeats; no human adequacy labels (0 final labels)",
+   "candidates": [
+    "stable-rule-check-still-wrong",
+    "subsample-rerun-agreement",
+    "pseudonymize-private-values-in-requests",
+    "surrogate-scores-cut-eval-labels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact lineage from tool call to child process to file/network effect joined 1,273/1,273 in-scope effects on 20 Codex tasks, with 0 of 3,170 negative-control effects joined; raw join was 22.055%.",
+   "quote": "in-scope effects joined；100.0% scoped precision；100.0% scoped recall；3,170 observed",
+   "limits": "20 fixed Codex command-mode tasks; not arbitrary agents or repos; network probes partial",
+   "candidates": [
+    "tool-call-grading-with-matched-baselines",
+    "cleared-output-stated-unavailable",
+    "subagents-as-child-sessions",
+    "attribute-commits-to-ai-tool"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep evaluation as a claim ledger marking each claim supported, partial or unsupported with scope, plus an explicit list of conclusions that may not be written (unmeasured).",
+   "quote": "不能写 one-word tags 已经语义正确；C6 还没有人工 adequacy labels。",
+   "limits": null,
+   "candidates": [
+    "coverage-ledger-of-units",
+    "refuted-hypothesis-ledger",
+    "recompute-report-numbers-from-data",
+    "contract-support-halved-test-gain"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Normalize labels as a reversible display overlay with unreviewed merges left pending, never by rewriting raw labels, because applying unreviewed merges silently activates unvetted weight.",
+   "quote": "说明 tag compaction 必须是可逆 display overlay，而不是 raw-label rewrite。",
+   "limits": null,
+   "candidates": [
+    "whole-sheet-rewrite-lost-the-label",
+    "dry-run-overlay-drift-check",
+    "overlay-restart-kept-false-alarm-runs",
+    "opt-in-diff-overlay-restart"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Lessons from trajectories need evidence thresholds: one case is an anecdote or fixture; independent cases justify a shared procedure; child reviewers, replays and template clones are repeated trials, not independent cases.",
+   "quote": "Multiple child reviewers, replays, or clones of one setup are repeated trials, not automatically independent cases.",
+   "limits": null,
+   "candidates": [
+    "general-rule-reflection-prompt",
+    "rule-carries-its-examples",
+    "rule-scope-names-where-not-to-fire",
+    "unmeasured-cases-attributed-and-counted"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rank evidence about agent behavior: external outcome or user acceptance, then executable tests or independent grader, user corrections, clear tool errors; self-report and lexical heuristics only raise hypotheses.",
+   "quote": "Lower levels can identify hypotheses but should not alone justify promotion.",
+   "limits": null,
+   "candidates": [
+    "category-questions-answered-with-cited-ranges",
+    "subagents-return-hypothesis-and-measurement",
+    "behavior-contract-before-test",
+    "graded-acceptance-levels"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Patch the skill that owned the failed decision, not the downstream one where the failure surfaced, so later-stage skills do not accumulate guards for upstream failures.",
+   "quote": "This prevents downstream writing skills from accumulating guards for upstream research failures.",
+   "limits": null,
+   "candidates": [
+    "finding-feedback-links",
+    "cheapest-component-ladder",
+    "contrastive-failure-set",
+    "low-information-failures-match-both"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Self-improvement loops amplify evaluator flaws as readily as capability; a primed reviewer is not independent verification, and a model's own explanation is a hypothesis, not the promotion oracle.",
+   "quote": "Search amplifies evaluator flaws as readily as real capability.",
+   "limits": null,
+   "candidates": [
+    "anchored-evaluators-beat-fixed",
+    "fixed-judge-saturated",
+    "self-improvement-gain-tracks-base-model",
+    "distill-then-analyze-own-transcripts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Label trajectory fields observed, inferred or missing, and never report missing evidence as the behavior not happening; transcripts alone cannot prove OS side effects (unmeasured).",
+   "quote": "Use `missing` when the source cannot observe a behavior.",
+   "limits": null,
+   "candidates": [
+    "must-and-must-not-verifiers",
+    "category-questions-answered-with-cited-ranges",
+    "behavior-contract-before-test"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pick the trace source and privacy mode that answers the question with the least private data, and report sensitive access as class and path pattern, not value (unmeasured).",
+   "quote": "Choose the source that can answer the user's decision question with the least private data.",
+   "limits": null,
+   "candidates": [
+    "match-known-private-values-first",
+    "local-pattern-provider",
+    "pseudonymize-private-values-in-requests",
+    "one-privacy-key-list-two-callers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Check tool, MCP and skill self-descriptions (read-only, no-network, workspace-local) against observed system behavior with a pass/fail/unknown verdict per control (unmeasured).",
+   "quote": "Did a tool claiming read-only, no-network, workspace-local, or no-secret-access actually behave that way?",
+   "limits": null,
+   "candidates": [
+    "observation-checks-caught-failures",
+    "check-run-against-own-observations",
+    "tag-claims-untrusted-facts-harness",
+    "submission-checks-as-tool-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run cheap heuristics first (3 or more identical errors in the last 10 LLM calls = loop; sensitive read then network = exfiltration) and embed their findings in a secondary observer LLM's prompt scoring threat 1-5.",
+   "quote": "# Look for sensitive file reads followed by network activity",
+   "limits": null,
+   "candidates": [
+    "weight-loops-over-one-off-failures",
+    "cost-estimate-as-floor",
+    "strong-signal-skip",
+    "solver-traces-drive-heuristics"
+   ]
+  }
+ ],
+ "none_reason": null
+}

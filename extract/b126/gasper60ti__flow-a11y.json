@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/gasper60ti__flow-a11y.md",
+ "in_scope": true,
+ "summary": "A research artifact that runs a browser agent through tasks on real websites, packs per-criterion runtime evidence and has an LLM judge WCAG criteria under deterministic gates and validators, benchmarked against a naive browser-agent audit.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Criterion-specific runtime evidence plus an LLM judge reached 45.6% exact five-way status accuracy versus 3.3% for a naive browser-agent global audit, which detected 0 of 31 oracle failures and returned 94.5% incomplete.",
+   "quote": "The naive browser-use global audit achieved 25 exact matches (3.3%), returned",
+   "limits": "19 manually curated scenarios (17 scored, 765 rows), only 31 oracle failures; live reruns not reproducible; not sufficient for autonomous conformance assessment.",
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector",
+    "evidence-fields-gate-before-judge",
+    "oracle-state-per-turn",
+    "judge-added-disagreement-over-oracle",
+    "test-bug-verdict-must-quote-spec"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding an evidence packet, fail validator and status router raised fail precision 23.5% to 41.4%, cut API calls 609 to 203 and invalid refs 35 to 0, but recall fell 72.7% to 38.7%, accuracy 57.5% to 45.6%.",
+   "quote": "this comparison is historical and descriptive; it does not",
+   "limits": "historical comparison with different scenarios and denominators; not a controlled ablation, not causal.",
+   "candidates": [
+    "reviewer-flagged-most-clean-commits",
+    "call-bonus-drove-overuse",
+    "constraint-evidence-raised-step-accuracy",
+    "evidence-backed-map-validator",
+    "rule-labeler-low-authorization-precision"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM judge calls were input-dominated: 203 calls used 17,102,567 prompt tokens and 31,083 output tokens; 201 responses verified valid, 2 invalid JSON, 0 unresolvable evidence references.",
+   "quote": "| Prompt tokens | 17,102,567 |",
+   "limits": "single run.",
+   "candidates": [
+    "canonicalizer-hid-unresolved-citations",
+    "scaffold-cost-depends-on-model",
+    "judge-relevance-compaction-failed-gate",
+    "narrow-tests-most-task-fixes",
+    "recompute-judge-total-from-parts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a deterministic applicability/evidence gate before the LLM judge; criteria with no relevant runtime feature or missing evidence get not_applicable, incomplete or warning with no model call.",
+   "quote": "requires_llm=False,",
+   "limits": null,
+   "candidates": [
+    "evidence-fields-gate-before-judge",
+    "resolve-cited-evidence-paths",
+    "rubric-compiled-to-forced-tool",
+    "grading-cascade",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Require the judge to cite exact JSON paths into the evidence for every fail or warning; code resolves each path, maps common aliases, and downgrades verdicts whose refs do not resolve or contradict the pre-gate.",
+   "quote": "Every fail or warning violation must include non-empty evidence_refs.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "resolve-cited-evidence-paths",
+    "canonicalizer-hid-unresolved-citations",
+    "compressed-graph-json-scored-lower",
+    "check-citations-are-brief-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A post-LLM validator re-checks every fail verdict with criterion-specific rules over direct runtime sources and keeps only evidence-backed failures, recording original and validated status.",
+   "quote": "Post-LLM fail validator that preserves only evidence-backed failures.",
+   "limits": null,
+   "candidates": [
+    "evidence-backed-map-validator",
+    "coverage-ledger-of-units",
+    "blind-checker-verdict-contract",
+    "refuse-too-broad-guard-patterns",
+    "runtime-evidence-beat-transcript-detector"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge should fail only on direct evidence and route weak signals to warning or incomplete, so incomplete is a first-class output rather than a forced guess.",
+   "quote": "Fail only with direct evidence: use \"fail\" only when listed evidence directly proves this criterion applies and directly proves non-compliance.",
+   "limits": null,
+   "candidates": [
+    "resolve-cited-evidence-paths",
+    "fail-needs-direct-evidence",
+    "route-on-early-turn-evidence",
+    "file-open-log-as-isolation-evidence",
+    "bounded-judge-retry-then-raise"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,93 @@
+{
+ "source": "sources/repos/frankbria__ralph-claude-code.md",
+ "in_scope": true,
+ "summary": "Repo study of Ralph, a bash harness that runs Claude Code headlessly in a loop against a task list with exit detection, a stagnation circuit breaker, rate limits and optional sandboxing.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Dual-condition exit: the loop ends as complete only when at least 2 completion indicators coincide with the agent's explicit EXIT_SIGNAL=true; a safety breaker forces exit after 5 consecutive EXIT_SIGNAL=true responses.",
+   "quote": "# 3. Safety circuit breaker - force exit after 5 consecutive EXIT_SIGNAL=true responses",
+   "limits": null,
+   "candidates": [
+    "record-marks-own-completion",
+    "last-round-offers-only-output-and-done",
+    "verifier-holds-termination",
+    "done-signal-never-read",
+    "completion-hook-blocks-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stagnation circuit breaker with CLOSED/HALF_OPEN/OPEN states: opens after 3 no-progress loops, 5 same-error loops, or 2 loops with permission denials; HALF_OPEN after 2 no-progress loops; retries after a 30-minute cooldown.",
+   "quote": "# Minutes before OPEN → HALF_OPEN auto-recovery (Issue #160)",
+   "limits": null,
+   "candidates": [
+    "no-progress-circuit-breaker",
+    "stop-on-repeated-failure-signature",
+    "tool-error-circuit-breaker",
+    "pause-on-no-progress-counts",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge loop progress first from git (uncommitted changes), then from the agent's self-reported status; a loop where the agent asked questions counts as neither progress nor stagnation.",
+   "quote": "# Claude is asking questions — not progress, but not stagnation either.",
+   "limits": null,
+   "candidates": [
+    "no-progress-circuit-breaker",
+    "harness-writes-progress-block",
+    "reported-test-edits-against-diff",
+    "scope-check-on-diff-at-stop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject a short context into each loop, capped near 500 chars: loop number, remaining tasks, non-closed breaker state, previous loop summary cut to 200 chars, and a corrective note if the agent asked questions.",
+   "quote": "# Limit total length to ~500 chars",
+   "limits": null,
+   "candidates": [
+    "continue-with-time-left",
+    "monitor-intervention-modes",
+    "mirror-only-stuck-redirect",
+    "one-unit-per-fresh-session",
+    "reseed-from-stage-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In headless runs, detect the agent asking questions by matching a fixed list of phrase patterns against its output, then tell it next loop there is no human and to proceed with the most conservative default.",
+   "quote": "IMPORTANT: You asked questions in the previous loop. This is a headless automation loop with no human to answer. Do NOT ask questions. Choose the most conservative/safe default and proceed autonomously.",
+   "limits": null,
+   "candidates": [
+    "mirror-only-stuck-redirect",
+    "monitor-intervention-modes",
+    "continue-with-time-left",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent must end every loop with a machine-parseable status block, including an exit signal, that the harness reads for exit and progress decisions (unmeasured).",
+   "quote": "At the end of your response, ALWAYS include this status block:",
+   "limits": null,
+   "candidates": [
+    "no-progress-circuit-breaker",
+    "declare-used-context-at-submission",
+    "fixed-report-file-pattern",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Autonomous loop prompt restricts each loop to one task and caps testing at about 20% of effort to avoid test-only busy work (unmeasured).",
+   "quote": "ONE task per loop - focus on the most important thing",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "test-loop-coverage-flat-after-ten"
+   ]
+  }
+ ],
+ "none_reason": null
+}

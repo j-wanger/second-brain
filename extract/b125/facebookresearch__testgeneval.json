@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/facebookresearch__testgeneval.md",
+ "in_scope": true,
+ "summary": "Repo study of TestGenEval, a benchmark for LLM unit-test generation from SWE-bench repositories that scores generated tests by execution, coverage gain and mutation score.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge generated tests by execution metrics beyond pass rate: coverage gained over existing tests and mutation score, each also reported only over passing tests.",
+   "quote": "- mutation score@pass (mutation score of generated tests for passing examples)",
+   "limits": null,
+   "candidates": [
+    "self-test-quality-rose-over-iterations",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "execution-beat-judge-for-spec-search",
+    "generated-suites-weak-on-real-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute mutation score against the code file with a mutant timeout of max(10s, 1.5x test runtime); score is 100 minus the estimated survival rate, logging its 95% confidence range.",
+   "quote": "\"cr-rate mutation.sqlite  --estimate --confidence 95.0\".split(),",
+   "limits": null,
+   "candidates": [
+    "state-the-score-rule",
+    "mutant-timeout-from-baseline",
+    "behaviour-coverage-against-intent",
+    "context-selection-raised-fix-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop benchmark datapoints whose gold tests fail to produce coverage in any setting, and store baseline coverage per datapoint so generated tests are scored as improvement over it.",
+   "quote": "baseline_cov_info = swe_bench_instances[instance_id][\"baseline_covs\"]",
+   "limits": null,
+   "candidates": [
+    "released-items-ungradeable",
+    "drop-items-reference-tests-miss",
+    "reject-tests-naming-invented-symbols",
+    "cumulative-coverage-floor-diet"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive four test-generation prompts from one code file by varying the test context given: none, the preamble only, the file minus its last test, and the full file.",
+   "quote": "code_src=code_src, test_src=new_data[\"preds_context\"][\"last_minus_one\"]",
+   "limits": null,
+   "candidates": [
+    "generated-test-oracles-fail-last",
+    "cache-key-per-conversation",
+    "diff-only-beat-more-review-context",
+    "replay-code-diff-to-score-test-selector"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Model output without a code fence is scored as a compilation error instead of salvaged, making format compliance part of the score (unmeasured).",
+   "quote": "return \"compilation error\"",
+   "limits": null,
+   "candidates": [
+    "truncation-specific-retry-message",
+    "rubric-scores-rose-when-optimizer-saw-rubric",
+    "code-in-json-scored-lower",
+    "count-form-failures-apart"
+   ]
+  }
+ ]
+}

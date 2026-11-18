@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/fangz-cs__ClarifyCodeBench.md",
+ "in_scope": true,
+ "summary": "Repo study of ClarifyCodeBench, a 419-task interactive benchmark measuring whether coding models detect underspecified requirements, ask the right clarifying questions and use the answers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Build a clarification benchmark by deleting information from fully specified tasks: the deleted facts become ground-truth answers and the original hidden tests remain a valid oracle for the final code.",
+   "quote": "information needed to determine the intended behavior, keeping the task natural",
+   "limits": null,
+   "candidates": [
+    "clarify-benchmark-by-deletion",
+    "location-rubric-penalised-reference",
+    "declared-ground-truth-keys",
+    "outcome-clarification-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulated-user loop: the model emits one question or code per turn; an LLM judge matches the question to annotated key questions and returns the true answer, 'already answered' or 'not relevant', up to 6 turns.",
+   "quote": "NOT_RELEVANT = \"This question is not relevant to the current task.\"",
+   "limits": null,
+   "candidates": [
+    "question-judge-disagreed-with-humans",
+    "test-questions-raised-pass-at-1",
+    "category-questions-answered-with-cited-ranges",
+    "simulated-user-from-hidden-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score clarification beyond pass@1: an nDCG over per-turn key-question hits rewarding early relevant questions, and a Gaussian penalty (sigma 0.425*K) on asking more or fewer rounds than the K needed.",
+   "quote": "ORA(n, K, sigma) = exp( -(n - K)^2 / (2 * sigma^2) )   (in (0, 1])",
+   "limits": null,
+   "candidates": [
+    "prompt-makes-asking-expected",
+    "paper-gamma-score-code-plain-mean",
+    "single-file-container-egress-proxy",
+    "fewer-questions-scored-higher"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The question-matching judge samples 3 completions at temperature 1.0 and takes the majority verdict; its labels are cross-checked against a TF-IDF cosine baseline with Cohen's kappa and a threshold sweep.",
+   "quote": "Samples the judge ``consistency`` times (temperature 1.0) and returns the",
+   "limits": null,
+   "candidates": [
+    "clarify-benchmark-by-deletion",
+    "cross-vote-code-and-test-samples",
+    "earliest-error-labels-moderate-agreement",
+    "clone-judge-near-human-agreement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The LLM judge for clarification-question matching agreed with human labels at Cohen's kappa 0.89.",
+   "quote": "Human validation in the paper reports Cohen's kappa 0.89 between the judge and",
+   "limits": "Sample size and judge model for the human validation not given in the repo.",
+   "candidates": [
+    "hit-matching-judge-beat-score-judge",
+    "earliest-error-labels-moderate-agreement",
+    "comment-type-judge-moderate-agreement",
+    "judge-added-disagreement-over-oracle"
+   ]
+  }
+ ]
+}

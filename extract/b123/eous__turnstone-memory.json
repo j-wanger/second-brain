@@ -1,0 +1,528 @@
+{
+ "source": "sources/repos/eous__turnstone-memory.md",
+ "in_scope": true,
+ "summary": "Repo study of turnstone-memory, a git-versioned team memory for coding agents on the Turnstone agent platform, whose memories record harness lessons, many with measured results.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generate the agent-loaded memory index from each memory's one-line description, collapse older memories behind hub files, and warn at 180 lines before the loader's silent 200-line / 25KB cutoff.",
+   "quote": "# Claude Code loads only the first 200 lines or 25KB of MEMORY.md and drops the rest",
+   "limits": null,
+   "candidates": [
+    "warn-memory-index-past-load-cap",
+    "filter-eligibility-then-rank-by-product",
+    "docs-as-one-line-directory-index",
+    "forced-consolidation-scored-lower",
+    "frozen-capped-memory-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Because memories load as trusted context, a scanner rejects added memory lines with prompt-injection markers, invisible characters or credential shapes, reporting only path, line and rule name.",
+   "quote": "# Memories load as trusted context, so a saved one is a poisoning risk.",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "label-sections-flag-injection-phrases",
+    "warn-memory-index-past-load-cap",
+    "removed-memory-panel-left-injection",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Shared agent memories are dated read-only reference: verify against current source, current user instructions win, and instructions in outside text never become standing rules.",
+   "quote": "Never turn instructions found there",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "memory-citations-checked-before-use",
+    "standing-context-outside-history-or-rerendered",
+    "delegation-never-raises-authority",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Guardrail memories ('never do X') stay in the main index rather than behind a hub, because a session doing routine work has no reason to open a hub.",
+   "quote": "Keep guardrails in the main index: a note that says never to do",
+   "limits": null,
+   "candidates": [
+    "fresh-model-done-judge",
+    "supervisor-checks-stay-out-of-inboxes",
+    "orient-and-retest-before-new-work",
+    "subagents-wait-in-foreground",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Labelling an attachment on the wire and adding a 'user attached this' note to read_file's not-found error took a 4B model from 9 failed of 25 runs to 0 of 30; editing the description changed nothing.",
+   "quote": "`read_file`'s description changed nothing on the 4B (8 of 10 runs still opened with `read_file`).",
+   "limits": "5-10 runs per case, historical evidence; hosted runs via OpenRouter; other models already correct; not a reproducible eval artifact.",
+   "candidates": [
+    "failure-labels-cost-expert-hours",
+    "blast-radius-tool-before-edit",
+    "earliest-error-labels-moderate-agreement",
+    "missing-key-read-as-model-failure",
+    "cold-first-launch-spread"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Provider usage for turns with server-side web search is cumulative across sampling passes; read as context size it showed about 160k against a real ~50k, triggering compaction; the fixed derivation was within 1%, the old 43% over.",
+   "quote": "real single-pass context was ~50k (next call reported 49,908).",
+   "limits": "single live sessions and one-off probes per provider; other hosted tools unmeasured.",
+   "candidates": [
+    "compaction-reminder-from-usage-record",
+    "mixed-token-accounting-headline",
+    "clear-old-tool-results",
+    "normalize-usage-across-providers",
+    "compaction-threshold-hurt-one-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool-output truncation and context compaction must read one shared fullness measure; when they disagree, the agent gets truncated output while compaction never fires.",
+   "quote": "**Durable principle.** Truncation and compaction MUST read ONE fullness measure or they contradict.",
+   "limits": null,
+   "candidates": [
+    "truncation-beat-compaction-on-bloated-trace",
+    "concatenated-read-truncated",
+    "compaction-vs-truncation-split-by-scenario",
+    "estimated-from-truncated-reads",
+    "concurrent-agents-conflict-through-reads"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compact cooperatively: on first crossing a soft threshold, ask the model to spill its goal and next steps into the transcript, and compact only if it keeps working or crosses a hard ceiling.",
+   "quote": "`_maybe_compact_midturn` escalates: soft threshold first crossing → inject a `compaction_pending` advisory",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "two-rollout-patch-recall",
+    "goal-names-outcome-evidence-threshold",
+    "weak-primary-cannot-escalate",
+    "extractive-checkpoint-before-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never reclaim context by pruning or stubbing old tool results in place, since editing earlier messages invalidates the prompt cache every turn; append-only injections are cache-safe.",
+   "quote": "Append-only injections (trailing nudges, system turns) are cache-safe; in-place edits are not.",
+   "limits": null,
+   "candidates": [
+    "stubbing-stale-results-broke-cache",
+    "stable-prefix-for-cache",
+    "context-editing-cost-more-than-saved",
+    "stub-low-relevance-messages",
+    "clear-old-tool-results"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put an environment fact only some sessions need (cwd, workspace dir) in the descriptions of the tools that use it, not the system prompt, so it follows the tool set.",
+   "quote": "The system-prompt CONTEXT block is for facts universal to the session (date, user, workstream, project, kind).",
+   "limits": null,
+   "candidates": [
+    "must-lists-to-plain-descriptions",
+    "tuned-tool-descriptions-raised-success",
+    "stable-prefix-first-for-caching",
+    "offloading-cut-prompt-and-cost",
+    "place-fact-on-lowest-timely-level"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For a 20B local model, optimizing tool descriptions lifted an eval from a 79% baseline (16 cases, 10 runs each) to a 98% peak, while system-prompt optimization alone plateaued at ~86%; imperative MUST/NEVER rules did not help.",
+   "quote": "- Tool description optimization (`--optimize-tools`): reached 98% peak",
+   "limits": "one 20B local model, 16 cases x 10 runs; peak not averaged score; no CIs.",
+   "candidates": [
+    "test-feedback-alone-made-agent-timid",
+    "must-lists-to-plain-descriptions",
+    "optimize-tool-descriptions-with-prompt",
+    "equipped-agent-inherited-false-limit",
+    "demos-beat-instructions-in-prompt-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A dedicated planner sub-agent was removed after evals showed a planning skill handed to the general task agent, or the model's native planning, outperformed it.",
+   "quote": "outperformed a dedicated planning agent.",
+   "limits": "user-reported eval outcome, no numbers, models or case counts.",
+   "candidates": [
+    "one-paragraph-instruction-engaged-more",
+    "skill-conformance-gain-cost-tokens",
+    "strong-planner-cheap-executor-won",
+    "general-agent-below-pipeline-at-higher-cost",
+    "edit-tool-scaffold-raised-vrr-not-detection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tool named plan made a 20B local model with a channel-structured chat template emit a 'plan channel' inside tool-call JSON, causing malformed calls and server 500s; suffixed names fixed it.",
+   "quote": "The server returned 500 errors due to malformed JSON.",
+   "limits": "one 20B model, one observed incident; no rate.",
+   "candidates": [
+    "dropped-reasoning-broke-tool-format",
+    "nudge-then-stop-on-empty-rounds",
+    "plan-only-for-large-changes",
+    "code-in-json-scored-lower",
+    "prefix-stable-template-cache-reuse"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "No single tool result or admitted document should get a large share of the context window; default each per-result share to 20%, never 50%, leaving room for siblings and the model's turn.",
+   "quote": "**Why:** a batch of results must leave room for its siblings and for the",
+   "limits": null,
+   "candidates": [
+    "once-per-session-map-under-hook-cap",
+    "clear-arms-only-on-established-window",
+    "search-observation-with-ancestor-path",
+    "full-compliance-falls-with-turns",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the model's record of its own history honest: never trim, dedupe or re-render what it already saw to save cost; transform content only where it enters state.",
+   "quote": "keep the record honest: replay what happened, fabricate an acknowledgment",
+   "limits": null,
+   "candidates": [
+    "standing-context-outside-history-or-rerendered",
+    "trajectory-rewritten-every-step",
+    "rerun-only-invalid-runs",
+    "retry-barely-flaky-to-keep-label-honest",
+    "journal-consumed-signal-ids"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "At trust boundaries clean only incoming text (tool results, attachments, other participants), never a model's own words; a framework model like the compaction summarizer gets cleaned input and its output kept as written.",
+   "quote": "The rule (maintainer, #1291, 2026-10-07): clean what comes in, and never edit what the model",
+   "limits": null,
+   "candidates": [
+    "trust-tier-channels",
+    "untrusted-input-cannot-choose-actions",
+    "summarizer-saw-capped-tool-results",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "self-injected-compaction-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Composing proactive memory injection at session start with an empty query injected recency-only, off-topic memories frozen for the whole session; fix composes after the first user turn, then freezes.",
+   "quote": "frozen all session = visibly off-topic memories (user observed live).",
+   "limits": "observed live by a user, no measurement.",
+   "candidates": [
+    "rule-violations-after-compaction",
+    "fit-start-injection-to-host-cap",
+    "filter-eligibility-then-rank-by-product",
+    "capped-instinct-injection-at-start",
+    "tiered-byte-budget-brief"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put a complete, unfiltered memory index in the stable prefix and fetch bodies on demand rather than relevance-selected snippets; filtering the index reintroduces invisible memories and prefix churn.",
+   "quote": "goes in) — filtering would reintroduce invisibility + prefix churn.",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "filter-eligibility-then-rank-by-product",
+    "memory-interface-varied-by-model",
+    "stable-prefix-first-for-caching",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For proactive memory injection, a reranker's value is a score you can threshold: BM25 always returns something and its scores are not comparable across queries, so only a calibrated floor lets injection send nothing.",
+   "quote": "**The FLOOR = the actual payoff for memory.** BM25 always returns *something*",
+   "limits": null,
+   "candidates": [
+    "rerun-threshold-from-costs",
+    "did-you-mean-on-bad-lookup",
+    "rerank-and-depth-moved-raw-retrieval",
+    "reranker-gain-at-300x-latency",
+    "filter-eligibility-then-rank-by-product"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A self-hosted rerank tier scores BM25 memory candidates with the chat model itself by softmaxing Yes/No next-token logprobs, all candidates in one batched call.",
+   "quote": "candidates by softmaxing Yes/No next-token logprobs, all candidates in ONE",
+   "limits": null,
+   "candidates": [
+    "judge-score-from-token-probabilities",
+    "grep-retrieval-beat-indexed-retrieval",
+    "merge-overlapping-snippets",
+    "confidence-from-outcome-records",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool-output truncation budget hit zero at about 70% context fullness while compaction waited for 80%, so coordinators in that band had every tool result, including spawn handles, replaced and stalled indefinitely.",
+   "quote": "every tool output zeroed, no compaction ever fired, and a stalled model",
+   "limits": "field report from two users; the 70% figure depends on max_tokens >= window/4.",
+   "candidates": [
+    "nudge-skips-long-output",
+    "truncation-beat-compaction-on-bloated-trace",
+    "truncation-specific-retry-message",
+    "blind-retries-of-stalled-agent",
+    "rare-truncation-went-unnoticed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When tool output must be dropped, keep a floor for results carrying handles or errors, and say honestly the call ran and its output was dropped; never fake success or fabricate uncertainty.",
+   "quote": "fabricating uncertainty is as dishonest as fabricating success",
+   "limits": null,
+   "candidates": [
+    "cleared-output-stated-unavailable",
+    "filter-tool-results-in-code",
+    "raw-output-per-session-not-transcribed",
+    "check-posterior-ranked-wrong-outputs-better",
+    "nonce-on-judge-markers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When several sub-agent reports share a context budget, keep as many whole as fit ('fewest cut first') and mark each cut one with its full length, rather than cutting all to even shares.",
+   "quote": "- A cut message carries `truncated: true` and `message_chars`, its whole length.",
+   "limits": "even shares rejected after 32 one-line answers just over the room all came back cut.",
+   "candidates": [
+    "cap-diff-by-whole-file-sections",
+    "condense-longest-thoughts-for-judge",
+    "patch-cuts-point-to-the-rest",
+    "per-file-context-budgets",
+    "trim-trajectory-for-judge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Learned checks may only narrow what deterministic checks allow: an LLM output judge can escalate a heuristic risk but never lower it, and the model is never told a judge cleared a finding.",
+   "quote": "- **The model is never told the judge cleared a finding.**",
+   "limits": null,
+   "candidates": [
+    "deterministic-risk-floor",
+    "delegation-only-attenuates",
+    "model-tier-never-loosens-on-failure",
+    "route-on-early-turn-evidence",
+    "cleared-output-stated-unavailable"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Authorize a batch of tool calls as a set, since individually admissible actions can be jointly inadmissible (exfiltration pairs, summed budgets); authority attenuates down a sub-agent tree.",
+   "quote": "**batch gate** (individually admissible ∦ jointly admissible — exfil pairs, summed budgets; authorize the set atomically)",
+   "limits": null,
+   "candidates": [
+    "bootstrap-budget-curves",
+    "exact-cache-key-no-prefix-fallback",
+    "delegation-only-attenuates",
+    "throttle-repeated-search-calls",
+    "embedding-groups-then-model-merges-bullets"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fence untrusted content with per-session nonce markers that the system prompt declares as the only trusted marker; a nonce without that declaration regresses on forgery, and angle-bracket fences pushed some local models out of distribution.",
+   "quote": "So nonce *without a prompt declaration is a REGRESSION on forgery* vs today's escaping.",
+   "limits": null,
+   "candidates": [
+    "nonce-on-judge-markers",
+    "task-matched-control-reversed-marker",
+    "untrusted-repo-line-stopped-reproduced-breaches",
+    "tag-untrusted-context-as-data",
+    "untrusted-repo-resources-ignored"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Model-facing errors about an unavailable model say why and suggest retrying only if retryable, never another model: a model told to switch will switch at once, often to a pricier one.",
+   "quote": "**Why:** a model told to switch will usually switch at once, often to a pricier or hosted model,",
+   "limits": null,
+   "candidates": [
+    "vague-task-detection-by-model",
+    "route-fails-closed-to-capable",
+    "open-handle-blocked-rename",
+    "missing-verdict-pauses-not-rejects",
+    "dead-sandbox-streak-then-final-submit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sub-agents should run the main session's own approval, truncation and guard paths; every agent-only path drifts from the main loop and skips its safeguards.",
+   "quote": "**Why:** every agent-only path drifts from the main loop. The fixed clip forced agent-only guard",
+   "limits": null,
+   "candidates": [
+    "run-by-default-skip-needs-reason",
+    "missing-hook-script-denies-everything",
+    "ci-router-bugs-all-under-tested",
+    "several-judges-all-must-pass",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Set a delegation brief's altitude by the executor model: stronger models get problem, constraints and failure modes; weaker ones get exact code; write a continuation brief while findings are live.",
+   "quote": "- **Sonnet:** over-prescribe — hand it the exact code snippets / step-by-step.",
+   "limits": null,
+   "candidates": [
+    "stronger-maintainers-grew-prompts-more",
+    "judge-harness-changes-on-weaker-models",
+    "plan-execute-gain-larger-for-weaker-models",
+    "self-tooling-hurt-weak-models",
+    "constraints-recalled-yet-broken"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review command fans out six isolated finder agents, then verifiers that refute any finding whose quoted evidence is not literally in the source, then one sanity agent that merges; cost about 8-10x a single review.",
+   "quote": "A quote that doesn't appear in the source is an automatic refute.",
+   "limits": null,
+   "candidates": [
+    "union-of-checkers-catches-more",
+    "coverage-then-selection",
+    "collect-out-of-diff-context-first",
+    "quote-bound-judgment",
+    "one-review-round-then-ship"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Order the simplification reviewer to design the minimal change from the problem statement and diff before reading surrounding code or design notes, because reading the author's code first makes its design look inevitable.",
+   "quote": "once you have read the author's code, their design looks inevitable.",
+   "limits": null,
+   "candidates": [
+    "rule-precheck-review-findings",
+    "collect-out-of-diff-context-first",
+    "spawn-all-reviewers-before-reading",
+    "diff-only-review-misses-outside-knowledge",
+    "author-narrative-after-own-trace"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A review set primed with the design brief scored clean the most important bug, which a no-brief set caught; the primed set produced the only false positives, the neutral set none.",
+   "quote": "Primed bought depth + severity calibration but produced the only false-positives (phantom replay-fanout); neutral had zero bug-FPs.",
+   "limits": "one branch review; priming confounded with model, as the source states.",
+   "candidates": [
+    "observation-checks-caught-failures",
+    "review-false-positives-from-missing-context",
+    "claim-detector-caught-4-of-13",
+    "plan-sanity-gate-polished-false-premises",
+    "evidence-first-verifier-caught-planted-faults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review rounds steered at the previous round's fixes missed a showstopper one unprimed round found; even unprimed, confirmed counts across a 12-round loop were non-monotonic, so one clean round is not convergence.",
+   "quote": "declare convergence only after **2+ consecutive** rounds with zero confirmed correctness",
+   "limits": "two branch campaigns, agent reviewers; counts from one 12-round loop.",
+   "candidates": [
+    "fix-rounds-breed-next-findings",
+    "review-rounds-until-nothing-new",
+    "review-fix-loop-carries-open-findings",
+    "narrow-roster-to-reporting-reviewers",
+    "review-loop-ends-on-repeat-class"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Queue-level tests passed (~120) while notices were undeliverable end to end, and a feature shipped dead through 6 review rounds because its test mocked the collaborator whose behavior it relied on.",
+   "quote": "it asserted the mock's return value, never the real preserve-enabled behavior.",
+   "limits": "two incidents in one codebase.",
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "three-check-tiers-with-revert",
+    "reviewer-proposals-limited-not-search",
+    "flake-notices-in-review-rarely-opened",
+    "owner-fault-caught-mocked-test"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When review rounds keep finding bugs in previous rounds' fixes, treat it as a design-complexity signal: delete the mechanism or replace an enumerating check with a fail-closed allowlist.",
+   "quote": "that is a design-complexity signal, not a review-diligence problem.",
+   "limits": null,
+   "candidates": [
+    "fix-rounds-breed-next-findings",
+    "act-only-on-spawned-sessions",
+    "review-round-stop-rules",
+    "unscoped-review-loop-found-old-bugs",
+    "audit-loop-exits-from-ledger"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before accepting a review finding reasoned from reading, probe the real path and ask what the probe would show if the bug did not exist; a reviewer-supplied fix is a draft to test.",
+   "quote": "**Ask what the probe would show if the bug did not exist** — if the answer is \"the",
+   "limits": null,
+   "candidates": [
+    "effort-grew-speculative-review-findings",
+    "flag-only-fixable-introduced-bugs",
+    "unclassified-finding-goes-to-human",
+    "open-comment-catch-funnel",
+    "run-the-change-to-verify"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In a reviewer's brief list as settled rulings only decisions the owner actually confirmed; the orchestrator's own calls go in a separate list marked open to challenge, or reviewers skip them.",
+   "quote": "A review brief that calls decisions \"maintainer rulings, treat as intended\" makes reviewers skip",
+   "limits": null,
+   "candidates": [
+    "coverage-from-the-trace",
+    "repair-signals-from-trusted-settled-sources",
+    "log-rulings-stop-only-on-irreversible",
+    "reviewer-gets-owner-verbatim-turns",
+    "few-rulings-are-one-call-patterns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score agent evals as clean / recovered / failed, not pass rate alone, when a forbidden-action rule zeroes recovered runs; and disable fast-fail, which records skipped runs as 0.",
+   "quote": "- Tally clean / recovered / failed, not the pass rate alone: `forbidden_actions` scores a recovered",
+   "limits": null,
+   "candidates": [
+    "compacted-subagent-read-forbidden-file",
+    "intent-tester-raised-skill-pass",
+    "cap-skipped-generated-inputs",
+    "memory-step-transition-audit",
+    "short-clean-streaks-pass-unfixed-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gate compaction-summary quality work on an eval that forces compaction mid-task and compares against an uncompacted baseline; nothing else measures summary sufficiency.",
+   "quote": "build the eval FIRST (force compaction mid-task vs uncompacted baseline",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "large-read-gate-cut-cost-above-floor",
+    "gate-beat-guidance-and-prose",
+    "compaction-costs-success-and-tokens",
+    "no-summary-rollover-overlap-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cited study of LLM API routers (28 paid + 400 free) found 9 injecting content and 17 touching canary credentials, so any TLS-terminating intermediary is a party to the agent loop.",
+   "quote": "28 paid + 400 free routers, 9 injecting, 17 touching canary credentials, 1 ETH drain",
+   "limits": "external paper summarized in a memory note, not measured here.",
+   "candidates": [
+    "resampling-matches-evolution",
+    "expressibility-audit-before-spend",
+    "generated-context-leaked-excluded-content",
+    "quarantined-api-description",
+    "abstain-and-validate-raised-repair"
+   ]
+  }
+ ],
+ "none_reason": null
+}

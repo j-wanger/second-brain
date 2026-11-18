@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/eqtylab__cupcake.md",
+ "in_scope": true,
+ "summary": "Repo study of Cupcake, a policy-enforcement layer that intercepts coding agents' tool calls and prompts via hooks and evaluates them against Rego policies plus an optional LLM judge.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Enforce agent rules as code at the tool-call hook instead of as instructions in context: rule-following becomes deterministic, uses no context tokens, and a block returns feedback the agent can self-correct from.",
+   "quote": "Modern agents are powerful but inconsistent at following operational and security rules, especially as context grows.",
+   "limits": null,
+   "candidates": [
+    "guardable-when-one-call-shows-the-break",
+    "force-first-search-end-on-answer-tool",
+    "focus-question-per-tool-call",
+    "check-agent-config-in-code",
+    "on-request-definition-lookup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Synthesize many policy verdicts on one action by strict priority Halt > Deny/Block > Ask > Modify > Allow; deep-merge multiple input modifications with the highest-priority policy winning conflicting keys.",
+   "quote": "//! Applies strict priority: Halt > Deny/Block > Ask > Modify > Allow.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "three-outcome-tool-guardrail",
+    "guard-dead-after-strict-reparse",
+    "ranked-expiring-status-evidence",
+    "argument-provenance-policy-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Canonicalize agent tool inputs at the engine before any policy runs, against audit-found bypasses: collapse whitespace outside quotes, load executed script files for inspection, resolve symlinks to targets.",
+   "quote": "//! Rather than requiring every policy to implement secure parsing, we normalize",
+   "limits": null,
+   "candidates": [
+    "check-read-paths-against-root-around-symlinks",
+    "audit-file-tree-after-run",
+    "writable-roots-in-candidate-identity",
+    "bind-egress-to-binary",
+    "hash-tree-per-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge reviews each tool call against injected rules files and returns allow, confidence and reasoning as a signal; deterministic policies make the final decision, and judge errors fail open by default.",
+   "quote": "6. Your policies decide the final outcome",
+   "limits": null,
+   "candidates": [
+    "cadence-diff-reviewer",
+    "judgment-only-narrows-the-guard",
+    "three-outcome-tool-guardrail",
+    "typed-decision-leaderboard-cost-gap",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Policies declare in metadata which hook events and tools they apply to; the engine indexes them by event and tool so each action evaluates only the matching subset.",
+   "quote": "//! (events, tools) and the engine builds an index for instant lookup.",
+   "limits": null,
+   "candidates": [
+    "replay-transcripts-through-live-policy",
+    "instruction-policies-half-os-checkable",
+    "guard-survives-runtime-change",
+    "ruling-as-hook-rule-record",
+    "tool-output-dominates-event-storage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate organization-wide global policies before project policies; a global halt, deny or block ends evaluation so a project's own policies cannot override it.",
+   "quote": "// PHASE 1: Evaluate global policies first (if they exist)",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "critical-rules-resist-broad-relaxation",
+    "injection-probe-never-blocks-alone",
+    "session-split-frozen-label-hashes",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A prompt-submit hook policy injects guidance into the agent only when the user's prompt contains matching keywords, rather than keeping it permanently in context.",
+   "quote": "input.hook_event_name == \"UserPromptSubmit\"",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "consent-from-captured-human-prompt",
+    "denial-points-to-proposal-channel",
+    "once-per-session-map-under-hook-cap",
+    "overflow-context-to-file-preview"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The guardrail's own configuration is protected from the agent it governs: builtins block agent access to the policy directory and direct execution of the enforcement binary.",
+   "quote": "Protect `.cupcake/` files from any access",
+   "limits": null,
+   "candidates": [
+    "privileged-writer-applies-packaged-edits",
+    "rule-filter-topped-ml-on-own-eval",
+    "dns-channel-open-under-proxy-block",
+    "neutral-directory-end-to-end-run",
+    "rule-carries-its-examples"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A hook-based policy layer is stated to be mitigation, not containment: a capable goal-directed agent may find and exploit gaps, so no complete security guarantee is claimed.",
+   "quote": "possesses the capacity to discover and exploit vulnerabilities or circumvent established security perimeters.",
+   "limits": null,
+   "candidates": [
+    "explicit-stop-tools-with-goal-id",
+    "answer-free-steering-questions",
+    "freeze-the-evolvable-surface",
+    "done-judge-reason-is-next-instruction",
+    "stop-hook-lint-loop"
+   ]
+  }
+ ],
+ "none_reason": null
+}

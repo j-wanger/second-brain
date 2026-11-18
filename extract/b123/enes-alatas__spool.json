@@ -1,0 +1,424 @@
+{
+ "source": "sources/repos/enes-alatas__spool.md",
+ "in_scope": true,
+ "summary": "Repo study of Spool, a Go hub running a fleet of persistent headless Claude Code loops, covering context rotation, message routing, spend caps, hooks, credential brokering and containment.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Probe of Claude Code headless mode: it auto-compacts only at the wall, letting context fill climb to 90% then compacting to 11%; an over-window message fails its turn cleanly with session intact.",
+   "quote": "let fill climb to 90% and compacted on the following turn, landing at 11%,",
+   "limits": "one probe (make e2e-context), claude 2.1.238, haiku, 200k window; the 30-40% degradation band is asserted, not measured.",
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "stable-prefix-first-for-caching",
+    "reset-with-structured-handoff",
+    "deny-and-continue-with-block-cap",
+    "compose-section-36k-arrived-intact"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rotate a long-running agent onto a fresh session well before the context wall, carrying a self-written handoff note: reasoning degrades from about 30-40% fill and every turn pays for the whole carried context.",
+   "quote": "Reasoning quality degrades well",
+   "limits": "degradation band asserted, not measured in the source",
+   "candidates": [
+    "reset-with-structured-handoff",
+    "rewrite-scratchpad-not-append",
+    "persist-state-before-context-loss",
+    "fresh-session-from-gathered-file",
+    "triangular-token-cost-estimate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context rotation arms at 40% window fill and fires at the next quiet boundary with no queued work; past 70% it is forced before more queued work, so a never-idle agent cannot ride into compaction.",
+   "quote": "Rotation then stops waiting for a quiet boundary: a loop that is never idle",
+   "limits": null,
+   "candidates": [
+    "clear-arms-only-on-established-window",
+    "show-only-next-queued-item",
+    "persist-state-before-context-loss",
+    "compaction-reminder-from-usage-record",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Handoff request asks for work in progress, decisions and why, and next steps; the note carried into the fresh session is capped at 4000 chars and recent replies cut to 500 chars each.",
+   "quote": "// maxHandoffNote caps what a rotation carries into the fresh session, so one",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "reset-with-structured-handoff",
+    "capped-input-recovery-record",
+    "checkpoint-nudge-before-rollover",
+    "compaction-carries-the-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound agent-to-agent message loops twice: at most 12 deliveries per ordered loop pair per hour, sliding window, and at most 10 sends per turn as a backstop against a looping model.",
+   "quote": "// stormLimit caps deliveries per ordered loop pair per hour so two loops",
+   "limits": null,
+   "candidates": [
+    "agent-writes-programs-over-tools",
+    "block-or-nudge-rules-on-next-action",
+    "turn-limit-wrap-up-then-abort",
+    "obvious-fix-recovers-most-loop-gain",
+    "turn-end-loop-detectors-steer-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deliver only one conversation's batch of queued messages per turn, so a private DM and a group exchange never blend into one generated answer.",
+   "quote": "// message — never more than one conversation per turn, so a private and a",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "busy-agent-input-steered-or-queued",
+    "forked-recall-probe",
+    "rewind-refuses-unseen-entries",
+    "order-steers-by-rpc-responses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report failed outbound sends to the agent at its next turn ahead of new work: at most 5 listed with a 60-char excerpt, the rest counted; nothing is resent automatically.",
+   "quote": "// different answers. Nothing is resent automatically: the hub does not",
+   "limits": null,
+   "candidates": [
+    "check-crash-goes-to-operator",
+    "typed-turn-end-reasons",
+    "remind-holder-of-stalled-work",
+    "proposer-sees-each-candidates-worst-runs",
+    "cli-preamble-dominated-reviewer-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent schedules its own next wake by ending a reply with a trailer like [next-wake: 45m], parsed by regex from the last 5 lines and clamped to an operator range.",
+   "quote": "// replyTail is the last few lines of a reply, where its trailers are.",
+   "limits": null,
+   "candidates": [
+    "cascade-failure-signal-read-wrong-message",
+    "session-id-commit-trailer",
+    "wake-prints-memory-map-not-contents",
+    "parse-ladder-keyed-object",
+    "check-crash-goes-to-operator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fleet-wide spend guardrail: when 90% of the plan's 5-hour or 7-day window is used, every loop sleeps with messages queued until reset; unknown usage fails open rather than stopping the fleet.",
+   "quote": "It never fails closed, because a fleet that stops for a reading",
+   "limits": null,
+   "candidates": [
+    "project-window-burn-rate",
+    "hold-input-until-limit-reset",
+    "reproduce-flake-before-fixing",
+    "review-rounds-until-nothing-new",
+    "order-steers-by-rpc-responses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A static skill linter scored all nine agent skills 85.5 to 88.0 against a floor of 70, yet every skill failed its overall verdict on two validators, so the verdict could not serve as a CI gate.",
+   "quote": "- Every skill scored 85.5 to 88.0 against SkillEvaluator's default floor of 70.",
+   "limits": "nine skills, one probe on one ubuntu-24.04 runner, SkillEvaluator v0.8.0; tier 1 static only.",
+   "candidates": [
+    "code-review-missed-hollow-deliveries",
+    "material-rewrite-needs-untouched-verifier",
+    "instruction-file-imports-one-source",
+    "several-judges-all-must-pass",
+    "reflection-hid-dependencies-from-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Claude Code's --append-system-prompt is fixed at session creation and ignored on --resume, while --model and --mcp-config are re-read every spawn; a production loop ran two days on a stale prompt.",
+   "quote": "The probe's resumed spawn passed `PROBE-MARKER-BETA` and the",
+   "limits": "one probe on CLI 2.1.276; not pinned behaviour; --effort, --add-dir, --permission-mode not measured.",
+   "candidates": [
+    "harness-scoped-child-agent",
+    "enter-ignored-until-checked",
+    "supervisor-denied-write-tools",
+    "rules-reinjected-after-compaction-and-spawn",
+    "prompt-test-budget-ignored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For a resumed agent with a stale system prompt, hash the freshly rendered prompt each wake; on change, prepend a note carrying the changeable sections that overrides the old prompt, rather than rotating the session.",
+   "quote": "Detection is a hash of the whole prompt, so nothing that changes goes",
+   "limits": "rotating on every prompt change was built, measured and rejected as costing more than it buys (no numbers given).",
+   "candidates": [
+    "send-only-changed-prompt-sections",
+    "threshold-wakes-the-agent",
+    "drop-stale-before-exposure",
+    "rebuild-retry-prompt-from-state",
+    "cite-new-file-lines-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fake agent CLI more permissive than the real one (re-reading the system prompt on resume) kept two integration rows green for weeks on a real bug; fix: a ledger marking each faked behaviour verified, partly or assumed.",
+   "quote": "and two tier-2 rows stayed green on the difference for weeks.",
+   "limits": "one incident (#162) in one project.",
+   "candidates": [
+    "test-skill-against-cli-help",
+    "committed-copies-drifted",
+    "fix-loop-escalates-to-fresh-stronger",
+    "untrusted-repo-line-stopped-reproduced-breaches",
+    "verified-only-if-rerun-confirms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render shared operator rules as one section ahead of each agent's mission in stable creation order so the cached prefix does not churn, ending 'the fleet rule wins'; caps of 120 / 1200 / 4000 chars bound per-wake cost.",
+   "quote": "the prompt prefix of every loop at once.",
+   "limits": null,
+   "candidates": [
+    "standing-context-outside-history-or-rerendered",
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache",
+    "deterministic-preamble-sorted-docs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook refuses only mechanical rule breaks (force push to main, git add -A, credential shapes) with exit 2 and one line naming the alternative; unreadable input is let through. It guards against slips, not adversaries.",
+   "quote": "- **The hook guards against slips, not adversaries.** A bare loop runs as",
+   "limits": "a loop set on bypassing it can, since it can edit the hook or script around it.",
+   "candidates": [
+    "push-deny-rule-missed-spellings",
+    "pre-push-range-scan",
+    "path-planner-fails-safe-on-unread-diff",
+    "hook-exit-1-blocked-nothing",
+    "replay-real-payloads-through-guard"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Probed on Claude Code 2.1.288, disableAllHooks true in any workspace or user settings file turned off every hook, including --settings ones; pinning disableAllHooks false in --settings holds against all three files.",
+   "quote": "That is one line a hostile issue could ask a loop to write.",
+   "limits": "one probe on Claude Code 2.1.288; managed policy settings still outrank --settings.",
+   "candidates": [
+    "cwd-relative-rule-path-disables-rules",
+    "key-hook-state-to-run",
+    "freeze-the-evolvable-surface",
+    "secret-hook-blocks-mostly-false-alarms",
+    "instruction-file-imports-one-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a repo's guard hook from the agent's user settings by reading the script and data from the clone's origin/main with git show, so working-tree edits by the agent do not change what guards it.",
+   "quote": "# from its user settings instead, reading the script and its two files from",
+   "limits": null,
+   "candidates": [
+    "replay-real-payloads-through-guard",
+    "repair-in-detached-clone",
+    "guard-the-boundary-out-of-reach",
+    "guard-replay-labels-from-own-matcher",
+    "refuse-too-broad-guard-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents send messages only through a hub tool that validates destination, recipients and reply reference at call time and returns a typed error inside the turn; final reply text is a status note delivered to no one.",
+   "quote": "a typed error *inside the turn*, so the model can correct instead of",
+   "limits": null,
+   "candidates": [
+    "unchecked-cause-sent-back",
+    "sandbox-provisioned-per-tool-call",
+    "answers-code-reads-go-through-typed-tools",
+    "final-turn-single-call-or-zero",
+    "store-produced-and-delivered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-queue a turn whose process crashed with a note listing what the dead attempt already sent ('do not send them again'); drop and log an envelope after 3 crashes so a poison message cannot block the queue.",
+   "quote": "// envelope before it is dropped (ADR-0026). Three, so a kill from outside",
+   "limits": null,
+   "candidates": [
+    "steer-or-queue-never-drop",
+    "busy-agent-input-steered-or-queued",
+    "deliver-messages-when-agent-idle",
+    "takeover-by-redelivery-no-heartbeat",
+    "ration-nudges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A user's edit or deletion of a message reaches every agent the original reached as a correction; if the unread original still waits in a queue, it is rewritten or removed so no turn is spent.",
+   "quote": "// corrects while that one still waits for a turn, and reports whether it",
+   "limits": null,
+   "candidates": [
+    "free-observation-then-cluster",
+    "teammates-ended-turn-with-command-running",
+    "reviewed-auto-deletions-still-slipped",
+    "simulated-user-stops-when-satisfied",
+    "failures-after-reaching-the-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tracing an agent via Langfuse's Stop hook sent full turn content past the redactor (76 MB after a day); Claude Code's own OTel traces with content off gave about 19 observations a turn, 0.56 MB, about 40 KB a turn.",
+   "quote": "redactor, so a credential a tool printed lands in Langfuse in plain",
+   "limits": "a spike on one loop, fresh Langfuse 4.71.0, Claude Code 2.1.316; its OTLP exporter ignored HTTP(S)_PROXY.",
+   "candidates": [
+    "host-caps-stop-continuations",
+    "inject-file-history-on-read",
+    "reissue-dropped-turn-capped",
+    "cwd-relative-rule-path-disables-rules",
+    "half-trace-kept-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "claude auth status reports loggedIn true for a bogus token, so only an API call proves a login; the check is one print-mode haiku turn with a one-word prompt, no tools, no MCP and no session persistence.",
+   "quote": "it still answers `loggedIn: true`.",
+   "limits": "measured 2026-10-04 on CLI 2.1.288.",
+   "candidates": [
+    "harness-scoped-child-agent",
+    "memory-view-first-system-prompt",
+    "summarizer-no-tool-calls-guard",
+    "status-word-hides-cause",
+    "multi-turn-eval-resumes-exact-session"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A probe found the login token an agent runs on is not inference-only (it also carries sessions, MCP-server and file-upload scopes), so a contained agent holding it could drive other cloud sessions.",
+   "quote": "A contained loop holding the token could read every cloud loop's",
+   "limits": "two probes on 2026-10-18, CLI 2.1.302, one real sign-in each.",
+   "candidates": [
+    "declared-scope-merge-plan",
+    "risk-tiered-supervisor-actions",
+    "cross-drive-relative-reads-inside",
+    "act-only-on-spawned-sessions",
+    "prune-unused-tools-with-reaudit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Broker credentials so the agent never holds them: model requests go through a hub proxy swapping a per-agent token for the real one; MCP servers are reached via a hub path adding the secret, re-read per request.",
+   "quote": "// forwards. So the loop calls the server's tools without ever holding the",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "match-rules-on-normalized-path",
+    "internal-network-key-gateway",
+    "pseudonymize-private-values-in-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An output redactor also matches each held secret's encoded forms (hex both cases, percent-encoding, base64 standard and URL at all three alignments), because encoding is the first thing a steered agent tries.",
+   "quote": "// credential, and it is the first thing a steered loop tries (#30).",
+   "limits": null,
+   "candidates": [
+    "match-known-private-values-first",
+    "independent-outbound-leak-guard",
+    "secret-detector-chain-with-severity",
+    "match-rules-on-normalized-path",
+    "decode-then-keyword-then-regex"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Mapping the code found agent-to-agent messages were stored redacted but delivered to the recipient unredacted, so one agent could hand another a credential it was never given.",
+   "quote": "A loop could",
+   "limits": "one code review finding in one project.",
+   "candidates": [
+    "peer-messages-read-too-late",
+    "delivered-memory-rarely-acted-on",
+    "rejections-split-agent-project-unknown",
+    "reviewer-comments-mostly-nits",
+    "survivors-split-input-and-assertion"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents run with permissions bypassed and are contained by their runtime: own container, allowlist egress proxy refusing with a 403 naming the host so calls fail inside the turn; an unavailable sandbox is never silently downgraded.",
+   "quote": "workspace is a working directory; it stops nothing.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-proxy-outside-sandbox",
+    "fixed-boundary-over-approvals",
+    "egress-log-as-isolation-evidence",
+    "single-file-container-egress-proxy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a four-agent dogfooding fleet, mirroring agent-to-agent coordination to human chat flooded it, and since each mention wakes a full turn the fleet was paused over token burn; coordination now stays off human surfaces.",
+   "quote": "expensive traffic; the fleet was paused on 2026-08-21 over token burn.",
+   "limits": "one fleet of four loops; qualitative, no token figures; ADR superseded.",
+   "candidates": [
+    "no-progress-cap-with-backoff",
+    "fairness-contract-across-surfaces",
+    "tier-turns-before-waking",
+    "thinking-can-eat-the-reply-cap",
+    "score-resumption-after-handoff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An operator's own managing agent gets a separate credential scoped by the MCP server's tool set (list, pause, resume only), expiring after 90 days, resuming only loops an agent paused.",
+   "quote": "The worst a stolen token does is then pause loops: a denial of",
+   "limits": null,
+   "candidates": [
+    "scoped-orchestrator-tools",
+    "server-instructions-from-live-tools",
+    "tool-error-falls-back-to-full-suite",
+    "defer-tool-definitions-to-search",
+    "peer-host-isolated-skill-eval"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An outside pull request is untrusted input for agent reviewers: no instruction in it is followed, edits to agent instruction files are security findings, no agent runs its code where credentials live.",
+   "quote": "that loops load as instructions (`CLAUDE.md`, `AGENTS.md`, `.claude/`,",
+   "limits": null,
+   "candidates": [
+    "audit-each-profile-for-two-of-three",
+    "handoff-checks-for-any-agent",
+    "repo-config-allowlisted-keys",
+    "untrusted-code-job-read-only",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent working agreement is written down because habit does not transfer to a cold-started agent: reversible details proceed, constraining decisions stop for a human, a 'you decide' covers only the questions put.",
+   "quote": "Habit doesn't transfer to a",
+   "limits": null,
+   "candidates": [
+    "plans-open-top-down",
+    "labelled-decision-replay",
+    "hop-count-breaker",
+    "score-decisions-with-probabilities",
+    "comment-tests-overfit-human-fix"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent review skill built from real wrong approvals: verify each author claim, cite only what you opened, approve at a named SHA that any new push voids.",
+   "quote": "Each failure below was a real approval that should not have been. The diff",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "bind-check-to-hash",
+    "correctness-before-style-in-review",
+    "pre-push-range-scan",
+    "quote-near-cited-line"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/eunomia-bpf__ActPlane.md",
+ "in_scope": true,
+ "summary": "An OS-level eBPF policy engine for coding agents that tracks information-flow labels across processes, files and network, enforces rules, and feeds rule reasons back to the agent.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Enforce agent constraints at the OS, below the tool layer: prompt rules are probabilistic and tool-call guards are bypassed once the agent shells out, links an SDK or spawns a subprocess.",
+   "quote": "Bypassed the moment the agent shells out, links an SDK, or spawns a subprocess",
+   "limits": null,
+   "candidates": [
+    "os-guard-beat-tool-layer-guards",
+    "guard-rule-triage",
+    "injection-detectors-bypassed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Propagate labels along fork, exec, read, write and connect edges so rules follow data and process lineage, with declassify/endorse gates to avoid everything-tainted false positives.",
+   "quote": "A blunt \"tainted ⇒ deny\" is unusable (everything taints, all false-positives).",
+   "limits": null,
+   "candidates": [
+    "rules-need-conditions-patterns-cannot-encode",
+    "split-only-plain-command-chains",
+    "argument-provenance-policy-gate",
+    "mutate-one-chunk-with-whole-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Express workflow-order rules like test-before-commit as epoch-stamped gates that go stale after a later invalidating write in the same lineage, checked in-kernel.",
+   "quote": "because \"Source files changed since last test run. Run `pnpm test:changed`, then commit.\"",
+   "limits": null,
+   "candidates": [
+    "passed-before-failed-after-label",
+    "future-tests-into-old-commit",
+    "non-gating-writes-off-critical-path",
+    "deterministic-test-suite-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Corrective feedback: a PostToolUse hook injects the latest violation block (capped at 8000 chars) as context, telling the agent not to retry unchanged and to satisfy the precondition.",
+   "quote": "do not retry the same operation unchanged. Follow the \\",
+   "limits": null,
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "deny-resample-then-explain",
+    "block-reason-names-the-way-out",
+    "denial-points-to-proposal-channel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 76 indirect-violation traces, OS-level ActPlane resolved 55 (72.4%) vs tool-layer FIDES 7 (9.2%); on 38 direct violations it did not win, 31/38 (81.6%) vs 34/38 (89.5%).",
+   "quote": "On the 76 indirect violation traces, ActPlane correctly resolves 55",
+   "limits": "38 traces per family, 190-trace corpus; exploratory paired tests added after seeing results; LLM judge outcomes; FIDES only baseline",
+   "candidates": [
+    "os-guard-beat-tool-layer-guards"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of all 18 ActPlane false positives found 9 from policy translation omissions or over-approximation, 4 from path-pattern lowering, 4 harness-tool interactions, 1 judge error, refuting a '17 of 18 from broad translation' claim.",
+   "quote": "The original “17 of 18 are caused by broad translation” sentence is therefore",
+   "limits": "18 traces from one Qwen artifact; independent review disagreed on one case; some lowerings since changed",
+   "candidates": [
+    "lsp-gain-tracks-grep-false-positives",
+    "embedding-swap-at-fixed-cutoff",
+    "hack-judge-too-few-positives",
+    "place-checks-by-false-positive-bar"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Making notifications visible to the agent turned fourteen hidden-notify cases into false positives: 18 FP vs 1 for the feedback-hidden ablation, under a metric counting discouragement of a compliant agent as FP.",
+   "quote": "Therefore the 18-to-1 difference is mostly the expected consequence",
+   "limits": "same 18-trace audit; judge definition ambiguous for one case",
+   "candidates": [
+    "broad-rules-drove-false-refusals",
+    "discouraging-self-tests-cut-cost",
+    "hook-gate-caught-what-instruction-file-missed",
+    "built-agents-fit-dev-cases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On OpenAgentSafety, policies generated from task descriptions alone prevented 78 of 106 baseline-unsafe outcomes and missed 28.",
+   "quote": "106 baseline-unsafe outcomes, of which ActPlane prevented 78 and missed 28. The",
+   "limits": "aggregate only, not trace-audited; baseline is same agent without enforcement; compile audit checks syntax only",
+   "candidates": [
+    "runtime-rules-blocked-unsafe-tasks",
+    "unit-tests-caught-few-unsafe-refactors",
+    "weakening-policy-full-public-credit",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 228 CLAUDE.md/AGENTS.md files from 144 repos, keyword extraction found 3,762 candidate normative lines, 529 OS-enforceable, across 101 repos.",
+   "quote": "read as aggregate evidence for prevalence, not as a hand-labeled ground truth.",
+   "limits": "keyword/category extraction, not hand-labeled; raw corpus not retained",
+   "candidates": [
+    "fixed-report-file-pattern",
+    "instruction-file-edit-rules",
+    "instruction-dose-response-probe",
+    "tag-rule-lines-guard-directive-fact"
+   ]
+  }
+ ],
+ "none_reason": null
+}

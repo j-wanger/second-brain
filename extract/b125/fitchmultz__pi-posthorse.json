@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/fitchmultz__pi-posthorse.md",
+ "in_scope": true,
+ "summary": "Repo study of a coding-agent extension that replaces summary-based compaction with a no-summary rollover: a fresh window gets a bounded recovery record and recent tail, and the model recovers the rest from notes and a searchable journal.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Context compaction can skip the model-written summary: carry a bounded record of inputs and tool evidence plus a recent tail, keep the full journal searchable, and make the model restore notes and verify live state.",
+   "quote": "It never calls a summarization model. The model must restore notes and check live state before it continues.",
+   "limits": "The note states there is no universal claim this beats stock compaction for every task.",
+   "candidates": [
+    "summary-free-rollover-with-recall",
+    "half-life-tool-output-view",
+    "excerpt-plus-pointer-for-ci-output",
+    "checked-facts-ledger-not-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The recovery record quotes owner requests and tool evidence as excerpts of up to 1,500 characters with entry ids to fetch the rest, and states it holds inputs not progress and that coordination inputs cannot override owner intent.",
+   "quote": "It adds tool result evidence: tool names and namespaces, call ids, requested and admitted execution arguments when available, result excerpts of up to 1,500 characters, and entry ids to recover the rest.",
+   "limits": null,
+   "candidates": [
+    "capped-input-recovery-record",
+    "memory-write-cites-user-turn",
+    "rules-with-owner-only-exit-never-retire",
+    "checker-states-input-domain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut the retained recent tail only where every tool call has its result; advance the cut past whole groups until the tail fits its token budget, else keep nothing.",
+   "quote": "function pairedTail(entries: readonly ProjectionEntry[]): boolean {",
+   "limits": null,
+   "candidates": [
+    "keep-tool-call-with-its-result",
+    "drop-oldest-whole-tool-turns",
+    "forecast-then-admit-budget",
+    "condense-longest-thoughts-for-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The recovery record and retained tail share half the fresh window left after system prompt, guidance, tools, pending input and a 1,000-token margin, leaving the other half for work.",
+   "quote": "/** Half the fresh capacity after prompt/tool/input overhead remains for continued work. */",
+   "limits": null,
+   "candidates": [
+    "summary-free-rollover-with-recall",
+    "half-life-tool-output-view",
+    "context-pressure-on-effective-limit",
+    "capped-input-recovery-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send one 'update your task note' nudge per window at the end of a working turn, inside a band of the last 10% of usable context capped at 32,000 tokens before rollover, never on a run-ending turn.",
+   "quote": "The checkpoint reminder band is the last 10% of usable context, capped at 32,000 tokens, so a large reserve cannot trigger a reminder immediately in a fresh window.",
+   "limits": null,
+   "candidates": [
+    "checkpoint-nudge-before-rollover",
+    "keep-cache-warm-across-idle",
+    "compaction-reminder-from-usage-record",
+    "send-before-recording-delivery"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A per-request system-prompt section tells the model not to infer remaining context from output limits and to call a context-remaining tool before acting on context limits.",
+   "quote": "Do not guess context capacity or remaining space from response-token limits or reasoning budgets.",
+   "limits": null,
+   "candidates": [
+    "middleware-rewrites-tools-per-call",
+    "summarize-tool-output-in-side-call",
+    "repair-request-before-each-call",
+    "cleared-output-stated-unavailable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One owner-reported session had 20 automatic rollovers and 4,737,838 estimated overlapping cache-missed tokens across 29 requests, about $42.5 of a $261.2 session (16.27%).",
+   "quote": "The issue reports 20 automatic rollovers, 4,737,838 estimated overlapping tokens across 29 requests,",
+   "limits": "One session; historical owner observations, not measured by the investigation; five of the 29 requests were model or provider transitions; attribution not verified.",
+   "candidates": [
+    "no-summary-rollover-overlap-cost",
+    "stubbing-stale-results-broke-cache",
+    "session-grew-without-a-ceiling",
+    "best-subset-worst-case-nine-points"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge a compaction policy on a matched workload with the policy loaded vs unloaded and automatic compaction on in both, measuring requests, token classes, cost, latency and quality; disabling compaction is not a baseline.",
+   "quote": "Disabling compaction is not a stock-compaction comparison.",
+   "limits": null,
+   "candidates": [
+    "selective-retrieval-same-quality-faster",
+    "offloading-cut-prompt-and-cost",
+    "frozen-harness-decision-latency",
+    "generated-guard-quality-by-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skipping the summary call does not guarantee lower cost; keeping large contexts until rollover can amplify cached-input volume (unmeasured).",
+   "quote": "Its **no-summary policy can amplify cached-input volume** by allowing large contexts to remain in subsequent requests until rollover.",
+   "limits": null,
+   "candidates": [
+    "shrink-largest-outputs-to-fit-summarizer",
+    "no-summary-rollover-overlap-cost",
+    "compaction-costs-success-and-tokens",
+    "compaction-cost-more-on-short-tasks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Removing text from active context is not deletion or redaction when the session journal stays append-only and searchable (unmeasured).",
+   "quote": "storage or prevent later retrieval.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "redact-wider-than-block",
+    "doubling-drift-reminder",
+    "append-only-memory"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/eth-sri__agentbench.md",
+ "in_scope": true,
+ "summary": "Repo study of the evaluation harness for the paper evaluating AGENTS.md context files, running coding agents with no, LLM-generated or human-written context files; it holds the method, not the numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Evaluate repository context files as three arms: NONE deletes every AGENTS.md/CLAUDE.md before the run, LLM has the agent generate one first, HUMAN restores the repository's own file from git history.",
+   "quote": "- `no_plan`: remove existing agent docs, write nothing",
+   "limits": null,
+   "candidates": [
+    "commit-injected-files-as-baseline",
+    "hooks-follow-context-files",
+    "rebuild-repo-as-one-commit",
+    "resolve-named-paths-suggest-renames",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The LLM-generated context-file arm uses each coding agent's own init prompt verbatim, and one experiment swaps which agent's prompt is used.",
+   "quote": "Figure 9 (\"Prompt from: Codex vs Claude Code\")",
+   "limits": null,
+   "candidates": [
+    "review-instruction-file-edits",
+    "reviewer-gets-owner-verbatim-turns",
+    "generated-context-leaked-excluded-content",
+    "volatile-system-prompt-broke-cache",
+    "delivered-memory-rarely-acted-on"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To stop agents reading the solution from the future, task setup removes git remotes, moves branch refs before the base commit's timestamp, deletes later tags, then expires the reflog and prunes.",
+   "quote": "# Remove remotes and any commits after the current checkout time.",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "rebuild-repo-as-one-commit",
+    "egress-locked-no-push-pod",
+    "cleanup-spares-unmerged-work",
+    "git-history-leaked-task-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A no-documentation ablation deletes a repo's docs but keeps AGENTS.md/CLAUDE.md, isolating whether the context file just duplicates existing docs.",
+   "quote": "\"\"\"Remove documentation files and folders from the repo, but keep AGENTS.md/CLAUDE.md.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "agents-skip-test-cleanup",
+    "deleted-context-file-left-in-git-head",
+    "state-precedence-between-instruction-files",
+    "build-on-what-the-workspace-holds",
+    "recite-the-plan-at-the-end"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate per-run cost and traces through one shared LLM proxy by giving each model object a random API key; an API-error retry (up to 10) deletes only that run's trace first.",
+   "quote": "Because all of them point to the same proxy URL but have different API keys, they can run concurrently while still producing separable traces.",
+   "limits": null,
+   "candidates": [
+    "ground-examples-from-agent-traces",
+    "phase-scoped-network",
+    "single-file-container-egress-proxy",
+    "simplify-traces-before-reflection",
+    "first-divergence-of-pass-and-fail-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine benchmark tasks from real PRs with an agent pipeline and keep only those whose tests fail before and pass after the PR patch; model patches must also not regress repo tests passing after the PR.",
+   "quote": "- `filtering`: keep only instances that fail before patch and pass after patch.",
+   "limits": null,
+   "candidates": [
+    "test-filtered-patch-vote",
+    "one-blind-spot-passed-25-patches",
+    "record-only-passing-attempts",
+    "execution-validated-task",
+    "regression-set-minus-legitimate-breaks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

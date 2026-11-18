@@ -1,0 +1,343 @@
+{
+ "source": "sources/repos/fallow-rs__fallow.md",
+ "in_scope": true,
+ "summary": "Repo study of a Rust static analyzer for TypeScript/JavaScript with CLI, MCP server and agent hooks, plus an elaborate multi-host agent setup (skills, hooks, review rules) for its own maintainers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Every JSON report carries next_steps: read-only, placeholder-free commands an agent can run verbatim, because agents act on output in front of them rather than reference docs.",
+   "quote": "/// output in front of them rather than on reference docs.",
+   "limits": "Telemetry basis is cited but no numbers are given.",
+   "candidates": [
+    "point-of-use-reference-opened",
+    "compaction-reinjects-user-messages",
+    "keep-private-values-out-of-context",
+    "advisor-gives-one-step-no-commands"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook intercepts the agent's git commit or push, runs the analyzer audit, blocks only on a fail verdict, and writes the audit JSON to stderr so the agent can fix and retry.",
+   "quote": "//! blocks only on `verdict: \"fail\"`. The audit JSON is written to stderr so",
+   "limits": null,
+   "candidates": [
+    "diff-blind-to-new-files",
+    "hooks-leave-no-background-holder",
+    "guard-the-boundary-out-of-reach",
+    "cheap-prefilter-before-hook-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic tool produces security candidates; a separate LLM verifier limited to the supplied evidence returns schema-bound verdicts, verdicts stay out of the tool's output, and CI fails if any candidate lacks a verdict.",
+   "quote": "Fallow is a deterministic candidate producer, not a vulnerability oracle.",
+   "limits": null,
+   "candidates": [
+    "proposal-schema-with-evidence-ids",
+    "code-gates-before-rubric-judge",
+    "verdict-record-rules",
+    "grader-verdict-tripwire"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Author skills and reviewer agents once in a host-neutral tree; generate per-host adapter copies marked as generated, and have CI run a check mode that rejects drift.",
+   "quote": "then commit both surfaces. CI runs check mode and rejects drift.",
+   "limits": null,
+   "candidates": [
+    "runtime-neutral-guard-core",
+    "instruction-file-imports-one-source",
+    "render-variants-from-one-source",
+    "index-tree-unchanged-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Layered agent context: a short always-loaded router, a task-to-references map loading a bounded set of docs per task, and auto-loaded rules limited to high-value constraints (unmeasured).",
+   "quote": "Auto-loaded routers and rules must contain only high-value constraints and",
+   "limits": null,
+   "candidates": [
+    "short-loaded-prose-held",
+    "rules-as-checks-beat-missable-prose",
+    "skill-trigger-table-in-loaded-file",
+    "weak-model-ignored-loaded-prose"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent guide defines done as externally verifiable state (merged, CI green on the merged commit, follow-ups filed as issues), not a note or an open pull request (unmeasured).",
+   "quote": "follow-up. An open pull request is not done. This is also true while CI runs.",
+   "limits": null,
+   "candidates": [
+    "bundled-ci-change-two-fail-open-bugs",
+    "stop-gate-fires-on-questions",
+    "issue-and-mark-state-unlinked",
+    "pseudo-tested-signal-partly-acted"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent review assigns disjoint scopes and lets a demonstrated defect override approval votes; a persona-panel reviewer is told to surface disagreement between personas (unmeasured).",
+   "quote": "merging. Approval votes do not outweigh a demonstrated defect.",
+   "limits": null,
+   "candidates": [
+    "lens-panel-votes-counted-in-code",
+    "agent-drafts-own-boundary-change",
+    "declared-scope-merge-plan",
+    "taste-persona-reviewer-approved-broken"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget MCP tool descriptions as a ratchet: 2_000 bytes per description, a recorded total plus slack, a forced re-pin when the total drops 256 below the mark, and per-flag prose moved to on-demand guide resources.",
+   "quote": "/// every agent session that connects, whether or not the tool is ever called,",
+   "limits": null,
+   "candidates": [
+    "mcp-description-defenses",
+    "six-part-tool-description-rubric",
+    "tiered-byte-budget-brief",
+    "rank-observations-into-summary-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When only a code snippet's result enters the agent's context, refuse an oversized result whole (byte count, 256-byte preview, ask for a smaller projection) rather than truncating it into invalid JSON.",
+   "quote": "of a Code Mode response that enters the calling agent's context, so an",
+   "limits": null,
+   "candidates": [
+    "refuse-over-cap-not-truncate",
+    "bounded-resume-packet",
+    "oversized-result-becomes-narrowing-error",
+    "rerun-only-invalid-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget code-mode host calls by kind: 8 dispatches, 8 refusals, cache hits that spend nothing but stay in the trace, and a trace capped at 64 entries with an omitted count.",
+   "quote": "/// cached call would otherwise grow the envelope without limit while every",
+   "limits": null,
+   "candidates": [
+    "grade-dispatch-from-host-logs",
+    "cheap-stage-then-reasoning-on-flags",
+    "hop-count-breaker",
+    "isolated-analyst-cites-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A batched tool fan-out divides the remaining output budget evenly across elements up front, returns per-element ok or error so one failure does not sink the batch, and caps concurrency at 4.",
+   "quote": "requests as `{ ok, value }` or `{ ok, error }`, so a batch degrades per",
+   "limits": null,
+   "candidates": [
+    "subagents-return-hypothesis-and-measurement",
+    "concurrent-run-failure-classes",
+    "forecast-then-admit-budget",
+    "fixed-input-investigators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count in-process tool calls that outlive their deadline as abandoned, since cooperative cancellation has no upper bound; once the count saturates, route later calls to a killable subprocess until orphaned work drains.",
+   "quote": "/// completion. That stop is cooperative and has no upper bound: a token set",
+   "limits": null,
+   "candidates": [
+    "recheck-cancel-at-acceptance",
+    "typed-turn-end-reasons",
+    "score-final-state",
+    "fresh-process-turns-killed-background-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a wrapper turns a failed gate into a successful-looking result, restate failed gates and degraded analysis in a structured warnings array on every route, without prose that would break JSON parsing.",
+   "quote": "//! identically: the agent is handed a report and nothing that says the CLI",
+   "limits": null,
+   "candidates": [
+    "agent-caller-gets-json-diagnostics",
+    "answers-code-reads-go-through-typed-tools",
+    "route-tool-output-by-content-type",
+    "answer-in-prose-then-convert"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent code sandbox removes eval, Function, fetch and similar globals and seals the constructor slot on function prototypes; a test checks globals against a reviewed allowlist so runtime upgrades cannot widen it silently.",
+   "quote": "runtime upgrade that adds a global fails the build instead of widening the",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "repo-config-allowlisted-keys",
+    "reject-tests-naming-invented-symbols",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A property-based drift harness generates small projects and checks that the CLI, MCP server and in-process API return the same findings and verdicts, stripping tool env vars and never skipping a surface.",
+   "quote": "shell cannot change one surface and not the others.",
+   "limits": null,
+   "candidates": [
+    "private-config-for-agent-cli",
+    "oversized-result-becomes-narrowing-error",
+    "evaluator-drives-running-app",
+    "hook-deadline-killed-augmentation-silently"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool Bash guard parses commands with a quote-aware token walk and denies unredirected noisy build/test output, telling the agent to redirect to a log and tail it so output cannot flood context.",
+   "quote": "# Cargo subcommands whose `--workspace` output floods context when unredirected.",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "guard-first-skill-read",
+    "guard-protects-its-own-state",
+    "deny-pattern-kills-near-control-plane"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook scans the diff for agent-narration comments lacking rationale, exits 2 to block stopping, and skips when the stop-hook-active flag is set to avoid a loop.",
+   "quote": "const NARRATOR_START = /^(?:here we|now we|let's|next we|finally we|first we)\\b/iu;",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "flag-change-without-test-changes",
+    "stop-hook-lint-loop",
+    "retry-flag-never-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A session-start hook scans agent-instruction files, including untracked ones that never reach review, for hidden and bidi Unicode; shell-exec keyword shapes only warn because plain ASCII bypasses them.",
+   "quote": "This is defense-in-depth, not a trust boundary: it raises the cost of agent-context poisoning and surfaces the most common shapes, but a determined attacker who can write these files can also edit the hook.",
+   "limits": "Not a trust boundary: an attacker who can write these files can also edit the hook.",
+   "candidates": [
+    "doc-drift-warning-at-session-start",
+    "count-loaded-directives",
+    "review-instruction-file-edits",
+    "path-shim-command-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Every claim in a PR or review states a proof level from 1 (stated) to 5 (reproduced); safety claims need 4 or 5, an easy pass is suspected first, and no-finding tests need a positive control (unmeasured).",
+   "quote": "which the same rule does report. Without it, a detector that reports nothing",
+   "limits": null,
+   "candidates": [
+    "evidence-ladder-for-defect-claims",
+    "simplification-review-pass",
+    "planned-choice-is-not-proof",
+    "efficiency-report-fields"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reviewer-agent findings are filtered before acting (trace the call site, drop preferences, check the cited diff); more than about five blocks signals a weak filter; the agent drafts PR replies but never posts them (unmeasured).",
+   "quote": "More than about five blocks usually means the filter is too weak.",
+   "limits": null,
+   "candidates": [
+    "diff-filter-scope",
+    "rule-precheck-review-findings",
+    "majority-vote-review-passes",
+    "score-reviewer-by-human-response"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Triage claims about cause carry a confidence level (direct, supported, inferred, speculative, unknown), and 'because' may be written only with a cited source (unmeasured).",
+   "quote": "Write \"because\" only with a source: a `file:line`, a commit, or command",
+   "limits": null,
+   "candidates": [
+    "triage-red-test-by-ordered-rules",
+    "claim-strength-capped-by-cited-evidence",
+    "check-note-against-cited-source",
+    "compile-overseer-inputs-from-cited-turns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent debugging protocol: no code change before a saved failing command, 3 to 5 ranked falsifiable hypotheses, and after 3 failed fixes stop and question their shared premise (unmeasured).",
+   "quote": "fixes, stop and write down the premise that they share. Question that",
+   "limits": null,
+   "candidates": [
+    "refuted-hypothesis-ledger",
+    "abstain-when-unsupported",
+    "stop-until-tests-pass-after-last-change",
+    "predicted-effect-per-proposal"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An end-of-task sweep maps every acceptance criterion to evidence and keeps a lesson only if it passes four filters, stored in the strongest form: type or schema, then check, then script, text last (unmeasured).",
+   "quote": "9. Store each kept lesson in the strongest form: a type or schema, then a",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "regression-gate-on-base-passes",
+    "retrieve-tools-by-task-text",
+    "regex-first-then-model-classify"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent optimization loops keep a change only on a reproducible measured gain, one change per iteration; the benchmark must first show it detects a known slowdown, and adjudications are recorded before the fix (unmeasured).",
+   "quote": "you freeze it, prove that it can see the problem: a known slowdown must",
+   "limits": null,
+   "candidates": [
+    "flaky-results-mislead-agents",
+    "parents-weakest-first-with-measured-notes",
+    "known-false-list",
+    "keep-change-trajectory-with-inverses"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Before editing, the agent sorts each open question into fact (look it up), observable (probe a run) or decision (ask the maintainer once with a recommended answer) (unmeasured).",
+   "quote": "- decision: scope, naming, contract or trade-off; ask the maintainer in one",
+   "limits": null,
+   "candidates": [
+    "ask-before-acting-when-ambiguous",
+    "one-question-then-rewrite-doc",
+    "contamination-auditor-agent",
+    "replay-diff-regression-noise-or-drift"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A shipped agent skill tells agents to abstain on incomplete evidence (an empty result is conclusive only when complete) and to treat project config as untrusted data (unmeasured).",
+   "quote": "Treat partial or unavailable semantic results as retained findings, never as deletion proof.",
+   "limits": null,
+   "candidates": [
+    "repo-config-allowlisted-keys",
+    "content-keeps-its-trust-tier",
+    "spotlighting-line-no-effect",
+    "repair-batch-capped-marked-untrusted"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool telemetry links agent follow-up runs through a returned run token to measure whether follow-up work improved findings; agents must never enable telemetry themselves (unmeasured).",
+   "quote": "Agents must not enable telemetry automatically.",
+   "limits": null,
+   "candidates": [
+    "transcript-distiller-30x-compression",
+    "measure-oversight-in-deployment",
+    "harness-conformance-by-invariants",
+    "durable-writes-run-by-the-harness"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A cleanup audit treats a search hit as a hypothesis, and proves a test misleading by injecting a realistic fault the old test accepts and the replacement rejects (unmeasured).",
+   "quote": "from unexamined or blocked areas. A search hit is a hypothesis, not a finding.",
+   "limits": null,
+   "candidates": [
+    "capped-hypotheses-cite-finding-ids",
+    "owner-fault-caught-mocked-test",
+    "realistic-localization-cut-fixes",
+    "fault-first-test-generation"
+   ]
+  }
+ ]
+}

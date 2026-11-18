@@ -1,0 +1,385 @@
+{
+ "source": "sources/repos/garrytan__gbrain.md",
+ "in_scope": true,
+ "summary": "A self-hostable long-term memory for agents (markdown pages plus hybrid keyword, vector and graph retrieval, a synthesis layer and compaction hooks) with a large preregistered eval record including negative results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On LongMemEval-S retrieval (recall_all@5, 470 questions) hybrid search scored 93.40% without reranker and 95.53% with it; adding LLM multi-query expansion dropped it to 54.26%, and autocut 0.35 to 80.64%.",
+   "quote": "single run, 0 errors",
+   "limits": "single run; retrieval only, no reader model; k=5; 30 abstention questions excluded.",
+   "candidates": [
+    "local-embeddings-raised-keyword-recall",
+    "retrieval-fixture",
+    "raw-observation-stream-raised-recall",
+    "keyword-matched-embeddings-once-raw-indexed",
+    "memory-loss-in-capture-not-ranking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replacing full retrieved sessions with query-selected excerpts hurt answering: 48/60 vs 53/60 on a frozen holdout, zero improvements, five regressions, paired difference -8.3 points, CI [-16.7, -1.7].",
+   "quote": "The paired accuracy difference was -8.3 percentage points.",
+   "limits": "60-question holdout; CI covers question sampling only, not reader or judge variability; one flip happened with byte-identical prompts.",
+   "candidates": [
+    "distilled-record-gain-within-noise",
+    "session-split-frozen-label-hashes",
+    "memory-interface-varied-by-model",
+    "prompt-block-subset-beat-full-stack",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asking the reader to take notes over intact evidence before answering raised LongMemEval accuracy by 7.8 points (49 wins, 10 losses) in a replication; transferred to another reader, 308/361 to 324/361.",
+   "quote": "improved by **7.8 percentage points**, with",
+   "limits": "replication on a pinned GPT-4o snapshot; transfer has grading artifacts and nine truncated responses; not a production-default recommendation.",
+   "candidates": [
+    "constraint-evidence-raised-step-accuracy",
+    "note-per-item-before-answer",
+    "retrieval-hit-overstated-answers",
+    "naive-raw-rag-first-in-six-of-seven",
+    "effort-changes-model-habit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a 'Current date' line before the question and a date attribute on every retrieved page, telling the model to resolve relative time words against each page's own date.",
+   "quote": "Resolve relative time words in a page (\"yesterday\", \"last week\", \"two months ago\") against that page's date",
+   "limits": null,
+   "candidates": [
+    "per-turn-memory-pointers",
+    "ground-dates-record-old-and-new",
+    "closed-choice-needs-escape-option",
+    "dated-title-restored-relative-dates",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "That date frame raised judged accuracy on seven sealed conversations from 74.2% to 88.2% (+14.0, 229 wins / 33 losses) with retrieval unchanged; filtering retrieval by parsed time range lost (0 wins / 11 losses).",
+   "quote": "88.2% (+14.0 pts, clustered 95% CI [+11.8, +16.2], 229 wins / 33 losses);",
+   "limits": "1,399 paired questions across seven sealed conversations; time-scope arms are development data on 59 questions.",
+   "candidates": [
+    "naive-raw-rag-first-in-six-of-seven",
+    "memory-trades-accuracy-for-cost",
+    "lost-context-shows-as-extra-work",
+    "benefit-and-tax-per-query",
+    "frame-attribute-copied"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Turning on graph (relationship) retrieval raised mean R@5 on 145 relationship questions from 0.6626 to 0.7241, better on 45 of 435 question runs and worse on none.",
+   "quote": "better on 45 of 435 question runs and worse on none",
+   "limits": "240-page model-generated corpus; three ingestion orders; older headline superseded; does not predict accuracy on a different corpus.",
+   "candidates": [
+    "memory-folder-raised-clbench-reward",
+    "narrow-questions-beat-one-danger-question",
+    "build-graph-in-prompt-faster-answers",
+    "local-embeddings-raised-keyword-recall",
+    "codegraph-cut-reads-raised-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before harness compaction, a hook banks the raw pre-compaction window to a content-addressed, secret-scanned segment file within a 3s deadline; facts are harvested asynchronously and links re-injected after compaction.",
+   "quote": "its 3s deadline — before any IPC.",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning",
+    "anchor-index-raised-needle-recall",
+    "prepush-guard-fails-open",
+    "compare-like-windows",
+    "archive-transcript-then-advance-watermark"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Place memory retrieval at session boundaries (session start, after compaction, heartbeat) with token-budgeted packs rather than on every message; the docs report an observed shape with no number.",
+   "quote": "Observed shape: per-message retrieval beyond `entity` cards adds latency faster",
+   "limits": null,
+   "candidates": [
+    "compaction-as-timeline-event",
+    "persist-state-before-context-loss",
+    "standing-context-outside-history-or-rerendered",
+    "anchor-or-leave-intact",
+    "memory-timing-schedule"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory pages split into a rewritten compiled-truth summary and an append-only evidence timeline; per-turn hot facts are promoted nightly into attributed cold takes.",
+   "quote": "compiled truth (current synthesis, rewritten as",
+   "limits": null,
+   "candidates": [
+    "summary-over-append-only-timeline",
+    "knowledge-moves-between-layers",
+    "per-turn-memory-pointers",
+    "bounded-load-reopened-huge-session",
+    "fact-fields-plus-checked-model-notes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents rarely use a memory MCP server unless told it exists, so setup writes a memory-first block into the agent instruction file with a per-turn rule hook.",
+   "quote": "agents seldom call an MCP server nobody told them about.",
+   "limits": null,
+   "candidates": [
+    "per-turn-rule-beat-startup-file",
+    "acting-tool-refreshes-its-rule-block",
+    "contain-file-tool-paths-by-realpath",
+    "agent-bypassed-hook-despite-bans",
+    "dispatch-hook-nudges-lean-subagent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 20-case reproduction of a memory paper's released code did not reproduce its answer gain: full method 9/20 correct, ablated 10/20, raw-dialogue baseline 10/20, against the paper's 74.81% vs 52.62%.",
+   "quote": "constructs memory with access to the test query.",
+   "limits": "20 cases over nine base conversations; one judgment per answer; judge made visible attribution mistakes; not a replication of the paper's table.",
+   "candidates": [
+    "oracle-dialogue-below-full-spec",
+    "judge-memory-content-not-format",
+    "reproduction-other-runtime-kept-apart",
+    "start-summaries-and-raw-traces-no-gain",
+    "raw-rag-beat-memory-systems"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prove a memory research claim with a small, faithful, matched end-to-end comparison before building a production adaptation, and score construction, retrieval and final-answer quality separately, since gains do not carry over.",
+   "quote": "Separate construction reliability, target-memory retrieval and final-answer quality. Improving one does not prove improvement in the next.",
+   "limits": null,
+   "candidates": [
+    "memory-construction-lost-facts",
+    "agent-search-over-memory-backend",
+    "memory-build-time-apart",
+    "retrieval-hit-overstated-answers",
+    "eval-runs-under-production-hooks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A notice telling the agent to save facts before compaction raised judged accuracy on a sealed long-conversation benchmark from 51.7% to 63.0% (+11.3 points); evidence saved rose 39.6% to 60.7%, cost per correct answer +5%.",
+   "quote": "**+11.3 points**, 95% CI [+8.3, +14.4] (51.7% → 63.0%)",
+   "limits": "one model, run once; one of 24 conversations dropped; most sessions had unknown dates; 309 compaction segments got no notice.",
+   "candidates": [
+    "memory-pressure-warning",
+    "rule-triggered-advice-raised-resolve",
+    "generated-test-agreement-raised-pass-at-1",
+    "retention-over-lifespan",
+    "compaction-paid-only-on-long-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fire the save-before-compaction notice when the context window is about 80% full or growing fast, at most once per compaction segment, and only when the memory write tool is callable.",
+   "quote": "Context-pressure warning: when a session's context window is about 80%",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning",
+    "write-once-session-baseline",
+    "bounded-recent-memory",
+    "memory-trades-accuracy-for-cost",
+    "skip-unchanged-injected-view"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Loading a standing-preferences page into every session instead of retrieving it failed its preregistered gate: +4.6 points on one model but -2.4 on another, whose instruction following fell from 91.1% to 85.7%.",
+   "quote": "with the standing instructions loaded at the top of every session, it followed them less often",
+   "limits": "56 questions from 14 sealed conversations; two models stopped at budget caps; both CIs cross zero; the cause is a lead, not tested.",
+   "candidates": [
+    "top-one-memory-beat-top-four",
+    "memory-loss-in-capture-not-ranking",
+    "compact-failure-packet-for-model",
+    "on-request-definition-lookup",
+    "hop-task-collapsed-by-sixteen-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learned retrieval feedback from ratings improved NDCG@10 by +2.04 on one sealed corpus but -0.12 on another (CI includes 0), so it shipped off by default; the pass reading was chosen after results.",
+   "quote": "Because the reading was chosen after the result, it is recorded here as a decision, not as a preregistered outcome.",
+   "limits": "oracle ratings; gate reading chosen after results; implicit arm not run on sealed data.",
+   "candidates": [
+    "handoff-tickets-omit-progress",
+    "serve-a-working-default",
+    "drop-self-retrieval-in-eval",
+    "snippet-scores-miss-repo-retrieval",
+    "retrieval-width-decides-composition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Automatically closing a person's old employer when a newer single-value relation appeared made wrong closures 3 of 3 times (now-precision 0.943 to 0.913) because a regex misread advisory roles; it now records proposals for user acceptance.",
+   "quote": "Closures for declared types are recorded",
+   "limits": "three seeds on one phrasing set; no model calls; cause traced to one regex alternative.",
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches",
+    "ci-router-bugs-all-under-tested",
+    "mcp-servers-repeat-tool-names",
+    "skill-relation-graph",
+    "demos-leaked-eval-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Packing the recall budget query-first made 9 of 11 page-evidence questions complete versus 1 of 11 but lost a forced fact case; conditional query expansion kept complete evidence on 31 of 48 questions versus 46 for the original query.",
+   "quote": "Conditional expansion gained one case and lost sixteen against the original",
+   "limits": "16 synthetic development cases, keyword fallback; measures retained evidence, not answer accuracy.",
+   "candidates": [
+    "memory-loss-in-capture-not-ranking",
+    "verbatim-residue-cut-summary-loss",
+    "segment-long-trajectory-mark-incomplete",
+    "bounded-context-dropped-current-fact",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A brainstorm command estimated at $0.96 cost $50.71 (53x): a sampler returned 1,985 pages instead of 12, the judge prompt reached 2,989,338 tokens against a 1M limit, and zero ideas reached the user.",
+   "quote": "Cost estimators must account for actual data cardinality, not just configured parameters.",
+   "limits": "a single incident on one memory store; fixes shipped afterward.",
+   "candidates": [
+    "ask-gate-halved-judge-calls",
+    "merged-suites-cost-four-times-tokens",
+    "token-cuts-raised-billed-cost",
+    "hook-messages-never-reached-model",
+    "temporal-monitor-beat-agent-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope every LLM call through one gateway budget tracker via async-local context; recording throws once cumulative spend passes the cap, and a capped call to an unpriced model fails before running.",
+   "quote": "The cap is a real ceiling, not a suggestion.",
+   "limits": null,
+   "candidates": [
+    "metering-gateway-spend-valve",
+    "keyless-agent-budget-gateway",
+    "pin-delivered-agent-model-calls",
+    "evaluation-as-scarce-tool",
+    "hard-cap-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search results carry the kind of evidence that matched and a derived create-safety hint (exists, probable, unknown), so the agent decides whether a page already exists from that, not from a blended score threshold.",
+   "quote": "A blended RRF/cosine",
+   "limits": "A raw blended score at 0.64 led an agent to write a duplicate page.",
+   "candidates": [
+    "ranked-capped-search-output",
+    "web-page-as-clean-markdown",
+    "enforcement-table-per-event",
+    "stop-decision-in-tested-transition-table",
+    "formatter-contract-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic memory benchmark replays fixture turns through each harness's shipped injection path, gating CI on know-to-ask failure 0.05 and false-fire 0.03 against a baseline fetched from main.",
+   "quote": "Anti-gaming companion: \"always inject\" cannot win both.",
+   "limits": null,
+   "candidates": [
+    "memory-loss-in-capture-not-ranking",
+    "unknown-gaps-need-always-loaded-pointers",
+    "replayed-failure-fixture",
+    "replay-real-payloads-through-guard",
+    "compaction-lists-what-survives"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every stored memory carries a trust tier shown on every read; instruction-like agent writes are saved but flagged, and agent-relayed user claims stay unconfirmed until the owner confirms at a terminal.",
+   "quote": "Nothing ever becomes \"confirmed by you\" without you typing a confirmation",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "fact-forcing-first-touch-gate",
+    "content-keeps-its-trust-tier",
+    "agent-writable-state-is-attack-surface",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a preregistered memory-poisoning eval on three frontier models, quarantining or suppressing flagged writes cut no measurable attack success once trust labels were shown, while removing the labels raised attack success.",
+   "quote": "Removing the labels raised attack success, which is why labels",
+   "limits": "numbers live in a separate repo not read here.",
+   "candidates": [
+    "reasoning-memory-webarena-gains",
+    "robustness-per-attack-axis",
+    "stronger-model-cut-unreliability",
+    "augmented-descriptions-gain-and-steps",
+    "edit-helper-cut-format-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Read large pages as an outline plus bounded windows with a next cursor, since tool results are cut at about 25k tokens; refuse a write that shrinks a large page below half, as it is usually a window sent back.",
+   "quote": "A window or outline sent back as the page would delete the unread rest.",
+   "limits": null,
+   "candidates": [
+    "file-split-cuts-naive-reads-only",
+    "decayed-retention-with-reinforcement",
+    "offload-large-results-to-file",
+    "tool-descriptions-on-demand-cut-tokens",
+    "retrievable-compression-marker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For automatic skill optimization, an iterative reflect loop and a single gated rewrite both scored 0.54 on held-out tasks (p = 1.00) while the loop cost about 1.8x as much; every kept edit came at its first step.",
+   "quote": "Every edit the loop kept came at its first step.",
+   "limits": "one re-baseline in a separate eval repo; default flips if the loop wins later.",
+   "candidates": [
+    "fact-forcing-gate-unconfirmed",
+    "validation-overstates-held-out-gain",
+    "per-step-compaction-loops",
+    "localized-skill-edits-fewer-regressions",
+    "optimization-builders-closed-little-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a rewritten skill only if its mean score over selection tasks, each the median of 3 judged rollouts, beats the current best by more than 0.05; cached shared prompts make it about 1.3x cost, not 3x.",
+   "quote": "if sel_score > best_score + 0.05: ACCEPT",
+   "limits": null,
+   "candidates": [
+    "archive-beats-greedy-search",
+    "calibrate-tasks-to-solver-band",
+    "read-skills-third-of-steps-skipped",
+    "community-skills-cost-tokens",
+    "retry-until-reviewer-accepts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach guardrail classifiers at five seams (ingest, latest user message, expansion query, tool input before execution) as observe-only, fail-open hooks; a configured but unloadable guardrail module stops the CLI.",
+   "quote": "Loading is fail-closed.",
+   "limits": null,
+   "candidates": [
+    "scan-secrets-at-three-hook-points",
+    "harness-input-dwarfs-prompt",
+    "finish-unblocked-work-before-asking",
+    "block-stop-on-open-todos",
+    "ephemeral-injection-truncated-and-forgotten"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the harness thin: judgment in markdown skills, execution in deterministic tools; an always-loaded instruction file should hold pointers, not every lesson (the author cut a 20,000-line file to about 200 lines).",
+   "quote": "Push intelligence UP into skills. Push execution DOWN into deterministic tooling. Keep the harness THIN.",
+   "limits": "Anecdotal; one author's experience.",
+   "candidates": [
+    "cross-pointer-with-content",
+    "count-loaded-directives",
+    "skill-trigger-table-in-loaded-file",
+    "must-hold-rules-first",
+    "codified-context-quarter-of-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}
