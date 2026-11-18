@@ -13,6 +13,7 @@ Keep one rules file for every coding agent: the agent-specific file (CLAUDE.md) 
 - sources/repos/datalad__datalad.md: CLAUDE.md only imports the tool-neutral AGENTS.md, which sends agents to CONTRIBUTING.md as the authority rather than restating it (unmeasured)
 - sources/repos/dequelabs__axe-core.md: CLAUDE.md holds only the @AGENTS.md import (unmeasured)
 - sources/repos/openai__skills.md: a migrator symlinks AGENTS.md to the shared file unless harness markers force a copy (unmeasured)
+- sources/repos/simonw__claude-code-transcripts.md: CLAUDE.md is only @AGENTS.md, whose rules require test-first work and commits bundling test, code and docs (unmeasured)
 
 ## History
 - 2026-11-17 b88: created from the agents-contract repo
@@ -21,3 +22,4 @@ Keep one rules file for every coding agent: the agent-specific file (CLAUDE.md) 
 - 2026-11-17 b121: Sources line from the DataLad repo study
 - 2026-11-17 b121: Sources line from the axe-core repo study
 - 2026-11-18 b147: Sources line added from the OpenAI skills catalog repo study
+- 2026-11-18 b155: Sources line from the claude-code-transcripts repo study

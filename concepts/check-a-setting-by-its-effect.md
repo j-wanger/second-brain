@@ -33,3 +33,5 @@ A well-formed setting can have no effect, for example an off switch wired as one
 - 2026-11-17 f-m-b95: trim repaired (verifier m-b95, log 14331): the ccpocket line again says 'the agent's own permission rules' and that doc facts and locally verified facts are reported apart; the Self-HPO line again rests on the proposer prompt's warning; room found by cutting phrasing (Skill-Use-Bench's 'so consensus has no effect', Self-HPO's 'so the audit can silently see no change'), not claims; statement unchanged
 - 2026-11-18 b147: sandbox-flags-weaker-than-named attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b149: pr-skill-no-gain-over-compliant-control (evidence+) attached from the shepherd-pr repo study; statement unchanged
+- 2026-11-18 b155: flag-abandoned-tool-surface and refuse-unenforceable-arm-knobs (technique), timeout-flag-never-reached-kill-switch (evidence+) attached from the codeprobe repo study; statement unchanged
+- 2026-11-18 b155: configured-treatment-never-executed (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged

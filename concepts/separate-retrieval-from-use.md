@@ -110,3 +110,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study (reference read check); statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study (packaging arms); statement unchanged
+- 2026-11-18 b155: retrieval-metrics-rose-reward-barely-moved (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged

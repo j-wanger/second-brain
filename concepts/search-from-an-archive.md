@@ -97,3 +97,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 b127: batched-proposals-faster-and-better (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
+- 2026-11-18 b155: evolved-poster-skill-pass-rate (evidence+) attached from the RSIHub repo study; statement unchanged

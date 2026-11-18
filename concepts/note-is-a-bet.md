@@ -81,3 +81,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-18 b141: consolidating-appendix-recovered (evidence+) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenClaw repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 b155: credit-insight-on-verified-fix (technique) attached from the RSIHub repo study; statement unchanged

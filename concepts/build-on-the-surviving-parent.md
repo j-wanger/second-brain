@@ -22,3 +22,4 @@ Under a small evaluation budget, have each new candidate rewrite the best one so
 - 2026-11-16 b24: refined with hone; statement unchanged
 - 2026-11-17 b79: overlaps relation added to seed-the-loop-with-a-draft (new, from TestForge); statement unchanged
 - 2026-11-17 b108: Implementations line from the SpecBench repo
+- 2026-11-18 b155: diverse-sample-helped-only-seed-reset (evidence+) attached from the lineage-is-memory repo study; statement unchanged

@@ -186,3 +186,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-18 b147: strict-acceptance-rule-low-power attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the testSignificanceNLP repo study; statement unchanged
 - 2026-11-18 f-b150: refined with the Proteus repo study's reproducibility-before-separation rule (verifier b150 missed items 77, 78); statement unchanged
+- 2026-11-18 b155: trial-level-interval-overstated-certainty (evidence+) attached from the codeprobe repo study; statement unchanged

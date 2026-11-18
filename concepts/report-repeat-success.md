@@ -38,3 +38,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-18 b142: refined with the scorio repo study; signed-off statement unchanged
 - 2026-11-18 b149: refined with the HAL harness repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19970): this repository's K-repeat consistency design is already on report-repeat-success through per-task-consistency-score; the earlier note on the same repository already holds this on the item, so one repository was cited twice; princeton-pli__hal-harness line removed; statement unchanged
+- 2026-11-18 b155: leaderboard-pass4-far-below-pass1 (evidence+) attached from the tau-bench repo study; statement unchanged

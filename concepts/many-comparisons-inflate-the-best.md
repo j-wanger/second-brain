@@ -74,3 +74,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-17 b95: search-best-overstates-remeasured (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b97: refined with deep-significance; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the GEPA repo study; statement unchanged
+- 2026-11-18 b155: reevaluating-winner-trades-quality (evidence+) attached from the lineage-is-memory repo study; statement unchanged

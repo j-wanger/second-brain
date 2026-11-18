@@ -140,3 +140,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the ParallACT repo study; statement unchanged
+- 2026-11-18 b155: prompt-tool-rule-ignored-block-held (evidence+) attached from the codeprobe repo study; statement unchanged

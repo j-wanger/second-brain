@@ -93,3 +93,5 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
 - 2026-11-18 b141: fresh-subagent-for-heldout-answers (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b155: simulated-user-reveals-stepwise (technique) attached from the tau-bench repo study; statement unchanged
+- 2026-11-18 b155: whitelist-feedback-projection (technique) attached from the RSIHub repo study; statement unchanged

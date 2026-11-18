@@ -84,3 +84,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
 - 2026-11-18 b148: Implementations line from the TRAIL repo study; statement unchanged
 - 2026-11-18 f-b148: verifier b148 (log 19850): the idea already cites the TRAIL paper's taxonomy as a ready label set; naming two of its categories adds a nuance, not an instance; patronus-ai__trail-benchmark line removed; statement unchanged
+- 2026-11-18 b155: commit-anchored-session-timeline and turns-split-at-real-prompts (technique) attached from the claude-code-transcripts repo study; statement unchanged

@@ -208,3 +208,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-18 b148: Implementations line from the TGen OSF archive; statement unchanged
 - 2026-11-18 b152: effort-record-per-commit (technique) attached from the shift-log repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b155: solved-prompt-rechecked-to-budget and optimized-prompts-longer-dearer-calls (evidence+) attached from the lineage-is-memory repo study; statement unchanged
+- 2026-11-18 b155: search-tool-arm-lost-and-cost-more and search-only-arm-cheaper-at-equal-quality (evidence+) attached from the codeprobe repo study; statement unchanged

@@ -110,3 +110,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-18 b147: real-pr-review-far-below-plants attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the LHAW repo study; statement unchanged
+- 2026-11-18 b155: ground-truth-by-backend-agreement (technique) attached from the codeprobe repo study; statement unchanged

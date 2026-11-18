@@ -93,6 +93,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/reticlehq__reticle.md: repo study: an exploring harness replays every saved flow with no model call and spends model budget only on journeys nothing has proved; a drive that saved nothing proved nothing (unmeasured)
 - sources/repos/scanaislop__aislop.md: a code-quality scanner keeps any model out of its runtime path (same code in, same score out) and labels human or model review apart from scanner output (unmeasured)
 - sources/repos/pnpm__pnpm.md: an agent keeps its PR in draft until CI and its own review are clean, since bot reviewers run only on ready PRs and each miss there burns a paid review round (unmeasured)
+- bound: sources/repos/sjarmak__codeprobe.md: AGENTS.md keeps code to IO, validation, mechanical parsing, arithmetic and structural checks; judgments of quality, difficulty or meaning go to a model or the user, not keyword, regex or threshold heuristics (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -317,3 +318,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b154: Implementations line from the aislop repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19899): the b69 Desloppify note already records the 75% subjective weighting as the case to avoid; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
 - 2026-11-18 f-b149: refined with the pnpm repo study (verifier b149 missed item); statement unchanged
+- 2026-11-18 b155: bound line from the codeprobe repo study; statement unchanged
+- 2026-11-18 b155: simple-scheduler-matched-elaborate-policies (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged

@@ -171,3 +171,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b152: refined with the shift-log repo study; statement unchanged
 - 2026-11-18 b152: transcript-note-on-commit (technique) attached from the shift-log repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
+- 2026-11-18 b155: stale-index-false-denial (evidence+) attached from the codeprobe repo study; statement unchanged

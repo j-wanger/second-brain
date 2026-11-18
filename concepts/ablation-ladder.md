@@ -204,3 +204,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
 - 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged
+- 2026-11-18 b155: treatment-arm-blocks-fallback-tools and stash-local-source-during-trial (technique) attached from the codeprobe repo study; statement unchanged
