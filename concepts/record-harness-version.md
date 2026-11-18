@@ -50,6 +50,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/HarnessTax__HarnessTax.github.io.md: the post concludes model evaluations should compare one model's cost and success across common harnesses, and treat harness complexity as an empirical trade-off (unmeasured)
 - sources/repos/OpenAutoCoder__live-swe-agent.md: the README argues vendors' own engineered scaffolds confound model and scaffold, so models should be compared in one open minimal scaffold (unmeasured)
 - sources/repos/ZiChuanLan__pi-purge.md: in prompt A/B tests, appended text competes with the rest of the harness prompt, and other extensions and load order change what the model sees, so record the effective prompt state with each result (unmeasured)
+- sources/repos/aisa-group__compaction.md: mode switches reach the model as synthetic text on the latest user message, a plan-mode edit ban and a build-switch notice (unmeasured)
+- sources/repos/aisa-group__compaction.md: reasoning capture depends on harness flags: without an effort variant one vendor's thinking never engages, and without a persist flag reasoning tokens are spent but discarded (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -169,3 +171,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 f-b96: Skill-Use-Bench bundled-skills line removed (verifier b96, log 14093): disabling bundled skills records no version; held as a Sources line on explicit-context-per-arm; statement unchanged
 - 2026-11-17 f-b101: planning-skill-effect-differs-by-runner detached (logs 14627, 14628) (verifier b101, log 14628); signed-off statement unchanged
 - 2026-11-17 b109: refined with the pi-purge repo study; statement unchanged
+- 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
+- 2026-11-17 b111: second line from the aisa-group compaction fork (harness-dependent reasoning capture); statement unchanged

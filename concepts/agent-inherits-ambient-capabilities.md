@@ -24,6 +24,7 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - sources/repos/KKKKhazix__agent-autoloop.md: the agent's whole interface to its hub is its final message plus an optional receipt block, so it needs no tool, key or connection to the hub (unmeasured)
 - sources/repos/MarioMagdy__foreman.md: worker worktree preparation lists env names matching KEY, TOKEN, SECRET, PASSWORD, DSN and similar to blank, since workers inherit the parent shell; a name filter, so a socket variable passes (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a reviewer process runs from a private root with HOME, XDG and TMP redirected, never the checkout as working directory, authorized by a content-addressed manifest of exact runs; called not a sandbox (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: client tools run over the agent connection already authorized, since a separate listener or subprocess adds a communication path and makes isolation harder (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
@@ -37,3 +38,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-17 b97: refined with agent-autoloop; statement unchanged
 - 2026-11-17 b99: refined with the foreman repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator reviewer gateway; statement unchanged
+- 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged

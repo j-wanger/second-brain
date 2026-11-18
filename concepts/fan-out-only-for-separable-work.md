@@ -41,6 +41,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: fork a context-inheriting copy when the intermediate tool output is not worth keeping, judged by whether the output is needed again, not task size; reading the fork mid-flight defeats it (unmeasured)
 - sources/repos/QuantaAlpha__MemGovern.md: memory retrieval can run as a subagent that searches and reads past fixes over several rounds and returns only a compact guidance summary to the coding agent (unmeasured)
 - sources/repos/aerovato__operator-memory.md: under about 150 files the main agent writes the code index alone; larger codebases get one sub-agent per subindex with a fixed prompt forbidding other edits, then the main agent assembles and lints (unmeasured)
+- sources/repos/aisa-group__compaction.md: tool output over 2000 lines or 50 KB is saved to a file, and when subagents are available the notice tells the agent to have one search it rather than read it whole (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -74,3 +75,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the MemGovern repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged

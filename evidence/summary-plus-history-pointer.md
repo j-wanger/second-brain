@@ -12,8 +12,11 @@ When a conversation is summarized, give the agent a pointer to the full chat his
 
 - sources/repos/Homy-Xu__MemTrace.md: an offloaded trace stays only as a bounded synopsis plus an opaque reference flagged recall-required before relying on it for a code, test or irreversible decision (unmeasured)
 - sources/repos/NousResearch__hermes-agent.md: the summary ends with a footer naming the session search call over archived messages, and demoted tool outputs become one-line stubs with the same pointer
+- sources/repos/aisa-group__compaction.md: the full pre-compaction history is saved to a file and the summary ends with a hint to read it for missing details (unmeasured)
+
 ## History
 - 2026-11-16 b34: created from the Bugbot post
 - 2026-11-16 b59: Sources line from the dynamic context discovery post itself; statement unchanged
 - 2026-11-17 b95: Sources line from the MemTrace repo study
 - 2026-11-17 b100: Sources line from the Hermes Agent repo study
+- 2026-11-17 b111: Sources line from the aisa-group compaction fork repo study; statement unchanged

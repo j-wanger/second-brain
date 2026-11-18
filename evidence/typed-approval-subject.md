@@ -8,6 +8,8 @@ A permission request carries a typed subject (a command subject requires the exa
 
 ## Sources
 - notes/items/gh-agentclientprotocol-agent-client-protocol.md: v2 permission RFD, draft; a request whose subject is absent or unknown is not auto-approved
+- sources/repos/agentclientprotocol__agent-client-protocol.md: v1 schema; permission options are allow once, allow always, reject once and reject always, and clients may answer from user settings
 
 ## History
 - 2026-11-17 b72: created from the Agent Client Protocol spec
+- 2026-11-17 b111: Sources line from the Agent Client Protocol repo study; statement unchanged

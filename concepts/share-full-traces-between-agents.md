@@ -33,6 +33,8 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - sources/repos/Qijia-He__agent-budget-control.md: escalation to the strong model is a cold restart with the plain prompt and no error context; a variant showing the weak model's code and error is kept only as an experiment (unmeasured) (the case to avoid)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator quotes the user's exact approval words in a worker's prompt, since the worker's safety check sees only its own transcript (unmeasured)
 - sources/repos/affaan-m__ECC.md: a sub-agent knows only the literal query, not its purpose, so the orchestrator questions each return and sends it back for follow-ups, at most 3 cycles (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: a session fork gives a side task such as a summary or PR description the full current context without adding to the user's history (unmeasured)
+- sources/repos/akitaonrails__ai-memory.md: cross-harness continuity passes a portable ledger of visible messages, completed tools and compaction boundaries rather than converting one harness's transcript into another's; hidden reasoning is excluded (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -59,3 +61,5 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 f-b102: agent-budget-control cold-restart line marked the case to avoid (verifier b102, log 14724): withholding the earlier trace is the message-only handoff the idea argues against; signed-off statement unchanged
 - 2026-11-17 f-b102: refined with the claude-code-system-prompts coordinator prompt (verifier b102, missed item at log 14654); signed-off statement unchanged
 - 2026-11-17 b110: refined with the ECC repo study; statement unchanged
+- 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
+- 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged

@@ -16,6 +16,7 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 - notes/items/arxiv-org-abs-2608-11095.md: field study of agent instruction files in 1,867 repos, then a controlled test of per-instruction comments a maintainer model reads and code strips before the executor sees the prompt
 - notes/items/arxiv-org-abs-2610-31715.md: cites the argument that rules without a reason become too risky to delete, so files grow (cited abstract only)
 - sources/repos/aavetis__PRarena.md: an AGENTS.md onboarding checklist names the failure behind it, a skipped step that caused fixes, though in the agent's view rather than hidden from it (unmeasured)
+- sources/repos/agentsmd__agents.md.md: the site's own agent file bans the production build in the agent session and states why: it disables hot reload and can leave the dev server inconsistent (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from arXiv 2608.11095; no idea covered why instruction files only grow or how to make lines retirable
@@ -23,3 +24,4 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 - 2026-11-16 b64: skill-upkeep-mostly-additive (evidence+) attached from the skill-evolution mining study; statement unchanged
 - 2026-11-16 f-b61: overlaps relation to scaffolding-expires-with-the-model (verifier b61, log 9413): that idea already prescribes recording each aid's failure and retiring it; the statement already says only what this one adds, so unchanged
 - 2026-11-17 b110: refined with the PRarena repo study; statement unchanged
+- 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged

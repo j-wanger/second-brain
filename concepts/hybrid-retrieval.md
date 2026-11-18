@@ -21,6 +21,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - bound: notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: small codebase or localized fix: keyword search suffices
 - bound: sources/repos/Poytr1__lsp-vs-grep-token-study.md: the study proposes routing to the language server only when a probe grep's hit density looks noisy, rather than always combining or choosing by language (router proposed, unmeasured)
 - sources/repos/UCSB-NLP-Chang__Skill-Usage.md: skill search fuses BM25 and embedding ranks by reciprocal rank fusion (k = 60, weighted per source); the embedding score blends summary and content vectors
+- sources/repos/akitaonrails__ai-memory.md: memory tier, kind and tags act as one bounded multiplier after fusion, not a separate retriever or override, so durable rules win close contests without hiding targeted history (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -43,3 +44,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 f-b102: LSP-vs-grep line marked bound (verifier b102, log 14688): routing to one signal per query is not ranking by several at once; signed-off statement unchanged
 - 2026-11-17 b107: Implementations line from the Skill-Usage repo; statement unchanged
 - 2026-11-17 b110: semantic-code-search-halved-tokens-claim (evidence+) attached from the ECC repo study; statement unchanged
+- 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
