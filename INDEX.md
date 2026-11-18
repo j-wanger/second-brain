@@ -101,7 +101,7 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 When test ground truth is decided after the fact or checked at one moment, you cannot score exactly whether the agent found, kept and correctly used the right item.
 
 - evaluate-memory-over-time: Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale. [evidence: 14]
-- label-independent-of-compared-systems: Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared. [evidence: 12]
+- label-independent-of-compared-systems: Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared. [evidence: 11]
 - pin-live-answers-in-time: When a task's answer comes from a live source, pin it with a cutoff date, a bundled snapshot or immutable IDs. Otherwise the gold answer drifts and the checker fails an agent that correctly finds newer information. [evidence: 2]
 - planted-ground-truth: Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly. [evidence: 108]
 - also relevant: separate-retrieval-from-use
