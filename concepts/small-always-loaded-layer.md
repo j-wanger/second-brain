@@ -111,7 +111,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/se2p__pynguin.md: CLAUDE.md only points at AGENTS.md, and per-directory AGENTS.md files link to their parent and children (unmeasured)
 - sources/repos/skeeto__prospero.md: Prospero puts a MEMORY.md index, one line per memory, in the system prompt (first 200 lines and 25 KB); the agent reads a memory's file when its line bears on the task (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: description-optimization.md: front-load trigger words before the listing's ~1,536-character cut, fix over-triggering with specificity and named near-misses, not ALL-CAPS, and keep references one level deep (unmeasured)
-- sources/repos/vercel-labs__agent-browser.md: the MCP server lists 28 core tools and defers 14 behind a search tool, keeping the listed tool context at its old size; unchanged screenshots omit the image path (unmeasured)
+- sources/repos/vercel-labs__agent-browser.md: the MCP server lists 28 core tools and defers 14 behind a search tool, keeping the listed tool context at its old size (unmeasured)
 - sources/repos/vercel-labs__bash-tool.md: the skill tool's description lists only skill names and descriptions; a call returns that SKILL.md body and file list, and scripts then run through bash (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: the repo AGENTS.md is a task-to-files map and a change-type-to-validation table, preferring source references over duplicated instructions (unmeasured)
 - sources/repos/webpro-nl__knip.md: the instruction file points to topic guides read only when a task touches that area, such as plugins or the module graph (unmeasured)
@@ -276,3 +276,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b163: refined with a second knip repo study; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21473): unchanged-screenshot clause dropped from the agent-browser repo line: omitting an image path from one call's output is per-call output trimming, not the always-loaded layer; statement unchanged

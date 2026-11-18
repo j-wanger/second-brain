@@ -15,6 +15,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 - concurrent-agents-conflict-through-reads
 - coordinate-for-agent-death
 - deliver-messages-when-agent-idle
+- discount-restated-contributions
 - fan-out-only-for-separable-work
 - merge-gate-placement-by-merge-rate
 - parallel-tasks-collide-in-shared-files

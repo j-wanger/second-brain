@@ -32,6 +32,7 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - sources/repos/ace-agent__ace.md: ACE online mode tests each test window with the current playbook, then trains the playbook on that window, so later windows are scored with memory learned from earlier test windows (the case to avoid, unmeasured)
 - sources/repos/benchflow-ai__skillsbench.md: task review rejects skills holding task-unique paths, oracle parameters, answer keys or logic mirroring the tests; prompts never name the skills (unmeasured)
 - sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/METHODOLOGY.md; a failure traced to not seeing the gold tests calls for reasoning from the task contract, not for showing the tests: ask whether a change improves the agent or hands it the oracle (unmeasured)
+- sources/repos/thomasjoshi__agents-never-forget.md: memory of past attempts grows along each per-repository task sequence, and retrieval over-fetches 5x, keeps only same-sequence hits, dedupes by task id and fills an 8000-token budget; no gold-patch exclusion is stated (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -96,3 +97,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-18 b155: simulated-user-reveals-stepwise (technique) attached from the tau-bench repo study; statement unchanged
 - 2026-11-18 b155: whitelist-feedback-projection (technique) attached from the RSIHub repo study; statement unchanged
 - 2026-11-18 f-b158: repair-hint-from-own-findings-only (technique) also attached (verifier b158, log 20958); statement unchanged
+- 2026-11-18 f-b159: refined with the agents-never-forget repo study (verifier b159, log 21210): moved from the technique memory-scoped-per-repo-and-cut, whose fresh-instance, time-cut and gold-patch rules the source does not state; statement unchanged

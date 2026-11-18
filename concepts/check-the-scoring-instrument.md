@@ -305,3 +305,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b159: Implementations line from the agents-never-forget repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21542): sources/repos/voidzero-dev__vite-plus.md line removed: a release skill's notes check and its resume-by-audit step are neither scoring nor logging instruments of a run, so the line stretched the idea; no held idea is about verifying an agent's own produced output by set difference (store_gap); statement unchanged

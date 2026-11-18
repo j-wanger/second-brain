@@ -160,3 +160,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
 - 2026-11-18 b162: refined with a second tokenjuice note (escape-hatch guidance); statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21514): sources/repos/vincentkoc__tokenjuice.md line removed: the authoritative footer is already this idea's case-to-avoid line from notes/items/gh-vincentkoc-tokenjuice.md; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21515): sources/repos/vincentkoc__tokenjuice.md line removed: installed guidance telling the agent to trust compacted output is not tool output, and the idea already records this repository's authoritative stance as the case to avoid; statement unchanged

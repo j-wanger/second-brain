@@ -60,7 +60,6 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - sources/repos/fallow-rs__fallow.md: the review skill filters reviewer findings before acting (trace the call site, drop preferences, check the cited diff) and records dismissals; more than about five blocks signals a weak filter (unmeasured)
 - sources/repos/langfuse__langfuse.md: review-agent instructions: look for evidence that disproves each finding, require a reachable trigger and consequence for every bug, allow at most two nits, and repeat no resolved feedback on re-review (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/08-jev-retrospective.md; judge features are reviewed along verdict, action and later outcome: a valid ledger answer is not a correct one, less text sent is not less money, a filter rate is not filter accuracy (unmeasured)
-- sources/repos/terzioglub__invoices-api.md: the review prompt reports a problem only with its input, code path and harm, never theoretical risks or general best practices, and never repeats an earlier thread (unmeasured)
 - sources/repos/tranhuuhuy297__narc.md: docs/ARCHITECTURE.md: precision over recall, since a false cheating accusation kills trust; each rule ships legitimate cases it must not fire on, and doubt lowers severity rather than drops the rule (unmeasured)
 - bound: sources/repos/withmartian__code-review-benchmark.md: the methodology argues a finding not acted on is not thereby wrong, and conditions precision on an explicit preference spec (agents.md, claude.md) given to both the reviewer and the grader (unmeasured)
 
@@ -167,3 +166,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-18 b159: Implementations line from the invoices-api experiment repo; statement unchanged
 - 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged
 - 2026-11-18 b163: refined with a second code-review-benchmark (withmartian) repo study; statement unchanged
+- 2026-11-18 f-b159: verifier b159 (log 21169): sources/repos/terzioglub__invoices-api.md line removed: a prompt requiring input, path and harm before a finding does not realize counting unacted findings per check; it realizes material-finding-test-for-reviewer, which is at its body cap, so the instance is left unstored (store_gap); statement unchanged

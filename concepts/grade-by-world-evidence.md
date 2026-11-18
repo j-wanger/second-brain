@@ -132,8 +132,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: an executor's or QA's self-report without command, exit code and log path is not evidence; unchecked items go on a not-verified list (unmeasured)
 - sources/repos/smol-machines__smolvm.md: over the sandbox's local API a failed guest command still returns HTTP 200 with exitCode in the body, and an early upload returned 200 for a file then unreadable; assert the exit code, not the status
 - sources/repos/stanfordnlp__dspy.md: a release-notes skill treats PR titles as an index, not evidence for behavioural claims; it reads PR bodies, code, tests and docs at the target revision (unmeasured)
-- sources/repos/trailofbits__claude-code-config.md: claude-md-template.md: before reporting progress, audit each claim against a tool result from the session and say what is not yet verified (unmeasured)
-- sources/repos/umputun__revmux.md: the verifier prompt says to judge the finding, not the reviewer: a confident description is not evidence and a hedged one is no reason to reject (unmeasured)
 - sources/repos/veriker__admit-only-what-rederives.md: reads, executions and which convention landed are counted from tool calls and by re-executing every candidate module; self-reports were ignored and lied in both directions
 - sources/repos/veriker__relyable.md: a skill, note or verdict is usable only if re-running it reproduces; whatever cannot be re-derived is dropped, never passed on as a weak signal (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
@@ -383,3 +381,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 f-b158: grounding-verifier-caught-half-of-fabrications (evidence+) attached from the agent-trajectory-sentinel repo study (verifier b158, log 20960); statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21296): sources/repos/trailofbits__claude-code-config.md line removed: the notes/items/gh-trailofbits-claude-code-config.md line already holds the audit-each-claim instruction; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 f-b161: verifier b161 (log 21441): sources/repos/umputun__revmux.md line removed: the notes/items/gh-umputun-revmux.md line (prior report not evidence) already holds the same rule from this repository, and log 21439 found nothing new for it; a second study of one repository is not a second source; statement unchanged

@@ -1,5 +1,6 @@
 ---
 name: Retire a long-lived helper conversation at half its window
+status: dropped
 kind: technique
 attached_to:
   - {to: keep-loaded-context-small, as: technique}
@@ -11,3 +12,4 @@ Retire a long-lived summarizer conversation proactively at half the model's cont
 
 ## History
 - 2026-11-18 b159: created from the claude-mem repo study
+- 2026-11-18 f-b159: dropped (verifier b159, log 21186): window-fraction-trigger-conservative-fallback already states the technique (a share of the real window, a conservative fallback when unknown); the claude-mem line moved there as a Sources line

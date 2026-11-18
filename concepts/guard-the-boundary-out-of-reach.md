@@ -100,7 +100,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/openai__openai-agents-python.md: choosing which tools an agent sees cannot authorize a model-chosen argument or resource; enforce that inside the tool or with tool guardrails and approvals (unmeasured)
 - sources/repos/openqodex__openqodex.md: the calling agent's skill only tells it never to set the skip switch, which belongs to the developer, so that switch is held by an instruction (the case to avoid, unmeasured)
 - sources/repos/trailofbits__claude-code-config.md: README: a blocking hook fires at the point of decision every time, where a prompt rule can be forgotten, yet is no security boundary, since a prompt injection can work around it (unmeasured)
-- sources/repos/trailofbits__claude-code-config.md: settings.json denies reads of credential paths, but without the OS sandbox those rules bind only built-in tools and shell commands bypass them (the case to avoid)
 - sources/repos/tranhuuhuy297__narc.md: a self-guard rule fires when a change disables the checker's rules, adds waivers or ignore globs, drops protected paths or removes its hooks or CI step (unmeasured)
 - sources/repos/umputun__revmux.md: a shell denylist cannot make a reviewer read-only, since a redirect is syntax, not a command; the author relies on the prompt plus removed edit tools and names a read-only checkout as the stronger fix (unmeasured)
 - sources/repos/vercel-labs__agent-browser.md: MCP tool calls that carry their own global flags, such as --allowed-domains in a selector, are rejected, since such an argument could override the server's allowlist (unmeasured)
@@ -290,3 +289,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
 - 2026-11-18 b162: refined with the bash-tool repo study; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21291): sources/repos/trailofbits__claude-code-config.md line removed: the notes/items/gh-trailofbits-claude-code-config.md line already holds deny rules bypassed by shell commands; a second study of one repository is not a second source; statement unchanged

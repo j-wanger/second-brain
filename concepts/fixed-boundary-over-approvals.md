@@ -84,8 +84,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/tanjalshukla__HedwigCLI.md: hard deny with a reason is kept for high-risk edits to existing files and never used on new files, to avoid trading prompt fatigue for retry fatigue (unmeasured)
 - sources/repos/trailofbits__claude-code-devcontainer.md: post_install.py makes bypass-permissions the default only inside a disposable container whose writable reach is the project directory and container volumes (unmeasured)
 - bound: sources/repos/trailofbits__claude-code-devcontainer.md: README: the container does not stop container escape, deferred escape, editor RPC to the host, the agent rewriting its own iptables via NET_ADMIN and sudo, or exfiltration of tokens inside it
-- sources/repos/trailofbits__claude-code-devcontainer.md: README: egress allowlisting is a manual in-container step that leaves DNS open for exfiltration, reaches any site sharing a CDN address, and is lost on restart (the case to avoid, unmeasured)
-- sources/repos/trailofbits__coop.md: docs/trust-model.md: agents run with approvals bypassed and passwordless sudo in a disposable microVM that is the whole blast radius; effort goes to keeping guest-emitted data from crossing back (unmeasured)
 - sources/repos/superradcompany__microsandbox.md: the default Public egress profile allows DNS and the public internet and denies private ranges, loopback, link-local, cloud metadata and the host, a network limit on the boundary (unmeasured)
 - sources/repos/yan5ui__cc-auto-mode-measurement.md: the benchmark's agent container drops all outbound traffic except listed endpoints and runs the agent as an unprivileged user (unmeasured)
 
@@ -210,3 +208,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 f-b158: verifier b158 (log 21015): HedwigCLI deny-scope line removed, since a per-action gate choosing when to block is not a fixed boundary; moved to the new idea block-only-high-risk-actions; statement unchanged
 - 2026-11-18 f-b158: verifier b158 (log 20969): microsandbox default Public egress profile line moved here from lethal-trifecta, as a network limit on the boundary; statement unchanged
 - 2026-11-18 b164: refined with the AmPermBench repo study; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21302): sources/repos/trailofbits__claude-code-devcontainer.md line removed: the idea already lists this repository's agent-removable firewall as the case to avoid; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21303): sources/repos/trailofbits__coop.md line removed: the idea already lists notes/items/gh-trailofbits-coop.md (VM as blast radius); a second study of one repository is not a second source; statement unchanged

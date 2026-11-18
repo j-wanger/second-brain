@@ -1,5 +1,5 @@
 ---
-name: Live website changes broke a third of one benchmark section's checkers
+name: Live website changes broke 13 of 46 checkers in one benchmark section
 kind: finding
 attached_to:
   - {to: pin-live-answers-in-time, as: evidence+}
@@ -11,3 +11,4 @@ In one GUI benchmark's 46 browser tasks, live website changes broke the evaluato
 
 ## History
 - 2026-11-18 b161: created from the agentic-benchmarks repo note
+- 2026-11-18 f-b161: renamed (verifier b161, log 21402): 13 of 46 is 28%, not a third; statement and attachment unchanged

@@ -179,3 +179,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b162: refined with the durable-harness repo study: a bound line; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21288): sources/repos/trailofbits__claude-code-config.md line removed: the notes/items/gh-trailofbits-claude-code-config.md line already holds the rules-lost-after-compaction claim; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21485): sources/repos/vercel-labs__durable-harness.md bound line removed: state is persisted here, and the 60 s deadline cutting a long command is a stated cost of the no-heartbeat drive, not a case where saving state before context loss fails; it belongs with takeover-by-redelivery-no-heartbeat, which already cites this repository (notes/items/gh-vercel-labs-durable-harness.md), so it is held for an owner ruling rather than cited twice; statement unchanged

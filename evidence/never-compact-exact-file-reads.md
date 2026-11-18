@@ -2,7 +2,7 @@
 name: "Never compact exact file-content reads"
 kind: technique
 attached_to:
-  - {to: shortened-context-keeps-next-action, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Leave exact file-content reads (cat, sed, head, tail, jq) raw whatever their size; compact inventory listings only when standalone, and leave raw anything that executes other commands, such as find -exec.
 
@@ -11,3 +11,4 @@ Leave exact file-content reads (cat, sed, head, tail, jq) raw whatever their siz
 
 ## History
 - 2026-11-18 b162: created from a second tokenjuice note; output the agent acts on byte for byte is kept whole
+- 2026-11-18 f-b162: verifier b162 (log 21510): re-attached from shortened-context-keeps-next-action (a process for judging a context change) to keep-loaded-context-small, beside condense-command-output and leave-output-raw-when-saving-small: exempting exact file reads from compaction is a compaction policy
