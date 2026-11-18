@@ -8,8 +8,8 @@ Put middleware between agent and tools: fuzzy-match tool names, reject exact rep
 
 ## Sources
 - notes/items/arxiv-org-abs-2403-17134.md: Section III-E; detect_command_repetition; write_fix
-- sources/repos/sola-st__RepairAgent.md: base.py; a repeated command is caught by verbatim match, then the agent is told to pick a totally different command or asked for three and the first non-repeat is taken (unmeasured)
 
 ## History
 - 2026-11-16 b58: created from RepairAgent (ICSE 2025)
 - 2026-11-18 b157: Sources line from the RepairAgent repo study; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20872): RepairAgent repo line removed: the RepairAgent paper note already cites detect_command_repetition from the same system; a paper and its own repo are one source; statement unchanged

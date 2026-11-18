@@ -370,3 +370,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b157: Implementations line from the smolvm repo study; statement unchanged
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20373): a paper and its own repo is not a second source (verifier precedent, f-b144); the idea already holds the Sauron verifier's state-is-truth, never-award-on-claim rule; rsanayei__Sauron line removed; statement unchanged
+- 2026-11-18 f-b158: grounding-verifier-caught-half-of-fabrications (evidence+) attached from the agent-trajectory-sentinel repo study (verifier b158, log 20960); statement unchanged

@@ -95,3 +95,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b155: simulated-user-reveals-stepwise (technique) attached from the tau-bench repo study; statement unchanged
 - 2026-11-18 b155: whitelist-feedback-projection (technique) attached from the RSIHub repo study; statement unchanged
+- 2026-11-18 f-b158: repair-hint-from-own-findings-only (technique) also attached (verifier b158, log 20958); statement unchanged

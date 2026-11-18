@@ -14,7 +14,6 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 - sources/repos/THU-Agent__continual-harness-evolution.md: a Terminal-Bench 2 baseline marks the most recent 3 messages with ephemeral cache_control; unmeasured
 - sources/repos/anthropics__claude-quickstarts.md: system prompt plus last 3 body blocks, re-set each turn
 - sources/repos/augmentcode__augment-swebench-agent.md: cache breakpoints on the last 4 messages of every request, the most the API allows; unmeasured
-- sources/repos/stanford-iris-lab__meta-harness-tbench2-artifact.md: anthropic_caching.py marks the most recent 3 messages ephemeral; unmeasured
 
 ## History
 - 2026-11-17 b92: created from the Memory-Collapse-Eval repo study
@@ -26,3 +25,4 @@ In a multi-step agent, put the prompt-cache breakpoint on the last content block
 - 2026-11-17 b113: Sources line from the claude-quickstarts repository; statement unchanged
 - 2026-11-17 b115: Sources line from the Augment SWE-bench agent repo; statement unchanged
 - 2026-11-18 b157: Sources line from the meta-harness Terminal-Bench 2 artifact repo study; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20894): meta-harness-tbench2-artifact line removed: its anthropic_caching.py is the same file the THU-Agent line already cites, vendored from meta-harness; one file is not two sources; statement unchanged

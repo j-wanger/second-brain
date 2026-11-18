@@ -16,7 +16,6 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 - notes/items/gh-snyk-agent-scan.md: MCP tool descriptions and skill files go straight into agent context and can carry injections; Snyk Agent Scan sends them to a backend to classify risks (unmeasured)
 - sources/repos/microsoft__playwright-cli.md: tools a web page registers for agents are listed apart and labeled untrusted, and the agent is told to treat their names, descriptions, schemas and results as data (unmeasured)
 - sources/repos/qybaihe__mu.md: packages/kyrn-judge/src/decisions/tool-description.ts; a poisoned tool is taken off the list, not only refused when called, and the question is whether a description asks for more than its server's tools, since every description instructs (unmeasured)
-- sources/repos/snyk__agent-scan.md: its issue codes flag a tool description naming another server's tools, skills that fetch instructions at run time and so defeat version pinning, and hidden Unicode tag characters (unmeasured)
 
 ## History
 - 2026-11-17 b69: created from Invariant Labs' MCP tool-poisoning post, as a child of content-keeps-its-trust-tier: it adds that tool definitions are such content, shown to the user only as names, and act across servers; the Snyk Agent Scan line moved here from the parent
@@ -29,3 +28,4 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-18 f-b150: overlaps relation to vet-skill-by-full-content (verifier b150, log 20059); statement unchanged
 - 2026-11-18 b157: refined with the Snyk agent-scan repo study; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20863): snyk agent-scan repo line removed: notes/items/gh-snyk-agent-scan.md already holds the same repository's claim on this idea, and a second study of one repository is not a second source; statement unchanged

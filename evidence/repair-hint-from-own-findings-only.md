@@ -3,6 +3,7 @@ name: Build repair hints only from the run's own check findings
 kind: technique
 attached_to:
   - {to: feedback-names-the-failure, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 After rollback, build the retry hint only from the run's own check findings, with no parameter letting ground truth, the failure label or later tool results reach the prompt; name the failing check without values; fix the retry budget beforehand.
 
@@ -11,3 +12,4 @@ After rollback, build the retry hint only from the run's own check findings, wit
 
 ## History
 - 2026-11-18 b158: created from the agent-trajectory-sentinel repo study
+- 2026-11-18 f-b158: verifier b158 (log 20958): also attached as a technique to freeze-memory-before-scoring, since its core is keeping ground truth out of the repair prompt, which that idea covers; statement unchanged

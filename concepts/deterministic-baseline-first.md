@@ -326,3 +326,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b158: HedwigCLI review-gating line added; statement unchanged
 - 2026-11-18 f-fix-b151: verifier fix-b151 (log 20626): the source says each miss burns a review round, not a paid one; 'paid' removed from the pnpm__pnpm line; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 f-b158: small-models-abstained-grounding-verifier-half detached (verifier b158, log 20960): it compares a code check with a statistical monitor, not with model judgment; statement unchanged

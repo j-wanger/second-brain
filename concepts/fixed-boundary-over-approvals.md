@@ -81,7 +81,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/slopus__happy.md: docs/research/agent-teams-claude-code.md: without pre-approved permissions, unattended teammates block on prompts nobody can answer, named the top cause of stuck teams (unmeasured)
 - sources/repos/stryker-mutator__stryker-js.md: contributors run the coding agent in a devcontainer that installs its CLI on an Ubuntu base image, keeping its shell commands off the host (unmeasured)
 - sources/repos/superradcompany__microsandbox.md: repo study: the guest is untrusted and every file, network, secret and control interaction is brokered by host code; the control channel is host-driven (unmeasured)
-- sources/repos/tanjalshukla__HedwigCLI.md: hard deny with a reason is kept for high-risk edits to existing files and never used on new files, to avoid trading prompt fatigue for retry fatigue (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: the default Public egress profile allows DNS and the public internet and denies private ranges, loopback, link-local, cloud metadata and the host, a network limit on the boundary (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -197,3 +197,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b158: StrykerJS devcontainer line added; statement unchanged
 - 2026-11-18 b158: microsandbox security-model line added; statement unchanged
 - 2026-11-18 b158: HedwigCLI deny-scope line added; statement unchanged
+- 2026-11-18 f-b158: verifier b158 (log 21015): HedwigCLI deny-scope line removed, since a per-action gate choosing when to block is not a fixed boundary; moved to the new idea block-only-high-risk-actions; statement unchanged
+- 2026-11-18 f-b158: verifier b158 (log 20969): microsandbox default Public egress profile line moved here from lethal-trifecta, as a network limit on the boundary; statement unchanged

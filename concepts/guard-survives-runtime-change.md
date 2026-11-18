@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:
+  - {to: run-each-runtime-through-one-scripted-session, type: overlaps, why: "shared: agent runtimes differ under one wrapper; differs: that idea is a test session covering every primitive, this one is about guards failing open"}
   - {to: check-a-setting-by-its-effect, type: overlaps, why: "shared: a guard can look wired while it never acts; differs: here the cause is a second runtime's different hook events, tool names and fields"}
 ---
 A guard written for one agent runtime can fail open silently under another whose hook events, tool names and payload fields differ. Do not count on hook and tool names matching.
@@ -25,3 +26,4 @@ A guard written for one agent runtime can fail open silently under another whose
 - 2026-11-17 b133: hook-guards-absent-on-other-clis (evidence+) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged
 - 2026-11-18 b156: scripted-flow-over-agent-primitives (technique) attached from the Happy repo study; statement unchanged
+- 2026-11-18 f-b156: verifier b156 (log 20824): scripted-flow-over-agent-primitives detached and dropped; it became the new idea run-each-runtime-through-one-scripted-session, linked here by overlaps; statement unchanged

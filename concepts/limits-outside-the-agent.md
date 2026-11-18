@@ -231,3 +231,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 f-b151: verifier b151 (log 20221): the Ouroboros paper note line already holds this system's supervisor-level stop held outside the agent; razzant__ouroboros line removed; statement unchanged
 - 2026-11-18 f-b153: Implementations line from the Gear repo study (verifier b153 missed items, one of them on log 20411): the runner's refusal to claim a hard budget it cannot pre-reserve was dropped at ingest; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 f-b156: repair-needing-new-mechanism-blocks (technique) attached from the code-quality repo study (verifier b156, missed item); statement unchanged

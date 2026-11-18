@@ -44,7 +44,6 @@ An agent that can read private data, reads content an attacker can influence, an
 - sources/repos/earendil-works__gondolin.md: the docs treat the guest as adversarial with the host as the enforcement point, and warn that any allowed host can receive whatever the guest can read (unmeasured)
 - sources/repos/openqodex__openqodex.md: a reviewer that reads private code and untrusted change text and can open web addresses could be talked into putting that code into a URL, so a config switch removes its web tools (unmeasured)
 - sources/repos/snyk__agent-scan.md: since most agents already hold all three legs, the scanner flags each MCP server separately for untrusted content, private data access or destructive capability (unmeasured)
-- sources/repos/superradcompany__microsandbox.md: repo study: the default Public egress profile allows DNS and the public internet and denies private ranges, loopback, link-local, cloud metadata and the host (unmeasured)
 - sources/repos/superradcompany__microsandbox.md: hardening docs pick posture per threat model; an agent with internet gets allowlist egress, non-root and read-only mounts, and a workload with no need for the network loses it (unmeasured)
 
 ## History
@@ -84,3 +83,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-18 b157: refined with the Snyk agent-scan repo study; statement unchanged
 - 2026-11-18 b158: microsandbox default-egress line added; statement unchanged
 - 2026-11-18 b158: microsandbox posture line added; statement unchanged
+- 2026-11-18 f-b158: verifier b158 (log 20969): microsandbox default Public egress line removed, since open public-internet egress removes no trifecta leg; moved to fixed-boundary-over-approvals; statement unchanged

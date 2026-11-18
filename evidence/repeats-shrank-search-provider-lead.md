@@ -8,8 +8,8 @@ With repeated trials, one search provider's lead over others shrank from 0.10-0.
 
 ## Sources
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: MCP comparison report, 20 tasks, 3+ trials, two models
-- sources/repos/sourcegraph__CodeScaleBench.md: MCP_COMPARISON_REPORT.md; one complex-task arm changed setup between comparisons, and the report quotes one overall score two ways (0.56 and 0.61)
 
 ## History
 - 2026-11-16 b63: created from Sourcegraph's large-codebase post
 - 2026-11-18 b157: Sources line from the CodeScaleBench repo study; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20883): CodeScaleBench repo line removed: the blog-note line already cites the same MCP comparison report; the removed line's limits (one arm changed setup between comparisons, one score quoted as 0.56 and 0.61) remain in the source note; statement unchanged

@@ -1,4 +1,5 @@
 ---
+status: dropped
 name: One scripted session exercises every agent permission and protocol primitive
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Run one linear 24-step session against a fixture project that exercises each pri
 
 ## History
 - 2026-11-18 b156: created from the Happy repo study
+- 2026-11-18 f-b156: dropped (verifier b156, log 20824): the item is a new idea, run-each-runtime-through-one-scripted-session, not a technique under guard-survives-runtime-change, whose claim is about guards failing open; the Happy source moved there as its Implementations line
