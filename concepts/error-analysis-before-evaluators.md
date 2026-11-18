@@ -39,6 +39,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - sources/repos/hamelsmu__evals-skills.md: the error-analysis skill reviews about 100 traces, lets categories emerge rather than predefining them, stops when the last 20 show no new failure type, and notes only the first thing that went wrong per trace
 - sources/repos/hamelsmu__evals-skills.md: the review-interface skill shows the full trace with intermediate steps collapsed, binary Pass/Fail as the main action and free-text notes, no predefined tags in the first build (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: model log reviewers label trajectories from a fixed vocabulary of pathologies, such as amnesiac retry and verification theater, and a synthesizer reuses existing pattern ids before coining new ones (unmeasured)
+- bound: sources/repos/langfuse__langfuse.md: an issues judge reports one problem per trace, the one with the biggest effect on the result by a fixed priority order, not the first thing that went wrong (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -82,3 +83,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b130: refined with the evals-skills repo study; two-step-synthetic-inputs (technique) attached; statement unchanged
 - 2026-11-17 b130: refined with the evals-skills review-interface skill; statement unchanged
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
+- 2026-11-18 f-b138: bound line from the langfuse repo study (verifier b138, log 18848), in place of the dropped technique judge-reports-most-damaging-cause

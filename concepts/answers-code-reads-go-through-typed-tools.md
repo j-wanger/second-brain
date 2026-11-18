@@ -52,7 +52,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/enes-alatas__spool.md: agents send messages only through a hub tool that validates destination, recipients and reply reference and returns a typed error inside the turn; parsing messages from the final reply was rejected (unmeasured)
 - sources/repos/frankbria__ralph-claude-code.md: the agent must end every loop with a text status block, including the exit signal, that the harness parses for exit and progress (unmeasured; the case to avoid)
 - sources/repos/kirodotdev__KiroCrew.md: every agent turn ends with closing text or an explicit nothing_to_do call; a bare stop after a tool call is a contract violation met by silent replay, one continue nudge, then a give-up card (unmeasured)
-- sources/repos/langchain-ai__agent-inbox.md: types.ts declares per-interrupt allow flags and a HumanResponse of type accept, ignore, response or edit; the inbox always resumes the paused thread with a list holding one such record (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a security-review skill has the agent author one structured findings file, and a command renders the report, SARIF and annotations from it; never hand-written SARIF (unmeasured)
 
 ## History
@@ -146,3 +145,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b136: refined with the agent-inbox repo study; statement unchanged
 - 2026-11-18 f-b133: jeduden__mdsmith line added (verifier b133, log 18372): missed item: item 12's structured-output-rendered-by-code part, which the batch dropped while storing only its confidence labelling
+- 2026-11-18 f-b136: langchain-ai__agent-inbox line removed (verifier b136, log 18737): the b72 note line already holds the same typed response contract

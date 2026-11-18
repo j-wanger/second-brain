@@ -55,8 +55,6 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/harbor-framework__harbor.md: the trajectory RFC marks compaction with a replace boundary; pre-boundary steps stay for audit, and tools rebuilding a later step's input must use the boundary's content (unmeasured)
 - sources/repos/hexuan21__MemoryTax.md: memory construction always deviates from raw history and harmful deviations cannot all be removed, so keep a lightweight path back to the source to make them recoverable (unmeasured)
 - sources/repos/jeduden__mdsmith.md: AGENTS.md is a generated include of CLAUDE.md, so several agent CLIs read one source, and the linter fails when a generated section drifts from its origin (unmeasured)
-- sources/repos/kyy-logs__code-review-gate-skill.md: probe sub-agents return only their JSON path, checked scope and evidence gaps, and must not restate findings in prose, so the records stay the source the report is built from (unmeasured)
-- sources/repos/langchain-ai__deepagents.md: summarization keeps raw messages in state; a summarization event records the cutoff, summary and archive path and rebuilds the model input as summary plus retained suffix, a view over history rather than a replacement (unmeasured)
 - sources/repos/langchain-ai__deepagents.md: an example LLM wiki keeps immutable raw sources apart from agent-written pages, with an index read first and an append-only log, evolved by ingest, query and lint passes (unmeasured)
 - sources/repos/langchain-ai__langgraph.md: a pre-model hook may return a trimmed or summarized message list used only as the model's input, leaving the stored message history unchanged (unmeasured)
 - sources/repos/langfuse__langfuse.md: a tool-neutral .agents/ directory holds shared agent guidance as the single source, and the per-tool shims for each coding agent are generated from it (unmeasured)
@@ -158,3 +156,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b137: refined with the deepagents repo study (LLM wiki example); statement unchanged
 - 2026-11-18 b137: refined with the langgraph repo study; statement unchanged
 - 2026-11-18 b138: two Implementations lines from the langfuse repo study (neutral guidance source, audit memory snapshot); statement unchanged
+- 2026-11-18 f-b136: kyy-logs__code-review-gate-skill line removed (verifier b136, log 18733): report-rendered-from-records, a technique on this idea, already holds this repository's records-to-report design
+- 2026-11-18 f-b137: langchain-ai__deepagents summarization line removed (verifier b137, log 18740): compaction-keeps-evicted-on-disk, a technique on this idea, already cites the same summarization middleware

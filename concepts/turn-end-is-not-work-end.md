@@ -4,7 +4,8 @@ aliases: [turn over not session over, pending wakeups]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: liveness-misjudged, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: notify-owner-only-when-needed-or-ended, type: overlaps, why: "shared: a finished turn does not mean finished work, so 'done' waits for pending work; differs: that one picks which events reach the owner, this one keeps the session alive"}
 ---
@@ -19,3 +20,4 @@ An agent's turn can end while work it started is still pending, such as a schedu
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
 - 2026-11-17 f-b121: verifier b121 (log 16854): outcome is partial of notify-owner-only-when-needed-or-ended (reciprocal overlaps relation added there); Cyrus Implementations line removed, it repeats the technique hold-input-while-work-pending; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-18 f-b135: primary hub moved to liveness-misjudged (verifier b135, log 18662, hub accepted); agent-changes-what-steers-it kept as also

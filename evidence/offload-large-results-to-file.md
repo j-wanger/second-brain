@@ -15,7 +15,6 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - sources/repos/earendil-works__pi.md: 2000-line/50KB cut; file named
 - sources/repos/kenneth-ge__opencode-context-engineering.md: truncate.ts writes output over 2000 lines or 50 KB to a truncation directory kept 7 days, with a preview and a hint to grep or delegate the file to a subagent
 - sources/repos/kirodotdev__KiroCrew.md: an MCP gateway writes tool-result text over 256 KiB to a file and keeps its first 16 KiB inline with a marker naming the full size and the path to read with head, grep or jq
-- sources/repos/langchain-ai__deepagents.md: filesystem.py evicts results over 20000 tokens to a backend file with a preview and path; ls, glob, grep and read_file are exempt, since oversize output there means the query should narrow; unmeasured
 
 ## History
 - 2026-11-16 b60: created from the Deep Agents repo study
@@ -31,3 +30,4 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-18 b135: Sources line from the opencode-context-engineering repo study; statement unchanged
 - 2026-11-18 b135: Sources line from the KiroCrew repo study; statement unchanged
 - 2026-11-18 b137: Sources line from the deepagents repo study
+- 2026-11-18 f-b137: langchain-ai__deepagents line removed (verifier b137, log 18739): the deepagents note line already cites the same filesystem.py eviction

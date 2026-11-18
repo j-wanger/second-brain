@@ -62,8 +62,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/icyaaaww__dsh-soul.md: artifact memory nodes store the file's hash at write time; at compaction an artifact whose file now hashes differently is dropped, never shown as current (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a merge gate ends with a high-effort automated review in fix mode; if it changes any file, the branch is not ready and goes back through CI and review (unmeasured)
 - sources/repos/jsdom__jsdom.md: jsdom's WPT-roll skill tells agents to tie reported results to the exact configuration tested, since earlier successful runs do not validate a later expectation rewrite (unmeasured)
-- sources/repos/kyy-logs__code-review-gate-skill.md: review start pins a snapshot of the reviewed source; the gate recomputes it and refuses with stale-review, writing no gate event, if the source changed (unmeasured)
 - sources/repos/lloydjf__ratchet.md: before any merge, the commits between main and a self-edit are listed, and the merge is refused if any belongs to another edit that is held or still being judged (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: an agent's approval is dismissed on push or a later non-approving review, but cleanup is best effort, not an atomic merge gate (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -162,3 +162,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 b136: refined with the code-review-gate-skill repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Ratchet repo study; statement unchanged
 - 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18301): the same whatsapp-takeover demo is now an instance twice on the same idea
+- 2026-11-18 f-b136: kyy-logs__code-review-gate-skill line removed (verifier b136, log 18731): the idea already counts the same repository's note
+- 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, log 18810), moved from approval-names-head-sha

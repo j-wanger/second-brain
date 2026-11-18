@@ -29,7 +29,6 @@ When several instruction files load into one context, state which wins on a conf
 - sources/repos/daaain__claude-code-log.md: CLAUDE.md states that code outranks the agent-facing architecture docs (if they disagree, the doc is wrong) and asks for the doc update in the same commit (unmeasured)
 - sources/repos/gabeorlanski__scb-check.md: the root AGENTS.md says each layer's own AGENTS.md wins over anything inferred from surrounding code, and docs change in the same commit as behaviour (unmeasured)
 - sources/repos/humanlayer__humanlayer.md: in shared sessions each person's turn is wrapped in an attributed block, and a system-prompt contract says the later block wins on conflict and to name whose instruction was followed; an offline eval checks it (unmeasured)
-- sources/repos/kenryu42__cc-safety-net.md: a guard merges repo-committed project policy over user policy; its security doc says projects may only tighten, but the code drops weakenings only when an opt-in flag is set (docs and code disagree; the case to avoid)
 - sources/repos/langchain-ai__open-swe.md: after each file read, ancestor AGENTS.md files are appended to the result shallowest to deepest, size-capped, with a reminder that more deeply nested instructions take precedence (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: a stated authority order puts repository AGENTS.md above repository, environment and sender-level instructions; repository instructions are fixed per thread while each sender's are re-read per message (unmeasured)
 
@@ -59,3 +58,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-18 b135: refined with the cc-safety-net repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (nested AGENTS.md); statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (authority order); statement unchanged
+- 2026-11-18 f-b135: kenryu42__cc-safety-net line removed (verifier b135, log 18600): a code guard merging user and project policy files is not instruction files loaded into one context (precedent f-b121)

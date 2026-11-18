@@ -14,7 +14,6 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - notes/items/arxiv-org-abs-2610-04921.md: a study of ten agent harnesses and a test generator whose contract rules keep real response shapes and put fakes at the real binding
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover records real model responses so its integration tests replay them without API calls
 - sources/repos/FailproofAI__failproofai.md: an assistant drafting eval code first reads which payload keys real sessions carried in the last seven days, so the code reads keys that exist, then tests it on up to five recent sessions (unmeasured)
-- sources/repos/langfuse__langfuse.md: new CI agents get a dry-run input that skips the model and emits synthetic structured output, so validation, patch and no-publish paths can be debugged without model spend (unmeasured)
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
@@ -26,3 +25,4 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-17 b75: evidence attached from pi-deadloop; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
+- 2026-11-18 f-b138: langfuse__langfuse line moved to the new idea dry-run-without-the-model (verifier b138, log 18854): the source emits synthetic output, so it does not show fakes keeping real response shapes

@@ -32,6 +32,7 @@ When an agent fails, check first whether it found the needed information and the
 - sources/repos/kenn-io__agentsview.md: agentsview logs each memory query's ranked and packed entries and a miss reason, and does not treat exposure as proof that an answer used the entry (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: a validator fails the run if the reference file the skill routes to for that framework never appears among the files the agent read (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: treatments vary packaging, 30 split skills against 10 merged over the same material, and language-suffixed names, to see if names steer the agent to the right variant (unmeasured, no results shipped)
+- sources/repos/langchain-ai__skills-benchmarks.md: a record-only validator logs whether the agent used the skill's bundled CLI or wrote the code from scratch, without failing the run (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -110,3 +111,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study (reference read check); statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study (packaging arms); statement unchanged
+- 2026-11-18 f-b137: Implementations line from the skills-benchmarks repo study (verifier b137, log 18827), moved from plant-convention-classify-by-code

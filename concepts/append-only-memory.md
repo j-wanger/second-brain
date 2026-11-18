@@ -33,7 +33,6 @@ New facts are added and linked to related old ones; old entries are marked inval
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's party memory is an append-only log per group; a new entry supersedes a wrong one, and a reader subagent distils the log into a brief of a few hundred tokens (unmeasured)
 - sources/repos/getzep__graphiti.md: a contradicted edge gets invalid_at set to the new fact's valid_at and an expiry, never deleted; a candidate that starts later expires the incoming edge instead (unmeasured)
 - sources/repos/illuin-tech__daedalus.md: the extractor rewrites the running memory in place, editing and dropping bullets, and is shown the agent's prompt so it does not restate it; not ablated against appending (the case to avoid)
-- sources/repos/langchain-ai__langmem.md: the memory manager passes existing memories with ids to a model that inserts, patches and removes them in one parallel tool call, max_steps 1 by default (the case to avoid, unmeasured)
 - bound: sources/repos/langchain-ai__langmem.md: the docs recommend a single profile document updated in place when only the latest state matters, to avoid storing extraneous memories (unmeasured)
 
 ## History
@@ -75,3 +74,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 b137: bound from the langmem repo study; statement unchanged
 - 2026-11-18 f-b132: icedreamc__STALE line removed (verifier b132, log 18211): the same CUPMem archive-not-delete design is listed twice
+- 2026-11-18 f-b137: langchain-ai__langmem memory-manager line removed (verifier b137, log 18777): the same memory manager is already the case to avoid from the langmem note

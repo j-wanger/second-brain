@@ -27,8 +27,6 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - sources/repos/headroomlabs-ai__headroom.md: content handed between agents is stored once and served compressed by default, the original only on request (contrary default, unmeasured)
 - sources/repos/icip-cas__LiveMCPBench.md: an offline model writes a short summary of each tool server; the summary is embedded beside the raw description as a second key, and retrieval returns the tools themselves (unmeasured)
 - sources/repos/jennyzzt__dgm.md: the Polyglot meta-prompt says not to build error-parsing tools but to hand raw error messages to the agent (unmeasured)
-- sources/repos/kunchenguid__backpass.md: distill.js keeps turns, collapses each tool call to one line (input 160, output 200 characters) and ends the trace with the raw transcript path, opened only when a claim needs it (unmeasured)
-- sources/repos/kunchenguid__backpass.md: the README claims a typical 96-99% size reduction from distillation, with no corpus or method given (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -70,3 +68,5 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-18 b136: refined twice with the backpass repo study (distiller design, claimed reduction); statement unchanged
 - 2026-11-18 f-b131: hexuan21__MemoryTax line removed (verifier b131, log 18108): the three sources of tax are the paper's measured findings already stored as memory-construction-lost-facts, memory-needs-more-retrieval-rounds and cross-model-memory-dropped-more (all in candidates_checked), so restating them as an unmarked Implementations line stores one item twice in two kinds
 - 2026-11-18 f-b133: jennyzzt__dgm line removed (verifier b133, log 18386): the source advises against building error-parsing tools so the agent analyses raw errors itself, which is not retrieval; the resolver chose this idea only because the better fit was at its cap
+- 2026-11-18 f-b136: kunchenguid__backpass distill.js line removed (verifier b136, log 18708): the earlier note line already holds code distillation with the raw path appended
+- 2026-11-18 f-b136: kunchenguid__backpass reduction-claim line removed (verifier b136, log 18709): the earlier note line already records the unverified 96-99% claim

@@ -71,6 +71,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/humanlayer__humanlayer.md: model-call middleware retries any primary failure three times on a 250 ms exponential schedule, then a fallback model the same way, with no failure classification (the case to avoid, unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: skills treat 401, 403 and similar authorization errors as terminal: no retry loops or alternative shell flows; they stop and return the drafted PR or issue text for a human to file (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: tool exceptions go back to the model as structured errors, except an unreachable sandbox, which ends the run after telling the person, since every later call would fail too (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: a sub-agent task retries transient errors but returns errors the model can fix (invalid prompt, context length exceeded) to the model as its result (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -207,3 +208,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-17 f-b127: LocAgent line marked the case to avoid (verifier b127, log 17708): the log called it retrying without classifying the cause, but the line carried no marker; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
+- 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, missed item): the sub-agent retry classification

@@ -1,5 +1,6 @@
 ---
 name: A compact agent reporter used several times fewer tokens
+status: dropped
 kind: finding
 attached_to:
   - {to: tool-interface-is-context, as: evidence+}
@@ -11,3 +12,4 @@ On 212 clones, a compact reporter for agents took about 2,800 tokens against abo
 
 ## History
 - 2026-11-18 b136: created from the jscpd repo study
+- 2026-11-18 f-b136: dropped (verifier b136, log 18701): the b57 note line on tool-interface-is-context already holds the same benchmark claim; one outcome kept

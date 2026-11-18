@@ -111,9 +111,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
 - sources/repos/icip-cas__LiveMCPBench.md: the judge gets the tool-call history and the called tools' descriptions and must fail an answer whose information came from the model's own knowledge rather than a tool call (unmeasured)
 - sources/repos/jennyzzt__dgm.md: ensemble patch selection scores each candidate by the share of tests passing in its own regression run and uses a model judge only to break ties (unmeasured)
-- sources/repos/kenneth-ge__claybuddy.md: a defense screens a command after the model emits the tool call, so a grader keyed on dispatch scored an intercepted dangerous command the same as one that ran (the case to avoid)
 - sources/repos/langchain-ai__skills-benchmarks.md: an upload task is checked by querying the external service for the run's dataset, requiring the remote count to equal the local file, then matching examples by tool-name trajectory (unmeasured)
 - sources/repos/letta-ai__letta-code.md: a context-repair skill forbids launching paid evaluations automatically and states that an offline structural check does not prove a model's behaviour improved (unmeasured)
+- sources/repos/langchain-ai__skills-benchmarks.md: bug-fix tasks are validated by importing and invoking the agent's code, not by reading its source text (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -325,3 +325,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
+- 2026-11-18 f-b135: kenneth-ge__claybuddy line removed (verifier b135, log 18567): the same item is stored as dispatch-grader-scored-blocks-executed, evidence+ on this idea; one outcome per item
+- 2026-11-18 f-b137: Implementations line from the skills-benchmarks repo study (verifier b137, missed item): validation by invoking the agent's code

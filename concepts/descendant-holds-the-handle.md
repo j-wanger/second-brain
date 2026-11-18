@@ -4,7 +4,8 @@ aliases: [held pipe handle, grandchild holds the pipe, stray descendant]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: liveness-misjudged, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: retry-only-on-the-cause, type: supports, why: "a descendant still holding a handle is a cause a Sleep or longer retry window does not fix"}
   - {to: limits-outside-the-agent, type: overlaps, why: "shared: a supervisor outside the child bounds its waits; differs: that one is the agent's budget and stop switch, this one is a process the child left behind"}
@@ -20,3 +21,4 @@ A child's descendant can outlive it and keep holding its output pipe, folder or 
 - 2026-11-17 b83: kill-each-descendant-group and test-owns-its-children (technique) attached from the Playwright child-process fixture study; statement unchanged
 - 2026-11-17 b83: refined with Node issue 64406; group-leader-tree-kill (technique) attached; statement unchanged
 - 2026-11-17 b83: child-watches-parent-death (technique) attached from execa termination docs; statement unchanged
+- 2026-11-18 f-b135: primary hub moved to liveness-misjudged (verifier b135, log 18662, hub accepted); agent-changes-what-steers-it kept as also

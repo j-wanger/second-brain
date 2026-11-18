@@ -1,5 +1,6 @@
 ---
 name: Re-eliciting the brief at checkpoints helped two models of five
+status: dropped
 kind: finding
 attached_to:
   - {to: enforce-advice-at-action-points, as: evidence-}
@@ -11,3 +12,4 @@ Re-eliciting the brief after turns 2 and 4 lowered knows-but-violates for two mo
 
 ## History
 - 2026-11-18 b136: created from the DriftBench repo study
+- 2026-11-18 f-b136: dropped (verifier b136, log 18694): restatement-and-monitor-barely-help already stores DriftBench's checkpoint arm; the per-model split moved there as a Sources line and its statement reworded
