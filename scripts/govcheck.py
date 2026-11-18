@@ -12,12 +12,13 @@ feat = {}  # (project, feature) -> set of ideas
 for f in glob.glob(P('consumption', 'projects', '*', 'features', '*.md')):
     d = Doc(f); proj = d.fm.get('project') or f.split('/')[-3]
     feat[(proj, d.slug)] = {g.get('concept') for g in d.fm.get('governed_by') or [] if g.get('concept')}
-m2p = P('review', 'nana-pi-map2.json'); m2 = json.load(open(m2p)) if os.path.exists(m2p) else {}
-agree = []
-for k, v in m2.items():
-    a = feat.get(('nana-pi', k), set()); b = set(v)
-    if a or b: agree.append(len(a & b) / len(a | b))
-    feat[('nana-pi', k)] = a | b  # union of both mappers
+agree, agree_by = [], {}
+for m2p in glob.glob(P('review', '*-map2.json')):  # a second, independent mapping per project
+    proj = os.path.basename(m2p)[:-len('-map2.json')]
+    for k, v in json.load(open(m2p)).items():
+        a = feat.get((proj, k), set()); b = {x for x in v if x}
+        if a or b: agree.append(len(a & b) / len(a | b)); agree_by.setdefault(proj, []).append(len(a & b) / len(a | b))
+        feat[(proj, k)] = a | b  # union of both mappers
 cited = {}
 for (proj, fs), ids in feat.items():
     for i in ids: cited.setdefault(i, set()).add(f'{proj}/{fs}')
@@ -31,7 +32,7 @@ for i in sorted(cited_live):
     (moved if same_feature else lost).append({'idea': i, 'decision': p['decision'], 'into': into, 'features': sorted(cited[i]), 'why': p.get('why', '')[:200]})
 surv = set(live) - set(leaving)
 out = {'features': len(feat), 'features_by_project': {pr: sum(1 for k in feat if k[0] == pr) for pr in sorted({k[0] for k in feat})},
-       'mapper_agreement_jaccard_mean': round(sum(agree) / len(agree), 2) if agree else None,
+       'mapper_agreement_jaccard_mean': round(sum(agree) / len(agree), 2) if agree else None, 'agreement_by_project': {k: round(sum(v) / len(v), 2) for k, v in agree_by.items()},
        'ideas_cited': len(cited_live), 'cited_and_kept': len(cited_live - set(leaving)),
        'cited_but_leaving_into_a_cited_idea': len(moved), 'cited_and_lost': len(lost),
        'ideas_after_pass2': len(surv), 'surviving_ideas_cited': len(surv & cited_live),

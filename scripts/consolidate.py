@@ -48,7 +48,10 @@ def retarget(old, new, skip=()):
         t = read(p); fm, body = split(t)
         if not re.search(rf'concept: {re.escape(old)},', fm): continue
         if new is None or re.search(rf'concept: {re.escape(new)},', fm): fm = re.sub(rf'^\s*- \{{concept: {re.escape(old)},.*\n', '', fm, flags=re.M)
-        else: fm = fm.replace(f'concept: {old},', f'concept: {new},'); body = body.replace(f'- {old}:', f'- {new}:')
+        else:  # the status was judged against the old idea: mark it for a re-check
+            fm = re.sub(rf'^(\s*- \{{concept: ){re.escape(old)}(, status: )\w+', rf'\g<1>{new}\g<2>partial', fm, flags=re.M)
+            fm = re.sub(rf'(concept: {re.escape(new)}, status: partial, how: ")', rf'\g<1>[moved from {old} by consolidation; re-check] ', fm)
+            body = body.replace(f'- {old}:', f'- {new}: [moved from {old}; re-check]')
         open(p, 'w').write(join(fm, body))
     for p in glob.glob(P('concepts', '*.md')) + glob.glob(P('evidence', '*.md')):
         s = os.path.basename(p)[:-3]

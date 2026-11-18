@@ -3,17 +3,23 @@ type: feature
 name: "Batches written down before they run"
 project: second-brain
 status: built
-implemented_in: ["runs/"]
+implemented_in: ["runs/", "scripts/batch.py", "scripts/lint.py"]
 governed_by:
-  - {concept: preregister-runs-keep-failures, status: met, how: "Lint fails a batch where a planned source has no log line.", check: "./sb lint --batch"}
-  - {concept: fork-state-per-stage, status: met, how: "A commit before and after each batch; the verifier diffs from the start commit, so one bad batch can be reverted alone.", check: "git log"}
-  - {concept: planted-ground-truth, status: partial, how: "13 sources in b4-b6 had expected targets, written before the run and kept outside the repo; 13 of 13 reached them. Set by the orchestrator, lenient, and few.", check: "review/planted-b4-b6.md"}
+  - {concept: preregister-runs-keep-failures, status: partial, how: "batch open commits runs/<B>.json (sources, start commit) before work; close records the outcome, failures included. But a logged source outside the manifest is not caught, and open overwrites an existing manifest.", check: "./sb lint --batch b165"}
+  - {concept: guard-fails-closed, status: met, how: "The required set is the manifest, not what ran: lint --batch fails any planned source with no log line, and merge refuses a lane whose outcome is not complete.", check: "./sb lint --batch b165"}
+  - {concept: record-harness-version, status: met, how: "Each manifest records sha256 of PROCESS, EXTRACT, VERIFY, FIX, lint, batch, store and the lanes workflow, plus mode and model.", check: "scripts/batch.py"}
+  - {concept: fork-state-per-stage, status: partial, how: "A commit before and after each batch, but union merges and cross-lane merge repairs span lanes, so one bad batch can no longer be reverted alone.", check: "git log"}
 ---
-Each batch is recorded with its sources, process version and start commit before it starts, and committed before and after.
+Each batch is preregistered in runs/<B>.json with its sources, harness hashes and start commit, committed before it starts, and closed with its outcome by code.
 
 ## Gaps
-- planted-ground-truth: expectations set by the orchestrator, not the owner; lenient; 13 sources.
+- preregister-runs-keep-failures: logged-but-unplanned sources are unchecked, and batch open can overwrite a manifest.
+- fork-state-per-stage: union merge and merge repair span lanes; revert-alone is false.
+
+## Wanted demoted ideas
+- required-set-from-pinned-source (technique on guard-fails-closed): it is the rule lint --batch follows, taking the required sources from the committed manifest rather than from the log lines present.
 
 ## History
 - 2026-11-16 s2: created from the process audit
 - 2026-11-16 f5: planted test scored (review/planted-b4-b6.md)
+- 2026-11-18 r1: re-modelled as built: harness hashes recorded; planted tests moved to planted-tests; fork-state-per-stage partial after union merges
