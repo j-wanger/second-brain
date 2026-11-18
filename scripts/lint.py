@@ -151,6 +151,13 @@ for n, x in enumerate(L, 1):
     if norm(qt) not in norm(t): err(f'log.jsonl:{n}', f'{x.get("concept")}: quote not found verbatim in {src}: "{qt[:80]}"')
     if words(qt) > 40: err(f'log.jsonl:{n}', 'quote over 40 words')
 
+# --- content rules (scripts/rules.py): errors for batches from b167, R4 a warning
+import rules as _rules
+for r, n, b, c, dt in _rules.check(L, {k: d for k, d in V.items() if d.live}, only=batch):
+    bn = _rules.bnum(b)
+    if r == 'R4' or bn is None or bn < _rules.RULES_FROM: (warn if r == 'R4' and bn and bn >= _rules.RULES_FROM else (lambda *a: None))(f'log.jsonl:{n}' if n else str(c), f'{r} {c}: {dt}')
+    else: err(f'log.jsonl:{n}' if n else f'evidence/{c}.md', f'{r} {c}: {dt}')
+
 # --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
 AG = agreed()
 for s, a in AG.items():

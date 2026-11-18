@@ -9,7 +9,7 @@ x = json.loads(sys.stdin.read())
 miss = [k for k in ('batch', 'action', 'why') if k not in x]
 if miss: sys.exit(f'log: missing {miss}')
 if x['action'] not in ACTIONS: sys.exit(f'log: action "{x["action"]}" not in {sorted(ACTIONS)}')
-if x['action'] in ('new', 'refine', 'partial', 'attach') and x.get('source'):
+if x['action'] in ('new', 'refine', 'partial', 'attach', 'hold') and x.get('source'):
     t = note_text(x['source'])
     if t is None: sys.exit(f'log: source {x["source"]} not found')
     if not x.get('quote') or norm(x['quote']) not in norm(t): sys.exit('log: quote missing or not found verbatim in the source; nothing written')

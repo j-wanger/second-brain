@@ -5,7 +5,7 @@ NOTES = os.path.expanduser('~/na-na-research')
 P = lambda *a: os.path.join(ROOT, *a)
 REL_TYPES = {'supports', 'contrasts', 'borrows_from', 'overlaps', 'bounds'}
 ATTACH_AS = {'evidence+', 'evidence-', 'technique'}
-ACTIONS = {'new', 'refine', 'partial', 'merge', 'parent', 'move', 'none', 'hub', 'attach', 'drop', 'layer'}  # layer: legacy s1, content moved to consumption layer
+ACTIONS = {'new', 'refine', 'partial', 'merge', 'parent', 'move', 'none', 'hub', 'attach', 'drop', 'layer', 'hold'}  # hold: no idea covers it yet; logged, not stored  # layer: legacy s1, content moved to consumption layer
 PROJECT_WORDS = r'\b(na-na|nana-pi|nana|knowledge-wiki|nanaclaw|Jake)\b'
 PERSON_WORDS = r'\b(our|we|us)\b'  # statements only
 
