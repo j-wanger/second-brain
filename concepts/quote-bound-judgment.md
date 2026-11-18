@@ -33,6 +33,8 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - sources/repos/langchain-ai__open-swe.md: incident reports keep only claims whose evidence IDs match evidence collected this turn, record a gap for dropped ones, and mark a report with no supported headline inconclusive (unmeasured)
 - sources/repos/obra__superpowers.md: session-diagnosis analysts each return a fixed finding shape, and the dispatcher discards any finding without a path:line citation (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: trajectory annotations must quote exact substrings of each turn's thought; code repairs whitespace or typography drift to an exact span or drops the quote (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: a premortem skill lists risks by pattern first, then flags one only after reading the surrounding code and naming which mitigation was looked for and not found (unmeasured)
+- sources/repos/perplexityai__SPACE.md: a blind pairwise review prompt asks for path:line for claims and tells the judge not to reward size or thoroughness, since a smaller change can be better (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -82,3 +84,5 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged

@@ -29,6 +29,8 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - sources/repos/PromtEngineer__context-rot-lab.md: the grader copies hidden tests into the workspace only after the run, so an agent passing every visible test can still be caught shipping the bug (unmeasured)
 - sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE repo's builder prompt says not to optimize only against the two dev cases; strategy B has the builder build and judge a private synthetic suite (unmeasured in the repo)
 - sources/repos/ace-agent__ace.md: on a wrong answer ACE runs up to 3 reflect-and-regenerate rounds against the ground truth, stopping at the first correct answer (the case to avoid, unmeasured)
+- sources/repos/osf__tgen-e3jy6.md: TGen shows the generator tests as a specification check and tells it not to write code to satisfy them, to curb test overfitting (unmeasured)
+- sources/repos/perplexityai__SPACE.md: backtesting a review skill records expected findings apart from reviewer output and labels examples used to revise the skill as regression cases, not evidence on unseen changes (unmeasured)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -66,3 +68,5 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged
 - 2026-11-17 b108: Implementations line from the AgentSWE repo
 - 2026-11-17 b110: refined with the ACE repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the TGen OSF archive; statement unchanged
+- 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged

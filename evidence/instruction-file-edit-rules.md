@@ -8,6 +8,8 @@ Cutting an agent instruction file: delete before rewriting, remove rules a linte
 
 ## Sources
 - notes/items/gh-githubnext-gh-cao-issues-1578.md: the curator prompt's edit rules; every edit cites evidence
+- sources/repos/perplexityai__SPACE.md: SPACE's root AGENTS.md keeps only repository-wide contracts, sends task procedures to skills or localized files, and forbids restating what validators and CI enforce (unmeasured)
 
 ## History
 - 2026-11-16 b36: created from the AGENTS.md curator issue
+- 2026-11-18 b148: Sources line from the SPACE repo study

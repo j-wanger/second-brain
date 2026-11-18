@@ -100,6 +100,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/open-compass__AgentCompass.md: contributor rules put network, filesystem, resource and secret boundaries in the runtime or environment, not prompts, and keep the harness toolchain off the agent's PATH (unmeasured)
 - sources/repos/openai__openai-agents-python.md: choosing which tools an agent sees cannot authorize a model-chosen argument or resource; enforce that inside the tool or with tool guardrails and approvals (unmeasured)
 - sources/repos/openqodex__openqodex.md: the calling agent's skill only tells it never to set the skip switch, which belongs to the developer, so that switch is held by an instruction (the case to avoid, unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: the generator-critic stop hook is documented as blocking until approval but always continues, and the 90% context guard documented as blocking only prints a message, so both are advisory (the case to avoid, read in code)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -271,3 +272,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged

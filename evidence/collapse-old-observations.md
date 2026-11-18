@@ -13,6 +13,7 @@ Replace every tool observation older than the last few turns with a one-line stu
 - notes/items/gh-swe-agent-swe-agent.md: LastNObservations never removes the first observation; tags force keep or remove; elision breaks prompt caching
 - sources/repos/JetBrains-Research__the-complexity-trap.md: LastNObservations keeps the last 10 observations, replaces older ones with an omitted-line count, never removes the first; polling keeps the cache prefix
 - sources/repos/SWE-agent__SWE-agent.md: LastNObservations, 5 in the original paper; the authors say most current models fit enough context that it is often not needed
+- sources/repos/pepealonso95__TDAD.md: TDAD masking variant keeps the last 4 turn pairs in full, stubs older outputs with line count and return code, and past 10 pairs replaces the oldest with a command summary
 
 ## History
 - 2026-11-16 b49: created from SWE-agent
@@ -22,3 +23,4 @@ Replace every tool observation older than the last few turns with a one-line stu
 - 2026-11-16 b60: Sources line from the SWE-agent repo study; statement unchanged
 - 2026-11-17 b96: Sources line from the complexity-trap repo
 - 2026-11-17 b104: Sources line from the SWE-agent repo study
+- 2026-11-18 b148: Sources line from the TDAD repo study

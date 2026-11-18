@@ -8,6 +8,8 @@ A separate remediation step sees the code and the failure text (input, expected 
 
 ## Sources
 - notes/items/arxiv-org-abs-2402-13521.md: main.py verify_solution
+- sources/repos/osf__tgen-e3jy6.md: TGen archive main.py: the critic may not write code or change tests; the fixer gets system prompt, original request, last attempt and failure text plus critique
 
 ## History
 - 2026-11-16 b49: created from TGen
+- 2026-11-18 b148: Sources line from the TGen OSF archive

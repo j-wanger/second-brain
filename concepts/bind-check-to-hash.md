@@ -66,6 +66,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/lloydjf__ratchet.md: before any merge, the commits between main and a self-edit are listed, and the merge is refused if any belongs to another edit that is held or still being judged (unmeasured)
 - sources/repos/manaflow-ai__cmux.md: an agent review verdict counts only as a receipt naming the full head SHA; a later BLOCK beats an earlier SHIP; a high-risk PR needs a fresh verdict, not one carried across a base merge (unmeasured)
 - sources/repos/openqodex__openqodex.md: an auto-approve rule naming a tool server only by name is unsafe, since repository config can register another server under it; the installer pre-approves exact review command lines instead (unmeasured)
+- sources/repos/owainlewis__machinist.md: Machinist's foreman blocks a reviewer verdict that does not name the current PR URL and full head SHA, and routes revision findings back to repair (read in code)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -165,3 +166,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 b138: Implementations line from the Ratchet repo study; statement unchanged
 - 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18301): the same whatsapp-takeover demo is now an instance twice on the same idea
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the Machinist repo study; statement unchanged

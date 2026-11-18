@@ -102,6 +102,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/nirecom__agents.md: shell output is compressed by an external tool, but the harness's own workflow commands are always exempt so control signals reach the model at full fidelity (unmeasured)
 - sources/repos/open-inspect__background-agents.md: when embedding a third-party agent CLI, the platform switches off the CLI's file-based auto memory so only one memory system competes for the system prompt (unmeasured)
 - sources/repos/openai__openai-agents-python.md: sandbox guidance keeps instructions to stable role, workflow rules and success criteria; one-off task specs and reference material go to workspace files, and tool docs the harness injects are not restated (unmeasured)
+- sources/repos/pepealonso95__TDAD.md: TDAD's authors conclude agent tools should favour information density over procedural completeness: short facts, such as which tests are at risk, beat verbose workflow text in a small model's window
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -332,3 +333,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 f-b141: one-session-idle-count-mispruned-tools (evidence+) attached (verifier b141, log 19233); statement unchanged
 - 2026-11-18 b147: trim-then-clear-old-tool-results and budgeted-summarizer-input (techniques) attached from the OpenClaw repo study; statement unchanged
 - 2026-11-18 b147: five-stage-compaction-by-fill, live-state-reminders-on-cadence, synthetic-result-for-lost-tool-call and per-tool-truncation-direction (techniques) attached from the OpenDev repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
