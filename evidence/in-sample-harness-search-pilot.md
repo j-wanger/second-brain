@@ -8,6 +8,8 @@ With one small model fixed, harness search moved the best score from 0.0 to 0.5 
 
 ## Sources
 - sources/repos/THU-Agent__continual-harness-evolution.md: Harbor Meta-Harness probe runs with gpt-5.4-nano; exploratory, no held-out set, no repeat counts
+- sources/repos/stanford-iris-lab__meta-harness.md: experimental/harbor_meta_harness/README.md, the original table; eval budget 8, best observed, scored on the tasks used during optimization
 
 ## History
 - 2026-11-17 b106: created from the continual-harness-evolution repo
+- 2026-11-18 b157: Sources line from the Meta-Harness repo study; statement unchanged

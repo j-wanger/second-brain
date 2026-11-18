@@ -27,6 +27,7 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - sources/repos/agentclientprotocol__agent-client-protocol.md: client tools run over the agent connection already authorized, since a separate listener or subprocess adds a communication path and makes isolation harder (unmeasured)
 - sources/repos/cyrusagents__cyrus.md: the changelog says subprocess credentials are scrubbed, but the session code overlays the full parent environment with the scrub flag off (the case to avoid, unmeasured)
 - sources/repos/omnara-ai__omnara.md: a subagent's config is copied from its parent with Git credentials, integration tools and interaction handlers removed, and spawning removed at the depth limit (unmeasured)
+- sources/repos/smol-machines__smolvm.md: the VM is only the boundary; every folder mounted, port opened, host allowed, and secret or SSH agent forwarded becomes something the workload can use, so give it only what it needs (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
@@ -47,3 +48,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b147: headless-run-loads-user-config attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b149: bounded-model-facade-for-extensions (technique) attached from the pi pod repo study; statement unchanged
+- 2026-11-18 b157: refined with the smolvm repo study; statement unchanged

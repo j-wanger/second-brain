@@ -36,6 +36,7 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - sources/repos/ShengranHu__ADAS.md: the meta agent writes each new agent as a Python forward() function from the scored archive, so prompts, control flow and tool use are searched together (unmeasured as a premise)
 - sources/repos/jennyzzt__dgm.md: an optional archive policy admits a child only if it scores at least the initial agent minus a 0.1 noise leeway; the default keeps every compiled child (unmeasured)
 - sources/repos/rsi-gear__gear.md: each candidate slot starts from the champion with probability 0.5, otherwise samples the archive's weights, with a resume-stable deterministic generator (unmeasured)
+- sources/repos/stanfordnlp__dspy.md: reflective search samples parents from the per-example Pareto frontier but returns the single highest-aggregate program; the frontier is for exploration, the aggregate for selection (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
@@ -97,3 +98,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 b127: batched-proposals-faster-and-better (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
+- 2026-11-18 b157: refined with the DSPy repo study; statement unchanged

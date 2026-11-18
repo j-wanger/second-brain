@@ -8,6 +8,8 @@ One harness-search iteration of 89 tasks with 2 trials each at concurrency 50 to
 
 ## Sources
 - sources/repos/THU-Agent__continual-harness-evolution.md: Meta-Harness Terminal-Bench 2 README, Opus 4.6; depends on API tier and key sharing; no count of timeout failures given
+- sources/repos/stanford-iris-lab__meta-harness.md: reference_examples/terminal_bench_2/README.md, the original statement; approximate, depends on API tier
 
 ## History
 - 2026-11-17 b106: created from the continual-harness-evolution repo
+- 2026-11-18 b157: Sources line from the Meta-Harness repo study; statement unchanged
