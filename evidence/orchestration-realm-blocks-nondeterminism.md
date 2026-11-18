@@ -8,8 +8,8 @@ Run orchestration or scoring scripts in a sandboxed realm where reading the cloc
 
 ## Sources
 - notes/items/gh-tintinweb-pi-subagents.md: workflow scripts run in a node:vm realm on a worker thread with Date.now, Math.random and eval throwing; the note proposes it as a determinism guard for a scoring runner
-- sources/repos/tintinweb__pi-subagents.md: src/workflow/worker-source.ts: vm with code generation off, Date.now and Math.random throw; the docs call it a determinism and accident boundary, not a defence against a hostile script
 
 ## History
 - 2026-11-16 b15: created from tintinweb/pi-subagents
 - 2026-11-18 b160: Sources line from the pi-subagents repo study; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21263): sources/repos/tintinweb__pi-subagents.md line removed: notes/items/gh-tintinweb-pi-subagents.md already cites the same vm realm; a second study of one repository is not a second source; statement unchanged

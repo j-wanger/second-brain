@@ -103,7 +103,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/stanford-iris-lab__meta-harness.md: the proposer agent is told it does not run benchmarks; it only writes candidate files, and the outer loop import-checks and scores each on validation (unmeasured)
 - sources/repos/tillmeier__claude-code-guardrails.md: with no independent reviewer backend the review command stops (exit 3, or 4 on backend failure) rather than let the author model review its own diff, which would read as an independent review (unmeasured)
 - sources/repos/trailofbits__skills.md: regression-hunt: one agent reproduces, a fresh one replays the unchanged proof of concept with the whole deployment package, a third adjudicates; validators check structure, people and agents the truth (unmeasured)
-- bound: sources/repos/veriker__relyable.md: where skills are cheaply self-vettable the outside admission gate was redundant, not harmful (authors' Exp 2, no numbers given)
 - sources/repos/vincentkoc__tokenjuice.md: a closeout review by a second model is advisory; each finding is verified against the real code path, fixed and re-reviewed until none is actionable, with no nested reviewers (unmeasured)
 - sources/repos/slopus__happy.md: unsupervised agent work keeps development, QA, review and process cleanup as explicit separate roles (unmeasured)
 
@@ -339,3 +338,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
 - 2026-11-18 f-b156: Implementations line from the Happy repo study (verifier b156, missed item): role separation; statement unchanged
 - 2026-11-18 f-b157: verifier b157 (log 20897): Meta-Harness repo line removed: the folded count line already holds notes/items/arxiv-org-abs-2603-28052.md (proposer never scores), the same system's same claim; a paper and its own repo are one source; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21505): sources/repos/veriker__relyable.md bound line removed: the Exp 2 limit is already in gated-skill-admission-held's statement, now attached as evidence-; one result is stored once; statement unchanged

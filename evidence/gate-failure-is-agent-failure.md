@@ -1,5 +1,6 @@
 ---
 name: A failing gate command turns the agent into a failed agent
+status: dropped
 kind: technique
 attached_to:
   - {to: grade-by-world-evidence, as: technique}
@@ -11,3 +12,4 @@ Attach a shell gate, such as the test command, to a workflow agent; a non-zero e
 
 ## History
 - 2026-11-18 b160: created from the pi-subagents repo study
+- 2026-11-18 f-b160: dropped (verifier b160, log 21264): gate-in-worktree-before-cleanup already rests on this repository's workflow gate on the same idea; a second study of one repository is not a second source

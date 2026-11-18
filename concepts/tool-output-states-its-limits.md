@@ -68,8 +68,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/openqodex__openqodex.md: code-graph context marks caller lists as floors and records every cut, such as 20 nearest kept of over 40 callers and a walk stopped at 200 symbols (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/03-local-judge.md; a small judge service keeps the head of over-long state and cuts the tail silently (the case to avoid), so each decision's state puts the decisive field first, locked by a test (unmeasured)
 - sources/repos/surge-ai__handbook.md: file reads are paged by byte offset with a 200_000-byte default limit, and the tool description says to pass a previous call's next_offset to continue (unmeasured)
-- sources/repos/vincentkoc__tokenjuice.md: the footer calling compacted output complete and authoritative, with no rerun or flag changes, is added only when output shrank and every step was authoritative (the case to avoid, unmeasured)
-- sources/repos/vincentkoc__tokenjuice.md: installed guidance tells the agent to trust compacted output and gives exactly one raw-rerun escape hatch; a doctor check flags guidance lacking it or still naming a second hatch (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -158,3 +156,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
 - 2026-11-18 b162: refined with a second tokenjuice note (escape-hatch guidance); statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21514): sources/repos/vincentkoc__tokenjuice.md line removed: the authoritative footer is already this idea's case-to-avoid line from notes/items/gh-vincentkoc-tokenjuice.md; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21515): sources/repos/vincentkoc__tokenjuice.md line removed: installed guidance telling the agent to trust compacted output is not tool output, and the idea already records this repository's authoritative stance as the case to avoid; statement unchanged

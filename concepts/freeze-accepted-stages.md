@@ -24,7 +24,6 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - sources/repos/Greenfuze__Spade.md: each phase's store is validated after the run and only that phase retries, up to 10 times, with the errors appended (unmeasured)
 - sources/repos/itsallcode__openfasttrace.md: each reverse-engineering phase runs its trace with an artifact-type whitelist, so it checks only that phase's links and later-phase gaps do not fail it (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: when only scoring failed, a retry restores the saved agent result and reruns scoring alone, so inference is not repeated (unmeasured)
-- sources/repos/veriker__admit-only-what-rederives.md: run_pipe.py generates each stage given only the stages already admitted, re-derives it on held-out inputs, rejects bare until admit or sub-budget, then freezes it
 - sources/repos/voidzero-dev__vite-plus.md: bug triage runs reproduce, diagnose, verify and fix as separate stages appending to one report; each is barred from the next one's work, and fix runs only when earlier stages support it (unmeasured)
 
 ## History
@@ -46,3 +45,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b162: refined with a second admit-only-what-rederives note; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21495): sources/repos/veriker__admit-only-what-rederives.md line removed: run_pipe.py is the same checkpointing arm the notes/items/gh-veriker-admit-only-what-rederives.md line already records; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged

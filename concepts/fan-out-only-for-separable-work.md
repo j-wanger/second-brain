@@ -65,6 +65,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/skillberry-ai__cap-evolve.md: SUBAGENT_PATTERNS.md: read-only diagnoser subagents on a cheaper model fan out per failure cluster; one writing proposer on a stronger model makes one edit per iteration so the diff stays attributable (unmeasured)
 - sources/repos/slopus__happy.md: docs/experimental/agents.md: manager and engineer agent definitions meant to build and test the product autonomously had not sped up development and were shelved (unmeasured)
 - bound: sources/repos/rsanayei__Sauron.md: delegating a long trace slice, a large read, to a sub-verifier in its own context brought no benefit on the evaluated long-horizon tasks, so it is switched off (unmeasured)
+- bound: sources/repos/trailofbits__skills.md: AGENTS.md: do not spawn subagents to verify or double-check your own work, or split one modest job across several, since each re-establishes context, re-explores and reports back (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -127,3 +128,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20391): a long trace slice is a large read handed to a sub-agent, which the statement names as a case where a sub-agent pays, and the source says it did not; rsanayei__Sauron line rewritten as a bound: line; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 f-b160: bounded with the trailofbits skills repo study (missed item, verifier b160): the source says not to spawn subagents to check your own work, while the idea lists independent checking as a reason to fan out; statement unchanged

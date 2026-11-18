@@ -69,7 +69,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/safety-research__impossiblebench.md: a porting bug kept agents from modifying tests on one split regardless of the test-access setting, silently voiding that condition until a user reported it (the case to avoid)
 - sources/repos/scaleapi__lhaw.md: when the simulated user's model call fails every retry, it tells the agent to proceed with a reasonable default, so an infrastructure failure becomes a user answer inside the measured trial (the case to avoid, unmeasured)
 - sources/repos/thomasjoshi__agents-never-forget.md: the README promises measured forgetting and transfer, but v1 passes the same results as both arguments, always 0, and v2 fills them with random numbers (the case to avoid)
-- sources/repos/voidzero-dev__vite-plus.md: a release skill resumes by auditing state from the earliest unfinished step, and checks its notes by diffing PR numbers, since a count hides one missing entry offset by one extra (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -303,3 +302,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 f-b154: Implementations line from the LHAW repo study, replacing the dropped technique simulator-retries-fit-tool-timeout (verifier b154, log 20495); statement unchanged
 - 2026-11-18 b159: Implementations line from the agents-never-forget repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 f-b162: verifier b162 (log 21542): sources/repos/voidzero-dev__vite-plus.md line removed: a release skill's notes check and its resume-by-audit step are neither scoring nor logging instruments of a run, so the line stretched the idea; no held idea is about verifying an agent's own produced output by set difference (store_gap); statement unchanged

@@ -52,9 +52,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/qybaihe__mu.md: kyrn/docs/features/permissions.md; a call whose input carries a credential value or a secret-shaped string always asks the user, with no judge and no session-wide allowance, and calls touching the agent's own settings folder are never judge-approved (unmeasured)
 - bound: sources/repos/smol-machines__smolvm.md: host-side substitution keeps the secret out of the guest, but an upstream can still return it in a response body; substitution is not data-loss prevention (the repo's own limit, unmeasured)
 - sources/repos/smol-machines__smolvm.md: a containment check that interpolated the secret into an exec command put it in the host console log, then found it in the machine record; the packet passes the value on stdin (the case to avoid, observed once)
-- sources/repos/superradcompany__microsandbox.md: repo study: the VM holds only a placeholder and the host swaps in the real value at the network boundary for allowed hosts; the docs warn the allowed endpoint still receives it (unmeasured)
 - bound: sources/repos/trailofbits__coop.md: docs/credential-proxy.md: a proxy-held key stops the agent reading a usable key, not its use of the credential during the session, egress to other hosts, or the key's full account scope
-- sources/repos/trailofbits__coop.md: coop-proxy/src/proxy.rs: the guest holds only a per-instance token that a host proxy checks in constant time, strips and replaces with the real key toward a fixed upstream (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -138,3 +136,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 b158: microsandbox repo-study line added; statement unchanged
 - 2026-11-18 b160: bound line from the trailofbits coop repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits coop repo study; credentials-held-by-proxy was at its body cap; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21304): sources/repos/trailofbits__coop.md line removed: credentials-held-by-proxy, the technique on this idea, already cites this repository's capability-token proxy; a full body cap is not a reason to store it twice; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 f-fix-b159: verifier b158 (log 20967), applied via verifier fix-b159: sources/repos/superradcompany__microsandbox.md line removed: the notes/items/gh-superradcompany-microsandbox.md line already holds the same repository's placeholder-key proxy; credentials-held-by-proxy is at its body cap so no Sources line is added there; statement unchanged

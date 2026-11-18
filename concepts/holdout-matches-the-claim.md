@@ -42,7 +42,6 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - sources/repos/proteus-evolve__Proteus.md: hidden evaluator scores never enter the agent's prompts but still drive outer-loop accept and reject (the case to avoid)
 - sources/repos/skillberry-ai__cap-evolve.md: docs/RESULTS.md reports 0.580 to 0.765 on 119 SWE-bench tasks with train equal to val and test, and itself marks the figures unconfirmed (the case to avoid)
 - sources/repos/searchsim-org__knowledge-triage-skill.md: a shipped memory-type classifier is scored only by cross-validation on its own training set while the skill claims it ties typing to live conversations, and the skill was not tested on live sessions (the case to avoid, unmeasured)
-- sources/repos/tranhuuhuy297__narc.md: docs/accuracy.md: all rules score 100.0% on 1419 author-written cases, which absorb reviewer-found false positives; the authors say it only shows the tool does what they expected (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -114,3 +113,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-18 f-b154: Implementations line from the knowledge-triage skill repo study, replacing the dropped finding memory-type-classifier-cv-on-own-data (verifier b154, log 20542); statement unchanged
 - 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21354): sources/repos/tranhuuhuy297__narc.md line removed: the 100.0%-on-1419-cases result set against real-history error is a measured result, now the finding author-corpus-perfect-real-history-not (evidence+); statement unchanged

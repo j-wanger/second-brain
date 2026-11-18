@@ -15,6 +15,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - learned-context-states-facts-not-advice
 - lesson-reach-needs-independent-cases
 - lesson-states-the-class-not-the-case
+- memory-never-recaptures-its-own-output
 - note-is-a-bet
 - obeyed-ban-hides-its-refutation
 - record-why-each-instruction-exists

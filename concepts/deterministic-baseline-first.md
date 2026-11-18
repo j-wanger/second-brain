@@ -96,7 +96,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/suzgunmirac__dynamic-cheatsheet.md: when the model ends a code block with a trigger phrase, the harness runs it with a 3 s timeout and feeds the result back, up to a depth cap with a last-round warning (unmeasured)
 - sources/repos/tanjalshukla__HedwigCLI.md: a paid adversarial-review call runs only on cheap triggers (new file, security-sensitive path, blast radius 4 or more, diff 80 or more lines); otherwise its score stays a neutral 0.5 (unmeasured)
 - sources/repos/pnpm__pnpm.md: an agent keeps its PR in draft until CI and its own review are clean, since bot reviewers run only on ready PRs and each miss there burns a review round (unmeasured)
-- sources/repos/trailofbits__skills.md: AGENTS.md: prompt scaffolding such as double-check your answer makes current models over-verify and do worse; put the check in make check or the validator, where it runs deterministically (unmeasured)
+- sources/repos/trailofbits__skills.md: AGENTS.md: put a check in make check or the validator, where it runs deterministically and cannot be talked out of firing, not in the prompt (unmeasured)
 - sources/repos/vincentkoc__tokenjuice.md: the spec prefers deterministic reducers over vague summaries for tool output and keeps raw output recoverable and inspectable (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: before the dependency-upgrade agent runs, a script computes the upstream CLI-help diff into a report and a boolean; the agent acts on the report only when the boolean is true (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: the CI agent prompt forbids background processes and sleep or ps polling, since each poll costs a model round-trip; long commands block in the foreground with a 30-minute timeout (unmeasured)
@@ -335,3 +335,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study (no polling); statement unchanged
 - 2026-11-18 f-b158: small-models-abstained-grounding-verifier-half detached (verifier b158, log 20960): it compares a code check with a statistical monitor, not with model judgment; statement unchanged
+- 2026-11-18 f-b160: verifier b160 (log 21320): the trailofbits skills line narrowed to its secondary point, the check placed in make check; the scaffolding-hurts-current-models claim moved to scaffolding-expires-with-the-model; statement unchanged

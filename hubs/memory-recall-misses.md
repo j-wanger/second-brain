@@ -14,6 +14,7 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 - hybrid-retrieval
 - memory-can-raise-task-outcomes
 - memory-index-retrieve-read
+- memory-store-outlives-the-harness
 - memory-timing-schedule
 - reading-is-a-stage
 - retrieve-by-current-step

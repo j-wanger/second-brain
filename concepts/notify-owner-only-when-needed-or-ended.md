@@ -27,7 +27,6 @@ An unattended agent should push to its owner only when it needs them or has ende
 - sources/repos/asheshgoplani__agent-deck.md: a supervisor's replies are parsed by tier: NEED or urgent lines reach the user now and are retired after 3 unanswered cycles, info lines go to a digest, status lines stay local (unmeasured)
 - sources/repos/githubnext__gh-cao.md: an efficiency agent may file an issue only for a recommendation with a conservative expected gain of at least 10 percent and a named verification metric; otherwise noop, never a routine or healthy-status report (unmeasured)
 - sources/repos/tiann__hapi.md: an opt-in contract has each agent end its final answer with one status line (done, blocked, needs_review, needs_decision, failed, stalled) for notification triage (unmeasured)
-- sources/repos/tiann__hapi.md: repo study: permission requests go from the CLI to the hub, on to the user's remote client, and the decision comes back the same way (unmeasured)
 
 ## History
 - 2026-11-16 f-b45: created (verifier b45, missed, logs 6629 and 6630): the resolver's store_gap said no idea covers when an unattended agent interrupts its owner, which makes it new; placed in missing-information as the closest hub; hub proposal owner-attention-misspent written
@@ -48,3 +47,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the HAPI repo study; statement unchanged
 - 2026-11-18 b159: second Implementations line from the HAPI repo study; statement unchanged
+- 2026-11-18 f-b159: verifier b159 (log 21227): sources/repos/tiann__hapi.md permission-relay line removed: relaying prompts and approvals to a remote client is remote control, not a rule on when to notify (verifier b69 log 10694, removed in f-b69 log 11474); statement unchanged
