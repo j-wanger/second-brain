@@ -75,7 +75,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - bound: sources/repos/nicobailon__pi-subagents.md: hard tool-call or token caps are advised against on mutation-capable children, since counts do not show whether work is safe to hand off; caps stay for read-only agents (unmeasured)
 - sources/repos/preferencemodel__terminal-bench-4-karotte-port.md: each task declares CPU, memory and disk; the agent gets the task's memory minus 1 GiB kept for the harness, enforced by a watchdog on docker and podman (unmeasured)
 - sources/repos/prime-radiant-inc__shepherd-pr.md: the skill bundles bounded watch and settle tools and forbids agent-written polling loops, which multiply requests, hide failures and outlive their round (unmeasured)
-- sources/repos/razzant__ouroboros.md: BIBLE.md; the owner's panic stop sits outside the agent's principle hierarchy, and no agent code, tool, prompt or argument may delay or circumvent it (unmeasured)
+- sources/repos/rsi-gear__gear.md: a runner that cannot pre-reserve quota before every call refuses a hard token or dollar budget rather than treat after-the-fact counts as a hard limit, and keeps token totals null when any turn is incomplete (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -221,3 +221,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b149: refined with the shepherd-pr repo study; bounded-watch-batch-exits-on-change (technique) attached; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 f-b149: overlaps relation to bound-helper-process-footprint (verifier b149, log 19951); bound-language-server-footprint (technique) moved there; statement unchanged
+- 2026-11-18 f-b151: verifier b151 (log 20221): the Ouroboros paper note line already holds this system's supervisor-level stop held outside the agent; razzant__ouroboros line removed; statement unchanged
+- 2026-11-18 f-b153: Implementations line from the Gear repo study (verifier b153 missed items, one of them on log 20411): the runner's refusal to claim a hard budget it cannot pre-reserve was dropped at ingest; statement unchanged

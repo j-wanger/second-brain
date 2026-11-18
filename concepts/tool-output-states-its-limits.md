@@ -67,8 +67,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/omnara-ai__omnara.md: command results keep the first 2 KiB and the end within 16 KiB, with byte offsets of the omitted span that a process-read tool can page (unmeasured)
 - sources/repos/openqodex__openqodex.md: code-graph context marks caller lists as floors and records every cut, such as 20 nearest kept of over 40 callers and a walk stopped at 200 symbols (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/03-local-judge.md; a small judge service keeps the head of over-long state and cuts the tail silently (the case to avoid), so each decision's state puts the decisive field first, locked by a test (unmeasured)
-- sources/repos/rtk-ai__rtk.md: an awareness prompt says condensed output is complete and truncated results state their own recovery path; bypass only when output is empty, contradicts its exit code or is garbled (unmeasured)
-- sources/repos/saphan-ai__proven.md: a reviewer's Unrun section lists what it could not execute and why, which one agent called the most useful part of a review (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -150,3 +148,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b152: cap-printed-not-examined and lossy-transform-declaration-lint (techniques) and caveat-block-cut-false-greens (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20419): a second study of one repository is not a second source (verifier precedent, f-b144); the same awareness note is already held from notes/items/gh-rtk-ai-rtk.md (on derived-knowledge-checkable-against-origin, framed as the case to avoid); if this idea is its better home, move that entry rather than add a second, opposite-framed one; rtk-ai__rtk line removed; statement unchanged
+- 2026-11-18 f-b154: verifier b154 (log 20459): the Unrun section is the same 'could not run, with the reason' outcome as item 18's first half, already on grader-surfaces-uncertainty (which also holds the SPACE line that an agent review states its coverage gaps); one item, one outcome; saphan-ai__proven line removed; statement unchanged

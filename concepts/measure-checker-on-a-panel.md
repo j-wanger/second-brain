@@ -82,7 +82,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/jeduden__mdsmith.md: a skill eval grades a findings file mechanically and requires a complacent negative fixture, one that sees the sink but rates it info, to fail the rubric, proving the grader rejects wrong output (unmeasured)
 - sources/repos/kodustech__kodus-ai.md: eval cases come in must-act and must-not pairs, and a deliberate break must turn the eval red before it merges (unmeasured)
 - sources/repos/mizchi__mutator.md: a mutation tool gives the test-writing agent undetected mutants as its target, not coverage, since a test that runs code without asserting kills nothing (unmeasured)
-- sources/repos/reSHARMA__ContextCov.md: repo study: model-written checks are accepted once they parse and dry-run on empty input, with one regeneration from the error (the case to avoid)
+- sources/repos/saphan-ai__proven.md: a reviewer proves a 'this protection does not protect' finding by reverting or altering exactly one changed production line of the diff and showing which test notices; if none does, the green suite itself proves the finding (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -321,3 +321,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-18 b149: public-pair-table-passed-held-out (evidence+) attached from the benchmark-test-weakening repo study; statement unchanged
 - 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
 - 2026-11-18 b152: draft-check-run-on-real-repo (technique) attached from the ContextCov repo study; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20264): the same repository's same claim is already cited on this item: the +6 line already lists notes/items/gh-resharma-contextcov.md and the paper (checks validated only by not crashing; avoid); reSHARMA__ContextCov line removed; statement unchanged
+- 2026-11-18 f-b154: Implementations line from the proven repo study (verifier b154 missed item): mutating the diff's own lines to test whether the suite notices was not stored anywhere; statement unchanged

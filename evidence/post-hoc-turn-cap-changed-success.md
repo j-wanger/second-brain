@@ -8,8 +8,8 @@ Truncating one harness's trials at 100 calls after the fact changed its success 
 
 ## Sources
 - notes/items/harnesstax-github-io.md: the note's check of the HarnessTax data
-- sources/repos/rbartoli__harnesstax-replication.md: data/stage4/summary.md; all six truncated trials were solved on the full run
 
 ## History
 - 2026-11-16 b32: created from HarnessTax
 - 2026-11-18 b151: Sources line from the harnesstax-replication repo study; statement unchanged
+- 2026-11-18 f-b151: verifier b151 (log 20253): the harnesstax-github-io note line already sources this 82.2% to 76.7% result from the same data; rbartoli__harnesstax-replication line removed; statement unchanged

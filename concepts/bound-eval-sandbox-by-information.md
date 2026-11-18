@@ -55,6 +55,7 @@ Applied to the eval environment: decide what information the question permits an
 - sources/repos/perplexityai__SPACE.md: SPACE's slop-score method rests on three isolation rules: implementing agents never see the original diff, reviewers never see which candidate is which, and judge models never see the numbers (unmeasured)
 - sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/METHODOLOGY.md and terminal_bench/README.md; future git history is stripped from task images, and web and browser tools stay off for leaderboard runs, the tool policy, not the network, keeping the solver off the fix (unmeasured)
 - bound: sources/repos/razzant__ouroboros.md: devtools/benchmarks/gaia/README_harness_compare.md; when the task needs the web, egress is not cut and honesty is checked after the run by an anti-lookup instruction and a rule plus judge trace scan
+- sources/repos/scaleapi__SWE-Atlas.md: test-writing and refactoring runs reach only an allowlist of package registries and language toolchains plus the agent's API host, and the harness disables one agent's web search and fetch tools, so reference solutions cannot be looked up (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -151,3 +152,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b152: hosted-connector-leaked-review-answers (evidence+) attached from the ReviewBench repo study; statement unchanged
+- 2026-11-18 f-b154: Implementations line from the SWE Atlas repo study, moved from phase-scoped-network (verifier b154, log 20476); statement unchanged

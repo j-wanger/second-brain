@@ -11,7 +11,6 @@ For an interval on an aggregate score, resample runs with replacement inside eac
 - notes/items/gh-google-research-rliable.md: StratifiedBootstrap draws runs per task column; task_bootstrap=True also resamples tasks; the note keeps an exact sign test for selection
 - notes/items/gh-metr-eval-analysis-public.md: with only 3 top-level modules, fix them as strata and resample within each (inferred)
 - sources/repos/SprocketLab__librarydesignbench.md: uncertainty.py treats each task as a fixed stratum and each library run as a replicate, so the interval covers reruns of this benchmark, not new tasks
-- sources/repos/rohithreddybc__agentstats.md: fixed-task versus task-population estimands
 
 ## History
 - 2026-11-16 b15: created from Deep RL at the Edge of the Statistical Precipice
@@ -21,3 +20,4 @@ For an interval on an aggregate score, resample runs with replacement inside eac
 - 2026-11-17 f-b106: Sources line from the S1-Arena repo study, split off rescore-on-common-answered-subset (verifier b106, log 15195)
 - 2026-11-17 f-fix-b107: S1-Arena Sources line removed (verifier fix-b107, log 15724): it resamples items, not repeated runs, which this technique names as a different question; held as an Implementations line on small-gaps-need-intervals; earlier History line kept
 - 2026-11-18 b153: Sources line from the agentstats repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20367): a second study of one repository is not a second source (verifier precedent, f-b144); the store already holds this repository's estimand split from notes/items/gh-rohithreddybc-agentstats.md on holdout-matches-the-claim, and the fixed_tasks scheme itself is now the separate technique residual-bootstrap-within-cell; rohithreddybc__agentstats line removed; statement unchanged

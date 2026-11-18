@@ -21,7 +21,6 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - sources/repos/algorithmicsuperintelligence__openevolve.md: the repo study: cascade evaluation stops scoring a candidate at the first stage threshold it misses (defaults 0.5, 0.75, 0.9)
 - sources/repos/gepa-ai__gepa.md: a proposal must strictly beat the parent's minibatch sum before a full validation run, and parents already perfect on the minibatch are skipped (unmeasured)
 - sources/repos/jennyzzt__dgm.md: second repo study: a self-modified agent moves from the small to the medium task subset only if it resolves at least 0.4 of the small set
-- sources/repos/rsi-gear__gear.md: promotion widths 2 then 1 across local, bridge and full scopes; 170 executions per 4-candidate batch at 100 tasks
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -41,3 +40,4 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged
 - 2026-11-17 b133: Sources line from the DGM repo study; statement unchanged
 - 2026-11-18 b153: Sources line from the Gear repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20399): a second study of one repository is not a second source (verifier precedent, f-b144); Gear's local, 40% bridge and full stages are already cited; rsi-gear__gear line removed; statement unchanged

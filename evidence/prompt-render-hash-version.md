@@ -8,8 +8,8 @@ Give every prompt a version and record a hash of its rendered output in fixtures
 
 ## Sources
 - sources/repos/navels__neal.md: docs/prompt-evals.md and test/prompt-render-integrity.test.ts; recall matches by file only; unmeasured
-- sources/repos/qybaihe__mu.md: .pi/skills/agent-experience.md; golden files of the main model's surface and of the judge's requests are diffed on each change, and a changed judge request needs a new version or the test fails
 
 ## History
 - 2026-11-18 b143: created from the neal repo study
 - 2026-11-18 b151: Sources line from the mu repo study; statement unchanged
+- 2026-11-18 f-b151: verifier b151 (log 20193): the same mu golden-file rule is already held on prompts-immutable-by-name ('mu's golden files generated from fixed inputs fail a test on any wording or policy change until the spec version is bumped'), which was not among candidates_checked; a second study of one repository is not a second source; qybaihe__mu line removed; statement unchanged

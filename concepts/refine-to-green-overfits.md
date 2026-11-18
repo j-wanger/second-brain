@@ -31,7 +31,6 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - sources/repos/ace-agent__ace.md: on a wrong answer ACE runs up to 3 reflect-and-regenerate rounds against the ground truth, stopping at the first correct answer (the case to avoid, unmeasured)
 - sources/repos/osf__tgen-e3jy6.md: TGen shows the generator tests as a specification check and tells it not to write code to satisfy them, to curb test overfitting (unmeasured)
 - sources/repos/perplexityai__SPACE.md: backtesting a review skill records expected findings apart from reviewer output and labels examples used to revise the skill as regression cases, not evidence on unseen changes (unmeasured)
-- sources/repos/saphan-ai__proven.md: a shake-out checklist for a new coding-agent backend probes on purpose whether a test author makes an expected-failing test pass instead of leaving the failure (unmeasured)
 
 ## History
 - 2026-11-16 b13: created from the SWE-bench test-overfitting study, as a child of self-correction-needs-external-signal (adds that the signal used to stop the loop cannot also judge it)
@@ -72,3 +71,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-18 b148: Implementations line from the TGen OSF archive; statement unchanged
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
+- 2026-11-18 f-b154: verifier b154 (log 20468): a test author repairing an expected-failing test until it passes is what checker-sees-intent-not-code names, not a revise-until-green loop overfitting hidden tests; saphan-ai__proven line moved there; statement unchanged

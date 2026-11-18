@@ -28,6 +28,7 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - sources/repos/basicmachines-co__basic-memory.md: memory defrag resolves a contradiction only when a source dates the change, records changed facts as closed validity ranges, and leaves deletions and merges proposed unless told (unmeasured)
 - sources/repos/getzep__graphiti.md: the contradiction prompt forbids marking a fact contradicted unless the new fact explicitly makes it false, never from recency, dates or status-update headings alone (unmeasured)
 - sources/repos/getzep__graphiti.md: a planned or promised future fact is valid from the statement's reference time, and a soft deadline is not an invalidation time (unmeasured)
+- sources/repos/rsi-gear__gear.md: evolved workflow guidance reconciles instructions by authority, applicability, effective date and explicit supersession, so a newer message does not automatically override the controlling procedure or user constraints (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
@@ -55,3 +56,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-17 b132: single-valued-slot-blocks-weak-overwrite (technique) attached from the STALE repository; statement unchanged
 - 2026-11-17 b132: supersede-only-on-shared-identifier (technique) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b132: similarity-matchers-missed-reversals (evidence+) attached from the dokimi repository; statement unchanged
+- 2026-11-18 f-b153: Implementations line from the Gear repo study (verifier b153 missed item): the source states the newest-wins limit this idea holds; only the readback part had been logged; statement unchanged

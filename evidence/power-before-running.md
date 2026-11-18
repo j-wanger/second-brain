@@ -14,7 +14,6 @@ From one pilot run with many repeats, split variance into spread across items an
 - notes/items/gh-rohithreddybc-agentstats.md: runs_needed; MDE as a design property only, never a post-hoc verdict
 - notes/items/arxiv-org-abs-2103-03098.md: Noether's formula: 29 pairs at gamma 0.75; P(A > B) below 0.6 needs over 500
 - sources/repos/ASSERT-KTH__vestige.md: power_analysis.py
-- sources/repos/rohithreddybc__agentstats.md: runs_needed returns the fewest runs per task whose design detectable effect fits the gap, and none when task-level variance means more tasks, not runs, are needed
 
 ## History
 - 2026-11-16 b4: created from Adding Error Bars to Evals
@@ -25,3 +24,4 @@ From one pilot run with many repeats, split variance into spread across items an
 - 2026-11-16 m-b23: trimmed after merging parallel lanes; 0 lines counted; three Sources lines shortened
 - 2026-11-17 b86: Sources line from the vestige repo
 - 2026-11-18 b153: Sources line from the agentstats repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20369): a second study of one repository is not a second source (verifier precedent, f-b144); runs_needed is already cited; rohithreddybc__agentstats line removed; statement unchanged

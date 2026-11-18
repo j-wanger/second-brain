@@ -8,8 +8,8 @@ Split each cell's runs into two disjoint halves, rank systems on each half, and 
 
 ## Sources
 - notes/items/gh-rohithreddybc-agentstats.md: agentstats' rerun_agreement in ranking.py
-- sources/repos/rohithreddybc__agentstats.md: rerun agreement from two disjoint run sets per cell; the README warns that bootstrap-versus-full-data rank stability is no measure of rerun agreement
 
 ## History
 - 2026-11-16 b23: created from agentstats
 - 2026-11-18 b153: Sources line from the agentstats repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20372): a second study of one repository is not a second source (verifier precedent, f-b144); rerun_agreement in ranking.py is already cited, and the README warning is already its own finding bootstrap-rank-stability-biased; rohithreddybc__agentstats line removed; statement unchanged

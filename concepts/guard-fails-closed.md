@@ -110,7 +110,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/nanocoai__nanoclaw.md: a human approval held by the credential gateway expires on deadline, and every failure path denies; none approves on error (unmeasured)
 - bound: sources/repos/nanocoai__nanoclaw.md: closing session admission on a credential-gateway outage must not be terminal: a host that stays up but never spawns drops every message with only a log line, worse than crashing (unmeasured)
 - sources/repos/nizos__tdd-guard.md: the edit judge's response format returns allow when information is insufficient to decide (the case to avoid; unmeasured)
-- sources/repos/reSHARMA__ContextCov.md: repo study: the command shim allows every command when no check database exists, and generated checks run by exec in the user's own process (the case to avoid)
 - sources/repos/ricodoco__Governance-Agents.md: repo study: the action gate denies on any exception, denies an item or quantity other than the principal's structured request, and denies a cited approval id where none is needed (unmeasured)
 - sources/repos/searchsim-org__knowledge-triage-skill.md: if the rule-extraction model is unavailable, the hook writes nothing rather than fall back to keyword guessing that would fill the rules file with noise (unmeasured)
 - sources/repos/prateekmedia__pi-hooks.md: a bash permission classifier forces the highest level for command or process substitution and pipes into an interpreter, since it cannot classify the embedded commands (unmeasured)
@@ -331,3 +330,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the knowledge-triage skill repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19952): prateekmedia__pi-hooks line moved here from unparsed-command-fails-closed; pi-hooks has a level classifier with no operand grammar; commands it cannot read get the strictest level, an instance of a guard that cannot check blocking; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20268): the same repository's same claim is already cited on this item: the +5 line already holds notes/items/gh-resharma-contextcov.md (command, reviewer and graph checks pass on their own errors; avoid); the in-process exec is not a guard's handling of its own failure; reSHARMA__ContextCov line removed; statement unchanged

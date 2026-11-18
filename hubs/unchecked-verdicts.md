@@ -54,6 +54,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - revise-self-tests-or-code
 - run-the-change-to-verify
 - scope-model-reviewer-to-narrow-checks
+- security-review-asks-for-proof-not-attack
 - self-correction-needs-external-signal
 - show-machine-fix-to-who-acts
 - small-diffs-for-review

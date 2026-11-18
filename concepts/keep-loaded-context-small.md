@@ -104,7 +104,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/openai__openai-agents-python.md: sandbox guidance keeps instructions to stable role, workflow rules and success criteria; one-off task specs and reference material go to workspace files, and tool docs the harness injects are not restated (unmeasured)
 - sources/repos/pepealonso95__TDAD.md: TDAD's authors conclude agent tools should favour information density over procedural completeness: short facts, such as which tests are at risk, beat verbose workflow text in a small model's window
 - sources/repos/qybaihe__mu.md: .pi/skills/agent-experience.md; every tool description and prompt line is paid in every request, so rare tools are found on demand; fewer characters count only if the model does not then re-read more (unmeasured)
-- sources/repos/reSHARMA__ContextCov.md: repo study: each instruction section is rewritten by a model into one self-contained rule from its heading path and leaf text, falling back to the raw text (untested as a smaller loaded form)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -342,3 +341,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b152: warn-peak-load-share-of-window (technique) attached from the harness-eval repo study; statement unchanged
 - 2026-11-18 b152: print-only-failed-checks-filtered (technique) attached from the Renovate repo study; statement unchanged
 - 2026-11-18 b152: narrow-queries-cut-observation-tokens and mcp-definition-tax-cut (evidence+) attached from the Reticle repo study; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20262): the same repository's same claim is already cited on this item: notes/items/gh-resharma-contextcov.md already records the per-segment model rewrite as an untested smaller form; reSHARMA__ContextCov line removed; statement unchanged

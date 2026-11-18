@@ -67,7 +67,6 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/manaflow-ai__cmux.md: an agent review verdict counts only as a receipt naming the full head SHA; a later BLOCK beats an earlier SHIP; a high-risk PR needs a fresh verdict, not one carried across a base merge (unmeasured)
 - sources/repos/openqodex__openqodex.md: an auto-approve rule naming a tool server only by name is unsafe, since repository config can register another server under it; the installer pre-approves exact review command lines instead (unmeasured)
 - sources/repos/pnpm__pnpm.md: a review round counts as finished only when every reviewer's summary names the head commit, since green checks and no comments look the same as a round not started (unmeasured)
-- sources/repos/rladr-org__reviewer-agent.md: the commit hook records git's write-tree digest of the staged set before review and compares it just before committing; an empty digest fails closed
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -172,3 +171,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 b149: review-currency-by-reviewed-sha (technique) and all-rollup-entries-wedged-green-head (evidence+) attached from the shepherd-pr repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the reviewer-agent repo study
 - 2026-11-18 f-b148: verifier b148 (log 19806): the earlier Machinist note's line already carries this same head-SHA review block, so one repository was counted twice; owainlewis__machinist line removed; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20348): a second study of one repository is not a second source (verifier precedent, f-b144); the idea already holds this repo's staged-tree hash check; rladr-org__reviewer-agent line removed; statement unchanged

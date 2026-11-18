@@ -65,8 +65,6 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/mandel-macaque__memento.md: a CI audit lists commits in a range with no session note, checks each note's provider and session ID markers, and in strict mode fails on malformed notes (unmeasured)
 - sources/repos/open-telemetry__semantic-conventions-genai.md: an evaluation result (evaluator, score, label, explanation) is recorded as an event parented to the span of the operation it evaluated, or carries that operation's response ID (unmeasured)
 - sources/repos/openai__skills.md: a threat-modeling skill requires every architectural claim in its report to carry at least one evidence anchor naming a repository path (unmeasured)
-- sources/repos/re-cinq__shift-log.md: repo study: the conversation that produced each commit is kept on that commit, so reviewers see how and why it was made and a resume command restarts the session from it (unmeasured)
-- sources/repos/rsi-gear__gear.md: raw experiment records stay the source of truth and bounded experience cards are derived from them, instead of the optimizing agent rewriting one global memory file (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -171,3 +169,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b152: refined with the shift-log repo study; statement unchanged
 - 2026-11-18 b152: transcript-note-on-commit (technique) attached from the shift-log repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20255): the same repository's same claim is already cited on this item: notes/items/gh-re-cinq-shift-log.md already records the conversation kept on its commit; the git-notes mechanism is now also the technique transcript-note-on-commit; re-cinq__shift-log line removed; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20396): the source's point is deriving from raw records instead of an agent maintaining one memory file, and it does not say the cards point back to their records; rsi-gear__gear line moved to derive-from-raw-not-prior-summaries; statement unchanged

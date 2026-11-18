@@ -62,7 +62,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/opendev-to__opendev.md: the subagent guide asks for parallel subagents in one response with non-overlapping tasks, rules out subagents for work of 1-2 tool calls, and merges results by topic (unmeasured)
 - sources/repos/parcadei__Continuous-Claude-v3.md: pulling a sub-agent's full transcript (70k+ tokens) into the main context is banned, though two skills disagree on the fix: file-based coordination or a synchronous summary return (unmeasured)
 - sources/repos/parcadei__Continuous-Claude-v3.md: the main context only coordinates: reading 3+ files, research, implementation and test runs go to sub-agents; 1-2 file lookups, or work where latency matters, stay in the main context (unmeasured)
-- sources/repos/rsanayei__Sauron.md: delegating a long trace slice to a sub-verifier in its own context is built but switched off, since evaluated long-horizon tasks did not benefit (unmeasured)
+- bound: sources/repos/rsanayei__Sauron.md: delegating a long trace slice, a large read, to a sub-verifier in its own context brought no benefit on the evaluated long-horizon tasks, so it is switched off (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -121,3 +121,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20391): a long trace slice is a large read handed to a sub-agent, which the statement names as a case where a sub-agent pays, and the source says it did not; rsanayei__Sauron line rewritten as a bound: line; statement unchanged

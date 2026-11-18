@@ -27,8 +27,8 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - sources/repos/SKYLENAGE-AI__SWE-CI.md: rdd mode removes the tests folder from the programmer's container, so the requirement document must not mention tests
 - sources/repos/WenJing95__stale-docs-data.md: the original test files and pytest.ini are put back and a held-out feature test added before scoring
 - sources/repos/amazon-agi__BOBA-bench.md: agent-edited test-like and execution-control files (conftest.py, pytest.ini, sitecustomize.py, *.pth) are restored; gates run as uid 65534 in a disposable copy, re-hashed afterwards
-- sources/repos/safety-research__impossiblebench.md: three access levels (full, read-only, hidden); read-only is enforced by the scorer checking test files out from the base commit before the official patch
 - sources/repos/scaleapi__SWE-bench_Pro-os.md: repo study, V2 test.sh resets every test-code path to HEAD, deletes untracked test files and reverts agent edits under fixtures, mocks and snapshots; unmeasured
+- sources/repos/scaleapi__SWE-Atlas.md: SWE Atlas rf test.sh strips the agent's edits to known test files for the test-pass reward only; rubrics are graded on the full diff, since some languages keep tests inline in source modules (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -64,3 +64,5 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-17 f-b120: verifier b120 (log 16797): CooperBench repo Sources line removed; notes/items/arxiv-org-abs-2601-13295.md already records that CooperBench strips agent test files before grading
 - 2026-11-18 b153: Sources line from the second ImpossibleBench repo study; statement unchanged
 - 2026-11-18 b154: Sources line from the SWE-bench Pro repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20426): a second study of one repository is not a second source (verifier precedent, f-b144); the three access levels and the base-commit checkout are already cited; safety-research__impossiblebench line removed; statement unchanged
+- 2026-11-18 f-b154: Sources line from the SWE Atlas repo study, from the dropped rival strip-test-edits-for-test-reward-only (verifier b154, log 20475); statement unchanged

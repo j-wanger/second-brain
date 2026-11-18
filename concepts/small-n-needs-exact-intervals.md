@@ -15,7 +15,6 @@ Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 stan
 - notes/items/gh-anthropics-skills.md: skill-creator reports mean and standard deviation over a few runs with no significance test; with 3 runs and pass rates near 0 or 1 this misleads (the note's judgment; the case to avoid)
 - notes/items/gh-mohsenhariri-scorio.md: scorio's Bayes@N adds a Dirichlet(+1) pseudo-count per question and gives posterior mean and sigma in closed form; the note warns the uniform prior shrinks scores toward the middle at small N, so report raw counts beside it (unmeasured)
 - notes/items/gh-sambowyer-bayes-evals.md: bayes_evals, the companion library to Bowyer et al., gives closed-form Beta(k+1, n-k+1) intervals and Bayesian paired comparisons for small binary eval tables
-- sources/repos/sambowyer__bayes_evals.md: the README presents the library as implementing a position paper against CLT error bars on evals under a few hundred datapoints (unmeasured here)
 
 ## History
 - 2026-11-16 b16: created from Bowyer et al. on small-eval error bars, as a child of small-gaps-need-intervals: it adds that the common interval itself fails at small N
@@ -25,3 +24,4 @@ Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 stan
 - 2026-11-17 b68: refined with scorio; statement unchanged
 - 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
 - 2026-11-18 b153: Implementations line from the bayes_evals repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20431): a second study of one repository is not a second source (verifier precedent, f-b144); the idea already holds bayes_evals as the companion library to Bowyer et al; sambowyer__bayes_evals line removed; statement unchanged

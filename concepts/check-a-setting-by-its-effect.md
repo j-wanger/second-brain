@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:
+  - {to: learn-provider-limits-from-responses, type: overlaps, why: "shared: a declared value is checked against observed behaviour; differs: there any setting is checked by the behaviour it changes, here a provider's limit is learned continually from accepted and refused requests"}
   - {to: check-ranking-by-order, type: overlaps, why: "shared: a configured value can be accepted and still change nothing that matters; differs: that one is ranking weights checked by result order, this one any setting"}
   - {to: check-agent-config-in-code, type: overlaps, why: "shared: an agent's setup can be silently unwired; differs: that one catches malformed configuration by form, this one a well-formed setting with no effect"}
 ---
@@ -33,3 +34,4 @@ A well-formed setting can have no effect, for example an off switch wired as one
 - 2026-11-17 f-m-b95: trim repaired (verifier m-b95, log 14331): the ccpocket line again says 'the agent's own permission rules' and that doc facts and locally verified facts are reported apart; the Self-HPO line again rests on the proposer prompt's warning; room found by cutting phrasing (Skill-Use-Bench's 'so consensus has no effect', Self-HPO's 'so the audit can silently see no change'), not claims; statement unchanged
 - 2026-11-18 b147: sandbox-flags-weaker-than-named attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b149: pr-skill-no-gain-over-compliant-control (evidence+) attached from the shepherd-pr repo study; statement unchanged
+- 2026-11-18 f-b151: overlaps relation to the new idea learn-provider-limits-from-responses (verifier b151, log 20214); statement unchanged
