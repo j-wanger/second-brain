@@ -21,6 +21,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: evaluation started with about 20 real queries because early effect sizes were large (unmeasured)
 - notes/items/arxiv-org-abs-2602-16763.md: the saturation study recommends larger or harder sets, per-subskill results and confidence intervals, rotating hidden subsets or refreshing pools, and retirement criteria written at design time (unmeasured)
 - sources/repos/Arize-ai__phoenix.md: the phoenix-evals anti-patterns list keeps capability evals at 50-80% pass, since a 100% pass rate gives no signal (unmeasured)
+- sources/repos/allenai__signal-and-noise.md: signal is the largest pairwise gap over the mean score, noise one model's checkpoint spread over its mean, taken from the final 30 (or 5 per mix) checkpoints; a config pins the high-ratio subtasks it keeps (unmeasured here)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -43,3 +44,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 f-b76: saturation-bins-unstable detached and dropped (verifier b76, log 11721); statement unchanged
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 b95: calibrate-tasks-to-solver-band (technique) attached from the Reef repo study; statement unchanged
+- 2026-11-17 b112: refined with the signal-and-noise repo study; statement unchanged

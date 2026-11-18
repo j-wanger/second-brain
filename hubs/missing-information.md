@@ -16,6 +16,7 @@ When the information an agent needs was never given or the request is ambiguous,
 - finish-unblocked-work-before-asking
 - give-the-located-target
 - handoff-keeps-words-loses-force
+- keep-agent-operated-processes-as-code
 - missing-fact-value-decays
 - notify-owner-only-when-needed-or-ended
 - prompt-makes-asking-expected

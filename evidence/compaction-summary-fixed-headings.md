@@ -13,6 +13,7 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - sources/repos/Arize-ai__phoenix.md: compaction forces a checkpoint tool call with fixed fields (objectives, constraints, decisions, active work, blockers, next steps, exact identifiers), updating the earlier checkpoint; history reloads from the latest one
 - sources/repos/HKUDS__nanobot.md: consolidator_archive.md keeps objective, status, results, blockers, next action and exact identifiers; other facts must pass four SNIP tests
 - sources/repos/JetBrains-Research__the-complexity-trap.md: summarizer tracks completed, pending, current state, code state, tests; unmeasured
+- sources/repos/alibaba__open-code-review.md: review-agent compression prompt with five fixed parts (confirmed issues, tool conclusions, completed, pending, current focus), file paths only
 
 ## History
 - 2026-11-16 b37: created from Omnara
@@ -20,3 +21,4 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - 2026-11-17 b88: Sources line from the Phoenix repo; statement unchanged
 - 2026-11-17 b94: Sources line from the nanobot repo note
 - 2026-11-17 b96: Sources line from the complexity-trap repo
+- 2026-11-17 b112: Sources line from the open-code-review repo study

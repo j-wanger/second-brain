@@ -52,6 +52,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/ZJU-ACES-ISE__chatunitest-core.md: compile and run each generated test, return compiler or runtime errors for repair, up to 5 rounds per attempt and 5 independent attempts per method by default (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: evaluator stderr, warnings and model feedback return to the next generation's prompt as artifacts, each cut at 20KB after a regex secret-redaction filter (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: the kernel example's analysis: a model can act on 'this kernel is 15% slower than baseline' but not on 'combined_score = 2.96' (unmeasured beyond the findings)
+- sources/repos/alibaba__open-code-review.md: skill tells the calling agent to write review output to a file and read it in full, since piping through tail or head drops earlier comments (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -165,3 +166,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 f-b104: SWE-ReX repo line removed (verifier b104, log 14942): re-raising the sandbox's exception class is remote error plumbing for the programmer, not a check telling the agent which case failed; signed-off statement unchanged
 - 2026-11-17 b111: refined with the OpenEvolve repo study; statement unchanged
 - 2026-11-17 b111: second OpenEvolve line (actionable over aggregate metrics); statement unchanged
+- 2026-11-17 b112: refined with the open-code-review repo study; statement unchanged

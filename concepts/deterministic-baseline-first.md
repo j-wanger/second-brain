@@ -62,6 +62,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/YeranG30__alignment-decay.md: TASEF scores 8 session rules with one string or regex check each, with no model judge (unmeasured)
 - sources/repos/aerovato__operator-memory.md: deterministic setup work lives in a CLI helper whose output is the agent's context; judgment work lives in phased guides the helper emits (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: validity windows record only when the store learned or replaced a fact; model-extracted world-time validity was rejected as trusting a model to date facts (unmeasured)
+- sources/repos/alibaba__open-code-review.md: code owns file selection, rule resolution and comment location after pure-model reviewers cut corners and drifted positions; in delegate mode the host agent must instead mark every file reviewed or skipped with a reason (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -233,3 +234,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b110: embedding-groups-then-model-merges-bullets (technique) attached from the ACE repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
+- 2026-11-17 b112: refined with the open-code-review repo study; statement unchanged

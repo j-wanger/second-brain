@@ -41,6 +41,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/RealLcz__MGM.md: the README shows one evolved node at 210 / 225 on Polyglot without saying which node, model or run, how it was chosen, or any baseline (the case to avoid)
 - sources/repos/THU-Agent__continual-harness-evolution.md: a harness candidate gets a score only when every declared task by attempt has one terminal artifact, so missing or cancelled trials cannot be dropped (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: before a release-candidate run, write down the question, the slices that matter and the expected direction, then judge against measured run-to-run noise, not a percentage threshold
+- sources/repos/alibaba__skill-up.md: the scoring denominator is fixed before the gate runs, so judge assertions skipped by a failed gate stay in the total as failed; judge tokens are counted apart from the tested agent's (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -115,3 +116,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
 - 2026-11-17 f-b106: refined with the continual-harness-evolution completeness rule, moved from validity-gate-before-scoring (verifier b106, log 15121); signed-off statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
+- 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
