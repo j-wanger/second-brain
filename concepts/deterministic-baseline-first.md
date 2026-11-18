@@ -83,6 +83,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/jeduden__mdsmith.md: mechanical prose tells (banned words, phrases, openers) are lint rules with no model; tells needing context stay with a writing skill, and a test keeps the two lists from diverging (unmeasured)
 - sources/repos/kunchenguid__backpass.md: every rule on the model's output (quotes, edit claims, budgets) is enforced in code and never only asked for in the prompt, since a rule the model can decline is not a rule (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: a review planner carries its plan across pushes, places only changed lines the plan does not already cover, and finishes without a model call when none are uncovered (unmeasured)
+- sources/repos/luci__luci-go.md: before an LLM names a culprit commit, code bounds the suspects by the changepoint's 99% confidence interval, then the nominal range, then the 50 commits before the failure (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator

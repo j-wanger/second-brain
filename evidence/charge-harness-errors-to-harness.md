@@ -18,6 +18,7 @@ Record termination, grade and side effects as separate fields. A harness error c
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI counts a round with pytest returncode above 1 as 0 passed and pads short runs, mixing harness and agent failure (the case this avoids)
 - sources/repos/YangzeLiu__what-does-a-harness-buy.md: a trial lost to one of 14 infrastructure exception types is void and leaves the denominator; a step or time-limit ending scores as a failure; retries prefer a usable trial
 - sources/repos/facebookresearch__swe-sweep.md: test.sh treats a missing patch in the verifier as a harness failure, not an empty diff, and writes grader_failed when its interpreter is missing
+- sources/repos/malusamayo__CRBugBench.md: summarize.py counts a trial with an agent error or no score as not detected (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from g-harness-evals

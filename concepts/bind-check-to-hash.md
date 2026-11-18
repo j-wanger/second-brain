@@ -64,6 +64,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/jsdom__jsdom.md: jsdom's WPT-roll skill tells agents to tie reported results to the exact configuration tested, since earlier successful runs do not validate a later expectation rewrite (unmeasured)
 - sources/repos/kyy-logs__code-review-gate-skill.md: review start pins a snapshot of the reviewed source; the gate recomputes it and refuses with stale-review, writing no gate event, if the source changed (unmeasured)
 - sources/repos/lloydjf__ratchet.md: before any merge, the commits between main and a self-edit are listed, and the merge is refused if any belongs to another edit that is held or still being judged (unmeasured)
+- sources/repos/manaflow-ai__cmux.md: an agent review verdict counts only as a receipt naming the full head SHA; a later BLOCK beats an earlier SHIP; a high-risk PR needs a fresh verdict, not one carried across a base merge (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros

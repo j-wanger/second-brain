@@ -14,6 +14,7 @@ Mine past agent sessions for a failed action followed by the action that fixed i
 
 ## Implementations
 - sources/repos/headroomlabs-ai__headroom.md: Headroom's learn step writes corrections (paths, runtimes, commands) into a marker-delimited section of the instruction file, replaced on each run (unmeasured)
+- sources/repos/manaflow-ai__cmux.md: merged PRs are mined for review comments followed by a fix commit and a resolved or outdated thread; topic clusters become a checklist agents read before opening or merging a PR (unmeasured)
 
 ## History
 - 2026-11-17 f-b130: created (verifier b130, log 17994): the log's store_gap said no idea covers turning mined session fixes into instruction-file lines, so the outcome is new; mine-failure-then-fix-pairs and weight-loops-over-one-off-failures moved here from error-analysis-before-evaluators

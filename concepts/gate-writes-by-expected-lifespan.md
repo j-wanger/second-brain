@@ -25,6 +25,7 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - sources/repos/gastownhall__beads.md: operational runs such as release checklists are created as ephemeral task records, kept out of sync and deleted wholesale once closed (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: Auto Memory mines idle past sessions in the background, defaults to creating nothing unless the evidence is strong, and drafts patches to an inbox the user must approve (unmeasured)
 - sources/repos/letta-ai__letta-code.md: repo study: the reflection prompt skips ephemeral detail (one-off task state, line numbers, exact errors, temporary paths), ranks mistakes and corrections first, and makes at most one skill change per run (unmeasured)
+- sources/repos/mandel-macaque__memento.md: the session-summary skill drops dead-end attempts and personal data and keeps only context useful for understanding the code and its decisions (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)

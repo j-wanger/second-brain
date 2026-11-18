@@ -61,6 +61,8 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/langchain-ai__langgraph.md: a pre-model hook may return a trimmed or summarized message list used only as the model's input, leaving the stored message history unchanged (unmeasured)
 - sources/repos/langfuse__langfuse.md: a tool-neutral .agents/ directory holds shared agent guidance as the single source, and the per-tool shims for each coding agent are generated from it (unmeasured)
 - sources/repos/langfuse__langfuse.md: a scheduled audit agent keeps one replaceable memory snapshot for orientation only; prices are never marked confirmed from it alone, and durable facts live in a separate reference file (unmeasured)
+- sources/repos/mandel-macaque__memento.md: a commit's session summary sits in the default git notes ref and the full transcript in an audit ref, cross-linked by SHA256 of the summary and of the original log (unmeasured)
+- sources/repos/mandel-macaque__memento.md: a CI audit lists commits in a range with no session note, checks each note's provider and session ID markers, and in strict mode fails on malformed notes (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8

@@ -60,6 +60,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/jennyzzt__dgm.md: tool output over 10000 characters is cut and marked <response clipped>, and the seed editor states it supports no partial views or edits (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview's recall skill says a no-hit result means only that the bounded search found nothing, and asks the agent to report the modes, queries, scope and limits used (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: agents read 'unscored (0/0)' as no mutants and stopped, so every non-passing result now carries a reason the agent can act on, and a killed run is never published as a result
+- sources/repos/max-sixty__worktrunk.md: a diff over a 100,000-byte budget for a commit-message prompt drops lock files, then caps each file, and the prompt names how many files were omitted (unmeasured)
+- sources/repos/max-sixty__worktrunk.md: the diffstat is capped at 200 lines and a squash prompt lists at most 200 commit subjects, a synthetic entry naming the omitted earlier commits (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier

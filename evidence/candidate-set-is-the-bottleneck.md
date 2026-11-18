@@ -8,6 +8,7 @@ Three deployed-agent rollouts per candidate recovered most of the selection loss
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-38610.md: Section 7; 7-8B open models, text games
+- sources/repos/lyj20071013__repairs-for-whom.md: repo manuscript; unverified first proposal 0.22, verified pipeline 0.32, better of its two proposals in hindsight 0.37
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom

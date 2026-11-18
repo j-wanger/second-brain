@@ -83,6 +83,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md: the taxonomy bars a judge from labelling its own model's traces to avoid self-preference, yet evaluate.py defaults the judge to the subject model (the case to avoid, unmeasured)
 - sources/repos/jennyzzt__dgm.md: an optional, off-by-default diagnosis has a separate model compare before and after logs, patches and test results and score a self-modification's impact from -2 to 2, listing regressions (unmeasured)
 - sources/repos/kodustech__kodus-ai.md: the agent harness keeps the in-loop policy that steers each step apart from the post-run verifier that judges each output candidate, so generator and evaluator differ (unmeasured)
+- sources/repos/manaflow-ai__cmux.md: a PR merges when an independent review subagent, given intent, SHAs and the exact diff but not the author's reasoning, passes it (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion

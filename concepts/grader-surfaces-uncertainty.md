@@ -71,6 +71,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/harbor-framework__harbor.md: rewardkit samples a judge several times, takes each criterion's median, reports agreement as one minus mean absolute deviation, drops errored samples and records timeouts as 0.0 with an error (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a security-review skill marks confidence confirmed only when the code path was traced or reproduced, and must state each in-scope area it could not settle rather than imply it is clean (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: a fresh-context reviewer that cannot read a required file reports an incomplete review instead of a verdict (unmeasured)
+- sources/repos/manaflow-ai__cmux.md: verification receipts fail a passed test step with zero executed tests, record omitted checks as skipped and not executed, and use null for unknown counts, not zero (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper

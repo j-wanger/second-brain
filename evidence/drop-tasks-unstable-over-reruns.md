@@ -8,8 +8,10 @@ Run each task's suite with the test patch alone, then with the fix, and require 
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2 validation, sec 3.3; this removed 970 tasks
+- sources/repos/logic-star-ai__swt-bench.md: determine_filter.py keeps only instances the gold patch resolves without error in all 5 validation runs
 
 ## History
 - 2026-11-16 b17: created from SWE-rebench V2
 - 2026-11-16 b21: Sources line from SWE-sweep; statement unchanged
 - 2026-11-16 f-b21: SWE-sweep Sources line removed (verifier b21: it filters tests from recorded runs and a reviewed list with one run per check, not three repeats or a fail-to-pass check); moved to check-the-scoring-instrument
+- 2026-11-18 b139: Sources line from the SWT-Bench repo study; statement unchanged

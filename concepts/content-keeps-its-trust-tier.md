@@ -63,6 +63,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/langchain-ai__deepagents.md: a background sub-agent's update arrives as a notification saying it is not a message from the user, and a late result from an earlier run is labelled as not the follow-up's result (unmeasured)
 - bound: sources/repos/langchain-ai__deepagents.md: the threat model says data labels and escaping preserve message structure but do not stop the model reading natural-language content as instructions (unmeasured)
 - bound: sources/repos/letta-ai__letta-code.md: harness notifications go in as user-role messages wrapped in system-reminder tags, never system-role, since a provider can reject a system message after an assistant turn; the operator-to-system channel is not always available mid-conversation (unmeasured)
+- sources/repos/manaflow-ai__cmux.md: a message from another agent arrives with a host-written header saying it is not an operator instruction, and ends with a line carrying the message id the sender cannot know, so the body cannot fake its end (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
