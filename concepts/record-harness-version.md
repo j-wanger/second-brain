@@ -53,6 +53,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/aisa-group__compaction.md: mode switches reach the model as synthetic text on the latest user message, a plan-mode edit ban and a build-switch notice (unmeasured)
 - sources/repos/aisa-group__compaction.md: reasoning capture depends on harness flags: without an effort variant one vendor's thinking never engages, and without a persist flag reasoning tokens are spent but discarded (unmeasured)
 - sources/repos/benchflow-ai__skillsbench.md: benchmark versions are pinned by per-task content digest and never edited; fixes ship as a new version with its own leaderboard, never merged by default (unmeasured)
+- sources/repos/codeprakhar25__context-files-coding-agents.md: only tool calls, wall-clock time and output tokens compare across two agent CLIs; turn counts and prompt-cache tokens are specific to each and must not be compared (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -176,3 +177,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b111: second line from the aisa-group compaction fork (harness-dependent reasoning capture); statement unchanged
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
 - 2026-11-17 b116: replay-recorded-calls-on-rerun (technique) attached from the assure-harness repo note; statement unchanged
+- 2026-11-17 b119: refined with the context-files-coding-agents repo study; statement unchanged

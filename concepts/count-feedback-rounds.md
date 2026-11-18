@@ -15,6 +15,7 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 
 ## Implementations
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA runs the agent against a simulated user that corrects it or stops, capped at 10 turns, and reports success at turn 1 and by turn 2
+- sources/repos/cn-eveer__Agentic-PRs-Analysis.md: the study concludes PR outcomes alone are unreliable indicators of agent performance and reads review comments, CI, commit history and authorship around each outcome (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PERMA
@@ -29,3 +30,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-17 b76: overlaps relation to score-process-from-the-log added; statement unchanged
 - 2026-11-17 b83: re-review-on-every-fix-redundant (evidence+) and feedback-only-on-new-failures (technique) attached from the Beko case study; statement unchanged
 - 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged
+- 2026-11-17 b119: refined with the Agentic-PRs-Analysis replication package; statement unchanged

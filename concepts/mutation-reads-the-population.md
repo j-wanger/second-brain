@@ -22,6 +22,7 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - notes/items/gh-anative-lab-evoagentx.md: EvoAgentX keeps the full search history, rejected candidates included, each with its parent and how it was made; the note proposes letting mutation read those failures (unmeasured)
 - sources/repos/ShengranHu__ADAS.md: every generation pastes the whole scored archive into the meta agent's prompt, then two reflection turns check the design's novelty against the archive and its implementation mistakes (unmeasured)
 - sources/repos/Tencent__SkillHone.md: each rejected candidate gets a record with its scores, a validation regression returns as a failure category, and the next prompt asks for a different focused improvement; a patience counter stops stalled loops (unmeasured)
+- sources/repos/cmpnd-ai__skilled-proposer.md: the proposal journal marks each entry accepted when later chosen as a parent; every 5 closed entries distilled lessons lead later proposal prompts (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -43,3 +44,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-17 b95: proposer-sees-each-candidates-worst-runs (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b105: refined with the ADAS repo study; statement unchanged
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
+- 2026-11-17 b119: refined with the skilled-proposer repo study; statement unchanged

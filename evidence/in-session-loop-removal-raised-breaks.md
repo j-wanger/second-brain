@@ -8,6 +8,8 @@ With lint rules kept but the in-session loop that feeds findings back removed, r
 
 ## Sources
 - notes/items/gh-clirimajeti-codemyrules.md: single-author bench, mostly Claude models
+- sources/repos/clirimajeti__agent-rules-bench.md: confirmatory ablation, 144 runs; the 8 breaks were all on one mechanical rule stated nowhere in prose
 
 ## History
 - 2026-11-16 b14: created from codemyrules
+- 2026-11-17 b119: Sources line from the agent-rules-bench repo study; statement unchanged

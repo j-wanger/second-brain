@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: hybrid-retrieval, type: overlaps, why: "shared: signals that miss different items are combined rather than one tuned; differs: that one ranks retrieved memory, this one finds failures in work"}
   - {to: independent-verifier, type: supports, why: "a union of checkers lowers how often wrong work passes every check"}
+  - {to: rerun-one-checker-and-merge, type: overlaps, why: "shared: combining finders that miss different cases catches more; differs: that one reruns one checker on the same input, this one combines checkers built by different methods"}
 ---
 Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.
 
@@ -57,3 +58,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b110: refined with the refute-or-promote repo; statement unchanged
 - 2026-11-17 b114: Implementations line from the bombadil repo; statement unchanged
 - 2026-11-17 b115: rotated-order-audit-runs-merged (technique) attached from the divan repo study; statement unchanged
+- 2026-11-17 b119: overlaps relation to rerun-one-checker-and-merge; statement unchanged

@@ -8,6 +8,8 @@ Label each failed run or PR as agent fault, non-agent fault or unknown; unresolv
 
 ## Sources
 - notes/items/arxiv-org-abs-2605-22534.md: the paper's code book (disagreement to unknown); the evidence-line default is the note's rule for its own ledger
+- sources/repos/cn-eveer__Agentic-PRs-Analysis.md: README coding rules: unknown is its own category, and a PR without coder consensus is labelled unknown
 
 ## History
 - 2026-11-16 b66: created from the agent-PR merge and rejection study
+- 2026-11-17 b119: Sources line from the Agentic-PRs-Analysis replication package; statement unchanged
