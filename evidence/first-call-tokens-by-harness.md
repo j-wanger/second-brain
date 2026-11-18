@@ -8,8 +8,8 @@ On a one-word prompt in a minimal repo, first-call input was 31,798 tokens for K
 
 ## Sources
 - notes/items/testdino-com-blog-harness-overhead-benchmark.md: vendor blog, median of three runs; four tokenizers mixed, so 5-10% gaps are ties; the pi figure is from a deprecated release
-- sources/repos/VirtusLab__orca.md: a single-turn reviewer session through Claude Code measured 32,119 prompt tokens (mean of five), 83% the CLI's own system prompt and tool schemas, resent on each of 9 to 20 calls per reviewer
 
 ## History
 - 2026-11-16 b40: created from TestDino's harness overhead benchmark
 - 2026-11-17 b108: Sources line from the Orca repo
+- 2026-11-17 f-b108: Orca Sources line removed (verifier b108, log 15406): one harness's reviewer session does not support the five-harness spread; held as its own finding cli-preamble-dominated-reviewer-prompt

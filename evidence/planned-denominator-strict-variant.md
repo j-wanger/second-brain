@@ -14,7 +14,6 @@ The denominator is all planned instances, so a missing answer scores zero. Infra
 - notes/items/artificialanalysis-ai-agents-coding-agents.md: three attempts per task, averaged per task then across tasks; errors, timeouts and safety blocks score zero, while missing telemetry is left out of averages
 - sources/repos/SWE-bench__SWE-bench.md: infra_failure.py is advisory; a flagged instance stays in the unresolved and error lists, so the denominator is unchanged
 - sources/repos/ag2ai__Agents_Failure_Attribution.md: evaluate.py divides exact matches by all labelled files; unparsed predictions count wrong
-- sources/repos/ag2ai__whowhen_pro.md: Who&When Pro writes errored traces to results, skips them on resume and drops them from the leaderboard, so failed calls shrink the denominator (the case to avoid, read in code)
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench
@@ -24,3 +23,4 @@ The denominator is all planned instances, so a missing answer scores zero. Infra
 - 2026-11-17 b104: Sources line from the SWE-bench repo study; statement unchanged
 - 2026-11-17 b110: Sources line from the Who&When repo study
 - 2026-11-17 b110: Sources line from the Who&When Pro repo study
+- 2026-11-17 f-b110: Who&When Pro Sources line removed (verifier b110, log 15674): a source that silently drops errored traces contradicts this statement; moved to preregister-runs-keep-failures as the case to avoid

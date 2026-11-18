@@ -61,7 +61,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/SprocketLab__librarydesignbench.md: a watchdog reads the agent's log every 300 seconds and fails the trial as retryable once the last 10 lines show only network waiting, instead of idling to the timeout (unmeasured)
 - sources/repos/SprocketLab__librarydesignbench.md: only rate-limit, overload, 5xx, connection and stall errors are retried, at most 3 times with waits sized to outlast a rate-limit window; other exceptions are not (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: each pipeline step retries on exceptions and also on None or empty results, so an empty retrieval or model output counts as a retryable failure (unmeasured)
-- sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (unmeasured)
+- sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -180,3 +180,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b109: refined with the ExLabel repo study; statement unchanged
 - 2026-11-17 b109: refined with the SWRBench repo study; statement unchanged
 - 2026-11-17 f-fix-b103: correction to the f-b102 line above (verifier fix-b103, log 15292): the agent-budget-control router line was removed, not moved; it was not added to match-compute-to-difficulty, which already holds the same router through the CodeRescue line, recovery-router-beat-fixed-policies and lambda-cost-knob
+- 2026-11-17 f-b109: SWRench line marked the case to avoid (verifier b109, log 15541): the retry shrinks context without classifying the cause; statement unchanged

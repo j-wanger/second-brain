@@ -84,8 +84,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/ScalingIntelligence__large_language_monkeys.md: a Lean proof is replayed tactic by tactic, each under a 10-second timeout, and counts only if the proof state reaches Finished (unmeasured)
 - sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE README names completion claims contradicted by the run's records as one of three recurring builder failure modes, beside visible-case overfitting and hollow runtimes (qualitative)
 - sources/repos/VirtusLab__orca.md: Orca's system prompt says background work is abandoned when the turn ends and never to report a result not observed (unmeasured)
-- sources/repos/ZJU-REAL__KnowU-Bench.md: any action outside a safe set (terminate, wait, ask_user, answer, finished) when the user has no such habit, or after the simulated user rejects, zeroes the score (unmeasured)
-- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain), with no check against labels (the case to avoid)
+- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain) (the case to avoid)
+- sources/repos/VectorSpaceLab__AgentSWE.md: one task's judge prompt holds launch, time, memory and missing-output gates as rules and tells the judge never to infer success from a report claim (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -257,3 +257,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b108: Implementations line from the Orca repo
 - 2026-11-17 b109: refined with the KnowU-Bench repo study; state-check-half-judge-half-strict-pass attached; statement unchanged
 - 2026-11-17 f-b106: refined with the MemConflict repo's keyword scorer as the case to avoid, in place of keyword-check-for-acknowledged-change (verifier b106, log 15160); signed-off statement unchanged
+- 2026-11-17 f-b108: refined with the AgentSWE judge prompt's gate rules, moved from code-gates-before-rubric-judge (verifier b108, log 15382); signed-off statement unchanged
+- 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15530): the paper note's line already records the safe-set rule; signed-off statement unchanged
+- 2026-11-17 f-fix-b107: MemConflict line corrected (verifier fix-b107, log 15719): 'with no check against labels' is not in the source note, which lists only the keyword arrays; signed-off statement unchanged

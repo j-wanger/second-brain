@@ -48,7 +48,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/T90REAL__PROBE.md: code over 12000 characters is cut in the middle with a marker, and the prompt tells the model the code may be truncated there (unmeasured)
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect cuts tool output over 16 KiB and tells the model the output was too long to display and what follows is a truncated version
 - sources/repos/YawLabs__ctxlint.md: ctxlint's transcript audits read the 5 most recent transcripts up to 200000 lines and report that cut with the result, so a check cannot say clean from data it did not read (unmeasured)
-- sources/repos/Zhen-Bo__smell-check.md: the report validator rejects any finding whose evidence rank is not mechanical, semantic or estimate, so the label cannot be skipped (unmeasured)
 - sources/repos/Zhen-Bo__smell-check.md: on large scopes the skill warns about token cost, asks for confirmation and never auto-truncates; a stopped run writes a partial report plus the list of finished paths (unmeasured)
 
 ## History
@@ -102,3 +101,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b108: Implementations line from the ctxlint repo study
 - 2026-11-17 b109: refined with the smell-check repo study (two lines); statement unchanged
 - 2026-11-17 b110: segment-long-trajectory-mark-incomplete (technique) attached from the swe-marathon repo study; signed-off statement unchanged
+- 2026-11-17 f-b109: smell-check evidence-rank line removed (verifier b109, log 15543): the earlier smell-check note's line already records the evidence rank; statement unchanged

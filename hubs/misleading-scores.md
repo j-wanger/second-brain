@@ -33,6 +33,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - keep-refactors-apart-from-fixes
 - many-comparisons-inflate-the-best
 - measure-oversight-in-deployment
+- measure-rule-compliance-per-turn
 - measure-tool-benefit-not-perceived
 - no-weighted-composite-score
 - obligations-before-prohibitions
@@ -57,6 +58,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - stop-repeats-on-the-decision
 - success-decays-with-horizon
 - surrogate-scores-cut-eval-labels
+- task-hardness-by-spent-budget
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions

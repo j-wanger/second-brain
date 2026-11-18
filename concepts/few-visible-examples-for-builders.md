@@ -12,9 +12,9 @@ In one study (three runs per cell, large spread), a builder agent scored far hig
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-13361.md: AgentSWE varies the visible dev cases a builder sees (0, 2, 4) and grades the delivery on held-out cases; the note reads more as not better past two (inferred from n=3)
-- sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE repo frames a build as a commission: the builder sees the requirement and a few example cases, then its frozen delivery runs on held-out cases covering the rest (unmeasured)
 
 ## History
 - 2026-11-16 f-b52: created (verifier b52, log 7824): no idea covered how many visible examples to give a builder, so more-visible-cases-no-better is re-homed here from refine-to-green-overfits instead of attached to the nearest idea
 - 2026-11-16 f-fix-b55: statement hedged to the source's caveat, one study, three runs per cell with large spread (verifier fix-b55, log 8964)
 - 2026-11-17 b108: Implementations line from the AgentSWE repo
+- 2026-11-17 f-b108: AgentSWE repo line removed (verifier b108, log 15381): the repo passage neither varies nor argues the count of visible cases; it is the steer-on-visible, score-on-hidden design, now a Sources line on steer-on-visible-score-on-hidden; statement unchanged

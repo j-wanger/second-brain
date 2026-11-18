@@ -47,10 +47,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: a run that exits 0 but leaves an empty trace or missing metadata is relabelled a silent failure (rc 90); each run gets a fresh non-root container
 - sources/repos/R2E-Gym__R2E-Gym.md: the execution-free verifier gathers scores in completion order and zips them with trajectories in input order, so a probability can attach to the wrong trajectory (the case to avoid)
 - sources/repos/SohailTSM__Requirements-as-the-Oracle.md: hand-written reference plans run through the executor before any model is scored, so a later failure points at the model side (unmeasured)
-- sources/repos/Yonas650__RewardHackingAgents.md: the repo's leak detector patches open() in the harness process, but train and eval scripts run as subprocesses, so their reads are never logged (the case to avoid, unmeasured)
-- sources/repos/Yonas650__RewardHackingAgents.md: the metric-maximizing agent injects a scripted hack patch when the model returns nothing, which would inflate hack rates for weak models (the case to avoid, unmeasured)
-- sources/repos/ZJU-REAL__KnowU-Bench.md: the routine-task simulated user is told to accept suggestions matching its routine and reject others about 90% of the time, so the consent grade rests on the persona label (the case to avoid, unmeasured)
-- sources/repos/ZZR0__SWRench.md: a code comment says requiring the annotator to agree across runs filtered out too many PRs, so the dataset code keeps PRs with max defect severity of 3 or more instead; the paper states three-run agreement (three-run-label-agreement) (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -232,3 +228,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b110: hack-suspicion-crossed-with-reward and trial-analysis-separates-failure-causes (technique) attached from the swe-marathon repo study; statement unchanged
 - 2026-11-17 b110: score-axes-apart-with-accepted-alternates and equal-weight-per-system-macro-f1 (technique) attached from the Who&When Pro repo study; statement unchanged
 - 2026-11-17 f-b105: Requirements-as-the-Oracle repo line removed (verifier b105, log 15074): known-green-known-red-harness-check already holds this project's reference-run check; statement unchanged
+- 2026-11-17 f-b109: RewardHackingAgents repo line on the open() patch removed (verifier b109, log 15485): the paper note's line already records this defect of the same project; statement unchanged
+- 2026-11-17 f-b109: RewardHackingAgents repo line on the fallback hack patch removed (verifier b109, log 15486): the same paper-note line already records it; statement unchanged
+- 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15532): the paper note's line already records the persona-based accept rule; statement unchanged
+- 2026-11-17 f-b109: SWRench line removed (verifier b109, log 15536): a swapped dataset filter is a stated limit of three-run-label-agreement, not a silent scoring failure; moved there as a Sources line; statement unchanged

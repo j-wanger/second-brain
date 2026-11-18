@@ -9,6 +9,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 ## Ideas
 - agent-writable-state-is-attack-surface
 - descendant-holds-the-handle
+- edit-upstream-text-only-at-exact-anchors
 - gates-erode-redundant-safeguards
 - hacks-spread-between-agents
 - retry-only-on-the-cause

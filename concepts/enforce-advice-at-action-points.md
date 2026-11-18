@@ -89,10 +89,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/NJU-LINK__CodeTracer.md: a trajectory judge's anti-cheat rules (label only inspected steps, inspect at least 3 spread steps) live only in its prompt, unchecked in code (the case to avoid; unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: a gh wrapper in the agent sandbox enforces the prompt's posting rules: one disposition per PR head SHA, head SHA and payload version in the body, no public post of a reviewer sub-agent failure (unmeasured)
 - sources/repos/QoderAI__better-harness.md: a harness audit counts instruction files only as context entrypoints and judges strength by whether they connect to executable, mechanically enforced feedback (unmeasured)
-- sources/repos/YujunZhou__tellonce.md: the plugin's README states that memory recalls a correction but nothing makes the agent act on it, and blocks a violating reply at Stop so the agent fixes it in the same turn
-- sources/repos/YujunZhou__tellonce.md: a rule that fires 3 times in a row in a session is auto-bypassed for the rest of it, dropping the check when the mistake repeats (the case to avoid, unmeasured)
 - sources/repos/ace-agent__ace.md: ACE's 80000-token playbook budget is only text in the curator prompt; no code measures or enforces it (the case to avoid, unmeasured)
-- sources/repos/aerovato__operator-memory.md: fixed behavioural tenets sit after all memory files and before warnings, so they are closest to the first user turn (unmeasured)
+- sources/repos/aaif-goose__goose.md: goal mode re-presents the stated goal as a check when the agent tries to end its turn, asking once whether it is fully met; the check is the agent's own (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -290,3 +288,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b110: refined with the ACE repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study (tenet placement); statement unchanged
 - 2026-11-17 b110: fact-forcing-first-touch-gate, read-earns-no-search-credit and condense-repeated-denials (technique) attached from the ECC repo study; statement unchanged
+- 2026-11-17 f-b109: tellonce README line removed (verifier b109, log 15488): the TellOnce paper line already holds this compile-corrections-into-checks design; statement unchanged
+- 2026-11-17 f-b109: tellonce streak-bypass line removed (verifier b109, log 15494): the earlier tellonce note's line already holds this case to avoid; statement unchanged
+- 2026-11-17 f-b109: refined with goose goal mode, moved from finish-unblocked-work-before-asking (verifier b109, log 15575); statement unchanged
+- 2026-11-17 f-b110: operator-memory tenet-placement line removed (verifier b110, log 15626): fixed tenets in a preamble are stored text, not advice enforced at the point of action; statement unchanged

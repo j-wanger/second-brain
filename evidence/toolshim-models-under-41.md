@@ -1,5 +1,7 @@
 ---
 name: Models driven through a text tool shim stayed under 41%
+status: dropped
+dropped_why: "verifier b109 (log 15564): with no native-calling arm, an absolute ceiling shows no difference between typed and text-parsed calls, and the file bundles an unrelated context-length observation"
 kind: finding
 attached_to:
   - {to: answers-code-reads-go-through-typed-tools, as: evidence+}
@@ -11,3 +13,4 @@ In one harness's open-model benchmark, no model run through a text-parsing tool 
 
 ## History
 - 2026-11-17 b109: created from the goose repo study
+- 2026-11-17 f-b109: dropped (verifier b109, log 15564): an absolute score with no baseline cannot support typed-over-text calls (verifier b104 log 14929); the shim and model strength are confounded

@@ -28,7 +28,8 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - notes/items/gh-yzhao062-agentpile.md: public agent-trace datasets such as TRAIL hold gold answers and patches, so showing them to an agent under test would leak test information (unmeasured)
 - notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: memory that persists between independently scored runs carries hidden-test hints from one to the next; give each scored run a fresh empty store (unmeasured)
 - sources/repos/AgentToolkit__toolguard.md: ToolGuard's design refuses to feed a generator metadata generated from the ground-truth run of the benchmark it is scored on (unmeasured)
-- sources/repos/ace-agent__ace.md: ACE online mode scores each window with the current playbook before learning from it; offline mode keeps the playbook with best validation accuracy (unmeasured)
+- sources/repos/ace-agent__ace.md: ACE offline mode keeps the playbook with best validation accuracy (unmeasured)
+- sources/repos/ace-agent__ace.md: ACE online mode tests each test window with the current playbook, then trains the playbook on that window, so later windows are scored with memory learned from earlier test windows (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet, with AWM as a second instance
@@ -86,3 +87,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 b86: refined with the ToolGuard repo note; statement unchanged
 - 2026-11-17 b95: train-only-experience-distiller (technique) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 b110: refined with the ACE repo study; statement unchanged
+- 2026-11-17 f-b110: ACE line split (verifier b110, log 15612): online mode learns from gold labels of test windows that later windows are scored with, marked the case to avoid; offline best-validation selection kept as the instance; statement unchanged
