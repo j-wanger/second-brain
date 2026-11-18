@@ -46,9 +46,8 @@ A product name, a benchmark score or a feature list is never an idea. If a sourc
    - Exactly one outcome per item: never store the same item as an evidence file and also as an Implementations line.
    - Once an unsigned idea has `evidence-` attached, its statement must not assert the disputed part as settled. For a signed-off idea, propose the rewording instead (hard rule 4).
    - `partial`: a real idea that overlaps an existing one without being the same. Create it with an `overlaps` relation on both sides that says which part is shared.
-   - Changing a statement during `refine` or `partial` needs a `reword_quote` in the log line: the sentence in the source that forces the change, verbatim (lint checks it). An added example or instance never changes the statement.
-   - A finding states the measured or observed result, with its number or count (lint checks for one). A design or mechanism the source describes but did not measure is a technique or an Implementations line, never a finding.
-   - Keep the source's hedges in an evidence statement ("can", "up to", "median", "in one study", "once"); a statement must not claim more scope, certainty or size than the source.
+   - An added example or instance never changes a statement.
+   - A finding states the measured or observed result. A design or mechanism the source describes but did not measure is a technique or an Implementations line, never a finding.
    - `new`: an idea nothing in the store matches, and it passes the admission test. Before choosing it, check whether an existing idea is its general case. If yours applies that idea to one setting ("Applied to X: ..."), it is a technique on the general idea, not a child. Make a child (`parent:`) only for a new design rule that holds across settings and that the parent does not imply; a child's statement says only what it adds.
    - `merge`: two existing ideas turn out to be one. Keep the older slug, move every alias, source and line, record why, and set `merged_into: <slug>` on the other file. Do not merge a signed-off idea; log it as a `store_gap` instead.
    - `none`: the source holds nothing in scope (log one line with `concept: null`).

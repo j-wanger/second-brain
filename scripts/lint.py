@@ -154,6 +154,7 @@ for n, x in enumerate(L, 1):
 # --- content rules (scripts/rules.py): errors for batches from b167, R4 a warning
 import rules as _rules
 for r, n, b, c, dt in _rules.check(L, {k: d for k, d in V.items() if d.live}, only=batch):
+    if r not in _rules.ENFORCED: continue  # check-content-rules: R1, R2 and R4 flagged mostly correct items
     bn = _rules.bnum(b)
     if r == 'R4' or bn is None or bn < _rules.RULES_FROM: (warn if r == 'R4' and bn and bn >= _rules.RULES_FROM else (lambda *a: None))(f'log.jsonl:{n}' if n else str(c), f'{r} {c}: {dt}')
     else: err(f'log.jsonl:{n}' if n else f'evidence/{c}.md', f'{r} {c}: {dt}')

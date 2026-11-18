@@ -10,6 +10,7 @@
 import sys, os, re, json, collections
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 RULES_FROM = 167
+ENFORCED = {'R3'}  # check-content-rules: sampled precision R1 0/20, R2 2/20, R3 10/20, R4 0/20
 COUNT = re.compile(r'\d|\b(none|no|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|half|twice|all|every|most|majority|minority)\b', re.I)
 NOHOME = re.compile(r'no (existing )?idea (yet )?covers|no idea in the store covers', re.I)
 HEDGES = ['can', 'could', 'may', 'might', 'up to', 'median', 'one study', 'in one', 'about', 'roughly', 'approximately', 'some',

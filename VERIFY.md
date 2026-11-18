@@ -15,7 +15,6 @@ For every log line with action `new`, `refine`, `partial`, `attach` or `merge`, 
 - `correct`: the outcome is right, and the files say what the source supports.
 - `wrong`: name the failure, one of:
   - `retrieval`: the right existing item was not in `candidates_checked` (the agent never looked at it).
-  - Before judging, run `./sb lint --batch <id>` and read its R4 warnings (a hedge in the source quote missing from an evidence statement): exp-verifier-subtle found shifted hedges were the errors all four verifier runs missed most. Judge each warned line as `support` if the statement claims more than the source.
   - `use`: the right item was checked, but the agent decided wrongly: for example `new` where it should refine, `new` for an item that fails the admission test in PROCESS.md, or a `new` idea that duplicates an existing one (for every `new`, run `./sb find` on its statement and read the top hits).
   - `kind`: the item is the wrong kind (a finding or technique stored as an idea, or the reverse).
   - `support`: the source does not support what was written.
