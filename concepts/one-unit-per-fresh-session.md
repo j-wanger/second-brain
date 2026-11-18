@@ -25,7 +25,6 @@ Applied to work longer than one context window: an outside list of small units w
 - sources/repos/gastownhall__beads.md: the skill's test for a task note is whether a fresh instance could resume the work from the description alone; if not, add implementation details (unmeasured)
 - sources/repos/github__spec-kit.md: Spec Kit's docs blame long runs' lost plan and ignored tasks on a filling window; each run is scoped to a task range or phase, finished tasks are marked [X] in tasks.md and the next run resumes (unmeasured)
 - sources/repos/github__spec-kit.md: for a feature too large for one window, Spec Kit's docs escalate: cap tasks per run, then sub-agents, then both, then sub-specs with immutable IDs, recursing only as deep as needed (unmeasured)
-- sources/repos/humanlayer__12-factor-agents.md: second study: factor 10 keeps agents to 3-10, maybe 20 steps, since models lose focus as context grows (asserted, unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: multi-session work runs from an index and self-contained phase files; each phase first re-reads sources and rewrites the plan, its status line rewritten, never appended, and settled decisions not reopened (unmeasured)
 
 ## History
@@ -51,3 +50,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 f-b125: verifier b125 (log 17407): Ralph repo line removed; Ralph resumes one session across loops by default, so it is not a loop of fresh sessions; statement unchanged
 - 2026-11-17 b131: Implementations line from the 12-factor agents repo study
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
+- 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18140): the new line is the same factor 10 claim from the same repository

@@ -48,6 +48,8 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/github__gh-actions-lock.md: a lockfile tool's agent skill tells the agent to stop and ask on tampering categories and calls accepting a moved pin a human decision, never for automation; the restraint is held by skill text only (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a writing skill tells the agent not to edit the linter config to make a draft pass but to rewrite the draft, a text-only restraint (unmeasured)
 - sources/repos/github__gh-actions-lock.md: a lockfile tool's agent skill tells the agent to stop and ask on tampering categories and calls accepting a moved pin a human decision, never for automation; held by skill text only (the case to avoid, unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: under a 100% coverage gate, a skill tells the agent not to change production code that looks obsolete without presenting evidence and getting user confirmation; the restraint is held by skill text (the case to avoid, unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: an agent-definition rule says a subagent whose role never edits gets no Write or Edit tools, so its restraint is held by a missing permission, not text (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -124,3 +126,5 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b128: refined with the gh-actions-lock repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 f-b128: gh-actions-lock line marked the case to avoid (verifier b128, log 17740): a restraint held only in skill text is what the idea says text cannot hold, as ruled for oncall-kit in f-b114; statement unchanged
+- 2026-11-18 f-b133: javierbrea__eslint-plugin-boundaries line moved here from green-steps-or-the-agent-cheats (verifier b133, log 18360): a prohibition plus confirmation is a restraint held by skill text, not the green-steps remedy
+- 2026-11-18 f-b133: javierbrea__eslint-plugin-boundaries line added (verifier b133, log 18352): missed item: the source states this idea's remedy, a role that never edits gets no write tools; the batch kept it only as description on self-contained-subagent-brief

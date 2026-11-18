@@ -1,5 +1,6 @@
 ---
 name: Re-encode screenshots under a byte cap, palette PNG before JPEG
+status: dropped
 kind: technique
 attached_to:
   - {to: keep-loaded-context-small, as: technique}
@@ -11,3 +12,4 @@ Re-encode each screenshot for the model under a 90000-byte cap, trying palette P
 
 ## History
 - 2026-11-17 b129: created from the gVisor repo study
+- 2026-11-18 f-fix-b131: detached from keep-loaded-context-small and dropped (verifier b129 log 17922, re-raised by verifier fix-b131): the cap saves bandwidth and disk, not context, since the model resamples to a fixed grid; no held idea covers not paying for detail the consumer discards

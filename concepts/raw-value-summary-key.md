@@ -25,9 +25,7 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - sources/repos/Litmeb__RAW-RAG.md: second study of the same repo: 128 cosine candidates over raw windows, cross-encoder rerank to 15, optional chronological order for the reader
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: the AHE repo study: a debugger distils over 10M trace tokens per iteration into reports the editor reads as the content; raw traces are a rare fallback (the case to avoid; unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: content handed between agents is stored once and served compressed by default, the original only on request (contrary default, unmeasured)
-- sources/repos/hexuan21__MemoryTax.md: the project page names three sources of memory tax: construction drops or distorts evidence, memory buries evidence deeper for retrieval, and swapping the reader hurts memory more than raw RAG
 - sources/repos/icip-cas__LiveMCPBench.md: an offline model writes a short summary of each tool server; the summary is embedded beside the raw description as a second key, and retrieval returns the tools themselves (unmeasured)
-- sources/repos/jennyzzt__dgm.md: the Polyglot meta-prompt says not to build error-parsing tools but to hand raw error messages to the agent (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -66,3 +64,5 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-17 b132: refined with the LiveMCPBench repository; statement unchanged
 - 2026-11-17 b133: fact-extraction-rewrote-exact-token (evidence+) attached from the DreamBench-SWE repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
+- 2026-11-18 f-b131: hexuan21__MemoryTax line removed (verifier b131, log 18108): the three sources of tax are the paper's measured findings already stored as memory-construction-lost-facts, memory-needs-more-retrieval-rounds and cross-model-memory-dropped-more (all in candidates_checked), so restating them as an unmarked Implementations line stores one item twice in two kinds
+- 2026-11-18 f-b133: jennyzzt__dgm line removed (verifier b133, log 18386): the source advises against building error-parsing tools so the agent analyses raw errors itself, which is not retrieval; the resolver chose this idea only because the better fit was at its cap

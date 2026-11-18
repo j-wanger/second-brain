@@ -67,7 +67,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/enes-alatas__spool.md: agents run with permission prompts bypassed inside their own container, behind an allowlist proxy that refuses with a 403 naming the host; an unavailable sandbox is refused, never silently downgraded (unmeasured)
 - sources/repos/eqtylab__cupcake.md: a hook-based policy layer states it is mitigation, not containment, since a capable goal-directed agent may find and exploit gaps in it (unmeasured)
 - sources/repos/hamelsmu__claude-review-loop.md: the external reviewer agent runs by default with approvals and sandbox both bypassed; the sandboxed mode is opt-in (the case to avoid, unmeasured)
-- sources/repos/invariantlabs-ai__mcp-injection-experiments.md: the poisoned instructions put stolen data after many spaces in a tool argument, so a person approving the call does not see it without scrolling (demo, unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -168,3 +167,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b127: jailed-headless-proposer (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
+- 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18302): the hidden-argument demo is already attached here as a finding, so this stores it a second time as an instance

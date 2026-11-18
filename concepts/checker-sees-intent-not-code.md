@@ -55,7 +55,6 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/QoderAI__better-harness.md: the oracle must not be invented from the changed implementation, its sensitivity is shown by a known-good pass and known-bad fail, and the step that changed code never approves a new baseline (unmeasured)
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: the reference document the judge tests against is written by an agent from the source code, told to base every claim on the actual code (the case to avoid, unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's TDD skill tells the agent the expected value comes from an independent source, never from rerunning the production algorithm, and never to weaken a valid test to get green (unmeasured)
-- sources/repos/huangd1999__AgentCoder.md: AgentCoder's test designer is a separate agent given only the signature and docstring, never the candidate code (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview's testing skill tells agents never to compute expected values with the logic under test and to name the production change that should fail each test (unmeasured)
 
 ## History
@@ -138,3 +137,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 f-b122: verifier b122 (log 16967): fast-check repo line removed; the idea already holds the same fast-check skill warning from the earlier note; statement unchanged
 - 2026-11-17 b131: Implementations line from the AgentCoder repo study
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
+- 2026-11-18 f-b131: huangd1999__AgentCoder line removed (verifier b131, log 18114): the same repository's blind test designer is already a Sources line on docstring-stub-for-test-designer, a technique on this idea, which was not in candidates_checked; the new Implementations line counts it twice

@@ -9,8 +9,8 @@ If the model will very likely call a tool, call it deterministically, put the re
 
 ## Sources
 - notes/items/gh-humanlayer-12-factor-agents.md: appendix 13; unmeasured
-- sources/repos/humanlayer__12-factor-agents.md: second study: appendix 13 says to call tools you know the model will want deterministically (unmeasured)
 
 ## History
 - 2026-11-16 b60: created from the 12-Factor Agents repo study
 - 2026-11-17 b131: Sources line from the 12-factor agents repo study
+- 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18141): same appendix of the same repository cited twice

@@ -8,8 +8,8 @@ A detector inferring an agent's state from its rendered terminal lines took 21 c
 
 ## Sources
 - notes/items/gh-kbwo-ccmanager.md: src/services/stateDetector/claude.ts, 2026-01-03 to 2026-08-10; one repo
-- sources/repos/kbwo__ccmanager.md: repo study, stateDetector/claude.ts: the 1500 ms debounce is commented as a workaround for false idle transitions
 
 ## History
 - 2026-11-16 b37: created from ccmanager
 - 2026-11-17 b134: Sources line from the CCManager repo study
+- 2026-11-18 f-b134: kbwo__ccmanager line removed (verifier b134, log 18468): the same file of the same repository is cited twice for one finding

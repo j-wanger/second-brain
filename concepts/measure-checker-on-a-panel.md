@@ -311,3 +311,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b132: executable-tests-missed-developer-intent (evidence+) and executability-gates-test-update-score (technique) attached from the TEBench repository; statement unchanged
 - 2026-11-17 b132: red-team-grader-with-canary-and-wrongs (technique) attached from the dokimi repository; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-18 f-b132: executability-gates-test-update-score detached; it does not score a checker on wrong candidates, so it moved to deterministic-baseline-first (verifier b132, log 18208)

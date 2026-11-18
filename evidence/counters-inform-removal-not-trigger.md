@@ -1,5 +1,6 @@
 ---
 name: Rule effectiveness counters inform removal but never trigger it
+status: dropped
 kind: technique
 attached_to:
   - {to: note-is-a-bet, as: technique}
@@ -11,3 +12,4 @@ Tag only the rules a reflection implicates; remove a rule only when evidence sho
 
 ## History
 - 2026-11-17 b134: created from the Agentic Context Engine repo study
+- 2026-11-18 f-b134: dropped (verifier b134, log 18455): a rival node for the policy bullet-use-counters already holds from the same repository (counters are evidence, never an automatic removal trigger; removal soft-deletes); the above-50-rules preference is a detail of the same prompt

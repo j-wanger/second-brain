@@ -8,8 +8,8 @@ A deterministic gate rejects a harness edit that touches any path outside the on
 
 ## Sources
 - notes/items/gh-icyaaaww-dsh-soul.md: src/gate.js checkStructure; all validation uses deterministic model stand-ins, no real-model results
-- sources/repos/icyaaaww__dsh-soul.md: src/gate.js: no model consulted; tests assert each rejection path; per-turn tax cap 2400 bytes, at most 4 hooks
 
 ## History
 - 2026-11-16 b21: created from dsh-soul
 - 2026-11-17 b132: Sources line added from the dsh-soul repository note
+- 2026-11-18 f-b132: icyaaaww__dsh-soul line removed (verifier b132, log 18234): the same file of the same repository is now cited twice as two sources for one technique

@@ -66,3 +66,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
 - 2026-11-17 b133: neutral-prompt-effect-flipped-by-model (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 f-b132: self-made-memory-transferred-across-families (evidence-) attached beside the finding it conflicts with (verifier b132, log 18243); statement unchanged

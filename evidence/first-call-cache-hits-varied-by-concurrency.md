@@ -1,5 +1,5 @@
 ---
-name: First-call prompt-cache hits depended on how runs were scheduled
+name: First-call prompt-cache hits differed between a serial and a parallel run
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
@@ -11,3 +11,4 @@ The same prompt and model got 70.9% of first-call input from cache when tasks ra
 
 ## History
 - 2026-11-17 b131: created from the onlycodes repo study
+- 2026-11-18 f-b131: renamed; the old name asserted scheduling as the cause, which the source calls a theory since the two seeds differ in more than concurrency (verifier b131, log 18180)

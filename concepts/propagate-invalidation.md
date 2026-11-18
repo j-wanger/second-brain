@@ -20,7 +20,6 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - notes/items/arxiv-org-abs-2608-06153.md: GSE argues that a per-trace skill update can break assumptions other skills rely on, so it keeps dependency edges and updates a changed skill's neighbours (unmeasured)
 - sources/repos/HKUDS__nanobot.md: reruns checks whose assumptions changed; carries the rest with diff, contract and reason, labelled inherited (unmeasured)
 - sources/repos/SkeinRank__claim-plane.md: when a producer changes a premise, its consumers are marked stale transitively and only that dependency frontier is repaired (unmeasured)
-- sources/repos/icedreamc__STALE.md: a write-time proposer looks for topics whose current default may be unsafe because a basis it depends on changed, preferring directly downstream ones over merely similar ones (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from STALE as a child of drop-stale-before-exposure
@@ -41,3 +40,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-17 f-fix-b95: carry-verification-across-changes merged in (verifier fix-b95, log 14325): it restated this idea for verification results; nanobot Implementations line, two aliases and a contrasts relation to bind-check-to-hash moved here; statement unchanged
 - 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged
 - 2026-11-17 b132: refined with the STALE repository; statement unchanged
+- 2026-11-18 f-b132: icedreamc__STALE line removed (verifier b132, log 18210): the same system's design is now an instance twice, from the paper and its repository

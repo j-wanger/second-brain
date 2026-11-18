@@ -229,3 +229,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b133: doc-index-from-summary-front-matter (technique) attached from the mdsmith repo study; statement unchanged
 - 2026-11-17 b133: doc-index-110-docs-3400-tokens (evidence+) attached from the mdsmith repo study; statement unchanged
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
+- 2026-11-18 f-b133: skill-fired-on-out-of-scope-prompts also attached as evidence-, since on-request loading misfired (verifier b133, log 18343); statement unchanged

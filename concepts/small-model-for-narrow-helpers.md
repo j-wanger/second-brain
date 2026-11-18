@@ -24,7 +24,6 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - sources/repos/Human-Agent-Society__reef.md: per-turn gates (risk check before a tool call, stuck checks, skill selection, keep-or-drop pruning of whole blocks) run on a cheap classifier-style model, not a chat model (unmeasured)
 - sources/repos/championswimmer__pi-context-prune.md: pi-context-prune's summarizer is a separate configurable model call, 1-3 bullets per tool call over results cut to 2000 characters; the README advises the smallest, fastest model on the plan (unmeasured)
 - sources/repos/githubnext__gh-cao.md: a token-optimizer prompt scores prompt sections for offloading to smaller-model sub-agents on independence, small-model adequacy, parallelism and size, recommending at most 3 and only when the gain is material (unmeasured)
-- sources/repos/jeduden__mdsmith.md: each work plan declares the model size it needs in front matter and a skill dispatches the implementing subagent at that model, defaulting to the largest when unsized (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview delegates past-conversation recall to a haiku sub-agent with two read tools that returns cited evidence of at most 1,000 words (unmeasured)
 
 ## History
@@ -48,3 +47,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
+- 2026-11-18 f-b133: jeduden__mdsmith line removed (verifier b133, log 18368): the source sizes the main implementing agent per task by declared difficulty, which is choosing compute per task, not sizing narrow helpers per role; not moved to match-compute-to-difficulty, which is at its body cap

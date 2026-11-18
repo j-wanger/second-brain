@@ -8,8 +8,8 @@ Parse a model's JSON reply in steps: whole text, fences stripped, widest brace s
 
 ## Sources
 - notes/items/gh-ironbee-ai-code-review-benchmarks.md: crbench/prompt.py; the note warns that "last JSON object wins" suits scoring but could accept an unintended verdict in a gate (unmeasured)
-- sources/repos/ironbee-ai__code-review-benchmarks.md: repo study: judge_proxy.py falls back to the last JSON object when the step's own parse of a judge reply fails, and retypes string values without changing the verdict
 
 ## History
 - 2026-11-16 b37: created from the raw LLM code review benchmark
 - 2026-11-17 b133: Sources line from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-18 f-b133: ironbee-ai__code-review-benchmarks line removed (verifier b133, log 18319): the parse-ladder statement is a four-step ladder ending at the last object holding the expected key with escape repair; the judge proxy only falls back from the step's parse to the last JSON object of any shape, so it shares the topic, not the statement

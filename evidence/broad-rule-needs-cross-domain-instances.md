@@ -8,8 +8,8 @@ Write a broad rule only when it has at least 3 confirming instances across at le
 
 ## Sources
 - notes/items/gh-kayba-ai-agentic-context-engine.md: skill-manager prompt; thresholds chosen, unmeasured
-- sources/repos/kayba-ai__agentic-context-engine.md: repo study, prompts.py generalization gate; new issues start narrow and scope widens as the issue recurs across domains (unmeasured)
 
 ## History
 - 2026-11-16 b31: created from the Agentic Context Engine repo
 - 2026-11-17 b134: Sources line from the Agentic Context Engine repo study
+- 2026-11-18 f-b134: kayba-ai__agentic-context-engine line removed (verifier b134, log 18454): the same gate of the same repository is cited twice

@@ -8,8 +8,8 @@ A memory bank built from self-generated tasks, with no training tasks or oracle,
 
 ## Sources
 - notes/items/gh-illuin-tech-daedalus.md: DAEDALUS abstract (AppWorld, tau2-bench, AutomationBench); tables unchecked
-- sources/repos/illuin-tech__daedalus.md: blog post: +15.9, +10.0 and +4.3 over no memory; the same loop on curated training tasks leads by only 0.6, 2.5 and 4.0; GPT-5.4-mini agent, five runs
 
 ## History
 - 2026-11-16 b28: created, from DAEDALUS
 - 2026-11-17 b132: Sources line added from the DAEDALUS repository note
+- 2026-11-18 f-b132: illuin-tech__daedalus line removed (verifier b132, log 18239): the same result of the same repository is counted twice

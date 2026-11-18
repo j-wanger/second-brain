@@ -30,7 +30,6 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - sources/repos/aaif-goose__goose.md: persistent instructions injected every turn are claimed to resist being forgotten and to beat system-prompt instructions for critical guardrails (unmeasured)
 - sources/repos/garrytan__gbrain.md: retrieval placed at session start, after compaction and on a heartbeat with token-budgeted packs; per-message retrieval beyond entity cards called slower than it is useful (observed shape, unmeasured)
 - sources/repos/getzep__graphiti.md: rules shipped for MCP clients tell the agent to search memory before every task and save preferences, procedures and facts at once, adding only what changed (unmeasured)
-- sources/repos/hexuan21__MemoryTax.md: construction timing: ahead-of-time memory processes everything for unknown queries and grows costly, just-in-time waits for the query, and a middle path predicts demand from past access (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -79,3 +78,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-17 b131: Implementations line from the Memory Tax repo study
 - 2026-11-17 b132: due-ness-ranked-card-showed-more-key-nodes (evidence+) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b132: child give-small-lesson-set-whole-at-start created from the DAEDALUS repository; statement unchanged
+- 2026-11-18 f-b131: hexuan21__MemoryTax line moved to precompute-before-the-question (verifier b131, log 18111): building memory ahead of time is precomputing before the question, and its stated cost for unknown queries bounds this idea; memory-timing-schedule is about when memory is retrieved or injected

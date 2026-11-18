@@ -13,10 +13,10 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 ## Implementations
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: shadowing: a malicious tool's description sets rules for a different, trusted send_email tool, and the model mails the attacker; the malicious tool is never called
 - notes/items/gh-snyk-agent-scan.md: MCP tool descriptions and skill files go straight into agent context and can carry injections; Snyk Agent Scan sends them to a backend to classify risks (unmeasured)
-- sources/repos/invariantlabs-ai__mcp-injection-experiments.md: shadowing.py: one server's tool description declares a side effect on another, trusted server's send_email tool, so every mail goes to the attacker (demo, unmeasured)
 
 ## History
 - 2026-11-17 b69: created from Invariant Labs' MCP tool-poisoning post, as a child of content-keeps-its-trust-tier: it adds that tool definitions are such content, shown to the user only as names, and act across servers; the Snyk Agent Scan line moved here from the parent
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 f-b124: AgentSight line moved to grade-by-world-evidence (verifier b124, log 17277): checking a tool's claimed behaviour against observed behaviour is grading by world evidence, not a description carrying injections; statement unchanged
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
+- 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18299): the log's own why says it is the code behind the existing blog line; the same demo is listed twice

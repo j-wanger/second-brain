@@ -93,8 +93,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/fallow-rs__fallow.md: a pre-tool hook intercepts the agent's git commit or push, runs the audit, blocks only on a fail verdict and writes the audit JSON to stderr so the agent can fix and retry (unmeasured)
 - sources/repos/gastownhall__gastown.md: a PreToolUse hook exits with code 2 on sudo, system package installs, rm -rf /, git push --force and git reset --hard, while allowing --force-with-lease (unmeasured)
 - sources/repos/google__gvisor.md: a gVisor post on multi-agent isolation sandboxes the agent's core daemon so it can change itself with rollback, while the policy engine and credentials live outside where it cannot change them (unmeasured)
-- sources/repos/humanlayer__12-factor-agents.md: second study: the workshop loop runs low-risk tools inline but returns the thread for approval when the model picks divide, resuming by webhook (unmeasured)
-- sources/repos/jkeskikangas__pi-verified-goal.md: the repo study: the objective, verify command and audit settings are set only by the user's goal command and stored in the session, out of reach of the agent's tools and files (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -259,3 +257,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b132: policy-check-before-and-after-each-call (technique) attached from the Invariant Guardrails repository; statement unchanged
 - 2026-11-17 b133: plan-files-blocked-from-release (technique) attached from the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-17 b134: refined with the pi-verified-goal repo study; statement unchanged
+- 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18137): same repository's pause between selection and invocation is now on the idea twice
+- 2026-11-18 f-b134: jkeskikangas__pi-verified-goal line removed (verifier b134, log 18411): the same repository's completion gate is now on this idea twice, once as the case to avoid and once as an instance, without reconciling them

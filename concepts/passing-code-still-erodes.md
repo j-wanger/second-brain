@@ -43,7 +43,6 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - sources/repos/SKYLENAGE-AI__SWE-CI.md: SWE-CI judges agents on staying correct across up to 20 CI rounds, since good maintenance also lowers the cost of staying correct later (design rationale, unmeasured)
 - sources/repos/SprocketLab__librarydesignbench.md: each trial scores pass rate squared times the mean of four static size ratios against the reference, each capped at 1.0, so passing dominates and only code no longer than the reference earns full simplicity (unmeasured)
 - sources/repos/SprocketLab__slop-code-bench.md: an anti_slop prompt listing gotchas (abnormal defensive try/catch, casts, single-use variables, trivial wrappers) runs as one arm beside just-solve and plan-first prompts (unmeasured in the repo)
-- sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: wsff.md says RL rewards only passing tests with no penalty for eroding maintainability; more review agents raise the floor, not the ceiling (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -101,3 +100,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b120: agent-debt-differed-density-did-not (evidence+) attached from the MSR Mining 2026 replication repo; statement unchanged
 - 2026-11-17 f-b124: overlaps relation to the new idea pass-rate-hides-code-efficiency (verifier b124, log 17289); statement unchanged
 - 2026-11-17 b131: Implementations line from the advanced-context-engineering repo study
+- 2026-11-18 f-b131: humanlayer__advanced-context-engineering-for-coding-agents line removed (verifier b131, log 18147): same wsff.md claim from the same repository now on the idea twice

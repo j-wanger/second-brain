@@ -8,8 +8,8 @@ Test a prompt by giving the model a fixed thread and asserting the intent of the
 
 ## Sources
 - notes/items/gh-humanlayer-12-factor-agents.md: BAML test blocks with @@assert on intent; unmeasured
-- sources/repos/humanlayer__12-factor-agents.md: second study: BAML test MathOperation asserts intent multiply on a fixed thread (unmeasured)
 
 ## History
 - 2026-11-16 b60: created from the 12-Factor Agents repo study
 - 2026-11-17 b131: Sources line from the 12-factor agents repo study
+- 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18142): same BAML test of the same repository cited twice

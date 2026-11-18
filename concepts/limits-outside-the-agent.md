@@ -67,6 +67,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/dagoSte__squadra.md: review and build budgets are fixed before each cycle (3 plan reads, 1 build plus 2 fixes, 2 code reads), and only the owner extends them (unmeasured)
 - sources/repos/enes-alatas__spool.md: an agent sets its own next wake with a reply trailer such as [next-wake: 45m], parsed from the last 5 lines and clamped to an operator-set range (unmeasured)
 - sources/repos/github__gh-aw.md: a start-time admission gate asks a central authority for per-run credit before inference, and the authors call it cooperative: hard quotas and mid-run cancellation need independently enforced backend controls (unmeasured)
+- sources/repos/kenn-io__agentsview.md: a session with 150 tool calls and no user message in between is flagged as a runaway loop, sub-agents exempt (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -200,3 +201,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b127: agent-optimizer-keep-or-revert-loop (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b127: log-tail-supervisor-restarts (technique) attached from the sup repo study; statement unchanged
 - 2026-11-17 b128: refined with the gh-aw repo study; statement unchanged
+- 2026-11-18 f-b134: kenn-io__agentsview line added (verifier b134, log 18484): the runaway flag moved here from escalate-tool-errors-across-sessions; a loop limit set outside the agent, beside stuck-loop-from-failed-repeats

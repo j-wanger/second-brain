@@ -288,3 +288,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 f-b127: gastown line changed from a bound to a plain Implementations line (verifier b127, log 17665): the idea already limits itself to steps code can do, so a step code cannot do is outside it, not a failure of it
+- 2026-11-18 f-b132: executability-gates-test-update-score (technique) attached, moved from measure-checker-on-a-panel (verifier b132, log 18208)

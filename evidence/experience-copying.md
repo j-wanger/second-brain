@@ -3,6 +3,7 @@ name: "Agents follow what memory tells them, errors included"
 kind: finding
 attached_to:
   - {to: note-is-a-bet, as: evidence+}
+  - {to: pair-values-with-checkable-correlate, as: evidence+}
 aliases: [experience-following, error propagation, compliance trap]
 ---
 Agents copy retrieved past runs and follow plausible memory advice, wrong or not, and rarely recover after following it. Wrong advice is adopted more readily than right advice, because it is new to the model. Stored outputs spread the error.
@@ -22,3 +23,4 @@ Agents copy retrieved past runs and follow plausible memory advice, wrong or not
 - 2026-11-16 s2: moved from concepts/ to evidence/ as a finding attached to note-is-a-bet (hub review v2, signed off); hub links and concept relations dropped
 - 2026-11-16 b8: Sources line from dokimi; statement unchanged
 - 2026-11-16 b50: Sources line from SWE Context Bench; statement unchanged
+- 2026-11-18 f-b132: also evidence+ on pair-values-with-checkable-correlate, replacing the dropped rival planted-skill-values-adopted (verifier b132, log 18272)
