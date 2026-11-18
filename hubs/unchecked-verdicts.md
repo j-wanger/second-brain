@@ -62,6 +62,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - unverified-trajectories-still-teach
 
 ## Also relevant
+- batch-judgments-by-shared-evidence
 - check-the-scoring-instrument
 - evaluate-some-of-what-the-filter-skips
 - feedback-names-the-failure

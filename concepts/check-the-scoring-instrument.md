@@ -64,6 +64,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/logic-star-ai__swt-bench.md: before grading an agent's patch, its top-level files (stale reproduction scripts) and its setup.py, pyproject.toml and requirements.txt edits are discarded, since they conflict with repeated evaluation (unmeasured)
 - sources/repos/patronus-ai__trail-benchmark.md: TRAIL's judge run records a trace that overflows the context window as an empty output rather than chunking it, so long traces count as misses (the case to avoid, read in code)
 - sources/repos/pixee__flat-compaction-attacks-oct-2027.md: experiment serializers reproduce the vulnerable upstream code exactly and must not be improved, and scoring is deterministic so metric changes re-apply to stored outputs without re-running (unmeasured)
+- sources/repos/safety-research__impossiblebench.md: a porting bug kept agents from modifying tests on one split regardless of the test-access setting, silently voiding that condition until a user reported it (the case to avoid)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -287,3 +288,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b148: Implementations line from the TRAIL repo study; statement unchanged
 - 2026-11-18 b149: refined with the flat-compaction-attacks repo study; keyword-scorer-undercounted-paraphrase (evidence+) attached; statement unchanged
 - 2026-11-18 b149: paired-tests-raised-conflict-detection (evidence+) attached from the SpecGuard repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the ImpossibleBench repo study; statement unchanged

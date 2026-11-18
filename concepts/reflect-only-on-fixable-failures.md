@@ -28,6 +28,7 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - sources/repos/kunchenguid__backpass.md: VISION.md: a mistake that belongs to the task harness around a session is counted and set aside, never written into the memory surface (unmeasured)
 - sources/repos/langchain-ai__langmem.md: the gradient optimizer recommends minimal prompt edits only when trajectories show failures, with up to 5 reflection steps, and a second call applies them (unmeasured)
 - sources/repos/langchain-ai__langmem.md: for a compound system, a classifier names which prompt modules contributed to degraded trajectories, checked against the allowed names, and only those are optimized (unmeasured)
+- sources/repos/rsi-gear__gear.md: a proposed harness edit names the causal gap, the editable mechanism and observations that could disprove it, separating missing check, wrong-property check, lost context, ineffective procedure and environment failure (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
@@ -54,3 +55,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-18 f-b140: verifier b140 (log 19168): AutoSaddler line moved to the child localize-the-edit-site; tracing a failure to the controlling harness part is locating the edit site; statement unchanged
 - 2026-11-18 f-b140: AutoSaddler line restored: localize-the-edit-site cannot take it within its 250-word cap (verifier b140, log 19168 not applied); statement unchanged
 - 2026-11-18 f-fix-b143: microsoft__AutoSaddler line removed (verifier fix-b143, log 19696): both b140 verifiers placed this on locating the edit site, not choosing which failures to reflect on; restoring it on the parent for room repeats the placement error
+- 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged

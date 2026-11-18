@@ -8,7 +8,9 @@ Over 3,877 gated agent commits and about 7,600 reviews by a cheaper model from a
 
 ## Sources
 - notes/items/gh-rladr-org-reviewer-agent.md: README figures, unverified, no dataset ships; no same-family reviewer was run, and coder agreement may be deference
+- sources/repos/rladr-org__reviewer-agent.md: same README figures (four months, reviewer usually a GPT Luna model, coder Fable or Opus); self-reported, no control
 
 ## History
 - 2026-11-16 b47: created from the reviewer-agent study
 - 2026-11-16 f-b47: statement: 'in one month' added to the 3 of 693 disputes (verifier b47, log 6968), so it does not read as the whole period
+- 2026-11-18 b153: Sources line from the second reviewer-agent repo study; statement unchanged

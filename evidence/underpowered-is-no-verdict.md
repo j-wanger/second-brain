@@ -15,6 +15,7 @@ Report the minimum detectable effect beside every promote or reject call, and ma
 - notes/items/arxiv-org-abs-2610-04433.md: exact_power() treats the discordant count as binomial; under 6 discordant cells the exact test cannot reject
 - notes/items/gh-skillberry-ai-cap-evolve.md: the gate returns indecisive when coverage is low and prints the resolvable effect (2 SE) before the delta
 - notes/items/gh-cryer-agent-eval.md: no power report beside the gate verdict
+- conflicts with: verdict-from-p-mde-as-design
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -24,3 +25,4 @@ Report the minimum detectable effect beside every promote or reject call, and ma
 - 2026-11-16 f-b18: Holm mention moved from the codeprobe Sources line to holm-across-round-comparisons (verifier b18)
 - 2026-11-16 b23: Sources line from cap-evolve; statement unchanged
 - 2026-11-16 b68: Sources line from agent-eval
+- 2026-11-18 b153: conflicts line added; the agentstats repo calls an underpowered verdict from the observed effect the post-hoc power fallacy

@@ -8,6 +8,8 @@ An output-condensing tool's savings percentage was a byte ratio on shell output 
 
 ## Sources
 - notes/items/gh-rtk-ai-rtk.md: the authors' own savings doc; no measured cost figure
+- sources/repos/rtk-ai__rtk.md: savings-explained.md: 90% fewer output bytes does not make a session 90% cheaper; the ratio holds because one estimator is applied to both sides
 
 ## History
 - 2026-11-16 b14: created from rtk
+- 2026-11-18 b153: Sources line from the rtk repo study; statement unchanged

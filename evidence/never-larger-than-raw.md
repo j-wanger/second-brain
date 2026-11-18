@@ -8,6 +8,8 @@ A filter guard prints the raw output instead of the filtered text whenever the f
 
 ## Sources
 - notes/items/gh-rtk-ai-rtk.md: one CLI's guard; read, not run
+- sources/repos/rtk-ai__rtk.md: guard.rs never_worse, required of every filter by CONTRIBUTING.md; unmeasured
 
 ## History
 - 2026-11-16 b14: created from rtk
+- 2026-11-18 b153: Sources line from the rtk repo study; statement unchanged

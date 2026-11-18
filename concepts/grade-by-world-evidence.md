@@ -124,6 +124,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/peteromallet__desloppify.md: resolve and suppress require an attestation containing 'I have actually' and 'not gaming', checked by keyword, so only the typed words are checked (the case to avoid, unmeasured)
 - sources/repos/pnpm__pnpm.md: a testing skill lists how a scoped run passes without touching the change, such as a stale bundle, and makes the agent name exactly what ran instead of reporting tests pass (unmeasured)
 - sources/repos/prime-radiant-inc__shepherd-pr.md: a review bot's commit status reports success while its comment lists findings, so the agent reads the comment body and severity before closing a round (unmeasured)
+- sources/repos/rsanayei__Sauron.md: the verifier treats final environment state as ground truth and the trace as process evidence; the agent's narration never counts, and a state-trace disagreement is itself the finding
+- sources/repos/rsi-gear__gear.md: a candidate's authoritative diff and patch digest are computed from its git worktree at seal; the model's own file list or diff is never an authoritative input
+- sources/repos/rsi-gear__gear.md: evolved workflow guidance verifies each write at the destination by readback, since a successful API response proves only what it returns (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -347,3 +350,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 b149: refined with the shepherd-pr repo study; statement unchanged
 - 2026-11-18 f-b144: nicobailon__pi-subagents line removed (verifier b144, log 19446): the idea already holds this repository's expected-edits rule and its graded-acceptance-levels technique; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the Gear repo study (candidate diff); statement unchanged
+- 2026-11-18 b153: Implementations line from the Gear repo study (destination readback); statement unchanged
