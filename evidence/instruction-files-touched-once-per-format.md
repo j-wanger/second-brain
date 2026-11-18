@@ -1,5 +1,6 @@
 ---
 name: Many agent instruction files were touched only once
+status: dropped
 kind: finding
 attached_to:
   - {to: govern-agent-config-like-ci, as: evidence+}
@@ -11,3 +12,4 @@ In agentic pull requests, 34.4% to 47.7% of agent instruction files per format w
 
 ## History
 - 2026-11-18 b140: created from the instruction-file study's replication repo
+- 2026-11-18 f-b140: dropped (verifier b140, log 19138): the share counts only touches inside agent-authored PRs, so a file with many human edits and one agent-PR touch counts as touched once; it cannot support 'edited once'

@@ -101,3 +101,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 b108: Implementations line from the ProjectTest repo
 - 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged
 - 2026-11-17 f-m-b115: BMAD-METHOD loop guards (one change per round, revert on regression, round bound) recorded here after the m-b115 repair dropped them (verifier m-b115, log 16644); statement unchanged
+- 2026-11-18 f-b139: compliant-runs-lost-more-without-tests (evidence+) attached, split from no-test-runs-barely-moved-resolve (verifier b139, log 19108); statement unchanged

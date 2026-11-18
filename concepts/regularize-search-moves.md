@@ -39,6 +39,8 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - sources/repos/langchain-ai__deepagents.md: better-harness keeps a harness edit only if combined train plus holdout passes rise, so the holdout also drives selection and is not a clean held-out set (the case to avoid, unmeasured)
 - sources/repos/microsoft__AutoSaddler.md: a child harness is accepted when its mean over matched cases on the same training batch is strictly above the parent's, with no margin for run-to-run noise (the case to avoid, inferred)
 - sources/repos/microsoft__SkillOpt.md: the authors say cosine edit-budget schedules beat constant ones, 4-16 edits per step beat extremes and skills converge in 2-4 epochs, with no data shown (unmeasured)
+- bound: sources/repos/microsoft__AutoSaddler.md: a phased schedule lets the first rounds (25 in the full config) change code and tools, then a verifier rejects any code change, narrowing what later rounds may edit (unmeasured)
+- sources/repos/microsoft__SkillOpt.md: one mode leaves the per-step edit count to the optimizer, with no default budget, clamped only to the edits available, an unregulated design (unmeasured)
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -91,3 +93,5 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
 - 2026-11-18 b140: Implementations line and capability-then-steering-phases (technique) from the AutoSaddler repo study; statement unchanged
 - 2026-11-18 b141: refined with the SkillOpt repo study; no-gate-nightly-collapse (evidence+), accept-every-edit-beat-gate-strong-model (evidence-) and optimizer-chooses-edit-count (technique) attached; signed-off statement unchanged
+- 2026-11-18 f-b140: verifier b140 (log 19165): bound: line from the AutoSaddler repo study, replacing the dropped technique capability-then-steering-phases; statement unchanged
+- 2026-11-18 f-b141: verifier b141 (log 19208): Implementations line from the SkillOpt repo study, replacing the dropped technique optimizer-chooses-edit-count; statement unchanged

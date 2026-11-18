@@ -8,8 +8,8 @@ Routing 500 held-out tasks among simulated models, an LLM router's cumulative re
 
 ## Sources
 - sources/repos/loversky02__Agent-as-a-Router.md: README live eval; one claude-haiku-4-5 router run; routed-to models are mock simulators with known success probabilities; the paper reports +15.3%
-- sources/repos/loversky02__Agent-as-a-Router.md: offline simulation: a per-category Thompson bandit's regret was 200.1 against 380.8 for a global one; the authors say only the direction transfers, not the size
 
 ## History
 - 2026-11-18 b139: created from the Agent-as-a-Router re-implementation repo study
 - 2026-11-18 b139: second Sources line, the offline bandit simulation from the same repo
+- 2026-11-18 f-b139: verifier b139 (log 19069): the offline bandit simulation Sources line moved to its own finding, per-category-bandit-regret-in-simulation

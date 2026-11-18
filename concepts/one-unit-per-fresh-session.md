@@ -55,3 +55,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18140): the new line is the same factor 10 claim from the same repository
 - 2026-11-18 b140: Implementations line from the LoopsBench repo study; statement unchanged
 - 2026-11-18 b143: refined with the grite repo study; statement unchanged
+- 2026-11-18 f-b140: verifier b140 (log 19177): LoopsBench line moved to the parent persist-state-before-context-loss; its sessions attempt every requirement, not one unit each; statement unchanged

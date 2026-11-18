@@ -61,6 +61,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/mmaaz-git__agentic-pbt.md: the bug-report rubric totals at most 15 but the scoring code's total pattern expects /25, so totals come only from a fallback that sums parsed dimensions (inferred, the case to avoid)
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the judge prompt and the definitions file number two verification failure codes the opposite way, so per-code judge counts do not line up with the definitions (the case to avoid)
 - sources/repos/open-compass__AgentCompass.md: adding a benchmark requires an alignment run against the official result, and a smoke-test pass must not be taken as score parity (unmeasured)
+- sources/repos/logic-star-ai__swt-bench.md: before grading an agent's patch, its top-level files (stale reproduction scripts) and its setup.py, pyproject.toml and requirements.txt edits are discarded, since they conflict with repeated evaluation (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -279,3 +280,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b142: refined with the agentic-pbt repo study; statement unchanged
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
+- 2026-11-18 f-b139: verifier b139 (log 19065): Implementations line from the SWT-Bench repo study, moved from flag-files-outside-target-paths; statement unchanged

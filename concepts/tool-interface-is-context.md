@@ -154,3 +154,4 @@ Implementations
 - 2026-11-18 b142: refined with the context-mode repo study; statement unchanged
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
+- 2026-11-18 f-b142: verifier b142 (log 19311): context-mode line removed; the fixed tool-description sections checked by a static test are a technique, now tool-description-sections-checked-by-test; statement unchanged

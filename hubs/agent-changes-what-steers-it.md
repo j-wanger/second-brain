@@ -13,6 +13,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 - gate-consolidation-on-replayed-tasks
 - gates-erode-redundant-safeguards
 - hacks-spread-between-agents
+- record-actor-of-every-action
 - retry-only-on-the-cause
 - review-instruction-file-edits
 - selective-repair

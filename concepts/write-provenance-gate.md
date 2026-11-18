@@ -11,6 +11,7 @@ relations:
   - {to: deterministic-baseline-first, type: overlaps, why: "shared: a code check at the write boundary; differs: this checks where the content came from, and demotes untrusted entries at retrieval too (via deterministic-memory-validator)"}
   - {to: derived-knowledge-checkable-against-origin, type: supports, why: the source field is the pointer back to the origin}
   - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: content is handled by where it came from; differs: this gates memory writes and retrieval, that one places content in prompt channels by tier"}
+  - {to: record-actor-of-every-action, type: overlaps, why: "shared: each change carries where it came from; differs: there the actor kind of every action on shared state is recorded before any policy reads it"}
 ---
 Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
 
@@ -36,6 +37,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/mandel-macaque__memento.md: a model-written session summary is kept only after the user answers yes; a rejection asks for guidance and regenerates it (unmeasured)
 - sources/repos/mem0ai__mem0.md: a coding-agent plugin's shared project memory saves only changes the user accepted or the agent completed, and treats subagent replies as supporting evidence, not decisions (unmeasured)
 - sources/repos/openai__openai-agents-python.md: memory consolidation weights user messages, explicit user adoption and validation evidence over assistant-authored recommendations, aims to reduce future user steering, and keeps the source's searchable wording (unmeasured)
+- sources/repos/mem0ai__mem0.md: the default extractor writes facts from assistant messages (recommendations, plans) into memory, excluding only vague characterizations the user has not confirmed (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -69,3 +71,5 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 f-b140: verifier b140 (missed, log 19159): Implementations line from the Mem0 repo study, the case to avoid; statement unchanged
+- 2026-11-18 f-b142: actor-kind-on-every-action (technique) moved to the new idea record-actor-of-every-action, with an overlaps relation (verifier b142, log 19320); statement unchanged

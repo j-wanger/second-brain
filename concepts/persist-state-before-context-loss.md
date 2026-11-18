@@ -68,6 +68,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/langfuse__langfuse.md: the issue tracker is the agents' long-term memory: read a feature's ticket history before designing, and at wrap-up append a handover whose payload is the reversals, things built then removed and why (unmeasured)
 - sources/repos/microsoft__playwright.md: an unattended triage agent rewrites its calls file whole and renames it into place, each call a finished result, so a session that runs out of budget still publishes what it wrote (unmeasured)
 - sources/repos/nirecom__agents.md: a finding unrelated to the task is filed as an issue at once, since a finding held only in session context is lost when the session ends (unmeasured)
+- sources/repos/microsoft__Loopsbench.md: when a run ends on its own, the harness starts a fresh session with the full task plus coverage and the completed and remaining requirement slugs, counted from per-requirement commits and diff files, until coverage is complete (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -153,3 +154,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
 - 2026-11-18 b142: refined with the Playwright repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 f-b140: verifier b140 (log 19177): Implementations line from the LoopsBench repo study, moved from the child one-unit-per-fresh-session; statement unchanged

@@ -71,7 +71,6 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/humanlayer__humanlayer.md: model-call middleware retries any primary failure three times on a 250 ms exponential schedule, then a fallback model the same way, with no failure classification (the case to avoid, unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: skills treat 401, 403 and similar authorization errors as terminal: no retry loops or alternative shell flows; they stop and return the drafted PR or issue text for a human to file (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: tool exceptions go back to the model as structured errors, except an unreachable sandbox, which ends the run after telling the person, since every later call would fail too (unmeasured)
-- sources/repos/manaflow-ai__cmux.md: a proposed fan-out of one prompt to N agents is an idempotent operation: a retry returns the existing operation and never starts another child, and the server never silently retries an agent process (unmeasured)
 - sources/repos/mattpocock__sandcastle.md: a runner over agent CLIs it does not own fails fast on provider errors, since blind retry on any non-zero exit would mask bad prompts, auth and config errors (unmeasured)
 - sources/repos/omnara-ai__omnara.md: when a machine goes offline the agent gets a retryable machine_unreachable result with the command's last known state and a warning that redoing it elsewhere can repeat it (unmeasured)
 - sources/repos/open-inspect__background-agents.md: a provider timeout, transport exception or lost response is an unknown outcome, and aborting locally does not establish remote cancellation, so the controller keeps its exclusion until a settle time (unmeasured)
@@ -213,3 +212,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
+- 2026-11-18 f-b139: verifier b139 (log 19101): cmux Implementations line removed; the operation id that makes a retry return the existing operation is the idempotency-key technique, now a Sources line there; statement unchanged

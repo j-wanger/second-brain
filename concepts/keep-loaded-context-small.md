@@ -329,3 +329,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 f-b141: one-session-idle-count-mispruned-tools (evidence+) attached (verifier b141, log 19233); statement unchanged
