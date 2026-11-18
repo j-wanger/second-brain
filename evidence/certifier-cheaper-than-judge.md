@@ -8,8 +8,8 @@ SpecGuard cost $0.26 per task against $0.84 for the k=5 judge while missing fewe
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-09159.md: SpecGuard section 5 and RESULTS.md
-- sources/repos/prmbiy__specguard.md: RESULTS.md cost table: $0.26 per task for SpecGuard against $0.84 for the k=5 judge, OpenRouter with input caching
 
 ## History
 - 2026-11-17 b75: created from SpecGuard
 - 2026-11-18 b149: Sources line from the SpecGuard repo study
+- 2026-11-18 f-b149: verifier b149 (log 19983): the paper note's line already cites RESULTS.md for this cost; the paper note of the same study (this repository is its artifact) already holds this on the item, so one study was cited twice; prmbiy__specguard line removed; statement unchanged

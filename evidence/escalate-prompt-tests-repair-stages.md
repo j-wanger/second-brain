@@ -1,5 +1,6 @@
 ---
 name: Escalate generation in checked stages, stop at the first pass
+status: dropped
 kind: technique
 attached_to:
   - {to: self-correction-needs-external-signal, as: technique}
@@ -11,3 +12,4 @@ Run generation in stages, each checked by tests before the next: the prompt alon
 
 ## History
 - 2026-11-18 b148: created from the TGen OSF archive
+- 2026-11-18 f-b148: dropped (verifier b148, log 19797): the store already holds TGen's staging as grader-selected retries (oracle-gated-retry-stages, hidden-test-failures-reached-repair); filing the same pipeline as a positive technique of self-correction-needs-external-signal contradicted its child refine-to-green-overfits

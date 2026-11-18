@@ -9,8 +9,8 @@ On 349 SWE-bench tasks with one test mutated, SpecGuard detected 57.0%, missed 8
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-09159.md: SpecGuard section 5; value semantics only; fixture-dependent tasks certified only 25%
-- sources/repos/prmbiy__specguard.md: RESULTS.md: SpecGuard 0.570 detected, 0.081 missed, 0.349 inconclusive with one model; the k=5 judge missed 0.398 and its majority verdicts never returned inconclusive
 
 ## History
 - 2026-11-17 b75: created from SpecGuard
 - 2026-11-18 b149: Sources line from the SpecGuard repo study
+- 2026-11-18 f-b149: verifier b149 (log 19981): the paper note already cites the same 0.570/0.081/0.349 and judge results; the paper note of the same study (this repository is its artifact) already holds this on the item, so one study was cited twice; prmbiy__specguard line removed; statement unchanged

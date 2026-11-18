@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: independent-verifier, type: supports, why: "the agent does not decide its own limits, as the maker does not judge its own work"}
   - {to: agent-predicts-own-remaining-cost, type: contrasts, why: "shared: both govern an agent's spend; differs: there the agent predicts its own remaining cost, here the budget is held by something it cannot change"}
+  - {to: bound-helper-process-footprint, type: overlaps, why: "shared: a limit held by the host, not the agent; differs: this one is the agent's spend and stop switch, that one what helper processes its tools start keep open"}
 ---
 An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended.
 
@@ -217,3 +218,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b149: bound-language-server-footprint (technique) attached from the pi-hooks repo study; statement unchanged
 - 2026-11-18 b149: refined with the Terminal-Bench Karotte port repo study; statement unchanged
 - 2026-11-18 b149: refined with the shepherd-pr repo study; bounded-watch-batch-exits-on-change (technique) attached; statement unchanged
+- 2026-11-18 f-b149: overlaps relation to bound-helper-process-footprint (verifier b149, log 19951); bound-language-server-footprint (technique) moved there; statement unchanged

@@ -23,7 +23,6 @@ Applied to defining done: before work starts, the maker proposes what done means
 - sources/repos/Agile-V__agile_v_skills.md: Agile V freezes requirements and acceptance criteria once proving begins; its learning loop may only propose criteria changes for a new baseline, never edit the current cycle's criteria (unmeasured)
 - sources/repos/asheshgoplani__agent-deck.md: a worker brief carries a gate block whose first gate, the user journey as literal keystrokes, is written and reviewed before any implementation commit; a done report without the verdict file is sent back (unmeasured)
 - sources/repos/itsallcode__openfasttrace.md: a spec-first skill writes requirements, then design, then a per-issue plan, with forced stops for the user to review requirements and design before code (unmeasured)
-- sources/repos/openai__skills.md: a CI-fixing skill gathers the failing checks' logs and drafts a fix plan, then implements only after the user explicitly approves it (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post; independent-verifier is the general case, this adds the contract fixed before work
@@ -38,3 +37,4 @@ Applied to defining done: before work starts, the maker proposes what done means
 - 2026-11-17 b115: refined with the agent-deck repo study; statement unchanged
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
+- 2026-11-18 f-b147: verifier b147 (log 19720): the gh-fix-ci skill approves a fix plan before implementing; it states no done criterion or check, so it is not an instance of agreeing what done means; no held idea covers plan approval before acting; openai__skills line removed; statement unchanged

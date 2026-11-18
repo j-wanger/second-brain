@@ -8,8 +8,8 @@ To check tests against a task description, one agent writes a spec from the desc
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-09159.md: SpecGuard agents.py and workspace.py; the connecting agent caused 69% of wrong verdicts
-- sources/repos/prmbiy__specguard.md: agents.py omits the natural-language task from the test agent; the spec agent's shell gets a constructed filesystem without tests, network or credentials
 
 ## History
 - 2026-11-17 b75: created from SpecGuard
 - 2026-11-18 b149: Sources line from the SpecGuard repo study
+- 2026-11-18 f-b149: verifier b149 (log 19986): the paper note already cites SpecGuard agents.py and workspace.py; the paper note of the same study (this repository is its artifact) already holds this on the item, so one study was cited twice; prmbiy__specguard line removed; statement unchanged

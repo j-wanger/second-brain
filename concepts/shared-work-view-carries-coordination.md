@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: that one keeps one writer, this one says what helps when several write: a view of each other's work, not messages"}
   - {to: share-full-traces-between-agents, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one passes earlier traces along in sequence, this one gives parallel writers a live view of each other's work"}
+  - {to: shared-roster-lets-agents-pick-roles, type: overlaps, why: "shared: a record every agent reads carries the coordination; differs: this one is a view of each other's actual work, that one a roster of the roles each has taken"}
 ---
 When several agents write parts of one change, letting each see the others' actual work, such as a shared scratchpad, task list or git remote, can carry the coordination; messages alone do not, and can leave two agents below one.
 
@@ -21,3 +22,4 @@ When several agents write parts of one change, letting each see the others' actu
 - 2026-11-17 b120: coordination-ablation-sharing-carries-value (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16803): now a partial of share-full-traces-between-agents, overlaps relation on both sides; prior-edit-history-doubled-overwrites attached as evidence-, so the statement says seeing others' work 'can carry' rather than 'carries' the coordination
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
+- 2026-11-18 f-b150: overlaps relation to shared-roster-lets-agents-pick-roles (verifier b150, log 20012); statement unchanged

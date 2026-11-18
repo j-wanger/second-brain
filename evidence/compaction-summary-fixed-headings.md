@@ -17,6 +17,7 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - sources/repos/enes-alatas__spool.md: the rotation handoff request asks for work in progress and its exact state, decisions and why, and next steps; the carried note is capped at 4000 characters
 - sources/repos/kenneth-ge__opencode-context-engineering.md: compaction.ts summary template Goal, Instructions, Discoveries, Accomplished, Relevant files, written for another agent to continue; the interrupted message is replayed after
 - sources/repos/opendev-to__opendev.md: the compaction prompt fills a fixed template (objective, decisions, files, commands, user messages verbatim, progress, errors, next action quoting the user) under 800 words, after reasoning in analysis tags (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: create_handoff skill: YAML handoff whose exact goal and now fields a status line parses, file:line references over code snippets; about 400 against 2000 tokens for markdown is claimed, not measured
 
 ## History
 - 2026-11-16 b37: created from Omnara
@@ -28,3 +29,4 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - 2026-11-17 b123: Sources line from the spool repo study
 - 2026-11-18 b135: Sources line from the opencode-context-engineering repo study; statement unchanged
 - 2026-11-18 b147: Sources line added from the OpenDev repo study
+- 2026-11-18 f-b148: verifier b148 (log 19842): parcadei__Continuous-Claude-v3 line moved here from compaction-keeps-working-state-handoff; compaction-keeps-working-state-handoff is dropped (f-b60 moved its lines to compaction-summary-fixed-headings), so the line revived a retired rival node; statement unchanged

@@ -14,6 +14,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - agent-reads-with-askers-access
 - authorize-tool-calls-as-a-set
 - bound-guard-cost-on-hostile-input
+- bound-helper-process-footprint
 - cancel-token-does-not-bound-work
 - check-a-setting-by-its-effect
 - check-agent-config-in-code

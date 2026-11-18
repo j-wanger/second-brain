@@ -38,7 +38,6 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - notes/items/gh-testsmells-testsmelldetector.md: smell counts kept a reported metric beside mutants caught; as fitness, Assertion Roulette would likely push agents to add assert messages rather than more assertions (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2607-12068.md: assertion strength and edge-case variety have no shown link to fault detection, so optimizing them would reward literal-stuffing; keep them as diagnostics (unmeasured)
 - notes/items/arxiv-org-abs-2602-05892.md: do not use retrieval scores as fitness; recall tracks success only loosely and the gold set is not minimal, so optimising precision could punish useful exploration (unmeasured)
-- sources/repos/peteromallet__desloppify.md: the design philosophy calls a score an agent can push to 100 without real improvement worthless, and makes that score the agent's goal anyway, guarded by anti-gaming measures (the opposite choice, unmeasured)
 
 ## History
 - 2026-11-16 b9: created from the CoT monitoring paper; no idea covered optimizing against the detector; monitor-pressure-hides-hacks and cot-monitor-recall attached
@@ -80,3 +79,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-17 f-b71: verifier b71 (log 11023) and m-b71 (log 11513): eslint-plugin-playwright line moved here from gate-only-when-checks-pay, with its reason restored; statement unchanged
 - 2026-11-17 b80: refined with ContextBench; statement unchanged
 - 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19892): the b69 Desloppify note already carries the same score-as-goal choice; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
