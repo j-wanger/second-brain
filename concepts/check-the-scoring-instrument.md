@@ -54,6 +54,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/facebookresearch__swe-sweep.md: one run decides each check and the grader has no re-run; flaky and environment-dependent tests are removed from the base list as benchmark defects (unmeasured)
 - sources/repos/facebookresearch__testgeneval.md: model output without a code fence is scored as a compilation error, so format compliance enters the test-generation score (unmeasured; the case to avoid)
 - sources/repos/fallow-rs__fallow.md: the performance-loop skill requires showing a known slowdown moves the benchmark before freezing it (unmeasured)
+- sources/repos/garrytan__g-harness-evals.md: a tool server's own log never sees calls to absent tools or schema-rejected calls, so tool-discipline rates need each harness's session transcript (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -256,3 +257,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b125: refined with the SWE-sweep repo study (two lines); regression-gate-empty-without-stable-base-passes (evidence+) and deselect-flags-never-reach-proving-test (technique) attached; statement unchanged
 - 2026-11-17 b125: refined with the TestGenEval repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study

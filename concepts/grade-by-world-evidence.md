@@ -101,6 +101,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/eunomia-bpf__agentsight.md: an evidence ladder ranks external outcome or user acceptance first, then tests or an independent grader, user corrections, clear tool errors; self-report and lexical heuristics only raise hypotheses (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the agent guide counts work done only when merged with CI green on the merged commit; a note or an open pull request is not done (unmeasured)
 - sources/repos/fallow-rs__fallow.md: every claim states a proof level from stated to reproduced, a safety claim needs ran or reproduced, and each no-finding test needs a positive control (unmeasured)
+- sources/repos/garrytan__g-harness-evals.md: predicates read only the evaluator-owned event log, turn windows and snapshots, never the agent's own logs; a trial passes when every required predicate holds and no forbidden effect occurred
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -293,3 +294,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b124: third line from the AgentSight repo study (evidence ladder); statement unchanged
 - 2026-11-17 b125: refined twice with the fallow repo study; statement unchanged
 - 2026-11-17 b125: judge-loop-progress-from-git-first (technique) attached from the Ralph repo study; statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study

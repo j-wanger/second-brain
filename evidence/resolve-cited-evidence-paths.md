@@ -8,6 +8,8 @@ Walk each dotted or indexed path a judge cites through the evidence record; a mi
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-03100.md: a resolver of about 160 lines
+- sources/repos/gasper60ti__flow-a11y.md: evidence_refs.py and dynamic_wcag_analyzer.py; a verdict contradicting the pre-gate is also flagged
 
 ## History
 - 2026-11-16 b42: created from Flow-A11y
+- 2026-11-17 b126: Sources line added from the flow-a11y repo study

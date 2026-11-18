@@ -47,6 +47,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/code-philia__Req2Test-Bench.md: one scored generation per instance, rerun only when a provider limit or the environment interrupted it, never because of its outcome; no evaluator feedback (unmeasured)
 - sources/repos/dagoSte__squadra.md: a reviewer comparison registers its manifest in advance and withholds the oracle until scoring; it asks for repeated samples and controls, and separate cohorts while permission profiles differ (unmeasured)
 - sources/repos/egnaro9__evalmut.md: a holdout hash published by the suite's own author binds but does not hide, so the protocol seals a selection rule over defect reports not yet filed (unmeasured)
+- sources/repos/garrytan__g-harness-evals.md: a report standard: preregister before the first trial, a cross-family judge that must agree with labelled examples, never rank rows whose ranges overlap (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -127,3 +128,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b119: refined with the Req2Test-Bench repo; statement unchanged
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 b122: refined with the evalmut repo note; statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study

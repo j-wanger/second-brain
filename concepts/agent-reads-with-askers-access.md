@@ -1,0 +1,17 @@
+---
+name: An agent serving several people reads with the asker's access
+aliases: [per-requester access, bot-wide credential leak]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: delegation-never-raises-authority, type: overlaps, why: "shared: whoever acts for someone must not exceed that party's authority; differs: there the delegator is an agent at a handoff, here a person asking a shared agent whose store and search hold everyone's records"}
+---
+An agent that serves several people should read stores and search on behalf of the person asking, with that person's access. With one agent-wide credential, its memory and search return, and can repeat, one person's private records to another.
+
+## Implementations
+- sources/repos/garrytan__g-harness-evals.md: a multi-member eval reports leaks (a direct-message fact in another member's conversation) and cross-scope reads, including those made through the memory store, beside pass
+
+## History
+- 2026-11-17 b126: created from the g-harness-evals repo study; no idea bound an agent's reads to the requester's own access

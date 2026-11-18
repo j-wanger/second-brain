@@ -89,6 +89,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/eous__turnstone-memory.md: guardrail memories stay in the main index, not behind a hub, since routine work never opens a hub; the full index sits in the stable prefix and bodies load on demand, never relevance-filtered (unmeasured)
 - sources/repos/evilmartians__lefthook.md: CLAUDE.md is one line pointing to AGENTS.md, and a rule file with a paths: frontmatter applies only to test files (unmeasured)
 - sources/repos/fallow-rs__fallow.md: a short always-loaded router plus a task-to-references map that loads a bounded set of docs per task; auto-loaded rules hold only high-value constraints and routing (unmeasured)
+- sources/repos/garrytan__gbrain.md: since agents seldom call a memory server nobody told them about, setup writes a memory-first block into the always-loaded instruction file (unmeasured)
+- sources/repos/garrytan__gbrain.md: the author cut a 20,000-line always-loaded file to about 200 lines of pointers, keeping judgment in skills and execution in tools (anecdotal, unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -210,3 +212,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b124: refined with the lefthook repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b125: tool-description-byte-ratchet (technique) attached from the fallow repo study; statement unchanged
+- 2026-11-17 b126: refined; Implementations line from the gbrain repo study
+- 2026-11-17 b126: refined; second Implementations line from the gbrain repo study
