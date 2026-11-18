@@ -26,6 +26,7 @@ Defend against injection by construction, not detection: after an agent has read
 - sources/repos/invariantlabs-ai__invariant.md: ships an injection classifier (threshold 0.9) whose own code warns that relying on it alone is not sufficient (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: a judge that reads untrusted case artifacts runs deny-by-default: no web or sub-agent, Bash only on an OS-sandboxed runner, and it writes only the verdict file (unmeasured)
 - sources/repos/pnpm__pnpm.md: an issue-triage workflow puts only GitHub-generated, non-freeform values in the prompt; the agent fetches issue text itself and may only read, label and comment (unmeasured)
+- sources/repos/umputun__revdiff.md: a plan-review hook takes launcher overrides only from the user's data folder, never the project, so an opened repository cannot run code on routine agent actions (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
@@ -45,3 +46,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-17 f-fix-b127: fullsend line corrected (verifier fix-b127, log 18087): web and sub-agent are denied with no exception; only Bash is enabled, on an OS-sandboxed runner; statement unchanged
 - 2026-11-18 b152: injection-moved-proposals-guard-held (evidence+) attached from the Governance-Agents repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19930): pnpm__pnpm line moved here from prompt-carries-only-checked-identifiers; pnpm writes no data file, checks no characters and has no rule file picking agent and access, so it supports only one clause of the technique; it is an instance of untrusted text limited to safe actions; statement unchanged
+- 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
