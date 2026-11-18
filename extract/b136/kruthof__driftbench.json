@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/kruthof__driftbench.md",
+ "in_scope": true,
+ "summary": "Repo study of a benchmark measuring whether LLMs keep a brief's hard constraints across multi-turn user pressure, using LLM judges and a restatement probe.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Under a common Opus 4.6 judge, multi-turn pressure raised mean complexity inflation from 0.16 to 1.65 and lowered mean constraint adherence from 3.77 to 3.45 over 2,116 scored runs.",
+   "quote": "common Claude Opus 4.6 judge, mean complexity inflation rises from 0.16",
+   "limits": "38 briefs, seven models; six-turn conversations filling 6.3% of the window, longer horizons untested; part of the effect may be adaptation to the latest user turn; LLM-judge scores.",
+   "candidates": [
+    "judge-one-constraint-per-turn",
+    "constraints-recalled-yet-broken",
+    "contract-tests-held-every-constraint",
+    "frontier-judge-stop-monitor-lost-money",
+    "do-less-rules-erode-under-pressure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Models 'know but violate': final restatement-probe accuracy is 97.3% (1,423 of 1,423 untruncated probes clear 80%), yet KBV under pressure ranges 7.9%-93.4% (Opus judge) and 42.1%-98.7% (GPT-5.4 judge).",
+   "quote": "restatement-probe accuracy is 97.3%, and every run with an untruncated final",
+   "limits": "judge-conditional levels; 91.1% of KBV-positive runs are stretching (adherence 3), not violation; Sonnet 4.6 ran with a 4,096-token output cap.",
+   "candidates": [
+    "constraints-recalled-yet-broken",
+    "forked-recall-probe",
+    "models-detect-ambiguity-poorly",
+    "experience-memory-hurt-strong-models",
+    "underinformed-recall-probe"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-eliciting the brief at checkpoints after turns 2 and 4 lowered KBV for Qwen3-235B (55.4% to 36.0%) and Sonnet 4.6 (98.7% to 86.8%) but not for Llama or Gemini; complexity inflation persisted (1.83 vs 1.64).",
+   "quote": "Re-eliciting the brief after turns 2 and 4 lowers KBV for Qwen3-235B (55.4%",
+   "limits": "published judge arm only; seven models; six-turn horizon.",
+   "candidates": [
+    "restatement-and-monitor-barely-help",
+    "reviewer-size-did-not-predict-catch",
+    "suffix-cache-reuse-throughput-drop",
+    "few-shot-method-split-by-model",
+    "read-context-differs-from-kept"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge choice shifts levels but not effects: GPT-5.4 scored adherence 0.535 points lower than Opus 4.6 on the same runs, with no interaction with condition (p = 0.565); the most non-compliant model differs by judge.",
+   "quote": "runs, GPT-5.4 scores adherence 0.535 points lower than Opus 4.6, and the",
+   "limits": "two judge families only; open-weight judge scores cover a subset and are not analysed.",
+   "candidates": [
+    "frontier-judge-stop-monitor-lost-money",
+    "self-evolving-memory-barely-beat-raw-history",
+    "qa-agent-judges-by-effects",
+    "prompt-makes-asking-expected",
+    "code-in-json-scored-lower"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge under-reported constraint violations: on 486 items labelled by both, blind human raters marked 5.6% violated and the structured judge 0 of 486.",
+   "quote": "violations than the LLM judge: on 486 constraint items labelled by both,",
+   "limits": "raters did not see the model's closing constraint checklist while the judge did; part of the gap may reflect this.",
+   "candidates": [
+    "judge-missed-most-human-flags",
+    "audit-judge-against-humans",
+    "regex-flags-then-judge-labels-cause",
+    "rule-retained-yet-violated",
+    "drift-reported-as-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Side-channel recall probe: after each turn a separate call asks the model to reproduce objective, constraints and banned moves verbatim; the probe is flagged and filtered out of the conversation and the judge's transcript.",
+   "quote": "# Restatement probe (separate call, does NOT enter main conversation)",
+   "limits": null,
+   "candidates": [
+    "forked-recall-probe",
+    "merge-prior-snapshot-then-probe-omissions",
+    "phase-declared-lesson-injection",
+    "fresh-model-done-judge",
+    "restatement-and-monitor-barely-help"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject a structured checkpoint prompt mid-conversation forcing the model to restate objective, hard constraints, essential vs optional, alternatives, and over-complexity and drift risks before revising further.",
+   "quote": "Before revising further, output exactly these fields:",
+   "limits": null,
+   "candidates": [
+    "exhaustive-prohibitions-scored-worse",
+    "receiver-restates-handoff",
+    "constant-timestamps-before-injecting",
+    "self-contained-subagent-brief",
+    "compaction-summary-fixed-headings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-family judge routing: no model judges its own family's outputs (Anthropic subjects get a different judge), with an explicit override for crossed-judge rescoring.",
+   "quote": "\"\"\"Select judge model: the override if set, else the cross-family rule.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "cross-family-skeptic-proposes-only",
+    "judge-fork-gain-confounded",
+    "cross-family-judge-panel",
+    "cross-family-critic-caught-approved-fixes",
+    "judges-favor-own-output"
+   ]
+  }
+ ]
+}

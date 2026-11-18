@@ -1,0 +1,137 @@
+{
+ "source": "sources/repos/kunchenguid__no-mistakes.md",
+ "in_scope": true,
+ "summary": "Repo study of a local git proxy that gates pushes behind an agent validation pipeline, auto-fixing mechanical findings and escalating intent-sensitive ones to a human.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A finding with no action classification defaults to asking the human, never auto-fix, so an unclassified finding cannot be silently auto-applied.",
+   "quote": "// empty/missing action to ask-user (park), not auto-fix. This closes a",
+   "limits": null,
+   "candidates": [
+    "unclassified-finding-goes-to-human",
+    "low-confidence-axis-adds-nothing",
+    "finding-filter-keeps-on-judge-failure",
+    "route-findings-by-remedy-size",
+    "stale-ref-reported-not-refound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a review finding by its remedy: if the smallest honest fix would extend the change (new state, schema, retry machinery, subsystem) it goes to the human even when the defect looks mechanical.",
+   "quote": "- Classify by the remedy, not only by the topic.",
+   "limits": null,
+   "candidates": [
+    "route-findings-by-remedy-size",
+    "unclassified-finding-goes-to-human",
+    "retry-budget-then-escalate",
+    "carry-findings-by-stable-id",
+    "flag-only-fixable-introduced-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a simplification review pass asking whether the intent requires each introduced component, recommending removal of unrequired ones; a defect-only review/fix loop hardened an unrequired path for thirteen non-converging rounds.",
+   "quote": "// every fix hardened the unrequired path instead of removing it, across",
+   "limits": null,
+   "candidates": [
+    "simplification-review-pass",
+    "review-loop-ends-on-repeat-class",
+    "prune-set-for-removal",
+    "fix-rounds-breed-next-findings",
+    "unscoped-review-loop-found-old-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-review after an automated fix round treats fixer-authored code and its same-round tests as claims, not evidence, and may recommend reverting an over-built round to the minimal fix.",
+   "quote": "- Prior findings and fix summaries are claims, not evidence.",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "grade-review-by-fix-outcome",
+    "recheck-fix-on-touched-packages",
+    "undo-comments-on-agent-prs",
+    "rereview-every-fix-round-burdens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without asking the reviewer to list every sibling site of a violated invariant in one finding, the defect class was rediscovered one site per round in 58-65% of rereviews; one audited incident reached ten rounds.",
+   "quote": "// one site per round (58-65% of rereviews in the audited runs). The label is",
+   "limits": "stated only as a code comment over the audited runs; number of runs, models and audit method not given.",
+   "candidates": [
+    "one-finding-per-class-with-sibling-sites",
+    "narrow-roster-to-reporting-reviewers",
+    "unevidenced-finding-cannot-block",
+    "rereviews-took-most-reviewer-tokens",
+    "completeness-query-before-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The reviewer returns reviewed_paths as a coverage record; any changed file omitted is treated as unreviewed, never clean, triggering one focused pass over only missing files before parking for approval.",
+   "quote": "A file you omit is treated as unreviewed by the pipeline, never as clean.",
+   "limits": null,
+   "candidates": [
+    "reviewed-paths-coverage-record",
+    "spawn-all-reviewers-before-reading",
+    "coverage-from-the-trace",
+    "empty-findings-list-is-pass",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI failures the provider attributes to itself (cancellations) get a small deterministic rerun budget before any agent fix round; unknown states never earn a rerun; classification reads provider status, not logs.",
+   "quote": "// this version does not recognize. It never earns a rerun: an",
+   "limits": null,
+   "candidates": [
+    "classify-ci-failure-before-rerun",
+    "deterministic-evidence-bundle-before-auditor",
+    "exit-status-not-stderr-text",
+    "confirm-failure-before-repair",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review eval corpus builds itself: decided review passes are frozen as cases, and real CI defects a green review missed and the pipeline then fixed are auto-ingested as false-negative gold.",
+   "quote": "// finding that a green Review missed and the pipeline then fixed in-run. Any",
+   "limits": null,
+   "candidates": [
+    "review-misses-become-eval-cases",
+    "action-classifier-miss-and-block-rates",
+    "majority-vote-review-passes",
+    "auto-close-by-silence",
+    "authored-corpus-perfect-score-real-pair"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model-scored 'related files' pre-brief for the reviewer did not measurably cut token cost (fresh input -4% to +1.4%); wall time fell 8-19%; retired because candidates excluded the changed files where findings live.",
+   "quote": "Fresh input moved -4% to +1.4%, and cache reads and output moved in opposite",
+   "limits": "n=3, n=1 and n=3 launches per arm on two changes in one repository; model switched mid-benchmark; quality judged by findings-count parity, not labeled recall.",
+   "candidates": [
+    "raw-reviewer-effort-flat-score",
+    "cost-warning-changed-process",
+    "agents-md-cut-time-not-total-tokens",
+    "reviewer-flagged-most-clean-commits",
+    "separate-deletion-reviewer-retired"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving review output from a prompt-inlined schema to a strict constrained-sampling output tool was flat: 30/30 schema-valid first attempts in both arms; repair schemas 10/10 vs 10/10.",
+   "quote": "The larger real benchmark is also **flat**: main and the change each produced **30/30 schema-valid first attempts and 30/30 completed Review analyzer runs**.",
+   "limits": "three workloads x 10 repetitions per arm, not randomized; one model; schema validity only, not finding accuracy or recall.",
+   "candidates": [
+    "strict-schema-cut-finder-recall",
+    "type-definitions-beat-json-schema",
+    "pair-only-identical-setups",
+    "first-call-tokens-by-harness",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  }
+ ]
+}

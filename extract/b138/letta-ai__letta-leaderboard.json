@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/letta-ai__letta-leaderboard.md",
+ "in_scope": true,
+ "summary": "Repo study of an archived Letta benchmark harness ranking LLMs by how well they drive a stateful agent's memory (core/archival reads, writes, updates, file navigation), graded by an LLM judge.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Test memory writes by feeding facts as chat messages, then wiping conversation history before asking, so only what the agent saved into memory can answer.",
+   "quote": "await client.agents.messages.reset(agent_id=agent_id)",
+   "limits": null,
+   "candidates": [
+    "save-notice-raised-accuracy",
+    "summary-plus-history-pointer",
+    "memory-pressure-warning",
+    "insert-mode-bypasses-agent-writes",
+    "keep-own-replies-in-thread-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test memory updates: preload facts in a memory block, send a contradicting fact, reset history, then grade against the contradicting answer, so the agent must have rewritten memory.",
+   "quote": "datum.answer = datum.contradicting_answer",
+   "limits": null,
+   "candidates": [
+    "stale-use-probe",
+    "trim-view-score-full-state",
+    "clarify-benchmark-by-deletion",
+    "retention-over-lifespan",
+    "evaluate-memory-over-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Process-aware scoring: zero a correct answer if the agent used the wrong tools, such as any tool call when the answer was in context, or no archival search when it should search.",
+   "quote": "this_score = 0",
+   "limits": null,
+   "candidates": [
+    "score-process-from-the-log",
+    "keep-ask-tool-out-of-deferral",
+    "defer-tool-definitions-to-search",
+    "harness-scoped-child-agent",
+    "judge-rubric-names-edge-cases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory update was the weakest skill on the leaderboard: openai-gpt-4.1-nano scored 94.33 on archival read but 0.0 on core memory update; claude-4-sonnet-extended reached 72.33 on update and 100.0 on hard write.",
+   "quote": "letta_bench_core_memory_update_benchmark_100: 0.0",
+   "limits": "no limits stated in the results file; whether published scores used the tool-use penalty is not stated; repo archived.",
+   "candidates": [
+    "self-tooling-hurt-weak-models",
+    "prompted-routers-no-better-than-fixed-rule",
+    "memory-value-depends-on-backbone",
+    "instruction-following-falls-past-250",
+    "no-submit-reminder-scored-near-zero"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have a generator agent with SQL access to ground truth author benchmark questions while the tested agent sees the data only as text files via grep and open; target about 30% success, with an evaluator accepting or rejecting.",
+   "quote": "### Question Characteristics (Target 30% Success Rate)",
+   "limits": null,
+   "candidates": [
+    "simulated-user-via-real-client",
+    "anchor-gated-evaluator-replacement",
+    "trace-benchmark-labels-drift",
+    "generated-task-solvable-gate",
+    "judge-labelled-lessons-often-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a file-navigation agent with bounded file context: at most 5 open files, a 12000-char view window per file, all files closed at start, and send_message required before exit.",
+   "quote": "per_file_view_window_char_limit: 12000",
+   "limits": null,
+   "candidates": [
+    "inject-the-active-plan-phase",
+    "recovery-note-after-compaction",
+    "status-query-start-brief",
+    "summary-free-rollover-with-recall",
+    "cap-agent-pair-deliveries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge grades CORRECT / INCORRECT / NOT_ATTEMPTED; hedged answers containing the gold target count as correct, hedged wrong answers incorrect, and only CORRECT scores 1.",
+   "quote": "- Hedging and guessing are permissible, provided that the gold target is fully included and the response contains no incorrect information or contradictions.",
+   "limits": null,
+   "candidates": [
+    "published-memory-claim-unlike-committed-run",
+    "judge-model-flipped-one-verdict",
+    "answer-key-errors-cap-the-score",
+    "report-score-ceiling",
+    "verifier-approved-investigator-errors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

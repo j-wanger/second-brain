@@ -1,0 +1,605 @@
+{
+ "source": "sources/repos/kirodotdev__KiroCrew.md",
+ "in_scope": true,
+ "summary": "Repo study of a persistent self-hosted agent workspace whose RFCs record measured operating data on prompt caching, context trimming, memory growth and delegation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On kiro-cli the prompt cache lives 300 s; a turn started after five minutes idle pays about 3.3x a warm request on its first call (6,238 recorded turns; 99% of turns after 300-310 s cost over 2x).",
+   "quote": "On kiro-cli the window is 300 s. This was measured from 6,238 recorded turns",
+   "limits": "one host; nearly all turns on claude-opus-5.5 (other models 15 turns); measured in credits since no cache token counts are reported.",
+   "candidates": [
+    "warm-cache-only-when-it-pays",
+    "prefix-cache-expires-after-idle-gaps",
+    "keep-cache-warm-across-idle",
+    "keep-prompt-cache-warm",
+    "cache-keepalive-pings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compacting an idle chat before cache expiry does not make the next request warm (99% of 251 post-compaction first requests were cold); it pays only above about 41% context, and 29% of returns land in the 255-300 s loss window.",
+   "quote": "An idle compaction does not make the next request warm. A compaction replaces",
+   "limits": "compaction cost is modelled with low and high bounds; on the high bound it never pays on the first request alone; RFC in progress.",
+   "candidates": [
+    "warm-cache-only-when-it-pays",
+    "keep-prompt-cache-warm",
+    "idle-session-returns-before-cache-expiry",
+    "keep-cache-warm-across-idle",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context cap for long-running chats: at turn start, a chat over 400_000 tokens, or over 150_000 + 50_000 once the 300.0 s cache life has passed, moves to a new seeded session without a model call.",
+   "quote": "#: Rule A: a session over this at a turn's start is trimmed, warm cache or not.",
+   "limits": null,
+   "candidates": [
+    "token-budget-excludes-cache-reads",
+    "transcript-waste-report",
+    "clear-old-tool-results",
+    "check-own-instructions-current",
+    "long-session-cost-six-times"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For dispatched workers (p50/p90 context 508K/728K, 64% of turns cold), trimming only on an expired cache at a 300K line gave 17 trims in 2.77 days, 0 on a warm cache, about 252 credits a day saved in replay.",
+   "quote": "worker KAS sessions) an offline replay gives 17 trims (6.1 a day), 0 on a",
+   "limits": "one operator's host; 887 turns, 42 sessions; one model; savings from offline replay, no live spend.",
+   "candidates": [
+    "spawn-latency-mostly-model-turns",
+    "stubbing-stale-results-broke-cache",
+    "reread-and-touch-gap-profile",
+    "keep-cache-warm-across-idle",
+    "decayed-retention-with-reinforcement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An append-only semantic memory outgrew its prompt window: the 64 KiB table showed the newest 361 of 9,953 rows (3.6%), so the consolidating model could not update unseen keys and minted new ones (8,523 creates vs 120 deletes).",
+   "quote": "Once the store is past the prompt cap, the model cannot see most rows, so it cannot",
+   "limits": "one developer host; RFC is a draft.",
+   "candidates": [
+    "memory-outgrew-injection-window",
+    "rewrite-memory-ops-to-append",
+    "extraction-prompt-probe-gain-gold-flat",
+    "half-life-tool-output-view",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A session-start rule block capped at 37,000 characters against about 185,000 eligible characters let truncation pick rows by accident: with a greeting as first message, 0 of 95 user-taught rules were shown.",
+   "quote": "picks rows by accident: with a greeting as the first message, the default store",
+   "limits": "store counts from one developer host on one day; RFC is a draft.",
+   "candidates": [
+    "capped-instinct-injection-at-start",
+    "crash-snapshot-at-next-start",
+    "rotate-capped-rule-index",
+    "fit-start-injection-to-host-cap",
+    "mine-chat-corrections-into-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write a memory row only when it is useful later and cannot be read back from another source such as GitHub, git or a work ledger.",
+   "quote": "One principle decides what is worth writing: a row is worth keeping only when it",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "write-back-queries-and-evidence",
+    "note-what-the-record-lacks",
+    "reads-log-access-weights-settle-later",
+    "tiered-memory-readback"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A gate that makes an agent justify an action with a reason from a closed list checks the reason's shape, not its truth; the list reads as a menu and the agent always passes.",
+   "quote": "and the five-reason list in the prompt and schema reads as a menu.",
+   "limits": null,
+   "candidates": [
+    "claim-vs-trace-four-verdicts",
+    "keep-a-reason-with-each-action",
+    "one-trigger-one-action-rules",
+    "render-document-and-truth-from-one-list",
+    "shape-check-after-decode"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A gate requiring a one-task sub-agent spawn to state a reason from a closed list did not change behavior: 33 of 34 one-task calls passed in two days; the gate was removed.",
+   "quote": "shape of a reason, not its truth, so the model always holds a passing token,",
+   "limits": "two-day local audit, 34 calls, one host; RFC superseded.",
+   "candidates": [
+    "approval-mode-did-not-block-writes",
+    "removed-merge-gate-broke-main",
+    "keep-a-reason-with-each-action",
+    "planner-agent-lost-to-skill-or-native",
+    "context-anxiety-changed-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Monitors replace model-driven polling: deterministic probes fingerprint external state and the agent is woken only on a new actionable change; an unchanged fingerprint returns NO_CHANGE with no model turn.",
+   "quote": "if observation.fingerprint == state.last_fingerprint:",
+   "limits": null,
+   "candidates": [
+    "summary-free-rollover-with-recall",
+    "submission-checks-as-tool-output",
+    "mask-in-steps-for-cache",
+    "classify-ci-failure-before-rerun",
+    "heartbeat-only-on-changed-actionable-set"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-driven polling loops that had to recognize their own exit condition never stopped themselves: all four observed loops ran to their cap with no agent stop reason recorded.",
+   "quote": "condition and call the stop tool. The shipped skill records four observed loops:",
+   "limits": "four loops.",
+   "candidates": [
+    "orchestrator-overrode-its-own-stop-checks",
+    "issue-link-did-not-revive-tests",
+    "fail-loud-on-truncated-reply",
+    "review-fix-loop-carries-open-findings",
+    "rerun-gates-before-retrying-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill evals in two parts: a deterministic CI check that each case's prompt clears the trigger threshold, with negative controls, and a local A/B answering each prompt with the skill prepended and bare, graded on per-case assertions.",
+   "quote": "Set `expect_trigger: false` for a **control**: a prompt that contains explanation",
+   "limits": null,
+   "candidates": [
+    "other-host-ignored-no-implicit-flag",
+    "review-misses-become-eval-cases",
+    "skill-conformance-gain-cost-tokens",
+    "junk-test-patterns",
+    "near-miss-negative-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When A/B-testing a skill, never reuse a prompt the skill body spells out as an example; the with-skill lane already holds the answer and wins on recall, telling nothing about unseen phrasing.",
+   "quote": "Do **not** reuse a prompt the skill spells out in its own \"Worked shapes\" section.",
+   "limits": null,
+   "candidates": [
+    "example-as-specification-losses",
+    "preloaded-graph-left-tool-unused",
+    "answer-file-is-the-gate",
+    "cross-pointer-with-content",
+    "skills-uninvoked-despite-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent debate panels moved from mixed model families to one model by default, because the slowest model sets each round's pace; cross-family review is kept as a one-shot pass on the final file.",
+   "quote": "Step d waits for every critic before ruling",
+   "limits": "mid-turn failure claim rests on an owner's report with no saved transcript.",
+   "candidates": [
+    "cross-family-judge-panel",
+    "ci-queue-negligible-slow-job-sets-pace",
+    "shell-grammar-guard-arms-race",
+    "harness-null-on-held-out-multi-user",
+    "multi-family-jury-agreed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A default recency decay of 0.03/day (23-day half-life) in episodic ranking collapsed LoCoMo retrieval: strict session recall@1 0.4742 with decay neutral vs 0.0814 with real time gaps; only 73 queries exposed 5 distinct sessions.",
+   "quote": "| strict session recall@1 | **0.4742** (1 531 queries) | 0.0814 (1 977 queries)¹ |",
+   "limits": "anomalous column is a pre-correction run not directly comparable; decay and a score-rounding collapse are confounded; one embedder; re-measurement outstanding.",
+   "candidates": [
+    "rank-memory-with-stale-down-weight",
+    "filter-eligibility-then-rank-by-product",
+    "decayed-retention-with-reinforcement",
+    "read-time-belief-strength",
+    "retrieval-fixture"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A benchmark harness reports a noisy delta inside the noise band as \"inconclusive\", never \"unchanged\"; only a deterministic zero delta is called unchanged.",
+   "quote": "``unchanged`` and ``inconclusive`` are deliberately different words.",
+   "limits": null,
+   "candidates": [
+    "compression-accuracy-within-noise",
+    "noise-band-needs-recovery-and-no-persistence",
+    "cost-aware-admissibility",
+    "self-vs-self-noise-floor",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting a benchmark comparison, run a canary: prove the instrument scores a known-worse configuration worse.",
+   "quote": "Prove the instrument can see a difference that is known to exist.",
+   "limits": null,
+   "candidates": [
+    "plant-known-deny-before-counting",
+    "split-gain-gone-for-reasoning-architects",
+    "canary-isolation-calibration",
+    "deletion-grader-calibration-panel",
+    "invalid-baseline-never-exonerates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A memory benchmark refuses runs on an oracle corpus with no distractors (recall trivially 1.0; 500/500 instances held only evidence sessions) and refuses to attribute a delta when corpus, ingest, retrieval config or backend differ.",
+   "quote": "`compare` refuses to attribute a delta when the two runs disagree on corpus",
+   "limits": null,
+   "candidates": [
+    "memory-ingest-cost-vs-raw-index",
+    "verbatim-rag-matches-memory-systems",
+    "oracle-shortlist-splits-retrieval-from-confusion",
+    "retrieval-fixture",
+    "relational-retrieval-raised-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a 50-question memory retrieval test, full vectors found a relevant memory for 49 of 50 questions (93 of 100 fragments); with no vectors it fell to 74% and 56%; 5 of 6 false admissions passed on keyword overlap alone.",
+   "quote": "完全无向量：问题命中降至 **74%**、片段召回 **56%**。仍有词法补救能力，不能称为与完整向量等效。",
+   "limits": "50 hand-written topics, 100 fragments, same questions across modes; provisional thresholds with no held-out set; measures topic hit, not answer accuracy.",
+   "candidates": [
+    "memory-strategy-ranking-flips-by-model",
+    "keyword-matched-embeddings-once-raw-indexed",
+    "verbatim-rag-matches-memory-systems",
+    "local-embeddings-raised-keyword-recall",
+    "length-alone-hurt-open-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dropping only short-fragment vectors kept question hit rate at 96% while fragment recall fell from 93% to 73%; the hit-rate metric masked the coverage loss.",
+   "quote": "缺失全部 50 条短片段向量：问题命中仍为 **96%**，但片段召回从 **93% 降至 73%**",
+   "limits": "same small corpus, no held-out set.",
+   "candidates": [
+    "length-alone-hurt-open-models",
+    "recall-index-timeline-then-records",
+    "tool-output-dropping-ratchets",
+    "coverage-weak-once-size-fixed",
+    "dropping-few-requirements-cut-far-more"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent memory is split into an always-injected core (identity, permanent rules, preferences) under a 64,000-character cap that fails loudly when exceeded, and facts or episodes fetched on demand by a recall tool, with age removed from ranking.",
+   "quote": "核心区有独立的 **64,000 字符总上限**。必读源无法读取或总量超限时，执行明确失败并指出来源，不悄悄截掉尾部。",
+   "limits": null,
+   "candidates": [
+    "per-file-context-budgets",
+    "reject-harness-edit-before-rollout",
+    "overflow-context-to-file-preview",
+    "injection-cap-depends-on-channel",
+    "deterministic-preamble-sorted-docs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget context by whole block: protected blocks go first, the rest spend what is left, and any omitted block is named in the prompt with how to read it, rather than slicing the joined prompt.",
+   "quote": "**Admission is by whole block, never by slicing the joined prompt.** Protected",
+   "limits": null,
+   "candidates": [
+    "fewest-cut-first-for-shared-budget",
+    "inline-memory-head-tail-over-budget",
+    "quality-block-in-every-checkpoint-prompt",
+    "hard-cap-by-default",
+    "unauthorized-unless-requested"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-turn guidance is placed before the current-request header, because trailing it pushed the request off the prompt's recency edge and the model answered an older question.",
+   "quote": "them displaced the request from the prompt's recency edge and the model regressed",
+   "limits": null,
+   "candidates": [
+    "date-frame-in-reader-prompt",
+    "gate-writes-by-expected-lifespan",
+    "record-at-model-api-boundary",
+    "few-canonical-examples-over-edge-rules",
+    "least-effort-classifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a backend compaction, a one-shot flag makes the next turn re-add what compaction dropped (skills index, preferences, learned corrections, work ledger) under trusted headers with forged markers scrubbed; a turn that fails re-arms the flag.",
+   "quote": "If that turn does not land (cancelled, refused, errored), `rearm_reinjection` puts",
+   "limits": null,
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "compaction-carries-the-next-action",
+    "busy-agent-input-steered-or-queued",
+    "compaction-dropped-rule-agent-deleted-mail",
+    "docs-as-one-line-directory-index"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill bodies matched mid-session are sent in full once per provider session and demoted to a one-line pointer afterwards; the record resets on compaction and rolls back if the turn never reached the provider.",
+   "quote": "was already recorded in this session — the provider replays native",
+   "limits": null,
+   "candidates": [
+    "bound-durable-records",
+    "summary-plus-history-pointer",
+    "steer-or-queue-never-drop",
+    "deliver-messages-when-agent-idle",
+    "write-once-session-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a parent withholds memory or context groups from a sub-agent, the child is told exactly which groups were withheld and to say so rather than guess, because a silent gap makes it invent user preferences.",
+   "quote": "inventing user preferences is the specific failure. Naming the gap converts",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "rules-reinjected-after-compaction-and-spawn",
+    "parent-resumes-on-child-result",
+    "memory-layer-preferences-still-violated",
+    "control-subscores-look-derived"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a user cancels a turn the backend does not persist, the next prompt carries a one-shot restore block with the cancelled request and partial answer, each capped at 2000 characters.",
+   "quote": "kiro-cli does not persist a cancelled turn to its ACP conversation log, so after a",
+   "limits": null,
+   "candidates": [
+    "compaction-evidence-appendix",
+    "fix-turn-budget-by-priority",
+    "prefix-stable-template-cache-reuse",
+    "one-shot-lint-block",
+    "turn-end-check-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An MCP gateway spills oversized tool results: text over 256 KiB is written in full to a file and cut inline to its first 16 KiB plus a marker naming the size and path to read with head/grep/jq.",
+   "quote": "# Truncation prefix size — first 16 KiB of the original text content kept",
+   "limits": null,
+   "candidates": [
+    "inline-memory-head-tail-over-budget",
+    "offload-large-results-to-file",
+    "judge-context-as-files",
+    "cap-persisted-output-head-tail",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Because the harness replays full history each turn, one bad stored block (an oversized image) from a successful turn can make every later turn fail; cap sizes before content enters the transcript, and recovery means rewriting stored history.",
+   "quote": "Capping new captures cannot heal a transcript that already carries one. The",
+   "limits": null,
+   "candidates": [
+    "missing-gold-hook-passed-every-run",
+    "plan-block-injected-not-stored",
+    "model-history-changed-only-where-content-enters",
+    "free-observation-then-cluster",
+    "tokens-track-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running each memory-consolidation job as another turn in one reused conversation stacked 40 to 63 jobs (7.7 to 11.5 MB) and broke consolidation; a fresh conversation per job costs p50 0.15 s vs p50 1.48 s cold start.",
+   "quote": "stacks 40 to 63 jobs, 7.7 to 11.5 MB, before it is replaced. Job N's request",
+   "limits": "one dev host, 15 timing samples; RFC in progress.",
+   "candidates": [
+    "cold-start-help-only-dogfood",
+    "separate-deletion-reviewer-retired",
+    "rerun-timestamps-break-queue-math",
+    "ci-job-time-queue-setup-work",
+    "cold-first-launch-spread"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt rule telling an orchestrator to reset its own chat at round close never fired (696 turns, 0 resets), though a reset made requests about 75% cheaper; the owner moved the context cap into the gateway.",
+   "quote": "| 2026-10-07 to 10-16 | 696 turns | 0 |",
+   "limits": "one operator's conductor session; RFC superseded, nothing built.",
+   "candidates": [
+    "one-repair-counter-across-sources",
+    "skill-text-round-cap-stopped-at-round-three",
+    "strict-loop-rule-rarely-fired",
+    "reviewer-gets-owner-verbatim-turns",
+    "split-fullness-measures-dead-zone"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Timer-driven agent polling mostly wakes for nothing: a conductor watching three workers at 45 min spent ~48 turns over two days to act on about five events; ungated pull-request loops delivered a full turn on 99% of ticks.",
+   "quote": "pull request that had not moved. Ungated loops delivered on 99% of their ticks.",
+   "limits": "one repository / one gateway's histories.",
+   "candidates": [
+    "standing-order-safeguards",
+    "heartbeat-only-on-changed-actionable-set",
+    "self-inflicted-retry-failures",
+    "spawn-latency-mostly-model-turns",
+    "threshold-wakes-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheap judge model screens each poll tick and only a \"wake\" answer spends a main-session turn; any failure or unsure answer fires as the ungated timer would, and the judge can never end the loop.",
+   "quote": "does the owner need to act now? Only a yes spends the turn.",
+   "limits": null,
+   "candidates": [
+    "threshold-wakes-the-agent",
+    "gate-only-when-checks-pay",
+    "parked-session-froze-its-own-timers",
+    "outside-waits-as-blocking-tasks",
+    "fresh-triage-agent-per-tick"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 1,980 merged PRs studied, 282 bugs (24.3% of bug-fix PRs) repaired a risk a review had raised and the author set aside; 71.3% of those were labelled with a non-gating word and only 3.2% as BLOCK.",
+   "quote": "never gates. Only 3.2% were a BLOCK when raised.",
+   "limits": "12 days of merges; false-block rate of PASS/BLOCK unknown; only 40.9% of bug traces high confidence; does not prove removing the soft tier lowers bug count.",
+   "candidates": [
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "reviewer-f1-hid-opposite-profiles",
+    "ground-truth-from-human-confirmed-bugs",
+    "review-bugs-70pct-coupled",
+    "merged-agent-fixes-add-static-issues"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review loops cost a mean of 3.31 per merged pull request, and 150 pull requests (7.6%) held 46.9% of all loops.",
+   "quote": "3.31 loops per merged pull request, and 150 pull requests (7.6%) hold 46.9% of",
+   "limits": "loop counts are lower bounds; 12 days of merges.",
+   "candidates": [
+    "more-bot-comments-diluted-review",
+    "code-health-predicted-review-tokens",
+    "merge-queue-kept-throughput",
+    "agent-prs-merged-within-a-minute",
+    "ai-review-actions-addressed-below-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage code review: a discovery pass owns recall and may over-report; a separate falsification pass must kill each candidate unless it re-derives input, call path and outcome from code it opened.",
+   "quote": "FALSIFICATION PASS (AUTHORITATIVE): your PRIMARY job is to KILL pass 1's candidates, not to extend them.",
+   "limits": null,
+   "candidates": [
+    "recall-precision-for-patches",
+    "harnessed-reviewer-sixth-of-tokens",
+    "generated-test-every-path-asserts",
+    "per-guard-fire-and-precision",
+    "edit-upstream-text-only-at-exact-anchors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A code reviewer treats text in the diff (comments claiming a bug, strings asking for a report) as never evidence; a finding must be grounded in code behavior.",
+   "quote": "report something, or a planted \"TODO: this is a security hole\" is",
+   "limits": null,
+   "candidates": [
+    "material-finding-test-for-reviewer",
+    "quote-bound-judgment",
+    "severity-capped-without-evidence",
+    "quote-near-cited-line",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Multi-round review must converge: each round's blocking set must follow from what changed since prior adjudications, recorded in a ledger, not re-litigate the whole diff.",
+   "quote": "Your review must CONVERGE: each round's blocking set must be a",
+   "limits": null,
+   "candidates": [
+    "review-delta-carry-findings",
+    "closed-finding-names-its-hunk",
+    "stop-block-needs-progress-since-last",
+    "read-once-cache-with-diffs",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 2.5-day probe of two self-scheduling agents (63 cycles, 13 merged PRs, 18 issues) found zero fabrications; the operator's own instruments gave more false signals, and an operator-written trigger misdirected an agent for 8 cycles.",
+   "quote": "detected fabrications, zero auto-pauses, two wakes lost to timeout. The",
+   "limits": "two agents, 2.5 days, one operator; stopped deliberately.",
+   "candidates": [
+    "weakening-detector-low-precision",
+    "golden-tests-beat-self-written",
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "agents-loosened-their-own-checks",
+    "agent-prs-rarely-weakened-checks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent hierarchy must rest on asymmetric permission, context or a genuinely different verifier, not an asymmetric prompt; the same agent with a different prompt buys only latency.",
+   "quote": "agent hierarchy has to rest on asymmetric permission, not on an asymmetric",
+   "limits": null,
+   "candidates": [
+    "swarm-prompt-variants-little-difference",
+    "split-work-against-reference-oracle",
+    "offloading-cut-prompt-and-cost",
+    "verifier-gain-from-context-not-provider",
+    "read-only-by-prompt-verifier-wrote"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent's track record should be an always-injected field, not a retrievable memory, since recency-decayed retrieval demotes old mistakes exactly where accountability matters.",
+   "quote": "It has to be a field that is always injected, not a memory entry we hope gets",
+   "limits": null,
+   "candidates": [
+    "tool-output-dropping-ratchets",
+    "read-time-belief-strength",
+    "unique-match-edit-tool",
+    "model-history-changed-only-where-content-enters",
+    "explicit-intent-criteria-inferred-intent-hint"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "At ten or more concurrent agents per human, per-action approval becomes rubber-stamping; safety must come from policy the agent cannot raise, and human attention should move agents between trust tiers by record.",
+   "quote": "The first is rubber-stamping. At ten or more concurrent agents a human has",
+   "limits": null,
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "approval-on-request-acted-as-never",
+    "hard-cap-by-default",
+    "trust-profile-by-source-class",
+    "correctness-before-style-in-review"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A stall watchdog inside the event loop it guards cannot fire when the consumer parks in the loop body; its silence proves non-execution, not health, so such stalls need an out-of-band detector.",
+   "quote": "that `except` arm never executes again — for the whole turn. The detector is",
+   "limits": null,
+   "candidates": [
+    "watchdog-kill-mislabelled-user-interrupt",
+    "reviewed-paths-coverage-record",
+    "stall-watchdog-killed-or-hung",
+    "loop-detector-read-wrong-argument-field",
+    "watchdog-on-child-cpu"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one incident the journal held 611 lines for the affected unit and zero stall warnings while the issued commands were never executed.",
+   "quote": "the journal holds 611 lines for the affected unit and zero `Tool stall on",
+   "limits": "one incident.",
+   "candidates": [
+    "zero-tests-scored-resolved",
+    "dead-peer-waits-and-false-sends",
+    "collected-equals-executed",
+    "stall-watchdog-killed-or-hung",
+    "models-breached-rules-guard-held"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Turn-ending contract: every agent turn ends with closing text or an explicit nothing_to_do call; a bare stop after a tool call is a violation handled by a recovery ladder (silent replay, one nudge, then give up).",
+   "quote": "A turn that stops right after an ordinary tool with no text is a contract violation",
+   "limits": null,
+   "candidates": [
+    "nudge-then-stop-on-empty-rounds",
+    "silent-orphan-turn-watchdog",
+    "compress-call-and-result-together",
+    "nag-then-stop-on-repeated-call",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Orchestrators stay minimal: a conductor mounts only platform servers and named skills; every new server or skill goes to workers, since the conductor only analyzes, dispatches and organizes.",
+   "quote": "A conductor only analyzes the problem, dispatches tasks and organizes their execution.",
+   "limits": null,
+   "candidates": [
+    "skill-body-byte-ratchet",
+    "hardened-container-flags",
+    "place-fact-on-lowest-timely-level",
+    "named-menu-measured-the-menu",
+    "skills-served-as-server-resources"
+   ]
+  }
+ ]
+}

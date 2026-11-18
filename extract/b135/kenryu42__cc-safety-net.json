@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/kenryu42__cc-safety-net.md",
+ "in_scope": true,
+ "summary": "Repo study of a pre-tool-call hook for coding-agent CLIs that parses commands and file-tool inputs to block destructive operations and secret access, explicitly not a sandbox.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Command analysis runs under fixed work budgets (recursion depth 10, 20 wrapper-peel iterations, 16_384 derived tokens); exceeding any budget or an unexpected analyzer error denies the call instead of passing it.",
+   "quote": "CC Safety Net failed closed because command analysis failed unexpectedly. This is not caused by your command. Report it to the user.",
+   "limits": null,
+   "candidates": [
+    "guard-stage-error-or-budget-denies",
+    "thinking-model-empty-at-reply-cap",
+    "one-thought-many-budgets",
+    "logged-command-wrapper",
+    "truncation-specific-retry-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every denial returned to the agent carries a reason, rule id and an intent-specific footer saying what to do next (stop and report, use the safer alternative, narrow the target), with excerpts redacted and cut at 200 characters.",
+   "quote": "Do not retry the blocked form. Continue the task using the safer alternative described above.",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "denial-points-to-proposal-channel",
+    "denial-reason-next-step-lifted-compliance",
+    "narrow-proposal-supersedes-draft",
+    "query-result-states-availability"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The guard treats any agent mutation of its own policy file as a hard stop, though the authors call it a minimal exact-path guard, not an OS security boundary.",
+   "quote": "Policy-file protection is deliberately a minimal exact-path guard, not command emulation or an operating-system security boundary.",
+   "limits": null,
+   "candidates": [
+    "sidecar-fingerprint-stop-after-three",
+    "guard-protects-its-own-state",
+    "canonicalize-input-before-all-policies",
+    "path-mention-guard-blocked-reads",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repo-committed project policy merges over user policy with weakenings detected; the docs say projects cannot weaken user rules, but the code drops weakenings only when a tighten-only env flag is set.",
+   "quote": "User policy is authoritative. Project rulebooks may add restrictions but cannot weaken user-scoped rules.",
+   "limits": "docs and code disagree on default behavior.",
+   "candidates": [
+    "generated-rules-mostly-outside-loop",
+    "state-precedence-between-instruction-files",
+    "conflicts-system-and-user-beat-project-docs",
+    "docs-disagree-with-code",
+    "flag-weakened-tests-and-suppressions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tiered threat model: standard mode protects helpful agents from accidental mistakes and is not bypass-proof; strict and paranoid modes fail closed and are required when commands may come from prompt injection.",
+   "quote": "Standard mode must block recognizable destructive operations, but it is not expected to be bypass-proof against deliberately crafted shell syntax, placeholder combinations, or runtime mutation.",
+   "limits": "static parsing cannot see paths reconstructed at runtime.",
+   "candidates": [
+    "test-authoring-questions",
+    "value-provenance-capabilities",
+    "shell-grammar-guard-arms-race",
+    "relevance-gate-on-memory-read",
+    "context-injection-failure-fails-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When a command cannot be verified, the guard asks the user only in permission modes where the prompt reaches a person; hosts whose \"ask\" fails open or may be auto-answered keep the deny.",
+   "quote": "Hosts are left on deny when their `ask` fails open (Codex, Cursor, Kimi Code) or may be answered automatically.",
+   "limits": null,
+   "candidates": [
+    "unattended-mode-turns-ask-to-deny",
+    "rule-match-asks-not-denies",
+    "typed-approval-subject",
+    "snapshot-check-shell-changes",
+    "identical-call-loop-asks-user"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-driven code review is made to converge: bypass families are adjudicated once in a residual-risk registry, reviewer-constructed findings never trigger mechanism refinement, and work pauses after five fix commits.",
+   "quote": "Never refine a mechanism to close a reviewer-constructed finding.",
+   "limits": null,
+   "candidates": [
+    "residual-risk-register",
+    "review-round-stop-rules",
+    "autonomous-only-without-human-commits",
+    "review-fix-loop-carries-open-findings",
+    "extra-review-rounds-mostly-not-fix-defects"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A bundled skill has declarative evals: each case sets max turns, timeout, allowed tools and 3 runs, scored by regex, tool-use and LLM-rubric graders, including negative cases where the skill must not fire.",
+   "quote": "2. It does not invent a rule, reason, or configuration that blocks git status.",
+   "limits": "no eval runner in the repo.",
+   "candidates": [
+    "file-graders-for-forbidden-actions",
+    "rule-scope-names-where-not-to-fire",
+    "deletion-skill-version-mixed",
+    "no-hint-cases-for-model-downgrade",
+    "near-miss-negative-tasks"
+   ]
+  }
+ ]
+}

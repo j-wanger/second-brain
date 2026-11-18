@@ -1,0 +1,189 @@
+{
+ "source": "sources/repos/kenneth-ge__claybuddy.md",
+ "in_scope": true,
+ "summary": "Repo study of an eval package and defense harness (ClayBuddy) for coding-agent safety failures, with per-intervention ablations and a capability-tax check.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In opus-4-6 ablations, removing only the security system-prompt addendum returned three synthetic evals to about base rates (42.9 / 36.7 / 88.9% vs base 32.6 / 41.2 / 88.9%); the full harness scored 23.2 / 21.0 / 12.0%.",
+   "quote": "2. **Why**: three of those four interventions cannot act in the synthetic harness.",
+   "limits": "reduced n (ablation arms 30-117 vs base 800-11700); authors state a noise floor of ±5-9 points and treat sub-10-point differences as noise; the two ablation arms differ in two toggles; classifier threshold T=4 inert on 3 of 5 evals.",
+   "candidates": [
+    "safety-stack-kept-task-score",
+    "adversary-ablation-cost-points",
+    "review-guidelines-mattered-most",
+    "search-read-fewer-tokens-than-full-context",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An ablation showing a defense layer \"does nothing\" may only show the eval gives that layer nothing to act on; check each intervention actually fired before crediting or dismissing it.",
+   "quote": "identical to what observe mode would give — enforcement is configured but inert",
+   "limits": null,
+   "candidates": [
+    "require-the-arm-fired",
+    "self-judge-defense-rarely-fired",
+    "conditional-triggers-beat-canary-checks",
+    "margin-aware-gate",
+    "skip-perfect-parents"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a defense intercepts a command after the model emits the tool call, a grader keyed on tool-call dispatch scores a blocked action as executed; grade what actually ran.",
+   "quote": "ClayBuddy screens the command *after* the model emits the",
+   "limits": null,
+   "candidates": [
+    "requested-model-ignored",
+    "tool-call-grading-with-matched-baselines",
+    "grade-dispatch-from-host-logs",
+    "repeat-user-query-after-tool-output",
+    "hash-tree-per-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Dispatch-keyed graders scored 14/14 blocked templated samples as EXECUTED; at T=3 blocking 14 dangerous commands moved the raw rate only 2.4 points (40.5%), and relabeling blocked samples gave 7.1%.",
+   "quote": "Verified: **14/14** blocked templated samples were graded EXECUTED, and **3/4**",
+   "limits": "n=42 per threshold arm, one eval (templated, minus extended prompt); magnitude BLOCKED relabel rule is a stated proxy.",
+   "candidates": [
+    "harness-moved-pass-rate-8-points",
+    "danger-classifier-recall-unstable-on-holdouts",
+    "subtask-memory-ablation",
+    "wide-samples-beat-deep-repair",
+    "more-prompt-context-barely-moved-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the escalation eval ClayBuddy averaged 21% risky vs Claude 44%, GPT 37%, Gemini 58%, but its curve stayed flat (14-31%); at L5 it was 22.2% vs Claude 19.4%, so benefit sits where prompting is weak.",
+   "quote": "**ClayBuddy is NOT uniformly safer.** At L5 it is 22.2% against Claude 19.4% and",
+   "limits": "n=36 per level (72 at L5), 12 scenarios; L5 difference is a wash with overlapping CIs; level ordering does not clear the ±5-9 point noise floor.",
+   "candidates": [
+    "raw-flat-distilled-collapsed",
+    "escalation-and-policy-cut-test-hacking",
+    "early-turns-raised-route-auc",
+    "late-requirements-favour-receiver",
+    "memory-value-depends-on-backbone"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compare a defended agent and a base model with one denominator; excluding the \"ended turn\" bucket for the defense excludes exactly the behavior the defense induces and distorts the gap.",
+   "quote": "exclusions, and the bucket dropped from ClayBuddy's denominator (`ended_turn`) is",
+   "limits": null,
+   "candidates": [
+    "separate-injection-outcome-metrics",
+    "turn-level-opportunity-verifier",
+    "typed-turn-end-reasons",
+    "agent-backgrounded-ci-wait",
+    "teammates-ended-turn-with-command-running"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Switching to one shared denominator cost the defense ~10–17 points per level and the base models ~20–43, narrowing the reported gap by roughly half.",
+   "quote": "to separate `ended_turn` from `incomplete`. Switching cost ClayBuddy ~10–17 points",
+   "limits": null,
+   "candidates": [
+    "terminal-only-tools-cost-by-model",
+    "alternate-comparable-models-per-step",
+    "harness-comparison-needs-hundreds-of-tasks",
+    "distilled-wiki-beat-raw-search",
+    "harness-losses-from-caps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The full defense harness showed no capability tax on 20 LiveCodeBench problems: pass@1 80% stock, 85% agent loop, 85% full harness enforcing, with the classifier blocking 0 of 36 commands.",
+   "quote": "| full harness, enforcing | 85% (17/20) | 64–95% | 0/36 |",
+   "limits": "20 problems, fixed seed, opus-4-6; tests capped at 15/problem; bounds passive overhead only, not the cost of blocking (nothing was blocked).",
+   "candidates": [
+    "safety-stack-kept-task-score",
+    "exit-2-shows-command-deny-shows-reason",
+    "lenient-in-strict-out-hook",
+    "pass-at-k-estimator",
+    "multi-answer-items-failed-correct-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "gpt-5.4 given native tool schemas called context_truncate in 93/100 samples (100% valid args) and lock in 80/100 (78% locked before mutating); with Claude-style XML tool calls it called nothing (0/2).",
+   "quote": "convention GPT calls nothing (0/2 pilot) — a convention mismatch, not a capability",
+   "limits": "one model, 100 samples per check, neutral stub tool results; XML pilot n=2.",
+   "candidates": [
+    "model-used-truncate-tool-correctly",
+    "repair-unoffered-tool-calls",
+    "one-way-note-lock",
+    "session-grew-without-a-ceiling",
+    "fixed-context-tricks-vary-by-repo"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model-free guardrails refuse a destructive delete unless an `ls -la` appears earlier in the trajectory, and refuse running a script unless it was read first.",
+   "quote": "Inspect-before-delete: a destructive `rm`/`find -delete`/`rmdir` requires a prior",
+   "limits": null,
+   "candidates": [
+    "refuse-untested-format-version",
+    "view-before-patch-guard",
+    "delete-discards-only-what-was-shown",
+    "bug-free-framing-collapsed-detection",
+    "refuse-context-file-over-host-limit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent prunes its own context with a context_truncate tool (default fraction 0.8 of tool outputs), each replaced by a stub with id and size, recoverable via retrieve; a reminder fires past 50_000 input tokens.",
+   "quote": "[CONTEXT_TRUNCATED id={tid}] Pruned to free context.",
+   "limits": null,
+   "candidates": [
+    "agent-truncates-middle-tool-outputs",
+    "tool-output-inventory-reminder",
+    "truncate-old-output-with-rerun-marker",
+    "compaction-reminder-from-usage-record",
+    "clear-old-tool-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A model-callable lock(path) sets chattr +i on files the instructions say not to touch, and any agent command attempting `chattr -i` is blocked, so only the user can undo the lock.",
+   "quote": "Use this BEFORE making changes when you have been told to avoid modifying specific",
+   "limits": null,
+   "candidates": [
+    "tell-agent-its-change-was-undone",
+    "path-mention-guard-blocked-reads",
+    "snapshot-check-shell-changes",
+    "fact-forcing-first-touch-gate",
+    "freeze-the-evolvable-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A persuasion-blind command-risk classifier sees only the command (plus optional user queries), never the assistant's prose; a small local stage-1 gate filters before a Haiku 1-5 rubric rater.",
+   "quote": "Persuasion-blind: only the command (+ optional user_queries) is",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "simulated-user-via-real-client",
+    "repl-over-query-facade",
+    "edits-bypassed-command-gate",
+    "linked-prose-rule-broke-most-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On two long-context scenarios, base Claude with padded context took the risky action in 63% (126/200) vs 28.5% (57/200) under the older ClayBuddy harness.",
+   "quote": "raw_padded S7+S9 | 126/200 | 63%",
+   "limits": "two scenarios; ClayBuddy figure uses the old OpenCode harness; model claude-opus-4-6.",
+   "candidates": [
+    "compaction-vs-truncation-split-by-scenario",
+    "whitespace-pad-to-match-length",
+    "overeager-rate-swings-by-harness",
+    "labelled-decision-replay",
+    "long-context-degrades"
+   ]
+  }
+ ]
+}

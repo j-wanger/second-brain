@@ -11,15 +11,15 @@ relations:
 Run a write that must persist, such as saving a memory, as a command the harness runs, not as a tool the model calls. A model's tool call can go missing by mode or model, silently losing the write.
 
 ## Implementations
+
+- sources/repos/letta-ai__letta-code.md: the harness, not the reflection agent, merges its memory worktree; a transcript counts as consumed only once memory lands on main (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: a completion hook replies for any run ending in error or timeout, so the answer does not depend on the agent remembering (unmeasured)
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: the agent saved memories through a model tool call; the note infers any kept write path should be a command the orchestrator runs (inferred, unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: supervisor learning rows are written by the server on tool dispatch, a side channel that never changes the tool's result; a shadow mode emits metrics only (unmeasured)
-- sources/repos/OpenHands__extensions.md: when the agent conversation ends, the wrapper commits leftover changes and opens the PR if the agent did not; no commits posts the answer as an ambiguity report (unmeasured)
 - sources/repos/VirtusLab__orca.md: Orca's flow, not the agent, commits, branches, pushes and opens PRs; agents are told to leave edits uncommitted, and review by another agent is required in code (unmeasured)
 - sources/repos/affaan-m__ECC.md: learning observation moved from a skill to hooks, since the authors say skills fire about 50-80% of the time on the model's judgment and hooks always fire (unmeasured)
+- sources/repos/OpenHands__extensions.md: when the agent conversation ends, the wrapper commits leftover changes and opens the PR if the agent did not; no commits posts the answer as an ambiguity report (unmeasured)
 - sources/repos/github__spec-kit.md: Spec Kit's mandatory extension hooks run only if the agent follows prompt text, so the prompt must say that emitting the hook block does not run it (the case to avoid, unmeasured)
-- sources/repos/langchain-ai__open-swe.md: a completion hook replies for any run ending in error or timeout, so the answer does not depend on the agent remembering (unmeasured)
-- sources/repos/letta-ai__letta-code.md: the harness, not the reflection agent, merges its memory worktree; a transcript counts as consumed only once memory lands on main (unmeasured)
-
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged

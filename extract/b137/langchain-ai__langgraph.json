@@ -1,0 +1,83 @@
+{
+ "source": "sources/repos/langchain-ai__langgraph.md",
+ "in_scope": true,
+ "summary": "Repo study of LangGraph, a Pregel-style low-level runtime for stateful agents with checkpointing, streaming, retries and interrupt/resume, plus maintenance-only prebuilt ReAct agent pieces.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Checkpoint append-only state such as message history as deltas replayed through a deterministic reducer, writing a full snapshot every 100 updates or 5000 supersteps to bound replay depth.",
+   "quote": "Reducer channel that stores only a sentinel in checkpoint blobs and",
+   "limits": "reducers must be deterministic and batching-invariant; an older runtime silently returns an empty list for snapshot channels",
+   "candidates": [
+    "cache-mark-on-last-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Human-in-the-loop interrupt pauses a node via a checkpointed exception; on resume the whole node re-runs, resume values match interrupts by call order, and an optional schema validates the human's reply.",
+   "quote": "The graph resumes from the start of the node, **re-executing** all logic.",
+   "limits": null,
+   "candidates": [
+    "resume-reruns-only-unfinished-steps",
+    "human-gate-step-with-replay-resume"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return tool errors the model can fix as tool messages with a fix-it instruction (an unknown tool name lists valid tools; validation errors omit injected args), while other tool exceptions raise by default.",
+   "quote": "\"Error: {requested_tool} is not a valid tool, try one of [{available_tools}].\"",
+   "limits": null,
+   "candidates": [
+    "validate-tool-args-return-errors",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-model hook trims or summarizes history for the LLM call alone, feeding the model a separate input list without overwriting the stored message history.",
+   "quote": "# and will NOT UPDATE `messages` in the state",
+   "limits": null,
+   "candidates": [
+    "standing-context-outside-history-or-rerendered",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track remaining steps against the recursion limit and, when fewer than 2 remain with tool calls pending, end with a fixed \"need more steps\" message instead of raising an error.",
+   "quote": "the content \"Sorry, need more steps to process this request.\".",
+   "limits": null,
+   "candidates": [
+    "submit-reminder-with-turn-budget",
+    "last-round-offers-only-output-and-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default node retry: 3 attempts, 0.5s initial interval, 2.0 backoff with jitter; the default predicate retries connection and 5xx errors but not programming errors like ValueError or TypeError.",
+   "quote": "return 500 <= exc.response.status_code < 600",
+   "limits": null,
+   "candidates": [
+    "retry-transient-statuses-only",
+    "retry-budget-not-a-time-bound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make checkpoint durability a per-run trade-off between safety and latency: persist before the next step, in parallel with it (default async), or only on exit.",
+   "quote": "- `'async'`: Changes are persisted asynchronously while the next step executes.",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "instance",
+   "text": "Separate the agent runtime (execution, checkpointing, streaming, interrupt/resume) from the agent harness layered on top, freezing agent-level packages to maintenance-only.",
+   "quote": "Agent-level packages (`prebuilt`, `langgraph-supervisor`, `langgraph-swarm`,",
+   "limits": "unmeasured",
+   "candidates": [
+    "middleware-rewrites-tools-per-call"
+   ]
+  }
+ ],
+ "none_reason": null
+}

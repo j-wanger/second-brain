@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/kucherenko__jscpd.md",
+ "in_scope": true,
+ "summary": "Repo study of a copy-paste detector with an LLM-oriented compact reporter, agent skills for refactoring and porting, and an MCP server.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Format tool output for LLM context: one line per result, shared directory prefix factored out, no code fragments, a one-line summary at the end.",
+   "quote": "- **No code fragments**: Source code content is omitted — only file paths and line ranges are reported",
+   "limits": null,
+   "candidates": [
+    "translate-host-tools-to-training-format",
+    "parser-excerpt-plus-saved-output",
+    "neutralize-forged-result-lines",
+    "changing-reminder-at-tail",
+    "serialize-transcript-for-summarizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A compact LLM-oriented reporter used ~2,800 tokens for 212 clones (13 tokens/clone) versus ~23,000 for the console reporter, an 8× reduction; another doc reports ~1,100 vs ~5,400 (~79% fewer).",
+   "quote": "The AI reporter uses **~2,800 tokens** for 212 clones (13 tokens/clone) — an **8× reduction** versus the console reporter (~23,000 tokens, 110 tokens/clone).",
+   "limits": "token counts are estimates, tokenizer not named; one fixture corpus; the two docs disagree on absolute counts and file count.",
+   "candidates": [
+    "population-evidence-fewer-tokens",
+    "clone-judge-near-human-agreement",
+    "recall-index-timeline-then-records",
+    "always-loaded-descriptions-over-budget",
+    "open-process-patches-less-like-developer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap MCP tool result lists (default 100) so large results cannot flood context; always return the full count, and a truncated list carries a note telling the model to pass a higher limit.",
+   "quote": "/// does not flood the model's context.",
+   "limits": null,
+   "candidates": [
+    "oversized-result-becomes-narrowing-error",
+    "trim-json-lists-with-more-counts",
+    "estimated-from-truncated-reads",
+    "truncate-with-next-step",
+    "tool-error-falls-back-to-full-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bad tool arguments return a tool error (isError) whose message says what to fix so the model can correct and retry; only unknown tools or malformed requests become protocol errors.",
+   "quote": "//! error (`isError`), which the model reads and can correct; only an",
+   "limits": null,
+   "candidates": [
+    "tool-error-shows-correct-input",
+    "validate-tool-args-return-errors",
+    "refusal-apart-from-unknown-outcome",
+    "idempotency-key-replays-or-conflicts",
+    "finding-tool-rejects-out-of-scope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a capability needs a large resource the server will not fetch (a 548 MB model), the tool result lists it under 'unavailable' with the reason so the assistant can ask the user first.",
+   "quote": "The server never downloads the model. When it cannot look for semantic clones, the result lists `semantic` under `unavailable` with the reason, and the assistant can ask you first.",
+   "limits": null,
+   "candidates": [
+    "route-fails-closed-to-capable",
+    "finish-unblocked-work-before-asking",
+    "failed-fetch-reads-unavailable",
+    "skills-served-as-server-resources",
+    "server-instructions-from-live-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A code-porting skill has the agent port tests before code, so each port is checked against ported tests rather than the agent's reading of the source (unmeasured).",
+   "quote": "Port the tests before the code. Ported tests define, before any target code exists, what it means for each function to be ported",
+   "limits": null,
+   "candidates": [
+    "port-agent-cheated-toward-green",
+    "grader-port-changed-the-bar",
+    "own-unchecked-output-compounds",
+    "finish-unblocked-work-before-asking",
+    "run-the-change-to-verify"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure port progress by embedding-based function pairing between source and target; report readyToPort functions whose callees all have counterparts, giving the agent a dependency-ordered work queue.",
+   "quote": "`readyToPort` (the unmatched functions whose callees all have a counterpart, with their number of `callers`, most called first)",
+   "limits": null,
+   "candidates": [
+    "corrupt-tested-function-tasks",
+    "ready-list-from-dependency-graph",
+    "exclusive-merge-slot",
+    "agent-prs-more-semantic-redundancy",
+    "shape-match-recreated-functions"
+   ]
+  }
+ ]
+}

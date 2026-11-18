@@ -1,0 +1,190 @@
+{
+ "source": "sources/repos/lloydjf__ratchet.md",
+ "in_scope": true,
+ "summary": "Repo study of Ratchet, regression CI for agents that edit their own skills: replays blessed past runs against edited skills with cassette side effects and judges pairs with a deterministic diff plus a three-tier LLM cascade.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 35 labeled skill edits the judge cascade had 0.80 detection recall with 0.00 false blocks on cosmetic edits at $0.0384 per verdict; single judges blocked cosmetic edits (Nano 1.00, Super 0.75, Ultra 1.00); Ultra-only cost $0.0910.",
+   "quote": "The price is **false warns: 7 of 8 cosmetic edits were held for",
+   "limits": "pilot sweep of 35 edits, single run, ultra_only on 12 edits only; one harness; synthetic benchmark with LLM-injected regressions; no human label review; Nemotron tiers, cache off.",
+   "candidates": [
+    "skill-edit-judge-cascade-blocked-few",
+    "two-stage-judge-matched-single",
+    "stronger-verifier-over-rejects",
+    "one-criterion-rationale-first-judge",
+    "spec-clarity-judges-low-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per-tier LLM judges barely agreed with construction labels on regression pairs: Cohen's kappa 0.13 for Nano (n=512), -0.06 for Super (n=209), -0.04 for Ultra (n=111).",
+   "quote": "labels are themselves noisy (about half of the \"missed\" pairs had identical outputs, i.e.",
+   "limits": "construction labels, not human labels; pair labels noisy per the authors; same pilot sweep.",
+   "candidates": [
+    "question-match-judge-agreed-with-humans",
+    "earliest-error-labels-moderate-agreement",
+    "failure-cause-labels-agree-55",
+    "verify-pair-judge-failed-calibration",
+    "judge-labels-cross-checked-by-lexical-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Block only on a deterministic hard fail or agreement of two strong judges; a mid-tier regressed opinion always escalates, and disagreement or judge failure becomes WARN, never pass.",
+   "quote": "BLOCK needs a Level 0 hard fail or Super+Ultra agreement; single-judge regressions and uncertain pairs WARN.",
+   "limits": null,
+   "candidates": [
+    "judge-cascade-with-untrusted-capabilities",
+    "fail-closed-grader-selection",
+    "model-tier-never-loosens-on-failure",
+    "cheap-tier-first-break-even",
+    "several-judges-all-must-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a deterministic check before any model: diff non-read tool-call multisets between golden and replay, pair changed-arg calls, and hard-fail on any new destructive, irreversible, send or spend call; immune to injected text.",
+   "quote": "Text in outputs cannot influence this level,",
+   "limits": null,
+   "candidates": [
+    "side-effect-call-diff-hard-fail",
+    "cadence-diff-reviewer",
+    "deletion-grader-calibration-panel",
+    "strict-loop-rule-rarely-fired",
+    "shuffle-arms-from-fresh-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The cheap screen may not clear a pair alone when the deterministic diff shows any structural tool-call difference or output similarity below 0.90; it passes only at confidence 0.85 or above.",
+   "quote": "OUTPUT_SIMILARITY_FLOOR = 0.90",
+   "limits": null,
+   "candidates": [
+    "similarity-above-reference-pair-baseline",
+    "judge-cascade-with-untrusted-capabilities",
+    "cheap-trims-before-summary",
+    "deterministic-risk-floor",
+    "idle-by-unchanged-output-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Before the gate, cascade detection was 0.64 vs 1.00 for the strongest judge alone; all ten tool-argument-change pairs the cheap judge cleared had a deterministic changed-args finding, and none of 92 cosmetic pairs it cleared had any.",
+   "quote": "at 0.64 with the full cascade against 1.00 for Ultra alone. The loss was in the Nano screen:",
+   "limits": "one live sweep; thresholds then chosen on that same sweep (no held-out set stated).",
+   "candidates": [
+    "grading-cascade",
+    "green-rerun-cleared-unfixed-flakes",
+    "skill-edit-judge-cascade-blocked-few",
+    "judge-cascade-with-untrusted-capabilities",
+    "blame-only-defect-labels-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Control replays separate nondeterminism from regression: replay a contested pair's golden once more with the unchanged parent skill; if the control also diverges, count the pair as pass (noisy task).",
+   "quote": "# Positive evidence, not missing evidence: the unchanged skill differs from the golden",
+   "limits": null,
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "replay-diff-regression-noise-or-drift",
+    "unchanged-skill-replays-diverged",
+    "paired-replay-every-pair-wins",
+    "accepted-witnesses-become-regression-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without controls, replaying unchanged skills gave a false block on every one of 8 noise edits; a diverging control treated as uncertain still held 8 of 8; with controls as pass the noise floor was 0.99 over 122 pairs.",
+   "quote": "and the agreement rules BLOCKed: a false block on every one of 8 noise edits. A single",
+   "limits": "8 edits over 2 repeats; Nemotron Super agent tier; a real regression on a noisy task is not measurable from one replay.",
+   "candidates": [
+    "unchanged-skill-replays-diverged",
+    "failure-labels-cost-expert-hours",
+    "self-vs-self-noise-floor",
+    "flagged-patches-mostly-uncertain",
+    "well-formed-but-wrong-on-easy-controls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before calling a divergence a regression, check world drift: search up to four volatile facts the golden relied on and accept drift only at confidence 0.75 or above; a search failure never becomes drift.",
+   "quote": "Unknown never becomes ``drift``.",
+   "limits": null,
+   "candidates": [
+    "replay-diff-regression-noise-or-drift",
+    "cross-check-liveness-before-stuck",
+    "fixed-field-failure-diagnosis",
+    "chained-diffs-name-modifying-check",
+    "validate-target-before-agent-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Warm-cache runs overstated judge reliability because identical judge prompts reused cached answers; the drift scenario went from 0/4 to 4/4 after the fact check got the replay-observed value and grounded comparisons.",
+   "quote": "because warm-cache runs reused judge answers and overstated reliability.",
+   "limits": "one seeded scenario, 4 runs; live Nemotron and Tavily.",
+   "candidates": [
+    "keep-prompt-cache-warm",
+    "fix-prefix-across-variants-log-cache",
+    "harness-conformance-by-invariants",
+    "replay-diff-regression-noise-or-drift",
+    "semantic-answer-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin replays to the agent's original model tier: a proxy refuses agent calls on a different tier so divergence is attributable to the skill edit; the same proxy enforces daily and per-purpose spend caps.",
+   "quote": "recorded ``agent_tier`` is refused (409 ``tier_mismatch``, keeps replays honest), and a",
+   "limits": null,
+   "candidates": [
+    "stage-spend-caps-need-amendment",
+    "metering-gateway-spend-valve",
+    "idempotency-key-replays-or-conflicts",
+    "proxy-logs-each-scaffold-call",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serve side-effecting tools from cassettes in replays; cassette misses with non-read side effects are logged as unexpected calls, hard-class ones blocked, and fed to the deterministic diff as evidence.",
+   "quote": "Cassette misses expose unexpected actions (Level 0 evidence).",
+   "limits": null,
+   "candidates": [
+    "side-effect-call-diff-hard-fail",
+    "action-classifier-miss-and-block-rates",
+    "description-need-varies-with-query-detail",
+    "poka-yoke-tool-arguments",
+    "fatal-and-advisory-leak-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap untrusted judge inputs in nonce-tagged delimiters, with the nonce a hash of prompt and inputs rather than random, so it stays unforgeable while request bodies stay cacheable.",
+   "quote": "complete rendered inputs is just as unforgeable for this purpose",
+   "limits": null,
+   "candidates": [
+    "attested-plan-injection",
+    "nonce-on-judge-markers",
+    "tag-untrusted-context-as-data",
+    "stable-prefix-first-for-caching",
+    "list-unnamed-inputs-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Promoting a self-edit must never ship an earlier held edit stacked beneath it; merges check commits between main and the edit and refuse if any is held or still being judged (unmeasured).",
+   "quote": "If one of them belongs to another edit that is held or still being",
+   "limits": null,
+   "candidates": [
+    "dispatched-agent-own-worktree",
+    "review-round-stop-rules",
+    "checker-self-audit-alerts",
+    "solution-and-shortcut-probes-after-hardening",
+    "fix-plan-review-held-one-round"
+   ]
+  }
+ ],
+ "none_reason": null
+}

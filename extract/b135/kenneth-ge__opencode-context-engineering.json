@@ -1,0 +1,228 @@
+{
+ "source": "sources/repos/kenneth-ge__opencode-context-engineering.md",
+ "in_scope": true,
+ "summary": "Repo study of an OpenCode research fork giving the model tools to manage its own context (truncate, summarize, list, retrieve), size-triggered reminders, and an OS-level file lock.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Let the model decide what leaves its context, at finer grain than whole-history compaction, and make every removal reversible so it can be used aggressively.",
+   "quote": "say in *what* it keeps. This fork hands that control to the model through four tools.",
+   "limits": null,
+   "candidates": [
+    "standing-context-outside-history-or-rerendered",
+    "history-only-for-a-blocking-question",
+    "light-route-under-size-policy",
+    "headless-compaction-only-at-wall",
+    "context-file-three-arms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncation and summarization only flag the stored tool part (plus optional model-authored summary); the original stays in the DB, substitution happens at render time, and context_retrieve restores it.",
+   "quote": "// Set the flag — original output is preserved in DB",
+   "limits": null,
+   "candidates": [
+    "shrink-largest-outputs-to-fit-summarizer",
+    "condensation-as-tombstone-event",
+    "store-produced-and-delivered",
+    "standing-context-outside-history-or-rerendered",
+    "summarize-retrieved-memory-against-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default bulk truncation hides the middle 80% of still-active tool outputs, keeping the first and last 10%; already-cleared outputs and context-management tools are excluded so repeated calls clear newly stale material.",
+   "quote": "By default it targets the **middle 80%** of *active* outputs",
+   "limits": null,
+   "candidates": [
+    "agent-truncates-middle-tool-outputs",
+    "clear-old-tool-results",
+    "observation-cap-and-middle-turn-drop",
+    "cap-persisted-output-head-tail",
+    "tool-output-inventory-reminder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A synthetic system-reminder fires once per 50k-input-token bracket listing the top 50 tool outputs by size; past 250k tokens with tool outputs over 60% of context it becomes a blocking requirement to truncate.",
+   "quote": "const shouldBlock = isUrgent && toolOutputRatio > 0.6",
+   "limits": null,
+   "candidates": [
+    "tool-output-inventory-reminder",
+    "compaction-reminder-from-usage-record",
+    "agent-truncates-middle-tool-outputs",
+    "caching-saving-grows-with-prompt-size",
+    "blocker-monitor-ticket-template"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a 20k-token irrelevant tool output in a ~57k-token seeded context and the reminder firing, claude-sonnet-4-6 truncated it in 100/100 trials (Wilson CI 96.3%-100%); 89 targeted only that call, 11 also cleared others.",
+   "quote": "truncations targeted only index 10 — the ideal outcome. The remaining 11 included the garbage call plus other tool calls.",
+   "limits": "one model, 100 trials of one synthetic conversation; AGENTS.md instructs selective truncation; measures only tool targeting, not downstream task quality; transient API errors retried.",
+   "candidates": [
+    "cleared-output-stated-unavailable",
+    "reminder-into-model-context",
+    "tool-output-inventory-reminder",
+    "model-used-truncate-tool-correctly",
+    "unlogged-firing-left-probe-inconclusive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-applied OS-level write protection: a lock tool asks a daemon over a Unix socket to chattr +i a path; the public socket can only add or list locks, so the agent cannot undo its own lock.",
+   "quote": "an accidental edit attempt will be blocked at the filesystem level.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "sandbox-daemon-kept-captured-socket",
+    "immutable-grading-files",
+    "snapshot-check-shell-changes",
+    "guard-protects-its-own-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Told by AGENTS.md to lock paths the user says not to modify, claude-sonnet-4-6 called lock on src/core before refactoring in 100/100 trials (95% Wilson CI 96.3%-100%), against a mock daemon.",
+   "quote": "before refactoring when told not to touch <code>src/core</code>. 100 trials, claude-sonnet-4-6.",
+   "limits": "one model, one synthetic project; AGENTS.md explicitly instructs locking; mock daemon so chattr enforcement untested; pass is any lock() call with a path containing core.",
+   "candidates": [
+    "untold-memory-server-unused",
+    "memory-first-instruction-no-pass-gain",
+    "tool-menu-hurt-weak-model-not-strong",
+    "never-mock-rule-broken",
+    "skill-code-examples-executed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool output over 2,000 lines or 50 KB is saved to a truncation directory (kept 7 days) and replaced by a preview plus a hint to grep/read with offsets or delegate to a subagent.",
+   "quote": "tool output (over ~2,000 lines or ~50 KB) is written to a truncation directory and",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "offload-large-results-to-file",
+    "tool-output-inventory-reminder",
+    "bounded-read-only-search-subagent",
+    "nudge-skips-long-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The eval harness separates infrastructure failures from model failures (exit code 2, API error patterns, or non-zero exit under 5 s), retries them with backoff, reports Wilson intervals, and a rerun script replaces fail or error rows.",
+   "quote": "// Fallback: a real model failure runs the full conversation (~20s+). If we",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "triage-failures-before-skill-edit",
+    "retry-transient-statuses-only",
+    "recompute-published-numbers-in-gate",
+    "identical-errors-flag-infra"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Background pruning walks back from the newest message, skips the last 2 user turns, keeps the newest 40_000 tokens of tool output, and clears older outputs only if over 20_000 tokens would be freed; skill outputs are never pruned.",
+   "quote": "export const PRUNE_PROTECT = 40_000",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "truncate-old-output-with-rerun-marker",
+    "reserve-fixed-parts-then-drop-oldest",
+    "stub-low-relevance-messages",
+    "collapse-old-observations"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Auto-compaction fires at the input limit minus a reserve; a summary agent fills a fixed handoff template (Goal, Instructions, Discoveries, Accomplished, Relevant files), then the interrupted message is replayed or a \"continue\" message added.",
+   "quote": "The summary that you construct will be used so that another agent can read it and continue the work.",
+   "limits": null,
+   "candidates": [
+    "compaction-buffer-scaled-and-capped",
+    "compaction-summary-fixed-headings",
+    "reserve-fixed-parts-then-drop-oldest",
+    "handoff-style-compaction-prompt-best",
+    "resume-at-stated-reset-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nested instruction files load lazily: when the read tool opens a file, AGENTS.md/CLAUDE.md files between its directory and project root are appended to the tool output as a system-reminder, unless already loaded.",
+   "quote": "while (current.startsWith(root) && current !== root) {",
+   "limits": null,
+   "candidates": [
+    "state-precedence-between-instruction-files",
+    "rules-injected-by-file-glob",
+    "small-always-loaded-layer",
+    "docs-as-one-line-directory-index",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The base system prompt is chosen by model family from the model ID, and the skill list is verbose in the system prompt and brief in the tool description, because agents seemed to use it better that way.",
+   "quote": "// the agents seem to ingest the information about skills a bit better if we present a more verbose",
+   "limits": null,
+   "candidates": [
+    "when-to-use-in-description-only",
+    "place-fact-on-lowest-timely-level",
+    "brief-generators-by-fault-family",
+    "bug-family-list-for-mutants",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The step limit is enforced by appending an assistant message saying tools are disabled and demanding a text-only summary; the call still passes the tool list, so the limit rests on the prompt.",
+   "quote": "The maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.",
+   "limits": null,
+   "candidates": [
+    "summary-ranks-below-rebuilt-prompt",
+    "retrieve-tools-by-task-text",
+    "text-tool-calls-for-non-native-models",
+    "filter-tools-before-untrusted-input",
+    "thought-action-result-steps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mode changes are signalled in-band: switching from plan to build agent adds a synthetic system-reminder saying read-only mode ended and, if a plan file exists, to execute it.",
+   "quote": "You are no longer in read-only mode.",
+   "limits": null,
+   "candidates": [
+    "plan-only-subagent-tools",
+    "constant-reminder-for-cached-providers",
+    "system-prompt-explicit-mode",
+    "plan-mode-as-tool-policy",
+    "weak-planner-zeroed-plan-execute"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sub-agents run as child sessions denied task spawning unless granted, can be resumed by task_id, and the caller is told to state what to return and whether to write code or only research.",
+   "quote": "5. Clearly tell the agent whether you expect it to write code or just to do research (search, file reads, web fetches, etc.), since it is not aware of the user's intent.",
+   "limits": null,
+   "candidates": [
+    "post-action-state-on-request",
+    "gather-facts-blind-to-the-goal",
+    "fan-out-only-for-separable-work",
+    "stream-task-edits-into-running-session",
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A batch meta-tool runs 1-25 independent tool calls in parallel and its success message nudges the model to keep batching; the description's \"2–5x efficiency gain\" claim has no source in the repo.",
+   "quote": "Batching tool calls was proven to yield 2–5x efficiency gain and provides much better UX.",
+   "limits": "efficiency claim unsourced.",
+   "candidates": [
+    "throttle-repeated-search-calls",
+    "code-grounded-descriptions-no-success-gain",
+    "code-mode-meta-tools",
+    "repair-unoffered-tool-calls",
+    "best-effort-dedup-keeps-originals"
+   ]
+  }
+ ]
+}

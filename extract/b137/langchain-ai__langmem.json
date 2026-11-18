@@ -1,0 +1,102 @@
+{
+ "source": "sources/repos/langchain-ai__langmem.md",
+ "in_scope": true,
+ "summary": "Repo study of LangMem, a library for agent long-term memory: LLM-driven extraction and consolidation into a store, memory tools, running-summary compaction, and prompt optimization from trajectories.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Consolidate memory as a tool loop: pass existing memories with ids, let the LLM insert, patch or remove via parallel tool calls, and stop via a Done tool or max_steps (default 1).",
+   "quote": "If an existing memory is incorrect or outdated, update it based on the new information.",
+   "limits": null,
+   "candidates": [
+    "dedupe-memory-hint-at-write"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before consolidating, retrieve related memories using exponentially growing tail windows of the conversation as queries, or LLM-generated hypothetical-memory queries, merged and cut to query_limit (default 5) by score.",
+   "quote": "Queries should be formatted as hypothetical memories that would be relevant to the current conversation.",
+   "limits": null,
+   "candidates": [
+    "expand-memory-keys-and-queries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run optional extra consolidation phases that re-run a memory manager over retrieved plus newly created memories, without the conversation by default, to deduplicate and enrich before writing back.",
+   "quote": "You are a memory manager. Deduplicate, consolidate, and enrich these memories.",
+   "limits": null,
+   "candidates": [
+    "forced-consolidation-scored-lower",
+    "dedupe-memory-hint-at-write"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Running-summary compaction: once message tokens pass a threshold, fold older messages into an extended running summary (default 256 tokens), never splitting an AI tool call from its tool results.",
+   "quote": "# If the last message is an AI message with tool calls,",
+   "limits": null,
+   "candidates": [
+    "keep-tool-call-with-its-result",
+    "summary-compaction-with-window-fallback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Debounce background memory extraction per thread: a new reflection job cancels the pending one and is scheduled after a delay, so memory forms once the conversation goes quiet.",
+   "quote": "- Redundant work when messages arrive in quick succession",
+   "limits": null,
+   "candidates": [
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split prompt optimization into diagnosis and editing: one LLM call (up to 5 reflection steps) recommends minimal edits only when trajectories show failures; a second call applies them.",
+   "quote": "We ONLY recommend updates if there is evidence of failures.",
+   "limits": null,
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "reflection-bank-with-mistakes-field"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a multi-prompt system, first classify which named prompt modules contributed to degraded trajectories, validated against allowed names, and optimize only those prompts.",
+   "quote": "determine which prompt modules (if any) contributed to degraded performance.",
+   "limits": null,
+   "candidates": [
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Writing memory in the hot path via agent tool calls gives immediate updates but adds latency and burdens tool choice; background extraction after the conversation adds no latency and gives higher recall.",
+   "quote": "it adds perceptible latency to user interactions, and it adds one more obstacle to the agent's ability to satisfy the user's needs.",
+   "limits": "unmeasured claim in docs",
+   "candidates": [
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory extraction trades precision against recall: over-extraction dilutes search precision, under-extraction loses recall; a single profile document updated in place avoids accumulating extraneous memories when only current state matters.",
+   "quote": "If the system over-extracts, this could lead to reduced precision of memories when your agent needs to search the store.",
+   "limits": null,
+   "candidates": [
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Docs say memory recall should weigh importance and recency/frequency strength alongside similarity, but the store manager ranks retrieved memories by search score alone.",
+   "quote": "Recall should combine similarity with \"importance\" of the memory, as well as the memory's \"strength\"",
+   "limits": "unmeasured; code does not implement the docs' claim",
+   "candidates": [
+    "rank-memory-with-stale-down-weight",
+    "filter-eligibility-then-rank-by-product"
+   ]
+  }
+ ],
+ "none_reason": null
+}

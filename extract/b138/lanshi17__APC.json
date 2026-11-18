@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/lanshi17__APC.md",
+ "in_scope": true,
+ "summary": "Repo study of APC, an adaptive prompt compiler that compiles a model-agnostic prompt genome per probed model profile and searches it evolutionarily, with real-model results against zero-shot and GEPA.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Compile a prompt from a probed model profile with threshold rules: few-shot benefit above 0.25 enables at least 2 examples, below 0.08 disables them; JSON reliability below 0.90 forces schema and forbids extra fields.",
+   "quote": "if v > 0.25:",
+   "limits": null,
+   "candidates": [
+    "more-prompt-context-barely-moved-mutants",
+    "retrieved-bug-fixes-as-mutant-examples",
+    "bootstrap-demos-from-passing-traces",
+    "few-shot-prior-hurt-strong-reasoner",
+    "closed-records-with-extra-field"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On qwen3.8-flash (financial task) the rule-compiled starting prompt scored 0.1521 and 0.1214 vs 0.6655 zero-shot; after 8-rollout search its holdout was 0.5705 and 0.1334 vs 0.6692 zero-shot.",
+   "quote": "\"baseline_score\": 0.1521,",
+   "limits": "one model, one task, holdout n=15, validation n=6, one seed per row; zero-shot measured on a different seed (45) than the apc-full rows; the cited paper analysis is not in the repo.",
+   "candidates": [
+    "raw-demos-beat-distilled-arc",
+    "zero-shot-seed-helped-agent-loop",
+    "router-gained-from-past-pass-rates",
+    "evolved-prompts-beat-baselines-unmatched",
+    "val-test-correlation-near-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On HLE exact-match, optimized prompts did not beat zero-shot: 0.392 / 0.4209 vs GEPA 0.412 / 0.4288 (n=30, then n=100), GEPA's prompt 8103 chars vs 906 and 62 rollouts.",
+   "quote": "\"holdout_score\": 0.412,",
+   "limits": "single seed per batch (921, 923); model not named; pre-registered primary verdict is the n=30 batch; no significance test in the file.",
+   "candidates": [
+    "reflection-beats-rl-rollouts",
+    "evolved-prompts-beat-baselines-unmatched",
+    "cheap-rollouts-strong-reflector-transfer",
+    "harness-gains-transfer-across-models",
+    "stated-rules-recover-most-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM self-judge was far more lenient than a rule scorer on the same 20 outputs (mean 0.8295 vs 0.2061) and only moderately rank-correlated (Spearman 0.5629253270104634).",
+   "quote": "\"spearman\": 0.5629253270104634,",
+   "limits": "n=20, one task, one model, one genome; judge is the same model (marked non-independent, weak-validity control).",
+   "candidates": [
+    "answer-length-tracked-lenient-judge-score",
+    "released-scorer-replay-matched",
+    "outcome-prediction-cut-eval-steps",
+    "state-coverage-tracks-oracle-moderately",
+    "executed-selection-beat-predicted-outputs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Temperature-0 reasoning APIs drift about ±.007 within a day and about .028 across days, so prompt-arm comparisons must be paired same-day.",
+   "quote": "temp=0 reasoning APIs drift ±.007 within a day and ~.028 across",
+   "limits": "none stated (models, sample size and number of repeats not given).",
+   "candidates": [
+    "same-day-noise-and-provider-drift",
+    "prompt-search-null-on-strong-reasoners",
+    "interleave-arms-in-one-batch",
+    "holm-across-round-comparisons",
+    "identical-rerun-flipped-nine-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deploy gate picks the prompt arm with best validation score, but among arms within the ±.007 noise band of the best picks the simplest (zero-shot before manual before searched), at zero extra rollouts.",
+   "quote": "tol = [g for g in group if g[\"validation_score\"] >= best - 0.007]",
+   "limits": null,
+   "candidates": [
+    "same-day-noise-and-provider-drift",
+    "calibrate-tasks-to-solver-band",
+    "quality-gated-size-pressure",
+    "evolved-prompts-beat-baselines-unmatched",
+    "median-of-three-rollouts-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The repo states its simulation benchmark results come from a deterministic mock model with documented ground-truth effects, so they measure optimizer efficiency rather than task accuracy (unmeasured).",
+   "quote": "`MockClient` 确定性仿真器。仿真器的 ground-truth 基因效应如下表所示——",
+   "limits": null,
+   "candidates": [
+    "judge-accuracy-band-similar-results",
+    "split-repeats-before-diagnosis",
+    "cleared-output-stated-unavailable",
+    "learned-tester-reward-matched-labels",
+    "declared-ground-truth-keys"
+   ]
+  }
+ ],
+ "none_reason": null
+}

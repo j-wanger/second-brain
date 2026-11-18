@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/kunchenguid__backpass.md",
+ "in_scope": true,
+ "summary": "Repo study of a CLI that mines past coding-agent transcripts to propose evidence-backed, budgeted edits to a repo's agent memory file and skills, with a human gate.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Improve agent memory files from what actually happened in recorded agent sessions, in small reviewed bounded steps, rather than from human recollection.",
+   "quote": "`backpass` exists so that an agent memory surface improves from what actually happened in its agent sessions, instead of from whatever a human happened to remember.",
+   "limits": null,
+   "candidates": [
+    "equipped-agent-inherited-false-limit",
+    "final-gate-audits-review-happened",
+    "typed-session-handoff",
+    "agent-per-working-copy",
+    "admit-rule-into-gate-criteria"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distil transcripts deterministically before any model call: keep user/assistant turns, collapse each tool call to one line (input 160, output 200 chars), elide long messages, append the raw transcript path for lookup.",
+   "quote": "* what the human asked, what the agent said, and a one-line shape of each tool call -",
+   "limits": null,
+   "candidates": [
+    "render-transcript-at-depth",
+    "compaction-as-observer-transcript",
+    "staged-elision-thresholds",
+    "distill-then-analyze-own-transcripts",
+    "read-output-tokens-per-line"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic distillation of agent transcripts typically reduces them by 96-99% before analysis.",
+   "quote": "Typical reduction is **96-99%**.",
+   "limits": "no corpus, sample size or measurement method given.",
+   "candidates": [
+    "one-writer-per-source-read-only-queries",
+    "transcript-monitors-miss-cheats",
+    "replay-transcripts-across-compaction",
+    "over-specified-tests-most-common",
+    "transcript-distiller-30x-compression"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Discard an LLM judge's evidence claims unless each carries a quote of at least 8 characters found (whitespace-folded) in the trace; count and report discards.",
+   "quote": "**Every claim must carry a verbatim quote, and the quote must be in the trace.** Quoteless",
+   "limits": null,
+   "candidates": [
+    "verbatim-check-on-proposed-facts",
+    "memory-write-cites-user-turn",
+    "lost-tool-results-leave-claims-unjudged",
+    "void-failed-judge-result-for-retry",
+    "test-bug-verdict-must-quote-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify evidence about an instruction as harm, non-compliance or irrelevant; only harm from 2 distinct sessions can justify removal, since non-compliance argues for reinforcing it.",
+   "quote": "argue for opposite fates: harm argues against an instruction, non-compliance argues for",
+   "limits": null,
+   "candidates": [
+    "harm-not-noncompliance-retires-rule",
+    "rules-file-arm-matched-compliance-cost-more",
+    "admit-after-two-sightings",
+    "decayed-retention-with-reinforcement",
+    "read-time-belief-strength"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gaps no instruction covers become proposals only after corroboration by 2 distinct sessions, accumulated across runs in a ledger; whether sightings are one gap is judged by the model, not word overlap.",
+   "quote": "Corroboration accumulates across runs in a ledger rather than resetting each run, so a gap seen today and again next week still graduates.",
+   "limits": null,
+   "candidates": [
+    "admit-after-two-sightings",
+    "scheduled-sleep-rules-then-capped-proposals",
+    "instruction-mutants-mostly-missed",
+    "curator-proposals-never-applied",
+    "rubric-cut-false-verification-gaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent edits a staging copy with its own file tools and the tool measures the diff itself, so edit text and token deltas never come from the model's description; every change must be claimed by one annotated edit.",
+   "quote": "verbatim evidence behind it. Nothing textual is ever taken from the model: every hunk's",
+   "limits": null,
+   "candidates": [
+    "measure-the-diff-not-the-description",
+    "unique-match-edit-tool",
+    "improve-scaffold-before-weights",
+    "flag-unrequested-changes",
+    "rubric-scores-rose-when-optimizer-saw-rubric"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget the always-loaded surface (memory file plus skill description lines) at 5,000 tokens estimated as bytes/4; edits per run default to 5, rising with overage, capped at 20.",
+   "quote": "**Default: 5,000 estimated tokens (~20KB)** for the always-loaded surface, configurable.",
+   "limits": null,
+   "candidates": [
+    "always-loaded-token-budget",
+    "warn-memory-index-past-load-cap",
+    "always-loaded-descriptions-over-budget",
+    "count-loaded-tokens-apart",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Instructions relevant to a small share of sessions with a detectable trigger belong in a skill; narrow ones without a trigger are deletion candidates; a knowledge gap a skill already covers is a failed trigger to fix in its description.",
+   "quote": "Skill descriptions are weights too. If the evidence shows an agent lacked knowledge a",
+   "limits": null,
+   "candidates": [
+    "loaded-by-relevance-share",
+    "other-host-ignored-no-implicit-flag",
+    "shrink-description-under-router-check",
+    "routing-description-train-split",
+    "evaluate-some-of-what-the-filter-skips"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap transcript samples (default 100) with recency weights halving every 14 days, a 20% floor per interactive/non-interactive category, and a deterministic per-transcript draw so reruns reuse cached analyses.",
+   "quote": "The draw is deterministic and sticky: it is derived from each transcript's own durable",
+   "limits": null,
+   "candidates": [
+    "allow-reuse-nudge-mediator",
+    "retire-memory-by-recall-weight",
+    "pass-at-k-estimator",
+    "vary-noise-sources-across-repeats",
+    "bayesian-bootstrap-promotion-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mistakes caused by the orchestrating harness rather than the repo are counted and kept out of the project memory file (unmeasured).",
+   "quote": "A mistake that belongs to the task harness around a session is counted and set aside, never written into the named memory surface.",
+   "limits": null,
+   "candidates": [
+    "reflect-only-on-fixable-failures",
+    "counter-triggered-memory-review",
+    "remembered-rules-regressed-test-backed-held",
+    "separate-fields-for-injected-guidance",
+    "review-cascade-reviewer-caused-false-rejects"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rules about model output are enforced in code, not only asked for in the prompt, because a model can decline a prompt rule (unmeasured).",
+   "quote": "Every rule here is enforced in code and never merely asked for in a prompt, because a rule the model can decline is not a rule.",
+   "limits": null,
+   "candidates": [
+    "guardable-when-one-call-shows-the-break",
+    "score-each-demand",
+    "format-reminder-at-tail-if-room",
+    "rules-reinjected-after-compaction-and-spawn",
+    "checked-agent-code-good-base"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry an empty agent turn once in a new session rather than re-prompting, treating accumulated context as the likely cause; gate violations get at most two re-prompts naming the exact breach.",
+   "quote": "session, since the accumulated context of the old one is the likeliest cause.",
+   "limits": null,
+   "candidates": [
+    "confirm-eval-miss-on-retry",
+    "proposer-new-mechanisms-no-delegation",
+    "context-rule-cases-fewer-violations",
+    "multi-turn-eval-resumes-exact-session",
+    "post-compaction-state-reinjection"
+   ]
+  }
+ ]
+}

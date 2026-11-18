@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/kornysietsma__tool-gate-hook.md",
+ "in_scope": true,
+ "summary": "Repo study of a Rust PreToolUse hook that gates coding-agent tool calls with TOML allow/deny/ask rules and audits every call.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Evaluate every permission rule; the strictest matching decision wins (deny > ask > allow) regardless of order, and no match passes through to the agent's own permission flow.",
+   "quote": "So a deny anywhere in the file beats any allow, and an `ask` forces a prompt even when an allow rule also matches.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "rule-match-asks-not-denies",
+    "match-rules-on-normalized-path",
+    "unattended-mode-turns-ask-to-deny",
+    "argument-provenance-policy-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not parse shell commands; allow rules carry a shell-chaining exclusion pattern so a chained command fails to match the allow and falls through to a human prompt.",
+   "quote": "# Use as `not_regex = \"@shell_chain\"` so an allow rule never matches a chained command.",
+   "limits": null,
+   "candidates": [
+    "rule-carries-its-examples",
+    "condense-command-output",
+    "count-shell-writes-as-edits",
+    "unparsed-command-fails-closed",
+    "unwrap-shell-wrappers-before-matching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A tool gate never fails silently open nor locks the user out: a broken config turns every call into 'ask' carrying the error, a bad payload passes through with a warning, the process always exits 0.",
+   "quote": "/// Evaluates one hook payload. Never fails: errors become warnings plus a passthrough or an `ask`",
+   "limits": null,
+   "candidates": [
+    "missing-hook-script-denies-everything",
+    "guard-fails-closed",
+    "keep-ask-tool-out-of-deferral",
+    "hook-shim-fails-open-when-missing",
+    "gate-passes-only-on-literal-true"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Path containment for agent writes canonicalises the longest existing prefix (following symlinks) before applying the non-existent remainder textually, so symlinks and '..' cannot escape an allowed directory.",
+   "quote": "/// The longest existing prefix is canonicalised first, so symlinks are followed before any",
+   "limits": null,
+   "candidates": [
+    "workspace-path-invariants",
+    "trust-only-own-prefix-paths",
+    "open-agent-dirs-by-descriptor",
+    "path-gate-let-test-deletion-through",
+    "check-read-paths-against-root-around-symlinks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit log records raw payload, every matching rule and the deciding rule; long values cut to max_value_len (default 1024) with an explicit truncation marker giving the original length.",
+   "quote": "- **Audit records need to explain decisions.** The current record has only a free-text reason, with no rule identity, no list of other matching rules, no config path and no agent.",
+   "limits": null,
+   "candidates": [
+    "gate-audit-line-per-call",
+    "instruction-length-cap",
+    "segment-long-trajectory-mark-incomplete",
+    "head-tail-cut-memory-writer-input",
+    "head-tail-clip-with-marker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep agent hook payloads as raw JSON addressed by field path rather than fixed structs, since agents change what they send and fixed structs drop new fields (unmeasured).",
+   "quote": "Keep the payload as a `serde_json::Value`: a fixed struct drops new fields and breaks when agents change what they send.",
+   "limits": null,
+   "candidates": [
+    "agent-tool-payloads-shift",
+    "hook-handler-reads-the-payload",
+    "bank-raw-window-before-compaction",
+    "replay-real-payloads-through-guard",
+    "guard-survives-runtime-change"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Deny reasons should be written for the model to act on, not echo the matched command (unmeasured).",
+   "quote": "The default reason echoes the full command (`Matched rule for Bash with command: …`), which tells the model nothing actionable.",
+   "limits": null,
+   "candidates": [
+    "exit-marker-regex-misreads",
+    "unwrap-shell-wrappers-before-matching",
+    "reject-result-older-than-run",
+    "exit-2-shows-command-deny-shows-reason",
+    "deny-each-home-sibling"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a real Copilot CLI install the file-creating tool depended on the model: Haiku 4.5 used a create tool with a path field, a GPT model used apply_patch with a plain patch string, so permission rules must cover both.",
+   "quote": "- Copilot picks its tools per model. Haiku 4.5 created files with `create` (`toolArgs.path`, `file_text`), while a GPT model used `apply_patch`, whose `toolArgs` is the patch text as a plain string",
+   "limits": "one manual check on one install; GPT model version not named; some Copilot behaviours not tested.",
+   "candidates": [
+    "agent-tool-payloads-shift",
+    "swallowed-hook-error-hid-https-break",
+    "submit-sentinel-needs-clean-exit",
+    "isolated-threat-review-before-writes",
+    "grade-team-by-integrated-patch"
+   ]
+  }
+ ]
+}

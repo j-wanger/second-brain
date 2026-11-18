@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/lemonadesaltbagel__veil.md",
+ "in_scope": true,
+ "summary": "Repo study of veil, a local privacy proxy for coding agents that pseudonymizes personal data before requests leave the machine and restores real values into tool calls per tool-sink policy, with a detailed test log.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Restore real values into tool calls by per-tool sink mode: full for shell and read tools, preserve for edit tools, none for unknown tools and shell commands matching a network-egress regex.",
+   "quote": "return \"none\"  # unknown sinks (WebFetch, Agent, new tools) fail safe",
+   "limits": null,
+   "candidates": [
+    "pseudonymize-private-values-in-requests",
+    "shell-read-edit-dominate-agent-calls",
+    "guard-sensitive-paths-across-tools",
+    "code-mode-meta-tools",
+    "unparsed-command-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit and write tools get back only real values already present in the target file, so the agent can never write new sensitive data into source or fixtures.",
+   "quote": "rehydrate_tool_input(veil, policy, \"Edit\", args)   # preserve: no new PII into files",
+   "limits": null,
+   "candidates": [
+    "match-known-private-values-first",
+    "pseudonymize-private-values-in-requests",
+    "guard-sensitive-paths-across-tools",
+    "failed-edit-block-did-you-mean",
+    "anchor-tests-roll-back-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A static system note tells the model pseudonyms are opaque and must be used whole, kept static so the prompt cache still hits, injected only on agent requests with tools.",
+   "quote": "if notice and out.get(\"messages\") and out.get(\"tools\"):  # agent requests only",
+   "limits": null,
+   "candidates": [
+    "pseudonymize-private-values-in-requests",
+    "volatile-system-prompt-broke-cache",
+    "defer-tool-definitions-to-search",
+    "per-kind-host-call-budgets",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A static pseudonym notice reduced but did not eliminate models' fragment searches on parts of pseudonymized identifiers, which cannot map to real data.",
+   "quote": "(`PSEUDONYM_NOTICE`, cache-safe) reduced but did not eliminate this with a cheap model.",
+   "limits": "observed with a cheap model; no counts given.",
+   "candidates": [
+    "anchor-index-at-compaction",
+    "failure-notice-alone-no-gain",
+    "paper-counterfactual-code-single-judge",
+    "reduced-suites-miss-real-failures",
+    "ranked-signature-repo-map"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A context-boundary filter fails closed: any redaction error returns HTTP 502 and the raw request is never forwarded; error logs carry only code locations because messages may hold data.",
+   "quote": "except Exception as e:  # fail closed; log code locations only (messages may hold data)",
+   "limits": null,
+   "candidates": [
+    "redact-every-field-by-default",
+    "redact-tainted-error-feedback",
+    "keep-private-values-out-of-context",
+    "retry-only-unsent-requests",
+    "guard-logs-rule-that-fired"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic pseudonyms keep the prompt prefix byte-stable, so prompt caching survived: 88% and 82% cache hits over 10 and 6 requests with 0 real values leaked.",
+   "quote": "- **Prompt caching survives pseudonymization** (deterministic tokens → stable prefixes).",
+   "limits": "one scenario (Chinook data), DeepSeek deepseek-flash, read-only and sandboxed, 16 requests total; dated 2026-10-19.",
+   "candidates": [
+    "pseudonymize-private-values-in-requests",
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching",
+    "fix-prefix-across-variants-log-cache",
+    "prefix-stable-template-cache-reuse"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A real model bypassed redaction by dumping a log with sed -n l, and a plain-matching leak scan reported 0 leaks; an agent with a shell can transform data before a filter sees it.",
+   "quote": "**Lesson:** an agent with a shell can always transform data before veil sees it.",
+   "limits": "a single observed bypass with DeepSeek; the README says the bypass matrix \"is evidence, not proof\".",
+   "candidates": [
+    "leak-checker-overstated-containment",
+    "quadratic-redaction-scan",
+    "scan-error-reads-no-leaks",
+    "scan-learned-text-for-training-specifics",
+    "stderr-noise-read-nothing-passed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A weak leak oracle overstated safety: the first checker reported 15/20 transforms contained, a decoding checker showed 9/20; after fixes 21 of 21 transforms are contained.",
+   "quote": "Our first leak checker reported 15/20; once it was taught to decode every transform, the truth was",
+   "limits": "authors' own red-team matrix of one-command transforms; \"The bypass matrix is evidence, not proof.\"",
+   "candidates": [
+    "leak-checker-overstated-containment",
+    "findings-only-scoring-understated-reviewer",
+    "weak-tester-hurts",
+    "swe-bench-passes-leak-or-weak",
+    "exact-match-overstates-fabrication"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Seeding the filter with known real values beat pattern matching and NER on free text: 1.8% of names and contact details leaked vs 80.4% (patterns) and 17.6% (patterns plus NER) on 1,000 records.",
+   "quote": "Free-text PII (ai4privacy, 1,000 rows, 3,096 labelled values):",
+   "limits": "authors' own runs; an earlier table gives patterns-only 83%; 71% of all labels leaked with seeding (passwords, URLs, dates, account numbers not covered); only helps for values in your own data.",
+   "candidates": [
+    "match-known-private-values-first",
+    "regex-noise-filter-before-model-judge",
+    "unwrap-shell-wrappers-before-matching",
+    "local-pattern-provider",
+    "equivalent-pattern-prefilter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Escaping restored values for every language layer of a shell command: 23 of 35 injection tests fail without it, all 35 pass with it, and 68,000 fuzzed nested commands executed no code.",
+   "quote": "Of 35 shell/SQL injection tests, **23 fail without this protection and all 35 pass with",
+   "limits": "DESIGN.md states 50,000 fuzzed nestings; values in unlisted languages are not escaped.",
+   "candidates": [
+    "count-shell-writes-as-edits",
+    "shell-grammar-classifies-commands",
+    "ruling-as-hook-rule-record",
+    "reviewer-has-no-write-tools",
+    "unparsed-command-fails-closed"
+   ]
+  }
+ ],
+ "none_reason": null
+}

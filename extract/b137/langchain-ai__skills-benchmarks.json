@@ -1,0 +1,168 @@
+{
+ "source": "sources/repos/langchain-ai__skills-benchmarks.md",
+ "in_scope": true,
+ "summary": "Repo study of a benchmark harness that runs coding agents on the same tasks under different skill and CLAUDE.md treatments in Docker and validates artifacts and trajectories; it ships no result numbers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat agent context such as skills and CLAUDE.md as an experimental treatment: run the same task under a no-skill control and under skill variants, and compare validated outcomes.",
+   "quote": "Measures how skill documentation design affects Claude Code's adherence to recommended patterns.",
+   "limits": "repo ships no result numbers",
+   "candidates": [
+    "same-model-untargeted-control",
+    "explicit-context-per-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Define a treatment as a named list of skill references materialized as one SKILL.md folder each in an agent-agnostic layout, so the same treatment runs on any skill-aware coding agent.",
+   "quote": "A treatment is a *named list of skill references* — compositional, not subtractive.",
+   "limits": null,
+   "candidates": [
+    "generate-host-adapters-from-neutral-source",
+    "explicit-context-per-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interference test: add 1 to 3 unrelated distractor skills plus matching noise tasks, and check both the main task and that the noise deliverables were created.",
+   "quote": "# Tests skill retention when distracted by unrelated noise tasks.",
+   "limits": null,
+   "candidates": [
+    "unopened-distractor-check",
+    "noise-skills-barely-moved-trained-invoker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recover skill usage from the trajectory: a Skill tool call or a Read under a skills directory counts as an invocation, and check order, such as a primer skill invoked first.",
+   "quote": "if skills_invoked[0] in starter_skills:",
+   "limits": null,
+   "candidates": [
+    "skill-read-from-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate agent-written code for adherence with string checks for required modern patterns and forbidden deprecated APIs, rather than only running it.",
+   "quote": "\"AgentExecutor(\": \"uses deprecated AgentExecutor\",",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decompose skills into ordered sections with optional per-language variants rendered by concatenation, so section-level ablations and language variants share one source and cannot drift.",
+   "quote": "This keeps shared prose single-sourced so py/ts skills cannot drift apart.",
+   "limits": null,
+   "candidates": [
+    "section-built-skills"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark validators should separate infrastructure failures from agent failures and be checked by hand against raw logs for false positives and false negatives.",
+   "quote": "Look for both false positives (passed when it shouldn't) and false negatives (failed when it shouldn't)",
+   "limits": "unmeasured",
+   "candidates": [
+    "known-green-known-red-harness-check",
+    "trial-analysis-separates-failure-causes",
+    "identical-errors-flag-infra"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay pre-recorded trace fixtures into the external system with fresh IDs and timestamps shifted so the earliest is 5 minutes ago, namespacing every resource by run ID so tasks are reproducible and isolated.",
+   "quote": "All resources use a namespace pattern: bench-{type}-{run_id}",
+   "limits": null,
+   "candidates": [
+    "replay-trace-behaviour-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify an agent's claimed side effect in an external service by querying that service: find the resource by run-ID prefix, require remote count to equal the local file, then match items by content.",
+   "quote": "\"\"\"Verify dataset was uploaded to LangSmith and matches local file.\"\"\"",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "technique",
+   "text": "Check progressive-disclosure adherence from the trajectory: fail the run if the reference file the skill routes to for that framework never appears among the files the agent read.",
+   "quote": "return [], [f\"Did NOT consult expected reference: {reference_filename}\"]",
+   "limits": null,
+   "candidates": [
+    "skill-read-from-trace",
+    "root-file-with-open-triggers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use informational validators that never fail a run but record whether the agent used the skill's bundled CLI or wrote code from scratch, so tool reuse is analysed separately from pass/fail.",
+   "quote": "This validator doesn't fail - it just records usage patterns for analysis.",
+   "limits": null,
+   "candidates": [
+    "plant-convention-classify-by-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill wording is run as an experimental variable: the same section with positive framing (do use modern patterns) versus negative framing (don't use deprecated, naming the deprecated helpers).",
+   "quote": "# Tests whether framing matters: \"DO use modern patterns\" vs \"DON'T use deprecated\".",
+   "limits": "unmeasured; no results shipped",
+   "candidates": [
+    "negative-instruction-worsened-shape"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Placement of multi-skill workflow knowledge is tested as four arms: no cross-references, rules only in CLAUDE.md, related-skill hints only inside each skill, and both.",
+   "quote": "# Both: Workflow rules in CLAUDE.md AND skill hints (reinforcement)",
+   "limits": "unmeasured; no results shipped",
+   "candidates": [
+    "cross-pointer-with-content",
+    "place-fact-on-lowest-timely-level"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill packaging is varied: 30 fine-grained skills versus 10 merged ones over the same material, and language-suffixed skill names to see whether names steer the agent to the right variant.",
+   "quote": "# OSS Merged base treatment - consolidated skills (10 merged from 30 split)",
+   "limits": "unmeasured; no results shipped",
+   "candidates": [
+    "skill-access-realism-ladder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship each task with an oracle that drops the known-good artifact into the workspace so the verifier can be checked against a correct answer; the verifier collapses all checks into a binary reward of 1 or 0.",
+   "quote": "<out>/<task>/solution/solve.sh       # oracle: drop the known-good artifact in place",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard against silently passing checks: a check that records neither pass nor fail is itself a failure; check bug-fix tasks by importing the agent module and testing live behaviour, not only source text.",
+   "quote": "or runner.failed() — returning without calling either is an error.",
+   "limits": null,
+   "candidates": [
+    "scan-guard-counts-visited",
+    "agent-passes-often-carry-no-bug-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trace coding-agent sessions with a hooks plugin on every lifecycle event (prompt submit, tool use, stop, subagent stop, compact, session end), passing a parent-run handle by env var so each trial nests under its experiment.",
+   "quote": "bridges the per-trial parent handle as",
+   "limits": null,
+   "candidates": [
+    "clean-config-per-experiment-arm",
+    "subagents-as-child-sessions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

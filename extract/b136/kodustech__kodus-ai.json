@@ -1,0 +1,267 @@
+{
+ "source": "sources/repos/kodustech__kodus-ai.md",
+ "in_scope": true,
+ "summary": "Repo study of an open-source AI code-review agent with a custom agent harness and a large per-step eval suite gating review quality.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Grammar-constrained strict tool use on Claude cut code-review finder recall from 0.357 to 0.100 on a 15-PR A/B (true positives 15 to 4); strict mode left off, text fallback handles format errors.",
+   "quote": "roughly halves the findings the model produces (recall 0.357 -> 0.100 on a",
+   "limits": "15 PRs, one A/B; model version not stated; Gemini with strict on scores 11.6% and whether the cause is the same is untested.",
+   "candidates": [
+    "strict-schema-cut-finder-recall",
+    "merged-finder-passes-doubled-noise",
+    "shell-grammar-guard-arms-race",
+    "answers-code-reads-go-through-typed-tools",
+    "uncapped-stop-guard-looped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "20% of 154 production verifier runs (31) gave no verdict; 16 of 24 sampled died on the final step still calling tools; fail-open then kept every candidate, making the verifier a no-op for that fifth.",
+   "quote": "verifier runs — 31 (20%) produced no verdict, and 16 of 24 sampled died on the",
+   "limits": "one capture of 154 runs on 2026-09-19; two captures ten days apart disagreed and the fleet mix moves week to week.",
+   "candidates": [
+    "verifier-runs-gave-no-verdict",
+    "verdict-read-path-recorded",
+    "verdict-required-for-every-candidate",
+    "material-rewrite-needs-untouched-verifier",
+    "seeded-ambiguity-must-be-unresolvable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Step-budget policies: escalating 'encourage' then 'urgent' notes injected only when the band changes (to keep the prefix cache); in the last 2 steps restrict tools to the done tool or nudge to answer and remove tools on the final step.",
+   "quote": "Cache-friendly: a band note is injected ONLY on the step the band changes",
+   "limits": null,
+   "candidates": [
+    "final-answer-at-budget-without-tools",
+    "verdict-read-path-recorded",
+    "last-round-offers-only-output-and-done",
+    "mask-tools-not-remove",
+    "changing-reminder-at-tail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding 'report EVERY occurrence' to a rules agent's prompt raised occurrence recall from 37% to 82% and line precision from 54% to 72%, specificity unchanged at 100% (14 PRs, gpt-5.4, 3 runs).",
+   "quote": "(`kody-rules-agent.provider.ts`, \"report EVERY occurrence\") was validated on the",
+   "limits": "14 PRs, gpt-5.4, 3 runs; measured on an earlier replay engine that the current eval replaced.",
+   "candidates": [
+    "tdd-prompt-raised-regressions",
+    "authored-corpus-perfect-score-real-pair",
+    "context-file-smells-lint-leakage",
+    "weakening-detectors-held-out-precision",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Vendor-default reasoning effort confounds model benchmarks: on the same 30 cases deepseek-v4-flash produced 49k output tokens per case and gpt-5.6-luna 5.9k (8x), so rankings must declare reasoning config.",
+   "quote": "That means a ranking without this field bakes in vendor calibration as if it were",
+   "limits": null,
+   "candidates": [
+    "waste-varies-by-task-and-harness",
+    "reasoning-ate-episode-budget",
+    "no-hint-cases-for-model-downgrade",
+    "higher-effort-raised-first-try-perfect",
+    "select-cases-by-changed-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval must call the production entry point with production's code, inputs, tools and model route, supplying only data; anything else measures a product that is not shipped.",
+   "quote": "An eval measures one step of the review with production's own code. If it runs anything production does not, its number describes a product we don't ship.",
+   "limits": null,
+   "candidates": [
+    "model-call-bridge-logs-every-call",
+    "close-easier-paths-to-the-goal",
+    "mcp-description-defenses",
+    "hook-answers-agent-questions-in-eval",
+    "memory-view-first-system-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Eval gating discipline: paired must-act/must-not cases, floors from two runs of the same commit under a named judge, exit codes separating below-floor from not-measured, drops confirmed by a second run before alerting (unmeasured).",
+   "quote": "7. **Prove it can fail.** Cases come in pairs (the step must act / must not), and a deliberate break turns the eval red before it merges.",
+   "limits": null,
+   "candidates": [
+    "two-runs-paired-bootstrap-not-measured",
+    "green-ci-jobs-silently-failed",
+    "self-vs-self-noise-floor",
+    "same-run-reference-baseline",
+    "judge-codes-from-dataset-taxonomy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate running from scoring: the expensive agent run writes a submission file (findings, usage, trace) and a cheap scorer re-judges it, so changing the judge does not require re-running every model.",
+   "quote": "and discard the model's findings. Consequences: changing the judge meant re-running",
+   "limits": null,
+   "candidates": [
+    "heuristics-feed-observer-model",
+    "per-turn-tool-call-rules",
+    "ground-examples-from-agent-traces",
+    "gate-only-when-checks-pay",
+    "unprivileged-grading-worker"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the in-loop policy that steers each step of an agent run separate from the post-run verifier that judges each output candidate; generator and evaluator are distinct.",
+   "quote": "Policy guia UMA execução; verifier julga a SAÍDA dela. São pontos de controle",
+   "limits": null,
+   "candidates": [
+    "verdict-required-for-every-candidate",
+    "solo-vs-harness-game-build",
+    "verifier-passed-wrong-terminal-status",
+    "freeze-state-after-final-check",
+    "tune-judge-at-divergences"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-round review evals inject sandbox failures (dead, dies mid-verify, one file unreachable, flaky then recovers) to check findings whose premise was never read are not shipped (unmeasured).",
+   "quote": "`dead-for:<path>` fails every read of `<path>` and hides it from grep, the",
+   "limits": null,
+   "candidates": [
+    "review-delta-carry-findings",
+    "review-checks-correctness-not-need",
+    "skill-docs-reachable-from-entry",
+    "fix-rounds-breed-next-findings",
+    "mocked-collaborator-tests-passed-dead-feature"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Given a repo's CLAUDE.md, a review finder reported convention violations (20/25 and 21/25 sites) but posted 0/25, because it rated them low and the default medium severity filter dropped them.",
+   "quote": "The finder rates a convention break `low`, so the default `medium` severity filter drops most of them.",
+   "limits": "2 runs per model on 25 violation sites; other models posted 6/25, 2/25 and 4/25, 4/25; instruction text written by the case builder.",
+   "candidates": [
+    "verify-finding-before-severity",
+    "severity-capped-without-evidence",
+    "diff-only-review-misses-outside-knowledge",
+    "find-all-then-filter-downstream",
+    "verdict-from-severity-counts-with-round-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A review agent given its earlier comments as history still reposted them: 133/150 reposts on main vs 15/150 with a dedicated repeat check, must-post findings 145/150 vs 147/150; comments past the 40-entry history reposted 5 in 5.",
+   "quote": "still happens 5 times in 5, because the comment never reaches the prompt.",
+   "limits": "DeepSeek v4 flash via BYOK, 5 reps per case; judge gemini-3-flash-preview, not comparable with runs under a different judge.",
+   "candidates": [
+    "review-delta-carry-findings",
+    "unevidenced-finding-cannot-block",
+    "defect-ledger-with-review-by",
+    "carry-findings-by-stable-id",
+    "blind-solve-certification-counts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping the eval match judge from claude-sonnet-4-6 to claude-haiku-4-5 agreed on 98.8% of 254 pairs (κ 0.93), shifted per-PR recall by −0.3 pp and was ~1.6× faster, so the cheaper judge was promoted.",
+   "quote": "κ=0.93 vs Sonnet (highest agreement of the candidates), downstream recall shift",
+   "limits": "254 pairs from 8 PRs; ground truth is the incumbent Sonnet judge, not humans; Sonnet match rate 9.1%; cross-PR SEM about 5–6 pp.",
+   "candidates": [
+    "clone-judge-near-human-agreement",
+    "linked-prose-rule-broke-most-runs",
+    "verify-pair-judge-failed-calibration",
+    "model-outweighs-framework",
+    "judge-matches-code-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recovering a prose-only finder run into findings leaked dismissed hypotheses when asked for 'every finding the prose describes' (13 and 12 leaked from 8 and 7 of 18 dismiss cases); the replacement prompt scored 40/40 on three models.",
+   "quote": "Deliberate break: the recovery prompt of #1938's report, which asks for every finding the",
+   "limits": "32 hand-written cases (40 checks) with invented code; two runs per model; matching by file only.",
+   "candidates": [
+    "raw-findings-kept-before-grouping",
+    "capped-hypotheses-cite-finding-ids",
+    "carry-findings-by-stable-id",
+    "models-ask-too-few-and-stop-at-one-gap",
+    "isolated-finders-literal-quote-verify"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Team memories passed to a review finder as 'Team Conventions' decided paired cases: 9 of 10 right with memories, 6 of 10 with them filtered out.",
+   "quote": "to the finder as \"Team Conventions\" in its system prompt (`formatMemoryRules`,",
+   "limits": "10 cases written for the eval with invented code; two runs; DeepSeek v4 flash.",
+   "candidates": [
+    "isolated-finders-literal-quote-verify",
+    "exclude-environment-faults-from-comparisons",
+    "judge-filtered-review-rejections-trivial-or-wrong",
+    "strict-schema-cut-finder-recall",
+    "residual-risk-register"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM dedup of review comments behind an embedding-based merge guard joined 47 of 48 gold duplicate pairs with the embedder and 10 of 48 without it (lexical veto fallback).",
+   "quote": "first 2 PRs of the controlled set at `f4f6855cf`: 47 of 48 gold pairs joined with the",
+   "limits": "first 2 PRs of the controlled set only; no repeat count stated.",
+   "candidates": [
+    "embedding-gate-then-model-merge",
+    "best-effort-dedup-keeps-originals",
+    "entity-merge-without-model",
+    "embedding-groups-then-model-merges-bullets",
+    "near-duplicates-crowd-semantic-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-stage loss attribution for a multi-step agent pipeline: freeze one production run's per-step inputs as a snapshot, re-run each step alone on its frozen input with production code, and count which known bugs survive.",
+   "quote": "Each step runs alone on its own frozen input, not chained, so a loss is the",
+   "limits": null,
+   "candidates": [
+    "score-pool-and-delivered-apart",
+    "freeze-delivery-by-tree-digest",
+    "branch-arms-from-frozen-draft",
+    "fork-state-per-stage",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enable structured output per provider from a conservative allowlist; a provider that rejects json_schema is cached as unsupported and the call retried once as json_object, with the schema written into the prompt.",
+   "quote": "// than fail the call we mark the offending provider:model combination",
+   "limits": null,
+   "candidates": [
+    "judge-transport-ladder",
+    "type-definitions-beat-json-schema",
+    "deterministic-parse-cascade",
+    "verdict-consistency-checks",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On paired cases differing only in whether the developer is right, a reply agent still read the code with sandbox tools removed (26 of 27 checks via MCP GitHub tools) but fell to 19 of 27 with both routes removed.",
+   "quote": "with only the sandbox tools removed it still reads it (26 of 27); with both",
+   "limits": "9 cases written for the eval with invented code, 27 checks; model and run count not stated.",
+   "candidates": [
+    "reviewed-auto-deletions-still-slipped",
+    "unadopted-ai-suggestion-reasons",
+    "sandbox-globals-against-allowlist",
+    "confidence-by-signal-rule",
+    "os-guard-won-on-indirect-violations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic security analyzers are noisy reviewer inputs: stock rule packs gave 38 in-diff findings for 1 true positive on a 50-PR corpus and gitleaks 11 findings, all false; an earlier pooled precision of 90.9% was an artifact.",
+   "quote": "stock rule packs over those 50 PRs produced **38 in-diff findings for 1 true",
+   "limits": "the 50-PR corpus is a logic-bug corpus with zero secrets and zero vulnerable dependencies, so recall cannot be scored.",
+   "candidates": [
+    "gold-set-mostly-from-two-producers",
+    "rule-precheck-review-findings",
+    "majority-vote-review-passes",
+    "lsp-gain-tracks-grep-false-positives",
+    "secret-scanners-mostly-false-alarms"
+   ]
+  }
+ ]
+}

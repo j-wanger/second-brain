@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/letta-ai__sleep-time-compute.md",
+ "in_scope": true,
+ "summary": "Repo study of the Sleep-time Compute paper code: a background agent precomputes inferences over context into a shared memory block before the query arrives; experiment scripts and prompts only, no measured results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Spend compute offline on the context before a query arrives, store the inferences in memory, and let the query-time agent reuse them instead of reasoning from scratch.",
+   "quote": "Make as many inferences as possible about the part of the problem you are given so as to help yourself answer the fully problem more quickly once it is given to you later.",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "spend-runs-where-estimate-tightens-most",
+    "suffix-cache-reuse-matched-accuracy",
+    "date-cutoff-on-memory-retrieval",
+    "consolidate-into-new-store-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A sleep-time agent and a test-time agent share one memory block (5000-char limit); the sleep-time agent's only tools overwrite the block and finish rethinking.",
+   "quote": "new_memory = client.blocks.create(label=\"rethink_memory_block\", value=\"[empty]\", limit=5000)",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "bundled-protocol-swamped-attribution",
+    "reinject-state-every-call",
+    "successor-sees-only-own-summary",
+    "memory-replay-caused-idle-loop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a stateful benchmark from a single-turn one by splitting each problem into context (all sentences but the last) and question (the last sentence); context goes to the sleep-time agent first.",
+   "quote": "context = \". \".join(sentences[:-1]).strip() + \".\"",
+   "limits": null,
+   "candidates": [
+    "frequent-asker-lowest-gain-per-question",
+    "precompute-before-the-question",
+    "clarify-benchmark-by-deletion",
+    "reflector-input-cuts-keep-trace",
+    "attribute-answer-by-context-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sweep test-time compute with five verbosity system prompts, from answer-only to re-derive-and-double-check, and report accuracy alongside average test-time and sleep-time tokens.",
+   "quote": "you first recompute and double check your answers.",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "equal-weight-per-system-macro-f1",
+    "prompt-tip-gain-vanished-at-five-repeats",
+    "judge-took-escape-answer-every-time",
+    "dumb-script-test-sorts-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ablation: send the test-time agent only the context, withholding the question, while it still has the sleep-time memory block.",
+   "quote": "final_message = example[\"stateful_gsm_symbolic_context\"]",
+   "limits": null,
+   "candidates": [
+    "precompute-before-the-question",
+    "memory-replay-caused-idle-loop",
+    "send-before-recording-delivery",
+    "lead-busy-while-team-tasks-open",
+    "correction-rewrites-queued-message"
+   ]
+  }
+ ],
+ "none_reason": null
+}

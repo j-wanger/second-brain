@@ -11,15 +11,15 @@ relations:
 A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean.
 
 ## Implementations
+
 - notes/items/arxiv-org-abs-2406-12045.md: tau-bench grades end state deterministically so only model sampling varies, and reports pass^k for k from 1 to the trial count
-- notes/items/arize-com-resources-agent-evals-from-traces.md: 75% success per attempt gives pass@10 near 100% but pass^10 near 5.6% if attempts were independent; real failures correlate, so the tutorial calls it intuition, not an estimator
+- sources/repos/cryer__agent-eval.md: pass^k scoring counts a case passed only if every one of its k samples passed, so flaky behaviour fails the case (unmeasured)
 - notes/items/arxiv-org-abs-2604-21505.md: same-model samples diverged on 14-28% of pairs, so one run per cell can flip a paired comparison; use repeated cells (inferred for newer models)
 - notes/items/gh-alibaba-skill-up.md: skill-up samples each case N times and labels it flaky if more than one status appeared, its whole stability analysis, with no rate or test (unmeasured)
+- notes/items/arize-com-resources-agent-evals-from-traces.md: 75% success per attempt gives pass@10 near 100% but pass^10 near 5.6% if attempts were independent; real failures correlate, so the tutorial calls it intuition, not an estimator
 - bound: sources/repos/alibaba__skill-up.md: a reused host workspace keeps setup, fixtures, installed skills and agent changes across cases, retries and iterations, so repeats there are not independent trials without a reset
-- sources/repos/cryer__agent-eval.md: pass^k scoring counts a case passed only if every one of its k samples passed, so flaky behaviour fails the case (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: each live-eval cell runs twice and passes when either run passes, justified by the second run's anomalies feeding bug discovery (a pass at 2, not a repeat-success rate)
 - sources/repos/kyy-logs__code-review-gate-skill.md: the skill regression protocol freezes the skill tree hash per run, judges hits against target checks rather than text similarity, asks 2 of 3 hits on key cases, and bans case-specific prompt additions (unmeasured)
-
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
 - 2026-11-16 b15: refined with Arize's agent-evals tutorial; statement unchanged

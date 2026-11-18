@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/kyy-logs__code-review-gate-skill.md",
+ "in_scope": true,
+ "summary": "Repo study of an agent skill for static evidence-backed code review: four narrow fresh-context probes write JSON and a script derives the report and merge gate.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split review into narrow probes run as separate fresh-context agents; each writes JSON, and scripts derive counts, blockers and the report's facts from the JSON rather than model prose.",
+   "quote": "The implementation context does not sign off on its own work. Four probes run in fresh contexts, each files its own evidence, and the gate is derived from those records.",
+   "limits": "all probes still use the same model; separation of duties, not independent adjudication.",
+   "candidates": [
+    "scope-model-reviewer-to-narrow-checks",
+    "isolated-threat-review-before-writes",
+    "probe-served-model-backend",
+    "fresh-session-from-gathered-file",
+    "strict-majority-split-is-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin a hash snapshot of the reviewed source at review start; the gate recomputes it and refuses as stale-review if the source changed, so stale evidence cannot pass.",
+   "quote": "`stale-review` (exit 3) without writing a gate event.",
+   "limits": null,
+   "candidates": [
+    "hash-bound-doc",
+    "evidence-status-label-pinned",
+    "bind-check-to-hash",
+    "pin-live-answers-in-time",
+    "flag-hack-on-three-signals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cap finding severity by evidence: a high finding must cite the actual signature and contract text; without a verified basis the maximum is medium (unmeasured).",
+   "quote": "When the basis has not been verified or listed, the maximum is `medium`, noting \"contract not verified\".",
+   "limits": null,
+   "candidates": [
+    "severity-capped-without-evidence",
+    "verify-finding-before-severity",
+    "verdict-from-severity-counts-with-round-cap",
+    "deletion-confidence-gate",
+    "findings-turn-advisory-by-round"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Probe sub-agents return only a pointer (JSON path, scope, gaps) rather than repeating findings in prose to the orchestrator (unmeasured).",
+   "quote": "State only the JSON path, the actual checked scope, and necessary limitations, including specific evidence gaps.",
+   "limits": null,
+   "candidates": [
+    "review-loop-ends-on-repeat-class",
+    "property-cites-its-evidence",
+    "fan-out-only-for-separable-work",
+    "single-writer-agents",
+    "empty-findings-list-is-pass"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill regression protocol: freeze the skill tree hash per run, judge hits against target checks not text similarity, require 2/3 hits on key cases, forbid case-specific prompt additions (unmeasured).",
+   "quote": "- 关键案例发布前建议至少 2/3 命中；",
+   "limits": null,
+   "candidates": [
+    "review-best-run-not-reproduced",
+    "missing-gate-metric-is-regression",
+    "approved-observation-to-regression-case",
+    "blind-scorer-to-target",
+    "declarative-structural-checks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a generic rule that a proven wrong state from a public state query is a contract-boundary error yielded the target high finding at high severity in 2/3 runs and the medium target in 3/3.",
+   "quote": "\"conclusion\": \"A high 2/3 and B medium 3/3; meets the suite 2/3 stability recommendation.",
+   "limits": "one case, 3 runs, one frozen skill tree; model not stated; other suite cases not re-run.",
+   "candidates": [
+    "severity-capped-without-evidence",
+    "verify-finding-before-severity",
+    "verdict-from-severity-counts-with-round-cap",
+    "cross-family-skeptic-proposes-only",
+    "precondition-reraise-filter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On an 11-case historical Java regression the review skill found 5/7 required targets, passed 4/4 clean/fixed controls without false blocking, and reported 33 raw findings with 0 confirmed false positives.",
+   "quote": "- 33 raw findings: 8 high, 20 medium, 5 low; 0 confirmed false positives, with unverified items still open.",
+   "limits": "baseline predates the four-probe split; harness not published; not a claim of general recall; no controlled comparison against a single-agent review.",
+   "candidates": [
+    "whole-delta-gauntlet-found-more",
+    "one-clean-review-round-not-converged",
+    "verdict-consistency-checks",
+    "probation-for-new-checks",
+    "coverage-flake-labels-accurate"
+   ]
+  }
+ ]
+}

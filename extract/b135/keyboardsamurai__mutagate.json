@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/keyboardsamurai__mutagate.md",
+ "in_scope": true,
+ "summary": "Repo study of a skill plus harness hooks that mutation-test code under agent-written tests and block the agent from finishing below a mutation-score threshold, with a live multi-harness eval and ADRs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge agent-written tests by whether they catch injected bugs, and feed the surviving mutants back as the reason the agent cannot finish yet.",
+   "quote": "If the tests catch fewer than 80%, the agent can’t finish yet, for up to two retry rounds by default.",
+   "limits": null,
+   "candidates": [
+    "survivor-feedback-raised-kill-rate",
+    "survivor-list-in-test-prompt",
+    "green-run-asks-if-tests-enough",
+    "equivalent-survivors-cost-290-hours",
+    "mutant-exposure-raised-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop, SubagentStop and TaskCompleted hooks run a gate that blocks per target only while blocks < maxRounds (default 2), then lets the agent finish with a warning.",
+   "quote": "if (!t || t.blocks >= c.config.maxRounds || once && t[once]) return false;",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "block-stop-once-by-host-flag",
+    "completion-hook-blocks-done",
+    "lint-changed-lines-only",
+    "block-stop-on-open-todos"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feedback to the agent is capped at 10 deduplicated survivor lines and 1800 characters, with one shared footer telling it to kill survivors with tests, not by weakening code.",
+   "quote": "Kill survivors with tests; don't weaken reachable code to pass, and tell the user about any production change made for the gate.",
+   "limits": null,
+   "candidates": [
+    "ranked-capped-survivor-report",
+    "survivor-feedback-ablation",
+    "survivor-feedback-raised-kill-rate",
+    "inject-newest-violation-after-tool-call",
+    "capped-workspace-map"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Errors are classified: agent-caused ones (failure names the agent's test or edited file, or a red baseline) block once; infrastructure errors fail open.",
+   "quote": "// Block fixable test failures once; infrastructure errors fail open.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "lint-changed-lines-only",
+    "delete-reward-on-grader-infra-failure",
+    "guard-survives-runtime-change",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When gate errors only allowed with a warning, 6 of 8 C# forced runs wrote a non-compiling test and the agent was allowed to stop at once.",
+   "quote": "In M5, 6 of 8 C# forced runs wrote a non-compiling test, and Stop allowed at once.",
+   "limits": "one language, 8 forced runs.",
+   "candidates": [
+    "two-se-gate-passes-real-drops",
+    "stop-hook-gate-with-release",
+    "fail-open-restore-then-check",
+    "router-set-its-own-allowed-skips",
+    "env-fault-discriminated-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents may only propose waivers: a PreToolUse hook asks or denies edits to the waiver file, and the CLI refuses --apply when the session id came from a harness, since file-edit guards do not cover the CLI.",
+   "quote": "Concern: Waivers need human approval. The harness file-edit guards do not cover the CLI, so an agent could apply its own waiver.",
+   "limits": null,
+   "candidates": [
+    "agent-proposes-waivers-human-applies",
+    "guard-check-config-edits",
+    "rejection-blocks-repeat-without-new-evidence",
+    "freeze-the-evolvable-surface",
+    "introduced-only-rules-reasoned-waivers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A status the agent cannot act on gets misread as success; every non-passing result must carry a reason telling the agent what to do, and a killed run must never be published as a result.",
+   "quote": "Rationale: A reason lets the agent act. A result that cannot change without action must not block. A killed run is not a result.",
+   "limits": null,
+   "candidates": [
+    "killed-run-empty-result-passed",
+    "tool-error-falls-back-to-full-suite",
+    "timeout-as-normal-result",
+    "review-fix-loop-carries-open-findings",
+    "floor-for-handle-and-error-results"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Recovery advice names the exact next command (a wait long enough for a full-budget run) instead of a small increment, after \"+5 s\" advice made the agent loop for 30 minutes.",
+   "quote": "The previous \"+5 s\" advice re-clipped a long C# run many times.",
+   "limits": null,
+   "candidates": [
+    "timeout-as-normal-result",
+    "wait-on-last-changed-end-state",
+    "show-only-next-queued-item",
+    "recovery-note-after-compaction",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Session identity comes from the harness, not the agent, so a subagent keeps its own gate and an agent cannot pick a session that escapes the gate.",
+   "quote": "Alternatives: Let `MUTAGATE_SESSION` win; agents chose their own session and escaped the gate. Rejected.",
+   "limits": null,
+   "candidates": [
+    "deny-silently-discarded-by-harness",
+    "caller-identity-from-closure",
+    "self-set-budget-under-hard-termination",
+    "subagents-as-child-sessions",
+    "pin-remotely-moved-defaults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The live eval rose from 35 of 48 passing cells (96 runs) to 46 of 48 after a fix pass; a greenfield task passed 29 of 48 cells, with 8 failures mutagate bugs and 5 the model's broken setup.",
+   "quote": "96 runs, 88 passed, 8 failed; 48 cells, 46 passed, 2 failed",
+   "limits": "a cell passes when either of 2 runs passes; greenfield ran once; macOS only; one model per harness; greenfield verdicts not relabelled after triage; measures compatibility, not effectiveness vs no mutagate.",
+   "candidates": [
+    "anchor-tests-roll-back-edits",
+    "report-repeat-success",
+    "eval-cells-wobble-one-example",
+    "localize-the-edit-site",
+    "test-misses-are-information-gaps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding one sentence asking for Hypothesis property tests was taken up in 3 of 3 runs (0 of 3 baseline) but moved mean mutation score only from 0.989 to 0.991 and took about 1.6x the wall time.",
+   "quote": "Mean score: baseline 0.989, pbt 0.991. Mean max-blocks: baseline 0, pbt 0.",
+   "limits": "3 runs per arm; one python task; one model; every run carried recovered-error warnings.",
+   "candidates": [
+    "property-test-sentence-null-at-ceiling",
+    "builder-sessions-tool-time-majority",
+    "property-pipeline-rerun-mutation-score",
+    "cheaper-tier-slower-wall-time",
+    "same-run-reference-baseline"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The live eval uses deterministic checks only (no LLM judge), keeps every artifact, and runs each cell twice because the second run's anomalies surface bugs even when the first passes.",
+   "quote": "Rationale: CI has neither the credentials nor the toolchains. The second run's anomalies feed bug discovery even when the first run passes.",
+   "limits": null,
+   "candidates": [
+    "several-judges-all-must-pass",
+    "repeat-and-shuffle-suite",
+    "hash-tool-surface-per-run",
+    "crashes-never-forgiven-by-retry",
+    "generated-test-filter-chain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Eval task repos sit outside the tool's own tree so the agent under test does not inherit the tool's AGENTS.md/CLAUDE.md from an ancestor directory, and user-level skills and config are disabled per harness.",
+   "quote": "`repo/`. The repo stays outside this tree because Claude and Pi load",
+   "limits": null,
+   "candidates": [
+    "clean-config-per-experiment-arm",
+    "explicit-context-per-arm",
+    "eval-copies-outside-memory-folders",
+    "crashing-hook-disabled-interception",
+    "flag-unrequested-changes"
+   ]
+  }
+ ]
+}
