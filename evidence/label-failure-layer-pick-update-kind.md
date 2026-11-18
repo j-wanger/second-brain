@@ -2,7 +2,7 @@
 name: Label each failure's layer, then pick the kind of update
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Label each failed run as navigation (missed context), reasoning (wrong model of the code) or execution, then choose the update kind: a general workflow skill or a reusable problem pattern with its action.
 

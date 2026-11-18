@@ -3,7 +3,7 @@ name: Deny the rival's read until the intended skill is read
 aliases: [skill conflict guard]
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 A pre-tool hook matches reads of skill files against a hand-kept list of conflicting pairs and denies the rival while the intended skill is unread. Models followed the redirect in 96% of 179 denials; exclusive fidelity rose 9.1 points.
 

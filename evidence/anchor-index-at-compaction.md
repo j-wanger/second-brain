@@ -2,7 +2,7 @@
 name: Append a mechanical index of exact identifiers at compaction
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 At compaction, harvest exact identifiers (commit hashes, ids, paths, error strings, URLs) from the compacted region with regexes, no model, ranked by frequency within a character budget, and append them so the summarizer cannot paraphrase them away.
 

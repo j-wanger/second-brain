@@ -7,7 +7,7 @@ hubs:
   - {hub: derived-memory-drifts, role: primary}
   - {hub: memory-recall-misses, role: also}
 relations:
-  - {to: small-always-loaded-layer, type: supports, why: index points to content rather than replacing it}
+  - {to: keep-loaded-context-small, type: supports, why: index points to content rather than replacing it}
 ---
 In retrieval, return the raw text. Summaries and extracted facts lose information, so they serve only as extra keys that lead back to it.
 

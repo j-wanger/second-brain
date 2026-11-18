@@ -2,8 +2,8 @@
 name: Dropping content made the agent re-read files
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Every drop-based compaction made the agent re-read files it had already opened, adding more than four steps per SWE-bench task; LLM summaries caused the fewest re-reads.
 

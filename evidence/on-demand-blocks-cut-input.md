@@ -2,7 +2,7 @@
 name: Loading skill blocks on demand cut input with no detected outcome loss
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Fetching skill blocks on demand cut effective input 63% and 73% on two long-skill benchmarks (stub plus fetch 53% and 67%); no outcome difference was detected (all Holm p = 1.0), not proof of equivalence.
 

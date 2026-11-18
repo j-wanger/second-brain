@@ -2,7 +2,7 @@
 name: At a handoff, short results verbatim, long logs as a command
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 When one agent passes results to another, keep short results such as exit codes and failing test names verbatim, and replace long logs with the command that re-runs them.
 

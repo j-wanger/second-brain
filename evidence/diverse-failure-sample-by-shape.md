@@ -2,7 +2,7 @@
 name: Pick shown failures by how different their inputs look
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Choose the failures to show the proposer without labels: take the first failure, then repeatedly add the one whose input shape (digits mapped to one symbol, letter runs to another) is farthest by edit distance from those already picked.
 

@@ -2,7 +2,7 @@
 name: Reused experience helped only when the right one was picked
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
   - {to: reading-is-a-stage, as: evidence+}
   - {to: cost-beside-accuracy, as: evidence+}
 ---

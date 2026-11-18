@@ -2,7 +2,7 @@
 name: Test-based program clusters matched symbolic-execution clusters
 kind: finding
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: evidence+}
+  - {to: surface-unstated-cases-before-done, as: evidence+}
 ---
 Clustering sampled programs by their outputs on generated tests agreed with clustering by symbolic execution at Rand index 0.947 on MBPP.
 

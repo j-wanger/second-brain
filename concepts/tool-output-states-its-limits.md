@@ -8,7 +8,7 @@ hubs:
   - {hub: unchecked-verdicts, role: also}
 relations:
   - {to: abstain-when-unsupported, type: supports, why: "an agent can only hedge a limit the tool output discloses"}
-  - {to: small-always-loaded-layer, type: overlaps, why: "shared: text that hides its own incompleteness is taken as complete; differs: this one is a tool's returned text stating caps, that one a summary standing in for dropped context"}
+  - {to: keep-loaded-context-small, type: overlaps, why: "shared: text that hides its own incompleteness is taken as complete; differs: this one is a tool's returned text stating caps, that one a summary standing in for dropped context"}
   - {to: grade-by-world-evidence, type: supports, why: "a model verifier reading only the tool's words accepts what they claim; given the facts, it rejects the false answer"}
 ---
 Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly.

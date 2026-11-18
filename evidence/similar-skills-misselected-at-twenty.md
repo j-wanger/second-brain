@@ -2,7 +2,7 @@
 name: With about 20 similar skills the agent sometimes picked wrong
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 With about 20 similar skills installed, the agent sometimes picked the wrong one; with 12 it picked correctly.
 

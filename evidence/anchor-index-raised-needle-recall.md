@@ -2,7 +2,7 @@
 name: An exact-identifier index raised recall of needle facts after compaction
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Adding a mechanically harvested index of exact identifiers to compaction raised closed-book recall on one transcript from 23.3 to 60.0, and with one search recovery from 46.7 to 80.0.
 

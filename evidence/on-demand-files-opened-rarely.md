@@ -2,7 +2,7 @@
 name: On-demand skill files were opened in about 30% of tasks
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Content moved from a skill body to on-demand files was opened in about 30% of tasks, so material loaded on request may act mostly as absent.
 

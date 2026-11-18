@@ -2,7 +2,7 @@
 name: Shorter skill descriptions shifted automatic skill selection both ways
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Across nine prompts on Codex CLI 0.166.0, shortened skill descriptions improved selection in three cases but loaded extra skills for setup and missed a custom review panel; on Claude Code no skill was invoked implicitly.
 

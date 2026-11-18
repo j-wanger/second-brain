@@ -2,7 +2,7 @@
 name: Share seeds within a pair, fresh seeds across pairs
 kind: technique
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Give A and B the same data split and the same seeds within each pair, but a fresh split and seed for each new pair.
 

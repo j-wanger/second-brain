@@ -2,7 +2,7 @@
 name: Cutting tools below the hot set, or deferring all of them, lowered verdicts
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: consolidate-tools-by-task, as: evidence-}
 ---
 Below the hot tool set, an 8-tool surface used 41,202 tokens but scored 3/5, and deferring every tool behind two meta-tools scored 2/5: gpt-4o gave premature verdicts or spent turns rediscovering tools.

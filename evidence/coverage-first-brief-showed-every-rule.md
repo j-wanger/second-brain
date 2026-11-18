@@ -2,7 +2,7 @@
 name: Coverage-first packing showed every rule in a fixed brief
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 With 24 rules of 300-800 bytes in an 8000-byte session brief, greedy whole-body packing showed 12 whole and omitted 11 pages; packing abstracts of every page first showed all 24. A renderer fixture, not an agent outcome.
 

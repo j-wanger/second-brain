@@ -2,7 +2,7 @@
 name: "Serve an instruction file as per-topic files behind a one-line hint"
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Split the repository's instruction file on its level-2 headings into per-topic files in a folder, and give the agent only a hint to read or grep that folder. A file without level-2 headings lands whole in one overview file.
 

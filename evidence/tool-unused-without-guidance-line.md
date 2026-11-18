@@ -2,8 +2,8 @@
 name: A navigation tool went mostly unused until a guidance line named it
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Two models called a navigation tool in 2 and 1 of 24 runs alone, 13 and 16 with a guidance line, which cut the second's cost per run from $0.136 to $0.074. Elsewhere guidance left it unused (0/12, 0/20).
 

@@ -2,7 +2,7 @@
 name: Label environment-caused failures and leave them out of comparisons
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Label each failed run for whether the environment was at fault, and exclude those runs from paired comparisons instead of counting them as losses. Grep for known errors first; use a model check only if grep misses real cases.
 

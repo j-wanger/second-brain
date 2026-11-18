@@ -2,7 +2,7 @@
 name: On-demand skill picking was erratic and slower
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Under on-demand loading, success ranged 0.38 to 1.00 and was non-monotonic in library size; one setting reversed (Qwen3-8B at 20 skills: 0.68 eager, 0.38 on demand), and latency rose 15% at 50 skills.
 

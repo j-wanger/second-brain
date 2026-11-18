@@ -22,7 +22,6 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - pick-proposer-model-by-gain
 - promote-loosely-select-at-the-end
 - refine-callees-before-callers
-- reflect-only-on-fixable-failures
 - regularize-search-moves
 - rescore-earlier-tasks-after-evolving
 - search-from-an-archive

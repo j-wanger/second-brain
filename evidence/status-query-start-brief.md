@@ -2,7 +2,7 @@
 name: Build the start brief from status queries, not similarity
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 At session start, run bounded status queries (active tasks, open decisions, recent checkpoints within a per-harness window) instead of a similarity search, and cap the brief at 10,000 characters.
 

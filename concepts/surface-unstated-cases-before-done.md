@@ -6,7 +6,6 @@ parent: null
 hubs:
   - {hub: missing-information, role: primary}
 relations:
-  - {to: find-ambiguity-by-divergent-readings, type: contrasts, why: "both surface what a task leaves unstated; that one compares sampled readings, this one has the work list the unnamed inputs and cases"}
 ---
 Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; asking the builder to list them helped some models, hurt others.
 
@@ -20,3 +19,4 @@ Agents fix a named defect far more often than they notice an unnamed one. List t
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 c: test-unstated-invariants demoted to technique test-unstated-invariants, attached here (Naming 'unstated invariants' as their own category in a test plan is a specific way to 'list the inputs and cases a task leaves unstated' from surface-unstated-cases-before-done.)
+- 2026-11-18 c: find-ambiguity-by-divergent-readings demoted to technique find-ambiguity-by-divergent-readings, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))

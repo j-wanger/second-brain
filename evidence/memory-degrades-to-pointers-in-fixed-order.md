@@ -2,7 +2,7 @@
 name: Fit memory to the window by swapping elements to pointers in a fixed order
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Give each memory element a whole form and a short pointer form; when tokens run short, switch elements to pointers in a fixed rung order, oldest first, while core and governing words never degrade.
 

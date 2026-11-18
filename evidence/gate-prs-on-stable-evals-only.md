@@ -2,7 +2,7 @@
 name: Gate pull requests only on evals stable in recent nightlies
 kind: technique
 attached_to:
-  - {to: check-new-tests-for-flakiness, as: technique}
+  - {to: flaky-results-mislead-agents, as: technique}
 ---
 Run evals marked as usually passing only nightly; pull-request checks use only evals that met an 80% aggregate and 60% daily-floor pass rate over the last 6 nightly runs.
 

@@ -8,6 +8,8 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: time-bound-measures-the-platform, type: supports, why: "timing bounds and async waits are the leading cause of flaky tests"}
+status: dropped
+demoted_to: check-new-tests-for-flakiness
 ---
 Applied to admitting a new test: run it several times, under load, before it counts as a check. Most flaky tests are flaky from the commit that adds them, so one green run lets them in.
 
@@ -44,3 +46,4 @@ Applied to admitting a new test: run it several times, under load, before it cou
 - 2026-11-17 b78: refined with WEFix; statement unchanged
 - 2026-11-17 b103: refined with the best-of-Agent-Harnesses repo study; statement unchanged
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
+- 2026-11-18 c: demoted to technique check-new-tests-for-flakiness on flaky-results-mislead-agents: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

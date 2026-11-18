@@ -2,7 +2,7 @@
 name: Keep a stub of every block loaded; fetch the full block on need
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Keep a short stub for every skill block always in context and fetch the full block only when the stub is not enough; a two-stage variant gives a lean hint first, then an optional full reference.
 

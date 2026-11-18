@@ -2,7 +2,7 @@
 name: Read memory back in tiers, from an index-only summary to one commit's detail
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Read memory back in tiers: a summary prints one line per index entry with no git calls; deeper modes add per-commit stats for the last few entries, one commit's details, or only entries with decision notes.
 

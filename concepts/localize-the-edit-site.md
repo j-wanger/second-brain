@@ -2,7 +2,7 @@
 name: Locate the part behind a failure before editing it
 aliases: [edit-site localization, action spectrum, fault localization for skills]
 kind: process
-parent: reflect-only-on-fixable-failures
+parent: verbal-reflection-on-failure
 io: {input: "repeated passing and failing runs under the current skill or prompt", operation: "score each action by how specific it is to failing runs, map the top ones to lines of the skill", output: "edit sites with evidence, one proposal each"}
 hubs:
   - {hub: self-improvement-stalls, role: primary}

@@ -3,7 +3,7 @@ name: A rule file the agent must open itself was almost never opened
 aliases: [pointer not followed]
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: enforce-advice-at-action-points, as: evidence+}
 ---
 A policy file the agent had to open itself was opened in 12 of 347 native runs (3.5%); 242 of 248 violations happened without it being opened.

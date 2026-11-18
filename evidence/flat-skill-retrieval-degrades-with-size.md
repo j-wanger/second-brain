@@ -2,7 +2,7 @@
 name: Flat skill retrieval degrades past about a hundred skills
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 In a cited sweep, choosing from a flat skill library degraded around 64 to 128 skills and sharply at 256.
 

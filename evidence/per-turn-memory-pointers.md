@@ -2,7 +2,7 @@
 name: Inject a few pointers per turn, not memory content
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 On each turn, resolve the entities named to memory pages and inject at most 3 pointers (name, slug, one-line synopsis), telling the agent to open the page before relying on details; skip pointers the turn already names.
 

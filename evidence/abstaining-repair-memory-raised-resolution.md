@@ -2,7 +2,7 @@
 name: "Verified, abstaining repair memory raised resolution from 20% to 31%"
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 On 94 held-out SWE-ContextBench Lite tasks, failure-aware same-repo repair memory with abstention resolved 29/94 (30.9%) against 19/94 (20.2%) without memory; discordant pairs 12 vs 2, McNemar p = 0.0129. Abstract only.
 

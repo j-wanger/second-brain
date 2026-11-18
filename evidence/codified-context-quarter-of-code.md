@@ -3,7 +3,7 @@ name: Hand-kept agent context reached about a quarter of the code's size
 status: dropped
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 For one 108,000-line codebase over 283 sessions, hand-kept agent context grew to about 26,000 lines (about 24% of code) across an always-loaded constitution, 34 on-demand specs and 19 agent specs. Descriptive; no outcome was compared.
 

@@ -2,7 +2,7 @@
 name: Triage each eval failure before editing a skill
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Before editing a skill after eval failures, classify each failure as a skill defect, an invalid eval, an infrastructure error or uncertain; fix a wrong eval separately and re-run both skill versions on the corrected suite.
 

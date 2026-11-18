@@ -2,8 +2,8 @@
 name: Ambiguity doubled disagreement between a model's own samples
 kind: finding
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: evidence+}
-  - {to: find-ambiguity-by-divergent-readings, as: evidence-}
+  - {to: surface-unstated-cases-before-done, as: evidence+}
+  - {to: surface-unstated-cases-before-done, as: evidence-}
 ---
 Ambiguous rewrites raised GPT-4's intra-model conflict on HumanEval from 14.09% to 28.29% and DeepSeek-V3's from 6.83% to 17.45%. Clear requirements already diverge, so the signal needs a clear-spec baseline.
 

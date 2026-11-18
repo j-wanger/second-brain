@@ -2,7 +2,7 @@
 name: Loud must-invoke wording made agents skip project files
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Another team reported 56% of skills never invoked, and loud 'MUST invoke' wording made agents anchor on the docs and skip project files.
 

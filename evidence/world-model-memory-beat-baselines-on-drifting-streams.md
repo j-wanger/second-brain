@@ -2,7 +2,7 @@
 name: A world-model memory adapter beat stateless and in-context baselines on drifting streams
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 On two CL-Bench streams whose environment changes, a world-model memory adapter beat stateless, in-context and prompt-only baselines: 0.795 against 0.400, 0.580 and 0.470 on database questions; 3.08 against 1.76, 2.51 and 1.65 bb/hand at poker.
 

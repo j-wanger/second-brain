@@ -2,7 +2,7 @@
 name: A one-level skill pack matched or beat raw files, except where the agent grepped
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 On long-document QA, a flat skill pack (index on activation, chunks on demand) matched or beat raw files on two harnesses, such as 0.885 to 0.913; a third tied across conditions because it grepped for the entities each question named.
 

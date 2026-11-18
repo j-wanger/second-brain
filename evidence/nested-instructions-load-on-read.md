@@ -2,7 +2,7 @@
 name: Load a nested instruction file when the agent reads beneath it
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 When the read tool opens a file, append the instruction files between its directory and the project root to the tool output, unless already in the system prompt or loaded by an unpruned read.
 

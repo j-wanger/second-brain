@@ -2,7 +2,7 @@
 name: Randomizing more sources made a cheap estimate match the full one
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 With every source except hyperparameter search randomized across runs, a cheap estimator came close to the full one at 51 times less compute: 21 against 1070 hours at k=100.
 

@@ -2,7 +2,7 @@
 name: Onboard an agent to a tool with one pointer line
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 One line in the always-loaded rules file tells the agent to run the tool's help when needed, so detail is pulled on request. The author reports one model picks it up from that alone; others may need more.
 

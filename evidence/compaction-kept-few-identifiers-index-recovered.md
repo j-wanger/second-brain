@@ -2,7 +2,7 @@
 name: A compacted real session kept 1.8% of identifiers; a span index recovered them
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 One real 868 KB session compacted 79:1 kept 1.8% of its identifiers; graph-based selection raised that only to 2.2%. A span index over the log retrieved deleted literals 40/40, about 2.8 KB per call.
 

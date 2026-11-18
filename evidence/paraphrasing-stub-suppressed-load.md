@@ -2,7 +2,7 @@
 name: A paraphrasing stub suppressed loading the reference it summarized
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Moving always-run routing into a reference behind a paraphrasing stub dropped correct handoff from 3/3 to 0/5, and re-inlining restored 5/5; a required-read pointer naming what only the file holds was opened 48/48.
 

@@ -2,7 +2,7 @@
 name: Distilled lessons raised a coding agent where raw-trajectory memory barely moved
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
   - {to: raw-value-summary-key, as: evidence-}
 ---
 On SWE-bench Verified, distilled lesson memory raised one model from 34.2% to 38.8% and another from 54.0% to 57.4%; memory of raw trajectories moved them +1.2 and -0.6. One run per cell, memory built on the test tasks.

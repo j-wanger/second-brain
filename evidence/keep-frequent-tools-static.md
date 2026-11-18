@@ -2,7 +2,7 @@
 name: Keep only frequent and flow-critical tools static
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Keep in static context only the high-frequency tools (read, search, edit, shell) and those a product flow needs; offload the rest to on-demand discovery.
 

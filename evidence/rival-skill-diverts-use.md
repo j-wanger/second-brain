@@ -3,7 +3,7 @@ name: A similar co-installed skill diverts the agent from the intended one
 aliases: [skill conflict]
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: score-each-demand, as: evidence+}
 ---
 Beside a similar skill, use of the installed skill fell 19.9 points (unrelated skill: 5.9) and exclusive-requirement fidelity 5.6, while task completion held. Even alone, the skill's core requirements were met only 57.3% of the time.

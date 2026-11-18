@@ -2,7 +2,7 @@
 name: Keep a spec rewrite only if re-sampled readings agree more
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 After a rewrite, re-sample and re-cluster programs; keep the rewrite only if example consistency rises, or ties with lower entropy; stop at entropy 0 and consistency 1, with at most 3 attempts.
 

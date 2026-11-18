@@ -2,7 +2,7 @@
 name: A new-test flake check misses flakes caused outside the test
 kind: finding
 attached_to:
-  - {to: check-new-tests-for-flakiness, as: evidence-}
+  - {to: flaky-results-mislead-agents, as: evidence-}
 ---
 Checking tests as they are added misses flakes caused by later changes outside the test, 15% in Lam et al., and flakes that come only from the environment.
 

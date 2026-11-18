@@ -2,7 +2,7 @@
 name: Telling the model its memory was wrong got docs read; softer wording did not
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 On one eval with six runs, 'Prefer retrieval-led reasoning' got 0%, 'CRITICAL: MUST read docs' about 20-40%, and a line saying what the model remembers about the framework is wrong for this project 6/6.
 

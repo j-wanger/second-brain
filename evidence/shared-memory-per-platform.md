@@ -3,7 +3,7 @@ name: One memory folder per chat platform, one workspace per thread
 status: dropped
 kind: technique
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: technique}
+  - {to: ablation-ladder, as: technique}
 ---
 Give chat sessions one auto-memory folder per platform, shared by every thread and added to the allowed folders, while each thread keeps its own isolated workspace.
 

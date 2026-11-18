@@ -2,7 +2,7 @@
 name: The wake script prints a memory map, not the memory
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 At wake, print only identity files and a memory map: file counts per folder, the newest 8 dated files, undistilled raw files, the last tending date. The agent reads files a conversation reaches, so waking cost stays flat.
 

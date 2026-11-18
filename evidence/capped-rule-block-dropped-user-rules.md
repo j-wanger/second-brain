@@ -2,7 +2,7 @@
 name: A capped session-start rule block showed none of the user's rules
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 A session-start rule block capped at 37,000 characters against about 185,000 eligible let truncation pick rows by accident: with a greeting as the first message, 0 of 95 user-taught rules were shown.
 

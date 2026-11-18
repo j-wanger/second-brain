@@ -3,7 +3,7 @@ name: Fast test sample fixed per agent, random across agents
 status: dropped
 kind: technique
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Run a 1% or 10% test sample by default, fixed per agent so a regression shows cleanly, random across machines so coverage accumulates. Not a merge gate: at 10% it misses a given test nine times in ten.
 

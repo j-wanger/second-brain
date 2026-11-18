@@ -2,7 +2,7 @@
 name: "Bank a lesson only when the task was solved after a failure"
 kind: technique
 attached_to:
-  - {to: practice-on-self-made-tasks, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Bank a practice task's lesson only if the task was solved after at least one failure. Solved with no failure (too easy) or never solved (too hard) yields nothing; the task is reshaped, up to 5 times.
 

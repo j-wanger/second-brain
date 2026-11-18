@@ -2,7 +2,7 @@
 name: For weaker models a skill helped only when invoked, and invocation was unreliable
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: enforce-advice-at-action-points, as: evidence+}
 ---
 When the skill was invoked the task was done right 11/11, when not 0/25; a trigger-heavy description raised invocation from 2/12 to 7/12 (p=0.087), and a Stop hook removed the dependence on invocation.

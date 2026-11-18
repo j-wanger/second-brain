@@ -3,7 +3,7 @@ name: Telling agents to use shared memory first raised cross-scope reads, not pa
 kind: finding
 attached_to:
   - {to: agent-reads-with-askers-access, as: evidence+}
-  - {to: memory-can-raise-task-outcomes, as: evidence-}
+  - {to: ablation-ladder, as: evidence-}
 ---
 Told to consult a shared memory first, three harnesses called it in 66 to 75 of 75 trials with no detectable pass change; trials with cross-scope reads rose from 7, 5 and 1 to 19, 16 and 9.
 

@@ -2,7 +2,7 @@
 name: Push a one-line catalog of memory, pull entries by id
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Inject a catalog holding each memory entry's id and one authored brief line (at most 300 characters, up to 100 entries, most recently edited first); the agent pulls a full entry by id. Editing an entry moves it up.
 

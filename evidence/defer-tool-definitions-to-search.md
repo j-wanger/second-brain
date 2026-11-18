@@ -2,7 +2,7 @@
 name: Defer tool definitions and let the agent search for them
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Keep deferred tool definitions out of the prefix and let the agent search them by name and description; keep the 3-5 most-used tools loaded, list tool categories in the system prompt, and skip this under 10 tools or 10K tokens.
 

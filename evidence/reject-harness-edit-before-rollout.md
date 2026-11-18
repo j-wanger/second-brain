@@ -2,7 +2,7 @@
 name: Reject a harness edit before any rollout if it breaks static rules
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Validate each proposed harness edit before running it and discard it whole on failure: always-on text over a per-executor cap (24_000 or 8_000 characters) fails, and so does any skill the always-on text never names.
 

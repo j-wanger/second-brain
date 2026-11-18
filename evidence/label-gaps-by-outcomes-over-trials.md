@@ -2,7 +2,7 @@
 name: Label a task gap by run outcomes over several trials
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 Run each underspecified variant several times and label it from outcomes: all trials fail is outcome-critical, all pass is benign, mixed is divergent; a judge only splits off runs that solve a different valid task.
 

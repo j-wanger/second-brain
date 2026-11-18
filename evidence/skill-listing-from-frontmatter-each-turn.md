@@ -2,7 +2,7 @@
 name: Rebuild the skill listing from frontmatter before each turn
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Build the skill listing from each skill file's frontmatter, name plus description plus when-to-use, each entry cut to 500 characters, and inject it before every turn; a skill's body loads only when it is invoked.
 

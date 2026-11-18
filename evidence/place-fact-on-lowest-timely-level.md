@@ -2,7 +2,7 @@
 name: Put each fact on the lowest level that reaches the agent in time
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Place each fact on the lowest level that still reaches the agent in time: the skill description (every session), the skill body (on use), references (on a named case), tool help, then tool replies, errors and checkers.
 

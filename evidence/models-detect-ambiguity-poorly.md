@@ -2,7 +2,7 @@
 name: Models asked to spot ambiguity flagged clear text too
 kind: finding
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: evidence+}
+  - {to: surface-unstated-cases-before-done, as: evidence+}
 ---
 Asked whether a requirement is ambiguous, models reached about 50% precision; Claude-3.5's recall exceeded 96% but it also flagged clear requirements, and localization of the ambiguous part rarely exceeded 23%.
 

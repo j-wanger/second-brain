@@ -2,7 +2,7 @@
 name: A weaker model with skills beat a stronger one without
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 On one skills benchmark, a smaller model with curated skills scored 27.7% against a larger model without them at 22.0%; in a later release, 58.4 against 45.7 on one harness.
 

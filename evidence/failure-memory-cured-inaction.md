@@ -2,7 +2,7 @@
 name: Failure memory mostly got retries to act
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 Plain retries edited no source file 30.9% of the time against 13.8% with the failure transcript; when retries did edit, 94-98% touched a file the reference fix changes, in every arm.
 

@@ -3,7 +3,6 @@ name: Eager skill loading picked worse as the library grew
 kind: finding
 attached_to:
   - {to: keep-loaded-context-small, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence+}
 ---
 With every skill body loaded, success fell fast with library size (Qwen3-14B from 1.00 at 5 skills to 0.13 at 50), failing mostly on wrong skill names caused by hard distractors.
 

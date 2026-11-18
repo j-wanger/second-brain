@@ -2,8 +2,8 @@
 name: Whether an available skill fired depended on the task's shape
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Across 40+ runs with candidates pasted inline, a listed skill was never invoked. In a cold run it fired 2/3 on a conversational ask with code on disk, 3/3 on its description's trigger language, and 0/3 inline.
 

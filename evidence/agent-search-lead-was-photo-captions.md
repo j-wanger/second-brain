@@ -2,7 +2,7 @@
 name: Most of an agent's lead over full context came from captions others lacked
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: raw-value-summary-key, as: evidence-}
 ---
 Six of Pi's seven wins over full context came from photo turns whose captions the other methods lacked; on the 88 non-photo questions Pi scored 100% and the others 99%.

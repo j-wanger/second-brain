@@ -2,7 +2,7 @@
 name: Feed order alone moved a reflective memory's score
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 On one AppWorld pool, feed order alone moved a reflective memory's N200 score to 32, 56 or 42: the worst order held 139 API-fact rules and 5 verification rules, easy-to-hard 45 and 37.
 

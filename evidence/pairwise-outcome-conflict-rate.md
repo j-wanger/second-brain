@@ -2,7 +2,7 @@
 name: Measure divergence as the share of sample pairs whose test outcomes differ
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 For each task, compare every pair of sampled outputs; a pair conflicts if their pass or fail vectors over the fixed tests differ on any test. The conflict rate is conflicting pairs over all pairs.
 

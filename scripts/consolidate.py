@@ -51,7 +51,10 @@ def retarget(old, new, skip=()):
         else:  # the status was judged against the old idea: mark it for a re-check
             fm = re.sub(rf'^(\s*- \{{concept: ){re.escape(old)}(, status: )\w+', rf'\g<1>{new}\g<2>partial', fm, flags=re.M)
             fm = re.sub(rf'(concept: {re.escape(new)}, status: partial, how: ")', rf'\g<1>[moved from {old} by consolidation; re-check] ', fm)
-            body = body.replace(f'- {old}:', f'- {new}: [moved from {old}; re-check]')
+            if f'- {old}:' in body: body = body.replace(f'- {old}:', f'- {new}: [moved from {old}; re-check]')
+            elif not re.search(rf'^- {re.escape(new)}:', body, re.M):
+                gl = f'- {new}: [moved from {old} by consolidation; re-check]'
+                body = re.sub(r'(^## Gaps\n)', rf'\g<1>{gl}\n', body, count=1, flags=re.M) if '## Gaps' in body else body.replace('\n## History', f'\n## Gaps\n{gl}\n\n## History', 1)
         open(p, 'w').write(join(fm, body))
     for p in glob.glob(P('concepts', '*.md')) + glob.glob(P('evidence', '*.md')):
         s = os.path.basename(p)[:-3]

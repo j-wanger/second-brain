@@ -2,7 +2,7 @@
 name: An instruction to load before answering made on-demand cost more
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 With an aggressive 'load before answering' instruction, the on-demand arm made 2.05 fetches per query and added 48% input instead of saving.
 

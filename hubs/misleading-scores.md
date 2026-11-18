@@ -58,7 +58,6 @@ When a single reported score is taken at face value, it overstates the system (l
 - thresholds-need-provenance
 - trivial-baseline-beside-skewed-scores
 - understanding-not-editing-limits-agents
-- vary-noise-sources-across-repeats
 
 ## Also relevant
 - behaviour-coverage-against-intent

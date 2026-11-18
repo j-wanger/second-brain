@@ -2,7 +2,7 @@
 name: Self-proposed tasks and a model critic went wrong in open play
 kind: finding
 attached_to:
-  - {to: practice-on-self-made-tasks, as: evidence-}
+  - {to: verbal-reflection-on-failure, as: evidence-}
 ---
 In open-world play, the model critic missed successes (not counting spider string as a kill), the task proposer hallucinated impossible tasks such as a copper sword, and the agent called functions that do not exist.
 

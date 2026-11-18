@@ -2,7 +2,7 @@
 name: Skills went uninvoked; a prompt to use them reached only 70%
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Library skills lifted task completion from 9% to 82%, yet on one task the agent never invoked the relevant skill, and a prompt telling it to use skills raised invocation only to 70%.
 

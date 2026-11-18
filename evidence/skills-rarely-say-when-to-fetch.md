@@ -2,7 +2,7 @@
 name: Few skill files said when to fetch more context
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Hand-coding 238 popular SKILL.md files, the backbone sections were Task (74%), Introduction (64%) and References (57%); guidance on when to fetch more context appeared in 2.9%.
 

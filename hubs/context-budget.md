@@ -25,7 +25,6 @@ When everything the agent might need competes for a fixed context window, loadin
 - reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
 - shortened-context-keeps-next-action
-- small-always-loaded-layer
 - stable-prefix-for-cache
 - state-budget-standing-each-cycle
 - stop-search-when-evidence-suffices

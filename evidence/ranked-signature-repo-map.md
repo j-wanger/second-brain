@@ -2,7 +2,7 @@
 name: Rank definitions by a reference graph and show their signatures
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Parse definitions and references with tag queries, draw edges from each referencing file to each defining file, rank definitions by personalized PageRank boosted toward files in the chat and mentioned names, and drop files already shown in full.
 

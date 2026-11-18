@@ -2,7 +2,7 @@
 name: Knowledge the model does not know it lacks must be pointed to up front
 aliases: [stale knowledge never fetched]
 kind: principle
-parent: small-always-loaded-layer
+parent: keep-loaded-context-small
 hubs:
   - {hub: context-budget, role: primary}
   - {hub: missing-information, role: also}

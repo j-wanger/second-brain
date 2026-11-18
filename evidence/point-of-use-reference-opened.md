@@ -2,8 +2,8 @@
 name: Agents opened references named at the point of use; a front-loading host defeated late reads
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Over 44 scored runs on five skills and three harnesses, no run failed to open a reference named where needed; but a host reading every reference at load made a late-read safety path unreachable (Claude 0/1; Codex 1/1, Grok 1/1).
 

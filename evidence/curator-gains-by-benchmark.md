@@ -2,7 +2,7 @@
 name: Failure curation beat the base optimizer on two benchmarks and tied on one
 kind: finding
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: evidence+}
+  - {to: verbal-reflection-on-failure, as: evidence+}
 ---
 Curated reflection beat the base optimizer on one web benchmark (seed 73.1, base 79.5, curated 84.5) and on an app benchmark (27.8 to 46.2), and tied it on a third (82.9).
 

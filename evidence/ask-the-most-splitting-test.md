@@ -2,7 +2,7 @@
 name: Ask about the generated test that splits candidates most evenly
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 Run every generated test on every sampled program and rank tests by min(pass, fail) / max(pass, fail) over surviving programs; ask about the top test, since it prunes many candidates whatever the answer.
 

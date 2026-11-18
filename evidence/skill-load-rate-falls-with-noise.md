@@ -3,7 +3,7 @@ name: Agents load offered skills less as the pool gets noisier
 kind: finding
 attached_to:
   - {to: separate-retrieval-from-use, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 One agent loaded any skill in 62% of runs with curated skills, 44% with retrieved plus curated, 16% with retrieved only; 49% of curated runs loaded every curated skill, 31% with distractors.
 

@@ -7,6 +7,8 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
   - {to: deterministic-baseline-first, type: borrows_from, why: "an execution diff decides ambiguity instead of a model's opinion"}
+status: dropped
+demoted_to: find-ambiguity-by-divergent-readings
 ---
 Applied to finding the gap: produce several independent readings of the task, such as sampled implementations, and look for inputs where their behaviour diverges. Asking a model whether the text is ambiguous works worse.
 
@@ -41,3 +43,4 @@ Applied to finding the gap: produce several independent readings of the task, su
 - 2026-11-17 f-b79: Intent Formalization line recast as the case to avoid (verifier b79, log 12147): a prompt-only list from one designer drops the independent readings; statement unchanged
 - 2026-11-18 b143: refined with the SpecFix repo study; statement unchanged
 - 2026-11-18 f-b143: msv-lab__SpecFix line removed (verifier b143, log 19339): the same repository's same claim is already cited on this item (gh-msv-lab-specfix)
+- 2026-11-18 c: demoted to technique find-ambiguity-by-divergent-readings on surface-unstated-cases-before-done: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

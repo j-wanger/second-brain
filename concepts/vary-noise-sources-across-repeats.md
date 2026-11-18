@@ -7,6 +7,8 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: judge-eval-by-signal-to-noise, type: supports, why: "lowering the floor on a repeated estimate lowers the rerun noise that ratio divides by"}
+status: dropped
+demoted_to: vary-noise-sources-across-repeats
 ---
 Applied to repeats: holding a noise source fixed across runs, such as one data split, one seed or one cached baseline run, correlates them, so their average stops improving with more runs. Vary every source you can across repeats.
 
@@ -30,3 +32,4 @@ Applied to repeats: holding a noise source fixed across runs, such as one data s
 - 2026-11-17 b92: refined with the OpenRQGM repo study; statement unchanged
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the structure-gen repo; statement unchanged
+- 2026-11-18 c: demoted to technique vary-noise-sources-across-repeats on small-gaps-need-intervals: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

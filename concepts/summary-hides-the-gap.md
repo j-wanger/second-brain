@@ -2,7 +2,7 @@
 name: A plausible summary may stop the agent going back to the source
 aliases: [explicit gap over paraphrase, pointers not prose]
 kind: principle
-parent: small-always-loaded-layer
+parent: keep-loaded-context-small
 hubs:
   - {hub: context-budget, role: primary}
   - {hub: missing-information, role: also}

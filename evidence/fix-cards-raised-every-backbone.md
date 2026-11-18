@@ -2,7 +2,7 @@
 name: Curated issue-fix cards raised every backbone, most for weaker models
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
   - {to: scaffolding-expires-with-the-model, as: evidence+}
 ---
 Searchable experience cards distilled from public issue-to-fix records raised SWE-bench Verified on all eight backbones, from +2.4 (65.0 to 67.4) to +9.4, with the biggest gains for weaker models.

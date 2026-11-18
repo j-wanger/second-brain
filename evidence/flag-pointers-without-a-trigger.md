@@ -2,7 +2,7 @@
 name: Flag a path in an instruction file that says not when or why to read it
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Find blind references in an agent instruction file with a regex over backticked paths: flag any path or file mention with no clause saying when or why to read it. Proposed, not built.
 

@@ -2,7 +2,7 @@
 name: Steer task generation to where a hint turns losses into wins
 kind: technique
 attached_to:
-  - {to: practice-on-self-made-tasks, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Band each task by plain reward: mastered above 0.9, out of reach below 0.1, frontier otherwise; list frontier tasks to the task designer by hint regret, reward with a hint minus without, highest first.
 

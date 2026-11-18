@@ -3,7 +3,7 @@ name: Load a capped memory index; agents without write tools get it read-only
 status: dropped
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Give each agent a memory index file, of which the first 200 lines enter its system prompt, linking separate detail files. An agent without write or edit tools gets the memory read-only, so memory cannot widen its tools.
 

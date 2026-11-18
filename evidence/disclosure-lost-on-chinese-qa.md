@@ -2,7 +2,7 @@
 name: The flat skill pack lost to raw files on Chinese QA
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 The flat-pack gain was task, language and harness specific: on Chinese QA, including on one harness, the flat pack lost to raw files, and several gaps sat within one standard error.
 

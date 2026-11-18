@@ -2,7 +2,7 @@
 name: One chosen prompt scored well above the nine-prompt mean
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 On last letter with one model, a single chosen prompt scored 78.00 against 70.07 averaged over 9 prompts with 0-shot CoT, and 57.33 against 44.64 with 1-shot CoT.
 

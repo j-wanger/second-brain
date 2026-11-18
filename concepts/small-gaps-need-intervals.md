@@ -192,3 +192,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-18 f-b156: null-spread-matched-candidate-spread (evidence+) attached from the cap-evolve repo study (verifier b156, missed item); statement unchanged
 - 2026-11-18 b165: Implementations line from the TextGrad repo study; statement unchanged
 - 2026-11-18 c: zero-count-bounds-the-rate demoted to technique zero-count-bounds-the-rate, attached here ('Applied to a zero count... the 95% upper bound on the rate is about 3/n. Report that bound' is a specific way to 'compute intervals and report the spread with each score' at the edge case of zero events.)
+- 2026-11-18 c: vary-noise-sources-across-repeats demoted to technique vary-noise-sources-across-repeats, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))

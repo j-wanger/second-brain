@@ -2,7 +2,7 @@
 name: Assign every failure to a cluster before proposing a change
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Before writing code, the optimizer writes failure clusters with a hypothesis and trace evidence; the host refuses the plan if any parent training failure is unassigned or the code already changed.
 

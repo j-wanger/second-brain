@@ -212,3 +212,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged
 - 2026-11-18 f-b157: verifier b157 (log 20886): CodeScaleBench Implementations line removed: the truncated-source confound is already the statement of search-arm-confounded-small-gain, evidence+ here from the same report, and one item is not stored twice; statement unchanged
 - 2026-11-18 c: baseline-before-blaming-a-component demoted to technique baseline-before-blaming-a-component, attached here (Opens 'Applied to failures after adding a component': 'rerun the same tasks without it first' is the 'baseline' rung of ablation-ladder applied to failure rates.)
+- 2026-11-18 c: memory-can-raise-task-outcomes demoted to technique memory-can-raise-task-outcomes, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))

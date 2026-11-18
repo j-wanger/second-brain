@@ -3,7 +3,7 @@ name: A rule beside each turn was followed; the same rule in a startup file was 
 kind: finding
 attached_to:
   - {to: memory-timing-schedule, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 A rule placed beside every user turn by a hook was followed in 80 of 80 trials; the same rule only in a startup instruction file in 0 of 80; the tool list alone in 2 of 99.
 

@@ -2,7 +2,7 @@
 name: A rule in a short doc behind one clear link was followed in every run
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 In a rule-placement benchmark, a rule kept in a short doc behind one clear link from the loaded CLAUDE.md was followed in every run, at equal cost; rules buried among other text broke.
 

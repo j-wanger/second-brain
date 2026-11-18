@@ -2,7 +2,7 @@
 name: A persistent memory folder with feedback raised reward on a lookup task
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 With a persistent memory folder and the correct answer shown after each question, mean reward rose 0.655 to 0.838 (Opus 5.5), 0.564 to 0.828 (Opus 5) and 0.330 to 0.364 (Sonnet 4.6), over 30 questions.
 

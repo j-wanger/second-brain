@@ -2,7 +2,7 @@
 name: A model that skipped its memory gained when told to read it first
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Sonnet 4.6 often skipped reading its memory folder (reward 0.364); prompting it to read before answering raised reward to 0.641.
 

@@ -2,7 +2,7 @@
 name: Keeping routinely used tools loaded cost less than looking them up
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 In a live A/B with 63 MCP tools, keeping routinely used tools loaded cost $0.255 against $0.284 with native tool search on a long task and $0.046 against $0.061 on a short one; each lookup re-reads the conversation.
 

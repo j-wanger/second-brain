@@ -2,7 +2,7 @@
 name: Put a tool's usage rule in its own description
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Write each usage rule into the description of the tool it governs, such as "do not poll repeatedly" on a status tool and "do not cancel because a child is slow" on a cancel tool.
 

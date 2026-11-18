@@ -2,7 +2,7 @@
 name: One self-evolving memory method scored below the agent with no learned state
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence-}
+  - {to: ablation-ladder, as: evidence-}
 ---
 On a hidden-rule curriculum, one self-evolving memory method (ReasoningBank) scored below the frozen agent with no learned state on both base models: 33.5 against 47.8, and 24.8 against 32.5.
 

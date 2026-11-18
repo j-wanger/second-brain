@@ -2,7 +2,7 @@
 name: Self-assessed retrieval need degraded on long outputs
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Gates that judge retrieval need from the model's own uncertainty (entropy, lowest token probability) degraded as outputs got longer, and calibration was poor for long function completions judged by unit tests.
 

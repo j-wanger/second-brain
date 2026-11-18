@@ -2,7 +2,7 @@
 name: File learned rules as agent behaviour or harness problems
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Sort each learned rule into context (what the agent should do; an insight is required) or harness (a runtime or environment problem). Only the self-sufficient insight is injected into the agent's prompt; issue and keywords serve retrieval and curation.
 

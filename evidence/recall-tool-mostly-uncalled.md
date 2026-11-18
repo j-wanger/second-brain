@@ -2,7 +2,7 @@
 name: A tool to recall elided context went mostly uncalled
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 A recall tool that read elided content back went uncalled in 36 of 64 settings, and elision plus recall averaged -0.36 points against elision alone.
 

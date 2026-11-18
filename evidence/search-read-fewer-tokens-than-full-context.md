@@ -2,7 +2,7 @@
 name: An agent searching raw history read a third of full context's tokens
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Pi on Opus, searching the raw history on request, scored 99% for $6.95 per rollout, reading about 10,000 input tokens per question against 28,900 for full context.
 

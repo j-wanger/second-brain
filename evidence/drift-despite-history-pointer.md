@@ -2,7 +2,7 @@
 name: An agent drifted after compaction with a history pointer in context
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 After compaction, a coding agent drifted off its priority although a pointer to the full transcript sat in its context.
 

@@ -2,7 +2,7 @@
 name: Keep a rule always loaded only if it matters often
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Keep a rule always loaded only if it is relevant in 20% or more of sessions or is safety-critical. A narrow rule with a detectable trigger becomes an on-demand skill; one without a trigger is a deletion candidate.
 

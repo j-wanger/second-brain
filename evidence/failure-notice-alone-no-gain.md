@@ -2,7 +2,7 @@
 name: Saying only that a previous attempt failed did not help a retry
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 A retry prompt saying only that a previous attempt failed, with no content, did not beat a plain retry. The raw failure record beat that notice for a small model, but not distinguishably for a larger one.
 

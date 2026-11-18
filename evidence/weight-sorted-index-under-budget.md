@@ -2,7 +2,7 @@
 name: Inject a weight-sorted one-line index cut at a byte and line budget
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 At session start inject only an index, one line per memory (name, path, abstract), sorted by weight, cut at an 8 KB budget and 120 lines, with a weight floor of 0.75; bodies are read on demand.
 

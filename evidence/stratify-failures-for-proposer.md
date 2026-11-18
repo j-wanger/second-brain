@@ -2,7 +2,7 @@
 name: Draw the proposer's failures across categories in turn
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Sample training items round-robin across failure or question categories, so the proposer does not see, and fix, only the most common class.
 

@@ -2,7 +2,7 @@
 name: Give each map doc routing front matter and lint it
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
   - {to: check-agent-config-in-code, as: technique}
 ---
 Give each index document front matter saying what it holds and when to read it (description, read_if), and lint for missing or empty fields and for shared docs that name private paths.

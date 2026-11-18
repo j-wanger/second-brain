@@ -2,7 +2,7 @@
 name: "Build-to-build variance of a generated artifact hid every prompt edit"
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 When the scored artifact was built by the tuned prompt, three builds of an unchanged prompt spanned about 7 points against rescore noise near ±1.4; every edit had been compared with one baseline build, hiding them all.
 

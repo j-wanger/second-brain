@@ -2,7 +2,7 @@
 name: Removing a correct pointer cost more tokens than leaving a stale one
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
   - {to: keep-loaded-context-small, as: evidence-}
 ---
 Removing the correct test command from an instruction file cost the most tokens on that case: 352k, against 278k with the stale line and 303k corrected. Cut unused text, but keep correct pointers on the agent's path.

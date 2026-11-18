@@ -2,7 +2,7 @@
 name: With one harness, curated skills scored about equal to no skill
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: record-harness-version, as: evidence+}
 ---
 With Codex CLI as the harness, curated skills scored about equal to no skill; the authors attribute this to the harness, not the model. The repo's figure scripts use placeholder data, so the numbers are not in the repo.

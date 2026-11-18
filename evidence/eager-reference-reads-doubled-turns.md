@@ -2,7 +2,7 @@
 name: A skill that sends the agent to read references first doubled turns
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 A skill pointing at three reference files read before any work starts made the plugin arm use roughly twice the turns of a bare agent on the same prompt.
 

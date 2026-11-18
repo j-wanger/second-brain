@@ -2,7 +2,7 @@
 name: Test that every shipped skill doc is linked from the entry file
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 A test builds the Markdown link graph of a skill's directory from its entry file and fails if any shipped reference doc is unreachable, since an agent can never be routed to a doc nothing links to.
 

@@ -2,7 +2,7 @@
 name: An independence model overpredicted flaky pipeline failures
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 A model treating test flakes as independent predicted 66.6% flaky pipeline failures with no rerun; the observed figure was 51.9%, because flakes cluster.
 

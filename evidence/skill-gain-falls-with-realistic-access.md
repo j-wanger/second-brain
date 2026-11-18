@@ -3,7 +3,7 @@ name: Skill gains shrink as skill access gets realistic
 kind: finding
 attached_to:
   - {to: memory-timing-schedule, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 On 84 tasks, one agent passed 55.4 with skills forced in, 51.2 when it chose whether to load curated skills, 43.5 with distractors added, 38.4 with retrieved skills only, and 35.4 with none.
 

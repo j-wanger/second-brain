@@ -2,7 +2,7 @@
 name: Put every 'when to use' line in the description, not the body
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Because a skill's description is the only text the agent sees before deciding to load it, put all 'when to use' guidance in the description and none in the body.
 

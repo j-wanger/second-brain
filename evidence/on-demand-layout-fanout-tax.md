@@ -2,7 +2,7 @@
 name: On-demand skill files changed behaviour and hurt exact-detail tasks
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: separate-retrieval-from-use, as: evidence+}
 ---
 Splitting a skill into a root and on-demand files raised files opened from 1.18 to 3.85 at flat cost per pass; it helped code repair and security tasks but hurt tasks needing exact formats, numeric thresholds or long pipelines.

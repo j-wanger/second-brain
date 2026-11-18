@@ -2,7 +2,7 @@
 name: On-demand skill loading saves most tokens in large libraries
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Loading only skill frontmatter and one body on demand saved 58 to 82% of tokens at 20 or more skills but 0.5 to 41% at 5; eager loading overflowed a 32k context in every rollout at 100 skills.
 

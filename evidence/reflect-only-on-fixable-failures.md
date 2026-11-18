@@ -1,0 +1,28 @@
+---
+name: "Reflect only on failures the edit could fix"
+kind: technique
+attached_to:
+  - {to: verbal-reflection-on-failure, as: technique}
+cap_exempt: "2026-11-18 set on main: demoted idea reflect-only-on-fixable-failures, its lines kept verbatim"
+---
+Classify each failure's cause first, and reflect only on those the edited part could fix. Failures from the harness, environment, run-to-run noise or a broken judge waste rollouts and can mislead edits.
+
+## Sources
+
+- notes/items/gh-langchain-ai-langmem.md: no prompt edit unless a trajectory failure supports it; minimal edit (unmeasured)
+- notes/items/gh-kunchenguid-backpass.md: mistakes caused by the brief or harness are counted apart and never written into project memory (unmeasured)
+- bound: notes/items/arxiv-org-abs-2610-37651.md: filtering must touch only the reflection input; skipping selection or evaluation cells would bias which variants are kept (the note's inference)
+- notes/items/gh-icyaaaww-dsh-soul.md: an ordered regex table routes each correction to one harness component; its own comments show it misroutes some complaints (the case to avoid)
+- sources/repos/kunchenguid__backpass.md: VISION.md: a mistake that belongs to the task harness around a session is counted and set aside, never written into the memory surface (unmeasured)
+- sources/repos/langchain-ai__langmem.md: the gradient optimizer recommends minimal prompt edits only when trajectories show failures, with up to 5 reflection steps, and a second call applies them (unmeasured)
+- sources/repos/langchain-ai__langmem.md: for a compound system, a classifier names which prompt modules contributed to degraded trajectories, checked against the allowed names, and only those are optimized (unmeasured)
+- notes/items/gh-nousresearch-hermes-agent.md: the memory reviewer never saves environment failures, negative claims about tools, transient errors or untested failed attempts dressed as a workflow; rules from incident reports, unmeasured
+- notes/items/arxiv-org-abs-2608-06153.md: GSE learns every skill from a failed trace; its best learned skill sorts a defect as value-triggered or state-triggered and routes to a matching test-building procedure
+- sources/repos/anthropics__skills.md: eval-hillclimb.md: once a climb stalls, bucket the remaining failures by cause (artifact gap, grader, harness, structure, variance); only artifact gaps yield to another content round (unmeasured)
+- notes/items/arxiv-org-abs-2610-37651.md: GEPA-Curator has a model label each task from its history (mastered, prompt-sensitive, operationally impossible, flaky, evaluator-broken, infrastructure failure, uncertain) and builds the reflection minibatch from the rest
+- notes/items/slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression.md: an agent takes a red X as ground truth; quarantine flaky tests before it sees results, retry with attribution, and rerun on the base commit (quoted advice, unmeasured)
+- sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's action-plan stage sends a failure to a prompt fix only if the agent had the right tools, data and context, otherwise to a code fix (unmeasured)
+- sources/repos/rsi-gear__gear.md: a proposed harness edit names the causal gap, the editable mechanism and observations that could disprove it, separating missing check, wrong-property check, lost context, ineffective procedure and environment failure (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit's failure discipline reads a failure as refuting only the submitted action in the observed state, keeps the surviving readings, and separates a wrong entry, a moved environment and host mis-execution before editing memory (unmeasured)
+## History
+- 2026-11-18 c: demoted from idea reflect-only-on-fixable-failures: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

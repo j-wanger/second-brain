@@ -2,7 +2,7 @@
 name: A spec rewrite keeps the original examples unchanged
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 When a model rewrites an ambiguous requirement, instruct it not to change the examples, assertions and input/output samples of the original and to keep them in the revision, aligning only the wording with the reference program.
 

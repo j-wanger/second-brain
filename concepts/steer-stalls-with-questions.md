@@ -7,7 +7,7 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: enforce-advice-at-action-points, type: borrows_from, why: "input placed at the decision point where it applies; there a known correction, here an answer-free question"}
-  - {to: small-always-loaded-layer, type: contrasts, why: "this adds nothing up front; the input arrives as a short question at a decision point"}
+  - {to: keep-loaded-context-small, type: contrasts, why: "this adds nothing up front; the input arrives as a short question at a decision point"}
 ---
 A stalled agent can lack direction, a hypothesis about where the remaining gap is, rather than information. A short question carrying no answer, asked at a decision point such as a plateau or a claimed limit, can supply it.
 

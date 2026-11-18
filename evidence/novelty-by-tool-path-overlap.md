@@ -2,7 +2,7 @@
 name: "Reject a generated task whose predicted tool path repeats banked ones"
 kind: technique
 attached_to:
-  - {to: practice-on-self-made-tasks, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Filter generated practice tasks for novelty without a model call: compare the task's predicted tool-call path with already banked paths by IDF-weighted bigram cosine.
 

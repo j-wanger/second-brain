@@ -2,7 +2,7 @@
 name: Never defer the ask-the-user tool behind tool search
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 When rarely used tools are replaced by search, describe and call bridge tools over a catalog rebuilt each turn, keep the ask-the-user tool always visible: a catalog stub is not enough for it.
 

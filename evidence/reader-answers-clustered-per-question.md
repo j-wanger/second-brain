@@ -2,7 +2,7 @@
 name: Cluster several readers' answers to fixed questions about a brief
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 Have K cheap readers each answer the same concrete questions from a brief (which files change, what the done-check is, what the output looks like), cluster answers by exact match, and flag every question with more than one cluster.
 

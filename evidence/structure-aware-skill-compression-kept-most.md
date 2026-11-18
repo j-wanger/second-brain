@@ -2,7 +2,7 @@
 name: Structure-aware skill compression kept more task score than token-level cuts
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 At the same token budget on 50 skills, structure-aware compression retained 0.949 of the original score, against 0.918 for direct LLM compression, 0.845 for truncation, 0.820 for LLMLingua and 0.750 for random sentence removal.
 

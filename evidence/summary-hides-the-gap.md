@@ -2,7 +2,7 @@
 name: "A plausible summary may stop the agent going back to the source"
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 In one study LLM summaries drew fewer re-reads of opened files than dropping content, which the authors read as the summary satisfying the agent (untested). Pointers and exact excerpts over prose had one small replay's support.
 

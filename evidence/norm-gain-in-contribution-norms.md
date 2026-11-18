@@ -2,7 +2,7 @@
 name: "The norm gain sat in contribution norms, not behaviour"
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 With mined norms, one model's contribution-norm compliance (tests, docs, changelog, style, typing) rose 15.5 points from about a third; behavioural norms, near 96%, moved under half a point, interval spanning zero. That arm's prompt also asked for tests and docs.
 

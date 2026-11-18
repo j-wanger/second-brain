@@ -2,7 +2,7 @@
 name: Inject a memory summary and cap lookup steps
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Inject only a short memory summary into the prompt, point the agent to a searchable index for detail, and keep memory lookup to about 4-6 search steps before main work.
 

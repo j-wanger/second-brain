@@ -2,7 +2,7 @@
 name: "Rewrite one heuristic after each failure; stop on a success streak"
 kind: technique
 attached_to:
-  - {to: practice-on-self-made-tasks, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 After each failed attempt an extractor rewrites one bullet-list heuristic from the failed trajectory and the solver retries with it; successes never change it. Stop at 3 consecutive successes or 8 failures.
 

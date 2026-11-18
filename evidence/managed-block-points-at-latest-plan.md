@@ -2,7 +2,7 @@
 name: A marker-delimited block in the context file points at the current plan
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Keep a marker-delimited managed block inside the agent's context file that points at the latest plan, refreshed by hooks after the spec and plan steps; text outside the markers is never touched.
 

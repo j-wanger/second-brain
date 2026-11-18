@@ -2,7 +2,7 @@
 name: Spec access by retrieval only sat on both agents' Pareto fronts
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Compressing a foreign spec gave no general gain; giving agents only retrieval tools over the spec won no metric outright but was the only strategy on both agents' Pareto fronts (SQL validity against AST similarity).
 

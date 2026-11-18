@@ -2,8 +2,8 @@
 name: One description change got weaker models to open a skill
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Two weaker models rarely opened a skill; one change to its description raised runs passed from 78% to 98% and from 85% to 100%, while two models already at 100% stayed there, over 924 sessions costing $2.68.
 

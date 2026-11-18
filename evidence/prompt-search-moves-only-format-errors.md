@@ -2,7 +2,7 @@
 name: Prompt search moved only protocol and format errors
 kind: finding
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: evidence+}
+  - {to: verbal-reflection-on-failure, as: evidence+}
 ---
 Knowledge gaps and output truncation did not move under any of six prompt-optimizer arms; only protocol and format errors responded to prompt search.
 

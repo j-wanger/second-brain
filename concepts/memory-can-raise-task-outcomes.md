@@ -9,6 +9,8 @@ hubs:
 relations:
   - {to: ablation-ladder, type: borrows_from, why: "crediting one memory rule needs an arm that removes only that rule"}
   - {to: note-is-a-bet, type: contrasts, why: "that idea says which notes to keep; this one says only that a kept memory can move task outcomes at all"}
+status: dropped
+demoted_to: memory-can-raise-task-outcomes
 ---
 Memory an agent keeps across sessions can raise its task outcomes, not only its recall. Without an ablation, credit a gain to the memory system as a whole, not to any one of its rules.
 
@@ -25,3 +27,4 @@ Memory an agent keeps across sessions can raise its task outcomes, not only its 
 - 2026-11-16 b61: refined with Liao's agent-memory post; statement unchanged
 - 2026-11-17 b72: fix-cards-raised-every-backbone and governed-cards-beat-raw-fix-records (evidence+) attached from MemGovern; statement unchanged
 - 2026-11-17 b75: evidence attached from ExLabel; statement unchanged
+- 2026-11-18 c: demoted to technique memory-can-raise-task-outcomes on ablation-ladder: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

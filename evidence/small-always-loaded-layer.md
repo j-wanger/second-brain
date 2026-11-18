@@ -1,0 +1,114 @@
+---
+name: "Keep the always-loaded layer small"
+kind: technique
+attached_to:
+  - {to: keep-loaded-context-small, as: technique}
+---
+Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.
+
+## Sources
+- Article: always-loaded memory costs tokens each session; errors spread
+- notes/items/arxiv-org-abs-2310-08560.md: MemGPT keeps external stores reachable only by search; letta-code requires a root MEMORY.md index with char budgets
+- bound: notes/items/arxiv-org-abs-2409-07429.md: AWM workflows exposed as callable actions were rarely used and success fell (3.6 vs 4.8) vs prompt-at-start
+- notes/items/arxiv-org-abs-2508-00031.md: GCC shows only the latest commit (K=1) and serves finer slices on request; it forces a read on resume and before merge
+- bound: notes/items/arxiv-org-abs-2604-04759.md: OpenClaw agents left an installed safety skill unused despite a matching description
+- bound: notes/items/arxiv-org-abs-2610-11647.md: a similar co-installed skill cut use of the intended one by 19.9 points; a same-name personal skill hid the project one (-35.0); the first skill read decided the run
+- notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code replaced pre-retrieval from a vector index with Grep so the model builds its own context; skills are files that point to files
+- bound: notes/items/gh-alexparamonov-pi-subagents-lite.md: a briefing sent on request only from the interactive UI never reaches headless runs (unmeasured)
+- notes/items/gh-earendil-works-pi.md: pi puts only each skill's name and description in the prompt; the body is read when the model decides it applies (unmeasured)
+- +11 more like these: notes/items/blog-langchain-com-evaluating-skills.md (a skill helps only if opened); notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md (files read with grep instead of injected context; needs clean docs); notes/items/gh-agentskills-agentskills.md (name and description in context, body on activation, unmeasured); notes/items/anthropic-com-engineering-equipping-agents-for-the-real-world-with-agent-skills.md (three load levels, unmeasured); notes/items/arxiv-org-abs-2610-37332.md (catalogs common to five agents; adoption, not effect); notes/items/docs-claude-com-en-docs-claude-code-memory.md; notes/items/gh-anthropics-skills.md; notes/items/gh-letta-ai-letta.md; notes/items/gh-githubnext-gh-cao-issues-1578.md (facts always, procedures on request; proposed, untested); notes/items/gh-open-inspect-background-agents.md; notes/items/gh-factory-ai-eslint-plugin.md (code kept grep-able so the agent's own search finds it; the post's top rule category, unmeasured)
+- notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: CLI tools with a README read on demand instead of declared tools; later, tool-server tools stay undeclared until searched, and skills show only name and description
+- notes/items/seroter-com-2026-07-22-how-to-share-agentic-coding-artifacts-with-your-teammates.md: retrieval by an agent reading every session summary works for three sessions, not hundreds (the case to avoid, unmeasured)
+- notes/items/addyosmani-com-blog-audit-your-agent-files.md: only skill names and descriptions load, so an unused skill costs confusion more than tokens (unmeasured)
+- notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: task docs live in separate files listed in the root with one-line descriptions; file:line pointers replace pasted snippets, which go stale (unmeasured)
+- notes/items/aider-chat-2023-10-22-repomap-html.md: aider's repo map shows full text only for files being edited and a signature-only skeleton of the code they call, within a fixed token budget, since the model needs a subsystem's API, not its body (unmeasured)
+- notes/items/gh-ast-grep-ast-grep.md: ast-grep outline lists a file's top-level symbols and signatures, with views from names to expanded and JSON output, stopping at items and members (unmeasured)
+- notes/items/gh-zhen-bo-smell-check.md: an audit skill keeps an 80-line procedure file and loads rule detail from reference files only when the enabled rules need it (unmeasured)
+- notes/items/anthropic-com-engineering-claude-code-best-practices.md: path-scoped rules load only for matching files, and procedures sit in skills that cost only a name and description until used (unmeasured)
+- notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: just-in-time context: the agent holds light identifiers such as file paths and loads data with tools when needed; a hybrid loads the instructions file up front; runtime exploration is slower and can waste context on dead ends (unmeasured)
+- notes/items/arxiv-org-abs-2602-20478.md: a 679-line always-loaded constitution holds conventions, build commands, checklists and known failure modes as well as tables routing to 19 agent specs and 34 subsystem specs served on demand; a partial instance (experience report, no controls)
+- notes/items/arxiv-org-abs-2602-20478.md: its author claims long, domain-heavy on-demand specs beat short generic ones; over half of each specialist spec is domain knowledge (unmeasured)
+- bound: notes/items/arxiv-org-abs-2605-15184.md: load-bearing facts go inline, since a weaker model may not open and use a file it is pointed to; file delivery is a variant to test (inferred, untested)
+- notes/items/arxiv-org-abs-2606-15828.md: a smell catalogue names rarely needed procedures loaded every session (Skill Leakage) and says they belong on request; nobody has measured it (unmeasured)
+- notes/items/cursor-com-blog-dynamic-context-discovery.md: one harness over many models gives names up front and bodies in files (tool output, history, skills, tool descriptions) for the agent to search, betting a capable model finds what it needs
+- bound: notes/items/cursor-com-blog-dynamic-context-discovery.md: a history pointer helps only when the agent knows a detail is missing; a forgotten practice does not feel missing, so standing practices belong in the tool that acts (inferred from one drift case)
+- notes/items/docs-continue-dev-reference-deprecated-codebase.md: Continue took embeddings retrieval that pushed snippets into the prompt out of its defaults; in agent mode the model pulls context itself with read, grep, glob and ls tools (product judgement, no published measurement)
+- notes/items/gh-hkuds-nanobot.md: only skill names and descriptions enter the prompt; the agent reads a skill file with read_file when needed (unmeasured)
+- notes/items/gh-openai-skills.md: skills load in three levels: name and description always in context, the body on trigger, references and scripts only when needed (unmeasured)
+- notes/items/openai-com-index-harness-engineering.md: one large instructions file crowded out the task, rotted and could not be checked; it was replaced by a roughly 100-line map injected at start, with deep docs in a structured tree (self-reported, no control)
+- bound: notes/items/anthropic-com-engineering-advanced-tool-use.md: rules cannot be fetched on request like tools: an agent that forgot a rule never searches for it, and search misses even plain requests; push rules by the event, through a hook or guard (inferred)
+- notes/items/arxiv-org-abs-2605-07937.md: models ask late or never, so context offered only on request may behave like late or absent context; log when each on-request item is pulled, as a share of the run (inferred)
+- notes/items/arxiv-org-abs-2607-17598.md: the winning shape was one level, an index at start and bodies on request; a second routing level never helped
+- bound: notes/items/arxiv-org-abs-2607-17598.md: on-request disclosure buys context, not capability; it changes cost, and helps accuracy only once the material outgrows what the agent can find by reading or grep
+- notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor's agent-requested rule mode keeps a short description in context and loads the rule body only on demand (unmeasured)
+- bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: fetching on request fails for what the agent does not know it lacks: it cannot search for what it does not know is missing (unmeasured)
+- notes/items/gh-badlogic-pi-skills.md: pi-skills folders load only name and description; the body, with its tool-use advice, is read when the agent opens the skill (unmeasured; the repo has no evaluation)
+- notes/items/gh-yamadashy-repomix.md: Repomix's MCP read and grep tools turn a packed repo into an artifact the agent searches on request, not a start-of-session dump (unmeasured)
+- notes/items/gh-trailofbits-claude-code-config.md: a short global instruction file plus rule files with paths front matter that load only when a matching file is touched (unmeasured)
+- notes/items/gh-wedow-ticket.md: a task tracker stores one markdown file per ticket so an agent greps and reads only the ticket it needs; the README says agents had dumped ten-thousand-character JSONL lines into context (unmeasured)
+- notes/items/arxiv-org-abs-2609-35692.md: the harness forces a pick from the frontmatter index on every task, unlike an optional pull the model must decide on; the note splits on-request into those two forms and logs whether the body was read (inferred reconciliation)
+- notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: a memory repo loads a short MEMORY.md each session holding only every-session facts and an index of links; every other entry sits in topic files reached by grep or link (spec only, unmeasured)
+- notes/items/gh-bubbleptr-awesome-pi.md: a pi package, pi-jev-skill-picker, replaces the always-on skill catalog with skill_search and skill_load tools called on request (README description, unverified)
+- sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note on the same spec; a short entry file holding only every-session facts plus links, the rest reached by grep or links (unmeasured)
+- bound: sources/repos/Agile-V__agile_v_skills.md: Agile V notes that a section index does not prove a host loads only the selected sections, and a path reference defers content but does not keep project-scale context cost constant
+- sources/repos/AlexParamonov__pi-subagents-lite.md: second note on pi-subagents-lite: sub-agent tools carry a one-dot description to cut per-turn schema tokens, and usage is taught once through an on-demand briefing message (unmeasured)
+- sources/repos/Ark0N__Codeman.md: a long skill tells the agent to run the fast path in section 1 and stop, since reading later sections to be thorough turns a ten-second run into minutes (unmeasured)
+- sources/repos/DataDog__dd-trace-js.md: the per-harness instruction file is a one-line pointer to a shared AGENTS.md that routes task types to skills, one skill set symlinked for several harnesses (unmeasured)
+- sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: agent mail lives in a per-project Git archive and is pulled on demand through read-only resources and inbox tools, not held in context (unmeasured)
+- bound: sources/repos/Infini-AI-Lab__hermit.md: Hermit's learner assumes agents given an optional channel back to memory will mostly never use it, so the pushed briefing must carry the load alone (unmeasured)
+- sources/repos/JinyiHan99__Skill-Use-Bench.md: both harnesses expose only each skill's name and description, and the model must read the skill file itself, so discovery is measured with execution
+- sources/repos/ImprintLab__git-context-controller.md: the README claims about 50 tokens per index entry against about 500 in the earlier version, and about 50 for a summary against about 2500 (stated estimates, unmeasured)
+- sources/repos/NJU-LINK__CodeTracer.md: CodeTracer's system prompt stacks base, complexity, format, memory and budget layers, dropping empty ones, while the full trajectory stays on disk for the agent to query by step id (unmeasured)
+- sources/repos/OpenHands__OpenHands.md: AGENTS.md routes to per-area skills loaded only for relevant work and forbids copying their rules back into itself (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: memory consolidation keeps the index as one-line pointers of about 150 characters under a line cap and about 25KB, with content only in topic files (unmeasured)
+- sources/repos/PrimeFoldTools__Andon.md: a prompt-submit hook injects the memory index once per session, capped at 8000 bytes on whole lines, with a pointer to the file for the rest (unmeasured)
+- sources/repos/PromtEngineer__context-rot-lab.md: in place of a 100-tool catalog the agent gets 6 core tools and search_tools, whose keyword matches (up to 5) become callable on the next turn (unmeasured)
+- sources/repos/SYSUSELab__RepoNorm.md: RepoNorm tells the agent to read the start file once, consult rules for the affected area, and check compliance with the repository's own checks, since reading a rule is not satisfying it (unmeasured)
+- sources/repos/aerovato__operator-memory.md: the preamble holds guidance, instructions, catalogs and the main code index; other documents stay on disk, read when a catalog entry's Read If matches the task (unmeasured)
+- sources/repos/agentskills__agentskills.md: three tiers: a name and description catalog at session start (about 50-100 tokens per skill), the full body on activation (under 5000 tokens recommended), bundled resources only when referenced (unmeasured)
+- sources/repos/alphaXiv__agent-as-a-router-c4474ce1.md: a root research manifest with a suggested load order lets an agent judge relevance before loading deeper files; claims point to the evidence files to load (unmeasured)
+- sources/repos/anthropics__skills.md: skills load in three levels: name and description always in context (~100 words), the body on trigger, bundled resources and scripts only as needed (unmeasured)
+- sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
+- sources/repos/avtak__divan.md: instructions split into layers: hooks, an always-loaded file plus skill descriptions, a skill body loaded on trigger, sibling files on demand, because a longer standing prompt weakens each rule (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: the injected brief ends with a recall prompt telling the agent to search memory before recall questions; the design says agents ignore injected context without it (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: the bundled assistant guide has agents fetch the docs index, then one page, and the full documentation only when needed (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD puts all the agent must follow in AGENTS.md, since an index it must choose to fetch gets skipped; pointers out name a trigger it can observe (path, file type, task), never one it judges (unmeasured)
+- bound: sources/repos/bmad-code-org__BMAD-METHOD.md: several harnesses build the instruction chain once at session start, so a nested instruction file is invisible to a session that later edits into its subtree; BMAD-METHOD uses path-qualified lines at the root instead (unmeasured)
+- sources/repos/ccusage__ccusage.md: ccusage's root AGENTS.md holds only routing and policies true before any task; task detail lives in skills loaded on trigger, each rule in one place (unmeasured)
+- sources/repos/anthropics__single-agent-loop-kit.md: only skill names and descriptions go in the system prompt; a load_skill tool returns a body on demand (unmeasured)
+- sources/repos/continuedev__continue.md: rules with alwaysApply false and no globs, and skills, are listed only by name and description in a tool's description; the agent calls the tool to load a body (unmeasured)
+- sources/repos/earendil-works__pi.md: the system prompt lists only each skill's name, description and file location; the model reads the file when the task matches the description (unmeasured)
+- sources/repos/eous__turnstone-memory.md: guardrail memories stay in the main index, not behind a hub, since routine work never opens a hub; the full index sits in the stable prefix and bodies load on demand, never relevance-filtered (unmeasured)
+- sources/repos/evilmartians__lefthook.md: CLAUDE.md is one line pointing to AGENTS.md, and a rule file with a paths: frontmatter applies only to test files (unmeasured)
+- sources/repos/fallow-rs__fallow.md: a short always-loaded router plus a task-to-references map that loads a bounded set of docs per task; auto-loaded rules hold only high-value constraints and routing (unmeasured)
+- sources/repos/garrytan__gbrain.md: since agents seldom call a memory server nobody told them about, setup writes a memory-first block into the always-loaded instruction file (unmeasured)
+- sources/repos/garrytan__gbrain.md: the author cut a 20,000-line always-loaded file to about 200 lines of pointers, keeping judgment in skills and execution in tools (anecdotal, unmeasured)
+- sources/repos/github__gh-stack.md: a CLI's agent skill keeps SKILL.md short and names three reference files, each with a trigger saying when to open it, and tells the agent not to preload them (unmeasured)
+- sources/repos/google-gemini__gemini-cli.md: skills load in three levels, name and description always (about 100 words), the body on trigger (under 5k words), resources as needed (unmeasured)
+- sources/repos/jeduden__mdsmith.md: the always-loaded file holds one index line per doc, opened only when a task needs it; each line names the specific data the doc holds, or the agent opens it just to decide (unmeasured)
+- sources/repos/kenn-io__agentsview.md: agentsview's root agent file is a router: a task-to-guide table names which focused guide to read before editing, and catalogues stay in README and Makefile (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: a tool a skill lists stays hidden until that skill is read or pinned, and only while the skill message stays in context; calling it earlier fails as unknown (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: only integration group names and a loader reach the model up front; the costly tool build runs when the agent asks, and loaded schemas are added in place where the model allows, keeping the cache (unmeasured)
+- sources/repos/letta-ai__letta-code.md: a reminder lists only MCP server names and tells the agent to search tools, fetch one schema and call tools through a CLI, so no tool schema is always loaded (unmeasured)
+- sources/repos/nrwl__nx.md: the always-loaded instruction file keeps a short orientation and a MANDATORY pointer to a rules file that is not auto-loaded and must be opened before acting on that topic (unmeasured)
+- sources/repos/omnara-ai__omnara.md: tools or whole MCP servers marked deferred stay out of the request until tool search loads them, and the token estimate leaves them out (unmeasured)
+- sources/repos/omnara-ai__omnara.md: skills load lazily with only name and a 'Use when' description in context, and attached agents pick up the latest skill revision at each model call (unmeasured)
+- sources/repos/open-inspect__background-agents.md: for a multi-repository workspace a generated top-level AGENTS.md lists each member's own instruction files by absolute path instead of merging them (unmeasured)
+- sources/repos/openai__codex.md: connector tool definitions stay out of the prompt; a tool_search tool ranks their metadata with BM25 and loads matches for the next model call (unmeasured)
+- sources/repos/openai__openai-agents-python.md: skills are listed only as an index of name, description and path; a load_skill tool materializes one on demand, and the rules forbid bulk-loading references or deep reference-chasing (unmeasured)
+- sources/repos/opendev-to__opendev.md: only core tools are sent with every call; the rest are listed by name and their schemas fetched through a search tool that ranks name matches over description matches (unmeasured)
+- sources/repos/oraios__serena.md: agent memory is plain Markdown files: only the name list is given up front, a core entry links to focused memories, and there is no search index or harness injection (unmeasured)
+- sources/repos/python__cpython.md: CPython's AGENTS.md is a pointer to its external AI-tools policy plus five short principles, the first being to ask whether the change is needed (unmeasured)
+- sources/repos/openai__openai-agents-python.md: deferred tools are grouped into small namespaces, ideally fewer than 10 functions, so a tool search loads only the needed subset of schemas (unmeasured)
+- sources/repos/reticlehq__reticle.md: repo study: agent-facing docs tell the agent to read a small llms.txt index first, which names the one page that answers, before any full dump (unmeasured)
+- sources/repos/se2p__pynguin.md: CLAUDE.md only points at AGENTS.md, and per-directory AGENTS.md files link to their parent and children (unmeasured)
+- sources/repos/skeeto__prospero.md: Prospero puts a MEMORY.md index, one line per memory, in the system prompt (first 200 lines and 25 KB); the agent reads a memory's file when its line bears on the task (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: description-optimization.md: front-load trigger words before the listing's ~1,536-character cut, fix over-triggering with specificity and named near-misses, not ALL-CAPS, and keep references one level deep (unmeasured)
+- sources/repos/vercel-labs__agent-browser.md: the MCP server lists 28 core tools and defers 14 behind a search tool, keeping the listed tool context at its old size (unmeasured)
+- sources/repos/vercel-labs__bash-tool.md: the skill tool's description lists only skill names and descriptions; a call returns that SKILL.md body and file list, and scripts then run through bash (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: the repo AGENTS.md is a task-to-files map and a change-type-to-validation table, preferring source references over duplicated instructions (unmeasured)
+- sources/repos/webpro-nl__knip.md: the instruction file points to topic guides read only when a task touches that area, such as plugins or the module graph (unmeasured)
+- sources/repos/yamadashy__repomix.md: a codebase can be emitted as a skill: a short SKILL.md with counts and a start-here table pointing to summary, line-counted tree and grep-able file contents (unmeasured)
+
+## History
+- 2026-11-18 c: demoted from idea small-always-loaded-layer: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

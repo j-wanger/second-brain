@@ -2,7 +2,7 @@
 name: Curating failures and adding a reference each helped; both helped more
 kind: finding
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: evidence+}
+  - {to: verbal-reflection-on-failure, as: evidence+}
 ---
 On 200 tasks: the base optimizer 82.8, curation only 84.2, success reference only 84.7, both 88.6.
 

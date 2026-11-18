@@ -2,7 +2,7 @@
 name: Sort repeated runs into persistent, mixed and cost contrasts before diagnosis
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Before the optimizer reads traces, split repeated runs of each task into persistent failures, mixed outcomes, and efficiency contrasts (all pass, cost differs).
 

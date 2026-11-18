@@ -4,7 +4,7 @@ dropped_why: "verifier b79, log 12168: a null on 10 requirements with one model 
 name: Model-rated requirement ambiguity did not predict oracle accuracy
 kind: finding
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: evidence+}
+  - {to: surface-unstated-cases-before-done, as: evidence+}
 ---
 A model's 1-5 ratings of each requirement's ambiguity and technicality showed no correlation with the accuracy of oracles written from it; every confidence interval included zero, on 10 requirements with no rater agreement check.
 

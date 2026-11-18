@@ -2,7 +2,7 @@
 name: Naming the check commands in the instruction file raised CI format passes
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Naming format and check commands plus one AGENTS.md line raised CI format-check passes from 5/16 to 12/16 (p = 0.016); a pinned formatter on PATH but not named reached 7/16.
 

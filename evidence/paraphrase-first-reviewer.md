@@ -2,7 +2,7 @@
 name: A reviewer paraphrases the document before judging it
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 A fresh-context reviewer first writes in its own words what the document proposes; a section it cannot paraphrase is a Blocker, and the author compares the paraphrase with the intent, counting a wrong paraphrase as a finding.
 

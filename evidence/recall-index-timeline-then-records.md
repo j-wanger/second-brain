@@ -2,7 +2,7 @@
 name: Recall in three steps, compact index, neighbours, then full records by ID
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Serve memory recall as three tools: a compact search index (about 50-100 tokens a hit), a timeline of a hit's neighbours, and full records fetched by ID (500-1,000 tokens each) only on request.
 

@@ -2,7 +2,7 @@
 name: A progressive-disclosure skill taught a model to defer instead of answer
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Given a progressive-disclosure SKILL.md alone, one model answered with a deferral on 6 of 8 tasks and scored 0.047, against 0.537 with no skill.
 

@@ -13,7 +13,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - approximate-toward-the-cheap-error
 - behaviour-coverage-against-intent
 - bind-check-to-hash
-- check-new-tests-for-flakiness
 - check-properties-over-the-trace
 - checker-sees-intent-not-code
 - completeness-query-before-work

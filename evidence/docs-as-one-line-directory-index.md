@@ -2,7 +2,7 @@
 name: Compress docs into a one-line directory index between markers
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Generate a one-line, pipe-delimited directory index of the docs into the always-loaded file, replacing the text between start and end markers so reruns are idempotent; 40 KB of docs became an 8 KB index with no reported loss.
 

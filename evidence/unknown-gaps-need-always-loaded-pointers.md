@@ -2,7 +2,7 @@
 name: "Knowledge the model does not know it lacks must be pointed to up front"
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 The model does not know its knowledge is stale, so it often does not fetch the update on request. Point to it from the always-loaded layer; the gain needs a gap the model does not know.
 

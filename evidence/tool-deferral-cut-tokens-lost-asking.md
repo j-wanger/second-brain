@@ -2,7 +2,7 @@
 name: Deferring tools cut tokens but the deferred ask tool went unused
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Deferring 19 of 27 tools behind a search bridge cut schema size 56% and tokens 7 to 23% per model, accuracy flat (0.923 against 0.916); structured asking fell from 18/18 to 7/18 once the ask tool was deferred.
 

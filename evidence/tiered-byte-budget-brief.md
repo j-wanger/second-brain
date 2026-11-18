@@ -2,7 +2,7 @@
 name: Pack the start brief by excerpt tiers within a byte budget
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Pack the session-start brief into a byte budget: every page first gets a 256-byte excerpt, leftover bytes deepen pages to 500-byte excerpts and then whole bodies, and pages that do not fit are listed by path.
 

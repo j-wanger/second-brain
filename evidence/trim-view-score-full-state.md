@@ -2,7 +2,7 @@
 name: Trim only the shown view of state, and score against the full state
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Show a bounded view of unbounded state: recent facts, proof-grade facts pinned, a one-line index, the rest pulled on demand. Trim only the view; score against the full state, so hiding a fact never makes restating it pay.
 

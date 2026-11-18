@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: deterministic-baseline-first, type: supports, why: the budget is enforced by code (via deterministic-memory-validator)}
   - {to: memory-timing-schedule, type: overlaps, why: "shared: preload vs fetch on request; differs: that one is the whole schedule axis, including never and on a trigger"}
+status: dropped
+demoted_to: small-always-loaded-layer
 ---
 Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.
 
@@ -279,3 +281,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 f-b162: verifier b162 (log 21473): unchanged-screenshot clause dropped from the agent-browser repo line: omitting an image path from one call's output is per-call output trimming, not the always-loaded layer; statement unchanged
 - 2026-11-18 c: summary-hides-the-gap demoted to finding summary-hides-the-gap, attached here (It is a measured result ('in one study LLM summaries drew fewer re-reads... than dropping content', mechanism 'untested') supporting small-always-loaded-layer's 'index and pointers, not content'.)
 - 2026-11-18 c: unknown-gaps-need-always-loaded-pointers demoted to finding unknown-gaps-need-always-loaded-pointers, attached here ('The model does not know its knowledge is stale, so it often does not fetch the update' is a case of the parent's stated limit 'works only if the agent reliably fetches it'; point-from-the-always-loaded-layer is the parent's own remedy.)
+- 2026-11-18 c: demoted to technique small-always-loaded-layer on keep-loaded-context-small: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

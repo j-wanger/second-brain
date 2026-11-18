@@ -2,7 +2,7 @@
 name: Prompt wording moved scores more than output format did
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 One constrained JSON setup scored 0.15 against prose 0.70 over one set of prompts, but 0.63 against 0.71 with another team's wording; across 9 wordings the spread reached 22.9 points.
 

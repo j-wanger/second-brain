@@ -2,7 +2,7 @@
 name: An installed but unmentioned memory server was almost never called
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 An MCP memory server installed but never mentioned in the prompt was called in 4 of 799 scored trials (0.5%), with no detectable pass change; when told, the same harnesses used it in 76% to 96% of trials.
 

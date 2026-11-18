@@ -2,7 +2,7 @@
 name: Asking a model to classify and clarify ambiguity often hurt
 kind: finding
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: evidence+}
+  - {to: surface-unstated-cases-before-done, as: evidence+}
 ---
 Model classify-then-clarify baselines (Vanilla Repair, ClarifyGPT-auto) often made Pass@1 worse or added 400-500% more text to the description.
 

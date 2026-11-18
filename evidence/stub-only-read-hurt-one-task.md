@@ -2,8 +2,8 @@
 name: Reading only the skill's contents page hurt one task
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 On one task, an agent that read the skill's linked reference scored 1.0 against 0.10 without skills; another read only the skill tables of contents and scored 0.45 against 0.85 without. One trial per arm.
 

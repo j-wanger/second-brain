@@ -2,7 +2,7 @@
 name: Oracle-picked summaries of linked earlier work raised five coding agents
 kind: finding
 attached_to:
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 Across five coding agents, a short summary of the truly linked earlier task raised resolution by 1-5 points and cut tokens and cost.
 

@@ -2,7 +2,7 @@
 name: "Consolidate accepted lessons into atomic heuristics with exact names"
 kind: technique
 attached_to:
-  - {to: practice-on-self-made-tasks, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Merge all accepted lessons in one model call into atomic, concrete, deduplicated heuristics that keep exact tool and parameter names.
 

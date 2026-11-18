@@ -10,6 +10,8 @@ hubs:
 relations:
   - {to: retry-only-on-the-cause, type: overlaps, why: "shared: classify a failure's cause before acting on it; differs: that idea decides whether to retry, this one what a reflective optimizer learns from"}
   - {to: self-correction-needs-external-signal, type: supports, why: "a failure from a broken judge or flaky environment is a wrong label the learner should not learn from"}
+status: dropped
+demoted_to: reflect-only-on-fixable-failures
 ---
 Applied to an optimizer that learns from failures: classify each failure's cause first, and reflect only on those the edited part could fix. Failures from the harness, environment, run-to-run noise or a broken judge waste rollouts and can mislead edits.
 
@@ -61,3 +63,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-18 f-b136: kunchenguid__backpass line removed (verifier b136, log 18717): the earlier note line already holds harness-caused mistakes kept out of memory
 - 2026-11-18 f-b137: langchain-ai__langmem gradient-optimizer line moved to verbal-reflection-on-failure (verifier b137, log 18781): the source does not classify failure causes, which this child adds
 - 2026-11-18 f-b137: langchain-ai__langmem classifier line removed (verifier b137, log 18782): localize-the-edit-site already holds the same classifier from the langmem note
+- 2026-11-18 c: demoted to technique reflect-only-on-fixable-failures on verbal-reflection-on-failure: owner accepted in chat 2026-11-18 (consolidation, governing-level test)

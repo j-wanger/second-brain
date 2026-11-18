@@ -2,7 +2,7 @@
 name: Label each paragraph and keep only core rules loaded
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Label each skill paragraph as core rule, background, example, template or redundant. Keep core rules in the loaded body; move deduplicated examples and templates and summarized background to on-demand files, each with a "when" clause; drop redundant text.
 

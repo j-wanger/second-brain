@@ -2,7 +2,7 @@
 name: "Model-amplified database tests were slightly flakier than existing ones"
 kind: finding
 attached_to:
-  - {to: check-new-tests-for-flakiness, as: evidence+}
+  - {to: flaky-results-mislead-agents, as: evidence+}
 ---
 Model-amplified tests for four database systems were flaky at 0.05% to 0.71% per system, slightly above the existing C++ baseline (HANA 0.07%, MySQL 0.61%).
 

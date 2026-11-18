@@ -2,7 +2,7 @@
 name: "Budget tool-description bytes as a ratchet"
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Cap each tool description at 2000 bytes and the total at a recorded figure plus slack; force a re-pin when the total falls 256 bytes below it, so freed bytes are banked. Per-flag detail goes to guides read on demand.
 

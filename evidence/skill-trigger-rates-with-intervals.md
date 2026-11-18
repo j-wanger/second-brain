@@ -2,7 +2,7 @@
 name: Measure skill triggering as fire and false-fire rates
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Run each labelled prompt repeatedly as a fresh one-turn session with only the skill tool, take the first skill called, and report fire and false-fire rates with Wilson 95% intervals and a matrix of intended against fired skill.
 

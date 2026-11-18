@@ -2,7 +2,7 @@
 name: Two meta-tools stand in for a large tool pool
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Expose only two tools: route, which takes a query naming the server and tool wanted and returns the top matching tools with their input schemas, and execute, which calls a tool route returned.
 

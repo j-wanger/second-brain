@@ -3,7 +3,7 @@ name: Lessons from exploration alone scored below no memory; validated solver le
 status: dropped
 kind: finding
 attached_to:
-  - {to: practice-on-self-made-tasks, as: evidence+}
+  - {to: verbal-reflection-on-failure, as: evidence+}
 ---
 In a cumulative AppWorld ablation, heuristics from exploration alone scored 35.7 mean success against 44.3 with no memory; drawing them from solver attempts added 15.8, and keeping each only after three straight successes added 4.5, reaching 59.0.
 

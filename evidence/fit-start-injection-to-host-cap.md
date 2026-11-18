@@ -2,7 +2,7 @@
 name: Fit the start injection under the host's silent cap by dropping whole items
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 When the host silently cuts injected text past a cap (10,000 characters for hook output), render the block, measure it, and drop whole items in fixed priority order until it fits.
 

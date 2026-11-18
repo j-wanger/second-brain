@@ -2,7 +2,7 @@
 name: With deferred tool definitions, tool servers added little to a subagent's start
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 When each tool server's full definitions load only on use, connecting the servers added about 15k tokens to a subagent's first request (121.5k against 106.2k without them); instruction files and the skills list made up most of the rest.
 

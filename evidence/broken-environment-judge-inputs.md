@@ -2,7 +2,7 @@
 name: Give an environment-fault judge the tool list and every error trace
 kind: technique
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 Ask a separate judge whether the environment was at fault, and feed it the agent's tool list and all error events with their tracebacks, not only the final outcome.
 

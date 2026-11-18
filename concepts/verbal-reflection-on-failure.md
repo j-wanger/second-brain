@@ -78,3 +78,5 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
 - 2026-11-18 f-b137: langmem gradient-optimizer line moved here from reflect-only-on-fixable-failures (verifier b137, log 18781), unchanged
+- 2026-11-18 c: practice-on-self-made-tasks demoted to technique practice-on-self-made-tasks, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-18 c: reflect-only-on-fixable-failures demoted to technique reflect-only-on-fixable-failures, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))

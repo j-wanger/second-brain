@@ -2,7 +2,7 @@
 name: Put a rollout id in the cache key to resample cached calls
 kind: technique
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 To draw fresh samples of a call behind a response cache, add a rollout id to the cache key, strip it before the provider call and set temperature non-zero; at temperature 0 the id changes nothing, so warn.
 

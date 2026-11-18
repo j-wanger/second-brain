@@ -2,7 +2,7 @@
 name: A failure-count curriculum did worse than no curation
 kind: finding
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: evidence+}
+  - {to: verbal-reflection-on-failure, as: evidence+}
 ---
 On a flaky task set, a numeric curriculum (+1 per failure, -k per success, drop above b) scored 62.5, below the plain optimizer at 66.2; cause-based curation scored 67.4 and the full method 70.2.
 

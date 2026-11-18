@@ -2,7 +2,7 @@
 name: Agents invoked their given skills 46% to 99% of the time
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Across model and harness configurations, agents given task skills invoked them in 46% to 99% of runs, and some failed runs did invoke the skill.
 

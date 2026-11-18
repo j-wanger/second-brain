@@ -2,7 +2,7 @@
 name: Repair a spec by contrasting the chosen program with rejected ones
 kind: technique
 attached_to:
-  - {to: find-ambiguity-by-divergent-readings, as: technique}
+  - {to: surface-unstated-cases-before-done, as: technique}
 ---
 Show the model the selected program and up to 5 rejected programs, each with an input where they diverge. It names the ambiguous span, then writes a minimal rewrite admitting only the selected behaviour.
 

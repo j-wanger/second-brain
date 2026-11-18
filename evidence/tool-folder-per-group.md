@@ -2,7 +2,7 @@
 name: Offload tools as one folder per group, not a flat index
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Offload tool descriptions as one folder per group, such as per tool server, rather than a flat tool-search index, so a group's tools read as a unit searchable with rg or jq.
 

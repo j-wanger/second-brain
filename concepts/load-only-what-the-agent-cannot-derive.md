@@ -8,7 +8,7 @@ parent: keep-loaded-context-small
 hubs:
   - {hub: context-budget, role: primary}
 relations:
-  - {to: small-always-loaded-layer, type: overlaps, why: "shared: loaded text gains only where the agent cannot close the gap itself; differs: that one is stale training knowledge, this one is facts the repo does or does not show"}
+  - {to: keep-loaded-context-small, type: overlaps, why: "shared: loaded text gains only where the agent cannot close the gap itself; differs: that one is stale training knowledge, this one is facts the repo does or does not show"}
 ---
 Applied to instruction files: expect gains only from what the agent cannot derive from the repo, such as a convention the code does not show. Facts it can find by reading at most save turns.
 

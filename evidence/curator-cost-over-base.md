@@ -2,7 +2,7 @@
 name: Failure curation cost about a third more than the base optimizer
 kind: finding
 attached_to:
-  - {to: reflect-only-on-fixable-failures, as: evidence-}
+  - {to: verbal-reflection-on-failure, as: evidence-}
 ---
 The efficient curated variant cost about 1.31x the base optimizer on one benchmark ($777 vs $594).
 

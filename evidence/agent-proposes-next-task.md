@@ -2,7 +2,7 @@
 name: The agent proposes its next task from what it has completed and failed
 kind: technique
 attached_to:
-  - {to: practice-on-self-made-tasks, as: technique}
+  - {to: verbal-reflection-on-failure, as: technique}
 ---
 A model proposes the next task from the agent's current state plus lists of completed and failed tasks, with a cheaper model asking and answering questions to add context.
 

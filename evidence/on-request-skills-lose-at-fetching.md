@@ -2,7 +2,7 @@
 name: "On-request skills lose at fetching, not at following"
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence-}
+  - {to: keep-loaded-context-small, as: evidence-}
   - {to: separate-retrieval-from-use, as: evidence+}
 ---
 Preloading a skill's full text raised how often agents triggered it, mostly for weak triggerers, but left skill use after triggering almost unchanged; going from 1 to 10 available skills lowered scores mostly through no skill call at all.

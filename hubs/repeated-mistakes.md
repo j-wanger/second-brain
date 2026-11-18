@@ -19,14 +19,12 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - instruction-fights-the-weights
 - keep-failed-outputs-out-of-the-cache
 - match-instruction-form-to-failure
-- practice-on-self-made-tasks
 - vary-repeated-context
 - verbal-reflection-on-failure
 
 ## Also relevant
 - checks-judged-by-action
 - lesson-states-the-class-not-the-case
-- reflect-only-on-fixable-failures
 - restraint-needs-a-missing-permission
 - self-correction-needs-external-signal
 

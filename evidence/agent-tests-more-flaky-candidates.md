@@ -2,7 +2,7 @@
 name: Agent-written tests held more static flakiness candidates
 kind: finding
 attached_to:
-  - {to: check-new-tests-for-flakiness, as: evidence+}
+  - {to: flaky-results-mislead-agents, as: evidence+}
 ---
 The static flakiness-candidate rate was 0.41-0.44 for agent-written test files against 0.30 for human ones, driven by non-determinism (5.2% against 3.1%) and file I/O.
 

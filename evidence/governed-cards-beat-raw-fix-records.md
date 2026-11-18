@@ -3,7 +3,7 @@ name: Governed experience cards beat raw fix records as agent memory
 kind: finding
 attached_to:
   - {to: raw-value-summary-key, as: evidence-}
-  - {to: memory-can-raise-task-outcomes, as: evidence+}
+  - {to: ablation-ladder, as: evidence+}
 ---
 As memory for a coding agent, curated, de-identified experience cards beat raw pull request and patch records, which gave inconsistent gains.
 

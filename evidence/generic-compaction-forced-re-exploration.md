@@ -2,7 +2,7 @@
 name: Generic summaries lost read files; agents re-explored
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Generic compaction summaries lost file contents agents had read; in one run 91% of sampled agents (63/72) re-explored into the 100-step limit. A summary quoting file:line raised re-explore coverage from 40% to 57% on a 9-segment replay.
 

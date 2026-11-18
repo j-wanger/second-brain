@@ -2,7 +2,7 @@
 name: Wrong-but-submitted outcomes repeated across runs of the same task
 kind: finding
 attached_to:
-  - {to: vary-noise-sources-across-repeats, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 Over 5 runs per task, every run submitted and none resolved on 19 of 50 tasks for GPT-5 and 33 of 50 for Llama 4; per-task outcomes were nearly always 0/5 or 5/5.
 

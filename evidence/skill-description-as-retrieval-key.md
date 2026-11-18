@@ -2,7 +2,7 @@
 name: Store learned memories as skills whose description names the situation
 kind: technique
 attached_to:
-  - {to: small-always-loaded-layer, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Write each learned strategy or lesson as a skill file; the harness lists only names and descriptions and the agent opens what fits, so the description is the retrieval key and names the situation, not the solution.
 

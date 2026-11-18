@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:
-  - {to: small-always-loaded-layer, type: overlaps, why: "shared: preload vs fetch on request; differs: this is the whole schedule axis, including never and on a trigger"}
+  - {to: keep-loaded-context-small, type: overlaps, why: "shared: preload vs fetch on request; differs: this is the whole schedule axis, including never and on a trigger"}
   - {to: memory-index-retrieve-read, type: supports, why: timing is a choice at each operation}
   - {to: retrieve-by-current-step, type: overlaps, why: "shared: memory acts on a trigger; differs: that idea also sets the key, the current step"}
 ---

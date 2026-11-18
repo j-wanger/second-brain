@@ -39,3 +39,4 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - 2026-11-17 b76: refined with the UI flaky tests study; statement unchanged
 - 2026-11-17 b91: Implementations line from dd-trace-js
 - 2026-11-18 b160: Implementations line from the trailofbits necessist repo study; statement unchanged
+- 2026-11-18 c: check-new-tests-for-flakiness demoted to technique check-new-tests-for-flakiness, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
