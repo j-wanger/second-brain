@@ -436,7 +436,7 @@ function renderSheet() {
       ${hs === 'agreed' && n.signed && !STATE[skey(n)] ? '' : stateBox(n)}
       <h3>Ideas (${ideas.length})</h3><ul>${tops.map(tree).join('')}</ul>
       ${second.length ? `<h3>Also relevant</h3><ul>${second.map(x => `<li>${link(x.id)}</li>`).join('')}</ul>` : ''}
-      ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
+      ${(n.history || []).length ? `<details><summary>History (${n.hist_total ? 'last 3 of ' + n.hist_total : n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   } else if (n.type === 'project') {
     const fs = nodes.filter(x => x.type === 'feature' && x.project === n.label);
     const ap = nodes.filter(x => (x.applies || []).some(a => a.project === n.label));
@@ -449,7 +449,7 @@ function renderSheet() {
       <ul><li>Project: ${link('p:' + n.project)}</li></ul>
       <h3>Governed by</h3><ul class="gov">${(n.gov || []).map(g => `<li><span class="chip gov-${esc(g.status)}">${esc(g.status)}</span> ${link('c:' + g.concept)}<span class="how">${esc(g.how || '')}</span><span class="how">${g.checkKind === 'none' ? 'No check yet.' : `Check: ${esc(g.check)} ${g.checkKind === 'code' ? '(runs as code)' : '(a claim, not verified by code)'}`}</span></li>`).join('') || '<li class="empty">No signed-off idea governs this feature.</li>'}</ul>
       ${(n.impl || []).length ? `<h3>Implemented in</h3><ul>${n.impl.map(l => `<li><code>${esc(l)}</code></li>`).join('')}</ul>` : ''}
-      ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
+      ${(n.history || []).length ? `<details><summary>History (${n.hist_total ? 'last 3 of ' + n.hist_total : n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   } else if (n.type === 'source') {
     const users = [...nbr.get(n.id)].map(id => nodeById.get(id)).filter(Boolean);
     h = `<div class="chips"><span class="chip">Source · ${esc(n.kind || '')}</span>${n.published ? `<span class="chip">${esc(n.published)}</span>` : ''}</div><h2>${esc(n.label)}</h2>
@@ -476,9 +476,9 @@ function renderSheet() {
       ${(n.attachedTo || []).length ? `<h3>Attached to</h3><ul>${n.attachedTo.map(a => `<li>${a.as === 'evidence+' ? 'Evidence for' : a.as === 'evidence-' ? 'Evidence against' : 'Technique under'} ${link('c:' + a.to)}</li>`).join('')}</ul>` : ''}
       ${under.length ? `<h3>Evidence and techniques</h3><ul>${under.map(u => `<li>${u.as === 'evidence+' ? '+ ' : u.as === 'evidence-' ? '− ' : '· '}${link(u.id)}</li>`).join('')}</ul>` : ''}
       ${(n.impl || []).length ? `<h3>Implementations</h3><ul>${n.impl.filter(l => !/^child:/.test(l)).map(l => `<li>${implLine(l)}</li>`).join('')}</ul>` : ''}
-      ${(n.verify || []).length ? `<h3>Verifier</h3><ul>${n.verify.map(v => `<li><b>${esc(v.verdict)}</b>${v.failure ? ' (' + esc(v.failure) + ')' : ''} on ${esc(v.action)} in ${esc(v.batch)}: ${esc(v.why || '')}${v.should_be ? ' Should be: ' + esc(v.should_be) : ''}</li>`).join('')}</ul>` : ''}
+      ${(n.verify || []).length || n.vcorrect ? `<h3>Verifier</h3>${n.vcorrect ? `<p>${n.vcorrect} decision${n.vcorrect > 1 ? 's' : ''} judged correct.</p>` : ''}<ul>${n.verify.map(v => `<li><b>${esc(v.verdict)}</b>${v.failure ? ' (' + esc(v.failure) + ')' : ''} on ${esc(v.action)} in ${esc(v.batch)}: ${esc(v.why || '')}${v.should_be ? ' Should be: ' + esc(v.should_be) : ''}</li>`).join('')}</ul>` : ''}
       ${n.intentWhy ? `<h3>Intent check</h3><p class="empty">${esc(n.intentWhy)}${n.framing ? ' ' + esc(n.framing) : ''}</p>` : ''}
-      ${(n.history || []).length ? `<details><summary>History (${n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
+      ${(n.history || []).length ? `<details><summary>History (${n.hist_total ? 'last 3 of ' + n.hist_total : n.history.length})</summary><ul>${n.history.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}`;
   }
   el.innerHTML = '<button class="tomap" type="button">↑ Back to map</button>' + h; bindSheet(el);
 }

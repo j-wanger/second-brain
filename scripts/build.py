@@ -63,6 +63,12 @@ for n in nodes.values():
     if not vs: continue
     last = vs[-1]
     n['vstate'] = None if last['verdict'] == 'correct' else 'fixed' if (n.get('slug'), last.get('batch')) in fixed else last['verdict']
+    # page size: keep wrong/unclear verdicts in full, count the correct ones
+    n['vcorrect'] = sum(1 for v in vs if v.get('verdict') == 'correct')
+    n['verify'] = [v for v in vs if v.get('verdict') != 'correct']
+for n in nodes.values():  # page size: the last 3 History lines; the full history is in the store file
+    h = n.get('history') or []
+    if len(h) > 3: n['hist_total'] = len(h); n['history'] = h[-3:]
 srcs = set()
 for n in list(nodes.values()):
     for s in n.get('sources', []): srcs.add(s)
@@ -155,6 +161,6 @@ data = {'built': __import__('datetime').date.today().isoformat(), 'nodes': list(
 os.makedirs(P('site'), exist_ok=True)
 json.dump(data, open(P('site/graph.json'), 'w'))
 tpl = open(P('site/template.html')).read()
-open(P('site/index.html'), 'w').write(tpl.replace('/*__DATA__*/null', json.dumps(data).replace('</', '<\\/')))
+open(P('site/index.html'), 'w').write(tpl.replace('/*__DATA__*/null', json.dumps(data, separators=(',', ':')).replace('</', '<\\/')))
 print(f"nodes {len(nodes)} ({collections.Counter(n['type'] for n in nodes.values())}), edges {len(edges)}, clusters {len(clusters)}")
 for c in clusters: print(f"  cluster {c['id']}: {c['size']} nodes, center {nodes[c['center']]['label'][:50]!r}, hubs {c['hubs']}")
