@@ -99,6 +99,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/open-compass__AgentCompass.md: contributor rules put network, filesystem, resource and secret boundaries in the runtime or environment, not prompts, and keep the harness toolchain off the agent's PATH (unmeasured)
 - sources/repos/openai__openai-agents-python.md: choosing which tools an agent sees cannot authorize a model-chosen argument or resource; enforce that inside the tool or with tool guardrails and approvals (unmeasured)
 - sources/repos/openqodex__openqodex.md: the calling agent's skill only tells it never to set the skip switch, which belongs to the developer, so that switch is held by an instruction (the case to avoid, unmeasured)
+- sources/repos/vercel-labs__agent-browser.md: MCP tool calls that carry their own global flags, such as --allowed-domains in a selector, are rejected, since such an argument could override the server's allowlist (unmeasured)
+- sources/repos/vercel-labs__bash-tool.md: a host-supplied before-call hook can rewrite or block the agent's command before it runs, and an after-call hook can reshape the result before the model sees it (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -276,3 +278,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 f-b148: verifier b148 (log 19835): parcadei__Continuous-Claude-v3 line removed; a stop hook documented as blocking that always continues is a setting with no effect, check-a-setting-by-its-effect's case, not an irreversible-action boundary; that file's counted body is full (an 8th counted line overruns 250 words), so the line is held for an owner ruling (precedent f-b122); statement unchanged
 - 2026-11-18 b156: outside-root-path-becomes-ask-with-hint (technique) attached from the Prospero repo study; statement unchanged
 - 2026-11-18 b156: wrong-writes-dominated-guarded-rollouts-passed-more (evidence+) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
+- 2026-11-18 b162: refined with the bash-tool repo study; statement unchanged

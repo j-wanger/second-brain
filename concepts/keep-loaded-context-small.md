@@ -106,6 +106,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/qybaihe__mu.md: .pi/skills/agent-experience.md; every tool description and prompt line is paid in every request, so rare tools are found on demand; fewer characters count only if the model does not then re-read more (unmeasured)
 - sources/repos/simple-agent-lab__RSIHub.md: trace analysis clips each trace field to 1200 characters with a marker naming how many were cut before the mutator reads it (unmeasured)
 - sources/repos/sourcegraph__CodeScaleBench.md: the agent instructions file is a small router whose default load is itself plus one skill plus one doc, never broad catalogs unless required (unmeasured)
+- sources/repos/vincentkoc__tokenjuice.md: a hook that only adds a compacted summary beside the original tool result keeps the original, so it saves no tokens; compaction must replace the result or rewrite the command (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -350,3 +351,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged
 - 2026-11-18 f-b152: verifier b152 (log 20262): the same repository's same claim is already cited on this item: notes/items/gh-resharma-contextcov.md already records the per-segment model rewrite as an untested smaller form; reSHARMA__ContextCov line removed; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged

@@ -132,6 +132,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: an executor's or QA's self-report without command, exit code and log path is not evidence; unchecked items go on a not-verified list (unmeasured)
 - sources/repos/smol-machines__smolvm.md: over the sandbox's local API a failed guest command still returns HTTP 200 with exitCode in the body, and an early upload returned 200 for a file then unreadable; assert the exit code, not the status
 - sources/repos/stanfordnlp__dspy.md: a release-notes skill treats PR titles as an index, not evidence for behavioural claims; it reads PR bodies, code, tests and docs at the target revision (unmeasured)
+- sources/repos/veriker__admit-only-what-rederives.md: reads, executions and which convention landed are counted from tool calls and by re-executing every candidate module; self-reports were ignored and lied in both directions
+- sources/repos/veriker__relyable.md: a skill, note or verdict is usable only if re-running it reproduces; whatever cannot be re-derived is dropped, never passed on as a weak signal (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -370,3 +373,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b157: Implementations line from the smolvm repo study; statement unchanged
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20373): a paper and its own repo is not a second source (verifier precedent, f-b144); the idea already holds the Sauron verifier's state-is-truth, never-award-on-claim rule; rsanayei__Sauron line removed; statement unchanged
+- 2026-11-18 b162: refined with a second admit-only-what-rederives note; statement unchanged
+- 2026-11-18 b162: refined with the relyable repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged

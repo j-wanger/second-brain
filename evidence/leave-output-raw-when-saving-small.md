@@ -8,6 +8,8 @@ Keep a tool result raw unless compaction saves enough: one compactor's generic f
 
 ## Sources
 - notes/items/gh-vincentkoc-tokenjuice.md: tokenjuice src/core/integrations/rewrite-policy.ts; thresholds chosen, not tuned on tasks (unmeasured)
+- sources/repos/vincentkoc__tokenjuice.md: rewrite-policy.ts: generic-weak-compaction below 120 saved characters or above a 0.75 ratio
 
 ## History
 - 2026-11-17 b83: created from tokenjuice
+- 2026-11-18 b162: Sources line from a second tokenjuice note; statement unchanged

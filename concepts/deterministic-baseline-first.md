@@ -96,6 +96,9 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/suzgunmirac__dynamic-cheatsheet.md: when the model ends a code block with a trigger phrase, the harness runs it with a 3 s timeout and feeds the result back, up to a depth cap with a last-round warning (unmeasured)
 - sources/repos/tanjalshukla__HedwigCLI.md: a paid adversarial-review call runs only on cheap triggers (new file, security-sensitive path, blast radius 4 or more, diff 80 or more lines); otherwise its score stays a neutral 0.5 (unmeasured)
 - sources/repos/pnpm__pnpm.md: an agent keeps its PR in draft until CI and its own review are clean, since bot reviewers run only on ready PRs and each miss there burns a review round (unmeasured)
+- sources/repos/vincentkoc__tokenjuice.md: the spec prefers deterministic reducers over vague summaries for tool output and keeps raw output recoverable and inspectable (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: before the dependency-upgrade agent runs, a script computes the upstream CLI-help diff into a report and a boolean; the agent acts on the report only when the boolean is true (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: the CI agent prompt forbids background processes and sleep or ps polling, since each poll costs a model round-trip; long commands block in the foreground with a 30-minute timeout (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -326,3 +329,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b158: HedwigCLI review-gating line added; statement unchanged
 - 2026-11-18 f-fix-b151: verifier fix-b151 (log 20626): the source says each miss burns a review round, not a paid one; 'paid' removed from the pnpm__pnpm line; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study (no polling); statement unchanged

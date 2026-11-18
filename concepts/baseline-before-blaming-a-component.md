@@ -13,6 +13,8 @@ Applied to failures after adding a component, such as a sandbox or runtime: reru
 
 ## Implementations
 - sources/repos/google__gvisor.md: Tencent's failure triage runs each test under runc and runsc in parallel, filters failures not specific to gVisor, then has a model write root-cause reports that humans review (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: the reproduction agent also runs a control case with the trigger removed or changed, to rule out an unrelated failure, then stops after one clear reproduction (unmeasured)
 
 ## History
 - 2026-11-17 b129: created from the gVisor repo study; ablation-ladder attributes gains, while this attributes failures against a baseline's background rate
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged

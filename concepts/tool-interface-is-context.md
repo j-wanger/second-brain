@@ -82,6 +82,9 @@ A tool's name, description, parameters, output and error text are context the ag
 - sources/repos/skillberry-ai__cap-evolve.md: docs/MEASUREMENT_FINDINGS.md argues that for agents graded on end state the highest-yield audit is tool-surface fidelity: self-describing outputs, unambiguous arguments, delivered text equal to authored text; a defect's incidence does not predict its impact (unmeasured)
 - sources/repos/stanford-iris-lab__meta-harness-tbench2-artifact.md: the command tool's description itself carries operating rules: set a short duration, never wait longer than 60 seconds, poll for intermediate status (unmeasured)
 - sources/repos/surge-ai__handbook.md: the harness lifts a 50K-character tool-result truncation to 1,000,000 characters so long PDFs and sheets survive, leaving overflow to a summarizing condenser (unmeasured)
+- sources/repos/vercel-labs__durable-harness.md: the shell tool's description says where commands run and that a cut-off command may have partly run, matching the recovery semantics (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: shipped agent guidance points at version-matched docs installed with the package and separates look-alike commands agents confuse (vp dev versus vp run dev) (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: in non-interactive mode a missing-argument error prints the full table of valid choices, so an agent can pick one and retry without a separate list command (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -173,3 +176,6 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 b157: refined with the meta-harness Terminal-Bench 2 artifact repo study; statement unchanged
 - 2026-11-18 b158: overlaps relation to controlled-language-for-agent-read-text added; statement unchanged
 - 2026-11-18 b158: HANDBOOK.md truncation-cap line added; statement unchanged
+- 2026-11-18 b162: refined with the durable-harness repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study (error text); statement unchanged

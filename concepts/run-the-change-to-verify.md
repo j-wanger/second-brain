@@ -29,6 +29,7 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - sources/repos/eous__turnstone-memory.md: before accepting a review finding reasoned from reading, probe the real path and ask what the probe would show if the bug did not exist; a reviewer's fix is a draft to test (unmeasured)
 - sources/repos/gastownhall__beads.md: contributor rules for agents require evidence that a change works end to end, since passing unit tests alone is not evidence (unmeasured)
 - sources/repos/nrwl__nx.md: an agent-driven dependency migration ends by default with a final check that the touched projects still lint, build and pass unit tests (unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: the fix agent may return fixed only when the original reproduction, a regression test and relevant checks pass, and must leave only intended changes, since the action stages every changed file (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
@@ -57,3 +58,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
 - 2026-11-18 b144: refined with the Nx repo; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged

@@ -68,6 +68,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/reticlehq__reticle.md: repo study: the negative control scores the same transcript against a clean build as a false alarm, the noise floor is the observed spread within an arm, and fewer than two runs report inconclusive
 - sources/repos/safety-research__impossiblebench.md: a porting bug kept agents from modifying tests on one split regardless of the test-access setting, silently voiding that condition until a user reported it (the case to avoid)
 - sources/repos/scaleapi__lhaw.md: when the simulated user's model call fails every retry, it tells the agent to proceed with a reasonable default, so an infrastructure failure becomes a user answer inside the measured trial (the case to avoid, unmeasured)
+- sources/repos/voidzero-dev__vite-plus.md: a release skill resumes by auditing state from the earliest unfinished step, and checks its notes by diffing PR numbers, since a count hides one missing entry offset by one extra (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -299,3 +300,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b156: starved-eval-reported-confident-zero and simulated-user-quits-early-caps-score (evidence+) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 f-b151: verifier b151 (log 20195): the clause on running compared agents at the same concurrency and time is about fair comparison conditions, not a silently failing grader; dropped from the qybaihe__mu line; statement unchanged
 - 2026-11-18 f-b154: Implementations line from the LHAW repo study, replacing the dropped technique simulator-retries-fit-tool-timeout (verifier b154, log 20495); statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged

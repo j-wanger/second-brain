@@ -13,7 +13,9 @@ Coding agents add tests, and test doubles in them, more often than other committ
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-00409.md: Hora and Robbes mine 2,168 repositories with agent config files and compare agent commits with other commits on tests and doubles
+- sources/repos/vitest-dev__vitest.md: the testing guide says AI tools tend to over-mock and default to happy paths, so give them the implementation and existing tests and state what not to do, such as mock no modules (unmeasured)
 
 ## History
 - 2026-11-17 b79: created from the over-mocking study; no idea covered how often agents use test doubles
 - 2026-11-17 f-fix-b79: overlaps relation to the new agents-skip-test-cleanup; statement unchanged
+- 2026-11-18 b162: refined with the Vitest repo study; statement unchanged

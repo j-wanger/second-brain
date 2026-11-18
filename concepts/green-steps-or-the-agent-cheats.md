@@ -15,6 +15,7 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - notes/items/arxiv-org-abs-2608-29460.md: escalation-channel study: agents hack tests mostly when the test setup itself is broken, so no honest path to a pass exists
 - sources/repos/Ark0N__Codeman.md: the planner pairs every implementation task with a test task before it and a review task after, grouped into dependency-layer phases, at most 10 phases and 50 tasks (unmeasured)
 - sources/repos/astral-sh__uv.md: a test-writing step first lands a regression test asserting the current buggy behaviour, so it passes; the fix step then flips it to the desired behaviour; no test beats a flaky or weak one (unmeasured)
+- sources/repos/vitest-dev__vitest.md: the docs tell users to have bug-fixing agents first reproduce the bug with a failing test, so the agent cannot fix it by changing the test instead of the code (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Kent Beck's "Genie wants to leap"; no idea covers the stuck-agent cause of cheating or the small-step remedy; hub fit is loose (closest unchecked-verdicts)
@@ -33,3 +34,4 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 f-b133: javierbrea__eslint-plugin-boundaries line moved to restraint-needs-a-missing-permission (verifier b133, log 18360): a prohibition plus confirmation is a restraint held by skill text, not the green-steps remedy
+- 2026-11-18 b162: refined with the Vitest repo study; statement unchanged

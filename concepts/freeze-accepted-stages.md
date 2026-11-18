@@ -24,6 +24,8 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - sources/repos/Greenfuze__Spade.md: each phase's store is validated after the run and only that phase retries, up to 10 times, with the errors appended (unmeasured)
 - sources/repos/itsallcode__openfasttrace.md: each reverse-engineering phase runs its trace with an artifact-type whitelist, so it checks only that phase's links and later-phase gaps do not fail it (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: when only scoring failed, a retry restores the saved agent result and reruns scoring alone, so inference is not repeated (unmeasured)
+- sources/repos/veriker__admit-only-what-rederives.md: run_pipe.py generates each stage given only the stages already admitted, re-derives it on held-out inputs, rejects bare until admit or sub-budget, then freezes it
+- sources/repos/voidzero-dev__vite-plus.md: bug triage runs reproduce, diagnose, verify and fix as separate stages appending to one report; each is barred from the next one's work, and fix runs only when earlier stages support it (unmeasured)
 
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
@@ -42,3 +44,5 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-17 f-b118: AHE repo freeze line removed (verifier b118: the same freeze is stored as freeze-state-after-final-check from this repository); statement unchanged
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
+- 2026-11-18 b162: refined with a second admit-only-what-rederives note; statement unchanged
+- 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
