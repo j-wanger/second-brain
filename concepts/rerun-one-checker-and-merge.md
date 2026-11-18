@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: union-of-checkers-catches-more, type: overlaps, why: "shared: combining finders that miss different cases catches more; differs: here the finders are reruns of one checker on the same input, not checkers built by different methods"}
 ---
-For a model-based checker, such as a reviewer or security auditor, the coverage gain from reruns ships without a selector: findings from repeated runs on the same input can simply be merged.
+For a model-based checker, such as a reviewer or security auditor, the coverage gain from reruns ships without a selector: findings from repeated runs on the same input can be merged, though merging also adds false alarms.
 
 ## Implementations
 - sources/repos/cloudflare__security-audit-skill.md: runs on the same repository are treated as additive; later runs reuse prior ledgers and findings to target gaps (unmeasured)
@@ -18,3 +18,4 @@ For a model-based checker, such as a reviewer or security auditor, the coverage 
 - 2026-11-17 b119: created from the security-audit-skill repo study; union-of-checkers-catches-more covers differently built checkers, and verifier b45 ruled reruns of one skill outside it
 - 2026-11-17 f-b119: verifier b119 (log 16672): made a child of coverage-then-selection (the general case: more samples raise coverage) and reworded to say only what it adds, that a checker's findings need no selection; the roughly-half report moved to the finding one-audit-run-found-half
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
+- 2026-11-18 b166: statement reworded: merging verifier runs raised false alarms (merging-verifier-runs-added-false-alarms, evidence-), so "simply" no longer holds as settled
