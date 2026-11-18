@@ -71,6 +71,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/harbor-framework__harbor.md: rewardkit samples a judge several times, takes each criterion's median, reports agreement as one minus mean absolute deviation, drops errored samples and records timeouts as 0.0 with an error (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a security-review skill marks confidence confirmed only when the code path was traced or reproduced, and must state each in-scope area it could not settle rather than imply it is clean (unmeasured)
 - sources/repos/jisuzzzz__haechi.md: the repo study's hooks/rules.md reports implemented work lacking proof as implemented but unverified, and says stopping is not success (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: a fresh-context reviewer that cannot read a required file reports an incomplete review instead of a verdict (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -215,3 +216,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b133: skipped-canary-showed-green (evidence+) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 b134: Implementations line from the haechi repo study; statement unchanged
+- 2026-11-17 f-b129: Implementations line from the Elephant-Goldfish repo study (verifier b129, missed item 2); statement unchanged

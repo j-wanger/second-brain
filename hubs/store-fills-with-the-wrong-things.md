@@ -9,6 +9,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 ## Ideas
 - capture-now-organize-later
 - checks-judged-by-action
+- dedupe-memory-at-write
 - exceptions-retire-by-check
 - gate-writes-by-expected-lifespan
 - learned-context-states-facts-not-advice
@@ -19,6 +20,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - record-why-each-instruction-exists
 - rule-scope-names-where-not-to-fire
 - skill-file-smells-persist
+- write-skills-as-directives
 
 ## Also relevant
 - induce-routines-from-successes

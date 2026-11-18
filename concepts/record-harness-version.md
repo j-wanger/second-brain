@@ -57,6 +57,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/eth-sri__testsuitebench.md: run_agents.sh gives every agent CLI identical task inputs, CPU limits, evaluator flags and layout, and each phase keeps a complete trajectory (unmeasured)
 - sources/repos/iSEngLab__TEBench.md: one prompt shared by every compared agent framework, deliberately not varied by commit type, with forbidden edits and stop conditions, so frameworks differ only in harness (unmeasured)
 - sources/repos/jameskomo__config-drift-checker.md: repo study: a pinned track (fixed model id and harness version) gates PRs and holds the baseline, apart from a canary track on the alias model and latest harness; every report stamps both (unmeasured)
+- sources/repos/gastownhall__beads.md: each agent commit records runtime, model and reasoning effort in a signature, with unknown-model rather than a guessed name (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -186,3 +187,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b132: refined with the TEBench repository; backbone-outweighed-framework-on-test-identification (evidence+) attached; statement unchanged
 - 2026-11-17 b133: same-open-model-differed-by-host (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-17 b133: refined with the config-drift-checker repo study; statement unchanged
+- 2026-11-17 f-b127: Implementations line from the beads repo study, moved from human-authors-agent-commits (verifier b127, log 17657); statement unchanged

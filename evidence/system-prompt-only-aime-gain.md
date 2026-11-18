@@ -2,7 +2,7 @@
 name: Optimizing only the system prompt raised AIME accuracy
 kind: finding
 attached_to:
-  - {to: improve-scaffold-before-weights, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Optimizing only the system prompt on AIME 2022-2024 raised gpt-4.1-mini on AIME 2025 from 46.67% to 60.00%; one run on a small test set.
 
@@ -11,3 +11,4 @@ Optimizing only the system prompt on AIME 2022-2024 raised gpt-4.1-mini on AIME 
 
 ## History
 - 2026-11-17 b127: created from the GEPA repo study
+- 2026-11-17 f-b127: moved from improve-scaffold-before-weights to search-from-an-archive (verifier b127, log 17690): no weight-edit arm, so it says nothing about scaffold versus weight edits; GEPA's Pareto-front search is where its scaffold-search gain sits

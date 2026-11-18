@@ -15,3 +15,4 @@ Grade with three judges from model families other than the model under test, dec
 - 2026-11-16 b37: created from the raw LLM code review benchmark
 - 2026-11-17 b127: Sources line from the Memora repo study; statement unchanged
 - 2026-11-17 b133: Sources line from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-17 f-b127: Memora Sources line removed (verifier b127, log 17674): its judges share families with the tested models and it votes over valid results only; moved to its own technique judge-panel-majority-per-subquestion

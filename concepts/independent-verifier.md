@@ -284,3 +284,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b132: practice-judge-rejected-more-than-it-passed-wrongly (evidence+) attached from the DAEDALUS repository; statement unchanged
 - 2026-11-17 b132: refuse-self-judge-before-spend (technique) attached from the dokimi repository; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
+- 2026-11-17 f-b129: duplicate google__elephant-goldfish-model line removed (verifier b129, log 17905): a second study of one repository is not a second source; the idea already holds this repository's fresh reviewers that see only the document and a reading list; the link-approval detail does not bear on maker and judge being different
+- 2026-11-17 f-b130: Harbor reward-file line moved to records-out-of-the-agents-reach (verifier b130, log 17961), which states exactly this failure and fix

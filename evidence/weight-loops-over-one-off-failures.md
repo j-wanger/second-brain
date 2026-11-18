@@ -2,7 +2,7 @@
 name: Weight repeated error loops above one-off failures
 kind: technique
 attached_to:
-  - {to: error-analysis-before-evaluators, as: technique}
+  - {to: learn-the-fix-not-the-failure, as: technique}
 ---
 When mining failed sessions for corrections, detect error loops and re-fetch loops (collapse command variants, count repeats) and weight them above one-off failures.
 
@@ -13,3 +13,4 @@ When mining failed sessions for corrections, detect error loops and re-fetch loo
 ## History
 - 2026-11-16 b60: created from the Headroom repo study
 - 2026-11-17 b130: Sources line from the headroom repo study
+- 2026-11-17 f-b130: moved from error-analysis-before-evaluators to the new idea learn-the-fix-not-the-failure (verifier b130, log 17994): mining session fixes into instruction lines is not reading traces before building evaluators

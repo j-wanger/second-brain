@@ -11,3 +11,4 @@ On Memora weekly recall, memory agents A-Mem (71.82) and LangMem (71.16) beat fu
 
 ## History
 - 2026-11-17 b127: created from the Memora repo study; no conflicts line with memory-trades-accuracy-for-cost, whose claim holds only when history fits the window, which here it did not
+- 2026-11-17 f-b127: limit attached beside it (verifier b127, log 17671): on the same table's recommending columns full-context LLMs beat the memory agents (full-context-beat-memory-agents-on-recommending), so the gain is task-dependent

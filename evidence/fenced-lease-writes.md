@@ -17,3 +17,4 @@ A worker claims an agent with a renewed lease, and every write checks the claim'
 - 2026-11-17 b71: Sources line from mergetrain
 - 2026-11-17 b127: Sources line from the beads repo study; statement unchanged
 - 2026-11-17 b134: Sources line from the Optio repo study
+- 2026-11-17 f-b127: beads Sources line removed (verifier b127, log 17645): beads shows a CAS claim with a heartbeat lease but never fences later writes by the lease; moved to its own technique cas-claim-with-heartbeat-lease

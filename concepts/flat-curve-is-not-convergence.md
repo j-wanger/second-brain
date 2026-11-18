@@ -12,10 +12,10 @@ A flat score curve in a self-improvement loop does not show convergence. Fix the
 
 ## Implementations
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: no general N-rounds-without-gain threshold; unseen problems point to observation, similar proposals to proposal, offset gains to selection, repeated prediction misses to experience (unmeasured)
-- sources/repos/gepa-ai__gepa.md: a budget too small for the selection set stops after one proposal yet reports a best candidate; the skill sizes max_evals at about 15-20 times the validation set (unmeasured)
 
 ## History
 - 2026-11-17 b95: created from the dsh-harness-evolution repo study (partial overlap with rescore-earlier-tasks-after-evolving)
 - 2026-11-17 b127: refined; Implementations line from the GEPA repo study; statement unchanged
 - 2026-11-17 b127: switching-optimizer-past-plateau (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b127: adaptive-optimizer-switching (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 f-b127: GEPA line removed (verifier b127, log 17700): a run that stops after one proposal never produces a curve to misread as flat; the budget-sizing claim is its own idea, size-search-budget-in-proposals

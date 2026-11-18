@@ -18,6 +18,7 @@ A writer building new notes reads the raw records, not its own earlier summaries
 - sources/repos/JetBrains-Research__the-complexity-trap.md: its LLM-Summary condenses the oldest 21 turns into a checkpoint conditioned on the previous checkpoint and keeps only the latest, a summary built on a summary (the case to avoid; unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: the AHE evolver must read pre-built failure analyses and fall back to raw traces only rarely (the case to avoid, unmeasured)
 - sources/repos/google-research__rrsi.md: RRSI's harness-pattern library warns that a summary of a summary loses the task and says to regenerate the state block from pinned originals (unmeasured)
+- sources/repos/google-gemini__gemini-cli.md: Gemini CLI's compression prompt makes each new state snapshot integrate the previous snapshot, folding the old summary in (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the memory-collapse study as a child of derived-knowledge-checkable-against-origin
@@ -32,3 +33,4 @@ A writer building new notes reads the raw records, not its own earlier summaries
 - 2026-11-17 b96: refined with the complexity-trap repo (case to avoid); statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b129: refined with the RRSI repo study; statement unchanged
+- 2026-11-17 f-b129: Implementations line from the Gemini CLI repo study (verifier b129, log 17830): the forced merge of the previous snapshot is the case to avoid; statement unchanged

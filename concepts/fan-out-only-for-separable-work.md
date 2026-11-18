@@ -56,6 +56,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: subagents search and summarize in a fresh window so the parent never sees the Glob, Grep and Read noise (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: per-run audit subagents get explicit guardrails against known misclassifications, and clustering root causes across runs is done in the main agent, which alone sees every audit (unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: for a large codebase, an architecture skill hands raw grep extraction to a subagent that returns only an aggregated folder-to-folder edge list and notable violations (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: parallel workers writing into a shared human-edited workspace each own their part: generated text only in sentinel-marked blocks, no version-control commands, scratch state in their own folders (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -105,3 +106,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b131: Implementations line from the advanced-context-engineering repo study
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
+- 2026-11-17 f-b129: Implementations line from the Elephant-Goldfish repo study, moved from single-writer-agents (verifier b129, log 17907); statement unchanged

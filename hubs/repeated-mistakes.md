@@ -16,6 +16,7 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - freeze-accepted-stages
 - induce-routines-from-successes
 - instruction-fights-the-weights
+- learn-the-fix-not-the-failure
 - match-instruction-form-to-failure
 - practice-on-self-made-tasks
 - reproduce-flake-before-fixing

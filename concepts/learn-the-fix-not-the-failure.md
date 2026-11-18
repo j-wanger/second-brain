@@ -1,0 +1,19 @@
+---
+name: Mine past sessions for the fix that followed a failure, and write it into the instructions
+aliases: [offline failure learning, failure-then-fix pairs]
+kind: process
+parent: null
+io: {input: "past agent session logs", operation: "find each failed action and the action that then succeeded, and turn the pair into a correction", output: "correction lines in the agent's instruction file"}
+hubs:
+  - {hub: repeated-mistakes, role: primary}
+relations:
+  - {to: induce-routines-from-successes, type: overlaps, why: "shared: lessons are distilled from past runs; differs: this one pairs each failure with the fix that followed it, not whole successful runs"}
+  - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: a correction becomes a written rule; differs: this one mines the correction from logs instead of taking it from a user"}
+---
+Mine past agent sessions for a failed action followed by the action that fixed it, rather than cataloging failures, and write the fixes into the agent's instruction file so the next session starts with them.
+
+## Implementations
+- sources/repos/headroomlabs-ai__headroom.md: Headroom's learn step writes corrections (paths, runtimes, commands) into a marker-delimited section of the instruction file, replaced on each run (unmeasured)
+
+## History
+- 2026-11-17 f-b130: created (verifier b130, log 17994): the log's store_gap said no idea covers turning mined session fixes into instruction-file lines, so the outcome is new; mine-failure-then-fix-pairs and weight-loops-over-one-off-failures moved here from error-analysis-before-evaluators

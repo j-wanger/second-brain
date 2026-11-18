@@ -18,3 +18,4 @@ Record the person who runs a coding agent as the author of its commits, responsi
 - 2026-11-17 b121: created from the DataLad repo study
 - 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
+- 2026-11-17 f-b127: beads Implementations line removed (verifier b127, log 17657): the signature records execution context, not who authors the commit; moved to record-harness-version

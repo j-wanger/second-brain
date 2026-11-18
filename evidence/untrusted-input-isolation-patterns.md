@@ -13,7 +13,6 @@ Once untrusted input is read, it must not trigger consequential actions: fix too
 - notes/items/arxiv-org-abs-2506-08837.md: the paper itself, Section 3.1: plan-then-execute, LLM map-reduce with boolean or number outputs, dual LLM with a code orchestrator passing symbols, code-then-execute; no measured numbers
 - notes/items/gh-google-research-camel-prompt-injection.md: CaMeL: the privileged model sees only the query and tool signatures; a tool-less quarantined model fills a schema the planner chose and raises an error when it lacks information
 - +1 more like these: notes/items/arxiv-org-abs-2503-18813.md (CaMeL's privileged model writes the plan as code before any tool output; a tool-less quarantined model parses untrusted text into a schema; values carry capabilities, and strict mode taints branches on untrusted data)
-- sources/repos/google-research__camel-prompt-injection.md: later study of CaMeL's code: a privileged model rewrites the query as restricted Python; a tool-less quarantined model turns unstructured data into a schema
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post
@@ -24,3 +23,4 @@ Once untrusted input is read, it must not trigger consequential actions: fix too
 - 2026-11-17 b83: Sources line added from Meta's Agents Rule of Two
 - 2026-11-17 f-b83: Meta Sources line removed (verifier b83, log 12711): its worked cases remove a leg of the trifecta rather than stop untrusted input already read from triggering actions; moved to lethal-trifecta as an Implementations line
 - 2026-11-17 b129: Sources line from the CaMeL repo study; statement unchanged
+- 2026-11-17 f-b129: duplicate google-research__camel-prompt-injection line removed (verifier b129, log 17855): a second study of one repository is not a second source; the gh-google-research-camel-prompt-injection line already cites the same privileged/quarantined split from this repository

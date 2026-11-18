@@ -19,6 +19,7 @@ An agent that conditions on its own earlier output before anything has checked i
 - notes/items/arxiv-org-abs-2506-18403.md: Debugging Decay Index: effectiveness of feedback attempts decays within one conversation; a history reset to the original problem at the decay point is tested
 - notes/items/arxiv-org-abs-2607-09510.md: Failure as a Process: the note proposes prompting rediagnosis after failure events (untested)
 - notes/items/arxiv-org-abs-2609-01660.md: the author argues step-level checks would catch compounding failures early in long dependent chains; no feedback arm was run (unmeasured)
+- sources/repos/harbor-framework__harbor.md: Harbor's multi-step tasks interleave a verifier after each step before the agent continues on its prior work, and a per-step minimum reward stops the remaining steps (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds
@@ -39,3 +40,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-17 b77: refined with the long-horizon degradation paper; per-step-accuracy-falls-within-run (evidence+) attached; statement unchanged
 - 2026-11-17 b120: refined with the Commit0 repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16746): commit0 repo line removed; the same import-order design is already the case-to-avoid line from notes/items/gh-commit-0-commit0.md; statement unchanged
+- 2026-11-17 f-b130: Implementations line from the Harbor repo study, moved from chain-tasks-on-own-output (verifier b130, log 17971); statement unchanged

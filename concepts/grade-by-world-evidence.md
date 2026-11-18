@@ -106,7 +106,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/google-gemini__gemini-cli.md: Gemini CLI's behavioral evals assert on which tools are called, their order and avoided destructive commands, not on the final prose (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: Elephant-Goldfish verifies multi-agent runs from native tool traces (launches, non-empty read results, stage order), not artifact existence; a read request alone is not a read (unmeasured)
 - sources/repos/harbor-framework__terminal-bench-2.md: each task's verifier runs pytest from a /tests folder supplied only at verification and writes reward 1 or 0 from its exit code
-- sources/repos/harbor-framework__terminal-bench-2.md: a verifier copies the test suite from a fresh clone, deletes any agent-written test log, and reruns build and tests itself before reading the log
 - sources/repos/harbor-framework__terminal-bench-2.md: an anti-mock test opens the port and makes a real gRPC SetVal round-trip rather than checking that implementation files exist
 - sources/repos/enes-alatas__spool.md: an agent review skill built from real wrong approvals says to verify each author claim yourself and cite only what you opened in this review (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
@@ -319,3 +318,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b132: group-outcome-needs-established-size (technique) attached from the DAEDALUS repository; statement unchanged
 - 2026-11-17 b132: harness-success-carried-no-information (evidence+) attached from the dokimi repository; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
+- 2026-11-17 f-b130: terminal-bench-2 agent-written test log line moved to the child records-out-of-the-agents-reach (verifier b130, log 17979)
