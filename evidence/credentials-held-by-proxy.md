@@ -13,7 +13,6 @@ Real credentials stay out of the sandbox: each secret there is a fake stand-in; 
 - notes/items/gh-nvidia-openshell.md: the relay swaps the real secret in only on outbound headers to approved endpoints and refuses a placeholder found in a request body
 - notes/items/gh-trailofbits-coop.md: the guest holds a per-instance capability token; a host proxy checks it, injects the real key, and passes only listed model endpoints
 
-
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post
 - 2026-11-16 b20: Sources line from antfu/dev-container

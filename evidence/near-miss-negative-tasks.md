@@ -8,6 +8,8 @@ Add negative tasks close in topic to a skill that should not use it; any access 
 
 ## Sources
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: score_trace.py task_kind negative; a Slack-related briefing task for non-engineers as the near miss
+- sources/repos/anthropics__claude-plugins-official.md: skill-creator says should-not-trigger queries must share keywords with the skill, not be obviously irrelevant
 
 ## History
 - 2026-11-17 b96: created from the Skill-Use-Bench repo
+- 2026-11-17 b113: Sources line from the official Claude Code plugins repository; statement unchanged

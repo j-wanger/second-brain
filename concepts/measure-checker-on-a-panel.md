@@ -72,6 +72,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/Sunny4Coding__SWE-Mutation.md: the benchmark confronts model-written test suites with agent-made mutants of the golden solution instead of the golden solution alone, to judge them as verification oracles
 - sources/repos/ZJU-CTAG__PatchDiff.md: the replication package checks SWE-bench patches that already pass against the developer patch with generated differential tests, a second layer beyond the benchmark's tests (numbers on Zenodo, not in the repo)
 - sources/repos/abundant-ai__swe-marathon.md: a task is accepted only if the oracle scores 1.0 and a no-op agent 0.0 through the real verifier; a model judge only if several different models always agree (unmeasured)
+- sources/repos/amazon-agi__BOBA-bench.md: BOBA-bench requires a hidden contract to accept any valid implementation of earlier requests and drops repositories whose tests need the human one, found by agent-prefix versus human-prefix counterfactuals
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -277,3 +278,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b109: refined with the PatchDiff repo study; trace-guided-differential-test-prompt attached; statement unchanged
 - 2026-11-17 b110: refined with the swe-marathon repo study; statement unchanged
 - 2026-11-17 b110: gate-replay-cut-bypasses-doubled-latency (evidence+) attached from the ECC repo study; statement unchanged
+- 2026-11-17 b113: refined with the BOBA-bench repository; statement unchanged

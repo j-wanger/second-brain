@@ -8,6 +8,8 @@ Read in code, a selective-retrieval paper's released eval script generates witho
 
 ## Sources
 - notes/items/arxiv-org-abs-2403-10059.md: eval_vllm_repoformer.py lines 87-90; whether the paper's numbers came from this script is unverified
+- sources/repos/amazon-science__Repoformer.md: the do_retrieval branch generates from the prompt without cross-file context, as read at the studied commit
 
 ## History
 - 2026-11-16 b58: created from Repoformer (selective retrieval for code completion)
+- 2026-11-17 b113: Sources line from the Repoformer repository; statement unchanged

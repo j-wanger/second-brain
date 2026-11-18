@@ -26,6 +26,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: the evaluator strips hunks that modify test files from the agent's patch unless a flag allows them
 - sources/repos/SKYLENAGE-AI__SWE-CI.md: rdd mode removes the tests folder from the programmer's container, so the requirement document must not mention tests
 - sources/repos/WenJing95__stale-docs-data.md: the original test files and pytest.ini are put back and a held-out feature test added before scoring
+- sources/repos/amazon-agi__BOBA-bench.md: agent-edited test-like and execution-control files (conftest.py, pytest.ini, sitecustomize.py, *.pth) are restored; gates run as uid 65534 in a disposable copy, re-hashed afterwards
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -56,3 +57,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-17 b91: Sources line added, from the SWE-Gate repository
 - 2026-11-17 b104: Sources line from the SWE-CI repo study
 - 2026-11-17 b108: Sources line from the stale-docs data repo
+- 2026-11-17 b113: Sources line from the BOBA-bench repository; statement unchanged

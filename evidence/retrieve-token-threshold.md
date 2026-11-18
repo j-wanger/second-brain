@@ -8,6 +8,8 @@ Train the model to emit a retrieve token after the local context, with its loss 
 
 ## Sources
 - notes/items/arxiv-org-abs-2403-10059.md: Section 3.2; needs fine-tuning; thresholds tuned on the evaluation tasks
+- sources/repos/amazon-science__Repoformer.md: eval_vllm_repoformer.py compares the softmax probability of the special token with a retrieval threshold
 
 ## History
 - 2026-11-16 b58: created from Repoformer (selective retrieval for code completion)
+- 2026-11-17 b113: Sources line from the Repoformer repository; statement unchanged

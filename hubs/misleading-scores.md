@@ -18,6 +18,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - count-feedback-rounds
 - count-only-held-work
 - error-analysis-before-evaluators
+- failures-correlate-across-models
 - few-visible-examples-for-builders
 - flag-unrequested-changes
 - freeze-memory-before-scoring
@@ -55,6 +56,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - small-n-needs-exact-intervals
 - stop-losers-early
 - stop-repeats-on-the-decision
+- strict-pass-beside-final-pass
 - success-decays-with-horizon
 - surrogate-scores-cut-eval-labels
 - test-defenses-against-adaptive-attackers

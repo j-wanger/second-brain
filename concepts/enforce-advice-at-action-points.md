@@ -93,6 +93,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/YujunZhou__tellonce.md: a rule that fires 3 times in a row in a session is auto-bypassed for the rest of it, dropping the check when the mistake repeats (the case to avoid, unmeasured)
 - sources/repos/ace-agent__ace.md: ACE's 80000-token playbook budget is only text in the curator prompt; no code measures or enforces it (the case to avoid, unmeasured)
 - sources/repos/aerovato__operator-memory.md: fixed behavioural tenets sit after all memory files and before warnings, so they are closest to the first user turn (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: at the end of each turn a hook sends the diff to a model security review and feeds high-severity findings back, capped at 3 firings per loop (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -290,3 +291,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b110: refined with the ACE repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study (tenet placement); statement unchanged
 - 2026-11-17 b110: fact-forcing-first-touch-gate, read-earns-no-search-credit and condense-repeated-denials (technique) attached from the ECC repo study; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged

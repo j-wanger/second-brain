@@ -57,6 +57,8 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/ZhiqiEliWang__compaction-integrity.md: the project page shows an agent honouring a session constraint, losing it to compaction, then violating it with no sign anything was lost
 - sources/repos/ZhiqiEliWang__compaction-integrity.md: the prompt-only arm appends one line to a vendor compaction prompt asking to keep every session-level user constraint explicitly (its result is prompt-fixes-kept-under-40-percent, from the paper)
 - sources/repos/affaan-m__ECC.md: a pre-compaction hook writes a model summary of the session transcript to the session file, so the next session starts from it (unmeasured)
+- sources/repos/anthropics__claude-agent-sdk-python.md: a session kept in an external store is resumed by writing its transcript into a temporary directory laid out like the agent's local config dir (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: a session-end command reviews the session for missing context and writes one-line learnings into the instruction file (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -126,3 +128,5 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b109: refined with the compaction-integrity repo study (two lines); late-constraints-survive-compaction attached; statement unchanged
 - 2026-11-17 b110: standing-context-outside-history-or-rerendered (technique) and compaction-dropped-injected-preamble (evidence+) attached from the operator-memory repo study; statement unchanged
 - 2026-11-17 b110: refined with the ECC repo study; statement unchanged
+- 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged

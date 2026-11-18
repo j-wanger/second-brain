@@ -10,6 +10,7 @@ relations:
   - {to: hacks-spread-between-agents, type: overlaps, why: "shared: failures travel through what many agents share; differs: here no hack is needed, since copies of one model make the same choices on their own"}
   - {to: single-writer-agents, type: supports, why: "many writers of one model collide on the same names and resources"}
   - {to: union-of-checkers-catches-more, type: supports, why: "copies of one model share blind spots, so checkers built differently add more"}
+  - {to: failures-correlate-across-models, type: overlaps, why: "shared: agent failures are correlated, not independent; differs: here copies of one model act together, there distinct models fail the same tasks on their own"}
 ---
 Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy mostly change this little; the model does.
 
@@ -29,3 +30,4 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-17 f-b65: one-model-wrong-patches-alike detached (verifier b65, log 10009): independent runs, not agents acting together; statement unchanged
 - 2026-11-17 b84: refined with the human oversight interview study; statement unchanged
 - 2026-11-17 b84: refined with the AI-to-AI code review study; statement unchanged
+- 2026-11-17 b113: overlaps relation to the new idea failures-correlate-across-models; statement unchanged

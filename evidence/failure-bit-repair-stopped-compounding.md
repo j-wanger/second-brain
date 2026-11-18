@@ -9,6 +9,8 @@ One fixed "verification failed" message plus one repair round raised chain compl
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-02207.md: Verified arm; some cells are interim lower bounds
+- sources/repos/amazon-agi__BOBA-bench.md: released Verified-arm records, 50.6% to 59.4%; the repair also adds 47 to 294 calls per chain
 
 ## History
 - 2026-11-16 b52: created from BOBA
+- 2026-11-17 b113: Sources line from the BOBA-bench repository; statement unchanged
