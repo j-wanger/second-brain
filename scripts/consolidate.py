@@ -44,6 +44,12 @@ def guard(s):
 
 def retarget(old, new, skip=()):
     """Point every reference to `old` at `new`; drop references that would point a file at itself; dedupe."""
+    for p in glob.glob(P('consumption', 'projects', '*', 'features', '*.md')):  # features cite ideas in governed_by
+        t = read(p); fm, body = split(t)
+        if not re.search(rf'concept: {re.escape(old)},', fm): continue
+        if new is None or re.search(rf'concept: {re.escape(new)},', fm): fm = re.sub(rf'^\s*- \{{concept: {re.escape(old)},.*\n', '', fm, flags=re.M)
+        else: fm = fm.replace(f'concept: {old},', f'concept: {new},'); body = body.replace(f'- {old}:', f'- {new}:')
+        open(p, 'w').write(join(fm, body))
     for p in glob.glob(P('concepts', '*.md')) + glob.glob(P('evidence', '*.md')):
         s = os.path.basename(p)[:-3]
         if p in skip or (p == cpath(old)): continue
