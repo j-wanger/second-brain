@@ -13,6 +13,8 @@ Applied to a small, consolidated set of procedural lessons: load it whole at tas
 
 ## Implementations
 - sources/repos/illuin-tech__daedalus.md: consolidated heuristics are injected whole at task start; the authors' explanation for per-turn retrieval's weakness is not separately tested
+- sources/repos/kirodotdev__KiroCrew.md: a design essay argues an agent's track record must be an always-injected field, not a retrieved memory, since recency-weighted retrieval demotes old mistakes exactly where accountability needs them (unmeasured)
 
 ## History
 - 2026-11-17 b132: created from the DAEDALUS repository as a child of memory-timing-schedule; it adds a condition (a small consolidated lesson set) and a mechanism (lessons anticipate later mistakes)
+- 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged

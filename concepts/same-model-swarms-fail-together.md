@@ -19,6 +19,7 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - notes/items/gh-openautocoder-agentless.md: a majority vote over one model's samples rewards common answers, not correct ones; a shared blind spot locks in the shared error (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2606-05391.md: developers count two agents agreeing as extra confidence; same-lineage models share blind spots, so agreement is not verification (the note's reasoning, unmeasured)
 - notes/items/arxiv-org-abs-2608-21311.md: a same-family builder-reviewer warning keys on model family, not product or runtime, since one product can run several models (rests on cited self-preference work, unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: a design essay holds that an agent hierarchy must rest on asymmetric permission, context or verifier; agent B as agent A with another prompt buys only latency (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's multi-agent systems survey; no idea covered correlated failure of same-model swarms
@@ -31,3 +32,4 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-17 b84: refined with the human oversight interview study; statement unchanged
 - 2026-11-17 b84: refined with the AI-to-AI code review study; statement unchanged
 - 2026-11-17 b113: overlaps relation to the new idea failures-correlate-across-models; statement unchanged
+- 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged

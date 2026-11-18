@@ -29,6 +29,7 @@ When several instruction files load into one context, state which wins on a conf
 - sources/repos/daaain__claude-code-log.md: CLAUDE.md states that code outranks the agent-facing architecture docs (if they disagree, the doc is wrong) and asks for the doc update in the same commit (unmeasured)
 - sources/repos/gabeorlanski__scb-check.md: the root AGENTS.md says each layer's own AGENTS.md wins over anything inferred from surrounding code, and docs change in the same commit as behaviour (unmeasured)
 - sources/repos/humanlayer__humanlayer.md: in shared sessions each person's turn is wrapped in an attributed block, and a system-prompt contract says the later block wins on conflict and to name whose instruction was followed; an offline eval checks it (unmeasured)
+- sources/repos/kenryu42__cc-safety-net.md: a guard merges repo-committed project policy over user policy; its security doc says projects may only tighten, but the code drops weakenings only when an opt-in flag is set (docs and code disagree; the case to avoid)
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -53,3 +54,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-17 b126: refined; Implementations line from the scb-check repo study
 - 2026-11-17 f-b121: verifier b121 (log 16874): claude-code-log line moved to derived-knowledge-checkable-against-origin; code outranking docs derived from it is not precedence between loaded instruction files; statement unchanged
 - 2026-11-17 b131: Implementations line from the HumanLayer monorepo study
+- 2026-11-18 b135: refined with the cc-safety-net repo study; statement unchanged

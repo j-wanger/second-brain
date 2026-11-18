@@ -17,6 +17,7 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - sources/repos/eous__turnstone-memory.md: at trust boundaries only incoming text (tool results, attachments, other participants) is cleaned; assistant turns, reasoning and tool-call arguments stay as written, and the compaction summarizer's output is saved as written (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: compress only the newest blocks, the live zone; system prompt, tools and older turns are never touched, since dropping or summarizing old messages busts the prompt cache on every event (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: an analysis ranks admission control at the tool-call boundary (block, redirect, sandbox, externalize) as cheaper than compressing at the API boundary, since it never touches the wire request (unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: an oversized image stored by a successful turn made every later turn fail once enough accumulated, since history replays each turn; caps must hold at capture, and an already-stored block can only be rewritten (incident, unmeasured)
 
 ## History
 - 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered keeping the model's view of its own history unaltered for its own sake
@@ -24,3 +25,4 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
 - 2026-11-17 b130: second line from the headroom repo study (admission before context); statement unchanged
 - 2026-11-17 f-b123: resolved as partial, overlaps relations mirrored on stable-prefix-for-cache and content-keeps-its-trust-tier (verifier b123, log 17175); append-only-memory checked, it governs stored memory entries, not the conversation the model saw; statement unchanged
+- 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged

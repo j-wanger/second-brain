@@ -14,6 +14,7 @@ On later pushes, review only the change since the last reviewed state and carry 
 - notes/items/arxiv-org-abs-2508-18771.md: coderabbit's review action tracks the last reviewed commit, so later rounds review only the change since then (unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: follow-ups review only the author delta; critical-only after 3 rounds
 - sources/repos/jeduden__mdsmith.md: repo study: a recurring architecture audit reads the last audited commit from the log, reviews only the range since, appends dated findings and advances the checkpoint
+- sources/repos/kirodotdev__KiroCrew.md: the round-convergence prompt requires each round's blocking set to follow from what changed since recorded adjudications, not re-litigate the whole diff
 
 ## History
 - 2026-11-16 b52: created from Cognition's multi-agents-working post
@@ -25,3 +26,4 @@ On later pushes, review only the change since the last reviewed state and carry 
 - 2026-11-17 f-b84: human oversight interview Sources line removed (verifier b84, log 12786): the interviews report the burden of full re-review, not the delta technique, and the observation is already stored as rereview-every-fix-round-burdens
 - 2026-11-17 b100: Sources line from the OpenShell repo study
 - 2026-11-17 b133: Sources line from the mdsmith repo study; statement unchanged
+- 2026-11-18 b135: Sources line from the KiroCrew repo study; statement unchanged

@@ -17,6 +17,7 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - notes/items/gh-alibaba-skill-up.md: skill-up samples each case N times and labels it flaky if more than one status appeared, its whole stability analysis, with no rate or test (unmeasured)
 - bound: sources/repos/alibaba__skill-up.md: a reused host workspace keeps setup, fixtures, installed skills and agent changes across cases, retries and iterations, so repeats there are not independent trials without a reset
 - sources/repos/cryer__agent-eval.md: pass^k scoring counts a case passed only if every one of its k samples passed, so flaky behaviour fails the case (unmeasured)
+- sources/repos/keyboardsamurai__mutagate.md: each live-eval cell runs twice and passes when either run passes, justified by the second run's anomalies feeding bug discovery (a pass at 2, not a repeat-success rate)
 
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
@@ -28,3 +29,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-17 b112: bound from the skill-up repo study; statement unchanged
 - 2026-11-17 b120: refined with the agent-eval repo study; statement unchanged
 - 2026-11-17 b120: gates-gain-grew-with-k (evidence+) attached from the Reason Less, Verify More code repo; statement unchanged
+- 2026-11-18 b135: refined with the mutagate repo study; statement unchanged

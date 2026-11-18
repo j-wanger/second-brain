@@ -13,6 +13,8 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - sources/repos/THU-Agent__continual-harness-evolution.md: an evolver middleware cuts tool output over 10000 characters to head and tail and saves the full text to a file; unmeasured
 - sources/repos/aaif-goose__goose.md: large_response_handler.rs; text over 200_000 characters goes to a temp file, and the context gets its size and path to search with other tools
 - sources/repos/earendil-works__pi.md: 2000-line/50KB cut; file named
+- sources/repos/kenneth-ge__opencode-context-engineering.md: truncate.ts writes output over 2000 lines or 50 KB to a truncation directory kept 7 days, with a preview and a hint to grep or delegate the file to a subagent
+- sources/repos/kirodotdev__KiroCrew.md: an MCP gateway writes tool-result text over 256 KiB to a file and keeps its first 16 KiB inline with a marker naming the full size and the path to read with head, grep or jq
 
 ## History
 - 2026-11-16 b60: created from the Deep Agents repo study
@@ -25,3 +27,5 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-17 f-b118: AHE repo Sources line removed (verifier b118: the THU-Agent line already cites a vendored copy of the same middleware)
 - 2026-11-17 m-b119: merge repair: the AHE repo Sources line f-b118 removed, restored by the union merge, removed again; statement unchanged
 - 2026-11-17 m-b119: merge repair: with the AHE line gone again the b122 pi line became the sixth counted Sources line (168 words, cap 150); that same-round line cut to its numbers and the named file, full wording in the b122 log; statement unchanged
+- 2026-11-18 b135: Sources line from the opencode-context-engineering repo study; statement unchanged
+- 2026-11-18 b135: Sources line from the KiroCrew repo study; statement unchanged
