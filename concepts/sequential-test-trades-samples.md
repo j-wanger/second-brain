@@ -29,3 +29,4 @@ Applied to looking at a running comparison after every result: a valid sequentia
 - 2026-11-17 f-b77: betting-test-needs-more-wins attached as evidence- (verifier b77, log 11861); statement hedged so it does not assert an early stop at tiny samples
 - 2026-11-17 f-b78: CELEUS replicate-stopping line moved here from early-stop-pays-above-break-even (verifier b78, log 11927); statement unchanged
 - 2026-11-17 b130: refined with the confseq repo study; statement unchanged
+- 2026-11-18 b147: sign-flip-test-with-alpha-spending attached from the OpenQodex repo study; statement unchanged

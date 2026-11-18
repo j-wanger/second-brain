@@ -105,3 +105,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b132: split-commit-into-code-and-test-states (technique) attached from the TEBench repository; statement unchanged
 - 2026-11-17 b132: evidence-preserving-truncation (technique) attached from the STALE repository; statement unchanged
 - 2026-11-18 b138: Implementations line from the APC repo study; statement unchanged
+- 2026-11-18 b147: real-pr-review-far-below-plants attached from the OpenQodex repo study; statement unchanged

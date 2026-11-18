@@ -22,3 +22,4 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
 - 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18299): the log's own why says it is the code behind the existing blog line; the same demo is listed twice
 - 2026-11-18 b142: refined with the playwright-cli repo study; statement unchanged
+- 2026-11-18 b147: bounded-scan-of-remote-tool-descriptions (technique) attached from the OpenClaw repo study; statement unchanged

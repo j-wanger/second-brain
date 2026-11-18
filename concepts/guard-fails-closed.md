@@ -322,3 +322,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b143: bound line from the nanoclaw repo study; statement unchanged
 - 2026-11-18 b144: refined with the TDD Guard repo; statement unchanged
 - 2026-11-18 b144: refined with the nono repo; statement unchanged
+- 2026-11-18 b147: trace-audit-fails-closed attached from the OpenQodex repo study; statement unchanged

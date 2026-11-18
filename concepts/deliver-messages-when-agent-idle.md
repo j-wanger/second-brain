@@ -19,6 +19,7 @@ When agents running at once can message each other, hold a message for a busy ag
 - sources/repos/OrchestratorInc__agent-orchestrator.md: messages arriving during an active provider turn are queued and sent together as one input when the turn completes (unmeasured)
 - sources/repos/championswimmer__pi-subagent-manager.md: detached child results wait until no detached agent, nested ones included, is running, then one message starts a single main-agent turn; one automatic turn is reserved at a time (unmeasured)
 - sources/repos/asheshgoplani__agent-deck.md: the supervisor prompt lets it answer only sessions in waiting status and never send messages to running sessions (prompt rule, unmeasured)
+- sources/repos/opendev-to__opendev.md: mailbox drained once per loop run, not mid-loop (unmeasured)
 
 ## History
 - 2026-11-16 b47: created from the dori-superagent study; no idea covered when messages between concurrent agents are delivered; placed under missing-information, the closest hub
@@ -34,3 +35,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 b120: blocking-inbox-tool (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b115: agent-deck supervisor waiting-only rule added (verifier b115 missed item); statement unchanged
+- 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged

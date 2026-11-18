@@ -15,3 +15,4 @@ Applied to reading memory: re-check a remembered fact before using it when it is
 
 ## History
 - 2026-11-18 b146: created from the OpenAI Agents SDK repo study; memory-fit-for-use says a memory must be current but not how a reader decides when to check, so this is a child
+- 2026-11-18 b147: age-note-on-recalled-memory (technique) attached from the OpenDev repo study; statement unchanged

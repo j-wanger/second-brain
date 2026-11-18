@@ -103,6 +103,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/open-inspect__background-agents.md: for a multi-repository workspace a generated top-level AGENTS.md lists each member's own instruction files by absolute path instead of merging them (unmeasured)
 - sources/repos/openai__codex.md: connector tool definitions stay out of the prompt; a tool_search tool ranks their metadata with BM25 and loads matches for the next model call (unmeasured)
 - sources/repos/openai__openai-agents-python.md: skills are listed only as an index of name, description and path; a load_skill tool materializes one on demand, and the rules forbid bulk-loading references or deep reference-chasing (unmeasured)
+- sources/repos/opendev-to__opendev.md: only core tools are sent with every call; the rest are listed by name and their schemas fetched through a search tool that ranks name matches over description matches (unmeasured)
+- sources/repos/oraios__serena.md: agent memory is plain Markdown files: only the name list is given up front, a core entry links to focused memories, and there is no search index or harness injection (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -248,3 +250,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Codex repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenDev repo study; cheap-model-picks-memory-files (technique) attached; statement unchanged
+- 2026-11-18 b147: refined with the Serena repo study; statement unchanged

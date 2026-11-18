@@ -64,6 +64,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/mandel-macaque__memento.md: a commit's session summary sits in the default git notes ref and the full transcript in an audit ref, cross-linked by SHA256 of the summary and of the original log (unmeasured)
 - sources/repos/mandel-macaque__memento.md: a CI audit lists commits in a range with no session note, checks each note's provider and session ID markers, and in strict mode fails on malformed notes (unmeasured)
 - sources/repos/open-telemetry__semantic-conventions-genai.md: an evaluation result (evaluator, score, label, explanation) is recorded as an event parented to the span of the operation it evaluated, or carries that operation's response ID (unmeasured)
+- sources/repos/openai__skills.md: a threat-modeling skill requires every architectural claim in its report to carry at least one evidence anchor naming a repository path (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -162,3 +163,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b137: refined with the langgraph repo study; statement unchanged
 - 2026-11-18 b138: two Implementations lines from the langfuse repo study (neutral guidance source, audit memory snapshot); statement unchanged
 - 2026-11-18 b146: refined with the OpenTelemetry GenAI semantic conventions repo study; statement unchanged
+- 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged

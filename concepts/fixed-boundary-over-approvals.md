@@ -72,6 +72,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/microsoft__debug-gym.md: all terminal interaction, debuggers and test code included, runs inside a container so commands an agent invents, such as deleting random files, cannot reach the user's file system (unmeasured)
 - sources/repos/omnara-ai__omnara.md: an example read-only investigator puts its boundary in a read-only cloud credential, runs its tools always-allowed, and reports a denied action instead of seeking a wider one (unmeasured)
 - sources/repos/openai__openai-agents-python.md: sticky always-approve decisions match a tool's type and name, not its owner, so after a handoff they can approve another agent's same-named tool with wider permissions (the case to avoid, unmeasured)
+- sources/repos/openai__symphony.md: an unattended orchestrator must never leave a run waiting on approval; its reference posture auto-approves commands and file changes and fails any turn that asks for user input (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -177,3 +178,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b141: refined with the debug-gym repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b147: refined with the Symphony repo study; statement unchanged

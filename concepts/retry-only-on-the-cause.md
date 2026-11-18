@@ -213,3 +213,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 f-b139: verifier b139 (log 19101): cmux Implementations line removed; the operation id that makes a retry return the existing operation is the idempotency-key technique, now a Sources line there; statement unchanged
+- 2026-11-18 b147: two-retry-delays-by-exit-kind (technique) attached from the Symphony repo study; statement unchanged
