@@ -1,0 +1,128 @@
+{
+ "source": "sources/repos/owainlewis__machinist.md",
+ "in_scope": true,
+ "summary": "Repo study of Machinist, a self-hosted control plane that runs Codex or Claude Code CLIs as coding agents under a deterministic code foreman, plus a standalone issue-to-PR workflow script.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Put the repeatable outer delivery process in code (when agents run, what feedback they get, retry budget, when to stop); leave investigation and implementation to the coding agent.",
+   "quote": "Python decides when they run, what feedback they receive, and when the process stops.",
+   "limits": null,
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "supervisor-checks-stay-out-of-inboxes",
+    "stamp-attempt-of-budget",
+    "dev-loop-submit-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code-enforced repair loop: at most three repair passes, send only unseen review items, and end the run as blocked when a pass pushes nothing while the same CI checks still fail.",
+   "quote": "Run at most three repair passes, checking each result before completing.",
+   "limits": null,
+   "candidates": [
+    "review-benchmark-rerun-noise",
+    "obligations-before-prohibitions",
+    "stop-on-repeated-failure-signature",
+    "delivery-verifier-blocked-spread-hacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify prose-only PR feedback with one tool-free, single-turn model call (approved, changes required, uncertain) before a repair turn; ambiguous feedback can never approve and gets a normal repair pass.",
+   "quote": "Positive wording alone does not establish approval.",
+   "limits": null,
+   "candidates": [
+    "answer-in-prose-then-convert",
+    "free-observation-then-cluster",
+    "withhold-outcome-from-reasoning-judge",
+    "triage-failures-before-skill-edit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the agent return a strict schema result, then check its claims against external state: the reported PR must be open and close the issue, and the PR head must not change during feedback collection.",
+   "quote": "A structured result gives code a readable decision point. It does not prove the claim inside the result.",
+   "limits": null,
+   "candidates": [
+    "gap-type-checklist-before-coding",
+    "claims-open-until-rescan",
+    "check-model-claims-against-tracker",
+    "replayed-failure-fixture"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind a reviewer verdict to the exact PR URL and head SHA; the orchestrator blocks a review that does not name the current head and routes revision-needed findings back to repair.",
+   "quote": "Review must identify current PR and exact head",
+   "limits": null,
+   "candidates": [
+    "ci-failure-digest",
+    "material-finding-test-for-reviewer",
+    "review-planned-from-head-sha",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one live issue-to-PR run, a changed bot status notice was treated as new feedback and triggered repair passes that changed no code; after filtering, a replay of captured comments gave one assessment instead of two.",
+   "quote": "A local replay of the captured comments showed one assessment instead of two, using simulated agent responses.",
+   "limits": "one task (issue #472); the replay used simulated agent responses and did not measure live token cost or elapsed time; neither repair changed code",
+   "candidates": [
+    "feedback-filter-raised-address-rate",
+    "path-import-scan-replayed",
+    "no-test-runs-barely-moved-resolve",
+    "bot-review-comments-mostly-rejected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize token accounting across providers' cached-input semantics (Anthropic input excludes cache reads/writes, Codex includes them) and report total tokens as null unless every agent call reported usage.",
+   "quote": "# Anthropic input_tokens excludes cache reads/writes; Codex input includes them.",
+   "limits": null,
+   "candidates": [
+    "normalize-usage-across-providers",
+    "log-tokens-not-dollars",
+    "token-budget-excludes-cache-reads",
+    "cache-credited-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cancelling a native run with a live child agent stopped it in 7.258 s (Claude) and 0.729 s (Codex) with all events delivered and a persisted stop acknowledgment.",
+   "quote": "Both included `run.completed` on the server and a persisted stop acknowledgment. Timing includes waiting for the worker's next heartbeat and is not a termination-latency benchmark.",
+   "limits": "one probe per harness; timing includes waiting for the next heartbeat and is not a termination-latency benchmark",
+   "candidates": [
+    "post-exit-check-wrapper",
+    "stop-control-starts-stopped",
+    "developers-restart-rather-than-redirect",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying identity classification over historical runs reduced apparent agents from twelve identities to three real agents, twenty-five to four, and four to three, showing raw agent identities overcount sub-agents.",
+   "quote": "Historical replay reduced the bootstrap graph from twelve identities to three real agents, the repair run from twenty-five to four, and the Codex acceptance run from four to three.",
+   "limits": "historical replay on a few runs; descendant enumeration is host cleanup, not an OS isolation boundary",
+   "candidates": [
+    "apparent-win-decayed-on-remeasure",
+    "self-spawned-subagents-cost-more-solve-less",
+    "three-to-five-findings-per-turn",
+    "replayed-lessons-mostly-inert"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In native multi-agent mode only the primary agent's completion and usage decide the run outcome; child failures are observations the primary may recover from, and child reviews are advisory, not gates (unmeasured).",
+   "quote": "Only primary completion and primary usage determine the run result. Child failures are observations the primary can recover from.",
+   "limits": null,
+   "candidates": [
+    "property-as-trigger-outcome-observations",
+    "usage-rule-in-tool-description",
+    "third-party-marker-shows-start-only",
+    "spend-before-the-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

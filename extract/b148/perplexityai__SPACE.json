@@ -1,0 +1,224 @@
+{
+ "source": "sources/repos/perplexityai__SPACE.md",
+ "in_scope": true,
+ "summary": "Repo study of SPACE, a microVM sandbox platform for agentic code execution whose repo also carries agent instructions and a slop-score skill measuring codebase maintainability by having fresh agents re-implement past commits.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Measure how much a codebase taxes agents: fresh agents re-implement seeded, redacted real past commits on the parent tree; record reads before first edit, cost and copied code windows versus the original, with a control repo.",
+   "quote": "Reads before first edit is the count of read, search and list tool calls the agent made before its first write or edit, from the agent's own event log.",
+   "limits": null,
+   "candidates": [
+    "seeded-flawed-specs-with-controls",
+    "stage-hooks-discover-and-validate",
+    "measure-oversight-in-deployment",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent exploration before first edit varied by repository: a control repo needed 9.5 median reads with excess cost 1.05x; the sandbox repo 36–41 reads, 5 of 10 changes met, excess 1.4x reads and 2.8x dollars.",
+   "quote": "ripgrep (control) 9.5 median reads, 6 of 10 met, excess cost 1.05× reads and 0.9× dollars, 0 avoidable of 12;",
+   "limits": "ten scenarios per repo, two runs; one model; reads before first edit varied by up to 2x between runs of one scenario",
+   "candidates": [
+    "lazy-sandbox-cut-tail-latency-more",
+    "exploration-dominated-solver-tokens",
+    "token-shares-mislead-on-dollars",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In calibration, three of five agent changes that compiled and consolidated correctly still had blocking defects; one reviewer claimed a compile error the build refuted; three build failures were cache artifacts.",
+   "quote": "one reviewer asserted a compile error the build refuted; three build failures were cache artifacts. Attribute every failure before it enters a rate.",
+   "limits": "calibration runs only; five agent changes",
+   "candidates": [
+    "reviewer-bots-missed-most-runtime-defects",
+    "whole-memory-at-start-beat-per-turn-retrieval",
+    "reviewer-proposals-limited-not-search",
+    "rereviews-took-most-reviewer-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reads before first edit varied by up to 2x between two runs of the same scenario while preserving ordering across scenarios, so report medians over repeats and never tune against a single run.",
+   "quote": "Reads before first edit varied by up to 2× between two runs of one scenario while preserving the ordering across scenarios; report medians over repeats, and never tune wording against a single run.",
+   "limits": "calibration runs; run counts not stated in this passage",
+   "candidates": [
+    "compression-share-by-scenario",
+    "vary-noise-sources-across-repeats",
+    "ten-run-spread-coding-agent",
+    "prompt-tip-gain-vanished-at-five-repeats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent evaluation rests on information isolation between roles: implementers never see the reference diff, reviewers never see which candidate is which, and judge models never see the numbers.",
+   "quote": "Those three rules are what the measurement rests on.",
+   "limits": null,
+   "candidates": [
+    "role-upgrade-grid-shapley",
+    "pairwise-judge-against-frozen-baseline",
+    "diff-only-beat-more-review-context",
+    "selection-view-eligibility"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Eval harness confinement: a fresh model process per job with memory and plugins off, no tools for classifiers, and implementers in a network-disabled disposable VM, since offline flags confine the agent but not the code it builds (unmeasured).",
+   "quote": "`CARGO_NET_OFFLINE` and a shell allow-list confine the agent, not that code.",
+   "limits": null,
+   "candidates": [
+    "offline-validation-on-fresh-trees",
+    "sandbox-results-as-json-not-pickle",
+    "hardened-container-flags",
+    "crashing-hook-disabled-interception"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a coding-agent CLI in headless mode and prompts disabled, a settings allow rule for Write was not honoured; the harness had to use edit-accepting mode plus explicit deny rules.",
+   "quote": "With the Claude CLI in headless mode, a settings allow rule for Write is not honoured when prompts are disabled;",
+   "limits": "CLI version not stated",
+   "candidates": [
+    "jailed-headless-proposer",
+    "idle-plus-absolute-agent-watchdog",
+    "writable-settings-disabled-all-hooks",
+    "resume-ignored-new-system-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Root agent instructions hold only repository-wide contracts; task procedures go in skills or localized instruction files, and instructions must not restate what validators and CI already enforce (unmeasured).",
+   "quote": "Existing validators and CI guards are the enforcement source. Do not restate",
+   "limits": null,
+   "candidates": [
+    "instruction-file-edit-rules",
+    "nested-instructions-load-on-read",
+    "long-instruction-files-carry-conflicts",
+    "session-reroot-kept-old-instructions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent sandbox network egress is composed from named additive allow profiles chosen per sandbox; wildcards are rejected, invalid config fails startup, and explicit denies always win (unmeasured).",
+   "quote": "Composition adds allows and exemptions without duplicates. Default-deny policies",
+   "limits": null,
+   "candidates": [
+    "allow-only-known-protocols-per-flow",
+    "always-protected-write-paths",
+    "permission-profile-per-agent-step",
+    "approve-host-on-first-contact"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split deterministic fact-finding from model judgment: a script computes structural signatures with no model, then one fresh, tool-limited model call judges only whether each is justified, citing path:line, and is told not to score.",
+   "quote": "These are facts, not findings. Pass 2 decides which are justified.",
+   "limits": null,
+   "candidates": [
+    "narrow-probes-file-json-gate-derived",
+    "extract-interface-by-outline",
+    "discovery-not-repair-limits-bug-finding",
+    "guardable-when-one-call-shows-the-break"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Let a blind LLM classifier verdict decide the headline metric, with a strict regex over the agent's notes as a fallback labelled a lower bound, and record which source decided it.",
+   "quote": "bound; the card records which source was used.",
+   "limits": null,
+   "candidates": [
+    "code-composes-verdict-model-narrates",
+    "audited-fallback-after-holds",
+    "agents-wrote-a-fifth-of-context-files",
+    "significant-and-meaningful-win"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample eval tasks from git history: numeric exclusions (over 60 files bulk, under 15 lines trivial), a no-tool model labels from commit subject and body only, and a seeded per-commit hash order stabilizes the sample.",
+   "quote": "Rules: judge from the subject and body only; when they are too thin to tell, label ordinary. Do not reward or penalize size. Do not use the hash or dates.",
+   "limits": null,
+   "candidates": [
+    "content-hash-eval-cache",
+    "curator-writes-only-memory-and-commits",
+    "hooks-follow-context-files",
+    "evaluate-each-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure agent run-to-run convergence by repeating scenarios and comparing per scenario the Jaccard overlap of changed files, reads, cost and judged outcome across runs.",
+   "quote": "Per scenario: Jaccard of changed files, reads, cost and the met flag in both runs.",
+   "limits": null,
+   "candidates": [
+    "compression-share-by-scenario",
+    "matched-call-union-and-overlap",
+    "labelled-decision-replay",
+    "deterministic-scenario-corpus-for-supervisor"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A blind pairwise code-review prompt tells the judge not to reward size or thoroughness, since a smaller change can be better, and to cite path:line for claims (unmeasured).",
+   "quote": "Do not reward size or thoroughness for their own sake; a smaller change that leaves deliberate copies alone can be the better one.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "prefetched-dossiers-cost-no-grounding",
+    "evidence-ladder-for-defect-claims",
+    "small-diffs-for-review"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Backtest a review skill: record expected findings independently of reviewer outputs, score each confirmed, raised, missed or out of scope, and label examples used to revise the skill as regression cases, not evidence (unmeasured).",
+   "quote": "Label examples used to revise the skill as regression cases,",
+   "limits": null,
+   "candidates": [
+    "probe-review-regression-5-of-7",
+    "label-findings-patch-visible",
+    "residual-risk-register",
+    "scope-model-reviewer-to-narrow-checks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent review reports its scope and coverage gaps, marks itself Incomplete when a gap blocks it, and says no findings in the reviewed scope rather than claiming the code is safe (unmeasured).",
+   "quote": "If nothing qualifies, say `No findings in the reviewed scope`, not that the",
+   "limits": null,
+   "candidates": [
+    "incomplete-candidate-blocks-batch",
+    "compute-one-answer-facts-in-code",
+    "scope-model-reviewer-to-narrow-checks",
+    "review-delta-carry-findings"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Test-economy rules for agent-written changes: zero new tests is correct without a coverage gap, tests need an independent oracle, and review iterations revise the existing regression test instead of adding one (unmeasured).",
+   "quote": "When review iteration changes a fix, revise the existing regression test's",
+   "limits": null,
+   "candidates": [
+    "mutant-exposure-raised-tests",
+    "tell-agent-pre-existing-failures",
+    "independent-implementation-and-exact-string-grep",
+    "edit-before-create"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents must not claim more validation than the environment proves: no substrate proof from a local-OS-only run, dependency skips are not final validation, and fixtures fail closed when services are missing (unmeasured).",
+   "quote": "Do not claim Firecracker, jailer, cgroup, namespace, btrfs, shim, or Kubernetes",
+   "limits": null,
+   "candidates": [
+    "approximate-toward-the-cheap-error",
+    "ready-list-from-dependency-graph",
+    "must-and-must-not-verifiers",
+    "outside-waits-as-blocking-tasks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

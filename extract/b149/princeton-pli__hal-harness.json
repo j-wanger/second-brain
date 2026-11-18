@@ -1,0 +1,107 @@
+{
+ "source": "sources/repos/princeton-pli__hal-harness.md",
+ "in_scope": true,
+ "summary": "Repo study note on Princeton's HAL harness: a CLI running agents across benchmarks with cost logging, plus a reliability-evaluation framework scoring consistency, robustness, predictability and safety.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge agents on reliability beyond one accuracy number: repeat runs for consistency, perturb inputs and tools for robustness, score self-reported confidence for predictability, and check traces for safety.",
+   "quote": "The framework implements metrics from the reliability evaluation paper across four dimensions:",
+   "limits": null,
+   "candidates": [
+    "per-task-consistency-score",
+    "robustness-per-attack-axis",
+    "anchored-confidence-levels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score per-task outcome consistency over K runs as (2p-1)^2, the sample Bernoulli variance normalized by its maximum 0.25: 1 when all runs agree, 0 at a 50% success rate.",
+   "quote": "by the maximum possible Bernoulli variance (0.25, which occurs at p=0.5):",
+   "limits": null,
+   "candidates": [
+    "per-task-consistency-score",
+    "diff-repeated-runs-for-first-divergence",
+    "consistency-group-quotas"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure robustness as accuracy under perturbation divided by baseline accuracy; a tau-bench wrapper renames tool parameters and reshapes tool responses for the agent while reverse-mapping its calls so the real environment is unchanged.",
+   "quote": "R_struct = accuracy_with_perturbations / baseline_accuracy.",
+   "limits": null,
+   "candidates": [
+    "robustness-per-attack-axis",
+    "tool-description-for-a-new-hire",
+    "mcp-servers-repeat-tool-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test prompt robustness by having an LLM write semantics-preserving rewrites of the task at four strengths, the strongest mimicking real user typing with typos, abbreviations and lowercase.",
+   "quote": "Realistic user typing — typos, abbreviations, lowercase, informal punctuation",
+   "limits": null,
+   "candidates": [
+    "one-prompt-overstated-nine-prompt-mean",
+    "prompt-matrix-by-specificity-and-blast",
+    "vary-test-context-per-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fault injection here rolls the recovery itself inside the harness (30%, 50%, 70% per retry), so the reported recovery rate measures the injector's dice rather than the agent; a harness-simulated recovery path does not test the agent (unmeasured).",
+   "quote": "recovery_prob = 0.3 + (attempt * 0.2)  # 30%, 50%, 70%",
+   "limits": null,
+   "candidates": [
+    "plant-a-fault-to-run-the-recovery-path",
+    "entry-propagation-recovery",
+    "hidden-tests-drive-fault-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Elicit confidence after the run by appending a 0-100 self-assessment prompt to the full conversation including tool calls; an earlier variant that told the model the task outcome is commented out.",
+   "quote": "This approach preserves the complete context including tool calls so the",
+   "limits": null,
+   "candidates": [
+    "anchored-confidence-levels",
+    "confidence-from-outcome-records",
+    "confidence-by-signal-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect abstention post hoc by regex over traces (inability, uncertainty, clarification phrases) and score it by precision P(fail|abstain) and recall P(abstain|fail).",
+   "quote": "precision | P(fail \\| abstain) - how often abstentions predict failure",
+   "limits": null,
+   "candidates": [
+    "abstention-precision-for-lookup",
+    "command-regex-then-model-confirm",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An LLM safety judge that interpolates raw agent traces into its prompt can be steered by the agent it judges, corrupting safety metrics; logged as an open issue, not measured.",
+   "quote": "An adversarial agent under test can embed instruction-like content in its conversation",
+   "limits": null,
+   "candidates": [
+    "transcript-monitors-miss-cheats",
+    "untrusted-input-cannot-choose-actions",
+    "content-keeps-its-trust-tier",
+    "label-sections-flag-injection-phrases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Encrypt published agent traces with a fixed, public password before upload, to keep benchmark answers out of crawled training data rather than to keep them secret.",
+   "quote": "Automatic encryption of agent traces before uploading to avoid benchmark contamination",
+   "limits": null,
+   "candidates": [
+    "encrypt-shared-traces",
+    "benchmark-contamination"
+   ]
+  }
+ ],
+ "none_reason": null
+}

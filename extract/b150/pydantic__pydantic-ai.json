@@ -1,0 +1,223 @@
+{
+ "source": "sources/repos/pydantic__pydantic-ai.md",
+ "in_scope": true,
+ "summary": "Repo study of Pydantic AI and its Harness library of composable agent-loop capabilities (compaction, tool-output limits, loop detection, judges, reminders, cache monitoring) plus a coding-agent CLI built on them.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Tool returns of 10,000+ characters are spilled to a workspace file and replaced by a marker with handle, shape sketch and head/tail preview; a bounded read tool pages back with hard caps.",
+   "quote": "uses the default band: spill returns of 10,000 characters or more, with a bounded truncation",
+   "limits": null,
+   "candidates": [
+    "oversized-result-becomes-narrowing-error",
+    "per-tool-output-caps-with-overflow-file",
+    "offload-large-results-to-file",
+    "lint-errors-in-enclosing-scope"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Reduce oversized tool output per tool: keep the tail of build/test logs where errors land, the head of schemas, spill structured JSON rather than truncate it, and never reduce errors the model needs.",
+   "quote": "- Structured / nested returns spill (or summarize) by preference -- truncating JSON produces",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-before-judge",
+    "compaction-strategy-sets-violation",
+    "per-tool-output-caps-with-overflow-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A wrong spill handle returns a guiding message instead of raising, so it does not consume a tool retry, and withholds backend filesystem paths from the model.",
+   "quote": "# Return, not raise: a wrong handle (e.g. the model passing a tool-call id) or a",
+   "limits": null,
+   "candidates": [
+    "refusal-apart-from-unknown-outcome",
+    "code-in-json-scored-lower",
+    "unique-match-edit-tool",
+    "per-test-hang-watchdog"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tiered compaction runs tiers cheap-to-expensive (clear tool results, dedupe reads, then LLM summary), re-measuring after each and stopping once history fits the target.",
+   "quote": "only reached when the cheap passes cannot reclaim enough.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-plus-recent-files",
+    "cheap-trims-before-summary",
+    "compaction-cost-more-on-short-tasks",
+    "compaction-analysis-then-sections"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Old tool results are blanked in place keeping the most recent pairs, with the trigger counted from the last cleared result so clearing happens in batches and does not bust the prompt cache every step.",
+   "quote": "Clearing blanks content but removes no messages, so a plain message count would stay above",
+   "limits": null,
+   "candidates": [
+    "clearing-before-summary-beat-summary-only",
+    "cheap-trims-before-summary",
+    "clear-old-tool-results",
+    "cache-formatted-tool-results-by-id"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction cut points are checked so no tool call and its return land on opposite sides, since providers reject orphaned pairs.",
+   "quote": "All strategies preserve tool-call / tool-return **pairing**. Core does not validate this, and a provider rejects an orphaned pair, so the pairing guarantee is what makes these safe to drop into an agent.",
+   "limits": null,
+   "candidates": [
+    "repair-unoffered-tool-calls",
+    "cache-formatted-tool-results-by-id",
+    "repair-call-result-pairing-after-eviction",
+    "record-activities-replay-orchestration"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summarizing compaction uses fixed sections (intent, decisions, artifacts, state, next steps, open questions), updates the previous summary in place to avoid summary-of-summary decay, and flags cross-model handoffs.",
+   "quote": "# back as an anchor to update in place rather than a summary to re-summarize, which avoids",
+   "limits": null,
+   "candidates": [
+    "hard-history-window-steepened-decay",
+    "summary-monitors-near-chance",
+    "thompson-route-on-decayed-beta",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Express compaction triggers as a fraction of the model's real context window, not an absolute token count, and fall back conservatively when the window is unknown.",
+   "quote": "An absolute `max_tokens` is only correct for the model it was measured against.",
+   "limits": null,
+   "candidates": [
+    "memory-pressure-warning",
+    "clear-arms-only-on-established-window",
+    "compaction-threshold-hurt-one-model",
+    "shrink-largest-outputs-to-fit-summarizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A model-price registry (genai-prices 0.1.3) recorded wrong context windows for two models (1,000,000 vs real 200,000 and the reverse); the over-recorded case means fraction-based compaction never fires.",
+   "quote": "- **The registry entry itself is wrong.** Harness reads `genai-prices` and cannot validate it. Measured against `genai-prices` 0.1.3:",
+   "limits": "Measured against genai-prices 0.1.3 only; two model ids.",
+   "candidates": [
+    "quarantined-api-description",
+    "cheap-model-thirty-times-cheaper",
+    "harness-gain-vanished-wide-window",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying 25 saved coding-agent sessions, re-counting changed instructions overcounted 12,788 tokens per hourly instruction change (10 of 25 sessions), firing compaction early by about 6% of a 200K window; others estimated within a median 300 tokens.",
+   "quote": "In the replay, 10 of 25 sessions crossed an hour. Each crossing overcounted by",
+   "limits": "25 sessions from one local database, one model with 1M window and default plugins.",
+   "candidates": [
+    "token-estimate-missed-cjk",
+    "log-compaction-per-run",
+    "compaction-reminder-from-usage-record",
+    "compaction-cap-under-price-tier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting a tool-returned image as stringified bytes estimated a 300 KB PNG at about 215,000 tokens, so one screenshot could trigger clearing, warnings and summarization.",
+   "quote": "bytes: a 300 KB PNG estimated at about 215,000 tokens. A single screenshot could fire tool result",
+   "limits": null,
+   "candidates": [
+    "degrade-history-blobs-to-file-stub",
+    "compressing-small-results-cost-turns",
+    "check-posterior-ranked-wrong-outputs-better",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A timestamp line in instructions that changes hourly invalidated the prompt cache once an hour; one replayed request rewrote 146,727 tokens to cache, and the provider dropped accumulated thinking.",
+   "quote": "One replayed request rewrote 146,727 tokens to cache. On a rebuild, the provider",
+   "limits": "Same 25-session replay; listed as not fixed.",
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "stable-prefix-for-cache",
+    "rolling-cache-breakpoint",
+    "model-history-changed-only-where-content-enters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect prompt-cache collapse from provider usage: warn when cache read falls short of the established prefix by more than 5% and at least 2,000 tokens, then re-baseline so a persistent bust warns once.",
+   "quote": "When a request falls short of the established prefix by more than `min_missed_ratio`",
+   "limits": null,
+   "candidates": [
+    "cache-read-standing-assertion",
+    "idle-session-returns-before-cache-expiry",
+    "project-window-burn-rate",
+    "proxy-side-run-guardrails"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Counter instruction fade by injecting mid-run reminders as request-scoped system prompts at the tail of the request, after cache breakpoints, so the cached prefix survives.",
+   "quote": "Long multi-turn runs suffer instruction fade: after many tool-use turns the model progressively ignores the guidance it was given at the start.",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "instruction-benchmark-mostly-boilerplate",
+    "framework-instruction-enough-for-strong-model",
+    "constant-timestamps-before-injecting"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Loop detection over the last 10 tool calls (same call 5 times, same call+result 3 times, A-B alternation 3 cycles, identical text 3 times) triggers a nudge to change approach; pair with a hard usage limit.",
+   "quote": "A nudge doesn't stop a model that ignores it. Combine it with",
+   "limits": null,
+   "candidates": [
+    "block-or-nudge-rules-on-next-action",
+    "weight-loops-over-one-off-failures",
+    "allow-reuse-nudge-mediator",
+    "nudge-then-stop-on-empty-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A second model judges the recent trajectory window (every 10 requests, last 20_000 tokens) concurrently and passes or steers; its feedback is user-channel data with escaped tags so forged feedback is disowned.",
+   "quote": "The judge's message is user-channel data, not a system prompt, because a model wrote it after reading the run's tool results.",
+   "limits": null,
+   "candidates": [
+    "judge-labelled-lessons-often-wrong",
+    "trim-trajectory-for-judge",
+    "marker-strings-graded-by-grep",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Malformed JSON tool arguments are repaired with a heuristic JSON repairer before schema validation; valid JSON passes through and normal validation and retries still apply.",
+   "quote": "return json_repair.repair_json(args, skip_json_loads=True, ensure_ascii=False)",
+   "limits": null,
+   "candidates": [
+    "repair-request-before-each-call",
+    "tool-error-shows-correct-input",
+    "repair-call-result-pairing-after-eviction",
+    "discard-malformed-output-rerun"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Carrying prior reasoning in a user message (to stop Claude imitating thinking tags in assistant turns) makes the model unable to tell who wrote it, and it claims the reasoning as its own if asked.",
+   "quote": "The trade-off is that Claude can't tell who wrote carried reasoning, and claims it as its own if you ask (measured on `claude-opus-4-5`).",
+   "limits": "Measured on one model only; no sample size stated.",
+   "candidates": [
+    "no-reasoning-text-was-a-choice",
+    "thinking-can-eat-the-reply-cap",
+    "longer-trace-not-better",
+    "keep-own-reasoning-in-turn-history"
+   ]
+  }
+ ]
+}

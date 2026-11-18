@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/oraios__serena.md",
+ "in_scope": true,
+ "summary": "Repo study of Serena, an MCP server giving coding agents symbol-level navigation and editing tools plus a Markdown memory layer, with per-client contexts and hooks steering agents to its tools.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Versus substring Edit, symbolic edits used ~4.5x more payload on a 1-line change but less on full rewrites (~2x) and cross-file renames (~8x), on one ~26K-line Python codebase.",
+   "quote": "| Cross-file rename (4 files) | ~100 chars | ~800 chars (4 Edit calls) | Serena (~8×) |",
+   "limits": "self-evaluation by Claude Opus 4.6 (medium) in Claude Code on one codebase, one-shot; methodology doc states \"Single-shot variance means a second run of the same agent could produce different task selections and slightly different verdicts\" and only the JetBrains backend was evaluated; vendor-run.",
+   "candidates": [
+    "verdict-read-path-recorded",
+    "staged-tool-state-replay",
+    "missed-reuse-needs-symbol-path",
+    "fatal-and-advisory-leak-scan",
+    "flag-code-replaced-by-comments"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate a tool augmentation by having the agent run each task end to end with both toolsets, then classify every delta, with negative and neutral results required to counter bias toward the tool.",
+   "quote": "explicitly requires reporting negative deltas and cases where Serena offers no improvement,",
+   "limits": null,
+   "candidates": [
+    "and-gate-of-critics-rarely-won",
+    "count-helped-unchanged-hurt",
+    "companions-hurt-loop-prone-task",
+    "thompson-pick-who-gets-next-eval-task",
+    "pilot-with-cost-and-signal-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Over-limit tool output is replaced by the first of a list of progressively shorter renderings that fits, prefixed with a too-long notice (references, then without context, per-file counts, total count).",
+   "quote": "# try each shortening closure in order;",
+   "limits": null,
+   "candidates": [
+    "graded-fallback-output-cap",
+    "truncation-specific-retry-message",
+    "over-limit-rewrite-quotes-draft",
+    "cap-output-per-stream-and-per-line",
+    "nudge-skips-long-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook denies the 3rd consecutive grep or file read (4 mixed) with a reminder to use symbolic tools, resets the counter, and rate-limits itself to one deny per 120 seconds.",
+   "quote": "_MIN_DENY_INTERVAL_SECONDS = 120",
+   "limits": null,
+   "candidates": [
+    "turn-end-loop-detectors-steer-once",
+    "agent-proposes-waivers-human-applies",
+    "deny-pattern-kills-near-control-plane",
+    "action-selector-pattern",
+    "missing-hook-script-denies-everything"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-client context files exclude the server's tools that duplicate the host agent's built-ins and inject a client-specific prompt forbidding built-in Read for code discovery.",
+   "quote": "- Read           -> FORBIDDEN for discovery. Use get_symbols_overview, then find_symbol with include_body.",
+   "limits": null,
+   "candidates": [
+    "tool-allowlist-leaked-builtin-tools",
+    "flag-near-duplicate-memories",
+    "split-tool-lifecycle-union-intervals",
+    "consolidate-tools-by-task",
+    "grade-dispatch-from-host-logs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent memory as plain Markdown files: only the name list is given up front, a core entry links to focused memories, no search index, no harness injection; store only stable, non-obvious conventions. (unmeasured)",
+   "quote": "Agents receive the full memory *name list* up",
+   "limits": null,
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "small-always-loaded-layer",
+    "instruction-file-drifted-after-refactor",
+    "docs-as-one-line-directory-index",
+    "docs-index-in-agents-file-beat-skill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Renaming a memory rewrites every reference to the old name in all writable memories; references in read-only memories are left and reported as stale by an integrity check.",
+   "quote": "Renames a memory and updates every ``mem:OLD_NAME`` reference in the memories which",
+   "limits": null,
+   "candidates": [
+    "rename-aside-reclaim-double-winners",
+    "recheck-staleness-under-the-claim",
+    "stage-copy-out-from-manifest",
+    "contain-file-tool-paths-by-realpath",
+    "consolidate-into-new-store-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

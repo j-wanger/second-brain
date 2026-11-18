@@ -1,0 +1,61 @@
+{
+ "source": "sources/repos/pi-pod__pipod.md",
+ "in_scope": true,
+ "summary": "A study of pi pod, a self-hosted system running the pi coding agent in remote sandboxes with a control plane, sandbox service and clients.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Stop an idle agent sandbox by semantic work state (agent streaming, compaction, background subagents running) plus a work lease, not channel traffic; 15 minutes of genuine inactivity stops it, 60 stopped minutes archive it.",
+   "quote": "Machine traffic is evidence that a channel is alive, not that a detached pod is in use.",
+   "limits": null,
+   "candidates": [
+    "background-work-full-snapshot",
+    "idle-suspended-microvm-sandbox",
+    "notify-owner-only-when-needed-or-ended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Local extensions get a model-registry facade whose completions run inside the sandbox: credential-returning methods throw, payloads are bounded, at most 4 concurrent calls fail fast when busy, each with its own deadline.",
+   "quote": "so a rogue extension cannot turn the pod into an open relay.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "run-caps-per-provider-with-queue"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Seeding an agent sandbox forwards a host git token only after explicit consent, uses it once for the clone, and never writes it to pod files, logs, metadata or arguments; declining sends an archive (unmeasured).",
+   "quote": "**You are asked before a token is forwarded.** `--yes` approves the prompt; declining, or a",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "credentials-held-by-proxy",
+    "consent-names-the-dangerous-step"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent is told to co-locate subagents on the same checkout for parallel work and use a separate sandbox only when work needs its own image, egress or resources; shared-writer discipline is left to the agent (unmeasured).",
+   "quote": "Use git worktrees or split the work when that matters.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "agent-per-working-copy",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Durable session transcripts store only image descriptors (MIME type and size), not pixels, with per-turn limits of 8 images and 8 MiB each enforced before dispatch (unmeasured).",
+   "quote": "8 images per turn, 8 MiB decoded per image.",
+   "limits": null,
+   "candidates": [
+    "human-intent-apart-from-rebuildable-index",
+    "model-history-changed-only-where-content-enters"
+   ]
+  }
+ ]
+}

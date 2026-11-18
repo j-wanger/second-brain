@@ -1,0 +1,255 @@
+{
+ "source": "sources/repos/openai__skills.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenAI's (deprecated) Codex Agent Skills catalog: skill-authoring guidance, agent-facing CLI patterns, prompting guide and a Claude-to-Codex config migrator.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Instructions loaded into a shared context window should carry only what the model does not already know; challenge each paragraph on whether it justifies its token cost.",
+   "quote": "Only add context Codex doesn't already have. Challenge each piece of information: \"Does Codex really need this explanation?\" and \"Does this paragraph justify its token cost?\"",
+   "limits": null,
+   "candidates": [
+    "mine-repeated-steering-into-rules",
+    "departure-names-simpler-alternative",
+    "judge-sees-standing-instructions-whole",
+    "unknown-gaps-need-always-loaded-pointers",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skills use three-level progressive disclosure: name and description always in context (~100 words), body loaded on trigger (<5k words, under 500 lines), bundled resources only as needed; scripts run without being read.",
+   "quote": "Keep SKILL.md body to the essentials and under 500 lines to minimize context bloat.",
+   "limits": null,
+   "candidates": [
+    "loaded-by-relevance-share",
+    "skill-trigger-table-in-loaded-file",
+    "disclosure-savings-grow-with-library",
+    "inline-skills-under-token-cap",
+    "pin-loaded-instructions-through-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Match instruction specificity to task fragility: prose for open tasks with many valid approaches, parameterized scripts where a preferred pattern exists, fixed scripts where operations are fragile or must be consistent.",
+   "quote": "**Low freedom (specific scripts, few parameters)**: Use when operations are fragile and error-prone, consistency is critical, or a specific sequence must be followed.",
+   "limits": null,
+   "candidates": [
+    "match-instruction-form-to-failure",
+    "verdict-ground-code-beside-prose",
+    "few-written-rules-have-built-in-control",
+    "mark-parallel-safe-tasks",
+    "prompt-matrix-by-specificity-and-blast"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A skill validator enforces routing metadata: name at most 64 characters, description at most 1024 characters with no angle brackets, because name and description alone decide when the skill triggers.",
+   "quote": "These are the only fields that Codex reads to determine when the skill gets used, thus it is very important to be clear and comprehensive in describing what the skill is, and when it should be used.",
+   "limits": null,
+   "candidates": [
+    "static-checks-for-skill-files",
+    "skill-listing-from-frontmatter-each-turn",
+    "over-limit-rewrite-quotes-draft",
+    "routing-description-train-split",
+    "six-part-tool-description-rubric"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before long-running agent work, turn intent into a goal with a verifiable success threshold, evidence, scope bounds and a stop-and-ask condition; reject pure activity goals like 'make progress'.",
+   "quote": "Reject pure activity goals such as \"make progress,\" \"keep investigating,\" \"improve things,\" or \"work on X\" unless they are sharpened into a verifiable outcome.",
+   "limits": null,
+   "candidates": [
+    "goal-names-outcome-evidence-threshold",
+    "done-judge-reason-is-next-instruction",
+    "estimate-campaign-before-launch",
+    "not-the-goal-hedge-left-displacement",
+    "fresh-model-done-judge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A CI-fixing skill gathers failure logs and drafts a fix plan but implements only after explicit user approval, and treats non-GitHub CI providers as out of scope. (unmeasured)",
+   "quote": "draft a fix plan, and implement only after explicit approval.",
+   "limits": null,
+   "candidates": [
+    "approved-observation-to-regression-case",
+    "approve-repo-commands-by-hash",
+    "tools-hidden-by-user-role",
+    "user-reactions-as-labels",
+    "run-slots-released-while-parked"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A CLI for agents should expose small composable primitives (discover, resolve, read), resolve human input to stable IDs so the agent stops re-searching, emit JSON on stdout and diagnostics on stderr, and start shallow.",
+   "quote": "Do not force Codex to repeatedly search when it already has a stable ID.",
+   "limits": null,
+   "candidates": [
+    "typed-exit-codes-mapped-to-recovery",
+    "agent-caller-gets-json-diagnostics",
+    "merge-stderr-inside-container",
+    "before-after-test-runs-to-reviewer",
+    "hooks-leave-no-background-holder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent-facing write commands should each do one named action on the narrowest stable ID, offer dry-run or draft first, and never hide writes inside broad commands such as fix, debug or auto.",
+   "quote": "do not hide writes inside broad commands such as `fix`, `debug`, or `auto`.",
+   "limits": null,
+   "candidates": [
+    "distinct-outcome-words",
+    "mine-failure-then-fix-pairs",
+    "tier-actions-before-the-judge",
+    "three-channel-action-audit",
+    "broad-rule-needs-cross-domain-instances"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For log tools, keep deterministic snippet extraction (filenames, line ranges, matched rules, short excerpts) separate from model interpretation of those snippets.",
+   "quote": "For log-oriented CLIs, keep deterministic snippet extraction separate from model interpretation.",
+   "limits": null,
+   "candidates": [
+    "learned-check-stays-advisory",
+    "judges-weakest-on-owner-field",
+    "three-run-label-agreement",
+    "refuse-sessions-with-secret-findings",
+    "tiered-embedded-script-check"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tool's companion skill is kept smaller than the tool's README and written in the order an agent should use the tool, not as a tour of every feature. (unmeasured)",
+   "quote": "The companion skill should be smaller than the CLI README. It should teach the path through the tool:",
+   "limits": null,
+   "candidates": [
+    "programmatic-tool-calls-24-percent-fewer-tokens",
+    "subagent-inherited-context-131k-vs-7k",
+    "readme-retry-window-drifted",
+    "remove-docs-keep-context-file",
+    "deferred-tool-servers-added-little"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For stronger models, prompt the outcome, success criteria and constraints rather than every step; legacy over-specified process adds noise and narrows search. Reserve ALWAYS/NEVER for true invariants; use decision rules for judgment calls.",
+   "quote": "Legacy prompts often over-specify the process because earlier models needed more help staying on track.",
+   "limits": null,
+   "candidates": [
+    "stronger-maintainers-grew-prompts-more",
+    "label-outcome-by-feedback-phrases",
+    "test-unstated-invariants",
+    "experience-memory-hurt-strong-models",
+    "prompt-fixes-kept-under-40-percent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give agent retrieval an explicit budget: a stopping rule saying when another search is justified, and forbidding searches only to polish wording, add examples or cite nonessential details.",
+   "quote": "Retrieval budgets are stopping rules for search. They tell the model when enough evidence is enough.",
+   "limits": null,
+   "candidates": [
+    "size-search-budget-in-proposals",
+    "agent-optimizer-keep-or-revert-loop",
+    "bounded-read-only-search-subagent",
+    "correction-pressure",
+    "fallback-retrieval-cannot-authorize"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Migrating agent config between harnesses: a harness-neutral instruction file is symlinked to AGENTS.md to keep one body, harness-specific markers force a copy for manual rewrite, and an oversized AGENTS.md gets a warning.",
+   "quote": "return not any(marker in content for marker in CLAUDE_ONLY_INSTRUCTION_MARKERS)",
+   "limits": null,
+   "candidates": [
+    "acted-on-needs-specific-content",
+    "instruction-files-touched-once-per-format",
+    "short-titled-lesson-items",
+    "on-demand-files-opened-rarely",
+    "nested-instructions-load-on-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a source harness's tool allowlist has no enforceable equivalent, the migrator keeps it only as prompt text, labels it explicitly as not a permission boundary, and marks it MANUAL MIGRATION REQUIRED.",
+   "quote": "\"Claude `allowed-tools` was preserved as prompt guidance, not a Codex permission boundary.\\n\\n\"",
+   "limits": null,
+   "candidates": [
+    "bridge-inherited-tools-through-parent-hooks",
+    "read-guard-decisions-from-its-log",
+    "agent-drafts-own-boundary-change",
+    "restraint-needs-a-missing-permission",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A docs helper builds an outline mapping each level-2 and level-3 heading of a large manual to its line range, so the agent reads only the needed section.",
+   "quote": "return `${indent}- ${heading.title} (lines ${heading.startLine}-${heading.endLine})`;",
+   "limits": null,
+   "candidates": [
+    "outline-windows-and-shrink-guard",
+    "recall-paths-then-read-at-depth",
+    "outline-detail-by-input-breadth",
+    "split-agents-file-into-wiki",
+    "empty-section-control"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A threat-modeling skill requires a repo-path evidence anchor for every architectural claim, downgrades severity when attacker control is unlikely, and pauses for user confirmation of assumptions before the final report. (unmeasured)",
+   "quote": "Every architectural claim must be backed by at least one \"Evidence anchor\" referencing a repo path",
+   "limits": null,
+   "candidates": [
+    "present-claim-needs-named-anchor",
+    "recheck-windows-and-git-anchors",
+    "check-citations-are-brief-lines",
+    "evidence-ladder-for-defect-claims",
+    "any-failing-item-blocks-claim"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill UI and dependency metadata live in a separate file meant for the harness, not the agent, keeping harness config out of the text the model reads. (unmeasured)",
+   "quote": "`agents/openai.yaml` is an extended, product-specific config intended for the machine/harness to read, not the agent.",
+   "limits": null,
+   "candidates": [
+    "train-only-experience-distiller",
+    "compress-proposed-instructions",
+    "recheck-instructions-on-every-release",
+    "mark-agent-posts-skip-as-instructions",
+    "flag-hack-on-three-signals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Before signing off UI work, the agent builds a QA inventory from requirements, implemented behavior and its planned final claims, maps each to a check, and adds at least 2 off-happy-path scenarios. (unmeasured)",
+   "quote": "Add at least 2 exploratory or off-happy-path scenarios that could expose fragile behavior.",
+   "limits": null,
+   "candidates": [
+    "structured-synthetic-eval-inputs",
+    "tier-claim-strength-by-coverage",
+    "check-edit-boundary-on-real-diff",
+    "refuse-binds-holding-answers",
+    "snapshot-check-shell-changes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Normalize screenshots sent to a model to CSS pixels for the captured region, so returned coordinates line up with click targets and image tokens drop.",
+   "quote": "This keeps returned coordinates aligned with Playwright CSS pixels if the reply is later used for clicking, and it also reduces image payload size and model token cost.",
+   "limits": null,
+   "candidates": [
+    "browser-testing-token-cost",
+    "return-what-the-agent-would-forget",
+    "default-correctness-bias",
+    "hit-test-before-click",
+    "inlined-diff-beat-coordinates"
+   ]
+  }
+ ],
+ "none_reason": null
+}

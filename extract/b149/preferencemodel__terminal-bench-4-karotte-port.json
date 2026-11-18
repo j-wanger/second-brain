@@ -1,0 +1,62 @@
+{
+ "source": "sources/repos/preferencemodel__terminal-bench-4-karotte-port.md",
+ "in_scope": true,
+ "summary": "A study of a port of 65 Terminal-Bench 4.0 tasks into self-contained Karotte evaluation environments, each with its own sandbox, agent system prompt and grader; it reports no scores.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run the grader in a separate subprocess with a 120 s timeout and a 4 GiB address-space cap; timeout, crash or oversized result scores 0, and grader metadata is truncated.",
+   "quote": "GRADER_TIMEOUT_S = 120",
+   "limits": null,
+   "candidates": [
+    "isolate-the-retry",
+    "kill-escalating-timeouts-and-slots",
+    "check-the-scoring-instrument",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before grading, kill every process owned by the agent's unprivileged UID, and re-run agent-produced code demoted to that UID in its own session, killed by process group on timeout.",
+   "quote": "def reap_student() -> None:",
+   "limits": null,
+   "candidates": [
+    "unprivileged-grading-worker",
+    "records-out-of-the-agents-reach",
+    "descendant-holds-the-handle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the agent as a separate student user with shared task data read-only (files 0444, dirs 0555), and verify at startup that the agent cannot write or delete there.",
+   "quote": "echo \"Running test 5: Cannot write to shared\"",
+   "limits": null,
+   "candidates": [
+    "unprivileged-grading-worker",
+    "records-out-of-the-agents-reach",
+    "isolation-probe-controls"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evaluation system prompt tells the agent there is no human in the loop and forbids asking for permission, confirmation or input, with a per-run override (unmeasured).",
+   "quote": "IMPORTANT: You are operating in a fully automated evaluation environment with NO human in the loop.",
+   "limits": null,
+   "candidates": [
+    "minimize-eval-to-production-gap",
+    "prompt-makes-asking-expected"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each task declares its own CPU, memory and disk; the agent's memory limit is the task's memory minus 1 GiB reserved for the harness, enforced by a watchdog on docker/podman (unmeasured).",
+   "quote": "The agent's memory limit is the task's memory minus 1 GiB, which Karotte keeps for itself.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "watchdog-on-child-cpu",
+    "escalate-resources-only-for-resource-failures"
+   ]
+  }
+ ]
+}

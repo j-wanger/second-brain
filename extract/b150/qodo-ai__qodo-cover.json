@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/qodo-ai__qodo-cover.md",
+ "in_scope": true,
+ "summary": "Repo study of an unmaintained LLM agent that generates unit tests and keeps only those that run, pass and raise coverage, looping until a target or iteration cap.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Each generated test is inserted, run, and kept only if it passes and strictly raises coverage; otherwise the test file is rolled back to its original content and the attempt logged as a failure.",
+   "quote": "self.logger.info(\"Test did not increase coverage. Rolling back.\")",
+   "limits": null,
+   "candidates": [
+    "generated-test-funnel",
+    "generated-test-filter-chain",
+    "wald-two-boundary-stop",
+    "rewrite-invariance-test-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a failed test run a second LLM call summarizes stdout/stderr into a short failure analysis; failed tests plus that analysis feed the next generation prompt with an instruction not to repeat them.",
+   "quote": "Below is a list of failed tests that were generated in previous iterations. Do not generate the same tests again, and take these failed tests into account when generating new tests.",
+   "limits": null,
+   "candidates": [
+    "failed-attempt-output-carried-forward",
+    "mutation-reads-the-population",
+    "label-router-with-cheapest-passing-action",
+    "failure-notice-alone-no-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The source file is shown with added line numbers so the model can map uncovered lines in the coverage report to code, and each proposed test declares the lines it aims to cover.",
+   "quote": "Note that we have manually added line numbers for each line of code, to help you understand the code coverage report.",
+   "limits": null,
+   "candidates": [
+    "plan-tests-before-test-code",
+    "unique-line-coverage-score",
+    "all-missed-lines-at-once",
+    "line-numbered-single-line-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM responses are recorded per source+test file hash and prompt hash for replay in integration tests; a miss falls back to fuzzy matching (threshold 95 on the first 1000 prompt characters).",
+   "quote": "To save LLM service credits, a response recording mode is available.",
+   "limits": null,
+   "candidates": [
+    "record-activities-replay-orchestration",
+    "replay-recorded-calls-on-rerun",
+    "test-model-output-readers-with-real-shapes",
+    "shadow-replay-blind-pairwise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extra context files are capped at 20000 tokens; overflow is cut by characters estimated from the chars-per-token ratio with a 0.9 safety factor and marked truncated.",
+   "quote": "factor = 0.9  # reduce by 10% to be safe",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "offload-large-results-to-file",
+    "truncate-old-output-with-rerun-marker",
+    "agent-truncates-middle-tool-outputs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In whole-repo mode, test-file context comes from tree-sitter plus a language server; an LLM call then classifies whether it is a unit test and picks the main file under test.",
+   "quote": "2  Among the context files, which file can be seen as the primary file being tested?",
+   "limits": null,
+   "candidates": [
+    "query-rewriting-lowered-retrieval",
+    "warm-language-server-inline-hits",
+    "analyze-partial-code-via-buffer-edit",
+    "forced-semantic-tool-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before trusting the coverage signal, the agent checks that the coverage report's modification time is later than the test command's start, warning when the report is stale.",
+   "quote": "if not file_mod_time_ms > time_of_test_command:",
+   "limits": null,
+   "candidates": [
+    "pickaxe-label-dead-candidates",
+    "stale-if-source-newer-than-generation",
+    "reject-result-older-than-run",
+    "report-rendered-from-records"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/parsaalian__autoe2e.md",
+ "in_scope": true,
+ "summary": "Repo study of AutoE2E, research code for an LLM-driven web crawler that infers user-facing features from page states and uses a feature database to drive end-to-end test generation; no numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Before executing a browser action, a cheap model classifies the target element as critical (irreversible, e.g. deleting an account or purchasing); critical actions are skipped but still mined for information.",
+   "quote": "A critical action is an action that its effects are irreversible, such as deleting an account or making a purchase.",
+   "limits": null,
+   "candidates": [
+    "sole-run-files-before-deleting",
+    "stale-ref-reported-not-refound",
+    "sibling-target-replay-control",
+    "reproducibility-precheck-skips-tester"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate LLM-inferred records by embedding search (top 5 of 50 candidates) followed by an LLM same-or-different judgment that merges matches into one record and repoints references.",
+   "quote": "# remove other documents as they are duplicates of the initial one",
+   "limits": null,
+   "candidates": [
+    "mechanical-repeat-detection",
+    "embedding-filter-beat-judge-add",
+    "embedding-gate-then-model-merge",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress each observed page state into a 1-2 sentence abstract purpose built from a screenshot plus the previous state's summary and action, and use that summary instead of raw DOM as later context.",
+   "quote": "* Brevity: Keep the description concise (aim for 1-2 sentences).",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "settled-state-wait-beat-sleeps",
+    "compact-failure-packet-for-model",
+    "before-after-snapshot-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give LLM-ranked candidates a log-geometric score by rank (p=0.4), accumulate scores across observations, and explore the highest-scoring unfinished item next at its deepest known action.",
+   "quote": "# select a random action that has the highest depth, because this is likely closer to finalizing",
+   "limits": null,
+   "candidates": [
+    "rank-observations-into-summary-budget",
+    "weights-change-only-printed-score",
+    "ranked-next-steps-beat-full-graph",
+    "protected-group-score-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip HTML passed to the model of all attributes except an allowlist before prompting, to reduce tokens per element.",
+   "quote": "if attr not in KEEP_ATTRIBUTES:",
+   "limits": null,
+   "candidates": [
+    "strip-invisible-channels-from-untrusted-text",
+    "skill-allowlist-filters-not-discovers",
+    "orchestrator-turn-mostly-reads-skill",
+    "inject-context-by-launch-extension"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,84 @@
+{
+ "source": "sources/repos/plasma-umass__coverup.md",
+ "in_scope": true,
+ "summary": "A study of CoverUp, a research tool that drives an LLM in a generate-run-measure loop to write pytest tests that raise a Python project's line and branch coverage.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give each code segment a bounded chat loop (default 3 attempts): a failing test returns its error, a test with no coverage gain returns the still-missing lines, and only tests that run and add coverage are kept.",
+   "quote": "help='max. number of prompt attempts for a code segment')",
+   "limits": null,
+   "candidates": [
+    "classify-attempt-and-reprompt",
+    "feedback-names-the-failure",
+    "all-missed-lines-at-once"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trim test-runner error output to the failure section before feeding it back to the model to cut tokens, leaving unrecognised formats untouched.",
+   "quote": "Conservatively: if the format isn't recognized, leave it alone.",
+   "limits": null,
+   "candidates": [
+    "trim-check-output-to-errors",
+    "anchor-log-cut-on-runner-marker",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give context on demand through a get_info tool that returns a named symbol's definition, following imports, with class member bodies replaced by \"...\" to reduce noise and tokens.",
+   "quote": "\"\"\"Replaces portions of Class elements with \"...\" to reduce noise and tokens.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "on-request-definition-lookup",
+    "file-skeleton-view",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt with a code segment excerpt (default line limit 50) where only uncovered lines carry line numbers, plus a sentence naming which lines and branches do not execute.",
+   "quote": "help='attempt to keep code segment(s) at or below this limit')",
+   "limits": null,
+   "candidates": [
+    "classify-attempt-and-reprompt",
+    "all-missed-lines-at-once",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Execute each generated test 5 times by default to detect flakiness, and run tests in isolation to work around state pollution, before it counts as good.",
+   "quote": "help='number of times to repeat test execution to help detect flaky tests')",
+   "limits": null,
+   "candidates": [
+    "check-new-tests-for-flakiness",
+    "filter-suite-before-mutation-score",
+    "isolation-hides-flakes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An ablation prompter switches off one prompt ingredient at a time (coverage tagging, the definition-lookup tool, imports, error-fixing turns) to measure each one's contribution.",
+   "quote": "with_error_fixing: bool = True",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "proxy-cuts-prompt-layer-spans",
+    "function-body-raised-test-pass-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On Flask, one run with gpt-4o-2024-05-13 raised test coverage from 90.9% to 94.4% in about a minute for ~$4.19, with 55 good, 122 failed and 20 useless test attempts.",
+   "quote": "In just over a minute, CoverUp increases Flask's test coverage from 90.9% to 94.4%.",
+   "limits": "A single illustrative run on one package with one model; full evaluation is in the paper, not the repo; CodaMosa comparison is graph-only.",
+   "candidates": [
+    "classify-attempt-and-reprompt",
+    "cost-per-kill-complete-test-spread",
+    "cost-beside-accuracy"
+   ]
+  }
+ ]
+}

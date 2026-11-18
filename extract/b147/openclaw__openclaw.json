@@ -1,0 +1,177 @@
+{
+ "source": "sources/repos/openclaw__openclaw.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenClaw, an always-on personal agent runtime, covering its tool-result pruning, compaction, loop guards, memory provenance, cache boundary and tool search.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cache-TTL pruning soft-trims old tool results over 4,000 characters to their first and last 1,500, and hard-clears them to a placeholder when context is still about 50% full with 50,000 prunable characters; last three assistant turns are never pruned.",
+   "quote": "3. **Soft-trim** oversized tool results: results over 4,000 characters keep their first and last 1,500 characters with `...` in between.",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "half-life-tool-output-view",
+    "offload-large-results-to-file",
+    "floor-for-handle-and-error-results",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prune tool output only after the prompt-cache TTL has expired, and only when enough tokens are freed, since every clearing invalidates the cached prefix from the first cleared result onward.",
+   "quote": "Clearing invalidates the prompt cache from the first cleared result;",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "tool-schemas-load-after-cached-prefix",
+    "changing-reminder-at-tail",
+    "fix-prefix-across-variants-log-cache",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction caps summarizer input at 160,000 characters: newest messages verbatim in half, older user messages in a quarter (each at most 2,000 characters), oldest in a tenth; gaps are marked and the summarizer told not to guess.",
+   "quote": "Each gap is marked with the number of messages left out, and the summarizer is told not to guess their content and to keep the previous summary's facts.",
+   "limits": null,
+   "candidates": [
+    "summary-marked-not-from-user",
+    "summarize-head-keep-half-budget-tail",
+    "reserve-fixed-parts-then-drop-oldest",
+    "keep-tool-call-with-its-result",
+    "drop-oldest-whole-tool-turns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Bound the summarizer's input rather than the session, so compaction latency and cost stay flat as context windows grow; reserve a share for older user messages, which carry asks, decisions and corrections.",
+   "quote": "the session size, so a 1M-token window compacts as fast as a 128k one.",
+   "limits": null,
+   "candidates": [
+    "summary-marked-not-from-user",
+    "read-cost-times-carry-turns",
+    "serialize-transcript-for-summarizer",
+    "cut-refetchable-context-first",
+    "idle-compaction-stays-cold"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After auto-compaction a guard watches the next 3 tool calls and aborts the run if the same tool repeats with identical arguments and identical result, since repeated arguments alone can be legitimate polling.",
+   "quote": "// Compare full tool name + args + result. Repeated args alone can be legitimate polling;",
+   "limits": null,
+   "candidates": [
+    "identical-call-loop-asks-user",
+    "context-cost-loop-warnings",
+    "strict-loop-rule-rarely-fired",
+    "sidecar-fingerprint-stop-after-three",
+    "summarizer-no-tool-calls-guard"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Loop detection should hash stable outcomes (status, exit code, output) and ignore volatile metadata (duration, PID, session ID), so cosmetic changes do not count as progress while a new failure does.",
+   "quote": "as duration, PID, session ID, and working directory.",
+   "limits": null,
+   "candidates": [
+    "tree-hash-excludes-lifecycle-metadata",
+    "ignore-pinned-to-content-hash",
+    "content-addressed-branch-tagged-index",
+    "no-progress-cap-with-backoff",
+    "stable-mutant-id"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every memory carries a closed origin class (owner, agent, system, untrusted); merges keep the least-trusted class, unknown provenance is never defaulted to owner, and only owner or agent entries may be consolidated.",
+   "quote": "It is never defaulted to `owner`.",
+   "limits": null,
+   "candidates": [
+    "memory-entry-bound-to-transcript-digest",
+    "write-provenance-gate",
+    "provenance-record-per-rule-edit",
+    "knowledge-moves-between-layers",
+    "durable-before-visible"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Block durable memory candidates from cron, heartbeat and sub-agent sessions, and never re-extract content that was injected from memory, so a recalled fact does not multiply into new memories.",
+   "quote": "one hundred times stays one fact.",
+   "limits": null,
+   "candidates": [
+    "no-procedure-memory-without-tool-run",
+    "recall-block-labelled-historical",
+    "retire-memory-by-recall-weight",
+    "write-intent-then-reconcile-by-read",
+    "reject-recall-on-scope-mismatch"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A network-sourced tool result taints the rest of the turn: later assistant text is classified as untrusted for memory, even inside an owner turn, until the next user message. (unmeasured)",
+   "quote": "even inside an owner turn. The taint clears on the next user message.",
+   "limits": null,
+   "candidates": [
+    "entry-propagation-recovery",
+    "audit-each-profile-for-two-of-three",
+    "ordering-as-flow-over-approximation",
+    "untrusted-input-isolation-patterns",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The system prompt carries an explicit cache-boundary marker: stable workspace context above it, volatile per-turn, tool and channel guidance below, so the cached prefix stays byte-identical across sessions.",
+   "quote": "// cannot alter the byte-identical stable prefix shared across sessions.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching",
+    "prefix-stable-template-cache-reuse",
+    "fix-prefix-across-variants-log-cache",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool search defers tool schemas behind search/describe/dispatch; untrusted remote tool descriptions are scanned only up to 4 times 180 characters and compacted to 180, and never copied into the system prompt.",
+   "quote": "// Remote catalog descriptions are untrusted. Bound the scanned prefix before",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "nameless-tool-deferral-searched-blind",
+    "deferred-tools-lost-near-duplicate-choice",
+    "loaded-tools-cheaper-than-lookup",
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Bootstrap context files are capped at 20000 characters each and 60000 total; sub-agent sessions get only AGENTS.md to keep their context small. (unmeasured)",
+   "quote": "Sub-agent sessions only inject `AGENTS.md` (other bootstrap files are filtered out to keep sub-agent context small).",
+   "limits": null,
+   "candidates": [
+    "cap-total-rule-words",
+    "frozen-capped-memory-snapshot",
+    "subagent-prompt-gets-tool-bootstrap",
+    "subagent-preview-degrades-to-tree",
+    "flag-inferable-context-lines"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Background self-learning reviews a session every 10 model iterations and saves lessons as learned skills; learned skills unused for 30 days are archived. (unmeasured)",
+   "quote": "reaches 10 since its last review, a review is queued and the count starts over.",
+   "limits": null,
+   "candidates": [
+    "retire-unused-skills-by-age",
+    "promote-lesson-seen-in-two-projects",
+    "distilled-lessons-below-no-memory",
+    "regrade-matched-archive",
+    "gate-session-lessons-before-proposal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

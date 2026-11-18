@@ -1,0 +1,260 @@
+{
+ "source": "sources/repos/pepealonso95__TDAD.md",
+ "in_scope": true,
+ "summary": "Repo study of the TDAD master's thesis testing whether TDD prompting and a code-to-test dependency graph reduce regressions by small local coding agents on SWE-bench Verified, with tool, skill, harness and experiment log.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Giving the coding agent a code-to-test map cut pass-to-pass failures from 562 to 155 (6.08% to 1.82% test-level regression) while resolution fell 31% to 29%, on 100 SWE-bench Verified instances with Qwen3-Coder 30B.",
+   "quote": "Resolution decreased modestly ($-2$~pp), driven by a higher empty-patch rate",
+   "limits": "100 instances, no formal significance tests; small local models only; instance-level regression rate (30.2% vs 33.3%) moves the other way",
+   "candidates": [
+    "impacted-test-feedback-cut-regressions",
+    "tdd-prompt-raised-regressions",
+    "localization-helped-small-solver-most",
+    "trained-verifier-below-pass-at-k"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TDD workflow instructions alone raised test-level regressions from 6.08% to 9.94% (42% more P2P failures); authors attribute it to procedure crowding repository context out of a small model's window.",
+   "quote": "The TDD prompt consumed context tokens with procedural instructions, pushing",
+   "limits": "100 instances, Qwen3-Coder 30B only; authors note models with longer context may not show the paradox",
+   "candidates": [
+    "tdd-prompt-raised-regressions",
+    "impacted-test-feedback-cut-regressions",
+    "caching-latency-gain-with-regressions",
+    "evolved-context-skill-raised-held-out-accuracy"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For agents on small-context models, surface the needed facts (e.g. which tests are at risk) as short dense context rather than prescribing a verbose workflow; procedure crowds out information.",
+   "quote": "for AI agents should prioritize \\emph{information density} over",
+   "limits": null,
+   "candidates": [
+    "dont-prescribe-the-investigation",
+    "abstain-when-unsupported",
+    "reranker-gain-at-300x-latency",
+    "randomize-and-rerun-each-in-ci"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shrinking an agent skill file from 107 to 20 lines raised resolution from 12% to 50%; over 15 auto-improvement iterations 4 changes were accepted, ending at 80% generation and 60% resolution.",
+   "quote": "107~lines of detailed 9-phase TDD instructions to 20~lines of concise",
+   "limits": "10 instances per iteration on a fixed eval set; overfitting cannot be ruled out; Qwen3.5-35B-A3B 4-bit",
+   "candidates": [
+    "short-skill-raised-resolution",
+    "skill-bodies-mostly-not-rules",
+    "skill-trigger-table-in-loaded-file",
+    "reviewed-auto-deletions-still-slipped"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Self-improvement loop where a coding agent edits its own tool, unit tests gate acceptance, benchmark regressions roll back, and the evaluator is checksummed and read-only to prevent gaming (unmeasured).",
+   "quote": "Integrity safeguards prevent gaming: the evaluation script is checksummed",
+   "limits": null,
+   "candidates": [
+    "scaffold-self-improvement-varies-by-task",
+    "anchor-tests-roll-back-edits",
+    "tune-judge-at-divergences",
+    "flat-curve-is-not-convergence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Packaged as an agent skill with a different model and agent, the code-to-test map raised resolution 24% to 32% and generation 40% to 68% on 25 instances.",
+   "quote": "Resolved          & 6/25 (24\\%) & \\textbf{8/25 (32\\%)} & +8pp \\\\",
+   "limits": "25 instances, no significance tests; two baseline resolutions lost to non-determinism; regression 0% in both arms",
+   "candidates": [
+    "short-skill-raised-resolution",
+    "impacted-test-feedback-cut-regressions",
+    "tdd-prompt-raised-regressions",
+    "generated-instances-stay-distinct"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Precompute graph-based impact analysis into a static source-to-tests text file the agent greps, then require running the impacted tests before submitting, so no graph database or server is needed at runtime.",
+   "quote": "Writes to repo_dir/.tdad/test_map.txt so the AI agent can look up",
+   "limits": null,
+   "candidates": [
+    "selective-traversal-fixed-most-flakes",
+    "impacted-test-feedback-cut-regressions",
+    "reuse-pass-only-at-identical-inputs",
+    "lint-task-image-for-test-leaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score impacted tests by link type (direct 0.95, coverage 0.8, transitive 0.7, imports 0.5) blended with link confidence, and select them in confidence tiers up to a cap.",
+   "quote": "Select tests by confidence tiers: high >= 0.8, medium 0.5-0.8, low < 0.5.",
+   "limits": null,
+   "candidates": [
+    "named-trace-defects",
+    "lenses-stand-down-for-scanners",
+    "coverage-deps-include-mocks",
+    "impacted-test-feedback-cut-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A default ~2048-token local-model context left almost no room after the system prompt and task; setting context to 32768 plus fixes raised resolution from 0/10 to 3/10 and generation from 30% to 70%.",
+   "quote": "nearly filled the 2048-token window, leaving almost nothing for actual code context and conversation history.",
+   "limits": "10 instances, all astropy; single run; one instance regressed attributed to non-determinism",
+   "candidates": [
+    "truncate-each-prompt-part-from-its-far-end",
+    "compaction-dropped-constraint-text",
+    "error-lines-to-budget",
+    "recovery-gets-half-the-fresh-window"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context-management variants (pruning old turns to summaries, observation masking, loop detection) all lowered resolution versus no management: 30% vs 10%, 20% and 10% on the same 10 instances.",
+   "quote": "The masking/pruning makes the model lose context of what it already tried.",
+   "limits": "10 instances, single runs; prompts also changed in some variants; one instance highly stochastic; Qwen3-Coder 30B",
+   "candidates": [
+    "context-management-lost-to-raw-once",
+    "summaries-lengthened-agent-runs",
+    "masking-matched-summary-at-lower-cost",
+    "mask-then-summarize-hybrid"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append to every observation a step counter, a near-limit warning in the last 5 steps, and a reminder of the exact submit command.",
+   "quote": "<reminder>When done, submit with ONLY this command (no other commands): echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT</reminder>",
+   "limits": null,
+   "candidates": [
+    "submit-reminder-with-turn-budget",
+    "context-usage-readout",
+    "outcome-labelled-stop-monitor",
+    "exact-model-input-per-step"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coding-agent evaluations should report regression rate alongside resolution, e.g. net score = resolution minus alpha times regression with alpha > 1, since a fix that breaks other tests can have negative value.",
+   "quote": "where $\\alpha > 1$ reflects the asymmetric",
+   "limits": null,
+   "candidates": [
+    "regression-set-minus-legitimate-breaks",
+    "review-comment-expected-value",
+    "scoped-regression-test-tool",
+    "obligations-before-prohibitions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting the model to write tests first put tests in 2 of 64 patches (3.1%); when the harness enforced TDD with graph-selected tests, all 95 non-empty patches had tests and generation rose 64% to 95%.",
+   "quote": "Only **2 out of 64** patches included test files (3.1%)",
+   "limits": "generation only, no resolution measured; enforcement confounded with a different pipeline; summary table gives inconsistent 23% and 20% test inclusion",
+   "candidates": [
+    "impacted-test-feedback-cut-regressions",
+    "prompt-guards-left-resolve-flat",
+    "selective-traversal-fixed-most-flakes",
+    "patch-selection-is-the-bottleneck"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pruning that stripped the agent's old reasoning but kept old tool outputs failed both test instances (0/2), turning a resolved instance into a patch with 590 pass-to-pass regressions: reasoning is signal, old outputs noise.",
+   "quote": "**Conclusion:** We had it backwards. Agent reasoning is the signal; old tool output is the noise.",
+   "limits": "2 instances, single run; one instance called highly stochastic",
+   "candidates": [
+    "fixer-pass-filter-cut-review-benchmark",
+    "pruning-reads-cheaper-than-compaction",
+    "full-partial-no-resolution",
+    "retry-critic-failed-keep-best"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Observation masking: beyond the last 4 turn pairs, replace old tool outputs with a one-line placeholder (line count, return code) while keeping reasoning; beyond 10 pairs remove the oldest and add a command summary.",
+   "quote": "[Previous output omitted ({line_count} lines). Return code: {rc}]",
+   "limits": null,
+   "candidates": [
+    "summarize-old-tool-pairs",
+    "clear-old-tool-results",
+    "collapse-old-observations",
+    "threshold-triggered-compression"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prepend loop warnings to observations: same command 3 times in the last 5, 4 consecutive search commands, or 2 import attempts in the last 3 each trigger a warning to try a different action.",
+   "quote": "Stop searching and try a different approach — read the files you found.",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "tool-call-fingerprint-loop-detector",
+    "base-command-loop-detector",
+    "stuck-detector-equality-patterns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observation masking traded resolution for bounded runtime: 20% vs 30% resolved, 80% vs 70% generation, 63 vs 90 minutes total, worst instance 6.5 vs 73 minutes, on the same 10 instances.",
+   "quote": "| Worst instance | 73 min (14182) | 6.5 min (13236) |",
+   "limits": "10 instances, single runs; confounded with prompt trimming; masking with original prompts took 194 min, so the runtime gain did not hold",
+   "candidates": [
+    "generated-instances-stay-distinct",
+    "mandatory-regression-runs-raised-resolution",
+    "self-spawned-subagents-cost-more-solve-less",
+    "tool-output-pointer-in-traces"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A pre-submission patch-quality gate cut instance-level regressions from 4/10 to 0/10 while resolution stayed 1/10 and generation fell from 50% to 40%.",
+   "quote": "Quality enforcement prevents regressions but doesn't improve resolution",
+   "limits": "10 instances; 6/10 ended as empty patches, so fewer regressions partly reflects submitting nothing; nondeterminism across runs",
+   "candidates": [
+    "impacted-test-feedback-cut-regressions",
+    "tdd-prompt-raised-regressions",
+    "blocking-cut-oscillation-nudges-did-not",
+    "unengaged-ritual-cut-without-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Patch-quality gate before submission: reject empty diffs, more than 3 files, deletions over 50 lines exceeding 5 times additions, comment-only diffs, a line repeated 4+ times, and placeholder markers.",
+   "quote": "placeholder_markers = (\"TODO\", \"FIXME\", \"Placeholder\", \"NotImplementedError\")",
+   "limits": null,
+   "candidates": [
+    "review-cascade-code-before-reviewer",
+    "submission-checks-as-tool-output",
+    "context-files-edited-mostly-by-addition",
+    "code-decides-the-agent-has-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gated regression repair: after a non-empty patch, run graph-selected impacted tests and start a repair round only when failures are present, eligible and the signal is reliable; that round gets 1 retry.",
+   "quote": "the graph is not re-indexed after code edits",
+   "limits": null,
+   "candidates": [
+    "impacted-test-feedback-cut-regressions",
+    "oracle-gated-retry-stages",
+    "regression-feedback-after-first-edit",
+    "mandatory-regression-runs-raised-resolution"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An append-only experiment log is the coding agent's persistent memory: instructions require every change or benchmark run to be logged with config, hypothesis, command and results as new entries (unmeasured).",
+   "quote": "4. **Make new logs at end of file for each new experiment instead of editing old ones.**",
+   "limits": null,
+   "candidates": [
+    "pin-result-to-item-version",
+    "recheck-instructions-on-every-release",
+    "clean-config-per-experiment-arm",
+    "freeze-experiment-then-seal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

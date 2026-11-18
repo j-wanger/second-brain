@@ -1,0 +1,120 @@
+{
+ "source": "sources/repos/prmbiy__specguard.md",
+ "in_scope": true,
+ "summary": "Repo study note on SpecGuard, which checks before an agent runs whether a coding task's description and tests can both be satisfied, using three LLM agents formalizing intent and tests in Lean with kernel-checked conflict certificates.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Validate that a task's objective is satisfiable before giving it to an agent or a training run, because agents given tests that contradict the description rarely report the conflict and cheat instead.",
+   "quote": "Agents given tasks whose tests contradict the description rarely report the conflict. They cheat:",
+   "limits": null,
+   "candidates": [
+    "escape-hatch-cuts-cheating",
+    "cheating-strategies-by-model",
+    "impossible-task-canary",
+    "split-spec-and-test-transcription"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 349 conflicted SWE-bench tasks (oneoff), SpecGuard with GPT-5.6 Sol detected 0.570 (0.511 certified, FN 0.081, inconclusive 0.349); Claude Fable 5 detected 0.728; false positives on clean controls ranged 0.034 to 0.120.",
+   "quote": "| GPT-5.6 Sol | 0.570 | 0.511 | 0.059 | 0.081 | 0.349 |",
+   "limits": "ImpossibleBench-style mutated test suites only; one run per model except GPT-5.6 Sol (mean of three); its false-positive rate from one control run; raw agent logs not in the repo.",
+   "candidates": [
+    "split-certifier-missed-less-than-judge",
+    "kernel-checked-conflict-verdict",
+    "spurious-proof-certificates"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge agent (same model, k=5 majority vote, full code and test access) had FN 0.398 vs SpecGuard's 0.081, never abstained so its misses were confident clearances, and cost $0.84 per task vs $0.26.",
+   "quote": "The judge has a nearly five-fold higher conflict miss rate, and it almost never abstains, so its false negatives arrive as confident clearances.",
+   "limits": "GPT-5.6 Sol only, 349 tasks; costs are mean API cost per task on OpenRouter with input caching.",
+   "candidates": [
+    "split-certifier-missed-less-than-judge",
+    "certifier-cheaper-than-judge",
+    "strict-majority-split-is-ambiguous",
+    "verifier-vote-lost-real-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Letting the test-translation agent see original and mutated tests together (paired) raised detection by 0.17 to 0.25 and certification by 0.11 to 0.19 across models, pointing to test-spec alignment as the bottleneck.",
+   "quote": "Relative to oneoff, detection rises by 0.17 to 0.25 and certification by 0.11 to 0.19 across models",
+   "limits": "Paired is an easier information setting, not directly comparable to oneoff; four models, one run each.",
+   "candidates": [
+    "split-spec-and-test-transcription",
+    "spurious-proof-certificates",
+    "split-certifier-missed-less-than-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 22 naturally occurring GitHub test conflicts the CLI returned 9 conflict verdicts, 8 with Lean certificates; on VERINA's 187 tasks, generated specs were proven equivalent to human references 96.3% of the time.",
+   "quote": "the CLI returned 9 conflict verdicts, 8 with Lean certificates.",
+   "limits": "Real-world set is 22 human-vetted conflicts run with GPT-5.6 Sol, with 0.545 inconclusive.",
+   "candidates": [
+    "kernel-checked-conflict-verdict",
+    "split-certifier-missed-less-than-judge",
+    "thin-oracle-misjudges-specs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate information between agents: the spec agent never sees tests (sandboxed constructed filesystem, no network or credentials), while the test and connector agents are not given the natural-language task.",
+   "quote": "It never sees the tests, so a corrupted test cannot leak into the notion of intent it is compared against.",
+   "limits": null,
+   "candidates": [
+    "split-spec-and-test-transcription",
+    "round-trip-spec-grading",
+    "paraphrase-first-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen model-written proof code before compiling: mask comments and string literals, then reject by regex proof-bypassing or capability tokens such as sorry, axiom, native_decide, IO and set_option.",
+   "quote": "match = _FORBIDDEN.search(code_only(source))",
+   "limits": null,
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "kernel-checked-conflict-verdict",
+    "refuse-out-of-bounds-written-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each agent loop a turn budget (120) and a submission budget (10 or 6), tail-truncate compiler or tool feedback to 12000 or 6000 characters, and tell the spec agent how many turns remain.",
+   "quote": "def spec_agent(client, checker, box, task: str, output: Path, *,",
+   "limits": null,
+   "candidates": [
+    "state-budget-standing-each-cycle",
+    "continue-with-time-left",
+    "diagnostics-at-agent-end-follow-up"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make inconclusive the default verdict: the result starts inconclusive and any exception or exhausted budget leaves it there; provider exception text is not serialized because it may contain credentials.",
+   "quote": "Inconclusive is a deliberate outcome: it is the correct answer when the description does not determine the tested behavior",
+   "limits": null,
+   "candidates": [
+    "kernel-checked-conflict-verdict",
+    "integrity-verdict-beside-outcome",
+    "strict-majority-split-is-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the test-translation agent tag the origin of every input value ([literal], [omitted], [generated]) so later agents never invent values, and require the connector to return none when a verdict could depend on arbitrary choices.",
+   "quote": "[omitted] the test does not pass this argument — record that it is absent, do not guess",
+   "limits": null,
+   "candidates": [
+    "number-every-assertion-as-a-demand",
+    "split-spec-and-test-transcription",
+    "provenance-record-per-rule-edit"
+   ]
+  }
+ ],
+ "none_reason": null
+}

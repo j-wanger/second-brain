@@ -1,0 +1,392 @@
+{
+ "source": "sources/repos/parcadei__Continuous-Claude-v3.md",
+ "in_scope": true,
+ "summary": "Repo study of Continuous-Claude-v3, a Claude Code harness of hooks, skills, sub-agents and a database store that keeps state across compaction and sessions via handoffs, mined learnings and structured code context.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Structured code context (AST, call graph) instead of whole-file reads cut tokens from 187,760 to 21,580 (89%) over four scenarios; 22% for a single file, 99% for a function plus callees as best case.",
+   "quote": "The 99% savings on \"function context\" is real but represents the best case (call graph navigation).",
+   "limits": "one project (the tool's own 26 Python files); counted with tiktoken cl100k_base; baseline is whole-file reads, not grep plus partial reads; tokens only, not task success; other docs claim 95% or 85%",
+   "candidates": [
+    "collect-out-of-diff-context-first",
+    "code-in-json-scored-lower",
+    "on-request-definition-lookup",
+    "file-split-cuts-naive-reads-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intercept file reads: a pre-tool hook denies whole-file reads of code files of 3000 bytes or more and returns structured AST/call-graph context in the denial reason, while allowing ranged reads under 100 lines.",
+   "quote": "// If requesting specific lines (offset/limit), allow - they know what they want",
+   "limits": null,
+   "candidates": [
+    "guard-first-skill-read",
+    "search-observation-with-ancestor-path",
+    "precondition-held-in-tool-hook",
+    "fact-forcing-first-touch-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tiered context-pressure nudges: a prompt-submit hook reads context usage and injects a notice at 70%, a warning at 80% and a write-a-handoff-now message at 90%.",
+   "quote": "The system knows when you're 90% through context and **blocks** to require a handoff. Guardrails prevent state loss.",
+   "limits": "docs say 90% blocks; the code only prints a message",
+   "candidates": [
+    "context-usage-readout",
+    "compaction-reminder-from-usage-record",
+    "compaction-summary-fixed-headings",
+    "doc-drift-warning-at-session-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On auto-compaction, a hook parses the transcript and writes a structured handoff (goal, in-progress task, done items) for the next session to load, rather than relying on the compaction summary.",
+   "quote": "// Auto-compact: Use transcript parser to generate full handoff",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "extractive-checkpoint-before-compaction",
+    "fresh-model-done-judge",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post-session memory extraction: a daemon detects sessions idle for 300 s and launches at most 2 headless model runs (15 turns) that mine transcripts and thinking blocks for learnings, with permissions skipped.",
+   "quote": "You extract **perception changes** from Claude Code session transcripts - the \"aha moments\" where understanding shifts.",
+   "limits": null,
+   "candidates": [
+    "runaway-threshold-from-session-calibration",
+    "distill-then-analyze-own-transcripts",
+    "auto-advance-on-detected-completion",
+    "refuse-sessions-with-secret-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt-time memory recall: a hook strips meta-phrases to get intent, searches stored learnings (top 3, 5 s timeout) and injects 120-character previews; docs claim hybrid vector search but the hook uses text-only search.",
+   "quote": "timeout: 5000  // 5s timeout for fast check",
+   "limits": "docs describe hybrid vector search; the hook runs text-only search",
+   "candidates": [
+    "recall-paths-then-read-at-depth",
+    "overflow-context-to-file-preview",
+    "expand-memory-keys-and-queries",
+    "score-memory-by-injected-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store learnings in typed slots (what worked, what failed, decisions, reusable patterns) rather than free text, so recall can separate pitfalls from successes.",
+   "quote": "-- What to avoid",
+   "limits": null,
+   "candidates": [
+    "typed-submit-ends-run",
+    "human-intent-apart-from-rebuildable-index",
+    "proxy-turns-text-into-checked-calls",
+    "seeded-values-beat-patterns-and-ner"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-session file claims: before an edit, a hook checks a shared database for another session's claim on the file and warns but allows; otherwise it claims the file.",
+   "quote": "// File is being edited by another session - warn but allow",
+   "limits": null,
+   "candidates": [
+    "doc-drift-warning-at-session-start",
+    "claim-task-by-lock-commit",
+    "recheck-staleness-under-the-claim",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compiler in the loop: after a proof file is written, a hook runs the compiler, asks a small local prover model for hints, and feeds errors plus suggestions back to the agent, saving them for a stop hook.",
+   "quote": "* - Provides compiler feedback + AI suggestions to Claude",
+   "limits": null,
+   "candidates": [
+    "diagnostics-at-agent-end-follow-up",
+    "completion-hook-blocks-done",
+    "one-item-per-loop-back-pressure",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The authors report an 80% false claim rate when an agent trusted grep hits without reading the files, and made a rule to mark claims verified, inferred or uncertain and read before asserting.",
+   "quote": "**LESSON LEARNED:** An 80% false claim rate occurred when grep results were trusted without reading files.",
+   "limits": "no sample size, task or model given; an anecdote turned into a rule",
+   "candidates": [
+    "quit-and-false-success-claims",
+    "control-replays-removed-false-blocks",
+    "tag-claims-untrusted-facts-harness",
+    "scout-repro-claims-mostly-false"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep sub-agent transcripts out of the main context: pulling full sub-agent output (70k+ tokens) is banned, though two skills disagree on the fix (file-based coordination vs synchronous summary return) (unmeasured).",
+   "quote": "TaskOutput floods the main context window with agent transcripts (70k+ tokens).",
+   "limits": null,
+   "candidates": [
+    "split-token-counts-by-role",
+    "fan-out-only-for-separable-work",
+    "per-file-context-budgets",
+    "budget-ends-run-window-compacts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prefer extracting learnings and a handoff then starting a fresh context over compacting a long one: compound, don't compact.",
+   "quote": "**The mantra: Compound, don't compact.** Extract learnings automatically, then start fresh with full context.",
+   "limits": null,
+   "candidates": [
+    "reset-with-structured-handoff",
+    "fresh-session-from-gathered-file",
+    "compaction-gap-questions",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt-time skill routing by keyword and regex intent patterns, with ambiguous keywords flagged for the model to check; claims 80% fewer false positives and zero tokens without a measurement in the repo (unmeasured).",
+   "quote": "This reduces false positives by 80% compared to naive keyword matching.",
+   "limits": "claim not backed by a measurement in the repo",
+   "candidates": [
+    "path-check-flags-all-false",
+    "claim-detector-caught-4-of-13",
+    "regex-flags-then-judge-labels-cause",
+    "heading-coverage-not-intent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enrich sub-agent prompts: a hook on sub-agent spawn picks code-analysis layers by intent regex, fetches context for up to 3 symbols named in the prompt, and rewrites the sub-agent prompt.",
+   "quote": "for (const entryPoint of entryPoints.slice(0, 3)) {",
+   "limits": null,
+   "candidates": [
+    "self-contained-subagent-brief",
+    "rules-reinjected-after-compaction-and-spawn",
+    "untrusted-repo-resources-ignored",
+    "known-attack-command-blocklist-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intercept search: a hook denies every grep call, classifies the pattern as literal, structural or semantic, redirects the first two to other tools, and runs semantic search itself, returning hits in the denial reason.",
+   "quote": "// SEMANTIC: Actually run semantic search via daemon",
+   "limits": null,
+   "candidates": [
+    "fact-forcing-first-touch-gate",
+    "gateway-runs-tool-loop",
+    "forced-semantic-tool-hurt",
+    "worktree-escape-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit-time context on both sides: before an edit inject the file skeleton (capped imports, classes, functions); after an edit inject type and lint errors, at most 5 plus a count, and stay silent when clean.",
+   "quote": "// No errors - silent success",
+   "limits": null,
+   "candidates": [
+    "reject-edit-raising-parse-errors",
+    "hierarchical-localization",
+    "capped-instinct-injection-at-start",
+    "savings-ratio-by-counted-bytes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Outcome-labelled precedent: handoffs carry a user-chosen outcome; a plan judge retrieves 3 similar succeeded, 2 failed and 1 partial-minus handoffs and fails a plan that repeats past failures.",
+   "quote": "FAIL if plan repeats mistakes from similar failed work.",
+   "limits": null,
+   "candidates": [
+    "session-outcome-label",
+    "unconfirmed-outcome-label",
+    "five-handoff-erosion-codes",
+    "auto-record-writes-constant-outcome"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Score only artifacts whose score can still change the work, such as plans before implementation; scoring end-of-session summaries has no feedback loop and is theater.",
+   "quote": "# has no feedback loop (can't iterate). This is \"theater\" scoring.",
+   "limits": null,
+   "candidates": [
+    "turn-end-is-not-work-end",
+    "per-criterion-hard-threshold",
+    "reset-with-structured-handoff",
+    "agentcoder-loop-rounds-added-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan-versus-diff review judge: list each plan requirement, mark it done, partial, missing or diverged with file:line evidence, list diff items absent from the plan as scope creep, and fail on any P0 gap.",
+   "quote": "3. Mark as: DONE | PARTIAL | MISSING | DIVERGED",
+   "limits": null,
+   "candidates": [
+    "probe-backed-critic",
+    "incomplete-candidate-blocks-batch",
+    "declared-evidence-kinds",
+    "plan-versus-diff-buckets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect agent loops from traces: count calls per tool per session in recent traces and flag tool-session pairs with more than 5 calls (top 15) as potential loops.",
+   "quote": "# Client-side filter: only keep tools called >5 times",
+   "limits": null,
+   "candidates": [
+    "detect-redundant-test-reruns",
+    "weight-loops-over-one-off-failures",
+    "lint-traces-for-mechanical-errors",
+    "agents-tamper-with-own-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spawn guards for headless sub-agents: an environment depth counter refuses spawns at depth 3, with soft and hard limits of 50 and 100 concurrent agents.",
+   "quote": "MAX_DEPTH = 3",
+   "limits": null,
+   "candidates": [
+    "child-session-limits-held-by-server",
+    "concurrent-run-failure-classes",
+    "spawn-depth-cap-in-control-plane",
+    "parallel-runs-declared-done-unchecked"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger-dependent session-start loading: a fresh start gets a one-line pointer to the last handoff; after clear or compaction, load the full ledger plus the first 2000 characters of the latest handoff with its path.",
+   "quote": "// Include truncated handoff content (first 2000 chars)",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "recovery-note-after-compaction",
+    "restated-claims-trigger-fresh-session",
+    "summary-plus-history-pointer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Index memory at creation: a post-write hook on handoff files stamps trace and session ids and spawns a detached idempotent indexer, so the handoff is searchable at once rather than at session end.",
+   "quote": "// Always trigger indexing (idempotent, will upsert)",
+   "limits": null,
+   "candidates": [
+    "typed-session-handoff",
+    "tool-folder-per-group",
+    "reset-with-structured-handoff",
+    "crash-snapshot-at-next-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Swarm broadcasts: in a multi-agent swarm, a pre-tool hook reads the 10 newest messages from other agents in a shared table and injects them before every tool call.",
+   "quote": "WHERE swarm_id = ? AND sender_agent != ?",
+   "limits": null,
+   "candidates": [
+    "inject-newest-violation-after-tool-call",
+    "worktree-escape-hook",
+    "hook-handler-reads-the-payload",
+    "swarm-folder-file-protocol"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generator-critic loop via hooks: role text injected at sub-agent start, the critic must write APPROVED to pass, default 3 rounds; the stop hook is documented as blocking but the code always continues.",
+   "quote": "// For now, continue (pattern implementation controls iteration)",
+   "limits": "header says the stop hook blocks until approval; code always continues",
+   "candidates": [
+    "per-subagent-hook-opt-out",
+    "hook-writes-files-agent-runs-job",
+    "overflow-context-to-file-preview",
+    "host-caps-stop-continuations"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Promote learnings repeated across 3+ sessions into harness artifacts: step sequences become skills, event-triggered checks hooks, heuristics rules; shipped rules cite source sessions (unmeasured).",
+   "quote": "| 3+ | Strong signal - recommend creation |",
+   "limits": null,
+   "candidates": [
+    "mine-session-corrections-for-skills",
+    "grow-the-harness-from-agent-asks",
+    "harnesses-moving-policy-into-hooks",
+    "promote-actions-the-harness-must-see"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two-pass risk review: list potential risks by pattern-matching, then verify each by reading surrounding code and flag a risk only with evidence of which mitigation was looked for and not found (unmeasured).",
+   "quote": "If you cannot fill in `mitigation_checked` with specific evidence, it's not a verified tiger.",
+   "limits": null,
+   "candidates": [
+    "author-narrative-after-own-trace",
+    "non-gating-review-risks-became-bugs",
+    "residual-risk-register",
+    "simplification-review-pass"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Main context as coordinator: delegate reading 3+ files, research, implementation and test runs to sub-agents; skip delegation for 1-2 file lookups or when latency matters (unmeasured).",
+   "quote": "Latency matters more than context preservation",
+   "limits": null,
+   "candidates": [
+    "self-contained-subagent-brief",
+    "fan-out-only-for-separable-work",
+    "delegation-never-raises-authority",
+    "balance-variants-by-invocation-count"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Do not use a cheap model for exploration tasks that look quick: a cheap model that misses cross-file connections costs more time than it saves (unmeasured).",
+   "quote": "A cheap model that misses connections wastes more time than it saves.",
+   "limits": null,
+   "candidates": [
+    "anchor-subset-predicts-full-eval",
+    "human-time-is-a-chosen-difficulty-scale",
+    "quick-suite-always-slow-tiers-by-path",
+    "precompute-before-the-question"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contracts for parallel implementers: every parallel agent prompt carries a type-ownership map, a search-before-create step and a type-check command it must pass before claiming done (unmeasured).",
+   "quote": "1. **Type checker is the contract** - tsc catches conflicts automatically",
+   "limits": null,
+   "candidates": [
+    "map-then-reuse-audit",
+    "green-steps-or-the-agent-cheats",
+    "backend-conformance-suite",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Do not poll background agents with sleep-and-check loops; rely on pushed notifications and read outputs only when needed, since polling burns tokens (unmeasured).",
+   "quote": "Polling burns tokens on repeated checks",
+   "limits": null,
+   "candidates": [
+    "usage-rule-in-tool-description",
+    "polling-loops-never-stopped-themselves",
+    "transcript-waste-report",
+    "timer-polling-woke-for-nothing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Compact fixed-schema handoffs: YAML with exact goal and now fields that a status line parses, claimed at about 400 tokens against 2000 for markdown, with file:line references over code snippets (unmeasured).",
+   "quote": "Write YAML handoff (~400 tokens vs ~2000 for markdown)",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "compact-reporter-8x-fewer-tokens",
+    "context-usage-readout",
+    "doc-index-110-docs-3400-tokens"
+   ]
+  }
+ ],
+ "none_reason": null
+}

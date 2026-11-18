@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/osf__tgen-e3jy6.md",
+ "in_scope": true,
+ "summary": "Repo study of the OSF code archive for an ASE paper on TDD and LLM code generation: a staged generate-verify-remediate pipeline on HumanEval/MBPP and CodeChef, with raw outputs but no reported numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Escalate generation in verified stages: prompt alone, then prompt plus tests, then up to 4 remediation rounds fed with test failure output, stopping at the first passing stage.",
+   "quote": "# First check if prompt alone passes",
+   "limits": null,
+   "candidates": [
+    "hidden-test-failures-reached-repair",
+    "sample-then-debug-on-public-tests",
+    "advice-only-remediation-step",
+    "oracle-gated-retry-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop a test-feedback repair loop as failed when the same set of failing test cases repeats across 2 consecutive rounds, tracked in a per-round test memory.",
+   "quote": "return messages, \"AI FAILED RESOLUTION\"",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "revert-edit-on-suite-drop",
+    "one-clean-review-round-not-converged",
+    "dev-loop-submit-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split repair into a critic call that diagnoses the failure but may not write code or change tests, and a fixer that sees only the original request, last attempt, failure text and critique.",
+   "quote": "You will not write the code yourself. IMPORTANT: Tests cannot be modified.",
+   "limits": null,
+   "candidates": [
+    "critique-apart-from-rewrite",
+    "critic-sees-end-state-only",
+    "advice-only-remediation-step",
+    "one-change-bot-with-default-reject-critic"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tests shown to a code generator are framed as a specification check with an explicit instruction not to write code to satisfy the tests, to curb test overfitting (unmeasured).",
+   "quote": "4. Do not write code in order to satisfy the tests, primarily focus on satisfying the prompt.",
+   "limits": null,
+   "candidates": [
+    "vary-test-context-per-prompt",
+    "test-writer-tool-refuses-outside-test-dirs",
+    "invariants-before-reading-code",
+    "test-from-intent-journal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record actual prompt and completion tokens, cost, finish reason and messages for every LLM call per stage in a per-problem report, with a running total cost.",
+   "quote": "self.current_cost += stage_cost",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "cache-hits-report-zero-tokens",
+    "cost-per-correct-result",
+    "first-call-context-ledger-row"
+   ]
+  }
+ ],
+ "none_reason": null
+}

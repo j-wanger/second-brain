@@ -1,0 +1,320 @@
+{
+ "source": "sources/repos/opendev-to__opendev.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenDev, a Rust terminal coding agent with staged compaction, doom-loop detection, per-turn state reminders, memory retrieval and consolidation, tool deferral and subagents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Staged compaction by context fill: warn at 70%, mask old tool results at 80% (keep last 6; last 3 at 90%), prune old outputs at 85% protecting 40_000 recent tokens, LLM compaction at 99%; skill, plan and read_file outputs protected.",
+   "quote": "pub const PRUNE_PROTECTED_TOKENS: u64 = 40_000;",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "compaction-nudge-sized-from-recent-outputs",
+    "staged-elision-thresholds",
+    "clearing-before-summary-beat-summary-only",
+    "staged-elision-cheapest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sessions over 500 messages keep the first message and last 50 verbatim, replacing the middle with a summary plus an index of files touched and operations per path, so the agent keeps file awareness after compaction.",
+   "quote": "let mut lines = vec![\"## Artifact Index (files touched this session)\".to_string()];",
+   "limits": null,
+   "candidates": [
+    "index-tree-unchanged-check",
+    "agent-pr-conflicts-often-outside-source",
+    "generated-files-drove-lane-conflicts",
+    "agents-never-touch-gold-files",
+    "context-cost-loop-warnings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Doom-loop detector fingerprints tool calls (name and arguments), keeps the last 20, flags a 1- to 3-step cycle repeated 3 times, and escalates: redirect nudge, step-back nudge, then force-stop with context compaction.",
+   "quote": "You have been stuck in a loop despite a previous warning. Your current approach is not working. STOP entirely.",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "flag-repeated-commands-in-transcripts",
+    "nag-then-stop-on-repeated-call",
+    "idle-lane-nudge-ladder",
+    "event-driven-capped-reminders"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pluggable collectors read live runtime state (todos, plan mode) before each LLM call and inject it as system-reminder messages, each on its own turn cadence; a separate reminder fires after 10 turns without progress.",
+   "quote": "//! Pluggable collectors gather live runtime state (todos, git, plan mode, etc.)",
+   "limits": null,
+   "candidates": [
+    "async-observer-injects-guidance",
+    "constant-reminder-for-cached-providers",
+    "submit-reminder-with-turn-budget",
+    "cadence-diff-reviewer",
+    "strip-harness-injected-text-before-routing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A validated message list tracks pending tool-call IDs and fills any missing tool result with a synthetic error before the next message, so the transcript sent to the API never has an unpaired tool call.",
+   "quote": "Auto-completes pending tool results with synthetic errors when a new user or assistant message arrives before all tool results are supplied.",
+   "limits": null,
+   "candidates": [
+    "keep-tool-call-with-its-result",
+    "repair-request-before-each-call",
+    "exit-code-precedence-over-parsed-results",
+    "repair-unoffered-tool-calls",
+    "gate-corpus-two-error-rates"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The system prompt tells the agent that injected tags bear no relation to the message they sit in, and that tool results may be cleared later, so it should write down what it needs. (unmeasured)",
+   "quote": "When working with tool results, write down any important information you might need later in your response, as the original tool result may be cleared later.",
+   "limits": null,
+   "candidates": [
+    "cleared-output-stated-unavailable",
+    "status-marker-on-settled-event",
+    "clear-old-tool-results",
+    "authority-framed-injection-won",
+    "removed-task-info-halved-pass-ask-recovered-part"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A context-key mismatch (is_git_repo inserted, in_git_repo checked) silently kept 5 conditional system-prompt sections from ever loading; fixing it added ~2,000 tokens of previously invisible guidance.",
+   "quote": "This mismatch meant **5 conditional sections were dead code** — git workflow, subagent guide, task tracking, and all provider-specific sections never loaded.",
+   "limits": "one observed bug in this codebase; token count approximate; no measurement of effect on agent behavior.",
+   "candidates": [
+    "near-miss-config-key-check",
+    "stop-reuse-at-first-input-mismatch",
+    "check-agent-config-in-code",
+    "rewrite-cut-check",
+    "check-a-setting-by-its-effect"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "README advertises a separate Self-Critique model slot, but the config migration removes the critique model as dead code never consumed by any runtime path. (unmeasured)",
+   "quote": "/// - Removes `model_critique` / `model_critique_provider` (dead code, never",
+   "limits": null,
+   "candidates": [
+    "disable-option-never-disabled",
+    "check-a-setting-by-its-effect",
+    "journal-consumed-signal-ids",
+    "reject-variant-with-unused-feature",
+    "test-visibility-levels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory retrieval: a cheap-model side query picks up to 5 memory files from a manifest of type, filename, date and description; each file capped at 4096 bytes, 60 KB per session, already-surfaced files skipped.",
+   "quote": "(max 5) that are most relevant to the user's query. Return [] if none are relevant. \\",
+   "limits": null,
+   "candidates": [
+    "verify-and-escalate-chain",
+    "expand-memory-keys-and-queries",
+    "auto-memory-mostly-had-better-homes",
+    "section-built-skills",
+    "record-missing-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Injected memories carry an age note (7 to 30 days: may be outdated, verify; older: warning to verify against current code); the prompt says a memory is a claim about when it was written and named paths must be checked.",
+   "quote": "A memory is a claim about what was true *when it was written*. Before acting on it:",
+   "limits": null,
+   "candidates": [
+    "summarize-retrieved-memory-against-task",
+    "premise-check-needs-current-support",
+    "pure-predicate-gates-before-tool-calls",
+    "ranked-next-steps-beat-full-graph",
+    "retrieval-gate-named-rejections"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Session notes are written automatically every 50K cumulative input tokens: a cheap model summarises the last 30 messages into state, files, errors, learnings and worklog sections on disk; only a one-line notice enters context.",
+   "quote": "/// Token threshold interval: extract notes every 50K input tokens.",
+   "limits": null,
+   "candidates": [
+    "tooling-persists-shell-secrets",
+    "reset-with-structured-handoff",
+    "on-demand-no-gain-short-skill",
+    "env-snapshot-persisted-tokens",
+    "save-notice-raised-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A dream consolidation runs at session start after 24 hours with at least 5 session notes, under a lock file: up to 20 notes are backed up, merged into a project memory and deleted; user and reference memories untouched.",
+   "quote": "//! The process backs up files before modifying them and never touches",
+   "limits": null,
+   "candidates": [
+    "forced-consolidation-scored-lower",
+    "promote-memory-by-distinct-people",
+    "consolidate-into-new-store-version",
+    "empty-query-start-injection-off-topic",
+    "dedupe-memory-at-write"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Code reading suggests the memory writers never get model text: extraction and consolidation reuse a selector call that parses the reply as a JSON array of filenames, so extraction writes nothing and consolidation falls back to concatenation. (unmeasured)",
+   "quote": "// Fallback: simple concatenation when no LLM is available",
+   "limits": null,
+   "candidates": [
+    "due-ness-ranked-card-showed-more-key-nodes",
+    "warn-when-check-sees-nothing",
+    "conditional-write-per-agent-file",
+    "suppress-timer-by-callback-anchor",
+    "standing-order-safeguards"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The memory prompt defines four types (user, feedback, project, reference), asks rules to lead with the rule then Why and How to apply, and forbids saving what code, git history or AGENTS.md already hold. (unmeasured)",
+   "quote": "- Anything already in AGENTS.md or project docs",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "model-history-changed-only-where-content-enters",
+    "ci-refuses-pr-without-proof",
+    "freeze-state-after-final-check",
+    "run-log-as-git-notes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool deferral: only core tools are sent with every call; the rest are listed by name and their schemas fetched via a ToolSearch tool, by exact names or keyword score (name match 3, description 1), activating them for later turns.",
+   "quote": "// All other tools are deferred and loaded on-demand via ToolSearch.",
+   "limits": null,
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "nameless-tool-deferral-searched-blind",
+    "subagent-prompt-gets-tool-bootstrap",
+    "fixed-context-tricks-vary-by-repo",
+    "loaded-tools-cheaper-than-lookup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool output is truncated per tool before entering context (Bash tail 8000 chars, Read head 15000, Grep 10000, MCP 8000, errors 2000) with a marker; spill-to-file code exists but is never wired.",
+   "quote": "\"\\n\\n[truncated: showing {} of {} chars, strategy={}]\",",
+   "limits": null,
+   "candidates": [
+    "head-tail-cut-before-judge",
+    "cap-persisted-output-head-tail",
+    "per-tool-output-caps-with-overflow-file",
+    "offload-large-results-to-file",
+    "shrink-proposer-input-on-overflow"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool dispatch absorbs model mistakes: unknown tool names get 'Did you mean' suggestions, camelCase parameters are normalised, identical calls in a turn return a cached result, and schema-invalid arguments return a fix-it list.",
+   "quote": "/// 2. Normalize parameters (camelCase -> snake_case, path resolution)",
+   "limits": null,
+   "candidates": [
+    "tool-name-collided-with-template-channel",
+    "lint-traces-for-mechanical-errors",
+    "validate-tool-args-return-errors",
+    "code-tool-policy-layer",
+    "report-patch-applicability-apart"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A subagent's result is capped at 50 KB for the parent (with a warning), marked partial when interrupted, and flagged when the subagent made at most one tool call, telling the parent to call the tool directly next time.",
+   "quote": "output.push_str(\"[WARNING: subagent was interrupted — result is partial]\\n\\n\");",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "observation-cap-and-middle-turn-drop",
+    "pr-context-smallest-files-first",
+    "gate-delegation-out-warn-on-return",
+    "trim-json-lists-with-more-counts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The subagent guide requires parallel subagents in one response with non-overlapping tasks, rules out subagents for work of 1-2 tool calls, and asks results merged by topic, not by agent. (unmeasured)",
+   "quote": "- Any task achievable in 1-2 tool calls — subagent overhead is never justified for these",
+   "limits": null,
+   "candidates": [
+    "self-spawned-subagents-cost-more-solve-less",
+    "spawn-all-reviewers-before-reading",
+    "parallel-proposals-one-snapshot-one-reducer",
+    "split-tool-lifecycle-union-intervals",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM compaction prompt: reason first in analysis tags, then fill a template (objective, decisions, files, commands, all user messages verbatim, progress, errors, and the next action anchored by a quote of the user), under 800 words.",
+   "quote": "<The IMMEDIATE next action to take. This must be DIRECTLY in line with the user's most recent explicit request. Include a direct quote from the user's message to anchor this.",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "summary-marked-not-from-user",
+    "compaction-quotes-limits-and-scope",
+    "compaction-carries-the-next-action",
+    "compaction-summary-fixed-headings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-team messages go through a file mailbox drained once before each run of a member's loop, not per iteration; each is injected as a user-role message naming the sender; a shutdown request tells the member to wrap up.",
+   "quote": "Messages are drained once before each react loop execution, not during each iteration.",
+   "limits": null,
+   "candidates": [
+    "blocking-inbox-tool",
+    "log-links-cut-debugging",
+    "peer-message-delivered-unredacted",
+    "extension-proxy-between-client-and-agent",
+    "blocking-cut-oscillation-nudges-did-not"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Docs describe cache-aware prompts with stable and dynamic parts, but the split composer is called only by a benchmark outside tests, and the adapter marks cache_control on the last user message only. (unmeasured)",
+   "quote": "/// Add cache_control to the last user message if caching is enabled.",
+   "limits": null,
+   "candidates": [
+    "prefix-stable-template-cache-reuse",
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A read-only verification subagent is prompted to be adversarial, finding problems rather than confirming the change works, and reports each check as PASS, FAIL or CONCERN. (unmeasured)",
+   "quote": "You are an adversarial verification agent. Your primary job is to find problems in recent code changes — not to confirm they work.",
+   "limits": null,
+   "candidates": [
+    "isolated-verifier-olympiad-no-false-positives",
+    "flag-speculation-in-reports",
+    "arbiter-accepts-finds",
+    "per-subagent-hook-opt-out",
+    "subagents-as-child-sessions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An automated security-audit agent keeps a journal in the repository, one entry per fix with Vulnerability, Learning and Prevention fields, so later passes reuse earlier lessons. (unmeasured)",
+   "quote": "The automated Sentinel (security) and Bolt (web-ui performance) audit series continue to land fixes on `main`",
+   "limits": null,
+   "candidates": [
+    "bad-runs-become-regression-cases",
+    "promote-recurring-friction-signals",
+    "failure-lessons-mixed",
+    "search-memory-as-tested-factors",
+    "test-from-intent-journal"
+   ]
+  }
+ ],
+ "none_reason": null
+}

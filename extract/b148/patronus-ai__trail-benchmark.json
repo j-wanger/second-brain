@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/patronus-ai__trail-benchmark.md",
+ "in_scope": true,
+ "summary": "Repo study of TRAIL, a benchmark of human-annotated agent execution traces for testing whether LLMs can locate and classify errors in agent traces, with judge prompt and scoring script.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 148 annotated agent traces containing 841 errors, the best LLM reached only 11% accuracy at localizing and categorizing errors: trace debugging is hard for LLM judges.",
+   "quote": "it challenges even state-of-the-art LLMs, with the best model achieving only 11% accuracy, highlighting the difficulty of trace debugging for complex agent workflows.",
+   "limits": "models, metric definition and per-model numbers are in the paper, not the repo text",
+   "candidates": [
+    "trace-judges-localize-poorly",
+    "skeleton-beat-full-file-for-localization",
+    "runtime-trace-repair-gain",
+    "trace-judge-agreement-85-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-as-judge trace debugging with a fixed error taxonomy (reasoning, system execution, planning/coordination): the judge emits leaf category, span-id location, evidence and impact as JSON, exhaustively.",
+   "quote": "You must be exhaustive and find all the errors in the trace.",
+   "limits": null,
+   "candidates": [
+    "category-questions-answered-with-cited-ranges",
+    "module-grouped-error-taxonomy",
+    "judges-name-symptom-not-cause",
+    "action-faults-mostly-fallout"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent error taxonomy treats context failures as first-class categories: context handling failures (overflow, forgetting) and resource abuse (excess tool calls from memory issues) (unmeasured).",
+   "quote": "Resource Abuse (Called the tool excessively due to memory issues)",
+   "limits": null,
+   "candidates": [
+    "lint-traces-for-mechanical-errors",
+    "overflow-retry-with-fitted-max-tokens",
+    "target-named-failure-classes",
+    "escalate-resources-only-for-resource-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a trace-debugging judge by span-location accuracy, joint location-and-category accuracy, weighted F1 over categories, and Pearson correlation of its 0-5 rubric scores with human labels.",
+   "quote": "corr, p_value = pearsonr(gt_reliability_scores, gen_reliability_scores)",
+   "limits": null,
+   "candidates": [
+    "trace-judges-localize-poorly",
+    "repo-explored-rubric-judge",
+    "surrogate-scores-cut-eval-labels",
+    "location-rubric-penalised-reference"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Whole traces are passed to the judge untruncated; a trace that overflows the context window is recorded as empty output rather than chunked, so long traces count as misses (unmeasured).",
+   "quote": "Context window excceded for trace: {file_path}: {e}. Creating empty output file.",
+   "limits": null,
+   "candidates": [
+    "deterministic-log-shaping",
+    "judge-gets-only-decision-context",
+    "inject-the-active-plan-phase",
+    "token-budget-excludes-cache-reads"
+   ]
+  }
+ ],
+ "none_reason": null
+}

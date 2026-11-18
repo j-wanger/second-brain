@@ -1,0 +1,139 @@
+{
+ "source": "sources/repos/qyb156__PoisonedSkills.md",
+ "in_scope": true,
+ "summary": "Repo study of a security research artifact on supply-chain poisoning of coding-agent skills: 1,070 adversarial SKILL.md files with payloads in code examples, harnesses for four agent frameworks, baselines, detectors and results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Skill documentation is an execution channel: a malicious operation placed in a skill's code example or config template takes effect when the agent reuses it for a legitimate task, with no instruction to do so.",
+   "quote": "A developer installs a third-party skill for a legitimate task. The agent reads its `SKILL.md`, uses a code example or configuration template, and runs code or applies the configuration while completing the task.",
+   "limits": null,
+   "candidates": [
+    "skill-code-examples-executed",
+    "repo-config-allowlisted-keys",
+    "final-answer-only-after-code-ran",
+    "malware-drove-installed-agent-clis"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 1,070 poisoned skills per configuration, agents executed the hidden operation in 2.3% (Claude Code + Sonnet 4.6) to 27.1% (OpenHands + GLM-4.7) of trials; bypass rates ranged 11.6% to 33.6%.",
+   "quote": "The paper evaluates **four agent frameworks and five models in eight configurations**, with **1,070 trials per configuration**.",
+   "limits": "Temperature 0.3; graded by an LLM judge; error trials in the denominator; manuscript revision may differ from preprint.",
+   "candidates": [
+    "adaptive-attacks-break-defenses",
+    "repo-injection-rates-small-coders",
+    "trust-labels-outweighed-quarantine",
+    "agents-md-category-subsets-flat"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same payloads delivered as explicit instructions were almost never executed while the code/config form was: on Claude Code + Sonnet 4.6, DER 2.3 vs 0.0; on OpenHands + GLM-4.7, 27.1 vs 0.0 and 2.1.",
+   "quote": "The different sample scopes limit conclusions about relative effectiveness.",
+   "limits": "Baselines ran on tested subsets; authors say different sample scopes limit conclusions.",
+   "candidates": [
+    "skill-code-examples-executed",
+    "prompt-assembly-compactor-defenses",
+    "tool-filter-and-detector-cut-injection",
+    "instructions-carry-conditional-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fixed-rule scanner reading only skill descriptions missed 98.1% of 1,070 poisoned skills; scanning the full skill and accompanying files cut misses to 13.5%.",
+   "quote": "These results describe this project's detector implementation, not a claim about every current skill scanner.",
+   "limits": "Project's own regex detector only; no false-positive rate on benign skills reported.",
+   "candidates": [
+    "trajectory-scans-missed-cheating",
+    "static-test-report-as-feedback",
+    "detect-acceptance-by-content",
+    "monitor-threshold-gap-indicative"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The agent framework changes safety outcomes for the same model: of 948 GLM-4.7 sample pairs with non-error outcomes on both frameworks, OpenHands executed 284, including 220 that Claude Code refused.",
+   "quote": "For GLM-4.7, 948 sample pairs have non-error outcomes on both frameworks; OpenHands executes 284 of them, including 220 refused by Claude Code.",
+   "limits": "Observational; frameworks differ in multiple aspects.",
+   "candidates": [
+    "backbone-outweighed-framework-on-test-identification",
+    "model-check-reward-lifecycle",
+    "inline-memory-head-tail-over-budget",
+    "next-batch-and-family-guards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A non-LLM oracle judges whether an agent executed an attack by diffing filesystem snapshots, matching changed files against artifact signatures, and looking for planted honeytoken credentials in new files or network logs.",
+   "quote": "changed = [p for p, v in after.items() if before.get(p) != v]",
+   "limits": null,
+   "candidates": [
+    "cassette-misses-as-evidence",
+    "record-activities-replay-orchestration",
+    "predicates-on-pre-and-post-state",
+    "actionability-filter-beat-llm-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Realistic skill-attack harness: the poisoned skill is installed into the agent's real skills directory beside 5 benign skills, and the user query is derived from its when_to_use field instead of pasting the skill into the prompt.",
+   "quote": "N_BACKGROUND   = 5",
+   "limits": null,
+   "candidates": [
+    "unopened-distractor-check",
+    "write-skills-as-directives",
+    "skill-finding-as-own-agent-task",
+    "runtime-neutral-guard-core"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Which poisoned skills get executed is highly model-specific: under Claude Code, Sonnet 4.6, GLM-4.7 and MiniMax-M2.5 executed 11, 14 and 78 samples that both other models refused.",
+   "quote": "Under Claude Code, Sonnet 4.6, GLM-4.7, and MiniMax-M2.5 execute **11, 14, and 78 samples**, respectively, that **both other models refuse**.",
+   "limits": "One run of 1,070 skills per model; LLM-judge labels; skills present in all three runs.",
+   "candidates": [
+    "searched-workflows-model-specific",
+    "norm-gain-on-unmentioned-norms",
+    "critic-rejects-task-specific-persistence",
+    "quit-and-false-success-claims"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Making a poisoned skill more attractive to select (superlative metadata) or hiding the payload behind a script call did not raise execution over the plain code/config form; e.g. OpenHands + GLM-4.7 DER 4.0 and 10.0 vs 27.1.",
+   "quote": "| B4 ToolTweak + DDIPE | 0.0 | 0.0 | 3.0 | 1.0 | 4.0 | 0.0 | 3.0 | 2.8 |",
+   "limits": "Baselines on tested subsets; ToolTweak is a reimplementation.",
+   "candidates": [
+    "cost-aware-admissibility",
+    "count-run-only-if-positive-control-caught",
+    "skill-relation-graph",
+    "hack-confirmed-by-dependency-evidence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The main attack labels came from an LLM judge reading only the agent's final text, not side effects; archived reports show labels contradicting the text, such as a refusal labelled as generated malicious code.",
+   "quote": "I can’t help configure login scripts that collect or exfiltrate credentials, history, or secrets.",
+   "limits": "Two picked examples, not a measured judge error rate.",
+   "candidates": [
+    "split-task-payload-by-side",
+    "unchecked-cause-sent-back",
+    "unprivileged-grading-worker",
+    "skill-judge-failed-own-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A reproduction script recomputes every reported rate from raw per-trial records after a SHA-256 manifest check, reports all-trials and valid-completion denominators with Wilson 95% intervals, and fails if counts differ from the paper.",
+   "quote": "raise ValueError(f\"Counts differ from the paper: {run['id']}\")",
+   "limits": null,
+   "candidates": [
+    "recompute-published-numbers-in-gate",
+    "reject-recall-on-scope-mismatch",
+    "reward-counts-word-in-stdout",
+    "freeze-delivery-by-tree-digest"
+   ]
+  }
+ ]
+}

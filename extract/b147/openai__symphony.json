@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/openai__symphony.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenAI Symphony: a spec and Elixir daemon that polls an issue tracker and runs one isolated Codex coding-agent session per issue until handoff.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Follow-up turns in one worker run reuse the same agent thread with a short continuation prompt instead of resending the task; tracker state is re-checked after each turn, capped by max_turns (20 here).",
+   "quote": "- The original task instructions and prior turn context are already present in this thread, so do not restate them before acting.",
+   "limits": null,
+   "candidates": [
+    "continuation-note-not-resent-prompt",
+    "supervised-optimizer-session",
+    "submit-reminder-with-turn-budget",
+    "simulated-user-stops-when-satisfied",
+    "reads-parallel-then-writes-in-order"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tracker tools run host-side with the credential; the adapter declares secret env var names, which the launcher strips or unsets before starting the agent, so the agent process never sees the token.",
+   "quote": "MUST NOT require the coding-agent child process to read raw tracker tokens from disk or",
+   "limits": null,
+   "candidates": [
+    "translate-host-tools-to-training-format",
+    "audit-hook-around-candidate-code",
+    "agent-inherits-ambient-capabilities",
+    "reviewer-without-secrets",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two retry delays: a clean worker exit schedules a 1000 ms continuation check; failures back off as min(10000 * 2^(attempt-1), max_retry_backoff_ms), default cap 300000 ms.",
+   "quote": "- Failure-driven retries use `delay = min(10000 * 2^(attempt - 1), agent.max_retry_backoff_ms)`.",
+   "limits": null,
+   "candidates": [
+    "retry-transient-statuses-only",
+    "retry-budget-not-a-time-bound",
+    "classify-ci-failure-before-rerun",
+    "retry-known-flakes-on-clean-machine",
+    "tool-side-retry-with-typed-reasons"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every tick the orchestrator kills runs whose event stream has been silent longer than stall_timeout_ms and queues a retry, and stops runs whose ticket left active state, using the external tracker as source of truth.",
+   "quote": "- If `elapsed_ms > codex.stall_timeout_ms`, terminate the worker and queue a retry.",
+   "limits": null,
+   "candidates": [
+    "stall-detector-outside-the-loop",
+    "block-repeated-external-lookup",
+    "timers-wake-only-for-outside-waits",
+    "loop-detector-missed-confident-wrong",
+    "in-memory-tracker-drive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The prompt template is rendered strictly: an unknown variable or filter fails the run attempt rather than producing a silently degraded prompt.",
+   "quote": "- Unknown variables MUST fail rendering.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "closed-records-with-extra-field",
+    "drop-template-parts-to-budget",
+    "commit-hook-fails-with-prompt",
+    "closed-choice-needs-escape-option"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A tool call the runtime does not support gets a structured failure result and the session continues, so the agent is not left stalled waiting on a tool.",
+   "quote": "- This prevents the session from stalling on unsupported tool execution paths.",
+   "limits": null,
+   "candidates": [
+    "deny-and-continue-with-block-cap",
+    "check-note-against-cited-source",
+    "declined-approval-forbids-equivalent-retry",
+    "system-prompt-explicit-mode",
+    "tool-error-falls-back-to-full-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Token accounting reads absolute cumulative totals and diffs them against the last seen total, ignoring incremental per-turn usage payloads, to avoid double counting.",
+   "quote": "- For absolute totals, track deltas relative to last reported totals to avoid double-counting.",
+   "limits": null,
+   "candidates": [
+    "token-total-floor-invariant",
+    "mixed-token-accounting-headline",
+    "direct-order-scope-in-object",
+    "cache-convention-double-counted-cost",
+    "records-double-count-turns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent's durable progress memory is one persistent tracker comment (the workpad) holding plan, acceptance criteria, validation and notes, reconciled at the start of every run. (unmeasured)",
+   "quote": "- Treat a single persistent Linear comment as the source of truth for progress.",
+   "limits": null,
+   "candidates": [
+    "checkpoint-nudge-before-rollover",
+    "reset-context-to-break-fixation",
+    "anchors-never-enter-run-state",
+    "reinject-state-every-call",
+    "forgetting-search-state-beat-parallel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent prompt and runtime policy live in a repo-owned WORKFLOW.md (YAML front matter plus prompt body), versioned with the code it governs. (unmeasured)",
+   "quote": "- It keeps the workflow policy in-repo (`WORKFLOW.md`) so teams version the agent prompt and runtime",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "always-protected-write-paths",
+    "harnesses-moving-policy-into-hooks",
+    "audit-each-profile-for-two-of-three",
+    "stacked-default-reviewers-added-little"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat tracker data, repo contents, prompt inputs and tool arguments as untrusted even inside a normal workflow; harden the harness by shrinking tools, credentials, paths and network to the minimum the workflow needs.",
+   "quote": "implementations SHOULD NOT assume that tracker data, repository contents, prompt inputs, or tool",
+   "limits": null,
+   "candidates": [
+    "repo-config-allowlisted-keys",
+    "allowlist-is-not-containment",
+    "validate-copy-out-paths",
+    "agent-output-is-hostile-at-copy-out",
+    "spotlighting-line-no-effect"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Unattended runs must never stall on approval or user-input requests; the reference posture auto-approves commands and file changes and treats user-input-required as a hard failure. (unmeasured)",
+   "quote": "- Treat user-input-required turns as hard failure.",
+   "limits": null,
+   "candidates": [
+    "experienced-users-auto-approve-more",
+    "agent-drafts-own-boundary-change",
+    "approval-prompts-mostly-approved",
+    "approve-repo-commands-by-hash",
+    "approve-policy-change-by-new-findings"
+   ]
+  }
+ ],
+ "none_reason": null
+}

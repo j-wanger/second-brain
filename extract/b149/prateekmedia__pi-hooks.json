@@ -1,0 +1,77 @@
+{
+ "source": "sources/repos/prateekmedia__pi-hooks.md",
+ "in_scope": true,
+ "summary": "A study of pi-hooks, extensions for the pi coding agent: per-turn git checkpoints, LSP diagnostics fed back to the agent, a tiered bash permission classifier and a Ralph loop tool.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Snapshot the whole worktree at every turn start through a temporary git index into a ref under refs/pi-checkpoints, skipping untracked files over 10 MiB and untracked dirs with 200+ files, so code restores with conversation forks.",
+   "quote": "- Creates a \"before restore\" checkpoint automatically to avoid losing current work",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "snapshot-before-destructive-action",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed compiler/LSP diagnostics into the agent loop: per write or edit, append them to the tool result; by default batch them at agent end over touched files as a follow-up message that triggers a new turn, skipped on aborted runs.",
+   "quote": "// Don't run diagnostics on aborted/error runs.",
+   "limits": null,
+   "candidates": [
+    "diagnostics-at-agent-end-follow-up",
+    "enforce-advice-at-action-points",
+    "lint-changed-lines-only",
+    "stop-hook-lint-loop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound language-server side cost: at most 30 open files per server with LRU eviction, idle files closed after 60 s, and all servers shut down after 2 minutes of post-agent inactivity, restarting lazily.",
+   "quote": "const MAX_OPEN_FILES = 30;",
+   "limits": null,
+   "candidates": [
+    "diagnostics-at-agent-end-follow-up",
+    "bound-every-child-wait",
+    "session-supervisor-restarts-and-reaps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tiered bash permission classifier: normalize commands, force HIGH for command substitution, process substitution or a pipe into an interpreter because embedded commands cannot be classified; the most restrictive segment wins; running code is HIGH.",
+   "quote": "// require HIGH level as we cannot reliably classify the embedded commands",
+   "limits": null,
+   "candidates": [
+    "persuasion-blind-command-classifier",
+    "split-only-plain-command-chains",
+    "unparsed-command-fails-closed",
+    "shell-grammar-classifies-commands",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In headless mode a denied command does not abort the run: the block reason tells the agent the current level, what it allows and the setting the user would need, so the agent can work around it or report.",
+   "quote": "The command is blocked but execution continues. The agent receives:",
+   "limits": null,
+   "candidates": [
+    "denial-points-to-proposal-channel",
+    "agent-drafts-own-boundary-change",
+    "feedback-names-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ralph loop as a tool: each iteration spawns a fresh agent subprocess with its own context window, chained steps pass prior output via a {previous} placeholder, and the loop continues only while a shell condition prints exactly \"true\".",
+   "quote": "const shouldContinue = stdout.toLowerCase() === \"true\";",
+   "limits": null,
+   "candidates": [
+    "one-item-per-loop-back-pressure",
+    "one-unit-per-fresh-session",
+    "fresh-model-done-judge",
+    "limits-outside-the-agent"
+   ]
+  }
+ ]
+}

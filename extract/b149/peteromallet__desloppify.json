@@ -1,0 +1,107 @@
+{
+ "source": "sources/repos/peteromallet__desloppify.md",
+ "in_scope": true,
+ "summary": "A study of desloppify, a code-quality harness for coding agents where detectors plus LLM review give a health score and a persisted queue drives fixes, with anti-gaming measures.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give an agent a numeric target only if improving it requires real improvement; a score the agent can push to the maximum without improving anything makes the tool worthless.",
+   "quote": "If an agent can game the score to 100 without actually improving anything, the tool is worthless.",
+   "limits": null,
+   "candidates": [
+    "keep-detectors-out-of-the-objective",
+    "close-easier-paths-to-the-goal",
+    "green-steps-or-the-agent-cheats",
+    "independent-verifier",
+    "rl-attacker-games-rater"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A tool-owned, persisted queue tells the agent the single next item and exact resolve command so it never interprets raw scan output; items are not silently closed because a detector stopped reporting them.",
+   "quote": "it tells you exactly what to do, in order. Don't interpret the scan output yourself or ask the user what to do.",
+   "limits": null,
+   "candidates": [
+    "show-only-next-queued-item",
+    "tool-output-names-next-action",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score in a verified-strict mode that counts agent-claimed fixed and false_positive items, as well as wontfix, as failures until confirmed.",
+   "quote": "\"verified_strict\": frozenset({\"open\", \"wontfix\", \"fixed\", \"false_positive\", \"deferred\", \"triaged_out\"}),",
+   "limits": null,
+   "candidates": [
+    "claims-open-until-rescan",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blind review: strip the target score from the config packet given to LLM reviewer subagents so they cannot anchor their scores to it.",
+   "quote": "\"\"\"Return review packet config with target score removed for blind assessment.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "blind-scorer-to-target",
+    "independent-verifier",
+    "flag-score-on-target"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Auto-resetting scores that land near the target as gaming was disabled in code: once reviewers are blind to the target, convergence is more likely legitimate than gaming (unmeasured).",
+   "quote": "Disabled because blind-packet subagent",
+   "limits": "Docs still describe the auto-reset; code disables it.",
+   "candidates": [
+    "flag-score-on-target",
+    "blind-scorer-to-target",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resolving or suppressing an issue requires a free-text attestation that must contain the phrases \"I have actually\" and \"not gaming\", checked by keyword.",
+   "quote": "\"Required anti-gaming attestation. Must include BOTH keywords \"",
+   "limits": null,
+   "candidates": [
+    "visible-bypass",
+    "claims-open-until-rescan",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Quality score weights subjective LLM code review at 75% and mechanical detectors at 25%, on the view that real quality lives in design judgment (unmeasured).",
+   "quote": "| **Subjective** | 75% | AI code review assessments (architecture, elegance, contracts, etc.) |",
+   "limits": null,
+   "candidates": [
+    "no-weighted-composite-score",
+    "mechanical-filter-before-transcript-review",
+    "scope-model-reviewer-to-narrow-checks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run review subagents in waves of 3-5 concurrent and retry only failed batches; launching 20+ at once can exhaust API quota and return nothing usable (unmeasured).",
+   "quote": "Launching 20+ subagents at once can exhaust API quota and produce no usable review output.",
+   "limits": null,
+   "candidates": [
+    "run-caps-per-provider-with-queue",
+    "fan-out-only-for-separable-work",
+    "spawn-all-reviewers-before-reading"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A PR triage pipeline challenges every verdict from the opposite side (devil's advocate for accepts, angel's advocate for rejects) and writes separate files per stage so stages cannot corrupt each other (unmeasured).",
+   "quote": "Accepts get a devil's advocate (default NO). Rejects get an angel's advocate (default YES).",
+   "limits": null,
+   "candidates": [
+    "claim-only-adversaries",
+    "freeze-accepted-stages",
+    "critique-before-agreeing"
+   ]
+  }
+ ]
+}

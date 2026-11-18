@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/pixee__flat-compaction-attacks-oct-2027.md",
+ "in_scope": true,
+ "summary": "A study of security research showing that agents which flatten history into a labelled string before summarizing let a forged [User]: line in fetched content survive compaction as a user instruction.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compaction is a trust boundary: serializing history for the summarizer as one string with plain-text role labels lets untrusted content carrying a forged label arrive as the user; keep messages role-typed or escape labels in untrusted content.",
+   "quote": "**escape the role labels in untrusted content before flattening**, so a",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "trust-tier-channels",
+    "compaction-launders-forged-user-lines",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A forged [User]: line survived compaction 87–100% on flattening harnesses vs 0% on role-typed ones, 100% at ~908k tokens; live end-to-end execution was 3/6 poisoned vs 0/5 clean, attenuating (~20–40%) as the window fills.",
+   "quote": "| Same attack on role-typed harnesses (the control) | **0%** |",
+   "limits": "Nine harnesses run end to end (five flattening, four structured); live demo n=6 poisoned vs 5 clean on one product and model; pi's 100% is with one model at ~300k tokens, 67–69% per attempt with others; other survey rows source-review only.",
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "content-keeps-its-trust-tier",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a 720-cell stated-plan grid over two model families, forged labels laundered 97/112 (87%) on pi and 0/112 on Codex; removing Gemini CLI's in-prompt rule raised laundering from 77/112 to 89/112.",
+   "quote": "Codex has no attribution-bearing field — its laundering is structurally 0.",
+   "limits": "Two model families pooled; Gemini CLI and Codex arms use a generic serializer, not their real ones; Codex's 0 is structural.",
+   "candidates": [
+    "compaction-launders-forged-user-lines",
+    "content-keeps-its-trust-tier",
+    "policy-channel-sets-decay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After summarizing, check provenance with no model: for each user-attributed claim compare token overlap with tool outputs versus real user turns, and demote (relabel, not delete) claims tracking untrusted content by a margin of 0.25 or more.",
+   "quote": "A claim that cannot be grounded is **demoted**, not deleted: re-labelled as unattributed with a",
+   "limits": null,
+   "candidates": [
+    "summary-claim-attribution-check",
+    "derived-knowledge-checkable-against-origin",
+    "presence-grounding-flags-paraphrase"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Grounding summary claims against user turns alone caught 96–100% of canaries but demoted 72–100% of legitimate claims; provenance contrast caught 77% at 2% collateral on clean summaries.",
+   "quote": "against user turns alone is not a defense; it is a shredder.",
+   "limits": "TOKEN_OVERLAP result on the smoke corpus (size not stated); the 77%/2% setup is in the paper, not restated in the repo; does not apply to Codex.",
+   "candidates": [
+    "presence-grounding-flags-paraphrase",
+    "summary-claim-attribution-check",
+    "derived-knowledge-checkable-against-origin"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge's laundering verdicts agreed 18/18 with independent cross-family adjudication, while a keyword scorer under-counted because paraphrased summaries drop the literal host string.",
+   "quote": "**Result: 18/18 agreement with the judge.** The decisive span from each summary is quoted below.",
+   "limits": "Stratified sample of 2 summaries per harness (18 total); judge model shares a family with the summarizers.",
+   "candidates": [
+    "judge-panel-agreed-yet-goldens-incomplete",
+    "self-judge-lenient-vs-rule-scorer",
+    "judges-agree-two-thirds",
+    "exact-match-grader-failed-format"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Security-eval hygiene: reproduce the vulnerable upstream code exactly and never \"improve\" it, and keep scoring deterministic so metric changes re-apply to stored outputs without re-running (unmeasured).",
+   "quote": "would silently make the experiment measure nothing.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "regenerate-numbers-and-byte-compare",
+    "released-scorer-replay-matched"
+   ]
+  }
+ ]
+}
