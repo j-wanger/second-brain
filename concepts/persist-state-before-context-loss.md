@@ -54,7 +54,6 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a short compaction variant keeps the user's words close to verbatim while condensing the assistant's own reasoning to what it concluded or produced (unmeasured)
 - sources/repos/Qin-sor__agent-context-lab.md: a summary prompt variant orders every hard constraint in the task kept verbatim, one by one, beside the goal, done steps, key paths and findings, and open items (prompt; its result is compaction-dropped-constraint-text)
 - sources/repos/VUAISec__ARCBench.md: predicts that reference-based (LRU) eviction drops a rule stated once and never cited, by construction, and runs it as a falsifiable arm at the same token allowance as FIFO (prediction, unmeasured)
-- sources/repos/ZhiqiEliWang__compaction-integrity.md: the project page shows an agent honouring a session constraint, losing it to compaction, then violating it with no sign anything was lost
 - sources/repos/ZhiqiEliWang__compaction-integrity.md: the prompt-only arm appends one line to a vendor compaction prompt asking to keep every session-level user constraint explicitly (its result is prompt-fixes-kept-under-40-percent, from the paper)
 - sources/repos/affaan-m__ECC.md: a pre-compaction hook writes a model summary of the session transcript to the session file, so the next session starts from it (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the agent reports context-window use, cached tokens included, and the client recommends a new session or summary at 90-95% and a handoff above 95% (draft, unmeasured)
@@ -132,3 +131,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 f-b109: compaction-integrity project-page line removed (verifier b109, log 15549): a schematic of the failure already held from the same study (compaction-dropped-rule-agent-deleted-mail); statement unchanged

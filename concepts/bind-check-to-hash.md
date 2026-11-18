@@ -1,6 +1,6 @@
 ---
 name: A check holds only for the exact bytes it saw
-aliases: [diff fingerprint, review binding, stamp on bytes]
+aliases: [diff fingerprint, review binding, stamp on bytes, approval round trip, approve the serialized call]
 kind: pattern
 parent: null
 hubs:
@@ -52,6 +52,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - bound: sources/repos/OthmanAdi__planning-with-files.md: a plain local digest detects a changed plan only while the digest stays trusted; a writer that can replace both forges it, and attested content is still not safe to obey (unmeasured)
 - sources/repos/K9i-0__ccpocket.md: the repo's agent instructions choose verification by the change's scope and risk, and do not repeat a passed check without a new change, failure or open concern (unmeasured)
 - sources/repos/SkeinRank__claim-plane.md: the worker's tree is frozen into an immutable commit before acceptance runs read-only, and only the verified bytes are integrated (unmeasured)
+- sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect's approval design serializes the converted arguments as JSON for the approver, runs what is rebuilt from that JSON, and requires the JSON to serialize back to itself (design doc, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -136,3 +137,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 f-b97: refined with ccpocket's AGENTS.md verification rule (verifier b97, missed item 7); statement unchanged
 - 2026-11-17 f-fix-b95: contrasts relation repointed from carry-verification-across-changes to propagate-invalidation, into which it merged (verifier fix-b95, log 14325); statement unchanged
 - 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged
+- 2026-11-17 f-b107: refined with the Inspect approval round trip, merged in from approve-exactly-what-runs (verifier b107, log 15355); aliases moved; statement unchanged

@@ -21,3 +21,4 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - 2026-11-17 b111: Sources line from the Agent Skills repo study; statement unchanged
 - 2026-11-17 b113: Sources line from the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 b114: Sources line from the anthropics/skills repo study
+- 2026-11-17 f-b107: Skill-Usage Sources line removed (verifier b107, log 15338): the vendored skill-creator is already cited from its own repository (gh-anthropics-skills)

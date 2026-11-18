@@ -8,8 +8,8 @@ Besides the normal judge prompt, run a second prompt that asks for borderline ex
 
 ## Sources
 - notes/items/gh-transluceai-docent.md: Docent RUBRIC_MAX_RECALL_PROMPT; read, not run
-- sources/repos/TransluceAI__docent.md: second study of the repo: rubric.py max_recall switches to RUBRIC_MAX_RECALL_PROMPT and labels results near misses
 
 ## History
 - 2026-11-16 b24: created from Docent
 - 2026-11-17 b107: Sources line from the Docent repo study
+- 2026-11-17 f-b107: Docent repo-study Sources line removed (verifier b107, log 15318): the b24 line already cites the same repository's RUBRIC_MAX_RECALL_PROMPT; earlier History line kept

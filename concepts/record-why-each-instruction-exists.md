@@ -25,3 +25,4 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 - 2026-11-16 f-b61: overlaps relation to scaffolding-expires-with-the-model (verifier b61, log 9413): that idea already prescribes recording each aid's failure and retiring it; the statement already says only what this one adds, so unchanged
 - 2026-11-17 b110: refined with the PRarena repo study; statement unchanged
 - 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged
+- 2026-11-17 f-b110: PRarena line removed (verifier b110, log 15587): one reason for a whole checklist, kept in the agent's own AGENTS.md, is the topic of this idea, not an instance of a per-line reason hidden from the agent; statement unchanged

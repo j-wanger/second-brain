@@ -48,7 +48,6 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/OpenAutoCoder__live-swe-agent.md: a reply with zero or several action blocks gets a format error stating that exactly one is required and how many were found (unmeasured)
 - sources/repos/SWE-agent__SWE-ReX.md: SWE-ReX's server returns runtime exceptions as JSON and the client re-raises the same class, so agent code sees one named error locally and remotely (unmeasured)
 - sources/repos/VirtusLab__orca.md: Orca's structured-output retry re-prompts with the parser error and the failed response and asks for the result through a structured-output tool call (unmeasured)
-- sources/repos/ZJU-ACES-ISE__ChatUniTest.md: the umbrella repo's docs describe generate, verify, then fix from the compiler's error messages, iterating until the tests run or an iteration cap (unmeasured)
 - sources/repos/ZJU-ACES-ISE__chatunitest-core.md: compile and run each generated test, return compiler or runtime errors for repair, up to 5 rounds per attempt and 5 independent attempts per method by default (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: evaluator stderr, warnings and model feedback return to the next generation's prompt as artifacts, each cut at 20KB after a regex secret-redaction filter (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: the kernel example's analysis: a model can act on 'this kernel is 15% slower than baseline' but not on 'combined_score = 2.96' (unmeasured beyond the findings)
@@ -171,3 +170,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b112: refined with the open-code-review repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the UTGenDebug repo; statement unchanged
+- 2026-11-17 f-b109: ChatUniTest umbrella-repo line removed (verifier b109, log 15497): the chatunitest-core line holds the same generate-verify-fix loop; statement unchanged

@@ -55,6 +55,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 
 - sources/repos/SprocketLab__librarydesignbench.md: the no-library floor arm needs a different prompt from the library arms, and the docs say to report that difference beside scores (unmeasured)
 - sources/repos/alibaba__skill-up.md: benchmark mode runs every case with the skill installed and removed and reports pass-rate uplift and time and token deltas, at twice the cost (unmeasured)
+- sources/repos/ZJU-CTAG__ExLabel.md: the ablation script runs no bank, no rerank, masked experience field, masked mistakes field, and both masked, so each memory component is removed in turn (no results in the repo text)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -179,3 +180,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b104: refined with the RepoNorm repo study; statement unchanged
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
+- 2026-11-17 f-b109: refined with the ExLabel ablation script, moved from verbal-reflection-on-failure (verifier b109, log 15516); statement unchanged

@@ -44,7 +44,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/OrchestratorInc__agent-orchestrator.md: model catalogs come from the agent's machine-readable command or structured protocol first, a static snapshot next, free text last; discovery never starts an interactive agent (unmeasured)
 - sources/repos/SongT-50__ccr.md: each reviewer finding must be one pipe-delimited text line, parsed by regex for merging (the case to avoid, unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: terminal scrollback holds redraws, chrome, approval options and uncommitted chunks, so approvals and messages come from typed protocol events and replayable provider history, with scrollback kept for display (unmeasured)
-- sources/repos/ZJU-ACES-ISE__greprag.md: the repo runs model-written commands with shell=True; the rule that they start with rg lives only in the prompt (the case to avoid, unmeasured)
 - sources/repos/ag2ai__whowhen_pro.md: Who&When Pro instead parses free-text judge replies leniently, never raising, taking the first valid taxonomy code anywhere in the reply and logging parse warnings (the alternative this idea argues against, unmeasured)
 - sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
 - sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured; the case to avoid)
@@ -128,3 +127,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b110: refined with the Who&When Pro repo study; statement unchanged
 - 2026-11-17 f-b106: S1-Arena line removed (verifier b106, log 15188): S1-Arena parses chat models' JSON from free text, and its claim is comparing probability distributions; moved to the new idea score-decisions-with-probabilities; statement unchanged
 - 2026-11-17 b114: two Implementations lines from the structure-gen repo; statement unchanged
+- 2026-11-17 f-b109: GrepRAG repo line removed (verifier b109, log 15512): the paper note's line already records the shell=True case to avoid; statement unchanged

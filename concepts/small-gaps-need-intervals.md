@@ -41,6 +41,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/Kaleidophon__deep-significance.md: the README warns that conclusions drawn from single scores or a few runs often cannot show one model is better, and advises varying every source of randomness between runs (unmeasured)
 - sources/repos/UCSB-NLP-Chang__Skill-Usage.md: reports mean and standard deviation across runs formed by randomly assigning each task's trials to runs (seed 42) (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: the setup gate's pass rate over 5-10 holdout incidents is presented as a smoke test, since one grade swings it about 14 points; the quantitative gate is a shadow period of consecutive helpful diagnoses (unmeasured)
+- sources/repos/TianyuCodings__S1-Arena.md: S1-Arena's paired item bootstrap stratified by task, the same resampled items for every model, gives 95% intervals and rank intervals per model (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -157,3 +158,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b107: Implementations line from the Skill-Usage repo; statement unchanged
 - 2026-11-17 b110: baseline-drop-made-apparent-win (evidence+) attached from the ECC repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
+- 2026-11-17 f-fix-b107: refined with S1-Arena's paired item bootstrap, moved from stratified-bootstrap-over-runs (verifier fix-b107, log 15724); signed-off statement unchanged

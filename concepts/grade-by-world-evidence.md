@@ -91,6 +91,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/anthropics__claudes-c-compiler.md: agents built a C compiler steered only by human-written tests; the repository's pass claims are agent-written, and its human note says none has been validated (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: the baseline eval grades what changed in the systems and what the user was told, not which agent or tool ran, since path checks break when the design changes; routing accuracy is not used to compare designs (unmeasured)
 - sources/repos/anthropics__skills.md: build-eval.md grades a coding agent on a throwaway checkout's end state (hidden tests, diff scope, side effect) plus a no-op detector; transcript grading is the weakest signal (unmeasured)
+- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain) (the case to avoid)
+- sources/repos/VectorSpaceLab__AgentSWE.md: one task's judge prompt holds launch, time, memory and missing-output gates as rules and tells the judge never to infer success from a report claim (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -267,3 +269,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b113: refined with the claudes-c-compiler repository; statement unchanged
 - 2026-11-17 b114: Implementations line from the single-agent-loop-kit repo; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 f-b108: refined with the AgentSWE judge prompt's gate rules, moved from code-gates-before-rubric-judge (verifier b108, log 15382); signed-off statement unchanged
+- 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15530): the paper note's line already records the safe-set rule; signed-off statement unchanged
+- 2026-11-17 f-fix-b107: MemConflict line corrected (verifier fix-b107, log 15719): 'with no check against labels' is not in the source note, which lists only the keyword arrays; signed-off statement unchanged

@@ -8,8 +8,8 @@ Read session transcripts and flag three or more identical commands in a row, or 
 
 ## Sources
 - notes/items/gh-yawlabs-ctxlint.md: checks/session/loop-detection.ts; compares commands only, not their results
-- sources/repos/YawLabs__ctxlint.md: the same command 3 or more times in a row or a 2-3 command cycle repeated twice, split per session and at 30-minute gaps, over the latest 5000 entries (unmeasured)
 
 ## History
 - 2026-11-16 f-b39: created from ctxlint (verifier b39, log 5412), moved from a Sources line on mechanical-repeat-detection; deterministic-baseline-first had no room for a line
 - 2026-11-17 b108: Sources line from the ctxlint repo study
+- 2026-11-17 f-b108: ctxlint repo-study Sources line removed (verifier b108, log 15470): the gh-yawlabs-ctxlint line already cites the same loop detector

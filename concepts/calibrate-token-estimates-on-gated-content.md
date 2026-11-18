@@ -1,0 +1,16 @@
+---
+name: Calibrate a token threshold on the content it gates
+aliases: [tokens per line, chars per token estimate]
+kind: principle
+parent: null
+hubs:
+  - {hub: context-budget, role: primary}
+relations: []
+---
+A generic characters-per-token rule miscounts structured output such as numbered file reads. Measure tokens per unit on real samples of the content a threshold will gate before setting it.
+
+## Implementations
+- sources/repos/YawLabs__ctxlint.md: ctxlint sets its large-read threshold in lines from tokens per line measured on a real transcript corpus, through the finding read-output-tokens-per-line
+
+## History
+- 2026-11-17 f-b108: created (verifier b108, log 15467): the b108 store_gap said no idea covers calibrating token estimates for thresholds, so the outcome is new; read-output-tokens-per-line moved here from keep-loaded-context-small

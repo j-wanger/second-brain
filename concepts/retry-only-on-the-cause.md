@@ -65,6 +65,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/aisa-group__compaction.md: model-call retry never retries a context-overflow error, honours retry-after headers, otherwise backs off from 2 s doubling to a 30 s cap (unmeasured)
 - sources/repos/antfu__dev-container.md: a shipped skill maps each block code to who can fix it and forbids retrying a denied path in an encoded or reshaped form (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: the transcript mirror retries adapter failures with short backoff but never a timeout, since the in-flight call may still land; adapters dedupe by entry id (unmeasured)
+- sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -186,3 +187,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b113: refined with the dev-container repository; statement unchanged
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
+- 2026-11-17 f-b109: SWRench line marked the case to avoid (verifier b109, log 15541): the retry shrinks context without classifying the cause; statement unchanged

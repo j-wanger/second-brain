@@ -14,6 +14,7 @@ Each loop step runs generated code against the task's visible example tests and 
 - notes/items/gh-floridsleeves-llmdebugger.md: LDB debug() repairs on given_tests and grades once on the hidden test set
 - sources/repos/FloridSleeves__LLMDebugger.md: ldb.py debugs one random failing visible test per iteration, up to 10, and runs hidden tests once visible pass or at the last iteration
 - sources/repos/WecoAI__SpecBench.md: only public tests enter the workspace; private tests run after each step, recorded, never shown
+- sources/repos/VectorSpaceLab__AgentSWE.md: the builder iterates on a few visible dev cases; its frozen delivery is scored on held-out cases
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter
@@ -22,3 +23,4 @@ Each loop step runs generated code against the task's visible example tests and 
 - 2026-11-16 b53: Sources line from the LDB repo
 - 2026-11-17 b94: Sources line from the LDB repo note
 - 2026-11-17 b108: Sources line from the SpecBench repo
+- 2026-11-17 f-b108: Sources line from the AgentSWE repo (verifier b108, log 15381), moved from few-visible-examples-for-builders

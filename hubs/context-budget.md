@@ -8,6 +8,7 @@ When everything the agent might need competes for a fixed context window, loadin
 
 ## Ideas
 - bound-durable-records
+- calibrate-token-estimates-on-gated-content
 - compaction-carries-the-next-action
 - dont-prescribe-the-investigation
 - generation-unit-size-matters

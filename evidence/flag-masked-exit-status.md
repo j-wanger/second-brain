@@ -8,8 +8,8 @@ Flag a verifier command piped into an output filter (head, tail, grep) and then 
 
 ## Sources
 - notes/items/gh-yawlabs-ctxlint.md: checks/exit-status.ts, a pure function of the command text
-- sources/repos/YawLabs__ctxlint.md: the repo study adds that context files and skills spread the masked snippet by copy, so it is checked where instructions live (unmeasured)
 
 ## History
 - 2026-11-16 b39: created from ctxlint
 - 2026-11-17 b108: Sources line from the ctxlint repo study
+- 2026-11-17 f-b108: ctxlint repo-study Sources line removed (verifier b108, log 15466): the gh-yawlabs-ctxlint line already cites checks/exit-status.ts

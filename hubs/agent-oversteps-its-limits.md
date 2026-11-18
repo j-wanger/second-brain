@@ -10,7 +10,6 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - agent-drafts-own-boundary-change
 - agent-inherits-ambient-capabilities
 - agent-output-is-hostile-at-copy-out
-- approve-exactly-what-runs
 - bound-guard-cost-on-hostile-input
 - check-a-setting-by-its-effect
 - check-agent-config-in-code
@@ -29,6 +28,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - rule-channel-changes-compliance
 - self-granted-gate-exceptions-pile-up
 - tooling-persists-shell-secrets
+- working-time-limit-needs-clock-limit
 
 ## Also relevant
 - approval-counts-as-oversight-only-when-tested

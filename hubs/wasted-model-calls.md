@@ -19,6 +19,7 @@ When a model call does work that code, or idle time before the question, could d
 - early-stop-pays-above-break-even
 - edit-rework-unpredictable
 - gate-only-when-checks-pay
+- generic-continue-prompts-do-not-rescue
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
 - precompute-before-the-question
