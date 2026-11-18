@@ -67,6 +67,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/langchain-ai__skills-benchmarks.md: a treatment is a named list of skill references, materialized as one SKILL.md folder each, so any skill-aware agent runs the same arm (unmeasured)
 - sources/repos/sourcegraph__CodeScaleBench.md: the report calls retrieval the only controlled variable, yet its tool arm also runs on truncated source and alone receives a tool-guidance preamble (the case to avoid)
 - sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: the study's recommendations ask self-improvement claims for unseen-task gains, a placebo loop or its prediction, the seed resampled at matched cost, textbook moves and a one-shot redesign in one batch, and a rerun on a newer model
+- sources/repos/trailofbits__skills.md: c-review: every orchestration change runs against a bare single-prompt floor, an equal-count generic fan-out and one agent holding the class list; recall and precision reported apart, never F1; oracle arms excluded (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -209,3 +210,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-18 b155: treatment-arm-blocks-fallback-tools and stash-local-source-during-trial (technique) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged
 - 2026-11-18 b158: textbook-baselines recommendations line added; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged

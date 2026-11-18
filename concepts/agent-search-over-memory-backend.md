@@ -16,6 +16,7 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 - sources/repos/EuniAI__ContextBench.md: one multi-agent system routes all context gathering through a single retrieval agent that turns queries into graph queries and refines and retries for 2-4 loops when context is insufficient (unmeasured)
 - sources/repos/QuantaAlpha__MemGovern.md: the task prompt makes memory search optional and agent-run: split multi-aspect problems into focused queries, rewrite noisy ones, follow up on terms from hits, stop at diminishing returns (unmeasured)
 - sources/repos/ZJU-ACES-ISE__greprag.md: the README says model-written grep, with no index, matched graph-based retrieval for code completion because its fragments are lexically precise and near the completion site; it names noisy common keywords and truncation fragmentation as limits (unmeasured in the repo)
+- sources/repos/tobi__qmd.md: the skill tells the calling agent to write its own sub-queries, as a better expander than the built-in model since it knows the goal and nearby-but-wrong concepts (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Letta's LoCoMo benchmarking post; no idea covered backend versus agent query loop
@@ -28,3 +29,4 @@ Applied to retrieve: how the agent runs it (writing its own queries, searching u
 - 2026-11-17 b103: refined with the MemGovern repo study; statement unchanged
 - 2026-11-17 b109: refined with the GrepRAG repo study; model-writes-parallel-grep-commands and distill-query-writer-to-small-model attached; statement unchanged
 - 2026-11-18 b147: code-graph-listed-callers-found-no-more attached from the OpenQodex repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the qmd repo study; statement unchanged

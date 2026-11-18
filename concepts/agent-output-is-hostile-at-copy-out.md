@@ -24,6 +24,7 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - sources/repos/microsoft__CABRA.md: the agent runs in a hardened container, but scoring then executes the generated code on the host outside it; the README only warns to score in a disposable environment (the case to avoid)
 - sources/repos/microsoft__playwright-mcp.md: the triage agent runs with no write credentials and leaves intended GitHub calls in a file; a fresh job holding the app token checks them and makes them, never running code from the agent's artifact (unmeasured)
 - sources/repos/superradcompany__microsandbox.md: a repo goes to a sandboxed agent only as the committed tree via git archive, without .git, credentials or untracked .env, and work returns as a patch checked with git apply --check (unmeasured)
+- sources/repos/trailofbits__claude-code-devcontainer.md: README: synced transcripts stay container-authored text a later host session reads, and files planted under the shared .git folder can run on the host later, a deferred escape (unmeasured)
 
 ## History
 - 2026-11-16 f-b22: created (verifier b22, missed item: Sandcastle, NanoClaw and OpenHands each say the host must treat agent output as hostile at copy-out, and no statement covered it; the five copy-out techniques stay where b21 and b22 put them until their unclear verdicts are settled)
@@ -42,3 +43,4 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - 2026-11-18 b149: interpret-model-code-never-eval (technique) attached from the benchmark-test-weakening repo study; statement unchanged
 - 2026-11-18 b149: mask-then-deny-proof-bypass-tokens (technique) attached from the SpecGuard repo study; statement unchanged
 - 2026-11-18 b158: microsandbox handoff line added; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits claude-code-devcontainer repo study; statement unchanged

@@ -24,6 +24,7 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: a flake costs a human attention but makes an agent act wrongly, since it lacks the shrug that discounts known flakes; an agent should never see a result CI does not stand behind (opinion)
 - notes/items/arxiv-org-abs-2103-02669.md: if a tester agent feeds a builder live results, a flaky test sends the builder chasing noise, so a flakiness screen should gate which tests reach it (inferred, unmeasured)
 - sources/repos/DataDog__dd-trace-js.md: agent instructions require named evidence before calling a failure flaky, pre-existing or unrelated; a passing rerun alone shows nondeterminism, not that the change is unrelated (unmeasured)
+- sources/repos/trailofbits__necessist.md: the triage skill lists benign explanations, nondeterminism among them, to rule out first, and says a single rerun does not prove a flaky result stable (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post (citing Osmani); no idea said how a flaky outside check misleads an acting agent
@@ -37,3 +38,4 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - 2026-11-16 b66: refined with Machinist; statement unchanged
 - 2026-11-17 b76: refined with the UI flaky tests study; statement unchanged
 - 2026-11-17 b91: Implementations line from dd-trace-js
+- 2026-11-18 b160: Implementations line from the trailofbits necessist repo study; statement unchanged

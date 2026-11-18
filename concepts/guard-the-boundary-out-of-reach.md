@@ -99,6 +99,9 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/open-compass__AgentCompass.md: contributor rules put network, filesystem, resource and secret boundaries in the runtime or environment, not prompts, and keep the harness toolchain off the agent's PATH (unmeasured)
 - sources/repos/openai__openai-agents-python.md: choosing which tools an agent sees cannot authorize a model-chosen argument or resource; enforce that inside the tool or with tool guardrails and approvals (unmeasured)
 - sources/repos/openqodex__openqodex.md: the calling agent's skill only tells it never to set the skip switch, which belongs to the developer, so that switch is held by an instruction (the case to avoid, unmeasured)
+- sources/repos/trailofbits__claude-code-config.md: README: a blocking hook fires at the point of decision every time, where a prompt rule can be forgotten, yet is no security boundary, since a prompt injection can work around it (unmeasured)
+- sources/repos/trailofbits__claude-code-config.md: settings.json denies reads of credential paths, but without the OS sandbox those rules bind only built-in tools and shell commands bypass them (the case to avoid)
+- sources/repos/tranhuuhuy297__narc.md: a self-guard rule fires when a change disables the checker's rules, adds waivers or ignore globs, drops protected paths or removes its hooks or CI step (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -276,3 +279,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 f-b148: verifier b148 (log 19835): parcadei__Continuous-Claude-v3 line removed; a stop hook documented as blocking that always continues is a setting with no effect, check-a-setting-by-its-effect's case, not an irreversible-action boundary; that file's counted body is full (an 8th counted line overruns 250 words), so the line is held for an owner ruling (precedent f-b122); statement unchanged
 - 2026-11-18 b156: outside-root-path-becomes-ask-with-hint (technique) attached from the Prospero repo study; statement unchanged
 - 2026-11-18 b156: wrong-writes-dominated-guarded-rollouts-passed-more (evidence+) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged

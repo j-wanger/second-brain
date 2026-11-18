@@ -41,6 +41,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - sources/repos/championswimmer__pi-subagent-manager.md: a forked child gets a frozen copy of its parent's conversation, minus the parent's system prompt, errored or aborted turns and unmatched tool calls (unmeasured)
 - sources/repos/openai__codex-plugin-cc.md: a session moves from one coding agent to another by importing the host's JSONL transcript into a resumable thread, with the source path checked to lie under the host's projects directory (unmeasured)
 - sources/repos/openai__openai-agents-python.md: the repository's nested handoff history collapses the prior agent's tool calls, outputs and reasoning into one wrapped summary instead of forwarding them; an opt-in beta, off by default (the case to avoid, unmeasured)
+- sources/repos/tintinweb__pi-subagents.md: src/context.ts: an inherited parent conversation keeps user and assistant text and compaction summaries and skips tool results as too verbose (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -76,3 +77,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 b127: fork-resume-predecessor-session (technique) attached from the Gas Town repo study; statement unchanged
 - 2026-11-18 b146: refined with the codex-plugin-cc repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the pi-subagents repo study; statement unchanged

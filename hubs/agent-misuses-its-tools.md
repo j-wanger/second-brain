@@ -11,6 +11,7 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 - consolidate-tools-by-task
 - fine-tuned-model-sees-its-training-format
 - keep-own-reasoning-in-turn-history
+- remove-false-cue-before-adding-instruction
 - represent-prompt-data-for-the-model
 - return-what-the-agent-would-forget
 - tool-exposure-timing

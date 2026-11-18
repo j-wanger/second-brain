@@ -53,6 +53,8 @@ A private value in an agent's context can surface in its tool calls, such as com
 - bound: sources/repos/smol-machines__smolvm.md: host-side substitution keeps the secret out of the guest, but an upstream can still return it in a response body; substitution is not data-loss prevention (the repo's own limit, unmeasured)
 - sources/repos/smol-machines__smolvm.md: a containment check that interpolated the secret into an exec command put it in the host console log, then found it in the machine record; the packet passes the value on stdin (the case to avoid, observed once)
 - sources/repos/superradcompany__microsandbox.md: repo study: the VM holds only a placeholder and the host swaps in the real value at the network boundary for allowed hosts; the docs warn the allowed endpoint still receives it (unmeasured)
+- bound: sources/repos/trailofbits__coop.md: docs/credential-proxy.md: a proxy-held key stops the agent reading a usable key, not its use of the credential during the session, egress to other hosts, or the key's full account scope
+- sources/repos/trailofbits__coop.md: coop-proxy/src/proxy.rs: the guest holds only a per-instance token that a host proxy checks in constant time, strips and replaces with the real key toward a fixed upstream (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -134,3 +136,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 b157: bound line from the smolvm repo study; statement unchanged
 - 2026-11-18 b157: Implementations line from the smolvm repo study (secret in a check's command text); statement unchanged
 - 2026-11-18 b158: microsandbox repo-study line added; statement unchanged
+- 2026-11-18 b160: bound line from the trailofbits coop repo study; statement unchanged
+- 2026-11-18 b160: Implementations line from the trailofbits coop repo study; credentials-held-by-proxy was at its body cap; statement unchanged
