@@ -15,6 +15,7 @@ A reviewer given only a change's diff misses defects whose needed knowledge lies
 - sources/repos/BloopAI__vibe-kanban.md: the review prompt names each repo's base commit and the git diff command rather than pasting the diff, and can resume the authoring session (unmeasured)
 - sources/repos/BloopAI__vibe-kanban.md: the PR review tool attaches the authoring agent's conversation, matched by branch and cut to user and assistant text, as reviewer context (unmeasured)
 - sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench grades task difficulty by where the human-raised issue lives: in the diff, in unchanged code of changed files, or in a file outside the diff (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's triage now reads surrounding source (call sites, guards) before rating severity, after judging from the diff hunk alone over-rated unreachable findings (changelog #2523, unmeasured)
 
 ## History
 - 2026-11-17 f-fix-b75: created (verifier fix-b75, log 12041): f-b74's store_gap said no idea states this, which makes the outcome new; CR-Bench line moved here from checker-sees-intent-not-code
@@ -22,3 +23,4 @@ A reviewer given only a change's diff misses defects whose needed knowledge lies
 - 2026-11-17 b89: Implementations line from the vibe-kanban repo note
 - 2026-11-17 b89: second Implementations line from the vibe-kanban repo note
 - 2026-11-17 b94: refined with SWE-PRBench; diff-only-beat-more-review-context attached as evidence-; statement reworded so it no longer settles that added context helps
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged

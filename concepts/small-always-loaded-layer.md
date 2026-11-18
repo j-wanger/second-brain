@@ -80,6 +80,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/avtak__divan.md: instructions split into layers: hooks, an always-loaded file plus skill descriptions, a skill body loaded on trigger, sibling files on demand, because a longer standing prompt weakens each rule (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: the injected brief ends with a recall prompt telling the agent to search memory before recall questions; the design says agents ignore injected context without it (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: the bundled assistant guide has agents fetch the docs index, then one page, and the full documentation only when needed (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD puts all the agent must follow in AGENTS.md, since an index it must choose to fetch gets skipped; pointers out name a trigger it can observe (path, file type, task), never one it judges (unmeasured)
+- bound: sources/repos/bmad-code-org__BMAD-METHOD.md: several harnesses build the instruction chain once at session start, so a nested instruction file is invisible to a session that later edits into its subtree; BMAD-METHOD uses path-qualified lines at the root instead (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -187,3 +189,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b116: weaker-model-with-skills-beat-stronger (evidence+) attached from the SkillsBench repo note; statement unchanged
 - 2026-11-17 b116: skill-invocation-46-to-99-percent (evidence+) attached from the SkillsBench repo note; statement unchanged
 - 2026-11-17 b116: stub-only-read-hurt-one-task (evidence+) attached from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
+- 2026-11-17 b117: bound added from the BMAD-METHOD repo study; signed-off statement unchanged

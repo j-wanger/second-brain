@@ -46,6 +46,8 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/anthropics__skills.md: managed-agents-multiagent.md delegates only independent pieces, each in a fresh context returning only its report, so the coordinator's context stays small (unmeasured)
 - bound: sources/repos/anthropics__skills.md: managed-agents-multiagent.md: for agents answering one question at a time, no checker, voter or re-check passes, however much accuracy is stressed; each multiplies the cost of every answer (unmeasured)
 - sources/repos/automazeio__ccpm.md: task files declare depends_on, parallel and conflicts_with, so an orchestrator runs concurrently only tasks marked separable (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's subagent guide names the common failure: a parent that reads every file before starting subagents has already spent the tokens; parallel reviewers help only given the material and a lens, not the parent's conclusion (unmeasured)
+- sources/repos/carlrannaberg__claudekit.md: claudekit research sub-agents write full reports to files and return only the path and a 2-3 sentence summary; the command claims a 90% token cut with no measurement (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -84,3 +86,5 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b114: bound line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
+- 2026-11-17 b117: refined with the claudekit repo study; statement unchanged

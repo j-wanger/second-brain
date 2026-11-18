@@ -48,6 +48,7 @@ Applied to the eval environment: decide what information the question permits an
 - sources/repos/Tencent__SkillHone.md: the docs say limiting a fresh subagent's inherited context does not stop filesystem access to evaluation data, so both backends reject hidden evaluations (unmeasured)
 - sources/repos/anthropics__skills.md: eval-audit.md: an agentic eval prompt gives what a user would report; including the log line, failing test name or file measures reading a hint, not finding one (unmeasured)
 - sources/repos/YanShuo1992__PCE.md: the PCE repo maps code hosts and search engines to 127.0.0.1 inside agent containers, and seals package indexes after setup (unmeasured)
+- sources/repos/c-CRAB-Benchmark__dataset.md: c-CRAB's resolving agent gets each comment's text, file path and diff hunk, and its prompt excludes test code, the merged patch and after-file content (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -135,3 +136,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 f-b108: PCE line narrowed to the host mapping and sealed package indexes (verifier b108, log 15450): the eval.sh deletion is strip-gold-tests-from-analysis-copy's statement, now a Sources line there; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the PCE line removed; f-b108 narrowed it (verifier b108, log 15450), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 b117: refined with the c-CRAB dataset repo; statement unchanged

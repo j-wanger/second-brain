@@ -36,6 +36,7 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - sources/repos/agentclientprotocol__agent-client-protocol.md: a session fork gives a side task such as a summary or PR description the full current context without adding to the user's history (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: cross-harness continuity passes a portable ledger of visible messages, completed tools and compaction boundaries rather than converting one harness's transcript into another's; hidden reasoning is excluded (unmeasured)
 - sources/repos/astral-sh__uv.md: the fix step resumes the reproduction agent's saved session and reads a shared investigation file each earlier step rewrote, beside schema-checked JSON results (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's multi-persona mode hands every standing persona subagent the whole room each round; mailbox-style agent teams proved point-to-point, so the lead must relay turns (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from Cognition's multi-agent posts (verifier b9: trace sharing is a separate claim from single-writer-agents); the trace-sharing Implementations line and the clean-context bound moved here from single-writer-agents
@@ -65,3 +66,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged

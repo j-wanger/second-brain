@@ -50,6 +50,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/SprocketLab__librarydesignbench.md: each trial is repriced from retained token counts at list prices, so discounts and promotions do not skew arms, with the reported cost kept beside it (unmeasured)
 - bound: sources/repos/agentclientprotocol__agent-client-protocol.md: per-turn token usage stays a draft because input, output, reasoning and cache categories do not map cleanly across providers, and totals are ambiguous between turn and session (unmeasured)
 - sources/repos/anthropics__skills.md: cost-optimization.md optimizes cost per completed task, not per token, since each turn resends the growing conversation and a failed cheap model still bills its tokens and the retry (unmeasured)
+- bound: sources/repos/boyter__scc.md: scc's LOCOMO estimate prices regenerating known code, not creating it, which its authors say can cost orders of magnitude more, and ignores context shared across files (stated limit, unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -175,3 +176,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b116: tokens-over-all-attempts-per-solve (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b116: fairness-contract-across-surfaces (technique) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b117: bound added from the scc repo study; signed-off statement unchanged
