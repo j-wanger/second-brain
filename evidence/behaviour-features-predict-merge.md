@@ -2,7 +2,7 @@
 name: Behaviour on examples, not prompt text, predicted which merges were kept
 kind: finding
 attached_to:
-  - {to: merge-variants-by-behaviour, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Sixteen prompt-only features predicted merge acceptance at ROC-AUC 0.58 or below, while behavioural features from subsample results reached 0.987.
 

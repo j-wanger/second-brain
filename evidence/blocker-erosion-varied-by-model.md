@@ -2,7 +2,7 @@
 name: "Blocker erosion varied widely by model"
 kind: finding
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: evidence-}
+  - {to: share-full-traces-between-agents, as: evidence-}
 ---
 Blocker deactivation through handoffs varied widely by model: one non-thinking model 2.9%, other model variants 56 to 70%; thinking mode did not reliably help.
 

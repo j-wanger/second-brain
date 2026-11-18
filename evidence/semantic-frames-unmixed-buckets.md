@@ -2,7 +2,7 @@
 name: Semantic frames stopped trace buckets mixing tasks
 kind: finding
 attached_to:
-  - {to: profile-agent-budget-by-semantic-labels, as: evidence+}
+  - {to: judge-part-changes-by-whole-run, as: evidence+}
 ---
 Folding 183,714 system effects from 325 agent sessions without semantic frames put 90.402% of weight in buckets mixing several tasks; session tags cut that to 84.407%, prompt tags to 36.722%.
 

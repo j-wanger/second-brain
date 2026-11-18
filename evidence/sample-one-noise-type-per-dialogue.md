@@ -2,7 +2,7 @@
 name: Sample one realistic noise type per generated dialogue
 kind: technique
 attached_to:
-  - {to: test-memory-on-noisy-input, as: technique}
+  - {to: test-under-users-conditions, as: technique}
 ---
 When generating test dialogues, sample one noise type per conversation: none at 0.25, and at 0.15 each omitted information, a context switch, a briefly contradicted then corrected preference, foreign language, or slang.
 

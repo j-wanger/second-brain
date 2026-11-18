@@ -6,6 +6,8 @@ parent: keep-loaded-context-small
 hubs:
   - {hub: context-budget, role: primary}
 relations: []
+status: dropped
+demoted_to: unrequested-context-gets-tighter-budget
 ---
 Applied to injected text: text the agent did not ask for, such as a background job's completion notice, gets a tighter size cap than a tool result it requested. The full text stays in a file it can read.
 
@@ -17,3 +19,4 @@ Applied to injected text: text the agent did not ask for, such as a background j
 - 2026-11-18 b138: created from the Letta Code repo study; no idea separated injected context from requested results
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 f-b138: made a child of keep-loaded-context-small (verifier b138, log 18883), its general case; the supports relation dropped and the statement says only what it adds
+- 2026-11-18 c: demoted to technique unrequested-context-gets-tighter-budget on keep-loaded-context-small: 'Applied to injected text: ... gets a tighter size cap... the full text stays in a file' is one way to carry out 'whatever is loaded into context on every turn stays small'.

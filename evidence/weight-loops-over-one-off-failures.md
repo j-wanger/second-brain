@@ -2,7 +2,7 @@
 name: Weight repeated error loops above one-off failures
 kind: technique
 attached_to:
-  - {to: learn-the-fix-not-the-failure, as: technique}
+  - {to: induce-routines-from-successes, as: technique}
 ---
 When mining failed sessions for corrections, detect error loops and re-fetch loops (collapse command variants, count repeats) and weight them above one-off failures.
 

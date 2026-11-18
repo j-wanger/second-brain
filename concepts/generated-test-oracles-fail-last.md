@@ -7,7 +7,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: measure-checker-on-a-panel, type: supports, why: "a generated test can run cleanly yet assert a wrong expected value, so its quality has to be measured, not assumed from it passing"}
-  - {to: repaired-variants-as-differential-oracle, type: overlaps, why: "shared: the expected value is the weak point of model-generated tests; differs: that one takes the oracle from repaired variants that disagree with the program"}
+  - {to: union-of-checkers-catches-more, type: overlaps, why: "shared: the expected value is the weak point of model-generated tests; differs: that one takes the oracle from repaired variants that disagree with the program"}
 ---
 Model test generation works better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles.
 

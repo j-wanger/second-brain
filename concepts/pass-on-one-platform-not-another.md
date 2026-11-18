@@ -30,3 +30,4 @@ A pass on one platform does not show the code works on another: a wrong form can
 - 2026-11-17 b82: refined with the graceful-fs rename polyfill study (forcing the platform path); statement unchanged
 - 2026-11-17 f-b77: verifier b77 (log 11842): uv runner-layout line moved to the new idea hosted-runner-layout-not-a-contract; one platform changing is not one platform differing from another; statement unchanged
 - 2026-11-17 b83: refined with Node DEP0190; statement unchanged
+- 2026-11-18 c: hosted-runner-layout-not-a-contract demoted to technique hosted-runner-layout-not-a-contract, attached here ("A hosted runner's layout, such as a drive ... can be removed and later restored by its provider" is one vendor's quirk; "probe for it at run time and keep a fallback" is a way to carry out "check on each target" from pass-on-one-platform-not-another.)

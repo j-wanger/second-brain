@@ -2,7 +2,7 @@
 name: Fold agent traces into flamegraphs with semantic frames
 kind: technique
 attached_to:
-  - {to: profile-agent-budget-by-semantic-labels, as: technique}
+  - {to: judge-part-changes-by-whole-run, as: technique}
 ---
 To see where an agent's budget goes, map free-form prompts to short stable tags and fold traces into a flamegraph whose frames run task, skill, phase, action, object, weighted by tokens, time or operations.
 

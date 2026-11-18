@@ -7,6 +7,8 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: select-changes-with-the-deployed-agent, type: borrows_from, why: "both judge a candidate by what it actually leads to rather than a proxy score"}
+status: dropped
+demoted_to: weight-parents-by-descendants
 ---
 Applied to choosing which agent to modify: its own benchmark score weakly predicts how good its self-modified descendants will be. Weight parents by the pooled results of their lineage instead.
 
@@ -18,3 +20,4 @@ Applied to choosing which agent to modify: its own benchmark score weakly predic
 
 ## History
 - 2026-11-16 b62: created from the Huxley-Godel Machine paper and code; the parent idea weights parents by score and exploration, this replaces the score with lineage results
+- 2026-11-18 c: demoted to technique weight-parents-by-descendants on search-from-an-archive: 'Weight parents by the pooled results of their lineage' is a specific weighting for 'draw parents from it, weighting good and little-explored ones'; the HGM paper and its repo count as one source.

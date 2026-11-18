@@ -2,7 +2,7 @@
 name: How fast information loses value depended on the task, not the model
 kind: finding
 attached_to:
-  - {to: missing-fact-value-decays, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 Across models, the ranking of tasks by how fast information lost value agreed with Kendall tau 0.78-0.87, so timing profiles looked mostly task-intrinsic.
 

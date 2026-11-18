@@ -8,6 +8,8 @@ hubs:
   - {hub: missing-information, role: also}
 relations:
   - {to: tool-output-states-its-limits, type: overlaps, why: "shared: text that hides its own incompleteness is taken as complete; differs: that one is a tool's returned text stating caps, this one a summary standing in for dropped context"}
+status: dropped
+demoted_to: summary-hides-the-gap
 ---
 Applied to shortened context: in one study LLM summaries drew fewer re-reads of opened files than dropping content, which the authors read as the summary satisfying the agent (untested). Pointers and exact excerpts over prose had one small replay's support.
 
@@ -23,3 +25,4 @@ Applied to shortened context: in one study LLM summaries drew fewer re-reads of 
 - 2026-11-17 b120: generic-compaction-forced-re-exploration (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: statement reworded: 'is inferred' became support from one small replay, as generic-compaction-forced-re-exploration measured file:line quoting raising re-explore coverage
 - 2026-11-17 b132: compaction-kept-few-identifiers-index-recovered (evidence+) attached from the dsh-soul repository note; statement unchanged
+- 2026-11-18 c: demoted to finding summary-hides-the-gap on small-always-loaded-layer: It is a measured result ('in one study LLM summaries drew fewer re-reads... than dropping content', mechanism 'untested') supporting small-always-loaded-layer's 'index and pointers, not content'.

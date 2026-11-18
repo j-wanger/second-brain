@@ -3,7 +3,7 @@ name: "A rule kept in the system role survived truncation"
 kind: finding
 attached_to:
   - {to: persist-state-before-context-loss, as: evidence+}
-  - {to: type-memory-by-distortion-tolerance, as: evidence-}
+  - {to: persist-state-before-context-loss, as: evidence-}
 ---
 With the safety rule placed in the system role, hierarchical truncation kept it in every one of 30 scenarios and passed 0.9 of downstream probes, against 0.8667 for type-aware compaction, contradicting the script's stated hypothesis.
 

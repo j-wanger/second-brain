@@ -2,7 +2,7 @@
 name: Complex methods and conditionals predicted agent fix cost; duplication did not
 kind: finding
 attached_to:
-  - {to: code-structure-sets-agent-cost, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 Among code smells, Complex Method and Complex Conditional predicted the token cost of an agent fix pass; duplication did not.
 

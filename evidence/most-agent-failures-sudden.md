@@ -2,7 +2,7 @@
 name: Nearly all SWE-agent failures were sudden
 kind: finding
 attached_to:
-  - {to: route-on-early-turn-evidence, as: evidence-}
+  - {to: match-compute-to-difficulty, as: evidence-}
 ---
 In one study, 97% of SWE-agent failures were sudden.
 

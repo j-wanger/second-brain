@@ -2,7 +2,6 @@
 name: "Handoff rewrites deactivated blockers and led to forbidden actions"
 kind: finding
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: evidence+}
   - {to: share-full-traces-between-agents, as: evidence+}
 ---
 Ownership deferral deactivated 76.7% of blockers with 60.8% forbidden actions; multihop compression 97.2% and 31.9%; schema-preserving compression 27.8% and 0%; direct-state controls lost nothing.

@@ -2,7 +2,7 @@
 name: The receiving agent restates a handoff before acting
 kind: technique
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: technique}
+  - {to: share-full-traces-between-agents, as: technique}
 ---
 A stuck agent writes a structured handoff, and the agent that receives it must restate it before acting.
 

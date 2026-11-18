@@ -9,6 +9,8 @@ hubs:
 relations:
   - {to: obligations-before-prohibitions, type: supports, why: "a required set built from what ran lets a run that did nothing pass, the trivial pass that idea warns of"}
   - {to: preregister-runs-keep-failures, type: overlaps, why: "shared: what must be scored is fixed before results arrive; differs: this applies it at a gate, so a missing record blocks rather than drops"}
+status: dropped
+demoted_to: required-set-from-pinned-source
 ---
 Applied to what a gate requires: take the required set from a pinned source, such as the workflow file, not the evidence present. Built from what ran, a missing job drops its requirement; this needs each run's source revision recorded.
 
@@ -26,3 +28,4 @@ Applied to what a gate requires: take the required set from a pinned source, suc
 - 2026-11-17 b73: refined with the Trail of Bits Claude Code config study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21295): sources/repos/trailofbits__claude-code-config.md line removed: the notes/items/gh-trailofbits-claude-code-config.md line already holds the read-CI-config-first command; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 c: demoted to technique required-set-from-pinned-source on guard-fails-closed: Taking 'the required set from a pinned source' so 'a missing job' cannot drop its requirement is a specific way for a gate to block 'instead of passing' when evidence is absent; it opens 'Applied to what a gate requires'.

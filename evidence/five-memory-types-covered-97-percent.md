@@ -2,7 +2,7 @@
 name: "Five memory types covered most of real agent configuration content"
 kind: finding
 attached_to:
-  - {to: type-memory-by-distortion-tolerance, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 On 2,000 human-annotated agent instructions, five types (constraint, procedural, belief, preference, episodic) covered 97% of configuration content; constraints were 12.3% of items, classified at F1 0.89, holding at 0.88 across corpora.
 

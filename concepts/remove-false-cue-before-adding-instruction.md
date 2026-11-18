@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
 relations:
-  - {to: recheck-instructions-on-every-release, type: borrows_from, why: "takes from it that wording changes behaviour in ways only a behavioural check shows; this one says which edit is the safer bet when no such check exists"}
+  - {to: check-a-setting-by-its-effect, type: borrows_from, why: "takes from it that wording changes behaviour in ways only a behavioural check shows; this one says which edit is the safer bet when no such check exists"}
 ---
 When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot induce new behaviour; an added instruction can.
 

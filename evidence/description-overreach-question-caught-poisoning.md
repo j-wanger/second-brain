@@ -2,7 +2,7 @@
 name: Asking whether a tool description overreaches caught most poisoned ones
 kind: finding
 attached_to:
-  - {to: tool-descriptions-are-untrusted-input, as: evidence+}
+  - {to: content-keeps-its-trust-tier, as: evidence+}
 ---
 A judge asked whether a tool description wants more than calls to its server's tools caught 11 of 12 poisoned (0 of 24 clean flagged), 7 of 8 held out; rules alone caught 4 and 1.
 

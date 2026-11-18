@@ -2,7 +2,7 @@
 name: Telling vague tasks from complete ones differed sharply by model
 kind: finding
 attached_to:
-  - {to: prompt-makes-asking-expected, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 Given a full or stripped issue under three prompt strengths, only one model family told them apart reliably (89% accuracy under the strongest prompt); one model sat at chance and never asked, another asked too often.
 

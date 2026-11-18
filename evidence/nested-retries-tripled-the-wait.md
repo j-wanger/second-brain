@@ -2,7 +2,7 @@
 name: Per-entry retry loops made one retry wait three times its delay
 kind: finding
 attached_to:
-  - {to: retry-budget-not-a-time-bound, as: evidence+}
+  - {to: working-time-limit-needs-clock-limit, as: evidence+}
 ---
 Async fs.rm gives every child entry its own retry loop with linear backoff, so maxRetries 1 with retryDelay 5000 took about 15 s, not 5 s. A retry count times its delay is not a time bound.
 

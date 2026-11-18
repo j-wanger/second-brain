@@ -2,7 +2,7 @@
 name: Log the turn of each run's decisive observation before building a router
 kind: technique
 attached_to:
-  - {to: route-on-early-turn-evidence, as: technique}
+  - {to: match-compute-to-difficulty, as: technique}
 ---
 Record per-turn cost and the turn where each run's decisive observation appears, so logged runs show offline whether partial trajectories predict pass or fail before any router is built.
 

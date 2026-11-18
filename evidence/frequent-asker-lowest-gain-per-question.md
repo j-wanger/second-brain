@@ -2,7 +2,7 @@
 name: The model that asked most gained least per question
 kind: finding
 attached_to:
-  - {to: prompt-makes-asking-expected, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 One model asked in 97% of MCP-Atlas trials but had the lowest pass-rate gain per question; a stricter user persona sentence in the prompt halved question count and raised gain per question. Interaction cost was not quantified.
 

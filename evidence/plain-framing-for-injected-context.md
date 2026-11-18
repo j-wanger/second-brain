@@ -3,7 +3,7 @@ name: "Frame injected context as plain information, not a directive"
 status: dropped
 kind: technique
 attached_to:
-  - {to: injection-cap-depends-on-channel, as: technique}
+  - {to: check-a-setting-by-its-effect, as: technique}
 ---
 Word hook-injected context as plain labelled project information, not a directive envelope such as SYSTEM or you must, since a host's injection defenses can flag directive text and show it as a warning instead of using it.
 

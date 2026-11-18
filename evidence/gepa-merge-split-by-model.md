@@ -3,7 +3,7 @@ name: One prompt-merge step helped one model and hurt another
 kind: finding
 attached_to:
   - {to: select-changes-with-the-deployed-agent, as: evidence+}
-  - {to: merge-variants-by-behaviour, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 In the original GEPA paper, its merge step helped gpt-4.1-mini (+1.14 pp aggregate) but hurt Qwen3-8B (-2.45 pp).
 

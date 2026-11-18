@@ -3,7 +3,7 @@ name: Changing only the harness package raised solutions at tight windows
 kind: finding
 attached_to:
   - {to: record-harness-version, as: evidence+}
-  - {to: judge-context-handling-at-tight-windows, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
 With model, tasks, window, tools and evaluator fixed, one harness package raised complete solutions from 43 to 72 of 169 at a 20,480-token window and from 31 to 72 of 316 at 49,152.
 

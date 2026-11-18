@@ -2,7 +2,7 @@
 name: "Unstated constraint items were rarely listed but scored best"
 kind: finding
 attached_to:
-  - {to: test-unstated-invariants, as: evidence+}
+  - {to: surface-unstated-cases-before-done, as: evidence+}
 ---
 Web test agents rarely listed constraint items (unstated invariants) in their own checklists, but those items had the highest F1 once listed; content items were worst.
 

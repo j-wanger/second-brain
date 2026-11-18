@@ -3,7 +3,7 @@ name: Configured ranking weights changed only the printed score
 aliases: [FTS5 rank ignores bm25 weights]
 kind: finding
 attached_to:
-  - {to: check-ranking-by-order, as: evidence+}
+  - {to: check-a-setting-by-its-effect, as: evidence+}
 ---
 A full-text index sorted by its default rank used unweighted scoring, so column weights changed only the printed score, not the order: in a toy table a title hit ranked second under the default rank, first under the weighted expression.
 

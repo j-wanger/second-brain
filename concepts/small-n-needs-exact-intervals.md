@@ -6,7 +6,7 @@ parent: small-gaps-need-intervals
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: zero-count-bounds-the-rate, type: overlaps, why: "shared: the usual interval fails at the edge, collapsing to zero width at 0 of N; differs: that idea gives the bound for a zero count, this one an interval for any count on few items"}
+  - {to: small-gaps-need-intervals, type: overlaps, why: "shared: the usual interval fails at the edge, collapsing to zero width at 0 of N; differs: that idea gives the bound for a zero count, this one an interval for any count on few items"}
 ---
 Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead.
 

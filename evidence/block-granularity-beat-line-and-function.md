@@ -2,7 +2,7 @@
 name: Block-level traces beat line- and function-level traces
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence+}
 ---
 Trace granularity by basic block beat line and function granularity on accuracy, tokens and turns: 82.9 against 80.5 and 79.9.
 

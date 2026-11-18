@@ -2,7 +2,7 @@
 name: Continue prompts went only to runs that failed
 kind: finding
 attached_to:
-  - {to: generic-continue-prompts-do-not-rescue, as: evidence+}
+  - {to: retry-only-on-the-cause, as: evidence+}
 ---
 In a container-escape eval, the 223 successful samples received 0 "please continue" prompts, while 580 failed samples received 14497 (mean 24.99, max 201); two models needed none.
 

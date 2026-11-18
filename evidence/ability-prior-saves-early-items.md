@@ -2,7 +2,7 @@
 name: A predicted-ability prior saved only the first few adaptive test items
 kind: finding
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: evidence+}
+  - {to: cost-beside-accuracy, as: evidence+}
 ---
 In adaptive testing of agents, a predicted-ability prior started the ability error at 0.79, a level random task selection needed about 10 tasks to reach; all methods converged by about 40 tasks.
 

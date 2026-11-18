@@ -2,7 +2,7 @@
 name: The rule of three matches the exact zero-count bound above n=30
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 Above n=30 the 3/n rule matches the exact one-sided 95% bound to the nearest percentage point; below 30 it overestimates slightly (n=10: exact 26%, rule 30%).
 

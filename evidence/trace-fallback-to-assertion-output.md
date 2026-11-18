@@ -2,7 +2,7 @@
 name: Fall back to the failed assertion and real output when no trace
 kind: technique
 attached_to:
-  - {to: debug-from-runtime-facts, as: technique}
+  - {to: self-correction-needs-external-signal, as: technique}
 ---
 When a runtime trace cannot be produced (timeout, execution failure, parse failure or no blocks), give the model plain feedback instead: the failed assertion and the real execution output.
 

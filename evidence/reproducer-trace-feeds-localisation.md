@@ -2,7 +2,7 @@
 name: The reproducer's stack trace is input to bug localisation
 kind: technique
 attached_to:
-  - {to: debug-from-runtime-facts, as: technique}
+  - {to: self-correction-needs-external-signal, as: technique}
 ---
 Have the reproducer print its traceback through a fixed helper so line numbers are clean, and give that stack trace to the step that localises the bug.
 

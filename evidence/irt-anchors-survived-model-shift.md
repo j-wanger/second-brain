@@ -2,7 +2,7 @@
 name: Item-response anchors survived model shift where correctness clusters broke
 kind: finding
 attached_to:
-  - {to: anchor-subset-predicts-full-eval, as: evidence+}
+  - {to: subset-stratified-by-past-outcome, as: evidence+}
 ---
 Anchor items chosen on item-response embeddings held up for newer models and 40 specialized domain models, while anchors chosen by clustering raw correctness vectors broke on the specialized models.
 

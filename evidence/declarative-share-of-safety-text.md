@@ -3,7 +3,7 @@ name: "Many safety rules are phrased as facts with no imperative marker"
 kind: finding
 attached_to:
   - {to: deterministic-baseline-first, as: evidence-}
-  - {to: type-memory-by-distortion-tolerance, as: evidence-}
+  - {to: persist-state-before-context-loss, as: evidence-}
 ---
 Rules phrased as facts, with no imperative marker, made up about 50% of openFDA safety text and 61% of LegalBench safety clauses; a regex detector reaches about 0.89 F1 only on explicit constraints.
 

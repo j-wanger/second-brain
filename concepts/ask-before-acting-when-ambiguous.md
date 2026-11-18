@@ -7,7 +7,6 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
   - {to: drop-stale-before-exposure, type: contrasts, why: stale confident memory suppresses the question}
-  - {to: prompt-makes-asking-expected, type: supports, why: "child: the prompt must make asking expected before the question gets asked"}
   - {to: finish-unblocked-work-before-asking, type: overlaps, why: "shared: when an agent should ask about an unclear task; differs: this one asks one targeted question before acting, that one acts on the likeliest reading and asks first only when none is likeliest"}
 ---
 Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking.
@@ -69,3 +68,5 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-18 b144: refined with the pi-subagents repo; statement unchanged
 - 2026-11-18 b144: refined with the Nx repo; statement unchanged
 - 2026-11-18 f-b144: nicobailon__pi-subagents line removed (verifier b144, log 19448): the earlier pi-subagents note line already holds the need_decision escalation; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-18 c: missing-fact-value-decays demoted to finding missing-fact-value-decays, attached here (A measured result ('in one study a very late fact did worse than none'), opening 'Applied to when a missing fact arrives'; it supports raising the gap 'before acting' as ask-before-acting-when-ambiguous says.)
+- 2026-11-18 c: prompt-makes-asking-expected demoted to technique prompt-makes-asking-expected, attached here (Opens 'Applied to getting the question asked': saying in the prompt 'the task may be incomplete' is a specific way to carry out 'raise the gap as one question' in ask-before-acting-when-ambiguous.)

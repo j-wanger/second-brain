@@ -2,7 +2,7 @@
 name: A debugger gave no clear gain on simple function tasks
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence-}
+  - {to: self-correction-needs-external-signal, as: evidence-}
 ---
 On 133 simple function-level Aider tasks a pdb tool gave no clear benefit and hurt GPT-4o (76.4 without against 69.7 with it).
 

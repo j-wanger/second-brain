@@ -183,3 +183,4 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 b162: refined with the durable-harness repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study (error text); statement unchanged
+- 2026-11-18 c: fine-tuned-model-sees-its-training-format demoted to technique fine-tuned-model-sees-its-training-format, attached here ('Applied to a model fine-tuned on one harness's tools: translate its calls... into its training format' is a specific way to design the tool 'name, description, parameters, output' for the agent that reads them; one source, a proxy workaround.)

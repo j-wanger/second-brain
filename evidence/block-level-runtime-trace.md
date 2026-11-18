@@ -2,7 +2,7 @@
 name: Trace a failing run as basic blocks with variable values
 kind: technique
 attached_to:
-  - {to: debug-from-runtime-facts, as: technique}
+  - {to: self-correction-needs-external-signal, as: technique}
 ---
 Split the function into basic blocks by its control flow graph, run one failing test, record every variable after each block, cutting values to 100 characters and keeping the first 5 and last 5 blocks when there are over 10.
 

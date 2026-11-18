@@ -78,3 +78,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the pi-subagents repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21269): sources/repos/tintinweb__pi-subagents.md line removed: the notes/items/gh-tintinweb-pi-subagents.md line already holds the inherited conversation dropping tool results; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 c: handoff-keeps-words-loses-force demoted to finding handoff-keeps-words-loses-force, attached here (An observed failure ('words can survive while its force is lost') of a summarized handoff, which is the case share-full-traces-between-agents warns against by passing 'the full trace ... not just a task message'.)

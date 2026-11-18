@@ -151,3 +151,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-18 b161: refined with the LLMRouter repo note; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
 - 2026-11-18 f-b164: Repomix config-trust line moved to approve-repo-commands-by-hash (verifier b164, log 21724: a CLI loading a cloned repo's config, not content entering a prompt); Repomix comment-bodies-as-data line moved here from untrusted-input-cannot-choose-actions (log 21725); statement unchanged
+- 2026-11-18 c: tool-descriptions-are-untrusted-input demoted to technique tool-descriptions-are-untrusted-input, attached here ('Applied to tool definitions: ... can carry injections' is content-keeps-its-trust-tier's 'tool, file and web output never speaks in the operator's or user's voice' applied to one kind of third-party text.)

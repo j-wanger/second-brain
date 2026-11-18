@@ -2,7 +2,7 @@
 name: Zero losses on the exposed few left the risk above target
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 Only 59 of 281 evaluable patches were exposed to a grader policy change; 0 losses there gave an upper bound of 4.95%, above the 3% target, so the risk stayed unresolved.
 

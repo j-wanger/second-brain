@@ -2,7 +2,7 @@
 name: A queued task's environment snapshot put shell tokens on disk
 kind: finding
 attached_to:
-  - {to: tooling-persists-shell-secrets, as: evidence+}
+  - {to: agent-inherits-ambient-capabilities, as: evidence+}
 ---
 Read in code: a command-queue daemon copies the submitting shell's whole environment into each task and serializes it as plain text into its state file, so any token in that shell lands on disk and outlives the session.
 

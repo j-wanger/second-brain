@@ -2,7 +2,7 @@
 name: Wrap an interactive debugger as a persistent agent tool
 kind: technique
 attached_to:
-  - {to: debug-from-runtime-facts, as: technique}
+  - {to: self-correction-needs-external-signal, as: technique}
 ---
 Read the debugger's output up to its prompt, restart the session after each successful edit, restore breakpoints, and list the source around the current line after every command.
 

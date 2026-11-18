@@ -6,6 +6,8 @@ parent: self-correction-needs-external-signal
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations: []
+status: dropped
+demoted_to: user-reactions-as-labels
 ---
 Applied to an agent serving users: what a user does after a reply, moving on or complaining, can be that outside signal, an accept or reject label, so the agent learns a preference no one stated without explicit ratings.
 
@@ -20,3 +22,4 @@ Applied to an agent serving users: what a user does after a reply, moving on or 
 - 2026-11-17 f-b95: verifier b95 (log 14005): made a child of self-correction-needs-external-signal (the user's next move is the outside signal that picks what the agent learns); statement now says only what it adds; label-free-playbook-gains-vanished attached as evidence- (noisy feedback can pollute what is learned)
 - 2026-11-18 b141: label-outcome-by-feedback-phrases (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b158: HedwigCLI edit-outcome line added; statement unchanged
+- 2026-11-18 c: demoted to technique user-reactions-as-labels on self-correction-needs-external-signal: "Applied to an agent serving users: what a user does after a reply ... can be that outside signal" is a specific source of self-correction-needs-external-signal's "the outside check ... also picks what it learns from".

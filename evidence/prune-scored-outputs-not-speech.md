@@ -2,7 +2,7 @@
 name: Compact by pruning scored tool outputs, never the conversation
 kind: technique
 attached_to:
-  - {to: cut-refetchable-context-first, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 Compact without a summary: drop outputs superseded by a later read or rerun by rule, score and prune the rest to a budget, save pruned text to a file, leaving its path, and never alter what was said.
 

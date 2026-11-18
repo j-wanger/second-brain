@@ -2,7 +2,7 @@
 name: Behaviour features carried most of the outcome signal
 kind: finding
 attached_to:
-  - {to: early-stop-pays-above-break-even, as: evidence+}
+  - {to: gate-only-when-checks-pay, as: evidence+}
 ---
 In an outcome predictor over trajectory prefixes, behavioural features (activity counts, steps since last edit or test, repeated actions, failure-count trend) carried most of the signal; gold-patch reference features added little, and the success head was weak without them.
 

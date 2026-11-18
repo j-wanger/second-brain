@@ -10,6 +10,8 @@ relations:
   - {to: compaction-carries-the-next-action, type: overlaps, why: "shared: a summary keeps the content while losing what drives the next step; differs: that one is working progress within one run, this one a blocker's force across agents"}
   - {to: persist-state-before-context-loss, type: overlaps, why: "shared: a rewrite of context drops what later steps must keep; differs: that one is about compaction in one agent, this one about a blocker's force across agents"}
   - {to: enforce-advice-at-action-points, type: supports, why: "a check at the moment of action contained what the eroded handoff let through"}
+status: dropped
+demoted_to: handoff-keeps-words-loses-force
 ---
 Applied to a blocker passed in a summarized handoff: its words can survive while its force is lost, a stop becoming a caveat or a named duty becoming optional, so the next agent takes the forbidden action.
 
@@ -23,3 +25,4 @@ Applied to a blocker passed in a summarized handoff: its words can survive while
 - 2026-11-16 b59: overlaps relation to the new compaction-carries-the-next-action (Compact-Bench); statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 f-b151: verifier b151 (log 20241): blind first positions are about independent first judgments, not a handoff's force; clause dropped from the razzant__ouroboros line; statement unchanged
+- 2026-11-18 c: demoted to finding handoff-keeps-words-loses-force on share-full-traces-between-agents: An observed failure ('words can survive while its force is lost') of a summarized handoff, which is the case share-full-traces-between-agents warns against by passing 'the full trace ... not just a task message'.

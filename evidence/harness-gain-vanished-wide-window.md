@@ -2,7 +2,7 @@
 name: The harness package's gain vanished at a wide window on two of three benchmarks
 kind: finding
 attached_to:
-  - {to: judge-context-handling-at-tight-windows, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
   - {to: learn-the-context-policy, as: evidence+}
 ---
 At a 262,144-token window the same harness package's gain disappeared on two benchmarks (-0.3 pp, interval [-4.5, +3.9]) while a third kept a gain: the benefit was a context-pressure effect.

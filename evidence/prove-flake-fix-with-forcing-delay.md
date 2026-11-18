@@ -2,7 +2,7 @@
 name: Prove a flaky-test fix by forcing the failure first
 kind: technique
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Instead of about 300 clean runs to show a 1% flake is fixed, insert a delay that makes the test fail every time, then show the fixed test passes with it.
 

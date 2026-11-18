@@ -2,7 +2,7 @@
 name: Goal information given late was worth almost nothing
 kind: finding
 attached_to:
-  - {to: missing-fact-value-decays, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 With the missing goal fact injected at 10% of the action budget, pass@3 was 0.78 (oracle 0.80, none 0.40); at 30% it fell to 0.50, and by 70% it was at baseline (0.39).
 

@@ -2,7 +2,7 @@
 name: Map tool calls out and history back to the training format
 kind: technique
 attached_to:
-  - {to: fine-tuned-model-sees-its-training-format, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Map the model's tool calls to the host's tools and its submit to end of turn; in history, map host calls back to training names and rewrite results as in training: injected reminders stripped, training snippet format, training paths mapped.
 

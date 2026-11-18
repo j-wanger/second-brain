@@ -7,7 +7,7 @@ parent: grade-by-world-evidence
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: debug-from-runtime-facts, type: borrows_from, why: "both give the model what the code actually did; that one for debugging, this one for choosing between programs"}
+  - {to: self-correction-needs-external-signal, type: borrows_from, why: "both give the model what the code actually did; that one for debugging, this one for choosing between programs"}
 ---
 Applied to a model judging code: run the programs on chosen inputs and show it the actual outputs. Asking it to predict outputs, or to compare code by reading, gives a weaker judgment.
 

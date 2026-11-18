@@ -2,7 +2,7 @@
 name: Sharpen Thompson sampling toward greedy as the budget runs out
 kind: technique
 attached_to:
-  - {to: weight-parents-by-descendants, as: technique}
+  - {to: search-from-an-archive, as: technique}
 ---
 Multiply both Beta parameters of the parent sampler as the evaluation budget runs out, so parent sampling turns greedy near the end (off by default).
 

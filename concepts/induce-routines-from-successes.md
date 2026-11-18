@@ -93,3 +93,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 b157: bound line from the DSPy repo study; statement unchanged
 - 2026-11-18 b158: Dynamic Cheatsheet repo-study line added; statement unchanged
+- 2026-11-18 c: learn-the-fix-not-the-failure demoted to technique learn-the-fix-not-the-failure, attached here (Mining "a failed action followed by the action that fixed it" and writing it "into the agent's instruction file" is a specific way to carry out induce-routines-from-successes's "organize successful runs into a few reusable lessons ... for later tasks".)

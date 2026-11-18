@@ -2,7 +2,7 @@
 name: Mine sessions for a failed action and the action that fixed it
 kind: technique
 attached_to:
-  - {to: learn-the-fix-not-the-failure, as: technique}
+  - {to: induce-routines-from-successes, as: technique}
 ---
 Mine past agent sessions for a failed action followed by the action that succeeded, and write the resulting corrections into the agent's instruction file inside a marked section replaced on each run.
 

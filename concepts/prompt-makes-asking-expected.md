@@ -7,6 +7,8 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
   - {to: restraint-needs-a-missing-permission, type: overlaps, why: "shared: agents rarely stop to hand a decision to a person unprompted; differs: here a prompt line that the task may be incomplete does raise asking, for some models"}
+status: dropped
+demoted_to: prompt-makes-asking-expected
 ---
 Applied to getting the question asked: a way to ask is not enough, since agents rarely ask unless the prompt says the task may be incomplete. How well they tell vague tasks from complete ones differs by model.
 
@@ -22,3 +24,4 @@ Applied to getting the question asked: a way to ask is not enough, since agents 
 - 2026-11-17 f-b100: tool-deferral-cut-tokens-lost-asking detached (verifier b100, log 14454); statement unchanged
 - 2026-11-17 f-b100: keep-ask-tool-out-of-deferral moved to small-always-loaded-layer (verifier b100, log 14470); statement unchanged
 - 2026-11-18 b154: Implementations line from the LHAW repo study; statement unchanged
+- 2026-11-18 c: demoted to technique prompt-makes-asking-expected on ask-before-acting-when-ambiguous: Opens 'Applied to getting the question asked': saying in the prompt 'the task may be incomplete' is a specific way to carry out 'raise the gap as one question' in ask-before-acting-when-ambiguous.

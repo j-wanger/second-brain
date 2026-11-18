@@ -2,7 +2,7 @@
 name: Record a workaround when a troubled turn recovers
 kind: technique
 attached_to:
-  - {to: learn-the-fix-not-the-failure, as: technique}
+  - {to: induce-routines-from-successes, as: technique}
 ---
 When a watchdog flagged looping or a dead end and the turn still ends with a passing check, ask a judge once whether the final approach differs from the first; if so, record pitfall and workaround as a lesson.
 

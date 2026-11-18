@@ -14,7 +14,6 @@ When an agent can change state that later steers it (memory, files, its own sche
 - hacks-spread-between-agents
 - record-actor-of-every-action
 - retry-only-on-the-cause
-- review-instruction-file-edits
 - selective-repair
 - snapshot-before-destructive-action
 - write-provenance-gate

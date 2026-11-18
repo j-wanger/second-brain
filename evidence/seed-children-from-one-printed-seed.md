@@ -2,7 +2,7 @@
 name: Shuffle tests from one printed seed passed to every child
 kind: technique
 attached_to:
-  - {to: reproduce-flake-before-fixing, as: technique}
+  - {to: fix-the-flaky-head, as: technique}
 ---
 Draw a seed when none is given, print it in the run summary, and pass the same seed flag to every per-file child process, so a failing shuffled order replays exactly.
 

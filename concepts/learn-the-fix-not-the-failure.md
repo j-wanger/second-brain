@@ -9,6 +9,8 @@ hubs:
 relations:
   - {to: induce-routines-from-successes, type: overlaps, why: "shared: lessons are distilled from past runs; differs: this one pairs each failure with the fix that followed it, not whole successful runs"}
   - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: a correction becomes a written rule; differs: this one mines the correction from logs instead of taking it from a user"}
+status: dropped
+demoted_to: learn-the-fix-not-the-failure
 ---
 Mine past agent sessions for a failed action followed by the action that fixed it, rather than cataloging failures, and write the fixes into the agent's instruction file so the next session starts with them.
 
@@ -24,3 +26,4 @@ Mine past agent sessions for a failed action followed by the action that fixed i
 - 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20417): a second study of one repository is not a second source (verifier precedent, f-b144); rtk's fail-then-succeed mining into rules is already held from notes/items/gh-rtk-ai-rtk.md (on induce-routines-from-successes); if this idea is its better home, move that entry with its own log line rather than add a second rtk entry; rtk-ai__rtk line removed; statement unchanged
+- 2026-11-18 c: demoted to technique learn-the-fix-not-the-failure on induce-routines-from-successes: Mining "a failed action followed by the action that fixed it" and writing it "into the agent's instruction file" is a specific way to carry out induce-routines-from-successes's "organize successful runs into a few reusable lessons ... for later tasks".

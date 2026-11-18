@@ -3,7 +3,6 @@ name: "Before compaction, extract durable rules in the user's own words to a rel
 kind: technique
 attached_to:
   - {to: persist-state-before-context-loss, as: technique}
-  - {to: type-memory-by-distortion-tolerance, as: technique}
 ---
 At pre-compaction and session end, send only new human turns to a model that copies durable rules in the user's own words, never paraphrased, into a rules folder the runtime reloads after compaction; nothing is re-injected per turn.
 

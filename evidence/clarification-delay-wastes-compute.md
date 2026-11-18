@@ -2,7 +2,7 @@
 name: Wasted actions grew with clarification delay
 kind: finding
 attached_to:
-  - {to: missing-fact-value-decays, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 Actions taken before the missing fact arrived and absent from the oracle trace grew with delay, from 0% to 21.7% on one benchmark.
 

@@ -2,8 +2,7 @@
 name: Given an ask tool, models asked rarely and late
 kind: finding
 attached_to:
-  - {to: prompt-makes-asking-expected, as: evidence+}
-  - {to: missing-fact-value-decays, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 With an ask tool and a simulated user, one model asked in 52% of sessions at 43% of the run on average, another in 23% at 50%, and a third never; all asked too late for goal information.
 

@@ -9,8 +9,7 @@ hubs:
 relations:
   - {to: verbal-reflection-on-failure, type: supports, why: bounds when reflection helps}
   - {to: induce-routines-from-successes, type: supports, why: induction is only as good as its success label}
-  - {to: debug-from-runtime-facts, type: supports, why: "child: runtime values per executed block are the outside signal for debugging"}
-  - {to: unverified-trajectories-still-teach, type: contrasts, why: "a student fine-tuned on weakly checked teacher runs did about as well, at small scale; this idea covers an agent learning from its own runs"}
+  - {to: finetune-on-agent-trajectories, type: contrasts, why: "a student fine-tuned on weakly checked teacher runs did about as well, at small scale; this idea covers an agent learning from its own runs"}
 ---
 When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.
 
@@ -106,3 +105,5 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-18 f-b139: compliant-runs-lost-more-without-tests (evidence+) attached, split from no-test-runs-barely-moved-resolve (verifier b139, log 19108); statement unchanged
 - 2026-11-18 b159: Implementations line from the agents-never-forget repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the Agent Workflow Memory repo study; statement unchanged
+- 2026-11-18 c: debug-from-runtime-facts demoted to technique debug-from-runtime-facts, attached here ('give the model what the code actually did, such as variable values after each executed block' is a specific outside signal for the debug loop, a case of 'the outside check (tests, environment result) also picks what it learns from'; the parent's own relation calls runtime values 'the outside signal for debugging'.)
+- 2026-11-18 c: user-reactions-as-labels demoted to technique user-reactions-as-labels, attached here ("Applied to an agent serving users: what a user does after a reply ... can be that outside signal" is a specific source of self-correction-needs-external-signal's "the outside check ... also picks what it learns from".)

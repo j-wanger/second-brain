@@ -2,7 +2,7 @@
 name: Replay a regretted auto-approval as a negative update
 kind: technique
 attached_to:
-  - {to: user-reactions-as-labels, as: technique}
+  - {to: self-correction-needs-external-signal, as: technique}
 ---
 When an auto-approved action is followed by a denial, a failure report or a failed verification, replay it once as a negative classifier update that does not count toward the sample gate for switching to the learned policy.
 

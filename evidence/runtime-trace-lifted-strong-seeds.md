@@ -2,7 +2,7 @@
 name: Runtime-trace debugging lifted already strong seed programs
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence+}
 ---
 With GPT-3.5 as debugger, runtime-trace debugging lifted Reflexion seed programs on HumanEval from 91.5 to 95.1 pass@1.
 

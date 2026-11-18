@@ -2,7 +2,7 @@
 name: "Use a disagreeing repaired variant as the test oracle"
 kind: technique
 attached_to:
-  - {to: repaired-variants-as-differential-oracle, as: technique}
+  - {to: union-of-checkers-catches-more, as: technique}
 ---
 Ask the model to repair the program against the spec, drop variants failing the existing suite, keep inputs where some variant disagrees, and take the commonest disagreeing output as oracle, not a majority. A hint, not a grading oracle.
 

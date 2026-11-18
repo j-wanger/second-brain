@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
-  - {to: code-structure-sets-agent-cost, type: overlaps, why: "shared: the structure of the code an agent works in moves the agent's results; differs: that one is the tokens a pass spends, this one how often an edit breaks the code"}
+  - {to: passing-code-still-erodes, type: overlaps, why: "shared: the structure of the code an agent works in moves the agent's results; differs: that one is the tokens a pass spends, this one how often an edit breaks the code"}
   - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: a help that mattered for medium models showed no significant gap for the strongest; differs: here the help is the code's structure, not a harness aid"}
 ---
 Refactoring edits by medium-size models broke healthier single-file code less often; the two strongest systems tested showed no significant gap, and code health predicted single outcomes poorly.

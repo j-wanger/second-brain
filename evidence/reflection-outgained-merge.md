@@ -2,7 +2,7 @@
 name: Reflection gained far more per step than merge
 kind: finding
 attached_to:
-  - {to: merge-variants-by-behaviour, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Per step, reflection gained about 10x more than merge on one model; on the other, merge was slightly negative on average.
 

@@ -2,7 +2,7 @@
 name: Rewording a skill description to sharpen eligibility raised over-triggering
 kind: finding
 attached_to:
-  - {to: recheck-instructions-on-every-release, as: evidence+}
+  - {to: check-a-setting-by-its-effect, as: evidence+}
 ---
 A rewording of a skill's description meant to sharpen when it applies raised unnecessary skill-body reads on negative prompts from 2/20 to 8/20, while suitable prompts stayed at 20/20.
 

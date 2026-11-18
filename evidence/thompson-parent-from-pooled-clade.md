@@ -2,7 +2,7 @@
 name: Thompson-sample the parent from its lineage's pooled pass counts
 kind: technique
 attached_to:
-  - {to: weight-parents-by-descendants, as: technique}
+  - {to: search-from-an-archive, as: technique}
 ---
 Pool every 0/1 task result of a node and all its descendants, and pick the parent to expand by Thompson sampling over Beta(1+successes, 1+failures) of the pooled counts. Pooling weights a lineage by its evaluation volume.
 

@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: no-weighted-composite-score, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: here the parts are the demands inside one task, not classes across tasks"}
   - {to: obligations-before-prohibitions, type: supports, why: each demand the agent was given is an obligation scored on its own}
-  - {to: test-unstated-invariants, type: overlaps, why: "shared: requirements silently drop out of what is checked; differs: this one scores stated demands, that one concerns rules the task never states"}
+  - {to: surface-unstated-cases-before-done, type: overlaps, why: "shared: requirements silently drop out of what is checked; differs: this one scores stated demands, that one concerns rules the task never states"}
   - {to: behaviour-coverage-against-intent, type: overlaps, why: "shared: list each stated demand and check it on its own; differs: there the thing scored is a task's output, not a test suite"}
   - {to: flag-unrequested-changes, type: overlaps, why: "both say a pass hides what the task did not satisfy; this one covers dropped demands, that one additions beyond the task"}
 ---

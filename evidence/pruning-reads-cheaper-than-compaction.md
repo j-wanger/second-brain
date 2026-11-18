@@ -2,7 +2,7 @@
 name: Pruning old reads cost far less than compaction at equal accuracy
 kind: finding
 attached_to:
-  - {to: cut-refetchable-context-first, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Compaction cut about 7% of tokens (107,547 to 99,842) at 5/6 accuracy, while pruning old reads peaked at 9.6k/5.8k tokens with 6/6; 150k irrelevant history kept accuracy but cost 16-31x.
 

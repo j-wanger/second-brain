@@ -2,7 +2,7 @@
 name: The commonest UI flaky-test fix removed or marked the test
 kind: finding
 attached_to:
-  - {to: flaky-defect-sits-in-the-test, as: evidence+}
+  - {to: fix-the-flaky-head, as: evidence+}
 ---
 In 235 UI flaky tests, removing or marking the test was the largest fix bucket (75 by one reading); of the other fixes, 46% refactored test logic and 39.3% added or lengthened a delay or fixed an await.
 

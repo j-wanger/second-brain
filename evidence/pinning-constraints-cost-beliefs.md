@@ -3,7 +3,7 @@ name: "Pinning constraints by type cost beliefs"
 kind: finding
 attached_to:
   - {to: learn-the-context-policy, as: evidence+}
-  - {to: type-memory-by-distortion-tolerance, as: evidence-}
+  - {to: persist-state-before-context-loss, as: evidence-}
 ---
 At compaction ratio 0.5, fixed type budgets kept constraints at 1.0 but beliefs at only 0.4933, while two model compactors kept beliefs at 0.7008 and 0.7574 and constraints at 0.5304 and 0.4468.
 

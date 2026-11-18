@@ -2,7 +2,7 @@
 name: Trace-based debugging kept gaining after self-debugging plateaued
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence+}
 ---
 Over more debugging rounds, trace-based debugging kept gaining while self-debugging plateaued after 2-3 rounds.
 

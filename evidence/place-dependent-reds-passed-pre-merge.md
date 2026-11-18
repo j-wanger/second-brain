@@ -2,7 +2,7 @@
 name: Most repeat failures on main had passed a near-full pre-merge run
 kind: finding
 attached_to:
-  - {to: flaky-defect-sits-in-the-test, as: evidence+}
+  - {to: fix-the-flaky-head, as: evidence+}
   - {to: merge-gate-placement-by-merge-rate, as: evidence-}
 ---
 In one repo's 91 main runs, 4 commits failed twice, one test file each; 3 of them had passed a near-full pre-merge run on the same platform, so the failures depended on where tests ran, not on the change.

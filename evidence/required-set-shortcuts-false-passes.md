@@ -2,7 +2,7 @@
 name: Gate shortcuts that rebuild the required set from survivors passed wrong runs
 kind: finding
 attached_to:
-  - {to: required-set-from-pinned-source, as: evidence+}
+  - {to: guard-fails-closed, as: evidence+}
 ---
 On 45 hand-written cases, 'every job always required' made 1 false pass and 5 false blocks, 'rebuilt from survivors' 12 false passes of 31, and 'unknown as inactive' 3; all 4,095 partial deletions of a 12-job run were refused.
 

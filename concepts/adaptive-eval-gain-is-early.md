@@ -8,6 +8,8 @@ hubs:
   - {hub: misleading-scores, role: also}
 relations:
   - {to: cost-beside-accuracy, type: supports, why: "an adaptive scheme earns its machinery only against random or uniform selection at the same budget"}
+status: dropped
+demoted_to: adaptive-eval-gain-is-early
 ---
 In agent evaluation, a predicted ability prior saved about the first ten items; methods converged by about 40, with no reliable adaptive gain over uniform sampling. Whether random selection catches up varies by study; weigh the machinery against that.
 
@@ -24,3 +26,4 @@ In agent evaluation, a predicted ability prior saved about the first ten items; 
 - 2026-11-17 f-b76: statement reworded (verifier b76, logs 11731, 11755): the early saving is present before any item is chosen, so it is credited to the ability prior; uniform-query-competitive shows no adaptive rule beat uniform
 - 2026-11-17 m-b79: union merge kept both lanes' statements (b79 and f-b76 reworded the same one); joined into one: f-b76's credit to the prior and no adaptive gain, b79's study-dependent catch-up after fluid-beat-random-at-100-items
 - 2026-11-17 f-m-b79: statement reworded (verifier m-b79, log 12644): the m-b79 join had dropped f-b76's sourced 'methods converged by about 40'; restored, and 'within tens of items' trimmed instead
+- 2026-11-18 c: demoted to finding adaptive-eval-gain-is-early on cost-beside-accuracy: Statement is a measured result ("saved about the first ten items; methods converged by about 40, with no reliable adaptive gain over uniform sampling"), not a rule; it supports cost-beside-accuracy's "compare it with simple baselines given the same budget".

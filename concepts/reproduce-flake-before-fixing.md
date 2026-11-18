@@ -7,6 +7,8 @@ io: {input: a flaky test failure, operation: repeat it under stress until it fai
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations: []
+status: dropped
+demoted_to: reproduce-flake-before-fixing
 ---
 Reproduce a flaky failure, for example by repeating it under stress, before fixing it. Never close a flake that was not reproduced; keep its issue open after the fix until it stops recurring.
 
@@ -19,3 +21,4 @@ Reproduce a flaky failure, for example by repeating it under stress, before fixi
 - 2026-11-16 f-fix-b47: created (verifier fix-b47, log 7605): the f-b46 drop's store_gap said no idea covers reproducing a flaky failure before fixing it, which makes it new; stress-repeat-with-per-run-timeout restored and attached here; checked against reproduce-flake-under-load, a technique under small-gaps-need-intervals
 - 2026-11-17 f-b68: refined with Node PR 63361 (verifier b68, log 10637), moved from prove-flake-fix-with-forcing-delay; statement unchanged
 - 2026-11-17 b78: refined with Node PR 61747; seed-children-from-one-printed-seed (technique) attached; statement unchanged
+- 2026-11-18 c: demoted to technique reproduce-flake-before-fixing on fix-the-flaky-head: "Reproduce a flaky failure ... before fixing it" is generic test practice with no agent angle; it is a step in carrying out fix-the-flaky-head's "fix the top ones", and its five attached evidence items keep it from a drop.

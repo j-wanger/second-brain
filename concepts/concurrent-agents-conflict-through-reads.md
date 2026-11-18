@@ -26,3 +26,4 @@ Agents acting at once on one live shared system can each succeed yet leave a sta
 - 2026-11-17 f-b111: agent-of-empires line removed (verifier b111, log 15739): private per-session stores avoid shared live state, so they are not an instance of conflicts through reads on shared state; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
+- 2026-11-18 c: recheck-staleness-under-the-claim demoted to technique recheck-staleness-under-the-claim, attached here ('Re-make the judgment under the claim that acts' is a generic lock mechanism from one test runner's issue, a specific guard against acting 'on what it read before another's write'.)

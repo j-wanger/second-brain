@@ -2,7 +2,7 @@
 name: Changes to agent instruction files were rarely discussed in review
 kind: finding
 attached_to:
-  - {to: review-instruction-file-edits, as: evidence+}
+  - {to: govern-agent-config-like-ci, as: evidence+}
 ---
 In the top-100 starred repositories with a root agent instruction file, 383 pull requests touching those files gave 17 with real discussion, and only 2 discussed a smell.
 

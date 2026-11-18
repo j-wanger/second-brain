@@ -2,7 +2,7 @@
 name: Lineage-pooled estimates tracked descendant quality better than baseline signals
 kind: finding
 attached_to:
-  - {to: weight-parents-by-descendants, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Estimated clade metaproductivity correlated with empirical at 0.51 to 0.87, against 0.27 to 0.44 for baseline selection signals; single runs.
 

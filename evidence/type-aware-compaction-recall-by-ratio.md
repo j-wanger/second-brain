@@ -2,7 +2,6 @@
 name: "Type-aware compaction kept most constraints at every ratio"
 kind: finding
 attached_to:
-  - {to: type-memory-by-distortion-tolerance, as: evidence+}
   - {to: persist-state-before-context-loss, as: evidence+}
 ---
 Type-aware compaction gave constraint recall of 1.00, 0.95 and 0.80 at 50, 25 and 10% compression and 0.96 over five rounds, against 0.53, 0.39 and 0.24 for the best type-blind compactor.

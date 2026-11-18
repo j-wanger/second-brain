@@ -2,7 +2,7 @@
 name: Pick eval anchors by clustering items on past results
 kind: technique
 attached_to:
-  - {to: anchor-subset-predicts-full-eval, as: technique}
+  - {to: subset-stratified-by-past-outcome, as: technique}
 ---
 Cluster items by their correctness vectors across past models, or by item-response embeddings, with K-means; keep each centroid's nearest item, weighted by its cluster's size.
 

@@ -2,7 +2,7 @@
 name: Pick the next item by Fisher information under a per-benchmark 2PL model
 kind: technique
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: technique}
+  - {to: cost-beside-accuracy, as: technique}
 ---
 Fit a 2PL item-response model per benchmark, estimate ability by MAP, and give next the unused item with the most Fisher information, a^2 p(1-p), at the current ability. One model over all benchmarks, or 2-5 dimensions, did worse.
 

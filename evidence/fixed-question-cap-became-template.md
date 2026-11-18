@@ -2,7 +2,7 @@
 name: A fixed question cap became a rigid template
 kind: finding
 attached_to:
-  - {to: prompt-makes-asking-expected, as: evidence-}
+  - {to: ask-before-acting-when-ambiguous, as: evidence-}
 ---
 Under a prompt allowing at most three questions, one model fell into a rigid three-question template.
 

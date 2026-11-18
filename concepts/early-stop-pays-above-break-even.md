@@ -7,6 +7,7 @@ hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
   - {to: spend-before-the-run, type: contrasts, why: "that idea warns against killing a live run to cold-restart it; this one prices abandoning a run with no restart"}
+merged_into: gate-only-when-checks-pay
 ---
 Applied to stopping a run on a predicted failure: it pays only when the execution it avoids exceeds the monitor's own cost plus the successes it wrongly kills.
 
@@ -27,3 +28,4 @@ Applied to stopping a run on a predicted failure: it pays only when the executio
 - 2026-11-17 b132: refined with the EarlyEval repository; early-stop-saved-more-tokens-than-steps, stop-threshold-trades-cost-for-fidelity and failure-predictable-without-reference (evidence+) attached; statement unchanged
 - 2026-11-18 f-b132: inphotoo__earlyeval line removed (verifier b132, log 18251): the same system is now an instance twice, and the added line states 'outcome shows early', not the break-even tradeoff
 - 2026-11-18 f-b132: early-stop-saved-more-tokens-than-steps and failure-predictable-without-reference dropped as rivals of held findings from the same work (verifier b132, logs 18254, 18257); statement unchanged
+- 2026-11-18 c: merged into gate-only-when-checks-pay: Same break-even rule: "pays only when the execution it avoids exceeds the monitor's own cost plus the successes it wrongly kills" is gate-only-when-checks-pay's "pays only when the expensive check costs much ... and the cheap checks separate correct from wrong work", with a run monitor as the cheap check.

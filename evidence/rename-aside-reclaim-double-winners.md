@@ -2,7 +2,7 @@
 name: Rename-aside lock reclaim let several processes win a race
 kind: finding
 attached_to:
-  - {to: recheck-staleness-under-the-claim, as: evidence+}
+  - {to: concurrent-agents-conflict-through-reads, as: evidence+}
 ---
 With 32 processes over 25 races, reclaiming a stale lock by renaming it aside gave more than one winner in 12 races; a re-check under a second lock gave 0. The rename claims a path, not the state judged stale.
 

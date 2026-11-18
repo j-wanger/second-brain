@@ -11,12 +11,10 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - evaluate-some-of-what-the-filter-skips
 - evolve-the-mutation-instructions
 - finetune-on-agent-trajectories
-- fix-where-replicates-diverge
 - flat-curve-is-not-convergence
 - improve-scaffold-before-weights
 - label-each-text-with-its-role
 - localize-the-edit-site
-- merge-variants-by-behaviour
 - mix-agent-training-data
 - mutation-reads-the-population
 - optimize-related-tasks-together
@@ -32,11 +30,9 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - search-memory-as-tested-factors
 - search-on-denser-proxy
 - select-changes-with-the-deployed-agent
-- self-improvement-gain-tracks-base-model
 - size-search-budget-in-proposals
 - state-task-rules-in-the-seed
 - steer-stalls-with-questions
-- weight-parents-by-descendants
 - write-tools-during-the-task
 
 ## Also relevant

@@ -37,3 +37,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-18 b141: single-sample-reflection-worst-cell (evidence+) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 f-b140: verifier b140 (log 19168): Implementations line from the AutoSaddler repo study, moved from the parent reflect-only-on-fixable-failures; statement unchanged
 - 2026-11-18 f-b140: AutoSaddler line moved back to reflect-only-on-fixable-failures: as the 8th counted line it puts the body at 277 words (cap 250) even at its shortest, and other sources' lines may not be cut; statement unchanged
+- 2026-11-18 c: fix-where-replicates-diverge demoted to technique fix-where-replicates-diverge, attached here ('where they diverge ... that point is what to fix' is one specific way to carry out 'locate the part of the skill or prompt behind a failure ... and edit only there', using replicate divergence instead of pass/fail contrast; one source.)

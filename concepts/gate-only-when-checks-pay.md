@@ -1,6 +1,6 @@
 ---
 name: Cheap checks in front of an expensive one pay only in some regimes
-aliases: [check orchestration, critic gating, verify everything]
+aliases: [check orchestration, critic gating, verify everything, stop-monitor break-even, An early-stop monitor pays only above its break-even]
 kind: tradeoff
 parent: deterministic-baseline-first
 hubs:
@@ -22,6 +22,10 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
 - sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: cheap evidence-preservation screens run before paid end-to-end runs, as necessary but not sufficient; they found the pipe-corruption class first (unmeasured)
 - sources/repos/mozilla__bugbug.md: Hackbot agents run a read-only analysis stage that reaches a verdict, and the costlier fix stage, often on another model, runs only if the verdict warrants it, keeping nothing-to-fix outcomes cheap (unmeasured)
+- notes/items/arxiv-org-abs-2610-25525.md: StopLoss states this break-even inequality as the test a cheap early-stop monitor must pass, judged on offline replay
+- notes/items/arxiv-org-abs-2609-02783.md: EarlyEval halts eval runs once a prefix predicts pass or fail, for relative comparison during development; final scores still need full runs
+- bound: notes/items/arxiv-org-abs-2609-02783.md: when a selection rests on a few discordant paired cells, a 3-6% wrong-label rate plus 1-2 pp bias can swamp a small variant effect (the note's inference)
+- sources/repos/TIGER-AI-Lab__StopLoss.md: the project homepage states the inequality g > m + r and adds that a small monitor keeps m small
 
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
@@ -38,3 +42,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-17 b118: refined with the TeSearch repo; statement unchanged
 - 2026-11-17 f-b118: TeSearch repo line removed (verifier b118: the arxiv 2610.15964 note line already records the same gate); statement unchanged
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
+- 2026-11-18 c: merged in early-stop-pays-above-break-even (Same break-even rule: "pays only when the execution it avoids exceeds the monitor's own cost plus the successes it wrongly kills" is gate-only-when-checks-pay's "pays only when the expensive check costs much ... and the cheap checks separate correct from wrong work", with a run monitor as the cheap check.)

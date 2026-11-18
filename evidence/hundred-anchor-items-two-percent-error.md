@@ -2,7 +2,7 @@
 name: About 100 anchor items per scenario predicted full scores within 2%
 kind: finding
 attached_to:
-  - {to: anchor-subset-predicts-full-eval, as: evidence+}
+  - {to: subset-stratified-by-past-outcome, as: evidence+}
 ---
 About 100 items per scenario, chosen from past models' per-item results, estimated full-benchmark scores with about 2 percent mean absolute error; most test models stayed under 4 percent.
 

@@ -2,7 +2,7 @@
 name: Predicting outcomes from prefixes cut eval steps with small rank error
 kind: finding
 attached_to:
-  - {to: early-stop-pays-above-break-even, as: evidence+}
+  - {to: gate-only-when-checks-pay, as: evidence+}
 ---
 Halting runs on predicted outcome saved 13-26% of steps and 33-44% of input tokens, with mean per-agent resolve-rate error of 0.9-2 pp and Spearman rho 0.959-0.994 across held-out agents.
 

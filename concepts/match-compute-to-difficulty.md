@@ -51,3 +51,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-17 b109: least-effort-classifier (technique) attached from the goose repo study; statement unchanged
 - 2026-11-17 f-fix-b103: correction to the f-b102 'refined with the agent-budget-control router' line above (verifier fix-b103, log 15293): no Implementations line was added; the router is held by the CodeRescue line, recovery-router-beat-fixed-policies and lambda-cost-knob
 - 2026-11-18 f-b139: per-category-bandit-regret-in-simulation (evidence+) attached, split from router-stats-cut-regret-on-mock-models (verifier b139, log 19069); statement unchanged
+- 2026-11-18 c: route-on-early-turn-evidence demoted to technique route-on-early-turn-evidence, attached here ("Applied to choosing a cheap or strong model ... the cheap model's first turns ... can" show difficulty is a specific way to carry out match-compute-to-difficulty's "estimate difficulty and choose per task".)

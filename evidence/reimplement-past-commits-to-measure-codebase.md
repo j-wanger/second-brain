@@ -2,7 +2,7 @@
 name: Measure a codebase by fresh agents re-implementing past commits
 kind: technique
 attached_to:
-  - {to: code-structure-sets-agent-cost, as: technique}
+  - {to: passing-code-still-erodes, as: technique}
 ---
 Fresh agents re-implement seeded, redacted real past commits on the parent tree; record reads before first edit, cost, and code copied against the original commit, and run a control repository the same way.
 

@@ -2,7 +2,7 @@
 name: Bound and compact untrusted remote tool descriptions
 kind: technique
 attached_to:
-  - {to: tool-descriptions-are-untrusted-input, as: technique}
+  - {to: content-keeps-its-trust-tier, as: technique}
 ---
 Treat remote catalog tool descriptions as untrusted: scan at most 4 x 180 characters of each before normalizing, compact it to 180, and never copy catalog names or descriptions into the system prompt.
 

@@ -2,7 +2,7 @@
 name: Even 500 reruns rarely reproduce a known flake
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 500 reruns on the same code and machine setup reproduced a failure for only 17% to 43% of known flaky tests.
 

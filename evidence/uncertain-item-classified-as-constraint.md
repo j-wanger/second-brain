@@ -3,7 +3,7 @@ name: "A classifier cascade treats an uncertain item as a constraint"
 kind: technique
 attached_to:
   - {to: approximate-toward-the-cheap-error, as: technique}
-  - {to: type-memory-by-distortion-tolerance, as: technique}
+  - {to: persist-state-before-context-loss, as: technique}
 ---
 Classify memory items by cascade: regex accepted at confidence 0.85 or above, then embedding prototypes at 0.55 or above, then a model adjudicator; an item scoring below 0.40 on the encoder is treated as a constraint, so doubt fails safe.
 

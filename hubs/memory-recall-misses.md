@@ -8,7 +8,6 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 
 ## Ideas
 - agent-search-over-memory-backend
-- check-ranking-by-order
 - durable-writes-run-by-the-harness
 - give-small-lesson-set-whole-at-start
 - hybrid-retrieval
@@ -19,7 +18,6 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 - reading-is-a-stage
 - retrieve-by-current-step
 - share-memory-as-widely-as-users-expect
-- test-memory-on-noisy-input
 
 ## Also relevant
 - raw-value-summary-key

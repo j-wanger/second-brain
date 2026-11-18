@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: supports, why: "planted items are one way to fix labels before any system runs"}
   - {to: check-the-scoring-instrument, type: supports, why: "a label set built from one system is an instrument that favours it"}
-  - {to: own-benchmark-errors-flatter, type: overlaps, why: "shared: a comparison run by an interested party favours that party; differs: this idea is about labels drawn from one system, that one about uncaught harness and pricing errors"}
+  - {to: check-the-scoring-instrument, type: overlaps, why: "shared: a comparison run by an interested party favours that party; differs: this idea is about labels drawn from one system, that one about uncaught harness and pricing errors"}
 ---
 Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
 

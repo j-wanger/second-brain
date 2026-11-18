@@ -2,7 +2,7 @@
 name: "Pinning in-scope constraints at retrieval kept all of them"
 kind: finding
 attached_to:
-  - {to: type-memory-by-distortion-tolerance, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 Retrieval that pins every in-scope constraint before relevance ranking reached 100% recall@50 for those constraints, against 73% for the best single-shot model retriever, with no reported loss on ordinary relevance.
 

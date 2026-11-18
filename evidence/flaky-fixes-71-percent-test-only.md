@@ -2,7 +2,7 @@
 name: Most flaky fixes changed only test code
 kind: finding
 attached_to:
-  - {to: flaky-defect-sits-in-the-test, as: evidence+}
+  - {to: fix-the-flaky-head, as: evidence+}
   - {to: wait-on-the-condition-not-time, as: evidence+}
 ---
 At Microsoft, 71% of flaky-test fixes touched only test code, 12% touched source and 5% deleted the test; Async Wait caused 78% of the flakes.

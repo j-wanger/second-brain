@@ -100,3 +100,5 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
 - 2026-11-18 b155: evolved-poster-skill-pass-rate (evidence+) attached from the RSIHub repo study; statement unchanged
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
+- 2026-11-18 c: merge-variants-by-behaviour demoted to technique merge-variants-by-behaviour, attached here ('combining two variants ... behaviour on examples ... predicts kept merges' is a way to carry out 'draw parents from [an archive]' when two archive members are crossed, and its own statement says merge gains were within seed noise; paper and its repo count once.)
+- 2026-11-18 c: weight-parents-by-descendants demoted to technique weight-parents-by-descendants, attached here ('Weight parents by the pooled results of their lineage' is a specific weighting for 'draw parents from it, weighting good and little-explored ones'; the HGM paper and its repo count as one source.)

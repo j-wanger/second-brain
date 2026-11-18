@@ -2,7 +2,7 @@
 name: Inject the missing fact at fixed points of the action budget
 kind: technique
 attached_to:
-  - {to: missing-fact-value-decays, as: technique}
+  - {to: ask-before-acting-when-ambiguous, as: technique}
 ---
 To measure what a missing fact is worth over time, disable the ask tool and inject it as a templated user turn at 10/30/50/70/90% of an oracle-length action budget, beside oracle-prompt and never-told arms.
 

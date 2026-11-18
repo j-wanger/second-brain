@@ -2,7 +2,7 @@
 name: "Recent models' tests were no weaker than human project tests"
 kind: finding
 attached_to:
-  - {to: agent-tests-judged-per-test-not-by-author, as: evidence+}
+  - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 Scoring hundreds of tests per corpus under one protocol, one study found tests written by recent Claude models no weaker than human-written corpora from projects such as Django and Pandas, by one-sided non-inferiority bounds.
 

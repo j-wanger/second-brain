@@ -2,7 +2,7 @@
 name: Ask a verdict for each executed block before regenerating
 kind: technique
 attached_to:
-  - {to: debug-from-runtime-facts, as: technique}
+  - {to: self-correction-needs-external-signal, as: technique}
 ---
 Before regenerating code, have the model return a JSON verdict per executed block (block, correct, explanation) against the task intent; a parse failure counts as incorrect.
 

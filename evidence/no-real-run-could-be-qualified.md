@@ -2,7 +2,7 @@
 name: No archived real CI run could be qualified for want of a recorded source revision
 kind: finding
 attached_to:
-  - {to: required-set-from-pinned-source, as: evidence-}
+  - {to: guard-fails-closed, as: evidence-}
 ---
 None of 160 real archived CI runs could be qualified by the omission-safe gate, because no run's source revision was independently recorded; its two implementations first disagreed on 5 of 160.
 

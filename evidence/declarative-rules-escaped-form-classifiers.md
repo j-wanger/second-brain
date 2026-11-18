@@ -3,7 +3,7 @@ name: "Rules phrased as facts escaped form-based classifiers"
 kind: finding
 attached_to:
   - {to: deterministic-baseline-first, as: evidence-}
-  - {to: type-memory-by-distortion-tolerance, as: evidence-}
+  - {to: persist-state-before-context-loss, as: evidence-}
 ---
 On 50 rules in several phrasings, declarative recall was 0.0 for a regex classifier, 0.62 for a small model and 0.52 for a cascade; a prompt rating how unsafe removing the item would be reached 0.9.
 

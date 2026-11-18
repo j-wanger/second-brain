@@ -49,3 +49,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-18 b147: headless-run-loads-user-config attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b149: bounded-model-facade-for-extensions (technique) attached from the pi pod repo study; statement unchanged
 - 2026-11-18 b157: refined with the smolvm repo study; statement unchanged
+- 2026-11-18 c: tooling-persists-shell-secrets demoted to finding tooling-persists-shell-secrets, attached here ('pueue add copies the whole client environment' into plain-text state is one tool's mechanism, observed in code; it supports 'a long-lived daemon must not carry them across sessions'.)

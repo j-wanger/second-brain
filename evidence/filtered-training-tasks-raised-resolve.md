@@ -2,7 +2,7 @@
 name: Training on tasks filtered for clear issues and adequate tests raised resolve rate
 kind: finding
 attached_to:
-  - {to: unverified-trajectories-still-teach, as: evidence-}
+  - {to: finetune-on-agent-trajectories, as: evidence-}
 ---
 An SFT model trained on SWE-rebench data filtered by a clarity and test-adequacy labeller reached 66.2% on SWE-bench Verified, against 57.8% for the best baseline filter.
 

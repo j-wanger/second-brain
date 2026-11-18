@@ -2,7 +2,7 @@
 name: Variants repaired from the program under test made more precise oracles than fresh solutions
 kind: finding
 attached_to:
-  - {to: repaired-variants-as-differential-oracle, as: evidence+}
+  - {to: union-of-checkers-catches-more, as: evidence+}
 ---
 On TrickyBugs C++ at two variants, repaired variants of the program under test gave oracle precision 0.6991469199396292, against 0.2636987240299441 for solutions written from the problem description alone; the two arms also differed in input source.
 

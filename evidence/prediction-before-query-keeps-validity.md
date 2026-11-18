@@ -2,7 +2,7 @@
 name: Use any prediction fixed before each query; it changes speed, not validity
 kind: technique
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: technique}
+  - {to: cost-beside-accuracy, as: technique}
 ---
 In a sequential evaluation, guide sampling with predictions from past models only if each prediction is fixed before its query; then validity never depends on the prediction being good, only speed does.
 

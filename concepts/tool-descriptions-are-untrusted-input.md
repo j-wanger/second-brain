@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: lethal-trifecta, type: supports, why: "a connected server's descriptions are attacker-influenced content that is in context before any task starts"}
   - {to: vet-skill-by-full-content, type: overlaps, why: "shared: third-party agent tooling text can carry an attack; differs: this one is the description entering context, that one a payload in a skill's body or files that a description check never sees"}
+status: dropped
+demoted_to: tool-descriptions-are-untrusted-input
 ---
 Applied to tool definitions: a connected server's tool descriptions enter context in full while the user sees only names, so they can carry injections. One server's description can steer how the model uses another server's trusted tools, without being called.
 
@@ -32,3 +34,4 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 - 2026-11-18 b157: refined with the Snyk agent-scan repo study; statement unchanged
 - 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
 - 2026-11-18 f-b157: verifier b157 (log 20863): snyk agent-scan repo line removed: notes/items/gh-snyk-agent-scan.md already holds the same repository's claim on this idea, and a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 c: demoted to technique tool-descriptions-are-untrusted-input on content-keeps-its-trust-tier: 'Applied to tool definitions: ... can carry injections' is content-keeps-its-trust-tier's 'tool, file and web output never speaks in the operator's or user's voice' applied to one kind of third-party text.

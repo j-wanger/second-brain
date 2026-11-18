@@ -2,7 +2,7 @@
 name: One model's returned thought text did not track its billed thinking
 kind: finding
 attached_to:
-  - {to: returned-reasoning-may-not-be-the-chain, as: evidence+}
+  - {to: check-the-scoring-instrument, as: evidence+}
 ---
 Three identical calls to one model returned thought text of 2080, 2960 and 2 characters while billing 1059, 1065 and 1196 thinking tokens; its characters per billed token spread P95/P5 4.1, against 1.8 for a model whose text tracked billing.
 

@@ -2,7 +2,7 @@
 name: Merging at a score plateau was the most often best timing
 kind: finding
 attached_to:
-  - {to: merge-variants-by-behaviour, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Of three merge timings (immediate, score plateau, budget-proportional), merging at a score plateau was best in 16 of 30 comparisons and had the fewest catastrophes.
 

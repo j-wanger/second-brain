@@ -2,7 +2,7 @@
 name: A model review is rejected unless its coverage partitions the diff
 kind: technique
 attached_to:
-  - {to: required-set-from-pinned-source, as: technique}
+  - {to: guard-fails-closed, as: technique}
 ---
 A CI model review returns covered and unread files; a validator rejects the result unless the two partition the whole diff and complete is true only when nothing is unread. PR content is untrusted; the model has no posting token.
 

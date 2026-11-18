@@ -3,7 +3,6 @@ name: A fine-tuned agent looped on small tool-format mismatches
 kind: finding
 attached_to:
   - {to: tool-interface-is-context, as: evidence+}
-  - {to: fine-tuned-model-sees-its-training-format, as: evidence+}
 ---
 Served through a proxy translating another harness's tools, a coding model fine-tuned on one tool format went into loops on small format mismatches and tried to call a submit tool that did not exist.
 

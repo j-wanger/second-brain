@@ -8,6 +8,8 @@ hubs:
   - {hub: missing-information, role: also}
 relations:
   - {to: abstain-when-unsupported, type: supports, why: "a model unaware its knowledge changed acts on the old version instead of asking"}
+status: dropped
+demoted_to: unknown-gaps-need-always-loaded-pointers
 ---
 Applied to out-of-date knowledge: the model does not know its knowledge is stale, so it often does not fetch the update on request. Point to it from the always-loaded layer; the gain needs a gap the model does not know.
 
@@ -23,3 +25,4 @@ Applied to out-of-date knowledge: the model does not know its knowledge is stale
 - 2026-11-17 b73: refined with the "why are coding agents so dumb" post; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
+- 2026-11-18 c: demoted to finding unknown-gaps-need-always-loaded-pointers on small-always-loaded-layer: 'The model does not know its knowledge is stale, so it often does not fetch the update' is a case of the parent's stated limit 'works only if the agent reliably fetches it'; point-from-the-always-loaded-layer is the parent's own remedy.

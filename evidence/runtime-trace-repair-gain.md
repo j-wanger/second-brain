@@ -2,8 +2,8 @@
 name: Runtime-trace debugging edged past self-debugging on a strong model, not a weak one
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
-  - {to: debug-from-runtime-facts, as: evidence-}
+  - {to: self-correction-needs-external-signal, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence-}
 ---
 On one model, trace-based debugging reached 82.9 on HumanEval against a 73.8 seed and 81.1 for the best self-debug variant; MBPP 76.0 against 67.6 and 74.4. A weaker code model gained almost nothing (39.0 to 39.6).
 

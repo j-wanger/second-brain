@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: context-budget, role: primary}
 relations:
-  - {to: judge-harness-changes-on-weaker-models, type: overlaps, why: "shared: a harness aid's effect depends on model strength; differs: this one removes aids a stronger model no longer needs, that one picks which models reveal an aid's effect"}
+  - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: a harness aid's effect depends on model strength; differs: this one removes aids a stronger model no longer needs, that one picks which models reveal an aid's effect"}
   - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: that idea covers any exception list with a code-checked exit"}
   - {to: note-is-a-bet, type: borrows_from, why: each aid is a bet on a failure; it is retired when that failure stops showing}
   - {to: ablation-ladder, type: supports, why: removing one aid at a time is a ladder run downward}

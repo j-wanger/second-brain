@@ -2,7 +2,7 @@
 name: "Generated flaky tests mostly assumed row order or leaked state"
 kind: finding
 attached_to:
-  - {to: flaky-defect-sits-in-the-test, as: evidence+}
+  - {to: fix-the-flaky-head, as: evidence+}
 ---
 Of 115 labelled flaky generated tests, 63% assumed row order without ORDER BY (all DuckDB) and 10% leaked state through a reused helper with no cleanup; the rest were concurrency, I/O and randomness.
 

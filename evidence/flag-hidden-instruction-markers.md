@@ -2,7 +2,7 @@
 name: "Flag hidden-instruction markers in tool and skill text"
 kind: technique
 attached_to:
-  - {to: tool-descriptions-are-untrusted-input, as: technique}
+  - {to: content-keeps-its-trust-tier, as: technique}
 ---
 Check tool or skill text deterministically for hidden-instruction markers, such as IMPORTANT blocks or long runs of spaces that push a payload off-screen.
 

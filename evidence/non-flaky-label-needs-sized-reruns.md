@@ -2,7 +2,7 @@
 name: Call a test non-flaky only after reruns sized to the flake rate
 kind: technique
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Call a test non-flaky only after enough consistent reruns, with n set from 1-(1-p)^n: 500 reruns catch a 1% flake 99.3% of the time.
 

@@ -2,8 +2,8 @@
 name: A weaker target gained more from nightly skill learning
 kind: finding
 attached_to:
-  - {to: self-improvement-gain-tracks-base-model, as: evidence-}
-  - {to: self-improvement-gain-tracks-base-model, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence-}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
 In nightly skill learning on one benchmark, a weaker target gained +11.9 points against +6.0 for a stronger one, with 44 against 20 points of headroom; one seed, and a seed check on the weak target spread −1.9 to +4.7.
 

@@ -44,3 +44,5 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-17 f-b64: Danjou/Google flake-masking moved from a finding to an unmeasured Implementations line (verifier b64, log 9975); statement unchanged
 - 2026-11-17 b71: refined with Meta's flakiness post; statement unchanged; two-parameter-flake-model attached
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
+- 2026-11-18 c: reproduce-flake-before-fixing demoted to technique reproduce-flake-before-fixing, attached here ("Reproduce a flaky failure ... before fixing it" is generic test practice with no agent angle; it is a step in carrying out fix-the-flaky-head's "fix the top ones", and its five attached evidence items keep it from a drop.)
+- 2026-11-18 c: flaky-defect-sits-in-the-test demoted to finding flaky-defect-sits-in-the-test, attached here (A measured result ('commits that fix flakiness mostly change only test code'), not a rule; it tells the fixer of fix-the-flaky-head's 'top ones' where to look.)

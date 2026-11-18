@@ -2,7 +2,7 @@
 name: Have the agent state, per gap type, what the intent leaves open
 kind: technique
 attached_to:
-  - {to: prompt-makes-asking-expected, as: technique}
+  - {to: ask-before-acting-when-ambiguous, as: technique}
 ---
 Give the agent a fixed list of gap types (such as units, ordering, tie rules, collection semantics) and have it state, for each, what the intent fixes and what it leaves open, then ask about or test the open points.
 

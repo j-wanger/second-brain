@@ -2,7 +2,7 @@
 name: Keep a floor on each item's sampling probability
 kind: technique
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: technique}
+  - {to: cost-beside-accuracy, as: technique}
 ---
 When sampling evaluation items non-uniformly, keep a floor on each item's probability; spiky query distributions slow the band, betting-based ones most.
 

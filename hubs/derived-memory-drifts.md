@@ -8,7 +8,6 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 
 ## Ideas
 - append-only-memory
-- capture-training-tokens-at-request
 - derive-from-raw-not-prior-summaries
 - derived-knowledge-checkable-against-origin
 - hand-notes-hold-what-rarely-changes

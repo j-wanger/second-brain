@@ -2,7 +2,7 @@
 name: Weight each trajectory prefix by inverse run length
 kind: technique
 attached_to:
-  - {to: early-stop-pays-above-break-even, as: technique}
+  - {to: gate-only-when-checks-pay, as: technique}
 ---
 When every prefix of a run becomes a training row labelled with the final outcome, weight each prefix 1/(T+1), so long runs do not dominate the training set.
 

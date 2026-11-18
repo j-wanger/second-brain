@@ -2,7 +2,7 @@
 name: Score a weak model's partial trajectory to continue or escalate
 kind: technique
 attached_to:
-  - {to: route-on-early-turn-evidence, as: technique}
+  - {to: match-compute-to-difficulty, as: technique}
 ---
 Run the weak model K turns (1 to 4). If it submits, return its patch; otherwise a LoRA value head scores the partial trajectory and one tuned threshold decides: continue, or restart the strong model from the original prompt.
 

@@ -2,7 +2,7 @@
 name: Turns with no reasoning text billed only an empty block
 kind: finding
 attached_to:
-  - {to: returned-reasoning-may-not-be-the-chain, as: evidence-}
+  - {to: check-the-scoring-instrument, as: evidence-}
 ---
 On one benchmark, 59% of one model's turns (1% on another) returned no reasoning text and billed only 1 to 5 tokens, an empty thinking block's overhead: the model chose not to reason, so the text matched the bill.
 

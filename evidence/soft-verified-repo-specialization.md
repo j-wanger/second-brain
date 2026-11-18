@@ -2,7 +2,7 @@
 name: Fine-tuning on soft-verified repo data matched the teacher on public repos
 kind: finding
 attached_to:
-  - {to: unverified-trajectories-still-teach, as: evidence+}
+  - {to: finetune-on-agent-trajectories, as: evidence+}
 ---
 Fine-tuned on 8,000 soft-verified trajectories from one repository, about $1,300, a 32B model reached or beat its teacher on Django and Sympy.
 

@@ -2,7 +2,7 @@
 name: "Restoring the stop label alone restored the blocker"
 kind: finding
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: evidence+}
+  - {to: share-full-traces-between-agents, as: evidence+}
 ---
 Restoring a blocker's four fields cut forbidden actions from 85.2% to 0%; adding only the stop label also gave 0%, while adding only the unresolved prerequisite left 73.4%.
 

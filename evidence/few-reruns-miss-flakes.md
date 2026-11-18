@@ -2,7 +2,7 @@
 name: A few reruns miss flaky tests
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 88% of flaky tests passed within five consecutive reruns, so a single rerun misses some; another study kept finding new flaky tests after 10,000 runs.
 

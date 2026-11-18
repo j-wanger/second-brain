@@ -3,7 +3,7 @@ name: Test a guard over every action combination, with negative controls
 kind: technique
 attached_to:
   - {to: guard-the-boundary-out-of-reach, as: technique}
-  - {to: zero-count-bounds-the-rate, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Try every combination of action fields against the guard, run negative controls (no guard, one rule removed) that must show failures, and report zero failures as a one-sided 95% Clopper-Pearson bound.
 

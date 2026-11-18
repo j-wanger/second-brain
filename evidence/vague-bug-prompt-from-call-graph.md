@@ -2,7 +2,7 @@
 name: Make repo-local tasks from a call graph and a vague bug prompt
 kind: technique
 attached_to:
-  - {to: unverified-trajectories-still-teach, as: technique}
+  - {to: finetune-on-agent-trajectories, as: technique}
 ---
 Pick a function from the repository's call graph and tell an agent a bug may be in it or upstream or downstream, naming one of about 30 generic bug categories; no bug is planted.
 

@@ -2,8 +2,8 @@
 name: A debugger tool raised strong models on SWE-bench Lite but not GPT-4o
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
-  - {to: debug-from-runtime-facts, as: evidence-}
+  - {to: self-correction-needs-external-signal, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence-}
 ---
 On SWE-bench Lite a pdb tool raised o1-preview from 10.7 to 30.2, o3-mini 8.5 to 22.1 and Claude 3.7 Sonnet 37.2 to 48.4 (52.1 when unlocked after five rewrites); it slightly hurt GPT-4o and GPT-4o-mini.
 

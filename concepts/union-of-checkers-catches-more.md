@@ -68,3 +68,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b133: complementary-reviewers-union (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
+- 2026-11-18 c: repaired-variants-as-differential-oracle demoted to technique repaired-variants-as-differential-oracle, attached here ('have the model write repaired variants of it and use them as a differential oracle' is one specific, single-study way to add a differently built checker to a passing suite, which union-of-checkers-catches-more covers ('Run several built differently and combine').)

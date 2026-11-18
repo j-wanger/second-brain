@@ -7,28 +7,22 @@ status: agreed
 When a model call does work that code, or idle time before the question, could do, you pay more, wait longer and get less predictable results.
 
 ## Ideas
-- adaptive-eval-gain-is-early
 - alternate-comparable-models-per-step
 - answers-code-reads-go-through-typed-tools
 - batch-judgments-by-shared-evidence
 - better-contract-over-more-reasoning
 - cheapen-mechanics-not-judgment
-- code-structure-sets-agent-cost
 - cost-penalty-within-reward-tier
 - coverage-then-selection
 - deliver-before-the-human-acts
 - deterministic-baseline-first
 - dry-run-without-the-model
-- early-stop-pays-above-break-even
-- edit-rework-unpredictable
 - gate-only-when-checks-pay
-- generic-continue-prompts-do-not-rescue
 - helper-family-need-not-match
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
 - precompute-before-the-question
 - provision-sandbox-on-demand
-- route-on-early-turn-evidence
 - seed-the-loop-with-a-draft
 - send-pre-turn-questions-at-arrival
 - small-model-for-narrow-helpers

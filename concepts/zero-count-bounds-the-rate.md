@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: small-n-needs-exact-intervals, type: overlaps, why: "shared: the usual interval fails at the edge; differs: this gives the bound for a zero count, that one an interval for any count on few items"}
   - {to: note-is-a-bet, type: supports, why: "a retire-on-no-use decision needs a stop count, which the zero-count bound gives"}
+status: dropped
+demoted_to: zero-count-bounds-the-rate
 ---
 Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero.
 
@@ -38,3 +40,4 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - 2026-11-16 b48: refined with Uber's flaky-tests overhaul post; statement unchanged
 - 2026-11-16 b65: refined with Camunda's flaky test gate; statement unchanged
 - 2026-11-17 b128: refined with the Go build repo study; statement unchanged
+- 2026-11-18 c: demoted to technique zero-count-bounds-the-rate on small-gaps-need-intervals: 'Applied to a zero count... the 95% upper bound on the rate is about 3/n. Report that bound' is a specific way to 'compute intervals and report the spread with each score' at the edge case of zero events.

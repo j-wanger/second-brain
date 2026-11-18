@@ -2,7 +2,7 @@
 name: A plausible but wrong flake fix failed the rerun streak
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 A first agent fix for a flaky test addressed a real but irrelevant bug and failed the rerun streak; a second fixer found the actual data race. One case.
 

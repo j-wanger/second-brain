@@ -3,7 +3,6 @@ name: File size, not the health score, carried agent review cost
 kind: finding
 attached_to:
   - {to: passing-code-still-erodes, as: evidence-}
-  - {to: code-structure-sets-agent-cost, as: evidence-}
 ---
 Adding scored-file size to the model absorbs the code-health effect on review tokens; the median scored file is 2,146 lines in the unhealthy tier and 128 in the healthy tier.
 

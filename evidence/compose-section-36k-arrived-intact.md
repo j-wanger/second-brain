@@ -2,7 +2,7 @@
 name: A 36,009-character prompt section arrived intact where hook output is capped
 kind: finding
 attached_to:
-  - {to: injection-cap-depends-on-channel, as: evidence+}
+  - {to: check-a-setting-by-its-effect, as: evidence+}
 ---
 In one live check, a 36,009-character session-scoped prompt section reached the model fully intact, while the same host caps hook context and plain stdout at 10,000 characters.
 

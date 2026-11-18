@@ -2,7 +2,7 @@
 name: With no precedent, agents fell back to the same defaults
 kind: finding
 attached_to:
-  - {to: agents-fall-back-on-shared-defaults, as: evidence+}
+  - {to: build-on-what-the-workspace-holds, as: evidence+}
 ---
 With all existing endpoints removed, four agents from two providers chose the same implementation defaults in 359 of 360 runs.
 

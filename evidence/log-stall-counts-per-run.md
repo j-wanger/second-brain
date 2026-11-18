@@ -2,7 +2,7 @@
 name: Log deterministic stall counts per run before building a stop monitor
 kind: technique
 attached_to:
-  - {to: early-stop-pays-above-break-even, as: technique}
+  - {to: gate-only-when-checks-pay, as: technique}
 ---
 Count cheap stall signals in every run, such as the same action repeated against unchanged feedback, a no-edit streak and an unchanged failure count, so the data later shows whether stalled runs are worth cutting.
 

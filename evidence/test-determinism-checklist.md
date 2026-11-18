@@ -2,7 +2,7 @@
 name: Give test writers a short determinism checklist
 kind: technique
 attached_to:
-  - {to: flaky-defect-sits-in-the-test, as: technique}
+  - {to: fix-the-flaky-head, as: technique}
 ---
 Give whoever writes tests a short checklist drawn from flake causes in test logic: no strict wall-clock equality, seed any random input, share no state across tests, await every promise.
 

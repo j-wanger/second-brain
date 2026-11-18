@@ -9,7 +9,6 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 ## Ideas
 - agent-writes-programs-over-tools
 - consolidate-tools-by-task
-- fine-tuned-model-sees-its-training-format
 - keep-own-reasoning-in-turn-history
 - remove-false-cue-before-adding-instruction
 - represent-prompt-data-for-the-model

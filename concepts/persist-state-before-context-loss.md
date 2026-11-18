@@ -9,7 +9,6 @@ relations:
   - {to: capture-now-organize-later, type: contrasts, why: forces capture at a fixed point rather than deferring it}
   - {to: knowledge-moves-between-layers, type: supports, why: the saved state is the layer that survives eviction}
   - {to: learn-the-context-policy, type: overlaps, why: "shared: deciding what survives when context must shrink; differs: there the model edits the live context under a learned policy"}
-  - {to: type-memory-by-distortion-tolerance, type: overlaps, why: "shared: what must survive is kept out of the lossy rewrite; differs: that one classifies every item by type with a retention policy per type, this one writes what must be kept to durable storage"}
 ---
 Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.
 
@@ -181,3 +180,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21288): sources/repos/trailofbits__claude-code-config.md line removed: the notes/items/gh-trailofbits-claude-code-config.md line already holds the rules-lost-after-compaction claim; a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21485): sources/repos/vercel-labs__durable-harness.md bound line removed: state is persisted here, and the 60 s deadline cutting a long command is a stated cost of the no-heartbeat drive, not a case where saving state before context loss fails; it belongs with takeover-by-redelivery-no-heartbeat, which already cites this repository (notes/items/gh-vercel-labs-durable-harness.md), so it is held for an owner ruling rather than cited twice; statement unchanged
+- 2026-11-18 c: type-memory-by-distortion-tolerance demoted to technique type-memory-by-distortion-tolerance, attached here (The statement is an observation plus 'one remedy... unsettled' ('keeping constraints verbatim'), a way to keep what must survive out of the lossy rewrite that persist-state-before-context-loss requires ('writes what it must keep').)

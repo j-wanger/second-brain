@@ -2,7 +2,7 @@
 name: Reads before first edit differed by repository
 kind: finding
 attached_to:
-  - {to: code-structure-sets-agent-cost, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 Over ten scenarios per repository and two runs, a control repository needed 9.5 median reads before the first edit at 1.05x excess reads; a sandbox platform needed 36-41, met 5 of 10, at 1.4x reads and 2.8x dollars.
 

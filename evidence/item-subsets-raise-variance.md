@@ -3,7 +3,7 @@ name: Shrinking or pruning the item set raised variance and moved the mean
 kind: finding
 attached_to:
   - {to: small-gaps-need-intervals, as: evidence+}
-  - {to: anchor-subset-predicts-full-eval, as: evidence-}
+  - {to: subset-stratified-by-past-outcome, as: evidence-}
 ---
 100-item subsets chosen by item response theory raised seed variance two to ten times (HellaSwag 0.21 to 2.06) and drifted means; pruning low-discrimination items cut standard error only slightly and shifted the mean.
 

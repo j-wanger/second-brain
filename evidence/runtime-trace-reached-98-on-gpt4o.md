@@ -3,7 +3,7 @@ name: Runtime-trace debugging on GPT-4o reached 98.2% on HumanEval
 status: dropped
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence+}
 ---
 With GPT-4o debugging Reflexion seed programs, runtime-trace debugging reached 98.2% accuracy on HumanEval. No seed baseline or trial count is stated for this result.
 

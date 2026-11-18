@@ -7,6 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: surrogate-scores-cut-eval-labels, type: overlaps, why: "shared: both cut what a full eval costs and fill gaps with predictions; differs: that one corrects a surrogate with random gold labels, this one predicts unseen items from item behaviour on past models"}
+merged_into: subset-stratified-by-past-outcome
 ---
 When each item costs a model call, a small anchor subset weighted by past models' item results may predict the full score, though subsets can raise variance. Refit weights as models change; when items are cheap, run all.
 
@@ -23,3 +24,4 @@ When each item costs a model call, a small anchor subset weighted by past models
 - 2026-11-17 f-b80: tinyBenchmarks bound reworded (verifier b80, log 12201): the README remark was about a three-model test set, not training population, and the noise claim is the note's inference; the cheap-items instance line removed (log 12202): the statement and an existing bound already say it; statement unchanged
 - 2026-11-17 b125: refined with the tinyBenchmarks repo study; blend-observed-and-predicted-item-scores (technique) attached; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17387): tinyBenchmarks repo line removed; the paper line already records 100 anchor items per scenario with IRT prediction; statement unchanged
+- 2026-11-18 c: merged into subset-stratified-by-past-outcome: Same rule: "a small anchor subset weighted by past models' item results may predict the full score" vs "estimate a full benchmark's rate from a small subset ... stratify items by their past pass count"; both pick a cheap subset by past item outcomes and warn it can miss; the target is older with more sources.

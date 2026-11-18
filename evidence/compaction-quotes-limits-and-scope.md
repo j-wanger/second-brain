@@ -2,7 +2,7 @@
 name: A compaction quotes the user's limits and keeps permission scope
 kind: technique
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: technique}
+  - {to: share-full-traces-between-agents, as: technique}
 ---
 In a compaction summary, quote the user's limits exactly, keep the scope of any permission, and name the next step in the user's words.
 

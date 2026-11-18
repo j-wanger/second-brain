@@ -2,7 +2,7 @@
 name: A behaviour-gated merge avoided disasters but did not beat no merge
 kind: finding
 attached_to:
-  - {to: merge-variants-by-behaviour, as: evidence-}
+  - {to: search-from-an-archive, as: evidence-}
 ---
 A multi-threshold behavioural merge gate kept every paired result above -10 pp but did not reliably beat no merge (one model: -4.22 on one dataset, -1.45 on another); its thresholds were tuned on the same benchmarks' test regressions.
 

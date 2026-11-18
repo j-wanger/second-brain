@@ -6,7 +6,6 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: code-structure-sets-agent-cost, type: supports, why: "structure a pass rate hides still sets the cost of later agent work"}
   - {to: keep-detectors-out-of-the-objective, type: supports, why: "a structure measure stays a secondary signal; optimized directly, such as line count, it breaks"}
   - {to: deterministic-baseline-first, type: borrows_from, why: "the structure measure is plain code, not a model judge"}
   - {to: pass-rate-hides-code-efficiency, type: overlaps, why: "shared: a pass rate hides a quality of code that passes; differs: this one is structure growing verbose across iterations, that one is how fast the passing code runs"}
@@ -101,3 +100,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 f-b124: overlaps relation to the new idea pass-rate-hides-code-efficiency (verifier b124, log 17289); statement unchanged
 - 2026-11-17 b131: Implementations line from the advanced-context-engineering repo study
 - 2026-11-18 f-b131: humanlayer__advanced-context-engineering-for-coding-agents line removed (verifier b131, log 18147): same wsff.md claim from the same repository now on the idea twice
+- 2026-11-18 c: code-structure-sets-agent-cost demoted to finding code-structure-sets-agent-cost, attached here ("In one observational study, the structure of the code ... predicted what a review-and-fix pass spent" is a measured result; it supports passing-code-still-erodes's "track structure with a deterministic measure beside the pass rate".)

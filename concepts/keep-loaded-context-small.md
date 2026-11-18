@@ -357,3 +357,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b165: Implementations line from the skillreducer reimplementation repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
 - 2026-11-18 f-b165: skillreducer line made a bound (verifier b165, log 21807): the source states a limit on what keeping context small achieves, not a way of keeping it small; statement unchanged
+- 2026-11-18 c: cut-refetchable-context-first demoted to technique cut-refetchable-context-first, attached here ('Applied to shrinking history: cut tool output first' is one way to carry out 'whatever is loaded into context on every turn stays small'; one source (Gemini CLI).)
+- 2026-11-18 c: unrequested-context-gets-tighter-budget demoted to technique unrequested-context-gets-tighter-budget, attached here ('Applied to injected text: ... gets a tighter size cap... the full text stays in a file' is one way to carry out 'whatever is loaded into context on every turn stays small'.)

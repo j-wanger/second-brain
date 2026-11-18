@@ -2,7 +2,7 @@
 name: Assertions read only marker-prefixed lines of child output
 kind: technique
 attached_to:
-  - {to: flaky-defect-sits-in-the-test, as: technique}
+  - {to: fix-the-flaky-head, as: technique}
 ---
 When a test asserts on a child process's output, have it read only lines carrying a fixed marker prefix, so unrelated child output cannot break the assertion.
 

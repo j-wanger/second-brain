@@ -3,7 +3,7 @@ name: Without ground-truth labels, playbook gains vanished or reversed
 kind: finding
 attached_to:
   - {to: self-correction-needs-external-signal, as: evidence+}
-  - {to: user-reactions-as-labels, as: evidence-}
+  - {to: self-correction-needs-external-signal, as: evidence-}
 ---
 Without ground-truth labels, a self-improving playbook's finance gains mostly vanished (FiNER +0.4 offline, -3.4 online), because noisy feedback polluted the context.
 

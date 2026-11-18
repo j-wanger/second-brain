@@ -18,17 +18,13 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - induce-routines-from-successes
 - instruction-fights-the-weights
 - keep-failed-outputs-out-of-the-cache
-- learn-the-fix-not-the-failure
 - match-instruction-form-to-failure
 - practice-on-self-made-tasks
-- reproduce-flake-before-fixing
-- user-reactions-as-labels
 - vary-repeated-context
 - verbal-reflection-on-failure
 
 ## Also relevant
 - checks-judged-by-action
-- debug-from-runtime-facts
 - lesson-states-the-class-not-the-case
 - reflect-only-on-fixable-failures
 - restraint-needs-a-missing-permission

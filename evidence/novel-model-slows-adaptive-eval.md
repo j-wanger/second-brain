@@ -2,7 +2,7 @@
 name: A new model unlike past ones slowed every prediction-guided evaluator
 kind: finding
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: evidence-}
+  - {to: cost-beside-accuracy, as: evidence-}
 ---
 When a new model differed from the past models whose results guided item selection, every sequential evaluator needed more queries to reach the target band width.
 

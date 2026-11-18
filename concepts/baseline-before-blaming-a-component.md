@@ -8,6 +8,8 @@ hubs:
   - {hub: unattributed-results, role: primary}
 relations:
   - {to: replay-diff-regression-noise-or-drift, type: overlaps, why: "shared: separate a real difference from background noise before counting it; differs: that one replays recorded runs, this one reruns tasks without a new component"}
+status: dropped
+demoted_to: baseline-before-blaming-a-component
 ---
 Applied to failures after adding a component, such as a sandbox or runtime: rerun the same tasks without it first. Every setup has a background failure rate, and without that baseline it is blamed on the component.
 
@@ -18,3 +20,4 @@ Applied to failures after adding a component, such as a sandbox or runtime: reru
 ## History
 - 2026-11-17 b129: created from the gVisor repo study; ablation-ladder attributes gains, while this attributes failures against a baseline's background rate
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 c: demoted to technique baseline-before-blaming-a-component on ablation-ladder: Opens 'Applied to failures after adding a component': 'rerun the same tasks without it first' is the 'baseline' rung of ablation-ladder applied to failure rates.

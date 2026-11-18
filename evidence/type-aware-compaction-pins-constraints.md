@@ -3,7 +3,6 @@ name: "Type-aware compaction keeps constraints verbatim or reports unsafe"
 kind: technique
 attached_to:
   - {to: persist-state-before-context-loss, as: technique}
-  - {to: type-memory-by-distortion-tolerance, as: technique}
 ---
 Classify each memory line by type. Compaction keeps every constraint and deduplicated procedure verbatim and returns COMPACTION_UNSAFE if those alone exceed the budget; the rest of the budget goes 50% to beliefs, 20% to preferences and 30% to episodic items.
 

@@ -2,7 +2,7 @@
 name: Accept a flaky-test fix only after a sized streak of passing reruns
 kind: technique
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: technique}
+  - {to: small-gaps-need-intervals, as: technique}
 ---
 Accept a fix for a flaky test only after a streak of passing reruns, with n chosen so (1-p)^n is under 5% at the old failure rate p: 29 clean runs at 10%, 59 at 5%, 149 at 2%.
 

@@ -2,7 +2,7 @@
 name: Rewritten document templates lost qualifiers in reader tests
 kind: finding
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: evidence+}
+  - {to: share-full-traces-between-agents, as: evidence+}
 ---
 Two reader/decision studies of a document-template change (4 cases, then 5) both rejected the candidate: its documents lost contract qualifiers, moved decision conditions out of the main text and stated unknown assignment as unassigned.
 

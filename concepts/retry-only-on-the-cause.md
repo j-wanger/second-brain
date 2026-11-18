@@ -228,3 +228,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the SWEeper-Bench repo study; statement unchanged
 - 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, missed item): the sub-agent retry classification
+- 2026-11-18 c: generic-continue-prompts-do-not-rescue demoted to finding generic-continue-prompts-do-not-rescue, attached here ("A generic 'please continue' prompt ... marks a run that is failing; it does not rescue it" is an observed result from one transcript analysis; it supports retry-only-on-the-cause's "classifies the failure from the evidence" against cause-blind nudges.)

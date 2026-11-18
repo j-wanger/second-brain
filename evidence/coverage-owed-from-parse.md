@@ -2,7 +2,7 @@
 name: Check review coverage against rows owed by a parse, not rows written
 kind: technique
 attached_to:
-  - {to: required-set-from-pinned-source, as: technique}
+  - {to: guard-fails-closed, as: technique}
 ---
 Each code unit owes a review row per applicable question; agents get only the count of relevant sites, never line numbers, the gate recomputes sites from source, and producing agents get no shell, so must read the code.
 

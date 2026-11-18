@@ -22,7 +22,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - confidence-from-outcome-records
 - correctness-before-style-in-review
 - critique-before-agreeing
-- debug-from-runtime-facts
 - flaky-results-mislead-agents
 - gather-facts-blind-to-the-goal
 - generated-test-oracles-fail-last
@@ -46,7 +45,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - quote-bound-judgment
 - records-out-of-the-agents-reach
 - refine-to-green-overfits
-- repaired-variants-as-differential-oracle
 - rerun-one-checker-and-merge
 - review-checks-correctness-not-need
 - review-only-the-anomalies
@@ -60,7 +58,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - small-diffs-for-review
 - stub-only-what-the-agent-sandbox-lacks
 - union-of-checkers-catches-more
-- unverified-trajectories-still-teach
 
 ## Also relevant
 - batch-judgments-by-shared-evidence
@@ -70,7 +67,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - freeze-accepted-stages
 - hacks-spread-between-agents
 - select-changes-with-the-deployed-agent
-- test-unstated-invariants
 - tool-output-states-its-limits
 
 ## History

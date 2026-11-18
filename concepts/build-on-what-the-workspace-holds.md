@@ -56,3 +56,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-17 b79: earlier-tests-shown-beat-ask-different (evidence+) attached from the ULT benchmark paper; statement unchanged
 - 2026-11-17 b97: refined with the TestEval repo study; statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+- 2026-11-18 c: agents-fall-back-on-shared-defaults demoted to finding agents-fall-back-on-shared-defaults, attached here (An observation ('agents fall back on their own implementation defaults', shared across providers), not a rule; it supports 'tell it to build on' what the workspace holds, since without precedent the agent defaults.)

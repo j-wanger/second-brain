@@ -7,10 +7,8 @@ status: agreed
 When a single reported score is taken at face value, it overstates the system (leakage, selection, noise, hindsight) or hides the failures that matter.
 
 ## Ideas
-- agent-tests-judged-per-test-not-by-author
 - agents-add-more-test-doubles
 - agents-skip-test-cleanup
-- anchor-subset-predicts-full-eval
 - benchmark-contamination
 - bound-eval-sandbox-by-information
 - check-the-scoring-instrument
@@ -21,17 +19,13 @@ When a single reported score is taken at face value, it overstates the system (l
 - error-analysis-before-evaluators
 - failures-correlate-across-models
 - few-visible-examples-for-builders
-- fit-on-training-items-only
 - flag-unrequested-changes
 - freeze-memory-before-scoring
 - generated-instances-stay-distinct
 - holdout-matches-the-claim
-- hosted-runner-layout-not-a-contract
 - human-time-is-a-chosen-difficulty-scale
 - isolate-the-retry
-- judge-context-handling-at-tight-windows
 - judge-eval-by-signal-to-noise
-- judge-harness-changes-on-weaker-models
 - judge-run-monitors-within-task
 - keep-eval-tasks-comparable-in-size
 - keep-refactors-apart-from-fixes
@@ -44,7 +38,6 @@ When a single reported score is taken at face value, it overstates the system (l
 - no-weighted-composite-score
 - obligations-before-prohibitions
 - open-output-over-multiple-choice
-- own-benchmark-errors-flatter
 - pass-on-one-platform-not-another
 - pass-rate-hides-code-efficiency
 - passing-code-still-erodes
@@ -53,7 +46,6 @@ When a single reported score is taken at face value, it overstates the system (l
 - pretraining-familiarity-need-not-help
 - report-repeat-success
 - report-the-tail-beside-the-median
-- returned-reasoning-may-not-be-the-chain
 - score-decisions-as-made
 - score-decisions-with-probabilities
 - score-each-demand
@@ -78,10 +70,8 @@ When a single reported score is taken at face value, it overstates the system (l
 - trivial-baseline-beside-skewed-scores
 - understanding-not-editing-limits-agents
 - vary-noise-sources-across-repeats
-- zero-count-bounds-the-rate
 
 ## Also relevant
-- adaptive-eval-gain-is-early
 - behaviour-coverage-against-intent
 - checker-states-input-domain
 - coverage-then-selection
@@ -92,7 +82,6 @@ When a single reported score is taken at face value, it overstates the system (l
 - optimizer-prompts-omit-measurement
 - record-harness-version
 - regularize-search-moves
-- required-set-from-pinned-source
 - rescore-earlier-tasks-after-evolving
 - simulated-attackers-pass-when-goal-fails
 - subset-stratified-by-past-outcome

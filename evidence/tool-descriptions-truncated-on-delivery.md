@@ -2,7 +2,7 @@
 name: Tool descriptions were silently cut before reaching the model
 kind: finding
 attached_to:
-  - {to: injection-cap-depends-on-channel, as: evidence+}
+  - {to: check-a-setting-by-its-effect, as: evidence+}
 ---
 On one benchmark's tool surface, 42% of docstring text never reached the model (94% for one tool), and a Returns section was stripped entirely, with no error.
 

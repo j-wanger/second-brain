@@ -2,7 +2,7 @@
 name: A judged harmful-memory rate read 0 in every condition
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 A model-judged harmful-memory rate was 0 in every condition of a memory benchmark, so it told nothing about which memory hurt.
 

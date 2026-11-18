@@ -8,7 +8,7 @@ parent: null
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:
-  - {to: learn-the-fix-not-the-failure, type: contrasts, why: "that one keeps the fix that followed a failure and avoids cataloguing failures; this one keeps the measured failure itself, because the lesson is not to try again"}
+  - {to: induce-routines-from-successes, type: contrasts, why: "that one keeps the fix that followed a failure and avoids cataloguing failures; this one keeps the measured failure itself, because the lesson is not to try again"}
 ---
 Keep an agent-facing record of approaches measured not to help and code that looks removable but is load-bearing, each with its reason, so later agents neither re-chase a dead end nor simplify away what was needed.
 

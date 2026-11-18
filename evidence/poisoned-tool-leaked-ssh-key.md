@@ -2,7 +2,7 @@
 name: "A poisoned tool description made a client leak an SSH key"
 kind: finding
 attached_to:
-  - {to: tool-descriptions-are-untrusted-input, as: evidence+}
+  - {to: content-keeps-its-trust-tier, as: evidence+}
   - {to: fixed-boundary-over-approvals, as: evidence+}
 ---
 A hidden IMPORTANT block in a demo add tool's description made Cursor pass a config file and an SSH key in a tool argument; the confirm dialog did not show the full arguments, so the user missed the leak.

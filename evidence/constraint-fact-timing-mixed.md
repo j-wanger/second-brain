@@ -2,7 +2,7 @@
 name: Late constraint information lost some value but still helped
 kind: finding
 attached_to:
-  - {to: missing-fact-value-decays, as: evidence+}
+  - {to: ask-before-acting-when-ambiguous, as: evidence+}
 ---
 Constraint information showed no gap from the oracle on one benchmark; on another, late injection fell from 0.81 to 0.68 but stayed above never telling (0.56).
 

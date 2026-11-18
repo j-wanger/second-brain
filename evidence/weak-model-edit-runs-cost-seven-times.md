@@ -2,7 +2,7 @@
 name: On a weak model the edit-tool gap doubled and runs cost about 7x
 kind: finding
 attached_to:
-  - {to: judge-harness-changes-on-weaker-models, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
 On a weaker model the old edit tools' cost and latency penalty roughly doubled, and runs cost about 7x more than on a stronger model despite cheaper tokens, since it made 38-66 model calls against 5.
 

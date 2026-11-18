@@ -3,7 +3,7 @@ name: Tool-layer fixes helped a weak model, a strong one stayed at parity
 kind: finding
 attached_to:
   - {to: tool-interface-is-context, as: evidence+}
-  - {to: judge-harness-changes-on-weaker-models, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
 Tool-layer fixes aimed at measured waste classes cut turns 21%, tool calls 29% and wall time 23%, with errors to zero, on a weak open model; a strong model stayed at parity.
 

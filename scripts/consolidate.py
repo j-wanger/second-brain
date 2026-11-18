@@ -81,6 +81,11 @@ if cmd == 'merge':
     fm, body = split(read(cpath(frm)))
     open(cpath(frm), 'w').write(join(set_key(fm, 'merged_into', into), add_history(body, f'merged into {into}: {why}')))
     retarget(frm, into)
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'fitcap.py'), cpath(into)], capture_output=True)
+    if Doc(cpath(into)).body_words > 250:  # merged lines are kept verbatim; set on main by code, never by an agent
+        ifm, ibody = split(read(cpath(into)))
+        open(cpath(into), 'w').write(join(set_key(ifm, 'cap_exempt', json.dumps(f'{DAY} set on main: {frm} merged in, its lines kept verbatim')), ibody))
     log(into, 'merge', f'consolidation: {frm} merged into {into}: {why}')
     print('merged', frm, '->', into)
 elif cmd == 'demote':

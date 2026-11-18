@@ -3,7 +3,6 @@ name: A docs index in the always-loaded file beat an on-request docs skill
 kind: finding
 attached_to:
   - {to: small-always-loaded-layer, as: evidence+}
-  - {to: unknown-gaps-need-always-loaded-pointers, as: evidence+}
 ---
 On framework evals: no docs 53%, docs skill by default 53%, skill plus an instruction to invoke it 79%, docs index in the always-loaded file 100%; the skill went uninvoked in 56% of cases. One small suite, model unnamed.
 

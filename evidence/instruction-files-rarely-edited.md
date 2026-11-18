@@ -4,7 +4,7 @@ dropped_why: "verifier b81, log 12353: edit and author counts say nothing about 
 name: Instruction files are rarely edited, mostly by one author
 kind: finding
 attached_to:
-  - {to: review-instruction-file-edits, as: evidence+}
+  - {to: govern-agent-config-like-ci, as: evidence+}
 ---
 The median agent instruction file has two recorded edits and one author, and 40.4% have only one edit.
 

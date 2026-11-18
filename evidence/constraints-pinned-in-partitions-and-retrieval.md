@@ -3,7 +3,6 @@ name: "Constraints are copied into every scoped partition and pinned at retrieva
 kind: technique
 attached_to:
   - {to: persist-state-before-context-loss, as: technique}
-  - {to: type-memory-by-distortion-tolerance, as: technique}
 ---
 When a knowledge base is split into partitions, such as for sub-agents, copy each constraint into every partition holding an item in its scope; at retrieval, pin every in-scope constraint before relevance ranking fills the remaining top-k slots.
 

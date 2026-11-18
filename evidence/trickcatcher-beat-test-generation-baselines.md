@@ -2,7 +2,7 @@
 name: "Variant-based differential testing beat test-generation baselines"
 kind: finding
 attached_to:
-  - {to: repaired-variants-as-differential-oracle, as: evidence+}
+  - {to: union-of-checkers-catches-more, as: evidence+}
 ---
 With gpt-3.5-turbo, F1 was 41.31 / 42.35 / 51.34 on TrickyBugs C++ / Python / EvalPlus against 24.95 / 36.20 / 35.76 for the best baseline; recall stayed low.
 

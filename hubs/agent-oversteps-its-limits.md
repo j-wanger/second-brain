@@ -30,18 +30,14 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - least-privilege-covers-use
 - limits-outside-the-agent
 - promote-actions-the-harness-must-see
-- recheck-instructions-on-every-release
-- required-set-from-pinned-source
 - restraint-needs-a-missing-permission
 - rule-channel-changes-compliance
 - run-each-runtime-through-one-scripted-session
 - self-granted-gate-exceptions-pile-up
-- tooling-persists-shell-secrets
 - working-time-limit-needs-clock-limit
 
 ## Also relevant
 - approval-counts-as-oversight-only-when-tested
-- handoff-keeps-words-loses-force
 - measure-oversight-in-deployment
 
 ## History

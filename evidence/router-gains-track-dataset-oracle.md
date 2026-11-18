@@ -2,7 +2,7 @@
 name: Router gains came mostly from coarse domain structure, missing rare right models
 kind: finding
 attached_to:
-  - {to: route-on-early-turn-evidence, as: evidence+}
+  - {to: match-compute-to-difficulty, as: evidence+}
 ---
 Leading query routers over 20 small models performed about alike and close to a per-dataset oracle, so their gains came mostly from coarse domain structure; a large gap to the per-query oracle remained where only a few models answered correctly.
 

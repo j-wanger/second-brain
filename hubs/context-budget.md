@@ -10,13 +10,10 @@ When everything the agent might need competes for a fixed context window, loadin
 - assemble-one-shot-prompt-by-part
 - bound-durable-records
 - calibrate-token-estimates-on-gated-content
-- check-compaction-summary-for-gaps
 - compaction-carries-the-next-action
-- cut-refetchable-context-first
 - dont-prescribe-the-investigation
 - extension-placement-sets-its-reach
 - generation-unit-size-matters
-- injection-cap-depends-on-channel
 - instruction-position-in-long-prompt
 - keep-loaded-context-small
 - knowledge-moves-between-layers
@@ -34,10 +31,6 @@ When everything the agent might need competes for a fixed context window, loadin
 - stable-prefix-for-cache
 - state-budget-standing-each-cycle
 - stop-search-when-evidence-suffices
-- summary-hides-the-gap
-- type-memory-by-distortion-tolerance
-- unknown-gaps-need-always-loaded-pointers
-- unrequested-context-gets-tighter-budget
 
 ## Also relevant
 - consolidate-tools-by-task

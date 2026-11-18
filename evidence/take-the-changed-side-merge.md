@@ -2,7 +2,7 @@
 name: Merge by taking whichever side changed each component
 kind: technique
 attached_to:
-  - {to: merge-variants-by-behaviour, as: technique}
+  - {to: search-from-an-archive, as: technique}
 ---
 To merge two descendants, per component take the change from whichever one changed it; if both changed it, take the higher-scoring parent's text. No model synthesis or concatenation is needed.
 

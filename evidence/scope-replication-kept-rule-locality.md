@@ -2,7 +2,7 @@
 name: "Scope replication kept rules with the content they govern"
 kind: finding
 attached_to:
-  - {to: type-memory-by-distortion-tolerance, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 Token chunking separated a rule from content it governs in 93% of configurations; copying each constraint into every partition in its scope reached 0% at about 14.5% mean token overhead.
 

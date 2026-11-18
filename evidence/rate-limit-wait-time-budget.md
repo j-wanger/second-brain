@@ -2,7 +2,7 @@
 name: Wait out rate limits inside the tool under a total time budget
 kind: technique
 attached_to:
-  - {to: retry-budget-not-a-time-bound, as: technique}
+  - {to: working-time-limit-needs-clock-limit, as: technique}
 ---
 Wait out a rate-limited tool call's retry-after inside the tool, under a total wait budget per operation (60 seconds), and tag the metric so a rate limit absorbed is told apart from one that killed the turn.
 

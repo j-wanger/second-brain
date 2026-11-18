@@ -2,7 +2,7 @@
 name: Start an adaptive test at the population's mean ability
 kind: technique
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: technique}
+  - {to: cost-beside-accuracy, as: technique}
 ---
 Start an adaptive test's ability estimate at a population prior: the mean fitted ability of the leaderboard models already scored on that benchmark.
 

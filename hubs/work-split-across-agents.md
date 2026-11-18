@@ -19,7 +19,6 @@ When work is split across several agents, their changes conflict or overwrite ea
 - fan-out-only-for-separable-work
 - merge-gate-placement-by-merge-rate
 - parallel-tasks-collide-in-shared-files
-- recheck-staleness-under-the-claim
 - shared-roster-lets-agents-pick-roles
 - shared-view-ranking-steers-contribution
 - shared-work-view-carries-coordination

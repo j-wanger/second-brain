@@ -3,7 +3,7 @@ name: The same harness search gained more on a weaker frozen model
 kind: finding
 attached_to:
   - {to: regularize-search-moves, as: evidence+}
-  - {to: self-improvement-gain-tracks-base-model, as: evidence-}
+  - {to: select-changes-with-the-deployed-agent, as: evidence-}
 ---
 With Gemini 3.5 Flash frozen, the coding search went from 64.6 to 78.7 on Terminal-Bench 2.1 and 76.8 to 79.0 on SWE-bench Verified, larger gains than with Claude Opus 4.8 (74.2 to 80.2, 82.0 to 83.8).
 

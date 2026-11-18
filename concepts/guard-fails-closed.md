@@ -344,3 +344,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
 - 2026-11-18 f-b160: bounded with the narc repo study (missed item, verifier b160): a verification guard that deliberately fails open on its own internal errors so the workflow is never blocked; statement unchanged
 - 2026-11-18 f-b136: kornysietsma__tool-gate-hook bound line removed (verifier b136, log 18686): the earlier note line already holds the config-error-asks design
+- 2026-11-18 c: required-set-from-pinned-source demoted to technique required-set-from-pinned-source, attached here (Taking 'the required set from a pinned source' so 'a missing job' cannot drop its requirement is a specific way for a gate to block 'instead of passing' when evidence is absent; it opens 'Applied to what a gate requires'.)

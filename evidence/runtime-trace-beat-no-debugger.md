@@ -3,7 +3,7 @@ name: Runtime-value debugging gained up to 9.8 points over no debugger
 status: dropped
 kind: finding
 attached_to:
-  - {to: debug-from-runtime-facts, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence+}
 ---
 Debugging from runtime values gave up to +9.8 points pass@1 over no debugger on HumanEval, MBPP and TransCoder, beating self-debugging with explanation or simulated trace.
 

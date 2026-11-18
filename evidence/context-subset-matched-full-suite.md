@@ -2,7 +2,7 @@
 name: A 30-task subset matched the full context suite's scores for two models
 kind: finding
 attached_to:
-  - {to: anchor-subset-predicts-full-eval, as: evidence+}
+  - {to: subset-stratified-by-past-outcome, as: evidence+}
 ---
 A 30-task subset of a 100-task context benchmark, calibrated on the same two models' full-suite runs, scored 85.0% and 92.2% where the full suite gave 85.0% and 92.0%, so the match is in-sample. It preserves the aggregate, not cross-model order.
 

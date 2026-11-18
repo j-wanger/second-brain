@@ -9,6 +9,8 @@ hubs:
 relations:
   - {to: feedback-names-the-failure, type: overlaps, why: "shared: the agent gets concrete failure facts, not a score; differs: here the facts are intermediate runtime values checked piece by piece, not only the failing case"}
   - {to: verbal-reflection-on-failure, type: contrasts, why: "a self-written diagnosis narrates what the model thinks happened; this feeds what actually happened"}
+status: dropped
+demoted_to: debug-from-runtime-facts
 ---
 Applied to debugging: give the model what the code actually did, such as variable values after each executed block, in pieces it checks one at a time against the intent. Its own explanation narrates what it thinks the code does.
 
@@ -25,3 +27,4 @@ Applied to debugging: give the model what the code actually did, such as variabl
 - 2026-11-17 b74: pdb-tool-raised-strong-models (evidence+ and evidence-: hurt GPT-4o), pdb-no-gain-on-simple-functions (evidence-) and debugger-as-persistent-agent-tool (technique) attached from debug-gym; statement unchanged, since it prescribes what to give, not that it always helps
 - 2026-11-17 b79: refined with the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 b115: refined with the Augment SWE-bench agent repo; statement unchanged
+- 2026-11-18 c: demoted to technique debug-from-runtime-facts on self-correction-needs-external-signal: 'give the model what the code actually did, such as variable values after each executed block' is a specific outside signal for the debug loop, a case of 'the outside check (tests, environment result) also picks what it learns from'; the parent's own relation calls runtime values 'the outside signal for debugging'.

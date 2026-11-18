@@ -3,7 +3,6 @@ name: "Repeated model compaction lost most safety rules"
 kind: finding
 attached_to:
   - {to: persist-state-before-context-loss, as: evidence+}
-  - {to: type-memory-by-distortion-tolerance, as: evidence+}
 ---
 Over 5 sequential compactions at ratio 0.5, model compactors kept a falling share of safety rules, from 0.4766 to 0.1021 and from 0.5283 to 0.1011; a compactor that pins constraints went from 1.0 to 0.9579.
 

@@ -2,7 +2,7 @@
 name: Compact in three passes, with a fresh agent asking what the summary misses
 kind: technique
 attached_to:
-  - {to: check-compaction-summary-for-gaps, as: technique}
+  - {to: compaction-carries-the-next-action, as: technique}
 ---
 When free context falls below a threshold, one subagent summarizes, a fresh-context subagent reads the task, summary and screen and asks what the summary misses, and a full-context subagent answers; the handoff replaces the chat history.
 

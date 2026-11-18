@@ -19,3 +19,4 @@ Agents fix a named defect far more often than they notice an unnamed one. List t
 - 2026-11-16 f-b52: created (verifier b52, log 7891): no idea covered surfacing unstated requirements by self-check; list-unnamed-inputs-prompt re-homed here from ask-before-acting-when-ambiguous, whose action is raising one question, and told-defects-fixed-unnamed-missed attached as its founding finding
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
+- 2026-11-18 c: test-unstated-invariants demoted to technique test-unstated-invariants, attached here (Naming 'unstated invariants' as their own category in a test plan is a specific way to 'list the inputs and cases a task leaves unstated' from surface-unstated-cases-before-done.)

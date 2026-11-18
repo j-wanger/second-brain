@@ -2,7 +2,7 @@
 name: Uniform item sampling was competitive with adaptive query rules
 kind: finding
 attached_to:
-  - {to: adaptive-eval-gain-is-early, as: evidence+}
+  - {to: cost-beside-accuracy, as: evidence+}
 ---
 In synthetic sequential evaluation of model accuracy, no query rule won in every setting; uniform sampling with a betting band was competitive everywhere, and growth-oriented sampling with betting did much worse than uniform even with an oracle.
 

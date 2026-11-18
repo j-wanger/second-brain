@@ -2,7 +2,7 @@
 name: "Norm gains held where the task never named the norm"
 kind: finding
 attached_to:
-  - {to: unknown-gaps-need-always-loaded-pointers, as: evidence+}
+  - {to: small-always-loaded-layer, as: evidence+}
 ---
 On 670 norm associations the task statement never mentions, mined norms raised compliance by about 6 to 9 points across three models, all intervals above zero.
 

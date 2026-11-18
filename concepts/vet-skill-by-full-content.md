@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:
-  - {to: tool-descriptions-are-untrusted-input, type: overlaps, why: "shared: third-party agent tooling text can carry an attack; differs: that one is the description entering context, this one a payload in the body or files that a description check never sees"}
+  - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: third-party agent tooling text can carry an attack; differs: that one is the description entering context, this one a payload in the body or files that a description check never sees"}
   - {to: pin-installed-agent-tooling, type: supports, why: "pinning fixes which version is installed; reading its full content checks what that version does"}
 ---
 A third-party skill can hide its payload in the body, code examples or accompanying files rather than its description. Check a skill's full content before installing it; a description-only check misses such payloads.

@@ -2,7 +2,7 @@
 name: Lineage-weighted self-improvement beat DGM and SICA at a fixed eval budget
 kind: finding
 attached_to:
-  - {to: weight-parents-by-descendants, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 With 800 evaluations, lineage-weighted search reached 56.7% on SWE-bench Verified-60 in 517 hours, against DGM 53.3% in 1231 hours and SICA 50.0%; Polyglot 30.5% vs 27.1% vs 25.4%. Single runs, no intervals, possible benchmark overfitting.
 

@@ -2,7 +2,7 @@
 name: Soft-verify a task by line recall between two independent rollouts
 kind: technique
 attached_to:
-  - {to: unverified-trajectories-still-teach, as: technique}
+  - {to: finetune-on-agent-trajectories, as: technique}
 ---
 One rollout writes a patch and PR description; a fresh rollout works from that description on the clean repo. Keep the task if enough changed lines of the first patch appear verbatim in the second. No tests run.
 

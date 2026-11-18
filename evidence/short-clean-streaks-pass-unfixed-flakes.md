@@ -2,7 +2,7 @@
 name: Short clean-run checks pass unfixed rare flakes
 kind: finding
 attached_to:
-  - {to: zero-count-bounds-the-rate, as: evidence+}
+  - {to: small-gaps-need-intervals, as: evidence+}
 ---
 Among 119 known flaky tests that failed at least once in 500 runs, the median failure rate was 1.4%; an unfixed such test would still pass a 3-run clean check about 57% of the time, a 100-run check about 32%.
 

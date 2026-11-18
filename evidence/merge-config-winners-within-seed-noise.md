@@ -4,7 +4,7 @@ kind: finding
 attached_to:
   - {to: many-comparisons-inflate-the-best, as: evidence+}
   - {to: small-gaps-need-intervals, as: evidence+}
-  - {to: merge-variants-by-behaviour, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Across nine merge configurations, every model-dataset pair had one beating no-merge and six different ones won somewhere; but no-merge seed variance alone was 0.2 to 5.1 pp, about most effects' size, and large drops did not reproduce.
 

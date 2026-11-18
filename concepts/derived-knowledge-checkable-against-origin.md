@@ -180,3 +180,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b163: refined with a second tk (wedow/ticket) repo study; statement unchanged
 - 2026-11-18 f-b136: kyy-logs__code-review-gate-skill line removed (verifier b136, log 18733): report-rendered-from-records, a technique on this idea, already holds this repository's records-to-report design
 - 2026-11-18 f-b137: langchain-ai__deepagents summarization line removed (verifier b137, log 18740): compaction-keeps-evicted-on-disk, a technique on this idea, already cites the same summarization middleware
+- 2026-11-18 c: capture-training-tokens-at-request demoted to technique capture-training-tokens-at-request, attached here ('Applied to agent trajectories kept for token-level training: record the exact token IDs' treats the transcript as a derived view ('re-tokenizing... is not equivalent') and keeps the origin, a specific way to keep derived data 'checkable against its origin'.)

@@ -2,7 +2,7 @@
 name: Task-frame constraints are kept in the user's own words
 kind: technique
 attached_to:
-  - {to: handoff-keeps-words-loses-force, as: technique}
+  - {to: share-full-traces-between-agents, as: technique}
 ---
 A model updates a task frame per user message, but code accepts a constraint only in the user's words: a paraphrase is swapped for the user's sentence or filed as an open question; the frame is resent after compaction.
 

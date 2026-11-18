@@ -2,7 +2,7 @@
 name: Fine-tuning data filtered at any patch-agreement threshold trained equally well
 kind: finding
 attached_to:
-  - {to: unverified-trajectories-still-teach, as: evidence+}
+  - {to: finetune-on-agent-trajectories, as: evidence+}
 ---
 Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 gave no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples); unverified first-rollout trajectories did about as well.
 
