@@ -8,6 +8,8 @@ Once the prompt passes 50% of the window, keep the newest four tool results whol
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-26218.md: halflife_context.py, caps from 4096 down to 256 chars; no summary model; not ablated, and it helped only under context pressure
+- sources/repos/sydches__yuj.md: repo study of halflife_context.py; activation_ratio and age-band caps, omission marker says retrieval unverified
 
 ## History
 - 2026-11-16 b54: created from Same Model, Different Harness
+- 2026-11-18 b158: Sources line from the Yuj repo study; statement unchanged

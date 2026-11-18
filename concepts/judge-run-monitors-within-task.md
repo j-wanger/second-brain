@@ -6,6 +6,7 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
+  - {to: length-match-before-ranking-monitors, type: overlaps, why: "shared: a pooled monitor score can measure a confound instead of the monitor; differs: this one controls task difficulty, that one run length and the use of whole-run scores"}
   - {to: cost-beside-accuracy, type: supports, why: "both demand a simple baseline: here a per-task base rate and matched random choice"}
   - {to: spend-before-the-run, type: supports, why: "a monitor that only sees difficulty cannot pick which run to stop"}
 ---
@@ -22,3 +23,4 @@ A monitor that predicts whether a run will succeed is judged on runs of the same
 - 2026-11-17 b74: refined with the trajectory study (2511.00197); failed-runs-longer-pooled attached; statement unchanged
 - 2026-11-17 f-b75: labelled-trace-classifier-predicted-failure attached (verifier b75, log 11546): a pooled AUROC from the agent-trace automata paper, read against this idea; statement unchanged
 - 2026-11-17 f-fix-b79: labelled-trace-classifier-predicted-failure detached and recorded as the case to avoid (verifier fix-b79, logs 12549, 12550): a pooled score is what this idea warns about; statement unchanged
+- 2026-11-18 b158: overlaps relation to length-match-before-ranking-monitors added; statement unchanged

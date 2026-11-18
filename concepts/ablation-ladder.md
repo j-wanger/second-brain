@@ -65,6 +65,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine credits a 4-hour, 119-commit Python-to-TypeScript translation to its learning system from a single run with no baseline (the case to avoid)
 - sources/repos/kenneth-ge__claybuddy.md: enforce mode gave numbers identical to observe mode on three evals that produced no command rated 5, so an ablation there cannot credit or dismiss the classifier (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: a treatment is a named list of skill references, materialized as one SKILL.md folder each, so any skill-aware agent runs the same arm (unmeasured)
+- sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: the study's recommendations ask self-improvement claims for unseen-task gains, a placebo loop or its prediction, the seed resampled at matched cost, textbook moves and a one-shot redesign in one batch, and a rerun on a newer model
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -204,3 +205,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
 - 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged
+- 2026-11-18 b158: textbook-baselines recommendations line added; statement unchanged

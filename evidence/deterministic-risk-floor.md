@@ -9,7 +9,9 @@ Deterministic triggers, such as a production release, set a minimum risk level; 
 ## Sources
 - sources/repos/Agile-V__agile_v_skills.md: docs/agile-v-runtime/11_RISK_ASSESSMENT_V2.md and contracts/semantics.py; read in code, unmeasured
 - sources/repos/KenSuh__open-agent-harness.md: src/oah/routing.py scores difficulty by rules, risk paths raise it, and a review's floor is rescored from scope alone so no caller can lower it (unmeasured)
+- sources/repos/tanjalshukla__HedwigCLI.md: sc/run/apply_stage.py; a security-sensitive file scored proceed by the learned classifier is forced to human check-in, since that scorer can drift toward approving everything (unmeasured)
 
 ## History
 - 2026-11-17 b87: created from the Agile V skills repo note
 - 2026-11-17 b97: Sources line from the open-agent-harness repo study
+- 2026-11-18 b158: Sources line from the HedwigCLI repo study; statement unchanged

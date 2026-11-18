@@ -9,6 +9,8 @@ A workflow prompt added to a coding agent's harness alone cost 4.7 points of pas
 
 ## Sources
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: move P in the 16-combination grid of four textbook moves, LiveCodeBench
+- sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: repo study, the grid table row for P; moves written while seeing pilot failures
 
 ## History
 - 2026-11-16 b6: created from the textbook-baselines study
+- 2026-11-18 b158: Sources line from the textbook-baselines repo study; statement unchanged

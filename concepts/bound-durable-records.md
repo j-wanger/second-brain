@@ -19,6 +19,7 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - sources/repos/langchain-ai__deepagents.md: binary blocks are written once to a blob store keyed by SHA-256 and replaced in checkpointed state by a reference, rehydrated for model requests; a missing blob tells the model to re-read the file (unmeasured)
 - sources/repos/langchain-ai__langgraph.md: append-only channels such as message history checkpoint a sentinel and rebuild state by replaying writes, with a full snapshot every 100 updates or 5000 supersteps to bound replay (unmeasured)
 - sources/repos/pi-pod__pipod.md: durable prompt events keep only image descriptors (MIME type, size), not pixels (unmeasured)
+- sources/repos/temporalio__sdk-python.md: continue-as-new drops dedup state of publishers idle past a TTL
 
 ## History
 - 2026-11-16 b38: created from the Codex session-log growth issue; no idea covered how big a durable agent record may grow
@@ -38,3 +39,4 @@ A durable record of agent runs, such as a session log, stores pointers to what i
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
 - 2026-11-18 b137: refined with the langgraph repo study; statement unchanged
 - 2026-11-18 b149: refined with the pi pod repo study; statement unchanged
+- 2026-11-18 b158: Temporal workflow-streams TTL line added; statement unchanged

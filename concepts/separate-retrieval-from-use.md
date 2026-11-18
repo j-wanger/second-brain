@@ -32,6 +32,7 @@ When an agent fails, check first whether it found the needed information and the
 - sources/repos/kenn-io__agentsview.md: agentsview logs each memory query's ranked and packed entries and a miss reason, and does not treat exposure as proof that an answer used the entry (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: a validator fails the run if the reference file the skill routes to for that framework never appears among the files the agent read (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: treatments vary packaging, 30 split skills against 10 merged over the same material, and language-suffixed names, to see if names steer the agent to the right variant (unmeasured, no results shipped)
+- sources/repos/strictdoc-project__strictdoc.md: AGENTS.md demands a compliance statement as the first output and each skill prints an activation line, so whether instructions were loaded is visible (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -110,3 +111,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study (reference read check); statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study (packaging arms); statement unchanged
+- 2026-11-18 b158: StrictDoc check-in line added; statement unchanged

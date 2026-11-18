@@ -8,6 +8,7 @@ hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: context-budget, role: also}
 relations:
+  - {to: controlled-language-for-agent-read-text, type: overlaps, why: "shared: tool descriptions and error text are read by the agent and must be written for it; differs: that one sets a wording discipline for any text an agent parses alone, including instructions and requirements"}
   - {to: represent-prompt-data-for-the-model, type: overlaps, why: "shared: text the model reads is shaped for the model; differs: this one covers a tool's interface and how to tune it, that one any data or schema placed in the prompt"}
   - {to: tool-output-states-its-limits, type: overlaps, why: "shared: tool output text is read as context and steers the agent; differs: that one covers disclosing limits, this one the whole interface and how to tune it"}
   - {to: agent-writes-programs-over-tools, type: overlaps, why: "shared: how tools are offered shapes how the agent uses them; differs: that one changes the unit of action from one call to a program over calls"}
@@ -78,6 +79,7 @@ A tool's name, description, parameters, output and error text are context the ag
 - sources/repos/openai__skills.md: a tool's companion skill is kept smaller than its README and teaches the path through the tool in the order an agent should use it, not a tour of every feature (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: a tool that led detection under a scripted expert recipe was the costliest and least accurate once a real model chose every call, since its rich output was paid again each turn
 - sources/repos/rtk-ai__rtk.md: condensed command output must read as a shorter version of the real command's output, with no new format or tool-specific markers, more content under verbose flags, and a raw fallback (unmeasured)
+- sources/repos/surge-ai__handbook.md: the harness lifts a 50K-character tool-result truncation to 1,000,000 characters so long PDFs and sheets survive, leaving overflow to a summarizing condenser (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -164,3 +166,5 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: diffed-reread-cut-tokens (evidence+) and route-scoped-snapshot-delta (technique) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
+- 2026-11-18 b158: overlaps relation to controlled-language-for-agent-read-text added; statement unchanged
+- 2026-11-18 b158: HANDBOOK.md truncation-cap line added; statement unchanged

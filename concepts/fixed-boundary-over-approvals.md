@@ -76,6 +76,9 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/perplexityai__SPACE.md: the slop-score harness runs implementers in a disposable network-disabled VM, since offline flags and a shell allow-list confine the agent but not the code it builds (unmeasured)
 - sources/repos/perplexityai__SPACE.md: SPACE composes sandbox egress from named additive allow profiles; wildcard domains are rejected, invalid selectors fail startup, and explicit denies always win (unmeasured)
 - sources/repos/rsi-gear__gear.md: the optimizing coding agent runs with an ephemeral config-free home, sees only the candidate copy and seed feedback, and relies on OS sandboxing, not prompt restrictions, to limit reads (unmeasured)
+- sources/repos/stryker-mutator__stryker-js.md: contributors run the coding agent in a devcontainer that installs its CLI on an Ubuntu base image, keeping its shell commands off the host (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: repo study: the guest is untrusted and every file, network, secret and control interaction is brokered by host code; the control channel is host-driven (unmeasured)
+- sources/repos/tanjalshukla__HedwigCLI.md: hard deny with a reason is kept for high-risk edits to existing files and never used on new files, to avoid trading prompt fatigue for retry fatigue (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -186,3 +189,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
 - 2026-11-18 f-b147: verifier b147 (logs 19737, 19738): Symphony line now carries the boundary half (tools, credentials, paths and network cut to the minimum) beside the auto-approval, which alone is approval removed, not replaced; statement unchanged
+- 2026-11-18 b158: StrykerJS devcontainer line added; statement unchanged
+- 2026-11-18 b158: microsandbox security-model line added; statement unchanged
+- 2026-11-18 b158: HedwigCLI deny-scope line added; statement unchanged

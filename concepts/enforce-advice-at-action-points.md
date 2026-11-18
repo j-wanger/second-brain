@@ -109,6 +109,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/pnpm__pnpm.md: a commit-msg hook rejects bare #NNN issue references, which the instruction file calls a frequent AI mistake, and the agent is told to fix the cause, never bypass or edit the hook (unmeasured)
 - sources/repos/pnpm__pnpm.md: a prose linter flags text that reads as generated, such as em dashes, in docs and changesets; alerts are fixed by rewriting, and a rule is turned off only where the text quotes its words (unmeasured)
 - sources/repos/reSHARMA__ContextCov.md: repo study: compiles each instruction-file rule into a check (static analyzer, import-graph query, model review, command shim) and reports rules it could not compile as unenforced (unmeasured)
+- sources/repos/suzgunmirac__dynamic-cheatsheet.md: the curator prompt asks it to judge correctness before storing, keep per-entry usage counts and stay near 2000-2500 words; code enforces none of it (the case to avoid)
+- sources/repos/sverweij__dependency-cruiser.md: an AGENTS.md invariant for humans and agents says one full check command must pass before code is proposed or committed, with a targeted-test command for fix loops; prose, no hook (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -340,3 +342,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b149: refined with the pnpm repo study (two lines); hooks-apply-agent-only-rules (technique) attached; statement unchanged
 - 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
 - 2026-11-18 b152: deny-wrong-tool-in-command-position (technique) attached from the Renovate repo study; statement unchanged
+- 2026-11-18 b158: Dynamic Cheatsheet prompt-only-rules line added; statement unchanged
+- 2026-11-18 b158: dependency-cruiser check-invariant line added; statement unchanged

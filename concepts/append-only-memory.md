@@ -37,6 +37,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - bound: sources/repos/langchain-ai__langmem.md: the docs recommend a single profile document updated in place when only the latest state matters, to avoid storing extraneous memories (unmeasured)
 - sources/repos/mem0ai__mem0.md: a background consolidation pass marks a contradicted memory superseded and links it to the newer fact instead of deleting it; synthesized pattern memories link back to their sources (unmeasured)
 - sources/repos/pepealonso95__TDAD.md: TDAD's agent instructions make the experiment log its memory: every change or benchmark run is appended as a new entry with config, hypothesis, command and results, never edited (unmeasured)
+- sources/repos/suzgunmirac__dynamic-cheatsheet.md: the cumulative curator rewrites the whole cheatsheet from the question, the full answer and the old sheet; its prompt warns that anything not copied over is lost (the case to avoid)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -79,3 +80,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-18 f-b132: icedreamc__STALE line removed (verifier b132, log 18211): the same CUPMem archive-not-delete design is listed twice
 - 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
+- 2026-11-18 b158: Dynamic Cheatsheet whole-rewrite line added; statement unchanged

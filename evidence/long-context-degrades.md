@@ -17,6 +17,7 @@ A model reads worse as irrelevant material around the evidence grows, even when 
 - notes/items/gh-xiaowu0162-longmemeval.md: repo study restating the abstract's about 30% loss; not rechecked
 - notes/items/arxiv-org-abs-2606-19380.md: ClayBuddy padded context with CPython files; instruction-following then failed in 56/100 and 70/100 samples, mostly synthetic transcripts
 - notes/items/gh-chroma-core-context-rot.md: recounted GPT-4.1 results: 267 of 306 LongMemEval questions right with only relevant turns, 191 with the full history; one needle pair fell from 11 of 11 at 5k tokens to 2 at 10k
+- conflicts with: no-dilution-loss-to-100k-tokens
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -29,3 +30,4 @@ A model reads worse as irrelevant material around the evidence grows, even when 
 - 2026-11-17 b69: attached the LongMemEval repo study
 - 2026-11-17 b73: Sources line from ClayBuddy
 - 2026-11-17 b81: Sources line from Chroma's context-rot repo; statement unchanged
+- 2026-11-18 b158: conflicts-with line to no-dilution-loss-to-100k-tokens added; statement unchanged

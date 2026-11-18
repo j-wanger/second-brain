@@ -76,6 +76,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/preferencemodel__terminal-bench-4-karotte-port.md: each task declares CPU, memory and disk; the agent gets the task's memory minus 1 GiB kept for the harness, enforced by a watchdog on docker and podman (unmeasured)
 - sources/repos/prime-radiant-inc__shepherd-pr.md: the skill bundles bounded watch and settle tools and forbids agent-written polling loops, which multiply requests, hide failures and outlive their round (unmeasured)
 - sources/repos/razzant__ouroboros.md: BIBLE.md; the owner's panic stop sits outside the agent's principle hierarchy, and no agent code, tool, prompt or argument may delay or circumvent it (unmeasured)
+- sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: repo study: a host-side proxy enforces per-token and global USD budgets, clamps max_tokens per run, and answers a spent budget with a synthetic end_turn (read in code)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -221,3 +222,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b149: refined with the shepherd-pr repo study; bounded-watch-batch-exits-on-change (technique) attached; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 f-b149: overlaps relation to bound-helper-process-footprint (verifier b149, log 19951); bound-language-server-footprint (technique) moved there; statement unchanged
+- 2026-11-18 b158: textbook-baselines proxy line added; statement unchanged

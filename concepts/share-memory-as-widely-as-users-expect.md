@@ -11,6 +11,8 @@ Decide how widely cross-session memory is shared by where users expect it to car
 
 ## Implementations
 - sources/repos/cyrusagents__cyrus.md: one auto-memory folder per chat platform, shared by every thread; the first design kept memory per thread and was reworked on user feedback (unmeasured)
+- sources/repos/tanjalshukla__HedwigCLI.md: oversight preferences are scoped per repo and session, never per developer, citing a SWE-chat result that a developer's style is unstable across sessions (unmeasured here)
 
 ## History
 - 2026-11-17 f-b121: created from the Cyrus repo study (verifier b121, log 16859: no idea stated how widely memory should be shared, so the outcome is new, not a technique of memory-can-raise-task-outcomes); the technique shared-memory-per-platform is folded in
+- 2026-11-18 b158: HedwigCLI scoping line added; statement unchanged
