@@ -1,0 +1,83 @@
+{
+ "source": "sources/repos/anjilab__agent-handoff-debt.md",
+ "in_scope": true,
+ "summary": "Experiment harness for a paper on handoff debt: the rediscovery cost when a successor coding agent takes over an interrupted SWE-bench task under four handoff views; no result numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Takeover prompts tell the successor to treat handoff notes as historical claims, not ground truth, verify them against the current repository, and avoid restarting unless current changes are clearly wrong.",
+   "quote": "- Treat handoff details as historical notes from the previous agent, not ground truth.",
+   "limits": null,
+   "candidates": [
+    "handoff-as-historical-notes",
+    "score-resumption-after-handoff",
+    "handoff-keeps-words-loses-force",
+    "recheck-staleness-under-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Freeze handoff points at observable lifecycle states detected from per-event git diffs: first source modification, first validation result after it, first repair edit after a failed validation.",
+   "quote": "POST_FAILED_REPAIR_EDIT = \"post_failed_repair_edit\"",
+   "limits": null,
+   "candidates": [
+    "handoff-points-by-observable-events",
+    "score-resumption-after-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the handoff summarizer's evidence packet deterministically: last 80 events before the checkpoint, each clipped to 1200 characters, patch text replaced by placeholders, post-handoff events excluded.",
+   "quote": "- Events after handoff are not included.",
+   "limits": null,
+   "candidates": [
+    "fact-fields-plus-checked-model-notes",
+    "handoff-points-by-observable-events",
+    "one-packet-many-lenses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Structured handoff notes put a rule-computed continuation state (changed files, validation outcome after latest edit, state label) ahead of seven model-written fields, so the model cannot override observable repository facts.",
+   "quote": "return \"source-change-with-failing-validation\"",
+   "limits": null,
+   "candidates": [
+    "fact-fields-plus-checked-model-notes",
+    "code-composes-verdict-model-narrates",
+    "reset-with-structured-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check model-written handoff notes against repo facts: rewrite no-change claims when source changes exist, reject overconfident one-word statuses and forbidden phrases, and retry once with a corrective rule.",
+   "quote": "OVERCONFIDENT_STATUS_VALUES = {\"fixed\", \"done\", \"complete\", \"completed\", \"solved\"}",
+   "limits": null,
+   "candidates": [
+    "fact-fields-plus-checked-model-notes",
+    "checked-facts-ledger-not-summary",
+    "derived-knowledge-checkable-against-origin",
+    "tag-claims-untrusted-facts-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a takeover as clean continuation only if validation passes, the final diff equals the checkpoint diff, and only source files changed; record diff sizes too.",
+   "quote": "final_diff_matches_checkpoint = final_diff == checkpoint_diff",
+   "limits": null,
+   "candidates": [
+    "score-resumption-after-handoff",
+    "handoff-view-failure-modes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Thinking is disabled for small summarization calls to Qwen because reasoning can consume the whole token cap and return empty content (unmeasured).",
+   "quote": "# Qwen thinking models can spend the whole cap in reasoning and return",
+   "limits": null,
+   "candidates": [
+    "thinking-model-empty-at-reply-cap"
+   ]
+  }
+ ],
+ "none_reason": null
+}

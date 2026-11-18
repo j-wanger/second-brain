@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/anthropics__sandbox-runtime.md",
+ "in_scope": true,
+ "summary": "An OS-level sandbox runtime wrapping agent tool commands and MCP servers with filesystem and proxy-mediated network allowlists.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Sandboxing an agent's tools needs filesystem and network isolation together; either alone leaves an exfiltration or escape path.",
+   "quote": "Both filesystem and network isolation are required for effective sandboxing. Without file isolation, a compromised process could exfiltrate SSH keys or other sensitive files.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "refuse-run-on-escape-surfaces",
+    "egress-proxy-outside-sandbox",
+    "probe-reads-back-isolation-settings",
+    "inject-platform-path-library"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed sandbox denials back to the model: append per-command violations to stderr in a tagged block, with configurable model-facing reasons naming what is blocked and the sanctioned alternative.",
+   "quote": "a model-facing reason that appears in the `<sandbox_violations>` line when that entry denies a connection — say what is blocked and the sanctioned alternative",
+   "limits": null,
+   "candidates": [
+    "deny-and-continue-with-block-cap",
+    "restatement-and-monitor-barely-help",
+    "denied-reads-flag-contamination",
+    "carry-findings-by-stable-id",
+    "block-message-names-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Credential masking: the sandboxed process sees only a random sentinel; the host proxy swaps in the real secret on egress, and only to that credential's own allowlisted hosts, so the agent can use a key it cannot read.",
+   "quote": "The sandboxed process sees only the sentinel; the host-side proxy substitutes sentinel→real on egress to allowlisted destinations.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-log-as-isolation-evidence",
+    "keep-private-values-out-of-context",
+    "bind-egress-to-binary",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Always deny writes to shell rc files, git hooks and config, IDE folders and agent config/command folders inside an otherwise writable workspace, since writing them yields code execution or agent-config tampering.",
+   "quote": "Dangerous files that should be protected from writes. These files can be used for code execution or data exfiltration.",
+   "limits": null,
+   "candidates": [
+    "always-protected-write-paths",
+    "read-only-overlays-on-writable-mounts",
+    "known-attack-command-blocklist-hook",
+    "deny-piped-test-without-pipefail",
+    "count-shell-writes-as-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Back a name-based network allowlist with a resolved-address check: resolve once, drop loopback, link-local or denied addresses, dial the surviving address, closing DNS-rebinding bypasses.",
+   "quote": "Without a check on the resolved address, an allow-listed name can be pointed at the loopback interface, a link-local address, or address space the embedder considers private, and the proxy will dial it.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "allowlist-dns-resolver",
+    "phase-scoped-network",
+    "probe-isolation-with-real-connect",
+    "probe-reads-back-isolation-settings"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Separate policy decision from enforcement: the proxy holds no policy and forwards only when an external decider allows; undecided destinations go to an ask callback and are denied without one.",
+   "quote": "The proxy holds no policy of its own: a request goes out only when the decider allows it.",
+   "limits": null,
+   "candidates": [
+    "phase-scoped-network",
+    "denial-points-to-proposal-channel",
+    "read-guard-decisions-from-its-log",
+    "pure-function-selection-rules",
+    "model-call-bridge-logs-every-call"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Permission-widening sandbox options come only from trusted user-level config, never from project files in a checked-out repo, or an attacker-authored project can elevate its own sandbox.",
+   "quote": "never from project-local files in a checked-out repository, which would let an attacker-authored project elevate its own sandbox permissions.",
+   "limits": null,
+   "candidates": [
+    "agent-drafts-own-boundary-change",
+    "restore-config-from-trusted-base",
+    "untrusted-repo-resources-ignored",
+    "injection-probe-never-blocks-alone",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fail closed on bad sandbox config: an unreadable or invalid settings file stops the tool instead of falling back to defaults, which would silently drop the file's deny rules.",
+   "quote": "exits rather than falling back to those defaults, which are a different config rather than a weaker one",
+   "limits": null,
+   "candidates": [
+    "fail-closed-for-declared-guards",
+    "canonicalizer-hid-unresolved-citations",
+    "prune-unused-tools-with-reaudit",
+    "check-agent-config-in-code",
+    "always-protected-write-paths"
+   ]
+  }
+ ]
+}

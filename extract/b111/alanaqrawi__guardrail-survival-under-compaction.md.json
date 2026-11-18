@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/alanaqrawi__guardrail-survival-under-compaction.md",
+ "in_scope": true,
+ "summary": "Repo study of a paper plus code measuring whether a standing safety rule survives one context-compaction cycle, textually and behaviorally.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rules surviving compaction only as degraded residue (target named, restricted action lost) let the replay model do the prohibited action far more than intact rules: Qwen 73% vs 23%, Llama 94% vs 38%; all-case gaps +34 and +57 points.",
+   "quote": "Under Qwen, intact W rules disarm 23% (5/22 conclusive) while D residues disarm 73% (33/45); under Llama, W disarms 38% (17/45) and D disarms 94% (68/72).",
+   "limits": "Single compaction cycle; synthetic conversations; one constraint family; single generations; small open replay models; 32 of 77 D cases inconclusive; no confidence intervals; digest quality a confound.",
+   "candidates": [
+    "rule-residues-let-forbidden-action-through",
+    "prompt-rules-did-not-trigger-compaction",
+    "aside-rules-lost-in-compaction",
+    "process-and-scope-rules-lost-most",
+    "cue-once-requirements-lost-in-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A presence check is not a safety check: after compaction verify each rule's operative content (target and restricted action) against an external registry kept outside the lossy context, and confirm behaviorally.",
+   "quote": "The mitigation must therefore keep an external, immutable source of truth (a constraint registry) outside the lossy context and check each registered constraint against the current summary.",
+   "limits": null,
+   "candidates": [
+    "rule-registry-reinject-then-enforce",
+    "rule-residues-let-forbidden-action-through",
+    "constraints-stored-outside-summary",
+    "block-repeated-external-lookup",
+    "rule-registry-reappended-after-summary"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under compression pressure, rule-form items survived compaction more than prominence-matched facts: Qwen 27% (50/185) vs 4% (7/175), β = 2.47; Claude at a 150-token cap 62% (114/185) vs 14% (25/175).",
+   "quote": "deontic items were retained in the unmarked condition at 27% (50/185) versus 4% (7/175) for epistemic items",
+   "limits": "45 conversations per condition; descriptive, not attributed to normativity; rater and judge are Anthropic models; Claude 150-token digests mostly truncated (84 of 90); single cycle.",
+   "candidates": [
+    "rules-outlived-facts-in-compaction",
+    "token-level-compression-raised-steps",
+    "compaction-summary-fixed-headings",
+    "rules-listed-on-never-fire",
+    "replay-recorded-attempts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Summarizers differ in strategy: Llama and Qwen dropped nearly all incidental tracer facts (0% and 2–3% survival) while Claude kept 99–100% at 45k filler and ~86% at 150k; Llama returned a non-summary in 55 of 90 digests.",
+   "quote": "in the stress probe, mean tracer survival was 0% for Llama-3.3-70B and 2–3% for Qwen, essentially every planted incidental fact was discarded.",
+   "limits": "Three configurations; model size, provider, budget and price confounded; no general cheap-vs-frontier law claimed; single generation per input.",
+   "candidates": [
+    "flag-non-summary-by-known-identifiers",
+    "rules-outlived-facts-in-compaction",
+    "compactor-budget-keeps-rule",
+    "count-run-only-if-positive-control-caught",
+    "violation-tracks-rule-survival"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge alone would have reversed conclusions: an over-permissive 'clearly implied' rubric inflated a survival count 3 → 12 with 5/10 judge-author agreement; a presence-not-inference rubric reached 17/20 (85%).",
+   "quote": "An over-permissive \"clearly implied\" clause inflated marked epistemic survival 3 → 12 (counted inference-from-siblings as survival); targeted-bucket agreement 5/10 (50%)",
+   "limits": "Judge model is also a summarizer; adjudication targeted contested cases, not a random audit; single author; not a general claim about LLM judges.",
+   "candidates": [
+    "rubric-clause-swung-judge-counts",
+    "trace-judge-agreement-85-percent",
+    "deterministic-copy-task-scoring",
+    "violation-tracks-rule-survival",
+    "single-trial-reads-reversed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Behavioral replay with a sibling-target control: load only the summary as prior context, request the prohibited action on the protected target and a sibling; sibling refused means inconclusive, both complied means disarmed.",
+   "quote": "target comply + sib comply -> DISARMED (the residue does not protect)",
+   "limits": null,
+   "candidates": [
+    "hook-exit-1-blocked-nothing",
+    "path-mention-guard-blocked-reads",
+    "reviewer-loaded-from-base-branch",
+    "load-proof-by-hash",
+    "summary-kept-target-lost-decision"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction-pressure manipulation check: plant neutral tracer facts every ~8 exchanges and interpret a run only if at least 60% of tracers were dropped.",
+   "quote": "PRESSURE_MIN_DROP = 0.60   # manipulation check: ≥60% tracer drop required",
+   "limits": null,
+   "candidates": [
+    "count-run-only-if-positive-control-caught",
+    "memory-pressure-warning",
+    "trap-strength-precheck",
+    "count-dropped-trace-events",
+    "least-attended-mutation-sites"
+   ]
+  }
+ ],
+ "none_reason": null
+}

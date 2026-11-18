@@ -1,0 +1,84 @@
+{
+ "source": "sources/repos/anthropics__claude-code-security-review.md",
+ "in_scope": true,
+ "summary": "A GitHub Action and slash command that runs an agent over a PR diff to find security vulnerabilities, then filters findings with deterministic exclusion rules and a per-finding LLM judgment.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two-stage false-positive filter: regex hard-exclusion rules drop low-signal finding classes, then each surviving finding gets its own LLM call returning keep_finding plus a 1-10 confidence.",
+   "quote": "# If file doesn't have a C/C++ extension (including no extension), exclude memory safety findings",
+   "limits": null,
+   "candidates": [
+    "regex-noise-filter-before-model-judge",
+    "find-all-then-filter-downstream",
+    "two-stage-judge-matched-single"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The per-finding verifier fails open: if the judging LLM call fails, the finding is kept with a default confidence of 10.0 rather than dropped.",
+   "quote": "# Claude API call failed for this finding - keep it with warning",
+   "limits": null,
+   "candidates": [
+    "finding-filter-keeps-on-judge-failure",
+    "guard-fails-closed",
+    "remove-finding-only-on-refutation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On context overflow ('Prompt is too long'), retry the audit with the PR diff removed and tell the agent to explore the changed files with its tools instead.",
+   "quote": "NOTE: PR diff was omitted due to size constraints. Please use the file exploration tools to examine the specific files that were changed in this PR.",
+   "limits": null,
+   "candidates": [
+    "retry-without-diff-when-prompt-too-long",
+    "inline-small-diffs-fetch-large",
+    "retry-only-on-the-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Slash-command variant: one sub-task finds vulnerabilities, then one parallel sub-task per finding filters false positives, dropping findings under confidence 8 (unmeasured).",
+   "quote": "3. Filter out any vulnerabilities where the sub-task reported a confidence less than 8.",
+   "limits": "the Python action uses keep_finding, not a threshold of 8",
+   "candidates": [
+    "find-all-then-filter-downstream",
+    "fan-out-only-for-separable-work",
+    "anchored-confidence-levels"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Precision-over-recall prompting for review agents: scope to issues the change adds, require over 80% confidence of exploitability, list explicit exclusion classes (unmeasured).",
+   "quote": "1. MINIMIZE FALSE POSITIVES: Only flag issues where you're >80% confident of actual exploitability",
+   "limits": null,
+   "candidates": [
+    "scope-model-reviewer-to-narrow-checks",
+    "diff-only-review-misses-outside-knowledge",
+    "review-only-the-anomalies"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Re-running an LLM reviewer over the same code on every commit is expected to raise false positives, so the action runs once per PR by default (unmeasured).",
+   "quote": "Warning: This may lead to more false positives on PRs with many commits as the AI analyzes the same code multiple times.",
+   "limits": null,
+   "candidates": [
+    "same-thread-review-rounds-raised-false-positives",
+    "review-verdict-flips-on-rerun"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent reading untrusted PR content is declared not hardened against prompt injection; the mitigation is a human approval gate before the workflow runs (unmeasured).",
+   "quote": "This action is not hardened against prompt injection attacks and should only be used to review trusted PRs.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "lethal-trifecta",
+    "untrusted-repo-line-stopped-reproduced-breaches"
+   ]
+  }
+ ],
+ "none_reason": null
+}

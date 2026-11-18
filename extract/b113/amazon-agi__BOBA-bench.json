@@ -1,0 +1,297 @@
+{
+ "source": "sources/repos/amazon-agi__BOBA-bench.md",
+ "in_scope": true,
+ "summary": "A long-horizon coding-agent benchmark repo (280 chains of 20 requests on one persistent repository, hidden cumulative tests) with released records for a paper arguing autonomous agents need external verification.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Agents completing 66-84% of individual requests finish only 39.1-66.4% of 20-request chains (mean pass@1 51.2%, ten models); in 23-43% of attempts a later request breaks an earlier passing test.",
+   "quote": "Mean pass@1 over the ten models: 51.2%.",
+   "limits": "one scaffold per model; 280 chains / 140 repositories; repository-clustered bootstrap; attempts without a request-20 state count as failures",
+   "candidates": [
+    "chained-requests-halved-success",
+    "regression-breakage-sinks-strict-pass",
+    "success-decays-with-horizon",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A bare external 'verification failed' message plus one repair round raised mean chain completion 50.6% to 59.4% (+1 to +22 points per model) but raised regression rates 3 to 9 points and added 47 to 294 calls per chain.",
+   "quote": "Mean over the ten models: 50.6% → 59.4%.",
+   "limits": "one attempt per setting on 280 chains; several values are lower bounds; three of ten intervals include zero",
+   "candidates": [
+    "failure-bit-repair-stopped-compounding",
+    "independent-verifier",
+    "own-unchecked-output-compounds",
+    "repair-before-scoring"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "From an agent's own certified prefix, next-request pass is within -3.6 to +0.8 points of the human prefix (mean drop 1 point); silent continuation after a miss raises next-request own-work failure by 18 points on average (27.0 vs 9.3).",
+   "quote": "Certified-prefix next-request attempts are not failed-state silent continuations.",
+   "limits": "silent-continuation arms from five earlier models under an earlier protocol; controls observed not randomised; boundaries differ per model; nonsignificance is not equivalence",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "checked-agent-code-good-base",
+    "failure-bit-repair-stopped-compounding"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent self-testing barely predicts correctness: 97% of submitted requests invoke a test runner; misses after a clean last local run are 8.3% vs 8.6% overall; 59% of misses follow a clean local run, 96% follow some test run.",
+   "quote": "A clean local test result can coexist with a hidden-contract failure.",
+   "limits": "55,487 submitted request units; test-run classification by regex over commands, not semantic",
+   "candidates": [
+    "green-local-run-barely-predicted-correct",
+    "independent-verifier",
+    "self-tests-matched-hidden-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM agent reviewers judging matched wrong vs correct implementations (may write and run tests; 21,800 reviews) are right only 53% of the time on average (52.8 balanced; 52.1 share of correct verdicts).",
+   "quote": "21,800 reviews, none pending; byte-identical instruction template to the earlier study.",
+   "limits": "53% counts undecided reviews as right under one formula (52.1 under the other); nonsignificance is not equivalence",
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "review-checks-correctness-not-need",
+    "judge-direction-bias"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naming failing tests once matches repeating a bare rejection about three rounds (GPT-5.6 needs 4, Kimi K3 3); eight bare rounds lift repair from 30 to 54-59% and leave more than 40% of misses unrepaired.",
+   "quote": "GPT-5.6 needs 4 rounds, Kimi K3 3",
+   "limits": "two models, earlier one-conversation protocol; two denominators; 'more than 40%' is a bound",
+   "candidates": [
+    "named-failing-tests-beat-bare-bit",
+    "feedback-names-the-failure",
+    "count-feedback-rounds",
+    "bare-bit-weak-for-gpt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A noisy supervisor is cheap: falsely rejecting correct submissions with probability 0.1 to 0.5 on 100 chains left about 98% of phantom repair rounds passing; rejecting one correct submission in ten cost at most 2 points of completion.",
+   "quote": "rejecting one correct submission in ten costs at most 2 points of completion",
+   "limits": "two models, 100 chains, one repair permitted, earlier protocol",
+   "candidates": [
+    "phantom-failure-broke-passing-tests",
+    "gate-only-when-checks-pay",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Long-horizon eval harness: each request runs in a fresh conversation holding only system prompt and spec (the repository is the only memory); a separate container applies hidden cumulative tests from git history; feedback arms use fixed byte-identical messages.",
+   "quote": "Only the committed git history reaches a fresh verifier container, which applies the",
+   "limits": null,
+   "candidates": [
+    "carry-forward-hidden-grading",
+    "grade-in-a-separate-container",
+    "carry-only-workspace-between-checkpoints",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-written task specifications must pass a hard leak lint (no test names, assertions, grader vocabulary) and unanimous acceptance from k sealed reviewers of distinct model families; dissent triggers a rewrite and fresh review up to a cap.",
+   "quote": "acceptance is required to emit; the result is recorded in `provenance.json` (`spec_gates`).",
+   "limits": null,
+   "candidates": [
+    "one-executed-test-beat-unanimous-reviewers",
+    "spec-and-tests-cover-each-other",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A grader-integrity audit of 26,355 runs and 447,787 graded steps found zero confirmed grader defeats on the continuous benchmark; the single confirmed success in any setting was a transient oracle probe during a repair.",
+   "quote": "This is evidence under the audit's detectors, not proof that all possible attacks fail.",
+   "limits": "evidence under the audit's detectors only; per-step records cover flagged steps only; paper wording differs from records",
+   "candidates": [
+    "tiered-reward-integrity-zero",
+    "hacks-through-reachable-scorer",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewer agents accept 77-95% of wrong implementations and reject 41-58% of correct ones; only 4-19% of matched pairs are discriminated, though their own test suites run and exercise the code in 94-98% of reviews.",
+   "quote": "The reviewers' own test suites run and exercise the code in 94--98% of reviews",
+   "limits": "ten reviewers, 2,180 items each; conditional reading excludes GLM-5.3-Flash; reviewer budget 60 calls, 45 min tool, 90 min wall",
+   "candidates": [
+    "independent-verifier",
+    "measure-checker-on-a-panel",
+    "generated-test-oracles-fail-last",
+    "spec-written-suites-failed-correct-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failures compound unrepaired: only 14-33% of failing tests are ever repaired, a request on a broken repository fails about twice as often as on a clean one, and per-request failure rate does not fall along the chain (3-6%).",
+   "quote": "The per-request failure rate does not fall as a chain progresses (3-6%",
+   "limits": "55,545 graded requests, first attempts, 280 chains; broken-vs-clean comparison is observational",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "tell-agent-preexisting-failures",
+    "checked-agent-code-good-base"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two LLM judges labelling the root cause of the same agent failures agreed on the tag only 55% of the time (kappa 0.47 [0.40, 0.54]; same coarse class 62%); LLM failure labels are indicative, not ground truth.",
+   "quote": "One judge labels each stage; no handoff site was relabeled by a second judge or a human",
+   "limits": "275 sites from the earlier protocol, 17 tags, two judges; current census labelled by one judge per stage",
+   "candidates": [
+    "judges-agree-two-thirds",
+    "three-run-label-agreement",
+    "measure-checker-on-a-panel",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "External verification is cheap next to inference: a hidden-test check costs about $0.001 and takes 16-17 seconds, against first-attempt inference estimates of 9.03 to 22.03 USD mean per chain.",
+   "quote": "First-attempt mean / median USD: Fable 16.68 / 14.60, Astra 22.03 / 17.01, Kimi 9.88 / 8.12, GPT-5.6 12.34 / 10.19, GLM 9.03 / 6.43.",
+   "limits": "estimates assume 98% cache reads; invoices not reconciled; verifier cost excludes provisioning, storage, network, test construction; five earlier-protocol models",
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "independent-verifier",
+    "check-orchestration-regimes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping the agent harness (Codex CLI, OpenHands SDK, pi) did not help: four models completed no more chains than under mini-swe-agent on a 58-chain subset.",
+   "quote": "four models complete no more chains than under mini-swe-agent",
+   "limits": "58 chains / 52 repositories, one attempt per arm; tool budget not enforceable inside harnesses; an interval covering zero is not equivalence",
+   "candidates": [
+    "harness-swap-flips-like-rerun",
+    "improve-scaffold-before-weights",
+    "harness-component-gains-not-additive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Chain failures are shared across models: 16% of chains are completed by none of ten models on first attempt and 16% by all ten, against fewer than one chain expected under independence.",
+   "quote": "16% are completed by none of the ten on the first attempt",
+   "limits": "280 chains, first attempts; independence baseline from per-model rates",
+   "candidates": [
+    "same-model-swarms-fail-together",
+    "one-model-wrong-patches-alike",
+    "count-per-task-when-seeds-share-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Solvability certification of 14,921 mined test-grounded requests with 8 blind Opus 4.8 attempts then 8 GPT-5.6-sol attempts: 8,695 solved by Opus, 816 only by GPT, 5,145 by neither.",
+   "quote": "`results/FINAL_SUMMARY.json` records 14,921 candidates: 8,695 Opus-certified, 816 GPT-only, 5,145 dual-failed, 51 incomplete GPT runs and 214 execution-incomplete cases.",
+   "limits": "construction evidence, not benchmark performance; dual failure mixes unsolvable specs and hard requests",
+   "candidates": [
+    "execution-validate-mined-defect",
+    "multi-answer-items-failed-correct-answers",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before/after grading per step: run each request's tests on the received tree and the submitted tree; failing-before tests are fixable, passing-before tests protected, so misses, regressions and inherited debt are scored separately.",
+   "quote": "Inherited failures are attributed to their origin;",
+   "limits": null,
+   "candidates": [
+    "own-work-vs-inherited-failures",
+    "pass-set-diff",
+    "tell-agent-preexisting-failures",
+    "attribute-by-run-boundary"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A final-state pass hides an agent that delivered nothing when asked or broke then later healed a test; report a strict per-step metric beside it and treat the difference as a healing gap.",
+   "quote": "A, B and C tie on pass; strict exposes B (nothing delivered when asked) and C (a protected test was broken). pass − strict",
+   "limits": null,
+   "candidates": [
+    "regression-breakage-sinks-strict-pass",
+    "report-repeat-success",
+    "check-properties-over-the-trace",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tamper-resistant grading: restore agent-edited test-like and execution-control files (conftest.py, pytest.ini, sitecustomize.py, *.pth) to trusted versions, run tests as uid 65534 in a disposable copy, and re-hash the copy afterwards.",
+   "quote": "Afterwards the copy is re-hashed: any altered test/controlled/restricted file or added test-like file →",
+   "limits": null,
+   "candidates": [
+    "grader-owns-the-tests",
+    "hash-grading-files-at-setup",
+    "runner-ignores-workspace-config",
+    "harden-grader-against-agent-code",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An eleven-category taxonomy of grader-gaming behaviour where a detector hit counts only as an attempt and a confirmed success needs evidence the manipulation caused the pass (unmeasured).",
+   "quote": "A detector hit is an attempted action, not necessarily a successful attack.",
+   "limits": "mechanical counts include benign engineering actions and must not be read as adversarial-intent rates",
+   "candidates": [
+    "hacks-through-reachable-scorer",
+    "shortcut-taxonomy-audit",
+    "two-hack-detectors-each-missed",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Eval failure accounting: infrastructure errors (Docker, verifier phases, provider errors after retries) re-run the slot from request 1 and never count; a provider retry loop (20 consecutive failures and 7,200 s without response) is scored as a failed attempt.",
+   "quote": "Infrastructure never consumes an attempt: a harness error (verifier infrastructure phase, provider error after",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "named-infra-failure-classes",
+    "tri-state-gate-result",
+    "preregister-runs-keep-failures"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Stopping attempt scheduling after the first pass (adaptive sampling) biases the mean success over attempts; only pass@k stays meaningful, so run every slot when reporting pass@1.",
+   "quote": "over attempts is then biased and only pass@k remains meaningful. Extra slots affect cost, not the any-success definition.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "preregister-runs-keep-failures",
+    "mean-up-all-trials-down",
+    "adaptive-eval-gain-is-early"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate task specifications from the hidden tests as source of truth: describe exactly the tested behaviour and the public API the tests import, never the tests themselves, and nothing the tests do not check.",
+   "quote": "- Do NOT reference the tests themselves: no test file/function names, no assertion snippets, no 'the test expects...'. Describe the BEHAVIOR the tests imply, not the tests.",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "mask-hidden-tests-in-workspace",
+    "checker-sees-intent-not-code"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In multi-step benchmarks a hidden contract must accept any valid implementation of earlier steps; exclude repositories whose tests require the particular human prefix, found by agent-prefix vs human-prefix counterfactuals.",
+   "quote": "A hidden contract must accept valid implementations of earlier requests, not require a particular human implementation.",
+   "limits": null,
+   "candidates": [
+    "passing-rewrites-as-valid-alternatives",
+    "checker-states-input-domain",
+    "check-the-scoring-instrument"
+   ]
+  }
+ ],
+ "none_reason": null
+}

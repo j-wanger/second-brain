@@ -1,0 +1,133 @@
+{
+ "source": "sources/repos/anthropics__claude-quickstarts.md",
+ "in_scope": true,
+ "summary": "Repo study of Anthropic's claude-quickstarts: computer-use loop context and cache management, a long-running autonomous coding harness with a command allowlist, and Managed Agents examples (knowledge wiki, daily brief, sandbox network policy).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cache-friendly screenshot pruning: keep (total % 40) + 3 images, so the kept count steps up and drops back and the serialized prefix changes once every 40 turns instead of every turn.",
+   "quote": "the set of *removed* images (and therefore the serialized request prefix)",
+   "limits": null,
+   "candidates": [
+    "mask-in-steps-for-cache",
+    "stable-prefix-for-cache",
+    "rolling-cache-breakpoint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Place prompt-cache breakpoints on the system prompt plus up to 3 recent body blocks, re-set each turn, so when the prefix shifts an earlier breakpoint in the ladder can still hit.",
+   "quote": "A small ladder means that on the rare turn where the prefix",
+   "limits": null,
+   "candidates": [
+    "rolling-cache-breakpoint",
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pruning and summarization both bound context but trade differently: summarization costs a full extra call and a cold cache yet keeps a textual account; pruning is cheap per event but never removes text turns, so may cost more long-run.",
+   "quote": "Pruning will be much faster and cheaper",
+   "limits": null,
+   "candidates": [
+    "compaction-cost-more-on-short-tasks",
+    "stubbing-stale-results-broke-cache",
+    "shortened-context-keeps-next-action",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After a lone single-action click, type, key, scroll or wait call, the harness appends a reminder to the tool result telling the model to use the batch tools, to cut turns.",
+   "quote": "You ran a single standalone tool call, you should use the computer_batch",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "changing-reminder-at-tail",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Long-running coding: an initializer session writes a 200-test feature list and sets up git; each later fresh-context coding session works the next failing feature and may change only its passes field, never removing or editing tests.",
+   "quote": "**YOU CAN ONLY MODIFY ONE FIELD: \"passes\"**",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "orient-and-retest-before-new-work",
+    "green-steps-or-the-agent-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook splits each shell command into its commands, blocks any not on an allowlist, and blocks commands it cannot parse; it sits on top of an OS sandbox and project-only file permissions.",
+   "quote": "# Could not parse - fail safe by blocking",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "limits-outside-the-agent",
+    "known-attack-command-blocklist-hook",
+    "reviewer-has-no-write-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentic search over raw documents took ~4x the tokens and cost per question and scored roughly ten rubric points lower than answering from a corpus distilled once into a memory-store wiki.",
+   "quote": "| agentic search over the raw documents | roughly ten points of rubric score lower | ~4× | ~4× |",
+   "limits": "Directional figures, not a benchmark; one transaction, ~2.7 MB corpus; question count, model and trials not stated; README says roughly five times cheaper, the notebook ~4x; wiki build costs about $35 one-time, with a breakeven question count.",
+   "candidates": [
+    "wiki-plus-search-beat-search",
+    "precompute-before-the-question",
+    "knowledge-moves-between-layers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Treat claims that something is absent or not disclosed as hypotheses and verify them mechanically, because every layer, including judges and answer keys, made false not-disclosed claims. (unmeasured)",
+   "quote": "made false \\\"not disclosed\\\" claims at some point. Verify absences mechanically.",
+   "limits": null,
+   "candidates": [
+    "tier-claim-strength-by-coverage",
+    "abstain-when-unsupported",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A daily-brief agent over about 140 messages and 25 pull requests cost about $1.50 per run on Opus 5, $1.00 on Sonnet 5; an all-unreadable run $0.15 to $0.30; doubling sources added roughly a third.",
+   "quote": "Doubling the sources added roughly a third, not double.",
+   "limits": "Tests ran before the default model moved to Claude Sonnet 5.5; number of runs not stated; one workload shape.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An unattended agent fails safely through config: read-only preferences store, read-write state store, per-source bookmarks that stay put on a failed read, a per-run spend cap, and unreadable sources reported as unreadable, not empty.",
+   "quote": "keep its bookmark where it was, carry on with the others, and never treat a source you could not read as a source with nothing in it.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "hard-cap-by-default",
+    "metering-gateway-spend-valve",
+    "limits-outside-the-agent",
+    "scan-guard-counts-visited"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Least-privilege network policy for sandboxed agents: a person sets each agent kind's ceiling, staging proposes rules from what sessions actually used for a person to merge, and every running policy is proved inside the ceiling. (unmeasured)",
+   "quote": "no sandbox runs a policy that is not **proved** inside that ceiling by OpenShell's prover;",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "approve-policy-change-by-new-findings",
+    "phase-scoped-network",
+    "limits-outside-the-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/agentskills__agentskills.md",
+ "in_scope": true,
+ "summary": "Repo study of the Agent Skills open format spec, with guides for skill authors and client implementers plus a reference validator and prompt generator.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Load agent capabilities by progressive disclosure in three tiers: a name+description catalog at session start (~50-100 tokens per skill), full instructions (<5000 tokens) on activation, bundled resources only when referenced.",
+   "quote": "Keep your main `SKILL.md` under 500 lines. Move detailed reference material to separate files.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "binary-serves-version-matched-skill",
+    "capped-workspace-map",
+    "when-to-use-in-description-only",
+    "disclosure-savings-grow-with-library"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render the skill catalog as an XML block of name, escaped description and file location; the reference library emits an empty block when no skills exist, contrary to the client guide's advice to omit it.",
+   "quote": "If no skills are discovered, omit the catalog and behavioral instructions entirely. Don't show an empty `<available_skills/>` block or register a skill tool with no valid options — this would confuse the model.",
+   "limits": null,
+   "candidates": [
+    "static-checks-for-skill-files",
+    "render-variants-from-one-source",
+    "lint-doc-routing-front-matter",
+    "trust-gate-project-skills",
+    "start-file-flags-partial-knowledge"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Exempt loaded instructions from context compaction because losing them silently degrades the agent; tag them so the pruner can identify them, and skip re-injecting already-loaded ones.",
+   "quote": "Skill instructions are durable behavioral guidance — losing them mid-conversation silently degrades the agent's performance without any visible error.",
+   "limits": null,
+   "candidates": [
+    "pin-loaded-instructions-through-compaction",
+    "pinned-rules-restored-compliance",
+    "compaction-reinjects-user-messages",
+    "truncation-beat-compaction-on-bloated-trace",
+    "lint-out-done-advice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Shape the model's choice set instead of blocking afterwards: hide disabled or denied skills from the catalog and constrain the activation tool's name parameter to an enum of valid names.",
+   "quote": "This prevents the model from wasting turns attempting to load skills it can't use.",
+   "limits": null,
+   "candidates": [
+    "shape-check-after-decode",
+    "merge-lessons-keep-exact-names",
+    "mask-tools-not-remove",
+    "tests-disabled-mostly-to-hide-failures",
+    "deterministic-tool-description-smells"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Instructions shipped inside a repository are untrusted input; gate loading project-level skills on the user marking the folder trusted.",
+   "quote": "This prevents untrusted repositories from silently injecting instructions into the agent's context.",
+   "limits": null,
+   "candidates": [
+    "trust-gate-project-skills",
+    "untrusted-repo-resources-ignored",
+    "untrusted-repo-line-stopped-reproduced-breaches",
+    "tag-untrusted-context-as-data",
+    "tool-descriptions-are-untrusted-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate trigger descriptions like a classifier: ~20 labelled queries including near-miss negatives, 3 runs each scored as trigger rate against 0.5, a ~60/40 train/validation split, best iteration chosen on validation.",
+   "quote": "Run each query multiple times (3 is a reasonable starting point) and compute a **trigger rate**: the fraction of runs where the skill was invoked.",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "train-verifier-on-test-labels",
+    "dual-head-outcome-halt",
+    "hand-label-before-trusting-classifier",
+    "session-split-frozen-label-hashes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate added agent instructions against a no-instructions baseline in clean contexts, record tokens and duration with pass rate, and drop assertions that pass in both configurations.",
+   "quote": "These don't tell you anything useful — the model handles them fine without the skill. They inflate the with-skill pass rate without reflecting actual skill value.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "gate-model-test-rewrite-by-code",
+    "witness-fails-with-expected-signature",
+    "workflow-prompt-hurt",
+    "anchored-evaluators-beat-fixed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Design tools for agent callers: no interactive prompts, data on stdout and diagnostics on stderr, idempotent retries, and bounded output by default because harnesses truncate beyond roughly 10-30K characters.",
+   "quote": "Agents operate in non-interactive shells — they cannot respond to TTY prompts, password dialogs, or confirmation menus.",
+   "limits": null,
+   "candidates": [
+    "hooks-leave-no-background-holder",
+    "truncate-with-next-step",
+    "failed-attempt-output-carried-forward",
+    "run-log-as-git-notes",
+    "write-every-output-even-empty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Include in agent instructions only what the agent would get wrong; a gotchas list of assumption-defying environment facts is highest value, and over-comprehensive instructions can hurt.",
+   "quote": "Ask yourself about each piece of content: \"Would the agent get this wrong without this instruction?\" If the answer is no, cut it.",
+   "limits": null,
+   "candidates": [
+    "compress-proposed-instructions",
+    "handoff-names-likely-wrong-assumption",
+    "missing-fact-value-decays",
+    "stale-use-probe",
+    "high-recall-reviewer-mostly-unmatched"
+   ]
+  }
+ ],
+ "none_reason": null
+}

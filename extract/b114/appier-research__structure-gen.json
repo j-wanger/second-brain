@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/appier-research__structure-gen.md",
+ "in_scope": true,
+ "summary": "Code and follow-up note for 'Let Me Speak Freely?', measuring how JSON/XML/YAML format instructions and constrained decoding change LLM accuracy on reasoning and classification tasks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Output format restrictions affect tasks differently: strict formats can hurt reasoning-heavy tasks but help classification by narrowing the answer space.",
+   "quote": "stringent formats may hinder reasoning-intensive tasks but enhance accuracy in classification tasks requiring structured outputs.",
+   "limits": null,
+   "candidates": [
+    "gold-answer-pulled-judge-to-symptom",
+    "json-format-reask-rare",
+    "json-fine-on-classification",
+    "on-demand-layout-fanout-tax",
+    "strict-bracket-line-no-crashes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On last-letter with LLaMA 3 8B Instruct, 0-shot CoT, natural language averaged 0.70 vs FRI-JSON 0.28, Outlines JSON 0.15, JSON+regex 0.16; with prompt T4, Outlines JSON reached 0.63 vs NL 0.71.",
+   "quote": "| Outlines JSON | 0.15 | 0.20 | 0.05 | | Outlines JSON+regex | 0.16 | 0.22 | 0.07 | | NL | 0.70 | 0.06 | 0.02 |",
+   "limits": "one task, one model, outlines 0.1.6; T3/T4 rows average only 3 format descriptions and are not comparable with 9-prompt rows; a rebuttal to a third-party blog; schema restriction widened standard deviation.",
+   "candidates": [
+    "structured-output-rerun-equal-or-better",
+    "json-mode-skipped-reasoning",
+    "json-fine-on-classification",
+    "assertion-from-spec-only",
+    "cluster-plans-for-diversity"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single-prompt choice swings scores: last-letter LLaMA 3 Instruct scored 78.00 with one prompt but 70.07 averaged over 9 prompts (0-shot CoT), and 57.33 vs 44.64 with 1-shot CoT.",
+   "quote": "Here we show that simply picking a single prompt or setting cannot be compared as both results can be noisy and bad.",
+   "limits": "scores extracted with an LLM answer parser; one task, one model; 1-shot examples used 2-word names vs 4-word tests, a flagged confound.",
+   "candidates": [
+    "structured-output-rerun-equal-or-better",
+    "wording-moved-scores-more-than-format",
+    "evolved-prompts-beat-baselines-unmatched",
+    "untrusted-repo-resources-ignored",
+    "json-mode-skipped-reasoning"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate a format or prompting change over several hand-written prompt variants and report mean and variance; a single prompt can favour one format and flip the conclusion.",
+   "quote": "Otherwise, our written prompts would have been biased towards the best-performing format.",
+   "limits": null,
+   "candidates": [
+    "sign-flip-over-items",
+    "prompt-wording-multiplied-reasoning",
+    "report-repeat-success",
+    "one-raw-trajectory-most-gain",
+    "one-aspect-asserts-trade-power"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a cheap LLM answer parser as a second stage: prepend a per-task extraction prompt to the free-form response to pull out the final answer when format parsing fails.",
+   "quote": "Extract the following response final answer, only alphabet from a-z only.",
+   "limits": null,
+   "candidates": [
+    "verdict-parser-grew-per-format",
+    "answer-in-prose-then-convert",
+    "deterministic-parse-cascade",
+    "one-parser-for-retry-and-verdict",
+    "first-broken-stage-labeler"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid format templates let the model reason in free text first and put only the final answer inside the JSON, YAML or XML block.",
+   "quote": "Provide your output in the following valid JSON format:",
+   "limits": null,
+   "candidates": [
+    "proxy-turns-text-into-checked-calls",
+    "json-mode-skipped-reasoning",
+    "answer-in-prose-then-convert",
+    "truncation-specific-retry-message",
+    "second-model-stop-gate-from-repo-state"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Under schema-constrained decoding without examples the model filled the reasoning field with a one-line restatement instead of step-by-step work, which the authors trace as the cause of the low structured score.",
+   "quote": "Outlines JSON+regex simply can't breakdown the last character of each words in the reason field.",
+   "limits": null,
+   "candidates": [
+    "json-mode-skipped-reasoning",
+    "mask-tools-not-remove",
+    "answers-code-reads-go-through-typed-tools",
+    "simplicity-gamed-without-correctness",
+    "higher-effort-longer-not-better"
+   ]
+  }
+ ]
+}

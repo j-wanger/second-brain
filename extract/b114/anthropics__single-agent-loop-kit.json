@@ -1,0 +1,202 @@
+{
+ "source": "sources/repos/anthropics__single-agent-loop-kit.md",
+ "in_scope": true,
+ "summary": "A reference kit for migrating a router-plus-subagents system to one agent loop with on-demand skills and tools, gating each change on a before/after eval.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A subagent earns its own context only for large reads the main agent does not need afterwards, parallel or independent work, or tool overload skills cannot fix; ownership, persona, long prompts or many tools do not justify one.",
+   "quote": "Several fresh contexts explore separately for thoroughness, or one checks another's work without seeing how it was produced.",
+   "limits": null,
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "person-reviews-before-model-findings",
+    "bounded-read-only-search-subagent",
+    "extra-review-rounds-mostly-not-fix-defects",
+    "subagents-wait-in-foreground"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before giving a large-read tool its own subagent, ask whether the tool could simply return less (filter, search, paginate); often a better tool in the main loop is the better plan.",
+   "quote": "Before you settle on this, ask whether the tool could simply return less (filter, search, paginate). If it could, the better plan is often `fold` with a better tool.",
+   "limits": null,
+   "candidates": [
+    "fast-search-subagent-same-solves-less-time",
+    "plan-only-subagent-tools",
+    "untrusted-input-isolation-patterns",
+    "folded-subagent-fewer-calls",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hard limits live in the harness: per-run caps of 25 turns, 400_000 tokens including subagent spend, 16 tool calls per batch, and construction fails if any writing tool lacks an approval gate.",
+   "quote": "if unguarded and approve is None:   # a missing gate must not mean every write runs",
+   "limits": null,
+   "candidates": [
+    "side-effect-call-diff-hard-fail",
+    "tool-metrics-point-to-fixes",
+    "hard-cap-by-default",
+    "self-set-budget-under-hard-termination",
+    "status-side-query-sixth-of-spend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Within one model turn, run read tools in parallel and write tools one at a time afterwards, in the order the model asked.",
+   "quote": "Reads run in parallel. Writes run one at a time, after the reads, in the order the model asked.",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "agent-writes-programs-over-tools",
+    "batch-only-read-only-tool-calls",
+    "controller-cut-cost-held-pass",
+    "measure-tool-benefit-not-perceived"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Progressive skill disclosure with ablation: only names and descriptions in the system prompt, a load_skill tool returns the body, and an env switch hides skills to test whether a skill changes the score.",
+   "quote": "Run the tasks that touch this domain once more with the skill removed and the tools left in, as its own variant with the same reps. If the score is the same, the model does not need the skill.",
+   "limits": null,
+   "candidates": [
+    "inline-skills-under-token-cap",
+    "when-to-use-in-description-only",
+    "disclosure-savings-grow-with-library",
+    "skill-body-byte-ratchet",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An optional verifier gets one retry: its complaint is fed back to the model; an answer rejected twice is withheld and the run ends as verify_failed, so it cannot loop forever.",
+   "quote": "if complaints > 1:   # one chance to fix it, so it cannot loop forever",
+   "limits": null,
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "send-back-announced-next-step",
+    "test-gain-confounded-with-lint-feedback",
+    "re-review-findings-need-disposition",
+    "redact-tainted-error-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A subagent called as a tool returns a fixed schema checked in code; an empty reply is an error, a non-conforming one passes as low confidence with a caveat, and facts it needs are required parameters, not free-text brief.",
+   "quote": "A fact that lives in a free-text brief is a fact the main agent can leave out.",
+   "limits": null,
+   "candidates": [
+    "verdict-consistency-checks",
+    "checked-facts-ledger-not-summary",
+    "hit-matching-json-grader",
+    "fail-loud-on-truncated-reply",
+    "validated-anchored-review-notes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Move prompt-only policy into the tool: the tool checks eligibility and refuses with an actionable message, masks sensitive fields, and takes identity from the session, never from the chat.",
+   "quote": "customer_id is the signed-in customer, from the session and never from the chat.",
+   "limits": null,
+   "candidates": [
+    "scan-commit-metadata-too",
+    "supervised-optimizer-session",
+    "argument-provenance-policy-gate",
+    "pin-project-root-at-first-call",
+    "allowlisted-commit-identity"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prove a rule moved from prompt into a tool with a direct unit test that tries to break it; an eval pass cannot show the tool would refuse if the model never attempted the forbidden action.",
+   "quote": "The eval cannot show this: a task that passes because the model never tried the forbidden action says nothing about what the tool would have done.",
+   "limits": null,
+   "candidates": [
+    "sort-prompt-lines-five-ways",
+    "model-writes-only-what-tools-cannot-capture",
+    "guardable-when-one-call-shows-the-break",
+    "refuse-unnamed-test-removals",
+    "rule-residues-let-forbidden-action-through"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An eval comparison script flags likely noise or hidden regressions: tasks that changed in a single rep, changed writes, changed routes, fewer than 2 reps, and runs on different models.",
+   "quote": "A task can pass its checks and still change something it should not.",
+   "limits": null,
+   "candidates": [
+    "eval-every-chain-one-change-per-run",
+    "folded-subagent-fewer-calls",
+    "model-outweighs-framework",
+    "localized-skill-edits-fewer-regressions",
+    "replay-diff-regression-noise-or-drift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chain-coverage gate: every set of agents seen together in a production trace must have an eval task running the whole set, else the script exits 1 and blocks the change, since dropped handoffs show only there.",
+   "quote": "the classic failure is a dropped handoff: the second agent never gets what the first one found. The eval can only catch that on a chain it has a task for.",
+   "limits": null,
+   "candidates": [
+    "eval-every-chain-one-change-per-run",
+    "trace-every-reported-number",
+    "recompute-published-numbers-in-gate",
+    "gate-on-new-finding-set",
+    "missing-hook-script-denies-everything"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Grade outcomes, not paths: routing-accuracy evals stop meaning anything once subagents fold, so they are not used to compare designs.",
+   "quote": "grades the outcome (what changed in the systems, what the user was told), not the path (which agent or tool ran). Path checks break the moment the design changes.",
+   "limits": null,
+   "candidates": [
+    "failing-runs-spend-more",
+    "shadow-mode-stopping-rule",
+    "fresh-reader-found-drift-authors-passed",
+    "codegraph-cut-reads-raised-cost",
+    "classify-repeats-before-comparing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate tokens before a paid eval run from a measured probe: a min-to-max range when only some tasks were measured, narrowed by a declared count of heavy tasks.",
+   "quote": "the script cannot know what the other tasks cost, so it prints a range: every task as small as the smallest one measured, up to every task as large as the largest.",
+   "limits": null,
+   "candidates": [
+    "matched-compute-claim-unverified",
+    "pessimistic-token-estimate-then-count",
+    "agents-cannot-predict-own-cost",
+    "probe-each-found-route",
+    "run-cost-varies-2x"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two reps per task were too thin to decide a design change; settling it took 16 more conversations, and the authors still call six reps a small number.",
+   "quote": "Two reps was too thin to decide on.** The decision took 16 more conversations, and six reps is still a small number.",
+   "limits": "one synthetic support-desk example, seventeen tasks, one model (claude-opus-5), one person; measured scores were removed from the write-up.",
+   "candidates": [
+    "ban-held-discrete-action",
+    "tool-output-dominates-event-storage",
+    "retry-only-cited-error-codes",
+    "obvious-fix-recovers-most-loop-gain",
+    "folded-subagent-fewer-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the example's traces one subagent read ~31,200 median input tokens per call (range 26k to 36k), 31% of subagent time at 12% of traces, versus 1,000 to 3,000 for others; that read justified a separate tool.",
+   "quote": "~31,200 median input tokens per call (range 26k to 36k), 31% of subagent time at 12% of traces",
+   "limits": "planted synthetic example with known verdicts; if the log tool returned only ERR lines the read would disappear and the verdict would be fold.",
+   "candidates": [
+    "first-call-context-ledger-row",
+    "agents-md-cut-time-not-total-tokens",
+    "mixed-token-accounting-headline",
+    "link-child-traces-by-named-id",
+    "search-read-fewer-tokens-than-full-context"
+   ]
+  }
+ ]
+}

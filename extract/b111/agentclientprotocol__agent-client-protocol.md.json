@@ -1,0 +1,268 @@
+{
+ "source": "sources/repos/agentclientprotocol__agent-client-protocol.md",
+ "in_scope": true,
+ "summary": "Repo study of the Agent Client Protocol spec and schema: JSON-RPC between editors and coding agents covering sessions, prompts, tool calls, permissions, compaction, subagents and proxies.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Client-supplied behavioral instructions belong in the model's system/developer slot, not prepended to user messages where they compete with user content.",
+   "quote": "This means behavioral instructions, persona definitions, and platform context all compete with user content in the same message role, instead of reaching the instructions the agent gives the model at system level.",
+   "limits": null,
+   "candidates": [
+    "trust-gate-project-skills",
+    "harness-text-in-user-role",
+    "content-keeps-its-trust-tier",
+    "separate-fields-for-injected-guidance",
+    "trust-tier-channels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Session-scoped system prompt with explicit mode: append (always supported, system-level precedence) or opt-in override that replaces only agent-authored instructions, not tools or permissions; unsupported modes must error rather than fall back.",
+   "quote": "Agents MUST return an error for a mode they do not support rather than",
+   "limits": null,
+   "candidates": [
+    "harness-scoped-child-agent",
+    "validated-write-requests",
+    "number-every-assertion-as-a-demand",
+    "instruction-fights-the-weights",
+    "summary-ranks-below-rebuilt-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Represent context compaction as a first-class, ID-addressed event in the session timeline (start, completion, optional streamed retained summary) instead of an ordinary agent message.",
+   "quote": "update, or describe it through an ordinary agent message. An agent message is",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "compaction-entry-points-not-copies",
+    "fresh-session-from-gathered-file",
+    "keep-tool-call-with-its-result",
+    "reset-with-structured-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expose subagents as child sessions linked to the parent, with inter-session messages carried as session messages rather than tool-call content, so clients can render, attribute and cancel each worker.",
+   "quote": "Agents therefore have to flatten subagent activity into the parent session,",
+   "limits": null,
+   "candidates": [
+    "child-session-limits-held-by-server",
+    "usage-rule-in-tool-description",
+    "one-stop-path-escalates",
+    "harness-scoped-child-agent",
+    "forked-review-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Implement agent extensions as proxies chained between client and agent, able to inject context or filter tools and responses, unlike MCP servers which sit behind the agent.",
+   "quote": "Because proxies can do anything a client could do, they serve as a universal extension mechanism that can subsume AGENTS.md, hooks, MCP servers, etc.",
+   "limits": null,
+   "candidates": [
+    "mcp-description-defenses",
+    "absent-everything-control",
+    "harness-scoped-child-agent",
+    "filter-tool-results-in-code",
+    "mcp-servers-repeat-tool-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Permission requests offer four choice kinds (allow once, allow always, reject once, reject always) so decisions can be remembered per operation; clients may auto-answer from user settings.",
+   "quote": "Clients **MAY** automatically allow or reject permission requests according to the user settings.",
+   "limits": null,
+   "candidates": [
+    "typed-approval-subject",
+    "outcome-grounded-decision-items",
+    "fixed-index-approval-form",
+    "writable-roots-in-candidate-identity",
+    "demo-choice-and-tip-most-important"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Parse leniently only where a fallback means less (display annotations, metadata); values the receiver acts on stay strict and fail with -32602 rather than silently doing something else.",
+   "quote": "If the receiver acts on the value (runs, reads, connects, or applies something), keep it strict so a request fails with `-32602` instead of silently doing something else",
+   "limits": null,
+   "candidates": [
+    "deliver-before-the-human-acts",
+    "strict-parse-typed-error-fallback",
+    "decision-point-off-shadow-active",
+    "lenient-in-strict-out-hook",
+    "guard-dead-after-strict-reparse"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-turn token usage reporting stays draft because token categories do not map cleanly across providers and totals are ambiguous between turn and session.",
+   "quote": "Input, output, reasoning, and cache token categories do not map cleanly across all providers",
+   "limits": null,
+   "candidates": [
+    "normalize-usage-across-providers",
+    "count-loaded-tokens-apart",
+    "tokens-track-turns",
+    "cliff-compaction-at-threshold",
+    "stratify-failures-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report background work (shells, watchers, wakeups, background subagents) as a complete snapshot on every state update, since idle means only ready-for-prompt; an omitted list means not reported, and agent housekeeping is excluded.",
+   "quote": "`idle` means ready for a new prompt, not \"nothing is running\".",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "idle-signal-before-background-work-ended",
+    "missing-report-means-did-not-run",
+    "parked-session-froze-its-own-timers",
+    "subagents-wait-in-foreground"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Acknowledge a prompt when the user message is inserted into the conversation, returning a message ID; prompts sent during active work are held and inserted in order rather than rejected.",
+   "quote": "Agents **MUST NOT** reject a prompt only because foreground work is active.",
+   "limits": null,
+   "candidates": [
+    "fresh-model-done-judge",
+    "deferred-check-ins-with-cap",
+    "attempt-count-in-surviving-message",
+    "child-session-limits-held-by-server",
+    "finish-unblocked-work-before-asking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Type turn endings so clients distinguish limits (token cap, model-request cap) from refusal, cancellation and failure; errors during abort still report cancelled, and failed work first marks unfinished tool calls failed.",
+   "quote": "Agents MUST catch these errors and report `cancelled`, not",
+   "limits": null,
+   "candidates": [
+    "flag-dead-runs-from-transcripts",
+    "tool-failure-as-event-or-raise",
+    "blocker-monitor-ticket-template",
+    "cheapest-component-ladder",
+    "recheck-cancel-at-acceptance"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Forking a session lets side tasks such as summaries or PR descriptions use the full current context without polluting the user's history.",
+   "quote": "Therefore we want to be able to fork a session, issue additional messages, and then close the fork.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "price-build-with-break-even",
+    "summary-plus-history-pointer",
+    "tool-description-for-a-new-hire",
+    "compaction-cost-more-on-short-tasks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents push context-window use (including cached tokens) to the client, which warns at 75-90%, recommends new session or summary at 90-95% and handoff above 95%; the client cannot compute it itself.",
+   "quote": "Cached tokens still occupy context window space even when they are cheaper to process. Context window usage should include all tokens currently in context.",
+   "limits": null,
+   "candidates": [
+    "compact-only-closed-history",
+    "summary-free-rollover-with-recall",
+    "memory-pressure-warning",
+    "summary-compaction-with-window-fallback",
+    "no-summary-rollover-overlap-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Protocol trust model: tool, file and MCP results are data, permission prompts are advisory, and agents should ask before sending data off-machine after reading untrusted content or writing execution-controlling files.",
+   "quote": "Agents **SHOULD** request permission before sending data off the machine after reading untrusted content.",
+   "limits": null,
+   "candidates": [
+    "trust-tier-channels",
+    "content-keeps-its-trust-tier",
+    "untrusted-input-cannot-choose-actions",
+    "tag-untrusted-context-as-data",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Clients treat agent-authored display text as hostile: reveal bidirectional, zero-width and tag characters, and do not auto-fetch agent-supplied URIs because a request URL can leak data.",
+   "quote": "Clients **SHOULD** reveal or remove bidirectional, zero-width, and tag characters in commands, paths, URLs, diffs, and permission requests.",
+   "limits": null,
+   "candidates": [
+    "ci-failure-digest",
+    "recall-line-to-raw-output",
+    "scan-every-identity-surface",
+    "clt-interval-undercovers",
+    "unpaginated-fetch-truncated-threads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collect secrets through an out-of-band URL flow whose inputs never enter the protocol, client or model context; never fall back to forms or turn text, and keep elicitation separate from permission requests.",
+   "quote": "Never use a form or turn text as a fallback for secrets or credentials; use another safe out-of-band flow or fail the operation",
+   "limits": null,
+   "candidates": [
+    "match-known-private-values-first",
+    "typed-approval-subject",
+    "malware-drove-installed-agent-clis",
+    "validated-write-requests",
+    "bootstrap-demos-from-passing-traces"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Clients supply tools to the agent over the existing agent connection, executing them in their own process with no extra listener; each tool request carries its own context rather than relying on a session.",
+   "quote": "Every operation carries its own MCP version, client capabilities, and other request context. Nothing about a previous request establishes that context for the next one.",
+   "limits": null,
+   "candidates": [
+    "label-trace-records-exact-or-inferred",
+    "harness-scoped-child-agent",
+    "threshold-wakes-the-agent",
+    "build-on-what-the-workspace-holds",
+    "golden-tests-beat-self-written"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Leaving plan mode is a tool the model calls when it judges itself ready to implement, gated by a permission prompt choosing auto-accept or manual approval for the next mode.",
+   "quote": "The language model can call this tool when it determines it's ready to start implementing a solution.",
+   "limits": null,
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "stop-on-plan-mismatch",
+    "typed-approval-subject",
+    "usage-limit-resume-capped-per-input",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool calls carry the programmatic tool name beside display title and kind, so clients and evals can count which tools an agent used without parsing titles.",
+   "quote": "This is particularly helpful in an eval context as well, where you want to track",
+   "limits": null,
+   "candidates": [
+    "programmatic-tool-calls-cut-tokens",
+    "defer-tool-definitions-to-search",
+    "sidecar-fingerprint-stop-after-three",
+    "typed-submit-ends-run",
+    "gate-hurt-where-tool-refuses"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reserve W3C trace-context keys in request metadata so one instrumentation correlates traces across the agent protocol and MCP.",
+   "quote": "Observability tools can correlate traces across protocols.",
+   "limits": null,
+   "candidates": [
+    "contamination-evidence-tiers",
+    "trace-judge-agreement-85-percent",
+    "keep-private-values-out-of-context",
+    "ground-examples-from-agent-traces",
+    "label-trace-records-exact-or-inferred"
+   ]
+  }
+ ],
+ "none_reason": null
+}

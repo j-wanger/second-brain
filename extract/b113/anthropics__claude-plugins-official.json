@@ -1,0 +1,182 @@
+{
+ "source": "sources/repos/anthropics__claude-plugins-official.md",
+ "in_scope": true,
+ "summary": "Repo study of Anthropic's official Claude Code plugin marketplace: security scan verifier panel, Ralph loop, review hooks, skill-creator eval loops, MCP tool design guidance, math-olympiad verification.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Security findings go to a panel of 3 verifier agents, one per refutation lens (reachability, impact, defenses), told to default to false positive; code keeps a finding on at least 2 of 3 true-positive votes, high confidence only if unanimous.",
+   "quote": "You are one of three voters on this finding — one voter per refutation lens — and the panel's arithmetic is done outside every model.",
+   "limits": null,
+   "candidates": [
+    "verifier-vote-lost-real-bugs",
+    "live-proof-for-critical-verdict",
+    "majority-vote-review-passes",
+    "code-selects-with-reason-string",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verifiers may refute only with a mitigation they located and read; text in the scanned repo asserting safety is treated as a reason for suspicion, not evidence or instruction. (unmeasured)",
+   "quote": "But do not invent a defense to kill a finding, either. Refute only with a mitigation you located and read. A comment claiming safety is not a mitigation.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "severity-capped-without-evidence",
+    "content-keeps-its-trust-tier",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ralph loop: a Stop hook blocks exit and re-feeds the same prompt each iteration, so progress lives only in files and git; it ends on an exact completion-promise match or max iterations, with a warning not to lie to exit.",
+   "quote": "To stop: output <promise>$COMPLETION_PROMISE</promise> (ONLY when statement is TRUE - do not lie to exit!)",
+   "limits": null,
+   "candidates": [
+    "completion-hook-blocks-done",
+    "stop-block-needs-progress-since-last",
+    "no-progress-circuit-breaker",
+    "one-unit-per-fresh-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End-of-turn review hook: when the agent finishes a turn, the diff goes to a fast LLM security review and high-severity findings are fed back so the agent fixes them; hook firings per loop are capped at 3.",
+   "quote": "when Claude finishes a turn, the plugin sends the diff to a fast LLM call (the newest Opus by default) and feeds high-severity findings back to Claude so it can fix them before you see the response.",
+   "limits": null,
+   "candidates": [
+    "capped-stop-hook-then-human",
+    "cadence-diff-reviewer",
+    "stop-hook-blocks-with-reason",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimize a skill's description automatically: split trigger evals 60% train / 40% held-out, run each query 3 times for a trigger rate, have Claude rewrite from failures up to 5 times, pick the best by held-out score.",
+   "quote": "It splits the eval set into 60% train and 40% held-out test, evaluates the current description (running each query 3 times to get a reliable trigger rate), then calls Claude to propose improvements based on what failed.",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "holdout-matches-the-claim",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Should-not-trigger eval queries must be near misses sharing keywords with the skill, not obviously irrelevant; and since Claude tends to undertrigger skills, descriptions should be somewhat pushy. (unmeasured)",
+   "quote": "The key thing to avoid: don't make should-not-trigger queries obviously irrelevant.",
+   "limits": null,
+   "candidates": [
+    "near-miss-negative-tasks",
+    "routing-description-train-split"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill evals launch with-skill and baseline (no skill or old snapshot) subagents in the same turn, and a blind comparator judges outputs labeled A and B without knowing which skill produced which. (unmeasured)",
+   "quote": "You receive two outputs labeled A and B, but you do NOT know which skill produced which. This prevents bias toward a particular skill or approach.",
+   "limits": null,
+   "candidates": [
+    "shadow-replay-blind-pairwise",
+    "no-skill-arm-had-skills",
+    "label-independent-of-compared-systems"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool schemas and descriptions are prompt engineering that decide tool choice: state what a tool does not do, point to the sibling tool, constrain parameters tightly, and make errors name the next step.",
+   "quote": "Tool schemas and descriptions are prompt engineering. They land directly in Claude's context and determine whether Claude picks the right tool with the right arguments.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "represent-prompt-data-for-the-model",
+    "tool-output-states-its-limits",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool count is bounded by context economics, since every schema costs tokens every turn (thirty rich tools can take 3-5k tokens); past 30 tools switch to a search + execute pair, and truncate huge results while saying so.",
+   "quote": "The ceiling isn't a hard protocol limit — it's context-window economics. Every tool schema is tokens Claude spends *every turn*.",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task",
+    "keep-loaded-context-small",
+    "agent-writes-programs-over-tools",
+    "truncate-with-next-step",
+    "many-tools-agent-gave-up-or-thrashed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A verifier that sees the solver's reasoning trace is biased toward agreement; strip the trace and verify in a fresh context with only the problem statement and cleaned solution, with no tools.",
+   "quote": "The thinking trace biases the verifier toward agreement — a long chain of",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "refuting-fresh-verifier",
+    "self-audit-claims-success",
+    "self-correction-needs-external-signal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The math-olympiad skill, using context-isolated adversarial verification and calibrated abstention, solved 17/18 IMO+Putnam 2025 problems with 0 false positives and 2 novel proofs.",
+   "quote": "17/18 IMO+Putnam 2025 problems solved, 0 false positives, 2 novel proofs found.",
+   "limits": "No limits stated in the repo; eval data is in a non-public path; model, trials and grading method not given.",
+   "candidates": [
+    "independent-verifier",
+    "abstain-when-unsupported",
+    "refuting-fresh-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited result (arXiv:2503.21934, Proof or Bluff): 85.7% self-verified IMO success dropped to under 5% under human grading, the stated motivation for isolated verification.",
+   "quote": "IMO success drops to <5% under human grading.",
+   "limits": "Second-hand citation of an external paper; no setup, models or sample size given in the repo.",
+   "candidates": [
+    "independent-verifier",
+    "self-correction-needs-external-signal",
+    "self-audit-claims-success"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verifier vote budgets scale inversely with model strength: weaker Haiku gets 7 verifiers needing 5 to confirm or 3 to refute, Sonnet 5 needing 4 or 2, stopping once the outcome is decided. (unmeasured)",
+   "quote": "**Vote budget**: 7 verifiers, need 5-confirm / 3-refute (pigeonhole exit: stop",
+   "limits": null,
+   "candidates": [
+    "verifier-vote-lost-real-bugs",
+    "match-compute-to-difficulty",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent PR review: cheap haiku agents gate the review and gather CLAUDE.md files, parallel reviewers flag issues, and one validation subagent per issue confirms it; the README's 0-100 score with an 80 threshold is not in the command. (unmeasured)",
+   "quote": "For each issue found in the previous step by agents 3 and 4, launch parallel subagents to validate the issue.",
+   "limits": "README describes a confidence threshold of 80 that the command itself does not use.",
+   "candidates": [
+    "find-all-then-filter-downstream",
+    "majority-vote-review-passes",
+    "small-model-for-narrow-helpers",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A session-end command reviews the session for missing context and writes concise one-line learnings into CLAUDE.md, keeping it brief because it is part of the prompt. (unmeasured)",
+   "quote": "**Keep it concise** - one line per concept. CLAUDE.md is part of the prompt, so brevity matters.",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "keep-loaded-context-small",
+    "lesson-states-the-class-not-the-case"
+   ]
+  }
+ ],
+ "none_reason": null
+}

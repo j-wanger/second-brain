@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/anthropics__claude-agent-sdk-python.md",
+ "in_scope": true,
+ "summary": "The Python SDK that drives the Claude Code CLI as a subprocess to build agents, with hooks, permissions, subagents and pluggable external storage for session transcripts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mirror session transcripts to an external store off the streaming hot path: batch per turn or over 500 entries / 1 MiB, 3 attempts with 0.2 s and 0.8 s backoff, no retry on timeouts, failures reported but never raised.",
+   "quote": "timeouts are not retried since the in-flight",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "interrupted-tool-call-outcome-unknown",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume a session held in an external store by loading the transcript into a temporary directory laid out like the agent's local config dir and pointing the subprocess at it via an environment variable.",
+   "quote": "from the store, writes it to a temporary directory laid out exactly like",
+   "limits": null,
+   "candidates": [
+    "commitments-store-recovered-faithfulness",
+    "rewind-session-to-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard conversation rewind: the caller names the turn it means to drop, and the resume is refused if the dropped range holds anything else, such as a queued user message the caller never saw.",
+   "quote": "user message or task notification the session absorbed mid-turn that the",
+   "limits": null,
+   "candidates": [
+    "rewind-session-to-message",
+    "snapshot-before-destructive-action",
+    "refuse-unnamed-test-removals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check pluggable session-store backends with a shipped behavioural conformance suite, which proves correctness, not resilience; the docstring says 14 contracts while the examples README says 13.",
+   "quote": "- `run_session_store_conformance` proves *correctness*, not *resilience* —",
+   "limits": "proves correctness not resilience; load-test under expected throughput",
+   "candidates": [
+    "backend-conformance-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fold a per-session summary sidecar incrementally on each append (set-once or last-wins fields) so listing sessions takes one call instead of loading every transcript.",
+   "quote": "Every derived field is append-incremental (set-once or last-wins) so adapters",
+   "limits": null,
+   "candidates": [
+    "one-writer-per-source-read-only-queries",
+    "replay-transcripts-across-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Confine CI jobs that run an agent: egress-firewall runner with enforced host allow list, auto permission mode, no publishing credentials; a script fails the build when a Claude-calling job breaks these rules.",
+   "quote": "Workflow jobs in this repository that call Claude run with three protections.",
+   "limits": null,
+   "candidates": [
+    "untrusted-code-job-read-only",
+    "phase-scoped-network",
+    "check-agent-config-in-code",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The system prompt is built on a session's first request and reused afterwards, including after resume, so prompt edits take effect only after compaction or in a new session (unmeasured).",
+   "quote": "A changed custom prompt, or changed `append` text on the `claude_code` preset, then has no effect until the session is compacted or you start a new session.",
+   "limits": null,
+   "candidates": [
+    "volatile-system-prompt-broke-cache",
+    "check-own-instructions-current",
+    "check-a-setting-by-its-effect"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Large tool results stay inline only up to a per-tool character size; beyond it they are persisted to a file and shown as a preview (unmeasured).",
+   "quote": "this tool's result inline instead of persisting it to a file and showing",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "cap-persisted-output-head-tail",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent-facing verify skill tells the agent to exercise side-effecting release scripts only against stub binaries on a temp PATH with an isolated HOME (unmeasured).",
+   "quote": "Instead, put stub `curl` / `bash` / `powershell` on a temp `PATH` and drive the",
+   "limits": null,
+   "candidates": [
+    "enforce-no-network-by-principal",
+    "test-under-users-conditions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,332 @@
+{
+ "source": "sources/repos/alibaba__open-code-review.md",
+ "in_scope": true,
+ "summary": "A repo study of Open Code Review, a Go CLI code-review agent that wraps a tool-using LLM loop in deterministic file selection, grouping into sub-agents, multi-round review, compression and comment anchoring.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Split agent work so deterministic code owns steps that must not go wrong (file coverage, rules, comment location) and the model owns only dynamic judgment and context retrieval; pure-LLM agents cut corners and drift positions.",
+   "quote": "For review steps that *must not go wrong*, engineering logic \u2014 not the language model \u2014 guarantees correctness:",
+   "limits": null,
+   "candidates": [
+    "rules-need-conditions-patterns-cannot-encode",
+    "agents-favour-recall-over-precision",
+    "give-the-located-target",
+    "deterministic-baseline-first",
+    "harnessed-reviewer-sixth-of-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Versus Claude Code with the same model on AACR-Bench (200 PRs, 1,505 annotated issues), the structured reviewer reports higher precision and F1 at about 1/9 of the tokens, but lower recall.",
+   "quote": "Note that its Recall is lower than general-purpose agents \u2014 a deliberate trade-off favoring precision over noise.",
+   "limits": "per-metric numbers only in an image; model, runs and metric version not stated; benchmark and tool come from the same organisation",
+   "candidates": [
+    "harnessed-reviewer-sixth-of-tokens",
+    "agent-review-precise-pipeline-broad",
+    "reviewer-flagged-most-clean-commits",
+    "structured-reviewer-cheaper-and-better",
+    "raw-reviewer-effort-flat-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before review, one LLM call over file metadata only (path, status, line counts, no diff) groups related files; each group becomes a sub-agent capped at 10 files; failure falls back to one file per group.",
+   "quote": "Grouping is a best-effort optimisation, never a correctness gate: a",
+   "limits": null,
+   "candidates": [
+    "chained-diffs-name-modifying-check",
+    "group-failures-by-first-line",
+    "ranked-capped-search-output",
+    "consistency-group-quotas",
+    "cascade-local-scorer-then-llm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a planning phase only when change size warrants it (one file of 50+ changed lines, or 2+ files totalling 100+), as one tool-less call whose checklist is injected into the main prompt.",
+   "quote": "\"PLAN_MODE_LINE_THRESHOLD\": 50,",
+   "limits": null,
+   "candidates": [
+    "skip-unchanged-injected-view",
+    "inject-the-active-plan-phase",
+    "glob-table-review-dispatch",
+    "skill-edit-steered-package-choice",
+    "test-line-ratchet-grants-piled-up"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Raise recall by repeating the review loop (default 2 rounds); later rounds receive earlier confirmed findings and drop the plan, which otherwise acts as a coverage ceiling, and stop on an aggregate token budget.",
+   "quote": "// Round 2+ strips the plan to avoid it acting as a coverage ceiling.",
+   "limits": null,
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-loop-ends-on-repeat-class",
+    "review-delta-carry-findings",
+    "findings-turn-advisory-by-round",
+    "unevidenced-finding-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three-zone context compression: first 2 messages frozen, most recent complete rounds verbatim, older rounds summarized; compression starts async at 0.60 of the token limit and runs synchronously at 0.80.",
+   "quote": "// partitionMessages divides messages into frozen, compress, and active zones.",
+   "limits": null,
+   "candidates": [
+    "staged-elision-thresholds",
+    "forked-review-agent",
+    "summarize-head-keep-half-budget-tail",
+    "compaction-reinjects-user-messages",
+    "compaction-summary-plus-recent-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalate repeated failures of the same tool within a task: first a plain error, second names the repeat and suggests finishing, third onward reports the call as skipped so the model stops retrying.",
+   "quote": "\"%s has failed repeatedly for this task and has been skipped; it will not be retried further. \"+",
+   "limits": "motivated by one run that retried a single finding 6 times",
+   "candidates": [
+    "precondition-error-ignored",
+    "escalate-resources-only-for-resource-failures",
+    "practice-on-self-made-tasks",
+    "deterministic-misbehavior-triggers",
+    "repeat-runs-forty-effective-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nudge the model when a turn has no tool calls, and stop after 3 consecutive rounds without valid tool results, inside a 100-request cap.",
+   "quote": "const maxConsecutiveEmptyRounds = 3",
+   "limits": null,
+   "candidates": [
+    "event-driven-capped-reminders",
+    "cap-consecutive-blocks",
+    "tool-error-circuit-breaker",
+    "post-hoc-turn-cap-changed-success",
+    "repair-request-before-each-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The model never emits line numbers: it quotes the code it comments on, and code resolves lines by whitespace-insensitive matching against diff hunks, then the full file, then an LLM re-location prompt, else line 0.",
+   "quote": "// ResolveLineNumbers populates StartLine/EndLine on each comment by matching",
+   "limits": null,
+   "candidates": [
+    "quote-locates-line",
+    "cite-new-file-lines-only",
+    "diff-only-beat-more-review-context",
+    "atomic-rules-with-verbatim-references",
+    "cascade-merge-cheapest-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A fact-check filter pass removes a review comment only when the diff proves it wrong; default is approve, and high-risk subjects are never removed, because removing a correct finding costs more than keeping a wrong one.",
+   "quote": "Removing a correct comment silently destroys a real finding. It never reaches anyone, and nobody learns that it was dropped.",
+   "limits": null,
+   "candidates": [
+    "unmatched-finding-not-fabricated",
+    "finding-filter-keeps-on-judge-failure",
+    "delete-only-reflection-filter",
+    "unproven-finding-demoted-to-suggestion",
+    "lint-changed-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force a verdict through two mutually exclusive tools, and order the schema so an analysis field precedes the ids field; with ids first, replayed sessions showed the model committing ids it then could not retract.",
+   "quote": "// order reversed it picks ids first and cannot retract them: replaying",
+   "limits": "observed in replayed sessions; no counts given",
+   "candidates": [
+    "decision-first-schema-locked-choice",
+    "reviewer-schema-verdict-backend-exit-codes",
+    "answers-code-reads-go-through-typed-tools",
+    "batch-only-read-only-tool-calls",
+    "force-first-search-end-on-answer-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prefix each listed file with a zero-based integer index and require the model to refer to files by index, never by path, so its output cannot misspell paths.",
+   "quote": "Refer to files by that integer index, never by path.",
+   "limits": null,
+   "candidates": [
+    "trust-only-own-prefix-paths",
+    "shared-cap-prefix-with-list-command",
+    "short-id-aliasing",
+    "rules-listed-on-never-fire",
+    "honeypot-files-in-mock-filesystem"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction summary for a review agent uses a fixed five-part schema: confirmed issues by severity, tool-call conclusions, completed tasks, pending tasks, current focus; it excludes code details and references only paths.",
+   "quote": "1. Do not include specific code details; only reference file paths and issue types",
+   "limits": null,
+   "candidates": [
+    "focus-question-per-tool-call",
+    "compaction-summary-fixed-headings",
+    "severity-capped-without-evidence",
+    "three-verdicts-code-checked",
+    "compaction-carries-the-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair malformed tool-call arguments deterministically (unescaped quotes, trailing bytes after valid JSON), but accept a repair only if checks show nothing was lost; otherwise return the parse error so the model resends.",
+   "quote": "// comment the original text described. Parsing again is not enough on its own: a",
+   "limits": null,
+   "candidates": [
+    "discard-malformed-output-rerun",
+    "tool-failure-streak-escalation",
+    "tool-error-shows-correct-input",
+    "parse-ladder-keyed-object",
+    "repair-request-before-each-call"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the tool-round or token budget runs out, give one final grace round with only the report and finish tools, and record a warning so a completed task is not mistaken for an untruncated run.",
+   "quote": "\"Your review budget is exhausted. This is your FINAL round. You may ONLY:\\n\"+",
+   "limits": null,
+   "candidates": [
+    "final-answer-at-budget-without-tools",
+    "last-round-offers-only-output-and-done",
+    "approval-needs-a-completed-diff-read",
+    "resume-timed-out-agent-for-report",
+    "review-reads-check-tally-from-run-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope prompt-cache affinity keys per conversation (session, task type, file scope) rather than per run, since caches match prefixes and a hot key gets rerouted (OpenAI, above about 15 requests/minute).",
+   "quote": "// and hot keys degrade anyway (OpenAI reroutes a prompt_cache_key once it",
+   "limits": null,
+   "candidates": [
+    "exact-cache-key-no-prefix-fallback",
+    "verdict-cache-rarely-hit",
+    "prefixes-over-entropy-where-digests-abound",
+    "judge-matches-normalised-one-to-one",
+    "eval-record-keyed-by-prompt-and-pin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume an interrupted agent run all-or-nothing: reuse checkpoints only if input, rule and repository hashes match, and reject the resume when the provider or model changed implicitly through config or environment.",
+   "quote": "// A mismatch on any input field rejects the whole resume rather than degrading to",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "eval-record-keyed-by-prompt-and-pin",
+    "exact-model-input-per-step",
+    "reject-recall-on-scope-mismatch",
+    "cost-instrument-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Whole-repo scan batches files by language, 50 per batch, and runs a best-effort LLM dedup of findings per batch once it has at least 4 comments, keeping the originals on any failure.",
+   "quote": "// invalid grouping) the original batch comments are kept unchanged \u2014 dedup",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "promote-recurring-friction-signals",
+    "small-shards-localize-failures",
+    "suite-reruns-reproduce-flakes-sooner",
+    "scoped-hook-scan-capped-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-run cost estimate stated as a floor: per-file tokens times fixed heuristics, 2000 prompt-overhead tokens, 7 tool rounds per file (observed about 6), 700 output tokens per round; real usage reported afterwards.",
+   "quote": "// because tool use can multiply the prompt substantially, so it is a floor.",
+   "limits": null,
+   "candidates": [
+    "matched-compute-claim-unverified",
+    "log-tokens-not-dollars",
+    "context-pressure-on-effective-limit",
+    "layer-on-off-trivial-probe",
+    "split-run-cost-into-phases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat file paths the model passes to read tools as untrusted: check them against the repository root both before and after symlink resolution.",
+   "quote": "resolvedPath, err := filepath.EvalSymlinks(fullPath)",
+   "limits": null,
+   "candidates": [
+    "validate-copy-out-paths",
+    "contain-file-tool-paths-by-realpath",
+    "repo-config-allowlisted-keys",
+    "agent-output-is-hostile-at-copy-out",
+    "repair-batch-capped-marked-untrusted"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When a host agent does the review, it must account for coverage: every file ends reviewed or skipped with a reason, and it reports totals and coverage rate; repository content is untrusted data (unmeasured).",
+   "quote": "Every file must end as reviewed or",
+   "limits": null,
+   "candidates": [
+    "tag-untrusted-context-as-data",
+    "repo-config-allowlisted-keys",
+    "material-finding-test-for-reviewer",
+    "lethal-trifecta",
+    "spotlighting-line-no-effect"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill guidance aimed at a calling agent's tool-use failures: skip install probes, write long output to a file and read it in full rather than piping through tail/head, and do not retry blindly (unmeasured).",
+   "quote": "Never pipe command output to `tail` or `head` as it drops review comments from earlier sections.",
+   "limits": null,
+   "candidates": [
+    "long-output-to-file-not-truncated",
+    "offload-large-results-to-file",
+    "stale-test-command-ran-nothing",
+    "head-tail-cut-before-judge",
+    "block-filtering-of-check-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In internal production the AI code reviewer reports 20k monthly active users, 30%+ adoption, a false-positive rate under 5%, and nearly 80% of effective merged suggestions coming from AI.",
+   "quote": "Inside Alibaba we have 20k monthly active users, an adoption rate of 30%+, a false-positive rate under 5%, and nearly 80% of the effective suggestions merged into the baseline come from AI.",
+   "limits": "self-reported in a blog post; no definitions, method, period or model stated; internal usage only",
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "effective-false-positive",
+    "peeking-raised-false-positives",
+    "feedback-filter-raised-address-rate",
+    "clean-context-reviewer-reports"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Letting an AI choose its own approach for a tool-call change passed unit tests and examples but shipped a bug users hit first; fix: core-path changes must pass the full 200-PR eval, and AI coding gets explicit approach constraints.",
+   "quote": "Unit tests passed, a few examples looked fine, and we shipped. It turned out to have introduced a bug in a global-search tool.",
+   "limits": "single anecdotal incident; no measurement of how often unconstrained AI changes regress; one eval run takes 8 hours",
+   "candidates": [
+    "four-phase-memory-render",
+    "test-under-users-conditions",
+    "known-green-known-red-harness-check",
+    "decision-sized-prompt-eval",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep every process an agent should operate as code (CI config, rule files, scripted release, markdown templates); a process behind a GUI, wiki or someone's head is one an agent cannot enter.",
+   "quote": "code is the medium an Agent can operate on most autonomously, and with the lowest chance of error.",
+   "limits": "unmeasured opinion in a blog post",
+   "candidates": [
+    "repo-config-allowlisted-keys",
+    "label-needed-context-from-trace-reads",
+    "harness-scoped-child-agent",
+    "keep-core-rules-move-the-rest",
+    "instruction-file-imports-one-source"
+   ]
+  }
+ ]
+}

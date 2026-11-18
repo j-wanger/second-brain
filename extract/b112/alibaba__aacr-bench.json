@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/alibaba__aacr-bench.md",
+ "in_scope": true,
+ "summary": "A repo study of AACR-Bench, a 200-PR repository-level code review benchmark with a harness that runs agent reviewers and scores their comments with an LLM judge.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Bind the routing id (which instance a finding belongs to) server-side from an environment variable, not a tool parameter; model-supplied ids were hallucinated or copied from the docstring and misrouted findings.",
+   "quote": "pass instance_id caused it to hallucinate values (or copy the docstring",
+   "limits": null,
+   "candidates": [
+    "bind-run-ids-outside-tool-args",
+    "readable-ids-cut-hallucinated-ids",
+    "carry-findings-by-stable-id",
+    "truncated-expected-test-ids",
+    "server-instructions-from-live-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Collect a CLI agent's structured output on two channels, incremental MCP report-tool calls and parsed stdout; keep the channel with more findings, MCP on ties, and record which source was used.",
+   "quote": "When driving `/code-review` via `claude -p`, the final stdout format is",
+   "limits": null,
+   "candidates": [
+    "one-report-call-per-finding",
+    "trust-tier-channels",
+    "structured-output-tool-failed-healthy-reviews",
+    "reward-counts-word-in-stdout",
+    "answers-code-reads-go-through-typed-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge each generated review comment once against all reference comments in the same file (one-to-many); for precision it counts only if it covers a reference not already covered, by greedy dedup.",
+   "quote": "Given a Generated Comment and a numbered list of Reference Comments (all from the same file: {file_path}), determine which Reference Comments express the same concern or suggestion as the Generated Comment.",
+   "limits": null,
+   "candidates": [
+    "coverage-scoring-for-reviewers",
+    "promote-repeated-review-comment-to-lint",
+    "comment-leak-hid-equivalence",
+    "diff-reward-over-larger-file-count",
+    "strip-comments-from-planted-bugs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "One-to-one comment matching and hard line-number gates systematically undercount LLM code reviewers, which bundle several issues per comment and anchor issues to neighbouring lines; scores under the two schemes are not comparable.",
+   "quote": "Line numbers turned out to be a noisy hard filter for LLM reviewers, which",
+   "limits": "observational ('we repeatedly observed'); no counts given in the note",
+   "candidates": [
+    "line-gate-undercounted-reviews",
+    "count-catch-only-on-line-comment-with-impact",
+    "anchored-review-comments-follow-up",
+    "coverage-scoring-for-reviewers",
+    "git-bypass-blocklist-leaves-routes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop-failure hook logs agent runs whose built-in API retries were exhausted to a separate file, so infrastructure failures are not mistaken for empty agent output.",
+   "quote": "log_path = Path(results_dir) / \"retry_exhausted.jsonl\"",
+   "limits": null,
+   "candidates": [
+    "count-infra-failures-apart",
+    "charge-harness-errors-to-harness",
+    "stop-hook-gate-with-release",
+    "stop-gate-on-unrun-flow-or-weakened-asserts",
+    "harness-search-iteration-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Samples with missing agent results are excluded from metric denominators instead of scored as 0 recall, separating harness failures from agent quality (unmeasured).",
+   "quote": "denominators** (avoiding treating un-run samples as 0 recall).",
+   "limits": null,
+   "candidates": [
+    "not-applicable-outside-denominator",
+    "eval-gate-unmeasurable-exit",
+    "exclude-environment-faults-from-comparisons",
+    "workspace-held-missing-information",
+    "infra-deaths-scored-as-zero"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/agent-of-empires__agent-of-empires.md",
+ "in_scope": true,
+ "summary": "Repo study of a Rust session manager that runs many coding agents in parallel in tmux sessions with worktree/container isolation and a dashboard to observe and steer them.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Infer each agent's status (running, waiting, idle) from terminal output using per-agent rule manifests of state, screen region, priority and matcher; highest-priority match wins, and the hook-written status is just another rule.",
+   "quote": "Rules are `{id, state, priority, region, matcher}` and the highest-priority match wins, so a new case is a row rather than another branch.",
+   "limits": null,
+   "candidates": [
+    "ranked-expiring-status-evidence",
+    "ration-push-notifications",
+    "ai-time-moved-to-prompting-waiting-reviewing",
+    "status-signals-labelled-by-source",
+    "priority-rule-beat-code-example"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A silent-orphan watchdog closes a turn whose agent stopped streaming without ending it: after 120 s with no progress, 20 s once end-of-turn cost accounting arrives, with a 30-minute floor during off-protocol work like compaction.",
+   "quote": "It fires only when no tool call is in flight, at least one progress notification has arrived, and none has arrived for `silent_orphan_grace_secs` (120, dropping to a fixed 20s once a cost-populated `UsageUpdate` lands).",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "checkpoint-nudge-before-rollover",
+    "persist-state-before-context-loss",
+    "settle-on-exit-plus-bounded-drain",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repository-supplied lifecycle hooks and project-local MCP servers run only after developer approval stored as a hash, so any changed command must be approved again.",
+   "quote": "AoE prompts before running repo hooks and stores trust decisions globally, shared across profiles. Changed commands require approval again.",
+   "limits": null,
+   "candidates": [
+    "bare-mode-for-scripted-runs",
+    "split-tool-lifecycle-union-intervals",
+    "unapproved-check-reported-skipped",
+    "submit-sentinel-needs-clean-exit",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Resuming an agent conversation uses only an authoritative, session-scoped identity capture and refuses rather than guessing by recency; a repository cannot grant itself access to another conversation store.",
+   "quote": "AoE never scans a shared store or infers an identity from recency.",
+   "limits": null,
+   "candidates": [
+    "session-file-named-by-timestamp",
+    "scoped-orchestrator-tools",
+    "attempt-count-in-surviving-message",
+    "fresh-model-done-judge",
+    "self-granted-gate-exceptions-pile-up"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sandboxed parallel agents each get a private per-session config and history store, sharing only credentials, so they cannot read or claim each other's conversations.",
+   "quote": "Agent credentials are seeded into a private per-session store; containers do not share writable agent history.",
+   "limits": null,
+   "candidates": [
+    "agents-read-other-sessions-in-eval",
+    "concurrent-agents-conflict-through-reads",
+    "local-pattern-provider",
+    "parallel-queues-for-independent-changes",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A root glossary file (each term with words to avoid) plus ADRs serves as domain context agents read before exploring; created lazily, and agents proceed silently when absent.",
+   "quote": "If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront.",
+   "limits": null,
+   "candidates": [
+    "unread-context-scores-as-absent",
+    "agents-patch-own-fix-errors",
+    "contain-file-tool-paths-by-realpath",
+    "context-injection-failure-fails-run",
+    "absent-everything-control"
+   ]
+  }
+ ],
+ "none_reason": null
+}

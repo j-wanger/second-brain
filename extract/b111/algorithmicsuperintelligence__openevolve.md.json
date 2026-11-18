@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/algorithmicsuperintelligence__openevolve.md",
+ "in_scope": true,
+ "summary": "Repo study of OpenEvolve, an open-source AlphaEvolve-style evolutionary coding agent where an LLM proposes diffs, an evaluator scores them and a MAP-Elites/island database picks prompt context.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Feed evaluator output (stderr, warnings, LLM feedback) back into the next generation's prompt, each artifact truncated at 20KB and passed through a regex secret-redaction filter first.",
+   "quote": "max_artifact_bytes: int = 20 * 1024  # 20KB in prompt",
+   "limits": null,
+   "candidates": [
+    "regression-feedback-after-first-edit",
+    "stderr-noise-read-nothing-passed",
+    "generated-test-oracles-fail-last",
+    "reviewer-verdicts-as-generator-examples",
+    "condense-command-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cascade evaluation: run cheap test stages first and stop scoring a candidate once it misses a stage threshold (defaults 0.5, 0.75, 0.9), so expensive stages only run on promising programs.",
+   "quote": "cascade_thresholds: List[float] = field(default_factory=lambda: [0.5, 0.75, 0.9])",
+   "limits": null,
+   "candidates": [
+    "staged-evaluation",
+    "novelty-rejection-before-evaluation",
+    "gate-only-when-checks-pay",
+    "cheap-tier-first-break-even",
+    "review-cascade-code-before-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-step novelty rejection: compare a candidate's code embedding by cosine similarity to its island; only at similarity 0.99 or above ask an LLM judge whether it is novel, ignoring renames and formatting.",
+   "quote": "similarity_threshold: float = 0.99",
+   "limits": null,
+   "candidates": [
+    "novelty-rejection-before-evaluation",
+    "embedding-filter-beat-judge-add",
+    "similarity-above-reference-pair-baseline",
+    "embedding-gate-then-model-merge",
+    "novelty-by-tool-path-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce edit scope in code, not only the prompt: revert edits outside marked regions, reject a child whose markers changed or whose edits were all outside.",
+   "quote": "Keep everything outside the evolve blocks identical to the original code",
+   "limits": null,
+   "candidates": [
+    "protected-regions-in-evolved-text",
+    "one-component-edit-gate",
+    "retained-proposals-task-specific",
+    "revert-edit-on-suite-drop",
+    "self-edit-removed-grader-markers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For large codebases, show prior and top programs to the model as compact change descriptions instead of full code to shrink in-context history.",
+   "quote": "# Large-codebase mode: represent programs in prompts via compact changes descriptions",
+   "limits": null,
+   "candidates": [
+    "estimated-from-truncated-reads",
+    "classify-leaks-by-channel",
+    "compact-only-closed-history",
+    "mcp-description-defenses",
+    "exploration-share-as-context-measure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 625-combination deceptive task scored only by modules correct, iterative refinement solved 1/3, evolution 3/3 (avg 52.3 iterations), random 16%; with attributable feedback, iterative refinement solved 3/3 in 3 iterations.",
+   "quote": "| **Iterative Refinement** | 33% (1/3) | 13 (when found) | Gets stuck at 75% local optimum |",
+   "limits": "3 trials per LLM method, 100 for random; one toy task; one model; evolution config tuned for the problem; README's 'orders of magnitude faster' claim unsupported by its table; rich-feedback result points to attribution as the main factor.",
+   "candidates": [
+    "bank-lesson-only-on-turnaround",
+    "harness-and-policy-gains-compound",
+    "test-feedback-after-edit-raised-repair",
+    "eval-agent-critiques-tools",
+    "success-flat-after-40-iterations"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feedback to an optimizing agent must be attributable and directly actionable; an opaque aggregate score gives the model nothing to learn from, and fixing attribution can beat changing the search algorithm.",
+   "quote": "The LLM can understand \"this kernel is 15% slower than baseline\" but cannot learn from \"combined_score = 2.96\".",
+   "limits": null,
+   "candidates": [
+    "skip-perfect-parents",
+    "isolated-analyst-cites-message",
+    "demos-beat-instructions-in-prompt-search",
+    "cheap-baselines-before-crediting-search",
+    "execution-beat-static-verifier-on-compiled-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A 25-iteration run evolving GPU attention kernels ended 3.2% slower than baseline (from -11.5%), with 8 of 25 programs (32%) failing compilation, while the README advertises 2-3x speedups for this example.",
+   "quote": "The evolution only improved from an initial -11.5% regression to -3.2% regression. It never exceeded baseline performance.",
+   "limits": "Single 25-iteration run; one benchmark disabled; run after evaluator validity fixes; authors attribute failure to abstract combined score, missing profiling data and small prompt.",
+   "candidates": [
+    "batch-invariant-kernels",
+    "input-scale-validity-ceiling",
+    "more-findings-dilute-each",
+    "wide-samples-beat-deep-repair",
+    "skill-evolution-headline-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolving task prompts raised HotpotQA 77.93% to 88.62% and IFEval 95.01% to 97.41% but HoVer fell 43.83% to 42.90%; overall 67.29% to 73.71% over 11,946 samples.",
+   "quote": "| **HotpotQA** | 77.93% | 88.62% | **+10.69%** ✅ | 7,405 |",
+   "limits": "Single run per dataset, no variance; fitness used only 10 + 40 samples with 30% weight on LLM feedback; task model not stated; another doc cites +23% for HotpotQA, contradicting +10.69%.",
+   "candidates": [
+    "proposer-context-value-varies-by-task",
+    "evolved-prompts-mixed-per-benchmark",
+    "val-test-correlation-near-zero",
+    "reviewer-flagged-most-clean-commits",
+    "harness-only-evolution-frozen-small-model"
+   ]
+  }
+ ],
+ "none_reason": null
+}

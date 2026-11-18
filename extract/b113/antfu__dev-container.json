@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/antfu__dev-container.md",
+ "in_scope": true,
+ "summary": "A CLI that generates a Docker Compose stack where coding agents run on an internal network whose only exit is a mitmproxy broker that swaps placeholder tokens for real secrets at egress.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give agents a fresh random placeholder per run instead of the token; an egress proxy swaps in the real value only over HTTPS and only toward the secret's bound hosts, checked against the CONNECT target, not the Host header.",
+   "quote": "absolute-form URL), never the client-controlled Host header.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "bind-egress-to-binary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-secret method/path rules, first match wins, with paths decoded and '//', '.', '..' resolved before matching so an agent cannot reach a denied endpoint through an encoded variant.",
+   "quote": "\"\"\"The path a server will most likely act on: decoded once, with `//`, `.` and `..` resolved.\"\"\"",
+   "limits": "a request no rule matches is allowed",
+   "candidates": [
+    "git-bypass-blocklist-leaves-routes",
+    "normalize-requests-before-replay-match",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put the agent network on Docker internal: true so the broker is the only route out, and enforce the egress allowlist also at CONNECT time because non-HTTP tunnels never reach the request hook.",
+   "quote": "# Tunnels that turn out not to carry HTTP are relayed as raw TCP without",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "internal-network-key-gateway",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A blocked request's response body is a diagnostic with a stable code, the reason, and a fix stating whether the agent can fix it or must ask for a host-side change.",
+   "quote": "so an agent inside the cage learns why a request failed and whether it can fix that itself or has to ask for a host-side change.",
+   "limits": null,
+   "candidates": [
+    "show-machine-fix-to-who-acts",
+    "denial-points-to-proposal-channel",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The CLI switches error output to one JSON object per diagnostic when it detects an AI agent is running it, so the agent can act on the fix field without parsing prose.",
+   "quote": "/** Agents get one JSON object per diagnostic so they can act on `fix` without parsing prose. */",
+   "limits": null,
+   "candidates": [
+    "show-machine-fix-to-who-acts",
+    "tool-interface-is-context",
+    "error-catalog-walk-json-gaps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A shipped agent skill encodes a repair loop (generate --json, apply each fix, repeat) and a who-fixes-it table per block code, forbidding retries with reshaped paths (unmeasured).",
+   "quote": "Do the task another way; do not retry with an encoded or reshaped path.",
+   "limits": null,
+   "candidates": [
+    "show-machine-fix-to-who-acts",
+    "retry-only-on-the-cause",
+    "denial-points-to-proposal-channel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Split secrets by whether the agent only passes them along (broker them, placeholder in sandbox) or must hold them itself; token brokering stops token exfiltration, not data exfiltration.",
+   "quote": "It stops tokens from leaving, not data. A caged process can still send anything it can read, including cage-visible secrets, to any host.",
+   "limits": "open egress is the default; data exfiltration needs an egress allowlist",
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "credentials-held-by-proxy",
+    "lethal-trifecta",
+    "agent-inherits-ambient-capabilities"
+   ]
+  }
+ ],
+ "none_reason": null
+}

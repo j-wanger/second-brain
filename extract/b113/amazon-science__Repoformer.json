@@ -1,0 +1,41 @@
+{
+ "source": "sources/repos/amazon-science__Repoformer.md",
+ "in_scope": true,
+ "summary": "Data, training and inference code for Repoformer, a code LM fine-tuned to decide itself whether retrieved cross-file context is worth adding; no result numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Self-supervised labels for when retrieval helps: generate each completion with and without retrieved cross-file context, label 'use retrieval' if edit-similarity gain beats a threshold, and mark negative retrieval when ES drops by more than 0.1.",
+   "quote": "To obtain the label for Repoformer, we run inference *twice*: once with the retrieved context and once without.",
+   "limits": null,
+   "candidates": [
+    "label-retrieval-need-by-contrast",
+    "retrieve-by-current-step",
+    "separate-retrieval-from-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieval as a model-emitted decision: after in-file context the model predicts one token, and the probability of a special retrieval token versus a threshold chooses the prompt with or without cross-file context; the released branch looks swapped.",
+   "quote": "do_retrieval = retrieval_prob > args.retrieval_threshold",
+   "limits": "the do_retrieval branch selects the no-retrieval prompt as written, which looks swapped",
+   "candidates": [
+    "retrieve-token-threshold",
+    "released-eval-branches-swapped",
+    "selective-retrieval-same-quality-faster"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fixed token budget for prompt assembly: retrieved context and right context each capped at their own length; left context gets what remains after the generation length, keeping the most recent tokens.",
+   "quote": "right_cxt_truncated = tokenizer.decode(tokenizer.encode(right_cxt)[:args.right_context_length])",
+   "limits": null,
+   "candidates": [
+    "drop-template-parts-to-budget",
+    "always-loaded-token-budget",
+    "keep-loaded-context-small"
+   ]
+  }
+ ],
+ "none_reason": null
+}

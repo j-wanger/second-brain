@@ -1,0 +1,255 @@
+{
+ "source": "sources/repos/aisa-group__compaction.md",
+ "in_scope": true,
+ "summary": "Repo study of a research fork of the OpenCode coding agent with extra context-compaction controls, built for a paper on compaction's effect on benchmarks; code only, no reported results.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "On context overflow, apply cheap trims first (prune old tool output, then clear old reasoning), re-estimate live tokens after each, and run a full LLM summary only if still overflowing.",
+   "quote": "// Try prune, then clearThinking, only falling back to a full compaction if a",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "bloat-injection-probe",
+    "compaction-cost-more-on-short-tasks",
+    "distinct-outcome-words",
+    "tool-output-dropping-ratchets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The post-trim recheck uses a chars/4 token estimate blind to system-prompt and tool-schema overhead, so it only counts overflow as resolved below 0.85 of usable context.",
+   "quote": "const LIVE_RECHECK_SAFETY_MARGIN = 0.85",
+   "limits": null,
+   "candidates": [
+    "context-pressure-on-effective-limit",
+    "token-estimate-missed-cjk",
+    "pessimistic-token-estimate-then-count",
+    "always-loaded-token-budget",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool-output pruning walks backward, skips the last 2 user turns, protects the newest 40_000 tokens of tool output and the skill tool, acts only if over 20_000 tokens are freed, leaving a placeholder.",
+   "quote": "const outputText = part.state.time.compacted ? \"[Old tool result content cleared]\" : part.state.output",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "stub-low-relevance-messages",
+    "tool-output-dropping-ratchets",
+    "offload-large-results-to-file",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reasoning clearing keeps thinking blocks only for the most recent keepThinkingTurns assistant turns (default 1) and marks older ones compacted so they drop out of future prompts.",
+   "quote": "// most recent keepThinkingTurns turns. Older reasoning parts are omitted from",
+   "limits": null,
+   "candidates": [
+    "summary-in-users-voice-keeps-names",
+    "drop-oldest-whole-tool-turns",
+    "collapse-old-observations",
+    "rebuild-conversation-by-prefix-dedup",
+    "keep-own-reasoning-in-turn-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before summarizing, save the full pre-compaction history to a file and append a hint to the summary telling the agent to read it for details the summary lost.",
+   "quote": "Use the Read tool on that file if you need specific details that are not captured in the summary above.",
+   "limits": null,
+   "candidates": [
+    "summary-plus-history-pointer",
+    "log-compaction-summaries-before-fixing",
+    "compaction-carries-the-next-action",
+    "clearing-before-summary-beat-summary-only",
+    "archive-transcript-then-advance-watermark"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optionally re-append the original task (first user message) verbatim after the compaction summary so the task statement survives lossy summarization.",
+   "quote": "const promptHint = `Here is the original task you were working on:\\n\\n${originalText}`",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "compaction-analysis-then-sections",
+    "rule-registry-reinject-then-enforce",
+    "compaction-quotes-limits-and-scope",
+    "append-extracted-ids-to-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-initiated compaction: a compact tool takes the model's own summary; a wrapper kills the session and restarts it with that summary plus the original task.",
+   "quote": "\"Compact the context window. Call this when your context is getting full. \"",
+   "limits": null,
+   "candidates": [
+    "successor-sees-only-own-summary",
+    "compaction-reinjects-user-messages",
+    "tool-output-dropping-ratchets",
+    "cancel-compaction-if-record-fails",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Benchmark runs re-invoke the agent with continue whenever it stops with text and no tool calls (no submit tool), until timer or iteration cap.",
+   "quote": "# submit tool, auto-kick when the model emits text without further tool",
+   "limits": null,
+   "candidates": [
+    "resume-at-stated-reset-time",
+    "gate-submit-on-budget-used",
+    "event-driven-capped-reminders",
+    "decision-complete-plan",
+    "review-loop-ends-on-repeat-class"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trigger overflow when provider-reported tokens (input + output + cache read + cache write) reach usable context: the input limit minus a reserve defaulting to min(20_000, max output tokens).",
+   "quote": "const reserved = input.cfg.compaction?.reserved ?? Math.min(COMPACTION_BUFFER, maxOutput)",
+   "limits": null,
+   "candidates": [
+    "context-pressure-on-effective-limit",
+    "normalize-usage-across-providers",
+    "split-run-cost-into-phases",
+    "checkpoint-nudge-before-rollover",
+    "log-tokens-not-dollars"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool output over 2000 lines or 50 KB is saved whole to a file and replaced by a preview plus a hint; when subagents are available the hint says to delegate reading the file.",
+   "quote": "Do NOT read the full file yourself - delegate to save context.",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "compaction-evidence-appendix",
+    "parser-excerpt-plus-saved-output",
+    "collapse-repeats-keep-tail",
+    "count-recalls-of-saved-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Doom-loop guard: when the last 3 tool calls are the same tool with identical input, the harness raises a permission request instead of continuing silently.",
+   "quote": "const DOOM_LOOP_THRESHOLD = 3",
+   "limits": null,
+   "candidates": [
+    "tool-call-fingerprint-loop-detector",
+    "tool-error-circuit-breaker",
+    "flag-hook-reading-wrong-field",
+    "sidecar-fingerprint-stop-after-three",
+    "loop-detector-read-wrong-argument-field"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On the agent's last allowed step, the harness appends a message disabling tools and demanding a text summary of work done, remaining tasks and next steps.",
+   "quote": "The maximum number of steps allowed for this task has been reached. Tools are disabled until next user input. Respond with text only.",
+   "limits": null,
+   "candidates": [
+    "advisor-gives-one-step-no-commands",
+    "harness-writes-progress-block",
+    "state-budget-standing-each-cycle",
+    "tool-output-names-next-action",
+    "blocker-monitor-ticket-template"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-call retry never retries context-overflow errors, honours retry-after headers, and otherwise backs off exponentially from 2 s by factor 2, capped at 30 s.",
+   "quote": "// context overflow errors should not be retried",
+   "limits": null,
+   "candidates": [
+    "request-id-idempotent-retry",
+    "retry-flag-never-set",
+    "escalate-resources-only-for-resource-failures",
+    "retry-known-flakes-on-clean-machine",
+    "compact-errors-then-escalate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load instruction files in two tiers: the first project-level instructions file found walking up (not every ancestor's), then nearer instruction files above any file the agent reads, attached once per message.",
+   "quote": "// The first project-level match wins so we don't stack AGENTS.md/CLAUDE.md from every ancestor.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "lint-instruction-file",
+    "instruction-file-under-read-limit",
+    "state-precedence-between-instruction-files",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject mode switches as synthetic text on the latest user message: a plan-mode reminder forbidding edits, and a build-switch notice on the first build turn after plan.",
+   "quote": "Your operational mode has changed from plan to build.",
+   "limits": null,
+   "candidates": [
+    "constant-reminder-for-cached-providers",
+    "feature-switches-with-explain",
+    "struggle-gated-evicted-injection",
+    "inject-the-active-plan-phase",
+    "async-observer-injects-guidance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect compaction events in traces wherever a step's input tokens fall below (1 - 0.20) of the previous step's, without needing harness events.",
+   "quote": "COMPACTION_DROP_THRESHOLD = 0.20",
+   "limits": null,
+   "candidates": [
+    "never-compact-a-compaction",
+    "derive-from-raw-not-prior-summaries",
+    "compaction-costs-success-and-tokens",
+    "one-survivor-per-prompt",
+    "cancel-compaction-if-record-fails"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The compaction summarizer can run on a different model than the main agent, configured per run.",
+   "quote": "# Use a different model for compaction summarization if specified.",
+   "limits": null,
+   "candidates": [
+    "compaction-strategy-changes-hurt-some-models",
+    "log-compaction-per-run",
+    "compaction-damage-varies-by-summarizer",
+    "anchor-index-at-compaction",
+    "rule-compaction-beat-llm-summarizer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness misconfiguration looked like a model failure: 10/10 runs of one Claude config failed identically with a model-not-found error because the API key was never set in the container.",
+   "quote": "# regrade: 10/10 opencode_anthropic_claude-opus-4-6 runs failed identically,",
+   "limits": "One task regrade, one model config; an operational note in a script comment, not a reported result.",
+   "candidates": [
+    "internal-network-key-gateway",
+    "private-config-for-agent-cli",
+    "inject-failure-into-passing-run",
+    "score-cache-keyed-by-context",
+    "offline-run-refuses-api-key"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reasoning capture depends on the harness: without a reasoning-effort variant Claude thinking does not engage, and without a persist flag reasoning tokens are spent but discarded.",
+   "quote": "# the content is discarded and never captured.",
+   "limits": null,
+   "candidates": [
+    "longer-trace-not-better",
+    "split-gain-gone-for-reasoning-architects",
+    "prompt-wording-multiplied-reasoning",
+    "reasoning-gain-small-at-cost",
+    "thinking-model-empty-at-reply-cap"
+   ]
+  }
+ ],
+ "none_reason": null
+}

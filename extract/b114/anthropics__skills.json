@@ -1,0 +1,696 @@
+{
+ "source": "sources/repos/anthropics__skills.md",
+ "in_scope": true,
+ "summary": "Anthropic's example Agent Skills collection, including a skill-creator that evaluates and tunes skills and a claude-api reference skill with agent design, caching, cost and eval guidance.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Tune a skill description in a loop: stratified 60% train, 40% held-out split, each query run 3 times against a 0.5 trigger-rate threshold, up to 5 rewrites, best chosen by held-out score.",
+   "quote": "It splits the eval set into 60% train and 40% held-out test, evaluates the current description (running each query 3 times to get a reliable trigger rate)",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "rewritten-description-won-selection",
+    "sealed-split-read-once",
+    "tool-success-rate-in-description",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect skill triggering from the stream: the first tool_use block decides, true as soon as the skill name appears in a Skill or Read call's partial input, false on any other tool.",
+   "quote": "if tool_name in (\"Skill\", \"Read\"):",
+   "limits": null,
+   "candidates": [
+    "skill-read-from-trace",
+    "loop-detector-read-wrong-argument-field",
+    "strict-loop-rule-rarely-fired",
+    "near-miss-negative-tasks",
+    "sidecar-fingerprint-stop-after-three"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a rewritten description exceeds the 1024-character limit, make one fresh call quoting the too-long version and asking for a shorter one that keeps trigger words.",
+   "quote": "characters is over the 1024-character hard limit",
+   "limits": null,
+   "candidates": [
+    "rewrite-scratchpad-not-append",
+    "threshold-triggered-compression",
+    "graded-fallback-output-cap",
+    "aggregate-job-counts-skips-as-failures",
+    "nudge-skips-long-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Trigger evals need near-miss negatives that share keywords with the skill but need something else; obviously irrelevant negatives test nothing.",
+   "quote": "the most valuable ones are the near-misses — queries that share keywords or concepts with the skill but actually need something different.",
+   "limits": null,
+   "candidates": [
+    "near-miss-negative-tasks",
+    "routing-description-train-split",
+    "testers-sense-fault-miss-defect",
+    "loaded-by-relevance-share",
+    "small-n-needs-exact-intervals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate a skill by running with-skill and baseline (no skill or old skill) in parallel per case, reporting mean and stddev per configuration plus pass-rate, time and token deltas.",
+   "quote": "For each test case, spawn two subagents in the same turn — one with the skill, one without.",
+   "limits": null,
+   "candidates": [
+    "forced-skills-rarely-move-pass-rate",
+    "report-repeat-success",
+    "paired-with-without-aid-arms",
+    "parallel-change-steps",
+    "before-after-none-skill-eval"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM grader should also critique the assertions themselves: a pass on a weak, non-discriminating assertion creates false confidence, and unchecked outcomes should be flagged.",
+   "quote": "A passing grade on a weak assertion is worse than useless — it creates false confidence.",
+   "limits": null,
+   "candidates": [
+    "reviewer-flagged-most-clean-commits",
+    "passing-llm-assertions-weak-kill",
+    "confidence-from-outcome-records",
+    "survivors-split-input-and-assertion",
+    "lint-tests-that-check-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When every test run of a skill has the agent write the same helper script, bundle that script into the skill.",
+   "quote": "that's a strong signal the skill should bundle that script.",
+   "limits": null,
+   "candidates": [
+    "review-turn-at-submit",
+    "broad-rule-needs-cross-domain-instances",
+    "eval-every-chain-one-change-per-run",
+    "trace-every-reported-number",
+    "skill-evolution-headline-gain"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Three-level progressive disclosure for skills: always-loaded name and description, body loaded on trigger, bundled resources on demand.",
+   "quote": "**Metadata** (name + description) - Always in context (~100 words)",
+   "limits": null,
+   "candidates": [
+    "loaded-by-relevance-share",
+    "disclosure-savings-grow-with-library",
+    "inline-skills-under-token-cap",
+    "pin-loaded-instructions-through-compaction",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Start agents with bash for breadth; promote an action to a dedicated typed tool when the harness must gate, render, audit or parallelize it.",
+   "quote": "Start with bash for breadth. Promote to dedicated tools when you need to gate, render, audit, or parallelize the action.",
+   "limits": null,
+   "candidates": [
+    "tools-declare-read-write-footprint",
+    "reviewer-has-no-write-tools",
+    "agent-tool-payloads-shift",
+    "edit-tool-scaffold-raised-vrr-not-detection",
+    "four-phase-memory-render"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep the cached prompt prefix frozen: inject dynamic context and mode changes as later messages or a mode tool, never by editing the system prompt or swapping tools.",
+   "quote": "If you need \"modes\", don't swap the tool set - give Claude a tool that records the mode transition, or pass the mode as message content.",
+   "limits": null,
+   "candidates": [
+    "constant-reminder-for-cached-providers",
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "prefix-stable-template-cache-reuse"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt-cache regressions are silent; keep a standing check, such as a test that a second identical request reads from cache, rather than a one-time look.",
+   "quote": "prefer a standing check - an integration-test assertion that a second identical request shows `cache_read_input_tokens > 0`",
+   "limits": null,
+   "candidates": [
+    "keep-prompt-cache-warm",
+    "one-off-duplicate-test-scan",
+    "recorded-responses-credited-to-wrong-tests",
+    "fix-prefix-across-variants-log-cache",
+    "replayed-reasoning-token-delta"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never use one model's outputs as gold when comparing it to another; reference-match scoring then rewards imitating that model, worst in migrations.",
+   "quote": "If the expected outputs are a model's outputs, reference-match scoring rewards *imitating that model*, not being right",
+   "limits": null,
+   "candidates": [
+    "normalized-max-over-gold-scoring",
+    "missing-gold-hook-passed-every-run",
+    "proposer-sees-each-candidates-worst-runs",
+    "judge-matches-code-scores",
+    "environment-reference-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Behaviour evals need both directions, should act and should not act, or an always-act policy scores perfectly.",
+   "quote": "otherwise always-search scores perfectly and one-sided evals produce one-sided optimisation.",
+   "limits": null,
+   "candidates": [
+    "three-zone-probability-policy",
+    "violate-each-checked-requirement",
+    "oracle-arm",
+    "exact-mode-fails-unused-declared-edges",
+    "weekly-credit-taught-inaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agentic eval prompts should give the symptom a user would report, not the log line, test name or file that hands over the investigation.",
+   "quote": "the eval measures whether the model can read a hint, not find one. Give the agent what a user would plausibly report and let it fetch the rest.",
+   "limits": null,
+   "candidates": [
+    "fixed-report-file-pattern",
+    "cannot-determine-over-speculative-cause",
+    "head-tail-cut-test-log",
+    "session-log-user-entries-mostly-injected",
+    "diff-coverage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cap tool responses (25,000 characters suggested) by returning fewer items with a next offset, never by cutting text.",
+   "quote": "Stay under it by returning **fewer items**, never by cutting text",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "prompt-only-cap-drifted",
+    "ranked-search-shifted-calls-to-reads",
+    "crash-snapshot-at-next-start",
+    "schema-diet-raised-tool-success"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Evaluate an MCP server with 10 read-only, independent questions with stable answers, each needing many tool calls.",
+   "quote": "Questions must be READ-ONLY, INDEPENDENT, NON-DESTRUCTIVE",
+   "limits": null,
+   "candidates": [
+    "server-instructions-from-live-tools",
+    "many-tools-agent-gave-up-or-thrashed",
+    "shell-read-edit-dominate-agent-calls",
+    "ranked-search-shifted-calls-to-reads",
+    "specificity-ladder-of-queries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare skill versions in two stages: a blind comparator judges outputs A and B without knowing which skill made them, then an analyzer unblinds and reads skills and transcripts to explain the win.",
+   "quote": "You receive two outputs labeled A and B, but you do NOT know which skill produced which. This prevents bias toward a particular skill or approach.",
+   "limits": null,
+   "candidates": [
+    "smallest-change-same-conditions-keep-original",
+    "skill-keep-or-cut-by-reads-and-edits",
+    "source-blind-selector",
+    "reflect-then-write-skill-file",
+    "invalidate-scores-by-evaluator-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read benchmark results per assertion across configurations: passing with and without the skill does not measure it, failing with but passing without shows harm, high variance shows flakiness.",
+   "quote": "Does it **always fail with skill but pass without**? (skill may be hurting)",
+   "limits": null,
+   "candidates": [
+    "exploration-share-as-context-measure",
+    "merge-config-winners-within-seed-noise",
+    "skill-judge-failed-own-format",
+    "rerun-as-measurement-still-failed",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A discernment nudge appends two or three specific follow-up questions about concrete parts of a consequential answer, at most once per conversation, skipped when the user already asked to verify.",
+   "quote": "Generic prompts (\"Can you verify those facts?\") defeat the purpose; the value is in the specificity.",
+   "limits": null,
+   "candidates": [
+    "ration-nudges",
+    "new-test-names-its-failure",
+    "reader-answers-clustered-per-question",
+    "fewer-questions-scored-higher",
+    "models-ask-too-few-and-stop-at-one-gap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "MCP tools carry a service prefix to avoid colliding with other servers' tools, and report errors inside the result with a suggested next step rather than as protocol errors.",
+   "quote": "Provide helpful, specific error messages with suggested next steps",
+   "limits": null,
+   "candidates": [
+    "void-failed-judge-result-for-retry",
+    "namespacing-effect-differs-by-model",
+    "advisor-guidance-rarely-followed",
+    "tool-output-names-next-action",
+    "mcp-description-defenses"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Audit prompts line by line asking whether the model could already know this: keep what only the author knows (audience, environment, quality bar, reasons), remove restated defaults and workarounds for failures the model no longer has.",
+   "quote": "For each instruction, ask one question: **could the model already know this?**",
+   "limits": null,
+   "candidates": [
+    "remove-finding-only-on-refutation",
+    "checker-independence-questions",
+    "baseline-test-status-at-start",
+    "dumb-script-test-sorts-gates",
+    "archive-remove-smoke-test-config"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "On steerable models, emphatic pressure language over-applies (over-triggering, rigidity) while hedges like 'try to' are read as permission to skip a requirement.",
+   "quote": "inflated emphasis causes over-triggering and rigid behavior, while leftover hedges (\"try to\", \"if possible\") are now read literally as permission to under-deliver.",
+   "limits": null,
+   "candidates": [
+    "learned-context-states-facts-not-advice",
+    "rename-retry-destination-guard",
+    "skill-edit-steered-package-choice",
+    "atomic-session-registry-with-owner-pid",
+    "reread-before-injecting"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool descriptions fail mostly by under-description; write them as a precise contract (what, when, when not, parameters, caveats) and move worked examples and steering out to skills.",
+   "quote": "Detailed descriptions are by far the most important factor in tool performance, and the most common failure is *under*-description.",
+   "limits": null,
+   "candidates": [
+    "ground-descriptions-in-tool-source",
+    "five-pattern-tool-descriptions",
+    "skill-description-as-retrieval-key",
+    "mcp-descriptions-mostly-smelly",
+    "ground-examples-from-agent-traces"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not render remaining-budget countdowns into an agent's context; they can cause premature wrap-up.",
+   "quote": "surfacing remaining-token counts to the model can cause premature wrap-up behavior; avoid showing them where possible.",
+   "limits": null,
+   "candidates": [
+    "recovery-by-stall-cause",
+    "gate-submit-on-budget-used",
+    "state-budget-standing-each-cycle",
+    "budget-match-closed-little-gap",
+    "capture-diff-in-finally"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Count the model-call sites in a pipeline and move every call whose inputs fully determine its output back into code, keeping model calls where work is adaptive.",
+   "quote": "*count the model-call sites* and ask of each whether its inputs fully determine its output.",
+   "limits": null,
+   "candidates": [
+    "group-samples-by-output",
+    "distinguishing-inputs-pairwise-judge",
+    "code-picks-sites-model-fills",
+    "premature-risky-call-metric",
+    "rebuild-conversation-by-prefix-dedup"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Beware the recency trap: one session's stumble encoded as a permanent instruction-file rule makes later sessions avoid a problem that is not there; keep a rule only if it would help most sessions.",
+   "quote": "Before keeping a rule, ask: would this have helped most recent sessions, or just the one that wrote it?",
+   "limits": null,
+   "candidates": [
+    "published-stuck-rule-fired-on-most-sessions",
+    "encountered-loaded-consulted-recurred",
+    "one-paragraph-instruction-engaged-more",
+    "instruction-from-correct-working",
+    "instruction-file-under-read-limit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat removing a prompt instruction as a hypothesis: probe behaviour before and after on a scratch copy; asking the model whether it needs the instruction is not a measurement.",
+   "quote": "Asking the model whether it needs an instruction is not a measurement.",
+   "limits": null,
+   "candidates": [
+    "subagents-return-hypothesis-and-measurement",
+    "remove-the-perturbation-probe",
+    "probe-text-then-check-behaviour",
+    "only-the-running-reviewer-discriminated",
+    "augment-tests-keep-originals"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Optimize agents on cost per completed task, not per token: each turn resends the growing conversation, so a 40-turn task sends its first turn 40 times and cost grows roughly with the square of turns.",
+   "quote": "a 40-turn task sends its first turn 40 times and task cost grows with roughly the square of turn count.",
+   "limits": null,
+   "candidates": [
+    "executor-cost-multiple-of-planner",
+    "token-total-floor-invariant",
+    "mixed-token-accounting-headline",
+    "weight-tasks-not-runs",
+    "triangular-token-cost-estimate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context editing (clearing old tool results) cost more than it saved in the measured run, because each clearing pass rewrites the cached conversation and works against prompt caching.",
+   "quote": "in the run measured for the platform docs, context editing cost more than it saved.",
+   "limits": "single run measured for the platform docs; workload, model and run counts not stated.",
+   "candidates": [
+    "clearing-before-summary-beat-summary-only",
+    "clear-old-tool-results",
+    "caching-latency-gain-with-regressions",
+    "stubbing-stale-results-broke-cache",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Server-side compaction took roughly a third off the bill on a long run and saved nothing on a short one.",
+   "quote": "on the long run measured for the platform docs it took roughly a third off the bill, and on the short run it saved nothing.",
+   "limits": "single runs measured for the platform docs; workload, model and run counts not stated.",
+   "candidates": [
+    "language-server-silently-partial",
+    "non-gating-writes-off-critical-path",
+    "reset-context-to-break-fixation",
+    "session-grew-without-a-ceiling",
+    "on-demand-no-gain-short-skill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running everything at low effort and re-running only checker-detected failures at higher effort held or slightly beat the all-high pass rate for a little over half the cost, counting failed cheap attempts.",
+   "quote": "in Anthropic's coding runs this held the pass rate of running everything at the higher setting, or slightly beat it, for a little over half the cost, counting the failed cheap attempts.",
+   "limits": "Anthropic's coding runs; models, task counts and trials not stated; needs a usable failure signal and lengthens wall-clock on failures.",
+   "candidates": [
+    "ladder-gain-partly-second-attempt",
+    "anchored-evaluators-beat-fixed",
+    "raw-reviewer-effort-flat-score",
+    "higher-effort-self-check-passed-rejected",
+    "check-orchestration-regimes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An advisor model pairing landed about on the executor model's own effort curve: the advisor bought roughly what more effort did.",
+   "quote": "the flagship pairing landed about on the executor model's own effort curve - the advisor bought roughly what more effort did",
+   "limits": "Anthropic's coding benchmark; models, sizes and trial counts not stated; advisor value depends on consult rate.",
+   "candidates": [
+    "effort-raised-suite-strength-log-linear",
+    "advisor-guidance-rarely-followed",
+    "reasons-shown-to-executor-grew-prompt",
+    "self-routed-effort-matched-random",
+    "cheaper-tier-slower-wall-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An orchestrator with cheap workers cost about half the solo frontier model on work larger than a context window, for a lower score; on routine search it paid as tail insurance but reversed on the harder set.",
+   "quote": "On work larger than any context window it cost about half as much as the frontier model solo, for a lower score",
+   "limits": "Anthropic's benchmarks; models, sizes and trial counts not stated.",
+   "candidates": [
+    "fine-tuned-small-localizer-near-frontier",
+    "size-code-map-to-window",
+    "peer-agents-score-below-solo",
+    "cheap-samples-beat-one-strong",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When work is one dependent chain or fits in a single context, the coordinator's model alone at lower effort beat the orchestrator in every case measured.",
+   "quote": "in every such case measured, the coordinator's model alone at lower effort came out ahead.",
+   "limits": "Anthropic's benchmarks; number of cases and models not stated.",
+   "candidates": [
+    "effort-change-flipped-by-model",
+    "multi-agent-helped-only-weak-model",
+    "ready-list-from-dependency-graph",
+    "laddering-matched-top-effort-cheaper",
+    "one-executed-test-beat-unanimous-reviewers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent spend concentrates in the hard tail: on one 20-problem research run two problems carried 43% of the spend, so compare models on the hardest tenth, not the median.",
+   "quote": "on one 20-problem research run, two problems carried 43% of the spend",
+   "limits": "one 20-problem research run; model not stated.",
+   "candidates": [
+    "keep-problems-few-models-solve",
+    "turn-tail-grew-median-flat",
+    "post-cutoff-scores-dropped",
+    "self-tooling-hurt-weak-models",
+    "shuffle-arms-from-fresh-state"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Programmatic tool calling, running chained calls from code so only the filtered result enters context, is reported to use 24% fewer input tokens on agentic search benchmarks with a higher score.",
+   "quote": "its documentation reports 24% fewer input tokens on agentic search benchmarks, with a higher score.",
+   "limits": "second-hand figure from the feature's documentation; benchmarks and models not named.",
+   "candidates": [
+    "programmatic-tool-calls-cut-tokens",
+    "learned-allocator-cut-evaluations",
+    "context-editing-vendor-eval-gain",
+    "tool-search-cut-overhead-raised-accuracy",
+    "ranked-search-shifted-calls-to-reads"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tight max_tokens cap did not lower cost per solved task: it cut off many attempts, few of which would have solved, so capped runs bought proportionally fewer solves; the guide sets 64,000 for agentic work.",
+   "quote": "capped runs spent less per attempt and bought proportionally fewer solves, so cost per solved task didn't improve.",
+   "limits": "Anthropic's coding runs; cap values, models and counts not stated.",
+   "candidates": [
+    "network-off-agents-switched-channel",
+    "input-tokens-dominate-agent-runs",
+    "cheaper-tier-slower-wall-time",
+    "truncated-curator-voided-arm",
+    "failing-runs-spend-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt cost follows the actions an instruction triggers, not its length: 'verify twice' added 48% per-case cost, 'be maximally thorough' 39%, one extra tool round about a third, while longer inert cached text was nearly free.",
+   "quote": "\"Verify twice\" (+48% per-case cost via duplicate lookups and re-deliberation) and \"be maximally thorough\" (+39% via unneeded tool calls)",
+   "limits": "one measured decomposition; workload, model and case counts not stated.",
+   "candidates": [
+    "hook-cost-per-firing",
+    "harness-input-dwarfs-prompt",
+    "history-reread-dominates-cost",
+    "file-selection-outweighed-the-fix",
+    "verifier-free-harness-edits-gained"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An optimizer optimizes exactly what is registered: a quality-only hill climb raised cost per deliverable by 75% in one measured search.",
+   "quote": "a quality-only climb raised cost per deliverable by 75% in one measured search.",
+   "limits": "single measured case; setup not described.",
+   "candidates": [
+    "pareto-search-raised-quality-cut-cost",
+    "hill-climbed-skill-beat-gepa-claim",
+    "label-each-text-with-its-role",
+    "tuned-tool-descriptions-raised-success",
+    "paraphrase-fixed-task-prompts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-grading shrank a claimed +9-point optimization win to +3 in a measured case, so audit graders before believing results.",
+   "quote": "Re-grading has shrunk a claimed +9-point win to +3 in a measured case.",
+   "limits": "single measured case; setup not described.",
+   "candidates": [
+    "small-seed-effect-shrank",
+    "answer-free-steering-questions",
+    "steer-stalls-with-questions",
+    "run-diff-flags-dropped-questions",
+    "map-then-reuse-audit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting whether the model engages with each scaffold instruction: a forced-reasoning ritual showed zero engagement while a plan-file instruction was engaged in 17 of 20 runs; ablating the ritual moved cost within 2% with quality tied.",
+   "quote": "the forced-reasoning ritual counted zero everywhere while a plan-file instruction was engaged in 17 of 20 runs.",
+   "limits": "one measured case, 20 runs; 'tied' is metric-relative (a partial-credit diagnostic moved).",
+   "candidates": [
+    "review-peer-effort-tier-cost",
+    "one-paragraph-instruction-engaged-more",
+    "backbone-moved-pass-not-context-f1",
+    "contract-changed-only-underivable-rule",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the scored artifact is generated by the tuned prompt, build-to-build variance can dominate: three builds of an unchanged prompt spanned ~7 points against rescore noise near ±1.4, hiding every edit.",
+   "quote": "three builds of the same prompt spanned ~7 points against rescore noise near ±1.4 on the train mean",
+   "limits": "one climb, three builds; model and task not stated.",
+   "candidates": [
+    "contrastive-feedback-gain-within-noise",
+    "known-wrong-answers-calibrate-judge",
+    "hidden-code-moves-pass-not-adequacy",
+    "five-item-smoke-test-swung-widely",
+    "prompts-immutable-by-name"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hill-climb data isolation: each round a fresh analyzer subagent reads only train-split traces and proposes one change; the outer session sees only scores, so held-out cases cannot leak and transcripts do not pile up.",
+   "quote": "nothing from the held-out test set can leak into a proposed change, because the thing proposing changes never sees anything but train.",
+   "limits": null,
+   "candidates": [
+    "link-child-traces-by-named-id",
+    "content-by-reference-in-traces",
+    "session-split-frozen-label-hashes",
+    "protected-group-score-log",
+    "sealed-split-read-once"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before tuning, prove the mechanism is wired end to end through the eval's own path, then track how often it fires as its own column; a score that moves while engagement does not is probably noise.",
+   "quote": "A score that moved while the engagement rate didn't is probably noise or a harness artifact",
+   "limits": null,
+   "candidates": [
+    "act-marker-split",
+    "fifo-cap-after-peak-caused-fall",
+    "verdict-read-path-recorded",
+    "score-reviewer-by-human-response",
+    "rejection-sampling-self-improvement-scores"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an optimization loop stalls, stop changing content and bucket remaining failures by cause (artifact gap, grader, harness, structure, variance); only artifact gaps yield to another content round.",
+   "quote": "remaining failures increasingly come from the grader, the harness, the artifact's structure, or plain variance, and another content round can't move them.",
+   "limits": null,
+   "candidates": [
+    "interim-gain-vanished",
+    "forecast-then-admit-budget",
+    "steer-stalls-with-questions",
+    "stop-grader-fails-unconfirmed-criteria",
+    "objective-climbed-as-grader-agreement-fell"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Make an optimizer predict before it measures: each proposed change gets a point estimate and 80% interval on score and cost plus named falsifiers, checked against outcomes afterwards.",
+   "quote": "a point estimate and an 80% interval for every cell - on score AND cost - plus named falsifiers",
+   "limits": null,
+   "candidates": [
+    "agents-cannot-predict-own-cost",
+    "beta-interval-per-rate",
+    "tier-success-by-beta-shrinkage",
+    "split-repeats-before-diagnosis",
+    "triangular-token-cost-estimate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade acting agents on the end state of a disposable workspace (tests pass, diff touches only intended files, side effect exists) plus a no-op detector; transcript grading is the weakest signal.",
+   "quote": "plus a no-op detector (agent claimed success, workspace unchanged). Transcript-graded \"did it say the right things\" is the weakest signal for agents",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "staged-tool-state-replay",
+    "locations-with-intended-behavior",
+    "grade-replayed-tool-log",
+    "authorized-and-protected-target-oracle"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pairwise LLM judging should randomize A/B position per case, allow tie or both-bad, treat candidates as untrusted data, and judge every variant against frozen baseline outputs so win rate keeps its meaning.",
+   "quote": "never regenerate the reference, or \"win rate\" silently changes meaning between rounds.",
+   "limits": null,
+   "candidates": [
+    "pairwise-win-needs-both-orders",
+    "anchors-separate-judge-drift",
+    "three-grades-with-margin-monitor",
+    "distinguishing-inputs-pairwise-judge",
+    "judge-both-orders"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cross-session agent memory as a mounted directory of files edited with ordinary file tools, each mutation an immutable version for audit and rollback, preconditions for concurrent writers, no secrets since memories replay verbatim.",
+   "quote": "Every mutation to a memory produces an immutable **memory version** (`memver_...`), giving you an audit trail and point-in-time rollback/redact.",
+   "limits": null,
+   "candidates": [
+    "forked-review-agent",
+    "removed-memory-panel-left-injection",
+    "unique-match-edit-tool",
+    "verbatim-memory-matched-typed-pipeline",
+    "canonical-skill-directory-hash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Use sub-agents only when work splits into independent pieces: each gets a fresh context and only its report returns, keeping the coordinator's context small.",
+   "quote": "only each subagent's report comes back, so the coordinator's context stays small.",
+   "limits": null,
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "fresh-session-from-gathered-file",
+    "debug-from-runtime-facts",
+    "reset-context-to-break-fixation",
+    "one-unit-per-fresh-session"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For one-question-at-a-time agents, do not add checker, voter or re-check passes over the same answer, however much accuracy is stressed; each extra pass multiplies the cost of every answer.",
+   "quote": "This holds however strongly the request stresses accuracy; each extra pass multiplies the cost of every answer.",
+   "limits": null,
+   "candidates": [
+    "passing-rewrites-as-valid-alternatives",
+    "continuous-metrics-less-noisy",
+    "semantic-answer-cache",
+    "reader-answers-clustered-per-question",
+    "effort-multiplies-cost-on-easy-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each subagent a self-contained brief with paths, constraints and report format, since it sees none of the coordinator's conversation.",
+   "quote": "Subagents see none of the coordinator's conversation, so each task must carry the paths, constraints, and report format it needs.",
+   "limits": null,
+   "candidates": [
+    "unsourced-constraint-diff",
+    "share-full-traces-between-agents",
+    "editor-sees-only-plan-and-files",
+    "delegation-sufficiency-check",
+    "restartable-living-plan"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Outcome-driven sessions run an iterate-grade-revise loop: an independent-context grader scores each iteration on independently gradeable criteria and feeds gaps back, up to a max of iterations (default 3, max 20).",
+   "quote": "the grader scores each criterion independently, so vague criteria produce noisy loops.",
+   "limits": null,
+   "candidates": [
+    "stop-grader-fails-unconfirmed-criteria",
+    "test-loop-coverage-flat-after-ten",
+    "no-progress-circuit-breaker",
+    "sealed-eval-pack-regrade-apart",
+    "regenerate-to-grade-process"
+   ]
+  }
+ ]
+}

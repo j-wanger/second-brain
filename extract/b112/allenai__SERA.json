@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/allenai__SERA.md",
+ "in_scope": true,
+ "summary": "A repo study of SERA, a pipeline that generates and filters teacher-model SWE-agent trajectories from any repository, without real bugs or tests, to fine-tune small coding agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Test-free coding-trajectory generation in two rollouts: rollout one fixes a vague bug prompt about a sampled function; its fix steps become a synthetic PR issue; rollout two solves that issue from scratch.",
+   "quote": "Your task is to create a realistic PR that follows the format of the example PR in <demonstration_issue>.",
+   "limits": null,
+   "candidates": [
+    "vague-bug-prompt-from-call-graph",
+    "unverified-trajectories-still-teach",
+    "two-rollout-patch-recall",
+    "no-success-no-lesson",
+    "patch-selection-is-the-bottleneck"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Soft verification replaces unit tests: keep a rollout-two trajectory when its patch recalls at least a threshold fraction of rollout one's changed lines (1 is exact match, 0 is no verification).",
+   "quote": "# Soft verification threshold. 1 for hard-verify. 1 > r > 0 for soft-verify. 0 for no verify.",
+   "limits": null,
+   "candidates": [
+    "two-rollout-patch-recall",
+    "unverified-trajectories-still-teach",
+    "verification-threshold-no-sft-difference",
+    "minimise-patch-by-removal",
+    "decouple-tests-from-reference"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge checks that each generated fix actually addresses its prompt; trajectories judged bad, or not ending in submit, are dropped from training data.",
+   "quote": "Your task is to judge if the final fix is a valid fix aligning with <initial_prompt>.",
+   "limits": null,
+   "candidates": [
+    "recall-leak-survives-prompt",
+    "training-trajectory-quality-filter",
+    "spliced-expert-calls-below-baseline",
+    "renderer-dropped-tool-calls",
+    "diff-test-manifest-against-runner"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter agent fine-tuning trajectories by shape: drop those whose patch changes more than 40 lines or whose average tool-response length exceeds 600 tokens.",
+   "quote": "# Mark trajectories with average tool call response > TOOL_CALL_TOKEN_MAX for removal",
+   "limits": null,
+   "candidates": [
+    "training-trajectory-quality-filter",
+    "unverified-trajectories-still-teach",
+    "finetune-on-agent-trajectories",
+    "judge-distilled-from-execution-labels",
+    "synthetic-task-trajectories-lifted-32b"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fine-tuning a 32B model on 48000 synthetic GLM 4.6 trajectories gives 51.7% on SWE-Bench Verified at 32K context, reported as state of the art for that size.",
+   "quote": "48000 sample dataset of GLM 4.6 trajectories that result in SoTA 51.7% on SWE-Bench Verified at 32K context for 32B models.",
+   "limits": "none stated in the repo; details deferred to the technical report",
+   "candidates": [
+    "synthetic-task-trajectories-lifted-32b",
+    "few-hundred-trajectories-lifted-32b-agent",
+    "finetune-on-agent-trajectories",
+    "rejection-sampling-self-improvement-scores",
+    "soft-verified-repo-specialization"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent fine-tuning data must include the agent's real system prompt with tool definitions, and train loss only on assistant turns; the repo adds both in postprocessing because the trainer does neither (unmeasured).",
+   "quote": "Making sure that the model only trains on assistant turns (which we control using a train key we add in postprocessing)",
+   "limits": null,
+   "candidates": [
+    "event-stream-omits-system-prompt",
+    "retrieve-token-threshold",
+    "mix-agent-training-data",
+    "seed-fake-prior-turns",
+    "represent-prompt-data-for-the-model"
+   ]
+  }
+ ]
+}

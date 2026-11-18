@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/allenai__sera-cli.md",
+ "in_scope": true,
+ "summary": "A repo study of sera-cli, a translation proxy that lets Claude Code drive an open coding model fine-tuned on SWE-agent's tool schema, keeping the model inside its training distribution.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A model fine-tuned on one harness's tools can run in another harness through a two-way adapter that maps its tool calls out and maps history back, so it only ever sees its training tool vocabulary.",
+   "quote": "This is a translation proxy that enables Claude Code CLI to work with models fine-tuned on SWE-agent format (from swe-bench). It translates between:",
+   "limits": "unmeasured design rationale",
+   "candidates": [
+    "fine-tuned-agent-looped-on-tool-format",
+    "keep-own-reasoning-in-turn-history",
+    "tool-less-edit-subagent",
+    "agent-tool-payloads-shift",
+    "fine-tuned-small-localizer-near-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Map the fine-tuned model's tool calls to the host harness's tools, and reverse-map host tool calls in the conversation history back to the training tool names; the submit tool becomes end of turn.",
+   "quote": "This ensures the model sees consistent SWE-agent tool names in conversation history.",
+   "limits": null,
+   "candidates": [
+    "fine-tuned-agent-looped-on-tool-format",
+    "keep-own-reasoning-in-turn-history",
+    "training-trajectory-quality-filter",
+    "dropped-reasoning-broke-tool-format",
+    "headless-host-with-three-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite tool results into the training-time output format: strip harness-injected reminder blocks, convert line-number formatting, return edit snippets with 4 lines of context as in training.",
+   "quote": "Claude Code injects <system-reminder>...</system-reminder> blocks",
+   "limits": null,
+   "candidates": [
+    "strip-harness-injected-text-before-routing",
+    "answer-in-prose-then-convert",
+    "training-trajectory-quality-filter",
+    "one-finding-schema",
+    "reminder-into-model-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache each formatted tool result by tool-call id and replay historical results from the cache instead of re-deriving them from files that may have changed, keeping replayed history byte-stable.",
+   "quote": "# This allows us to reuse formatting for historical messages without re-reading files",
+   "limits": null,
+   "candidates": [
+    "record-activities-replay-orchestration",
+    "cleared-output-stated-unavailable",
+    "stubbing-stale-results-broke-cache",
+    "pseudonymize-private-values-in-requests",
+    "version-markers-in-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a context-overflow error, parse the token counts and retry once with max output tokens set to remaining space minus 100; below 1024 remaining tokens, return an in-band message telling the user to compact or clear.",
+   "quote": "# If fewer than 1024 tokens available, not enough for useful output",
+   "limits": null,
+   "candidates": [
+    "checkpoint-nudge-before-rollover",
+    "repair-before-scoring",
+    "compact-only-closed-history",
+    "summary-compaction-with-window-fallback",
+    "overflow-read-becomes-retry-notice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bridge training-environment artifacts at runtime rather than retraining: rewrite the training working-directory paths to the real CWD and re-wrap prior assistant text in think tags as in training.",
+   "quote": "The model was trained with /testbed/ as the working directory,",
+   "limits": null,
+   "candidates": [
+    "cwd-relative-rule-path-disables-rules",
+    "tag-untrusted-context-as-data",
+    "runtime-neutral-guard-core",
+    "seed-fake-prior-turns",
+    "rewrite-scratchpad-not-append"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep the system prompt to one generic line when the serving chat template injects tool definitions; tool instructions live in the tool descriptions (unmeasured).",
+   "quote": "The system prompt is kept minimal (\"You are a helpful assistant...\") since vLLM handles tool injection.",
+   "limits": null,
+   "candidates": [
+    "prefix-stable-template-cache-reuse",
+    "stable-prefix-for-cache",
+    "defer-tool-definitions-to-search",
+    "optimize-tool-descriptions-with-prompt",
+    "must-lists-to-plain-descriptions"
+   ]
+  }
+ ]
+}

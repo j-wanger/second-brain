@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/alphaXiv__agent-as-a-router-c4474ce1.md",
+ "in_scope": true,
+ "summary": "A repo study of an offline reproduction of Agent-as-a-Router, which routes coding tasks across 8 LLMs under a quality-cost tradeoff over cached task-by-model results; the OOD policy is a verify-and-escalate cascade.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On OOD176 (176 tasks, 8 models), a verify-and-escalate cascade reaches 73.30 AvgPerf and 15.9 cumulative regret at 0.85 Perf/$, versus always-Opus 63.64 / 43.7 / 0.33 and the oracle 78.98.",
+   "quote": "| Agent-as-a-Router | ACRouter (ours) | 49.98 | 205.5 | 3.79 | 176 | 73.30 | 15.9 | 0.85 | acrouter_unique_release_ood176 |",
+   "limits": "single replay over cached scores, no LLM re-run; replay stops on the hidden-test resolved label, so assumes a perfect verifier; cleaned matrix differs from paper snapshot",
+   "candidates": [
+    "router-ood-gain-from-grader-cascade",
+    "regret-against-per-task-oracle",
+    "recovery-router-beat-fixed-policies",
+    "verbatim-prefix-matches-by-model",
+    "flake-aware-culprit-search"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Static trained routers competitive in-distribution (about 46 to 47 AvgPerf) collapse out of distribution: TF-IDF+MLP 13.07, LogReg 28.98, RouteLLM-MF 32.95, below Random 40.34; online bandits reach 53.98 to 55.11.",
+   "quote": "| Static: Trained Policy | TF-IDF+MLP | 46.97 | 292.8 | 6.11 | 176 | 13.07 | 113.7 | 2.60 | old112_published_replay_plus_new64_router_or_modal:T2_TFIDF_MLP_metrics.json |",
+   "limits": "n=176; ID columns copied from a provided table; static-router halves come from different runs; Random is a mean over seeds 42-51",
+   "candidates": [
+    "router-beat-fixed-model-in-distribution",
+    "one-hop-static-reach-test-baseline",
+    "benchmark-signals-fail-on-real-outcomes",
+    "early-turn-router-lost-across-repos",
+    "implicit-reactions-taught-style"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify-and-escalate cascade: try cheap models in order, stop at the first verified pass, and escalate to the strongest model only when at least k=2 cheap attempts produced patches that apply but none resolved.",
+   "quote": "OOD uses the k=2 verify-and-escalate cascade with an explicit sandbox verifier: MiniMax -> Kimi -> GPT-5.4 -> GLM-5, then Opus only when at least two cheap attempts produce apply_ok.",
+   "limits": null,
+   "candidates": [
+    "router-ood-gain-from-grader-cascade",
+    "extra-attempts-displaced-correct-solutions",
+    "strong-signal-skip",
+    "submit-rate-far-above-resolve",
+    "cheap-tier-first-break-even"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On OOD176 the cascade escalated 29 times in 176 tasks, averaged 2.66 model attempts per task, and spent 86.72 USD in total, with 85.8% of final patches applying.",
+   "quote": "\"Escalations\": 29,",
+   "limits": "single replay on cached results; costs from a mirrored pricing table",
+   "candidates": [
+    "agents-over-modify-against-gold",
+    "single-strong-model-beat-router",
+    "pass-hat-k-estimator",
+    "equal-tests-four-times-cost",
+    "weight-tasks-not-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a model router by cost-aware regret: per-task reward is resolved minus 0.1 times USD cost, regret is the gap to the best model's reward; report pass rate, regret, total cost and Perf/$ together.",
+   "quote": "lesson: \"Report AvgPerf, cumulative regret, total cost, and Perf/USD together.\"",
+   "limits": null,
+   "candidates": [
+    "regret-against-per-task-oracle",
+    "lambda-cost-knob",
+    "hint-regret-task-curriculum",
+    "score-check-by-pass-rate-gap",
+    "cost-blended-model-bandit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In-distribution routing by a hierarchical group-to-model map: best model per task group at the finest level with at least 50 samples, scores shrunk toward the global model mean (weight 500), falling back to coarser groups.",
+   "quote": "shrink: float = 500.0,",
+   "limits": null,
+   "candidates": [
+    "tier-success-by-beta-shrinkage",
+    "router-beat-fixed-model-in-distribution",
+    "flaky-tests-fail-in-groups",
+    "regret-against-per-task-oracle",
+    "group-samples-by-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 2919-task in-distribution test split, the hierarchical routing policy reaches 50.14 AvgPerf and 202.0 cumulative regret at 22.31 USD, versus 47.5 and 278.1 for per-dimension voter selection.",
+   "quote": "\"CumReg\": 278.1,",
+   "limits": "one split; tuning data differ (train+val vs val); voter run has 196 missing scores vs 1; voter run cheaper (12.9 vs 22.31 USD); not like-for-like",
+   "candidates": [
+    "regret-against-per-task-oracle",
+    "router-beat-fixed-model-in-distribution",
+    "unregularized-search-overfit-evolve-set",
+    "explore-then-commit-edits",
+    "flake-aware-culprit-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM router keeps memory of per-dimension per-model quality scores, updated from zero-cost local feedback (syntax check, up to 5 prompt-visible tests) rather than ground truth, with one router call per task.",
+   "quote": "- Memory: {dimension: {model: [quality_scores]}} accumulates over time",
+   "limits": null,
+   "candidates": [
+    "router-gained-from-past-pass-rates",
+    "judge-accuracy-band-similar-results",
+    "judge-memory-content-not-format",
+    "data-checked-from-code-visuals-by-judge",
+    "router-beat-fixed-model-in-distribution"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent-readable research index: a root manifest that lets an agent judge relevance before loading deeper files, compact claims bound to evidence files, and rejected design paths kept with lessons (unmeasured).",
+   "quote": "This root manifest lets an agent decide whether the ACRouter artifact is",
+   "limits": null,
+   "candidates": [
+    "repo-config-allowlisted-keys",
+    "claim-strength-capped-by-cited-evidence",
+    "tier-claim-strength-by-coverage",
+    "refuse-symlinked-mount-roots",
+    "validation-pass-rejected-half-of-candidates"
+   ]
+  }
+ ]
+}

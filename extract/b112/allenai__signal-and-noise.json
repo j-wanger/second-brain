@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/allenai__signal-and-noise.md",
+ "in_scope": true,
+ "summary": "A repo study of AI2's signal-and-noise code, which scores LM benchmarks by signal-to-noise ratio (model separation versus checkpoint jitter) and tests interventions that raise it.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge an eval by its signal-to-noise ratio before trusting it: how far apart it puts different models, divided by how much one model's score jitters across neighbouring checkpoints.",
+   "quote": "Our work studies the ratio between *signal*, a benchmark's ability to separate models; and *noise*, a benchmark's sensitivity to random variability during training steps.",
+   "limits": null,
+   "candidates": [
+    "continuous-metrics-less-noisy",
+    "judge-eval-by-signal-to-noise",
+    "snr-predicts-decision-accuracy",
+    "high-snr-subsets-decide-better",
+    "alternate-comparable-models-per-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute SNR as (max pairwise score gap across models / mean score) divided by (standard deviation of one model's checkpoint scores / their mean).",
+   "quote": "dispersion = np.max([np.abs(mj - mk) for mj in signal_scores for mk in signal_scores])",
+   "limits": null,
+   "candidates": [
+    "seed-noise-flipped-conclusions",
+    "judge-eval-by-signal-to-noise",
+    "ten-run-spread-coding-agent",
+    "benchmark-saturation-index",
+    "retrieval-coverage-curve-and-redundancy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decision accuracy: the fraction of model pairs whose ordering on a cheap small-scale run agrees with their ordering at the target scale.",
+   "quote": "def decision_acc_fast(scores_small: np.ndarray, scores_target: np.ndarray) -> float:",
+   "limits": null,
+   "candidates": [
+    "decision-accuracy-pair-order",
+    "snr-predicts-decision-accuracy",
+    "analytic-accuracy-interval",
+    "typed-decision-leaderboard-cost-gap",
+    "strong-model-writes-frozen-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate eval noise from the tail of one training run: the final 30 checkpoints for large models, the final 5 checkpoints per data mix for small ones.",
+   "quote": "noise = list(noise_df.sort_values(\"step\")[\"primary_score\"])[-30:]",
+   "limits": null,
+   "candidates": [
+    "snr-predicts-decision-accuracy",
+    "mix-agent-training-data",
+    "merge-config-winners-within-seed-noise",
+    "continuous-metrics-less-noisy",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Benchmarks differ widely in how well small-scale results predict rankings: decision accuracy at 150M ranges from 40% (gsm_symbolic_p2) to 93% (arc_easy); 13B SNR ranges from 37.8 (openbookqa) to 242.1 (hellaswag).",
+   "quote": "| gsm_symbolic_p2     | 40%      | 61%      | 43%      | 62.9%   | 74.7%   | 4.4  | 4.8  | 3.7  | 8.6   | 17.9 | 50.8  | 14.9 |",
+   "limits": "example output of a script, not a headline result; decision accuracy targets a 1B model; no SNR-to-decision-accuracy correlation readable in this clone",
+   "candidates": [
+    "snr-predicts-decision-accuracy",
+    "well-formed-but-wrong-on-easy-controls",
+    "high-snr-subsets-decide-better",
+    "irt-ranked-benchmarks-by-guessing",
+    "harness-swap-moved-scores-secondhand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Raise a benchmark's SNR by keeping only its high-SNR subtasks, pinning the chosen subtask list in config.",
+   "quote": "# Created from SNR subtask analysis",
+   "limits": null,
+   "candidates": [
+    "high-snr-subsets-decide-better",
+    "low-snr-subtasks-hold-label-errors",
+    "continuous-metric-raises-snr",
+    "seed-noise-flipped-conclusions",
+    "hundred-anchor-items-two-percent-error"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM-generated QA benchmark construction is cheap: each generation command with gpt-4o-mini yields about 1.6K questions for about $0.50 (4M generated tokens), 33K questions in total.",
+   "quote": "# Command for AutoBench KnowledgeQA (each produces ~1.6K questions for ~$0.50 or 4M generated tokens):",
+   "limits": "approximate figures; question quality not measured",
+   "candidates": [
+    "generous-judge-passed-vague-answers",
+    "exploration-dominated-solver-tokens",
+    "confined-llm-bugs-valid-and-cheap",
+    "file-search-agent-locomo-74",
+    "architect-editor-split-raised-edit-scores"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-as-judge answer grading with explicit leniency rules (format-insensitive, broader entity accepted, any of several answers) and a short reason before a true/false verdict (unmeasured).",
+   "quote": "You should output a short and succinct reasoning for the your correctness prediction.",
+   "limits": null,
+   "candidates": [
+    "rule-judge-flagged-compliant-answers",
+    "strict-parse-typed-error-fallback",
+    "better-contract-over-more-reasoning",
+    "generous-judge-passed-vague-answers",
+    "lenient-matchers-passed-empty-answers"
+   ]
+  }
+ ]
+}
