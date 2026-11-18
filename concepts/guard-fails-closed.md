@@ -97,6 +97,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/anthropics__sandbox-runtime.md: an empty, unreadable or invalid settings file stops srt instead of falling back to defaults, which would silently drop the file's deny and credential rules (unmeasured)
 - sources/repos/bubbleptr__awesome-pi.md: a model-judge tool-call guard defaults to fail-open: on judge failure it falls back to built-in rules, adding no hold where none hits; judging is capped at 500 requests per session (the case to avoid, unmeasured)
 - bound: sources/repos/clirimajeti__codemyrules.md: a lint feedback loop, not a safety guard, treats a missing, crashing or over-budget linter as clean so it never blocks, with one note line (unmeasured)
+- sources/repos/continuedev__continue.md: the spec says headless mode, where no one can answer, exits on ask tools, but the code allows every tool there; read-only plan mode also allows Bash (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -286,3 +287,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b115: check-resumed-session-artifact (technique) attached from the uv repo study; statement unchanged
 - 2026-11-17 b117: refined with the awesome-pi repo study; statement unchanged
 - 2026-11-17 b119: bound line from the codemyrules repo study; signed-off statement unchanged
+- 2026-11-17 b120: no-checks-is-not-green (technique) attached from the claudeflow repo study; statement unchanged
+- 2026-11-17 b120: refined with the Continue repo study; statement unchanged

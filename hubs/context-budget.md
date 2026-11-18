@@ -15,6 +15,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - extension-placement-sets-its-reach
 - generation-unit-size-matters
 - injection-cap-depends-on-channel
+- instruction-position-in-long-prompt
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - learn-the-context-policy

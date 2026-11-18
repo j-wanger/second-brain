@@ -137,3 +137,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-17 f-b108: PCE line narrowed to the host mapping and sealed package indexes (verifier b108, log 15450): the eval.sh deletion is strip-gold-tests-from-analysis-copy's statement, now a Sources line there; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the PCE line removed; f-b108 narrowed it (verifier b108, log 15450), and a parallel-lane merge restored the old line beside the new one; statement unchanged
 - 2026-11-17 b117: refined with the c-CRAB dataset repo; statement unchanged
+- 2026-11-17 b120: purge-future-refs-from-task-clone (technique) attached from the CooperBench repo study; statement unchanged

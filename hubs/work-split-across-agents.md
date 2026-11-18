@@ -17,6 +17,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 - merge-gate-placement-by-merge-rate
 - parallel-tasks-collide-in-shared-files
 - recheck-staleness-under-the-claim
+- shared-work-view-carries-coordination
 
 ## Also relevant
 - delegation-never-raises-authority

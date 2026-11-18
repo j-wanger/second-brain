@@ -132,3 +132,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 f-b109: compaction-integrity project-page line removed (verifier b109, log 15549): a schematic of the failure already held from the same study (compaction-dropped-rule-agent-deleted-mail); statement unchanged
+- 2026-11-17 b120: resume-skips-initial-prompt (technique) attached from the Continue repo study; statement unchanged

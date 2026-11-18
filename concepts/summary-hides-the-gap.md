@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: tool-output-states-its-limits, type: overlaps, why: "shared: text that hides its own incompleteness is taken as complete; differs: that one is a tool's returned text stating caps, this one a summary standing in for dropped context"}
 ---
-Applied to shortened context: in one study LLM summaries drew fewer re-reads of opened files than dropping content, which the authors read as the summary satisfying the agent (untested). Pointers and exact excerpts over prose is inferred.
+Applied to shortened context: in one study LLM summaries drew fewer re-reads of opened files than dropping content, which the authors read as the summary satisfying the agent (untested). Pointers and exact excerpts over prose had one small replay's support.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2609-26779.md: CliffCompaction's authors read fewer re-reads under LLM summaries as the summary satisfying the agent; the note applies it to briefs and handoffs: paths and exact commands to re-run, not prose summaries of file contents (inferred)
@@ -20,3 +20,5 @@ Applied to shortened context: in one study LLM summaries drew fewer re-reads of 
 - 2026-11-17 b101: patch-cuts-point-to-the-rest (technique) attached from the OpenHands extensions repo; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands extensions PR reviewer; statement unchanged
 - 2026-11-17 f-b101: patch-cuts-point-to-the-rest detached and the OpenHands extensions Implementations line removed (logs 14538, 14539): the line restated that technique, which belongs on tool-output-states-its-limits; one outcome per item (verifier b101, log 14539); statement unchanged
+- 2026-11-17 b120: generic-compaction-forced-re-exploration (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: statement reworded: 'is inferred' became support from one small replay, as generic-compaction-forced-re-exploration measured file:line quoting raising re-explore coverage

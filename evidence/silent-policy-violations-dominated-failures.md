@@ -9,6 +9,8 @@ On tau2-bench airline with gpt-4o-mini, 78% of failures were silent policy viola
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-07405.md: Reason Less, Verify More; one domain, one budget model
+- sources/repos/cvikasreddy__reason-less-verify-more-code.md: README states the same 78% for a budget agent's observed failures
 
 ## History
 - 2026-11-16 b33: created from Reason Less, Verify More
+- 2026-11-17 b120: Sources line from the Reason Less, Verify More code repo; statement unchanged

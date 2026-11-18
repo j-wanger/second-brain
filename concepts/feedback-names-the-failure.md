@@ -171,3 +171,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the UTGenDebug repo; statement unchanged
 - 2026-11-17 f-b109: ChatUniTest umbrella-repo line removed (verifier b109, log 15497): the chatunitest-core line holds the same generate-verify-fix loop; statement unchanged
+- 2026-11-17 b120: call-agent-only-on-test-failure (technique) attached from the Commit0 repo study; statement unchanged

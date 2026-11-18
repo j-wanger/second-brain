@@ -178,3 +178,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
 - 2026-11-17 b116: replay-recorded-calls-on-rerun (technique) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b119: refined with the context-files-coding-agents repo study; statement unchanged
+- 2026-11-17 b120: non-streaming-upstream-fixed-tool-calls (evidence+) attached from the CooperBench repo study; statement unchanged

@@ -15,3 +15,5 @@ When agents coordinate, any of them can vanish mid-task through context overflow
 
 ## History
 - 2026-11-17 b92: created from the mcp_agent_mail_rust repo study; no idea states that multi-agent coordination must survive any agent's death
+- 2026-11-17 b120: peer-liveness-by-expiring-key (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: dead-peer-waits-and-false-sends (evidence+) attached from the CooperBench repo study; statement unchanged

@@ -127,3 +127,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b115: human-intent-apart-from-rebuildable-index (technique) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b115: refined with the divan repo study; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
+- 2026-11-17 b120: task-store-mirrored-read-only (technique) attached from the CooperBench repo study; statement unchanged

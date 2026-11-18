@@ -87,6 +87,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/algorithmicsuperintelligence__openevolve.md: edit scope is enforced in code, not only the prompt: edits outside the marked evolvable regions are reverted, and a child whose markers changed or whose edits were all outside is rejected (unmeasured)
 - sources/repos/championswimmer__pi-subagent-manager.md: the project's own notes say prompt bans on mutation and tool allowlists only mitigate when bash is unrestricted; tool policies are not a sandbox (unmeasured)
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor is told in its prompt not to modify llm_config, since such changes caused broad, hard-to-diagnose regressions; as read, the rule is prompt text (unmeasured)
+- sources/repos/cvikasreddy__reason-less-verify-more-code.md: with policy-permissive write tools, forbidden but well-formed writes leave silent wrong state no tool error or self-report exposes, so policy is checked by code before each write
+- bound: sources/repos/cvikasreddy__reason-less-verify-more-code.md: the README states gates add little where tools already enforce their own preconditions, per a self-enforcing retail domain and BFCL
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -234,3 +236,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 b118: second line from the AHE repo study; statement unchanged
 - 2026-11-17 f-b111: OpenEvolve line moved to a Sources line on protected-regions-in-evolved-text (verifier b111, log 15825): the marked-region technique it carries out is that evidence item; signed-off statement unchanged
+- 2026-11-17 b120: refined with the Reason Less, Verify More code repo (two lines, one a bound); statement unchanged
+- 2026-11-17 b120: bound line from the Reason Less, Verify More code repo
+- 2026-11-17 b120: gates-helped-frontier-model (evidence+) attached from the Reason Less, Verify More code repo; statement unchanged
+- 2026-11-17 b120: pure-predicate-gates-before-tool-calls (technique) attached from the Reason Less, Verify More code repo; statement unchanged

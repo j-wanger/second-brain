@@ -54,6 +54,8 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/anthropics__skills.md: node_mcp_server_v2.md caps responses at 25,000 characters by returning fewer items with next_offset pointing at the first item left out, never by cutting text (unmeasured)
 - sources/repos/apple__container.md: a misnamed subcommand prints a service-down error, so the skill tells the agent to check the name before restarting anything and trust that error only when status agrees (unmeasured)
 - sources/repos/championswimmer__pi-subagent-manager.md: a child's output shown to the parent is cut at 16000 characters with an outputTruncated flag, and the rest is read in 8000-character pages by offset (unmeasured)
+- sources/repos/commit-0__commit0.md: the agent silently skips any target file over 1500 lines; only the docs state the cap, so a run never says what it left unattempted (the case to avoid)
+- sources/repos/cooperbench__CooperBench.md: command output of 10000 characters or more is cut to its first and last 5000 with an elided-character count and a warning (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -113,3 +115,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 f-b109: smell-check evidence-rank line removed (verifier b109, log 15543): the earlier smell-check note's line already records the evidence rank; statement unchanged
 - 2026-11-17 b116: refusal-apart-from-unknown-outcome (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
+- 2026-11-17 b120: refined with the Commit0 repo study; statement unchanged
+- 2026-11-17 b120: second line, from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: dead-peer-waits-and-false-sends (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: send-to-departed-peer-fails (technique) attached from the CooperBench repo study; statement unchanged

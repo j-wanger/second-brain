@@ -31,3 +31,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 b101: refined with the agent-orchestrator chat queue; statement unchanged
 - 2026-11-17 f-b97: steer-or-queue-never-drop detached (verifier b97, log 14120): mid-turn steering is the opposite of this idea; it now sits on busy-agent-input-steered-or-queued, with a contrasts relation; statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
+- 2026-11-17 b120: blocking-inbox-tool (technique) attached from the CooperBench repo study; statement unchanged

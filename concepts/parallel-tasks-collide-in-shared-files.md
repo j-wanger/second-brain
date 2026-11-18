@@ -109,3 +109,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b91: Implementations line from claude_code_agent_farm
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
+- 2026-11-17 b120: gold-patches-conflict-on-merge (evidence+) attached from the CooperBench repo study; statement unchanged
