@@ -2,7 +2,7 @@
 name: Pin each session to resolved revisions of its skills and memory
 kind: technique
 attached_to:
-  - {to: pin-installed-agent-tooling, as: technique}
+  - {to: record-harness-version, as: technique}
 ---
 Store managed skills and memory as immutable revisions, and have each session record the resolved revision ID and content digest, never a moving channel such as latest, so restores are reproducible and later edits do not change a running session.
 
@@ -11,3 +11,4 @@ Store managed skills and memory as immutable revisions, and have each session re
 
 ## History
 - 2026-11-18 b146: created from the Open-Inspect repo study
+- 2026-11-18 f-b146: reattached from pin-installed-agent-tooling to record-harness-version (verifier b146, log 19592): the source pins revisions for reproducible restores, not for registry supply-chain safety

@@ -12,8 +12,8 @@ Before a compaction summary replaces the history, check it for what it lost: a r
 
 ## Implementations
 - sources/repos/harbor-framework__harbor.md: Terminus-2 compacts in three steps, summary, gap questions from a fresh-context subagent, answers from a full-context subagent (unmeasured)
-- sources/repos/narumiruna__pi-extensions.md: a compaction design note: persist the exact replacement history, rebuild policy context from current state, bound every retained channel, and do not infer losslessness from exact persistence (unmeasured)
 
 ## History
 - 2026-11-17 f-b130: created (verifier b130, log 17953): the log's store_gap said no idea covers checking a compaction summary for what it lost, so the outcome is new; compaction-gap-questions moved here from persist-state-before-context-loss
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
+- 2026-11-18 f-b143: narumiruna__pi-extensions line moved to persist-state-before-context-loss (verifier b143, log 19392): the source gives no gap check by a history-less reader; its rules are about persisting state

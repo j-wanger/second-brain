@@ -16,6 +16,7 @@ Clearing old tool results from the context is the lightest form of compaction.
 - sources/repos/google-gemini__gemini-cli.md: toolOutputMaskingService.ts protects the newest 50000 tool tokens, and once 30000 prunable tokens build up behind them writes older outputs to files, keeping a 250-character head and tail and the path
 - sources/repos/kayba-ai__agentic-context-engine.md: recursive_agent.py microcompact replaces all but the 3 most recent tool results with a re-inspect placeholder, and model summary runs only if nothing was cleared
 - sources/repos/kenneth-ge__opencode-context-engineering.md: compaction.ts, the same OpenCode prune: skip the last 2 user turns, protect the newest 40,000 tokens of tool output and skill outputs, prune only if over 20,000 tokens are freed
+- sources/repos/openai__openai-agents-python.md: src/agents/extensions/tool_output_trimmer.py: tool outputs older than the last 2 user turns and over 500 characters become a labelled 200-character preview (unmeasured)
 
 ## History
 - 2026-11-16 b58: created from Anthropic's context engineering post
@@ -27,3 +28,4 @@ Clearing old tool results from the context is the lightest form of compaction.
 - 2026-11-17 b129: Sources line from the Gemini CLI repo study; statement unchanged
 - 2026-11-17 b134: Sources line from the Agentic Context Engine repo study
 - 2026-11-18 b135: Sources line from the opencode-context-engineering repo study; statement unchanged
+- 2026-11-18 f-b146: Sources line from the OpenAI Agents SDK repo study, moved from the dropped rival trim-old-tool-outputs-to-labeled-preview (verifier b146, log 19638); statement unchanged

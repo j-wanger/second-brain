@@ -76,7 +76,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/nolabs-ai__nono.md: a draft audit-log design records which enforcement sources were live, so an operator can tell nothing happened from could not see (draft, unmeasured)
 - sources/repos/open-compass__AgentCompass.md: infrastructure, quota and judge failures are FATAL and void the task's score, timeouts and turn limits are ERROR and still scored, and a missing observation is never filled with false or 0 (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: avg@k exists only when all k attempts are valid, and pass@k is 0 only once all k are valid and false (unmeasured)
-- sources/repos/open-compass__AgentCompass.md: a failed or malformed answer-judge response is FATAL, not a wrong answer, and the judge has a third grade for incomplete, repetitive or refused answers (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -228,3 +227,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b145: second line from the AgentCompass repo study; statement unchanged
 - 2026-11-18 b145: third line from the AgentCompass repo study; statement unchanged
+- 2026-11-18 f-b145: open-compass__AgentCompass line removed (verifier b145, log 19581): the judge-failure-is-FATAL rule is already in the first AgentCompass line, and a grade for incomplete or refused answers labels invalid answers, not an unsettled case

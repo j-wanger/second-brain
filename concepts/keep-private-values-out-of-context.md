@@ -48,7 +48,6 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/eunomia-bpf__agentsight.md: trace analysis picks the source and privacy mode that answer the question with the least private data, reports sensitive access as a class and path pattern, and hands findings between skills without raw data (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: a code-mode proxy would inject credentials at dispatch so generated code never sees them, but the design review found they would land in session.jsonl and the milestone was dropped (the case to avoid, unmeasured)
 - sources/repos/mozilla__bugbug.md: Hackbot treats the agent container as least trusted: it holds no durable credential, a loopback broker keeps the keys and exposes only read servers, and every write goes through recorded actions (unmeasured)
-- sources/repos/nolabs-ai__nono.md: the sandboxed credential variable holds a per-session phantom token that also authenticates the child to the proxy and is never accepted upstream; the proxy swaps in the real secret (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -123,3 +122,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 b141: redact-before-truncate (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 b144: refined with the nono repo; credentials-held-by-proxy is at its body cap; statement unchanged
+- 2026-11-18 f-b144: nolabs-ai__nono line removed (verifier b144, log 19510): the b63 nono note line already holds the proxy swapping a placeholder for the real key; a paper and its own repo, or a second study of one repository, is not a second source

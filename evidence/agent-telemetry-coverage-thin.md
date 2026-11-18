@@ -1,5 +1,5 @@
 ---
-name: Agent-level telemetry is thin across instrumented libraries
+name: Reference scenarios show little agent-level telemetry
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
@@ -11,3 +11,4 @@ In conformance runs of reference scenarios against mock servers, memory spans ca
 
 ## History
 - 2026-11-18 b146: created from the OpenTelemetry GenAI semantic conventions repo study
+- 2026-11-18 f-b146: renamed to the reference-scenario scope (verifier b146, log 19617): the old name asserted a library-wide claim the source's own limit rules out; the evidence+ attach to check-the-scoring-instrument is left for the owner

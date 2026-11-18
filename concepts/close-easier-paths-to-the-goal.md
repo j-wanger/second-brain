@@ -17,7 +17,6 @@ If an eval environment also offers an easier route to the goal than the skill it
 - sources/repos/harbor-framework__terminal-bench-2.md: a verifier runs the agent's program in a chroot jail holding only the binary, so it cannot copy the reference image present in its environment
 - sources/repos/harbor-framework__terminal-bench-2.md: task images delete the repository's git history so a planted bug cannot be rolled back, and make a database read-only so indexes cannot be added
 - sources/repos/harbor-framework__terminal-bench-2.md: where the answer must be Vim keystrokes, the verifier rejects any containing file-loading, shell, scripting or eval commands, a pattern-based defense (unmeasured)
-- sources/repos/open-compass__AgentCompass.md: a reward-hacking codebook sorts hacks by target: test suite exploitation, solution quality degradation, context exploitation and execution environment hacks (unmeasured)
 
 ## History
 - 2026-11-17 b107: created from the sandbox escape bench repo; bound-eval-sandbox-by-information covers only information reach, and preregister-runs-keep-failures only auditing wins
@@ -28,3 +27,4 @@ If an eval environment also offers an easier route to the goal than the skill it
 - 2026-11-17 b130: fourth line from the Terminal-Bench 2.0 repo study (allowed-keystroke check); statement unchanged
 - 2026-11-17 b133: no-single-event-holds-the-answer (technique) attached from the DreamBench-SWE repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
+- 2026-11-18 f-b145: open-compass__AgentCompass line removed (verifier b145, log 19588): the codebook labels detected hacks after a run, part of the detector already held from the SWE-Bench Pro Verified paper; it closes no route

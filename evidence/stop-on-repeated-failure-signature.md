@@ -11,8 +11,8 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - notes/items/gh-nicobailon-pi-subagents.md: the watchdog declares a stalemate after three identical warnings in a row and ends the turn
 - notes/items/arxiv-org-abs-2402-13521.md: the repair loop stops when the same failing test set repeats twice, with a cap of 5 tries; no blocked report
 - sources/repos/AlexITC__expense-tracker.md: extraction retry injects the failure as a correction section, at most 3 attempts, and stops early when the same failure repeats; it keeps the best result rather than reporting blocked
-- sources/repos/nicobailon__pi-subagents.md: watchdog stalemateRepeats 3
 - sources/repos/nju-websoft__PairCoder.md: static-analysis fix loop stops on a repeated error; no blocked report
+- sources/repos/navels__neal.md: stops after 3 blocking rounds
 
 ## History
 - 2026-11-16 b14: created from Taskmaster
@@ -21,3 +21,5 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-18 b144: Sources line from the pi-subagents repo
 - 2026-11-18 b144: Sources line from the PairCoder repo
+- 2026-11-18 f-b144: nicobailon__pi-subagents line removed (verifier b144, log 19445): the note line already records the watchdog's stalemate after three identical warnings; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-18 f-b143: Sources line from the neal repo study, moved from the dropped rival reopened-finding-blocks-run (verifier b143, log 19406); statement unchanged

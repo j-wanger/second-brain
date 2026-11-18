@@ -1,5 +1,6 @@
 ---
 name: Trim old tool outputs to a labelled preview
+status: dropped
 kind: technique
 attached_to:
   - {to: keep-loaded-context-small, as: technique}
@@ -11,3 +12,4 @@ Before each model call, replace tool outputs older than the last 2 user turns an
 
 ## History
 - 2026-11-18 b146: created from the OpenAI Agents SDK repo study
+- 2026-11-18 f-b146: dropped as a rival of clear-old-tool-results, which was checked and already holds placeholder and head-and-tail variants; Sources line moved there (verifier b146, log 19638)

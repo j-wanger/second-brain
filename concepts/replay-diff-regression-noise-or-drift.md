@@ -13,9 +13,11 @@ When replaying recorded agent runs to catch regressions, tell a true regression 
 - notes/items/gh-lloydjf-ratchet.md: Ratchet replays each contested pair once more with the unchanged parent skill to catch noise, and runs a web search for whether a world fact moved before a difference counts (unmeasured)
 - notes/items/arxiv-org-abs-2607-09996.md: Who&When Pro replays a run's recorded prefix from a content-addressed tool cache, since re-running from scratch drifts before the point of interest and adds label noise (authors' statement, unmeasured)
 - sources/repos/Intelligent-CAT-Lab__Agent-Planner.md: LivePlan's inspection guide sorts each run the advisor broke into misleading guidance, run randomness, guidance not acted on, or a vanilla pass by chance (unmeasured)
+- sources/repos/openai__openai-agents-python.md: a runtime-probe skill requires at least one known-good control case, such as the main branch or the same request without the suspected option, for a suspected regression (unmeasured)
 
 ## History
 - 2026-11-17 f-b68: created (verifier b68, missed items at log 10598): b68's store_gap said no idea covers separating a regression from a changed world fact when replaying recorded runs, which makes the outcome new
 - 2026-11-17 b79: refined with Who&When Pro; statement unchanged
 - 2026-11-17 b96: refined with the LivePlan repo; statement unchanged
 - 2026-11-17 b133: refusal-shaped-failure-not-drift (technique) attached from the config-drift-checker repo study; statement unchanged
+- 2026-11-18 f-b146: Implementations line from the OpenAI Agents SDK repo study, the known-good control of extraction item 35 (verifier b146, missed); statement unchanged

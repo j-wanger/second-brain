@@ -87,7 +87,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the MAST taxonomy counts weak verification, a verifier that exists but covers only some essential aspects, as its own failure, apart from missing verification (unmeasured)
 - sources/repos/navels__neal.md: neal runs coder and reviewer on different vendors so a second model's blind spots check the first; the coder restarts fresh per scope while the reviewer keeps its context (unmeasured)
 - sources/repos/nirecom__agents.md: one provider's model drafts the plan and another provider's model reviews it turn by turn until both agree, with a same-provider reviewer as visible fallback (unmeasured)
-- sources/repos/nizos__tdd-guard.md: the docs call the smallest judge model fast but unreliable and the largest best but slowest, defaulting to a mid-tier model (unmeasured)
 - sources/repos/obra__superpowers.md: a session-data export runs a scrub agent, then an audit agent whose only job is finding what the scrub missed, repeated until clean, then a human review gate (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: one fixed judge scores every model under test, and a model never judges itself, which the docs call neither fair nor comparable (unmeasured)
 - sources/repos/openai__openai-agents-python.md: behaviour changes go to an independent reviewer agent with no inherited implementer conversation and no hinted findings, capped at six reviewed revisions, then two after handoff feedback (unmeasured)
@@ -303,3 +302,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 f-b144: nizos__tdd-guard line removed (verifier b144, log 19497): a speed/reliability label for choosing the judge model, unmeasured, shows neither a judge apart from the maker nor a measured checker

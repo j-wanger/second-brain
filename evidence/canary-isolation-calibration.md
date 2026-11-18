@@ -8,8 +8,8 @@ Before every eval, the agent in each arm must quote a random line only its own s
 
 ## Sources
 - notes/items/gh-nicobailon-skill-diet.md: calibrate() in eval.mjs, three runs; with a pinned model, the served model must match
-- sources/repos/nicobailon__skill-diet.md: eval.mjs and README; a third calibration run must execute a shell command, and a broken adapter stops the eval
 
 ## History
 - 2026-11-16 b37: created from skill-diet
 - 2026-11-18 b144: Sources line from the skill-diet repo
+- 2026-11-18 f-b144: nicobailon__skill-diet line removed (verifier b144, log 19454): the b37 skill-diet note line already cites calibrate() in eval.mjs; a paper and its own repo, or a second study of one repository, is not a second source

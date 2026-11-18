@@ -3,6 +3,7 @@ name: A shipped session-log reader went stale as log formats changed
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 A session-log reader shipped with an eval tool went stale as agent log formats changed: it missed calls made inside code-mode scripts and undercounted one agent's errors by a third; agents reading the current logs got both right.
 
@@ -11,3 +12,4 @@ A session-log reader shipped with an eval tool went stale as agent log formats c
 
 ## History
 - 2026-11-18 b144: created from the skill-diet repo
+- 2026-11-18 f-b144: also attached as evidence- to keep-loaded-context-small (verifier b144, missed at log 19455): the same repository's earlier technique scripts-summarize-logs-for-agent had scripts read logs for the agent; the README now says shipped readers go stale and the agent reads its own logs

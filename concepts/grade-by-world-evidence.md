@@ -116,7 +116,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/letta-ai__letta-code.md: a context-repair skill forbids launching paid evaluations automatically and states that an offline structural check does not prove a model's behaviour improved (unmeasured)
 - sources/repos/nanocoai__nanoclaw.md: the agent may report an account connected only after a credentialed request succeeds, must not invent an authorization link, and is told a bare 403 does not say which layer denied it (unmeasured)
 - sources/repos/narumiruna__pi-extensions.md: a delegation skill says a writer subagent's statements about edits and tests are claims, not proof; the main agent inspects the actual diff and runs the checks itself (unmeasured)
-- sources/repos/nicobailon__pi-subagents.md: VISION.md: a child saying it is done is not completion; completion needs outputs, changed files, validation results or an explicit blocked state, and unproven behavior fails closed (unmeasured)
 - sources/repos/nirecom__agents.md: a model-written progress file given to a reviewer is headed as the model's own record, not evidence; the reviewer checks it against the actions, never the reverse (unmeasured)
 - sources/repos/obra__superpowers.md: a task-closing script runs the test command and appends the completion line to the progress ledger only if it succeeded, so a failing command records nothing (unmeasured)
 - sources/repos/obra__superpowers.md: a subagent reported a provider integration working on status 200 while the responses named another provider's model; the call succeeded but did not show the configured outcome (the case to avoid)
@@ -337,3 +336,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b145: second line from the superpowers repo study; statement unchanged
+- 2026-11-18 f-b144: nicobailon__pi-subagents line removed (verifier b144, log 19446): the idea already holds this repository's expected-edits rule and its graded-acceptance-levels technique; a paper and its own repo, or a second study of one repository, is not a second source

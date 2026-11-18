@@ -1,5 +1,6 @@
 ---
 name: A mid-tier nested controller measured about half the cost
+status: dropped
 kind: finding
 attached_to:
   - {to: small-model-for-narrow-helpers, as: evidence+}
@@ -11,3 +12,4 @@ Running the orchestrating controller one layer down, as a nested subagent on a m
 
 ## History
 - 2026-11-18 b145: created from the superpowers repo study
+- 2026-11-18 f-b145: dropped (verifier b145, log 19528): the controller is the main orchestrating agent, not a narrow helper, and a cost-only result with no quality result cannot show little loss; no idea it supports

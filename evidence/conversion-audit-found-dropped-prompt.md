@@ -8,8 +8,8 @@ A manual audit comparing each converted trajectory dataset with three similar on
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-24702.md: the repo's cross-dataset consistency audit
-- sources/repos/neulab__agent-data-protocol.md: CROSS_DATASET_CONSISTENCY_AUDIT.md, 56 datasets each compared with three similar ones; also found tool definitions with no structured tool calls
 
 ## History
 - 2026-11-17 b76: created from the Agent Data Protocol paper
 - 2026-11-18 b144: Sources line added from the Agent Data Protocol repo audit
+- 2026-11-18 f-b144: neulab__agent-data-protocol line removed (verifier b144, log 19426): the paper-note line already cites this repository's consistency audit; a paper and its own repo, or a second study of one repository, is not a second source

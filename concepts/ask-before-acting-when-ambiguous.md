@@ -31,7 +31,6 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - sources/repos/fallow-rs__fallow.md: before editing, open questions are sorted into fact (look it up), observable (probe a run) or decision (ask the maintainer once, with a recommended answer) (unmeasured)
 - bound: sources/repos/frankbria__ralph-claude-code.md: a headless loop matches the agent's output against fixed question phrases and tells it next loop no human will answer, so pick the most conservative default and proceed (unmeasured)
 - sources/repos/meituan-longcat__vitabench-2.0.md: the agent prompt says to confirm preference-based picks with the user but not to re-ask what memory already answers (unmeasured)
-- sources/repos/nicobailon__pi-subagents.md: the worker prompt says to pause and escalate any decision not approved, including a gap in the approved direction, instead of deciding it (unmeasured)
 - sources/repos/nrwl__nx.md: the instruction file posts a plan first by default for analysis requests or ambiguity, and implements at once only on action verbs, with up to 3 more fix-and-retest tries (unmeasured)
 
 ## History
@@ -69,3 +68,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-18 b140: Implementations line from the VitaBench 2.0 repo study; statement unchanged
 - 2026-11-18 b144: refined with the pi-subagents repo; statement unchanged
 - 2026-11-18 b144: refined with the Nx repo; statement unchanged
+- 2026-11-18 f-b144: nicobailon__pi-subagents line removed (verifier b144, log 19448): the earlier pi-subagents note line already holds the need_decision escalation; a paper and its own repo, or a second study of one repository, is not a second source
