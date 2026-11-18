@@ -20,6 +20,7 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - sources/repos/TianyuCodings__JevHarness.md: the repo study: GEPA with an instance frontier, strict_improvement acceptance on the shared parent and child batch, and full validation of accepted candidates
 - sources/repos/algorithmicsuperintelligence__openevolve.md: the repo study: cascade evaluation stops scoring a candidate at the first stage threshold it misses (defaults 0.5, 0.75, 0.9)
 - sources/repos/gepa-ai__gepa.md: a proposal must strictly beat the parent's minibatch sum before a full validation run, and parents already perfect on the minibatch are skipped (unmeasured)
+- sources/repos/jennyzzt__dgm.md: second repo study: a self-modified agent moves from the small to the medium task subset only if it resolves at least 0.4 of the small set
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -37,3 +38,4 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - 2026-11-17 b106: Sources line from the JevHarness repo study; statement unchanged
 - 2026-11-17 b111: Sources line from the OpenEvolve repo study; statement unchanged
 - 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged
+- 2026-11-17 b133: Sources line from the DGM repo study; statement unchanged

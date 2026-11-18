@@ -67,6 +67,8 @@ Implementations
 - sources/repos/eous__turnstone-memory.md: an error about an unavailable model says why and suggests retrying only if retryable, never another model, since a model told to switch does so at once, often to a pricier one (unmeasured)
 - sources/repos/eslint__rewrite.md: a one-tool lint server drops schema field descriptions because one client errors on them, so path guidance (absolute, OS-native) moves into the tool description text (unmeasured)
 - sources/repos/github__gh-actions-lock.md: a lockfile tool's skill splits exit 1 (findings remain, report well-formed) from exit 2 (tool failed), keeps JSON on stdout, and tells the agent to act on each finding's remediation and doc URL, not its category name (unmeasured)
+- sources/repos/jeduden__mdsmith.md: the linter ships to the coding agent as a language server in the plugin manifest, so diagnostics and cross-file navigation reach the agent after every Markdown edit (unmeasured)
+- sources/repos/jennyzzt__dgm.md: for models without native tool calling, the system prompt embeds the raw source of every tool file as its spec, so tools the agent adds to itself appear automatically (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -136,3 +138,5 @@ Implementations
 - 2026-11-17 b127: forbid-copying-schema-descriptions (technique) attached from the Graphiti repo study; statement unchanged
 - 2026-11-17 b128: refined with the gh-actions-lock repo study; statement unchanged
 - 2026-11-17 b132: deferred-tools-lost-near-duplicate-choice and tool-wording-moved-selection-share (evidence+) attached from the dokimi repository; statement unchanged
+- 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

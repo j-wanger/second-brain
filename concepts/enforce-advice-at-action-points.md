@@ -101,6 +101,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/e2b-dev__E2B.md: AGENTS.md asks for equal changes to the JS and both Python SDKs and forbids hand edits of synced specs, naming the regeneration command; prose only in this note (the case to avoid, unmeasured)
 - sources/repos/blader__taskmaster.md: the stop re-prompt switches its preamble to resolve errors first when the last 40 transcript lines hold a tool error (unmeasured)
 - sources/repos/eqtylab__cupcake.md: rules kept in agent instruction files become policies run before each action, using no context tokens; a block returns the reason so the agent can self-correct (unmeasured)
+- sources/repos/jeduden__mdsmith.md: a post-edit hook runs the formatter on each edited Markdown file and ignores its exit status, so it fixes format at the action but never sends work back (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -322,3 +323,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b122: verifier b122 (log 16976): E2B AGENTS.md line marked the case to avoid; prose-only advice with no check is the weak form this idea replaces; statement unchanged
 - 2026-11-17 b127: stop-hook-submits-forgotten-work (technique) attached from the Gas Town repo study; statement unchanged
 - 2026-11-17 b132: skill-effect-was-invocation (evidence+) attached from the dokimi repository; statement unchanged
+- 2026-11-17 b133: requirement-trace-gates-agent-changes (technique) attached from the OpenFastTrace repo study; statement unchanged
+- 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged

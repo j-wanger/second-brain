@@ -15,3 +15,4 @@ A thinking model can spend its whole output-token cap on reasoning and return em
 ## History
 - 2026-11-17 b113: created from the Handoff Debt repository; thinking-model-empty-at-reply-cap (evidence+) attached
 - 2026-11-17 b117: refined with the compact-bench repo; statement unchanged
+- 2026-11-17 b133: reasoning-filled-65k-budget-every-pr (evidence+) attached from the code-review-benchmarks repo study; statement unchanged

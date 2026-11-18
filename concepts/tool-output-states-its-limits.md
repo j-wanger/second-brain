@@ -57,6 +57,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/commit-0__commit0.md: the agent silently skips any target file over 1500 lines; only the docs state the cap, so a run never says what it left unattempted (the case to avoid)
 - sources/repos/harbor-framework__harbor.md: Terminus-2 cuts terminal output over 10000 bytes to its first and last halves, with a marker stating the limit and how many interior bytes were omitted (unmeasured)
 - sources/repos/icip-cas__LiveMCPBench.md: every tool result is cut to its first 10000 characters by a plain slice, under a setting named max_tool_tokens, with nothing added to say it was cut (the case to avoid)
+- sources/repos/jennyzzt__dgm.md: tool output over 10000 characters is cut and marked <response clipped>, and the seed editor states it supports no partial views or edits (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -125,3 +126,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 f-b120: verifier b120 (log 16812): CooperBench repo line removed; the same head-and-tail scheme is already this idea's mini-swe-agent line, and the vendored config is that design; statement unchanged
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
 - 2026-11-17 b132: refined with the LiveMCPBench repository; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

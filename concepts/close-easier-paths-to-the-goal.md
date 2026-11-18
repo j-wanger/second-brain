@@ -25,3 +25,4 @@ If an eval environment also offers an easier route to the goal than the skill it
 - 2026-11-17 b130: second line from the Terminal-Bench 2.0 repo study (chroot jail); statement unchanged
 - 2026-11-17 b130: third line from the Terminal-Bench 2.0 repo study (environment shortcuts removed); statement unchanged
 - 2026-11-17 b130: fourth line from the Terminal-Bench 2.0 repo study (allowed-keystroke check); statement unchanged
+- 2026-11-17 b133: no-single-event-holds-the-answer (technique) attached from the DreamBench-SWE repo study; statement unchanged

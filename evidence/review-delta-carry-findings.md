@@ -13,6 +13,7 @@ On later pushes, review only the change since the last reviewed state and carry 
 - notes/items/gh-google-elephant-goldfish-model.md: a zero-findings exit was replaced because fresh reviewers resample and re-raise contested findings (no round counts given); the note proposes confirming only the change since the last round
 - notes/items/arxiv-org-abs-2508-18771.md: coderabbit's review action tracks the last reviewed commit, so later rounds review only the change since then (unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: follow-ups review only the author delta; critical-only after 3 rounds
+- sources/repos/jeduden__mdsmith.md: repo study: a recurring architecture audit reads the last audited commit from the log, reviews only the range since, appends dated findings and advances the checkpoint
 
 ## History
 - 2026-11-16 b52: created from Cognition's multi-agents-working post
@@ -23,3 +24,4 @@ On later pushes, review only the change since the last reviewed state and carry 
 - 2026-11-17 b84: Sources line from the human oversight interview study
 - 2026-11-17 f-b84: human oversight interview Sources line removed (verifier b84, log 12786): the interviews report the burden of full re-review, not the delta technique, and the observation is already stored as rereview-every-fix-round-burdens
 - 2026-11-17 b100: Sources line from the OpenShell repo study
+- 2026-11-17 b133: Sources line from the mdsmith repo study; statement unchanged

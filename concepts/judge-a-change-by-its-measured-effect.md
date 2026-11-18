@@ -19,6 +19,7 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - sources/repos/LiveCodeBench__LiveCodeBench.md: second study of the repo: the lite set pruned many test cases, claimed to give similar estimates much faster, with no measure shown (unmeasured, the case to avoid)
 
 - sources/repos/HuangShengZeBlueSky__dsh-harness-evolution.md: an adopted change does not make its stated cause true, and delivered text experience is not changed behaviour; judge experience by whether it changes the next round's decisions (unmeasured)
+
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9911): b64's store_gap said no idea states that a change made for a motive must show its effect on a measure, which makes the outcome new; security-commits-rarely-cut-scanned-risk moved here from compare-like-windows
 - 2026-11-17 f-fix-b67: the replay-before-enabling line replaced (verifier fix-b67, log 10949): it restated the technique replay-scanner-on-labelled-history from the same note and was the note's plan for its own hook; the line now states what the paper did; statement unchanged

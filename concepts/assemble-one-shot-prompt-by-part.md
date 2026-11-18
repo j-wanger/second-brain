@@ -22,3 +22,4 @@ For a single generation call, build the prompt from separate parts, such as the 
 - 2026-11-17 b120: greedy-snippet-fill-by-source-priority (technique) attached from the Continue repo study; statement unchanged
 - 2026-11-17 m-b119: merge repair: the union merge kept the pre-f-fix-b115 chatunitest line and split History with the restated line inside it; old line removed, restated line moved under Implementations, History blocks joined; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the psutil repo study; statement unchanged
+- 2026-11-17 b133: pr-context-smallest-files-first (technique) attached from the code-review-benchmarks repo study; statement unchanged

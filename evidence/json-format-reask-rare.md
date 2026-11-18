@@ -9,6 +9,8 @@ Of 7,980 single-call reviews asked for JSON-only findings, 121 (1.5%) needed a f
 
 ## Sources
 - notes/items/gh-ironbee-ai-code-review-benchmarks.md: crbench/runner.py; no tool-call arm was compared
+- sources/repos/ironbee-ai__code-review-benchmarks.md: repo study, docs/LESSONS.md and configs/runs.yaml: re-ask at most twice; a finished reply with broken JSON keeps every complete finding, one cut at the output cap stays empty
 
 ## History
 - 2026-11-16 b37: created from the raw LLM code review benchmark
+- 2026-11-17 b133: Sources line from the code-review-benchmarks repo study; statement unchanged

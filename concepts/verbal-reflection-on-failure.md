@@ -28,6 +28,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: a cheap model writes a critique of 1-2 paragraphs for every benchmark trace, given problem, answer and score, and the self-editing agent reads the archived critiques rather than raw traces (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the debugging skill saves a failing command before any change, ranks 3 to 5 falsifiable hypotheses, and after 3 failed fixes writes down their shared premise and questions it (unmeasured)
 - sources/repos/haoyuwang99__AgentSpec.md: AgentSpec's self-reflection enforcement re-plans with the violating action and a critique appended to the user input; past a reflection depth of 3 the action is skipped (unmeasured)
+- sources/repos/jennyzzt__dgm.md: a separate diagnosis model reads a failing run's log, patch, the hidden test patch and results, and must propose one general improvement, phrased as an issue, that the agent then implements on its own code
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -64,3 +65,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-17 f-b109: ExLabel ablation-script line moved to ablation-ladder (verifier b109, log 15516): an ablation harness is not an instance of writing a diagnosis after failure; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

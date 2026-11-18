@@ -90,6 +90,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/humanlayer__12-factor-agents.md: second study: factor 3 renders history in a custom token- and attention-efficient format and chooses what to store apart from what the model is shown (unmeasured)
 - sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: ace-fca.md calls the context window the only lever on output and ranks its worst failures as incorrect information, missing information, then noise (unmeasured)
 - sources/repos/iSEngLab__ReProAgent.md: pipeline stages pass structured results (suspicious locations, root-cause JSON, hints) as headed sections into the next stage's fresh input, not conversation history (unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: an agent-files rule: these files load into future sessions, so a line pays only if it changes what a future agent does; no status notes, restated code or emphasis; rewrite, not append (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -297,3 +298,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b131: Implementations line from the ReProAgent repo study
 - 2026-11-17 b132: graph-selection-won-only-at-tight-budgets (evidence+) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b132: skill-content-mostly-known-values-missing and span-selection-kept-protected-atoms (evidence+), guidance-cost-against-empty-workspace (technique) attached from the dokimi repository; statement unchanged
+- 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
+- 2026-11-17 b133: path-scoped-rule-files (technique) attached from the eslint-plugin-boundaries repo study; statement unchanged
+- 2026-11-17 b133: per-file-token-budget-lint (technique) attached from the mdsmith repo study; statement unchanged

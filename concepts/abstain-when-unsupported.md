@@ -32,6 +32,7 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names hallucination pressure: instructions that demand an answer when tools or evidence are unavailable instead of permitting missing-data or noop outcomes (unmeasured)
 - sources/repos/google-research__camel-prompt-injection.md: CaMeL's quarantined model is told wrong data cannot be detected downstream, so it sets have_enough_information to false rather than guess (unmeasured)
 - sources/repos/google__gvisor.md: gVisor's desktop agent instructions require naming the on-screen label an answer was read from and forbid filling a plausible answer from memory (unmeasured)
+- sources/repos/itsallcode__openfasttrace.md: a reverse-spec skill records a code-versus-docs contradiction for the user to decide and must not invent coverage the code lacks, listing it as an open issue (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -62,3 +63,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
 - 2026-11-17 b132: premise-check-needs-current-support and fallback-retrieval-cannot-authorize (techniques) attached from the STALE repository; statement unchanged
 - 2026-11-17 b132: loaded-artifact-weakened-premise-resistance (evidence+) attached from the dokimi repository; statement unchanged
+- 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged

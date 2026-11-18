@@ -266,3 +266,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b125: verifier b125 (log 17342): SWE-sweep repo line removed; f-b21 already added the base-test rule (one run decides, no re-run) to the counted line; statement unchanged
 - 2026-11-17 b131: judge-view-cap-understated-waste, judge-sees-standing-instructions-whole and trace-header-from-process-env attached from the agent-waste repo study; returned-reasoning-may-not-be-the-chain added as a child
 - 2026-11-17 b132: silent-cap-blinded-one-arm (evidence+) attached from the act-context repository; statement unchanged
+- 2026-11-17 b133: judge-panel-agreed-yet-goldens-incomplete (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-17 b133: dedup-step-fell-back-silently (evidence+) attached from the code-review-benchmarks repo study; statement unchanged

@@ -194,3 +194,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 f-b120: verifier b120 (log 16753): commit0 repo line removed; a lone approximate run cost with no accuracy or baseline beside it does not realize the idea; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17399): Posthorse repo line removed; no-summary-rollover-overlap-cost from the same repository is already attached here as evidence+; statement unchanged
 - 2026-11-17 b132: refined with the act-context repository; statement unchanged
+- 2026-11-17 b133: typed-memory-pipeline-cost-46x (evidence+) attached from the DreamBench-SWE repo study; statement unchanged
+- 2026-11-17 b133: effort-raised-review-recall-cut-precision (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-17 b133: raw-call-tied-commercial-review-tools (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-17 b133: tokenizers-count-same-prompt-differently (evidence+) attached from the code-review-benchmarks repo study; statement unchanged

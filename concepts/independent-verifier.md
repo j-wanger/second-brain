@@ -81,6 +81,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/google__elephant-goldfish-model.md: fresh-context reviewers receive the target's linked local files; outside links and URLs need human approval and are saved as local files for the reviewer (unmeasured)
 - sources/repos/harbor-framework__harbor.md: an agent sharing the grading environment could write a reward file the verifier never overwrote; Harbor now deletes reward files before verifying and stops mounting the verifier log folder into the agent's container
 - sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md: the taxonomy bars a judge from labelling its own model's traces to avoid self-preference, yet evaluate.py defaults the judge to the subject model (the case to avoid, unmeasured)
+- sources/repos/jennyzzt__dgm.md: an optional, off-by-default diagnosis has a separate model compare before and after logs, patches and test results and score a self-modification's impact from -2 to 2, listing regressions (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -282,3 +283,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b132: judges-over-reported-tool-agent-success (evidence+) attached from the LiveMCPBench repository; statement unchanged
 - 2026-11-17 b132: practice-judge-rejected-more-than-it-passed-wrongly (evidence+) attached from the DAEDALUS repository; statement unchanged
 - 2026-11-17 b132: refuse-self-judge-before-spend (technique) attached from the dokimi repository; statement unchanged
+- 2026-11-17 b133: refined with the DGM repo study; statement unchanged

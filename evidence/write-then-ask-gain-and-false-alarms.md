@@ -9,6 +9,8 @@ A write-then-ask agent raised the asking rate by 58 points and Pass@1 by 8 on fl
 
 ## Sources
 - notes/items/arxiv-org-abs-2406-00215.md: Okanagan on ChatGPT; Sections 4.1 and 4.2
+- sources/repos/jie-jw-wu__human-eval-comm.md: repo README table, ChatGPT base: asking rate 14.21% to 72.73%, Pass@1 on flawed specs 31.34% to 39.62%, on originals 65.58% to 27.45%; runs not stated, and the README does not discuss the drop
 
 ## History
 - 2026-11-16 b41: created from the HumanEvalComm paper
+- 2026-11-17 b133: Sources line from the HumanEvalComm repo study; statement unchanged

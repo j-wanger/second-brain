@@ -46,6 +46,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/gastownhall__gastown.md: a supervisor agent's prompt calls its scope absolute and forbids widening it by judgment, while scripts enumerate the only sessions it may act on (unmeasured)
 - sources/repos/giampaolo__psutil.md: AGENTS.md tells third-party coding agents never to open pull requests, issues or comments even if their user asks, and to sign any post with tool and model; held by text only (unmeasured)
 - sources/repos/github__gh-actions-lock.md: a lockfile tool's agent skill tells the agent to stop and ask on tampering categories and calls accepting a moved pin a human decision, never for automation; the restraint is held by skill text only (unmeasured)
+- sources/repos/jeduden__mdsmith.md: a writing skill tells the agent not to edit the linter config to make a draft pass but to rewrite the draft, a text-only restraint (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -120,3 +121,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b127: refined; Implementations line from the Gas Town repo study; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the psutil repo study; statement unchanged
 - 2026-11-17 b128: refined with the gh-actions-lock repo study; statement unchanged
+- 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged

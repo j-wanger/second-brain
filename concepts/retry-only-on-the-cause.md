@@ -69,6 +69,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/gersteinlab__LocAgent.md: each attempt runs in a subprocess with a wall-clock timeout; timeouts and context-window overflows each spend one of a bounded number of attempts and are retried as is (unmeasured)
 - sources/repos/getzep__graphiti.md: model calls retry up to 4 times with random exponential backoff on rate limits, 5xx, empty replies and JSON decode errors, counting malformed output as transient (unmeasured)
 - sources/repos/humanlayer__humanlayer.md: model-call middleware retries any primary failure three times on a 250 ms exponential schedule, then a fallback model the same way, with no failure classification (the case to avoid, unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: skills treat 401, 403 and similar authorization errors as terminal: no retry loops or alternative shell flows; they stop and return the drafted PR or issue text for a human to file (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -202,3 +203,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
 - 2026-11-17 b127: halve-questions-then-state-on-overflow (technique) attached from the Graphiti repo study; statement unchanged
 - 2026-11-17 b131: Implementations line from the HumanLayer monorepo study
+- 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
