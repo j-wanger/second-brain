@@ -8,6 +8,8 @@ At the agent's stop event, a second model verifies edits from repository state, 
 
 ## Sources
 - notes/items/gh-openai-codex-plugin-cc.md: codex-plugin-cc stop-review-gate-hook.mjs, off by default, unmeasured
+- sources/repos/openai__codex-plugin-cc.md: plugins/codex/prompts/stop-review-gate.md and scripts/stop-review-gate-hook.mjs: reviews only the previous turn's edits; a 15-minute timeout or an unexpected answer blocks (unmeasured)
 
 ## History
 - 2026-11-16 b62: created, from the codex-plugin-cc repo
+- 2026-11-18 b146: Sources line from the codex-plugin-cc repo study

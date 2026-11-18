@@ -19,6 +19,7 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - sources/repos/headroomlabs-ai__headroom.md: an analysis ranks admission control at the tool-call boundary (block, redirect, sandbox, externalize) as cheaper than compressing at the API boundary, since it never touches the wire request (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: an oversized image stored by a successful turn made every later turn fail once enough accumulated, since history replays each turn; caps must hold at capture, and an already-stored block can only be rewritten (incident, unmeasured)
 - sources/repos/langfuse__langfuse.md: a lossy display projection applied server-side made continuations vanish from the live transcript; the fix folds once, at render time, and never projects, prunes or reorders messages on the way to a live agent (unmeasured)
+- sources/repos/openai__openai-agents-python.md: per-call payload edits never persist (unmeasured)
 
 ## History
 - 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered keeping the model's view of its own history unaltered for its own sake
@@ -28,3 +29,4 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - 2026-11-17 f-b123: resolved as partial, overlaps relations mirrored on stable-prefix-for-cache and content-keeps-its-trust-tier (verifier b123, log 17175); append-only-memory checked, it governs stored memory entries, not the conversation the model saw; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

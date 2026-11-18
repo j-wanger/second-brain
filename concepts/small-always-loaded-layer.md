@@ -97,6 +97,9 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/langchain-ai__deepagents.md: a tool a skill lists stays hidden until that skill is read or pinned, and only while the skill message stays in context; calling it earlier fails as unknown (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: only integration group names and a loader reach the model up front; the costly tool build runs when the agent asks, and loaded schemas are added in place where the model allows, keeping the cache (unmeasured)
 - sources/repos/letta-ai__letta-code.md: a reminder lists only MCP server names and tells the agent to search tools, fetch one schema and call tools through a CLI, so no tool schema is always loaded (unmeasured)
+- sources/repos/open-inspect__background-agents.md: for a multi-repository workspace a generated top-level AGENTS.md lists each member's own instruction files by absolute path instead of merging them (unmeasured)
+- sources/repos/openai__codex.md: connector tool definitions stay out of the prompt; a tool_search tool ranks their metadata with BM25 and loads matches for the next model call (unmeasured)
+- sources/repos/openai__openai-agents-python.md: skills are listed only as an index of name, description and path; a load_skill tool materializes one on demand, and the rules forbid bulk-loading references or deep reference-chasing (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -236,3 +239,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 f-b133: skill-fired-on-out-of-scope-prompts also attached as evidence-, since on-request loading misfired (verifier b133, log 18343); statement unchanged
+- 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Codex repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

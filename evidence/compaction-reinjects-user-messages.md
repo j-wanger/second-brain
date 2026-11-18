@@ -12,6 +12,7 @@ When compacting context, re-inject the user's earlier messages verbatim in the n
 - notes/items/arxiv-org-abs-2610-31778.md: appendOriginalPrompt re-appends the first user message after the summary as the original task; no result reported for it in the note
 - sources/repos/METR__inspect-agents.md: METR inspect-agents re-appends the task instructions when no user message survives compaction, and disables provider-native compaction because it drops them
 - sources/repos/aisa-group__compaction.md: optionally re-appends the first user message, the original task, verbatim after the summary (unmeasured)
+- sources/repos/openai__codex.md: compact.rs keeps recent user messages verbatim, newest first, beside the summary (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the Harness Engineering source study
@@ -19,3 +20,4 @@ When compacting context, re-inject the user's earlier messages verbatim in the n
 - 2026-11-17 f-b63: Sources line from the compaction-friendly benchmarks paper, moved from the dropped rival reappend-original-task-after-summary (verifier b63, log 9848)
 - 2026-11-17 b98: Sources line from the METR inspect-agents repo study
 - 2026-11-17 b111: Sources line from the aisa-group compaction fork repo study; statement unchanged
+- 2026-11-18 b146: Sources line from the OpenAI Codex repo study

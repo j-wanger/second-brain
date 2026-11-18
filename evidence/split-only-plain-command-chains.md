@@ -8,6 +8,8 @@ Before checking a shell script against command rules, split it into commands onl
 
 ## Sources
 - notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: Codex's bash -lc handling for exec policy (read in code, unmeasured)
+- sources/repos/openai__codex.md: codex-rs/prompts/templates/permissions/approval_policy/on_request.md: each segment is checked alone, and commands using redirection, substitution, env assignments or globs are not matched against rules (unmeasured)
 
 ## History
 - 2026-11-17 b83: created from the Codex rules docs and code
+- 2026-11-18 b146: Sources line from the OpenAI Codex repo study
