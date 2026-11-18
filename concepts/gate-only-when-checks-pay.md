@@ -21,6 +21,8 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
 - notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
 - sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: cheap evidence-preservation screens run before paid end-to-end runs, as necessary but not sufficient; they found the pipe-corruption class first (unmeasured)
+- sources/repos/mozilla__bugbug.md: Hackbot agents run a read-only analysis stage that reaches a verdict, and the costlier fix stage, often on another model, runs only if the verdict warrants it, keeping nothing-to-fix outcomes cheap (unmeasured)
+
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
 - 2026-11-16 f-b43: Chromium CQ opt-in depth line added (verifier b43, missed item); statement unchanged
@@ -35,3 +37,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
 - 2026-11-17 b118: refined with the TeSearch repo; statement unchanged
 - 2026-11-17 f-b118: TeSearch repo line removed (verifier b118: the arxiv 2610.15964 note line already records the same gate); statement unchanged
+- 2026-11-18 b143: refined with the bugbug repo study; statement unchanged

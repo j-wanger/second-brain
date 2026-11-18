@@ -25,6 +25,7 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/cmpnd-ai__skilled-proposer.md: a prompt optimizer's stock proposer copies entities, numbers and answers from training traces into the instruction; for code proposals it can write a branch that returns one training answer (unmeasured)
 - sources/repos/fallow-rs__fallow.md: an end-of-task sweep keeps a lesson only if it stays true after paths, versions and counts change and changes a future decision, stored as a type, check or script before text (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: to fix a failing eval, change tool descriptions or the system prompt with a broad engineering principle, not a forbidden-syntax list; making the test prompt easier is a last resort (unmeasured)
+- sources/repos/nanocoai__nanoclaw.md: the agent-editable memory definition says to remember the approach, not the instance, asking what a worth-keeping case is an instance of (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
@@ -46,3 +47,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 m-b119: merge repair: removing the restored m-b115 BMAD-METHOD line brought the b119 skilled-proposer line into the counted first 8 (272 words, cap 250); that same-round line moved after the BMAD line, uncounted as the b119 lane left it, wording unchanged; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
+- 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged

@@ -14,9 +14,11 @@ Ending a turn stops all work until the user returns. So act on the likeliest rea
 ## Implementations
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coding agent's prompt says to name the reading taken in the final message, finish everything not depending on the stuck part, open with what is stuck, and try a step before reporting it will fail (unmeasured)
 - sources/repos/clirimajeti__eslint-pattern-rules.md: in automatic mode the skill asks only at doc edits, doc-code contradictions and high-risk candidates; with nobody to answer it takes the safer side, suggest over fix and the narrower scope (unmeasured)
+- sources/repos/nanocoai__nanoclaw.md: the blocking ask tool is reserved for picking among concrete options with no reasonable default; for yes/no confirmations where no is the safe default the agent proceeds and the user can interrupt (unmeasured)
 
 ## History
 - 2026-11-17 b102: created from the Claude Code system-prompts archive; overlaps ask-before-acting-when-ambiguous
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
 - 2026-11-17 f-b109: goose goal-mode line removed (verifier b109, log 15575): goal and grind modes involve no question to the user; moved to enforce-advice-at-action-points; statement unchanged
 - 2026-11-17 b119: refined with the eslint-pattern-rules repo study; statement unchanged
+- 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged

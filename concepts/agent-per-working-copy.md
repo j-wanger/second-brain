@@ -17,6 +17,7 @@ Give each agent working in parallel a small subtask in its own working copy and 
 - sources/repos/kbwo__ccmanager.md: CCManager runs each agent session in its own git worktree, and a new worktree can copy the source worktree's conversation history (unmeasured)
 - sources/repos/mattpocock__sandcastle.md: forking a primed session isolates only the conversation record; concurrent forks collided on second-granularity branch names and raced the host's git index, so each needs its own branch (unmeasured)
 - sources/repos/mem0ai__mem0.md: a cheaper helper subagent works in its own git worktree and its changes stay there until the main agent reviews and copies them over (unmeasured)
+- sources/repos/neul-labs__grite.md: agents sharing one .git directory must each use a separate data directory or actor id so the local database is not shared between processes (unmeasured)
 
 ## History
 - 2026-11-17 b122: created from the pi-cowboy repo note, with the pi repo note's shared-checkout rule as the case to avoid
@@ -26,3 +27,4 @@ Give each agent working in parallel a small subtask in its own working copy and 
 - 2026-11-17 b134: refined with the CCManager repo study; statement unchanged
 - 2026-11-18 f-b132: iSEngLab__TEBench line removed (verifier b132, log 18207): the candidate checked shows this exact design is held as a flaw, yet it was added as a plain instance of a work-split idea
 - 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
+- 2026-11-18 b143: refined with the grite repo study; statement unchanged

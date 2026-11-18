@@ -24,6 +24,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - guard-survives-runtime-change
 - guard-the-boundary-out-of-reach
 - judgment-only-narrows-the-guard
+- least-privilege-covers-use
 - limits-outside-the-agent
 - promote-actions-the-harness-must-see
 - recheck-instructions-on-every-release

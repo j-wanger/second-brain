@@ -51,6 +51,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/harbor-framework__harbor.md: one error-policy table maps each exception to a cause; agent timeouts, context overflow and refusals are valid measurements, sandbox and provider failures are not (unmeasured)
 - sources/repos/iroiro147__dreambench-swe.md: traps are frozen before results, no trap may be authored after seeing performance, and a strong baseline passing counts as an outcome, not a defect to tune away (unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: the tool-use eval retries infrastructure failures (exit code 2, API error text, exit under 5 s), but its rerun script also replaces model 'fail' rows with fresh runs and recomputes totals (the case to avoid)
+- sources/repos/narumiruna__pi-extensions.md: schema-valid output can still break a required-refusal oracle, so register the allowed outputs per case before running and never add allowed results after seeing responses (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -135,3 +136,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
 - 2026-11-17 b133: refined with the DreamBench-SWE repo study; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
+- 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
