@@ -28,7 +28,6 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/TsinghuaISE__CoACT.md: CoACT compresses each new tool observation once before it enters the trajectory, never rewriting earlier history, to keep prefix-cache reuse (unmeasured in the repo)
 - sources/repos/aerovato__operator-memory.md: the memory preamble is rendered once per session and cached by session id so the prefix stays cacheable; mid-session memory edits wait for the next session (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-caching.md: keep the system prompt frozen; pass dates, modes and names as message content or a mode tool, never by swapping tools, and serialize tools sorted by name (unmeasured)
-- sources/repos/championswimmer__pi-context-prune.md: pi-context-prune batches many tool turns and prunes once at a work boundary, so the shortened prefix then stays cacheable; pruning often saves tokens but keeps busting the cache (unmeasured)
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: each sub-agent's system prompt is compiled in a fixed order starting with a shared prefix, and the task is sent as the first message, never in the system prompt (unmeasured)
 
 ## History
@@ -55,3 +54,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b118: refined with the pi-context-prune repo study; statement unchanged
 - 2026-11-17 b122: refined with the pi-cowboy repo note; statement unchanged
 - 2026-11-17 f-b118: pi-context-prune repo line removed (verifier b118: the same rationale from the same repository already sits on keep-loaded-context-small); statement unchanged
+- 2026-11-17 m-b119: merge repair: the pi-context-prune repo line f-b118 removed, restored by the union merge, removed again; statement unchanged

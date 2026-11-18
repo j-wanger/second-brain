@@ -18,7 +18,6 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - notes/items/gh-hamelsmu-claude-review-loop.md: a whole-project review on every change pushes generic asks unrelated to the change, such as telemetry or an instruction file per folder, driving scope growth and token cost (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build's spec-drift check flags diff files that no acceptance criterion lists; it detects but cannot prevent (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook matches every file-touching call against the allowed paths parsed from the task brief and denies out-of-scope edits (unmeasured)
-- notes/items/arxiv-org-abs-2608-00947.md: compare the real diff with the declared files and warn rather than block, since a hard gate on a model's own scope prediction punishes it for finding real work (proposed)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V requires every changed line to trace to a requirement or change request and compares the diff with an impact map predicted before the build, justifying each unexpected change (unmeasured)
 - notes/items/arxiv-org-abs-2608-00947.md: compare the real diff with declared files and warn rather than block, since a hard gate on a model's own scope prediction punishes it for finding real work (the note's proposal)
 - sources/repos/Fission-AI__OpenSpec.md: a skill the agent picked itself, without the user naming it, drops out and answers normally, and never creates project setup as a side effect (unmeasured)
@@ -48,3 +47,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-17 b105: refined with the Claim Plane repo study; statement unchanged
 - 2026-11-17 b119: refined with the eslint-pattern-rules repo study; statement unchanged
 - 2026-11-17 b120: refined with the Continue repo study; statement unchanged
+- 2026-11-17 m-b119: merge repair: the pre-f-m-b83 2608.00947 line marked (proposed) removed; the version with the note's proposal stays; statement unchanged

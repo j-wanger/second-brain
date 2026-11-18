@@ -84,7 +84,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/ScalingIntelligence__large_language_monkeys.md: a Lean proof is replayed tactic by tactic, each under a 10-second timeout, and counts only if the proof state reaches Finished (unmeasured)
 - sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE README names completion claims contradicted by the run's records as one of three recurring builder failure modes, beside visible-case overfitting and hollow runtimes (qualitative)
 - sources/repos/VirtusLab__orca.md: Orca's system prompt says background work is abandoned when the turn ends and never to report a result not observed (unmeasured)
-- sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain), with no check against labels (the case to avoid)
 - sources/repos/alibaba__skill-up.md: results keep requested, applied and observed agent configuration apart; an unobserved value stays unknown, never inferred from what was applied (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: the Ralph loop re-feeds the same prompt until the agent outputs an exact completion promise, which it is told not to fake, or a cap is hit, so closure rests on the agent's claim (the case to avoid)
 - sources/repos/anthropics__claudes-c-compiler.md: agents built a C compiler steered only by human-written tests; the repository's pass claims are agent-written, and its human note says none has been validated (unmeasured)
@@ -283,3 +282,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b120: fixture-copy-assert-end-state (technique) attached from the agent-eval repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 b122: refined with the fast-check repo note; statement unchanged
+- 2026-11-17 m-b119: merge repair: the pre-fix-b107 MemConflict repo line with the unsupported label clause removed; the corrected version stays; statement unchanged

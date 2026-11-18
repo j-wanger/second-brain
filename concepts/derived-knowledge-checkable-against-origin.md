@@ -35,7 +35,6 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - notes/items/gh-gastownhall-beads.md: Beads has a cheap model summarize issues closed over 30 or 90 days, keeping a snapshot first (unmeasured)
 - notes/items/gh-automazeio-ccpm.md: task state kept both in local frontmatter and in issues, synced by hand with neither as origin, drifts (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2510-24702.md: keep raw agent logs beside any normalized copy, since normalization rewrites tool names, arguments and duplicate call ids and loses audit and contamination evidence (unmeasured)
-- notes/items/harborframework-com-docs-trajectory-format.md: one interchange record per agent run, converted from each agent's native log after the run by 30 adapters; native entry ids stay in an extra field, pointing back to the source log
 - notes/items/arxiv-org-abs-2602-20426.md: a model rewriting tool descriptions from the schema may invent value ranges the server does not enforce, and their precision was not measured; a wrong constraint steers the agent confidently wrong (unmeasured)
 - notes/items/arxiv-org-abs-2611-02383.md: copies of one rule kept in two instruction files drift apart, mostly by scope, so keep one source per rule (the note's rule)
 - notes/items/docs-github-com-en-repositories-working-with-files-managing-files-customizing-ho.md: keep one list of generated paths and have every guard read it; a second copy in another config file would drift (unmeasured)
@@ -130,3 +129,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 b120: task-store-mirrored-read-only (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
+- 2026-11-17 m-b119: merge repair: the pre-f-b78 Harbor line removed; the version saying one adapter keeps native ids stays; statement unchanged

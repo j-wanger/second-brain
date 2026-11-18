@@ -75,7 +75,6 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: on an invalid rules file the headless codex exec prints the error and exits 1 rather than running on with fewer rules (read in code)
 - notes/items/learn-chatgpt-com-docs-hooks.md: Codex tool hooks fail open on a timeout, an unexpected exit code or malformed output, and the tool still runs; its docs call them a guardrail, not an enforcement boundary (the case to avoid)
 - sources/repos/AgentToolkit__toolguard.md: when guard generation fails, ToolGuard ships the stub guard that performs no checks and only logs an error (the case to avoid)
-- sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode; its rollout plan reaches fail-closed for high-risk tiers only at stage 3 (the case to avoid)
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker raises an error when the model stopped at its max-token limit instead of parsing the truncated JSON (unmeasured)
 - sources/repos/BretFisher__agent-concurrency.md: pruning is opt-in per workflow, read from a trusted revision; a missing, invalid or changed declaration preserves every run (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's control-matrix hook fails open by default when its CLI is missing and blocks only in strict mode (the case to avoid)
@@ -296,3 +295,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
 - 2026-11-17 b122: refined with the E2B repo note; statement unchanged
 - 2026-11-17 f-b115: check-resumed-session-artifact moved to agent-writable-state-is-attack-surface (verifier b115); statement unchanged
+- 2026-11-17 m-b119: merge repair: the pre-f-b86 Agile-V repo line with the staged-rollout clause removed; the cut version stays; statement unchanged

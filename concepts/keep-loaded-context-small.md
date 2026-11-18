@@ -36,7 +36,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/playwright-dev-docs-test-agents.md: generic persona prompt text ("expert ... extensive experience") brings no evidence and adds tokens with no tested value (inferred, unmeasured)
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: write into the instructions file only what fails two questions: could the agent find it by reading the code, and would it actually look? (vendor judgement, unmeasured)
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: treats context as a finite attention budget because recall worsens as tokens grow, and aims for the smallest set of high-signal tokens (guidance, no evaluation of its own)
-- bound: notes/items/arxiv-org-abs-2510-05381.md: on strong closed models pure length cost little accuracy, so cutting rule text for length alone buys little; the bigger loss after compaction is dropped text (inferred)
 - bound: notes/items/arxiv-org-abs-2606-15828.md: cutting rules flagged as already lint-enforced without reading the repo's linter config can remove useful rules no tool enforces (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2607-01456.md: some advice rules pull against each other (Context Bloat against Missing Example), so a linter flagging both sides pushes files longer (unmeasured)
 - notes/items/gh-championswimmer-pi-context-prune.md: each rewrite of earlier context busts the provider prefix cache, so when to prune matters as much as how; a context change is charged its cache misses, not only its tokens (unmeasured)
@@ -80,7 +79,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's contributor rules say skill text is read in full every run, so length is paid every run and a corner case only when it occurs; leave exotic cases out and delete rather than hedge (unmeasured)
 - bound: sources/repos/ccsnow127__TeSearch.md: a test-generation call asked to cover a module's lines gets the whole module and example suites, never truncated, since a clipped module hides the lines it must cover (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's skill-authoring rules: a 20-35 word description routes, SKILL.md stays under 160 lines since some agents preview 200, and only what the agent cannot derive is written (unmeasured)
-- sources/repos/chroma-core__context-rot.md: the repo README states that performance varies with input length even on simple tasks, so fitting in the window is not reliable use; numbers live in the external report (unmeasured here)
 - sources/repos/clirimajeti__eslint-pattern-rules.md: a convention as prose in an always-loaded doc is read every session, a lint rule costs nothing until broken; the skill says the larger saving is usually avoided fix rounds, not doc tokens (unmeasured)
 - sources/repos/cmpnd-ai__skilled-proposer.md: a skill's subfolder files are not inlined into a plain model call with no filesystem; the developer passes only the files that apply, since inlining the folder grows every call (unmeasured)
 - sources/repos/disler__claude-code-hooks-mastery.md: a SessionStart hook injects branch, uncommitted-file count and recent issues, with each project context file cut to its first 1000 characters (unmeasured)
@@ -279,3 +277,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 f-b117: cap-blocks-before-summarizer dropped (verifier b117); statement unchanged
 - 2026-11-17 f-b118: context-rot repo README line removed (verifier b118: the b81 note line already holds the same claim); statement unchanged
 - 2026-11-17 f-b117: BMAD stated limit on the context-file studies added as a bound (verifier b117 missed item); statement unchanged
+- 2026-11-17 m-b119: merge repair: the context-rot repo README line f-b118 removed, restored by the union merge, removed again; the pre-f-b58 2510.05381 bound version removed, the cut version stays; statement unchanged

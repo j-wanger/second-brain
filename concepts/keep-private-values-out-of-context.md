@@ -19,7 +19,6 @@ A private value in an agent's context can surface in its tool calls, such as com
 - notes/items/gh-binwiederhier-ntfy.md: a free notification topic is readable by anyone who knows its name, so messages carry a name and state only and the topic URL stays out of the repo (unmeasured)
 - notes/items/gh-jennyzzt-dgm.md: provider API keys pass as environment variables into the container where self-modified code runs; a proxy or scoped key would keep them out (the case to avoid)
 - +4 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold credentials; reference setup inherits all env: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid); notes/items/heal-dev-verification-harness.md (leak-scan recorded fixtures; the note's warning, not Heal's practice)
-- +3 more like these: notes/items/gh-mishraashmit0025-lgtm-agent-eval-harness.md (env allowlist drops API keys); notes/items/gh-openai-symphony.md (adapters hold credentials; reference setup inherits all env: avoid); notes/items/gh-openhands-openhands.md (model key inside, open egress; avoid)
 - notes/items/gh-lemonadesaltbagel-veil.md: audit lines name the token, never the value
 - notes/items/gh-re-cinq-shift-log.md: writes the absolute project path, which carries the home folder name, and full unredacted transcripts, and pushes them automatically (the case to avoid)
 - notes/items/gh-trufflesecurity-trufflehog.md: verifying found credentials in a hook sends them to provider APIs over the network (the case to avoid)
@@ -108,3 +107,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b122: refined with the E2B repo note; statement unchanged
 - 2026-11-17 b122: second E2B line (proxy-swapped placeholders); credentials-held-by-proxy is at its word cap; statement unchanged
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
+- 2026-11-17 m-b119: merge repair: the stale +3 count line removed; the +4 line with the Heal entry from b48 and f-b48 stays; statement unchanged

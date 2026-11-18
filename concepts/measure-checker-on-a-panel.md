@@ -33,7 +33,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - notes/items/gh-sverweij-dependency-cruiser.md: rule regexes are easy to get subtly wrong, so pin each check rule with one tiny fixture that must fail (unmeasured)
 - notes/items/gh-jest-community-eslint-plugin-jest.md: a test that passes structural lint can still have a weak oracle, such as toBeTruthy; lint counts defects beside a mutation kill rate, never in place of it (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-1807-05030.md: coverage says a method ran, not that a test would notice if it did nothing; stripping method bodies exposes pseudo-tested methods and weak oracles
-- notes/items/gh-tillmeier-claude-code-guardrails.md: each new test was run against the old code first and failed on its intended assertion, the minimal check below a panel
 - notes/items/arxiv-org-abs-2310-01831.md: nl2postcond pairs a correctness check on the reference with a mutant-kill power check, counting power only for correct specs, so a vacuous assert True scores zero
 - notes/items/arxiv-org-abs-2510-12702.md: NL2Contract hides the implementation from the spec writer, grades soundness against the hidden reference with a symbolic verifier and completeness by killing every mutant
 - notes/items/arxiv-org-abs-2609-22220.md: the KernelBench checker study scores each checking protocol by the share of 7,384 witnessed mutants it kills, so a patch to the checker is priced, not asserted
@@ -297,3 +296,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b122: refined with the evalmut repo note; statement unchanged
 - 2026-11-17 f-b116: spec-only-tests-two-models moved to independent-verifier (verifier b116); raw-verifier-gate-blocked-correct-programs dropped as a duplicate of harness-defect-and-raw-test-gate; statement unchanged
 - 2026-11-17 f-b116: SkillsBench time-anchor line added (verifier b116 missed item, raised twice); statement unchanged
+- 2026-11-17 m-b119: merge repair: the pre-fix-b51 claude-code-guardrails line removed; the case-to-avoid version stays; statement unchanged

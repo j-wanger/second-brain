@@ -12,8 +12,7 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - sources/repos/OpenHands__software-agent-sdk.md: truncate.py saves clipped output to a hash-named file and the notice gives its path and the line where the cut starts; unmeasured
 - sources/repos/THU-Agent__continual-harness-evolution.md: an evolver middleware cuts tool output over 10000 characters to head and tail and saves the full text to a file; unmeasured
 - sources/repos/aaif-goose__goose.md: large_response_handler.rs; text over 200_000 characters goes to a temp file, and the context gets its size and path to search with other tools
-- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE evolver middleware
-- sources/repos/earendil-works__pi.md: tool output is cut at 2000 lines or 50KB, whichever comes first, and the notice names the file with the full output
+- sources/repos/earendil-works__pi.md: 2000-line/50KB cut; file named
 
 ## History
 - 2026-11-16 b60: created from the Deep Agents repo study
@@ -24,3 +23,5 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-17 b118: Sources line from the AHE repo study; statement unchanged
 - 2026-11-17 b122: Sources line from the pi repo note
 - 2026-11-17 f-b118: AHE repo Sources line removed (verifier b118: the THU-Agent line already cites a vendored copy of the same middleware)
+- 2026-11-17 m-b119: merge repair: the AHE repo Sources line f-b118 removed, restored by the union merge, removed again; statement unchanged
+- 2026-11-17 m-b119: merge repair: with the AHE line gone again the b122 pi line became the sixth counted Sources line (168 words, cap 150); that same-round line cut to its numbers and the named file, full wording in the b122 log; statement unchanged

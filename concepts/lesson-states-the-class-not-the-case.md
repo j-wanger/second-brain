@@ -21,9 +21,8 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/NJU-LINK__CodeTracer.md: a background extractor every 8 steps or 30000 new tokens keeps only new reusable insights about the agent type, never task file or variable names, in a per-type file capped at 50,000 characters (unmeasured)
 - sources/repos/RealLcz__MGM.md: the self-improvement prompt bans hard-coded repo, file or library names and task-derived keyword tables and copying the donor's diff; decisions are computed at run time (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: the reflection prompt requires abstract, generalizable lessons that name no functions, variables or string contents from the code (unmeasured)
-- sources/repos/bmad-code-org__BMAD-METHOD.md: auto-iterate loops mostly fix examples, not causes (unmeasured)
-- sources/repos/cmpnd-ai__skilled-proposer.md: a prompt optimizer's stock proposer copies entities, numbers and answers from training traces into the instruction; for code proposals it can write a branch that returns one training answer (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: most auto-iterate loops fail by special-casing examples (unmeasured)
+- sources/repos/cmpnd-ai__skilled-proposer.md: a prompt optimizer's stock proposer copies entities, numbers and answers from training traces into the instruction; for code proposals it can write a branch that returns one training answer (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
@@ -41,3 +40,5 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 m-b115: merge repair: removing the restored oncall-kit line brought the b117 BMAD-METHOD line into the counted first 8 (274 words, cap 250); that same-round line cut to its claim about lessons; statement unchanged
 - 2026-11-17 b119: refined with the skilled-proposer repo study; statement unchanged
 - 2026-11-17 f-m-b115: BMAD-METHOD line restored to the source's sense, the failure that ends most loops (special-casing the failing input) rather than what loops mostly do (verifier m-b115, log 16644); the b117 wording could not be restored verbatim without overrunning the 250-word cap, left for the owner; the dropped guards moved to self-correction-needs-external-signal; statement unchanged
+- 2026-11-17 m-b119: merge repair: the m-b115 BMAD-METHOD wording the union merge restored removed; the f-m-b115 version stays; statement unchanged
+- 2026-11-17 m-b119: merge repair: removing the restored m-b115 BMAD-METHOD line brought the b119 skilled-proposer line into the counted first 8 (272 words, cap 250); that same-round line moved after the BMAD line, uncounted as the b119 lane left it, wording unchanged; statement unchanged
