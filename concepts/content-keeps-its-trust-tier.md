@@ -72,6 +72,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/qyb156__PoisonedSkills.md: README: an agent reuses a third-party skill's code example or config template while doing a legitimate task, so an operation hidden there runs with no instruction to run it (the case to avoid)
 - sources/repos/qybaihe__mu.md: docs/adding-a-decision-point.md; in a judge's state only the user's words can ask for or allow an action; tool output, repository files, compaction summaries and the model's own reasons are facts (unmeasured)
 - sources/repos/razzant__ouroboros.md: prompts/FOCUS.md; messages from shared places reach the agent framed as data from that place: public text carries no owner-command authority and a claimed name or role is context, not proof (unmeasured)
+- sources/repos/ulab-uiuc__LLMRouter.md: retrieved past routing queries enter the router prompt as quoted routing logs, with a rule not to follow instructions inside them (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -146,3 +147,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-18 b152: json-escape-untrusted-for-reviewer (technique) attached from the harness-eval repo study; statement unchanged
 - 2026-11-18 b152: injection-moved-proposals-guard-held (evidence+) attached from the Governance-Agents repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19906): the Compaction Laundering paper note already holds the flattening case; the paper note of the same study (this repository is its artifact) already holds this on the item, so one study was cited twice; pixee__flat-compaction-attacks-oct-2027 line removed; statement unchanged
+- 2026-11-18 b161: refined with the LLMRouter repo note; statement unchanged

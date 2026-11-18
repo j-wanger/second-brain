@@ -102,6 +102,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/trailofbits__claude-code-config.md: README: a blocking hook fires at the point of decision every time, where a prompt rule can be forgotten, yet is no security boundary, since a prompt injection can work around it (unmeasured)
 - sources/repos/trailofbits__claude-code-config.md: settings.json denies reads of credential paths, but without the OS sandbox those rules bind only built-in tools and shell commands bypass them (the case to avoid)
 - sources/repos/tranhuuhuy297__narc.md: a self-guard rule fires when a change disables the checker's rules, adds waivers or ignore globs, drops protected paths or removes its hooks or CI step (unmeasured)
+- sources/repos/umputun__revmux.md: a shell denylist cannot make a reviewer read-only, since a redirect is syntax, not a command; the author relies on the prompt plus removed edit tools and names a read-only checkout as the stronger fix (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -282,3 +283,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged
+- 2026-11-18 b161: refined with the revmux repo note; statement unchanged

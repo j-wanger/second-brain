@@ -17,6 +17,7 @@ Count a human approval as oversight only when it rests on an independent prior e
 - sources/repos/binwiederhier__ntfy.md: a maintainer shipped a large AI-written backend only after weeks of repeated diff reading, AI-made before-and-after comparisons, load tests and manual regression tests (unmeasured)
 - sources/repos/binwiederhier__ntfy.md: a contributor policy accepts AI-assisted pull requests only if the submitter reviewed and tested them first, and closes ones that look unreviewed (unmeasured)
 - sources/repos/tanjalshukla__HedwigCLI.md: an approval policy counts approvals under 5 s at half weight as rubber stamps and adds trust for slow, deliberate reviews (unmeasured)
+- sources/repos/umputun__revdiff.md: the review skill says a review ending with no annotations does not authorize further changes; earlier explicit instructions still apply (unmeasured)
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13081): b87 filed this as an Implementations line on fixed-boundary-over-approvals, but Agile V keeps its gates and states when an approval counts, a different idea; the line moved here, overlaps relation on both sides
@@ -24,3 +25,4 @@ Count a human approval as oversight only when it rests on an independent prior e
 - 2026-11-17 b116: refined from the ntfy repo note; statement unchanged
 - 2026-11-17 b116: refined from the ntfy repo note; statement unchanged
 - 2026-11-18 b158: HedwigCLI rubber-stamp line added; statement unchanged
+- 2026-11-18 b161: refined with the revdiff repo note; statement unchanged

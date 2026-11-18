@@ -133,6 +133,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/smol-machines__smolvm.md: over the sandbox's local API a failed guest command still returns HTTP 200 with exitCode in the body, and an early upload returned 200 for a file then unreadable; assert the exit code, not the status
 - sources/repos/stanfordnlp__dspy.md: a release-notes skill treats PR titles as an index, not evidence for behavioural claims; it reads PR bodies, code, tests and docs at the target revision (unmeasured)
 - sources/repos/trailofbits__claude-code-config.md: claude-md-template.md: before reporting progress, audit each claim against a tool result from the session and say what is not yet verified (unmeasured)
+- sources/repos/umputun__revmux.md: the verifier prompt says to judge the finding, not the reviewer: a confident description is not evidence and a hedged one is no reason to reject (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -372,3 +373,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20373): a paper and its own repo is not a second source (verifier precedent, f-b144); the idea already holds the Sauron verifier's state-is-truth, never-award-on-claim rule; rsanayei__Sauron line removed; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
+- 2026-11-18 b161: refined with the revmux repo note; statement unchanged

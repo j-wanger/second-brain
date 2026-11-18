@@ -8,6 +8,8 @@ Gate model-call retries by replay safety: never retry an abort or a failure that
 
 ## Sources
 - sources/repos/openai__openai-agents-python.md: src/agents/run_internal/model_retry.py (unmeasured)
+- sources/repos/ucr-riple__NITR.md: opencode_cli.py retries only explicit transient transport failures seen before any text or reasoning event
 
 ## History
 - 2026-11-18 b146: created from the OpenAI Agents SDK repo study
+- 2026-11-18 b161: Sources line from the NITR repo note

@@ -70,6 +70,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/strictdoc-project__strictdoc.md: a writing skill requires a second full rule pass over every sentence it wrote or rewrote, since a fix for one rule often creates another violation nearby (unmeasured)
 - sources/repos/strictdoc-project__strictdoc.md: composed writing passes run in a fixed order with the surface AI-tell remover last, so later passes cannot reintroduce what it removed (unmeasured)
 - sources/repos/tiann__hapi.md: the PR-review prompt assesses the snapshot's title, body and fixed commits, not a live diff or description that may change mid-review (unmeasured)
+- sources/repos/uber__submitqueue.md: review checks and reading run against a detached tree exactly matching the reviewed target, so local edits never block or skew them (unmeasured)
+- sources/repos/umputun__revdiff.md: plan feedback carries the line-numbered snapshot that was reviewed and is dropped if a newer plan replaced it (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -179,3 +181,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 f-b153: verifier b153 (log 20348): a second study of one repository is not a second source (verifier precedent, f-b144); the idea already holds this repo's staged-tree hash check; rladr-org__reviewer-agent line removed; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b159: Implementations line from the HAPI repo study; statement unchanged
+- 2026-11-18 b161: refined with the SubmitQueue repo note; statement unchanged
+- 2026-11-18 b161: refined with the revdiff repo note; statement unchanged

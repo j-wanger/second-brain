@@ -112,6 +112,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/suzgunmirac__dynamic-cheatsheet.md: the curator prompt asks it to judge correctness before storing, keep per-entry usage counts and stay near 2000-2500 words; code enforces none of it (the case to avoid)
 - sources/repos/sverweij__dependency-cruiser.md: an AGENTS.md invariant for humans and agents says one full check command must pass before code is proposed or committed, with a targeted-test command for fix loops; prose, no hook (unmeasured)
 - sources/repos/trailofbits__mewt.md: a contributor skill runs as phases with entry and exit criteria and forbids moving on until a phase's validation passes, held in skill text (unmeasured)
+- sources/repos/umputun__revdiff.md: implementation plans for agent executors make code-quality rules the gate for marking each task complete, with formatter, lint, tests and grep checks run per task (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -350,3 +351,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 f-b152: verifier b152 (log 20260): the same repository's same claim is already cited on this item: the ContextCov paper (notes/items/arxiv-org-abs-2603-00822.md, in the +8 line) and the repo note's bound already hold this repository's compile-rules-into-checks instance; reSHARMA__ContextCov line removed; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits mewt repo study; statement unchanged
+- 2026-11-18 b161: refined with the revdiff repo note; statement unchanged

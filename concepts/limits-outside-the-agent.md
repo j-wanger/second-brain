@@ -79,6 +79,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/skillberry-ai__cap-evolve.md: skills/algorithms/agent-optimize/SKILL.md: an optional engine runs promote, merge and stop in code; the model runs only bounded one-shot jobs with a per-job token cap, and prose in the stop condition is never parsed into a cap (unmeasured)
 - sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: repo study: a host-side proxy enforces per-token and global USD budgets, clamps max_tokens per run, and answers a spent budget with a synthetic end_turn (read in code)
 - sources/repos/rsi-gear__gear.md: a runner that cannot pre-reserve quota before every call refuses a hard token or dollar budget rather than treat after-the-fact counts as a hard limit, and keeps token totals null when any turn is incomplete (unmeasured)
+- sources/repos/umputun__revmux.md: review sub-agents run as OS subprocesses so the supervisor, not the session, owns the watchdog, kill, retry, progress and run archive; the author says this buys control, not speed (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -231,3 +232,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 f-b151: verifier b151 (log 20221): the Ouroboros paper note line already holds this system's supervisor-level stop held outside the agent; razzant__ouroboros line removed; statement unchanged
 - 2026-11-18 f-b153: Implementations line from the Gear repo study (verifier b153 missed items, one of them on log 20411): the runner's refusal to claim a hard budget it cannot pre-reserve was dropped at ingest; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 b161: refined with the revmux repo note; statement unchanged
