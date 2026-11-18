@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/google-research__rrsi.md",
+ "in_scope": true,
+ "summary": "Study note on RRSI, a loop where an LLM proposer edits an agent's harness around a frozen model, with regularizers on proposal and selection to prevent overfitting the evolve set.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Searching harness edits against a fixed evolve set overfits: the harness memorizes training tasks and gains shrink out of distribution; regularize how the search moves rather than restricting what the harness may contain.",
+   "quote": "memorizes the training tasks, and large in-distribution gains shrink or vanish",
+   "limits": null,
+   "candidates": [
+    "regularize-search-moves",
+    "regularized-search-gains-in-and-out",
+    "unregularized-search-overfit-evolve-set",
+    "search-on-never-solved-tasks",
+    "branched-harness-search-held-out-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Regularized harness evolution with Claude Opus 4.8 frozen raised Terminal-Bench 2.1 74.2 to 80.2 (evolve) and out-of-distribution SWE-bench Verified 82.0 to 83.8, JobBench 36.0 to 40.7, GDPval 48.8 to 52.3, Frontier-Eng 17.7 to 22.0.",
+   "quote": "every number measured against the unevolved harness H_0 in the same window.",
+   "limits": "Numbers from the paper; one evolved harness per instance; no seeds, repeats or CIs; no comparison against unregularized evolution; Harvey LAB judged by an LLM.",
+   "candidates": [
+    "regularized-search-gains-in-and-out",
+    "unregularized-search-overfit-evolve-set",
+    "frontier-judge-stop-monitor-lost-money",
+    "branched-harness-search-held-out-gains",
+    "small-model-learned-when-to-ask"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same coding search with Gemini 3.5 Flash frozen went from 64.6 to 78.7 on Terminal-Bench 2.1 and 76.8 to 79.0 on SWE-bench Verified.",
+   "quote": "the same coding instance goes from 64.6 to 78.7 on Terminal-Bench 2.1 and from 76.8 to 79.0 on SWE-bench Verified.",
+   "limits": "None stated; single reported run; other model roles not stated.",
+   "candidates": [
+    "branched-harness-search-held-out-gains",
+    "regularized-search-gains-in-and-out",
+    "context-management-lost-to-raw-once",
+    "ported-search-gain-within-noise",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anneal the edit budget per candidate on a cosine schedule from b_max to b_min, so early rounds bundle coordinated edits and late rounds ship single attributable edits; over-budget submissions are bounced.",
+   "quote": "Early rounds may bundle several coordinated edits in one candidate; late rounds",
+   "limits": null,
+   "candidates": [
+    "annealed-edit-budget",
+    "line-numbered-single-line-edits",
+    "run-cost-varies-2x",
+    "forgetting-search-state-beat-parallel",
+    "ask-the-most-splitting-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a harness candidate only if it scores at least best-ever minus a noise band; gains above the band must pay for added tokens; within-band candidates pass only for token savings or novelty.",
+   "quote": "floor = S_star - delta",
+   "limits": null,
+   "candidates": [
+    "cost-aware-admissibility",
+    "evolved-harness-gain-one-seed",
+    "regularize-search-moves",
+    "ported-search-gain-within-noise",
+    "overflow-retry-with-fitted-max-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate the noise band as 2 standard deviations of the score difference between two evaluations of the unchanged base harness, from repeated runs or a within-task trial bootstrap.",
+   "quote": "delta = z * sd(null Delta S),   z = cfg.delta_z (2.0 by default),",
+   "limits": null,
+   "candidates": [
+    "cost-aware-admissibility",
+    "calibrate-tasks-to-solver-band",
+    "same-day-noise-and-provider-drift",
+    "noise-band-needs-recovery-and-no-persistence",
+    "flakiness-entropy-and-flip-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score a missing or crashed trial as 0 with the full denominator, so a candidate cannot gain by breaking hard tasks; an evaluation missing more than a 0.2 fraction of trials is invalid.",
+   "quote": "absent slot, so a candidate cannot look better by destroying the trials it",
+   "limits": null,
+   "candidates": [
+    "selection-view-eligibility",
+    "staged-evaluation",
+    "strong-plans-cheap-implements",
+    "planned-denominator-strict-variant",
+    "not-applicable-outside-denominator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before evaluation spend, a critic screens each harness diff with a regex denylist then an LLM review rejecting task leakage, no-ops, grader gaming, task-specific memory persistence and unbounded loops; unparseable verdicts reject.",
+   "quote": "that is memorization, not a general improvement.",
+   "limits": null,
+   "candidates": [
+    "leakage-denylist-before-critic",
+    "regex-audit-for-task-names",
+    "trace-behaviour-features",
+    "evolved-harness-named-benchmark-tasks",
+    "frozen-outcome-predictions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Condition the proposer on a per-edit history (component, hypothesis, score and cost change, verdict); a stall flag reserves a slot for never-tried components and components with no recent gain are offered for pruning.",
+   "quote": "feedback loop, not evidence.",
+   "limits": null,
+   "candidates": [
+    "stall-slot-for-untried-component",
+    "edit-ledger-for-proposer",
+    "prune-set-for-removal",
+    "record-why-each-variant-was-tried",
+    "pruning-and-guidance-not-additive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a proposer's self-declared component tag only if the diff carries code evidence for it; text-only diffs are reclassified as prompt edits, so relabeling cannot fake exploration or novelty.",
+   "quote": "only when the diff carries evidence for it: a proposer can name a",
+   "limits": null,
+   "candidates": [
+    "stall-slot-for-untried-component",
+    "tag-rules-by-deciding-evidence",
+    "edit-ledger-for-proposer",
+    "edit-upstream-text-only-at-exact-anchors",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each proposed edit must name the concrete tasks it should move; after evaluation, a scoreboard of predicted hits and unpredicted regressions is fed back to the proposer, and over-claiming counts against it.",
+   "quote": "(scoreboard) is shown back to you; over-claiming counts against you.",
+   "limits": null,
+   "candidates": [
+    "move-commit-shows-only-renames",
+    "edit-manifest-scored-by-sets",
+    "leakage-denylist-before-critic",
+    "impacted-test-feedback-cut-regressions",
+    "instruction-length-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The analyst never reads raw traces: read-only digester sub-agents each inspect one trajectory and return structured conclusions, aggregated into failure modes, capability gaps and success habits.",
+   "quote": "The batch analyst never reads raw traces.",
+   "limits": null,
+   "candidates": [
+    "handoff-view-failure-modes",
+    "structured-validation-feedback",
+    "memory-uptake-by-form",
+    "reflect-failures-and-successes-apart",
+    "commit-memory-ablation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A summary of a summary loses the task; regenerate the pinned state block from originals, and prefer selective preservation over bigger truncation caps (unmeasured).",
+   "quote": "always regenerate the state block from pinned originals, not from the",
+   "limits": null,
+   "candidates": [
+    "skill-body-byte-ratchet",
+    "rank-observations-into-summary-budget",
+    "parent-inheritance-beat-seed-reset",
+    "detail-recall-not-task-preservation",
+    "fork-at-compaction-boundary"
+   ]
+  }
+ ]
+}

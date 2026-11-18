@@ -1,0 +1,152 @@
+{
+ "source": "sources/repos/hamelsmu__evals-skills.md",
+ "in_scope": true,
+ "summary": "Repo study of a deprecated set of Markdown agent skills that guide a coding agent through building LLM evaluations, plus a meta-skill on writing skills.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Build evaluators only after error analysis of about 100 traces; let failure categories emerge from reading traces rather than predefining them, stopping when the last 20 reveal no new failure types.",
+   "quote": "Roughly: ~100 traces reviewed with no new failure types appearing in the last 20.",
+   "limits": "The exact number depends on system complexity.",
+   "candidates": [
+    "error-analysis-before-evaluators",
+    "encrypt-shared-traces",
+    "lint-traces-for-mechanical-errors",
+    "tag-misses-by-construct"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When annotating a failing trace, record only the first thing that went wrong, since downstream errors cascade from the root cause.",
+   "quote": "Focus on the **first thing that went wrong** in the trace — errors cascade, so downstream symptoms disappear when the root cause is fixed.",
+   "limits": null,
+   "candidates": [
+    "cascade-failure-signal-read-wrong-message",
+    "generated-asserts-copy-then-err",
+    "questions-before-change-requests",
+    "deterministic-log-shaping"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fix prompt gaps, missing tools and bugs before building evaluators; reserve evaluators for persistent failures, and prefer code-based checks to LLM judges for anything objective.",
+   "quote": "If a clear fix resolves the failure, do that first. Only consider an evaluator for failures that persist after fixing.",
+   "limits": "Critical requirements (safety, compliance) may warrant an evaluator even after fixing the prompt, as a guardrail.",
+   "candidates": [
+    "per-turn-tool-call-rules",
+    "error-analysis-before-evaluators",
+    "rank-tests-by-failure-type-on-old-code",
+    "script-exits-nonzero-while-failing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge should check exactly one failure mode with binary Pass/Fail, few-shot examples including borderline cases, and a critique before the verdict; capture severity with multiple binary judges, not an ordinal scale.",
+   "quote": "Design a binary Pass/Fail LLM-as-Judge evaluator for one specific failure mode. Each judge checks exactly one thing.",
+   "limits": null,
+   "candidates": [
+    "graded-verdicts-when-judge-is-reward",
+    "blind-checker-verdict-contract",
+    "binary-verdicts-hid-stretches",
+    "refactor-pass-and-improved-apart"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give an LLM judge only the context its decision needs, and only the relevant snippet of long documents.",
+   "quote": "For long documents, feed only the relevant snippet, not the entire document.",
+   "limits": null,
+   "candidates": [
+    "compress-call-and-result-together",
+    "decision-point-off-shadow-active",
+    "leave-one-out-needed-context-labels",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Validate an LLM judge against expert human labels split train 10-20% / dev 40-45% / test 40-45%, measuring TPR and TNR (target above 90%) rather than raw accuracy; run the held-out test once.",
+   "quote": "Iterate on the judge until TPR and TNR > 90% on dev set",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "prompt-only-witness-reviewer",
+    "learned-tester-reward-matched-labels",
+    "judge-gold-by-instructed-compliance"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Correct a judge's raw production pass rate for its known TPR/TNR with the Rogan-Gladen formula and report a bootstrap confidence interval; improving TPR narrows the interval more than TNR.",
+   "quote": "theta_hat = (p_obs + TNR - 1) / (TPR + TNR - 1)",
+   "limits": "Invalid when TPR + TNR - 1 is near 0 (judge is no better than random).",
+   "candidates": [
+    "score-check-by-pass-rate-gap",
+    "proposer-reads-score-intervals",
+    "peeked-interval-missed-16-percent",
+    "memory-step-transition-audit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pin LLM judges to dated model snapshots and re-validate after prompt or model changes, because providers silently update floating aliases.",
+   "quote": "Providers update models without notice, causing silent drift.",
+   "limits": null,
+   "candidates": [
+    "anchors-caught-silent-judge-bump",
+    "pin-remotely-moved-defaults",
+    "pin-metric-tool-version",
+    "rotate-capped-rule-index"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Generate synthetic eval inputs in two steps: tuples over failure-targeted dimensions, then a separate prompt turning each tuple into a query; single-step generation gives repetitive phrasing.",
+   "quote": "Single-step generation (tuples + queries together) produces repetitive phrasing.",
+   "limits": null,
+   "candidates": [
+    "synthetic-queries-per-passage",
+    "novel-model-slows-adaptive-eval",
+    "synthetic-dns-no-upstream",
+    "description-dimensions-raised-selection"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate RAG retrieval and generation separately, and optimise first-pass retrieval for recall, since an LLM can ignore noise but cannot generate from missing content.",
+   "quote": "Prioritize recall for first-pass retrieval. LLMs can ignore irrelevant content but cannot generate from missing content.",
+   "limits": null,
+   "candidates": [
+    "retrieval-recall-tracks-pass-loosely",
+    "evaluate-some-of-what-the-filter-skips",
+    "agent-review-precise-pipeline-broad",
+    "independent-tests-filter-fixes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write agent skills as directives, cutting knowledge the agent already has; keep files under 500 lines with references one level deep, and test the skill with a fresh agent on a realistic task.",
+   "quote": "After writing or revising a skill, test it by using it with a fresh agent instance on a realistic task. The author knows too much context.",
+   "limits": null,
+   "candidates": [
+    "response-format-switch",
+    "most-directives-give-no-reason",
+    "injected-skill-induced-trace-deletion",
+    "tag-rule-lines-guard-directive-fact"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Human trace-review interfaces show the full trace collapsed by default, with binary Pass/Fail as the primary action plus free-text notes. (unmeasured)",
+   "quote": "Include all intermediate steps (tool calls, retrieved context, reasoning), not just the final output.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "escaped-line-anchored-review-records",
+    "graded-verdicts-when-judge-is-reward",
+    "missing-gold-hook-passed-every-run"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/golang__build.md",
+ "in_scope": true,
+ "summary": "A study of Go's watchflakes bot, which files CI test-flake failures into GitHub issues, matches failures to issues via per-issue rule scripts, and closes issues when statistics say the flake stopped.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Close a flake issue only when silence is unlikely under the old rate: p=(span/(span+silence))^(n-1) below closeAlpha 0.01, silence longer than any past gap, and at least 20 builds since.",
+   "quote": "closeAlpha = 0.01",
+   "limits": null,
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "prune-by-chance-still-hidden",
+    "hand-kept-flake-list-grows",
+    "repair-complaints-flaky-or-fixed",
+    "throttling-exposes-hidden-flakes"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Absence of failures is evidence of a fix only in proportion to exposure: count builds since the last failure, not elapsed time, and count failures sharing one cause once so the rate is not overstated.",
+   "quote": "Flakes sharing a commit are counted once.",
+   "limits": null,
+   "candidates": [
+    "exposure-checkpoints",
+    "unexecutable-hooks-went-unseen",
+    "marked-flakes-fixed-within-weeks",
+    "reproduce-flake-under-load",
+    "zero-count-bounds-the-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An automated bot acts only on artifacts it created and still owns, detected by a marker sentence in the body; a human rewriting the body takes ownership away.",
+   "quote": "Its absence means a human has rewritten the issue into",
+   "limits": null,
+   "candidates": [
+    "deliver-before-the-human-acts",
+    "bot-skill-edits-mostly-rejected",
+    "flake-entry-links-went-stale",
+    "recreate-branch-on-current-base",
+    "bot-yields-to-human-commits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Circuit breaker on bot write volume: if a run would create 100 or more new issues, a sign of an incomplete upstream read, back off 30 minutes and crash instead of posting.",
+   "quote": "const tooManyNewIssues = 100",
+   "limits": null,
+   "candidates": [
+    "liveness-as-pure-functions",
+    "provider-failover-breaker",
+    "advisory-call-breaker-never-blocks",
+    "no-progress-circuit-breaker",
+    "sticky-crash-loop-breaker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As of 2026-08-27 the project held 1194 issues carrying the bot's marker but only 192 carrying its label, so ownership was keyed on the marker; a milestone check would have held back 350 issues.",
+   "quote": "the Test Flakes project held 1194 issues carrying the marker and only",
+   "limits": "Single snapshot as of 2026-08-27 of one project; no trials.",
+   "candidates": [
+    "curator-proposals-never-applied",
+    "flake-entry-links-went-stale",
+    "agents-loosened-their-own-checks",
+    "free-running-finders-grew-backlog",
+    "forced-resolution-labels-mostly-resolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each tracking issue carries its own script of action <- pattern rules; a failure goes to the first matching rule's action (skip, post, default), and an unmatched failure files a new issue.",
+   "quote": "meaning send results matching pattern to the named action.",
+   "limits": null,
+   "candidates": [
+    "known-issue-pattern-in-open-issue",
+    "count-introduced-static-findings",
+    "issue-and-mark-state-unlinked",
+    "git-bypass-blocklist-leaves-routes",
+    "patch-rubric-fixed-deductions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

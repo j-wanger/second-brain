@@ -1,0 +1,170 @@
+{
+ "source": "sources/repos/github__gh-aw.md",
+ "in_scope": true,
+ "summary": "Repo study of GitHub Agentic Workflows, a compiler that runs coding agents as sandboxed, read-only GitHub Actions jobs with writes, cost and security enforced by surrounding deterministic jobs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "The agent job runs read-only; its writes are buffered as structured safe outputs and applied by a separate job after validation, which rejects unexpected types and items beyond a per-type maximum.",
+   "quote": "This separation ensures that even a fully compromised agent cannot directly modify repository state.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "guard-the-boundary-out-of-reach",
+    "validated-write-requests",
+    "reporter-writes-structured-results",
+    "required-set-from-pinned-source",
+    "blocker-monitor-ticket-template"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A second, isolated model pass with a security-analyst prompt reviews the agent's output, patch and memory files before writes apply, answering in one line of JSON booleans, in a job with no write access or agent state.",
+   "quote": "The detection agent runs in a separate job with no write permissions and no access to the original agent's runtime state",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "untrusted-input-cannot-choose-actions",
+    "validated-write-requests",
+    "parent-sole-writer-promotes-scratch",
+    "durable-before-visible",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sanitize untrusted issue and PR text before the agent sees it: truncate (524288 chars, 65000 lines), strip control characters, HTML comments and invisible markdown link titles, convert XML tags, redact non-allowlisted URLs.",
+   "quote": "// Remove markdown link titles — a steganographic injection channel analogous to HTML comments.",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "strip-control-chars-before-pasting",
+    "web-page-as-clean-markdown",
+    "static-checks-for-skill-files",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expose cross-run memory as markdown files the agent edits with normal tools, synced before and after the run by the harness, capped per file (16 KiB) and in total (48 KiB), so no memory call can be forgotten.",
+   "quote": "agents could forget to call it, call it inconsistently, or produce memory that only captures the tail of a run rather than its full evolution.",
+   "limits": null,
+   "candidates": [
+    "durable-writes-run-by-the-harness",
+    "middleware-rewrites-tools-per-call",
+    "harness-scoped-child-agent",
+    "summarize-tool-output-in-side-call",
+    "struggle-gated-evicted-injection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure ambient context (system prompt, tools, memory) as input plus cache-read tokens of the first model call in a run, before conversation history accumulates.",
+   "quote": "The first LLM invocation in a run is a natural proxy for ambient context size because it fires before the agent has accumulated any conversation history",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "first-call-context-ledger-row",
+    "editor-sees-only-plan-and-files",
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A proxy outside the agent enforces run guardrails: a 500-call turn cap by default, a block after 5 consecutive prompt-cache misses, and a credit budget with steering warnings at 80%, 90%, 95% and 99%.",
+   "quote": "Steering (budget-warning messages at 80%, 90%, 95%, and 99% of the budget) is enabled by default.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "state-budget-standing-each-cycle",
+    "charge-unparseable-calls-to-budget",
+    "hard-cap-by-default",
+    "nudge-then-stop-on-empty-rounds",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run A/B experiments on prompt wording, model or sub-agent delegation across scheduled runs: pick the least-invoked variant (random tie-break) or by weight, with counts persisted in a state file.",
+   "quote": "Otherwise the variant with the lowest invocation count is selected next (ties are",
+   "limits": null,
+   "candidates": [
+    "record-harness-version",
+    "small-gaps-need-intervals",
+    "rank-tests-by-failure-type-on-old-code",
+    "pairwise-win-needs-both-orders",
+    "skill-invocation-46-to-99-percent",
+    "state-counts-only-with-a-reader"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The built-in browser tool moved from an MCP server to a CLI the agent calls from bash, so no tool schema is paid for in context every turn (unmeasured).",
+   "quote": "all of that schema has to be paid for in tokens on every turn, whether or not the agent uses most of it.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "tool-interface-is-context",
+    "agent-writes-programs-over-tools",
+    "small-context-model-profile",
+    "cli-preamble-dominated-reviewer-prompt",
+    "prune-unsupported-tools-at-start"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Deterministic steps fetch and precompute data into files before the agent runs, so the agent only reasons over prepared inputs (unmeasured).",
+   "quote": "This pattern can reliably collect and prepare data, then the AI agent reads the results and generates insights.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "precompute-before-the-question",
+    "late-reached-files-to-start",
+    "llm-monitor-overhead",
+    "goal-yes-or-no-at-stop"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A start-time admission gate requests per-run credit allowances from a central authority but is stated to be cooperative; hard quotas and mid-run cancellation need independently enforced controls (unmeasured).",
+   "quote": "Hard quotas, reservations, and mid-run cancellation require independently enforced backend controls.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "hard-cap-by-default",
+    "judgment-only-narrows-the-guard",
+    "gate-admission-four-questions",
+    "trace-criteria-by-code-markers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Merge rates of agent-proposed PRs in the authors' repo varied widely by workflow: Plan Command 514 of 761 (67%), Documentation Unbloat 88 of 103 (85%), exploratory Documentation Noob Tester 9 of 21 (43%).",
+   "quote": "514 merged PRs out of 761 proposed (67% merge rate)",
+   "limits": "Self-reported in the project's blog on one repository; PRs attributed through causal chains, often implemented by another agent; no control or baseline; snapshot as of January 2026.",
+   "candidates": [
+    "count-only-held-work",
+    "checks-judged-by-action",
+    "merge-queue-kept-throughput",
+    "blocker-erosion-varied-by-model",
+    "review-comment-action-rate",
+    "stale-line-drove-dead-path-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Daily token use across the repo's agent workflows rose from ~80.1M (April 2026) to ~101.8M (late May), peaking at 138 million on May 29, while run counts stayed nearly flat; growth came from within each run.",
+   "quote": "Run counts stayed nearly flat the whole time — capped near 100/day by the collector's limit. More runs weren't the culprit.",
+   "limits": "Analysis by an agent in an agent-written blog post; run count capped near 100/day by the collector; data gaps May 6–19; one repository.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "judge-part-changes-by-whole-run",
+    "violations-flat-across-turns",
+    "turn-tail-grew-median-flat",
+    "raw-flat-distilled-collapsed",
+    "harness-releases-raise-tokens-not-resolve"
+   ]
+  }
+ ]
+}

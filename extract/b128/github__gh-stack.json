@@ -1,0 +1,61 @@
+{
+ "source": "sources/repos/github__gh-stack.md",
+ "in_scope": true,
+ "summary": "Repo study of a GitHub CLI extension for stacked branches and PRs that ships an agent skill for non-interactive use.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Decide interactivity from a TTY check with explicit overrides, and have the agent skill give a non-interactive flag form for every command, since under a PTY bare commands open prompts or TUIs and block forever.",
+   "quote": "under a PTY the same commands open a prompt or a full-screen TUI and block forever.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "stop-gate-fires-on-questions",
+    "stop-block-needs-progress-since-last",
+    "injection-probe-never-blocks-alone",
+    "re-review-findings-need-disposition"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-facing CLI contract: JSON state on stdout, human status on stderr, and typed exit codes 1 to 10, each mapped in the skill to a recovery action such as retry after a lock.",
+   "quote": "Status messages go to **stderr** — do not parse",
+   "limits": null,
+   "candidates": [
+    "answers-code-reads-go-through-typed-tools",
+    "tool-interface-is-context",
+    "verdict-from-exit-code",
+    "run-log-as-git-notes",
+    "tool-side-retry-with-typed-reasons",
+    "failed-attempt-output-carried-forward"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill uses progressive disclosure: a short SKILL.md names three reference files, each with a trigger for when to open it, and tells the agent not to preload them (unmeasured).",
+   "quote": "Open the reference whose trigger matches the task; no need to preload all three.",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "root-file-with-open-triggers",
+    "inline-skills-under-token-cap",
+    "skills-served-as-server-resources",
+    "grepable-file-to-test-map"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill tells the agent to plan the split into dependent review layers before writing code, since splitting finished work afterwards is the failure mode (unmeasured).",
+   "quote": "The failure mode to avoid is writing everything on one branch and trying to split it afterwards.",
+   "limits": null,
+   "candidates": [
+    "small-diffs-for-review",
+    "small-shards-localize-failures",
+    "agree-done-before-work",
+    "reissue-dropped-turn-capped",
+    "review-checks-correctness-not-need",
+    "loops-over-parallelize-serial-work"
+   ]
+  }
+ ]
+}

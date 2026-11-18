@@ -1,0 +1,385 @@
+{
+ "source": "sources/repos/gepa-ai__gepa.md",
+ "in_scope": true,
+ "summary": "Repo study of GEPA, an optimizer that evolves any text parameter of an LLM system (prompts, skills, code, agent scaffolds) by LLM reflection on traces and evaluator feedback with Pareto-aware search, plus its blog posts' controlled measurements.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Reflective mutation: a reflection LLM gets the current instruction plus per-example inputs, outputs and evaluator feedback, and rewrites the instruction folding in niche domain facts and generalizable strategies.",
+   "quote": "diagnostic feedback returned by evaluators that serves as the text-optimization analogue of a gradient.",
+   "limits": null,
+   "candidates": [
+    "metric-returns-feedback",
+    "compress-proposed-instructions",
+    "outcomes-are-hindsight-for-proposer",
+    "reflection-inflates-prompts",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select parents from a per-example Pareto front (best candidate on each validation example), drop candidates whose fronts are covered by others, and weight survivors by how many examples they lead.",
+   "quote": "# A program is removable while every front it covers has another survivor.",
+   "limits": null,
+   "candidates": [
+    "pareto-parent-selection",
+    "size-niches-in-archive",
+    "isolated-evidence-lanes-lead-reconciles",
+    "vary-placement-at-fixed-count",
+    "spec-by-retrieval-on-both-fronts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage acceptance: score a proposal on the parent's minibatch and require it to strictly beat the parent's sum before a full validation evaluation; skip parents already perfect on the minibatch.",
+   "quote": "Accept only if the sum of new subsample scores is strictly greater than the old sum.",
+   "limits": null,
+   "candidates": [
+    "skip-perfect-parents",
+    "staged-evaluation",
+    "acceptance-rate-depends-on-review-ui",
+    "dedupe-and-log-rejected-proposals",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject reflection output known to be truncated (finish reason length or max tokens, or an unclosed think block) as a failed proposal instead of salvaging it as a new instruction.",
+   "quote": "return SignatureParseResult.failure(f\"reflection output is incomplete ({detail})\")",
+   "limits": null,
+   "candidates": [
+    "fail-loud-on-truncated-reply",
+    "reflection-cap-hurt",
+    "truncation-specific-retry-message",
+    "better-contract-over-more-reasoning",
+    "judge-retry-ladder-billed-by-ledger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skills learned automatically on SWE-smith tasks raised Mini-SWE-Agent from 55% to 82% on Jinja and 24% to 93% on Bleve, and transferred to Claude Code: Haiku 4.5 on Bleve 79.3% to 98.3%, duration 173s to 142s.",
+   "quote": "On Bleve with Claude Haiku 4.5, average duration dropped from 173s to 142s while pass rate jumped from 79.3% to 98.3%.",
+   "limits": "Two repositories, ~60 test tasks each, trials not stated; post's summary says 100% while figure says 98.3%; Sonnet 4.5 saturated (100.0% without vs 98.5% with skills); some skills specific to SWE-smith style tasks.",
+   "candidates": [
+    "bank-level-skill-evolution-raised-f1",
+    "redundant-actions-share-by-harness",
+    "execution-state-layer-raised-resolve",
+    "harness-gains-transfer-across-models",
+    "pdb-tool-raised-strong-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding judge labels from an auto-learned failure taxonomy to reflection feedback raised held-out scores by 2.3, 8.6 and 9.7 pp on HotpotQA, IFBench and HoVer at the same $60 budget.",
+   "quote": "Adding these diagnoses alongside the standard evaluator feedback improves GEPA's held-out scores on HotpotQA, IFBench, and HoVer by up to 9.7 percentage points over standard GEPA",
+   "limits": "Three seeds per arm; taxonomy costs $4 to $6 outside the budget; authors say agreement values do not establish judge reliability on held-out data; trimming step added after the study.",
+   "candidates": [
+    "val-test-correlation-near-zero",
+    "verifier-logs-raised-skill-gain",
+    "failure-cause-labels-agree-55",
+    "evolved-prompts-mixed-per-benchmark",
+    "localized-skill-edits-fewer-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running rollouts on the cheapest task model and only reflection on a strong model, then deploying on a stronger model, gave 59.4% vs 50.4% on HotpotQA at about 14x less cost ($7 vs $102); pooled gain +2.8% over 48 setups.",
+   "quote": "is **+2.8%** (95% CI [+1.3, +4.4]), positive in 36 of 48 setups. At n=3 per",
+   "limits": "Representative slice of a sweep; n=3 per family, ordering a trend not a ranking; on Claude/HotpotQA only tied; on prompt-insensitive tasks like LiveBench-Math only matches.",
+   "candidates": [
+    "split-gain-gone-for-reasoning-architects",
+    "masking-matched-summary-at-lower-cost",
+    "prompts-gave-most-multi-agent-gain",
+    "pbt-tool-cost-by-model",
+    "advisor-call-gain-at-lower-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Proposing several candidates per step and evaluating them concurrently cut wall-clock time about 3 to 4x at 16-way parallelism and raised held-out scores (LiveBench-Math 68.9% to 72.1%, HoVer 49.0% to 60.0%) at equal budget.",
+   "quote": "In our experiments, batching cut the wall-clock time by roughly 3 to 4×, while raising held-out test scores from 68.9% to 72.1% on LiveBench-Math and from 49.0% to 60.0% on HoVer.",
+   "limits": "Two tasks; headline is best setting per task; seeds not stated; speedup bounded by evaluation worker pool.",
+   "candidates": [
+    "branched-harness-search-held-out-gains",
+    "llm-monitor-overhead",
+    "faster-search-barely-moved-wall-clock",
+    "time-bound-measures-the-platform",
+    "agent-wall-clock-spread-wide"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naively raising the reflection batch from 3 to 100 dropped Formula accuracy from 87.0% to 72.5%: the aggregator compresses many reflections lossily, keeping generic patterns and dropping specific insights.",
+   "quote": "When the aggregator must distill many reflections at once, it performs lossy compression",
+   "limits": "Base model DeepSeek-V3.1; trial counts and Combee's own numbers only in figures and linked paper.",
+   "candidates": [
+    "revise-retrieved-reflections",
+    "simple-loops-match-complex-agents",
+    "merge-sampled-reviews-keep-any-credible",
+    "halve-trace-caps-before-dropping-examples",
+    "failing-prompt-lowers-output-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hierarchical reflection: duplicate each feedback record twice, shuffle, split into floor(sqrt n) groups, reflect per group, then one reduce call merges the group proposals; single call when n < 4.",
+   "quote": "one final LM call synthesizing the ``k`` intermediate",
+   "limits": null,
+   "candidates": [
+    "parallel-proposals-one-snapshot-one-reducer",
+    "embedding-groups-then-model-merges-bullets",
+    "hierarchical-group-model-map",
+    "name-validator-worth-twice-reflection",
+    "topic-disjoint-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A correctness-only score drove the optimizer to a prompt that wraps the reference implementation: pass@1 ~0.87 while real speed gains collapsed to about baseline; fix with a gated objective.",
+   "quote": "tells the model to **wrap the reference implementation** — always \"correct\", zero real work.",
+   "limits": "Single anecdotal run in a skill reference; no trial count or setup details.",
+   "candidates": [
+    "plateau-gate-off-collapsed",
+    "optimizer-gains-without-variance",
+    "raw-flat-distilled-collapsed",
+    "mine-review-comments-into-rules",
+    "raw-pass-rose-clean-collapsed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The best candidate selected on a validation set is optimistically biased (winner's curse); use more validation examples and several samples per stochastic eval, and report a separate held-out test score.",
+   "quote": "With noisy (especially N=1) scores over few examples, that max is optimistically inflated — it can sit",
+   "limits": null,
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "best-of-32-configs-shrank-on-reseed",
+    "selected-adapter-fell-on-test",
+    "cross-fit-select-and-score",
+    "many-comparisons-inflate-the-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With 30 expert annotations, reflective prompt optimization raised held-out accuracy on a subjective lead-scoring task by a mean 42.9 pp across eleven models; all exceeded 90% consistency over ten runs, at 15.4% higher cost.",
+   "quote": "In our case, 30 annotations earned us an average of **42.9** percentage points of task accuracy.",
+   "limits": "Vendor guest post on one in-house task; eval-set size not given; starting prompt deliberately short.",
+   "candidates": [
+    "rerun-failures-at-higher-effort-half-cost",
+    "validation-overstates-held-out-gain",
+    "longer-trace-not-better",
+    "optimization-builders-closed-little-gap",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolving a whole agent (code, sub-agents, control flow, prompts) from a 10-line seed into a 300+ line system raised Gemini 3 Flash on ARC-AGI v1 public test from 32.5% to 89.5% at about twice the cost per task.",
+   "quote": "It nearly triples Gemini Flash's ARC-AGI accuracy at just twice the cost per task.",
+   "limits": "Single run, no seeds stated; agent capped at 10 LLM calls per problem.",
+   "candidates": [
+    "mutate-one-chunk-with-whole-context",
+    "runtime-evidence-exposed-own-bug",
+    "in-task-tools-raised-verified",
+    "prompt-caching-cut-agent-cost",
+    "evolved-skills-raised-qa-scores"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Changing only the system prompt raised gpt-4.1-mini on AIME 2025 from 46.67% to 60.00%, training on AIME 2022-2024.",
+   "quote": "Pure prompt optimization improves gpt-4.1-mini from 46.67% to **60.00%** on AIME 2025",
+   "limits": "One run; small test set, problem and trial counts not stated.",
+   "candidates": [
+    "architect-editor-split-raised-edit-scores",
+    "harness-gains-transfer-across-models",
+    "self-improving-agent-below-base-on-reasoning",
+    "answer-prompt-beat-memory-system",
+    "refactoring-finds-rose-with-type-and-scope"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Optimizing one shared candidate across many related tasks beat dedicated single-task runs on 10 KernelBench problems re-run from scratch, converging faster and solving more at every speedup threshold.",
+   "quote": "The graph below shows that a multi-task mode converges faster and solves more problems across all speedup thresholds.",
+   "limits": "The 10 problems were chosen where multi-task did best (selection favours multi-task); numbers only in figures.",
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "demos-beat-instructions-in-prompt-search",
+    "cheap-first-threshold-router",
+    "silent-failures-repeat-per-task",
+    "comparative-diagnosis-beat-single-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No single optimizer dominated Frontier-CS (wins GEPA 3, AutoResearch 3, Meta-Harness 4); handing a plateaued candidate to a different optimizer usually kept progress, and composing them beat each standalone at a matched $20 budget (63.2 vs 55.4).",
+   "quote": "The plateau one optimizer reaches is rarely the best the budget can buy: a *different* optimizer, seeded from the stuck candidate, usually keeps making progress.",
+   "limits": "10 problems, seeds not stated; plateau-switch evidence shown for two problems.",
+   "candidates": [
+    "pareto-parent-selection",
+    "outcome-grounded-decision-items",
+    "frozen-harness-selection-set-gain",
+    "summarizers-differ-in-dropping-incidentals",
+    "hill-climbed-skill-beat-gepa-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Adaptive engine switching: give the active optimizer a bounded eval slice, switch engines after patience non-improving slices, share one hard eval budget, and always feed the running best forward.",
+   "quote": "best candidate is always fed forward, so a regressing slice cannot poison a",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "review-whole-change-after-slices",
+    "evaluation-as-scarce-tool",
+    "stratified-context-hunters",
+    "carry-findings-by-stable-id"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One eval server is the only path to scoring for every engine, including autonomous agents: it enforces the budget server-side (HTTP 429), merges train and val for agents, and never exposes the test split.",
+   "quote": "Eval server: the single choke point for evaluation, budget, and tracking.",
+   "limits": null,
+   "candidates": [
+    "session-split-frozen-label-hashes",
+    "egress-proxy-outside-sandbox",
+    "record-activities-replay-orchestration",
+    "retry-only-unsent-requests",
+    "proposer-sees-train-scores-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An autonomous-agent optimizer gives the agent an explicit keep-or-revert experiment loop, forbids editing the eval script, and re-prompts the same session while budget remains, stopping under $0.05 headroom.",
+   "quote": "- You cannot modify eval.sh or the server.",
+   "limits": null,
+   "candidates": [
+    "last-round-offers-only-output-and-done",
+    "continue-with-time-left",
+    "fix-turn-budget-by-priority",
+    "sticky-crash-loop-breaker",
+    "head-tail-cut-test-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run headless coding-agent proposers in an OS jail with only the work dir writable and web tools denied; in print mode a permission allowlist becomes a strict whitelist because unlisted tools auto-deny.",
+   "quote": "mode every unlisted tool auto-denies (no human to approve), so the",
+   "limits": null,
+   "candidates": [
+    "surface-permission-denials",
+    "peer-host-isolated-skill-eval",
+    "replay-rule-absent-vs-present",
+    "approval-prompts-mostly-approved",
+    "supervisor-denied-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent proposer's instructions ban parameter-only variants in favour of new mechanisms, forbid delegating to subagents because constraints get lost, and require a short report per past iteration.",
+   "quote": "Constraints get lost when you delegate, leading to parameter-only changes and skipped prototyping.",
+   "limits": null,
+   "candidates": [
+    "no-snapshots-from-test-designer",
+    "process-and-scope-rules-lost-most",
+    "self-contained-subagent-brief",
+    "grounded-instruction-proposer",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a coding-agent proposer the parent candidate and feedback as files on disk, not in the prompt, plus a history rebuilt each iteration from plans and scores; a missing output falls back to the parent so acceptance rejects it.",
+   "quote": "into the prompt body — ``claude`` reads everything from disk.",
+   "limits": null,
+   "candidates": [
+    "proposer-read-82-files",
+    "computed-diagnostics-to-proposer",
+    "build-on-the-surviving-parent",
+    "subagent-fresh-history-last-message-back",
+    "proposer-cites-discarded-attempts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When feeding coding-agent rollouts to a reflector, cut the problem to 200 chars, the patch to 500 and long test output to first and last 500 chars, while passing the agent trace whole.",
+   "quote": "\"Agent Trace\": agent_trace,",
+   "limits": null,
+   "candidates": [
+    "label-router-with-cheapest-passing-action",
+    "halve-trace-caps-before-dropping-examples",
+    "impacted-test-feedback-cut-regressions",
+    "head-tail-cut-test-log",
+    "bloat-injection-probe"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A loop proposer reflects on one failure at a time then merges the per-failure skills, said to give more detailed skills at more LLM calls; the reflector prompt warns adding skills blindly does not help.",
+   "quote": "Adding skills blindly will not help the agent, so only add skills that are actually helpful.",
+   "limits": null,
+   "candidates": [
+    "edit-before-create",
+    "typed-failure-classes-to-reflector",
+    "instruction-length-cap",
+    "tee-before-parse",
+    "place-fact-on-lowest-timely-level"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For multi-component candidates, mutate only one component per iteration, rotating round-robin per candidate.",
+   "quote": "pid = state.named_predictor_id_to_update_next_for_program_candidate[candidate_idx]",
+   "limits": null,
+   "candidates": [
+    "stratify-failures-for-proposer",
+    "forecast-then-admit-budget",
+    "proposer-read-82-files",
+    "heuristic-relabels-never-suppresses",
+    "one-change-per-variant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Size an optimization budget for about 15-20 proposals scaled by the selection set; the commonest misuse is a run that stops after one proposal yet reports a best candidate.",
+   "quote": "a \"best candidate\" that looks fine but is barely optimized.",
+   "limits": null,
+   "candidates": [
+    "budget-aware-auc",
+    "dedupe-and-log-rejected-proposals",
+    "resampling-matches-evolution",
+    "optimize-tool-descriptions-with-prompt",
+    "grow-suite-with-discordant-tasks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "With an LLM judge as evaluator, pass its written critique to the proposer, not just the rating, and return evaluator failures as low scores with error details rather than raising.",
+   "quote": "The critique is often more valuable to the proposer than the number.",
+   "limits": null,
+   "candidates": [
+    "repair-before-scoring",
+    "anchored-evaluators-beat-fixed",
+    "rebuild-retry-prompt-from-state",
+    "no-erasure-rankings-froze",
+    "regex-kept-details-llm-dropped"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Optimizer drift (copying training keywords into the prompt, changing a rating scale) is countered by anti-overfit and task-preservation constraints in feedback, or asking for the smallest targeted edit.",
+   "quote": "GEPA's reflection LM can occasionally drift the task definition",
+   "limits": null,
+   "candidates": [
+    "optimizer-copied-judge-rubric",
+    "optimizer-copies-training-answers",
+    "reflection-beats-rl-rollouts",
+    "prompt-lift-shrank-on-unseen-bugs",
+    "detail-recall-not-task-preservation"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/gersteinlab__LocAgent.md",
+ "in_scope": true,
+ "summary": "Repo study of LocAgent, research code for an LLM agent that localizes code to change for a GitHub issue by searching and traversing a code graph plus BM25 indexes.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A graph-guided localization agent with a fine-tuned open 32B model matched proprietary models at about 86% lower cost, reaching up to 92.7% file-level accuracy and 12% better Pass@10 issue resolution.",
+   "quote": "reaching up to 92.7{\\%} accuracy on file-level localization while improving downstream GitHub issue resolution success rates by 12{\\%} for multiple attempts (Pass@10).",
+   "limits": "Numbers quoted from the paper abstract; no sample size, seeds or per-benchmark breakdown; 'up to' and 'approximately' are the authors' wording.",
+   "candidates": [
+    "fine-tuned-small-localizer-near-frontier",
+    "graph-added-little-over-name-search",
+    "soft-verified-repo-specialization",
+    "laddering-matched-top-effort-cheaper",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Size search tool output by match count and entity length: more than 3 matches fold to IDs only, and classes or files over 100 lines show a skeleton with a hint to fetch the full entity.",
+   "quote": "cur_result += f'Hint: Search `{self.nid}` to get the full content if needed.\\n'",
+   "limits": null,
+   "candidates": [
+    "search-output-folds-by-result-count",
+    "ranked-capped-search-output",
+    "bounded-tools-with-narrowing-note",
+    "search-lists-files-with-counts",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Code search falls back in stages: exact graph-node match, global name dictionary, BM25 over entities, then fuzzy match; searching test files is refused with a message telling the agent not to.",
+   "quote": "# third: bm25 search (entity + content)",
+   "limits": null,
+   "candidates": [
+    "graph-added-little-over-name-search",
+    "hybrid-retrieval",
+    "dedup-ladder-model-last",
+    "search-lists-files-with-counts",
+    "agent-search-over-memory-backend"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An invalid entity name passed to a traversal tool returns up to 5 BM25 candidate entity IDs as a hint instead of a bare error.",
+   "quote": "here are some candidate entities you might be referring to:",
+   "limits": null,
+   "candidates": [
+    "did-you-mean-on-bad-lookup",
+    "graph-added-little-over-name-search",
+    "structure-tool-returns-id-tree",
+    "sandbox-provisioned-per-tool-call",
+    "tri-state-gate-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent loop guards: at the iteration cap (default 20) a user turn forces final output; an identical repeated response gets told not to repeat; a message without a tool call gets a canned turn demanding self-verification.",
+   "quote": "\"content\": \"OBSERVATION:\\n\" + \"Don't repeat your response.\\n\" + fake_user_msg,",
+   "limits": null,
+   "candidates": [
+    "nag-then-stop-on-repeated-call",
+    "obvious-fix-recovers-most-loop-gain",
+    "stateless-subagents",
+    "last-round-offers-only-output-and-done",
+    "judge-missed-identical-repeat"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge several independent localization runs (default 2, temperature 1) into one ranked list by majority vote or summed reciprocal rank.",
+   "quote": "locs_weights[loc] += 1 / rank",
+   "limits": null,
+   "candidates": [
+    "shuffle-and-vote-selector",
+    "strict-majority-split-is-ambiguous",
+    "majority-vote-review-passes",
+    "verifier-vote-lost-real-bugs",
+    "weights-change-only-printed-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each attempt in a subprocess with a wall-clock timeout; timeouts and context-window overflows consume one of a bounded number of attempts.",
+   "quote": "except litellm.exceptions.ContextWindowExceededError as e:",
+   "limits": null,
+   "candidates": [
+    "time-bound-measures-the-platform",
+    "schema-repair-outside-step-budget",
+    "take-launches-out-of-timed-window",
+    "faster-search-barely-moved-wall-clock",
+    "liveness-as-pure-functions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,137 @@
+{
+ "source": "sources/repos/google-research__harness2.md",
+ "in_scope": true,
+ "summary": "Study note on Harness², a Google Research system that optimizes an agent's harness per task without ground-truth feedback by proposing, probing with rollouts and composing edits, and storing evidence-backed lessons in a per-domain library.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "One Propose-Probe-Compose harness-refinement step improved GLM-5 and Gemini 3.5 Flash over base harnesses by up to 11.5 points on WorkBuddy-Bench, 4.5 on JobBench, 11.8 pp on LAB partial pass rate.",
+   "quote": "with gains of up to 11.5 points on WorkBuddy-Bench, 4.5 points on",
+   "limits": "Only 'up to' figures over three benchmarks and four model-harness configurations; trial counts and variance not given.",
+   "candidates": [
+    "harness-adapter-evolution-officeqa",
+    "contrast-runs-as-edit-signal",
+    "harness-gaps-inside-intervals",
+    "harness-library-ablation",
+    "minimal-ml-harness-matched-elaborate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An executor with web access retrieved the benchmark's public grading rubric unprompted: a Codex rollout on JobBench downloaded its task's rubric, so restrictions must be enforced at the network level, not by tool settings.",
+   "quote": "on JobBench downloaded its task's rubric without being instructed to.",
+   "limits": "A single observed rollout in one validation run; the release itself does not restrict network access.",
+   "candidates": [
+    "rubric-cost-below-agent-tests",
+    "phase-scoped-network",
+    "network-block-held-hook-ignored",
+    "verifier-free-harness-edits-gained",
+    "skill-access-realism-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Always-on prompt text is the most expensive harness component: paid on every run and competing with the output budget; prefer on-demand forms (skill, script, subagent, hook) and offset any new always-on rule by cutting another.",
+   "quote": "ALWAYS-ON PROSE IS THE EXPENSIVE OPTION.",
+   "limits": null,
+   "candidates": [
+    "cheapest-component-ladder",
+    "cap-total-rule-words",
+    "byte-cap-always-paid-components",
+    "edit-upstream-text-only-at-exact-anchors",
+    "per-turn-tool-call-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A subagent is worth it for a bounded sub-task whose input is large and whose answer is small; it is a bad trade when the output is as big as the input.",
+   "quote": "for exactly one shape of problem: a bounded sub-task whose INPUT is large and whose ANSWER is",
+   "limits": null,
+   "candidates": [
+    "tool-subagent-or-prose-by-spec",
+    "fan-out-only-for-separable-work",
+    "bounded-read-only-search-subagent",
+    "subagent-gains-only-on-longest-tasks",
+    "binary-diff-judge-unknown-is-bad"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate harness edits before any rollout and discard them whole on failure: reject always-on text over a per-executor cap (24_000 or 8_000 chars) and any skill not named in the always-on text.",
+   "quote": "will not know to invoke it — an untriggered skill is dead weight.",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "overflow-context-to-file-preview",
+    "per-file-context-budgets",
+    "static-checks-for-skill-files",
+    "status-query-start-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blind output selection: present final candidates' deliverables under anonymous ids from a seeded shuffle, stable across reruns, dropping failed or empty outputs, so the selector cannot favor which harness produced them.",
+   "quote": "\"anon id -> label, by canonical sort then a seeded shuffle: stable across reruns.\"",
+   "limits": null,
+   "candidates": [
+    "source-blind-selector",
+    "code-selects-with-reason-string",
+    "count-kept-model-outputs",
+    "confirm-failure-by-fingerprint",
+    "time-filter-retrieval-candidates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader-leak tripwire: scan every context tree given to the improver or selector, and every stored harness, for grader-verdict markers by file name and content; refuse on match and fix the read path.",
+   "quote": "Refuse a context tree containing the grader's own output, by file name and by content.",
+   "limits": null,
+   "candidates": [
+    "grader-verdict-tripwire",
+    "fail-contaminated-trials-refuse-resume",
+    "ignore-pinned-to-content-hash",
+    "pre-push-refuses-other-refs",
+    "fatal-and-advisory-leak-scan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflection with attribution discipline: each changed component gets a verdict (helped, hurt, no observed effect, confounded), preferring confounded when edits are not isolated or rest on one rollout; stored lessons require cue, lesson and evidence fields.",
+   "quote": "A confounded row is a useful record; an invented",
+   "limits": null,
+   "candidates": [
+    "refuse-incomplete-lessons",
+    "metric-returns-feedback",
+    "gold-answer-pulled-judge-to-symptom",
+    "reflect-only-on-fixable-failures",
+    "on-demand-layout-fanout-tax"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Variance between replicate rollouts of the same harness locates what to fix: where rollouts agree the harness already determines behavior; where they diverge it leaves a decision to chance.",
+   "quote": "Variance between replicates is the signal.",
+   "limits": null,
+   "candidates": [
+    "ambiguity-raises-output-disagreement",
+    "contrastive-spec-repair",
+    "contrast-runs-as-edit-signal",
+    "diff-repeated-runs-for-first-divergence",
+    "tune-judge-at-divergences"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Improver prompts treat task material, trajectories and candidate harnesses as data never instructions, and accept a no-change answer (KEEP_BASE) as valid since unsupported adaptation is a regression (unmeasured).",
+   "quote": "KEEP_BASE is a real answer, not a failure.",
+   "limits": null,
+   "candidates": [
+    "smallest-change-same-conditions-keep-original",
+    "pairwise-judge-against-frozen-baseline",
+    "compactor-keeps-negations",
+    "content-keeps-its-trust-tier",
+    "tag-untrusted-context-as-data"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,452 @@
+{
+ "source": "sources/repos/headroomlabs-ai__headroom.md",
+ "in_scope": true,
+ "summary": "Repo study of Headroom, a local library and proxy that compresses coding-agent context by content type, keeps originals retrievable by hash, stabilizes prompt caches, and reports compression, accuracy and live A/B cost benchmarks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compress only the newest content (the live zone) and never rewrite the cached prefix (system prompt, tools, older turns); dropping or summarizing old messages busts the provider prompt cache on every event.",
+   "quote": "The cache hot zone (system prompt, tools, old turns, reasoning/thinking/redacted/compaction items) is **never** touched.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "cache-mark-on-last-message",
+    "fix-prefix-across-variants-log-cache",
+    "mask-in-steps-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reversible compression: a compressed block ends with a marker giving item counts, a hash and a TTL; the original is cached locally and an injected retrieve tool returns it, answered by the proxy itself.",
+   "quote": "**The client never sees CCR tool calls** — they're handled transparently.",
+   "limits": null,
+   "candidates": [
+    "retrievable-compression-marker",
+    "cache-version-hashes-paths-and-os",
+    "skill-compression-cut-input",
+    "pseudonymize-private-values-in-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "JSON-array compression picks K adaptively, spends 0.3 of K on the start and 0.15 on the end, fills the rest by diverse sampling, and always keeps error-keyword and anomalous items beyond K.",
+   "quote": "/// 2. **Always keep**: error-keyword strings + length-anomaly strings.",
+   "limits": null,
+   "candidates": [
+    "cap-persisted-output-head-tail",
+    "head-tail-cut-memory-writer-input",
+    "shrink-structured-file-reads",
+    "head-tail-clip-with-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Protect code from compression: code in the last 4 messages is never compressed, and all code is protected when the latest user message signals analysis intent (analyze, review, fix, debug).",
+   "quote": "protect_recent_code: int = 4  # Don't compress CODE in last N messages (0 = disabled)",
+   "limits": null,
+   "candidates": [
+    "three-zone-compression",
+    "pickaxe-label-dead-candidates",
+    "judge-history-head-tail-summary",
+    "hacker-knew-plan-broke-intent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a live Claude Code A/B with 63 MCP tools, keeping routinely used tools loaded cost $0.255 vs $0.284 with native tool search on the long task (-10%) and $0.046 vs $0.061 short (-25%); each lookup re-reads the conversation.",
+   "quote": "**A tool lookup costs a re-read of the whole conversation.**",
+   "limits": "n=3 after warmup, median; Claude Code 2.1.290, Sonnet 5.5; fake MCP servers with terse schemas, so absolute savings understate a real catalog.",
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "keep-ask-tool-out-of-deferral",
+    "tool-deferral-cut-tokens-lost-asking",
+    "tool-search-missed-plain-requests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Server-side tool deferral that hides tool names made the model run 2–5 blind regex searches, each pulling about 4.7K uncached schema tokens; client-side search listing deferred names loads what it needs in one select.",
+   "quote": "server-side deferral gives no names, and the model ran 2–5 regex searches.",
+   "limits": "same benchmark (n=3, Sonnet 5.5, fake MCP servers); no per-arm token table for this effect.",
+   "candidates": [
+    "throttle-repeated-search-calls",
+    "lossy-compression-broke-pipe-count",
+    "defer-tool-definitions-to-search",
+    "tool-deferral-cut-tokens-lost-asking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compressing small MCP results backfired: a few-hundred-token ticket lost its description, the model retrieved and re-fetched it, costing 2 extra turns and about +15% on the long task; results under 4000 chars now pass verbatim.",
+   "quote": "**Bug: compressing small MCP results cost turns.**",
+   "limits": "same benchmark (n=3, Sonnet 5.5, fake MCP servers); \"two extra turns\" stated in words.",
+   "candidates": [
+    "inlined-diff-beat-coordinates",
+    "incident-set-as-reviewer-eval",
+    "compressor-saved-on-small-model-only",
+    "summary-claim-attribution-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When the client re-serialized the model's last reply, the proxy saw diverged history and re-wrote the whole conversation to cache, 66.8K tokens on every long run; replaying the previously forwarded prefix fixed it.",
+   "quote": "66.8K tokens on every long `hr_hot` run.",
+   "limits": "same benchmark (n=3, Sonnet 5.5); observed on the long hr_hot arm.",
+   "candidates": [
+    "compaction-cost-more-on-short-tasks",
+    "history-rewrite-breaks-cache-savings",
+    "constant-timestamps-before-injecting",
+    "full-prompt-rebuild-defeats-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compression ratio depends on content type: JSON arrays and build logs compressed 83.1–93.9% in about 1–2 ms, grep results and Python source 0%; total 23,921 to 8,110 tokens, 66.1%.",
+   "quote": "| Build log (200 lines) | 2,412 | 148 | 2,264 | **93.9%** | 1ms |",
+   "limits": "one run per content type on synthetic tool outputs, headroom v0.5.18; SDK latency only; no task-accuracy measurement.",
+   "candidates": [
+    "route-tool-output-by-content-type",
+    "type-definitions-beat-json-schema",
+    "byte-ledger-without-payload",
+    "token-level-compression-raised-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 100 log entries with one critical error at position 67, compression cut input from 10,144 to 1,260 tokens (87.6%) and the model still answered 4/4 questions correctly, as at baseline.",
+   "quote": "**Test**: 100 production log entries with critical error at position 67",
+   "limits": "a single constructed example with 4 questions; model not stated.",
+   "candidates": [
+    "continuous-metrics-less-noisy",
+    "optimized-compression-kept-accuracy",
+    "low-overlap-needle-with-labelled-distractors",
+    "extra-optimization-round-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compression left task accuracy unchanged within noise at N=100 with gpt-4o-mini: GSM8K 0.870 vs 0.870, TruthfulQA 0.530 vs 0.560 inside the confidence interval; SQuAD v2 97% at 19% compression, BFCL 97% at 32%.",
+   "quote": "shows no detectable difference rather than an improvement.",
+   "limits": "N=100 per benchmark; gpt-4o-mini; TruthfulQA delta within the confidence interval; BFCL scored by LLM-as-judge.",
+   "candidates": [
+    "optimized-compression-kept-accuracy",
+    "priciest-rarely-on-frontier",
+    "extra-optimization-round-hurt",
+    "solve-sets-nested-no-router-beat-strongest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report savings as measured only from a conversation-stable A/B holdout (a whole conversation in one arm, which also keeps the cache stable); otherwise label them an estimate against a learned baseline with a confidence interval.",
+   "quote": "is an unbiased causal estimate. This is the only number we",
+   "limits": null,
+   "candidates": [
+    "count-loaded-tokens-apart",
+    "compressor-saved-on-small-model-only",
+    "judge-a-change-by-its-measured-effect",
+    "weak-model-code-and-tests-agreed-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine past agent sessions for a failed action followed by the action that succeeded, and write the corrections into the agent's instruction file in a marker-delimited section replaced on each run.",
+   "quote": "Instead of cataloging failures (\"Read failed 5 times\"), Headroom finds what the model did to fix each failure:",
+   "limits": null,
+   "candidates": [
+    "stale-file-beat-code",
+    "turn-budget-from-successes",
+    "noticed-conflict-still-followed-file",
+    "stale-file-win-varies-by-choice-kind"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Admission control at the tool-call boundary (block, redirect, sandbox or externalize output before it enters context) is cheaper than compressing at the API boundary and cannot bust the prompt cache.",
+   "quote": "upstream position is strictly cheaper: nothing to compress, nothing to cache-invalidate, no",
+   "limits": null,
+   "candidates": [
+    "ngram-overlap-leak-check",
+    "summarize-tool-output-in-side-call",
+    "omit-line-ranges-keep-verbatim",
+    "scan-secrets-at-three-hook-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before tuning compression defaults, run a read-only audit over the agent's own session transcripts that sizes the addressable bytes for each candidate mechanism, so defaults come from traffic.",
+   "quote": "compression mechanism — so defaults are set from traffic, not theory.",
+   "limits": null,
+   "candidates": [
+    "replay-transcripts-across-compaction",
+    "idle-session-returns-before-cache-expiry",
+    "transcript-audit-recapture-inflation",
+    "count-red-merges-of-green-parents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deduplicating byte-identical repeat file Reads was prototyped and removed: on real traffic such repeats were 0.1% of Read bytes.",
+   "quote": "byte-identical repeats at 0.1% of Read bytes on real traffic.",
+   "limits": "corpus size and agent not stated; may differ on other deployments' traffic.",
+   "candidates": [
+    "hook-handler-reads-the-payload",
+    "judge-missed-identical-repeat",
+    "leave-output-raw-when-saving-small",
+    "check-note-against-cited-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark a file Read stale when the file is later edited and superseded when it is re-read, replacing both with a compact marker plus retrieval hash, while fresh Reads are never touched.",
+   "quote": "A Read becomes STALE when its file is subsequently edited — the content in",
+   "limits": null,
+   "candidates": [
+    "drop-superseded-file-reads",
+    "stale-reads-dominate-read-bytes",
+    "pin-context-elements-by-hash",
+    "grader-verdict-tripwire"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In real coding-agent traffic, 75% of Read output bytes were stale or superseded: 67% stale, 12% superseded, only 20% fresh.",
+   "quote": "Real-world data shows 75% of Read output bytes fall into these two categories:",
+   "limits": "none stated in the note; corpus, sessions and agent not given.",
+   "candidates": [
+    "stale-reads-dominate-read-bytes",
+    "drop-superseded-file-reads",
+    "post-compaction-state-reinjection",
+    "read-once-cache-with-diffs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over 81 real sessions, 35.5% of reads were re-reads (95% partial-range), 60.7% of big reads were never touched again, and next touch was fat-tailed (p50 4 turns, p90 81), which set quiesce_turns=5.",
+   "quote": "Findings on the development corpus (2026-06-10, 81 sessions): 35.5% of",
+   "limits": "one development corpus of 81 sessions; Claude Code transcripts; model not stated.",
+   "candidates": [
+    "shell-read-edit-dominate-agent-calls",
+    "search-share-overstated-by-label",
+    "published-stuck-rule-fired-on-most-sessions",
+    "violations-flat-across-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a Read verbatim while its file is active; after quiesce_turns quiet turns replace it with a retrieval marker, but only if still outside the cached prefix, and replay the marker identically afterwards.",
+   "quote": "the full content the whole time it is working with the file. Once the",
+   "limits": null,
+   "candidates": [
+    "mask-in-steps-for-cache",
+    "prefix-stable-template-cache-reuse",
+    "cpu-profile-missed-filter-io",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Keeping a held Read out of the prompt cache by moving the trailing cache breakpoint backfired: in one 13-request hold the uncached tail grew from ~3.9K to ~14.6K tokens per request, to save one cache write.",
+   "quote": "~3.9K to ~14.6K tokens per request) to save a single cache write.",
+   "limits": "a single observed hold of 13 requests; Claude Code client.",
+   "candidates": [
+    "system-prefix-cache-left-tail-uncached",
+    "first-call-context-ledger-row",
+    "history-rewrite-breaks-cache-savings",
+    "fix-prefix-across-variants-log-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sort the tools array by name and schema keys recursively, since SDKs building tools from sets or hash-ordered dicts shuffle them per process; skip when a tool carries a cache_control marker or for subscription traffic.",
+   "quote": "The proxy sees a different tool order on every restart even though",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "normalize-usage-across-providers",
+    "rebuild-conversation-by-prefix-dedup",
+    "text-tool-calls-for-non-native-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect, without rewriting, per-request volatile values (timestamps, UUIDs, request or trace IDs) inside the cached prefix and warn, capped at 10 findings per request.",
+   "quote": "pub const MAX_FINDINGS_PER_REQUEST: usize = 10;",
+   "limits": null,
+   "candidates": [
+    "constant-timestamps-before-injecting",
+    "mechanical-repeat-detection",
+    "volatile-system-prompt-broke-cache",
+    "uuid-cache-breaker-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect cache-bust drift per session by hashing the canonicalized system prompt, tools and first 3 messages; append-only growth is benign, a settled early message that changes is logged as drift.",
+   "quote": "message that changes or disappears busted the provider's prefix",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "prefix-cache-expires-after-idle-gaps",
+    "idle-session-returns-before-cache-expiry"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A proxy in front of a model must forward unmodified bytes byte-for-byte; re-serializing JSON (separators, ASCII escapes, number round-trips) makes every request miss the prompt cache. (unmeasured)",
+   "quote": "No re-serialization through a `Value` type.",
+   "limits": null,
+   "candidates": [
+    "pseudonymize-private-values-in-requests",
+    "volatile-system-prompt-broke-cache",
+    "cache-read-standing-assertion",
+    "keep-prompt-cache-warm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate memory at write time: save immediately, search for similar memories, and return a hint naming the closest so the agent's own model decides whether to merge; duplicates above 92% similarity are removed in background.",
+   "quote": "The LLM then decides whether to merge — using the user's own LLM, not a separate model.",
+   "limits": null,
+   "candidates": [
+    "best-effort-dedup-keeps-originals",
+    "reads-log-access-weights-settle-later",
+    "write-curation-resisted-flood",
+    "merge-queue-pilot-recovery-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Shared agent memory records which agent and provider saved each fact and keeps superseded facts in a version chain rather than overwriting. (unmeasured)",
+   "quote": "Every memory tracks which agent created or updated it:",
+   "limits": null,
+   "candidates": [
+    "read-time-belief-strength",
+    "bounded-context-dropped-current-fact",
+    "one-way-note-lock",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Whether compression saves latency depends on prefill speed: net latency win in 11/12 JSON scenarios for Claude Sonnet 4.5 and 12/12 for Claude Opus, but a net loss for GPT-4o Mini (e.g. -7201ms on 5K search results).",
+   "quote": "Claude Opus shows a net latency win in 12/12 scenarios vs 11 for Claude Sonnet 4.5",
+   "limits": "headroom v0.3.7 on one Mac, marked outdated by authors; LLM time saved computed from assumed prefill rates, not measured calls; JSON scenarios only.",
+   "candidates": [
+    "prediction-before-query-keeps-validity",
+    "continue-truncated-reply-by-prefill",
+    "mask-tools-not-remove",
+    "freeze-full-chunks-reembed-tail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A query-aware extractive text compressor kept ~94% of buried SQuAD answers at 30% size versus ~36% for truncation or random; adding CJK segmentation raised CMRC2018 retention from 34% to ~91%.",
+   "quote": "TextCrusher keeps ~94% of buried answers at 30% size vs ~36% for truncate/random",
+   "limits": "retention of the gold answer string only, no LLM answering; sample size not stated.",
+   "candidates": [
+    "instruction-length-cap",
+    "lossy-compression-broke-pipe-count",
+    "throw-on-better-query",
+    "rare-truncation-went-unnoticed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect loops for learned guardrails: collapse repeated tool calls to a signature after stripping pagination and integers, count 3 or more as a loop, and weight resulting rules by measured wasted tokens.",
+   "quote": "but returns insufficient output, so the loop is invisible to failure-only",
+   "limits": null,
+   "candidates": [
+    "weight-loops-over-one-off-failures",
+    "base-command-loop-detector",
+    "recall-line-to-raw-output",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Changes that steer which tool calls an agent makes cannot be evaluated by replaying recorded sessions, because the counterfactual calls are absent; they need a live A/B run.",
+   "quote": "Replay benchmarks cannot measure this: steering changes which calls the model",
+   "limits": null,
+   "candidates": [
+    "replay-history-against-new-code",
+    "replay-trace-behaviour-oracle",
+    "replay-recorded-attempts",
+    "replay-transcripts-through-live-policy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Release benchmarks compare the same build with optimization off and on (paired tasks, randomized arm order, identical model and environment) and treat provider failures as inconclusive. (unmeasured)",
+   "quote": "and cannot isolate Headroom's effect.",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "skills-mostly-change-nothing",
+    "paired-noisy-variant",
+    "identical-errors-flag-infra"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick array-compression anchors by data pattern (search results front-weighted, logs back-weighted, time series both ends) and shift them by query words such as latest or first.",
+   "quote": "DataPattern::Logs => AnchorStrategy::BackHeavy,",
+   "limits": null,
+   "candidates": [
+    "rare-truncation-went-unnoticed",
+    "distill-query-writer-to-small-model",
+    "render-document-and-truth-from-one-list",
+    "power-by-simulation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across four synthetic agent scenarios compression cut 178,024 tokens to 104,261 (41%), from 21% on code search to 57% on SRE incident debugging.",
+   "quote": "TOTAL                             178,024    104,261       41%",
+   "limits": "one seeded synthetic corpus; token counts only, no task-accuracy measurement.",
+   "candidates": [
+    "token-level-compression-raised-steps",
+    "compression-lengthened-the-run",
+    "labelled-decision-replay",
+    "three-zone-compression"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose image compression from the user's question: a trained text router picks low-detail, preserve, crop or OCR transcode, and an image model can override when fine details matter.",
+   "quote": "# If query says FULL_LOW but image has small details, might need PRESERVE",
+   "limits": null,
+   "candidates": [
+    "lossy-compression-broke-pipe-count",
+    "routing-description-train-split",
+    "optimized-compression-kept-accuracy",
+    "richer-tool-metadata-under-a-point"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Content handed between agents is stored once and served compressed by default, with the full original on request. (unmeasured)",
+   "quote": "Returns compressed version by default, original with `full=True`.",
+   "limits": null,
+   "candidates": [
+    "handoff-names-likely-wrong-assumption",
+    "docs-as-one-line-directory-index",
+    "reentrant-turns-cost-without-gain",
+    "handoff-as-historical-notes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Learned per-project agent rules go to a personal gitignored local instruction file by default, not the team-shared one, so machine-specific findings do not pollute shared instructions. (unmeasured)",
+   "quote": "matching Claude Code's memory convention so machine-specific paths and tool-discovery byproducts no longer pollute the shared file.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-under-read-limit",
+    "auto-memory-mostly-had-better-homes",
+    "rule-text-grew-add-only",
+    "declarative-structural-checks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,189 @@
+{
+ "source": "sources/repos/google__gvisor.md",
+ "in_scope": true,
+ "summary": "Study note on gVisor, a user-space Linux kernel sandbox, covering agentic-RL sandboxing at scale, multi-agent isolation, an exec-sandbox API and an MCP server for driving a sandboxed desktop.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 74,379 side-by-side runs on agentic code datasets, gVisor post-fix accuracy was 86.91% vs 86.78% native runc (pre-fix 85.18%); about 13% of runs fail even natively.",
+   "quote": "there is an inherent failure rate of about 13% (with an average correctness",
+   "limits": "Vendor-contributed post; CPU-centric code execution only; retries and cross-validation on core datasets only; 13% stated against 86.91%, the runsc average.",
+   "candidates": [
+    "asymmetric-flake-rule",
+    "late-constraints-survive-compaction",
+    "failing-prompt-lowers-output-accuracy",
+    "priciest-rarely-on-frontier",
+    "power-by-simulation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Before blaming the sandbox for a failure, rerun the same task on an unsandboxed baseline; without it, background flakiness gets misattributed to the sandbox.",
+   "quote": "Evaluating gVisor without a `runc` baseline could easily lead to",
+   "limits": null,
+   "candidates": [
+    "warn-on-untrusted-run-settings",
+    "rerun-failures-on-same-code",
+    "rerun-as-measurement-still-failed",
+    "regrade-flip-count",
+    "failing-case-only-raised-fixes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A test blamed on the sandbox failed 5 of 7 runs under native runc, revealing a user-space race in a parallel build rather than a sandbox bug.",
+   "quote": "However, running it 7 times under `runc` yielded **5 failures** (71%).",
+   "limits": "Single case.",
+   "candidates": [
+    "user-space-kernel-grading-container",
+    "wrong-fix-failed-the-streak",
+    "split-work-against-reference-oracle",
+    "flake-on-touching-commit-is-suspect",
+    "flaky-tests-also-reveal-faults"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "LLM-driven failure triage pipeline: baseline comparison, noise filtering, AI root-cause report, then routing to bug, race, environment or test issue, with humans reviewing (unmeasured).",
+   "quote": "while human engineers still",
+   "limits": null,
+   "candidates": [
+    "triage-failing-generated-test",
+    "find-all-then-filter-downstream",
+    "reflect-only-on-fixable-failures",
+    "label-first-unrecoverable-step",
+    "environment-changed-repro-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A sandbox poll semantics bug made the tmux server in each agent container use 96.6% CPU under gVisor vs about 0% under runc; after the fix it dropped to 0%.",
+   "quote": "After fixing this, the `tmux` CPU dropped from 96.6% to 0%.",
+   "limits": "Single case study from one deployment; no container count or duration stated.",
+   "candidates": [
+    "hardened-container-flags",
+    "agent-output-is-hostile-at-copy-out",
+    "user-space-kernel-grading-container",
+    "sandbox-results-as-json-not-pickle",
+    "parallel-replace-dropped-scenario"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sandbox the agent's core daemon so it can modify itself with rollback, but keep the policy engine and credentials outside the sandbox where the agent cannot change them; a sandbox is necessary but not sufficient.",
+   "quote": "The agent's **policy engine can live outside** the core sandbox.",
+   "limits": null,
+   "candidates": [
+    "diff-against-starter-tree",
+    "agent-drafts-own-boundary-change",
+    "paths-as-policy-parameters",
+    "agents-skip-test-cleanup",
+    "sandbox-daemon-kept-captured-socket"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default an exec sandbox to no network and an environment holding only PATH, so host environment variables and their secrets are not inherited unless passed explicitly; host mounts are overlays by default.",
+   "quote": "prevents untrusted data",
+   "limits": null,
+   "candidates": [
+    "agent-inherits-ambient-capabilities",
+    "probe-reads-back-isolation-settings",
+    "enforce-no-network-by-principal",
+    "fixed-boundary-over-approvals",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make each computer-use action return its resulting screenshot plus an OCR list of on-screen text with coordinates, instead of relying on the model to remember to request screenshots or call a find tool.",
+   "quote": "Returning the screenshot from the action itself is the single highest-value",
+   "limits": null,
+   "candidates": [
+    "action-returns-snapshot-diff",
+    "references-as-containing-symbols",
+    "agent-writes-programs-over-tools",
+    "inlined-diff-beat-coordinates",
+    "thought-action-result-steps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A rule the model must remember to follow, or a tool it must decide to call, will be skipped under pressure; make the tool return the needed information by default so there is no decision to forget.",
+   "quote": "making the action hand",
+   "limits": null,
+   "candidates": [
+    "register-waiter-before-send",
+    "assemble-one-shot-prompt-by-part",
+    "prefetch-likely-tool-call",
+    "memory-pressure-warning",
+    "correction-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "No-op detection: a 64x64 greyscale screen hash flags an unchanged screen after an action, and 3 identical no-effect calls in a row raise an error telling the agent to stop repeating.",
+   "quote": "Downscaling to 64x64 greyscale first means a blinking text caret or a",
+   "limits": null,
+   "candidates": [
+    "block-repeated-external-lookup",
+    "sidecar-fingerprint-stop-after-three",
+    "nudge-once-then-stop",
+    "deny-and-continue-with-block-cap",
+    "verdict-record-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize coordinates crossing the tool boundary to 0-1000 per axis (the convention the model emits), draw a grid in the same units on screenshots, and make out-of-range errors explain the convention.",
+   "quote": "# This is the convention Qwen-VL models emit.",
+   "limits": null,
+   "candidates": [
+    "normalize-agent-input-quirks",
+    "one-finding-schema",
+    "agent-writes-programs-over-tools",
+    "layer-coding-agreed-but-often-undetermined",
+    "inlined-diff-beat-coordinates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-encode screenshots for the model under a 90000-byte cap, trying palette PNG before JPEG, since the vision model resamples to a fixed patch grid and extra bytes buy nothing.",
+   "quote": "model resamples to a fixed patch grid regardless, so bytes past the point",
+   "limits": null,
+   "candidates": [
+    "byte-cap-always-paid-components",
+    "prepare-screenshots-for-vision-judge",
+    "refuse-out-of-bounds-written-test",
+    "byte-cap-evaluator-inputs",
+    "segment-long-trajectory-mark-incomplete"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instructions require answers to cite the on-screen label they were read from and forbid filling a plausible answer from memory (unmeasured).",
+   "quote": "Never fill in a plausible-looking answer from memory:",
+   "limits": null,
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "abstain-when-unsupported",
+    "abstention-threshold-sweep",
+    "recall-block-labelled-historical",
+    "memory-answer-key-audits"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A coding-agent skill requires performance claims as raw benchmark statistics output, run until n≥16 per side or p<0.01, including no-change results (unmeasured).",
+   "quote": "As a rule of thumb, you should run benchmarks until `n≥16` on each side or",
+   "limits": null,
+   "candidates": [
+    "verification-skill-requires-artifact",
+    "run-the-change-to-verify",
+    "exploration-share-as-context-measure",
+    "summarize-tool-output-in-side-call",
+    "per-turn-tool-call-rules"
+   ]
+  }
+ ]
+}

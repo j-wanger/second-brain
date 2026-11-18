@@ -1,0 +1,47 @@
+{
+ "source": "sources/repos/ghuntley__sup.md",
+ "in_scope": true,
+ "summary": "Repo study of sup, a small Rust supervisor that runs one coding-agent loop per tmux pane, tails each agent's log and restarts it on stalls or fatal errors.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An external supervisor tails each agent's log and restarts the agent loop when a line shows context overflow or malformed JSON, treating context full as a restart-from-fresh condition.",
+   "quote": "line.contains(\"exceed context limit:\") ||",
+   "limits": null,
+   "candidates": [
+    "session-supervisor-restarts-and-reaps",
+    "bounded-cycle-result-sentinel",
+    "commitments-brief-from-external-store",
+    "exit-2-shows-command-deny-shows-reason",
+    "strict-bracket-line-no-crashes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stall watchdog: once an agent has written log output, more than 120 seconds without a new log line restarts that agent.",
+   "quote": "if had_activity && inactivity_duration > Duration::from_secs(120) {",
+   "limits": null,
+   "candidates": [
+    "silent-orphan-turn-watchdog",
+    "model-call-on-search-stall",
+    "stall-watchdog-killed-or-hung",
+    "recovery-by-stall-cause",
+    "verbatim-rag-matches-memory-systems"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Parallel unattended agents run as N tmux panes (default 4), one repository per pane, each with its own debug log file.",
+   "quote": "/// Number of tmux panes to create",
+   "limits": null,
+   "candidates": [
+    "conditional-write-per-agent-file",
+    "parallel-tasks-collide-in-shared-files",
+    "per-change-fragments-compiled-once",
+    "append-jsonl-not-rewrite-array",
+    "rerun-alone-classes-interference"
+   ]
+  }
+ ],
+ "none_reason": null
+}

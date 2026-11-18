@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/geniesinc__Memora.md",
+ "in_scope": true,
+ "summary": "Repo study of Memora, a benchmark for long-term memory in personalized agents that scores both recalling current facts and not surfacing deleted or updated ones, comparing full-context LLMs with six memory-agent systems.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Memory evaluation must score forgetting as well as recall: an agent that surfaces deleted or outdated facts should lose credit, not only one that misses current facts.",
+   "quote": "information that should be remembered and *forgetting* information that has",
+   "limits": null,
+   "candidates": [
+    "stale-use-probe",
+    "evaluate-memory-over-time",
+    "memory-fit-for-use",
+    "drop-stale-before-exposure",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each question yes/no judge sub-questions tagged memory_presence or forgetting_absence and combine them as FAMA = max(0, MPA - lambda*(1 - FAA)), lambda being the share of forgetting sub-questions.",
+   "quote": "return max(0.0, mpa - lam * (1.0 - faa))",
+   "limits": null,
+   "candidates": [
+    "rubric-per-question-type",
+    "taxonomy-checklist-for-judge",
+    "memory-strategy-ranking-flips-by-model",
+    "category-questions-answered-with-cited-ranges",
+    "five-question-judge-matched-full"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On weekly Remembering, memory agents A-Mem (71.82) and LangMem (71.16) far exceed full-context LLMs (best 27.50, Claude Sonnet 4.5); by quarterly the gap shrinks (A-Mem 40.78 vs GPT-5.2 23.39).",
+   "quote": "<tr><td>A-Mem</td>    <td>71.82</td><td>41.90</td><td>40.78</td>",
+   "limits": "10 synthetic personas, 15 questions per persona for weekly/monthly and 30 for quarterly; memory agents answer with gpt-4o-mini while LLM rows use frontier models; LLM context truncated to a budget; numbers from paper Table 3, no trial counts.",
+   "candidates": [
+    "memory-value-depends-on-backbone",
+    "step-plan-category-best-for-gpt",
+    "memory-strategy-ranking-flips-by-model",
+    "recall-index-timeline-then-records",
+    "inject-file-history-on-read"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reasoning over memory is near floor for every system: full-context LLMs score 0.00 to 10.00 FAMA and the best memory agent, LangMem, reaches 30.00 weekly, 14.00 monthly, 11.00 quarterly.",
+   "quote": "<tr><td>LangMem</td>  <td>71.16</td><td>42.00</td><td>39.14</td><td>48.88</td><td>44.08</td><td>33.85</td><td>30.00</td><td>14.00</td><td>11.00</td></tr>",
+   "limits": "Same as the Remembering result; 5 Reasoning questions per persona for weekly/monthly, 10 for quarterly.",
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "rag-ties-full-context",
+    "score-memory-by-injected-context",
+    "abstract-over-concrete-memory",
+    "memory-token-claim-counted-retrieval-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Full-context baseline budget: reserve a 0.3 safety margin plus 10000 tokens of prompt overhead, cap at 200_000 tokens, and fill with sessions newest first, truncating the last one turn by turn.",
+   "quote": "def get_model_context_limit(model_name: str, safety_margin: float = 0.3, prompt_overhead: int = 10000) -> Optional[int]:",
+   "limits": null,
+   "candidates": [
+    "context-pressure-on-effective-limit",
+    "truncate-with-next-step",
+    "fix-turn-budget-by-priority",
+    "reserve-fixed-parts-then-drop-oldest",
+    "error-lines-to-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score answers with three judges from different providers and take a majority vote per yes/no sub-question.",
+   "quote": "a majority vote is",
+   "limits": null,
+   "candidates": [
+    "shuffle-and-vote-selector",
+    "rubric-per-question-type",
+    "strict-majority-split-is-ambiguous",
+    "cross-family-judge-panel",
+    "verifier-vote-lost-real-bugs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

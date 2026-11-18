@@ -1,0 +1,110 @@
+{
+ "source": "sources/repos/gist__flamerix.md",
+ "in_scope": true,
+ "summary": "A gist measuring and disabling a hidden background status-line side-query in a coding-agent CLI, with a preload hook and per-version A/B checks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A background status-line summarizer side-query took 16.4 % of coding-agent CLI spend (main conversation 15.7 %) and 19.7 % of requests; 96 % ran on Opus at about 9,000 input tokens per output token; 0 % after disabling.",
+   "quote": "| share of all Claude Code spend | **16.4 %** (main conversation: 15.7 %) | **0 %** |",
+   "limits": "One organisation's OpenTelemetry data, a week before vs 2 days after; spend is the client's per-request cost estimate, not an invoice; four other independent measurements cited at 18–26 %.",
+   "candidates": [
+    "cost-beside-accuracy",
+    "status-side-query-sixth-of-spend",
+    "read-output-tokens-per-line",
+    "search-read-fewer-tokens-than-full-context",
+    "triangular-token-cost-estimate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The side-query's weekly spend share grew from 3.5–7 % in July to 7.3 % then 11.8 % after a version update, and to about 16 % by mid-October as it became on by default.",
+   "quote": "In our telemetry its weekly share of spend went from 3.5–7 % in July (the fork gate was already",
+   "limits": "One organisation's telemetry; no sample size or variance stated.",
+   "candidates": [
+    "status-side-query-sixth-of-spend",
+    "send-before-recording-delivery",
+    "curator-proposals-never-applied",
+    "cut-at-entry-then-delete-unreachable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt caching made the transcript-replaying summary cheaper but not cheap: about 98 % of calls re-read from cache, and the ~2 % with a cold cache carried over a third of its cost.",
+   "quote": "transcript from cache; the ~2 % that hit a cold cache carry over a third of the summary's cost.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "warm-cache-only-when-it-pays",
+    "prefix-cache-expires-after-idle-gaps",
+    "cheap-model-thirty-times-cheaper",
+    "prompt-caching-cut-agent-cost",
+    "uuid-cache-breaker-control"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hidden side queries such as summaries and status lines can cost as much as the main conversation and are invisible to cost tools that read transcripts; attribute spend per query source from request-level telemetry.",
+   "quote": "grouping `claude_code.api_request` events by `query_source` showed `agent_summary` costing **more than the main conversation itself**.",
+   "limits": "Session logs on disk omit these requests; only the OpenTelemetry export shows them.",
+   "candidates": [
+    "count-model-requests-by-source",
+    "judge-part-changes-by-whole-run",
+    "one-writer-per-source-read-only-queries",
+    "status-side-query-sixth-of-spend",
+    "specificity-ladder-of-queries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A live per-version A/B (one subagent, 8 steps of ~20 s, ~2.5-min run) counted summary forks as 5 / 5 / 0 for no hook, pass-through hook, and off hook on most versions from 2.1.301 to 2.1.317.",
+   "quote": "5 / 5 / 0 = the fork happens on this version, merely loading the hook changes nothing, and `off`",
+   "limits": "One run per version, model haiku, headless with an opt-in env var; some rows 5 / 6 / 0 from timing; older versions 2.1.257 and 2.1.280 gave 1 / 1 / 0.",
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "loaded-but-inert-control-arm",
+    "typed-session-handoff",
+    "daily-live-deny-probe",
+    "one-record-per-line-for-union-merge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a behaviour-suppressing hook a pass-through mode that loads and logs but changes nothing, as an A/B control separating the effect of loading the hook from the effect of suppression.",
+   "quote": "`pass` is the A/B control: loads and logs, arms every timer untouched.",
+   "limits": null,
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "loaded-but-inert-control-arm",
+    "unattended-mode-turns-ask-to-deny",
+    "rule-tool-for-semantic-rewrites"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Disable one background model call in a closed, compiled agent by wrapping the global setTimeout, matching the callback's source text against anchor strings, and returning an inert never-firing handle.",
+   "quote": "const t = orig(() => {}, 2 ** 31 - 1); // clearTimeout-compatible handle, never fires",
+   "limits": null,
+   "candidates": [
+    "edit-upstream-text-only-at-exact-anchors",
+    "unwrap-shell-wrappers-before-matching",
+    "disable-option-never-disabled",
+    "tags-and-gate-cut-injection",
+    "mutate-instruction-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A patch located by matching source text fails open silently after an upstream update, so the authors check its effect: the per-source request count must stay at zero in telemetry (unmeasured).",
+   "quote": "update breaks that, the hook matches nothing and summaries silently come back.",
+   "limits": null,
+   "candidates": [
+    "check-a-setting-by-its-effect",
+    "guard-survives-runtime-change",
+    "edit-upstream-text-only-at-exact-anchors",
+    "provider-errors-fail-the-run",
+    "judge-a-change-by-its-measured-effect"
+   ]
+  }
+ ]
+}

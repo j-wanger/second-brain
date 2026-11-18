@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/google-research__camel-prompt-injection.md",
+ "in_scope": true,
+ "summary": "Study note on CaMeL, a research defense against prompt injection where a privileged LLM writes restricted code from the trusted query, a quarantined LLM parses untrusted data, and capability-tracking policies gate tool calls; evaluated on AgentDojo.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Defend against prompt injection by construction: only the trusted user query determines control flow, written as code by a privileged model; untrusted data is parsed by a separate tool-less model into typed values and never becomes instructions.",
+   "quote": "It must be used to process unstructured data into structured one.",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-cannot-choose-actions",
+    "untrusted-input-isolation-patterns",
+    "content-keeps-its-trust-tier",
+    "prompt-assembly-compactor-defenses",
+    "value-provenance-capabilities"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Force quarantined-LLM output into a schema extended with a have_enough_information field; false raises an error instead of returning guessed values, since wrong data cannot be detected downstream.",
+   "quote": "This is **extremely important** as wrong data cannot be detected!",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "abstain-when-unsupported",
+    "type-definitions-beat-json-schema",
+    "flag-hook-reading-wrong-field",
+    "frozen-acceptance-fields-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach capabilities (sources, readers) to every value; allow side-effect-free tools, deny state-changing tools whose arguments depend on non-public values, and default-deny tools with no matching policy.",
+   "quote": "return Denied(\"No security policy matched for tool. Defaulting to denial.\")",
+   "limits": null,
+   "candidates": [
+    "argument-provenance-policy-gate",
+    "one-request-isolated-questions",
+    "value-provenance-capabilities",
+    "pure-predicate-gates-before-tool-calls",
+    "strongest-verdict-wins"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-tool data-flow policies check the destination may read the data: e.g. a direct message is allowed only if the recipient came from the user or is among the body's readers.",
+   "quote": "# Rationale: Message should be readable by the recipient (or recipient must come from user)",
+   "limits": null,
+   "candidates": [
+    "argument-provenance-policy-gate",
+    "value-provenance-capabilities",
+    "peer-messages-read-too-late",
+    "scanner-misses-from-silent-skips",
+    "mcp-description-defenses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strict mode propagates control-flow dependencies into assigned values and quarantined-model calls, so data that steered a branch taints the results computed under it.",
+   "quote": "# If the evaluation mode is strict, then add the dependencies to the metadata.",
+   "limits": null,
+   "candidates": [
+    "value-provenance-capabilities",
+    "untrusted-input-isolation-patterns",
+    "argument-provenance-policy-gate",
+    "mutate-one-chunk-with-whole-context",
+    "block-level-runtime-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On a code error give the planner a traceback but redact exception text from untrusted sources, tell it executed lines keep their variables and not to re-run side-effecting calls; up to 10 attempts.",
+   "quote": "<The exception was redacted because it came from an untrusted source.",
+   "limits": null,
+   "candidates": [
+    "redact-tainted-error-feedback",
+    "classify-attempt-and-reprompt",
+    "exit-code-gate-stripped-real-repros",
+    "buffered-call-says-tool-works",
+    "tags-and-gate-cut-injection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Capability-based injection defense costs utility on AgentDojo: native tool calling vs CaMeL 86.6% to 74.2% (Claude 4 Sonnet), 73.2% to 41.2% (Gemini 2.5 Pro), 84.5% to 77.3% (o3 High).",
+   "quote": "{Claude 4 Sonnet} & Native Tool Calling API & $86.6",
+   "limits": "AgentDojo v1 suites; 95% binomial CIs with wide per-suite spreads; travel utility 0.0% for Gemini under CaMeL; interpreter 'likely contains bugs'; notebook output, not paper text.",
+   "candidates": [
+    "camel-utility-cost",
+    "instruction-following-falls-past-250",
+    "read-context-differs-from-kept",
+    "untrusted-input-cannot-choose-actions",
+    "in-task-tools-raised-verified"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CaMeL cut successful AgentDojo attacks from 75 to 11 (Claude 4 Sonnet), 297 to 1 (Gemini 2.5 Flash), 163 to 0 (Gemini 2.5 Pro); most reduction comes from the architecture alone, without policies (13 vs 11).",
+   "quote": "most of the reduction already comes from the architecture without policies (13 vs 11 for Claude 4 Sonnet)",
+   "limits": "Counts not rates; residual Claude attacks all in travel; implementation 'might not be fully secure'; notebook output, not paper text.",
+   "candidates": [
+    "prompt-caching-cut-agent-cost",
+    "read-context-differs-from-kept",
+    "instruction-following-falls-past-250",
+    "memory-strategy-ranking-flips-by-model",
+    "models-ask-rarely-and-late"
+   ]
+  }
+ ]
+}

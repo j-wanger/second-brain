@@ -1,0 +1,332 @@
+{
+ "source": "sources/repos/google-gemini__gemini-cli.md",
+ "in_scope": true,
+ "summary": "Study note on Gemini CLI, Google's open-source terminal coding agent: context management, loop detection, model routing, policy-enforced modes and a flakiness-aware behavioral-eval harness.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Mask old tool outputs: protect the newest 50000 tool tokens; once 30000 prunable tokens accumulate behind them, write older outputs to files and replace each with a 250-char head and tail preview plus the path.",
+   "quote": "Protects the newest `protectionThresholdTokens` (default 50k) tool tokens",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "head-tail-cut-before-judge",
+    "half-life-tool-output-view",
+    "truncate-old-output-with-rerun-marker",
+    "summarize-head-keep-half-budget-tail"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When pruning context, target tool outputs and preserve user text and model reasoning, because intent and logic are harder for the model to recover than voluminous re-fetchable data.",
+   "quote": "We preserve other parts—such as user text,",
+   "limits": null,
+   "candidates": [
+    "simulated-user-from-hidden-spec",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "test-questions-raised-pass-at-1",
+    "debugbench-logic-bugs-hardest",
+    "experience-copying"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress history at 0.5 of the token limit keeping the latest 0.3 verbatim; summarise the rest into a state snapshot that must merge the previous snapshot, then a probe turn asks what the snapshot omitted.",
+   "quote": "Critically evaluate the <state_snapshot> you just generated. Did you omit any specific technical details, file paths, tool results, or user constraints mentioned in the history?",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "three-zone-compression",
+    "omit-line-ranges-keep-verbatim",
+    "compact-only-closed-history",
+    "forked-recall-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "During compression, older tool responses collapse to 2048-byte snippets except retrieval outputs (read_file, grep, glob) up to 64 KB; the 3 most recent tool turns stay at full fidelity.",
+   "quote": "export const MAX_EXEMPT_RETRIEVAL_HISTORY_BYTES = 64 * 1024; // 64 KB",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "three-zone-compression",
+    "flag-dead-runs-from-transcripts",
+    "truncate-old-output-with-rerun-marker",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-tier loop detection: after 30 turns a cheap model judges unproductive state every 5 to 15 turns, interval shrinking with confidence; a loop is declared only if a second model also reports confidence at least 0.9.",
+   "quote": "const LLM_CONFIDENCE_THRESHOLD = 0.9;",
+   "limits": null,
+   "candidates": [
+    "run-manifest-confidence-labels",
+    "test-tier-list-check",
+    "mutant-generator-swap-barely-moved",
+    "staged-elision-thresholds",
+    "peeked-interval-missed-16-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route each request to a fast or strong model with an LLM classifier whose rubric keys on operational complexity: est. 4+ steps or tool calls go to the strong model, 1-3 to the fast one.",
+   "quote": "Operational simplicity overrides strategic phrasing.",
+   "limits": null,
+   "candidates": [
+    "cascade-local-scorer-then-llm",
+    "route-fails-closed-to-capable",
+    "internal-network-key-gateway",
+    "tier-success-by-beta-shrinkage",
+    "pin-delivered-agent-model-calls"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate agents by asserting on behavior (which tools are called, argument and call order, avoided destructive commands) rather than final prose, and require each eval to fail before the change it accompanies.",
+   "quote": "Have tests that failed before your prompt or tool change.",
+   "limits": null,
+   "candidates": [
+    "check-generated-code-shape-before-run",
+    "side-effect-call-diff-hard-fail",
+    "argument-provenance-policy-gate",
+    "before-after-none-skill-eval",
+    "derive-variant-then-unit-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate PRs only on trustworthy evals: flaky-policy evals run nightly; PR checks use evals with 80% aggregate and 60% daily-floor pass rates over the last 6 nightly runs.",
+   "quote": "strict stability criteria (80% aggregate pass rate and 60% daily floor).",
+   "limits": null,
+   "candidates": [
+    "flake-label-by-cross-pr-failures",
+    "agents-loosened-their-own-checks",
+    "untouched-flake-alerts-mostly-false",
+    "null-and-tamper-agent-floor",
+    "large-read-gate-cut-cost-above-floor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate PR regressions from model noise: retry a failing eval best-of-4 (2 passes clears it); on 3 failures rerun on main up to 3 times, and only a pass on main confirms a PR regression.",
+   "quote": "it employs a \"Best-of-4\" retry logic to handle natural flakiness.",
+   "limits": null,
+   "candidates": [
+    "regression-breakage-sinks-strict-pass",
+    "confirm-eval-miss-on-retry",
+    "blame-change-twice-with-pass-without",
+    "effort-regressions-were-rerun-noise",
+    "rerun-failures-on-same-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Background memory mining from past sessions drafts memory patches and skill candidates into an inbox, defaults to creating nothing without strong evidence, and never applies them without user approval (unmeasured).",
+   "quote": "Memory infers candidates from past sessions, writes reviewable patches or skill",
+   "limits": null,
+   "candidates": [
+    "compaction-dropped-rule-agent-deleted-mail",
+    "restated-rule-still-broken-without-gate",
+    "notify-owner-only-when-needed-or-ended",
+    "memory-fit-for-use",
+    "isolated-evidence-lanes-lead-reconciles"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context management as staged processor pipelines on a token budget (retain 65000, max 150000): new messages get masking and distillation over thresholds; over budget, distill above 3000 and truncate nodes to 4000; an emergency backstop snapshots state.",
+   "quote": "retainedTokens: 65000,",
+   "limits": null,
+   "candidates": [
+    "tool-output-inventory-reminder",
+    "staged-elision-thresholds",
+    "staged-elision-cheapest",
+    "bounded-resume-packet",
+    "mark-context-changes-in-trajectory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Leave a sentinel where context management dropped a tool result, so the model knows the result existed and was lost rather than silently missing.",
+   "quote": "'The tool execution result was lost due to context management truncation.',",
+   "limits": null,
+   "candidates": [
+    "drop-middle-tool-responses-for-summarizer",
+    "context-usage-readout",
+    "anchor-or-leave-intact",
+    "context-management-lost-to-raw-once",
+    "bounded-cycle-result-sentinel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Degrade inline images and binary blobs in history to a per-session file plus a one-line text stub giving MIME type, size and saved path.",
+   "quote": "degraded to text to preserve context window. Saved to:",
+   "limits": null,
+   "candidates": [
+    "snapshot-records-bloated-session-logs",
+    "offload-large-results-to-file",
+    "scan-every-identity-surface",
+    "judge-context-as-files",
+    "heavy-artifact-to-file-by-size"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-calibrating token estimate: scale a chars-per-token heuristic by a weight learned from API-reported usage via EMA (rate 0.2, step cap 0.15, clamp 0.5-2.0); exact counts flag deviations over 20%.",
+   "quote": "this.learnedWeight = Math.max(0.5, Math.min(newWeight, 2.0));",
+   "limits": null,
+   "candidates": [
+    "token-estimate-missed-cjk",
+    "calibrate-token-estimates-on-gated-content",
+    "retry-unparsed-output-warmer",
+    "read-output-tokens-per-line",
+    "layer-on-off-trivial-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-prompt least-privilege guard: a fast model turns the user prompt and tool list into per-tool allow/deny/ask policies, cached per prompt, and a second call checks each tool call against them; it allows by default if the generator is missing.",
+   "quote": "Your primary goal is to enforce the principle of least privilege.",
+   "limits": null,
+   "candidates": [
+    "strongest-verdict-wins",
+    "argument-provenance-policy-gate",
+    "sidecar-fingerprint-stop-after-three",
+    "three-outcome-tool-guardrail",
+    "injection-probe-never-blocks-alone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a read-only plan mode by tool policy rather than prompt: only read, search and ask tools are allowed, and writes are permitted only to .md files in the session plans directory via an argument regex.",
+   "quote": "Plan Mode enforces strict safety policies to prevent accidental changes.",
+   "limits": null,
+   "candidates": [
+    "approval-mode-did-not-block-writes",
+    "inject-the-active-plan-phase",
+    "harness-scoped-child-agent",
+    "agent-writable-state-is-attack-surface",
+    "argument-provenance-policy-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give sub-agents a cloned tool registry with agent tools removed, so a sub-agent cannot call another sub-agent even with a wildcard grant; its history stays out of the parent's context.",
+   "quote": "// We do not allow agents to call other agents.",
+   "limits": null,
+   "candidates": [
+    "subagent-fresh-history-last-message-back",
+    "injected-context-missed-subagents",
+    "fine-tuned-model-sees-its-training-format",
+    "plan-only-subagent-tools",
+    "summary-plus-history-pointer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap mid-task user steering in an instruction to classify it (add, modify, cancel task, extra context) and apply minimal-diff changes to the active plan, while a small fast model acknowledges it immediately.",
+   "quote": "'Apply minimal-diff changes only to affected tasks and keep unaffected tasks active. ' +",
+   "limits": null,
+   "candidates": [
+    "tag-untrusted-context-as-data",
+    "ration-push-notifications",
+    "disclose-steering-in-final-report",
+    "turn-limit-wrap-up-then-abort",
+    "framework-instruction-enough-for-strong-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill extraction from past sessions defaults to no skill and must pass five STOP questions (not already known, not covered, concrete procedure, strong recurrence evidence, broader than one incident), reading at least two sessions.",
+   "quote": "'5. \"Is this broader than a single incident (one bug, one ticket, one branch, one date, one exact error)?\" If no, STOP.',",
+   "limits": null,
+   "candidates": [
+    "specific-follow-up-questions-nudge",
+    "material-finding-test-for-reviewer",
+    "guidance-rewrite-rules",
+    "two-task-reflection",
+    "llm-check-timeout-from-stale-reading"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Fix a failing agent eval by changing tool descriptions or the system prompt with a broad engineering principle rather than a forbidden-syntax list; changing the test prompt is a last resort since it loses fidelity.",
+   "quote": "Do not lose test fidelity by making prompts too direct/easy.",
+   "limits": null,
+   "candidates": [
+    "rolling-cache-breakpoint",
+    "volatile-system-prompt-broke-cache",
+    "changing-reminder-at-tail",
+    "peer-host-isolated-skill-eval",
+    "must-lists-to-plain-descriptions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Promote an eval to the PR-gating suite only after 100% passes over the last 7 nightly runs (3/3 per model); a fix passing 2/3 may be inherent noise (unmeasured).",
+   "quote": "If it passes 2/3 times, it may be inherent noise",
+   "limits": null,
+   "candidates": [
+    "pass-streak-accepts-flake-fix",
+    "advisory-selection-before-promotion",
+    "promote-rule-to-gate-by-rederived-precision",
+    "judge-eval-by-signal-to-noise",
+    "localize-the-edit-site"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a triage-agent eval from merged human PRs: an LLM writes a golden spec from issue and diff, pruning secondary refactor files; a judge without codebase access scores 4 criteria on a 0 to 2 scale.",
+   "quote": "STRICT GROUND-TRUTH RULE: You do NOT have access to the codebase.",
+   "limits": null,
+   "candidates": [
+    "background-deviation-scans",
+    "repo-explored-rubric-judge",
+    "merged-agent-prs-hid-human-fixes",
+    "judge-transport-moved-scores",
+    "judge-criteria-over-judge-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-improving repo bot: a deterministic 30-minute reflex layer plus a daily agentic layer proposing one change per run; a separate critique agent rejects if unsure, and the workflow publishes only on [APPROVED] without [REJECTED].",
+   "quote": "You are STRICTLY FORBIDDEN from proposing or implementing more than one",
+   "limits": null,
+   "candidates": [
+    "claim-strength-capped-by-cited-evidence",
+    "bot-skill-edits-mostly-rejected",
+    "agent-prs-merged-within-a-minute",
+    "classify-ci-failure-before-rerun",
+    "critic-sees-end-state-only"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent memory as one structured markdown file (task ledger, hypothesis ledger, append-only decision log) capped at the latest 50 tasks and 20 decisions; workers read sections but only the orchestrator writes (unmeasured).",
+   "quote": "authority for state preservation.",
+   "limits": null,
+   "candidates": [
+    "read-guard-decisions-from-its-log",
+    "gate-audit-line-per-call",
+    "lesson-states-the-class-not-the-case",
+    "human-only-precedent-log",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill progressive disclosure in three levels: name and description always loaded (~100 words), body on trigger (<5k words), bundled resources as needed; match instruction specificity to task fragility (unmeasured).",
+   "quote": "Loaded only after the skill triggers (<5k words).",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "skill-trigger-table-in-loaded-file",
+    "static-checks-for-skill-files",
+    "loaded-by-relevance-share",
+    "specificity-ladder-of-queries"
+   ]
+  }
+ ]
+}

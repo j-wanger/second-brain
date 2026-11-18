@@ -1,0 +1,164 @@
+{
+ "source": "sources/repos/gastownhall__gastown.md",
+ "in_scope": true,
+ "summary": "Repo study of Gas Town, a Go orchestrator for many concurrent coding-agent sessions in tmux with a git-backed issue ledger, role-specific lifecycle hooks, supervisor agents and a merge queue.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When context is about to compact, replace the session with a fresh one that gets a handoff and re-reads its assigned work at startup, instead of compacting in place.",
+   "quote": "// context (which degrades quality), the session is replaced with a fresh one.",
+   "limits": null,
+   "candidates": [
+    "reset-with-structured-handoff",
+    "fresh-session-from-gathered-file",
+    "one-unit-per-fresh-session",
+    "post-compaction-state-reinjection",
+    "reset-context-to-break-fixation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction or resume, inject only a short recovery line plus one critical reminder rather than the full role block, so the agent does not re-announce and restart its task.",
+   "quote": "// the full AUTONOMOUS WORK MODE block. This prevents agents from re-announcing",
+   "limits": null,
+   "candidates": [
+    "recovery-note-after-compaction",
+    "rules-reinjected-after-compaction-and-spawn",
+    "compaction-reinjects-user-messages",
+    "reinject-rules-by-context-depth",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook is a safety net for agents that finish but forget to submit: if the worker has unsubmitted commits and has not already exited, the hook runs the completion command itself.",
+   "quote": "Safety net for the \"idle polecat\" problem: polecats that finish work",
+   "limits": null,
+   "candidates": [
+    "block-stop-once-by-host-flag",
+    "review-round-stop-rules",
+    "hook-writes-files-agent-runs-job",
+    "unattended-mode-turns-ask-to-deny",
+    "guard-matches-option-prefixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook blocks irreversible shell commands (sudo, system package installs, rm -rf /, force push, hard reset) by exiting with code 2, while allowing safer variants such as force-with-lease.",
+   "quote": "This guard blocks operations that could cause irreversible damage:",
+   "limits": null,
+   "candidates": [
+    "guard-the-boundary-out-of-reach",
+    "secret-hook-blocks-mostly-false-alarms",
+    "subcommand-parser-cut-false-blocks",
+    "unwrap-shell-wrappers-before-matching",
+    "hooks-leave-no-background-holder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A successor agent questions its predecessor by forking and resuming the old session read-only instead of parsing its logs.",
+   "quote": "Instead of parsing logs, seance spawns a Claude subprocess that resumes",
+   "limits": null,
+   "candidates": [
+    "raw-trace-best-handoff",
+    "successor-sees-only-own-summary",
+    "handoff-view-failure-modes",
+    "check-resumed-session-artifact",
+    "scripts-summarize-logs-for-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spawn a cheap ephemeral triage agent fresh on each daemon tick to make one decision (wake the supervisor or not) and exit, so no context accumulates and idle periods cost little.",
+   "quote": "- Runs fresh each daemon tick (no accumulated context debt)",
+   "limits": null,
+   "candidates": [
+    "supervisor-merges-green-agent-fixes-red",
+    "recovery-by-stall-cause",
+    "stall-nudge-forces-one-of-three",
+    "worker-verifier-manager-split",
+    "supervisor-denied-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A model-downgrade eval for supervisor roles uses neutral-context tests with no answer hints, checks structured JSON against allowed actions, and caps cost at 0.10 and latency at 15000 ms per test; 94 cases.",
+   "quote": "These measure whether the model can derive the correct action from shell output evidence alone",
+   "limits": "No results published.",
+   "candidates": [
+    "neutral-directory-end-to-end-run",
+    "no-hint-cases-for-model-downgrade",
+    "steer-stalls-with-questions",
+    "shape-check-after-decode",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Deterministic code moves data and dispatches; judgment calls such as whether an agent is stuck or thinking are left to agents.",
+   "quote": "Agent decides. Go transports.",
+   "limits": null,
+   "candidates": [
+    "subagents-wait-in-foreground",
+    "log-stall-counts-per-run",
+    "mechanical-repeat-detection",
+    "decision-complete-plan",
+    "stall-nudge-forces-one-of-three"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Workers are told their session can die at any time and must persist findings to the shared work record as they go, because analysis exists only in the context window.",
+   "quote": "Your session can die at any time. Code survives in git, but analysis, findings,",
+   "limits": null,
+   "candidates": [
+    "cheap-worker-orchestrator-scored-lower",
+    "change-coupling-from-log",
+    "review-checks-correctness-not-need",
+    "stale-if-source-newer-than-generation",
+    "durable-writes-run-by-the-harness"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A worker session must end with an explicit close; otherwise a liveness patrol re-opens and re-dispatches the task, which the template says caused spawn storms of 6-7 workers on one task.",
+   "quote": "(6-7 polecats assigned the same bead).",
+   "limits": "Stated in a prompt template; no measurement.",
+   "candidates": [
+    "ignore-stdin-at-the-launcher",
+    "spawn-latency-mostly-model-turns",
+    "planner-worker-handoff",
+    "validate-each-rpc-event-line",
+    "turn-end-is-not-work-end"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Never declare an agent stuck from one heartbeat source; cross-check live session activity first, since a stale store on a live session is a write divergence, not a hang.",
+   "quote": "never declare an agent stuck from a single store.",
+   "limits": null,
+   "candidates": [
+    "heartbeat-hang-limit-scaled-to-job",
+    "consolidate-into-new-store-version",
+    "liveness-as-pure-functions",
+    "typed-session-handoff",
+    "learned-check-stays-advisory"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A supervisor agent's prompt hard-limits which sessions it may act on and forbids widening scope by its own judgment.",
+   "quote": "**This scope is absolute.** Do NOT extend it based on your own judgment. The bash",
+   "limits": null,
+   "candidates": [
+    "act-only-on-spawned-sessions",
+    "agent-drafts-own-boundary-change",
+    "session-supervisor-restarts-and-reaps",
+    "scope-judge-vetoed-then-dropped",
+    "learner-cannot-loosen-own-limits"
+   ]
+  }
+ ],
+ "none_reason": null
+}

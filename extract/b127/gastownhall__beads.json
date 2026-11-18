@@ -1,0 +1,242 @@
+{
+ "source": "sources/repos/gastownhall__beads.md",
+ "in_scope": true,
+ "summary": "Repo study of beads (bd), a Dolt-backed dependency-graph issue tracker used as external task memory for coding agents, with atomic claiming, memory injection at session start and compaction of old tasks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Keep an agent's plan as a dependency graph of tasks in an external store, not markdown TODO lists, so long-horizon work survives context loss.",
+   "quote": "It replaces messy markdown plans with a dependency-aware graph, allowing agents to handle long-horizon tasks without losing context.",
+   "limits": null,
+   "candidates": [
+    "codeact-beat-reflexion-on-underspecified-tasks",
+    "commitments-store-recovered-faithfulness",
+    "restartable-living-plan",
+    "recite-the-plan-at-the-end",
+    "pure-decide-over-event-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A session-start hook re-injects workflow rules after context compaction, sized to the harness: about 50 tokens when the MCP server is active, 1-2k tokens of CLI reference otherwise.",
+   "quote": "agents from forgetting bd workflow after context compaction.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "standing-context-outside-history-or-rerendered",
+    "once-per-session-map-under-hook-cap",
+    "retry-flag-never-set",
+    "status-query-start-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap injected memories by count and characters at whole-memory boundaries, always emit at least one, and print a banner saying how many were elided and how to reach them, since hosts truncate silently.",
+   "quote": "entries are elided a banner ahead of the entries says how many and how to",
+   "limits": null,
+   "candidates": [
+    "cap-output-with-removed-count",
+    "fit-start-injection-to-host-cap",
+    "truncate-with-next-step",
+    "frozen-capped-memory-snapshot",
+    "injection-cap-depends-on-channel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Old closed tasks decay by LLM summarization into Summary, Key Decisions and Resolution past a closed-days threshold (30 days, 70% reduction); a summary not shorter is rejected and the original is snapshotted first for restore.",
+   "quote": "// Archive the original content BEFORE the destructive overwrite, so the",
+   "limits": "Help text says original content is discarded, contradicting the code that snapshots it.",
+   "candidates": [
+    "geometric-horizon-decay-fit-most-cells",
+    "compaction-analysis-then-sections",
+    "ilp-min-runtime-suite-reduction",
+    "step-accuracy-not-loop-success",
+    "typed-decision-leaderboard-cost-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-driven compaction: the tool exports candidates for the agent itself to summarize and accepts the agent's summary back, so no separate API key or model call is needed.",
+   "quote": "Analyze: Export candidates for agent review (no API key needed)",
+   "limits": null,
+   "candidates": [
+    "summarize-tool-output-in-side-call",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "summary-ranks-below-rebuilt-prompt",
+    "summarize-old-tool-pairs",
+    "cheap-trims-before-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Claim tasks for multiple agents with a compare-and-swap update on a row version, idempotent for the same agent so retries succeed, plus a 5-minute heartbeat lease so a dead worker's task reverts to ready.",
+   "quote": "// ClaimIssueInTx atomically claims an issue using compare-and-swap semantics.",
+   "limits": null,
+   "candidates": [
+    "fenced-lease-writes",
+    "claim-task-by-lock-commit",
+    "ready-needs-evidence-link",
+    "agent-fixed-versus-task-fixed",
+    "harness-swap-flips-like-rerun"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The injected session-close protocol states the agent's git authority per environment (no remote, ephemeral branch, push disabled), conservative by default, with hard constraints overriding the profile.",
+   "quote": "Profile model: conservative by default; commit only with explicit user/orchestrator authority",
+   "limits": null,
+   "candidates": [
+    "gate-as-local-git-remote",
+    "read-only-wording-disabled-channel",
+    "pre-push-range-scan",
+    "swarm-folder-file-protocol",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contributor rules require agents to show end-to-end evidence beyond passing unit tests and to answer NOT_ENOUGH_INFO where evidence runs out; a human stands behind every agent-drafted PR.",
+   "quote": "Evidence that the change works end-to-end is required; \"unit tests pass\"",
+   "limits": null,
+   "candidates": [
+    "flaky-results-mislead-agents",
+    "good-enough-review-heuristics",
+    "label-known-flakes-in-agent-feedback",
+    "final-answer-at-budget-without-tools",
+    "neutral-directory-end-to-end-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep MCP tool output small: a lightweight tool catalog with detail on request, minimal records in lists, and lists over 20 results replaced by a 5-item preview, total count and a hint to filter.",
+   "quote": "COMPACTION_THRESHOLD = 20  # Compact results with more than 20 issues",
+   "limits": null,
+   "candidates": [
+    "keep-ask-tool-out-of-deferral",
+    "truncate-with-next-step",
+    "offload-large-results-to-file",
+    "defer-tool-definitions-to-search",
+    "oversized-result-becomes-narrowing-error"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent skill holds only decision frameworks and points to generated tool output for the CLI reference so it cannot drift from the tool version; the skill shrank from 3,306 to about 500 words.",
+   "quote": "**CLI reference** points to `bd prime` (auto-loaded by hooks) and `bd --help`",
+   "limits": null,
+   "candidates": [
+    "binary-serves-version-matched-skill",
+    "heavier-frameworks-double-tokens",
+    "long-prompt-worth-less-on-stronger-model",
+    "over-limit-rewrite-quotes-draft",
+    "generate-agent-docs-from-command-spec"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Give agents a test for durable versus session task tracking and for note detail: could a fresh instance resume the work from the description alone?",
+   "quote": "Would a fresh Claude instance (or you after 2 weeks) struggle to resume this work from the description alone? If yes, add implementation details.",
+   "limits": null,
+   "candidates": [
+    "random-tool-names-isolate-description",
+    "fresh-from-description-operator",
+    "fresh-clone-for-agent-replay",
+    "baseline-test-status-at-start",
+    "fresh-session-per-task-beat-one-session"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Work an agent discovers mid-task is filed as a new task linked by a discovered-from edge, keeping the side quest without derailing the main task.",
+   "quote": "Create issue with `discovered-from` dependency, pause main work safely.",
+   "limits": null,
+   "candidates": [
+    "skill-allowlist-filters-not-discovers",
+    "stream-task-edits-into-running-session",
+    "stub-only-read-hurt-one-task",
+    "agents-loosened-their-own-checks",
+    "cite-new-file-lines-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model waits on the outside world (human decision, timer, CI run, PR merge) as gate tasks that block waiters through ordinary dependency edges, closed by a human or a check command, so agents never poll.",
+   "quote": "so agents never need to poll or spin.",
+   "limits": null,
+   "candidates": [
+    "timers-wake-only-for-outside-waits",
+    "per-arc-integration-checkers",
+    "closed-session-state-enum",
+    "rule-carries-its-examples",
+    "plateau-gate-off-collapsed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Operational runs such as release checklists are ephemeral task records kept out of sync and purged in bulk; purging can leave a tombstone so an idempotency-keyed id can never be recreated.",
+   "quote": "flagged `Ephemeral=true` so they stay out of sync and can be",
+   "limits": null,
+   "candidates": [
+    "records-outside-source-keyed-by-commit",
+    "dry-run-overlay-drift-check",
+    "sidecar-record-keyed-by-own-hash",
+    "sweep-orphaned-running-records",
+    "ephemeral-injection-truncated-and-forgotten"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An append-only provenance log links tasks to commits, PRs and transcripts with content-addressed ids inserted idempotently so double-firing hooks are no-ops, and reserves a source name for backfilled events so readers can exclude them.",
+   "quote": "// ReservedProvSource is reserved for derived/reconstructed events so a consumer's",
+   "limits": null,
+   "candidates": [
+    "value-provenance-capabilities",
+    "content-addressed-record-ids",
+    "records-double-count-turns",
+    "trajectory-structure-validators",
+    "per-check-run-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use short hash task ids instead of sequence numbers so concurrent agents and branches create tasks without coordination; id length grows when birthday-bound collision probability passes 25%.",
+   "quote": "Beads automatically increases ID length when the collision probability exceeds **25%** (configurable via `max_collision_prob`).",
+   "limits": null,
+   "candidates": [
+    "readable-ids-cut-hallucinated-ids",
+    "parallel-runs-declared-done-unchecked",
+    "agents-cannot-author-human-notes",
+    "one-line-made-agents-use-the-browser",
+    "stall-watchdog-killed-or-hung"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize conflict-prone work such as merge-conflict resolution through one exclusive merge-slot record held by one agent at a time, with a priority-ordered waiter queue.",
+   "quote": "A merge slot is an exclusive access primitive: only one agent can hold it at a time.",
+   "limits": null,
+   "candidates": [
+    "count-red-merges-of-green-parents",
+    "rival-skill-diverts-use",
+    "steer-or-queue-never-drop",
+    "content-addressed-record-ids",
+    "range-scan-silent-scope-gaps"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-made commits carry a runtime-model-reasoning signature on behalf of the user, using an explicit unknown placeholder rather than guessing the model name.",
+   "quote": "- Use `unknown-model` or `unknown-reasoning` instead of guessing.",
+   "limits": null,
+   "candidates": [
+    "attribute-commits-to-ai-tool",
+    "seeded-ambiguity-must-be-unresolvable",
+    "prompt-lists-reachable-services",
+    "better-contract-over-more-reasoning",
+    "consent-names-the-dangerous-step"
+   ]
+  }
+ ],
+ "none_reason": null
+}

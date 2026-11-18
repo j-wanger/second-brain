@@ -1,0 +1,293 @@
+{
+ "source": "sources/repos/google__elephant-goldfish-model.md",
+ "in_scope": true,
+ "summary": "Study note on a cross-harness agent plugin for spec-driven development where a long-context author agent drafts design docs and fresh-context reviewer subagents audit them, with isolation probes and per-harness test logs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Review a draft with fresh-context subagents that see only the document and its referenced sources, not in the authoring context, which validates its own mistakes; with no fresh context available, do not review at all.",
+   "quote": "context is not a Goldfish review.",
+   "limits": null,
+   "candidates": [
+    "draft-generated-output-in-ci-summary",
+    "memory-uptake-by-form",
+    "self-contained-subagent-brief",
+    "verify-claims-as-they-land",
+    "isolated-evidence-lanes-lead-reconciles"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make reviewer subagents read-only (Read, Grep, Glob), drop the project instruction file, load a canonical persona, and report an incomplete review rather than a verdict when a required file cannot be read.",
+   "quote": "required file cannot be read, report an incomplete review instead of a verdict.",
+   "limits": null,
+   "candidates": [
+    "check-required-action-happened",
+    "reviewer-without-secrets",
+    "taste-persona-reviewer-approved-broken",
+    "verdict-record-rules",
+    "correctness-before-style-in-review"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fresh conversation context is not instruction-file exclusion: one harness reportedly supplied project and user AGENTS.md to reviewers despite parent turns being excluded, and another injected AGENTS.md and GEMINI.md.",
+   "quote": "Fresh conversation context does not mean that the host omits its instruction",
+   "limits": "Reported in an issue, not verified by the repo's own tests; only parent-turn isolation was tested for these hosts.",
+   "candidates": [
+    "agent-bypassed-hook-despite-bans",
+    "share-full-traces-between-agents",
+    "injected-context-missed-subagents",
+    "content-keeps-its-trust-tier",
+    "state-precedence-between-instruction-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Subagent isolation probe: plant a unique parent-only sentinel in the parent prompt and assert from captured provider requests that it never reaches the child, the child has a new session id, and only allowed tools.",
+   "quote": "'Parent marker passed to child'",
+   "limits": null,
+   "candidates": [
+    "child-session-limits-held-by-server",
+    "harness-scoped-child-agent",
+    "subagent-fresh-history-last-message-back",
+    "subagents-as-child-sessions",
+    "bridge-inherited-tools-through-parent-hooks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Review-loop stop rule for sampled reviewers: converge on two consecutive clean rounds, cap at 5 rounds, detect churn when reverting a fix would resolve a new finding, and re-open fixed findings raised again.",
+   "quote": "Two consecutive clean rounds. One clean round is not enough,",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "review-loop-round-cap",
+    "review-loop-ends-on-repeat-class",
+    "review-rounds-until-nothing-new",
+    "nudge-then-stop-on-empty-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A subagent that times out, fails or returns nothing is retried once, then recorded as not run, never as zero findings; any not-run reviewer makes the round not clean.",
+   "quote": "Never count it as a reviewer with zero findings.",
+   "limits": null,
+   "candidates": [
+    "missing-verdict-pauses-not-rejects",
+    "review-fix-loop-carries-open-findings",
+    "retried-count-is-not-flake-count",
+    "tri-state-gate-result",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the author triages reviewer findings, a contest must cite evidence the reviewer could read; otherwise escalate to the human; comprehension gaps cannot be contested and severities cannot be changed.",
+   "quote": "A wish to contest is not evidence",
+   "limits": null,
+   "candidates": [
+    "quote-near-cited-line",
+    "quote-bound-judgment",
+    "severity-capped-without-evidence",
+    "every-item-answered-check",
+    "flag-only-fixable-introduced-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An intermediate synthesizer subagent fans out reviewers, deduplicates and grades findings, writes the report to a file, and returns one short message, keeping raw reviewer output out of the root context.",
+   "quote": "Clean Handoff",
+   "limits": null,
+   "candidates": [
+    "raw-findings-kept-before-grouping",
+    "commit-record-raw-plus-derived-fields",
+    "diff-only-review-misses-outside-knowledge",
+    "one-line-on-success-full-on-failure",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A unit test caps every skill body at 24,000 bytes (a host load limit) and tells authors to move details into an explicitly read reference file.",
+   "quote": "assert size <= 24_000, (",
+   "limits": null,
+   "candidates": [
+    "truncated-skill-lost-routing",
+    "skill-body-byte-ratchet",
+    "refuse-context-file-over-host-limit",
+    "point-of-use-reference-opened",
+    "sort-prompt-lines-five-ways"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verify a multi-agent workflow from native tool traces (launches, actual non-empty read results, stage order), not artifact existence or child-written receipts; a read request alone is not a read (unmeasured).",
+   "quote": "A persona read request alone is",
+   "limits": null,
+   "candidates": [
+    "hand-off-accepted-on-shape-alone",
+    "stage-hooks-discover-and-validate",
+    "ci-refuses-pr-without-proof",
+    "repair-call-result-pairing-after-eviction",
+    "sparse-oversight-leaned-on-human-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A comprehension reviewer must first paraphrase what the document proposes; a section it cannot paraphrase is a Blocker and a wrong paraphrase is a finding, shown directly to the author.",
+   "quote": "The author compares it with the intent. A wrong paraphrase is a finding.",
+   "limits": null,
+   "candidates": [
+    "match-findings-by-location-first",
+    "re-review-findings-need-disposition",
+    "show-machine-fix-to-who-acts",
+    "unproven-finding-demoted-to-suggestion",
+    "rule-precheck-review-findings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer persona prompts carry explicit false-positive exclusions (planned files are not missing references, general terms are not jargon) and must say there is nothing to report rather than manufacture findings.",
+   "quote": "rather than manufacturing speculative transforms.",
+   "limits": null,
+   "candidates": [
+    "scope-model-reviewer-to-narrow-checks",
+    "abstain-when-unsupported",
+    "material-finding-test-for-reviewer",
+    "unparsed-review-scores-as-failure",
+    "plan-versus-diff-buckets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a document at a standard header into a feature range and a detailed range and send each to a different reviewer set, so each reviewer audits only the part its lens fits; the drafting skill writes the header.",
+   "quote": "boundary discovery without requiring manual line range configuration.",
+   "limits": null,
+   "candidates": [
+    "fewer-compact-skills-gained-most",
+    "code-health-weak-single-predictor",
+    "flat-skill-pack-matched-raw",
+    "split-work-against-reference-oracle",
+    "lenses-stand-down-for-scanners"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run two independent instances of each sampled reviewer and merge their findings, to raise recall against run-to-run variance.",
+   "quote": "to maximize finding recall and eliminate",
+   "limits": null,
+   "candidates": [
+    "second-same-model-reviewer-added-little",
+    "rerun-one-checker-and-merge",
+    "reviewer-union-lowered-f1",
+    "find-ambiguity-by-divergent-readings",
+    "merge-sampled-reviews-keep-any-credible"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fresh-context reviewers get the target's linked local files automatically; outside links and URLs need human approval, and approved pages are saved as local files because some reviewers cannot open URLs.",
+   "quote": "Some reviewers cannot",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording",
+    "factory-fixes-escaped",
+    "reviewers-habituate-to-agent-prs",
+    "pretraining-familiarity-need-not-help",
+    "rotate-and-audit-approval-streaks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Codebase scouts read at most 50,000 bytes per directory and 300 lines per file in priority order and return JSON summaries, so the orchestrator never holds raw code (unmeasured).",
+   "quote": "caps total data read per directory",
+   "limits": null,
+   "candidates": [
+    "model-writes-parallel-grep-commands",
+    "read-output-tokens-per-line",
+    "stage-copy-out-from-manifest",
+    "reachability-cleanup-removed-28k-lines",
+    "read-once-cache-with-diffs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Parallel agents writing into a shared human-edited workspace confine generated text to sentinel-marked blocks, run no version-control commands, and keep scratch state in per-agent directories (unmeasured).",
+   "quote": "Sub-Orchestrator workers and explorers must perform no",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files",
+    "missing-sentinel-stand-in-beside-source",
+    "concurrent-agents-conflict-through-reads",
+    "parent-sole-writer-promotes-scratch",
+    "declare-change-intent-before-writing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A skill running with write tools reads only file names and two header lines from workspace artifacts to limit planted-instruction exposure, and treats artifact presence as a hint, reporting an unknown stage rather than guessing (unmeasured).",
+   "quote": "File presence is a stage hint, not evidence that a workflow completed.",
+   "limits": null,
+   "candidates": [
+    "review-lineage-label",
+    "artifact-done-by-output-file",
+    "agents-route-around-stale-rules",
+    "size-budget-tests-ratchet-down",
+    "stub-plus-fetch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A drift report compares each design doc against current code one document at a time, reports only divergences, and asks for explicit code links to make later scans cheaper, since stale specs mislead later agents.",
+   "quote": "Prompt the user to add missing links to the document to make",
+   "limits": null,
+   "candidates": [
+    "doc-gardening-agent",
+    "one-question-then-rewrite-doc",
+    "cadence-guard-ends-most-firings",
+    "llm-drift-audit-found-half",
+    "skill-docs-reachable-from-entry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interactive skills carry an anti-sycophancy block (stress-test by default, critique first, no praise or apologies), and brainstorming spawns critics only after the user confirms a 2-3 sentence anchored hypothesis.",
+   "quote": "Never agree by default.",
+   "limits": null,
+   "candidates": [
+    "delayed-fifo-cap-retention-test",
+    "escalation-and-policy-cut-test-hacking",
+    "stress-repeat-with-per-run-timeout",
+    "flake-on-touching-commit-is-suspect",
+    "anti-adaptation-did-not-beat-unrestricted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Shortening skill descriptions changed one CLI's automatic skill selection across nine prompts: three cases improved, but setup loaded extra skills and a custom review panel was missed.",
+   "quote": "The candidate improved three cases but also loaded",
+   "limits": "One fresh session and one run per case; two cases flagged for repetition; the description changes were withdrawn.",
+   "candidates": [
+    "augmented-descriptions-gain-and-steps",
+    "many-same-lineage-reviewers-missed",
+    "replay-cases-where-changed-skills-fired",
+    "wording-moved-scores-more-than-format",
+    "extra-optimization-round-hurt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reviewer read-only declarations did not carry across hosts: one loader gave default permissions to readonly: true until permissionMode was added, another ignored tool allowlists; a negative mutation probe, not a prompt, is required.",
+   "quote": "A prompt asking for read-only behavior is insufficient.",
+   "limits": "Cursor result is offline loader parsing, not runtime enforcement; the Muse run was headless with approvals simulated up front.",
+   "candidates": [
+    "stacked-default-reviewers-added-little",
+    "other-host-ignored-no-implicit-flag",
+    "compressor-saved-on-small-model-only",
+    "negative-instruction-worsened-shape",
+    "loading-probe-tokens"
+   ]
+  }
+ ]
+}

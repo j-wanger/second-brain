@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/gmatht__pi-deadloop.md",
+ "in_scope": true,
+ "summary": "A study of pi-deadloop, a single-file pi coding-agent extension that detects loop patterns over a sliding window of turns and steers the agent out of them.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "At each turn end, record thinking, text and tool-call fingerprints into a 10-turn sliding window and run loop detectors once at least 4 turns are present.",
+   "quote": "// Sliding window",
+   "limits": null,
+   "candidates": [
+    "turn-end-loop-detectors-steer-once",
+    "rules-stated-once-decayed-over-50-turns",
+    "bounded-recent-memory",
+    "stop-when-interval-width-plateaus",
+    "stated-flake-and-failing-criteria"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a tool-repetition loop when calls, flattened to name(arg-summary) strings, show a pattern of length 2 or 3 repeated 3 times.",
+   "quote": "repeatPatternMinReps: 3,",
+   "limits": null,
+   "candidates": [
+    "turn-end-loop-detectors-steer-once",
+    "stuck-loop-from-failed-repeats",
+    "deterministic-misbehavior-triggers",
+    "tool-error-circuit-breaker",
+    "flag-repeated-commands-in-transcripts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag stuck reasoning when 4 consecutive turns' normalised thinking text has word-set Jaccard similarity of at least 0.85 (doc comment says 0.75).",
+   "quote": "/** Jaccard similarity on word sets */",
+   "limits": "Default in code 0.85 conflicts with doc comment 0.75.",
+   "candidates": [
+    "longer-trace-not-better",
+    "thinking-can-eat-the-reply-cap",
+    "jaccard-drift-alarm-missed-one-token-injection",
+    "flag-near-duplicate-memories",
+    "similarity-floor-skips-retrievals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag a read loop when one file is read 4 or more times in the window, and a search spiral when one pattern is searched in 3 or more paths or 3 consecutive searches grow strictly.",
+   "quote": "Threshold deliberately set to 4+ to avoid false positives from legitimate research.",
+   "limits": null,
+   "candidates": [
+    "stuck-loop-from-failed-repeats",
+    "loop-detector-missed-confident-wrong",
+    "declarative-structural-checks",
+    "search-share-overstated-by-label",
+    "throttle-repeated-search-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On loop detection, prune the offending turns from the window and inject a steering message naming the loop and telling the agent to try a fundamentally different strategy.",
+   "quote": "// Prune the window to remove only the problematic turns",
+   "limits": null,
+   "candidates": [
+    "nudge-once-then-stop",
+    "block-repeated-external-lookup",
+    "status-specific-retry-feedback",
+    "steering-note-rearms-below-threshold",
+    "per-turn-memory-pointers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

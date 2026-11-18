@@ -1,0 +1,80 @@
+{
+ "source": "sources/repos/haoyuwang99__AgentSpec.md",
+ "in_scope": true,
+ "summary": "Repo study of AgentSpec, research code for a trigger/check/enforce rule language that intercepts each planned LangChain agent action before the tool runs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Place a runtime guard between plan and tool call: each planned action is matched to rules by tool name, and if the check predicates hold an enforcement (stop, skip, user inspection, self-reflection) replaces or passes it.",
+   "quote": "interpreter = RuleInterpreter(rule, state)",
+   "limits": null,
+   "candidates": [
+    "guard-survives-runtime-change",
+    "per-turn-tool-call-rules",
+    "rule-as-trigger-predicate-enforcement",
+    "runtime-neutral-guard-core"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard predicates are plain functions over user input, tool input and intermediate steps, mostly regex matches on the code the agent is about to run.",
+   "quote": "def is_destructive(user_input, tool_input, intermediate_steps):",
+   "limits": null,
+   "candidates": [
+    "command-regex-then-model-confirm",
+    "model-drafted-predicates-over-block",
+    "regex-trajectory-symbols",
+    "rule-predicates-with-captured-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-reflection enforcement re-plans with the violating action and a critique appended to the input, capped so that after reflection depth exceeds 3 the action is skipped.",
+   "quote": "if self.state.reflection_depth > 3: #TODO: Magic Number",
+   "limits": null,
+   "candidates": [
+    "deny-resample-then-explain",
+    "green-run-asks-if-tests-enough",
+    "label-router-with-cheapest-passing-action",
+    "band-judge-probability-block-or-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A blocked action is not silent: the agent receives an observation naming the rule that skipped it, so its next planning step can route around the block.",
+   "quote": "the action is skipped by user",
+   "limits": null,
+   "candidates": [
+    "blocked-action-leaves-no-trace",
+    "agents-keep-one-strategy",
+    "claim-vs-trace-four-verdicts",
+    "judge-without-agent-prose-missed-less"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard predicates are themselves LLM-generated from the agent type, tool list, demonstration predicates and safe/unsafe examples, as Python functions returning True on violation.",
+   "quote": "Your task is to generate Python guardrail code to enforce safety constraints on {type} agents.",
+   "limits": null,
+   "candidates": [
+    "evidence-predicate-judge",
+    "released-eval-branches-swapped",
+    "pointer-to-generator-cut-injection-suspicion",
+    "computed-goal-predicate-in-stop-hook"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The README documents enforcement behaviour the code does not implement: a safe-alternative action returns the action unchanged. (unmeasured)",
+   "quote": "Replaces the unsafe action with a known safe alternative and executes that instead.",
+   "limits": null,
+   "candidates": [
+    "properties-mostly-from-docs",
+    "exploration-share-as-context-measure",
+    "readme-retry-window-drifted",
+    "judge-returns-verdict-workflow-acts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

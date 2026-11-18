@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/google-research__rliable.md",
+ "in_scope": true,
+ "summary": "Study note on rliable, a small library from the 'Statistical Precipice' paper for reporting few-run benchmark results with interval estimates and robust aggregates.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "With few runs per task, report interval estimates (stratified bootstrap CIs) and a robust aggregate such as IQM instead of point-estimate mean or median, which outlier tasks dominate or which needs many runs to show improvement.",
+   "quote": "Often dominated by performance on outlier tasks",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "interquartile-mean-aggregate",
+    "performance-profile-and-improvement-probability",
+    "small-n-needs-exact-intervals",
+    "significance-in-k-of-n-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute IQM as a 25% trimmed mean pooled over the whole runs-by-tasks score matrix, not over per-task means, so every run counts.",
+   "quote": "IQM (25% trimmed mean) of scores.",
+   "limits": null,
+   "candidates": [
+    "interquartile-mean-aggregate",
+    "sign-flip-over-items",
+    "judge-run-monitors-within-task",
+    "thompson-parent-from-pooled-clade",
+    "geometric-mean-cost-ratio"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stratified bootstrap resamples runs with replacement within each task (default 50000 reps, 0.95 CI); an optional task bootstrap also resamples tasks to show sensitivity to the task choice.",
+   "quote": "captures the sensitivity of the",
+   "limits": null,
+   "candidates": [
+    "stratified-bootstrap-over-runs",
+    "hierarchical-bootstrap-nested-levels",
+    "compare-within-one-judge-paired",
+    "judge-run-monitors-within-task",
+    "shared-cluster-bootstrap-draws"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Probability of improvement of X over Y: per-task Mann-Whitney U normalized by the product of run counts (identical scores give 0.5), averaged across tasks.",
+   "quote": "task_improvement_prob /= (num_runs_x * num_runs_y)",
+   "limits": null,
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "run-cost-varies-2x",
+    "agent-fixed-versus-task-fixed",
+    "variant-experiment-with-guardrails",
+    "continuous-metrics-less-noisy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimality gap clips scores at a target gamma and reports the mean shortfall, so exceeding the target on easy tasks cannot hide failures elsewhere; performance profiles give the fraction of runs above each threshold.",
+   "quote": "return gamma - np.mean(np.minimum(scores, gamma))",
+   "limits": null,
+   "candidates": [
+    "performance-profile-and-improvement-probability",
+    "check-refactor-by-mass-accounting",
+    "significant-and-meaningful-win",
+    "paper-gamma-score-code-plain-mean",
+    "flake-impact-score-auto-issue"
+   ]
+  }
+ ]
+}

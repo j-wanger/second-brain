@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/hamelsmu__claude-review-loop.md",
+ "in_scope": true,
+ "summary": "Repo study of a Claude Code plugin whose Stop hook forces an implement-then-cross-model-review loop before the agent may exit.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A Stop hook runs a file-backed two-phase state machine: after the task phase it blocks exit, and allows exit only once a review file exists on disk, so the agent cannot skip review.",
+   "quote": "The `addressing` phase verifies the review file exists before allowing exit — Claude cannot skip the review",
+   "limits": null,
+   "candidates": [
+    "stop-gate-on-run-keyed-artifact",
+    "completion-hook-blocks-done",
+    "validate-report-before-return",
+    "stop-hook-blocks-with-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-model review: a different model orchestrates parallel review sub-agents chosen by project type, each returning text, then one consolidator deduplicates findings into a single severity-ordered file.",
+   "quote": "After ALL agents complete, consolidate their findings into a single deduplicated review file.",
+   "limits": null,
+   "candidates": [
+    "majority-vote-review-passes",
+    "merged-review-runs-raised-f1",
+    "cheap-reviewer-tier-below-self-review",
+    "spawn-all-reviewers-before-reading"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The implementing agent is told to judge each review finding independently, fix only those it agrees with, note why it skips the rest, and handle critical/high severity first.",
+   "quote": "Use your own judgment. Do not blindly accept every suggestion.",
+   "limits": null,
+   "candidates": [
+    "reviewer-verdicts-as-generator-examples",
+    "review-agent-suggestions-mostly-unreflected",
+    "review-cascade-code-before-reviewer",
+    "ai-review-suggestions-adopted-less"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-open loop control: any hook error approves exit, and a missing review gets one re-prompt (retry count reaching 2 approves exit), so the agent is never trapped in a broken loop.",
+   "quote": "# On any error, default to allowing exit (never trap the user in a broken loop).",
+   "limits": null,
+   "candidates": [
+    "scoped-hook-scan-capped-feedback",
+    "flag-hook-reading-wrong-field",
+    "retry-flag-never-set",
+    "hook-messages-never-reached-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not run a slow reviewer inside a time-limited hook (30s timeout); the hook writes a runner script and the block reason tells the agent to run it via Bash with a 600000ms timeout, so output streams.",
+   "quote": "Execute this command (use a 600000ms timeout since reviews can take several minutes):",
+   "limits": null,
+   "candidates": [
+    "hook-writes-files-agent-runs-job",
+    "missing-hook-script-denies-everything",
+    "abandon-unstopped-trial",
+    "continue-via-log-poll-without-stop-hook"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The external reviewer agent runs with approvals and sandbox bypassed by default; sandboxing is opt-in, and a documented self-review fallback is not implemented. (unmeasured)",
+   "quote": "Set to `--sandbox workspace-write` for safer sandboxed reviews.",
+   "limits": null,
+   "candidates": [
+    "verifier-blocked-false-done",
+    "warn-on-untrusted-run-settings",
+    "deny-piped-test-without-pipefail",
+    "reviewer-repo-and-data-access-caught-more"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A holistic reviewer grades codebase agent-readiness: per-directory AGENTS.md with CLAUDE.md symlinks, telemetry, types and guardrails so agents working on the code succeed. (unmeasured)",
+   "quote": "Does every major directory have an AGENTS.md with operating guidelines for agents?",
+   "limits": null,
+   "candidates": [
+    "divergent-copies-differ-in-scope",
+    "absent-everything-control",
+    "split-agents-file-into-wiki",
+    "pretraining-familiarity-need-not-help"
+   ]
+  }
+ ],
+ "none_reason": null
+}

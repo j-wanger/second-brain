@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/githubnext__testpilot.md",
+ "in_scope": true,
+ "summary": "Repo study of TestPilot, an archived research prototype that generates mocha unit tests with a completion LLM, runs them, and refines the prompt on failure.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Start from a minimal prompt and add context only on demand: refiners each return a new prompt that adds usage snippets, the doc comment or the function body; identical assembled prompts are skipped.",
+   "quote": "// check whether we've generated this prompt before; if so, record that",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "grow-prompt-after-weak-result",
+    "function-body-raised-test-pass-rate",
+    "debug-heavy-session-cues-doc-update",
+    "canary-marker-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Execution-feedback retry: a failed test goes back into the prompt with its error message as a code comment and a fresh test header; a retry prompt is never retried again, bounding repair to one round.",
+   "quote": "return [new RetryPrompt(original, completion, outcome.err.message)];",
+   "limits": null,
+   "candidates": [
+    "feedback-names-the-failure",
+    "rebuild-retry-prompt-from-state",
+    "truncated-failure-code-feedback",
+    "redact-tainted-error-feedback",
+    "paper-repair-loop-code-votes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write the prompt as a code skeleton (imports, commented usage snippets, doc comment, signature, body) ending at an open test header, so the completion is the test body; brackets are closed mechanically.",
+   "quote": "let fixed = closeBrackets(",
+   "limits": null,
+   "candidates": [
+    "assemble-one-shot-prompt-by-part",
+    "grow-prompt-after-weak-result",
+    "function-body-raised-test-pass-rate",
+    "escaped-line-anchored-review-records",
+    "docstring-stub-for-test-designer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalate temperature: sample n completions (default 5, max_tokens 100) at each temperature in a list and stop at the first temperature that yields any passing test.",
+   "quote": "n: 5, // number of completions to return",
+   "limits": null,
+   "candidates": [
+    "match-compute-to-difficulty",
+    "coverage-then-selection",
+    "augment-tests-keep-originals",
+    "cross-vote-code-and-test-samples",
+    "batch-variance-drives-temperature-zero-drift",
+    "retry-flag-never-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record and replay model calls keyed by prompt and temperature for reproducible runs; scrub temporary paths from error messages, since feedback prompts embed failure text that differs per machine.",
+   "quote": "since in this case the prompt to the model depends on the exact failure message,",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "cache-paid-calls-by-input-hash",
+    "normalize-requests-before-replay-match",
+    "replay-from-flagged-step",
+    "regression-feedback-after-first-edit"
+   ]
+  }
+ ]
+}

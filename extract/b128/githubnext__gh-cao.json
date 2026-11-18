@@ -1,0 +1,302 @@
+{
+ "source": "sources/repos/githubnext__gh-cao.md",
+ "in_scope": true,
+ "summary": "Repo study of Central Agentic Ops, a research prototype running fleets of agentic workflows from a control repo under checked-in policy, safe outputs, and graded outcomes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Deterministically prefetch capped evidence before the agent runs (30 PRs, 60 review comments, 400 chars each, 90-day window) into one file; the prompt says treat it as authoritative, do not re-read it, and emit noop if unsupported.",
+   "quote": "If the evidence does not support an issue, emit noop rather than continuing to investigate.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "abstain-when-unsupported",
+    "flaky-mark-earned-by-counted-evidence",
+    "canary-line-made-file-look-injected",
+    "repair-batch-capped-marked-untrusted",
+    "cap-agent-influence-on-learned-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit an agent instruction file in code: estimate tokens as bytes/4 against a size budget, check backticked paths exist, detect conflicting commands across instruction files, and block a new proposal while one is in flight.",
+   "quote": "// an agent that reads two files with contradicting commands picks one at random.",
+   "limits": null,
+   "candidates": [
+    "check-agent-config-in-code",
+    "state-precedence-between-instruction-files",
+    "path-scan-for-stale-lines-noisy",
+    "instruction-file-prefetch-checks",
+    "instruction-file-drifted-after-refactor",
+    "flag-pointers-without-a-trigger"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Repeated human review corrections on agent-authored PRs are the strongest signal of a missing or ignored rule in an agent's instructions; mine them, weighted highest, to curate the instruction file.",
+   "quote": "a correction repeated on two or more pull requests is direct evidence of a missing or ignored rule.",
+   "limits": null,
+   "candidates": [
+    "record-why-each-instruction-exists",
+    "correction-pressure",
+    "mine-session-corrections-for-skills",
+    "mine-chat-corrections-into-rules",
+    "must-hold-rules-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Authority only narrows across handoffs: a pure kernel takes the lesser of requested and policy mode, rejects caps above policy, rejects a child envelope that widens a parent grant, and forbids further delegation.",
+   "quote": "throw new AuthorityError(\"handoff widens a scoped grant\");",
+   "limits": null,
+   "candidates": [
+    "delegation-never-raises-authority",
+    "delegation-only-attenuates",
+    "versioned-status-envelope",
+    "prompt-only-witness-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An outcome grader scores 1 only for one target-bound issue with five required sections, 0 for malformed or off-target output, and null when the run no-ops or the target is unknown, separating no-op from failure.",
+   "quote": "Missing target evidence and explicit no-op outcomes remain `null`; malformed, inconsistent, or off-target requests score `0`.",
+   "limits": null,
+   "candidates": [
+    "grader-surfaces-uncertainty",
+    "reject-malformed-test-counts",
+    "unparseable-output-is-error-not-zero",
+    "verdict-target-evidence-scores",
+    "three-valued-gate-conditions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Orchestrators alone discover and dispatch; each worker gets one target, read-only tools and declared outputs, and missing facts stop or shrink a run, never widen it (unmeasured).",
+   "quote": "fail, skip, or report incomplete -- never infer broader authority",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "delegation-never-raises-authority",
+    "second-critic-before-full-coverage",
+    "forked-review-agent",
+    "judgment-only-narrows-the-guard"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Requiring an agent to answer when tools or evidence are unavailable, without allowing a missing-data or noop outcome, creates hallucination pressure.",
+   "quote": "The instructions require an answer even when tools",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "stop-decision-in-tested-transition-table",
+    "correction-pressure",
+    "failed-fetch-reads-unavailable",
+    "outcome-blind-exclusion-ledger"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Completion that depends on the agent's own claim rather than repository state, tests or another observable outcome is a workflow smell; it is not evidence of success.",
+   "quote": "Completion depends on the agent's claim rather than",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "independent-verifier",
+    "success-as-observable-conditions",
+    "overseer-evidence-ranking-rules",
+    "evidence-state-caps-score",
+    "smell-detectors-disagree"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A smell list names agentic overkill: where deterministic automation would be simpler and more predictable, replace the agentic step with a script, action or query (unmeasured).",
+   "quote": "Deterministic automation would be simpler and more predictable",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "phase-tag-filter-over-embedding",
+    "exact-model-input-per-step",
+    "departure-names-simpler-alternative",
+    "evidence-sufficiency-step-marker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Offloading prompt sections to smaller-model inline sub-agents is scored on independence, small-model adequacy, parallelism and size, recommending at most 3 sub-agents only when the opportunity is material (unmeasured).",
+   "quote": "Recommend at most 3 inline sub-agents, and only when the combined opportunity is clearly material.",
+   "limits": null,
+   "candidates": [
+    "small-model-for-narrow-helpers",
+    "fan-out-only-for-separable-work",
+    "judge-context-as-files",
+    "inline-small-diffs-fetch-large",
+    "lint-instruction-file",
+    "injected-context-missed-subagents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Registered tool schemas cost context even when no call occurs: a GitHub MCP server with about 40 tools adds 10-15 KB of schema per turn, and pruning cut context by 8-12 KB per call in smoke workflows.",
+   "quote": "A GitHub MCP server with about 40 tools can add 10-15 KB of schema per turn; measured pruning reduced context by 8-12 KB per call in smoke workflows.",
+   "limits": "Stated in a research synthesis; only smoke workflows, no run count, model or source run cited.",
+   "candidates": [
+    "keep-loaded-context-small",
+    "consolidate-tools-by-task",
+    "defer-tool-definitions-to-search",
+    "retrieve-tools-by-task-text",
+    "four-tool-harness-on-frontier",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge an agentic workflow by the repository outcome attained across eligible opportunities, not runs, output or the agent's assessment; a person reaching the same outcome counts as success, and a missing assessment is not zero.",
+   "quote": "It measures repository outcomes rather than workflow runs, generated output, or an agent's assessment.",
+   "limits": null,
+   "candidates": [
+    "grade-by-world-evidence",
+    "count-only-held-work",
+    "zero-tests-read-as-success",
+    "failure-lessons-mixed",
+    "selection-view-eligibility",
+    "evidence-state-caps-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give agents a read-only evidence server with exactly two tools, a catalog and a named query, so the tool list stays constant however many queries exist; raw SQL is not exposed.",
+   "quote": "catalog stays constant no matter how many dashboard queries exist. It does not",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task",
+    "fewer-tools-same-model-faster",
+    "tool-routing-falls-with-catalog-size",
+    "specificity-ladder-of-queries",
+    "hide-tools-the-client-has"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every query result carries availability metadata distinguishing available, empty (ran, no rows) and unavailable (could not run), with a diagnostic explaining why.",
+   "quote": "- `empty`: the query ran against present evidence and matched no rows.",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "cleared-output-stated-unavailable",
+    "self-explanation-gain-without-tests",
+    "mark-test-fixme-when-app-wrong",
+    "write-every-output-even-empty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coordinate many agents through committed state rather than conversation: repeated discovery costs O(CR) and agent messaging O(A^2); invoke an agent only when changed evidence needs judgment, and pass references, not payloads.",
+   "quote": "Direct communication among $A$ agents may approach $O(A^2)$",
+   "limits": "A specification target, not a measured result.",
+   "candidates": [
+    "shared-work-view-carries-coordination",
+    "coordinate-for-agent-death",
+    "review-check-as-worktree-patch",
+    "file-open-log-as-isolation-evidence",
+    "replay-real-payloads-through-guard"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A proposed Work/Claim ledger: Work is immutable durable intent, each Claim binds it to one worker at an exact git SHA, and retries create new Claims instead of mutating old ones (unmeasured).",
+   "quote": "Retries create new Claims rather than mutating old Claims.",
+   "limits": "Status is Proposed.",
+   "candidates": [
+    "coordinate-for-agent-death",
+    "recheck-windows-and-git-anchors",
+    "freeze-full-chunks-reembed-tail",
+    "claim-strength-capped-by-cited-evidence",
+    "flag-tamper-before-success-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Operator feedback on an advisory decision applies only while the decision's input fingerprint is unchanged; feedback on an older fingerprint is reported stale and cannot suppress changed evidence; 3 observed failures make a group act-now.",
+   "quote": "stale and cannot suppress changed evidence.",
+   "limits": null,
+   "candidates": [
+    "bind-check-to-hash",
+    "propagate-invalidation",
+    "stop-hook-gate-with-release",
+    "verify-record-bound-to-tree-fingerprint",
+    "recheck-staleness-under-the-claim",
+    "label-known-flakes-in-agent-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-agent script decides whether the agent has work at all (a design record only above 100 core-line additions or with a label; diff withheld above 300 files), and the drafting sub-agent returns insufficient_evidence rather than invent rationale.",
+   "quote": "If `requires_adr` is false, call `noop` with the measured core additions and stop.",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "abstain-when-unsupported",
+    "search-lists-files-with-counts",
+    "failure-record-with-rejected-label",
+    "arbiter-accepts-finds",
+    "quote-near-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A failure-triage prefetch computes what the agent may conclude: a failure with zero jobs and no logs forbids root-cause inference, high severity and fix issues; log windows without a fault marker are flagged as likely missing it.",
+   "quote": "Do not invent a root cause. When the evidence only supports an observation, say so and mark the bucket as needing more evidence.",
+   "limits": null,
+   "candidates": [
+    "abstain-when-unsupported",
+    "deterministic-baseline-first",
+    "root-cause-without-location-sweep",
+    "claimed-fail-open-was-wrapper",
+    "green-ci-jobs-silently-failed",
+    "severity-capped-without-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Roll out to a fleet gradually with safe defaults: mode defaults to review (writes go to a private review repo), max repositories to 1, and admitted count is the smaller of the cap and the rounded-up rollout percentage.",
+   "quote": "Absolute caps default to `1`, so missing configuration cannot create broad fan-out.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "agent-works-on-private-clone",
+    "validated-write-requests",
+    "guard-metric-with-rollback",
+    "invoke-skip-branch-pairs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A proposed promotion gate for cheaper workflow variants is a non-inferiority test on lower confidence bounds of cost saving and quality difference; inconclusive is not non-inferior (unmeasured).",
+   "quote": "inconclusive is not non-inferior.",
+   "limits": "Proposed design, not implemented.",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "agent-tests-non-inferior-to-human",
+    "min-cost-gate-promoted-fewer",
+    "single-run-gate-ended-worse",
+    "two-se-gate-passes-real-drops"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An efficiency agent may file an issue only for a recommendation with a conservative expected improvement of at least 10 percent in one measured dimension and a named verification metric; otherwise noop, no routine status reports (unmeasured).",
+   "quote": "has a conservative expected improvement of at least 10 percent in one measured cost, latency, failure, or review-health dimension",
+   "limits": null,
+   "candidates": [
+    "checks-judged-by-action",
+    "notify-owner-only-when-needed-or-ended",
+    "verify-claims-as-they-land",
+    "hand-kept-flake-list-grows",
+    "graded-acceptance-levels",
+    "agent-file-holds-only-how-to-run"
+   ]
+  }
+ ]
+}

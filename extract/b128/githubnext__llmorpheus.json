@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/githubnext__llmorpheus.md",
+ "in_scope": true,
+ "summary": "Repo study of LLMorpheus, an archived research prototype generating mutation-testing mutants by asking an LLM to fill a placeholder, then filtering mechanically.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Constrain model output to fenced code blocks, extract them by regex, and filter every candidate in code: discard if identical to the original, if it fails to parse, or if a duplicate, counting each discard.",
+   "quote": "Provide three answers as fenced code blocks containing a single line of code,",
+   "limits": null,
+   "candidates": [
+    "deterministic-baseline-first",
+    "deterministic-parse-cascade",
+    "parse-and-dedupe-model-mutants",
+    "planted-bug-acceptance-filter",
+    "quarantine-with-reason-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap the model in a cache keyed on a hash of model name, prompt and request options; cache hits report zero tokens so cost accounting reflects only real calls.",
+   "quote": "const hash = crypto.createHash(\"sha256\").update(hashKey).digest(\"hex\");",
+   "limits": null,
+   "candidates": [
+    "cost-beside-accuracy",
+    "pseudonymize-private-values-in-requests",
+    "cache-credited-input",
+    "cache-paid-calls-by-input-hash",
+    "compressor-saved-on-small-model-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make nondeterministic model runs reproducible by recording every prompt and completion and replaying them with a model that maps exact prompt text to the recorded completion.",
+   "quote": "The results of LLMorpheus are non-deterministic, so even if you run it from the same package on the same machine multiple times, it is likely that you will get different results.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "normalize-requests-before-replay-match",
+    "record-and-replay-model-calls",
+    "exact-byte-hash-reverified-at-read",
+    "replay-recorded-calls-on-rerun"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt design is evaluated by ablating template parts (explanations, instructions, a role system prompt) over a fixed set of 13 subject packages (unmeasured).",
+   "quote": "This directory contains 5 sets of experiments on 13 subject programs using these settings",
+   "limits": null,
+   "candidates": [
+    "ablation-ladder",
+    "drop-template-parts-to-budget",
+    "prefix-stable-template-cache-reuse",
+    "stable-prefix-first-for-caching",
+    "harness-text-in-user-role"
+   ]
+  }
+ ]
+}

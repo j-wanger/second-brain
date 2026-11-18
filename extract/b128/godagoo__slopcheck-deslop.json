@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/godagoo__slopcheck-deslop.md",
+ "in_scope": true,
+ "summary": "A study of slopcheck, which measures structural erosion in agent-written TypeScript, ships a report-only Stop hook, and holds a four-arm experiment on re-injecting a quality prompt at every checkpoint.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Same quality prompt given once at checkpoint 1 (arm C): cp8 erosion 0.2485, 3/3 runs eroded; re-injected every checkpoint (arm B): 0.0735, 1/3 eroded; no-prompt control: 0.2984, 2/3.",
+   "quote": "| C combined, once at t=0 | paper's        | 0.3249 | 0.2974 | 0.2485 | 0.4194 | **3/3** |",
+   "limits": "n=3 per cell; large within-cell variance; erosion denominator differs by arm (quality arms decompose more: 26-46 callables vs 19-23); one seed app, one model (claude-sonnet-5), one author's specs.",
+   "candidates": [
+    "quality-list-reinjected-each-checkpoint",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "all-checkpoints-passed-erosion-varied",
+    "compaction-dropped-injected-preamble",
+    "erosion-barely-predicts-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-injected anti-slop gotcha list alone (arm D) nearly matched the combined plan-first plus anti-slop prompt, 0.0828 vs 0.0735 cp8 erosion; correctness held at 24/24 tests.",
+   "quote": "D vs B \u2014 anti-slop alone does almost all of it, when repeated.",
+   "limits": "Indistinguishable at n=3; the 8 specs are gentler than SCB's problems; one model.",
+   "candidates": [
+    "anti-slop-prompt-shifted-level-not-slope",
+    "quality-list-reinjected-each-checkpoint",
+    "tutorial-skills-cost-without-gain",
+    "plan-tests-before-test-code",
+    "plan-through-schema-tool-rendered-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-assert a quality constraint at every checkpoint by appending the quality block to each checkpoint prompt, each checkpoint run in a fresh claude -p context.",
+   "quote": "if (arm === \"C\") return checkpoint === 1 ? `\\n\\n${COMBINED}` : \"\";",
+   "limits": null,
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "carry-only-workspace-between-checkpoints",
+    "replay-from-flagged-step",
+    "reinject-rules-by-context-depth",
+    "quality-list-reinjected-each-checkpoint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run agent experiment arms contamination-free: dedicated CLAUDE_CONFIG_DIR with no hooks, CLAUDE.md, skills or memory, scrub parent env vars, and run hidden acceptance tests for all earlier checkpoints from outside the workspace.",
+   "quote": "// Scrub the parent Claude session's plumbing so the child is a plain process,",
+   "limits": null,
+   "candidates": [
+    "runner-ignores-workspace-config",
+    "eval-runs-under-production-hooks",
+    "read-only-overlays-on-writable-mounts",
+    "all-checkpoints-passed-erosion-varied",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report-only Stop hook: after each turn re-measure erosion against a silently-taken baseline, print the delta and worst function, never block; a signal that halts the session gets disabled, one that reports gets read.",
+   "quote": "A quality signal that halts the session gets disabled within a",
+   "limits": "ROADMAP says neither it nor the alternative has been validated for whether it actually lowers erosion.",
+   "candidates": [
+    "stop-on-repeated-failure-signature",
+    "cap-consecutive-blocks",
+    "capture-hooks-spool-never-block",
+    "lint-changed-lines-only",
+    "agent-with-tools-flattened-log-cut-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure structural erosion of agent code as share of total mass CC x sqrt(SLOC) held by callables with CC > 10, with the heaviest callables as a refactor worklist.",
+   "quote": "erosion  = sum of mass over callables with CC > 10, divided by total mass",
+   "limits": "Paper reference points (humans 0.34, agents about 0.68) are orientation, not thresholds.",
+   "candidates": [
+    "erosion-and-verbosity-metrics",
+    "check-refactor-by-mass-accounting",
+    "ratio-metric-rewards-splitting",
+    "declarative-structural-checks",
+    "cost-blended-model-bandit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Paper reference points cited: 473 human repositories average 0.34 erosion; coding agents about 0.68, roughly twice as eroded; erosion rises in 77% of agent trajectories.",
+   "quote": "473 human repositories average **0.34**. Coding",
+   "limits": "Cited from a paper, not measured by this repo; 'orientation, not thresholds'.",
+   "candidates": [
+    "erosion-rose-in-most-trajectories",
+    "agent-code-more-verbose-and-eroded",
+    "label-retrieval-need-by-contrast",
+    "trajectory-search-top1-18pct",
+    "linear-ci-wait-flat-as-suite-grew"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Stamp measurement provenance (callable definition, rule-pack version) into every result and refuse comparisons across different definitions, since the definition moves the score most.",
+   "quote": "The choice",
+   "limits": null,
+   "candidates": [
+    "blind-scorer-to-target",
+    "before-after-windows-must-match",
+    "pin-one-metric-definition",
+    "language-server-silently-partial",
+    "pin-metric-tool-version"
+   ]
+  }
+ ],
+ "none_reason": null
+}

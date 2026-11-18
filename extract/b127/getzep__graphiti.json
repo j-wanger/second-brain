@@ -1,0 +1,190 @@
+{
+ "source": "sources/repos/getzep__graphiti.md",
+ "in_scope": true,
+ "summary": "Repo study of Graphiti, a framework that turns agent conversations into a temporal knowledge graph used as agent memory, with LLM extraction, deduplication, bi-temporal fact invalidation and hybrid retrieval.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A new memory-extraction prompt raised the under-extraction probe from 333/375 (89%) to 360/375 (96%) runs with a fact, while semantic F1 on golds moved 0.628 to 0.638 (test) and 0.654 to 0.633 (train), within noise.",
+   "quote": "| Under-extraction probe, production request shape, runs with a fact | 333/375 (89%) | 360/375 (96%) |",
+   "limits": "Internal evaluation; gold noise about ±0.025 F1 so no clear gain or loss; one model with no reasoning; vendored data sections; yet the prompt ships to all users on all models.",
+   "candidates": [
+    "ground-dates-record-old-and-new",
+    "conflicting-checks-drove-repair-loop",
+    "same-seed-agent-scores-differ-by-method",
+    "test-questions-raised-pass-at-1",
+    "replay-diff-regression-noise-or-drift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the extraction model it is writing an agent's long-term memory whose source will be gone, so each fact must stand alone: no pronouns, specific details kept, one fact per statement.",
+   "quote": "The original conversation will not be available later: only your entities and facts will remain, so each fact must stand alone.",
+   "limits": null,
+   "candidates": [
+    "regex-kept-details-llm-dropped",
+    "ground-dates-record-old-and-new",
+    "shared-memory-table-lost-facts",
+    "memory-write-tool-went-missing",
+    "gate-writes-by-expected-lifespan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Do not delete contradicted memory facts: set the older edge's invalid_at to the new fact's valid_at and expired_at to now, preserving history; a newer-dated candidate expires the incoming edge instead.",
+   "quote": "# A candidate that starts later supersedes this edge, so expire this one instead.",
+   "limits": null,
+   "candidates": [
+    "typed-session-handoff",
+    "memory-citations-checked-before-use",
+    "append-only-memory",
+    "drop-stale-before-exposure",
+    "rerun-only-invalid-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run deterministic entity dedup before any LLM call: exact normalized-name match, then MinHash/LSH with Jaccard >= 0.9 only for names passing an entropy gate; ambiguous or low-entropy names escalate to the LLM.",
+   "quote": "entropy, which signals we should defer resolution to the LLM instead of",
+   "limits": null,
+   "candidates": [
+    "dedup-ladder-model-last",
+    "grading-cascade",
+    "group-tests-by-failing-run-set",
+    "entity-merge-without-model",
+    "entity-level-merge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skip the LLM in fact dedup when nothing to compare or when normalized fact text and endpoints already exist verbatim; then only append provenance to the existing edge.",
+   "quote": "# Fast path: if the fact text and endpoints already exist verbatim, reuse the matching edge.",
+   "limits": null,
+   "candidates": [
+    "seeded-camouflaged-attack-corpus",
+    "dedup-ladder-model-last",
+    "rank-review-by-static-reach",
+    "existing-tool-precedent-at-plan-time",
+    "resume-from-results-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard the contradiction-judging prompt against over-invalidation: require explicit evidence the old fact stopped being true, never recency, dates or progress updates alone, with worked examples.",
+   "quote": "'NEVER mark facts as contradicted unless the new fact explicitly makes the old fact false.',",
+   "limits": null,
+   "candidates": [
+    "ground-dates-record-old-and-new",
+    "plant-explicit-and-implicit-false-claims",
+    "memory-fit-for-use",
+    "mutate-guard-suite-must-fail",
+    "one-prompt-overstated-nine-prompt-mean"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route per prompt: send only the two dedupe decisions to a probability-returning decision model (duplicate at 0.7, contradiction at 0.8) while generation prompts stay on a general LLM.",
+   "quote": "Jev is a decision model. It answers typed questions with probabilities. It",
+   "limits": null,
+   "candidates": [
+    "typed-decision-leaderboard-cost-gap",
+    "step-accuracy-not-loop-success",
+    "score-decisions-with-probabilities",
+    "cascade-local-scorer-then-llm",
+    "replay-policy-on-recorded-decisions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On an input-too-long error, recursively halve the question set, then shrink shared state by dropping previous messages and halving the current message from the front; raise if one question still does not fit.",
+   "quote": "\"\"\"Drop PREVIOUS MESSAGES first, then halve the CURRENT MESSAGE from the front.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "halve-trace-caps-before-dropping-examples",
+    "proposer-sees-last-rejection",
+    "format-reminder-at-tail-if-room",
+    "trim-trajectory-for-judge",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append a system note forbidding the model to copy schema field descriptions into values, and cap free-form string attributes at 250 characters to reject leaked reasoning.",
+   "quote": "OpenAI, Anthropic, and Gemini — have been observed copying that description text",
+   "limits": null,
+   "candidates": [
+    "telemetry-schema-forbids-content",
+    "failure-classifier-quotes-verbatim",
+    "fixed-field-reasoning-scaffold",
+    "scan-outputs-for-oracle-values",
+    "match-known-private-values-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For future-tense facts, clamp valid_at to the statement's reference time and do not treat a soft deadline as an invalidation time.",
+   "quote": "is not an invalidation time.",
+   "limits": null,
+   "candidates": [
+    "reference-only-test-score-overstates",
+    "statement-cites-events-not-fix",
+    "clarify-benchmark-by-deletion",
+    "passing-rewrites-as-valid-alternatives",
+    "fail-to-pass-validates-synthetic-bug"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fuse BM25 and embedding result lists for memory retrieval with reciprocal rank fusion, optionally expanding by breadth-first graph search from the first results' source nodes.",
+   "quote": "scores[uuid] += 1 / (i + rank_const)",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "agentic-hybrid-skill-search",
+    "fuse-max-plus-weighted-min",
+    "filter-eligibility-then-rank-by-product",
+    "model-guided-call-graph-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chunk extraction input only when it is both large (1000 estimated tokens at 4 chars per token) and entity-dense, since chunking prose loses context.",
+   "quote": "# Density-based chunking: only chunk high-density content (many entities per token)",
+   "limits": "The helper has no caller in graphiti_core at this commit.",
+   "candidates": [
+    "always-loaded-token-budget",
+    "calibrate-token-estimates-on-gated-content",
+    "loaded-token-price-small-per-session",
+    "read-output-tokens-per-line",
+    "per-chunk-rule-reload-multiplied-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry LLM calls up to 4 times with random exponential backoff on rate limits, 5xx, empty responses and JSON decode errors, treating malformed structured output as transient.",
+   "quote": "stop=stop_after_attempt(4),",
+   "limits": null,
+   "candidates": [
+    "retry-transient-statuses-only",
+    "retry-delete-only-transient-own-path",
+    "pause-on-auth-and-quota-errors",
+    "benchmark-failure-mode-counters",
+    "thinking-can-eat-the-reply-cap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory-use rules for MCP clients tell the agent to search memory before every task and save preferences, procedures and facts immediately, adding only what changed.",
+   "quote": "Only add what's changed or new to the graph.",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "save-test-output-rerun-on-change",
+    "memory-pressure-warning",
+    "instruction-file-edit-rules",
+    "judge-memory-content-not-format"
+   ]
+  }
+ ],
+ "none_reason": null
+}
