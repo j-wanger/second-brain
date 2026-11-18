@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/trailofbits__coop.md",
+ "in_scope": true,
+ "summary": "A repo study of a CLI that runs coding agents with approvals bypassed inside disposable microVMs, with a host-side credential-injecting proxy keeping API keys out of the VM.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Let the agent run fully autonomous inside a VM that is the whole blast radius, and spend security effort on the boundary: everything the guest emits is untrusted once it reaches the host.",
+   "quote": "there is **no privilege boundary inside the",
+   "limits": "Unmeasured design rationale.",
+   "candidates": [
+    "prompt-matrix-by-specificity-and-blast",
+    "blast-radius-tool-before-edit",
+    "review-brief-ranked-by-blast",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A host-side proxy holds the real model API key; the sandboxed agent gets a per-instance capability token the proxy checks in constant time, strips and replaces with the real credential toward a fixed upstream.",
+   "quote": "The capability token is worthless off the host — it only authorizes the local",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-proxy-injects-credentials",
+    "keep-private-values-out-of-context",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The credential proxy's stated limits: it stops reading a usable key, but not use of the credential during the session, egress to other hosts, or the key's full account scope (unmeasured).",
+   "quote": "exfiltration of the raw key, not use during the session.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-log-as-isolation-evidence",
+    "egress-proxy-injects-credentials",
+    "bind-egress-to-binary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The credential proxy default-denies every method and path except the inference calls the agent needs and returns a local 403 before connecting upstream; widening the list requires security review and tests.",
+   "quote": "All other methods, paths, and unknown upstream profiles receive a local `403`.",
+   "limits": null,
+   "candidates": [
+    "redact-every-field-by-default",
+    "egress-proxy-injects-credentials",
+    "guard-protects-its-own-state",
+    "lethal-trifecta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound the credential-holding proxy itself: at most 256 connections and 256 concurrent requests, a 30-second upstream timeout, and an OS jail whose write and exec denial fails closed.",
+   "quote": "const MAX_CONCURRENT_REQUESTS: usize = 256;",
+   "limits": null,
+   "candidates": [
+    "proxy-zero-leaks-author-runs",
+    "tag-timing-failures-load-bound",
+    "rewriting-proxy-fails-open",
+    "bound-language-server-footprint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass secrets to the sandboxed agent only through the env channel or stdin, never argv, and forward guest env names under generated aliases so they cannot configure host tools.",
+   "quote": "let alias = format!(\"COOP_SSH_ENV_{index}\");",
+   "limits": null,
+   "candidates": [
+    "private-config-for-agent-cli",
+    "allow-only-known-protocols-per-flow",
+    "secrets-by-name-into-child-env",
+    "injection-cap-depends-on-channel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-facing review guidance: stop and confirm before merging changes that cross the sandbox boundary; a review skill runs independent lenses over one shared evidence packet and treats prior review comments as untrusted data (unmeasured).",
+   "quote": "concurrently and pass the same packet to each. Otherwise run them sequentially.",
+   "limits": null,
+   "candidates": [
+    "one-packet-many-lenses",
+    "stop-grader-fails-unconfirmed-criteria",
+    "material-finding-test-for-reviewer",
+    "content-keeps-its-trust-tier"
+   ]
+  }
+ ],
+ "none_reason": null
+}

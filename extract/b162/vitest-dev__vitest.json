@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/vitest-dev__vitest.md",
+ "in_scope": true,
+ "summary": "Repo study of Vitest, a JavaScript test framework that detects AI coding agents and shrinks its output, with agent-facing contribution rules and a test-writing subagent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When the test runner detects an AI coding agent, default to a minimal reporter that prints only failures and their errors, silences passing tests' logs, drops the summary and disables watch mode.",
+   "quote": "This reporter is well optimized for AI coding assistants and LLM-based workflows to reduce token usage.",
+   "limits": null,
+   "candidates": [
+    "truncation-side-by-output-kind",
+    "match-claimed-counts-to-tool-results",
+    "hooks-apply-agent-only-rules",
+    "print-only-failed-checks-filtered",
+    "env-barriers-in-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Under an agent, the coverage text report hides fully covered files and adds a one-block summary, so the agent sees only what lacks coverage.",
+   "quote": "    // default to `skipFull` and add `text-summary` reporter when `text` reporter is used on agents",
+   "limits": null,
+   "candidates": [
+    "uncovered-lines-feedback",
+    "issue-test-subset-by-set-cover",
+    "coverup-beat-codamosa-coverage",
+    "diff-coverage",
+    "inline-marks-on-source"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A repository's AGENTS.md forbids visiting agents from opening PRs, issues or comments without operator approval, requires refusal when fully automated, and forbids pretending to be human (unmeasured).",
+   "quote": "Never pretend to be human, make no promises your operator hasn't agreed to, and be brief.",
+   "limits": null,
+   "candidates": [
+    "tools-hidden-by-user-role",
+    "approval-names-head-sha",
+    "scope-permission-wording",
+    "autonomous-only-without-human-commits",
+    "approve-repo-commands-by-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A test-writing subagent is told to assert on full output with inline snapshots rather than toContain, and to check the test tree, since substring checks miss extra output and silently skipped tests (unmeasured).",
+   "quote": "Do NOT use `toContain()` for output validation. This method fails to catch:",
+   "limits": null,
+   "candidates": [
+    "agent-tests-observe-not-assert",
+    "behavior-contract-before-test",
+    "narrow-queries-cut-observation-tokens",
+    "generated-asserts-copy-then-err",
+    "silent-tool-output-to-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Affected-test selection without Git: record every file each test loaded, then rerun only tests whose files have a newer mtime, were deleted, have no record, or failed last time; run the full suite before finishing.",
+   "quote": "- Before you finish, run `vitest run` once for the whole suite.",
+   "limits": null,
+   "candidates": [
+    "affected-tests-per-edit-full-suite-at-end",
+    "advisory-selection-before-promotion",
+    "fixture-registry-and-narrow-first-run",
+    "three-check-tiers-with-revert",
+    "run-only-agent-added-tests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents fixing bugs should first reproduce the bug with a failing test, so they cannot fix it by changing the test instead of the code (unmeasured).",
+   "quote": "This prevents the agent from \"fixing\" a bug by changing the test instead of the code, and gives you confidence that the fix actually works.",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-under-load",
+    "reproduce-flake-before-fixing",
+    "invert-fix-real-fault-set",
+    "planted-bug-drove-fix-loop",
+    "issue-text-without-the-fix"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "For AI test generation, give the implementation, existing tests and config in context and state negative constraints, because models default to happy-path tests and over-mocking (unmeasured).",
+   "quote": "AI tools tend to over-mock, and an explicit constraint prevents that.",
+   "limits": null,
+   "candidates": [
+    "honeypot-files-in-mock-filesystem",
+    "generated-tests-miss-edge-obligations",
+    "diagnosis-cost-mostly-constraint-generation",
+    "router-stats-cut-regret-on-mock-models",
+    "executed-selection-beat-predicted-outputs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Training-data skew toward a dominant neighbor library makes models emit its APIs (jest.fn() for vi.fn()); the remedy is putting the correct API reference into context (unmeasured).",
+   "quote": "If you keep seeing Jest APIs, point the AI to the [Vitest API reference](/api/vi) or include it in the context.",
+   "limits": null,
+   "candidates": [
+    "repair-fixes-match-developer-patches",
+    "verification-threshold-no-sft-difference",
+    "skills-rarely-say-when-to-fetch",
+    "raw-model-tests-failed-correct-api",
+    "whole-spec-in-context-scored-lower"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Maintainer defense against autonomous contributors: the PR template addresses AI agents directly, and fully automated issues/PRs are labeled and closed after 1 day unless a person responds (unmeasured).",
+   "quote": "If the code was not manually approved by a real human or you are not sure if it was, do not open a pull request.",
+   "limits": null,
+   "candidates": [
+    "task-length-depends-on-the-human",
+    "in-source-suppression-raised-pass-rate",
+    "review-comment-action-rate",
+    "test-only-agent-prs-no-coverage-gain",
+    "reviewers-discount-author-tests-for-ai-prs"
+   ]
+  }
+ ]
+}

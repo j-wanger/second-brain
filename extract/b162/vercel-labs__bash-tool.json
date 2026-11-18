@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/vercel-labs__bash-tool.md",
+ "in_scope": true,
+ "summary": "Repo study of bash-tool, a TypeScript library giving AI SDK agents bash, readFile and writeFile tools over a pluggable sandbox, plus an experimental skill-loading tool.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generate the bash tool's description from the sandbox: working directory, first 8 files plus a count of the rest, binaries found on PATH, and format-specific tool hints for detected file types.",
+   "quote": "      lines.push(`  ... and ${files.length - 8} more files`);",
+   "limits": null,
+   "candidates": [
+    "honeypot-files-in-mock-filesystem",
+    "server-instructions-from-live-tools",
+    "rank-servers-then-tools",
+    "enforce-no-network-by-principal",
+    "per-cycle-rebuilt-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut command stdout and stderr each to 30_000 characters by default, with an in-band notice of how many characters were removed.",
+   "quote": "export const DEFAULT_MAX_OUTPUT_LENGTH = 30_000;",
+   "limits": null,
+   "candidates": [
+    "per-tool-output-caps-with-overflow-file",
+    "per-tool-truncation-direction",
+    "cap-output-with-removed-count",
+    "middle-truncate-with-original-size-header",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tee every pipeline stage's stdout to files and return the paths, so after `cmd | tail -5` the agent can read the full earlier output without re-running.",
+   "quote": "of earlier pipeline stages without re-running:",
+   "limits": null,
+   "candidates": [
+    "save-test-output-rerun-on-change",
+    "silent-tool-output-to-file",
+    "record-and-replay-model-calls",
+    "recall-line-to-raw-output",
+    "per-tool-output-caps-with-overflow-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load skills progressively: the skill tool's description lists only names and descriptions; calling it returns the SKILL.md body and file list, then scripts run through bash.",
+   "quote": "  lines.push(\"  1. Call skill to get the skill's instructions\");",
+   "limits": null,
+   "candidates": [
+    "disclosure-skill-taught-deferral",
+    "doc-index-110-docs-3400-tokens",
+    "inline-skills-under-token-cap",
+    "disclosure-savings-grow-with-library",
+    "when-to-use-in-description-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before- and after-call hooks let the host rewrite the agent's command before execution and the result before it returns to the model, e.g. to block dangerous commands.",
+   "quote": "        const beforeResult = onBeforeBashCall({ command });",
+   "limits": null,
+   "candidates": [
+    "deny-unredirected-noisy-output",
+    "append-jsonl-not-rewrite-array",
+    "known-attack-command-blocklist-hook",
+    "inject-newest-violation-after-tool-call",
+    "subagent-prompt-gets-tool-bootstrap"
+   ]
+  }
+ ]
+}

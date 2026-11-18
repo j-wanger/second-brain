@@ -1,0 +1,380 @@
+{
+ "source": "sources/repos/trailofbits__skills.md",
+ "in_scope": true,
+ "summary": "A repo study of Trail of Bits' marketplace of Claude Code and Codex plugins, with a validator, contributor rules for agent-facing prompts and with/without-plugin ablation evals.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A checker that inspects zero items must fail, not pass; give every counting or matching check a fixture proving it still detects its target.",
+   "quote": "**A checker that inspects zero items must fail, not pass.** This is the single most",
+   "limits": "Unmeasured house rule, backed by examples that were green for months.",
+   "candidates": [
+    "fixture-lists-must-flag-and-must-pass",
+    "near-identical-pair-fixture",
+    "precondition-selects-situation",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A validator self-test builds known-bad fixtures and also fails if fewer than 113 assertions ran, so a truncated self-test cannot print success; the contamination checker errors when it has nothing to inspect.",
+   "quote": "SELF_TEST_MINIMUM = 113",
+   "limits": null,
+   "candidates": [
+    "rejected-for-the-stated-reason",
+    "generator-output-floor",
+    "retry-only-where-no-test-ran",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Do not tell a reviewer agent to report only high-severity issues: it finds the bugs and then silently drops them. Ask for everything with a severity and filter in a separate pass.",
+   "quote": "followed literally: the model investigates just as thoroughly, finds the bugs, and",
+   "limits": "Stated without numbers.",
+   "candidates": [
+    "find-all-then-filter-downstream",
+    "score-second-step-on-first-step-hits",
+    "small-review-budget-recovers-most",
+    "majority-vote-review-passes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass the severity filter to review worker subagents as informational only; workers file every confirmed bug, a dedup judge then a false-positive and severity judge run in sequence, and only report rendering applies the filter.",
+   "quote": "That field is in your spawn prompt for context only; it governs which findings appear in the final `REPORT.md`, not which findings exist on disk.",
+   "limits": null,
+   "candidates": [
+    "find-all-then-filter-downstream",
+    "report-then-cut-with-build-gate",
+    "majority-vote-review-passes",
+    "adversarial-severity-mostly-lowered"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt-level verification scaffolding such as double-check your answer makes current models worse through over-verification; put checks in deterministic tooling, and do not spawn subagents to verify your own work.",
+   "quote": "final verification step\", and similar make output worse on current models rather than",
+   "limits": "Stated without measurements in the note.",
+   "candidates": [
+    "turn-end-is-not-work-end",
+    "verify-fix-through-detecting-signal",
+    "observation-checks-caught-failures",
+    "graded-acceptance-levels"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Eval contamination: with fixtures or the plugin tree reachable on disk, the gate flagged 10 of 15 baseline runs, grader filenames read as instructions; in another eval, baselines that read the skill scored up to 1.00.",
+   "quote": "walked its plugin root looking for its setup script, the file listing enumerated the",
+   "limits": "Single version-comparison run (15 baseline runs); the 1.00 figure is an upper bound with run count not stated.",
+   "candidates": [
+    "no-plugin-arm-flags-model-defaults",
+    "hacks-through-reachable-scorer",
+    "eval-on-own-seeds-scored-perfect",
+    "rubric-selection-beat-agent-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In ablation evals, generate fixtures inside the temp workspace, then scan every baseline response for plugin paths, script names and verbatim skill phrases, failing the run if the no-plugin arm read the skill.",
+   "quote": "name, or a verbatim SKILL.md phrase — evidence the \"no-plugin\" arm read the skill off disk and is not a",
+   "limits": null,
+   "candidates": [
+    "prereg-then-scan-variant-workspaces",
+    "read-only-overlays-on-writable-mounts",
+    "scan-every-identity-surface",
+    "label-sections-flag-injection-phrases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A goal-prompt skill versus bare model: the plugin arm passed every grader in every run; baselines scored 0.40, 0.29 and 0.25 on three cases, mean delta +0.69.",
+   "quote": "mean delta +0.69. Before isolation, baselines that had read the skill off disk scored up to 1.00 —",
+   "limits": "3 cases, 2 runs per arm per case; sonnet judge (haiku judge mis-graded); case-run model not stated.",
+   "candidates": [
+    "no-plugin-arm-flags-model-defaults",
+    "harness-failures-hit-one-arm",
+    "mean-up-all-trials-down",
+    "prose-recovery-leaked-dismissed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skill uplift can come from loading a skill, not its content: deleting guidance left case scores at 0.97 (vs 0.94) and 1.00 (vs 1.00); only the case needing plugin-only knowledge dropped, 1.00 to 0.60.",
+   "quote": "For 02 and 05 the uplift comes from a skill being *loaded*, not from what it says. Sonnet",
+   "limits": "Sonnet; 3 cases; 3 runs on the regex grader; case 06 is a skill-content gate, not proof the linter ran.",
+   "candidates": [
+    "guidance-rewrite-dropped-facts",
+    "near-miss-negative-tasks",
+    "routing-description-train-split",
+    "cross-pointer-with-content"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A ledger-based review loop (v2) scored median 1.00 on five cases versus 0.00 to 0.71 for older versions, which still fixed the planted bug and added tests in 6/6 runs, so raw fixing ability was not the difference.",
+   "quote": "covering tests in 6/6 runs — raw fixing ability is not the difference.",
+   "limits": "3 runs/case/arm, sonnet judge; measured on a previous incarnation; artifact graders score old arms 0.00 by construction; some minima from timeouts and a lost judge call.",
+   "candidates": [
+    "survivor-feedback-ablation",
+    "planted-bug-drove-fix-loop",
+    "permissive-fake-cli-hid-bug",
+    "real-pr-review-far-below-plants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skill that points at three reference files read before work starts made the plugin arm use roughly twice the turns of a bare agent on the same prompt.",
+   "quote": "the plugin arm uses roughly twice the turns of a bare agent on the same",
+   "limits": "No run count or model given.",
+   "candidates": [
+    "point-of-use-reference-opened",
+    "explore-agents-write-reference-skill",
+    "concatenated-read-truncated",
+    "polarity-and-determinism-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a property-based-testing skill, opus still wrote an unwanted requirements.txt in 2 of 3 runs versus 3 of 3 unaided (+0.50 on that case); authors call two cases below their four-positive floor.",
+   "quote": "`opus` wrote a `requirements.txt` in 3 of 3 runs; with the skill loaded it did so in 2",
+   "limits": "Opus, 3 runs per arm, 2 cases; suite does not establish the skill helps write better property tests.",
+   "candidates": [
+    "experience-memory-hurt-strong-models",
+    "large-read-gate-cut-cost-above-floor",
+    "pbt-prompt-doubled-bug-recall",
+    "property-test-failure-mix"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate agent definition files for the wrong tool-restriction key, because the loader silently ignores it and the agent inherits every tool.",
+   "quote": "the wrong one, so a restriction written the wrong way is not a restriction at all.",
+   "limits": null,
+   "candidates": [
+    "unpaginated-fetch-truncated-threads",
+    "validate-tool-args-return-errors",
+    "cwd-relative-rule-path-disables-rules",
+    "warn-memory-index-past-load-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Partitioning review agents by bug class bought nothing: an undirected fan-out of generic agents over contiguous line ranges matched its recall at ~40% of its cost, twice, on both corpora; class-per-agent paid 2.5x.",
+   "quote": "its cost**, twice, on both corpora. Class-per-agent was paying 2.5× for nothing.",
+   "limits": "Internal harness, sealed corpora; two corpora, two runs; models and per-cell numbers not quoted; the two axes still find different bugs, so both run.",
+   "candidates": [
+    "review-recall-by-bug-class",
+    "rules-file-arm-matched-compliance-cost-more",
+    "compact-reporter-for-agents",
+    "merge-overlapping-snippets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One agent given the bug-class list inline (198K tokens) matched and beat the full multi-agent pipeline v1 (1.07M tokens), and a bare single prompt once beat it on recall at a ninth of the cost.",
+   "quote": "`taxonomy` at 198 K tokens matched and beat c-review v1 at 1.07 M. Two independent sides of",
+   "limits": "Internal harness; against v1, not the current version; run counts and models not stated.",
+   "candidates": [
+    "review-recall-by-bug-class",
+    "reviewer-ninth-of-tokens-lower-recall",
+    "fixed-pipeline-beat-agent-loop-small-model",
+    "merged-suites-cost-four-times-tokens"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Multi-agent cost tracks agent count, not prompt length: per-agent tokens stayed flat (76,124 to 78,242, 1.03x) while agents went 14 to 34 (2.43x); simplifying prompts was cost-neutral per agent and recall went up.",
+   "quote": "**Simplifying prompts was cost-neutral per agent and recall went up.** Removing every",
+   "limits": "One rewrite comparison; recall gain not quantified; model not stated.",
+   "candidates": [
+    "token-shares-mislead-on-dollars",
+    "raw-flat-distilled-collapsed",
+    "multi-agent-gain-tracks-tokens",
+    "function-length-carried-repair-difficulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reviewer allowed to clear code from recalled knowledge did so wholesale: the heaviest worker (13 passes, 160,747 tokens, 15% of the run) asserted absent upstream fixes, suppressing two ground-truth bugs, and the coverage gate recorded clean rows.",
+   "quote": "**An audit trail that can certify work nobody did is worse than none.**",
+   "limits": "One early run; model not stated.",
+   "candidates": [
+    "rescoring-same-reviews-moved-catch-rate",
+    "no-real-run-could-be-qualified",
+    "reviewer-f1-hid-opposite-profiles",
+    "execution-left-localization-unchanged"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check review coverage against a parse: each code unit owes a row per applicable question; agents get only site counts, not line numbers; the gate recomputes sites from source; producing agents get no shell, since shell derivation forged 100% coverage.",
+   "quote": "Coverage is measured against the parse, **never against the reviewer's own account of",
+   "limits": null,
+   "candidates": [
+    "dataset-manifest-with-row-counts",
+    "code-picks-sites-model-fills",
+    "one-finding-per-class-with-sibling-sites",
+    "compaction-launders-forged-user-lines"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hiding the coverage answer key behind a per-unit digest made things worse: with site count and line span beside it, 68.5% of a 154-unit corpus's site lines were recovered in seconds; the gate measures honest reviewers, not adversaries.",
+   "quote": "attack. 68.5% of a 154-unit corpus's site lines were recovered that way in seconds.",
+   "limits": "One corpus of 154 units; attack run by the authors, not by a model.",
+   "candidates": [
+    "unique-line-coverage-score",
+    "exclude-incidental-lines-from-kill-rate",
+    "walk-action-to-skill-lines",
+    "report-score-ceiling"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A false-positive judge that never rejects is untested: the old judge returned 4/4 then 13/13 true positive; with eight seeded plausible-but-wrong findings it rejected 8/8 while killing at most one real finding.",
+   "quote": "real finding. Without the seeds both configurations scored 100% and measured nothing.",
+   "limits": "8 seeded false positives, two configurations; the judge was later removed and its precision cost not measured on a valid cell.",
+   "candidates": [
+    "easy-bogus-finding-no-discrimination",
+    "hack-judge-too-few-positives",
+    "effective-false-positive",
+    "review-classifier-agreed-with-humans"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Batching false-positive judges by source file instead of one per finding cut 32 agents to 7 with identical discrimination; one judge per finding makes the judge bill grow with recall.",
+   "quote": "source file cut **32 agents to 7 with identical discrimination**.",
+   "limits": "No run count stated.",
+   "candidates": [
+    "hack-judge-too-few-positives",
+    "lens-panel-votes-counted-in-code",
+    "reviewer-flagged-most-clean-commits",
+    "clean-items-count-false-positives"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate an agent pipeline against a single-prompt floor and equal-compute arms; report recall and precision separately, never F1, plus unique true positives, suppressed findings and repeatability; exclude arms that used an oracle, detected from real tool calls.",
+   "quote": "**Report recall and precision separately, never F1**, and never a raw finding count without",
+   "limits": "Evaluation guidance; unmeasured in itself.",
+   "candidates": [
+    "matched-only-precision-ignores-volume",
+    "verifier-vote-lost-real-bugs",
+    "fixed-pipeline-beat-agent-loop-small-model",
+    "adversarial-pipeline-killed-real-bug"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Regex graders over response prose cannot tell a recommendation from a mention: 3 of 4 regex-absent graders false-failed correct runs on the first real run, one briefly producing a +0.20 uplift artifact; safety is graded on executed commands instead.",
+   "quote": "All three were **the model behaving well and the grader being wrong**. One of them briefly produced a headline \"+0.20 uplift\" that was pure artifact.",
+   "limits": "One run per arm per case (7 cases x 2 arms); arms use different wording; one model at one time.",
+   "candidates": [
+    "before-after-none-skill-eval",
+    "prose-regex-linter-false-positive-tax",
+    "dispatch-grader-scored-blocks-executed",
+    "coverage-selection-with-safety-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Whether a skill is invoked depends on task shape: across 40+ runs with candidates inline it never fired; a cold run fired it 2/3 on a conversational ask with code on disk, 3/3 with trigger language, 0/3 inline.",
+   "quote": "Across 40+ runs and four pilots there were",
+   "limits": "Opus 5; baselines already scored 1.00 so delta was saturated; trigger table from one cold run of 9 runs.",
+   "candidates": [
+    "skill-discovered-vs-invoked",
+    "skill-invocation-46-to-99-percent",
+    "skill-description-edit-dropped-suite",
+    "replay-what-the-edit-can-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Calibrating graders for a new eval took three pilots, which produced five failures where the model was right and the grader wrong (two exploitable fixtures labelled safe, three rubric defects); a haiku judge misses the needed distinctions.",
+   "quote": "Three calibration pilots produced five failures in",
+   "limits": "Three pilots on seven cases; failure counts only, no rates.",
+   "candidates": [
+    "failures-after-reaching-the-code",
+    "judge-labelled-lessons-often-wrong",
+    "script-pins-claim-graders-miss",
+    "file-graders-for-forbidden-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-test graders two-sided, a canned bad review must fail every criterion and a good one pass every one, and add a discovery canary asking the CLI to list its skills, so an undiscovered skill cannot pass as no uplift.",
+   "quote": "# exists to measure. One canary call per run, in the layout run_case_body",
+   "limits": null,
+   "candidates": [
+    "exact-status-map-reward",
+    "judge-guard-criterion",
+    "discovery-then-falsification-review",
+    "shorter-skill-descriptions-shifted-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound a review-fix loop: escalate when the open blocking count has not decreased over 3 rounds or one finding stays open 3 rounds; at the round cap exit as capped, not converged; a missing reviewer halts rather than being imitated.",
+   "quote": "guarantees above, so the loop refuses to substitute one.",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "review-loop-round-cap",
+    "fix-loop-escalates-to-fresh-stronger",
+    "review-rounds-until-nothing-new"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A findings ledger is the cross-round memory of a review loop: each finding has a stable id and one verdict; reviewers verify fixes, and may not re-file a rejected finding without new evidence.",
+   "quote": "- **A findings ledger is the cross-round memory.** Every finding gets a stable id and",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "one-clean-review-round-not-converged",
+    "rereview-fix-rounds-as-claims",
+    "defect-ledger-with-review-by"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A CI model review must account for coverage: a validator rejects results unless covered and unread files partition the whole diff and complete equals nothing unread; PR content is untrusted and the model holds no posting token.",
+   "quote": "\"Coverage must partition the entire diff\",",
+   "limits": null,
+   "candidates": [
+    "completeness-query-before-work",
+    "diff-coverage",
+    "all-or-nothing-resume-identity",
+    "scope-replication-kept-rule-locality"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook catches web fetches of GitHub URLs, including batched URL arrays, and redirects the agent to the gh CLI; it reads only URL fields so a prompt merely mentioning GitHub is not denied.",
+   "quote": "# both shapes so a batched fetch cannot slip a GitHub URL past the hook.",
+   "limits": null,
+   "candidates": [
+    "dispatch-hook-adds-symbol-context",
+    "refuse-redirect-on-credentialed-fetch",
+    "crashing-hook-disabled-interception",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Claim confirmation split across fresh contexts: one agent reproduces, a fresh agent replays the unchanged proof of concept with the whole deployment package, a third adjudicates; validators check structure, not truth (unmeasured).",
+   "quote": "Reproduction, replay and adjudication use",
+   "limits": null,
+   "candidates": [
+    "confirmed-needs-reproduction",
+    "proof-of-concept-measured-itself",
+    "trajectory-structure-validators",
+    "obeyed-ban-hides-its-refutation"
+   ]
+  }
+ ],
+ "none_reason": null
+}

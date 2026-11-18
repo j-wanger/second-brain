@@ -1,0 +1,163 @@
+{
+ "source": "sources/repos/uw-syfi__TraceLab.md",
+ "in_scope": true,
+ "summary": "Repo study of TraceLab, a public dataset of 357K LLM rounds from 43 developers' Claude Code and Codex sessions with analyses of prompt caching, context growth, compaction, tool use and human wait.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In real coding-agent traces prefix caching serves about 96% of prompt tokens, but user-initiated steps hit only 82.8% (Claude) / 84.4% (Codex) versus 98.1% / 97.3% for tool-result steps.",
+   "quote": "much lower (82.8% Claude, 84.4% Codex) because human think time can stretch the idle gap past the",
+   "limits": "Token-weighted over the released trace (357K rounds, 43 developers, Claude Code and Codex only); the human-think-time cause is the authors' interpretation, not separately tested.",
+   "candidates": [
+    "prefix-cache-expires-after-idle-gaps",
+    "history-rewrite-breaks-cache-savings",
+    "mask-in-steps-for-cache",
+    "prefix-stable-template-cache-reuse",
+    "request-context-via-tool"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Simulated KV-cache eviction timeout: raising it from 1 min to 1 h lifts hit rate 83.1% to 98.6% while storage ratio grows 0.79 to 5.21; 5 min already gives ~93.7%; prefill amplification 26.5x at 1 min, 2.2x at 1 h.",
+   "quote": "rate is already ~93.7% at `R ~ 2.11`, and the remaining push to 1 h buys ~5 more points for ~2.5x",
+   "limits": "Replay simulation over the merged released trace, not a measurement of a provider's real cache; single dataset.",
+   "candidates": [
+    "prefix-cache-expires-after-idle-gaps",
+    "bound-language-server-footprint",
+    "agents-found-many-containment-leaks",
+    "cache-keepalive-pings",
+    "cache-clean-verdict-by-input-hash"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Only 16.0% of appended prompt tokens are genuinely new (9.5% Claude, 28.7% Codex), a 6.3x prefill amplification over a perfect cache; user-initiated steps are 1.0% / 9.6% fresh.",
+   "quote": "of appended tokens are genuinely new (9.5% Claude, 28.7% Codex), so the remaining ~84% is in",
+   "limits": "'Fresh' is inferred from step-to-step context growth, not from request contents; released trace only.",
+   "candidates": [
+    "suffix-cache-reuse-throughput-drop",
+    "suffix-cache-reuse-after-edit",
+    "suffix-cache-reuse-matched-accuracy",
+    "mask-tools-not-remove",
+    "cli-preamble-dominated-reviewer-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "If user-initiated steps kept their prefix cache across human think time, their append tokens would fall 54.0% (2.70B tokens) and cost $14,333 (15.8%) less; stated as an upper bound.",
+   "quote": "thinking time, the user-initiated steps contain **5.01B** observed append tokens and **2.30B** after",
+   "limits": "Counterfactual estimate; an upper bound, not an achievable policy; prices as of 2026-07; dollar saving covers priced rounds only.",
+   "candidates": [
+    "idle-compaction-stays-cold",
+    "labeller-overread-human-in-loop",
+    "cold-turn-after-idle-cost-3x",
+    "keep-cache-warm-across-idle",
+    "warm-cache-only-when-it-pays"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Human replies to coding agents have median ~86s but p90 ~15 min and p99 ~11.2h, so many user turns arrive after a short cache window has expired.",
+   "quote": "climbing well past an hour: p90 is ~15 min overall, p99 ~11.2h, and the longest gap is a session",
+   "limits": "Released trace only.",
+   "candidates": [
+    "self-checking-task-author-more-valid",
+    "agent-time-mostly-local-work",
+    "long-tool-calls-hold-most-tool-time",
+    "agent-code-survival-in-real-sessions",
+    "tail-tracks-dissatisfaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context grows on 99.59% of Claude steps and 97.18% of Codex steps, ~1.8k tokens per growing step; reductions are rare (0.34% Claude, 2.81% Codex).",
+   "quote": "all steps the window grows on **99.59%** of Claude steps and **97.18%** of Codex steps — new user",
+   "limits": "Released trace only.",
+   "candidates": [
+    "merged-agent-fixes-add-static-issues",
+    "self-audit-claims-success",
+    "verdict-cache-rarely-hit",
+    "gain-was-answer-form",
+    "reachability-first-run-counts-tiebreak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "8.8% of 8,058 sessions undergo at least one compaction; Codex 17.4% of sessions versus Claude 4.4%; 79.2% of compactions are tool-initiated (mid-loop).",
+   "quote": "- Predominantly **tool-initiated** (79.2%, mid-loop) rather than user-initiated.",
+   "limits": "Compactions inferred structurally from token counts with default thresholds, not read from compaction events; public trace only.",
+   "candidates": [
+    "compaction-alone-failed-long-build",
+    "instruction-change-overcounted-context",
+    "prompt-rules-did-not-trigger-compaction",
+    "compaction-buffer-scaled-and-capped",
+    "mid-task-compaction-by-tool-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect context compaction from token counts alone: a step-to-step drop of at least 64k tokens, near the session's peak (0.75), with no rebound to 0.75 of the pre-drop level in the next 3 steps.",
+   "quote": "3. **Recovers slowly** -- the context does *not* rebound to ``--rebound-ratio`` (0.75) of the",
+   "limits": null,
+   "candidates": [
+    "detect-compaction-from-token-drop",
+    "dedupe-forked-session-events",
+    "visible-versus-accessible-memory-bytes",
+    "log-compaction-per-run",
+    "token-estimate-missed-cjk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In coding-agent traces execute-command is 73.4% of tool calls, file write/edit 10.4%, file read/search 9.3%, agent/task 1.5%, web lookup 1.0%.",
+   "quote": "is sharply heavy-headed. Execute-command alone is 73.4% of all calls, file write/edit 10.4% and file",
+   "limits": "Depends on the authors' normalization of provider tool names into six categories; released trace only.",
+   "candidates": [
+    "shell-read-edit-dominate-agent-calls",
+    "tests-dominate-agent-session-time",
+    "long-tool-calls-hold-most-tool-time",
+    "shell-grammar-classifies-commands",
+    "three-channel-action-audit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The previous assistant output is replayed into the next round's cache write: next cache_creation_input_tokens >= last output_tokens on 98.0% of adjacent Claude pairs, so subtracting output approximates external context growth.",
+   "quote": "  overall adjacent pairs: 98.0%",
+   "limits": "From readable raw Claude sessions; hidden thinking may not be replayed and tool logs can differ from model input, so it is an approximation, not an identity.",
+   "candidates": [
+    "cache-hits-report-zero-tokens",
+    "split-run-cost-into-phases",
+    "log-tokens-not-dollars",
+    "cache-reads-covered-previous-prompt",
+    "token-budget-excludes-cache-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sanitize agent traces for sharing by dropping tool inputs while keeping their size, and mapping non-public executable names to stable custom_N labels.",
+   "quote": "`workdir`, `session_file`, and path-like keys, and drops `tools[].input` entirely while preserving",
+   "limits": null,
+   "candidates": [
+    "longest-parsable-span-reachable-defs",
+    "halve-trace-caps-before-dropping-examples",
+    "keep-only-closed-loop-fix-records",
+    "content-by-reference-in-traces",
+    "executor-downloaded-public-rubric"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A data-QA agent's prompt makes the database the source of truth and requires a tool call before any numeric answer, never answering from memory or prompt examples (unmeasured).",
+   "quote": "The database is the source of truth. For every question about the trace data, you MUST call `run_python` before giving the final answer.",
+   "limits": null,
+   "candidates": [
+    "question-author-sees-database",
+    "answer-key-in-separate-file",
+    "training-trajectory-quality-filter",
+    "force-first-search-end-on-answer-tool",
+    "refusal-apart-from-unknown-outcome"
+   ]
+  }
+ ]
+}

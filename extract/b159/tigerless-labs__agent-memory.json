@@ -1,0 +1,114 @@
+{
+ "source": "sources/repos/tigerless-labs__agent-memory.md",
+ "in_scope": true,
+ "summary": "agent-memory: host-agnostic long-term memory runtime for coding agents with markdown truth, rebuildable SQLite index, boundary-time distillation and a capped, reversible sleep-time Manage pass.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On LongMemEval-S with a bounded haystack (120 episodes), the memory system scored 127/240 = 52.9% vs 86/240 = 35.8% for MemCore and 7/120 = 5.8% with no memory.",
+   "quote": "| agent-memory W2 | **127/240 = 52.9%** | — |",
+   "limits": "Haystack bounded to 12 sessions per episode; Haiku 4.5 host, one Sonnet 5 judge, two replays per arm; not comparable to published LongMemEval scores; end-to-end comparison licensing no attribution to write vs read.",
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "raw-rag-beat-memory-systems",
+    "memory-update-delete-off-helped"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One shared memory store across three agent hosts: all 9 ordered writer/reader pairs passed, and pooled net contribution over no memory rose from 2/36 to 13/36 (p=0.0074).",
+   "quote": "contribution over no memory: 2/36 → 13/36, p=0.0074.",
+   "limits": "36 pooled items; full protocol not available in git history.",
+   "candidates": [
+    "share-memory-as-widely-as-users-expect",
+    "guarded-writes-to-shared-git-store",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recall returns a hit list (name, path, one-line abstract, anchor; default 8 entries) instead of pasting text; the agent then opens entries at the depth the task needs.",
+   "quote": "Recall does not paste text into your context. It answers with an L0 list — one-line abstract,",
+   "limits": null,
+   "candidates": [
+    "recall-paths-then-read-at-depth",
+    "structure-tool-returns-id-tree",
+    "disclosure-skill-taught-deferral"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Session-start memory injection is a byte prefix of the memory index cut at the last newline under an 8192-byte budget, never a model summary, as a deterministic floor under search recall.",
+   "quote": "The injection track: a byte-prefix of MEMORY.md, never a summary of it.",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "tiered-byte-budget-brief",
+    "deterministic-preamble-sorted-docs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "BM25 and vector hits are fused by reciprocal-rank fusion with k=60, normalized to 0..1 relevance.",
+   "quote": "scores[key] = scores.get(key, 0.0) + 1.0 / (RRF_K + rank)",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "fused-semantic-and-structural-ranks",
+    "agentic-hybrid-skill-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Unattended memory maintenance: a reasoner may only accept or refuse core-drafted proposals, accepts capped per kind per sleep (3 merges, 5 supersedes, 2 splits, 3 deletes), excess withheld, no file physically removed.",
+   "quote": "is ruled by a reasoner that can only choose from the menu the core",
+   "limits": null,
+   "candidates": [
+    "scheduled-sleep-rules-then-capped-proposals",
+    "cluster-and-merge-skill-proposals",
+    "consolidation-lost-solved-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Raw session increments are archived at each boundary before distillation; distillation validates ops, runs repair rounds on rejects, queues leftovers as pending, then advances the watermark, so a distiller miss is never data loss.",
+   "quote": "must never mean \"lost by the system\".",
+   "limits": null,
+   "candidates": [
+    "archive-transcript-then-advance-watermark",
+    "per-thread-archive-for-transcriptless-harness"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory-poisoning containment: a memory handle is nameable for update or supersede only after the sheet or a tool result has shown it, so steering can at most create a new file (unmeasured).",
+   "quote": "most produce a new file.",
+   "limits": null,
+   "candidates": [
+    "writes-may-only-name-shown-handles",
+    "trust-labels-outweighed-quarantine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Secret-shaped strings (bearer/api_key/token/password assignments and prefixed keys) are regex-redacted before text is stored or projected into memory.",
+   "quote": "\"\"\"Secret shapes that never enter stored or projected text.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "redact-before-persist-or-send",
+    "redact-secrets-from-all-model-output",
+    "redact-before-truncate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent prompts are written positive-only, stating what to produce; prohibitions are reserved for failure modes observed in traces, on the view that naming a behavior primes it (unmeasured).",
+   "quote": "do X\"; naming a behavior primes it. Reserve explicit prohibitions for failure modes",
+   "limits": null,
+   "candidates": [
+    "naming-forbidden-actions-lowered-attempts",
+    "prohibition-prompts-left-hacking"
+   ]
+  }
+ ]
+}

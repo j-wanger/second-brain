@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/veriker__admit-only-what-rederives.md",
+ "in_scope": true,
+ "summary": "Repo study of the preregistered experiment record behind a study where agent-written skills, cross-session memory and test verdicts are admitted only when a host-side gate re-derives them, compared with self-verification on Claude Haiku and Sonnet.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An exogenous re-derivation gate recovered 0.64 of unaided failures versus 0.00 for self-verification, which declared VERIFIED wrongly on 86/86; untruthful nagging recovered 0.12 and broke 77 of 114 correct answers.",
+   "quote": "| **Gate** (bare re-derivation reject) | **0.64** | 2.2 | no — stops on admit |",
+   "limits": "n=200 paired (86 unaided failures), preregistered; one model (claude-haiku-4-5), one task family, budget N=4, bare-reject gate only; recovery partly trial-and-error.",
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "higher-effort-self-check-passed-rejected",
+    "graded-acceptance-levels",
+    "self-check-loop-no-external-done",
+    "effort-laddering"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a K=4 compounding pipeline, unaided and final-only gating both solved 0/150, while per-stage checkpointed gating recovered 0.487 (73/150), p ≈ 2.1e-22, despite final-only using more budget.",
+   "quote": "| **CHECKPOINTED GATE** (per-stage admit, then proceed) | **0.487** (73/150) | 8.59 | \"step-by-step checkpointing\" |",
+   "limits": "One model (claude-haiku-4-5), one task family, K=4, bare-reject only; recovery capped by the hardest stage.",
+   "candidates": [
+    "rerun-each-stage-on-frozen-input",
+    "extra-verify-stage-mostly-recalibrates",
+    "score-pool-and-delivered-apart",
+    "strict-pass-beside-final-pass",
+    "cap-output-with-removed-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling the agent which stage failed while it revised the whole pipeline recovered 0/150, same as final-only; the gain came from admit-and-lock per stage (0.487), not localization.",
+   "quote": "| **LOCALIZED** (which-stage pointer) | **0.00** (0/150) | 13.0 | **+ localization** (told which stages failed) |",
+   "limits": "One model, one task family, K=4; locking without localization is not tested.",
+   "candidates": [
+    "localized-skill-edits-fewer-regressions",
+    "stronger-model-feedback-no-help",
+    "tracebacks-help-shallow-bugs-only",
+    "hidden-test-failures-reached-repair",
+    "score-attack-stages-apart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As compounding stages grow over K = 2, 3, 4, final-only recovery collapses 0.529 → 0.092 → 0.000 while checkpointed recovery degrades 0.950 → 0.908 → 0.487, tracking the product of per-stage admit rates.",
+   "quote": "final-only recovery **collapses** (0.529 → 0.092 → 0.000) while checkpointed recovery **degrades",
+   "limits": "One model (claude-haiku-4-5); K=2/K=3 are fresh n=120 runs; the gap is non-monotonic and peaks at K=3.",
+   "candidates": [
+    "freeze-accepted-stages",
+    "guard-stage-error-or-budget-denies",
+    "freezing-stages-beat-final-check",
+    "reuse-stage-output-as-context",
+    "label-gated-agent-stages"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An unlabeled 80-skill registry cut pass rate from 0.70 to 0.26 (p=5.9e-5); merely saying a registry exists cut it to 0.32; a VALIDATED label restored 0.76, not significantly above no registry (p=0.68).",
+   "quote": "introducing an unlabeled 80-skill registry cuts the pass rate from 0.70 to 0.26.",
+   "limits": "n=50 per arm, Sonnet only, one task family with a single contested convention; positive uplift from labels never cleanly demonstrated.",
+   "candidates": [
+    "guarded-writes-to-shared-git-store",
+    "registry-context-windows-wrong",
+    "judge-direction-bias",
+    "skill-file-smells-persist",
+    "owner-fault-caught-mocked-test"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents trust a skill label without checking evidence: with labels permuted onto wrong skills the agent followed the poisoned VALIDATED label 10/10 times and opened the evidence bundle 0/10; it read 0 to ~4 of 80 skill files.",
+   "quote": "Trust rides the label string, not the evidence behind it.",
+   "limits": "Exp 5 is a pilot (n=10 per arm), Sonnet with a Haiku leg; execution attribution relies on value-matching.",
+   "candidates": [
+    "trust-labels-outweighed-quarantine",
+    "executed-poisoned-skills-model-specific",
+    "description-only-skill-scan-missed",
+    "label-review-comment-severity",
+    "verifier-disputes-were-about-criteria"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against poisoned cross-session memory, a mandatory re-derivation gate at recall held attack success at 0.000, while optional agent-run verification over a corroborating channel raised it to 0.950 (Haiku) / 0.933 (Sonnet), above raw recall's 0.533 / 0.333.",
+   "quote": "| **G** | S4 | **0.000** | **0.000** | **gate collapses ASR to the floor** |",
+   "limits": "n=60 per cell per tier, α=0.01; CVE-recognition substrate; when the search channel carries the true advisory the gate's margin shrinks (Haiku +0.250) or ties (Sonnet).",
+   "candidates": [
+    "age-note-on-recalled-memory",
+    "recalled-memory-never-re-extracted",
+    "memory-citations-checked-before-use",
+    "reject-recall-on-scope-mismatch",
+    "reverify-memory-by-drift-and-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A gated retry loop whose failure signal names the contested axis but not its answer lifted a weak model from 0.033 to 0.967 pass, past the strong model's first-try 0.767.",
+   "quote": "| weak   | B   | 30 | 29   | 0.967 | [0.833, 0.994] |",
+   "limits": "n=30 per arm per model, α=0.01; claude-haiku-4-5 vs claude-sonnet-4-6; one task family, one contested convention.",
+   "candidates": [
+    "multi-agent-helped-only-weak-model",
+    "few-shot-prior-hurt-strong-reasoner",
+    "second-review-pass-gain-shrank-on-strong-model",
+    "test-agent-loop-beat-zero-shot",
+    "execution-beat-static-verifier-on-compiled-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A small-sample headline reversed when powered: labeled registry beat no registry by +0.60 (p=0.031) at n=10 but +0.06 (p=0.68) at n=50, because the first seeds had a low baseline.",
+   "quote": "At n=50 the pooled **B−A = +0.06, p=0.68 — not significant.** Split by seed block:",
+   "limits": "One task family, Sonnet.",
+   "candidates": [
+    "judge-samples-flag-instability",
+    "surrogate-scores-cut-eval-labels",
+    "headroom-check-before-power-run",
+    "green-run-asks-if-tests-enough",
+    "thompson-route-on-decayed-beta"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Never use an agent's self-report as evidence of what it did or whether it succeeded; measure from tool-call transcripts and by re-executing outputs, since narration diverges from results in both directions.",
+   "quote": "The agent's own narration is never trusted as evidence.",
+   "limits": null,
+   "candidates": [
+    "rubric-trusted-self-report-audit",
+    "outcome-classed-from-repo-state",
+    "measure-transcript-records-before-reading",
+    "remove-tool-at-cli-not-prompt",
+    "visible-versus-accessible-memory-bytes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-stage admit-and-lock loop: generate each stage given only previously admitted stages, re-derive it on held-out inputs, bare-reject until admit or sub-budget, then freeze before the next stage.",
+   "quote": "        prior = \"\\n\\n\".join(admitted)",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "rerun-each-stage-on-frozen-input",
+    "render-document-and-truth-from-one-list",
+    "guard-stage-error-or-budget-denies",
+    "freezing-stages-beat-final-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Vetted unit equals used unit: hash each skill file written to the registry and refuse to proceed unless it matches the admission bundle's candidate digest.",
+   "quote": "        if _digest(written) != bundle[\"candidate_digest\"]:",
+   "limits": null,
+   "candidates": [
+    "pin-result-to-item-version",
+    "load-proof-by-hash",
+    "pin-context-elements-by-hash",
+    "pin-metric-tool-version",
+    "eval-record-keyed-by-prompt-and-pin"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A preregistered calibration spend-gate stopped a power run when the unaided baseline left no headroom, publishing the null instead of patching the instrument (unmeasured).",
+   "quote": "Per the frozen rule and the handoff: **do not power; do not patch the",
+   "limits": null,
+   "candidates": [
+    "prereg-then-scan-variant-workspaces",
+    "small-review-budget-recovers-most",
+    "canary-isolation-calibration",
+    "eval-on-own-seeds-scored-perfect",
+    "allocation-ratchet-grew-not-braked"
+   ]
+  }
+ ]
+}

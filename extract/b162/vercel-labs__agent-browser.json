@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/vercel-labs__agent-browser.md",
+ "in_scope": true,
+ "summary": "Repo study of agent-browser, a Rust browser-automation CLI and MCP server for coding agents with accessibility snapshots and refs, CLI-served skills, untrusted-content delimiting and skill-use evals.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Install a thin skill stub that only tells the agent to run a CLI command printing the version-matched guide; specialized skills load on demand, and the stub is hidden from listings.",
+   "quote": "The CLI serves skill content that matches the installed version. This stub cannot change between releases, which is why it only points at `skills get core`.",
+   "limits": null,
+   "candidates": [
+    "binary-serves-version-matched-skill",
+    "installed-skill-matches-bundled",
+    "drop-assertions-passing-without-skill",
+    "evolved-context-skill-raised-held-out-accuracy",
+    "verified-instructions-kernel-write-deny"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give page state as a compact accessibility-tree snapshot with short @eN refs that actions target directly; refs are never recycled and an ambiguous stale ref fails without acting.",
+   "quote": "When duplicates make the match ambiguous, the action fails without acting. Run `snapshot` again and use a fresh ref.",
+   "limits": "Token savings (~200-400 vs ~3000-5000) are a docs claim, not measured in the study.",
+   "candidates": [
+    "ref-tagged-compact-tree",
+    "dom-only-browser-tester",
+    "address-elements-by-snapshot-uid",
+    "stale-ref-reported-not-refound",
+    "narrow-queries-cut-observation-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap page-derived output in boundary markers carrying a per-process CSPRNG nonce and the origin so page content cannot forge the end marker; truncate long output with a note of shown and total chars.",
+   "quote": "/// Per-process nonce for content boundary markers. Uses a CSPRNG (getrandom) so",
+   "limits": null,
+   "candidates": [
+    "derived-nonce-keeps-cache",
+    "nonce-on-judge-markers",
+    "attested-plan-injection",
+    "tag-untrusted-context-as-data",
+    "untrusted-repo-line-stopped-reproduced-breaches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only what is safe to repeat: transient errors retry up to 5 times, but a mutating command already sent is not re-sent and returns outcome_unknown so the agent inspects state first.",
+   "quote": "/// (click, fill, eval, navigation) could otherwise run twice, so it fails with",
+   "limits": null,
+   "candidates": [
+    "interrupted-tool-call-outcome-unknown",
+    "refusal-apart-from-unknown-outcome",
+    "retry-once-then-name-fallback-tool",
+    "context-injection-failure-fails-run",
+    "outcome-unknown-run-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill-use eval: each case injects the thin skill, makes one agent CLI call on a task prompt, and passes on expected/forbidden regex command patterns, with an optional 1-5 LLM judge.",
+   "quote": "4. Pattern matching checks for expected/forbidden command patterns (pass/fail)",
+   "limits": null,
+   "candidates": [
+    "binary-serves-version-matched-skill",
+    "file-graders-for-forbidden-actions",
+    "judge-run-by-scope-and-recount",
+    "plant-convention-classify-by-code",
+    "unread-context-scores-as-absent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Page-provided tool metadata (names, descriptions, schemas, readOnlyHint) is treated as untrusted; labels are provenance cues, not a security boundary (unmeasured).",
+   "quote": "These labels are provenance cues, not a prompt-injection security boundary.",
+   "limits": null,
+   "candidates": [
+    "bounded-scan-of-remote-tool-descriptions",
+    "tool-descriptions-are-untrusted-input",
+    "spotlighting-line-no-effect",
+    "pairwise-judge-against-frozen-baseline",
+    "mcp-description-defenses"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep secrets out of the model: ask the user to save cookies to a file and import by path, never echoing values, and stop if a secret is pasted into chat (unmeasured).",
+   "quote": "When a task needs auth, ask the user to save their cookies to a file and give you the path.",
+   "limits": null,
+   "candidates": [
+    "collect-secrets-out-of-band",
+    "egress-log-as-isolation-evidence",
+    "inline-memory-head-tail-over-budget",
+    "path-scoped-reviewer-rules",
+    "redact-secrets-from-all-model-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep the tool list small by deferring tools behind a search tool (28 listed, 14 deferred) and omit unchanged screenshots to save tokens (unmeasured).",
+   "quote": "The 28 `core` tools are listed to the model and the other 14 are deferred, found with `eve__search`, which keeps the listed tool context at its previous size (#2241)",
+   "limits": null,
+   "candidates": [
+    "keep-ask-tool-out-of-deferral",
+    "defer-tool-definitions-to-search",
+    "keep-frequent-tools-static",
+    "bounded-read-only-search-subagent",
+    "tool-deferral-cut-tokens-lost-asking"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool arguments must not escalate configuration: MCP tool calls carrying their own global flags such as --allowed-domains are rejected (unmeasured).",
+   "quote": "The CLI reads global flags anywhere in its arguments, so a value such as a selector or `extraArgs` entry could carry its own `--allowed-domains` and override the server or caller allowlist.",
+   "limits": null,
+   "candidates": [
+    "permission-profile-per-agent-step",
+    "bridge-inherited-tools-through-parent-hooks",
+    "promote-actions-the-harness-must-see",
+    "poisoned-tool-leaked-ssh-key",
+    "publish-only-allowlisted-executable-names"
+   ]
+  }
+ ]
+}

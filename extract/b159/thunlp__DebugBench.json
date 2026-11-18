@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/thunlp__DebugBench.md",
+ "in_scope": true,
+ "summary": "DebugBench, an LLM debugging benchmark: GPT-4 implants bugs into LeetCode solutions that pass the judge, and fixes are scored by passing the judge again; the repo has the pipeline and outputs but not result tables.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Keep a synthetic bug instance only if it actually fails: run each model-implanted bug through the judge and discard it when it still passes.",
+   "quote": "rw, res_dict = TESTER.test(code=bug, language=lang, task_id=case['slug'])",
+   "limits": null,
+   "candidates": [
+    "score-memory-by-injected-context",
+    "drop-items-reference-tests-miss",
+    "validate-examples-against-specs",
+    "gate-model-mutants-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter seed solutions through the judge first, so every bug has a known-good oracle that passes the same tests used for scoring.",
+   "quote": "\"\"\" test whether the solution can pass leetcode OJ \"\"\"",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "task-difficulty-predicted-coarsely",
+    "known-answer-controls-for-oracle",
+    "nop-oracle-controls-found-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scrub generated bugs of leaked hints: the generator prompt forbids comments about the bug, and a cleaner strips comments from every line that differs from the oracle.",
+   "quote": "You MUST NOT ADD ANY COMMENT ABOUT THE BUG IN CODE. Your reply should be like this:",
+   "limits": null,
+   "candidates": [
+    "strip-comments-from-planted-bugs",
+    "purge-answer-leaks-from-workspace",
+    "fatal-and-advisory-leak-scan",
+    "rescoring-same-reviews-moved-catch-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build multi-bug instances (2, 3 or 4 bugs) by three-way merging independent single-bug diffs against the oracle; drop conflicting edits, then sample up to 250 per file.",
+   "quote": "json.dump(random.sample(double_bugs, min(250, len(double_bugs))), f, indent=4)",
+   "limits": null,
+   "candidates": [
+    "combine-validated-bugs",
+    "diff-size-and-mix-lowered-detection",
+    "small-diffs-for-review",
+    "order-independent-fragment-combine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a traceback setting that runs the buggy code first and puts its runtime error in the debugging prompt, so execution feedback can be compared against static debugging on the same instances.",
+   "quote": "user_prompt = code + f'\\nTraceback\\n{traceback}'",
+   "limits": null,
+   "candidates": [
+    "attention-matched-reminder-arm",
+    "execution-beat-static-verifier-on-compiled-code",
+    "swe-bench-verified-static-leak-flags",
+    "debug-from-runtime-facts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contamination control by release date: all instances were released after June 2022, so the benchmark postdates older training data (unmeasured).",
+   "quote": "- All the instances were released after June 2022.",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-scores-dropped",
+    "post-cutoff-and-leak-filter",
+    "benchmark-contamination",
+    "localization-gap-shrank-on-fresh-issues"
+   ]
+  }
+ ]
+}

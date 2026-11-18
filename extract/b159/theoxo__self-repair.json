@@ -1,0 +1,55 @@
+{
+ "source": "sources/repos/theoxo__self-repair.md",
+ "in_scope": true,
+ "summary": "Code and analysis scripts for the ICLR 2024 paper on LLM self-repair for code generation (feedback then repair on HumanEval and APPS); result data are LFS pointers, so no measured results are readable.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split self-repair into a feedback step and a repair step: the feedback model explains the bug in text and writes no code, so a different, stronger model can supply feedback to the repairer.",
+   "quote": "You will *not* generate any code, because the user wants to fix the code themselves.",
+   "limits": null,
+   "candidates": [
+    "bug-contrast-feedback-better-evidence-same-success",
+    "repair-feedback-loop-more-fixes",
+    "stronger-feedback-model-helped-repair",
+    "self-explanation-gain-without-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The repair prompt concatenates the spec, the failing code, the actual test error message from execution, and the textual explanation, after a one-shot worked example.",
+   "quote": "instruction = f\"The code does not pass the test cases. The error encountered was: `{result['result']}`\"",
+   "limits": null,
+   "candidates": [
+    "rebuild-retry-prompt-from-state",
+    "self-debug-test-feedback-gains",
+    "one-failing-test-in-prompt",
+    "debug-from-runtime-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge self-repair at equal compute: bootstrap pass rate and tokens generated over a grid of initial samples and repairs per failure (1000 resamples, seed 2023), against a no-repair sampling baseline.",
+   "quote": "parser.add_argument('--num-samples', required=False, type=int, default=1000, help='The number of samples to use for each np, nfr')",
+   "limits": null,
+   "candidates": [
+    "self-repair-modest-at-equal-budget",
+    "plan-switching-at-equal-attempts",
+    "stronger-feedback-model-helped-repair",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Account repair cost depth-first with early exit: repair one base program before sampling the next and stop at the first passing candidate, so tokens reflect what an early-exit agent would spend.",
+   "quote": "# if we're doing dfs, we want to sample the first base program first",
+   "limits": null,
+   "candidates": [
+    "forecast-then-admit-budget",
+    "escalate-temperature-until-a-pass",
+    "agent-intrinsic-complexity",
+    "count-loaded-tokens-apart"
+   ]
+  }
+ ]
+}

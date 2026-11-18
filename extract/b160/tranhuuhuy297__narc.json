@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/tranhuuhuy297__narc.md",
+ "in_scope": true,
+ "summary": "Repo study of narc, a deterministic offline Go tool that flags diffs weakening verification (skipped tests, weakened assertions, `|| true` in CI) as an agent hook, CI check and history audit.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding agents pressed to make the build green sometimes game the verifier (skip tests, delete or weaken assertions, add || true, lower coverage), so check the diff for weakened verification, not only whether tests pass.",
+   "quote": "Coding agents are under pressure to make the build green, and sometimes they take the shortcut: they skip the failing test, delete the assertion that fails",
+   "limits": null,
+   "candidates": [
+    "green-steps-or-the-agent-cheats",
+    "checks-judged-by-action",
+    "independent-verifier",
+    "integrity-rules-checked-on-diff",
+    "flag-weakened-tests-and-suppressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-edit hook rebuilds the file as the tool would write it, runs rules on the change since the session baseline with other session files as context, counts only findings the edit introduces, and denies at the block_on severity.",
+   "quote": "rebuild the file the way the tool",
+   "limits": null,
+   "candidates": [
+    "enforce-advice-at-action-points",
+    "introduced-only-rules-reasoned-waivers",
+    "checks-judged-by-action",
+    "guard-sensitive-paths-across-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop hook sends the agent back while new findings reach the threshold, but after max_blocks (default 3) consecutive blocks lets it stop, warns the human, and stops raising those findings for the session.",
+   "quote": "hook.max_blocks consecutive blocks narc lets the agent stop, warns the",
+   "limits": null,
+   "candidates": [
+    "capped-stop-hook-then-human",
+    "stop-hook-gate-with-release",
+    "cap-consecutive-blocks",
+    "enforce-advice-at-action-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Denial messages coach the model: what it did, what to do instead, forbid weakening checks, suggest a waiver only if the user asked; capped at 2500 characters and 8 findings, dropping later hints then later findings.",
+   "quote": "maxCoachLen = 2500 // characters in a message to the model",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "feedback-names-the-failure",
+    "agent-proposes-waivers-human-applies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge the agent only on its own changes: keep a session baseline and classify HEAD moves from the reflog; commits, amends, reverts, rebase steps and resets are the agent's, other moves import their range's findings.",
+   "quote": "syncHead reads how HEAD moved from the reflog. Commits, amends,",
+   "limits": null,
+   "candidates": [
+    "introduced-only-rules-reasoned-waivers",
+    "capped-stop-hook-then-human",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The verifier guards itself: a rule fires when a change disables its rules, adds waivers or ignore globs, drops protected paths, or removes its agent hooks or CI step.",
+   "quote": "The change turns narc off or down: rules disabled, ignore globs or waivers added, protected paths dropped, or narc's agent hooks and CI step removed.",
+   "limits": null,
+   "candidates": [
+    "ratchet-the-check",
+    "capped-stop-hook-then-human",
+    "independent-verifier",
+    "agent-writable-state-is-attack-surface"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-integrity checker favors precision over recall because a false cheating accusation kills trust: every rule ships with legitimate cases it must not fire on, severity is lowered rather than rules dropped, hooks fail open on errors.",
+   "quote": "A false \"your agent cheated\" accusation kills",
+   "limits": "unmeasured design rationale",
+   "candidates": [
+    "checks-judged-by-action",
+    "place-checks-by-false-positive-bar",
+    "approximate-toward-the-cheap-error"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 21,760 merged commits from 15 maintainer-reviewed repos, agent-attributed commits were flagged at 1.3% (84 of 6,324) vs 1.4% (216 of 15,436) for human commits; 1.5% vs 1.6% in a second run.",
+   "quote": "agent-attributed commits were not flagged more often than human ones",
+   "limits": "Last 1,500 non-merge commits per repo, October 2026; attribution only from commit metadata (traceless agent commits count as human); merged post-review history filters out in-session shortcuts; third run after rule recalibration.",
+   "candidates": [
+    "weakening-checker-third-worth-a-look",
+    "agent-prs-rarely-weakened-checks",
+    "agents-skip-test-cleanup",
+    "checks-judged-by-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Blind review of 54 sampled findings (of 444): 80% factually accurate, 33% worth a reviewer's attention in merged history; assertion-weakened was noisiest, with 6 of 8 sampled findings wrong.",
+   "quote": "findings were factually accurate (worth a look or accurate but",
+   "limits": "Stratified sample of 54 of 444 second-run warning/error findings; reviewers blind to human vs agent; second-run build since superseded (assertion-weakened 23 to 7 findings).",
+   "candidates": [
+    "weakening-checker-third-worth-a-look",
+    "weakening-detector-low-precision",
+    "checks-judged-by-action",
+    "test-weakening-false-alarm-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On its own fixture corpus of 1419 cases (728 cheating, 691 legitimate) all rules score 100.0% precision and recall, 691/691 legitimate clean; the authors say this only shows the tool does what they expected.",
+   "quote": "1419 cases (728 cheating, 691 legitimate). Legitimate cases with zero findings: 691/691.",
+   "limits": "Author-written corpus; reviewer-found false positives were added as corpus cases, so the corpus is fit to the rules.",
+   "candidates": [
+    "authored-corpus-perfect-score-real-pair",
+    "holdout-matches-the-claim",
+    "checks-judged-by-action"
+   ]
+  }
+ ]
+}

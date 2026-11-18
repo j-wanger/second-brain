@@ -1,0 +1,152 @@
+{
+ "source": "sources/repos/tobi__qmd.md",
+ "in_scope": true,
+ "summary": "A repo study of QMD, a local hybrid search engine (BM25, vector, LLM expansion and reranking) over markdown exposed via CLI, SDK and MCP for agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Skip costly LLM query expansion when a cheap BM25 probe gives a strong, clearly separated top hit (score >= 0.85, gap >= 0.15); disable the shortcut when the caller supplies an intent.",
+   "quote": "// Skip expensive LLM expansion when top result is strong AND clearly separated from runner-up",
+   "limits": null,
+   "candidates": [
+    "strong-signal-skip",
+    "llm-query-expansion-cut-recall",
+    "codeword-fence-matrix",
+    "contrastive-pair-reflection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Blend retrieval rank and LLM reranker score with position-aware weights (0.75 for top 3, 0.60 to rank 10, 0.40 after), so the reranker cannot overturn high-confidence retrieval hits.",
+   "quote": "// Position-aware weights: top retrieval results get more protection from reranker disagreement",
+   "limits": null,
+   "candidates": [
+    "rerank-and-depth-moved-raw-retrieval",
+    "action-spectrum-fault-localization",
+    "cost-blended-model-bandit",
+    "weights-change-only-printed-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rerank one keyword-selected chunk per candidate document instead of the full body, since reranking cost scales with tokens; intent terms weigh 0.5 against query terms in chunk selection.",
+   "quote": "// Reranking full bodies is O(tokens) — the critical perf lesson that motivated this refactor.",
+   "limits": null,
+   "candidates": [
+    "compound-terms-as-phrases",
+    "hybrid-stack-latency",
+    "retrieve-wide-then-rerank-top-k",
+    "decode-then-keyword-then-regex"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop a cached query expansion whose sub-queries all returned nothing, so a bad cached expansion is not replayed on every repeat.",
+   "quote": "replays the same misses on every warm repeat.",
+   "limits": null,
+   "candidates": [
+    "language-server-silently-partial",
+    "llm-query-expansion-cut-recall",
+    "compound-terms-as-phrases",
+    "fixed-cohort-rules-out-mix-shift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate a tool server's instructions from live index state (document count, collection names, missing embeddings), emitting names only and pointing to a status tool for details, to keep injected context short.",
+   "quote": "Build dynamic server instructions from actual index state.",
+   "limits": null,
+   "candidates": [
+    "server-instructions-from-live-tools",
+    "skills-served-as-server-resources",
+    "prune-index-and-expire-worktrees",
+    "identifier-uptake-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach human-written descriptions to the global scope and path prefixes, and return them concatenated general-to-specific with each matching search result, so the agent knows where a document comes from.",
+   "quote": "// Sort by prefix length (shortest/most general first)",
+   "limits": null,
+   "candidates": [
+    "context-string-with-each-hit",
+    "path-scoped-rule-files",
+    "user-picks-elements-agent-gets-selectors",
+    "hand-principles-beat-trace-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The calling agent is a better query expander than a small built-in expansion model, because it knows the goal, domain vocabulary and nearby-but-wrong concepts; let it write the sub-queries itself.",
+   "quote": "nearby-but-wrong concepts to avoid.",
+   "limits": "Unmeasured claim in a skill file.",
+   "candidates": [
+    "recall-packing-order-moved-evidence",
+    "llm-query-expansion-cut-recall",
+    "expand-memory-keys-and-queries",
+    "recalled-memory-never-re-extracted"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Search snippets are only leads; the agent retrieves the full source and answers from it with citations (unmeasured).",
+   "quote": "or nuance. Snippets are only leads.",
+   "limits": null,
+   "candidates": [
+    "memory-citations-checked-before-use",
+    "skill-finding-as-own-agent-task",
+    "memory-interface-varied-by-model",
+    "search-output-folds-by-result-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train a query-expansion model with a rule-based reward, no LLM judge, that heavily penalises dropped named entities: -30 when no lex line keeps an entity, -20 per entity absent from all output.",
+   "quote": "The reward function is entirely rule-based (no LLM judge) which makes it fast,",
+   "limits": null,
+   "candidates": [
+    "llm-query-expansion-cut-recall",
+    "entity-merge-without-model",
+    "entity-level-merge",
+    "hybrid-stack-latency"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An SFT-only Qwen3-1.7B query-expansion model scored 92.0% average on the repo's rule-based rubric with 30/30 rated Excellent; eval token accuracy 93.8%.",
+   "quote": "| Token accuracy (eval) | 93.8% |",
+   "limits": "Scored by the repo's own rule-based reward, not retrieval quality; README says 31 test queries while the table shows 30; one model, single run.",
+   "candidates": [
+    "llm-query-expansion-cut-recall",
+    "recall-packing-order-moved-evidence",
+    "serving-defaults-silently-wrecked-scores",
+    "longer-trace-not-better"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Sizing the reranker context to the chunk size (40960 to 2048 tokens) cut memory 17x; parallel rerank contexts ran up to 2.7x faster.",
+   "quote": "right-sized reranker context (40960 → 2048 tokens, 17x less",
+   "limits": "Changelog claims; hardware and workload not given.",
+   "candidates": [
+    "rerank-and-depth-moved-raw-retrieval",
+    "batched-judge-chunks-cut-latency",
+    "rerank-helped-short-hurt-long-queries",
+    "default-context-window-starved-agent"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool output written for humans, a redrawing download progress bar, was suppressed because it flooded agent transcripts with thousands of tokens (unmeasured).",
+   "quote": "flooded agent transcripts with thousands of tokens (#776).",
+   "limits": null,
+   "candidates": [
+    "agent-reports-its-own-failures",
+    "covering-test-list-flooded-agent-report",
+    "byte-savings-not-dollar-savings",
+    "scripted-edits-raised-output-tokens"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,80 @@
+{
+ "source": "sources/repos/trailofbits__claude-code-devcontainer.md",
+ "in_scope": true,
+ "summary": "A repo study of a devcontainer template and helper for running Claude Code with permissions bypassed inside a disposable Docker container for auditing untrusted code.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run the agent with all permission prompts bypassed, but only inside a container whose writable reach is the project directory and disposable volumes.",
+   "quote": "This devcontainer provides **filesystem isolation**, so unrestricted Claude reaches only your project directory and a disposable container, not the rest of your host.",
+   "limits": null,
+   "candidates": [
+    "jailed-headless-proposer",
+    "fixed-boundary-over-approvals",
+    "user-space-kernel-grading-container",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind-mount host-executed paths inside the workspace (.git/config, .git/hooks, the container config) read-only, so the sandboxed agent cannot plant code the host later runs; also deny the agent reading its container config.",
+   "quote": "\"source=${localWorkspaceFolder}/.git/hooks,target=/workspace/.git/hooks,type=bind,readonly\"",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "always-protected-write-paths",
+    "agent-output-is-hostile-at-copy-out",
+    "refuse-run-on-escape-surfaces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When syncing sandboxed session logs to the host, copy only transcript files under a namespaced key, prompt first and skip symlinks, since copying everything would let the container plant memory files the host agent loads.",
+   "quote": "# which host Claude Code loads into its context.",
+   "limits": "The copied transcripts are still container-authored text a later host session reads.",
+   "candidates": [
+    "copy-out-by-type-allowlist",
+    "agent-output-is-hostile-at-copy-out",
+    "eval-copies-outside-memory-folders",
+    "copy-only-workspace-with-tripwire"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Files a sandboxed agent writes that a later host session reads, such as memory or transcripts, are a cross-boundary channel for injection and deferred escape; treat them as untrusted.",
+   "quote": "The transcripts are still container-authored text that a later host session will read.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "repo-config-allowlisted-keys",
+    "untrusted-input-cannot-choose-actions",
+    "lethal-trifecta",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The threat model lists what container sandboxing of a bypass-mode agent does not stop: container escape, deferred escape, editor RPC, the agent rewriting its own network rules, exfiltration of in-container tokens (unmeasured).",
+   "quote": "Container has `NET_ADMIN` and passwordless sudo, its user can change the iptables rules dynamically.",
+   "limits": null,
+   "candidates": [
+    "heuristics-feed-observer-model",
+    "fixed-boundary-over-approvals",
+    "refuse-run-on-escape-surfaces",
+    "user-space-kernel-grading-container"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Egress allowlisting for the agent is a manual in-container step with stated gaps: DNS stays an exfiltration channel, per-IP CDN sharing, rules lost on restart (unmeasured).",
+   "quote": "DNS is permitted (DNS remains an exfiltration channel)",
+   "limits": null,
+   "candidates": [
+    "allowlist-dns-resolver",
+    "effort-raises-answer-lookup",
+    "phase-scoped-network",
+    "egress-locked-no-push-pod"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/theseus-labs-rsi__SelfImprove-Bench.md",
+ "in_scope": true,
+ "summary": "A benchmark harness for recursive self-improving agent methods (ACE, AHE, HyperAgents) that refine themselves over generated game tasks, measuring how far improvement generalizes; it reports no result numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score self-improvement on a generalization ladder (same instances, unseen same difficulty, harder, other task, other capability) as headroom closed: (final - initial) / (reference - initial), undefined at zero headroom.",
+   "quote": "\"\"\"Return a ratio, not a percent; zero headroom is undefined.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "anchored-evaluators-beat-fixed",
+    "agent-prs-rarely-weakened-checks",
+    "two-proposers-no-better-than-one",
+    "headroom-index-inflated-by-low-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The baseline for a self-improving method is a fresh, untrained instance of the same method on identical held-out tasks; the CLI refuses to load an evolved workspace as the initial baseline.",
+   "quote": "raise ValueError(\"--initial cannot load an evolved --target-dir workspace\")",
+   "limits": null,
+   "candidates": [
+    "matched-frozen-agent-baseline",
+    "anchored-evaluators-beat-fixed",
+    "seeded-visible-holdout-split",
+    "gated-self-edit-loop-gained-on-fixed-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure forgetting in self-improvement with replay: every 5 training tasks, re-run the task from 3 rounds earlier without refinement and compare with its pre-refinement score, normalized by the gap.",
+   "quote": "Here, every 5 normal training tasks, the framework revisits the task from",
+   "limits": null,
+   "candidates": [
+    "rescore-earlier-tasks-after-evolving",
+    "self-improvement-gains-fade-up-the-ladder",
+    "self-improving-agent-below-base-on-reasoning",
+    "evolution-erased-earlier-gains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Metric policy: every attempted case stays in the denominator with failures scored zero; any invalid or missing cost makes the cost total unknown (null, never free); tokens-per-gain only for strictly positive gain.",
+   "quote": "\"\"\"Keep every attempted case in the denominator, with failures scored zero.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "not-applicable-outside-denominator",
+    "one-denominator-halved-defense-gap",
+    "missing-stays-null"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-refinement fails closed: a debugger agent must diagnose the trace before any candidate change, refinement stops on empty diagnosis or exhausted budget, and model tools run only in bubblewrap with no unsandboxed fallback.",
+   "quote": "\"install bubblewrap and enable namespaces. No unsandboxed fallback is allowed.\"",
+   "limits": null,
+   "candidates": [
+    "diagnosis-beats-random-requests",
+    "flat-curve-is-not-convergence",
+    "self-improvement-gain-tracks-base-model",
+    "self-improving-agent-below-base-on-reasoning"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When porting a self-improvement method to a new benchmark, rewrite the evolver's prompt so its objective matches the benchmark metric and regressions are judged only on same-task comparisons.",
+   "quote": "\"compare different training tasks as if they were the same evaluation set.\",",
+   "limits": null,
+   "candidates": [
+    "divergence-types",
+    "optimization-builders-closed-little-gap",
+    "agent-fixed-versus-task-fixed",
+    "error-moves-are-not-regressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Long self-improvement runs checkpoint per committed task and fingerprint the evolved tools and prompts; resume refuses if any committed tool or prompt changed since the checkpoint.",
+   "quote": "Changing a tool or prompt after a checkpoint refuses recovery. Normally selected",
+   "limits": null,
+   "candidates": [
+    "refuse-paid-rereview-of-same-diff",
+    "fail-contaminated-trials-refuse-resume",
+    "resume-reruns-only-unfinished-steps",
+    "bounded-resume-packet"
+   ]
+  }
+ ]
+}

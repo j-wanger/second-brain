@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/ulab-uiuc__AgentDebug.md",
+ "in_scope": true,
+ "summary": "Repo study of AgentDebug: an agent error taxonomy (17 types across memory, reflection, planning, action, system), annotated failure trajectories, and a two-stage LLM-judge pipeline that finds the root-cause step of a failed run.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Debug a failed agent run by finding the earliest root-cause error, defined counterfactually as the one whose sole correction would let the trajectory succeed, not the most severe-looking error.",
+   "quote": "The critical error is the one where, if we could go back in time and fix ONLY that error, the entire trajectory would likely succeed.",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step:",
+    "earliest-error-labels-moderate-agreement:",
+    "capped-hypotheses-cite-finding-ids:",
+    "critical-step-detection-weak:",
+    "root-cause-without-location-sweep:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage failure judge: an LLM checks each step per module (memory, reflection, planning, action, system) against taxonomy definitions; a second LLM call over all findings returns critical step, root cause, correction guidance and cascading effects.",
+   "quote": "for module_name in ['memory', 'reflection', 'planning', 'action']:",
+   "limits": null,
+   "candidates": [
+    "module-grouped-error-taxonomy:",
+    "step-then-category-failure-judge:",
+    "failure-cause-labels-agree-55:",
+    "label-first-unrecoverable-step:",
+    "async-observer-injects-guidance:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt the agent to emit tagged memory, reflection, plan and action sections each step so errors can be attributed to one module; each module is judged only against the same step's upstream modules.",
+   "quote": "* Planning: Should plan reasonably based on current input + this step's Memory & Reflection outputs",
+   "limits": null,
+   "candidates": [
+    "module-grouped-error-taxonomy:",
+    "eval-agent-critiques-tools:",
+    "tool-name-collided-with-template-channel:",
+    "upstream-inconsistency-pauses-review-loop:",
+    "teacher-force-each-step:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check judge output against a structural rule (step 1 cannot hold a memory or reflection error); on violation re-ask with a warning up to 2 retries, then return an analysis failure for manual review at confidence 0.0.",
+   "quote": "correction_guidance=\"Manual review required\",",
+   "limits": null,
+   "candidates": [
+    "generic-grader-feedback-to-optimizer:",
+    "gate-delegation-out-warn-on-return:",
+    "cheap-judge-cannot-clear-structural-diffs:",
+    "count-ungrounded-lesson-claims:",
+    "step-then-category-failure-judge:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress history into a fixed labeled state snapshot (location, inventory, discovered objects, key events), facts only and capped at 600 characters; on API failure fall back to the last 3 raw steps.",
+   "quote": "- Total length <= 600 characters.",
+   "limits": null,
+   "candidates": [
+    "crash-snapshot-at-next-start:",
+    "compact-failure-packet-for-model:",
+    "anchored-incremental-summary:",
+    "merge-prior-snapshot-then-probe-omissions:",
+    "raw-value-summary-key:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The README reports AgentDebug feedback improves all-correct accuracy by 24%, step accuracy by 17%, and task success by up to 26%.",
+   "quote": "| Task Success Rate | Up to +26% |",
+   "limits": "no baseline, model, dataset split or trial count given in the repo; details only in the paper; no code for the feedback-and-rerun stage.",
+   "candidates": [
+    "restart-at-critical-step-raised-success:",
+    "split-tasks-by-feedback-use:",
+    "per-step-accuracy-falls-within-run:",
+    "count-feedback-rounds:",
+    "success-decays-with-horizon:"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,130 @@
+{
+ "source": "sources/repos/tillmeier__claude-code-guardrails.md",
+ "in_scope": true,
+ "summary": "claude-code-guardrails: a Claude Code plugin of hooks (git-staging and SQL guards, compaction hand-off, session baseline) and an independent read-only /critical-review command.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "The code reviewer is structurally denied the task brief and author intent; the brief is applied only after the review, behind a re-read of the source, because intent framing collapses detection.",
+   "quote": "# There is deliberately no input for the task brief or any other statement of author intent — a",
+   "limits": null,
+   "candidates": [
+    "bug-free-framing-collapsed-detection",
+    "paraphrase-first-reviewer",
+    "author-narrative-after-own-trace"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited study: framing a change as intended/bug-free took a reviewer model's detection from 97.2 % to 3.6 %; even strong models lose double digits.",
+   "quote": "detection from 97.2 % to 3.6 % for one model; even strong models lose double digits, driven by",
+   "limits": "Secondhand citation (arXiv 2603.18740); 97.2 to 3.6 is for one model.",
+   "candidates": [
+    "bug-free-framing-collapsed-detection",
+    "locations-with-intended-behavior"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reviewer sandbox: headless restricted run with only Read/Grep/Glob, write and exec tools disallowed by name, no permission prompts, no MCP, no session persisted, schema-bound JSON output.",
+   "quote": "--tools \"Read,Grep,Glob\" \\",
+   "limits": null,
+   "candidates": [
+    "reviewer-has-no-write-tools",
+    "reviewer-schema-verdict-backend-exit-codes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "No self-review fallback: if no independent reviewer backend is available the command stops (exit 3; exit 4 on backend failure) instead of the author model reviewing its own diff, which would look like an independent review.",
+   "quote": "In a transcript that is indistinguishable from an independent review, which defeats",
+   "limits": null,
+   "candidates": [
+    "reviewer-schema-verdict-backend-exit-codes",
+    "same-model-self-review-no-gain",
+    "sandbox-generated-code-no-host-fallback"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The independent reviewer run on the plugin's own port produced twelve findings over three live passes, all confirmed and fixed; a fourth pass found one remaining missing symlink guard.",
+   "quote": "Twelve findings over three live passes, all confirmed against the code and fixed before the",
+   "limits": "One codebase, maintainer's own run; no false-positive or missed-bug rate stated.",
+   "candidates": [
+    "majority-vote-review-passes",
+    "swarm-bug-yield-per-token"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction hand-off: a pre-compaction hook appends branch, commits, dirty files and active plan to a per-session file; a session-start hook on compact re-injects its last section, capped at 2500 characters.",
+   "quote": "section = (text[idx:] if idx >= 0 else text).strip()[:2500]",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "rules-reinjected-after-compaction-and-spawn"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hook cost per Bash call: pure-bash prefilter fast path 11.2 ms vs 35.6 ms full python path (n=100); unconditionally spawning python3 cost ~65 ms per call, which got a secret-scan hook removed.",
+   "quote": "spawn): `bash -c true` 6.9 ms · guard fast path 11.2 ms · guard full path 35.6 ms ·",
+   "limits": "One arm64 Mac, system python 3.9, n=100 sequential; absolute numbers track interpreter start-up time.",
+   "candidates": [
+    "cheap-prefilter-before-hook-parse",
+    "spawn-latency-mostly-model-turns"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A destructive multi-step agent action fails when the intermediate state is never rendered; make the agent see the list (stage by name, read the index back) instead of chaining sweep-and-commit in one call.",
+   "quote": "The discriminator is whether the list was seen.",
+   "limits": "Observed in one incident plus one contrasting case; unmeasured.",
+   "candidates": [
+    "index-tree-unchanged-check",
+    "exit-2-shows-command-deny-shows-reason",
+    "git-bypass-blocklist-leaves-routes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observation: chained `git add -A && commit` left the staged set unseen and committed foreign files, while the same model with the list in front of it correctly excluded four foreign files.",
+   "quote": "earlier in another repo, the same model with the list in front of it correctly excluded four foreign",
+   "limits": "Two anecdotal cases, no controlled measurement.",
+   "candidates": [
+    "index-tree-unchanged-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "PreToolUse habit guard denies bulk git staging (add -A/./: and commit -a, including chains and -C) by exiting 2, which blocks and returns stderr to the model; exit 1 does not block.",
+   "quote": "# Contract: exit 2 blocks the tool call and shows stderr to Claude as the reason. Exit 1 does NOT",
+   "limits": null,
+   "candidates": [
+    "wrong-exit-code-gate-never-blocks",
+    "exit-2-shows-command-deny-shows-reason",
+    "push-deny-rule-missed-spellings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A sibling secret-scan hook returned exit 1 on secrets found and so never blocked anything from the day it was written.",
+   "quote": "# block — it is a non-blocking error. The sibling gitleaks hook returned 1 on secrets found and so",
+   "limits": null,
+   "candidates": [
+    "wrong-exit-code-gate-never-blocks",
+    "lenient-in-strict-out-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The session-start baseline (HEAD plus already-dirty files) is write-once per session id, so a re-fire after compaction or resume keeps the original scope for later verify and review.",
+   "quote": "# Re-fire (compact / resume): keep the recorded baseline, just re-export it for the new process.",
+   "limits": null,
+   "candidates": [
+    "write-once-session-baseline",
+    "diff-from-recorded-base"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "source": "sources/repos/vincentkoc__tokenjuice.md",
+ "in_scope": true,
+ "summary": "Repo study of tokenjuice, a CLI and library that compacts terminal output before it enters a coding agent's context using deterministic JSON reducer rules, wired into agent hosts via pre-tool wrapping or post-tool hooks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Compact tool output with deterministic, inspectable reducers rather than LLM summaries, and keep the raw output recoverable.",
+   "quote": "- prefer deterministic reducers over vague summaries",
+   "limits": null,
+   "candidates": [
+    "context-management-lost-to-raw-once",
+    "excerpt-plus-pointer-for-ci-output",
+    "leave-output-raw-when-saving-small",
+    "regex-kept-details-llm-dropped",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-command JSON rules drop boilerplate lines, count facts with regex counters and keep head/tail slices, keeping more on non-zero exit (git status head 10/tail 4 on success, 12/12 on failure).",
+   "quote": "    \"preserveOnFailure\": true,",
+   "limits": null,
+   "candidates": [
+    "condense-command-output",
+    "budget-gated-reducer-router",
+    "cap-persisted-output-head-tail",
+    "tag-rules-by-deciding-evidence",
+    "flag-masked-exit-status"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep raw output when compaction is weak: skip a generic-fallback rewrite if it saves under 120 chars or keeps over 0.75 of the original.",
+   "quote": "    genericFallbackMinSavedChars: 120, genericFallbackMaxRatio: 0.75,",
+   "limits": null,
+   "candidates": [
+    "compaction-nudge-sized-from-recent-outputs",
+    "trained-small-explorer-cheap-gain",
+    "pin-loaded-instructions-through-compaction",
+    "on-demand-no-gain-short-skill",
+    "pointer-compaction-kept-logs-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never compact exact file-content reads (cat, sed, head, jq) regardless of size; compact inventory listings only when standalone, and leave anything that executes other commands raw.",
+   "quote": "- size and prose shape do not change this. a file read over 4,000 characters stays raw",
+   "limits": null,
+   "candidates": [
+    "summary-hides-the-gap",
+    "honeypot-files-in-mock-filesystem",
+    "drop-superseded-file-reads",
+    "task-text-by-file",
+    "final-context-only-from-read-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End compacted output with a pointer to the raw output (a stored artifact id or a raw-bypass command) so the agent can retrieve what was dropped.",
+   "quote": "  return \"need raw? `tokenjuice wrap --raw -- <command>`.\";",
+   "limits": null,
+   "candidates": [
+    "excerpt-plus-pointer-for-ci-output",
+    "retrievable-compression-marker",
+    "drift-despite-history-pointer",
+    "recall-line-to-raw-output",
+    "compaction-kept-few-identifiers-index-recovered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When several reducer rules match, the most specific wins by a weighted score of match clauses (argv0 x100, git subcommands x60, argv includes x40), with the generic fallback used only if nothing specific matches.",
+   "quote": "    + (rule.match.gitSubcommands?.length ?? 0) * 60",
+   "limits": null,
+   "candidates": [
+    "exact-signature-flake-match-mixed",
+    "prompt-matrix-by-specificity-and-blast",
+    "specificity-ladder-of-queries",
+    "rule-match-asks-not-denies",
+    "match-rules-on-normalized-path"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Frequent generic-fallback matches signal missing reducer coverage; add a specific reducer rather than making the fallback smarter.",
+   "quote": "- if a command family regularly needs middle-body details, add a specific reducer instead of complicating fallback.",
+   "limits": null,
+   "candidates": [
+    "stop-search-when-evidence-suffices",
+    "failed-fetch-reads-unavailable",
+    "flag-strong-rules-no-hook-backs",
+    "refuse-too-broad-guard-patterns",
+    "guard-matches-option-prefixes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Integration evidence is graded: an install check or hook contract test does not prove the host loaded the hook or that the model saw compacted bytes; only native fixtures observing follow-up model requests count (unmeasured).",
+   "quote": "- **Native** links a real host fixture that observes follow-up model requests.",
+   "limits": null,
+   "candidates": [
+    "daily-live-deny-probe",
+    "merged-short-checks-saved-ci",
+    "agent-bypassed-hook-despite-bans",
+    "runtime-matched-reference-on-subset",
+    "replay-claim-then-strip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End compacted output with a footer saying it is complete and authoritative and not to re-run or switch tools to recover omitted content; add it only when output shrank and every step was authoritative.",
+   "quote": "Do not re-run the command, vary flags, or switch tools to try to recover omitted content; use a raw-artifact recovery command below when one is provided.",
+   "limits": null,
+   "candidates": [
+    "capped-prefetch-read-as-authoritative",
+    "strip-subagent-reports-from-summary",
+    "closed-exit-status-set",
+    "stop-gate-fires-on-questions",
+    "tell-agent-each-turn-replays-history"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruction-file guidance gives the agent exactly one escape hatch (a raw rerun) and says to trust compacted output; a doctor check flags guidance lacking the raw hatch or still suggesting a second one.",
+   "quote": "    \"- Do not suggest both raw and full reruns; use the raw escape hatch.\",",
+   "limits": null,
+   "candidates": [
+    "focus-question-per-tool-call",
+    "guidance-rewrite-dropped-facts",
+    "same-config-rerun-range",
+    "binary-serves-version-matched-skill",
+    "escape-hatch-cuts-cheating"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact only output from a proven exit code 0: failed stdout/stderr, unknown status, background work and truncated captures pass through unchanged, never inferring an exit code from tool success.",
+   "quote": "Unknown status, failed commands, background work, and truncated captures stay unchanged.",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "handoff-view-failure-modes",
+    "exit-code-precedence-over-parsed-results",
+    "simplify-traces-before-reflection",
+    "compact-only-closed-history"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A hook that only adds a compacted summary beside the original tool result saves no tokens; compaction must replace the result post-tool or rewrite the command pre-tool.",
+   "quote": "Replacement changes the result delivered by a host. Additive context retains",
+   "limits": null,
+   "candidates": [
+    "leave-output-raw-when-saving-small",
+    "must-lists-to-plain-descriptions",
+    "trim-then-clear-old-tool-results",
+    "context-usage-readout",
+    "programmatic-tool-calls-24-percent-fewer-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Acceptance-test a context hook by running the real agent CLI against a loopback fake model endpoint that scripts tool calls, reading tool results from the next model request, and comparing baseline and installed-hook sessions.",
+   "quote": "The test runs a native session before installing tokenjuice, then installs the",
+   "limits": null,
+   "candidates": [
+    "keyless-fake-endpoint-capture",
+    "fake-model-server-e2e",
+    "hidden-tests-drive-fault-hook",
+    "judge-marker-forgery-fixed",
+    "child-agent-env-guard-stops-hook-recursion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine stored compaction records for tuning: fallback matches of at least 200 raw chars are missing-rule candidates, specific reducers keeping a ratio of 0.65+ on 500+ chars are weak, and an average ratio of 0.85+ rates health poor.",
+   "quote": "const WEAK_RATIO_THRESHOLD = 0.65;",
+   "limits": null,
+   "candidates": [
+    "mine-session-corrections-for-skills",
+    "log-all-and-mine-for-repeats",
+    "type-memory-by-distortion-tolerance",
+    "mine-chat-corrections-into-rules",
+    "mine-review-comments-into-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine the agent's own session logs to rank shell commands by tool-output tokens, nonzero exits and tool errors, redacting secret-like values from command text.",
+   "quote": "const TOKEN_COUNT_PATTERN = /Original token count: (\\d+)/g;",
+   "limits": null,
+   "candidates": [
+    "log-all-and-mine-for-repeats",
+    "mine-session-corrections-for-skills",
+    "learn-the-fix-not-the-failure",
+    "rank-commands-before-writing-rules",
+    "mine-fix-on-fix-hotspots"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Second-model review as a closeout step: findings are advisory and each is verified against the code; fix and re-review until none remain actionable, then stop; no nested reviewers (unmeasured).",
+   "quote": "- Verify every finding by reading the real code path and adjacent files.",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "read-only-agent-judge-verifies-in-repo",
+    "second-model-stop-gate-from-repo-state",
+    "rereview-fix-rounds-as-claims",
+    "failed-review-calls-scored-as-clean"
+   ]
+  }
+ ]
+}

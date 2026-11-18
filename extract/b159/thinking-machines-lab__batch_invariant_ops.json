@@ -1,0 +1,43 @@
+{
+ "source": "sources/repos/thinking-machines-lab__batch_invariant_ops.md",
+ "in_scope": true,
+ "summary": "A PyTorch/Triton library of batch-invariant kernels released with the \"Defeating Nondeterminism in LLM Inference\" post, plus a vLLM script showing temperature-0 completions become reproducible.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "With vLLM serving Qwen3-8B at temperature 0, 1000 identical 100-token requests gave 18 unique completions; with batch-invariant kernels via an upstream PR, only one unique completion.",
+   "quote": "Without the upstream PR, we see that out of 1000 random length 100 completions we see 18 unique samples. After the upstream PR, there is only one unique sample.",
+   "limits": "one model (Qwen/Qwen3-8B, --enforce-eager), one prompt, one run of 1000 concurrent requests; requires PyTorch 2.9.0+ and vLLM PR 24583; README calls it a proof of concept.",
+   "candidates": [
+    "batch-variance-drives-temperature-zero-drift",
+    "batch-invariant-kernels",
+    "keep-change-trajectory-with-inverses",
+    "reads-log-access-weights-settle-later"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Temperature-0 nondeterminism comes from kernels whose reduction order depends on batch size, so a request's output depends on what else is batched with it; making per-row results batch-size independent makes server outputs reproducible.",
+   "quote": "# Method 2: Matrix-matrix multiplication, then slice (full batch)",
+   "limits": null,
+   "candidates": [
+    "batch-variance-drives-temperature-zero-drift",
+    "batch-invariant-kernels",
+    "shared-output-budget-across-batch",
+    "reduction-algorithm-barely-matters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Swap aten kernels (mm, addmm, _log_softmax, mean.dim) at dispatch for fixed-tile-config Triton kernels through torch.library inside a context manager, so existing models become batch-invariant without code changes.",
+   "quote": "_batch_invariant_LIB = torch.library.Library(\"aten\", \"IMPL\")",
+   "limits": null,
+   "candidates": [
+    "batch-variance-drives-temperature-zero-drift",
+    "batch-invariant-kernels",
+    "reads-log-access-weights-settle-later",
+    "uncertain-dispatch-halts-recovery"
+   ]
+  }
+ ]
+}

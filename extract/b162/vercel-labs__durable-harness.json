@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/vercel-labs__durable-harness.md",
+ "in_scope": true,
+ "summary": "Repo study of durable-harness, which runs coding-agent harnesses as durable workflow runs where each model and tool call is an intent/outcome pair in an event log so crashed turns resume without re-running unsafe side effects.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give every tool a replay policy: after a crash a safe call (read, model call) reruns, while a never call (write, shell, payment) returns an interrupted result with partial output instead of running twice.",
+   "quote": "*   (write, edit, patch, shell) are `replay: 'never'`: one cut off is",
+   "limits": null,
+   "candidates": [
+    "interrupted-tool-call-outcome-unknown",
+    "record-activities-replay-orchestration",
+    "buffered-call-says-tool-works",
+    "cassette-misses-as-evidence",
+    "replay-transcripts-through-live-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On resume, inject a recovery note as a user message listing each in-flight tool call's status and telling the model to check actual state before repeating anything.",
+   "quote": "  lines.push('', 'Check the actual state before repeating anything that may have taken effect, then carry on with the task.');",
+   "limits": null,
+   "candidates": [
+    "interrupted-tool-call-outcome-unknown",
+    "replay-recorded-calls-on-rerun",
+    "truncation-specific-retry-message",
+    "snapshot-check-shell-changes",
+    "recovery-note-after-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route all tools through a bridge keyed by tool-call id with built-in tools disabled, so a resumed harness re-issuing a finished call gets the recorded result and every side effect has a logged intent first.",
+   "quote": "* same answer), a `replay: 'never'` call interrupted by a crash comes back",
+   "limits": null,
+   "candidates": [
+    "three-views-from-one-event-log",
+    "grade-replayed-tool-log",
+    "durable-before-visible",
+    "drop-events-replay-cannot-reproduce",
+    "replay-fidelity-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pipeline log writes and await acknowledgements only at barriers before effects that must not run twice; a drive whose oldest unacked write exceeds 5000 ms demotes itself unless a never effect runs.",
+   "quote": "export const RUN_AHEAD_DEMOTE_MS = 5000;",
+   "limits": null,
+   "candidates": [
+    "durable-before-visible",
+    "escalate-tool-cut-runaway-and-unsafe",
+    "hash-tree-per-action",
+    "rule-pairs-not-additive",
+    "prompt-components-mostly-main-effects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the model in the tool description where commands run and that a cut-off call may have partly run, so its expectations match the recovery semantics.",
+   "quote": "a command that was cut off (the session moved, or ran out of time) may have partly run.",
+   "limits": null,
+   "candidates": [
+    "code-mode-meta-tools",
+    "environment-reference-hash",
+    "parallel-batch-meta-tool",
+    "real-environment-largest-harness-effect",
+    "rank-servers-then-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Model-chosen commands never run on the machine driving the session; they run in a virtual workspace or per-session sandbox (unmeasured).",
+   "quote": "in the session's own Vercel Sandbox (`sandbox()`), never on the machine that",
+   "limits": null,
+   "candidates": [
+    "sandbox-flags-weaker-than-named",
+    "mask-host-toolchains-in-sandbox",
+    "save-then-apply-copy-out",
+    "graded-acceptance-levels",
+    "enforce-no-network-by-principal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Benchmark harness overhead as the median of per-round differences against a native baseline with a 90% bootstrap interval (1000 resamples), at least 10 rounds, warm-up excluded.",
+   "quote": "/** The median of `xs` with a 90% bootstrap interval (1000 resamples). */",
+   "limits": null,
+   "candidates": [
+    "shared-cluster-bootstrap-draws",
+    "two-runs-paired-bootstrap-not-measured",
+    "paired-difference-comparison",
+    "stratified-bootstrap-over-runs",
+    "paired-ci-gate-cut-false-elimination"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A turn driven without a held queue message is bounded by a fixed 60 s deadline; effects cut at the deadline follow replay policy, so long never commands get interrupted, a stated cost of avoiding heartbeats (unmeasured).",
+   "quote": "So a long command early in a turn is cut: an `npm install` or a build that",
+   "limits": null,
+   "candidates": [
+    "recheck-cancel-at-acceptance",
+    "state-budget-standing-each-cycle",
+    "interactive-setup-agent-doubled-success",
+    "sequential-test-sample-tradeoff",
+    "fresh-process-turns-killed-background-work"
+   ]
+  }
+ ]
+}

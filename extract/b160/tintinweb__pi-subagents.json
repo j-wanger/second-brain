@@ -1,0 +1,200 @@
+{
+ "source": "sources/repos/tintinweb__pi-subagents.md",
+ "in_scope": true,
+ "summary": "A repo study of a pi coding-agent extension adding Claude Code-style subagents and a scripted multi-subagent workflow tool with journaled resume.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "At the turn limit the runner steers the agent to wrap up immediately, then hard-aborts only after up to 5 grace turns; resumed runs get a fresh budget.",
+   "quote": "Hard abort only after the grace period",
+   "limits": null,
+   "candidates": [
+    "turn-limit-wrap-up-then-abort",
+    "dead-sandbox-streak-then-final-submit",
+    "continuation-note-not-resent-prompt",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark non-normal subagent outcomes (stopped, aborted, steered) with an explicit status note phrased as state, not instruction, and never naming the tool to avoid, so the parent does not mistake partial output for a result.",
+   "quote": "Every clause is a statement about state, never an instruction to act, and",
+   "limits": null,
+   "candidates": [
+    "subagent-result-capped-and-flagged",
+    "not-logged-distinct-from-empty",
+    "tool-output-states-its-limits",
+    "subtest-abort-rerun-exited-green"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When you cannot measure how model-facing wording changes behaviour, removing a false cue is safer than adding an instruction, because only an instruction can induce new behaviour.",
+   "quote": "improves parent behavior, so removing a false cue (which cannot induce new",
+   "limits": "Unmeasured design rationale; the authors state nothing measures whether wording improves parent behavior.",
+   "candidates": [
+    "split-compound-judge-question",
+    "queue-arrival-vs-service-rate",
+    "behaviour-group-from-ten-runs",
+    "sort-review-comments-by-response"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resume a multi-agent workflow by replaying the longest unchanged prefix of agent calls from a journal keyed by position plus a hash of the call payload; a journaled failure ends the prefix so it is retried.",
+   "quote": "A failed agent is journaled as a failure and never replayed as one. Resuming",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "cache-paid-calls-by-input-hash",
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "eval-record-keyed-by-prompt-and-pin"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run orchestration scripts in a VM with code generation off and clock and random functions made to throw, so a prefix-replayed journal cannot silently diverge on resume.",
+   "quote": "resume: a script that reads the clock produces a different prefix on the",
+   "limits": "The sandbox is a determinism and accident boundary, not a defence against a deliberately hostile script.",
+   "candidates": [
+    "orchestration-realm-blocks-nondeterminism",
+    "inject-clock-and-seed-from-history",
+    "offline-run-refuses-api-key",
+    "skill-directives-engine-bounces-to-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attach a shell gate command to a workflow agent; a non-zero exit turns it into a failed agent whose error is the command output, so success is verified by running tests rather than by a model's judgment.",
+   "quote": "becomes the error, because that is the thing worth reading.",
+   "limits": null,
+   "candidates": [
+    "check-gated-retry-from-kickoff",
+    "zero-tests-read-as-success",
+    "stale-test-command-ran-nothing",
+    "context-injection-failure-fails-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For discovery of unknown size, keep spawning finders until K consecutive rounds find nothing new, deduplicating against everything seen, not only confirmed, or rejected findings recur and the loop never converges.",
+   "quote": "Simple counters (while count < N) miss the tail.",
+   "limits": "Unmeasured guidance in a tool description.",
+   "candidates": [
+    "review-rounds-until-nothing-new",
+    "review-loop-round-cap",
+    "one-clean-review-round-not-converged",
+    "review-loop-ends-on-repeat-class"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Verify findings adversarially (independent skeptics prompted to refute, kill on majority) and with diverse lenses per verifier, since diverse perspectives catch failure modes that identical refuters miss.",
+   "quote": "Kill if ≥majority refute. Prevents plausible-but-wrong findings from surviving.",
+   "limits": "Unmeasured guidance in a tool description.",
+   "candidates": [
+    "extra-verify-stage-mostly-recalibrates",
+    "strict-majority-split-is-ambiguous",
+    "single-sample-reflection-worst-cell",
+    "identical-errors-flag-infra"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell workflow child agents their final message is the return value a script reads, so they return bare data instead of a report, avoiding padding that becomes the next stage's input tokens.",
+   "quote": "Your final message IS the return value of this task. A workflow script captures it and passes it to the next stage; no person reads it.",
+   "limits": null,
+   "candidates": [
+    "guard-stage-error-or-budget-denies",
+    "stable-split-cached-half-of-first-round",
+    "stage-path-in-system-prompt-recached",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a subagent's system prompt by keeping the parent's prompt unchanged as a prefix and appending the per-agent part after it, so every spawn shares a cacheable byte prefix with the parent.",
+   "quote": "parent prompt forms an identical, cacheable byte prefix with the parent",
+   "limits": null,
+   "candidates": [
+    "fork-keeps-parent-prefix-instructions-in-task",
+    "fix-prefix-across-variants-log-cache",
+    "stable-prefix-first-for-caching",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When forking parent context to a child agent, pass user and assistant text plus compaction summaries and skip tool results as too verbose.",
+   "quote": "// Skip toolResult messages — too verbose for context",
+   "limits": null,
+   "candidates": [
+    "transcript-summary-keeps-dialogue-and-recent",
+    "share-full-traces-between-agents",
+    "clear-old-tool-results",
+    "repair-call-result-pairing-after-eviction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-agent persistent memory is an index file, first 200 lines injected into the system prompt, linking detail files; agents without write tools get read-only memory to prevent tool escalation.",
+   "quote": "Lines after 200 are truncated.",
+   "limits": null,
+   "candidates": [
+    "warn-memory-index-past-load-cap",
+    "start-file-flags-partial-knowledge",
+    "small-always-loaded-layer",
+    "memory-summary-then-capped-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nested delegation is off by default, held by a strict allowlist and a depth cap of 2; an agent at the cap gets no nested tools, since delegation grants the parent the union of its children's privileges.",
+   "quote": "**The allowlist is a privilege boundary, not just a routing hint.**",
+   "limits": null,
+   "candidates": [
+    "child-depth-limit-only-tightens",
+    "delegation-only-attenuates",
+    "caller-identity-from-closure",
+    "child-session-limits-held-by-server"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell a worktree-isolated agent explicitly to work only in its copy even if other instructions name the main checkout, because inherited prompts walked agents back into the shared tree; this is a directive, not a sandbox.",
+   "quote": "This is a directive, not a sandbox: an agent with shell access can still `cd` out",
+   "limits": "Directive only; an agent with shell access can still leave the worktree.",
+   "candidates": [
+    "agent-per-working-copy",
+    "tell-agent-its-change-was-undone",
+    "agent-works-on-private-clone",
+    "sandbox-denies-other-agents-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Enabling the workflow tool adds about 5k tokens (about 22 KB) of tool description to every turn's system prompt; the full Agent tool description is about 1,400 tokens and the compact mode about 75% smaller.",
+   "quote": "a session with workflows on carries ~5k tokens more system prompt.",
+   "limits": "Approximate sizes; 1,400 is with the default agents; no measurement method, model or tokenizer stated.",
+   "candidates": [
+    "compact-reporter-8x-fewer-tokens",
+    "per-tool-plan-injection-cost",
+    "defer-tool-definitions-to-search",
+    "agent-writes-programs-over-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A multi-agent workflow tool's description forbids calling it unless the user explicitly opts into orchestration, because workflows can spawn dozens of agents and consume many tokens (unmeasured).",
+   "quote": "the user must request that scale, not have it inferred.",
+   "limits": null,
+   "candidates": [
+    "usage-rule-in-tool-description",
+    "declined-approval-forbids-equivalent-retry",
+    "spawn-depth-cap-in-control-plane",
+    "share-full-traces-between-agents"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,164 @@
+{
+ "source": "sources/repos/ucr-riple__NITR.md",
+ "in_scope": true,
+ "summary": "Repo study of Needle in the Repo (NITR), an ASE 2026 benchmark checking whether coding-agent edits preserve maintainable structure using hidden tests plus structural oracles.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge coding agents on maintainability, not only behavior: an edit can pass hidden functional tests yet still introduce weak modularity, poor testability or architectural shortcuts.",
+   "quote": "or architectural shortcutting.",
+   "limits": null,
+   "candidates": [
+    "weak-model-handoff-oracle:",
+    "tests-pass-structure-fails:",
+    "understanding-not-editing-limits-agents:",
+    "logs-showed-shortcuts-scores-hid:",
+    "hidden-code-moves-pass-not-adequacy:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade maintainability with a per-case pipeline: build, hidden unit tests, a baseline-diff file-boundary check, and regex source rules that require calls to existing helpers and forbid reimplementation patterns.",
+   "quote": "\"message\": \"Structural check failed: detected likely re-implementation of math utilities in src/cosine_similarity.cc\"",
+   "limits": null,
+   "candidates": [
+    "declarative-structural-checks:",
+    "build-on-what-the-workspace-holds:",
+    "tests-pass-structure-fails:",
+    "strip-test-edits-for-test-reward-only:",
+    "blind-reimplementation-check:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Limit agent-visible context in an eval: hide the evaluation spec, keep the task file short without revealing evaluation intent, and give multi-step cases only the current task file on top of prior code state.",
+   "quote": "3. **Natural agent-facing tasks**: `TASK.md` stays short and does not reveal evaluation intent.",
+   "limits": null,
+   "candidates": [
+    "state-view-rebuilt-each-step:",
+    "ranked-next-steps-beat-full-graph:",
+    "teacher-force-each-step:",
+    "squash-history-for-state-only-handoff:",
+    "constraint-violation-top-visible-failure:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same model passes more cases in agent mode than one-shot API: Claude Opus 4.6 14/24 (0.5833) vs 8/24 (0.3333); GPT-5.3-Cx 13/24 (0.5417) vs 7/24 (0.2917); Gemini 3.1 Pro 10/21 (0.4762) vs 8/21 (0.3810).",
+   "quote": "Claude Opus 4.6 (API),fail,fail,pass,fail,fail,fail,fail,fail,pass,pass,fail,pass,pass,pass,fail,fail,fail,fail,fail,fail,fail,pass,fail,pass,8,24,0.3333",
+   "limits": "single pass/fail per cell, no trials or seeds stated; some models on 21 cases, others 24; agent vs API also differs in tool access and output format.",
+   "candidates": [
+    "regularized-search-gains-on-flash:",
+    "prompt-caching-cut-agent-cost:",
+    "camel-utility-cost-by-model:",
+    "judge-panel-majority-per-subquestion:",
+    "camel-attacks-cut-by-architecture:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No configuration does well on maintainability: the best pass rate is Claude Opus 4.6 (Agt) at 0.5833, and cases 002, 004, 005, 015 and 021 fail for every listed configuration.",
+   "quote": "Claude Opus 4.6 (Agt),pass,fail,pass,fail,fail,pass,pass,fail,pass,pass,pass,pass,pass,pass,fail,pass,fail,fail,fail,pass,fail,pass,fail,pass,14,24,0.5833",
+   "limits": "23 configurations, single run each; figure covers 21 cases while CSV extends some rows to 24; per-case failures read from CSV.",
+   "candidates": [
+    "benchmark-failure-mode-counters:",
+    "pass-rate-overstates-test-adequacy:",
+    "stub-swap-every-listed-test-fails:",
+    "chained-tasks-dropped-pass-rate:",
+    "foreign-spec-collapsed-one-direction:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark cases are small diagnosable probes, each tagged with exactly one primary maintainability dimension out of nine (D1-D9) (unmeasured).",
+   "quote": "Each case should declare exactly one **primary dimension**.",
+   "limits": null,
+   "candidates": [
+    "tests-pass-structure-fails:",
+    "chained-tasks-dropped-pass-rate:",
+    "sign-flip-test-with-alpha-spending:",
+    "penalise-each-defect-once:",
+    "test-tier-list-check:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every CLI agent under test read-only (Read-only tools or read-only sandbox) and require full-file replacement JSON that the harness applies, giving all agents one output contract.",
+   "quote": "Do not return partial patches or diffs.",
+   "limits": null,
+   "candidates": [
+    "merge-resolver-writes-only-overlaps:",
+    "deny-answer-key-by-path-rules:",
+    "reporter-writes-structured-results:",
+    "idle-plus-absolute-agent-watchdog:",
+    "sandbox-flags-weaker-than-named:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate the agent under test: fresh temp copy with its own git boundary, scrubbed HOME and config, project config and plugins disabled, fail-closed on instruction files like AGENTS.md/CLAUDE.md, and a before/after hash snapshot rejecting workspace changes.",
+   "quote": "configuration or instruction-discovery surfaces and would otherwise make the",
+   "limits": null,
+   "candidates": [
+    "sanitised-config-snapshot-with-manifest:",
+    "clean-config-per-experiment-arm:",
+    "own-the-copy-out:",
+    "fixture-copy-assert-end-state:",
+    "eval-copies-outside-memory-folders:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry only transient transport failures seen before any model output: a run with text or reasoning events is never retried, and only the root session's final message counts, ignoring subagent events.",
+   "quote": "\"\"\"Allow only explicit transient failures before semantic model output.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "retry-only-unsent-requests:",
+    "retry-model-node-not-turn:",
+    "synthesizer-keeps-reviewer-output-from-root:",
+    "fail-loud-on-truncated-reply:",
+    "fresh-subagent-for-heldout-answers:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score repeated runs per case as Pass@N (any of N runs passed) and Stability (all N runs agree, all pass or all fail), keeping per-run reports.",
+   "quote": "- `Stability`: `1` if all `N` runs agree (all pass or all fail), else `0`",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success:",
+    "aptitude-and-unreliability:",
+    "run-diff-flags-dropped-questions:",
+    "known-green-known-red-harness-check:",
+    "red-team-grader-with-canary-and-wrongs:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A live smoke run of the sandboxed adapter (OpenCode 1.18.18, one free model, 2026-08-15) exposed only glob and read, left the workspace unchanged, and passed case 024's checks; credential-free CI does not substitute.",
+   "quote": "allowed `glob` and `read` tools and left the input workspace unchanged. A full",
+   "limits": "one CLI version, one model, one case, one run.",
+   "candidates": [
+    "snapshot-around-side-call:",
+    "egress-proxy-injects-credentials:",
+    "controller-token-only-on-opt-in:",
+    "flag-tool-output-render-substitute:",
+    "export-regular-files-with-manifest:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail a test step when the runner reports zero tests or fewer than expected, even on exit code 0, so a broken or emptied test target cannot pass vacuously.",
+   "quote": "f\"Command reported no tests were found; expected at least {expected_tests}: {' '.join(command)}\"",
+   "limits": null,
+   "candidates": [
+    "fail-on-zero-collected:",
+    "generator-output-floor:",
+    "plan-tests-before-test-code:",
+    "refuse-pass-without-run-evidence:",
+    "pin-fail-closed-edge-with-broken-checker:"
+   ]
+  }
+ ],
+ "none_reason": null
+}

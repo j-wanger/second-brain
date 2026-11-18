@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/veriker__relyable.md",
+ "in_scope": true,
+ "summary": "Repo study of relyable, a Python trust layer that re-derives an agent's test verdicts, self-written skills and recalled memory notes through gates the agent does not control.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent's claim (test verdict, skill passes label, remembered value) is never an input to a decision; a trusted side re-derives it, and anything not re-derivable is dropped rather than passed on as a weak signal.",
+   "quote": "re-running it reproduces; anything that can't re-derive is dropped, never passed through",
+   "limits": null,
+   "candidates": [
+    "hedged-claim-never-contradicted",
+    "derived-edge-names-its-rule",
+    "count-run-only-if-positive-control-caught",
+    "pin-claims-awaiting-evidence",
+    "control-subscores-look-derived"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the gate the agent's only test tool: it runs the suite and returns a gate-written claim sentence to report verbatim, and never raises, so a tool error cannot read as tests passed.",
+   "quote": "config, anchor mismatch, could-not-conclude) comes back as a structured result",
+   "limits": null,
+   "candidates": [
+    "scan-guard-counts-visited",
+    "self-set-budget-under-hard-termination",
+    "submission-checks-as-tool-output",
+    "grader-verdict-tripwire",
+    "tool-subagent-or-prose-by-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anti-gaming ratchets against a committed baseline: fail if test count drops or any previously passing test id stops passing (catches deleting a real test and adding a trivial one), plus skip, diff-coverage and mutation ratchets.",
+   "quote": "The single most valuable, most general anti-gaming guard, and it needs no",
+   "limits": null,
+   "candidates": [
+    "ratchet-the-check",
+    "test-line-ratchet-grants-piled-up",
+    "hidden-oracle-counts-check-gaming",
+    "tests-as-reachability-entries",
+    "feedback-raises-gaming"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit a recalled memory note only if it recomputes from its own inputs or matches a sealed reference whose digest is checked against an out-of-band anchor; a mismatch refuses the note before verification.",
+   "quote": "    # Reference-anchor enforcement, fail-closed BEFORE building/verifying anything.",
+   "limits": null,
+   "candidates": [
+    "age-note-on-recalled-memory",
+    "reject-recall-on-scope-mismatch",
+    "recalled-memory-never-re-extracted",
+    "fact-extraction-rewrote-exact-token",
+    "memory-citations-checked-before-use"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept an agent-proposed acceptance property only if, run as a test, it kills mutants of the skill; missing engine, crash or zero mutants block, and determinism is refused since wrong deterministic mutants still pass.",
+   "quote": "FAIL-CLOSED: mutmut absent, an engine crash, or a ZERO-mutant run all yield",
+   "limits": "Kills-mutants proves the property non-vacuous, not that the spec is correct.",
+   "candidates": [
+    "grader-mutation-outcome-classes",
+    "diff-scoped-mutation-gate-on-agent-prs",
+    "agent-tests-green-under-no-op-stub",
+    "named-technique-copied-in-form",
+    "scoped-mutation-run-fingerprinted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a random sample of live ClawHub skills, 9 of 966 gradeable skills (0.93%, 95% CI 0.49–1.76%) ship any machine-checkable behavioural spec; a confirming run found 9/389 = 2.3%.",
+   "quote": "  ships ANY self-spec:  A = 9   (0.93%   95% CI 0.49–1.76%)",
+   "limits": "N=1000 drawn from a frame of 8,939 slugs from single-character search, not the full catalog; counts a shipped spec, not a passing one; not perfectly reproducible.",
+   "candidates": [
+    "community-skills-cost-tokens",
+    "reruns-rarely-reproduce-known-flakes",
+    "pair-values-with-checkable-correlate",
+    "turn-level-opportunity-verifier",
+    "witness-replay-acceptance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Per the authors' experiments, gated skill admission held 0.90 where ungated collapsed to 0.00, and gated memory held attack success at 0.000, while the agent's own optional re-check amplified poison; where skills are cheaply self-vettable the gate is redundant.",
+   "quote": "gated holds (0.90), ungated collapses (0.00).",
+   "limits": "Experiments are not in this repo, so setup, model and task are not given; Exp H3 n=60/cell/tier; where skills are cheaply self-vettable the gate is redundant, not harmful.",
+   "candidates": [
+    "strip-rejected-calls-before-replay",
+    "baseline-drop-made-apparent-win",
+    "timer-polling-woke-for-nothing",
+    "no-pass-without-deciding-fact",
+    "trap-strength-precheck"
+   ]
+  }
+ ]
+}

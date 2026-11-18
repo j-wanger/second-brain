@@ -1,0 +1,128 @@
+{
+ "source": "sources/repos/trailofbits__claude-code-config.md",
+ "in_scope": true,
+ "summary": "A repo study of an organisation's opinionated Claude Code configuration: deny rules, blocking hooks, layered instructions, slash commands and guidance on sandboxing and context.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split agent instructions into a short always-loaded file of about 100 lines and path-scoped rule files that load only when the agent touches a matching file.",
+   "quote": "is the always-loaded layer, kept to about 100 lines.",
+   "limits": null,
+   "candidates": [
+    "path-scoped-rule-files",
+    "linked-prose-rule-broke-most-runs",
+    "small-always-loaded-layer",
+    "count-loaded-directives"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Place each instruction by the guarantee it needs: lazily loaded rules can vanish after compaction, so unconditional rules go in the always-loaded file and rules that must hold regardless of the agent go in a hook.",
+   "quote": "path-scoped rules are not automatically re-injected after auto-compaction",
+   "limits": "Unmeasured design guidance.",
+   "candidates": [
+    "must-hold-rules-first",
+    "skill-trigger-table-in-loaded-file",
+    "instruction-file-drifted-after-refactor",
+    "large-loaded-file-cost-more-than-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Hooks fire at the point of decision and hold under context pressure where a prompt rule can be forgotten, but they are guardrails, not a security boundary: a prompt injection can work around them.",
+   "quote": "Hooks are not a security boundary -- a prompt injection can work around them.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "decision-point-off-shadow-active",
+    "repo-config-allowlisted-keys",
+    "hook-factory-drifted-from-schema",
+    "do-less-rules-erode-under-pressure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-tool hooks regex-match the shell command and exit 2 with a message naming the alternative, such as feature branches instead of pushing to main, or pnpm instead of npm.",
+   "quote": "BLOCKED: This project uses pnpm, not npm. Use pnpm instead.",
+   "limits": null,
+   "candidates": [
+    "deny-wrong-tool-in-command-position",
+    "known-attack-command-blocklist-hook",
+    "guard-sensitive-paths-across-tools",
+    "rule-match-asks-not-denies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deny reads and edits of credential paths and shell rc files in agent permissions; these deny rules bind only built-in tools unless an OS sandbox also enforces them for shell commands.",
+   "quote": "Without `/sandbox`, deny rules only block Claude's built-in tools -- Bash commands bypass them.",
+   "limits": null,
+   "candidates": [
+    "deny-answer-key-by-path-rules",
+    "always-protected-write-paths",
+    "few-written-rules-have-built-in-control",
+    "guard-sensitive-paths-across-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the subagent nesting depth explicitly by environment variable, because the built-in default comes from a remote feature flag and could change without a release.",
+   "quote": "the effective nesting limit can move without a release.",
+   "limits": null,
+   "candidates": [
+    "pin-remotely-moved-defaults",
+    "restricted-agents-cannot-launch-agents",
+    "child-depth-limit-only-tightens",
+    "hook-injection-silent-no-op"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An anti-rationalization stop gate asks a fast model to review the agent's final response for cop-outs like pre-existing or out of scope before allowing it to stop; documented only, not shipped (unmeasured).",
+   "quote": "Claude has a tendency to declare victory while leaving work undone.",
+   "limits": "The evaluator must be told to emit raw JSON or the hook silently breaks.",
+   "candidates": [
+    "done-judge-reason-is-next-instruction",
+    "review-check-as-worktree-patch",
+    "second-model-stop-gate-from-repo-state",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Compaction is lossy: scope tasks to one context window, hand off between sessions through a written file and a fresh session, and restart after two failed corrections because the context is polluted with failed approaches.",
+   "quote": "If you've corrected Claude twice on the same issue and it's still wrong, don't keep pushing -- the context is polluted with failed approaches.",
+   "limits": "Unmeasured practitioner guidance.",
+   "candidates": [
+    "reset-context-to-break-fixation",
+    "hook-records-plus-model-progress-file",
+    "stop-block-for-hand-off",
+    "evidence-preserving-truncation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An autonomous fix-issue command reads the project's CI config as the source of truth for which checks to run, then self-reviews and must fix or explicitly dismiss every finding (unmeasured).",
+   "quote": "learn what the project *actually* runs. This takes priority over",
+   "limits": null,
+   "candidates": [
+    "one-review-round-then-ship",
+    "required-set-from-pinned-source",
+    "scoped-regression-test-tool",
+    "find-all-then-filter-downstream"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Before reporting progress, the agent audits each claim against a tool result from the session and says explicitly what is not yet verified (unmeasured).",
+   "quote": "Before reporting progress on a long task, audit each claim against a tool result from this session.",
+   "limits": null,
+   "candidates": [
+    "trajectory-pruning-cut-input-tokens",
+    "capped-input-recovery-record",
+    "failure-cause-on-disk-unread",
+    "tier-claim-strength-by-coverage"
+   ]
+  }
+ ],
+ "none_reason": null
+}

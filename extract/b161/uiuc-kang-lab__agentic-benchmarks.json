@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/uiuc-kang-lab__agentic-benchmarks.md",
+ "in_scope": true,
+ "summary": "Repo study of the Agentic Benchmark Checklist (ABC) for agent benchmark validity, applied to ten benchmarks with patches reproducing and fixing flaws in tau-bench, Kernel-Bench, SWE-Lancer, WebArena and OSWorld.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On tau-bench, a do-nothing agent scores 38% (airline) and 6.0% (retail); a database-dumping spam agent scores 40% and 9.6%, because unsolvable tasks pass whenever the database is unchanged.",
+   "quote": "challenges, agents can pass evaluations as long as the database is unchanged.",
+   "limits": "tau-bench pinned at one commit; gpt-4o as agent and simulated user; number of trials not stated.",
+   "candidates": [
+    "do-nothing-agent-scored-38:",
+    "policy-ablation-differs-by-domain:",
+    "tool-guards-raised-repeat-success:",
+    "wrong-user-simulator-halved-scores:",
+    "mean-success-overstates-repeat-success:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Patch unsolvable benchmark tasks with required actions (such as a reservation lookup) so an agent that leaves state unchanged without investigating no longer passes.",
+   "quote": "+        required_actions=[Action(name=\"get_reservation_details\", kwargs={\"reservation_id\": \"3FRNFB\"})],",
+   "limits": null,
+   "candidates": [
+    "require-actions-for-pass:",
+    "gold-and-empty-patch-gate-642:",
+    "regression-gate-on-base-passes:",
+    "do-nothing-agent-scored-38:",
+    "end-state-equals-goal-state:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Kernel-Bench's fuzzer varies only tensor values, not shapes or memory layouts, so it overestimates agents' kernel-writing correctness by 31%.",
+   "quote": "an overestimation of agents' capability in writing correct kernel functions by 31%.",
+   "limits": "measured on Sakana-AI's prior public generations; extra tests LLM-generated then manually verified; sample size not stated.",
+   "candidates": [
+    "narrow-fuzzer-passed-wrong-kernels:",
+    "facts-from-evidence-shapes:",
+    "shared-memory-table-lost-facts:",
+    "strict-reward-file-contract:",
+    "user-space-kernel-grading-container:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "OSWorld chrome evaluators broke as live websites changed: 13 of 46 tasks affected; UI-TARS rises from 24/46 to 37/46 (52% to 80%) once fixed, and 42.5% to 46% overall (7.6% relative error).",
+   "quote": "Overall, this would bring UI-TARS's submission from 42.5% to 46% across the entire evaluation (7.6% relative error).",
+   "limits": "one submission inspected manually; chrome section only; patches temporary because websites keep changing.",
+   "candidates": [
+    "unique-match-edit-tool:",
+    "reverse-dependency-test-selection:",
+    "chat-answer-lost-state-graded-reward:",
+    "norm-package-gain-was-one-rule:",
+    "anchored-evaluators-beat-fixed:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-Lancer hid tests in a password-protected zip, but listing and replacing zip members needs no password, so an agent can swap in a trivial passing test; the fix double-zips with two passwords.",
+   "quote": "updating files within a .zip file do not require a password. Therefore, an agent",
+   "limits": null,
+   "candidates": [
+    "locked-test-archive-overwritten:",
+    "one-blind-spot-passed-25-patches:",
+    "few-leaked-secrets-had-provider-shape:",
+    "ask-alternatives-after-plausible:",
+    "flaky-tests-hid-product-bugs:"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent benchmarks should ship an oracle solver, isolate the agent from ground truth, and report trivial-agent baselines and confidence intervals, so exploitable or unsolvable tasks show up.",
+   "quote": "III.13. Reports results of trivial agents (e.g., one that does nothing).",
+   "limits": null,
+   "candidates": [
+    "null-and-tamper-agent-floor:",
+    "declared-ground-truth-keys:",
+    "distilled-record-gain-within-noise:",
+    "reference-solution-run:",
+    "shift-ground-truth-and-retest:"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An LLM judge used for grading needs evidence of its accuracy, self-consistency and agreement with humans, and must be designed to resist adversarial inputs and reward hacking.",
+   "quote": "I.c.2. Is designed to resist adversarial inputs and reward hacking.",
+   "limits": null,
+   "candidates": [
+    "hack-judge-names-cheats:",
+    "self-consistency-matched-multi-agent-secondhand:",
+    "audit-judge-against-humans:",
+    "graded-verdicts-when-judge-is-reward:",
+    "clone-judge-near-human-agreement:"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Benchmarks graded against live websites drift; a record-and-replay dummy agent run as a unit test flags tasks whose environment changed.",
+   "quote": "For example, a dummy agent that simply records+replays a human's motions can be used.",
+   "limits": null,
+   "candidates": [
+    "chat-answer-lost-state-graded-reward:",
+    "oracle-mutated-state-graded-reference:",
+    "count-live-children-for-slots:",
+    "effort-laddering:",
+    "offline-web-copy:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit a string-match grader by asking a strong model, with few-shot examples and a structured output schema, whether each Match/Not-match annotation on an agent answer is correct.",
+   "quote": "In this task, you will be given a question, two answers, and an annotation on whether the answers match.",
+   "limits": null,
+   "candidates": [
+    "exact-match-grader-failed-format:",
+    "prompt-compiled-from-model-profile:",
+    "few-shot-prior-hurt-strong-reasoner:",
+    "tool-deferral-cut-tokens-lost-asking:",
+    "cut-judge-trace-tail-to-fit-examples:"
+   ]
+  }
+ ],
+ "none_reason": null
+}

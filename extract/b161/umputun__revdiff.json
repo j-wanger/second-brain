@@ -1,0 +1,216 @@
+{
+ "source": "sources/repos/umputun__revdiff.md",
+ "in_scope": true,
+ "summary": "Repo study of revdiff, a terminal diff/file review TUI returning line-anchored human annotations, with plugins that put it into coding agents' review and plan-approval loops.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Human plan gate as a PreToolUse hook on plan-exit: the plan opens in a review UI; any line annotations become the deny reason telling the agent to revise and resubmit; no annotations passes to normal approval.",
+   "quote": "\"adjust the plan to address each annotation, then call ExitPlanMode again.\\n\\n\"",
+   "limits": null,
+   "candidates": [
+    "plan-review-deny-with-annotations:",
+    "exit-2-shows-command-deny-shows-reason:",
+    "agent-proposes-waivers-human-applies:",
+    "hook-crash-denies-timeout-allows:",
+    "commit-blocked-until-steps-settled:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rolling plan review: the deny reason asks the agent to put a marker naming the previous plan snapshot on line 1, so the human sees only the diff; if dropped, review shows the full plan and re-issues the contract.",
+   "quote": "Failure is recoverable, never fatal.",
+   "limits": null,
+   "candidates": [
+    "plan-review-deny-with-annotations:",
+    "exit-2-shows-command-deny-shows-reason:",
+    "trust-only-own-prefix-paths:",
+    "merge-prior-snapshot-then-probe-omissions:",
+    "retrievable-compression-marker:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review hook fails open and says so: if the review UI cannot launch it returns ask with a message that the plan was not reviewed, rather than reporting a clean review or blocking the agent.",
+   "quote": "f\"plan review launcher exited {result.returncode}; plan not reviewed this round\",",
+   "limits": null,
+   "candidates": [
+    "stop-gate-on-run-keyed-artifact:",
+    "finish-unblocked-work-before-asking:",
+    "guard-fails-closed:",
+    "unattended-mode-turns-ask-to-deny:",
+    "plan-window-cap-sleeps-fleet:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give agent callers a distinct exit status: an opt-in flag makes the tool exit 10 when annotations were produced (0 none, 1 error), so agents tell feedback from failure without parsing output.",
+   "quote": "- Add an opt-in revdiff exit status for automation: `0` means no annotations, `10` means annotations were produced, and `1` remains for real errors.",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code:",
+    "exit-codes-split-terminal-from-broken:",
+    "flag-masked-exit-status:",
+    "trace-fallback-to-assertion-output:",
+    "closed-exit-status-set:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent skill splits human review comments by a lexical rule: a double question mark or a leading explain/what is/how does marks an explanation request; everything else is a code-change directive routed through plan mode first (unmeasured).",
+   "quote": "**Code-change directives** — everything else. These are instructions to modify code.",
+   "limits": null,
+   "candidates": [
+    "questions-before-change-requests:",
+    "score-reviewer-by-human-response:",
+    "pr-under-prompter-identity:",
+    "cluster-plan-repaired-by-code:",
+    "done-versus-accepted-phases:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Long blocking human-in-the-loop tool calls are made timeout-safe: the agent is told not to retry the launcher and on timeout to read the output file written on quit instead (unmeasured).",
+   "quote": "Do NOT retry the launcher. Use the fallback:",
+   "limits": null,
+   "candidates": [
+    "hook-writes-files-agent-runs-job:",
+    "timeout-as-normal-result:",
+    "silent-tool-output-to-file:",
+    "long-output-to-file-not-truncated:",
+    "checkpoint-results-file-return-path:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hook launcher overrides come only from the user's plugin data dir, never the project, because a repo-controlled executable layer lets an untrusted repo run code on routine agent actions (unmeasured).",
+   "quote": "a repo-controlled executable layer would let an untrusted repo run arbitrary code on routine agent actions without per-repo opt-in.",
+   "limits": null,
+   "candidates": [
+    "injection-probe-never-blocks-alone:",
+    "content-keeps-its-trust-tier:",
+    "trust-tier-channels:",
+    "worktree-hook-never-runs:",
+    "state-precedence-between-instruction-files:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A repo ships a review profile for automated reviewers: failure classes ranked by seriousness, a reporting bar, conditions to check before calling a class noise, and deliberate conventions that are not defects (unmeasured).",
+   "quote": "Three classes are noise only once their condition is checked, so check it rather than assuming:",
+   "limits": null,
+   "candidates": [
+    "audit-tasks-by-defect-class:",
+    "trust-profile-by-source-class:",
+    "cheap-tier-review-judgment-failed:",
+    "reviewers-find-functional-not-evolutionary:",
+    "split-review-bots-by-focus:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent skill text must teach when to use each option, not only that it exists; a flag documented only in reference docs is not passed by agents, so each new CLI flag needs a SKILL.md entry (unmeasured).",
+   "quote": "Without a SKILL.md entry, AI agents using the plugin will not know to pass the flag even though it's documented.",
+   "limits": null,
+   "candidates": [
+    "skill-docs-reachable-from-entry:",
+    "test-skill-against-cli-help:",
+    "disable-option-never-disabled:",
+    "binary-serves-version-matched-skill:",
+    "explore-agents-write-reference-skill:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write the agent-facing output only on a deliberate human handoff: a signal-killed review saves to history only, and a load error with no annotations returns an error so empty output never reads as a clean review.",
+   "quote": "// never read an exit 0 with empty output as a clean review.",
+   "limits": null,
+   "candidates": [
+    "fault-versus-bad-answer:",
+    "agents-flag-humans-confirm-task-audit:",
+    "validated-anchored-review-notes:",
+    "check-note-against-cited-source:",
+    "submission-checks-as-tool-output:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write human feedback a running agent may read mid-session atomically (temp file plus rename) so the agent never reads a truncated file, enabling an open review tab that flushes notes without quitting.",
+   "quote": "// either the old or the new complete file, never a truncated one.",
+   "limits": null,
+   "candidates": [
+    "atomic-session-registry-with-owner-pid:",
+    "contain-file-tool-paths-by-realpath:",
+    "task-store-mirrored-read-only:",
+    "read-only-follower:",
+    "temp-index-tree-snapshot:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load agent-produced review comments into the human review UI in its own output format, anchored to diff lines; comments not in the diff are dropped with a warning, and the curated set returns to the agent.",
+   "quote": "p.warnf(\"warning: --annotations: %s:%d (%s) not in diff, dropping\\n\", a.File, a.Line, a.Type)",
+   "limits": null,
+   "candidates": [
+    "anchored-review-comments-follow-up:",
+    "refactoring-comments-accepted-functional-produced:",
+    "gold-set-mostly-from-two-producers:",
+    "score-reviewer-by-human-response:",
+    "review-comment-judge-with-hunk-agreed-high:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A human review that ends with no comments is not approval: the agent skill states an empty result does not authorize further changes and prior explicit instructions still govern (unmeasured).",
+   "quote": "This result alone does not authorize further mutations. Prior explicit user instructions still apply.",
+   "limits": null,
+   "candidates": [
+    "consent-names-the-dangerous-step:",
+    "comments-fall-as-approval-rises-drift-signal:",
+    "approval-names-head-sha:",
+    "bind-check-to-hash:",
+    "approval-counts-as-oversight-only-when-tested:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan feedback carries the exact reviewed plan as a line-numbered snapshot since the temp file is deleted; feedback is dropped if a newer plan replaced it, and only root sessions, not subagents, get automatic review.",
+   "quote": "throw new Error(\"The reviewed plan changed.\");",
+   "limits": null,
+   "candidates": [
+    "trust-only-own-prefix-paths:",
+    "compaction-dropped-rule-agent-deleted-mail:",
+    "review-delta-carry-findings:",
+    "unforced-resume-gap-compressed:",
+    "calibrate-token-estimates-on-gated-content:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When several client processes receive the same agent event, at most one opens the human review: each tries an exclusive create of a marker file named by the event id's SHA-256; markers older than a day are pruned.",
+   "quote": "const key = createHash(\"sha256\").update(eventID).digest(\"hex\");",
+   "limits": null,
+   "candidates": [
+    "drop-superseded-file-reads:",
+    "three-channel-action-audit:",
+    "carry-findings-by-stable-id:",
+    "stage-copy-out-from-manifest:",
+    "sha-bound-review-markers:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Implementation plans for agent executors carry hard code-quality rules and a per-task gate (formatter, lint, tests, grep checks) that must pass before a task is marked complete; violations are fixed before the next task (unmeasured).",
+   "quote": "These rules supplement project CLAUDE.md and are NOT optional. They are the gate for marking any task complete.",
+   "limits": null,
+   "candidates": [
+    "fault-family-brief:",
+    "compaction-carries-the-next-action:",
+    "enforce-advice-at-action-points:",
+    "measure-checker-on-a-panel:",
+    "lint-task-image-for-test-leaks:"
+   ]
+  }
+ ],
+ "none_reason": null
+}

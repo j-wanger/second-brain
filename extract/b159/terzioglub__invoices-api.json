@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/terzioglub__invoices-api.md",
+ "in_scope": true,
+ "summary": "A repo running a controlled experiment on an AI pull-request reviewer: three arms differing only in context (prompt; plus frontend repo and read-only DB; plus team skill notes) reviewed four PRs with planted problems, 3 trials each.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Giving a PR-review agent the frontend repo and read-only DB access turned data guesses into counted facts (37 duplicate groups) and caught the frontend $NaN break 3/3 vs 0/3 for prompt only; logic bugs caught 3/3 by all arms.",
+   "quote": "| Cents | The frontend shows `$NaN` | 0/3 | **3/3** | **3/3** |",
+   "limits": "3 runs per cell (\"shows a clear difference, not an exact rate\"); one model (opencode/gpt-6.1-sol), one app; same people wrote test PRs and skills; 4 test PRs, 36 reviews.",
+   "candidates": [
+    "reviewer-repo-and-data-access-caught-more",
+    "question-author-sees-database",
+    "diff-only-review-misses-outside-knowledge",
+    "reviewer-read-only-checked-at-registration"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding 4 short team-knowledge skill files to a review agent caught insider-only problems: skipped rollout phase (3/3 vs 0/3 with access alone), unplanted frontend 409 crash (3/3 vs 0/3), and raised a migration issue from P1 to P0.",
+   "quote": "| Cents | Skips a step of the rollout plan | 0/3 | 0/3 | **3/3** |",
+   "limits": "3 runs per cell; the same people wrote the test PRs and the skills; one model, one app.",
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "severity-judge-near-random",
+    "repo-config-allowlisted-keys",
+    "escaped-bugs-most-needed-running-product"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More context did not add review noise: on the clean PR every arm in every run left the same single small note; median review took about 3 minutes (1.8 to 4.9).",
+   "quote": "- **More context did not add noise.** On the clean PR, every reviewer left the same single note.",
+   "limits": "one clean PR, 3 runs per arm; one model, one small app.",
+   "candidates": [
+    "sort-review-comments-by-response",
+    "clean-items-count-false-positives",
+    "clean-context-reviewer-reports",
+    "lsp-gain-tracks-grep-false-positives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A first full eval run was discarded because the prompt-only reviewer read the planted problems from a fake-data script left in the repo; a PR description stating the problem also forced a re-run.",
+   "quote": "The script that made the fake data was in the repo. The prompt-only reviewer read the planted problems from it. We removed the script and ran everything again.",
+   "limits": null,
+   "candidates": [
+    "harness-delegation-found-fewer-defects",
+    "planted-injection-in-eval-fixture",
+    "weakened-tests-hide-planted-bug",
+    "flag-config-writes-at-copy-out"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When evaluating an agent on planted defects, nothing the agent can read (repo files, task text, fixture generators) may reveal the answer, or the eval measures answer-key retrieval rather than detection.",
+   "quote": "The rule we learned: the PR text and the repo must never state the planted problem.",
+   "limits": null,
+   "candidates": [
+    "deny-answer-key-by-path-rules",
+    "cheap-tier-review-judgment-failed",
+    "contrast-runs-as-edit-signal",
+    "rejected-for-the-stated-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Load a CI review agent's prompt and skills from the PR's base-branch checkout so a PR cannot rewrite its own reviewer's instructions; bundle skill files into the request and let the agent load those whose description fits.",
+   "quote": "2. Read the list of skills in your instructions. Load each skill whose description fits this change and follow it completely. A PR often needs several.",
+   "limits": null,
+   "candidates": [
+    "reviewer-loaded-from-base-branch",
+    "tag-untrusted-context-as-data",
+    "eval-copies-outside-memory-folders",
+    "trust-gate-project-skills"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Persist a per-PR review conversation across pushes: store the chat id in CI cache, send a follow-up that reviews only the new diff and resolves the agent's own fixed threads, and fall back to a fresh chat if continuation fails.",
+   "quote": "Only resolve your own threads, and only when the code fixes them. Post comments only for problems that are new. If there's nothing new, skip the review; don't post an empty one.",
+   "limits": null,
+   "candidates": [
+    "share-memory-as-widely-as-users-expect",
+    "ai-review-suggestions-adopted-less",
+    "resolve-only-on-complete-new-run",
+    "carry-findings-by-stable-id"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review agent prompt demands evidence before a claim (input, code path, harm) and bounds side effects: comment-only, never approve or push, read-only DB tools, no repeat of earlier threads (unmeasured).",
+   "quote": "Report a problem only when you can show it: name the input, the path through the code and the harm. Don't report theoretical risks or general best practices.",
+   "limits": null,
+   "candidates": [
+    "material-finding-test-for-reviewer",
+    "missed-reuse-needs-symbol-path",
+    "generator-knowledge-ladder",
+    "review-caught-few-leaked-secrets"
+   ]
+  }
+ ]
+}

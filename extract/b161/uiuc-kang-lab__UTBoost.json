@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/uiuc-kang-lab__UTBoost.md",
+ "in_scope": true,
+ "summary": "Repo study of UTBoost, a toolkit that augments SWE-Bench tests with LLM-generated unit tests and diffs gold vs agent per-test results to flag falsely resolved instances.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Coding-agent benchmarks whose human-written tests under-cover the fix overcount resolved issues; augmenting the test suite makes evaluation more rigorous.",
+   "quote": "By augmenting the original test cases with additional ones, UTBoost ensures that coding agents thoroughly resolve issues, beyond merely passing human-written tests.",
+   "limits": null,
+   "candidates": [
+    "drop-items-reference-tests-miss:",
+    "agent-tests-judged-per-test-not-by-author:",
+    "resolved-patches-touch-other-functions:",
+    "gold-tests-cover-two-thirds-of-fix:",
+    "flaky-suite-runs-fail-together:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Intramorphic testing: compare per-test pass/fail of the gold patch and each agent patch on the same augmented tests; any difference or test-set mismatch flags the instance for human review.",
+   "quote": "if report != dict_g[sample_id]:",
+   "limits": null,
+   "candidates": [
+    "differential-oracle-against-reference:",
+    "augmented-tests-expose-passing-patches:",
+    "one-blind-spot-passed-25-patches:",
+    "six-run-baseline-subtraction:",
+    "partial-credit-sign-test:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coarse-to-fine localization: the LLM first sees a skeleton of candidate files with function bodies stripped, picks relevant functions or classes, then sees only those regions with a line context window.",
+   "quote": "DESCRIPTION = str = \"Replaces function body with ...\"",
+   "limits": null,
+   "candidates": [
+    "hierarchical-localization:",
+    "edit-time-skeleton-and-diagnostics:",
+    "file-skeleton-view:",
+    "issue-test-subset-by-set-cover:",
+    "specs-full-of-implementation-detail:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-augmentation prompt gives the issue plus the original test patch, asks the model to judge whether it fully tests the fix, add tests without removing originals, and emit SEARCH/REPLACE edits.",
+   "quote": "2. Feel free to add more test functions to thoroughly test the fix. Do not remove original test cases.",
+   "limits": null,
+   "candidates": [
+    "augment-tests-keep-originals:",
+    "augmented-tests-expose-passing-patches:",
+    "kill-surviving-wrong-mutants:",
+    "issue-text-without-the-fix:",
+    "test-admission-gate:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark labels can be wrong because of the harness's test-log parser; the authors rebuilt the parser and argue annotations should be updated (unmeasured).",
+   "quote": "The SWE-Bench annotation data has some labeling errors due to the defects of the original parser.",
+   "limits": null,
+   "candidates": [
+    "log-parser-errors-hid-wrong-patches:",
+    "post-cutoff-passes-mostly-wrong:",
+    "benchmark-filter-excluded-test-fixes:",
+    "model-written-log-parser:",
+    "benchmark-harness-leaks-found:"
+   ]
+  }
+ ],
+ "none_reason": null
+}

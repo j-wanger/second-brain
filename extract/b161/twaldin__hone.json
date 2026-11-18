@@ -1,0 +1,177 @@
+{
+ "source": "sources/repos/twaldin__hone.md",
+ "in_scope": true,
+ "summary": "Repo study of Hone, a research engine where a coding agent proposes changes in a sandbox and separate trusted code measures and promotes candidates, including recursive optimizer-improves-optimizer campaigns.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "The agent that writes a candidate must never grade it; a separate trusted evaluator measures each candidate and the agent's own claims about its work carry no weight.",
+   "quote": "The point of the split is that the thing writing the code never gets to grade its own work.",
+   "limits": null,
+   "candidates": [
+    "judge-guard-criterion:",
+    "grade-in-a-separate-container:",
+    "diagnosis-rubric-with-confident-error-rate:",
+    "repo-explored-rubric-judge:",
+    "checked-facts-ledger-not-summary:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admit an evaluator only if it ranks broken < naive < baseline < improved, a train-memorizing shortcut beats baseline on train but not validation, and 3 baseline runs stay within a 0.15 relative spread.",
+   "quote": "stability: at least 3 evaluations of the baseline stay within a",
+   "limits": null,
+   "candidates": [
+    "reference-ladder-ordering:",
+    "cost-aware-admissibility:",
+    "grep-retrieval-beat-indexed-retrieval:",
+    "memory-null-within-run-spread:",
+    "paired-se-gate-on-validation:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Promotion gate is pre-registered and hashed, consumes intervals not point scores (mean delta over SE above max of the rule and a t critical value at nTasks-1 df), and requires negative controls ranked below the champion.",
+   "quote": "construction, consumes intervals — never point scores — and requires",
+   "limits": null,
+   "candidates": [
+    "calibrate-judge-rules-on-past-hunks:",
+    "rule-of-three-accuracy:",
+    "exhaustive-guard-conformance-test:",
+    "gate-hurt-where-tool-refuses:",
+    "precision-stop-saved-most-trials:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An A-A null run (candidate vs itself) false-promoted 70/1000 = 7% at nTasks=2 under a fixed 2xSE gate, because the paired SE has nTasks-1 degrees of freedom; replaced by a finite-sample t threshold.",
+   "quote": "git 25a03e6) failed it honestly: 70/1000 = 7% false promotions at",
+   "limits": "one recorded run at nTasks=2; no measured false-promotion rate is stated for the v2 gate.",
+   "candidates": [
+    "repeated-looks-promote-nulls:",
+    "funded-candidate-wealth:",
+    "score-ratchet-against-base:",
+    "single-run-comparison-error-rates:",
+    "missing-gate-metric-is-regression:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an evaluator returns more than 16 per-example results, the prompt shows only the 8 lowest and 8 highest, summary stats of the omitted middle, and a path to the full record; feedback truncated at 4000 characters.",
+   "quote": "Eight examples from each score tail retain the highest-value failure and",
+   "limits": null,
+   "candidates": [
+    "metric-returns-feedback:",
+    "readme-omitted-worse-fix-cell:",
+    "proposer-sees-each-candidates-worst-runs:",
+    "marked-structural-excerpt:",
+    "head-tail-clip-with-marker:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each mutation episode's context carries the objective, the parent's trusted evaluation, a lineage of prior approaches with their score deltas, and remaining budget in tokens, USD, wall clock and evaluations.",
+   "quote": "sections.push(`# Remaining budget\\n\\n${renderBudget(input.budget)}`);",
+   "limits": null,
+   "candidates": [
+    "weight-parents-by-descendants:",
+    "build-on-the-surviving-parent:",
+    "learned-allocator-cut-evaluations:",
+    "edit-ledger-for-proposer:",
+    "batched-proposals-faster-and-better:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope each agent episode to one hypothesis and one focused change ending in a yield call, enforced by a per-session no-yield token ceiling (default 1_500_000) after which the worker is stopped.",
+   "quote": "3. Implement ONE coherent change. Keep the diff focused — no drive-by refactors.",
+   "limits": null,
+   "candidates": [
+    "one-hypothesis-then-yield:",
+    "proxy-side-run-guardrails:",
+    "reasoning-ate-episode-budget:",
+    "silent-orphan-turn-watchdog:",
+    "negative-change-budget:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search policy restarts from the baseline rather than the incumbent with probability 0.2, and gives an invalid candidate exactly one repair episode with failure evidence before discarding it.",
+   "quote": "/** Grant an invalid candidate exactly one repair episode before discarding it. */",
+   "limits": null,
+   "candidates": [
+    "build-on-the-surviving-parent:",
+    "replayable-selection-decisions:",
+    "staged-activation-with-repair-base:",
+    "promotion-ledger-no-free-restarts:",
+    "forgetting-search-state-beat-parallel:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model proxy pauses the whole campaign on auth, payment or rate-limit errors and on returned-model drift from the requested route; transport errors get at most 3 retries; status is never guessed from message text.",
+   "quote": "Auth (`401`/`403`), payment (`402`) and rate-limit (`429`) errors pause immediately; `5xx` errors retain at most three retries before pausing.",
+   "limits": null,
+   "candidates": [
+    "pause-on-auth-and-quota-errors:",
+    "retry-only-unsent-requests:",
+    "hook-messages-never-reached-model:",
+    "named-infra-failure-classes:",
+    "retry-model-node-not-turn:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under a fixed-compute rule, a candidate raising validation q 0.8453 to 0.8599 was rejected at 1.0543x runtime vs a 1.05x limit; a second at 0.9677x raised validation +0.0146 and sealed holdout 0.7733 to 0.7899 (+0.0166).",
+   "quote": "It ran at **0.9677×** the baseline's pooled runtime (every replicate at most 1.014× against a 1.02× limit, so this is parity, not a speedup).",
+   "limits": "one capsule (Leduc CFR+ solver); \"Each one is narrow\"; one machine and one model route; not independently reproduced.",
+   "candidates": [
+    "strip-rejected-calls-before-replay:",
+    "context-pressure-on-effective-limit:",
+    "clustered-standard-errors:",
+    "suffix-cache-reuse-throughput-drop:",
+    "frozen-harness-selection-set-gain:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An evolved system prompt for Claude Haiku 4.5 raised solve rate on 20 training bugs from about 55% to 92%, and on 9 held-out bugs (3 runs each) from 65% to 85%; about half the training lift transferred.",
+   "quote": "On 9 held-out bugs it had never seen, run three times each, it went from 65% to 85%. About half of the training lift transferred.",
+   "limits": "20 training and 9 held-out bugs; one model; earlier Python version of Hone; write-up not in repo; not independently reproduced.",
+   "candidates": [
+    "prompt-lift-shrank-on-unseen-bugs:",
+    "intent-tester-raised-skill-pass:",
+    "evolved-skill-claimed-gains:",
+    "regularized-search-gains-other-domains:",
+    "evolved-context-skill-raised-held-out-accuracy:"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recursive self-improvement campaigns on a 21-capsule cohort could not show transfer since promotion was scored on training cases; a retrospective check kept about 93% of an in-sample gain on 20 unseen cases, another was unresolved.",
+   "quote": "There is no result yet showing that a self-improved optimizer does better on unseen tasks.",
+   "limits": "retrospective check on one task with 20 cases; second task inconclusive; one machine and one model route.",
+   "candidates": [
+    "transfer-one-directional:",
+    "self-improvement-gain-tracks-base-model:",
+    "flat-curve-is-not-convergence:",
+    "spec-driven-cost-unproven-gain:",
+    "lesson-states-the-class-not-the-case:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose the holdout split by ranking units on a hash of campaign identity, capsule digest and unit content, never from observed candidate scores, so selection cannot leak into the holdout.",
+   "quote": "/** Derived from the unit evaluator contract, never from observed candidate scores. */",
+   "limits": null,
+   "candidates": [
+    "writable-roots-in-candidate-identity:",
+    "match-identity-terms-by-digest:",
+    "proposer-sees-train-scores-only:",
+    "bind-frozen-harness-to-hashes:",
+    "derive-variant-then-unit-diff:"
+   ]
+  }
+ ],
+ "none_reason": null
+}

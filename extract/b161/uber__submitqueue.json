@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/uber__submitqueue.md",
+ "in_scope": true,
+ "summary": "Repo study of Uber's SubmitQueue merge queue, focused on its autoreview skill: planner, parallel lens reviewer subagents and a rechecking consolidator fed by a deterministic scope/smell script.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run code review as planner, one parallel lens subagent per assignment, then consolidator; the parent only relays outputs verbatim and gives subagents nothing from the conversation that wrote the change.",
+   "quote": "Every subagent is a general-purpose subagent on the inherited model, run in the foreground. Give each one only what its prompt below names: nothing from the conversation that wrote the change.",
+   "limits": null,
+   "candidates": [
+    "subagent-preview-degrades-to-tree:",
+    "self-contained-subagent-brief:",
+    "share-full-traces-between-agents:",
+    "transcript-as-file-for-worker:",
+    "single-writer-agents:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The consolidator reopens every cited path:line and confirms the causal claim before admitting a reviewer finding; unopened findings are dropped, and each is logged as admitted, merged or dropped.",
+   "quote": "A finding you did not open is dropped, not admitted on the reviewer's word.",
+   "limits": null,
+   "candidates": [
+    "quote-near-cited-line:",
+    "rule-precheck-review-findings:",
+    "statement-dispositions-partition:",
+    "one-finding-schema:",
+    "raw-findings-kept-before-grouping:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count review coverage instead of judging it: each assigned file is Read, Partial or Unread; a skimmed file is Partial; coverage is complete only with zero Partial, Unread or missing, reported separately from the verdict.",
+   "quote": "Do not reclassify a partial read as complete because the unread part looks minor; list it under Not reviewed instead.",
+   "limits": null,
+   "candidates": [
+    "resolve-only-on-complete-new-run:",
+    "review-verdict-as-draft-file:",
+    "eval-gate-unmeasurable-exit:",
+    "incomplete-candidate-blocks-batch:",
+    "unread-citations-cut-to-zero:"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic script greps added diff lines for candidate smells (sleep in tests, error-string asserts, internal names) and forwards them; reviewers must confirm or drop each, since a smell is not a finding.",
+   "quote": "Confirm or drop every candidate smell the prompt forwards. A smell is not a finding until the code supports it.",
+   "limits": null,
+   "candidates": [
+    "refuse-sessions-with-secret-findings:",
+    "quote-near-cited-line:",
+    "merge-readiness-reviewer-crawled:",
+    "diff-text-is-never-evidence:",
+    "skill-file-smells-persist:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Split review work so each reviewer can read its files completely: split groups above 15 files or about 1,200 changed lines, aim for at most 12 assignments, never drop a file; lenses run one at a time (unmeasured).",
+   "quote": "- Aim for at most 12 assignments. Past that, raise the group size; never drop a file.",
+   "limits": null,
+   "candidates": [
+    "lenses-stand-down-for-scanners:",
+    "reviewed-paths-coverage-record:",
+    "read-once-cache-with-diffs:",
+    "scope-model-reviewer-to-narrow-checks:",
+    "glob-table-review-dispatch:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reviewer findings require reachable material impact with a trace and smallest fix; added surface the stated intent does not need counts as material, and the fix is to delete it (unmeasured).",
+   "quote": "Say what breaks if it is deleted; if nothing does, the fix is to delete it.",
+   "limits": null,
+   "candidates": [
+    "simplification-review-pass:",
+    "re-review-findings-need-disposition:",
+    "adversarial-review-prompt-blocks:",
+    "bounded-repair-prompt-false-positives-left:",
+    "rereview-fix-rounds-as-claims:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep one source of truth for agent instructions (AGENTS.md canonical, CLAUDE.md a copy not read separately), and run review checks against a detached tree exactly matching the target so local edits do not skew them (unmeasured).",
+   "quote": "Checks and reading run against a tree that is exactly the reviewed target, so local edits never block or skew them.",
+   "limits": null,
+   "candidates": [
+    "parallel-tasks-collide-in-shared-files:",
+    "eval-copies-outside-memory-folders:",
+    "generate-host-adapters-from-neutral-source:",
+    "split-review-bots-by-focus:",
+    "single-writer-agents:"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent instruction file doubles as the human contributor guide: CONTRIBUTING points people to AGENTS.md as the Architecture Guide for layout, conventions and style (unmeasured).",
+   "quote": "2. Review the [Architecture Guide](AGENTS.md) to understand project layout, conventions, and code style.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-imports-one-source:",
+    "human-only-precedent-log:",
+    "agents-add-more-test-doubles:",
+    "capped-workspace-map:",
+    "removed-line-left-agents-guessing:"
+   ]
+  }
+ ],
+ "none_reason": null
+}
