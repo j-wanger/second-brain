@@ -232,3 +232,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b145: third line from the AgentCompass repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
+- 2026-11-18 f-b145: open-compass__AgentCompass line removed (verifier b145, log 19581): the judge-failure-is-FATAL rule is already in the first AgentCompass line, and a grade for incomplete or refused answers labels invalid answers, not an unsettled case

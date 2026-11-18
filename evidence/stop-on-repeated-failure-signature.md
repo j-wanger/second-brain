@@ -11,10 +11,10 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - notes/items/gh-nicobailon-pi-subagents.md: the watchdog declares a stalemate after three identical warnings in a row and ends the turn
 - notes/items/arxiv-org-abs-2402-13521.md: the repair loop stops when the same failing test set repeats twice, with a cap of 5 tries; no blocked report
 - sources/repos/AlexITC__expense-tracker.md: extraction retry injects the failure as a correction section, at most 3 attempts, and stops early when the same failure repeats; it keeps the best result rather than reporting blocked
-- sources/repos/nicobailon__pi-subagents.md: watchdog stalemateRepeats 3
 - sources/repos/nju-websoft__PairCoder.md: static-analysis fix loop stops on a repeated error; no blocked report
 - sources/repos/osf__tgen-e3jy6.md: TGen archive main.py: test memory per round; the same failing cases for MEM_MATCH_LIMIT = 2 rounds ends the loop as AI FAILED RESOLUTION
 - sources/repos/owainlewis__machinist.md: Machinist agent.py iterate(): at most three repair passes; a pass that leaves the head unchanged while the same CI checks still fail ends the run as blocked
+- sources/repos/navels__neal.md: stops after 3 blocking rounds
 
 ## History
 - 2026-11-16 b14: created from Taskmaster
@@ -25,3 +25,5 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - 2026-11-18 b144: Sources line from the PairCoder repo
 - 2026-11-18 b148: Sources line from the TGen OSF archive
 - 2026-11-18 b148: Sources line from the Machinist repo study
+- 2026-11-18 f-b144: nicobailon__pi-subagents line removed (verifier b144, log 19445): the note line already records the watchdog's stalemate after three identical warnings; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-18 f-b143: Sources line from the neal repo study, moved from the dropped rival reopened-finding-blocks-run (verifier b143, log 19406); statement unchanged

@@ -1,13 +1,14 @@
 ---
-name: The model cannot mark a user-verified step done itself
+name: Subagents cannot mark workflow steps done
 kind: technique
 attached_to:
   - {to: independent-verifier, as: technique}
 ---
-Mark workflow steps done with echo sentinels; put the user-verification sentinel behind a permission prompt so only the user can confirm it, and block subagents from emitting any sentinel or advancing workflow state.
+When workflow steps are marked done with sentinels, a hook blocks subagents from emitting any sentinel or advancing workflow state; only the main conversation marks steps.
 
 ## Sources
-- sources/repos/nirecom__agents.md: settings.json ask rule, hooks/block-subagent-sentinels.js (unmeasured)
+- sources/repos/nirecom__agents.md: hooks/block-subagent-sentinels.js (unmeasured)
 
 ## History
 - 2026-11-18 b144: created from the nirecom/agents repo
+- 2026-11-18 f-b144: cut to the subagent sentinel block (verifier b144, log 19461): the user-verification sentinel behind an ask dialog is already held from this repository on commit-blocked-until-steps-settled

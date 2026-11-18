@@ -96,7 +96,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/humanlayer__12-factor-agents.md: second study: the workshop loop runs low-risk tools inline but returns the thread for approval when the model picks divide, resuming by webhook (unmeasured)
 - sources/repos/jkeskikangas__pi-verified-goal.md: the repo study: the objective, verify command and audit settings are set only by the user's goal command and stored in the session, out of reach of the agent's tools and files (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: when an environment variable set the session, agents chose their own session and escaped the gate; session identity now comes from the harness, so a subagent keeps its own gate (observed, unmeasured)
-- sources/repos/nizos__tdd-guard.md: docs/enforcement.md tells users to deny unapproved shell write commands, which skip the edit hook, and to deny reads of the guard's own state folder (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: contributor rules put network, filesystem, resource and secret boundaries in the runtime or environment, not prompts, and keep the harness toolchain off the agent's PATH (unmeasured)
 - sources/repos/openai__openai-agents-python.md: choosing which tools an agent sees cannot authorize a model-chosen argument or resource; enforce that inside the tool or with tool guardrails and approvals (unmeasured)
 - sources/repos/openqodex__openqodex.md: the calling agent's skill only tells it never to set the skip switch, which belongs to the developer, so that switch is held by an instruction (the case to avoid, unmeasured)
@@ -273,3 +272,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
+- 2026-11-18 f-b144: nizos__tdd-guard line removed (verifier b144, log 19496): the earlier TDD Guard note line already records the shell-write bypass, as the case to avoid; a paper and its own repo, or a second study of one repository, is not a second source

@@ -3,6 +3,7 @@ name: One description change got weaker models to open a skill
 kind: finding
 attached_to:
   - {to: small-always-loaded-layer, as: evidence+}
+  - {to: small-always-loaded-layer, as: evidence-}
 ---
 Two weaker models rarely opened a skill; one change to its description raised runs passed from 78% to 98% and from 85% to 100%, while two models already at 100% stayed there, over 924 sessions costing $2.68.
 
@@ -11,3 +12,4 @@ Two weaker models rarely opened a skill; one change to its description raised ru
 
 ## History
 - 2026-11-18 b144: created from the skill-diet repo
+- 2026-11-18 f-b144: also attached as evidence- to small-always-loaded-layer (verifier b144, log 19452): weaker models rarely fetched the on-request skill until the description changed, the idea's own failure condition

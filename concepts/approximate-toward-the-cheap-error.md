@@ -57,3 +57,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-18 b141: unclear-criteria-pass-in-violation-rubric (technique) attached from the AgentRx repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+- 2026-11-18 f-b144: nirecom__agents line removed (verifier b144, log 19462): the declared-identity binding rule is stored as the technique bind-findings-only-on-declared-identity on this idea; one item may not be both

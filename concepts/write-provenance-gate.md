@@ -37,7 +37,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/mandel-macaque__memento.md: a model-written session summary is kept only after the user answers yes; a rejection asks for guidance and regenerates it (unmeasured)
 - sources/repos/mem0ai__mem0.md: a coding-agent plugin's shared project memory saves only changes the user accepted or the agent completed, and treats subagent replies as supporting evidence, not decisions (unmeasured)
 - sources/repos/openai__openai-agents-python.md: memory consolidation weights user messages, explicit user adoption and validation evidence over assistant-authored recommendations, aims to reduce future user steering, and keeps the source's searchable wording (unmeasured)
-- sources/repos/mem0ai__mem0.md: the default extractor writes facts from assistant messages (recommendations, plans) into memory, excluding only vague characterizations the user has not confirmed (the case to avoid, unmeasured)
+- sources/repos/mem0ai__mem0.md: the default extractor writes facts from assistant messages (recommendations, plans) into memory, excluding vague characterizations and acknowledgments (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -74,3 +74,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-18 f-b140: verifier b140 (missed, log 19159): Implementations line from the Mem0 repo study, the case to avoid; statement unchanged
 - 2026-11-18 f-b142: actor-kind-on-every-action (technique) moved to the new idea record-actor-of-every-action, with an overlaps relation (verifier b142, log 19320); statement unchanged
 - 2026-11-18 b147: least-trusted-origin-wins and recalled-memory-never-re-extracted (techniques) attached from the OpenClaw repo study; statement unchanged
+- 2026-11-18 f-fix-b143: mem0 case-to-avoid line corrected: the exclusions are vague characterizations and acknowledgments, so 'only' was unsupported (verifier fix-b143, log 19694); statement unchanged

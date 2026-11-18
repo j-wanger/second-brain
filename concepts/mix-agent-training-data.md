@@ -13,7 +13,6 @@ When fine-tuning a model for agent work, mix trajectories from many datasets rat
 ## Implementations
 - notes/items/arxiv-org-abs-2510-24702.md: Agent Data Protocol converts 13 datasets once into one schema and then once per harness (OpenHands, SWE-agent, AgentLab) for fine-tuning
 - notes/items/arxiv-org-abs-2510-24702.md: its successor format records numbered steps with source, message, reasoning, tool calls with ids, observations linked by source_call_id and per-step token and cost metrics, forbidding extra fields
-- sources/repos/neulab__agent-data-protocol.md: the repo pipeline keeps all dataset-specific normalization on the input side; per-agent converters out stay generic, with no dataset-local output converters
 - sources/repos/neulab__agent-data-protocol.md: conversion keeps failures, repeated actions, rewards and terminal states, and fills per-instance tool lists only when the source states them (unmeasured)
 - bound: notes/items/arxiv-org-abs-2510-24702.md: the format saving comes from many datasets times many harnesses; with one producer and one consumer a middle format only adds a hop
 
@@ -22,3 +21,4 @@ When fine-tuning a model for agent work, mix trajectories from many datasets rat
 - 2026-11-17 f-b76: unified-trajectories-finetune-gain detached and dropped (verifier b76, log 11707); statement unchanged
 - 2026-11-17 f-b100: reasoning-sft-lost-tool-calling dropped (verifier b100, log 14477); statement unchanged
 - 2026-11-18 b144: refined with the Agent Data Protocol repo; statement unchanged
+- 2026-11-18 f-b144: neulab__agent-data-protocol line removed (verifier b144, log 19419): the paper-note line already holds ADP's converter-in, converter-out design; a paper and its own repo, or a second study of one repository, is not a second source

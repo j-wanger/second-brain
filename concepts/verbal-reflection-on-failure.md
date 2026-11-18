@@ -71,3 +71,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-18 b141: failure-first-patch-merge (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b144: refined with the Reflexion repo; reflexion-react-hotpotqa-34-to-53 and reflexion-beat-last-trial-feedback (evidence+) attached; statement unchanged
 - 2026-11-18 b150: refined with the Qodo Cover repo study; statement unchanged
+- 2026-11-18 f-b144: noahshinn__reflexion line removed (verifier b144, log 19503): the b1 Reflexion paper line already holds this diagnosis from the same system; a paper and its own repo, or a second study of one repository, is not a second source

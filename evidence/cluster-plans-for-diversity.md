@@ -8,8 +8,8 @@ Sample many natural-language plans at nonzero temperature, embed them, cluster w
 
 ## Sources
 - notes/items/arxiv-org-abs-2409-05001.md: Sec 3.2; not ablated against asking for three different plans in one prompt
-- sources/repos/nju-websoft__PairCoder.md: generate_possible_solutions.py; num_clusters 3, max_plan_attempts 3
 
 ## History
 - 2026-11-16 b49: created from PairCoder
 - 2026-11-18 b144: Sources line from the PairCoder repo
+- 2026-11-18 f-b144: nju-websoft__PairCoder line removed (verifier b144, log 19500): the PairCoder paper line already sources this clustering step; a paper and its own repo, or a second study of one repository, is not a second source

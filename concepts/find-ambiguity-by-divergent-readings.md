@@ -27,7 +27,6 @@ Applied to finding the gap: produce several independent readings of the task, su
 - bound: notes/items/arxiv-org-abs-2404-10100.md: pruning candidates hard on one answer lets a single wrong answer delete every correct candidate; rank them instead (unmeasured)
 - notes/items/arxiv-org-abs-2601-20789.md: an independent agent given only a brief could rebuild a known reference patch, and line recall against it would score whether the brief carries enough intent (inferred, untested)
 - notes/items/arxiv-org-abs-2603-17150.md: a prompt-only form: one designer lists points where two reasonable implementations would differ, with no independent readings (the case to avoid; inferred, the paper gives no evidence)
-- sources/repos/msv-lab__SpecFix.md: the SpecFix toolkit clusters candidate programs by behaviour and repairs the requirement, not the code, when they disagree
 
 ## History
 - 2026-11-16 b26: created from SpecFix; child of ask-before-acting-when-ambiguous (detection of the specific unknown before asking)
@@ -41,3 +40,4 @@ Applied to finding the gap: produce several independent readings of the task, su
 - 2026-11-17 b79: rated-ambiguity-did-not-predict-accuracy (evidence+) attached from the business-requirements oracle pilot; statement unchanged
 - 2026-11-17 f-b79: Intent Formalization line recast as the case to avoid (verifier b79, log 12147): a prompt-only list from one designer drops the independent readings; statement unchanged
 - 2026-11-18 b143: refined with the SpecFix repo study; statement unchanged
+- 2026-11-18 f-b143: msv-lab__SpecFix line removed (verifier b143, log 19339): the same repository's same claim is already cited on this item (gh-msv-lab-specfix)

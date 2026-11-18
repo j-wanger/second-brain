@@ -8,8 +8,8 @@ Build the edit judge's prompt from fixed sections (rules, file-type rules, the e
 
 ## Sources
 - notes/items/gh-nizos-tdd-guard.md: src/validation/context/context.ts and validator.ts; no accuracy numbers for the judge, each call up to 60 s
-- sources/repos/nizos__tdd-guard.md: src/validation/context/context.ts section list
 
 ## History
 - 2026-11-16 b53: created from TDD Guard
 - 2026-11-18 b144: Sources line from the TDD Guard repo
+- 2026-11-18 f-b144: nizos__tdd-guard line removed (verifier b144, log 19489): the b53 TDD Guard note line already cites context.ts; a paper and its own repo, or a second study of one repository, is not a second source

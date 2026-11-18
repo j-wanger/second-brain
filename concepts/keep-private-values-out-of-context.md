@@ -125,3 +125,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 b144: refined with the nono repo; credentials-held-by-proxy is at its body cap; statement unchanged
 - 2026-11-18 b149: refined with the pi pod repo study; statement unchanged
+- 2026-11-18 f-b144: nolabs-ai__nono line removed (verifier b144, log 19510): the b63 nono note line already holds the proxy swapping a placeholder for the real key; a paper and its own repo, or a second study of one repository, is not a second source

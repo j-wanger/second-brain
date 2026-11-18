@@ -11,7 +11,6 @@ Before grading, revert any test files the patch touched; then zero the task if a
 - notes/items/gh-microsoft-debug-gym.md: debug-gym checks test files out fresh, applies hidden tests, runs, checks out again
 - notes/items/gh-microsoft-debug-gym.md: swe_smith.py scores fail-to-pass passes, zero if any pass-to-pass broke; a missing one is an error
 - notes/items/gh-multi-swe-bench-multi-swe-bench.md: stored base and test-patch logs are reused, and a patch resolves only if every stored p2p, f2p, s2p and n2p test lands in its bucket again
-- sources/repos/multi-swe-bench__multi-swe-bench.md: gen_report.py resolves a patch only if every stored p2p, f2p, s2p and n2p test lands in the same bucket again
 
 ## History
 - 2026-11-16 b21: created from SWE-sweep
@@ -21,3 +20,4 @@ Before grading, revert any test files the patch touched; then zero the task if a
 - 2026-11-17 b125: Sources line added from the SWE-sweep repo study
 - 2026-11-17 f-b125: verifier b125 (log 17336): SWE-sweep repo Sources line removed; the SWE-sweep note line already cites swesweep_grade.py and scoring.py
 - 2026-11-18 b143: Sources line from the Multi-SWE-bench repo study
+- 2026-11-18 f-b143: multi-swe-bench__multi-swe-bench line removed (verifier b143, log 19350): the same repository's same claim is already cited on this item (gh-multi-swe-bench-multi-swe-bench)

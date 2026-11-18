@@ -8,8 +8,8 @@ Install a reporter plugin per test framework that writes structured JSON results
 
 ## Sources
 - notes/items/gh-nizos-tdd-guard.md: reporters/ and src/storage/FileStorage.ts; the guard never runs tests itself
-- sources/repos/nizos__tdd-guard.md: reporters per framework; with no captured output the judge is told tests must run first
 
 ## History
 - 2026-11-16 b53: created from TDD Guard
 - 2026-11-18 b144: Sources line from the TDD Guard repo
+- 2026-11-18 f-b144: nizos__tdd-guard line removed (verifier b144, log 19494): the b53 note line already cites the reporters; a paper and its own repo, or a second study of one repository, is not a second source

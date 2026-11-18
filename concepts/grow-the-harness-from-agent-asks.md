@@ -23,7 +23,6 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - sources/repos/THU-Agent__continual-harness-evolution.md: a harness spec says start minimal and add components only when needed (unmeasured)
 - sources/repos/Tencent__SkillHone.md: an agent hitting a reproducible skill defect must stop and file an issue with a regression test (unmeasured)
 - sources/repos/arisvas4__codified-context-infrastructure.md: context docs are written when an agent makes a mistake or a context search comes back empty, and a specialist agent is added when a domain keeps failing the same way (unmeasured)
-- sources/repos/open-inspect__background-agents.md: the platform's stated aim is that its agent is never limited by missing context or tools, only by model intelligence, so it can prove its work as an engineer would (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's verification-harness post; no idea held that a harness is grown from the agent's own asks
@@ -37,3 +36,4 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
 - 2026-11-17 b115: refined with the Codified Context companion repo; statement unchanged
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
+- 2026-11-18 f-b146: open-inspect__background-agents line removed (verifier b146, log 19596): the source states the opposite stance (give the agent everything up front), with no asks and no incremental building; no idea holds 'prove work with an engineer's tools'

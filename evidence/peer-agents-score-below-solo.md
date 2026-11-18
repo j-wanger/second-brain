@@ -9,7 +9,6 @@ Leading models scored about 25% when two agents split overlapping features, abou
 ## Sources
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench sections 4-6, 652 tasks; the gap was largest at middle difficulty; the agent-count sweep used 46 tasks only
 - notes/items/gh-cooperbench-cooperbench.md: the repo README restates the headline: two cooperating agents score about half of one agent on the same workload
-- sources/repos/narumiruna__pi-extensions.md: the repo's evidence catalog restates CooperBench (GPT-5 48% solo against 28% with two agents); secondhand
 
 ## History
 - 2026-11-16 b13: created from CooperBench
@@ -17,3 +16,4 @@ Leading models scored about 25% when two agents split overlapping features, abou
 - 2026-11-17 b120: Sources line from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16784): CooperBench repo Sources line removed; notes/items/gh-cooperbench-cooperbench.md already cites the same README headline
 - 2026-11-18 b143: Sources line from the pi-extensions repo study
+- 2026-11-18 f-b143: narumiruna__pi-extensions line removed (verifier b143, log 19385): a third-party catalog restating the CooperBench result already sourced from its paper and repo adds no independent observation

@@ -18,3 +18,7 @@ When people and agents act on shared state, record the actor kind (person, agent
 ## History
 - 2026-11-18 f-b142: created from the hunk repo study (verifier b142, log 19320): the b142 resolver's store_gap said write-provenance-gate covers memory entries and no idea states recording the actor of every action on shared state, so the outcome is new; actor-kind-on-every-action (technique) moved here from write-provenance-gate
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+
+## History
+- 2026-11-18 f-b142: created from the hunk repo study (verifier b142, log 19320): the b142 resolver's store_gap said write-provenance-gate covers memory entries and no idea states recording the actor of every action on shared state, so the outcome is new; actor-kind-on-every-action (technique) moved here from write-provenance-gate
+- 2026-11-18 f-fix-b143: sources/repos/modem-dev__hunk.md line removed (verifier fix-b143, log 19715): the quoted rationale is inside note item 9, already stored as the technique actor-kind-on-every-action; one item may not be both
