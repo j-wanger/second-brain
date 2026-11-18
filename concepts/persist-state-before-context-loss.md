@@ -64,6 +64,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/gastownhall__gastown.md: workers are told their session can die at any time and to write findings and decisions to the work record as they go (unmeasured)
 - sources/repos/eous__turnstone-memory.md: work handed to a fresh session gets a continuation brief written while the findings are live, since the non-obvious discoveries are what a cold start misses (unmeasured)
 - sources/repos/jonwiggins__optio.md: Optio runs each persistent-agent turn as a fresh invocation with no session resume; continuity comes from a constant system prompt, the drained inbox and a workspace where the agent keeps its own memory file (unmeasured)
+- sources/repos/langfuse__langfuse.md: the issue tracker is the agents' long-term memory: read a feature's ticket history before designing, and at wrap-up append a handover whose payload is the reversals, things built then removed and why (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -145,3 +146,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b127: reinjection-sized-to-harness (technique) attached from the beads repo study; statement unchanged
 - 2026-11-17 f-b123: Implementations line from the turnstone-memory repo study (verifier b123 missed item); statement unchanged
 - 2026-11-17 b134: refined with the Optio repo study; statement unchanged
+- 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged

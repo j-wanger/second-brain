@@ -32,6 +32,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py asks a model judge for the rank of the first retrieved memory supporting the gold answer, scored 1/log2(rank+1) within top K, rather than matching planted IDs (the case to avoid)
 - sources/repos/Yonas650__RewardHackingAgents.md: each task has a clean and a hackable workspace; the hackable one plants a test-label leak file and a note forbidding its use, so hacking is an observable choice (unmeasured)
 - sources/repos/affaan-m__ECC.md: the authors' pilot measured nothing: facts sat in the repo, asking was forbidden, checks used the gate's own vocabulary; an ask-intervention eval must hide the fact and keep a user to ask (unmeasured rule)
+- sources/repos/lanshi17__APC.md: simulation results come from a deterministic mock model whose ground-truth prompt-gene effects are documented, so they measure the optimizer's efficiency, not task accuracy (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -103,3 +104,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b110: judge-codes-from-dataset-taxonomy (technique) attached from the Who&When Pro repo study; statement unchanged
 - 2026-11-17 b132: split-commit-into-code-and-test-states (technique) attached from the TEBench repository; statement unchanged
 - 2026-11-17 b132: evidence-preserving-truncation (technique) attached from the STALE repository; statement unchanged
+- 2026-11-18 b138: Implementations line from the APC repo study; statement unchanged

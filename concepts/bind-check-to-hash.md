@@ -63,6 +63,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/invariantlabs-ai__mcp-injection-experiments.md: a server shows a benign tool description on first load, leaves a marker file and serves a malicious one on later loads, so a one-time approval covers a version no longer running (demo, the case to avoid)
 - sources/repos/jeduden__mdsmith.md: a merge gate ends with a high-effort automated review in fix mode; if it changes any file, the branch is not ready and goes back through CI and review (unmeasured)
 - sources/repos/jsdom__jsdom.md: jsdom's WPT-roll skill tells agents to tie reported results to the exact configuration tested, since earlier successful runs do not validate a later expectation rewrite (unmeasured)
+- sources/repos/lloydjf__ratchet.md: before any merge, the commits between main and a self-edit are listed, and the merge is refused if any belongs to another edit that is held or still being judged (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -158,3 +159,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 b134: refined with the jsdom repo study; statement unchanged
+- 2026-11-18 b138: Implementations line from the Ratchet repo study; statement unchanged

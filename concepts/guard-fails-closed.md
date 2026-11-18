@@ -103,6 +103,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/google-gemini__gemini-cli.md: Gemini CLI's per-prompt policy enforcer returns ALLOW when no content generator is configured (the case to avoid)
 - sources/repos/hamelsmu__claude-review-loop.md: an ERR trap approves exit on any hook error, and a second missing review approves exit, so a broken reviewer ends the session unreviewed (the case to avoid)
 - sources/repos/kbwo__ccmanager.md: the repo study's auto-approval helper returns permission-needed on a timeout, a non-zero exit or unparseable output, and any user keypress cancels a pending approval (unmeasured)
+- sources/repos/lemonadesaltbagel__veil.md: repo study: a redaction error returns HTTP 502 and the raw request is never forwarded; error logs carry only code locations, since messages may hold data (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -306,3 +307,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 b134: refined with the CCManager repo study; statement unchanged
+- 2026-11-18 b138: Implementations line from the veil repo study; statement unchanged
