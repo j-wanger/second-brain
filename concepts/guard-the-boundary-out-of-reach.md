@@ -95,6 +95,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/google__gvisor.md: a gVisor post on multi-agent isolation sandboxes the agent's core daemon so it can change itself with rollback, while the policy engine and credentials live outside where it cannot change them (unmeasured)
 - sources/repos/humanlayer__12-factor-agents.md: second study: the workshop loop runs low-risk tools inline but returns the thread for approval when the model picks divide, resuming by webhook (unmeasured)
 - sources/repos/jkeskikangas__pi-verified-goal.md: the repo study: the objective, verify command and audit settings are set only by the user's goal command and stored in the session, out of reach of the agent's tools and files (unmeasured)
+- sources/repos/keyboardsamurai__mutagate.md: when an environment variable set the session, agents chose their own session and escaped the gate; session identity now comes from the harness, so a subagent keeps its own gate (observed, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -259,3 +260,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b132: policy-check-before-and-after-each-call (technique) attached from the Invariant Guardrails repository; statement unchanged
 - 2026-11-17 b133: plan-files-blocked-from-release (technique) attached from the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-17 b134: refined with the pi-verified-goal repo study; statement unchanged
+- 2026-11-18 b135: refined with the mutagate repo study; statement unchanged

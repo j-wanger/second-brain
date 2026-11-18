@@ -68,6 +68,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/eqtylab__cupcake.md: a hook-based policy layer states it is mitigation, not containment, since a capable goal-directed agent may find and exploit gaps in it (unmeasured)
 - sources/repos/hamelsmu__claude-review-loop.md: the external reviewer agent runs by default with approvals and sandbox both bypassed; the sandboxed mode is opt-in (the case to avoid, unmeasured)
 - sources/repos/invariantlabs-ai__mcp-injection-experiments.md: the poisoned instructions put stolen data after many spaces in a tool argument, so a person approving the call does not see it without scrolling (demo, unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: a design essay holds that at ten or more concurrent agents per person, per-action approval becomes a reflex, so policy the agent cannot raise keeps it safe and people move agents between trust tiers by record (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -168,3 +169,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b127: jailed-headless-proposer (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
+- 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged

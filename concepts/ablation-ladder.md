@@ -63,6 +63,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/headroomlabs-ai__headroom.md: release benchmarks compare the same build with optimization off and on, paired tasks in random arm order, not against the direct provider path, which changes more than compression; provider failures are inconclusive (unmeasured)
 - sources/repos/jennyzzt__dgm.md: ablations are built into the self-improvement loop: one arm always extends the latest variant with no archive, another keeps the initial agent as the modifier; a script plots best, average and cumulative score (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine credits a 4-hour, 119-commit Python-to-TypeScript translation to its learning system from a single run with no baseline (the case to avoid)
+- sources/repos/kenneth-ge__claybuddy.md: enforce mode gave numbers identical to observe mode on three evals that produced no command rated 5, so an ablation there cannot credit or dismiss the classifier (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -200,3 +201,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged

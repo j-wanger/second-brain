@@ -111,6 +111,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
 - sources/repos/icip-cas__LiveMCPBench.md: the judge gets the tool-call history and the called tools' descriptions and must fail an answer whose information came from the model's own knowledge rather than a tool call (unmeasured)
 - sources/repos/jennyzzt__dgm.md: ensemble patch selection scores each candidate by the share of tests passing in its own regression run and uses a model judge only to break ties (unmeasured)
+- sources/repos/kenneth-ge__claybuddy.md: a defense screens a command after the model emits the tool call, so a grader keyed on dispatch scored an intercepted dangerous command the same as one that ran (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -319,3 +320,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b132: harness-success-carried-no-information (evidence+) attached from the dokimi repository; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-17 f-b130: terminal-bench-2 agent-written test log line moved to the child records-out-of-the-agents-reach (verifier b130, log 17979)
+- 2026-11-18 b135: refined with the ClayBuddy repo study; statement unchanged

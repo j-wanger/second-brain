@@ -28,6 +28,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - sources/repos/R-Suresh__ToolChoiceConfusion.md: names tool choice confusion, causally unnecessary tools distracting an agent; the README claims a larger menu can raise wrong-tool calls, premature actions and tokens (unmeasured; the repo's own tables show premature calls near zero in every arm)
 - sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: 50+ tool-server tools burn context and confuse agents (unmeasured)
+- sources/repos/kirodotdev__KiroCrew.md: a conductor that only analyzes, dispatches and organizes mounts only the platform's own servers and named skills; every new server or skill goes to workers (a design decision, unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -48,3 +49,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 f-b103: ToolChoiceConfusion line marked as the README's unmeasured claim (verifier b103, log 14857): the repo's tables show premature calls near zero in every arm
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b125: dom-only-browser-tester (technique) attached from the WebTestBench repo study; statement unchanged
+- 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
