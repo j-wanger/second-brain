@@ -77,7 +77,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/algorithmicsuperintelligence__openevolve.md: for large codebases, earlier and top programs enter the prompt as compact change descriptions instead of full code (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: a tool result over a per-tool character size is persisted to a file and shown as a preview (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: MCP guidance bounds tool count by context cost, since every schema is paid every turn, and past 30 tools switches to a search and execute pair (unmeasured)
-- sources/repos/benchmark-action__github-action-benchmark.md: a repo-local issues skill pins the repository flag and tells the agent to summarize the relevant JSON fields rather than dump raw output (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's contributor rules say skill text is read in full every run, so length is paid every run and a corner case only when it occurs; leave exotic cases out and delete rather than hedge (unmeasured)
 - bound: sources/repos/ccsnow127__TeSearch.md: a test-generation call asked to cover a module's lines gets the whole module and example suites, never truncated, since a clipped module hides the lines it must cover (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's skill-authoring rules: a 20-35 word description routes, SKILL.md stays under 160 lines since some agents preview 200, and only what the agent cannot derive is written (unmeasured)
@@ -85,6 +84,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/clirimajeti__eslint-pattern-rules.md: a convention as prose in an always-loaded doc is read every session, a lint rule costs nothing until broken; the skill says the larger saving is usually avoided fix rounds, not doc tokens (unmeasured)
 - sources/repos/cmpnd-ai__skilled-proposer.md: a skill's subfolder files are not inlined into a plain model call with no filesystem; the developer passes only the files that apply, since inlining the folder grows every call (unmeasured)
 - sources/repos/disler__claude-code-hooks-mastery.md: a SessionStart hook injects branch, uncommitted-file count and recent issues, with each project context file cut to its first 1000 characters (unmeasured)
+- sources/repos/badlogic__pi-skills.md: a browser screenshot tool always writes the image to a temp file and prints only its path (unmeasured)
+- bound: sources/repos/bmad-code-org__BMAD-METHOD.md: the studies finding context files add cost, not success, measured files that restate the repository, not written context in general (stated limit, second-hand)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -273,3 +274,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b120: small-context-model-profile (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: compaction-as-observer-transcript (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
+- 2026-11-17 f-b115: pi-skills screenshot-to-file line moved here from heavy-artifact-to-file-by-size (verifier b115); statement unchanged
+- 2026-11-17 f-b116: github-action-benchmark summarize-output line removed (verifier b116: it is about presenting results to the user after the raw output is already in context); statement unchanged
+- 2026-11-17 f-b117: cap-blocks-before-summarizer dropped (verifier b117); statement unchanged
+- 2026-11-17 f-b118: context-rot repo README line removed (verifier b118: the b81 note line already holds the same claim); statement unchanged
+- 2026-11-17 f-b117: BMAD stated limit on the context-file studies added as a bound (verifier b117 missed item); statement unchanged

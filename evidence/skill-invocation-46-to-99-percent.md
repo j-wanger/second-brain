@@ -2,7 +2,7 @@
 name: Agents invoked their given skills 46% to 99% of the time
 kind: finding
 attached_to:
-  - {to: small-always-loaded-layer, as: evidence+}
+  - {to: small-always-loaded-layer, as: evidence-}
 ---
 Across model and harness configurations, agents given task skills invoked them in 46% to 99% of runs, and some failed runs did invoke the skill.
 
@@ -11,3 +11,4 @@ Across model and harness configurations, agents given task skills invoked them i
 
 ## History
 - 2026-11-17 b116: created from the SkillsBench repo note
+- 2026-11-17 f-b116: evidence+ changed to evidence- on small-always-loaded-layer (verifier b116: agents skipping given skills in up to 54% of runs is the fetch condition failing)

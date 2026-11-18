@@ -100,6 +100,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/dequelabs__axe-core.md: the agent context file states the most often rejected review mistake as a hard rule and points to mined review feedback, held in the prompt only (the case to avoid, unmeasured)
 - sources/repos/disler__claude-code-hooks-mastery.md: a PostToolUse hook runs ruff on the one edited Python file and returns a block with the first 500 characters of errors; it passes when ruff is missing (unmeasured)
 - sources/repos/e2b-dev__E2B.md: AGENTS.md asks for equal changes to the JS and both Python SDKs and forbids hand edits of synced specs, naming the regeneration command; prose only in this note (unmeasured)
+- sources/repos/blader__taskmaster.md: the stop re-prompt switches its preamble to resolve errors first when the last 40 transcript lines hold a tool error (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -315,3 +316,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b121: Implementations line from the axe-core repo study; statement unchanged
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
 - 2026-11-17 b122: refined with the E2B repo note; statement unchanged
+- 2026-11-17 f-b116: Taskmaster error-preamble line added (verifier b116 missed item); statement unchanged

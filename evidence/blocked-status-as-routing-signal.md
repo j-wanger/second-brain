@@ -1,5 +1,6 @@
 ---
 name: An unattended worker halts as blocked; the orchestrator routes on its status field
+status: dropped
 kind: technique
 attached_to:
   - {to: limits-outside-the-agent, as: technique}
@@ -11,3 +12,4 @@ An unattended build worker halts with status blocked and a stated reason once it
 
 ## History
 - 2026-11-17 b117: created from the BMAD-METHOD repo study
+- 2026-11-17 f-b117: dropped (verifier b117: the 5-iteration cap is already review-rounds-bounded-by-arithmetic from the same BMAD file, and a cap held in the worker's own skill text is the case limits-outside-the-agent warns against)

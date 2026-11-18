@@ -14,3 +14,8 @@ An audit of 1,540 scored questions found 99 score-corrupting answer-key errors, 
 ## History
 - 2026-11-16 b20: created from the LoCoMo audit post
 - 2026-11-17 b121: Sources line from the locomo-audit repo study
+- sources/repos/basicmachines-co__basic-memory.md: cites the same LoCoMo audit secondhand as 156 answer-key errors in 1,540 usable questions, all errors rather than only score-corrupting ones; not re-measured
+
+## History
+- 2026-11-16 b20: created from the LoCoMo audit post
+- 2026-11-17 f-b116: Sources line from the Basic Memory repo, which cites the same audit (verifier b116); statement unchanged

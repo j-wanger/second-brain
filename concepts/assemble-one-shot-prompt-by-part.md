@@ -18,3 +18,8 @@ For a single generation call, build the prompt from separate parts, such as the 
 - 2026-11-17 f-fix-b111: created (verifier fix-b111, logs 16185 and 16186): two fixes logged a store_gap that no idea covers one-shot prompt assembly, which PROCESS makes new; focal-context-by-dependency-analysis restored and truncate-each-prompt-part-from-its-far-end moved here
 - 2026-11-17 b120: refined with the Commit0 repo study; signature-stubs-as-code-context (technique) attached; statement unchanged
 - 2026-11-17 b120: greedy-snippet-fill-by-source-priority (technique) attached from the Continue repo study; statement unchanged
+- sources/repos/ZJU-ACES-ISE__chatunitest-core.md: each test-generation or repair prompt holds the focal context picked by dependency analysis and the test; error lines are added only while they fit what remains under a cap of 2/3 of the model context (unmeasured)
+
+## History
+- 2026-11-17 f-fix-b111: created (verifier fix-b111, logs 16185 and 16186): two fixes logged a store_gap that no idea covers one-shot prompt assembly, which PROCESS makes new; focal-context-by-dependency-analysis restored and truncate-each-prompt-part-from-its-far-end moved here
+- 2026-11-17 f-fix-b115: chatunitest line restated to match the code: error lines fill only what the context and test leave under the cap (verifier fix-b115, log 16635); statement unchanged

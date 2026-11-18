@@ -295,3 +295,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b121: bound line from the pi-mast-steer repo study; statement unchanged
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
 - 2026-11-17 b122: refined with the E2B repo note; statement unchanged
+- 2026-11-17 f-b115: check-resumed-session-artifact moved to agent-writable-state-is-attack-surface (verifier b115); statement unchanged

@@ -189,3 +189,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b119: refined with the test-aware-mutants repo study; statement unchanged
 - 2026-11-17 b120: one-feature-off-ablation (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the locomo-audit repo study; statement unchanged
+- 2026-11-17 f-b116: fork-builder-for-every-condition moved to fork-state-per-stage (verifier b116); statement unchanged

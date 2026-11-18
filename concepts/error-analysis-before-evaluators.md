@@ -35,7 +35,6 @@ Before building evaluators, read real traces, note the first thing that went wro
 - sources/repos/Arize-ai__phoenix.md: Phoenix's error-analysis skill open-codes sampled traces, then axial-codes the notes into narrow one-dimension labels with counts; its anti-patterns list says let observed failures drive evaluators (unmeasured)
 
 - sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: a survey frames agent failures as embedded in long, language-heavy trajectories rather than deterministic code bugs, so reading trajectories is the route to diagnosis and fixes (unmeasured)
-- sources/repos/astral-sh__uv.md: each CI agent step's transcript is kept as an artifact, and a skill forks the root session into a local interactive one for inspection, ignoring subagent copies (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's eval loop reads transcripts, not just grades: several approaches tried means a vague instruction, one misapplied too broad, stalling no default, a helper rewritten each run a script to bundle (unmeasured)
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
@@ -75,3 +74,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 b115: distill-then-analyze-own-transcripts (technique) and transcript-distiller-30x-compression (evidence+) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
+- 2026-11-17 f-b115: uv transcript-retention line removed (verifier b115: keeping transcripts is a precondition for error analysis, not an instance of it); statement unchanged

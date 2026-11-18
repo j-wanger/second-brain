@@ -85,7 +85,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/THU-Agent__continual-harness-evolution.md: harness evolution evolve.py installs a git pre-commit hook that runs the workspace-policy validator on the evolver's commits (unmeasured)
 - sources/repos/Xpropel__Pi-Remote.md: a remote shell on the agent's machine stays off unless a local environment flag enables it, and its working directory must sit inside a session folder or registered project (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: edit scope is enforced in code, not only the prompt: edits outside the marked evolvable regions are reverted, and a child whose markers changed or whose edits were all outside is rejected (unmeasured)
-- sources/repos/championswimmer__pi-subagent-manager.md: the project's own notes say prompt bans on mutation and tool allowlists only mitigate when bash is unrestricted; tool policies are not a sandbox (unmeasured)
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor is told in its prompt not to modify llm_config, since such changes caused broad, hard-to-diagnose regressions; as read, the rule is prompt text (unmeasured)
 - sources/repos/cvikasreddy__reason-less-verify-more-code.md: with policy-permissive write tools, forbidden but well-formed writes leave silent wrong state no tool error or self-report exposes, so policy is checked by code before each write
 - bound: sources/repos/cvikasreddy__reason-less-verify-more-code.md: the README states gates add little where tools already enforce their own preconditions, per a self-enforcing retail domain and BFCL
@@ -242,3 +241,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b120: gates-helped-frontier-model (evidence+) attached from the Reason Less, Verify More code repo; statement unchanged
 - 2026-11-17 b120: pure-predicate-gates-before-tool-calls (technique) attached from the Reason Less, Verify More code repo; statement unchanged
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
+- 2026-11-17 f-b115: revalidate-schema-output-before-write (technique) moved here from answers-code-reads-go-through-typed-tools (verifier b115); statement unchanged
+- 2026-11-17 f-b118: pi-subagent-manager repo line removed (verifier b118: the counted line already lists the same in-process tool-policy case from this repository); statement unchanged

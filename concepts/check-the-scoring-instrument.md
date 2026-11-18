@@ -240,3 +240,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b120: eval-policy-moved-team-score (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: grade-team-by-integrated-patch (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: env-fault-discriminated-models (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 f-b116: runner-defect-faked-false-oracles dropped as a duplicate of harness-defect-and-raw-test-gate (verifier b116); statement unchanged
+- 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark (evidence+) moved here from label-independent-of-compared-systems (verifier b117); statement unchanged
+- 2026-11-17 f-b118: latency-fit-from-one-provider (evidence+) moved here from cost-beside-accuracy (verifier b118); statement unchanged

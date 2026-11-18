@@ -23,3 +23,4 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-17 b109: Sources line from the goose repo study; statement widened to a size threshold and a size or preview
 - 2026-11-17 b118: Sources line from the AHE repo study; statement unchanged
 - 2026-11-17 b122: Sources line from the pi repo note
+- 2026-11-17 f-b118: AHE repo Sources line removed (verifier b118: the THU-Agent line already cites a vendored copy of the same middleware)

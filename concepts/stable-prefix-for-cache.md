@@ -54,3 +54,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b118: refined with the pi-context-prune repo study; statement unchanged
 - 2026-11-17 b122: refined with the pi-cowboy repo note; statement unchanged
+- 2026-11-17 f-b118: pi-context-prune repo line removed (verifier b118: the same rationale from the same repository already sits on keep-loaded-context-small); statement unchanged

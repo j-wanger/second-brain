@@ -1,13 +1,14 @@
 ---
-name: Audits found errors in memory benchmark answer keys
+name: An audit of a memory benchmark corrected some gold answers
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
 ---
-An external audit found 156 answer-key errors in LoCoMo's 1,540 usable questions; a second audit read 20 of 45 questions of another memory set against every gold file and corrected 4 gold answers.
+An audit read 20 of 45 questions of a memory benchmark against every gold file in full and corrected 4 gold answers, mostly over-specified ones.
 
 ## Sources
-- sources/repos/basicmachines-co__basic-memory.md: benchmarks README and the xAFS audit; LoCoMo figure from an external audit, not re-measured
+- sources/repos/basicmachines-co__basic-memory.md: the xAFS audit of 2026-09-03; 20 of 45 questions sampled
 
 ## History
 - 2026-11-17 b116: created from the Basic Memory repo note
+- 2026-11-17 f-b116: narrowed to the in-repo xAFS audit (verifier b116: the LoCoMo audit is already answer-key-errors-cap-the-score, which now carries the Basic Memory line)

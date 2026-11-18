@@ -98,3 +98,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-17 b116: recall-leader-lost-on-answers (evidence+) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b116: synthetic-queries-per-passage (technique) attached from the BEIR repo note; statement unchanged
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
+- 2026-11-17 f-b117: per-attempt-canary-skill-load dropped as a duplicate of activation-code-proves-read (verifier b117); statement unchanged

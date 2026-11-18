@@ -42,6 +42,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/common-pattern__claudeflow.md: the fix-run skill says fix the failure, not the check, and to stop on a setup-step failure; both are text only (the case to avoid, unmeasured)
 - sources/repos/continuedev__continue.md: plan mode excludes the write tools, which hides them from the model entirely and overrides user config (unmeasured)
 - sources/repos/continuedev__continue.md: IDE plan mode filters built-in tools to read-only but passes every MCP tool through, relying on the system prompt to stop writes (the case to avoid, unmeasured)
+- sources/repos/anthropics__oncall-kit.md: the agent's read-only limit (no flag flips, reverts, restarts or retries, even when asked mid-incident, no allowlist) is a standing prompt-file rule; the note shows no permission or tool removal backing it (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -109,3 +110,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b120: refined with the claudeflow repo study; statement unchanged
 - 2026-11-17 b120: refined with the Continue repo study (two lines); statement unchanged
 - 2026-11-17 b120: second Continue line, the MCP pass-through
+- 2026-11-17 f-fix-b115: oncall-kit line restores the note's hedge, the note shows no permission or tool removal backing it (verifier fix-b115, log 16619); statement unchanged
