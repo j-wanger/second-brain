@@ -9,6 +9,7 @@ relations:
   - {to: capture-now-organize-later, type: contrasts, why: forces capture at a fixed point rather than deferring it}
   - {to: knowledge-moves-between-layers, type: supports, why: the saved state is the layer that survives eviction}
   - {to: learn-the-context-policy, type: overlaps, why: "shared: deciding what survives when context must shrink; differs: there the model edits the live context under a learned policy"}
+  - {to: type-memory-by-distortion-tolerance, type: overlaps, why: "shared: what must survive is kept out of the lossy rewrite; differs: that one classifies every item by type with a retention policy per type, this one writes what must be kept to durable storage"}
 ---
 Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.
 
@@ -165,3 +166,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 f-b143: Implementations line from the pi-extensions repo study, moved from check-compaction-summary-for-gaps (verifier b143, log 19392); statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the reviewer-agent repo study
+- 2026-11-18 b154: overlaps relation to type-memory-by-distortion-tolerance (new, partial); statement unchanged

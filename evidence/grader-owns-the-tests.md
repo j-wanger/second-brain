@@ -28,6 +28,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - sources/repos/WenJing95__stale-docs-data.md: the original test files and pytest.ini are put back and a held-out feature test added before scoring
 - sources/repos/amazon-agi__BOBA-bench.md: agent-edited test-like and execution-control files (conftest.py, pytest.ini, sitecustomize.py, *.pth) are restored; gates run as uid 65534 in a disposable copy, re-hashed afterwards
 - sources/repos/safety-research__impossiblebench.md: three access levels (full, read-only, hidden); read-only is enforced by the scorer checking test files out from the base commit before the official patch
+- sources/repos/scaleapi__SWE-bench_Pro-os.md: repo study, V2 test.sh resets every test-code path to HEAD, deletes untracked test files and reverts agent edits under fixtures, mocks and snapshots; unmeasured
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -62,3 +63,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-17 b120: Sources line from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16797): CooperBench repo Sources line removed; notes/items/arxiv-org-abs-2601-13295.md already records that CooperBench strips agent test files before grading
 - 2026-11-18 b153: Sources line from the second ImpossibleBench repo study; statement unchanged
+- 2026-11-18 b154: Sources line from the SWE-bench Pro repo study; statement unchanged

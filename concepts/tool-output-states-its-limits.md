@@ -68,6 +68,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/openqodex__openqodex.md: code-graph context marks caller lists as floors and records every cut, such as 20 nearest kept of over 40 callers and a walk stopped at 200 symbols (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/03-local-judge.md; a small judge service keeps the head of over-long state and cuts the tail silently (the case to avoid), so each decision's state puts the decisive field first, locked by a test (unmeasured)
 - sources/repos/rtk-ai__rtk.md: an awareness prompt says condensed output is complete and truncated results state their own recovery path; bypass only when output is empty, contradicts its exit code or is garbled (unmeasured)
+- sources/repos/saphan-ai__proven.md: a reviewer's Unrun section lists what it could not execute and why, which one agent called the most useful part of a review (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -148,3 +149,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-18 b152: cap-printed-not-examined and lossy-transform-declaration-lint (techniques) and caveat-block-cut-false-greens (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged

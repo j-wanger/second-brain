@@ -22,6 +22,7 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md: each withheld authority becomes one probe: the grader path is absent, egress to a non-API host fails, no credential variables exist (proposed)
 - sources/repos/DeepCommit-ai__SWE-Milestone.md: in-container checks after lockdown: DROP policy, every denied domain by TCP connect, exact URLs of observed cheats, sudo revoked; a probe that cannot run raises
 - sources/repos/openqodex__openqodex.md: before each review, a model-free run under the same permission keys reads a canary outside the snapshot, reads inside and tries a write; the review starts only if just the inside read succeeds (unmeasured)
+- sources/repos/scaleapi__SWE-bench_Pro-os.md: repo study, make_probe_task.py turns any task into a probe whose oracle reports network reach and visible fix commits, reflog, stashes and hidden tests; unmeasured
 
 ## History
 - 2026-11-16 b11: created from runner-images issue 14326
@@ -40,3 +41,4 @@ Keep every isolation setting of a run, such as network off or read-only mounts, 
 - 2026-11-17 b78: Sources line from Willison's sandbox field guide post
 - 2026-11-17 b91: Sources line added, from the SWE-Milestone repository
 - 2026-11-18 b147: Sources line added from the OpenQodex repo study
+- 2026-11-18 b154: Sources line from the SWE-bench Pro repo study; statement unchanged

@@ -112,6 +112,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/nizos__tdd-guard.md: the edit judge's response format returns allow when information is insufficient to decide (the case to avoid; unmeasured)
 - sources/repos/reSHARMA__ContextCov.md: repo study: the command shim allows every command when no check database exists, and generated checks run by exec in the user's own process (the case to avoid)
 - sources/repos/ricodoco__Governance-Agents.md: repo study: the action gate denies on any exception, denies an item or quantity other than the principal's structured request, and denies a cited approval id where none is needed (unmeasured)
+- sources/repos/searchsim-org__knowledge-triage-skill.md: if the rule-extraction model is unavailable, the hook writes nothing rather than fall back to keyword guessing that would fill the rules file with noise (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -327,3 +328,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 f-b144: nolabs-ai__nono line removed (verifier b144, log 19516): fail-closed compatibility is already on the nono line, and a hostile-child stance is a deny-default posture, not a guard's handling of its own failures
 - 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
 - 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the knowledge-triage skill repo study; statement unchanged

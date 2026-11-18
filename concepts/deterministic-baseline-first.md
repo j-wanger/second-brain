@@ -92,6 +92,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/qodo-ai__qodo-cover.md: unit_test_validator.py keeps a generated test only if its run exits 0 and coverage strictly rises, writing the original test file back otherwise
 - bound: sources/repos/razzant__ouroboros.md: BIBLE.md; semantic decisions (what to plan, delegate, conclude) stay with the model, and code that imitates them with keywords, regexes, thresholds or fixed workflows is ruled out (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: an exploring harness replays every saved flow with no model call and spends model budget only on journeys nothing has proved; a drive that saved nothing proved nothing (unmeasured)
+- sources/repos/scanaislop__aislop.md: a code-quality scanner keeps any model out of its runtime path (same code in, same score out) and labels human or model review apart from scanner output (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -313,3 +314,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b152: provision-worktree-on-entry (technique) attached from the Renovate repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: deterministic-replay-cut-tokens and select-only-driver-cheaper (evidence+) attached from the Reticle repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the aislop repo study; statement unchanged

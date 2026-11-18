@@ -80,6 +80,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/proteus-evolve__Proteus.md: Proteus measurement rules: an undefined statistic raises an error or returns a named unavailable state, never a plausible zero; churn is not called quality (unmeasured)
 - sources/repos/reSHARMA__ContextCov.md: repo study: a check whose parser backend is broken is recorded as skipped, never run without input and reported passed
 - sources/repos/reticlehq__reticle.md: repo study: only yes passes and a check that cannot decide returns unknown with its reason; a cheaper change ships only with evidence that verdicts stay correct (unmeasured)
+- sources/repos/saphan-ai__proven.md: asked to critique a proof-carrying reviewer, all 11 agents of one fleet asked for 'could not run' as its own outcome with a reason (opinion survey, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -239,3 +240,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b152: backlog-labels-mostly-low-confidence (evidence+) attached from the Renovate repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: already-true-reported-unknown (technique) and gate-failures-were-harness-artifacts (evidence+) attached from the Reticle repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged

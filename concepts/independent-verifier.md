@@ -98,6 +98,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/pytest-dev__pytest.md: pytest closes purely agent-generated pull requests; a human must have reviewed, understood and owned the change, and agents are credited in Co-authored-by trailers (policy, unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: the reviewer gets only the artifact, never the author's conversation, and counts whatever it cannot understand from the file alone as a defect of the file (unmeasured)
 - sources/repos/rsanayei__Sauron.md: the verifier prompt is made conservative because false awards are worse than false rejections once verdicts become reward signals (unmeasured)
+- sources/repos/saphan-ai__proven.md: a coding-agent fleet's rules: the author never reviews its own change, reviewers start from a fresh context, a reviewer can reject but not approve, and only a human merges (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -320,3 +321,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b152: review-classifier-agreed-with-humans (evidence+) attached from the ReviewBench repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged

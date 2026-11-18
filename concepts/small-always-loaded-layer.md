@@ -108,6 +108,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/python__cpython.md: CPython's AGENTS.md is a pointer to its external AI-tools policy plus five short principles, the first being to ask whether the change is needed (unmeasured)
 - sources/repos/openai__openai-agents-python.md: deferred tools are grouped into small namespaces, ideally fewer than 10 functions, so a tool search loads only the needed subset of schemas (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: agent-facing docs tell the agent to read a small llms.txt index first, which names the one page that answers, before any full dump (unmeasured)
+- sources/repos/se2p__pynguin.md: CLAUDE.md only points at AGENTS.md, and per-directory AGENTS.md files link to their parent and children (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -260,3 +261,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b152: flag-overlapping-skill-descriptions (technique) attached from the harness-eval repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: below-hot-set-tool-cuts-hurt (evidence-) attached from the Reticle repo study; the statement already conditions on reliable fetching; statement unchanged
+- 2026-11-18 b154: Implementations line from the Pynguin repo study; statement unchanged

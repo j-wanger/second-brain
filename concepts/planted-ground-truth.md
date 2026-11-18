@@ -34,6 +34,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - sources/repos/affaan-m__ECC.md: the authors' pilot measured nothing: facts sat in the repo, asking was forbidden, checks used the gate's own vocabulary; an ask-intervention eval must hide the fact and keep a user to ask (unmeasured rule)
 - sources/repos/lanshi17__APC.md: simulation results come from a deterministic mock model whose ground-truth prompt-gene effects are documented, so they measure the optimizer's efficiency, not task accuracy (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: the one hand-written bug report contradicted its injected fault and was dropped; reports are to be generated from what the injection does, and an arm's hint limited to what the tool can emit (unmeasured)
+- sources/repos/scaleapi__lhaw.md: makes underspecified variants of well-specified tasks by removing information by dimension (goal, constraint, input, context) and severity, so what is missing is known (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -108,3 +109,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-18 b138: Implementations line from the APC repo study; statement unchanged
 - 2026-11-18 b147: real-pr-review-far-below-plants attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the LHAW repo study; statement unchanged
