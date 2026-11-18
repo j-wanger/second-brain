@@ -31,3 +31,4 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 - 2026-11-18 f-b150: overlaps relation to vet-skill-by-full-content (verifier b150, log 20059); statement unchanged
 - 2026-11-18 b157: refined with the Snyk agent-scan repo study; statement unchanged
 - 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20863): snyk agent-scan repo line removed: notes/items/gh-snyk-agent-scan.md already holds the same repository's claim on this idea, and a second study of one repository is not a second source; statement unchanged

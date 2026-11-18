@@ -334,3 +334,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study (no polling); statement unchanged
+- 2026-11-18 f-b158: small-models-abstained-grounding-verifier-half detached (verifier b158, log 20960): it compares a code check with a statistical monitor, not with model judgment; statement unchanged

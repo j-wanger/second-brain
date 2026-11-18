@@ -13,6 +13,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - agent-predicts-own-remaining-cost
 - agent-reads-with-askers-access
 - authorize-tool-calls-as-a-set
+- block-only-high-risk-actions
 - bound-guard-cost-on-hostile-input
 - bound-helper-process-footprint
 - cancel-token-does-not-bound-work
@@ -33,6 +34,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - required-set-from-pinned-source
 - restraint-needs-a-missing-permission
 - rule-channel-changes-compliance
+- run-each-runtime-through-one-scripted-session
 - self-granted-gate-exceptions-pile-up
 - tooling-persists-shell-secrets
 - working-time-limit-needs-clock-limit

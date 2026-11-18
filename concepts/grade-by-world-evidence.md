@@ -380,3 +380,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b162: refined with a second admit-only-what-rederives note; statement unchanged
 - 2026-11-18 b162: refined with the relyable repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 f-b158: grounding-verifier-caught-half-of-fabrications (evidence+) attached from the agent-trajectory-sentinel repo study (verifier b158, log 20960); statement unchanged

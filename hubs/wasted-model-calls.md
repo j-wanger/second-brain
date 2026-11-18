@@ -29,6 +29,7 @@ When a model call does work that code, or idle time before the question, could d
 - provision-sandbox-on-demand
 - route-on-early-turn-evidence
 - seed-the-loop-with-a-draft
+- send-pre-turn-questions-at-arrival
 - small-model-for-narrow-helpers
 - spend-before-the-run
 - subset-stratified-by-past-outcome

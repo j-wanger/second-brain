@@ -65,7 +65,6 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine credits a 4-hour, 119-commit Python-to-TypeScript translation to its learning system from a single run with no baseline (the case to avoid)
 - sources/repos/kenneth-ge__claybuddy.md: enforce mode gave numbers identical to observe mode on three evals that produced no command rated 5, so an ablation there cannot credit or dismiss the classifier (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: a treatment is a named list of skill references, materialized as one SKILL.md folder each, so any skill-aware agent runs the same arm (unmeasured)
-- sources/repos/sourcegraph__CodeScaleBench.md: the report calls retrieval the only controlled variable, yet its tool arm also runs on truncated source and alone receives a tool-guidance preamble (the case to avoid)
 - sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: the study's recommendations ask self-improvement claims for unseen-task gains, a placebo loop or its prediction, the seed resampled at matched cost, textbook moves and a one-shot redesign in one batch, and a rerun on a newer model
 - sources/repos/trailofbits__skills.md: c-review: every orchestration change runs against a bare single-prompt floor, an equal-count generic fan-out and one agent holding the class list; recall and precision reported apart, never F1; oracle arms excluded (unmeasured)
 
@@ -211,3 +210,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged
 - 2026-11-18 b158: textbook-baselines recommendations line added; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20886): CodeScaleBench Implementations line removed: the truncated-source confound is already the statement of search-arm-confounded-small-gain, evidence+ here from the same report, and one item is not stored twice; statement unchanged

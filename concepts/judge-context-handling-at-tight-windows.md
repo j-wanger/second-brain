@@ -11,7 +11,8 @@ relations:
 Applied to a harness's context handling: its gain can appear only under context pressure. Judge it at several window sizes, including the tightest the agent will run with; a wide window can hide it.
 
 ## Implementations
-- sources/repos/sydches__yuj.md: the paper's table runs one model at 20,480, 43,008 and 262,144 tokens on SWE-bench Verified, so the package's gain is seen shrinking from 43 to 72 resolves down to 102 vs 101
+- sources/repos/sydches__yuj.md: the paper runs its context-handling package against a baseline with one model at three window sizes on SWE-bench Verified; the measured gains sit on the attached findings
 
 ## History
 - 2026-11-18 b158: created from the Yuj repo study; judge-harness-changes-on-weaker-models varies model strength, not the window
+- 2026-11-18 f-b158: verifier b158 (log 20998): the Yuj Implementations line restated the attached findings' numbers, so one item was stored twice; replaced with a line stating the instance without measured numbers; statement unchanged

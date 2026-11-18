@@ -26,3 +26,4 @@ Fine-tuning a smaller model on agent trajectories, even a few hundred, from stro
 - 2026-11-17 f-b104: SWE-Gym rejection-sampling scores moved here as an unmeasured line; rejection-sampling-self-improvement-scores dropped (verifier b104, log 14929)
 - 2026-11-17 b112: refined with the SERA repo study; statement unchanged
 - 2026-11-17 f-b112: SERA score moved here as an unmeasured-lift line; synthetic-trajectories-lifted-32b-to-51 dropped (verifier b112, log 15886); statement unchanged
+- 2026-11-18 f-b157: bootstrapped-trace-finetune-66-to-87 (evidence+) attached from the DSPy repo study (verifier b157, log 20908); statement unchanged

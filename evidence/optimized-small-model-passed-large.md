@@ -2,7 +2,7 @@
 name: A small model with an optimized prompt beat a larger unoptimized one
 kind: finding
 attached_to:
-  - {to: select-changes-with-the-deployed-agent, as: evidence+}
+  - {to: search-from-an-archive, as: evidence+}
 ---
 Optimizing a small model's prompt on its own runs, with a larger model reflecting, raised its score on a multi-check poem metric from 78.1% to 90.1%; the larger model unoptimized scored 82.4%.
 
@@ -11,3 +11,4 @@ Optimizing a small model's prompt on its own runs, with a larger model reflectin
 
 ## History
 - 2026-11-18 b157: created from the DSPy repo study
+- 2026-11-18 f-b157: verifier b157 (log 20921): evidence+ moved from select-changes-with-the-deployed-agent to search-from-an-archive, beside few-annotations-prompt-optimization-gain; the run has no arm optimizing on another model's runs, so it shows a reflective prompt-optimization gain, not which agent's runs to confirm changes by; statement unchanged

@@ -105,6 +105,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/trailofbits__skills.md: regression-hunt: one agent reproduces, a fresh one replays the unchanged proof of concept with the whole deployment package, a third adjudicates; validators check structure, people and agents the truth (unmeasured)
 - bound: sources/repos/veriker__relyable.md: where skills are cheaply self-vettable the outside admission gate was redundant, not harmful (authors' Exp 2, no numbers given)
 - sources/repos/vincentkoc__tokenjuice.md: a closeout review by a second model is advisory; each finding is verified against the real code path, fixed and re-reviewed until none is actionable, with no nested reviewers (unmeasured)
+- sources/repos/slopus__happy.md: unsupervised agent work keeps development, QA, review and process cleanup as explicit separate roles (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -336,3 +337,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged
 - 2026-11-18 b162: refined with the relyable repo study: a bound line; statement unchanged
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
+- 2026-11-18 f-b156: Implementations line from the Happy repo study (verifier b156, missed item): role separation; statement unchanged
+- 2026-11-18 f-b157: verifier b157 (log 20897): Meta-Harness repo line removed: the folded count line already holds notes/items/arxiv-org-abs-2603-28052.md (proposer never scores), the same system's same claim; a paper and its own repo are one source; statement unchanged
