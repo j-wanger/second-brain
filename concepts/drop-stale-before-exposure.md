@@ -67,3 +67,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 b101: refined with the OpenHands PR reviewer skill; statement unchanged
 - 2026-11-17 f-b100: OpenShell watcher line removed (verifier b100, log 14444): the watcher retires its own outdated instructions, not a superseded fact in memory; now the idea check-own-instructions-current; signed-off statement unchanged
 - 2026-11-17 b125: find-superseded-memory-by-old-preference (technique) attached from the PAHF repo study; statement unchanged
+- 2026-11-17 b132: memory-systems-missed-implicit-staleness (evidence+) attached from the STALE repository; statement unchanged

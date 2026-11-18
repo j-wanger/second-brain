@@ -219,3 +219,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b122: verifier b122 (log 16991): pi repo line removed; the idea already holds pi's name-and-description-only skill listing from the earlier note; statement unchanged
 - 2026-11-17 b128: refined with the gh-stack repo study; statement unchanged
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
+- 2026-11-17 b132: route-and-execute-meta-tools (technique) attached from the LiveMCPBench repository; statement unchanged
+- 2026-11-17 b132: named-commands-raised-format-passes (evidence+), tool-unused-without-guidance-line (evidence+ and evidence-), disclosure-skill-taught-deferral, deferred-tools-lost-near-duplicate-choice and skill-effect-was-invocation (evidence-) attached from the dokimi repository; statement unchanged

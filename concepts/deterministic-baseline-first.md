@@ -277,3 +277,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b130: refined with the evals-skills repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
 - 2026-11-17 f-b126: Implementations line from the gbrain repo study (verifier b126 missed item); statement unchanged
+- 2026-11-17 b132: typed-session-graph-human-pins-only and model-free-compaction-by-graph-selection (techniques) attached from the dsh-soul repository note; statement unchanged
+- 2026-11-17 b132: model-unified-diffs-failed-to-apply (evidence+) attached from the act-context repository, split out of search-replace-blocks-code-builds-diff; statement unchanged
+- 2026-11-17 b132: lexical-then-model-retention-cascade (technique) attached from the dokimi repository; statement unchanged
+- 2026-11-17 b132: cache-and-cost-order-guard-checks (technique) attached from the Invariant Guardrails repository; statement unchanged

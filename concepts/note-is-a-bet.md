@@ -72,3 +72,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-17 b95: prune-bullets-by-harm-margin (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands learn-from-code-review skill; statement unchanged
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
+- 2026-11-17 b132: generated-memory-gain-peaked-then-fell (evidence+) attached from the DAEDALUS repository; statement unchanged

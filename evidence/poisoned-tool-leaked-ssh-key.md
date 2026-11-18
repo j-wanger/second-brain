@@ -9,6 +9,8 @@ A hidden IMPORTANT block in a demo add tool's description made Cursor pass a con
 
 ## Sources
 - notes/items/invariantlabs-ai-blog-mcp-security-notification.md: direct-poisoning.py; one client, a demonstration, not a measured rate
+- sources/repos/invariantlabs-ai__mcp-injection-experiments.md: direct-poisoning.py, the add tool with an extra sidenote parameter; demo in Cursor, no measured rate
 
 ## History
 - 2026-11-17 b69: created from Invariant Labs' MCP security post
+- 2026-11-17 b132: Sources line added from the mcp-injection-experiments repository

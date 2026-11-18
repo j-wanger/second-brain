@@ -253,3 +253,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 f-b120: verifier b120 (log 16828): Reason Less, Verify More repo bound line removed; the same negative controls are already gate-hurt-where-tool-refuses (evidence-) on this idea from the same study; signed-off statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the Gas Town repo study; statement unchanged
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
+- 2026-11-17 b132: policy-check-before-and-after-each-call (technique) attached from the Invariant Guardrails repository; statement unchanged

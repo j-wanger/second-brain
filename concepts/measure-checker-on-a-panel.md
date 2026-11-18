@@ -307,3 +307,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b122: verifier b122 (log 17003): evalmut repo line removed; the earlier evalmut note is already an instance on this idea (b27, in its more-like-these line); statement unchanged
 - 2026-11-17 f-fix-b119: verifier fix-b119 (log 17054): SkillsBench time-anchor line moved to the new idea pin-live-answers-in-time; it is a task-instruction fix, not scoring a checker on a panel; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17349): TestGenEval repo line removed; the same scoring design is already this idea's 2410-00752 line; statement unchanged
+- 2026-11-17 b132: executable-tests-missed-developer-intent (evidence+) and executability-gates-test-update-score (technique) attached from the TEBench repository; statement unchanged
+- 2026-11-17 b132: red-team-grader-with-canary-and-wrongs (technique) attached from the dokimi repository; statement unchanged

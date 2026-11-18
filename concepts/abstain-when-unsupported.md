@@ -60,3 +60,5 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-17 b129: refined with the CaMeL repo study; statement unchanged
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
+- 2026-11-17 b132: premise-check-needs-current-support and fallback-retrieval-cannot-authorize (techniques) attached from the STALE repository; statement unchanged
+- 2026-11-17 b132: loaded-artifact-weakened-premise-resistance (evidence+) attached from the dokimi repository; statement unchanged

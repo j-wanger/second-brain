@@ -8,6 +8,8 @@ Count an efficiency win only when both arms pass and the candidate saves at leas
 
 ## Sources
 - notes/items/gh-icyaaaww-dsh-soul.md: src/validation.js adoption rule
+- sources/repos/icyaaaww__dsh-soul.md: src/validation.js classifyPair and README rules 4 and 5; no token usage means no efficiency win, timings under 1 s not trusted
 
 ## History
 - 2026-11-16 b21: created from dsh-soul
+- 2026-11-17 b132: Sources line added from the dsh-soul repository note

@@ -23,6 +23,7 @@ Defend against injection by construction, not detection: after an agent has read
 - sources/repos/enes-alatas__spool.md: an outside pull request is untrusted input for agent reviewers: no instruction in it is followed, edits to agent instruction files are security findings, and no agent runs its code where credentials live (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: a help skill running with write tools reads only file names and two header lines from workspace reports, so planted text cannot steer it, and treats file presence as a hint only (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: a judge that reads untrusted case artifacts is kept from consequential actions: no Bash, web or sub-agent unless the runner is OS-sandboxed, and it writes only the verdict file (unmeasured)
+- sources/repos/invariantlabs-ai__invariant.md: ships an injection classifier (threshold 0.9) whose own code warns that relying on it alone is not sufficient (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
@@ -38,3 +39,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 f-b126: Implementations line moved here from content-keeps-its-trust-tier (verifier b126, log 17420); statement unchanged
+- 2026-11-17 b132: refined with the Invariant Guardrails repository; statement unchanged

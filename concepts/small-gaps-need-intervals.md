@@ -170,3 +170,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b127: extraction-prompt-probe-gain-gold-flat (evidence+) attached from the Graphiti repo study; statement unchanged
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
+- 2026-11-17 b132: judge-swap-moved-delta-by-0-15 (evidence+) attached from the dokimi repository; statement unchanged

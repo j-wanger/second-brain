@@ -12,6 +12,7 @@ When stored facts change or disagree, the agent acts on the old, false or wrong-
 - judge-liveness-by-process-identity
 - memory-fit-for-use
 - one-hypothesis-per-quantity
+- pair-values-with-checkable-correlate
 - propagate-invalidation
 - state-precedence-between-instruction-files
 - third-party-marker-shows-start-only
