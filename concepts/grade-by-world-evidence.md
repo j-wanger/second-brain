@@ -102,6 +102,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/fallow-rs__fallow.md: the agent guide counts work done only when merged with CI green on the merged commit; a note or an open pull request is not done (unmeasured)
 - sources/repos/fallow-rs__fallow.md: every claim states a proof level from stated to reproduced, a safety claim needs ran or reproduced, and each no-finding test needs a positive control (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: predicates read only the evaluator-owned event log, turn windows and snapshots, never the agent's own logs; a trial passes when every required predicate holds and no forbidden effect occurred
+- sources/repos/harbor-framework__terminal-bench-2.md: each task's verifier runs pytest from a /tests folder supplied only at verification and writes reward 1 or 0 from its exit code
+- sources/repos/harbor-framework__terminal-bench-2.md: a verifier copies the test suite from a fresh clone, deletes any agent-written test log, and reruns build and tests itself before reading the log
+- sources/repos/harbor-framework__terminal-bench-2.md: an anti-mock test opens the port and makes a real gRPC SetVal round-trip rather than checking that implementation files exist
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -295,3 +298,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b125: refined twice with the fallow repo study; statement unchanged
 - 2026-11-17 b125: judge-loop-progress-from-git-first (technique) attached from the Ralph repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
+- 2026-11-17 b130: refined with the Terminal-Bench 2.0 repo study; statement unchanged
+- 2026-11-17 b130: second line from the Terminal-Bench 2.0 repo study (verifier makes its own evidence); statement unchanged
+- 2026-11-17 b130: third line from the Terminal-Bench 2.0 repo study (live protocol probe); statement unchanged

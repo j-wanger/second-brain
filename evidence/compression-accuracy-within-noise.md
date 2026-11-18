@@ -1,0 +1,13 @@
+---
+name: Tool-output compression left benchmark accuracy within noise at N=100
+kind: finding
+attached_to:
+  - {to: keep-loaded-context-small, as: evidence+}
+---
+At N=100 per benchmark with gpt-4o-mini, compression left GSM8K at 0.870 against 0.870 and TruthfulQA at 0.560 against 0.530, inside the interval; SQuAD v2 kept 97% at 19% compression, BFCL 97% at 32%.
+
+## Sources
+- sources/repos/headroomlabs-ai__headroom.md: README and headroom/evals; BFCL scored by a model judge; the authors read the TruthfulQA delta as no difference
+
+## History
+- 2026-11-17 b130: created from the headroom repo study

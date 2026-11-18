@@ -13,6 +13,7 @@ Store each run's copied-out artifacts, then score it again with a new verifier w
 - notes/items/gh-ukgovernmentbeis-inspect-ai.md: Inspect AI rescores a finished log with new scorers, append or overwrite, without rerunning the agent or importing the task file; no input-manifest check
 - notes/items/neurips-cc-virtual-2026-172887.md: old agent runs are kept and re-graded under the hardened scorer, so hardening needs no new agent runs
 - notes/items/gh-githubnext-testpilot.md: TestPilot's replay mode records model responses so a run is re-graded without new model calls
+- sources/repos/harbor-framework__harbor.md:
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -23,3 +24,4 @@ Store each run's copied-out artifacts, then score it again with a new verifier w
 - 2026-11-16 b24: gained a Sources line from Red-Teaming the Grader
 - 2026-11-16 b57: Sources line from the TestPilot repo study
 - 2026-11-16 f-b57: '; no input-manifest check' dropped from the TestPilot Sources line (verifier b57, log 8700): the note never mentions a manifest
+- 2026-11-17 b130: Sources line from the Harbor repo study

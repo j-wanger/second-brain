@@ -13,6 +13,7 @@ Give the agent phase and the grading phase separate network policies. The agent'
 - notes/items/gh-zlab-princeton-sweeper-bench.md: an HTTPS CONNECT proxy permits only model-provider hosts during prediction; the verifier keeps host network (stated as not enforced)
 - sources/repos/METR__task-standard.md: second study of the standard: without full_internet, only an LLM API, an API proxy or a hardened local progress server
 - sources/repos/eth-sri__testsuitebench.md: a squid allowlist lets agent containers CONNECT only to the model API hosts; agent web tools off; evaluation has no network
+- sources/repos/harbor-framework__harbor.md:
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -20,3 +21,4 @@ Give the agent phase and the grading phase separate network policies. The agent'
 - 2026-11-16 b24: gained a Sources line from SWEeper-Bench
 - 2026-11-17 b98: Sources line from a second METR task-standard study
 - 2026-11-17 b124: Sources line from the TestSuiteBench repo study
+- 2026-11-17 b130: Sources line from the Harbor repo study

@@ -31,6 +31,7 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - sources/repos/abhinavagarwal07__refute-or-promote.md: a surviving candidate gets a final critique from another vendor's model, given a minimal prompt, and all its objections must be addressed before acceptance (unmeasured)
 - sources/repos/antithesishq__bombadil.md: property-based UI exploration is pitched as covering what example tests written by people or coding agents never thought to test (unmeasured)
 - sources/repos/fallow-rs__fallow.md: review agents get disjoint scopes, and approval votes do not outweigh a demonstrated defect (unmeasured)
+- sources/repos/hamelsmu__claude-review-loop.md: a different model fans out up to 4 parallel review sub-agents chosen by project type, then one consolidator deduplicates their findings into one severity-ordered file (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -61,3 +62,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b115: rotated-order-audit-runs-merged (technique) attached from the divan repo study; statement unchanged
 - 2026-11-17 b119: overlaps relation to rerun-one-checker-and-merge; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged

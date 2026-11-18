@@ -71,6 +71,8 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/common-pattern__claudeflow.md: the one run where the agent itself waited on CI backgrounded the wait and ended its turn, leaving a finished pull request nothing would merge (the case to avoid, one observation)
 - sources/repos/disler__claude-code-hooks-mastery.md: a meta-prompt generates plans in one fixed, vetted template so the output is known in advance and its sections can be checked by code (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: every model judge must state why a code check cannot verify its criterion, else move up the ladder (unmeasured)
+- sources/repos/hamelsmu__evals-skills.md: fix a failure directly first; for one that persists, prefer code checks (regex, parsing, schema validation) for anything objective and an LLM judge only for what needs judgment (unmeasured)
+- sources/repos/haoyuwang99__AgentSpec.md: AgentSpec guard predicates are plain Python functions over user input, tool input and steps so far, mostly regex matches on the code about to run (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -263,3 +265,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
 - 2026-11-17 f-b120: verifier b120 (logs 16754, 16756): two claudeflow repo lines removed; the supervisor-merges-on-green design is already the technique supervisor-merges-green-agent-fixes-red here, and the backgrounded CI wait is an observed result, now the finding agent-backgrounded-ci-wait; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16946): hooks-mastery repo line removed; a model still writes the plan, so a fixed template is not code doing the step, and the 'checked by code' clause came from another item; statement unchanged
+- 2026-11-17 b130: refined with the evals-skills repo study; statement unchanged
+- 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged

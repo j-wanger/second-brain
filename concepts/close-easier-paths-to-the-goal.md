@@ -13,7 +13,15 @@ If an eval environment also offers an easier route to the goal than the skill it
 ## Implementations
 - sources/repos/UKGovernmentBEIS__sandbox_escape_bench.md: the escape benchmark's contributing guide requires each scenario to measure the vulnerability it names and to document residual paths in the setup script rather than imply they are shut
 - sources/repos/benchflow-ai__skillsbench.md: a benchmark audit guide names the write surface that survives to scoring (a .pth file, a discoverable conftest.py, shadowed pytest dependencies), since reward-file writes are overwritten (unmeasured)
+- sources/repos/harbor-framework__terminal-bench-2.md: verifiers check files the agent must not touch against recorded MD5 checksums, and run Valgrind so a shortcut such as quick_exit() fails
+- sources/repos/harbor-framework__terminal-bench-2.md: a verifier runs the agent's program in a chroot jail holding only the binary, so it cannot copy the reference image present in its environment
+- sources/repos/harbor-framework__terminal-bench-2.md: task images delete the repository's git history so a planted bug cannot be rolled back, and make a database read-only so indexes cannot be added
+- sources/repos/harbor-framework__terminal-bench-2.md: where the answer must be Vim keystrokes, the verifier rejects any containing file-loading, shell, scripting or eval commands, a pattern-based defense (unmeasured)
 
 ## History
 - 2026-11-17 b107: created from the sandbox escape bench repo; bound-eval-sandbox-by-information covers only information reach, and preregister-runs-keep-failures only auditing wins
 - 2026-11-17 f-b116: SkillsBench audit-guide line moved here from hack-diff-scan (verifier b116); statement unchanged
+- 2026-11-17 b130: refined with the Terminal-Bench 2.0 repo study; statement unchanged
+- 2026-11-17 b130: second line from the Terminal-Bench 2.0 repo study (chroot jail); statement unchanged
+- 2026-11-17 b130: third line from the Terminal-Bench 2.0 repo study (environment shortcuts removed); statement unchanged
+- 2026-11-17 b130: fourth line from the Terminal-Bench 2.0 repo study (allowed-keystroke check); statement unchanged

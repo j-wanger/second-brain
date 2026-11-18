@@ -8,6 +8,8 @@ In one compression tool's measured agent traffic, 67% of file-read bytes in cont
 
 ## Sources
 - notes/items/gh-headroomlabs-ai-headroom.md: the vendor's own traffic; unverified for other harnesses
+- sources/repos/headroomlabs-ai__headroom.md: read_lifecycle.py docstring, 67% stale, 12% superseded, 20% fresh; corpus not given
 
 ## History
 - 2026-11-16 b60: created from the Headroom repo study
+- 2026-11-17 b130: Sources line from the headroom repo study

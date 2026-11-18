@@ -18,6 +18,7 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - notes/items/gh-godagoo-slopcheck-deslop.md: the callable definition and rule-pack version are stamped into every result, and delta refuses to compare across definitions
 - notes/items/gh-testing-library-jest-dom.md: accessible-name results depend on the dom-accessibility-api version, so an upgrade can change grades; pin it if used in grading
 - sources/repos/alibaba__skill-up.md: changelog warns corrected scoring lowers scores for unchanged inputs; compare across versions with that in mind
+- sources/repos/hamelsmu__evals-skills.md: pin each LLM judge to a dated model snapshot, not a floating alias, and re-validate after a prompt or model change
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -31,3 +32,4 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - 2026-11-16 b60: Sources line from slopcheck-deslop; statement unchanged
 - 2026-11-17 b80: Sources line from jest-dom
 - 2026-11-17 b112: Sources line from the skill-up repo study
+- 2026-11-17 b130: Sources line from the evals-skills repo study

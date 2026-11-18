@@ -100,6 +100,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/e2b-dev__E2B.md: when tools are requested, the SDK starts a tool gateway inside the sandbox under a random per-sandbox token and kills the sandbox if the gateway fails to start (unmeasured)
 - bound: sources/repos/enes-alatas__spool.md: a hook meant only to catch an agent's slips, with containment held elsewhere, lets unreadable input through so a format change does not stop the agent (design rationale, unmeasured)
 - sources/repos/friedrichor__WebTestBench.md: the tester must execute every checklist item and mark any it could not do FAIL with a concrete reason, never skip it (unmeasured)
+- sources/repos/hamelsmu__claude-review-loop.md: an ERR trap approves exit on any hook error, and a second missing review approves exit, so a broken reviewer ends the session unreviewed (the case to avoid)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -300,3 +301,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b125: refined with the WebTestBench repo study; statement unchanged
 - 2026-11-17 f-b119: verifier b119 (log 16663): codemyrules repo bound line removed; the same fail-open linter is already this idea's case to avoid (notes/items/gh-clirimajeti-codemyrules.md); signed-off statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16943): hooks-mastery repo line removed; guard-fails-closed already holds the same fail-open guard as the case to avoid from the earlier hooks-mastery note; signed-off statement unchanged
+- 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged

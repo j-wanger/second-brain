@@ -54,6 +54,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/alibaba__open-code-review.md: skill tells the calling agent to write review output to a file and read it in full, since piping through tail or head drops earlier comments (unmeasured)
 - sources/repos/anthropics__sandbox-runtime.md: per-command sandbox violations are appended to the command's stderr in a sandbox_violations block, with optional model-facing deny reasons naming what is blocked and the sanctioned alternative (unmeasured)
 - sources/repos/archiki__UTGenDebug.md: each debug round appends one failing generated test as a user turn, with its input, actual output and expected output, and tests are regenerated for every task whose code was edited (unmeasured)
+- sources/repos/haoyuwang99__AgentSpec.md: when a rule skips an action, the agent's next observation quotes the rule that skipped it, so the next plan can route around the block (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -172,3 +173,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b114: Implementations line from the UTGenDebug repo; statement unchanged
 - 2026-11-17 f-b109: ChatUniTest umbrella-repo line removed (verifier b109, log 15497): the chatunitest-core line holds the same generate-verify-fix loop; statement unchanged
 - 2026-11-17 b120: call-agent-only-on-test-failure (technique) attached from the Commit0 repo study; statement unchanged
+- 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged

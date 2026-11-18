@@ -24,6 +24,7 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - notes/items/gh-nodejs-node-issues-66584.md: setting or disabling a compile cache in CI is a one-line change that moves cost silently, so measure it on the affected platform first (unmeasured)
 - notes/items/arxiv-org-abs-2607-02911.md: record steps and cached versus uncached tokens per run, not only total tokens, so a change that looks cheaper per call cannot hide extra recovery steps or cache breaks (the note's rule)
 - sources/repos/OthmanAdi__planning-with-files.md: a whole-task with/without token figure (+68%) was labelled the cost of per-call plan re-injection, which it never isolated; the text now states the measured per-call figure (the case to avoid)
+- sources/repos/headroomlabs-ai__headroom.md: before tuning compression defaults, a read-only audit of the agent's own transcripts sizes the addressable bytes for each candidate mechanism, so defaults come from traffic (unmeasured)
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post; no idea covered measuring a part's share of the run before crediting a change to it
@@ -49,3 +50,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-17 b81: refined with CoACT; token-level-compression-raised-steps (evidence+) attached; statement unchanged
 - 2026-11-17 b83: time-only-the-agent-process (technique) attached from the Artificial Analysis index; statement unchanged
 - 2026-11-17 b101: refined with the planning-with-files changelog; statement unchanged
+- 2026-11-17 b130: refined with the headroom repo study; statement unchanged; savings-measured-only-by-holdout (technique), compressing-small-results-cost-turns, identical-reread-dedup-negligible and compression-latency-depends-on-prefill (evidence+) attached
