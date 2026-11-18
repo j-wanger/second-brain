@@ -71,6 +71,7 @@ Implementations
 - sources/repos/jennyzzt__dgm.md: for models without native tool calling, the system prompt embeds the raw source of every tool file as its spec, so tools the agent adds to itself appear automatically (unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: the skill list is verbose in the system prompt and brief in the tool description, because 'the agents seem to ingest' it better that way (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: recovery advice names the exact wait to run, long enough for a full-budget run, after '+5 s' advice re-clipped a long run and the agent looped on it for 30 minutes (observed, unmeasured)
+- sources/repos/mksglu__context-mode.md: every tool description follows WHEN, WHEN NOT, RETURNS and EXAMPLE sections, checked by a static test over every registered tool (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -144,3 +145,4 @@ Implementations
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
+- 2026-11-18 b142: refined with the context-mode repo study; statement unchanged

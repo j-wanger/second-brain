@@ -17,9 +17,11 @@ Applied to cutting repeated eval trials: stop on what the result is used for. A 
 - bound: notes/items/arxiv-org-abs-2608-14425.md: the rule needs exchangeable observations and shuffled item order; unshuffled, stopping correlates with item difficulty
 - notes/items/icml-cc-virtual-2026-74528.md: the stop rule draws Monte Carlo intervals, so the same data can give slightly different stopping points, which hurts audit (unmeasured)
 - bound: notes/items/icml-cc-virtual-2026-74528.md: savings scale with how much the planned budget over-samples; a small grid with binary scores leaves little to cut
+- sources/repos/mohsenhariri__scorio.md: a sequential-evaluation library offers two stop rules: one on interval half-width for a score's precision, one stopping only when the leader's lower bound clears every competitor's upper bound for a ranking (unmeasured)
 
 ## History
 - 2026-11-17 b77: created from the Bayesian optimal-stopping paper, as a child of small-gaps-need-intervals: it adds when to stop adding repeats
 - 2026-11-17 b77: refined with the ICML workshop poster note on the same paper; statement unchanged
 - 2026-11-17 b79: stop-when-error-below-neighbour-gap (technique) attached from Fluid Benchmarking; statement unchanged
 - 2026-11-18 f-b133: expand-runs-on-deviation (technique) attached, moved from the parent small-gaps-need-intervals (verifier b133, log 18339); statement unchanged
+- 2026-11-18 b142: refined with the scorio repo study; statement unchanged

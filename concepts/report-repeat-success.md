@@ -20,6 +20,8 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - bound: sources/repos/alibaba__skill-up.md: a reused host workspace keeps setup, fixtures, installed skills and agent changes across cases, retries and iterations, so repeats there are not independent trials without a reset
 - sources/repos/keyboardsamurai__mutagate.md: each live-eval cell runs twice and passes if either run passes (pass at 2, not repeat success)
 - sources/repos/kyy-logs__code-review-gate-skill.md: the skill regression protocol freezes the skill tree hash per run, judges hits against target checks rather than text similarity, asks 2 of 3 hits on key cases, and bans case-specific prompt additions (unmeasured)
+- sources/repos/mohsenhariri__scorio.md: returns repeat success as a vector over thresholds, from at least one success to all k, with no default scalar; any single number is an explicit weighting (unmeasured)
+
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
 - 2026-11-16 b15: refined with Arize's agent-evals tutorial; statement unchanged
@@ -33,3 +35,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
 - 2026-11-18 b136: refined with the code-review-gate-skill repo study; statement unchanged
 - 2026-11-18 m-b135: trimmed after merging parallel lanes; same-round mutagate line shortened for the 250-word cap; statement unchanged
+- 2026-11-18 b142: refined with the scorio repo study; signed-off statement unchanged

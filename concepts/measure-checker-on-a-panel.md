@@ -81,6 +81,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/fallow-rs__fallow.md: a cleanup audit proves a test misleading by injecting a realistic production fault the old test accepts and its replacement rejects (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a skill eval grades a findings file mechanically and requires a complacent negative fixture, one that sees the sink but rates it info, to fail the rubric, proving the grader rejects wrong output (unmeasured)
 - sources/repos/kodustech__kodus-ai.md: eval cases come in must-act and must-not pairs, and a deliberate break must turn the eval red before it merges (unmeasured)
+- sources/repos/mizchi__mutator.md: a mutation tool gives the test-writing agent undetected mutants as its target, not coverage, since a test that runs code without asserting kills nothing (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -314,3 +315,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged
 - 2026-11-18 f-b132: executability-gates-test-update-score detached; it does not score a checker on wrong candidates, so it moved to deterministic-baseline-first (verifier b132, log 18208)
+- 2026-11-18 b142: refined with the mutator repo study; statement unchanged

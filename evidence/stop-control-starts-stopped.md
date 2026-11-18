@@ -9,6 +9,8 @@ Give scheduled agents a stop control that starts stopped and is checked before e
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-36254.md: BOOTSTRAP.md Controls; the bootstrap is unevaluated
+- sources/repos/mikolalysenko__instant-factory.md: BOOTSTRAP.md; the bootstrap prompt itself: only writes that disable automation are allowed while stopped, and unproven automation stays disabled; unmeasured
 
 ## History
 - 2026-11-16 b65: created from the Instant Software Factories case study
+- 2026-11-18 b142: Sources line from the instant-factory repo; statement unchanged

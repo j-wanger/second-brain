@@ -21,6 +21,7 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - notes/items/gh-betterleaks-betterleaks.md: Betterleaks' git source reads objects in-process and never runs git, hooks or textconv, so a scanned repository cannot run its own programs during the scan (unmeasured)
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect: reach is not authorization; privileged components treat anything the agent could shape as data (unmeasured)
 - sources/repos/alibaba__skill-up.md: the custom engine and the result it returns are untrusted: schema validation, paths re-confined at each use against symlink races, 50 MB and 200 MB artifact caps, secrets kept off command lines (unmeasured)
+- sources/repos/microsoft__playwright-mcp.md: the triage agent runs with no write credentials and leaves intended GitHub calls in a file; a fresh job holding the app token checks them and makes them, never running code from the agent's artifact (unmeasured)
 
 ## History
 - 2026-11-16 f-b22: created (verifier b22, missed item: Sandcastle, NanoClaw and OpenHands each say the host must treat agent output as hostile at copy-out, and no statement covered it; the five copy-out techniques stay where b21 and b22 put them until their unclear verdicts are settled)
@@ -34,3 +35,4 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
 - 2026-11-17 b115: privileged-writer-applies-packaged-edits (technique) attached from the autofix.ci action repo study; statement unchanged
 - 2026-11-17 b116: sandbox-results-as-json-not-pickle (technique) attached from the assure-harness repo note; statement unchanged
+- 2026-11-18 b142: refined with the playwright-mcp repo study; statement unchanged
