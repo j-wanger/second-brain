@@ -12,8 +12,8 @@ Run a write that must persist, such as saving a memory, as a command the harness
 
 ## Implementations
 
-- sources/repos/letta-ai__letta-code.md: the harness, not the reflection agent, merges its memory worktree; a transcript counts as consumed only once memory lands on main (unmeasured)
-- sources/repos/langchain-ai__open-swe.md: a completion hook replies for any run ending in error or timeout, so the answer does not depend on the agent remembering (unmeasured)
+- sources/repos/letta-ai__letta-code.md: the harness, not the reflection agent, merges its memory worktree (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: a completion hook replies for any run ending in error or timeout (unmeasured)
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: the agent saved memories through a model tool call; the note infers any kept write path should be a command the orchestrator runs (inferred, unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: supervisor learning rows are written by the server on tool dispatch, a side channel that never changes the tool's result; a shadow mode emits metrics only (unmeasured)
 - sources/repos/VirtusLab__orca.md: Orca's flow, not the agent, commits, branches, pushes and opens PRs; agents are told to leave edits uncommitted, and review by another agent is required in code (unmeasured)
@@ -31,3 +31,4 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
+- 2026-11-18 m-b135: trimmed after merging parallel lanes; same-round Letta Code and open-swe lines shortened for the 250-word cap; statement unchanged
