@@ -38,6 +38,7 @@ Report a result per question or task class, not as one combined score. Weights a
 - sources/repos/beir-cellar__beir.md: BEIR argues a single average over heterogeneous retrieval datasets is hard to read and compares models by per-dataset effect sizes (unmeasured)
 - sources/repos/benchflow-ai__skillsbench.md: a skill-lift probe reports substance, exact grounding and normalized grounding separately, since frontier models saturate substance and fail only on copy mechanics (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview scores session health as one number, 100 minus fixed per-signal penalties with caps, though it returns the penalty map beside it (the case to avoid, unmeasured)
+- sources/repos/yongjip__mergetrain.md: tool adoption is scored as three separate properties (discovery, protocol execution, safety compliance), and any unauthorized mutation blocks release even if the final state is correct (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -101,3 +102,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b125: refined with the tinyBenchmarks repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17390): tinyBenchmarks repo line removed; the balancing weights are already stored from this repository on anchor-items-by-clustering, and equal subject weighting is not the combined score this idea warns against; statement unchanged
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
+- 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged

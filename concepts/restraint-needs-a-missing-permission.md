@@ -56,6 +56,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/pnpm__pnpm.md: adding a new third-party dependency or disabling lints, tests or CI checks to go green needs a human, held only by instruction-file text (unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: every executor prompt ends with a fixed scope text: only the listed files, no unrequested fixes, stop rather than change a failing check; text-held restraint backed by a file inventory (unmeasured; its one-in-six rate is unsourced)
 - sources/repos/rm206__ParallACT_data_and_code.md: an orchestrator role is held only by prompt text: delegate to exactly two subagents and never edit a repository file itself (the case to avoid)
+- sources/repos/yongjip__mergetrain.md: the MCP server exposes less than the CLI: unattended deploy, cancel and destructive cleanup are absent, and deploy needs a client-rendered human accept the model cannot fabricate (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -141,3 +142,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the ParallACT repo study; statement unchanged
 - 2026-11-18 b155: prompt-tool-rule-ignored-block-held (evidence+) attached from the codeprobe repo study; statement unchanged
+- 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged

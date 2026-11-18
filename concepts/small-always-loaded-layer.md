@@ -114,6 +114,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/vercel-labs__agent-browser.md: the MCP server lists 28 core tools and defers 14 behind a search tool, keeping the listed tool context at its old size; unchanged screenshots omit the image path (unmeasured)
 - sources/repos/vercel-labs__bash-tool.md: the skill tool's description lists only skill names and descriptions; a call returns that SKILL.md body and file list, and scripts then run through bash (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: the repo AGENTS.md is a task-to-files map and a change-type-to-validation table, preferring source references over duplicated instructions (unmeasured)
+- sources/repos/yamadashy__repomix.md: a codebase can be emitted as a skill: a short SKILL.md with counts and a start-here table pointing to summary, line-counted tree and grep-able file contents (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -272,3 +273,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
 - 2026-11-18 b162: refined with the bash-tool repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 b164: refined with the Repomix repo study; statement unchanged

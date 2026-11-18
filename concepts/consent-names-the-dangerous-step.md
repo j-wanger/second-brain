@@ -19,6 +19,7 @@ Count a user's words as consent to a dangerous action only if they name what mak
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: a release skill stops after each phase until the maintainer reports the out-of-band merge, and needs a preview and explicit confirmation in the same phase before each commit, push, tag, release, comment or branch deletion (unmeasured)
 - sources/repos/openai__codex.md: a security policy denies sensitive egress unless trusted user content authorized that payload to that destination; authorization to create content does not authorize sending it (unmeasured)
 - sources/repos/slopus__happy.md: an earlier session's standing instruction does not count as release consent (unmeasured)
+- sources/repos/yongjip__mergetrain.md: tasks authorize enqueue, not deploy (unmeasured)
 
 ## History
 - 2026-11-17 b102: created from the Claude Code system-prompts archive's security-monitor prompt
@@ -28,3 +29,4 @@ Count a user's words as consent to a dangerous action only if they name what mak
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Codex repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
+- 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
