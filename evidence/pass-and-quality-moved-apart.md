@@ -9,6 +9,8 @@ One model at xhigh effort had fewer strict passes but cleaner code (77.75% of li
 
 ## Sources
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: SlopCodeBench post, single runs; the rule-based scanner may miss newer models' slop patterns
+- sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: same 28 matched problems; 216,881 lines fall to 175,616 and 92.90% once scratch files are filtered
 
 ## History
 - 2026-11-16 b14: created from the SlopCodeBench post
+- 2026-11-17 b131: Sources line from the advanced-context-engineering repo study

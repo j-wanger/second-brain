@@ -8,6 +8,8 @@ Keep the agent's whole state as a list of typed events, serialized into one mess
 
 ## Sources
 - notes/items/gh-humanlayer-12-factor-agents.md: walkthrough/10-agent.ts, Thread.serializeForLLM; unmeasured
+- sources/repos/humanlayer__12-factor-agents.md: second study: workshop agent.ts serializes each event as a block named by its intent with key: value lines; awaitingHumanResponse reads the last event
 
 ## History
 - 2026-11-16 b60: created from the 12-Factor Agents repo study
+- 2026-11-17 b131: Sources line from the 12-factor agents repo study

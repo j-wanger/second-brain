@@ -49,6 +49,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - pretraining-familiarity-need-not-help
 - report-repeat-success
 - report-the-tail-beside-the-median
+- returned-reasoning-may-not-be-the-chain
 - score-decisions-as-made
 - score-decisions-with-probabilities
 - score-each-demand

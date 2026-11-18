@@ -13,6 +13,8 @@ A step the model must remember to take, or a tool it must decide to call, is ski
 
 ## Implementations
 - sources/repos/google__gvisor.md: gVisor's desktop MCP server returns a screenshot and an OCR list of on-screen text with coordinates from every action, because the model stopped taking screenshots and guessed coordinates rather than call find_text (unmeasured)
+- sources/repos/humanlayer__humanlayer.md: a post-tool hook on each skill call injects which skill to suggest next for the task's workflow type and worktree timing, so the agent need not recall the route (unmeasured)
 
 ## History
 - 2026-11-17 b129: created from the gVisor repo study; no idea stated that needed observations belong in the action's result rather than a separate call
+- 2026-11-17 b131: Implementations line from the HumanLayer monorepo study

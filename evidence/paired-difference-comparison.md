@@ -12,6 +12,7 @@ Score both systems on the same items and take the interval of the per-item diffe
 - notes/items/gh-intel-dokimi.md: dokimi runs one question set with and without one context layer, grades both the same way and reports the paired delta per model, with Holm or BH correction across arms sharing one baseline
 - notes/items/anthropic-com-research-statistical-approach-to-model-evals.md: the post's summary: frontier models correlate 0.3 to 0.7 per question, so pairing shrinks the error a lot
 - notes/items/arxiv-org-abs-2602-07150.md: the note prefers a paired test on shared items over its paper's unpaired test on per-run means, needing fewer runs (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: seeds averaged per task; paired per-task tests
 
 ## History
 - 2026-11-16 b4: created from Adding Error Bars to Evals
@@ -20,3 +21,4 @@ Score both systems on the same items and take the interval of the per-item diffe
 - 2026-11-16 b16: Sources line from the benchmark-nondeterminism study; statement unchanged
 - 2026-11-16 b17: On Randomness in Agentic Evals added to the 2410-03492 Sources line (body at cap); statement unchanged
 - 2026-11-16 f-b16: benchmark-nondeterminism study removed from the shared Sources line (verifier b16: the note prefers an exact sign test, not an interval on per-item differences; not moved to discordant-items-test, whose body is at the 150-word cap, and the preference is unmeasured); statement unchanged
+- 2026-11-17 b131: Sources line from the onlycodes repo study

@@ -8,6 +8,8 @@ Start a fresh implementer per phase with a short prompt pointing at the plan; wh
 
 ## Sources
 - notes/items/gh-humanlayer-humanlayer.md: implement-plan skill; the orchestrator re-runs checks itself (unmeasured)
+- sources/repos/humanlayer__humanlayer.md: second study: a short prompt sends one phase to the implementer, which stops after automated verification; a person verifies manually before the next phase
 
 ## History
 - 2026-11-16 b57: created from HumanLayer RPI
+- 2026-11-17 b131: Sources line from the HumanLayer monorepo study

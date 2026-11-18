@@ -46,6 +46,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/earendil-works__gondolin.md: the guest sees only random placeholders; the host swaps real values into outbound headers, decoding Basic auth, only for each secret's allowed hosts (unmeasured)
 - sources/repos/enes-alatas__spool.md: the agent never holds its credentials: a hub proxy swaps a per-agent token for the real login, and tool servers are reached through a hub path that adds their secret (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: trace analysis picks the source and privacy mode that answer the question with the least private data, reports sensitive access as a class and path pattern, and hands findings between skills without raw data (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: a code-mode proxy exposes one execute_code tool and calls the real tool servers itself, injecting credentials at dispatch so generated code never sees them (unmeasured design)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -115,3 +116,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 f-b121: verifier b121 (log 16851): Cyrus env-scrub line moved to agent-inherits-ambient-capabilities; credentials inherited through the environment are ambient capability, not a value in context; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16978): Gondolin repo line removed; the idea already holds Gondolin's placeholder swap from the earlier note; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17400): Posthorse repo line removed; journal retention after context removal is not an instance of keeping private values out of context; statement unchanged
+- 2026-11-17 b131: Implementations line from the onlycodes repo study
