@@ -51,6 +51,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/daaain__claude-code-log.md: an agent skill tells the agent to prefer the tool's own introspection output over any written summary, including the skill itself, since that output is always current (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: tag merges are a reversible display overlay, never a rewrite of raw labels; applying the unreviewed merges would have activated 2.532% of effect weight unvetted, so they stay pending
 - sources/repos/daaain__claude-code-log.md: CLAUDE.md states that code outranks the agent-facing architecture docs (if they disagree, the doc is wrong) and asks for the doc update in the same commit (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: a drift-report skill compares each design doc with the current code one document at a time, reports only divergences, and asks for explicit code links to make later checks cheaper (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -137,3 +138,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 f-b121: claude-code-log line moved here from state-precedence-between-instruction-files (verifier b121, log 16874); statement unchanged
 - 2026-11-17 b127: idempotent-event-log-reserved-backfill (technique) attached from the beads repo study; statement unchanged
 - 2026-11-17 b127: refuse-write-on-stale-base (technique) attached from the psutil repo study; statement unchanged
+- 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged

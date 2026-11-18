@@ -103,6 +103,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/fallow-rs__fallow.md: every claim states a proof level from stated to reproduced, a safety claim needs ran or reproduced, and each no-finding test needs a positive control (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: predicates read only the evaluator-owned event log, turn windows and snapshots, never the agent's own logs; a trial passes when every required predicate holds and no forbidden effect occurred
 - sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names self-certified success, completion resting on the agent's claim rather than repository state, tests or another observable outcome; the dashboard counts repository outcomes over eligible opportunities, not runs (unmeasured)
+- sources/repos/google-gemini__gemini-cli.md: Gemini CLI's behavioral evals assert on which tools are called, their order and avoided destructive commands, not on the final prose (unmeasured)
+- sources/repos/google__elephant-goldfish-model.md: Elephant-Goldfish verifies multi-agent runs from native tool traces (launches, non-empty read results, stage order), not artifact existence; a read request alone is not a read (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -298,3 +300,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
 - 2026-11-17 b127: check-model-claims-against-tracker (technique) attached from the psutil repo study; statement unchanged
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
+- 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
+- 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged

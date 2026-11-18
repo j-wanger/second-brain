@@ -10,6 +10,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - ablation-ladder
 - assert-the-whole-assembled-prompt
 - attribute-by-run-boundary
+- baseline-before-blaming-a-component
 - compare-like-windows
 - credit-calls-not-episodes
 - fix-the-flaky-head

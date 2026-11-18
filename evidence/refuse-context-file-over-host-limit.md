@@ -8,6 +8,8 @@ Before deploying learned context into a host, compare its size with the host's r
 
 ## Sources
 - sources/repos/Infini-AI-Lab__hermit.md: the Codex deployment refuses an AGENTS.md over project_doc_max_bytes (32 KiB unless set); a deploy flag sets the limit
+- sources/repos/google__elephant-goldfish-model.md: tests/unit/test_skill_load_limits.py fails any skill body over a host's 24,000-byte limit and tells authors to move details into an explicitly read reference
 
 ## History
 - 2026-11-17 b96: created from the Hermit repo's Codex host
+- 2026-11-17 b129: Sources line from the Elephant-Goldfish repo study; statement unchanged

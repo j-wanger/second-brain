@@ -21,6 +21,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - completeness-query-before-work
 - confidence-from-outcome-records
 - correctness-before-style-in-review
+- critique-before-agreeing
 - debug-from-runtime-facts
 - flaky-results-mislead-agents
 - gather-facts-blind-to-the-goal

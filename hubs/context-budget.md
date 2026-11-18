@@ -11,6 +11,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - bound-durable-records
 - calibrate-token-estimates-on-gated-content
 - compaction-carries-the-next-action
+- cut-refetchable-context-first
 - dont-prescribe-the-investigation
 - extension-placement-sets-its-reach
 - generation-unit-size-matters
