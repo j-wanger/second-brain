@@ -14,9 +14,11 @@ Two runs with the same outcome can differ a lot in waste and looping. Score proc
 ## Implementations
 - notes/items/arxiv-org-abs-2605-20251.md: ProcCtrlBench defines 11 process defects in four groups (context, tool use, workflow, tool ecosystem) detected from logs of 11 agent and model pairs
 - sources/repos/agentclientprotocol__agent-client-protocol.md: tool-call events carry the programmatic tool name beside the display title, so evals can count which tools an agent used without parsing titles (unmeasured)
+- sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md: waste is content removable without losing useful work; restatement, duplicate fetches and padding are reported as strict waste, apart from detours that were reasonable exploration (unmeasured)
 
 ## History
 - 2026-11-17 b76: created from ProcCtrlBench; overlaps count-feedback-rounds on what an outcome hides
 - 2026-11-17 b79: agents-quit-early-or-repeat-failed-action (evidence+) attached from the METR time horizon paper; statement unchanged
 - 2026-11-17 f-b99: rebuild-conversation-by-prefix-dedup detached (verifier b99, log 14378); statement unchanged
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
+- 2026-11-17 b131: Implementations line from the agent-waste repo study; exact-repeats-rare-on-one-benchmark attached

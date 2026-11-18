@@ -53,6 +53,8 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/cyrusagents__cyrus.md: debugger and builder prompts order the agent never to read files directly for exploration, only through sub-agent tasks, loading just the files it edits (unmeasured)
 - sources/repos/google-research__harness2.md: Harness2 tells its proposer a subagent fits one shape, a bounded sub-task with large input and small answer, and is a bad trade when output is as big as input (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: documentation scouts read at most 50,000 bytes per directory and 300 lines per file and return JSON summaries, so the orchestrator never holds raw code (unmeasured)
+- sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: subagents search and summarize in a fresh window so the parent never sees the Glob, Grep and Read noise (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: per-run audit subagents get explicit guardrails against known misclassifications, and clustering root causes across runs is done in the main agent, which alone sees every audit (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -99,3 +101,5 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
 - 2026-11-17 b129: refined with the Harness2 repo study; statement unchanged
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
+- 2026-11-17 b131: Implementations line from the advanced-context-engineering repo study
+- 2026-11-17 b131: Implementations line from the onlycodes repo study

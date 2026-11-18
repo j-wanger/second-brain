@@ -24,6 +24,7 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - sources/repos/allenai__signal-and-noise.md: signal is the largest pairwise gap over the mean score, noise one model's checkpoint spread over its mean, taken from the final 30 (or 5 per mix) checkpoints; a config pins the high-ratio subtasks it keeps (unmeasured here)
 - sources/repos/anthropics__skills.md: the analyzer reads each assertion across configurations: passing both ways does not measure the skill, failing only with it shows harm, high variance shows flakiness (unmeasured)
 - sources/repos/evaleval__benchmark-saturation.md: the analyzer calls a benchmark saturated when its top models cluster within evaluation uncertainty, judged by the top-to-fifth gap over its standard error, not by absolute score (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: a proposed arm-collapse gate checks that the compared arms produce different tool-call sequences before a full task suite is built, after both arms fell into one workflow (unmeasured)
 
 ## History
 - 2026-11-16 b16: created from Signal and Noise, as a child of small-gaps-need-intervals: it adds that the ratio of spread to noise, not noise alone, decides whether an eval can rank
@@ -49,3 +50,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b112: refined with the signal-and-noise repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b124: refined with the benchmark-saturation repo study; statement unchanged
+- 2026-11-17 b131: Implementations line from the onlycodes repo study; most-instances-unanimous-across-arms attached

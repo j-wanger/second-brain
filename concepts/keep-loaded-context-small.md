@@ -87,6 +87,9 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/eous__turnstone-memory.md: a maintainer ruling caps any single tool result or admitted document at a 20% share of the window by default, never 50%, leaving room for siblings and the model's turn (unmeasured)
 - sources/repos/github__gh-aw.md: a workflow compiler swapped its browser tool server for a CLI the agent calls from bash, since every tool schema is paid in tokens each turn whether used or not (unmeasured)
 - sources/repos/google-research__harness2.md: Harness2's proposer prompt calls always-on prose the expensive option, paid on every run and competing with the output budget, and prefers on-demand components (unmeasured)
+- sources/repos/humanlayer__12-factor-agents.md: second study: factor 3 renders history in a custom token- and attention-efficient format and chooses what to store apart from what the model is shown (unmeasured)
+- sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: ace-fca.md calls the context window the only lever on output and ranks its worst failures as incorrect information, missing information, then noise (unmeasured)
+- sources/repos/iSEngLab__ReProAgent.md: pipeline stages pass structured results (suspicious locations, root-cause JSON, hints) as headed sections into the next stage's fresh input, not conversation history (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -289,3 +292,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b127: reflector-input-cuts-keep-trace (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b128: refined with the gh-aw repo study; statement unchanged
 - 2026-11-17 b129: refined with the Harness2 repo study; statement unchanged
+- 2026-11-17 b131: Implementations line from the 12-factor agents repo study
+- 2026-11-17 b131: Implementations line from the advanced-context-engineering repo study
+- 2026-11-17 b131: Implementations line from the ReProAgent repo study

@@ -1,0 +1,13 @@
+---
+name: A repo's documented context compression was switched off in code
+kind: finding
+attached_to:
+  - {to: check-the-scoring-instrument, as: evidence+}
+---
+Read in code, a reproduction-test agent whose README lists context compression has a summarizer set to trigger at 256000 tokens, but its graph nodes are commented out, so the results it ships ran without compression.
+
+## Sources
+- sources/repos/iSEngLab__ReProAgent.md: README, config.py, planner.py and generator.py
+
+## History
+- 2026-11-17 b131: created from the ReProAgent repo study

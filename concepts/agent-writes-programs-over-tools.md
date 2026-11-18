@@ -15,9 +15,11 @@ Let an agent write and run a small program over its tools each turn, sequencing,
 - sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
 - sources/repos/QoderAI__better-harness.md: moving a tool from MCP to a CLI or code mode changes context and orchestration, not privilege; authorization, audit and confirmations stay, and data kept out of context leaves a reviewable receipt (unmeasured)
 - sources/repos/badlogic__pi-skills.md: the browser skill tells the agent to batch several clicks into one evaluated script instead of one call each, and to read page state from the DOM rather than screenshots (unmeasured)
+- bound: sources/repos/hyang0129__onlycodes.md: a design review estimated one failed one-shot script at about 2,400 tokens against 1,700 for sequential calls, so scripts win only above about 70% first-attempt success (estimate, unmeasured)
 
 ## History
 - 2026-11-17 f-b90: created (verifier b90, log 13358): b90's own store_gap said no idea states code-as-action, which makes the outcome new, not an Implementations line on tool-interface-is-context; the BAML line moved here
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b115: refined with the pi-skills repo study; statement unchanged
 - 2026-11-17 b125: per-kind-host-call-budgets and shared-output-budget-across-batch (technique) attached from the fallow repo study; statement unchanged
+- 2026-11-17 b131: bound line and six findings from the onlycodes repo study (cost sign flips by cell, failure cost, edit friction, output tail, pilot, batching); statement unchanged, as it prescribes the pattern without claiming a saving

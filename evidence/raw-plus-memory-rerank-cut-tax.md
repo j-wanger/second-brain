@@ -1,0 +1,13 @@
+---
+name: Retrieving raw history beside memory cut memory tax
+kind: finding
+attached_to:
+  - {to: raw-value-summary-key, as: evidence+}
+---
+Retrieving from raw history alongside memory and reranking both jointly raised LongMemEval-s accuracy for three memory systems: SimpleMem 73.6 to 82.8 (tax 12.0 to 5.2), MemoryOS 73.4 to 76.4, Mem-T 75.0 to 80.0.
+
+## Sources
+- sources/repos/hexuan21__MemoryTax.md: project page proof of concept (src-aug); Qwen3.6 backbone only, three systems
+
+## History
+- 2026-11-17 b131: created from the Memory Tax repo study

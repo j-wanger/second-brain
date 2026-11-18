@@ -10,7 +10,9 @@ Raising reasoning effort from medium to xhigh changed strict passes 28 to 25 (4.
 ## Sources
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents-blob-main-benchmark.md: SlopCodeBench post; the p-value is the note's own computation; the post itself says single runs cannot isolate effort
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: the repo's benchmark essay, read separately: medium effort beat XHigh for two of three models at 2-4x lower cost; single runs cannot rule out noise
+- sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: the effort table; the author says single runs do not isolate effort as the cause
 
 ## History
 - 2026-11-16 b14: created from the SlopCodeBench post
 - 2026-11-16 b60: Sources line from the HumanLayer essays repo; statement unchanged
+- 2026-11-17 b131: Sources line from the advanced-context-engineering repo study
