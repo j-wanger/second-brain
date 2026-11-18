@@ -86,6 +86,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/manaflow-ai__cmux.md: a PR merges when an independent review subagent, given intent, SHAs and the exact diff but not the author's reasoning, passes it (unmeasured)
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the MAST taxonomy counts weak verification, a verifier that exists but covers only some essential aspects, as its own failure, apart from missing verification (unmeasured)
 - sources/repos/navels__neal.md: neal runs coder and reviewer on different vendors so a second model's blind spots check the first; the coder restarts fresh per scope while the reviewer keeps its context (unmeasured)
+- sources/repos/nirecom__agents.md: one provider's model drafts the plan and another provider's model reviews it turn by turn until both agree, with a same-provider reviewer as visible fallback (unmeasured)
+- sources/repos/nizos__tdd-guard.md: the docs call the smallest judge model fast but unreliable and the largest best but slowest, defaulting to a mid-tier model (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -293,3 +295,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
 - 2026-11-18 b143: refined with the neal repo study; statement unchanged
+- 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b144: refined with the TDD Guard repo; statement unchanged

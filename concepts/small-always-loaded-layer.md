@@ -97,6 +97,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/langchain-ai__deepagents.md: a tool a skill lists stays hidden until that skill is read or pinned, and only while the skill message stays in context; calling it earlier fails as unknown (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: only integration group names and a loader reach the model up front; the costly tool build runs when the agent asks, and loaded schemas are added in place where the model allows, keeping the cache (unmeasured)
 - sources/repos/letta-ai__letta-code.md: a reminder lists only MCP server names and tells the agent to search tools, fetch one schema and call tools through a CLI, so no tool schema is always loaded (unmeasured)
+- sources/repos/nrwl__nx.md: the always-loaded instruction file keeps a short orientation and a MANDATORY pointer to a rules file that is not auto-loaded and must be opened before acting on that topic (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -236,3 +237,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 f-b133: skill-fired-on-out-of-scope-prompts also attached as evidence-, since on-request loading misfired (verifier b133, log 18343); statement unchanged
+- 2026-11-18 b144: refined with the Nx repo; statement unchanged

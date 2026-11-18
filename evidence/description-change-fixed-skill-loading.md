@@ -1,0 +1,13 @@
+---
+name: One description change got weaker models to open a skill
+kind: finding
+attached_to:
+  - {to: small-always-loaded-layer, as: evidence+}
+---
+Two weaker models rarely opened a skill; one change to its description raised runs passed from 78% to 98% and from 85% to 100%, while two models already at 100% stayed there, over 924 sessions costing $2.68.
+
+## Sources
+- sources/repos/nicobailon__skill-diet.md: README.md first trial; one skill for messaging between agent sessions, four models
+
+## History
+- 2026-11-18 b144: created from the skill-diet repo

@@ -8,6 +8,8 @@ Run before, after and no-skill versions on 10-15 tasks from real session logs, 3
 
 ## Sources
 - notes/items/gh-nicobailon-skill-diet.md: scripts/eval.mjs; scoring is regex on the answer and executed commands plus an optional end-state check
+- sources/repos/nicobailon__skill-diet.md: scripts/eval.mjs; the under-half warning says scores then mostly measure the tool's own text
 
 ## History
 - 2026-11-16 b37: created from skill-diet
+- 2026-11-18 b144: Sources line from the skill-diet repo

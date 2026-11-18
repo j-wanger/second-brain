@@ -70,6 +70,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/langchain-ai__langgraph.md: the runtime tracks remaining steps against the recursion limit; with fewer than 2 left and tool calls pending, the agent ends with a fixed 'need more steps' message instead of raising (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: an emergency stop cancels live runs and clears queued work, then starts a read-only run allowed only one concise summary of where the work stands (unmeasured)
 - sources/repos/kenn-io__agentsview.md: a session with 150 tool calls and no user message in between is flagged as a runaway loop, sub-agents exempt (unmeasured)
+- bound: sources/repos/nicobailon__pi-subagents.md: hard tool-call or token caps are advised against on mutation-capable children, since counts do not show whether work is safe to hand off; caps stay for read-only agents (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -207,3 +208,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 f-b134: kenn-io__agentsview line added (verifier b134, log 18484): the runaway flag moved here from escalate-tool-errors-across-sessions; a loop limit set outside the agent, beside stuck-loop-from-failed-repeats
 - 2026-11-18 b141: stage-checked-run-budget (technique) attached from the SkillOpt repo study; statement unchanged
+- 2026-11-18 b144: bound line from the pi-subagents repo; statement unchanged
