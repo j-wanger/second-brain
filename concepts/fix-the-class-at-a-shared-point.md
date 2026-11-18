@@ -18,6 +18,7 @@ When one failure class recurs across many cases, fix it once at the shared point
 - notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: ship one form of a guard, not two behind a version switch, which gives two paths to protect one file (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: the correction worker is told to remove each finding's failure mechanism, not only the reported line, because the next review matches findings by class (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: a one-off miss is corrected in the thread; a repeated miss is fixed once in the playbook file every diagnosis passes through (unmeasured)
+- sources/repos/pnpm__pnpm.md: before a bug fix the agent checks the last 6 weeks of fixes to the same file, looking for earlier fixes that restored the same behaviour, a repeat-fix loop (unmeasured)
 
 ## History
 - 2026-11-16 b37: created from Node's test/common/tmpdir.js; no idea covered fixing a recurring class at a shared point
@@ -28,3 +29,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 - 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
 - 2026-11-17 f-b114: oncall-kit line moved here from lesson-states-the-class-not-the-case (verifier b114, log 16018); statement unchanged
+- 2026-11-18 b149: refined with the pnpm repo study; mine-fix-on-fix-hotspots (technique) attached; statement unchanged

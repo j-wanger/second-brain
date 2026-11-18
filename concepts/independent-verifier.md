@@ -91,6 +91,9 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/obra__superpowers.md: a session-data export runs a scrub agent, then an audit agent whose only job is finding what the scrub missed, repeated until clean, then a human review gate (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: one fixed judge scores every model under test, and a model never judges itself, which the docs call neither fair nor comparable (unmeasured)
 - sources/repos/openai__openai-agents-python.md: behaviour changes go to an independent reviewer agent with no inherited implementer conversation and no hinted findings, capped at six reviewed revisions, then two after handoff feedback (unmeasured)
+- sources/repos/peteromallet__desloppify.md: once reviewer packets hid the target, the check flagging scores near the target as gaming was disabled in code, judged likelier to flag legitimate convergence; docs still describe it (unmeasured)
+- sources/repos/peteromallet__desloppify.md: a PR triage pipeline gives each accept a devil's advocate defaulting to no and each reject an angel's advocate defaulting to yes, writing a separate file per stage (unmeasured)
+- sources/repos/pooriaarab__benchmark-test-weakening.md: the README says a green run can hide a repair or removed failing evidence, so the grader checks a hidden copy of the original tests, held-out cases and mutants (unmeasured framing)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -303,3 +306,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b149: refined with the Desloppify repo study (two lines); statement unchanged
+- 2026-11-18 b149: refined with the benchmark-test-weakening repo study; statement unchanged

@@ -13,6 +13,8 @@ When people and agents act on shared state, record the actor kind (person, agent
 
 ## Implementations
 - sources/repos/modem-dev__hunk.md: with a terminal, a browser and agents attached to one review, whose selection it is and who wrote a note need an answer, so the field ships before any policy reads it (design rationale, unmeasured)
+- sources/repos/pnpm__pnpm.md: every agent-written comment, issue and pull request carries a footer naming the agent and the model used (unmeasured)
 
 ## History
 - 2026-11-18 f-b142: created from the hunk repo study (verifier b142, log 19320): the b142 resolver's store_gap said write-provenance-gate covers memory entries and no idea states recording the actor of every action on shared state, so the outcome is new; actor-kind-on-every-action (technique) moved here from write-provenance-gate
+- 2026-11-18 b149: refined with the pnpm repo study; statement unchanged

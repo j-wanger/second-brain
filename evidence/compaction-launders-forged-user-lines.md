@@ -9,6 +9,8 @@ A forged user-approval line in tool output entered the compaction summary as a u
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-29869.md: Compaction Laundering E10 (n=15 per harness) and E2 (label removed); held from about 2.8k to 908k tokens
+- sources/repos/pixee__flat-compaction-attacks-oct-2027.md: repo README and harness survey: 87-100% on five flattening harnesses, 0% on four role-typed ones, 100% at about 908k tokens; other survey rows source review only
 
 ## History
 - 2026-11-16 b19: created from Compaction Laundering
+- 2026-11-18 b149: Sources line from the flat-compaction-attacks repo study

@@ -27,6 +27,7 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - notes/items/gh-aider-ai-aider.md: aider sends a ranked signature map of code outside the open files so the agent reuses existing functions instead of inventing duplicates (stated purpose, no ablation)
 - notes/items/gh-zju-aces-ise-chatunitest.md: the test-generation prompt carries existing call sites of the focal method beside its source and dependency signatures (unmeasured)
 - sources/repos/LLM4SoftwareTesting__TestEval.md: for N diverse tests, one conversation appends each generated test and asks for the next to differ and cover other statements and branches, instead of N independent samples (unmeasured)
+- sources/repos/pnpm__pnpm.md: before implementing, the agent checks whether existing capabilities already solve the request and extends the owning feature instead of adding a parallel one (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Req2Test-Bench; no existing idea prescribes using information already in reach (abstain-when-unsupported covers information never given); fixture-grounded-setup, workspace-held-missing-information and own-prior-tests-raise-retry attached
@@ -54,3 +55,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-17 b74: undefined-reference-dominates-ai-correctness-issues attached as evidence+ from the AI commit debt study; statement unchanged
 - 2026-11-17 b79: earlier-tests-shown-beat-ask-different (evidence+) attached from the ULT benchmark paper; statement unchanged
 - 2026-11-17 b97: refined with the TestEval repo study; statement unchanged
+- 2026-11-18 b149: refined with the pnpm repo study; statement unchanged

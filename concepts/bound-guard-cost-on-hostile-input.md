@@ -16,3 +16,5 @@ A guard working on input an attacker can shape bounds its own cost, with scans l
 ## History
 - 2026-11-17 b93: created from the failproofai repo study; child of guard-fails-closed, which covers a guard that cannot compute its check but not one whose computation the attacker can make slow
 - 2026-11-17 f-b93: verifier b93 (log 13761): Implementations line reduced to a pointer, since it restated the item stored as quadratic-redaction-scan; parent guard-fails-closed removed (a slow guard is not one that cannot compute its check), statement no longer phrased as a child
+- 2026-11-18 b149: interpret-model-code-never-eval (technique) and hostile-jobs-slowed-honest-scoring (evidence+) attached from the benchmark-test-weakening repo study; statement unchanged
+- 2026-11-18 b149: grader-in-capped-subprocess (technique) attached from the Terminal-Bench Karotte port repo study; statement unchanged

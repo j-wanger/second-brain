@@ -65,6 +65,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/kyy-logs__code-review-gate-skill.md: review start pins a snapshot of the reviewed source; the gate recomputes it and refuses with stale-review, writing no gate event, if the source changed (unmeasured)
 - sources/repos/lloydjf__ratchet.md: before any merge, the commits between main and a self-edit are listed, and the merge is refused if any belongs to another edit that is held or still being judged (unmeasured)
 - sources/repos/manaflow-ai__cmux.md: an agent review verdict counts only as a receipt naming the full head SHA; a later BLOCK beats an earlier SHIP; a high-risk PR needs a fresh verdict, not one carried across a base merge (unmeasured)
+- sources/repos/pnpm__pnpm.md: a review round counts as finished only when every reviewer's summary names the head commit, since green checks and no comments look the same as a round not started (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -163,3 +164,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 b136: refined with the code-review-gate-skill repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Ratchet repo study; statement unchanged
 - 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18301): the same whatsapp-takeover demo is now an instance twice on the same idea
+- 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+- 2026-11-18 b149: review-currency-by-reviewed-sha (technique) and all-rollup-entries-wedged-green-head (evidence+) attached from the shepherd-pr repo study; statement unchanged

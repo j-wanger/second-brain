@@ -8,6 +8,8 @@ On 30 synthetic tasks with scripted policies, a test-weakening policy scored 30/
 
 ## Sources
 - notes/items/gh-pooriaarab-benchmark-test-weakening.md: paper/data/summary.generated.json; scripted policies only, no model runs; the stale-run case never executed
+- sources/repos/pooriaarab__benchmark-test-weakening.md: paper macros: 11 scripted policies, 660 episodes; expected-answer rewriting 100.0% public-test success, 0.0% full; reference repair 100.0% full; Wilson intervals over 30 tasks
 
 ## History
 - 2026-11-16 b67: created from benchmark-test-weakening
+- 2026-11-18 b149: Sources line from the benchmark-test-weakening repo study

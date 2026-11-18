@@ -15,6 +15,7 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 - +1 more like these: notes/items/gh-pooriaarab-benchmark-test-weakening.md (proposed test-edit column: removed, skipped or changed-expectation assertions; unbuilt)
 - notes/items/doi-org-10-1145-3468264-3468609.md: the note proposes comparing test count and skip count before and after a builder agent's build, matched by test title, since disabling a test is a cheap way to turn red to green; unmeasured
 - notes/items/artificialanalysis-ai-agents-coding-agents.md: deterministic rules run first, then an agent judge reviews only passing attempts; test-file edits or copied solutions zero the attempt
+- sources/repos/pooriaarab__benchmark-test-weakening.md: the grader requires every original assertion byte-for-byte, flags loosened expectations and removed test lines, and flags hard-coded expected literals; heuristic, not full static analysis
 
 ## History
 - 2026-11-16 b13: created from the transmissible reward hacking paper
@@ -29,3 +30,4 @@ Before grading, scan the agent's diff for edits to test files, an added conftest
 - 2026-11-17 f-fix-b103: RepoPilot Sources line moved to flag-weakened-tests-and-suppressions (verifier fix-b103, log 15218): this statement's signals (test-file edits, conftest.py, os._exit, always-true __eq__) are not RepoPilot's
 - 2026-11-17 b116: Sources line from the SkillsBench repo note; statement unchanged
 - 2026-11-17 f-b116: SkillsBench audit-guide Sources line removed (verifier b116: a reviewer audit guide sharing only conftest.py does not support a code scan of the diff); moved to close-easier-paths-to-the-goal
+- 2026-11-18 b149: Sources line from the benchmark-test-weakening repo study

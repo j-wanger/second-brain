@@ -57,6 +57,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-final-state
 - score-process-from-the-log
 - score-resumption-after-handoff
+- score-under-meaning-preserving-changes
 - sequential-test-trades-samples
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals

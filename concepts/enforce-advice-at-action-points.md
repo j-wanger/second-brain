@@ -105,6 +105,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/microsoft__AutoSaddler.md: a harness optimizer's steering skill puts tool-specific guidance in a targeted pre-tool-use reminder, keeping always-on prompt rules for broad behaviour (unmeasured)
 - sources/repos/microsoft__playwright.md: before writing its note, the triage agent is told to read the last paragraph against endings that make the run a failed one: a next step, a decision, a classification, a hypothesis; a prompt self-check, not code (unmeasured)
 - sources/repos/nirecom__agents.md: prompt-file rules move procedures over 3 steps into CLIs, cap examples at 2 per concept, and back every absolute claim with the gate or hook that enforces it (unmeasured)
+- sources/repos/pnpm__pnpm.md: a commit-msg hook rejects bare #NNN issue references, which the instruction file calls a frequent AI mistake, and the agent is told to fix the cause, never bypass or edit the hook (unmeasured)
+- sources/repos/pnpm__pnpm.md: a prose linter flags text that reads as generated, such as em dashes, in docs and changesets; alerts are fixed by rewriting, and a rule is turned off only where the text quotes its words (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -331,3 +333,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b140: Implementations line from the AutoSaddler repo study; statement unchanged
 - 2026-11-18 b142: refined with the Playwright repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b149: refined with the pnpm repo study (two lines); hooks-apply-agent-only-rules (technique) attached; statement unchanged

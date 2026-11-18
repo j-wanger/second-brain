@@ -120,6 +120,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/nirecom__agents.md: a model-written progress file given to a reviewer is headed as the model's own record, not evidence; the reviewer checks it against the actions, never the reverse (unmeasured)
 - sources/repos/obra__superpowers.md: a task-closing script runs the test command and appends the completion line to the progress ledger only if it succeeded, so a failing command records nothing (unmeasured)
 - sources/repos/obra__superpowers.md: a subagent reported a provider integration working on status 200 while the responses named another provider's model; the call succeeded but did not show the configured outcome (the case to avoid)
+- sources/repos/peteromallet__desloppify.md: resolve and suppress require an attestation containing 'I have actually' and 'not gaming', checked by keyword, so only the typed words are checked (the case to avoid, unmeasured)
+- sources/repos/pnpm__pnpm.md: a testing skill lists how a scoped run passes without touching the change, such as a stale bundle, and makes the agent name exactly what ran instead of reporting tests pass (unmeasured)
+- sources/repos/prime-radiant-inc__shepherd-pr.md: a review bot's commit status reports success while its comment lists findings, so the agent reads the comment body and severity before closing a round (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -337,3 +340,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b145: second line from the superpowers repo study; statement unchanged
+- 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
+- 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+- 2026-11-18 b149: refined with the shepherd-pr repo study; statement unchanged

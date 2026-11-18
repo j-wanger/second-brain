@@ -62,6 +62,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the judge prompt and the definitions file number two verification failure codes the opposite way, so per-code judge counts do not line up with the definitions (the case to avoid)
 - sources/repos/open-compass__AgentCompass.md: adding a benchmark requires an alignment run against the official result, and a smoke-test pass must not be taken as score parity (unmeasured)
 - sources/repos/logic-star-ai__swt-bench.md: before grading an agent's patch, its top-level files (stale reproduction scripts) and its setup.py, pyproject.toml and requirements.txt edits are discarded, since they conflict with repeated evaluation (unmeasured)
+- sources/repos/pixee__flat-compaction-attacks-oct-2027.md: experiment serializers reproduce the vulnerable upstream code exactly and must not be improved, and scoring is deterministic so metric changes re-apply to stored outputs without re-running (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -281,3 +282,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 f-b139: verifier b139 (log 19065): Implementations line from the SWT-Bench repo study, moved from flag-files-outside-target-paths; statement unchanged
+- 2026-11-18 b149: refined with the flat-compaction-attacks repo study; keyword-scorer-undercounted-paraphrase (evidence+) attached; statement unchanged
+- 2026-11-18 b149: paired-tests-raised-conflict-detection (evidence+) attached from the SpecGuard repo study; statement unchanged

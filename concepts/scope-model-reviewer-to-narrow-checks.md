@@ -24,3 +24,4 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - 2026-11-17 f-b119: refined with the Abide repo study (verifier b119 missed item: narrow existence questions, not vague whole-hunk ones); statement unchanged
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
+- 2026-11-18 b149: split-review-bots-by-focus (technique) attached from the pnpm repo study; statement unchanged

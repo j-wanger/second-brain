@@ -23,3 +23,4 @@ Applied to confidence: a model's stated confidence is a plausible next token, no
 - 2026-11-16 b66: created from the post on asking an LLM for confidence, as a child of grade-by-world-evidence (a stated confidence is the maker's report); no idea covered calibration against outcomes
 - 2026-11-17 f-b66: rumple bound replaced by the source's real counterpoint, small 3-5 level rubrics working for some, and the hosted-model caution kept as a plain line (verifier b66, log 10241); statement unchanged
 - 2026-11-17 b83: severity-judge-near-random (evidence+) attached from Greptile; statement unchanged
+- 2026-11-18 b149: post-run-confidence-over-full-trace (technique) attached from the HAL harness repo study; statement unchanged

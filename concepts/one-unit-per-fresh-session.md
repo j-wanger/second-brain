@@ -56,3 +56,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-18 b140: Implementations line from the LoopsBench repo study; statement unchanged
 - 2026-11-18 b143: refined with the grite repo study; statement unchanged
 - 2026-11-18 f-b140: verifier b140 (log 19177): LoopsBench line moved to the parent persist-state-before-context-loss; its sessions attempt every requirement, not one unit each; statement unchanged
+- 2026-11-18 b149: fresh-subprocess-loop-shell-stop (technique) attached from the pi-hooks repo study; statement unchanged

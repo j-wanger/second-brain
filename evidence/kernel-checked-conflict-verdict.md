@@ -8,6 +8,8 @@ Answer conflict, no-conflict or inconclusive as exit codes 1, 0 and 2. Back a co
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-09159.md: SpecGuard run.py and checker.py
+- sources/repos/prmbiy__specguard.md: run.py starts every result as inconclusive, so an exception or exhausted budget leaves it there; provider exception text is not serialized since it can hold credentials
 
 ## History
 - 2026-11-17 b75: created from SpecGuard
+- 2026-11-18 b149: Sources line from the SpecGuard repo study
