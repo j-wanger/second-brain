@@ -20,6 +20,7 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: a timing-related failure may not recur on one replay; write a miss as 'not reproduced in n runs', not 'not a bug' (the note's proposal)
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: at low run volume a pass streak proves little (a 1-in-20 flake passes 20 runs 36% of the time), so open and close flake records on events (the note's inference)
 - notes/items/camunda-github-io-camunda-flaky-test-gate.md: three clean runs barely prove a flake fix; a 10% flake passes three in a row 73% of the time (inferred)
+- sources/repos/golang__build.md: watchflakes counts builds on the affected builders since the last flake, not elapsed time, needing 20 before silence counts, and counts flakes sharing one commit once so the rate is not overstated (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from the zero-numerators paper as a child of small-gaps-need-intervals (an interval for the case people read as no risk)
@@ -36,3 +37,4 @@ Applied to a zero count: no events in n independent trials does not mean no risk
 - 2026-11-16 b48: refined with the Microsoft flaky-test lifecycle study (replay misses); statement unchanged
 - 2026-11-16 b48: refined with Uber's flaky-tests overhaul post; statement unchanged
 - 2026-11-16 b65: refined with Camunda's flaky test gate; statement unchanged
+- 2026-11-17 b128: refined with the Go build repo study; statement unchanged

@@ -19,6 +19,7 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: user turns carried into a sub-agent count only as answers to the message shown just before them and never confirm an action the delegating prompt introduces; a trim marker flags missing standing instructions (unmeasured)
 - sources/repos/enes-alatas__spool.md: an operator's managing agent gets its own token scoped by a tool server offering only list, pause and resume, expiring after 90 days, and may resume only loops an agent paused (unmeasured)
 - sources/repos/eous__turnstone-memory.md: sub-agents run the main session's approval, truncation and guard paths, since an agent-only path skipped the intent judge, admin deny policies and smart approvals the main session applies (unmeasured)
+- sources/repos/githubnext__gh-cao.md: only orchestrators discover targets and dispatch; each worker gets one target, read-only tools and declared outputs, may not escalate mode, and on missing facts fails, skips or reports incomplete, never inferring broader authority (unmeasured)
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique
@@ -27,3 +28,4 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 - 2026-11-17 b101: refined with the agent-orchestrator relay rules; statement unchanged
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged

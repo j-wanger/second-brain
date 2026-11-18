@@ -28,6 +28,8 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/automazeio__ccpm.md: the changelog says context-generating commands gained self-verification checkpoints and an explicit 'Assumption - requires verification' flag for unverified claims (unmeasured)
 - sources/repos/dangtruong01__swe-cc-arxiv.md: a rule-extraction agent must fetch every page it assesses, never judge from navigation titles or prior knowledge, and mark a failed fetch rather than assert a file's contents (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the shipped agent skill says abstain when evidence is incomplete: an empty result is conclusive only with a complete status, and partial results are never deletion proof (unmeasured)
+- sources/repos/github__spec-kit.md: Spec Kit's spec template makes the model write a NEEDS CLARIFICATION marker for an unstated choice, such as the login method, instead of a plausible guess (unmeasured)
+- sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names hallucination pressure: instructions that demand an answer when tools or evidence are unavailable instead of permitting missing-data or noop outcomes (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -52,3 +54,5 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b116: abstain-sentinel-scored-on-unanswerable (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b121: Implementations line from the SWE-CC repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
+- 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged

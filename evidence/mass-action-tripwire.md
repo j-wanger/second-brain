@@ -11,7 +11,9 @@ A run that would open 100 or more issues waits 30 minutes, then crashes. Added a
 
 ## Sources
 - notes/items/go-dev-wiki-watchflakes.md: Go's watchflakes tripwire, added after Go issue 72731
+- sources/repos/golang__build.md: the repo study: tooManyNewIssues = 100 in main.go; back off, then crash out of abundance of caution
 
 ## History
 - 2026-11-16 b8: created from Go's watchflakes
 - 2026-11-16 b8: attached to guard-fails-closed (created from the ggshield pre-push reference)
+- 2026-11-17 b128: Sources line from the Go build repo study

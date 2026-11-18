@@ -90,6 +90,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/fallow-rs__fallow.md: a short always-loaded router plus a task-to-references map that loads a bounded set of docs per task; auto-loaded rules hold only high-value constraints and routing (unmeasured)
 - sources/repos/garrytan__gbrain.md: since agents seldom call a memory server nobody told them about, setup writes a memory-first block into the always-loaded instruction file (unmeasured)
 - sources/repos/garrytan__gbrain.md: the author cut a 20,000-line always-loaded file to about 200 lines of pointers, keeping judgment in skills and execution in tools (anecdotal, unmeasured)
+- sources/repos/github__gh-stack.md: a CLI's agent skill keeps SKILL.md short and names three reference files, each with a trigger saying when to open it, and tells the agent not to preload them (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -215,3 +216,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b126: refined; second Implementations line from the gbrain repo study
 - 2026-11-17 f-b119: verifier b119 (log 16645): agent-rules-bench Implementations line moved to the finding linked-short-doc-rule-followed; an observed study result is a finding
 - 2026-11-17 f-b122: verifier b122 (log 16991): pi repo line removed; the idea already holds pi's name-and-description-only skill listing from the earlier note; statement unchanged
+- 2026-11-17 b128: refined with the gh-stack repo study; statement unchanged
