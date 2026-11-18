@@ -17,3 +17,4 @@ Scale a lesson from runs to its independent support: one case earns a fixture or
 ## History
 - 2026-11-17 b124: created from the AgentSight repo study; no idea set an evidence threshold for promoting a lesson
 - 2026-11-17 b131: mine-repeated-steering-into-rules attached from the HumanLayer monorepo study
+- 2026-11-18 b141: one-session-idle-count-mispruned-tools (evidence+) attached from the TokenEconomizer repo study; statement unchanged

@@ -66,3 +66,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
+- 2026-11-18 b141: failure-first-patch-merge (technique) attached from the SkillOpt repo study; statement unchanged

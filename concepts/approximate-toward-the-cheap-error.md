@@ -52,3 +52,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-17 f-b98: the METR inspect-agents Implementations line written (verifier b98, log 14243): the b98 refine had stored only a History line; statement unchanged
 - 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
+- 2026-11-18 b141: unclear-criteria-pass-in-violation-rubric (technique) attached from the AgentRx repo study; statement unchanged

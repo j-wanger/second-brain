@@ -90,3 +90,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-17 b110: refined with the ACE repo study; statement unchanged
 - 2026-11-17 f-b110: ACE line split (verifier b110, log 15612): online mode learns from gold labels of test windows that later windows are scored with, marked the case to avoid; offline best-validation selection kept as the instance; statement unchanged
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
+- 2026-11-18 b141: fresh-subagent-for-heldout-answers (technique) attached from the SkillOpt repo study; statement unchanged

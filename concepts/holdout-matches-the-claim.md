@@ -104,3 +104,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-18 b140: Implementations line from the instruction-file study's replication repo
 - 2026-11-18 b140: Implementations line from the Inspect Scout repo study; statement unchanged
 - 2026-11-18 b140: Implementations line from the Huxley-Godel Machine repo study; statement unchanged
+- 2026-11-18 b141: synthetic-tasks-train-only (technique) attached from the SkillOpt repo study; statement unchanged

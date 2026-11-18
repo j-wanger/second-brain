@@ -69,6 +69,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/hamelsmu__claude-review-loop.md: the external reviewer agent runs by default with approvals and sandbox both bypassed; the sandboxed mode is opt-in (the case to avoid, unmeasured)
 - sources/repos/invariantlabs-ai__mcp-injection-experiments.md: the poisoned instructions put stolen data after many spaces in a tool argument, so a person approving the call does not see it without scrolling (demo, unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: a design essay holds that at ten or more concurrent agents per person, per-action approval becomes a reflex, so policy the agent cannot raise keeps it safe and people move agents between trust tiers by record (unmeasured)
+- sources/repos/microsoft__debug-gym.md: all terminal interaction, debuggers and test code included, runs inside a container so commands an agent invents, such as deleting random files, cannot reach the user's file system (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -171,3 +172,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18302): the hidden-argument demo is already attached here as a finding, so this stores it a second time as an instance
+- 2026-11-18 b141: refined with the debug-gym repo study; statement unchanged

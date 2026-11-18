@@ -17,3 +17,4 @@ Applied to an agent serving users: what a user does after a reply, moving on or 
 - 2026-11-17 b95: created from the Reef repo study
 - 2026-11-17 b101: refined with the critic-rubrics follow-up rubric; statement unchanged
 - 2026-11-17 f-b95: verifier b95 (log 14005): made a child of self-correction-needs-external-signal (the user's next move is the outside signal that picks what the agent learns); statement now says only what it adds; label-free-playbook-gains-vanished attached as evidence- (noisy feedback can pollute what is learned)
+- 2026-11-18 b141: label-outcome-by-feedback-phrases (technique) attached from the SkillOpt repo study; statement unchanged

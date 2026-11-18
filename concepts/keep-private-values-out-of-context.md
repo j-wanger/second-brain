@@ -118,3 +118,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 f-b125: verifier b125 (log 17400): Posthorse repo line removed; journal retention after context removal is not an instance of keeping private values out of context; statement unchanged
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
 - 2026-11-18 f-b131: onlycodes line now records that the design review found the proxy's credentials would leak into session.jsonl and dropped the milestone, the case to avoid (verifier b131, log 18195)
+- 2026-11-18 b141: redact-before-truncate (technique) attached from the SkillOpt repo study; statement unchanged

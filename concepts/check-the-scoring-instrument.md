@@ -272,3 +272,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b133: dedup-step-fell-back-silently (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged
+- 2026-11-18 b141: flag-shape-only-judges and report-unmatched-edits (technique) attached from the SkillOpt repo study; statement unchanged
