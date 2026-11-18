@@ -27,6 +27,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - sources/repos/OpenHands__extensions.md: before posting, a review agent re-reads the file, confirms the defect on the current head and checks the line against the workspace, not diff hunk arithmetic; the agent, not code, checks (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a stop-condition judge must quote transcript text, returns not met on insufficient or possibly truncated evidence, and treats the worker's claim that a goal is impossible as evidence, not proof (unmeasured)
 - sources/repos/alibaba__skill-up.md: code rejects an agent-judge verdict whose criterion has missing or empty evidence, though it does not check the evidence exists in the material (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: security verifiers may refute a finding only with a mitigation they located and read; a repository comment claiming safety is not a mitigation (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as a child of derived-knowledge-checkable-against-origin
@@ -67,3 +68,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b110: name-unverified-quotes-on-judge-retry (technique) and verbatim-copy-notes-drew-refusals (evidence-) attached from the swe-marathon repo study; statement unchanged, since evidence IDs are already allowed
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged

@@ -19,6 +19,8 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: in Codex's interactive app one bad rule example fails the parse and drops every user and project rule, deny rules included, leaving admin policy and a warning (the case to avoid; the note prefers the last valid policy)
 - sources/repos/ControllableModel__SWE-Skills-Bench.md: an agent CLI given an unknown self-hosted model cannot trigger auto-compaction unless its context window is declared (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit audits that every path and tool the context advertises exists (unmeasured)
+- sources/repos/anthropics__claude-agent-sdk-python.md: a script fails the build when a workflow job that calls the agent lacks auto permission mode, the egress firewall or the bar on publishing credentials (unmeasured)
+- bound: sources/repos/anthropics__claude-code-action.md: the hardening check reads only jobs that run the action or name its federation rule, so it cannot see a job calling the model another way
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -38,3 +40,5 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 f-m-b83: b83's Codex rules line gets back 'interactive app' and 'and a warning' (verifier m-b83, log 13075): without the scope it said Codex in general drops every user rule, which the source contradicts for headless codex exec
 - 2026-11-17 b91: Implementations line from SWE-Skills-Bench
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
+- 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
+- 2026-11-17 b113: bound line from the claude-code-action repository; statement unchanged

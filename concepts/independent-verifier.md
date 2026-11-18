@@ -68,6 +68,11 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect's policy for AI-written contributions requires disclosing the reviewing model, whether review ran in a fresh context or on a different model, the pass count, and each finding's disposition (unmeasured)
 - sources/repos/abhinavagarwal07__refute-or-promote.md: the Refute-or-Promote prompt runs creative sub-agents arguing a candidate is real against more adversarial ones trying to kill it; survivors move to rounds with more agents and a stronger model (unmeasured)
 - bound: sources/repos/alibaba__skill-up.md: several judges grading one run share its filesystem, so one judge's writes or installed skills can change what later judges see; separate sessions do not isolate them
+- sources/repos/anthropics__claude-code-action.md: a review workflow runs one reviewer agent per pull request, then an adversarial security skeptic on each approval candidate (unmeasured)
+- sources/repos/anthropics__claude-code-security-review.md: the slash-command variant has one sub-task find vulnerabilities, then a separate parallel sub-task per finding filter false positives, dropping those under confidence 8 (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: a math skill verifies each proof in a fresh context with only the problem and the cleaned argument, since the solver's reasoning trace biases the verifier toward agreement (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: the math skill gives a weaker model more verifier votes (7, needing 5 to confirm or 3 to refute) than a stronger one (5, needing 4 or 2) (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: a pull-request review command launches one validation subagent per issue the reviewers flag (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -248,3 +253,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
 - 2026-11-17 b110: refined with the refute-or-promote repo; statement unchanged
 - 2026-11-17 b112: bound from the skill-up repo study; statement unchanged
+- 2026-11-17 b113: refined with the claude-code-action repository; statement unchanged
+- 2026-11-17 b113: refined with the claude-code-security-review repository; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged

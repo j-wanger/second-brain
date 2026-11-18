@@ -77,6 +77,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/agentskills__agentskills.md: put in a skill only what the agent would get wrong without it, chiefly a gotchas list of environment facts that defy reasonable assumptions; overly comprehensive skills can hurt (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: broad automatic context injection costs more in tokens and stale context than it saves (unmeasured)
 - sources/repos/algorithmicsuperintelligence__openevolve.md: for large codebases, earlier and top programs enter the prompt as compact change descriptions instead of full code (unmeasured)
+- sources/repos/anthropics__claude-agent-sdk-python.md: a tool result over a per-tool character size is persisted to a file and shown as a preview (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: MCP guidance bounds tool count by context cost, since every schema is paid every turn, and past 30 tools switches to a search and execute pair (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -248,3 +250,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b111: refined with the Agent Skills repo study; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b111: refined with the OpenEvolve repo study; statement unchanged
+- 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged

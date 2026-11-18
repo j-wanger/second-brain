@@ -63,6 +63,8 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/ZJU-CTAG__ExLabel.md: each pipeline step retries on exceptions and also on None or empty results, so an empty retrieval or model output counts as a retryable failure (unmeasured)
 - sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (unmeasured)
 - sources/repos/aisa-group__compaction.md: model-call retry never retries a context-overflow error, honours retry-after headers, otherwise backs off from 2 s doubling to a 30 s cap (unmeasured)
+- sources/repos/antfu__dev-container.md: a shipped skill maps each block code to who can fix it and forbids retrying a denied path in an encoded or reshaped form (unmeasured)
+- sources/repos/anthropics__claude-agent-sdk-python.md: the transcript mirror retries adapter failures with short backoff but never a timeout, since the in-flight call may still land; adapters dedupe by entry id (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -182,3 +184,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b109: refined with the SWRBench repo study; statement unchanged
 - 2026-11-17 f-fix-b103: correction to the f-b102 line above (verifier fix-b103, log 15292): the agent-budget-control router line was removed, not moved; it was not added to match-compute-to-difficulty, which already holds the same router through the CodeRescue line, recovery-router-beat-fixed-policies and lambda-cost-knob
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
+- 2026-11-17 b113: refined with the dev-container repository; statement unchanged
+- 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged

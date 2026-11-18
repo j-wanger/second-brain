@@ -59,6 +59,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/NovaSky-AI__SkyThought.md: SkyThought runs model-generated code under a reliability guard that nulls os.kill and os.system, and its docstring says it is not a security sandbox (unmeasured)
 - sources/repos/ShengranHu__ADAS.md: model-written agent code runs through a bare exec in the host, with only a README warning and no sandbox (the case to avoid)
 - bound: sources/repos/NovaSky-AI__SkyThought.md: SkyThought runs model-generated code under a reliability guard that nulls os.kill and os.system, and its docstring says it is not a security sandbox (unmeasured)
+- sources/repos/anthropics__claude-code-action.md: by default the agent commits to a branch and returns a link, and the user creates the pull request (unmeasured)
+- sources/repos/anthropics__claude-quickstarts.md: a person signs each agent kind's network ceiling, staging proposes rules from what sessions used for a person to merge, and every running policy is proved inside the ceiling (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -144,3 +146,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b100: refined with the SkyThought repo study; statement unchanged
 - 2026-11-17 b105: refined with the ADAS repo study; statement unchanged
 - 2026-11-17 f-b100: SkyThought line marked bound (verifier b100, log 14479): a function-nulling guard its own docs disown as a sandbox is not a fixed boundary; signed-off statement unchanged
+- 2026-11-17 b113: refined with the claude-code-action repository; statement unchanged
+- 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged

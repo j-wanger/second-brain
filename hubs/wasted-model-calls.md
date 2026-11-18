@@ -28,6 +28,7 @@ When a model call does work that code, or idle time before the question, could d
 - small-model-for-narrow-helpers
 - spend-before-the-run
 - subset-stratified-by-past-outcome
+- thinking-can-eat-the-reply-cap
 
 ## Also relevant
 - agent-writes-programs-over-tools

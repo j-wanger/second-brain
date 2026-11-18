@@ -8,6 +8,8 @@ Take handoff facts (changed files, last validation command and outcome) from the
 
 ## Sources
 - notes/items/arxiv-org-abs-2606-02875.md: Handoff Debt structured_notes.py and structured_summarizer.py; outcome found by string markers, crude
+- sources/repos/anjilab__agent-handoff-debt.md: structured_notes.py puts a rule-computed continuation state ahead of seven model fields; overconfident one-word statuses and no-change claims that contradict source changes are rejected or rewritten, with one corrective retry
 
 ## History
 - 2026-11-16 b51: created from Handoff Debt
+- 2026-11-17 b113: Sources line from the Handoff Debt repository; statement unchanged

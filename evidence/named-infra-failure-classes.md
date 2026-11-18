@@ -17,6 +17,7 @@ Keep one catalog of named harness failure classes (rate limit, lost workspace, m
 - notes/items/arxiv-org-abs-2603-15401.md: the gate reads only the log's first 300 bytes
 - notes/items/arxiv-org-abs-2606-07682.md: transport errors, refusals and 429s: no label, rerun
 - sources/repos/ControllableModel__SWE-Skills-Bench.md: infra_errors.py regexes over the log head and eval output; required binaries allowlisted to avoid false refusals
+- sources/repos/amazon-agi__BOBA-bench.md: Docker, verifier-phase and post-retry provider errors rerun the slot from request 1 and never consume an attempt; a provider retry loop (20 failures and 7,200 s silent) is the attempt's outcome
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -30,3 +31,4 @@ Keep one catalog of named harness failure classes (rate limit, lost workspace, m
 - 2026-11-17 b91: Sources line added, from the SWE-Skills-Bench repository
 - 2026-11-17 b91: Sources line added, from the SWE-Gate repository
 - 2026-11-17 f-b91: verifier b91 (log 13511): count of mis-blamed cells removed from the SWE-Skills-Bench repository line (a measured result does not sit on a technique's Sources line); verifier b91 (log 13553): SWE-Gate line removed, since it only records signals and lists timeouts as infra, against the statement; moved to grader-surfaces-uncertainty as an unmeasured Implementations line
+- 2026-11-17 b113: Sources line from the BOBA-bench repository; statement unchanged

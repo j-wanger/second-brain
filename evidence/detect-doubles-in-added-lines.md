@@ -8,6 +8,8 @@ Count a test commit as adding a double when its added lines carry an identifier 
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-00409.md: find_new_mock_identifiers in src/process_repos.py; Python patch counts only as a decorator or with target
+- sources/repos/andrehora__agent-mock-detection.md: process_repos.py, TEST_DOUBLE_TYPES list; identifiers also found in deleted lines are excluded
 
 ## History
 - 2026-11-17 b79: created from the over-mocking study
+- 2026-11-17 b113: Sources line from the agent-mock-detection repository; statement unchanged

@@ -54,6 +54,7 @@ Implementations
 - sources/repos/aaif-goose__goose.md: model-caused errors (unknown tool, bad parameters, failing tool) return to the model as tool results written as recovery instructions, instead of ending the loop (unmeasured)
 - sources/repos/agentskills__agentskills.md: the client guide says to omit an empty skill catalog and never register a skill tool with no valid options, since it confuses the model; the reference library still emits an empty block (the case to avoid, unmeasured)
 - sources/repos/agentskills__agentskills.md: scripts for agents never prompt interactively, put data on stdout and diagnostics on stderr, are idempotent for retries, and bound output by default since harnesses truncate beyond 10-30K characters (unmeasured)
+- sources/repos/anthropics__claude-plugins-official.md: MCP guidance treats tool schemas and descriptions as prompt engineering: say what a tool does not do, name the sibling tool, constrain parameters, and make errors name the next step (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -105,3 +106,4 @@ Implementations
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
 - 2026-11-17 b111: refined with the Agent Skills repo study; statement unchanged
 - 2026-11-17 b111: second Agent Skills line (script design for agent callers); statement unchanged
+- 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
