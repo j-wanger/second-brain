@@ -19,6 +19,7 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - notes/items/neurips-cc-virtual-2026-169590.md: a repair-memory system retrieves rarely, verifies the top candidate with a second model and injects nothing by default, claiming selection and abstention decide whether memory helps
 - notes/items/neurips-cc-virtual-2026-169590.md: the note's design rule: a memory gate that can abstain logs its reject rate, so a null result shows whether the gate does anything (unmeasured)
 - notes/items/cognition-com-blog-swe-grep.md: SWE-grep scores retrieval by F0.5, weighting precision over recall, on the stated belief that context pollution costs more than missing some context (unmeasured)
+- sources/repos/eous__turnstone-memory.md: for proactive memory injection a reranker's payoff is a score floor, since BM25 always returns something and its scores do not compare across queries; only the floor lets injection send nothing (unmeasured)
 
 ## History
 - 2026-11-16 s2: created in hub review v2 (signed off); sources taken from its attached evidence
@@ -37,3 +38,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-17 b81: refined with Cognition's SWE-grep post; statement unchanged
 - 2026-11-17 b98: judge-history-head-tail-summary (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-17 b116: dated-title-restored-relative-dates (evidence+) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study

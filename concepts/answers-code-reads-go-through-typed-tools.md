@@ -49,6 +49,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/benomahony__testdesiderata.md: the model reviewer returns a typed schema, labels each issue with one of two fixed strings, and may return an empty list for acceptable tests (unmeasured)
 - bound: sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
 - bound: sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured)
+- sources/repos/enes-alatas__spool.md: agents send messages only through a hub tool that validates destination, recipients and reply reference and returns a typed error inside the turn; parsing messages from the final reply was rejected (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -136,3 +137,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 f-b114: both structure-gen lines marked bound (verifier b114, logs 16109 and 16115): a stated condition where strict formats may hurt, and schema-constrained decoding emptying the reason field, are limits of the typed approach, not support or the case to avoid; signed-off statement unchanged
 - 2026-11-17 m-b115: merge repair: the two pre-fix structure-gen lines the union merge restored were removed; the f-b114 bound versions stay; statement unchanged
 - 2026-11-17 f-b115: revalidate-schema-output-before-write moved to guard-the-boundary-out-of-reach (verifier b115); statement unchanged
+- 2026-11-17 b123: Implementations line from the spool repo study

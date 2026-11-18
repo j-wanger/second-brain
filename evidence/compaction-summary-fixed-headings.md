@@ -14,6 +14,7 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - sources/repos/HKUDS__nanobot.md: consolidator_archive.md keeps objective, status, results, blockers, next action and exact identifiers; other facts must pass four SNIP tests
 - sources/repos/JetBrains-Research__the-complexity-trap.md: summarizer tracks completed, pending, current state, code state, tests; unmeasured
 - sources/repos/alibaba__open-code-review.md: review-agent compression prompt with five fixed parts (confirmed issues, tool conclusions, completed, pending, current focus), file paths only
+- sources/repos/enes-alatas__spool.md: the rotation handoff request asks for work in progress and its exact state, decisions and why, and next steps; the carried note is capped at 4000 characters
 
 ## History
 - 2026-11-16 b37: created from Omnara
@@ -22,3 +23,4 @@ Write compaction summaries, or the handoff written at compaction, under fixed he
 - 2026-11-17 b94: Sources line from the nanobot repo note
 - 2026-11-17 b96: Sources line from the complexity-trap repo
 - 2026-11-17 b112: Sources line from the open-code-review repo study
+- 2026-11-17 b123: Sources line from the spool repo study

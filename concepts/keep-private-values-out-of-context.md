@@ -45,6 +45,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/e2b-dev__E2B.md: a shipped agent skill says never print secret values, read only the needed variables, and never source .env as shell code or take keys from redacted JSON (unmeasured)
 - sources/repos/e2b-dev__E2B.md: SDK network rules hold placeholder strings that the egress proxy swaps for a freshly minted named token per request, as in credentials-held-by-proxy; an unregistered name throws client-side (unmeasured)
 - sources/repos/earendil-works__gondolin.md: the guest sees only random placeholders; the host swaps real values into outbound headers, decoding Basic auth, only for each secret's allowed hosts (unmeasured)
+- sources/repos/enes-alatas__spool.md: the agent never holds its credentials: a hub proxy swaps a per-agent token for the real login, and tool servers are reached through a hub path that adds their secret (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -108,3 +109,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b122: second E2B line (proxy-swapped placeholders); credentials-held-by-proxy is at its word cap; statement unchanged
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
 - 2026-11-17 m-b119: merge repair: the stale +3 count line removed; the +4 line with the Heal entry from b48 and f-b48 stays; statement unchanged
+- 2026-11-17 b123: Implementations line from the spool repo study

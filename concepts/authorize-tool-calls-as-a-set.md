@@ -1,0 +1,17 @@
+---
+name: Authorize a batch of tool calls as a set
+aliases: [batch gate, jointly inadmissible actions]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-oversteps-its-limits, role: primary}
+relations:
+  - {to: lethal-trifecta, type: overlaps, why: "shared: harm comes from a combination of capabilities each allowed alone; differs: that one is about an agent's standing capabilities, this one checks the calls of one batch together"}
+---
+Tool calls each allowed on their own can be jointly harmful, such as a read and a send that together exfiltrate, or budgets that sum past a limit. Authorize a batch of calls as one set, not call by call.
+
+## Implementations
+- sources/repos/eous__turnstone-memory.md: a harness hypothesis document proposes a batch gate that authorizes the set atomically, beside narrow-only learned checks and authority that attenuates down a sub-agent tree (unmeasured)
+
+## History
+- 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered checking calls jointly rather than one at a time

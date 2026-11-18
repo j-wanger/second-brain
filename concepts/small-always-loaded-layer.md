@@ -86,6 +86,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/clirimajeti__agent-rules-bench.md: a rule in a short doc behind one clear link from the loaded file was followed in every run, while buried rules broke: text fails when missable, not because it is text
 - sources/repos/continuedev__continue.md: rules with alwaysApply false and no globs, and skills, are listed only by name and description in a tool's description; the agent calls the tool to load a body (unmeasured)
 - sources/repos/earendil-works__pi.md: the system prompt lists only each skill's name, description and file location; the model reads the file when the task matches the description (unmeasured)
+- sources/repos/eous__turnstone-memory.md: guardrail memories stay in the main index, not behind a hub, since routine work never opens a hub; the full index sits in the stable prefix and bodies load on demand, never relevance-filtered (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -203,3 +204,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b115: codified-context-quarter-of-code dropped (verifier b115: a size total says nothing about keeping the always-loaded layer to an index); statement unchanged
 - 2026-11-17 f-b115: codified-context repo hot/cold line removed (verifier b115: the arxiv 2602.20478 line already records the same split as a partial instance); statement unchanged
 - 2026-11-17 f-b116: skill-invocation-46-to-99-percent now evidence-, stub-only-read-hurt-one-task also evidence- (verifier b116); statement unchanged, it already says the layer works only if the agent reliably fetches
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study
