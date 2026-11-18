@@ -55,7 +55,6 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/rabbit0v0__Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests.md: README.md; failed generated tests are left out of adequacy averages, not scored zero, while an execution funnel counts compile and run successes and classifies failures by stage (unmeasured)
 - sources/repos/review-bench__ReviewBench.md: repo study: a benchmark run is all or nothing; one pull request that never succeeds fails the whole run rather than publishing a partial score (unmeasured)
 - sources/repos/sarkar-dipankar__grite-corpus.md: detector definitions are declared pre-registered before measurement, yet the code implements only half of them and one rule differs from its documented definition (the case to avoid; unmeasured)
-- sources/repos/scaleapi__SWE-bench_Pro-os.md: v1 grading scores a missing output file or an evaluation exception as unresolved, so infrastructure failures stay in the denominator (unmeasured)
 - sources/repos/shangliy__lineage-is-memory.md: hypotheses, thresholds and refutation rules written before each batch of runs, timestamped and only appended to; a failed test is reported in its own section (unmeasured)
 - sources/repos/scaleapi__SWE-bench_Pro-os.md: v1 grading silently scores a missing output file or an evaluation exception as unresolved, so infrastructure failures count as model failures instead of being kept as their own outcome (the case to avoid, unmeasured)
 
@@ -151,3 +150,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-18 b155: refined with the lineage-is-memory repo study; statement unchanged
 - 2026-11-18 f-b151: verifier b151 (log 20219): the Ouroboros paper note line already holds this system's audit of the wins and keeping of failed attempts on this idea; razzant__ouroboros line removed; statement unchanged
 - 2026-11-18 f-b154: verifier b154 (log 20489): an ungraded run silently stored as a failure is a dropped outcome by another route, so the scaleapi__SWE-bench_Pro-os line is the case to avoid, not an instance; statement unchanged
+- 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged

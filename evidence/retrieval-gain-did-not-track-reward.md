@@ -1,4 +1,5 @@
 ---
+merged_into: retrieval-metrics-rose-reward-barely-moved
 name: Much better retrieval came with a small, uncorrelated reward gain
 kind: finding
 attached_to:
@@ -11,3 +12,4 @@ A code-search tool raised retrieval precision at ten from 0.095 to 0.313 and rec
 
 ## History
 - 2026-11-18 b157: created from the CodeScaleBench repo study
+- 2026-11-18 m-b155: merged into retrieval-metrics-rose-reward-barely-moved (b155, the same CodeScaleBench retrieval-versus-reward result, there from the author's monograph)

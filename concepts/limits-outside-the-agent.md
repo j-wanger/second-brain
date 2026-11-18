@@ -75,7 +75,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - bound: sources/repos/nicobailon__pi-subagents.md: hard tool-call or token caps are advised against on mutation-capable children, since counts do not show whether work is safe to hand off; caps stay for read-only agents (unmeasured)
 - sources/repos/preferencemodel__terminal-bench-4-karotte-port.md: each task declares CPU, memory and disk; the agent gets the task's memory minus 1 GiB kept for the harness, enforced by a watchdog on docker and podman (unmeasured)
 - sources/repos/prime-radiant-inc__shepherd-pr.md: the skill bundles bounded watch and settle tools and forbids agent-written polling loops, which multiply requests, hide failures and outlive their round (unmeasured)
-- sources/repos/razzant__ouroboros.md: BIBLE.md; the owner's panic stop sits outside the agent's principle hierarchy, and no agent code, tool, prompt or argument may delay or circumvent it (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: docs/AGENT_ORCHESTRATION.md: a headless host bounds an agent-driven optimization loop by turns and USD and seals the test itself, labelled seal: host, if the agent did not (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: skills/algorithms/agent-optimize/SKILL.md: an optional engine runs promote, merge and stop in code; the model runs only bounded one-shot jobs with a per-job token cap, and prose in the stop condition is never parsed into a cap (unmeasured)
 - sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: repo study: a host-side proxy enforces per-token and global USD budgets, clamps max_tokens per run, and answers a spent budget with a synthetic end_turn (read in code)
@@ -231,3 +230,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b158: textbook-baselines proxy line added; statement unchanged
 - 2026-11-18 f-b151: verifier b151 (log 20221): the Ouroboros paper note line already holds this system's supervisor-level stop held outside the agent; razzant__ouroboros line removed; statement unchanged
 - 2026-11-18 f-b153: Implementations line from the Gear repo study (verifier b153 missed items, one of them on log 20411): the runner's refusal to claim a hard budget it cannot pre-reserve was dropped at ingest; statement unchanged
+- 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged

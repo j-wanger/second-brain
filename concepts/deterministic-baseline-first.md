@@ -92,7 +92,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - bound: sources/repos/razzant__ouroboros.md: BIBLE.md; semantic decisions (what to plan, delegate, conclude) stay with the model, and code that imitates them with keywords, regexes, thresholds or fixed workflows is ruled out (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: an exploring harness replays every saved flow with no model call and spends model budget only on journeys nothing has proved; a drive that saved nothing proved nothing (unmeasured)
 - sources/repos/scanaislop__aislop.md: a code-quality scanner keeps any model out of its runtime path (same code in, same score out) and labels human or model review apart from scanner output (unmeasured)
-- sources/repos/pnpm__pnpm.md: an agent keeps its PR in draft until CI and its own review are clean, since bot reviewers run only on ready PRs and each miss there burns a paid review round (unmeasured)
 - bound: sources/repos/sjarmak__codeprobe.md: AGENTS.md keeps code to IO, validation, mechanical parsing, arithmetic and structural checks; judgments of quality, difficulty or meaning go to a model or the user, not keyword, regex or threshold heuristics (unmeasured)
 - sources/repos/suzgunmirac__dynamic-cheatsheet.md: when the model ends a code block with a trigger phrase, the harness runs it with a 3 s timeout and feeds the result back, up to a depth cap with a last-round warning (unmeasured)
 - sources/repos/tanjalshukla__HedwigCLI.md: a paid adversarial-review call runs only on cheap triggers (new file, security-sensitive path, blast radius 4 or more, diff 80 or more lines); otherwise its score stays a neutral 0.5 (unmeasured)
@@ -326,3 +325,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b158: Dynamic Cheatsheet code-execution line added; statement unchanged
 - 2026-11-18 b158: HedwigCLI review-gating line added; statement unchanged
 - 2026-11-18 f-fix-b151: verifier fix-b151 (log 20626): the source says each miss burns a review round, not a paid one; 'paid' removed from the pnpm__pnpm line; statement unchanged
+- 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
