@@ -186,3 +186,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-18 b147: strict-acceptance-rule-low-power attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the testSignificanceNLP repo study; statement unchanged
 - 2026-11-18 f-b150: refined with the Proteus repo study's reproducibility-before-separation rule (verifier b150 missed items 77, 78); statement unchanged
+- 2026-11-18 b156: byte-identical-remeasure-spread, hard-task-subset-raised-paired-se, gate-bar-below-noise-accepted-nothing, small-effect-needs-178-trials-per-task, significance-subset-screen-never-fired, reachable-task-narrowing-false-accept, skill-stall-directive-gain-within-noise (evidence+) and incumbent-error-in-candidate-se (technique) attached from the cap-evolve repo study; statement unchanged

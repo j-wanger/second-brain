@@ -27,3 +27,4 @@ Limiting agent lanes in flight can help through queueing at shared constraints, 
 - 2026-11-17 b90: refined with the agent-concurrency repo; statement unchanged
 - 2026-11-18 f-b142: verifier b142 (log 19295): Implementations line from the instant-factory repo study, moved from review-only-the-anomalies; statement unchanged
 - 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
+- 2026-11-18 b156: admit-by-model-on-shared-router (technique) attached from the Prospero repo study; statement unchanged

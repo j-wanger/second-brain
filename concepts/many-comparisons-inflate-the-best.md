@@ -34,6 +34,7 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/gh-gostevehoward-confseq.md: e-values multiply across independent batches and can be averaged across variants, a way to carry evidence across rounds instead of rerunning fixed-n tests (inferred; not in the repo)
 - sources/repos/Kaleidophon__deep-significance.md: ASO raises its confidence level by (1 - level)/M for M comparisons, milder than the README's divide-by-M Bonferroni description (code differs from docs, unmeasured)
 - sources/repos/gepa-ai__gepa.md: the optimizer skill warns the chosen candidate is a max over noisy validation scores (a selected 0.87 against runner-up 0.60 and median 0.57) and asks for a separate held-out test score (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: docs/HONEST_EVAL.md: the acceptance bar is delta > k·SE, not delta > 0, because a search screening many candidates banks the best-looking one's luck while the val curve climbs (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -74,3 +75,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-17 b95: search-best-overstates-remeasured (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b97: refined with deep-significance; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the GEPA repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged

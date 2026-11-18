@@ -76,6 +76,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/perplexityai__SPACE.md: the slop-score harness runs implementers in a disposable network-disabled VM, since offline flags and a shell allow-list confine the agent but not the code it builds (unmeasured)
 - sources/repos/perplexityai__SPACE.md: SPACE composes sandbox egress from named additive allow profiles; wildcard domains are rejected, invalid selectors fail startup, and explicit denies always win (unmeasured)
 - sources/repos/rsi-gear__gear.md: the optimizing coding agent runs with an ephemeral config-free home, sees only the candidate copy and seed feedback, and relies on OS sandboxing, not prompt restrictions, to limit reads (unmeasured)
+- sources/repos/slopus__happy.md: when the OS sandbox is on, agent permission prompts are forced off; if sandbox setup fails the session runs unsandboxed with prompts left on (unmeasured)
+- sources/repos/slopus__happy.md: docs/research/agent-teams-claude-code.md: without pre-approved permissions, unattended teammates block on prompts nobody can answer, named the top cause of stuck teams (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -186,3 +188,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
 - 2026-11-18 f-b147: verifier b147 (logs 19737, 19738): Symphony line now carries the boundary half (tools, credentials, paths and network cut to the minimum) beside the auto-approval, which alone is approval removed, not replaced; statement unchanged
+- 2026-11-18 b156: sandbox-defaults-deny-credential-dirs (technique) attached and two Implementations lines from the Happy repo study; statement unchanged

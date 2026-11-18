@@ -200,3 +200,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the SWE Atlas repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the SWE-bench Pro repo study; statement unchanged
+- 2026-11-18 b156: pin-classifier-to-threshold-tuning-model (technique) attached from the code-quality repo study; statement unchanged

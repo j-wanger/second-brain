@@ -75,6 +75,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/narumiruna__pi-extensions.md: compaction persists the exact replacement history, not only summary text, and rebuilds policy context from current state; exact persistence is not taken to mean nothing was lost (unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: each artifact carries a Status field that the next stage reads instead of conversation memory; only the skill promotes it, after the user's explicit approval (unmeasured)
 - sources/repos/rladr-org__reviewer-agent.md: recommended workflow keeps a HANDOVER.md under about 400 lines with only the status and context to continue after compaction, and coding decisions in a separate log so it stays uncluttered (unmeasured)
+- sources/repos/slopus__happy.md: a recurring maintainer skill ends each session by updating a checkpoint file (done items, follow-ups, priorities); the next session reconciles it against reality first (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -167,3 +168,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the reviewer-agent repo study
 - 2026-11-18 b154: overlaps relation to type-memory-by-distortion-tolerance (new, partial); statement unchanged
+- 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged

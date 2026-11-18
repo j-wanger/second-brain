@@ -17,6 +17,8 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - sources/repos/langfuse__langfuse.md: new CI agents get a dry-run input that skips the model and emits synthetic structured output, so validation, patch and no-publish paths can be debugged without model spend (unmeasured)
 - sources/repos/opendev-to__opendev.md: note extraction and memory consolidation reuse a selector that parses the reply as a JSON array of filenames, so a prose reply errors: extraction writes nothing and consolidation falls back to concatenation (the case to avoid, inferred from code, unmeasured)
 - sources/repos/qodo-ai__qodo-cover.md: record_replay_manager.py stores real responses under source, test-file and prompt hashes, with a fuzzy match (threshold 95, first 1000 prompt characters) on a miss (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: optimizer code parsing tool returns assumed the original shape, so a candidate that changed it produced phantom defects (unmeasured)
+- sources/repos/slopus__happy.md: real captured fixtures, never hand-edited (unmeasured)
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
@@ -30,3 +32,5 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged
 - 2026-11-18 b150: refined with the Qodo Cover repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged

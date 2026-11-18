@@ -54,3 +54,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-17 b120: refined with the Continue repo study; statement unchanged
 - 2026-11-17 b122: refined with the dotnet arcade repo note; statement unchanged
 - 2026-11-17 f-b115: CCPM next-task comment line removed (verifier b115: the source shows the script wrong, not the comment lagging the code; f-b73 already dropped that observation); statement unchanged
+- 2026-11-18 b156: skill-doc-drifted-from-code (evidence+) attached from the cap-evolve repo study; statement unchanged

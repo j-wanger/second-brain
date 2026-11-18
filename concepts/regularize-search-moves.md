@@ -95,3 +95,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-18 b141: refined with the SkillOpt repo study; no-gate-nightly-collapse (evidence+), accept-every-edit-beat-gate-strong-model (evidence-) and optimizer-chooses-edit-count (technique) attached; signed-off statement unchanged
 - 2026-11-18 f-b140: verifier b140 (log 19165): bound: line from the AutoSaddler repo study, replacing the dropped technique capability-then-steering-phases; statement unchanged
 - 2026-11-18 f-b141: verifier b141 (log 19208): Implementations line from the SkillOpt repo study, replacing the dropped technique optimizer-chooses-edit-count; statement unchanged
+- 2026-11-18 b156: gated-optimizer-sealed-test-gains and optimizer-without-tool-guidance-edited-only-prompt (evidence+), minimum-edit-size-rule, graded-plateau-signal-with-noise-bar and bayesian-accept-with-canary-tasks (techniques) attached from the cap-evolve repo study; statement unchanged

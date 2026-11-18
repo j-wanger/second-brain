@@ -83,3 +83,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
+- 2026-11-18 b156: nested-instructions-as-later-note (technique) attached from the Prospero repo study; statement unchanged

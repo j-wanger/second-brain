@@ -331,3 +331,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the knowledge-triage skill repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19952): prateekmedia__pi-hooks line moved here from unparsed-command-fails-closed; pi-hooks has a level classifier with no operand grammar; commands it cannot read get the strictest level, an instance of a guard that cannot check blocking; statement unchanged
+- 2026-11-18 b156: unknown-permission-mode-asks-more (technique) attached from the Happy repo study; statement unchanged

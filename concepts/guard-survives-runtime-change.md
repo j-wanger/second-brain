@@ -24,3 +24,4 @@ A guard written for one agent runtime can fail open silently under another whose
 - 2026-11-17 b125: sandbox-globals-against-allowlist (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b133: hook-guards-absent-on-other-clis (evidence+) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged
+- 2026-11-18 b156: scripted-flow-over-agent-primitives (technique) attached from the Happy repo study; statement unchanged

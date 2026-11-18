@@ -76,6 +76,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/preferencemodel__terminal-bench-4-karotte-port.md: each task declares CPU, memory and disk; the agent gets the task's memory minus 1 GiB kept for the harness, enforced by a watchdog on docker and podman (unmeasured)
 - sources/repos/prime-radiant-inc__shepherd-pr.md: the skill bundles bounded watch and settle tools and forbids agent-written polling loops, which multiply requests, hide failures and outlive their round (unmeasured)
 - sources/repos/razzant__ouroboros.md: BIBLE.md; the owner's panic stop sits outside the agent's principle hierarchy, and no agent code, tool, prompt or argument may delay or circumvent it (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: docs/AGENT_ORCHESTRATION.md: a headless host bounds an agent-driven optimization loop by turns and USD and seals the test itself, labelled seal: host, if the agent did not (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: skills/algorithms/agent-optimize/SKILL.md: an optional engine runs promote, merge and stop in code; the model runs only bounded one-shot jobs with a per-job token cap, and prose in the stop condition is never parsed into a cap (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -221,3 +223,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b149: refined with the shepherd-pr repo study; bounded-watch-batch-exits-on-change (technique) attached; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 f-b149: overlaps relation to bound-helper-process-footprint (verifier b149, log 19951); bound-language-server-footprint (technique) moved there; statement unchanged
+- 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b156: rejected-permission-left-tool-call-pending (evidence+) attached from the Happy repo study; statement unchanged
+- 2026-11-18 b156: repair-added-mechanism-brought-new-findings (evidence+) attached from the code-quality repo study; statement unchanged

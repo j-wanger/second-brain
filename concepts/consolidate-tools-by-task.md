@@ -29,6 +29,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: 50+ tool-server tools burn context and confuse agents (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: a conductor that only analyzes, dispatches and organizes mounts only the platform's own servers and named skills; every new server or skill goes to workers (a design decision, unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: pitfalls.md: when an agent analyzes but never calls the write tool, move the action into a composite write tool and remove the raw primitives, since a wrapper beside its primitive leaves the failing path open (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -53,3 +54,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 f-b146: openai__openai-agents-python line removed (verifier b146, log 19659): namespace size is about how many deferred schemas a tool search loads, not tools shaped to tasks; moved to small-always-loaded-layer, since defer-tool-definitions-to-search is at its counted-body cap
 - 2026-11-18 b152: curated-tool-surface-raised-verdicts (evidence+) and below-hot-set-tool-cuts-hurt (evidence-) attached from the Reticle repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged

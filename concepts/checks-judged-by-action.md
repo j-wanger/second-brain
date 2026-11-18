@@ -160,3 +160,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-18 b152: script-exists-rule-demoted-at-88-precision and mention-inferred-edges-all-false-flows (evidence+) and model-adjudicates-scanner-hits (technique) attached from the harness-eval repo study; statement unchanged
+- 2026-11-18 b156: classifier-precision-fell-on-real-workflows and acceptance-rounds-and-old-debt-two-repos (evidence+) attached from the code-quality repo study; statement unchanged

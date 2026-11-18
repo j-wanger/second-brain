@@ -20,6 +20,7 @@ When one failure class recurs across many cases, fix it once at the shared point
 - sources/repos/anthropics__oncall-kit.md: a one-off miss is corrected in the thread; a repeated miss is fixed once in the playbook file every diagnosis passes through (unmeasured)
 - sources/repos/pnpm__pnpm.md: before a bug fix the agent checks the last 6 weeks of fixes to the same file, looking for earlier fixes that restored the same behaviour, a repeat-fix loop (unmeasured)
 - sources/repos/razzant__ouroboros.md: BIBLE.md; a reminder holds a matter open but does not repair it, so when reminders pile up for one class that still recurs, the fix goes into the tooling or structure that produces it (unmeasured)
+- sources/repos/slopus__happy.md: fix process docs when agents repeat a failure (unmeasured)
 
 ## History
 - 2026-11-16 b37: created from Node's test/common/tmpdir.js; no idea covered fixing a recurring class at a shared point
@@ -32,3 +33,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 - 2026-11-17 f-b114: oncall-kit line moved here from lesson-states-the-class-not-the-case (verifier b114, log 16018); statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; mine-fix-on-fix-hotspots (technique) attached; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged

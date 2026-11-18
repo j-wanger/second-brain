@@ -13,6 +13,7 @@ When compaction chooses where the kept recent messages start, never start on a t
 - sources/repos/langchain-ai__langmem.md: short_term/summarization.py folds older messages into an extended running summary (max_summary_tokens 256) and pulls a trailing tool call's results in with it; unmeasured
 - sources/repos/omnara-ai__omnara.md: internal/compaction/planner.go keeps a verbatim recent tail of a quarter of usable input, capped at 20_000 tokens, cut only at ends that do not split a tool call from its result
 - sources/repos/pydantic__pydantic-ai.md: cut points keep call and return together
+- sources/repos/skeeto__prospero.md: src/compact.cpp keeps the newest 20k tokens verbatim, cut at a message that is not a tool result, so a call keeps its result
 
 ## History
 - 2026-11-17 b102: created from the agent-context-lab repo note
@@ -21,3 +22,4 @@ When compaction chooses where the kept recent messages start, never start on a t
 - 2026-11-18 b137: Sources line from the langmem repo study
 - 2026-11-18 b145: Sources line from the Omnara repo study; statement unchanged
 - 2026-11-18 b150: Sources line from the Pydantic AI repo study; statement unchanged
+- 2026-11-18 b156: Sources line from the Prospero repo study
