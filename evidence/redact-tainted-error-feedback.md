@@ -8,8 +8,8 @@ When a failed plan's error goes back to the planning model for a retry, replace 
 
 ## Sources
 - notes/items/gh-google-research-camel-prompt-injection.md: CaMeL format_camel_exception; up to 10 retries
-- sources/repos/google-research__camel-prompt-injection.md: later study of privileged_llm.py: the planner is also told executed lines keep their variables and not to re-run side-effecting calls; max_attempts 10
 
 ## History
 - 2026-11-17 b72: created from CaMeL
 - 2026-11-17 b129: Sources line from the CaMeL repo study; statement unchanged
+- 2026-11-17 f-b129: duplicate google-research__camel-prompt-injection line removed (verifier b129, log 17860): a second study of one repository is not a second source; format_camel_exception and the 10 retries are already cited from this repository; the not-re-run detail is not about redaction

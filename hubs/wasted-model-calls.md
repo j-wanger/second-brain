@@ -20,6 +20,7 @@ When a model call does work that code, or idle time before the question, could d
 - edit-rework-unpredictable
 - gate-only-when-checks-pay
 - generic-continue-prompts-do-not-rescue
+- helper-family-need-not-match
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
 - precompute-before-the-question

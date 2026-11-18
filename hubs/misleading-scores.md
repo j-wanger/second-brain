@@ -38,6 +38,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - measure-oversight-in-deployment
 - measure-rule-compliance-per-turn
 - measure-tool-benefit-not-perceived
+- minimize-eval-to-production-gap
 - no-weighted-composite-score
 - obligations-before-prohibitions
 - open-output-over-multiple-choice
@@ -61,6 +62,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - stop-losers-early
 - stop-repeats-on-the-decision
 - strict-pass-beside-final-pass
+- structured-synthetic-eval-inputs
 - success-decays-with-horizon
 - surrogate-scores-cut-eval-labels
 - task-hardness-by-spent-budget

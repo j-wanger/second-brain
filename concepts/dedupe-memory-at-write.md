@@ -1,0 +1,16 @@
+---
+name: Catch memory duplicates when a memory is written, and let the agent decide the merge
+aliases: [write-time dedup, merge hint]
+kind: pattern
+parent: memory-index-retrieve-read
+hubs:
+  - {hub: store-fills-with-the-wrong-things, role: primary}
+relations: []
+---
+Applied to consolidation: check for a near-duplicate when a memory is saved, and hand the merge decision to the agent's own model with the closest match named, instead of a separate model or a later pass.
+
+## Implementations
+- sources/repos/headroomlabs-ai__headroom.md: memory_save stores at once and returns a hint naming the closest existing memory; the user's own model decides whether to merge (unmeasured)
+
+## History
+- 2026-11-17 f-b130: created as a child of memory-index-retrieve-read (verifier b130, log 18007): the log's store_gap said no idea covers when and by whom memory duplicates are merged; dedupe-memory-hint-at-write moved here

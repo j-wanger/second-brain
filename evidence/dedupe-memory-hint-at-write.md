@@ -2,7 +2,7 @@
 name: Save a memory at once and hint at the closest existing one
 kind: technique
 attached_to:
-  - {to: memory-index-retrieve-read, as: technique}
+  - {to: dedupe-memory-at-write, as: technique}
 ---
 On a memory save, store it immediately, search for similar memories, and return a hint naming the closest so the agent's own model decides whether to merge; near-duplicates above 92% similarity are removed in the background.
 
@@ -11,3 +11,4 @@ On a memory save, store it immediately, search for similar memories, and return 
 
 ## History
 - 2026-11-17 b130: created from the headroom repo study
+- 2026-11-17 f-b130: moved from memory-index-retrieve-read to its new child idea dedupe-memory-at-write (verifier b130, log 18007)

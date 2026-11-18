@@ -8,8 +8,8 @@ Before a tool runs, check its arguments' provenance: allow listed read-only tool
 
 ## Sources
 - notes/items/gh-google-research-camel-prompt-injection.md: CaMeL security_policy.py and make_trusted_fields_policy; a denial stops the run
-- sources/repos/google-research__camel-prompt-injection.md: later study of the same security_policy.py: side-effect-free tools allowed, state-changing calls on private values denied, no matching policy denied
 
 ## History
 - 2026-11-17 b72: created from CaMeL
 - 2026-11-17 b129: Sources line from the CaMeL repo study; statement unchanged
+- 2026-11-17 f-b129: duplicate google-research__camel-prompt-injection line removed (verifier b129, log 17857): a second study of one repository is not a second source; the earlier CaMeL note line already cites security_policy.py, and the new line restated the statement

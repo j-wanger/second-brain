@@ -78,8 +78,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/eth-sri__agentbench.md: an agent pipeline mines tasks from real pull requests, kept only if their tests fail before and pass after the patch; model patches must not regress repo tests passing after it (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: a reviewer shown 'fixed', a prior verdict or the expected gate is primed, not independent, and a model's own explanation is a hypothesis, not the promotion oracle; search amplifies evaluator flaws (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: on judge-human disagreement, fix an underspecified prompt first, then the case, then the judge; downgrade a judge's model only after rechecking alignment, which does not transfer (unmeasured)
-- sources/repos/google__elephant-goldfish-model.md: fresh-context reviewers receive the target's linked local files; outside links and URLs need human approval and are saved as local files for the reviewer (unmeasured)
-- sources/repos/harbor-framework__harbor.md: an agent sharing the grading environment could write a reward file the verifier never overwrote; Harbor now deletes reward files before verifying and stops mounting the verifier log folder into the agent's container
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -277,3 +275,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17339): SWE-sweep repo line removed; the counted line already lists this repository with the verifier seeing only the diff; statement unchanged
+- 2026-11-17 f-b129: duplicate google__elephant-goldfish-model line removed (verifier b129, log 17905): a second study of one repository is not a second source; the idea already holds this repository's fresh reviewers that see only the document and a reading list; the link-approval detail does not bear on maker and judge being different
+- 2026-11-17 f-b130: Harbor reward-file line moved to records-out-of-the-agents-reach (verifier b130, log 17961), which states exactly this failure and fix

@@ -10,6 +10,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - assemble-one-shot-prompt-by-part
 - bound-durable-records
 - calibrate-token-estimates-on-gated-content
+- check-compaction-summary-for-gaps
 - compaction-carries-the-next-action
 - cut-refetchable-context-first
 - dont-prescribe-the-investigation

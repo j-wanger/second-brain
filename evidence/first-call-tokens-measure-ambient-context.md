@@ -1,4 +1,5 @@
 ---
+merged_into: first-call-context-ledger-row
 name: Measure ambient context from the first model call
 kind: technique
 attached_to:
@@ -11,3 +12,4 @@ Measure the always-loaded context (system prompt, tools, memory) as the input pl
 
 ## History
 - 2026-11-17 b128: created from the gh-aw repo study
+- 2026-11-17 f-b128: merged into first-call-context-ledger-row (verifier b128, log 17746): the same move, first-call input as the cost of always-loaded context, already held; a separate file was a rival node

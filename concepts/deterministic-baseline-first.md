@@ -71,7 +71,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/common-pattern__claudeflow.md: the one run where the agent itself waited on CI backgrounded the wait and ended its turn, leaving a finished pull request nothing would merge (the case to avoid, one observation)
 - sources/repos/disler__claude-code-hooks-mastery.md: a meta-prompt generates plans in one fixed, vetted template so the output is known in advance and its sections can be checked by code (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: every model judge must state why a code check cannot verify its criterion, else move up the ladder (unmeasured)
-- bound: sources/repos/gastownhall__gastown.md: Gas Town's code only transports and dispatches; telling an agent composing a large artifact from one hung on a prompt is left to an agent, as code cannot (unmeasured)
+- sources/repos/gastownhall__gastown.md: code transports and dispatches; an agent judges only what code cannot, such as an agent composing a large artifact versus one hung on a prompt (unmeasured)
 - sources/repos/github__gh-aw.md: deterministic steps and jobs collect and precompute data into files before the agent runs; the agent only reads the results and writes the insights (unmeasured)
 - sources/repos/github__spec-kit.md: Spec Kit's development process lets an agent pick which tests are relevant while the test commands run deterministically; repeatable checks and publishing stay with conventional automation (unmeasured)
 - sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names agentic overkill, where deterministic automation would be simpler and more predictable, and says to replace the agentic step with a script, action or query (unmeasured)
@@ -277,3 +277,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b130: refined with the evals-skills repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
 - 2026-11-17 f-b126: Implementations line from the gbrain repo study (verifier b126 missed item); statement unchanged
+- 2026-11-17 f-b127: gastown line changed from a bound to a plain Implementations line (verifier b127, log 17665): the idea already limits itself to steps code can do, so a step code cannot do is outside it, not a failure of it
