@@ -184,3 +184,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged
 - 2026-11-18 b149: number-only-uncovered-lines-in-excerpt (technique) and coverup-flask-run-mostly-failed-attempts (evidence+) attached from the CoverUp repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19953): prateekmedia__pi-hooks line moved here from denial-points-to-proposal-channel; the block reason names the level and a rerun setting for the user; pi-hooks has no proposal, approval or resubmission step, so it does not carry out the proposal-channel technique; statement unchanged
+- 2026-11-18 b155: shown-failures-crowd-out-prior (evidence-) attached from the lineage-is-memory repo study; statement unchanged

@@ -23,6 +23,7 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - sources/repos/ShengranHu__ADAS.md: every generation pastes the whole scored archive into the meta agent's prompt, then two reflection turns check the design's novelty against the archive and its implementation mistakes (unmeasured)
 - sources/repos/Tencent__SkillHone.md: each rejected candidate gets a record with its scores, a validation regression returns as a failure category, and the next prompt asks for a different focused improvement; a patience counter stops stalled loops (unmeasured)
 - sources/repos/cmpnd-ai__skilled-proposer.md: the proposal journal marks each entry accepted when later chosen as a parent; every 5 closed entries distilled lessons lead later proposal prompts (unmeasured)
+- bound: sources/repos/sentient-agi__EvoSkill.md: the abstract Feedback Descent loop resets feedback history when a candidate wins, holding that failures against an old baseline may no longer apply; the agent loop keeps appending (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from PCE as a child of search-from-an-archive; it adds what the proposer reads, not how parents are drawn
@@ -46,3 +47,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-17 b106: refined with the SkillHone repo study; statement unchanged
 - 2026-11-17 b119: refined with the skilled-proposer repo study; statement unchanged
 - 2026-11-17 b127: proposer-inputs-as-files-with-history (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-18 b155: bound line from the EvoSkill repo study; statement unchanged

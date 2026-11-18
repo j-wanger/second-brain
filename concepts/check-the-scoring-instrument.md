@@ -293,3 +293,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the ImpossibleBench repo study; statement unchanged
+- 2026-11-18 b155: grep-navigation-left-no-read-footprint and oracle-method-beat-agents-on-own-metric (evidence+), refuse-thin-judge-calibration (technique) attached from the codeprobe repo study; statement unchanged
+- 2026-11-18 b155: echo-agent-earned-verifier-credit (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged

@@ -114,6 +114,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/ricodoco__Governance-Agents.md: repo study: the action gate denies on any exception, denies an item or quantity other than the principal's structured request, and denies a cited approval id where none is needed (unmeasured)
 - sources/repos/searchsim-org__knowledge-triage-skill.md: if the rule-extraction model is unavailable, the hook writes nothing rather than fall back to keyword guessing that would fill the rules file with noise (unmeasured)
 - sources/repos/prateekmedia__pi-hooks.md: a bash permission classifier forces the highest level for command or process substitution and pipes into an interpreter, since it cannot classify the embedded commands (unmeasured)
+- sources/repos/sisyphuslabs__dori-superagent.md: the merge gate's reviewer must print a VERDICT line; when none parses, no receipt is written, so the merge stays refused (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -331,3 +332,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the knowledge-triage skill repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19952): prateekmedia__pi-hooks line moved here from unparsed-command-fails-closed; pi-hooks has a level classifier with no operand grammar; commands it cannot read get the strictest level, an instance of a guard that cannot check blocking; statement unchanged
+- 2026-11-18 b155: refined with the dori-superagent repo study; statement unchanged

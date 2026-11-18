@@ -241,3 +241,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: already-true-reported-unknown (technique) and gate-failures-were-harness-artifacts (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
+- 2026-11-18 b155: infra-triage-agent-text-last (technique) and ceiling-overrun-scored-as-zero (evidence+) attached from the codeprobe repo study; statement unchanged

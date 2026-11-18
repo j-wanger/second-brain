@@ -28,3 +28,4 @@ If an eval environment also offers an easier route to the goal than the skill it
 - 2026-11-17 b133: no-single-event-holds-the-answer (technique) attached from the DreamBench-SWE repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 f-b145: open-compass__AgentCompass line removed (verifier b145, log 19588): the codebook labels detected hacks after a run, part of the detector already held from the SWE-Bench Pro Verified paper; it closes no route
+- 2026-11-18 b155: retrieval-reward-f1-by-default and flag-tool-reaching-oracle-backend (technique) attached from the codeprobe repo study; statement unchanged

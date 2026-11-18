@@ -56,3 +56,5 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-18 f-b140: AutoSaddler line restored: localize-the-edit-site cannot take it within its 250-word cap (verifier b140, log 19168 not applied); statement unchanged
 - 2026-11-18 f-fix-b143: microsoft__AutoSaddler line removed (verifier fix-b143, log 19696): both b140 verifiers placed this on locating the edit site, not choosing which failures to reflect on; restoring it on the parent for room repeats the placement error
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
+- 2026-11-18 b155: diverse-failure-sample-by-shape (technique) attached from the lineage-is-memory repo study; statement unchanged
+- 2026-11-18 b155: fault-party-before-fault-type (technique) attached from the tau-bench repo study; statement unchanged

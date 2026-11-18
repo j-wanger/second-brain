@@ -21,6 +21,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - learn-the-context-policy
+- measure-effective-context-length
 - one-fullness-measure-for-context-actions
 - one-unit-per-fresh-session
 - persist-state-before-context-loss
