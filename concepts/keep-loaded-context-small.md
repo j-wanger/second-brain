@@ -264,3 +264,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b118: bound line from the TeSearch repo; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 b118: refined with the context-rot repo study; statement unchanged
+- 2026-11-17 b120: compaction-buffer-scaled-and-capped, reserve-fixed-parts-then-drop-oldest and one-tokenizer-with-family-multipliers (techniques) attached from the Continue repo study; statement unchanged
+- 2026-11-17 b120: small-context-model-profile (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: compaction-as-observer-transcript (technique) attached from the CooperBench repo study; statement unchanged

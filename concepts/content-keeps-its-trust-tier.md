@@ -90,3 +90,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
+- 2026-11-17 b120: mark-agent-posts-skip-as-instructions (technique) attached from the claudeflow repo study; statement unchanged

@@ -39,6 +39,9 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/WecoAI__SpecBench.md: SpecBench's compiler task prompt forbids shortcuts in text only (no shelling out to gcc, no embedding the source to compile at runtime) beside the spec (unmeasured)
 - sources/repos/astral-sh__uv.md: a rebasing agent gets no push rights: it leaves a finished clean rebase, its commits leave as a git bundle, and a separate job with the token checks the base is unchanged before pushing (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: the agent's read-only limit (no flag flips, reverts, restarts or retries, even when asked mid-incident, no allowlist) is a standing prompt-file rule; no permission or tool removal backs it (the case to avoid, unmeasured)
+- sources/repos/common-pattern__claudeflow.md: the fix-run skill says fix the failure, not the check, and to stop on a setup-step failure; both are text only (the case to avoid, unmeasured)
+- sources/repos/continuedev__continue.md: plan mode excludes the write tools, which hides them from the model entirely and overrides user config (unmeasured)
+- sources/repos/continuedev__continue.md: IDE plan mode filters built-in tools to read-only but passes every MCP tool through, relying on the system prompt to stop writes (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -103,3 +106,6 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 f-b114: oncall-kit line marked the case to avoid (verifier b114, log 16027): a read-only restraint held only by a prompt-file rule is what the idea says text cannot hold; statement unchanged
 - 2026-11-17 m-b115: merge repair: the pre-fix oncall-kit line the union merge restored was removed; the f-b114 case-to-avoid version stays; statement unchanged
+- 2026-11-17 b120: refined with the claudeflow repo study; statement unchanged
+- 2026-11-17 b120: refined with the Continue repo study (two lines); statement unchanged
+- 2026-11-17 b120: second Continue line, the MCP pass-through

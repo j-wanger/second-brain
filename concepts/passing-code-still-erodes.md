@@ -96,3 +96,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 b105: refined with the SlopCodeBench repo study (structure metrics; anti-slop prompt arm); statement unchanged
 - 2026-11-17 f-b105: slop-code-bench repo metrics line removed (verifier b105, log 15097): mass and high-complexity share are erosion-and-verbosity-metrics' statement from this repo; the churn ratio moved there as a Sources line; statement unchanged
+- 2026-11-17 b120: agent-debt-differed-density-did-not (evidence+) attached from the MSR Mining 2026 replication repo; statement unchanged

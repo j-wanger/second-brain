@@ -15,3 +15,4 @@ When an index over a growing history is updated as content arrives, make each up
 
 ## History
 - 2026-11-17 f-b98: created (verifier b98, log 14205): no idea covered keeping incremental indexing work bounded by new content, so the technique could not attach to raw-value-summary-key (return raw text, not summaries); placed under wasted-model-calls, the closest hub
+- 2026-11-17 b120: content-addressed-branch-tagged-index (technique) attached from the Continue repo study; statement unchanged

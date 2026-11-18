@@ -152,3 +152,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b101: review-agent-suggestions-mostly-unreflected (evidence+) attached from the OpenHands extensions repo; statement unchanged
 - 2026-11-17 b110: regex-anti-cheat-hit-only-honest-text (evidence+) attached from the swe-marathon repo study; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
+- 2026-11-17 b120: must-read-gate-harmful-in-bundle (evidence+) attached from the Reason Less, Verify More code repo; statement unchanged

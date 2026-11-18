@@ -70,3 +70,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-17 f-b74: verifier b74 (logs 11368, 11369): overlaps relation to tool-exposure-timing removed, now its child; delayed-debugger-never-worse and early-debugger-hurt-late-helped attached as evidence+; statement unchanged
 - 2026-11-17 b89: Implementations line from the uncut repo note
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
+- 2026-11-17 b120: task-list-summary-before-each-call (technique) attached from the CooperBench repo study; statement unchanged

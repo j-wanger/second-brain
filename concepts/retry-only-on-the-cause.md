@@ -65,6 +65,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/anthropics__claude-agent-sdk-python.md: the transcript mirror retries adapter failures with short backoff but never a timeout, since the in-flight call may still land; adapters dedupe by entry id (unmeasured)
 - sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (the case to avoid, unmeasured)
 - sources/repos/chroma-core__context-rot.md: the context-rot eval runner reprocesses on rerun every row whose output is empty or contains ERROR, whatever caused it (the case to avoid; unmeasured)
+- sources/repos/common-pattern__claudeflow.md: a run that dies still holding the working label (crash, wall clock, restart) is marked blocked with its transcript link, never retried, since an unknown death usually repeats (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -192,3 +193,5 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b116: write-intent-then-reconcile-by-read (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b118: refined with the context-rot repo study; statement unchanged
 - 2026-11-17 f-b113: dev-container line moved to a Sources line on denial-points-to-proposal-channel (verifier b113, log 15957): an agent-facing denial protocol, not an automatic retry that classifies failures; statement unchanged
+- 2026-11-17 b120: refined with the claudeflow repo study; usage-limit-from-cli-own-output (technique) attached; statement unchanged
+- 2026-11-17 b120: retry-transient-statuses-only (technique) attached from the agent-eval repo study; statement unchanged

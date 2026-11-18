@@ -186,3 +186,5 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b116: refined from the taskmaster repo note; statement unchanged
 - 2026-11-17 b118: refined with the SWE-Effi repo; statement unchanged
 - 2026-11-17 f-b111: aisa-group compaction line moved here from turn-limit-wrap-up-then-abort (verifier b111, log 15782): a step limit the harness holds, with no grace turns or abort; statement unchanged
+- 2026-11-17 b120: close-stdin-and-cap-each-command (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: stdin-blocked-calls-ate-hours (evidence+) attached from the CooperBench repo study; statement unchanged

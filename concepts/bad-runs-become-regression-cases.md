@@ -20,3 +20,4 @@ Turn real runs of an agent or LLM app that went wrong into test cases, and re-ru
 - 2026-11-17 b81: fix-adds-nearby-counterexamples and approved-observation-to-regression-case (technique) attached from Alibaba's skill-up; statement unchanged
 - 2026-11-17 b87: refined with the Agile V skills repo note; statement unchanged
 - 2026-11-17 b90: refined with the BAML repo; statement unchanged
+- 2026-11-17 b120: distill-cases-from-traces (technique) attached from the agent-eval repo study; statement unchanged

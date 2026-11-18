@@ -306,3 +306,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b118: refined with the AHE repo study; statement unchanged
 - 2026-11-17 b118: refined with the clash repo study; statement unchanged
 - 2026-11-17 f-b113: claude-quickstarts batch-tool reminder moved here from event-driven-capped-reminders (verifier b113, log 16005); statement unchanged
+- 2026-11-17 b120: refuse-end-with-unpublished-work (technique) attached from the CooperBench repo study; statement unchanged

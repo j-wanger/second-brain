@@ -1,0 +1,19 @@
+---
+name: Seeing each other's work, not messaging, coordinates parallel writers
+aliases: [shared work view, code sharing over messaging]
+kind: principle
+parent: null
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: that one keeps one writer, this one says what helps when several write: a view of each other's work, not messages"}
+---
+When several agents write parts of one change, letting each see the others' actual work, such as a shared scratchpad, task list or git remote, carries the coordination; messages alone do not, and can leave two agents below one.
+
+## Implementations
+- sources/repos/cooperbench__CooperBench.md: the team harness builds five coordination mechanisms as toggles; the authors read the ablation as code-sharing being the load-bearing mechanism (one model, one seed)
+
+## History
+- 2026-11-17 b120: created from the CooperBench repo study; single-writer-agents keeps one writer and says nothing about what makes several writers work
+- 2026-11-17 b120: blocking-questions-held-unanswered (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: coordination-ablation-sharing-carries-value (evidence+) attached from the CooperBench repo study; statement unchanged

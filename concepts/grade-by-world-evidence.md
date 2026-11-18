@@ -278,3 +278,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b115: refined with the divan repo study; statement unchanged
 - 2026-11-17 b116: refined from the taskmaster repo note; statement unchanged
 - 2026-11-17 b117: refined with the awesome-pi repo study; signed-off statement unchanged
+- 2026-11-17 b120: fixture-copy-assert-end-state (technique) attached from the agent-eval repo study; statement unchanged

@@ -92,3 +92,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b117: refined with the claudekit repo study; statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 f-b114: single-agent-loop-kit planted-example line moved here from the dropped large-unneeded-read-justified-subagent (verifier b114, log 16051); statement unchanged
+- 2026-11-17 b120: subagent-fresh-history-last-message-back (technique) attached from the Continue repo study; statement unchanged

@@ -176,3 +176,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b111: second line from the aisa-group compaction fork (harness-dependent reasoning capture); statement unchanged
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
 - 2026-11-17 b116: replay-recorded-calls-on-rerun (technique) attached from the assure-harness repo note; statement unchanged
+- 2026-11-17 b120: non-streaming-upstream-fixed-tool-calls (evidence+) attached from the CooperBench repo study; statement unchanged

@@ -20,6 +20,7 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - sources/repos/OpenHands__software-agent-sdk.md: the summarizer prompt demands fixed sections, including task IDs and statuses, completed and pending work, code state, tests and version control status (unmeasured)
 - sources/repos/PromtEngineer__context-rot-lab.md: the compaction prompt asks for a handoff note under 300 words with the task, work done, what was learned and next steps, replacing the whole history (unmeasured prompt)
 - sources/repos/akitaonrails__ai-memory.md: the consolidation prompt keeps final metrics and pending instructions verbatim (unmeasured)
+- sources/repos/continuedev__continue.md: the CLI's compaction prompt asks for one summary that makes clear the current stream of work at the very end, so the agent continues where it left off (unmeasured)
 
 ## History
 - 2026-11-16 b59: created from Compact-Bench as a child of persist-state-before-context-loss; adds what the saved state must hold (decision and next action), with an overlap to handoff-keeps-words-loses-force
@@ -32,3 +33,4 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - 2026-11-17 b101: refined with the OpenHands software agent SDK summarizer prompt; statement unchanged
 - 2026-11-17 b102: refined with the context-rot-lab repo note; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
+- 2026-11-17 b120: refined with the Continue repo study; statement unchanged

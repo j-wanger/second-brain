@@ -11,6 +11,7 @@ relations:
   - {to: independent-verifier, type: supports, why: "a reviewer that adds findings but never edits is an extra agent contributing intelligence, not actions"}
   - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: parallel writers conflict; differs: that one is separate tasks on one repository, this one several agents on one task"}
   - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: concurrent writers break each other's assumptions; differs: this one keeps one writer, that one orders several writers by rank"}
+  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: this one keeps one writer, that one says what helps when several write"}
 ---
 When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.
 
@@ -76,3 +77,5 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-17 b101: refined with the planning-with-files agent rules; statement unchanged
 - 2026-11-17 f-b102: refined with the claude-code-system-prompts coordinator prompt (verifier b102, missed item at log 14654); signed-off statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 b120: lead-prompt-integration-hard-rule (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b120: overlaps relation to the new idea shared-work-view-carries-coordination; statement unchanged
