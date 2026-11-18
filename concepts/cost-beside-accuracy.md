@@ -57,6 +57,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/mem0ai__mem0.md: a memory vendor's evaluation guide says to report mean context tokens per query beside accuracy and compare systems only at the same retrieval budget, model and latency budget (unmeasured)
 - sources/repos/microsoft__TokenEconomizer.md: cost is counted as billed, in cache-aware effective tokens since most session tokens are cached re-reads, and includes the optimizer's own model calls (unmeasured)
 - sources/repos/osf__tgen-e3jy6.md: TGen records actual prompt and completion tokens, cost, finish reason and messages for every call per stage in each problem's report, with a running total cost (unmeasured)
+- sources/repos/reticlehq__reticle.md: repo study: every arm gets the same prompt-cache breakpoints, and a multi-turn cell with zero cache reads is treated as unmeasured for cost, not as expensive (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -205,3 +206,5 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-18 b141: split-token-counts-by-role (technique) attached from the SWE-Edit repo study; statement unchanged
 - 2026-11-18 b141: refined with the TokenEconomizer repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the TGen OSF archive; statement unchanged
+- 2026-11-18 b152: effort-record-per-commit (technique) attached from the shift-log repo study; statement unchanged
+- 2026-11-18 b152: refined with the Reticle repo study; statement unchanged

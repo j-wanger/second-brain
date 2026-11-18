@@ -32,3 +32,4 @@ Prescribing how a capable model works a problem (fixed procedures, stages, role 
 - 2026-11-17 f-b78: naming-target-path-hurt-most detached (verifier b78, log 11980); statement unchanged
 - 2026-11-17 b86: refined with agentic-evals-lab; statement unchanged
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-18 b152: harness-delegation-found-fewer-defects (evidence+) attached from the Reticle repo study; statement unchanged

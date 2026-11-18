@@ -16,6 +16,7 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - sources/repos/coldteadotai__abide.md: the compile guide phrases each judge question as an existence check on the added lines, since a vague whole-hunk question scores about 0.4 on everything and never fires (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: each reviewer persona states its false positives (planned files are not missing references, general terms are not jargon) and says when it has nothing to report; documents split at a standard header go to different reviewer sets (unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: a PR review skill runs three named perspectives (issue fit, correctness, architecture) as parallel subagents, drops low-confidence findings and posts only as a comment, leaving the verdict to the maintainer (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: a read-only reviewer audits each stage's artifact against a closed, numbered defect list (8 to 22 items); no defect found is the expected answer (unmeasured)
 
 ## History
 - 2026-11-17 f-b83: created (verifier b83, missed, log 12746): b83's store_gap said no idea covers scoping a model reviewer to narrow checks, which makes the outcome new, not none; unmeasured practitioner advice; placed in unchecked-verdicts
@@ -25,3 +26,4 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - 2026-11-17 b129: refined with the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 b149: split-review-bots-by-focus (technique) attached from the pnpm repo study; statement unchanged
+- 2026-11-18 b152: refined with the SDD template repo study; statement unchanged

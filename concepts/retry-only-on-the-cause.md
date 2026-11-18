@@ -74,6 +74,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/mattpocock__sandcastle.md: a runner over agent CLIs it does not own fails fast on provider errors, since blind retry on any non-zero exit would mask bad prompts, auth and config errors (unmeasured)
 - sources/repos/omnara-ai__omnara.md: when a machine goes offline the agent gets a retryable machine_unreachable result with the command's last known state and a warning that redoing it elsewhere can repeat it (unmeasured)
 - sources/repos/open-inspect__background-agents.md: a provider timeout, transport exception or lost response is an unknown outcome, and aborting locally does not establish remote cancellation, so the controller keeps its exclusion until a settle time (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: agent guidelines: after verification fails twice for different reasons, stop and report rather than keep patching, and never change the check to make it pass (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -214,3 +215,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 f-b139: verifier b139 (log 19101): cmux Implementations line removed; the operation id that makes a retry return the existing operation is the idempotency-key technique, now a Sources line there; statement unchanged
 - 2026-11-18 b147: two-retry-delays-by-exit-kind (technique) attached from the Symphony repo study; statement unchanged
+- 2026-11-18 b152: refined with the SDD template repo study; statement unchanged

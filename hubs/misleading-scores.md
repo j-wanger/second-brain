@@ -42,6 +42,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - no-weighted-composite-score
 - obligations-before-prohibitions
 - open-output-over-multiple-choice
+- own-benchmark-errors-flatter
 - pass-on-one-platform-not-another
 - pass-rate-hides-code-efficiency
 - passing-code-still-erodes

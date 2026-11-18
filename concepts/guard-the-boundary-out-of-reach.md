@@ -273,3 +273,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 f-b144: nizos__tdd-guard line removed (verifier b144, log 19496): the earlier TDD Guard note line already records the shell-write bypass, as the case to avoid; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-18 b152: guard-conformance-zero-unsafe (evidence+) and injection-moved-proposals-guard-held (evidence-) attached from the Governance-Agents repo study; statement unchanged

@@ -41,3 +41,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-17 b116: refined from the LLM4Refactoring repo note; statement unchanged
 - 2026-11-17 b118: refined with the mutest repo study; statement unchanged
 - 2026-11-17 b120: refined with the Continue repo study; statement unchanged
+- 2026-11-18 b152: file-line-pointer-cut-tool-calls (evidence+) attached from the Reticle repo study; statement unchanged

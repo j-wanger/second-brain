@@ -103,6 +103,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/open-inspect__background-agents.md: when embedding a third-party agent CLI, the platform switches off the CLI's file-based auto memory so only one memory system competes for the system prompt (unmeasured)
 - sources/repos/openai__openai-agents-python.md: sandbox guidance keeps instructions to stable role, workflow rules and success criteria; one-off task specs and reference material go to workspace files, and tool docs the harness injects are not restated (unmeasured)
 - sources/repos/pepealonso95__TDAD.md: TDAD's authors conclude agent tools should favour information density over procedural completeness: short facts, such as which tests are at risk, beat verbose workflow text in a small model's window
+- sources/repos/reSHARMA__ContextCov.md: repo study: each instruction section is rewritten by a model into one self-contained rule from its heading path and leaf text, falling back to the raw text (untested as a smaller loaded form)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -334,3 +335,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b147: trim-then-clear-old-tool-results and budgeted-summarizer-input (techniques) attached from the OpenClaw repo study; statement unchanged
 - 2026-11-18 b147: five-stage-compaction-by-fill, live-state-reminders-on-cadence, synthetic-result-for-lost-tool-call and per-tool-truncation-direction (techniques) attached from the OpenDev repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
+- 2026-11-18 b152: transcript-summary-keeps-dialogue-and-recent (technique) attached from the shift-log repo study; statement unchanged
+- 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
+- 2026-11-18 b152: warn-peak-load-share-of-window (technique) attached from the harness-eval repo study; statement unchanged
+- 2026-11-18 b152: print-only-failed-checks-filtered (technique) attached from the Renovate repo study; statement unchanged
+- 2026-11-18 b152: narrow-queries-cut-observation-tokens and mcp-definition-tax-cut (evidence+) attached from the Reticle repo study; statement unchanged

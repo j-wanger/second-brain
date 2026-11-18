@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: supports, why: "planted items are one way to fix labels before any system runs"}
   - {to: check-the-scoring-instrument, type: supports, why: "a label set built from one system is an instrument that favours it"}
+  - {to: own-benchmark-errors-flatter, type: overlaps, why: "shared: a comparison run by an interested party favours that party; differs: this idea is about labels drawn from one system, that one about uncaught harness and pricing errors"}
 ---
 Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
 
@@ -32,6 +33,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2609-00081.md: CAT grows its ground truth by pooling the confirmed reports of several strong models, systems of the kind the benchmark then ranks, until no new bug appears (the case to avoid)
 - sources/repos/DeusData__codebase-memory-mcp.md: an eval plan authors two question sets grep-first (never via the graph tool under test), two graph-first, and labels one set openly as graph-favouring (unmeasured)
 - sources/repos/anthropics__skills.md: eval-audit.md: gold taken from one model's outputs rewards imitating that model, worst in a migration, where it makes the incumbent look best by construction (unmeasured)
+- sources/repos/review-bench__ReviewBench.md: repo study: grounded metrics against the fixed labelled set are reported apart from augmented ones, whose recall denominator grows with each agent's own novel true positives, so augmented recall must not rank agents alone
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -67,3 +69,5 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 f-b116: hole-at-k-unjudged-share (technique) attached (verifier b116); statement unchanged
 - 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark moved to check-the-scoring-instrument (verifier b117); statement unchanged
+- 2026-11-18 b152: overlaps relation from own-benchmark-errors-flatter (created from the Reticle repo study); statement unchanged
+- 2026-11-18 b152: refined with the ReviewBench repo study; statement unchanged

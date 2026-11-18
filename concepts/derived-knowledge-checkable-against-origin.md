@@ -65,6 +65,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/mandel-macaque__memento.md: a CI audit lists commits in a range with no session note, checks each note's provider and session ID markers, and in strict mode fails on malformed notes (unmeasured)
 - sources/repos/open-telemetry__semantic-conventions-genai.md: an evaluation result (evaluator, score, label, explanation) is recorded as an event parented to the span of the operation it evaluated, or carries that operation's response ID (unmeasured)
 - sources/repos/openai__skills.md: a threat-modeling skill requires every architectural claim in its report to carry at least one evidence anchor naming a repository path (unmeasured)
+- sources/repos/re-cinq__shift-log.md: repo study: the conversation that produced each commit is kept on that commit, so reviewers see how and why it was made and a resume command restarts the session from it (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -166,3 +167,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 b149: provenance-contrast-demotion-result (evidence+) attached from the flat-compaction-attacks repo study; statement unchanged
 - 2026-11-18 b149: symlink-agent-files-to-one-source (technique) attached from the pnpm repo study; statement unchanged
+- 2026-11-18 b152: refined with the shift-log repo study; statement unchanged
+- 2026-11-18 b152: transcript-note-on-commit (technique) attached from the shift-log repo study; statement unchanged

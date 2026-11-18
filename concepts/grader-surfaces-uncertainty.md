@@ -78,6 +78,8 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/open-compass__AgentCompass.md: avg@k exists only when all k attempts are valid, and pass@k is 0 only once all k are valid and false (unmeasured)
 - sources/repos/perplexityai__SPACE.md: an agent review states its coverage gaps, marks itself Incomplete when a gap blocks it, and says no findings in the reviewed scope rather than that the code is safe (unmeasured)
 - sources/repos/proteus-evolve__Proteus.md: Proteus measurement rules: an undefined statistic raises an error or returns a named unavailable state, never a plausible zero; churn is not called quality (unmeasured)
+- sources/repos/reSHARMA__ContextCov.md: repo study: a check whose parser backend is broken is recorded as skipped, never run without input and reported passed
+- sources/repos/reticlehq__reticle.md: repo study: only yes passes and a check that cannot decide returns unknown with its reason; a cheaper change ships only with evidence that verdicts stay correct (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -233,3 +235,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
 - 2026-11-18 f-b145: open-compass__AgentCompass line removed (verifier b145, log 19581): the judge-failure-is-FATAL rule is already in the first AgentCompass line, and a grade for incomplete or refused answers labels invalid answers, not an unsettled case
 - 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
+- 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
+- 2026-11-18 b152: backlog-labels-mostly-low-confidence (evidence+) attached from the Renovate repo study; statement unchanged
+- 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b152: already-true-reported-unknown (technique) and gate-failures-were-harness-artifacts (evidence+) attached from the Reticle repo study; statement unchanged

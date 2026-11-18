@@ -72,6 +72,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/openai__symphony.md: the agent keeps all progress in one persistent tracker comment (plan, acceptance criteria, validation, notes) and reconciles it before new edits at the start of every run (unmeasured)
 - sources/repos/opendev-to__opendev.md: the system prompt tells the agent that tool results may be cleared later, so it should write down in its reply anything it will need (unmeasured)
 - sources/repos/narumiruna__pi-extensions.md: compaction persists the exact replacement history, not only summary text, and rebuilds policy context from current state; exact persistence is not taken to mean nothing was lost (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: each artifact carries a Status field that the next stage reads instead of conversation memory; only the skill promotes it, after the user's explicit approval (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -161,3 +162,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b147: refined with the Symphony repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenDev repo study; file-index-survives-compaction and periodic-session-notes-off-context (techniques) attached; statement unchanged
 - 2026-11-18 f-b143: Implementations line from the pi-extensions repo study, moved from check-compaction-summary-for-gaps (verifier b143, log 19392); statement unchanged
+- 2026-11-18 b152: refined with the SDD template repo study; statement unchanged

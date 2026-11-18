@@ -140,3 +140,5 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-18 b149: refined with the shepherd-pr repo study; statement unchanged
 - 2026-11-18 b149: refined with the HAL harness repo study; statement unchanged
 - 2026-11-18 b150: refined with the PoisonedSkills repo study; statement unchanged
+- 2026-11-18 b152: json-escape-untrusted-for-reviewer (technique) attached from the harness-eval repo study; statement unchanged
+- 2026-11-18 b152: injection-moved-proposals-guard-held (evidence+) attached from the Governance-Agents repo study; statement unchanged

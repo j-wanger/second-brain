@@ -110,6 +110,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/nanocoai__nanoclaw.md: a human approval held by the credential gateway expires on deadline, and every failure path denies; none approves on error (unmeasured)
 - bound: sources/repos/nanocoai__nanoclaw.md: closing session admission on a credential-gateway outage must not be terminal: a host that stays up but never spawns drops every message with only a log line, worse than crashing (unmeasured)
 - sources/repos/nizos__tdd-guard.md: the edit judge's response format returns allow when information is insufficient to decide (the case to avoid; unmeasured)
+- sources/repos/reSHARMA__ContextCov.md: repo study: the command shim allows every command when no check database exists, and generated checks run by exec in the user's own process (the case to avoid)
+- sources/repos/ricodoco__Governance-Agents.md: repo study: the action gate denies on any exception, denies an item or quantity other than the principal's structured request, and denies a cited approval id where none is needed (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -323,3 +325,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b144: refined with the nono repo; statement unchanged
 - 2026-11-18 b147: trace-audit-fails-closed attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 f-b144: nolabs-ai__nono line removed (verifier b144, log 19516): fail-closed compatibility is already on the nono line, and a hostile-child stance is a deny-default posture, not a guard's handling of its own failures
+- 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
+- 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged
