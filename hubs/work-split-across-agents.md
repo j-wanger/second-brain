@@ -7,6 +7,7 @@ status: proposed
 When work is split across several agents, their changes conflict or overwrite each other, they interrupt each other mid-task, or the split costs more without a better result.
 
 ## Ideas
+- agent-per-working-copy
 - budget-risk-factors-per-task
 - busy-agent-input-steered-or-queued
 - cap-parallel-agents-at-the-constraint

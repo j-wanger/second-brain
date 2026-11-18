@@ -44,6 +44,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/alibaba__skill-up.md: the scoring denominator is fixed before the gate runs, so judge assertions skipped by a failed gate stay in the total as failed; judge tokens are counted apart from the tested agent's (unmeasured)
 - sources/repos/amazon-agi__BOBA-bench.md: BOBA-bench warns that stopping attempt scheduling after the first pass biases the mean over attempts, so only pass@k stays meaningful; it runs every slot for pass@1 (unmeasured)
 - sources/repos/ag2ai__whowhen_pro.md: Who&When Pro writes errored traces to results, skips them on resume and drops them from the leaderboard, so failed calls shrink the denominator (the case to avoid, read in code)
+- sources/repos/egnaro9__evalmut.md: a holdout hash published by the suite's own author binds but does not hide, so the protocol seals a selection rule over defect reports not yet filed (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -121,3 +122,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
 - 2026-11-17 b113: refined with the BOBA-bench repository; statement unchanged
 - 2026-11-17 f-b110: Who&When Pro line as the case to avoid, moved from planned-denominator-strict-variant (verifier b110, log 15674); statement unchanged
+- 2026-11-17 b122: refined with the evalmut repo note; statement unchanged

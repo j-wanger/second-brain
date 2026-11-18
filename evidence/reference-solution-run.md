@@ -20,6 +20,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - notes/items/gh-benchflow-ai-skillsbench.md:
 - notes/items/gh-egnaro9-evalmut.md: green baseline before mutating
 - notes/items/gh-malusamayo-crbugbench.md: each task ships an oracle review restating the ground truth, only to check the grading wiring scores 1.0
+- sources/repos/egnaro9__evalmut.md: evalmut/runner.py raises when a grader fails its own reference output and names the case, instead of mutating it
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -39,3 +40,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 f-b27: arxiv-org-abs-2610-36952 Sources gloss shortened for room (wording only)
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-17 b68: Sources line from CRBugBench
+- 2026-11-17 b122: Sources line from the evalmut repo note

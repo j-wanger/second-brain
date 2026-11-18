@@ -7,6 +7,7 @@ status: agreed
 When a single reported score is taken at face value, it overstates the system (leakage, selection, noise, hindsight) or hides the failures that matter.
 
 ## Ideas
+- agent-tests-judged-per-test-not-by-author
 - agents-add-more-test-doubles
 - agents-skip-test-cleanup
 - anchor-subset-predicts-full-eval

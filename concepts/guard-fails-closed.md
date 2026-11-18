@@ -96,6 +96,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/anthropics__sandbox-runtime.md: the standalone proxy holds no policy and forwards only when a separate decider allows; a destination no rule decided goes to an ask callback and is denied when none is set (unmeasured)
 - sources/repos/anthropics__sandbox-runtime.md: an empty, unreadable or invalid settings file stops srt instead of falling back to defaults, which would silently drop the file's deny and credential rules (unmeasured)
 - sources/repos/bubbleptr__awesome-pi.md: a model-judge tool-call guard defaults to fail-open: on judge failure it falls back to built-in rules, adding no hold where none hits; judging is capped at 500 requests per session (the case to avoid, unmeasured)
+- sources/repos/disler__claude-code-hooks-mastery.md: a PreToolUse regex guard against rm -rf and .env access exits 0 on any exception, allowing the call (the case to avoid)
+- sources/repos/e2b-dev__E2B.md: when tools are requested, the SDK starts a tool gateway inside the sandbox under a random per-sandbox token and kills the sandbox if the gateway fails to start (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -284,3 +286,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b115: clear-arms-only-on-established-window (technique) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b115: check-resumed-session-artifact (technique) attached from the uv repo study; statement unchanged
 - 2026-11-17 b117: refined with the awesome-pi repo study; statement unchanged
+- 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
+- 2026-11-17 b122: refined with the E2B repo note; statement unchanged

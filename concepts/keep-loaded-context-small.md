@@ -82,6 +82,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - bound: sources/repos/ccsnow127__TeSearch.md: a test-generation call asked to cover a module's lines gets the whole module and example suites, never truncated, since a clipped module hides the lines it must cover (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's skill-authoring rules: a 20-35 word description routes, SKILL.md stays under 160 lines since some agents preview 200, and only what the agent cannot derive is written (unmeasured)
 - sources/repos/chroma-core__context-rot.md: the repo README states that performance varies with input length even on simple tasks, so fitting in the window is not reliable use; numbers live in the external report (unmeasured here)
+- sources/repos/disler__claude-code-hooks-mastery.md: a SessionStart hook injects branch, uncommitted-file count and recent issues, with each project context file cut to its first 1000 characters (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -264,3 +265,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b118: bound line from the TeSearch repo; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 b118: refined with the context-rot repo study; statement unchanged
+- 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged

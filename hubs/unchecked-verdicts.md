@@ -54,6 +54,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - self-correction-needs-external-signal
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
+- stub-only-what-the-agent-sandbox-lacks
 - union-of-checkers-catches-more
 - unverified-trajectories-still-teach
 

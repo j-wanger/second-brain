@@ -30,6 +30,7 @@ When a model call does work that code, or idle time before the question, could d
 - spend-before-the-run
 - subset-stratified-by-past-outcome
 - thinking-can-eat-the-reply-cap
+- warm-cache-only-when-it-pays
 
 ## Also relevant
 - agent-writes-programs-over-tools

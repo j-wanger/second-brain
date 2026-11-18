@@ -8,6 +8,8 @@ When compaction chooses where the kept recent messages start, never start on a t
 
 ## Sources
 - sources/repos/Qin-sor__agent-context-lab.md: harness/context.py tail-start rule
+- sources/repos/earendil-works__pi.md: compaction walks back from the newest entry to keep about 20000 tokens and never cuts at a tool result
 
 ## History
 - 2026-11-17 b102: created from the agent-context-lab repo note
+- 2026-11-17 b122: Sources line from the pi repo note

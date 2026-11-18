@@ -21,6 +21,7 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit audits that every path and tool the context advertises exists (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: a script fails the build when a workflow job that calls the agent lacks auto permission mode, the egress firewall or the bar on publishing credentials (unmeasured)
 - bound: sources/repos/anthropics__claude-code-action.md: the hardening check reads only jobs that run the action or name its federation rule, so it cannot see a job calling the model another way
+- sources/repos/dripston__seatbelt.md: a pre-tool hook registered for the tool name Bash never ran where the host routed shell calls to a tool named PowerShell; found by live end-to-end checks, not unit tests (unmeasured)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -42,3 +43,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b96: refined with the Hermit repo; statement unchanged
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 b113: bound line from the claude-code-action repository; statement unchanged
+- 2026-11-17 b122: refined with the seatbelt repo note; statement unchanged

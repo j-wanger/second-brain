@@ -27,6 +27,7 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - bound: notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: silent best-effort removal is fine where leftovers do not change a later result (unmeasured)
 - notes/items/arxiv-org-abs-2406-04531.md: grading by exec() in the grader's own process with a signal timeout is Unix-only, can leak state between tests and isolates nothing (the case to avoid)
 - sources/repos/VectorSpaceLab__AgentSWE.md: each hidden case runs on a fresh writable copy of the frozen agent with a fresh runtime folder, and the hidden broker must start at zero calls; per-case broker deltas are recorded (unmeasured)
+- sources/repos/e2b-dev__E2B.md: one call forks a running sandbox into 1 to 20 copies from a single snapshot, each reported as succeeding or failing on its own (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -46,3 +47,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-17 b78: refined with the Node fs.rm docs study; statement unchanged
 - 2026-11-17 b78: refined with TESTEVAL; statement unchanged
 - 2026-11-17 b108: Implementations line from the AgentSWE repo
+- 2026-11-17 b122: refined with the E2B repo note; statement unchanged

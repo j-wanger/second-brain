@@ -95,6 +95,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/avtak__divan.md: the delegation skill treats a subagent's report as a claim: before it reaches the owner, the main agent checks the one or two findings that change a decision and says which (unmeasured)
 - sources/repos/blader__taskmaster.md: Taskmaster's principle: progress is not completion, and an agent may not stop on a convincing summary alone (unmeasured)
 - sources/repos/bubbleptr__awesome-pi.md: reading pinned code against extension READMEs found the docs narrower or wrong: a router said to send one request per prompt runs two in parallel, and a guard's project config can loosen protection (unmeasured)
+- sources/repos/dubzzz__fast-check.md: an optimization brief tells one sub-agent per change to profile, benchmark several input sets, beware micro-benchmarks and always re-confirm results before a PR (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -278,3 +279,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b115: refined with the divan repo study; statement unchanged
 - 2026-11-17 b116: refined from the taskmaster repo note; statement unchanged
 - 2026-11-17 b117: refined with the awesome-pi repo study; signed-off statement unchanged
+- 2026-11-17 b122: refined with the fast-check repo note; statement unchanged

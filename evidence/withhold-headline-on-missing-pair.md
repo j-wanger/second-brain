@@ -9,6 +9,8 @@ Report pairs only: block a pair if either arm is missing or has more than one sc
 
 ## Sources
 - notes/items/gh-earendil-works-pi.md: pi evals src/report.ts
+- sources/repos/earendil-works__pi.md: packages/evals report.ts and README; arm order alternates by run number
 
 ## History
 - 2026-11-16 b7: created from pi
+- 2026-11-17 b122: Sources line from the pi repo note
