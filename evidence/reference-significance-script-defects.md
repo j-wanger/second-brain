@@ -8,6 +8,8 @@ Read in code, a paper's reference significance script counted the permutation p-
 
 ## Sources
 - notes/items/aclanthology-org-p18-1128.md: testSignificance.py, found by reading the code, none of it run
+- sources/repos/rtmdrr__testSignificanceNLP.md: the same testSignificance.py read again shows the in-place mutation and the McNemar miscount; not run
 
 ## History
 - 2026-11-17 b76: created from the Hitchhiker's Guide to significance testing
+- 2026-11-18 b153: Sources line from the testSignificanceNLP repo study; statement unchanged

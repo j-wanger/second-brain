@@ -126,6 +126,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/prime-radiant-inc__shepherd-pr.md: a review bot's commit status reports success while its comment lists findings, so the agent reads the comment body and severity before closing a round (unmeasured)
 - sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; before claiming completion the agent re-reads the task, checks each requirement, verifies through the surface the consumer will use rather than a surrogate self-test, and re-derives numeric answers (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: the model chooses what to try and the engine decides what happened from its records; the run summary is derived from calls and verdicts, not narrated by the driver (unmeasured)
+- sources/repos/rsanayei__Sauron.md: the verifier treats final environment state as ground truth and the trace as process evidence; the agent's narration never counts, and a state-trace disagreement is itself the finding
+- sources/repos/rsi-gear__gear.md: a candidate's authoritative diff and patch digest are computed from its git worktree at seal; the model's own file list or diff is never an authoritative input
+- sources/repos/rsi-gear__gear.md: evolved workflow guidance verifies each write at the destination by readback, since a successful API response proves only what it returns (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -353,3 +356,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: exit-code-trust-missed-cli-defects and in-app-state-caught-desync (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b152: read-only-agent-judge-verifies-in-repo (technique) attached from the ReviewBench repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the Gear repo study (candidate diff); statement unchanged
+- 2026-11-18 b153: Implementations line from the Gear repo study (destination readback); statement unchanged

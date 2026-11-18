@@ -16,6 +16,7 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - sources/repos/enes-alatas__spool.md: rotation well before the context wall, with a self-written handoff note (rationale asserted)
 - sources/repos/gastownhall__gastown.md: a PreCompact hook cycles the worker to a fresh session with a handoff, and the successor picks up its assigned work through the SessionStart hook (unmeasured)
 - sources/repos/parcadei__Continuous-Claude-v3.md: README mantra 'compound, don't compact': extract learnings automatically, then start fresh with full context (unmeasured)
+- sources/repos/rsi-gear__gear.md: a fresh session per handoff records each handoff explicitly; the spec notes the saving comes from loading only what recovery needs, at the cost of session rebinding and prompt-cache loss
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post
@@ -27,3 +28,4 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - 2026-11-17 b123: Sources line from the spool repo study
 - 2026-11-17 b127: Sources line from the Gas Town repo study; statement unchanged
 - 2026-11-18 b148: Sources line from the Continuous-Claude-v3 repo study
+- 2026-11-18 b153: Sources line from the Gear repo study; statement unchanged

@@ -75,6 +75,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/openai__symphony.md: an unattended orchestrator must never leave a run waiting on approval; its reference posture auto-approves commands and file changes and fails any turn that asks for user input (unmeasured)
 - sources/repos/perplexityai__SPACE.md: the slop-score harness runs implementers in a disposable network-disabled VM, since offline flags and a shell allow-list confine the agent but not the code it builds (unmeasured)
 - sources/repos/perplexityai__SPACE.md: SPACE composes sandbox egress from named additive allow profiles; wildcard domains are rejected, invalid selectors fail startup, and explicit denies always win (unmeasured)
+- sources/repos/rsi-gear__gear.md: the optimizing coding agent runs with an ephemeral config-free home, sees only the candidate copy and seed feedback, and relies on OS sandboxing, not prompt restrictions, to limit reads (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -183,3 +184,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b147: refined with the Symphony repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged

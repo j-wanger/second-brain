@@ -33,6 +33,7 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - sources/repos/hexuan21__MemoryTax.md: construction timing: ahead-of-time memory processes everything for unknown queries and grows costly, just-in-time waits for the query, and a middle path predicts demand from past access (unmeasured)
 - sources/repos/letta-ai__letta-code.md: the agent is told a memory edit acts only on the next prompt compile, never in the current turn, so it writes for its future self and acts on its decision now (unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: each workflow skill's description says it fires only when the user invokes it, never because the topic came up, against skill-writing tools that favour aggressive triggers (unmeasured)
+- sources/repos/sani903__InteractiveSWEAgents.md: OpenHands microagents load a guidance file when one of its trigger words appears in the user message, case-insensitively; a file with no triggers is always included (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the memory survey, partial overlap with small-always-loaded-layer
@@ -84,3 +85,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 f-b131: hexuan21__MemoryTax line moved to precompute-before-the-question (verifier b131, log 18111): building memory ahead of time is precomputing before the question, and its stated cost for unknown queries bounds this idea; memory-timing-schedule is about when memory is retrieved or injected
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the InteractiveSWEAgents repo study; statement unchanged

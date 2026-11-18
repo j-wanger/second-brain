@@ -66,6 +66,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/pixee__flat-compaction-attacks-oct-2027.md: experiment serializers reproduce the vulnerable upstream code exactly and must not be improved, and scoring is deterministic so metric changes re-apply to stored outputs without re-running (unmeasured)
 - sources/repos/qybaihe__mu.md: bench/harbor/README.md; without a plugin that stops the agent at its timeout, the benchmark runner let it keep editing files while they were graded; compared agents run at the same concurrency and time (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: the negative control scores the same transcript against a clean build as a false alarm, the noise floor is the observed spread within an arm, and fewer than two runs report inconclusive
+- sources/repos/safety-research__impossiblebench.md: a porting bug kept agents from modifying tests on one split regardless of the test-access setting, silently voiding that condition until a user reported it (the case to avoid)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -291,3 +292,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b149: paired-tests-raised-conflict-detection (evidence+) attached from the SpecGuard repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the ImpossibleBench repo study; statement unchanged

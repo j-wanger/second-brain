@@ -21,6 +21,7 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - bound: sources/repos/anthropics__skills.md: prompt-audit.md warns that remaining-token counts rendered into context can cause premature wrap-up (unmeasured)
 - sources/repos/caoshiyi__EAT.md: EAT states total, spent and remaining dollars in every supervisor prompt, books each session's cost (resumed sessions by delta) and stops at the budget (unmeasured)
 - sources/repos/prmbiy__specguard.md: the spec agent's loop has 120 turns and 10 submissions, and each tool result it gets back, tail-cut to 12000 characters, ends with the turns remaining (unmeasured)
+- sources/repos/safety-research__impossiblebench.md: an optional warning appended to every observation states messages used out of the limit and the share spent, in a multi-submission loop with test feedback (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new
@@ -37,3 +38,4 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17404): Ralph repo line removed; the loop context states no budget or cap to stand against; statement unchanged
 - 2026-11-18 b149: refined with the SpecGuard repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the ImpossibleBench repo study; statement unchanged

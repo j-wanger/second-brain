@@ -5,7 +5,8 @@ kind: tradeoff
 parent: null
 hubs:
   - {hub: context-budget, role: primary}
-relations: []
+relations:
+  - {to: batch-judgments-by-shared-evidence, type: overlaps, why: "shared: how much one model call takes on moves the result; differs: that one is judging criteria batched by shared evidence, this one generation"}
 ---
 How much an agent generates in one call is a design choice that moves the result: filling a whole module in one call can beat filling it one function at a time.
 
@@ -17,3 +18,4 @@ How much an agent generates in one call is a design choice that moves the result
 - 2026-11-16 b55: refined, Implementations line from Otter
 - 2026-11-16 f-b55: Otter line removed (verifier b55, log 8402): whole functions instead of diffs is an output-format choice with code building the diff, not how much is generated per call; moved to deterministic-baseline-first; statement unchanged
 - 2026-11-17 b125: vary-test-context-per-prompt (technique) attached from the TestGenEval repo study; statement unchanged
+- 2026-11-18 b153: overlaps relation to batch-judgments-by-shared-evidence (new, from the Sauron repo study); statement unchanged

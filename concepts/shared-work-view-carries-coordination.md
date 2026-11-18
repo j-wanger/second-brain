@@ -15,6 +15,7 @@ When several agents write parts of one change, letting each see the others' actu
 - sources/repos/cooperbench__CooperBench.md: the team harness builds five coordination mechanisms as toggles; the authors read the ablation as code-sharing being the load-bearing mechanism (one model, one seed)
 - sources/repos/githubnext__gh-cao.md: a coordination spec targets agents coordinating through committed state, invoked only when changed evidence needs judgment and passing references, since repeated discovery and agent-to-agent messages approach O(CR) and O(A^2) (specification target, unmeasured)
 - sources/repos/qybaihe__mu.md: site/content/docs/en/hive.md; agents publish to a shared append-only board, a judge delivers each note to the agents it matters to, marked as a finding, not an instruction, and an unsettled contradiction sends a verifier (unmeasured)
+- sources/repos/rm206__ParallACT_data_and_code.md: the coordination protocol lives in the prompt, not the channel: the same send and receive scripts are framed as free messaging or as mandatory sync points (send plan and interfaces first, read peers' before any interface decision) (unmeasured here)
 
 ## History
 - 2026-11-17 b120: created from the CooperBench repo study; single-writer-agents keeps one writer and says nothing about what makes several writers work
@@ -23,3 +24,4 @@ When several agents write parts of one change, letting each see the others' actu
 - 2026-11-17 f-b120: verifier b120 (log 16803): now a partial of share-full-traces-between-agents, overlaps relation on both sides; prior-edit-history-doubled-overwrites attached as evidence-, so the statement says seeing others' work 'can carry' rather than 'carries' the coordination
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the ParallACT repo study; statement unchanged

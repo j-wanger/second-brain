@@ -97,6 +97,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/pooriaarab__benchmark-test-weakening.md: the README says a green run can hide a repair or removed failing evidence, so the grader checks a hidden copy of the original tests, held-out cases and mutants (unmeasured framing)
 - sources/repos/pytest-dev__pytest.md: pytest closes purely agent-generated pull requests; a human must have reviewed, understood and owned the change, and agents are credited in Co-authored-by trailers (policy, unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: the reviewer gets only the artifact, never the author's conversation, and counts whatever it cannot understand from the file alone as a defect of the file (unmeasured)
+- sources/repos/rsanayei__Sauron.md: the verifier prompt is made conservative because false awards are worse than false rejections once verdicts become reward signals (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -318,3 +319,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b152: cold-judges-caught-cli-defects (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b152: review-classifier-agreed-with-humans (evidence+) attached from the ReviewBench repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
+- 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged

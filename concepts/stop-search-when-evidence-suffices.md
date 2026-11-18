@@ -12,6 +12,8 @@ Give an agent a stopping rule for search: name when another search is justified,
 
 ## Implementations
 - sources/repos/openai__skills.md: a vendor prompting guide calls retrieval budgets stopping rules for search, telling the model when enough evidence is enough (unmeasured)
+- sources/repos/rsi-gear__gear.md: a source-discovery procedure moves to another store after a narrow and a broader query add nothing, and never treats endpoint search as proof of absence (unmeasured)
 
 ## History
 - 2026-11-18 b147: created from the OpenAI skills catalog repo study; no idea covered when an agent should stop searching
+- 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
