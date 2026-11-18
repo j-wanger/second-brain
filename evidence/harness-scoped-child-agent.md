@@ -14,6 +14,7 @@ Start a checker or child agent with no context files, skills, prompt templates o
 - +1 more like these: notes/items/gh-mdalexandre-claude-code-lean-agents.md (lean subagents use a tools allowlist with no skill or tool-server tools, skip the project rules file, and carry a few numbered house rules in a fixed body)
 - sources/repos/google__elephant-goldfish-model.md: reviewers: Read, Grep, Glob; omitClaudeMd
 - sources/repos/mdalexandre__claude-code-lean-agents.md: repo study; tools allowlist without Skill or mcp__ tools, omitClaudeMd, house rules in the body
+- sources/repos/manaflow-ai__cmux.md: tab-title summaries of untrusted agent transcripts run the agent CLI with --no-tools, --no-session, --no-skills, --no-prompt-templates and --no-context-files; agents without a verified tool-less mode are skipped (unmeasured)
 
 ## History
 - 2026-11-16 b14: created from pi-subagent-manager
@@ -24,3 +25,4 @@ Start a checker or child agent with no context files, skills, prompt templates o
 - 2026-11-17 b129: Sources line from the Elephant-Goldfish repo study; statement unchanged
 - 2026-11-17 b134: Sources line from the pi-verified-goal repo study; statement unchanged
 - 2026-11-18 f-b134: jkeskikangas__pi-verified-goal line removed (verifier b134, log 18412): the same auditor of the same repository is cited twice
+- 2026-11-18 f-b139: verifier b139 (log 19100): Sources line from the cmux repo study, moved from summarize-tool-output-in-side-call

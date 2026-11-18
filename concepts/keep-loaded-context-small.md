@@ -317,3 +317,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b141: cap-output-per-stream-and-per-line (technique) attached from the SWE-Edit repo study; statement unchanged
 - 2026-11-18 b141: refined with the ACON repo study; statement unchanged
 - 2026-11-18 b141: shrink-limit-on-overflow-error (technique) attached from the debug-gym repo study; statement unchanged
+- 2026-11-18 f-b141: one-session-idle-count-mispruned-tools (evidence+) attached (verifier b141, log 19233); statement unchanged

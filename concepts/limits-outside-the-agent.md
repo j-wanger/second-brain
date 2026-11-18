@@ -8,6 +8,7 @@ hubs:
   - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: independent-verifier, type: supports, why: "the agent does not decide its own limits, as the maker does not judge its own work"}
+  - {to: agent-predicts-own-remaining-cost, type: contrasts, why: "shared: both govern an agent's spend; differs: there the agent predicts its own remaining cost, here the budget is held by something it cannot change"}
 ---
 An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended.
 
@@ -207,3 +208,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 f-b134: kenn-io__agentsview line added (verifier b134, log 18484): the runaway flag moved here from escalate-tool-errors-across-sessions; a loop limit set outside the agent, beside stuck-loop-from-failed-repeats
 - 2026-11-18 b141: stage-checked-run-budget (technique) attached from the SkillOpt repo study; statement unchanged
+- 2026-11-18 f-b142: budget-estimator-probes-and-interval-reward (technique) moved to the new idea agent-predicts-own-remaining-cost, with a contrasts relation (verifier b142, log 19314); statement unchanged

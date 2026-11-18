@@ -8,7 +8,7 @@ Before raw tool output such as a profiler dump enters the agent's context, summa
 
 ## Sources
 - sources/repos/MITIBM-FastCoder__PerfAgent.md: PerfAgent agent.py summarizes py-spy JSON; harness-run-profiler-beat-prompt measures the harness with this summary, not the summary alone
-- sources/repos/manaflow-ai__cmux.md: tab-title summaries of untrusted agent transcripts run the agent CLI with tools, sessions, skills and context files disabled; agents without a verified tool-less mode are skipped (unmeasured)
 
 ## History
 - 2026-11-17 b98: created from the PerfAgent repo study
+- 2026-11-18 f-b139: verifier b139 (log 19100): cmux Sources line moved to harness-scoped-child-agent; its transcript summaries feed UI tab titles, not an agent's context, and no cost is billed

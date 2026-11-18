@@ -9,11 +9,13 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: also}
 relations:
   - {to: regularize-search-moves, type: overlaps, why: "shared: accept a text change only past a validation check; differs: that one regulates a harness search, this one the offline pass that rewrites standing memory"}
+  - {to: induce-routines-from-successes, type: overlaps, why: "shared: organized lessons are tested against the raw runs before use; differs: that one distills successful runs into routines, this one gates an offline rewrite of standing memory on replayed tasks"}
 ---
-Applied to consolidation: an offline pass that rewrites memory or skills does not show the rewrite helps. Replay held-out tasks under old and new text and stage only changes that score better; the gate guards weak targets most.
+Applied to consolidation: an offline pass that rewrites memory or skills does not show the rewrite helps. Replay held-out tasks under old and new text and stage only changes that score better.
 
 ## Implementations
 - sources/repos/microsoft__SkillOpt.md: SkillOpt-Sleep mines a coding agent's sessions nightly, edits its memory and skill files, gates each change on replayed task performance and stages the result for the owner to adopt
 
 ## History
 - 2026-11-18 b141: created from the SkillOpt repo study; consolidate-into-new-store-version and the other consolidation techniques write a new version with no check that it helps
+- 2026-11-18 f-b141: verifier b141 (log 19197): 'the gate guards weak targets most' removed, since a single-seed stress case and a confounded sweep dispute it; overlaps relation to induce-routines-from-successes added

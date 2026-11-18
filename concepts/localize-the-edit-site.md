@@ -35,3 +35,5 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-18 b141: single-sample-reflection-worst-cell (evidence+) attached from the SkillOpt repo study; statement unchanged
+- 2026-11-18 f-b140: verifier b140 (log 19168): Implementations line from the AutoSaddler repo study, moved from the parent reflect-only-on-fixable-failures; statement unchanged
+- 2026-11-18 f-b140: AutoSaddler line moved back to reflect-only-on-fixable-failures: as the 8th counted line it puts the body at 277 words (cap 250) even at its shortest, and other sources' lines may not be cut; statement unchanged

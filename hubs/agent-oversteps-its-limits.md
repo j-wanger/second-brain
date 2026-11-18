@@ -10,6 +10,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - agent-drafts-own-boundary-change
 - agent-inherits-ambient-capabilities
 - agent-output-is-hostile-at-copy-out
+- agent-predicts-own-remaining-cost
 - agent-reads-with-askers-access
 - authorize-tool-calls-as-a-set
 - bound-guard-cost-on-hostile-input

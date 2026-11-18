@@ -11,6 +11,7 @@ relations:
   - {to: freeze-memory-before-scoring, type: supports, why: learned lessons must not be learned on scored items}
   - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: a lesson is written in general form, not as the concrete case; differs: that one starts from a correction and warns against an exception list"}
   - {to: search-memory-as-tested-factors, type: overlaps, why: "shared: past runs become reusable lessons; differs: there each lesson is a factor admitted only after its score effect is tested"}
+  - {to: gate-consolidation-on-replayed-tasks, type: overlaps, why: "shared: organized lessons are tested against the raw runs before use; differs: there an offline rewrite of standing memory is gated on replayed tasks"}
 ---
 Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.
 
@@ -85,3 +86,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b110: promote-lesson-seen-in-two-projects (technique) attached from the ECC repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-18 f-b141: overlaps relation to gate-consolidation-on-replayed-tasks added (verifier b141, log 19197); statement unchanged

@@ -23,3 +23,4 @@ For a single generation call, build the prompt from separate parts, such as the 
 - 2026-11-17 m-b119: merge repair: the union merge kept the pre-f-fix-b115 chatunitest line and split History with the restated line inside it; old line removed, restated line moved under Implementations, History blocks joined; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the psutil repo study; statement unchanged
 - 2026-11-17 b133: pr-context-smallest-files-first (technique) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-18 f-b140: section-aware-example-truncation (technique) attached, moved from keep-loaded-context-small (verifier b140, log 19141); statement unchanged

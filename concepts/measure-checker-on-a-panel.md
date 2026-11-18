@@ -316,3 +316,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged
 - 2026-11-18 f-b132: executability-gates-test-update-score detached; it does not score a checker on wrong candidates, so it moved to deterministic-baseline-first (verifier b132, log 18208)
 - 2026-11-18 b142: refined with the mutator repo study; statement unchanged
+- 2026-11-18 f-b142: diff-only-mutation-run-cut-time (evidence+) attached from the mutator repo study (verifier b142, missed, log 19303); statement unchanged

@@ -22,6 +22,7 @@ When work is split across several agents, their changes conflict or overwrite ea
 
 ## Also relevant
 - delegation-never-raises-authority
+- record-actor-of-every-action
 
 ## History
 - 2026-11-16 f-b43: accepted from hubs/proposed (verifier b43, hub proposal): parallel-tasks-collide-in-shared-files and fan-out-only-for-separable-work fail by splitting work, which neither missing-information nor wasted-model-calls covers; verifier's neutral wording drops 'than one agent would for less success', which holds only for bounded tasks; unsigned
