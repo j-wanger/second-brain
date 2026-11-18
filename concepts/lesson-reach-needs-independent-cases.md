@@ -13,8 +13,10 @@ Scale a lesson from runs to its independent support: one case earns a fixture or
 
 ## Implementations
 - sources/repos/eunomia-bpf__agentsight.md: the skill's failure taxonomy maps one case to an anecdote or regression fixture, one parent task to within-task friction, independent cases to a shared procedure, and held-out improvement to promotion (unmeasured)
+- sources/repos/quqxui__RSI-Flow.md: diagnosis counts recurrence by distinct task, treats repeated runs as evidence events, and states that repeated observations do not establish a shared cause (unmeasured)
 
 ## History
 - 2026-11-17 b124: created from the AgentSight repo study; no idea set an evidence threshold for promoting a lesson
 - 2026-11-17 b131: mine-repeated-steering-into-rules attached from the HumanLayer monorepo study
 - 2026-11-18 b141: one-session-idle-count-mispruned-tools (evidence+) attached from the TokenEconomizer repo study; statement unchanged
+- 2026-11-18 b150: refined with the RSI-Flow repo study; statement unchanged

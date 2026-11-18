@@ -17,6 +17,7 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - sources/repos/kirodotdev__KiroCrew.md: an MCP gateway writes tool-result text over 256 KiB to a file and keeps its first 16 KiB inline with a marker naming the full size and the path to read with head, grep or jq
 - sources/repos/langchain-ai__deepagents.md: filesystem.py evicts results over 20000 tokens to a backend file with a preview and path; ls, glob, grep and read_file are exempt, since oversize output there means the query should narrow; unmeasured
 - sources/repos/omnara-ai__omnara.md: tool results over 50 KiB become an artifact; the model gets its path, an 8 KiB preview, size, type and truncated:true, and searches or pages it with storage tools
+- sources/repos/pydantic__pydantic-ai.md: returns of 10,000 characters or more spill to a stored handle with a shape sketch and head-and-tail preview; a bounded read tool pages back; unmeasured
 
 ## History
 - 2026-11-16 b60: created from the Deep Agents repo study
@@ -33,3 +34,4 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-18 b135: Sources line from the KiroCrew repo study; statement unchanged
 - 2026-11-18 b137: Sources line from the deepagents repo study
 - 2026-11-18 b145: Sources line from the Omnara repo study; statement unchanged
+- 2026-11-18 b150: Sources line from the Pydantic AI repo study; statement unchanged

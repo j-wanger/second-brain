@@ -96,6 +96,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/peteromallet__desloppify.md: once reviewer packets hid the target, the check flagging scores near the target as gaming was disabled in code, judged likelier to flag legitimate convergence; docs still describe it (unmeasured)
 - sources/repos/peteromallet__desloppify.md: a PR triage pipeline gives each accept a devil's advocate defaulting to no and each reject an angel's advocate defaulting to yes, writing a separate file per stage (unmeasured)
 - sources/repos/pooriaarab__benchmark-test-weakening.md: the README says a green run can hide a repair or removed failing evidence, so the grader checks a hidden copy of the original tests, held-out cases and mutants (unmeasured framing)
+- sources/repos/pytest-dev__pytest.md: pytest closes purely agent-generated pull requests; a human must have reviewed, understood and owned the change, and agents are credited in Co-authored-by trailers (policy, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -312,3 +313,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b148: Implementations line from the Machinist repo study; statement unchanged
 - 2026-11-18 b149: refined with the Desloppify repo study (two lines); statement unchanged
 - 2026-11-18 b149: refined with the benchmark-test-weakening repo study; statement unchanged
+- 2026-11-18 b150: refined with the pytest repo study; statement unchanged

@@ -23,6 +23,7 @@ Applied to records that grading or audit read: trust only those written where th
 - notes/items/gh-nolabs-ai-nono.md: an append-only audit log gives each event a sequence number, rolling chain hash and Merkle leaf, with a summary committing to count, chain head and root; tamper-evidence only, the case the statement says does not prove completeness, since where the log sits is not stated
 - +2 more like these: sources/repos/harbor-framework__terminal-bench-2.md (the verifier copies the test suite from a fresh clone, deletes any agent-written test log, and reruns build and tests itself before reading the log); sources/repos/harbor-framework__harbor.md (the verifier log folder was mounted into the agent's container, so the agent could write the reward file; now deleted before verifying and no longer mounted)
 - sources/repos/pepealonso95__TDAD.md: TDAD's self-improvement loop checksums its evaluation script and sets it read-only so the agent editing the tool cannot game it; 5 consecutive reverts restore the best snapshot (unmeasured)
+- sources/repos/proteus-evolve__Proteus.md: Proteus reads behaviour only from the harness's own logs, never the agent's self-report, and keeps self-assessment apart from the external score (unmeasured)
 
 ## History
 - 2026-11-16 b63: created from the trace-tampering paper, as a child of grade-by-world-evidence (adds that the record grading reads must itself sit out of the agent's reach)
@@ -39,3 +40,4 @@ Applied to records that grading or audit read: trust only those written where th
 - 2026-11-18 f-fix-b131: terminal-bench-2 entry restored whole; the f-b130 move had dropped that the verifier copies the test suite from a fresh clone (verifier fix-b131, log 18548)
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
 - 2026-11-18 b149: verify-shared-data-unwritable-at-start (technique) attached from the Terminal-Bench Karotte port repo study; statement unchanged
+- 2026-11-18 b150: refined with the Proteus repo study; statement unchanged

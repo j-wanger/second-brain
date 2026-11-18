@@ -16,6 +16,7 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's SEW serializes a workflow to text (python, yaml, BPMN), has a model rewrite it under a mutation prompt and parses it back, so structure is searched as editable scaffold (unmeasured)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit trains a harness adapter (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving the harness and model unchanged (unmeasured)
 - sources/repos/QoderAI__better-harness.md: self-evolution of prompts, memory, tools or skills changes scaffold artifacts, not model capability, so a scaffold gain is never reported as a capability gain (unmeasured)
+- sources/repos/quqxui__RSI-Flow.md: RSI-Flow edits prompts and harness artifacts in separate execution, proposal and evaluation components, compares original and candidate under a fixed protocol, and keeps rollback (unmeasured)
 
 ## History
 - 2026-11-16 b67: created from the self-improving agents survey; no idea compared improving the scaffold with improving the weights
@@ -31,3 +32,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-17 b127: whole-agent-evolution-arc-gain (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b127: system-prompt-only-aime-gain (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 f-b126: agent-eval-harness line removed (verifier b126, log 17424): holding the model fixed and editing docs compares no scaffold edit with a weight edit; statement unchanged
+- 2026-11-18 b150: refined with the RSI-Flow repo study; statement unchanged

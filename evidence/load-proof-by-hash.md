@@ -8,6 +8,8 @@ After deploying an evolved artifact, have the executor report the sha256 of what
 
 ## Sources
 - notes/items/gh-quqxui-rsi-flow.md: RSI-Flow's deploy stage and pi adapter, which records the effective system prompt's sha256 as load proof; unmeasured
+- sources/repos/quqxui__RSI-Flow.md: stage 6 requires the backend to confirm the loaded version and compensates only a known version, leaving unknown content for a person
 
 ## History
 - 2026-11-16 b23: created from RSI-Flow
+- 2026-11-18 b150: Sources line from the RSI-Flow repo study; statement unchanged

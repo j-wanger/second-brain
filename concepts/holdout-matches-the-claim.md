@@ -39,6 +39,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - sources/repos/mehedisresearch__AGIT-Template.md: a benchmark for generating instruction files holds out whole repositories across splits and rewrites gold sections into generic intents, so repository specifics cannot be memorised (unmeasured)
 - sources/repos/meridianlabs-ai__inspect_scout.md: judge prompts are iterated on a dev split of human-labelled cases and tested last on a held-out split, so the prompt is not fitted to its validation set (unmeasured)
 - sources/repos/metauto-ai__HGM.md: the self-improvement diagnoser reads the hidden test patch and test results of the benchmark tasks the children are later scored on (the case to avoid; inherited from the DGM code)
+- sources/repos/proteus-evolve__Proteus.md: hidden evaluator scores never enter the agent's prompts but still drive outer-loop accept and reject (the case to avoid)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -106,3 +107,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-18 b140: Implementations line from the Huxley-Godel Machine repo study; statement unchanged
 - 2026-11-18 b141: synthetic-tasks-train-only (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b147: leak-check-on-harness-changes attached from the OpenQodex repo study; statement unchanged
+- 2026-11-18 b150: refined with the Proteus repo study; statement unchanged

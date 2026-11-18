@@ -8,6 +8,8 @@ Before reading a result file, such as a coverage report, check that its modifica
 
 ## Sources
 - notes/items/gh-qodo-ai-qodo-cover.md: Qodo Cover coverage_processor.py verify_report_update()
+- sources/repos/qodo-ai__qodo-cover.md: coverage_processor.py warns when the report's modification time is not later than the test command's start
 
 ## History
 - 2026-11-16 b67: created from Qodo Cover
+- 2026-11-18 b150: Sources line from the Qodo Cover repo study; statement unchanged

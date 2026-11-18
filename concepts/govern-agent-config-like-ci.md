@@ -9,10 +9,11 @@ hubs:
 relations:
   - {to: review-instruction-file-edits, type: overlaps, why: "shared: files that steer agents get less care than code; differs: that one is review of edits, this one copying, upkeep and declared permissions"}
 ---
-Agent config files that steer coding agents are often copied between repositories, edited once and declare no permissions, unlike CI workflows. Govern them like packages and CI: maintained, and declaring what they permit.
+Agent config files that steer coding agents are often copied between repositories, in some corpora edited only once, and declare no permissions, unlike CI workflows. Govern them like packages and CI: maintained, and declaring what they permit.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build's author wants agent rules files governed like packages and CI, with permission tiers checked as a compile error (control plane described, not evaluated)
 
 ## History
 - 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13468): f-b84 dropped agent-config-files-rarely-maintained on a 'no idea covers config files left ungoverned' store_gap, which PROCESS resolves as new; the corpus finding restored as evidence+
+- 2026-11-18 b150: agent-files-mostly-multi-commit (evidence-) attached from the agent-file census site; statement hedged: 'edited once' became 'in some corpora edited only once'
