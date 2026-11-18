@@ -47,6 +47,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/earendil-works__gondolin.md: the guest sees only random placeholders; the host swaps real values into outbound headers, decoding Basic auth, only for each secret's allowed hosts (unmeasured)
 - sources/repos/enes-alatas__spool.md: the agent never holds its credentials: a hub proxy swaps a per-agent token for the real login, and tool servers are reached through a hub path that adds their secret (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: trace analysis picks the source and privacy mode that answer the question with the least private data, reports sensitive access as a class and path pattern, and hands findings between skills without raw data (unmeasured)
+- sources/repos/fitchmultz__pi-posthorse.md: removing text from active context does not erase it from the append-only, searchable session journal, so it is not deletion or redaction (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -112,3 +113,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 m-b119: merge repair: the stale +3 count line removed; the +4 line with the Heal entry from b48 and f-b48 stays; statement unchanged
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
+- 2026-11-17 b125: refined with the Posthorse repo study; statement unchanged

@@ -8,6 +8,8 @@ A reflective proposer writes several distinct full-rewrite candidates; every cla
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-37725.md: clm_icl/proposer_prompt.md; contrastive notes from train runs, candidates run on dev tasks
+- sources/repos/facebookresearch__context-language-models.md: the proposer prompt says cite the step or drop the lever; propose.py drops candidates whose text matches no episode or step citation
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
+- 2026-11-17 b125: Sources line added from the Context Language Models repo study

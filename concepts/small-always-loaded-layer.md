@@ -88,6 +88,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/earendil-works__pi.md: the system prompt lists only each skill's name, description and file location; the model reads the file when the task matches the description (unmeasured)
 - sources/repos/eous__turnstone-memory.md: guardrail memories stay in the main index, not behind a hub, since routine work never opens a hub; the full index sits in the stable prefix and bodies load on demand, never relevance-filtered (unmeasured)
 - sources/repos/evilmartians__lefthook.md: CLAUDE.md is one line pointing to AGENTS.md, and a rule file with a paths: frontmatter applies only to test files (unmeasured)
+- sources/repos/fallow-rs__fallow.md: a short always-loaded router plus a task-to-references map that loads a bounded set of docs per task; auto-loaded rules hold only high-value constraints and routing (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -207,3 +208,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b116: skill-invocation-46-to-99-percent now evidence-, stub-only-read-hurt-one-task also evidence- (verifier b116); statement unchanged, it already says the layer works only if the agent reliably fetches
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b124: refined with the lefthook repo study; statement unchanged
+- 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 b125: tool-description-byte-ratchet (technique) attached from the fallow repo study; statement unchanged

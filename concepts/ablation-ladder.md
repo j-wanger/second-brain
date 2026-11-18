@@ -58,6 +58,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD judges a prompt's structure by running it against a five-line version on the same input; cheaper signals are five runs of one input and output sameness across inputs (unmeasured)
 - sources/repos/codingWhale13__test-aware-mutants.md: each prompt has a test-blind twin identical except that the visible tests are removed from both messages, isolating what that context adds (unmeasured)
 - sources/repos/dial481__locomo-audit.md: the audit argues a memory benchmark needs a full-context baseline with the same answer prompt, or prompt and answer-length effects are credited to the memory system (unmeasured)
+- sources/repos/fitchmultz__pi-posthorse.md: the docs say to compare the same workload with the extension loaded and unloaded, automatic compaction on in both, since disabling compaction is not a stock-compaction comparison (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -190,3 +191,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 b121: Implementations line from the locomo-audit repo study; statement unchanged
 - 2026-11-17 f-b116: fork-builder-for-every-condition moved to fork-state-per-stage (verifier b116); statement unchanged
 - 2026-11-17 m-b119: merge repair: the stale +23 count line removed; the +22 line without the Self-Debugging entry f-b49 moved stays; statement unchanged
+- 2026-11-17 b125: refined with the Posthorse repo study; statement unchanged

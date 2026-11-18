@@ -39,3 +39,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-17 b98: judge-history-head-tail-summary (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-17 b116: dated-title-restored-relative-dates (evidence+) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b125: summarize-retrieved-memory-against-task (technique) attached from the PAHF repo study; statement unchanged

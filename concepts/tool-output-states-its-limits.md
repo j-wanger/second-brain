@@ -119,3 +119,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b120: second line, from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: dead-peer-waits-and-false-sends (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: send-to-departed-peer-fails (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b125: budget-grader-logs-flag-truncated (technique) attached from the SWE-sweep repo study; statement unchanged
+- 2026-11-17 b125: restate-gate-verdict-in-warnings (technique) attached from the fallow repo study; statement unchanged

@@ -78,6 +78,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/benchflow-ai__skillsbench.md: a task whose answer comes from a live source must name a cutoff date, bundle a snapshot or use immutable IDs, or the checker fails an agent that correctly finds newer information (unmeasured)
 - sources/repos/eth-sri__testsuitebench.md: the test-writing prompt says the suite must kill mutants that break the spec and pass any implementation that follows it; tests failing on the reference are not scored (unmeasured)
 - sources/repos/evalplus__evalplus.md: the repo study; HumanEval+ adds 80x and MBPP+ 35x more tests, and the README reads a bigger score drop under them as more fragile generated code (unmeasured here)
+- sources/repos/facebookresearch__testgeneval.md: generated tests are scored by pass@k plus coverage and mutation-score improvement over the gold tests, each also reported over passing examples only (unmeasured)
+- sources/repos/fallow-rs__fallow.md: a cleanup audit proves a test misleading by injecting a realistic production fault the old test accepts and its replacement rejects (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -301,3 +303,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 m-b119: merge repair: the pre-fix-b51 claude-code-guardrails line removed; the case-to-avoid version stays; statement unchanged
 - 2026-11-17 b124: refined with the TestSuiteBench repo study; statement unchanged
 - 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged
+- 2026-11-17 b125: refined with the TestGenEval repo study; statement unchanged
+- 2026-11-17 b125: refined with the fallow repo study; statement unchanged

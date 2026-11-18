@@ -20,3 +20,4 @@ A guard written for one agent runtime can fail open silently under another whose
 - 2026-11-17 f-b102: siftwise line removed: plain tool schemas involve no guard and no fail-open; moved to tool-interface-is-context (verifier b102, log 14693); statement unchanged
 - 2026-11-17 b110: injected-context-missed-subagents (evidence+) and steering-file-self-load-fallback (technique) attached from the operator-memory repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
+- 2026-11-17 b125: sandbox-globals-against-allowlist (technique) attached from the fallow repo study; statement unchanged

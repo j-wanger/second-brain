@@ -101,6 +101,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/disler__claude-code-hooks-mastery.md: a PreToolUse regex guard against rm -rf and .env access exits 0 on any exception, allowing the call (the case to avoid)
 - sources/repos/e2b-dev__E2B.md: when tools are requested, the SDK starts a tool gateway inside the sandbox under a random per-sandbox token and kills the sandbox if the gateway fails to start (unmeasured)
 - bound: sources/repos/enes-alatas__spool.md: a hook meant only to catch an agent's slips, with containment held elsewhere, lets unreadable input through so a format change does not stop the agent (design rationale, unmeasured)
+- sources/repos/friedrichor__WebTestBench.md: the tester must execute every checklist item and mark any it could not do FAIL with a concrete reason, never skip it (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -298,3 +299,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 f-b115: check-resumed-session-artifact moved to agent-writable-state-is-attack-surface (verifier b115); statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-f-b86 Agile-V repo line with the staged-rollout clause removed; the cut version stays; statement unchanged
 - 2026-11-17 b123: bound line from the spool repo study
+- 2026-11-17 b125: refined with the WebTestBench repo study; statement unchanged

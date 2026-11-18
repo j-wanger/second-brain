@@ -79,3 +79,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 b116: one-way-note-lock (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 f-b111: Implementations line from the Agent Client Protocol repo study (verifier b111, missed item); statement unchanged
 - 2026-11-17 f-b115: check-resumed-session-artifact (technique) moved here from guard-fails-closed (verifier b115); statement unchanged
+- 2026-11-17 b125: scan-instruction-files-for-hidden-unicode (technique) attached from the fallow repo study; statement unchanged

@@ -135,3 +135,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 f-b109: compaction-integrity project-page line removed (verifier b109, log 15549): a schematic of the failure already held from the same study (compaction-dropped-rule-agent-deleted-mail); statement unchanged
 - 2026-11-17 b120: resume-skips-initial-prompt (technique) attached from the Continue repo study; statement unchanged
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
+- 2026-11-17 b125: recovery-gets-half-the-fresh-window (technique) attached from the Posthorse repo study; statement unchanged

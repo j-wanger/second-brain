@@ -132,3 +132,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-f-b78 Harbor line removed; the version saying one adapter keeps native ids stays; statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
+- 2026-11-17 b125: generate-host-adapters-from-neutral-source (technique) attached from the fallow repo study; statement unchanged

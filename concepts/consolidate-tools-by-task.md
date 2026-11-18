@@ -47,3 +47,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 f-b103: ToolChoiceConfusion line marked as the README's unmeasured claim (verifier b103, log 14857): the repo's tables show premature calls near zero in every arm
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
+- 2026-11-17 b125: dom-only-browser-tester (technique) attached from the WebTestBench repo study; statement unchanged

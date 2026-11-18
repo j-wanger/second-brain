@@ -50,6 +50,10 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/eous__turnstone-memory.md: tally clean, recovered and failed runs, since a forbidden-action rule scores a recovered run 0, and turn off fast-fail, which records skipped runs as 0 (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: before counting failures, trajectory analysis keeps interactive, delegated child, replay and evaluator sessions apart and keeps parent-child lineage; a discovered-file count is not a unique-session count (unmeasured)
 - sources/repos/evalplus__evalplus.md: removing broken tasks from MBPP+ (399 to 378) is expected to raise pass@1 by about 4 points, so task defects move the score (stated expectation, unmeasured)
+- sources/repos/facebookresearch__swe-sweep.md: the benchmark score is resolved bugs over all accepted bugs, and the docs warn that the harness's unweighted mean of task rewards is a different number (unmeasured)
+- sources/repos/facebookresearch__swe-sweep.md: one run decides each check and the grader has no re-run; flaky and environment-dependent tests are removed from the base list as benchmark defects (unmeasured)
+- sources/repos/facebookresearch__testgeneval.md: model output without a code fence is scored as a compilation error, so format compliance enters the test-generation score (unmeasured; the case to avoid)
+- sources/repos/fallow-rs__fallow.md: the performance-loop skill requires showing a known slowdown moves the benchmark before freezing it (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -249,3 +253,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged
+- 2026-11-17 b125: refined with the SWE-sweep repo study (two lines); regression-gate-empty-without-stable-base-passes (evidence+) and deselect-flags-never-reach-proving-test (technique) attached; statement unchanged
+- 2026-11-17 b125: refined with the TestGenEval repo study; statement unchanged
+- 2026-11-17 b125: refined with the fallow repo study; statement unchanged

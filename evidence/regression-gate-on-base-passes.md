@@ -11,9 +11,11 @@ Before grading, revert any test files the patch touched; then zero the task if a
 - notes/items/gh-microsoft-debug-gym.md: debug-gym checks test files out fresh, applies hidden tests, runs, checks out again
 - notes/items/gh-microsoft-debug-gym.md: swe_smith.py scores fail-to-pass passes, zero if any pass-to-pass broke; a missing one is an error
 - notes/items/gh-multi-swe-bench-multi-swe-bench.md: stored base and test-patch logs are reused, and a patch resolves only if every stored p2p, f2p, s2p and n2p test lands in its bucket again
+- sources/repos/facebookresearch__swe-sweep.md: swesweep_grade.py zeroes the reward on any base pass that no longer passes; scoring.py reports score_ignoring_regressions beside it
 
 ## History
 - 2026-11-16 b21: created from SWE-sweep
 - 2026-11-16 b28: Sources line added, from debug-gym (test reset)
 - 2026-11-16 b28: Sources line added, second line from debug-gym (zero on regression)
 - 2026-11-17 b68: Sources line from Multi-SWE-bench
+- 2026-11-17 b125: Sources line added from the SWE-sweep repo study

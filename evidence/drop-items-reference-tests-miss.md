@@ -8,6 +8,8 @@ When building a test-generation benchmark, drop examples whose gold human tests 
 
 ## Sources
 - notes/items/gh-facebookresearch-testgeneval.md: creation/filter_unittests.py
+- sources/repos/facebookresearch__testgeneval.md: filter_unittests.py drops a datapoint whose gold tests give no coverage in any setting; kept datapoints store baseline coverage, so generated tests score as improvement over it
 
 ## History
 - 2026-11-16 b27: created from the TestGenEval repo
+- 2026-11-17 b125: Sources line added from the TestGenEval repo study

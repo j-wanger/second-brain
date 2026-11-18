@@ -17,6 +17,7 @@ Record termination, grade and side effects as separate fields. A harness error c
 - notes/items/neurips-cc-virtual-2026-168270.md: proposed after an audit: outcome, conditions, delegated work and termination cause as separate fields
 - notes/items/gh-skylenage-ai-swe-ci.md: SWE-CI counts a round with pytest returncode above 1 as 0 passed and pads short runs, mixing harness and agent failure (the case this avoids)
 - sources/repos/YangzeLiu__what-does-a-harness-buy.md: a trial lost to one of 14 infrastructure exception types is void and leaves the denominator; a step or time-limit ending scores as a failure; retries prefer a usable trial
+- sources/repos/facebookresearch__swe-sweep.md: test.sh treats a missing patch in the verifier as a harness failure, not an empty diff, and writes grader_failed when its interpreter is missing
 
 ## History
 - 2026-11-16 b9: created from g-harness-evals
@@ -28,3 +29,4 @@ Record termination, grade and side effects as separate fields. A harness error c
 - 2026-11-16 b24: gained a Sources line from the fresh-flags audit; three glosses shortened for room, content kept
 - 2026-11-16 b53: Sources line from the SWE-CI repo
 - 2026-11-17 b108: Sources line from the paper's data repo
+- 2026-11-17 b125: Sources line added from the SWE-sweep repo study

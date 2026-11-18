@@ -16,3 +16,4 @@ How much an agent generates in one call is a design choice that moves the result
 - 2026-11-16 f-b14: created from evidence/whole-module-beat-per-function (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to small-shards-localize-failures
 - 2026-11-16 b55: refined, Implementations line from Otter
 - 2026-11-16 f-b55: Otter line removed (verifier b55, log 8402): whole functions instead of diffs is an output-format choice with code building the diff, not how much is generated per call; moved to deterministic-baseline-first; statement unchanged
+- 2026-11-17 b125: vary-test-context-per-prompt (technique) attached from the TestGenEval repo study; statement unchanged
