@@ -30,6 +30,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - sources/repos/besionisrael__assure-harness.md: a case study seeds open spec gaps that no hidden test grades and scores whether each condition surfaces the question rather than resolving it silently (unmeasured)
 - sources/repos/fallow-rs__fallow.md: before editing, open questions are sorted into fact (look it up), observable (probe a run) or decision (ask the maintainer once, with a recommended answer) (unmeasured)
 - bound: sources/repos/frankbria__ralph-claude-code.md: a headless loop matches the agent's output against fixed question phrases and tells it next loop no human will answer, so pick the most conservative default and proceed (unmeasured)
+- sources/repos/meituan-longcat__vitabench-2.0.md: the agent prompt says to confirm preference-based picks with the user but not to re-ask what memory already answers (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -63,3 +64,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17316): PAHF repo line removed; the PAHF paper line already records the same ask-then-store-one-sentence step; statement unchanged
 - 2026-11-17 b133: simulated-user-holds-original-spec (technique) attached from the HumanEvalComm repo study; statement unchanged
+- 2026-11-18 b140: Implementations line from the VitaBench 2.0 repo study; statement unchanged

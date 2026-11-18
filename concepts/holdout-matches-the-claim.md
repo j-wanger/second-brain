@@ -36,6 +36,9 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a cross-vendor survival claim is made only for providers passed end-to-end with real credentials; shared fake-process coverage must not be reported as vendor coverage (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: the evaluation is a claim ledger marking each claim supported, partial or unsupported with its scope, plus a list of conclusions that may not be written, such as user speed-up without participants (unmeasured)
 - bound: sources/repos/felipemaiapolo__tinyBenchmarks.md: each released anchor subset is the best of five random seeds chosen on the test set, so its reported error is selected on the data it reports (unmeasured)
+- sources/repos/mehedisresearch__AGIT-Template.md: a benchmark for generating instruction files holds out whole repositories across splits and rewrites gold sections into generic intents, so repository specifics cannot be memorised (unmeasured)
+- sources/repos/meridianlabs-ai__inspect_scout.md: judge prompts are iterated on a dev split of human-labelled cases and tested last on a held-out split, so the prompt is not fitted to its validation set (unmeasured)
+- sources/repos/metauto-ai__HGM.md: the self-improvement diagnoser reads the hidden test patch and test results of the benchmark tasks the children are later scored on (the case to avoid; inherited from the DGM code)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -98,3 +101,6 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 b127: eval-server-sole-scoring-path (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 f-b125: tinyBenchmarks bound added (verifier b125, log 17389): released subsets selected as best of five seeds on the test set; statement unchanged
+- 2026-11-18 b140: Implementations line from the instruction-file study's replication repo
+- 2026-11-18 b140: Implementations line from the Inspect Scout repo study; statement unchanged
+- 2026-11-18 b140: Implementations line from the Huxley-Godel Machine repo study; statement unchanged

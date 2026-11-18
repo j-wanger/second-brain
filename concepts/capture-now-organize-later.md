@@ -23,6 +23,7 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - sources/repos/gastownhall__beads.md: work an agent discovers mid-task is filed as a new task linked by a discovered-from edge, and the main task continues (unmeasured)
 - sources/repos/icyaaaww__dsh-soul.md: storing experience is free, putting it in context is paid, and letting it into a release needs a causal paired check; observing and adopting are separate gates (unmeasured)
 - sources/repos/langchain-ai__langmem.md: the docs say memory written by agent tool calls in the hot path adds latency and burdens tool choice, while reflecting after the conversation does neither and gives higher recall (unmeasured)
+- sources/repos/mem0ai__mem0.md: a coding-agent plugin's hooks save session activity with no model call; a detached worker extracts memories later, every 5 exchanges or before compaction and session end (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -41,3 +42,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-17 b132: refined with the dsh-soul repository note; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 f-b132: icyaaaww__dsh-soul line removed (verifier b132, log 18224): one repository's design is now stored on the same idea as a technique and as an Implementations line
+- 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged

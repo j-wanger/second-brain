@@ -54,6 +54,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/cooperbench__CooperBench.md: the results table gives each framework's pass count on a 10-pair subset beside dollar cost and wall time, though one cost reads $0 from a missing price and each framework ran a different model
 - sources/repos/benediktstroebl__agent-evals.md: every model call is logged as a JSON line with prompt and completion tokens, model and timing, and a script sums and prices them per run (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: the authors advise comparing harnesses on cost per solved task on your own work and checking how much context each re-sends, since easy tasks cannot separate them on pass rate
+- sources/repos/mem0ai__mem0.md: a memory vendor's evaluation guide says to report mean context tokens per query beside accuracy and compare systems only at the same retrieval budget, model and latency budget (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -198,3 +199,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b133: raw-call-tied-commercial-review-tools (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-17 b133: tokenizers-count-same-prompt-differently (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-18 f-b132: integrallis__act-context line moved to cost-per-correct-result (verifier b132, log 18261): tokens per resolve is the technique's spend divided by correct results, so a Sources line on cost-per-correct-result, not an Implementations line on its parent
+- 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged

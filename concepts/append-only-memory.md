@@ -35,6 +35,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - sources/repos/illuin-tech__daedalus.md: the extractor rewrites the running memory in place, editing and dropping bullets, and is shown the agent's prompt so it does not restate it; not ablated against appending (the case to avoid)
 - sources/repos/langchain-ai__langmem.md: the memory manager passes existing memories with ids to a model that inserts, patches and removes them in one parallel tool call, max_steps 1 by default (the case to avoid, unmeasured)
 - bound: sources/repos/langchain-ai__langmem.md: the docs recommend a single profile document updated in place when only the latest state matters, to avoid storing extraneous memories (unmeasured)
+- sources/repos/mem0ai__mem0.md: a background consolidation pass marks a contradicted memory superseded and links it to the newer fact instead of deleting it; synthesized pattern memories link back to their sources (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -75,3 +76,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 b137: bound from the langmem repo study; statement unchanged
 - 2026-11-18 f-b132: icedreamc__STALE line removed (verifier b132, log 18211): the same CUPMem archive-not-delete design is listed twice
+- 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged

@@ -9,6 +9,8 @@ Of 386 same-category section pairs across a repository's instruction files, 51.3
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-02383.md: RQ2, Table 1; the repo suggests the headline labels came from an LLM judge (kappa 0.45 with the offline labeller), so unverified
+- sources/repos/mehedisresearch__AGIT-Template.md: rq2_consistency in the replication repo gives the same n=386 split; auto labels agreed with manual ones 60.4% (kappa 0.452)
 
 ## History
 - 2026-11-17 b81: created from the agent instruction-file template study
+- 2026-11-18 b140: Sources line added from the replication repo

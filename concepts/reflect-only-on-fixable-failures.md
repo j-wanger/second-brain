@@ -28,6 +28,7 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - sources/repos/kunchenguid__backpass.md: VISION.md: a mistake that belongs to the task harness around a session is counted and set aside, never written into the memory surface (unmeasured)
 - sources/repos/langchain-ai__langmem.md: the gradient optimizer recommends minimal prompt edits only when trajectories show failures, with up to 5 reflection steps, and a second call applies them (unmeasured)
 - sources/repos/langchain-ai__langmem.md: for a compound system, a classifier names which prompt modules contributed to degraded trajectories, checked against the allowed names, and only those are optimized (unmeasured)
+- sources/repos/microsoft__AutoSaddler.md: before any harness patch, the optimizer must trace the earliest divergence to the harness part that controlled the decision; an evaluator's rationale is only a lead (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from GEPA-Curator as a child of verbal-reflection-on-failure; it adds which failures reflection should see
@@ -49,3 +50,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-18 b136: refined with the backpass repo study; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study (module classifier); statement unchanged
+- 2026-11-18 b140: Implementations line from the AutoSaddler repo study; statement unchanged

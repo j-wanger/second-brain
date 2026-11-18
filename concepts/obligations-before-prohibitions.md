@@ -32,6 +32,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - sources/repos/YeranG30__alignment-decay.md: the TASEF harness counts a response where every must-do rule passes while a must-not rule fails, scoring the two rule types apart; the repo states no result numbers (unmeasured)
 - sources/repos/anthropics__skills.md: eval-audit.md: a behaviour eval needs should-act and should-not-act cases, or an always-act policy scores perfectly (unmeasured)
 - sources/repos/dangtruong01__swe-cc-arxiv.md: the benchmark README defines a triggering rate beside the compliance rate and says to report both, since an agent doing less work triggers fewer policies (unmeasured)
+- sources/repos/microsoft__Loopsbench.md: a trial counts as resolved only if at least one test passed and none failed, so a run whose output parses to only a summary line is unresolved (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -72,3 +73,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-17 f-b105: PROBE repo line moved to lint-tests-that-check-nothing (verifier b105, log 15108); statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the SWE-CC repo study; statement unchanged
+- 2026-11-18 b140: Implementations line from the LoopsBench repo study; statement unchanged
