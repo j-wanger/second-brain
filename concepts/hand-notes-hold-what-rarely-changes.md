@@ -28,6 +28,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - sources/repos/apple__container.md: the CLI's agent skill documents command names and surprising behaviour, never infers subcommands from Docker, and sends the agent to --help instead of pasting flag lists that drift (unmeasured)
 - sources/repos/automazeio__ccpm.md: the next-task script's comment says tasks whose dependencies are closed are ready, while its code readies only tasks with no dependencies: the hand-written comment lags the code (the case to avoid, unmeasured)
 - sources/repos/continuedev__continue.md: a pull-request check updates AGENTS.md files with each code change, leaf first, placing each fact at the shallowest node covering all relevant code without repeating children (unmeasured)
+- sources/repos/dotnet__arcade.md: an AGENTS.md states that builds and tests may take 90+ minutes and gives explicit timeout values, and tells agents to trust it before searching (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -51,3 +52,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
 - 2026-11-17 b120: refined with the Continue repo study; statement unchanged
+- 2026-11-17 b122: refined with the dotnet arcade repo note; statement unchanged

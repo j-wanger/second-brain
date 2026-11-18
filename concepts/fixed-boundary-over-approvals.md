@@ -62,6 +62,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/anthropics__sandbox-runtime.md: the README states both filesystem and network isolation are required: without the first a process can exfiltrate SSH keys, without the second it can escape to unrestricted network access (unmeasured)
 - sources/repos/apple__container.md: one lightweight VM per container, each mounting only the data its workload needs, rather than one shared VM holding every mount any container may use (unmeasured)
 - sources/repos/dagger__container-use.md: the agent rules file confines all file and shell work to the environment tools by prompt alone, with no enforcement (the case to avoid, unmeasured)
+- sources/repos/e2b-dev__E2B.md: sandbox egress is an allow and deny policy; registering a host for header injection does not open it, it must also be on the allowlist (unmeasured)
+- sources/repos/earendil-works__pi.md: the security doc says safety comes from limiting files, credentials, processes and network the agent can reach; watching transcripts, project trust and reviewing changes are no boundary (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -155,3 +157,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b115: permission-profile-per-agent-step (technique) attached from the uv repo study; statement unchanged
 - 2026-11-17 f-b113: claude-code-action line removed (verifier b113, log 15975): a human creating each pull request is the per-action approval this idea replaces; statement unchanged
 - 2026-11-17 b121: Implementations line from the container-use repo study; statement unchanged
+- 2026-11-17 b122: refined with the E2B repo note; statement unchanged
+- 2026-11-17 b122: refined with the pi repo note; statement unchanged

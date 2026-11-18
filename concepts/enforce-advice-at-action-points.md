@@ -98,6 +98,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/anthropics__claude-quickstarts.md: after a lone click, type, key, scroll or wait call, the computer-use loop appends a reminder to batch actions; no firing cap shown (unmeasured)
 - sources/repos/coldteadotai__abide.md: instruction-file rules are judged outside the agent by a small model that sees one rule and the diff, never the transcript, so a late edit is checked like an early one (unmeasured)
 - sources/repos/dequelabs__axe-core.md: the agent context file states the most often rejected review mistake as a hard rule and points to mined review feedback, held in the prompt only (the case to avoid, unmeasured)
+- sources/repos/disler__claude-code-hooks-mastery.md: a PostToolUse hook runs ruff on the one edited Python file and returns a block with the first 500 characters of errors; it passes when ruff is missing (unmeasured)
+- sources/repos/e2b-dev__E2B.md: AGENTS.md asks for equal changes to the JS and both Python SDKs and forbids hand edits of synced specs, naming the regeneration command; prose only in this note (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -311,3 +313,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b119: refined with the Abide repo study; statement unchanged
 - 2026-11-17 b120: refuse-end-with-unpublished-work (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the axe-core repo study; statement unchanged
+- 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
+- 2026-11-17 b122: refined with the E2B repo note; statement unchanged

@@ -96,6 +96,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/blader__taskmaster.md: Taskmaster's principle: progress is not completion, and an agent may not stop on a convincing summary alone (unmeasured)
 - sources/repos/bubbleptr__awesome-pi.md: reading pinned code against extension READMEs found the docs narrower or wrong: a router said to send one request per prompt runs two in parallel, and a guard's project config can loosen protection (unmeasured)
 - sources/repos/dagoSte__squadra.md: a runner exit 0 without a completed turn or valid answer counts as failure, and acknowledgements and decisions must be registry events, never inferred from chat (unmeasured)
+- sources/repos/dubzzz__fast-check.md: an optimization brief tells one sub-agent per change to profile, benchmark several input sets, beware micro-benchmarks and always re-confirm results before a PR (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -281,3 +282,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b117: refined with the awesome-pi repo study; signed-off statement unchanged
 - 2026-11-17 b120: fixture-copy-assert-end-state (technique) attached from the agent-eval repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
+- 2026-11-17 b122: refined with the fast-check repo note; statement unchanged

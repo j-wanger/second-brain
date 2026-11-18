@@ -12,6 +12,8 @@ Keep the session's state outside the execution sandbox and create the sandbox on
 
 ## Implementations
 - notes/items/anthropic-com-engineering-managed-agents.md: the session is an append-only event log outside the harness, and the sandbox sits behind one narrow interface, so a container that dies no longer takes the session with it (vendor design)
+- sources/repos/e2b-dev__E2B.md: a sandbox pauses at timeout instead of dying, keeping either a memory snapshot that resumes on traffic or only its filesystem, which cold-boots and loses running processes (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9878): b64's store_gap said no idea covers provisioning execution environments lazily, which makes the outcome new; lazy-sandbox-cut-tail-latency-more and sandbox-provisioned-per-tool-call attached
+- 2026-11-17 b122: refined with the E2B repo note; statement unchanged

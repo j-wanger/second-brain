@@ -40,6 +40,7 @@ An agent that can read private data, reads content an attacker can influence, an
 - sources/repos/anthropics__claude-code-security-review.md: a security-review agent that reads pull-request content is declared not hardened against injection and meant only for trusted pull requests, so the untrusted-input leg is removed by policy (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: clients should not fetch agent-supplied remote URIs without user action, since a request can leak data through its URL (spec rule, unmeasured)
 - sources/repos/cloudflare__security-audit-skill.md: prompt injection alone is not a finding; it counts only with a code-level boundary failure, such as reaching another principal's context or data, or a sink the requester cannot reach (unmeasured)
+- sources/repos/earendil-works__gondolin.md: the docs treat the guest as adversarial with the host as the enforcement point, and warn that any allowed host can receive whatever the guest can read (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -72,3 +73,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-17 b113: refined with the claude-code-security-review repository; statement unchanged
 - 2026-11-17 f-b111: second Implementations line from the Agent Client Protocol repo study (verifier b111, missed item): the URL-fetch exfiltration path; statement unchanged
 - 2026-11-17 b119: refined with the security-audit-skill repo study; statement unchanged
+- 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged

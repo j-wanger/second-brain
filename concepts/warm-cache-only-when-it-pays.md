@@ -1,0 +1,17 @@
+---
+name: Warm a prompt cache only when the expected saving beats the refresh
+aliases: [cache warming, cache keepalive]
+kind: tradeoff
+parent: null
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: stable-prefix-for-cache, type: supports, why: "a stable prefix decides whether the cache can serve; this decides whether paying to keep it alive through idle time is worth it"}
+---
+Keeping an idle session's prompt cache alive costs a refresh call, which pays only if a real request arrives before expiry. Send it only when that chance times what a cache hit saves clears a set threshold.
+
+## Implementations
+- sources/repos/earendil-works__pi.md: a refresh is sent only above 0.05 dollars expected saving, using a measured 0.15 chance that a real request arrives before expiry (unmeasured threshold)
+
+## History
+- 2026-11-17 b122: created from the pi repo note

@@ -59,6 +59,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the agent reports context-window use, cached tokens included, and the client recommends a new session or summary at 90-95% and a handoff above 95% (draft, unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: a session kept in an external store is resumed by writing its transcript into a temporary directory laid out like the agent's local config dir (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: a session-end command reviews the session for missing context and writes one-line learnings into the instruction file (unmeasured)
+- sources/repos/disler__claude-code-hooks-mastery.md: a PreCompact hook can copy the full transcript before compaction, but only with a --backup flag the shipped settings do not pass (the case to avoid)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -133,3 +134,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 f-b109: compaction-integrity project-page line removed (verifier b109, log 15549): a schematic of the failure already held from the same study (compaction-dropped-rule-agent-deleted-mail); statement unchanged
 - 2026-11-17 b120: resume-skips-initial-prompt (technique) attached from the Continue repo study; statement unchanged
+- 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged

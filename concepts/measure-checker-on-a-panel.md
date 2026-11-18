@@ -75,6 +75,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/archiki__UTGenDebug.md: the evaluation script scores generated tests on attack rate (the input breaks the buggy code), output accuracy (the expected output is right) and their intersection (unmeasured in the repo)
 - sources/repos/abundant-ai__swe-marathon.md: a task is accepted only if the oracle scores 1.0 and a no-op agent 0.0 through the real verifier; a model judge only if several different models always agree (the case to avoid, unmeasured)
 - sources/repos/bugyal__skeptic.md: skeptic's decisions note that a filter added to cut a probe's false positives can silence true signal, so each filter gets a test naming the specific signal it must not eat (unmeasured)
+- sources/repos/egnaro9__evalmut.md: each grader is tested with defects it must reject and equivalent outputs it must still pass, since a check that false-positives gets loosened until it misses (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -292,3 +293,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b116: raw-verifier-gate-blocked-correct-programs (evidence+) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b117: refined with the skeptic repo study; statement unchanged
 - 2026-11-17 f-b112: signal-and-noise line removed (verifier b112, log 15900): the note read one lenient judge prompt and cannot show its false accepts went unmeasured; a lenient judge is not an instance of measuring a checker on a panel; signed-off statement unchanged
+- 2026-11-17 b122: refined with the evalmut repo note; statement unchanged

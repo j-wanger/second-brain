@@ -1,0 +1,19 @@
+---
+name: Give each parallel agent its own working copy and branch
+aliases: [worktree per agent, isolated checkout per agent]
+kind: pattern
+parent: null
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: that one says their results still conflict at merge, this one keeps them apart while they work so each merges on its own"}
+  - {to: fan-out-only-for-separable-work, type: supports, why: "a separate copy and branch per subtask gives each part a clear owner"}
+---
+Give each agent working in parallel a small subtask in its own working copy and branch, untracked files included, so each result can be reviewed and merged on its own. Copy-on-write clones keep such copies cheap.
+
+## Implementations
+- sources/repos/electric-dragon-80000v__pi-cowboy.md: one agent per small subtask, each in a copy-on-write worktree on its own branch, on the claim that a long list of expectations invites drift (unmeasured)
+- sources/repos/earendil-works__pi.md: several sessions sharing one checkout must commit only their own paths and avoid broad git commands, since they otherwise stomp on each other's work (the case to avoid)
+
+## History
+- 2026-11-17 b122: created from the pi-cowboy repo note, with the pi repo note's shared-checkout rule as the case to avoid

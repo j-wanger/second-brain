@@ -8,6 +8,8 @@ To hand a task to a different agent harness, convert the native transcript, from
 
 ## Sources
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: src/agents/harness.ts and handover.ts; the next harness gets the quoted transcript in the same checkout
+- sources/repos/electric-dragon-80000v__pi-cowboy.md: handover.ts keeps user and assistant turns from the latest compaction, drops thinking and tool calls, quotes the session after an order to read the checkout, and refuses past a 0.5 excluded ratio
 
 ## History
 - 2026-11-16 b45: created from the pi-cowboy study
+- 2026-11-17 b122: Sources line from the pi-cowboy repo note

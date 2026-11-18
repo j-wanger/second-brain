@@ -84,6 +84,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/chroma-core__context-rot.md: the repo README states that performance varies with input length even on simple tasks, so fitting in the window is not reliable use; numbers live in the external report (unmeasured here)
 - sources/repos/clirimajeti__eslint-pattern-rules.md: a convention as prose in an always-loaded doc is read every session, a lint rule costs nothing until broken; the skill says the larger saving is usually avoided fix rounds, not doc tokens (unmeasured)
 - sources/repos/cmpnd-ai__skilled-proposer.md: a skill's subfolder files are not inlined into a plain model call with no filesystem; the developer passes only the files that apply, since inlining the folder grows every call (unmeasured)
+- sources/repos/disler__claude-code-hooks-mastery.md: a SessionStart hook injects branch, uncommitted-file count and recent issues, with each project context file cut to its first 1000 characters (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -271,3 +272,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b120: compaction-buffer-scaled-and-capped, reserve-fixed-parts-then-drop-oldest and one-tokenizer-with-family-multipliers (techniques) attached from the Continue repo study; statement unchanged
 - 2026-11-17 b120: small-context-model-profile (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: compaction-as-observer-transcript (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged

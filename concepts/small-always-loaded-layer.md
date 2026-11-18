@@ -86,6 +86,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/anthropics__single-agent-loop-kit.md: only skill names and descriptions go in the system prompt; a load_skill tool returns a body on demand (unmeasured)
 - sources/repos/clirimajeti__agent-rules-bench.md: a rule in a short doc behind one clear link from the loaded file was followed in every run, while buried rules broke: text fails when missable, not because it is text
 - sources/repos/continuedev__continue.md: rules with alwaysApply false and no globs, and skills, are listed only by name and description in a tool's description; the agent calls the tool to load a body (unmeasured)
+- sources/repos/earendil-works__pi.md: the system prompt lists only each skill's name, description and file location; the model reads the file when the task matches the description (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -199,3 +200,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b114: Implementations line from the single-agent-loop-kit repo study, moved from the dropped skill-off-switch-ablation (verifier b114, log 16041); statement unchanged
 - 2026-11-17 b119: refined with the agent-rules-bench repo study; statement unchanged
 - 2026-11-17 b120: refined with the Continue repo study; rules-injected-by-file-glob (technique) attached; statement unchanged
+- 2026-11-17 b122: refined with the pi repo note; statement unchanged
