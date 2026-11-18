@@ -12,6 +12,8 @@ Before an agent acts on a set picked by a sweep, such as committing everything s
 
 ## Implementations
 - sources/repos/tillmeier__claude-code-guardrails.md: docs/git-staging-safety.md names the root cause of a bad commit a missing look, not missing attribution: whether the list was seen (unmeasured)
+- sources/repos/yunjeongiya__claude-code-workflow-kit.md: the pause command stages only files modified in this session, never a sweeping git add -A or git commit -a (unmeasured)
 
 ## History
 - 2026-11-18 b159: created from the claude-code-guardrails repo study; no idea states that the agent must see a swept set before acting on it
+- 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged

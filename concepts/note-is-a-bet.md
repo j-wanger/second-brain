@@ -31,6 +31,7 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - sources/repos/kunchenguid__backpass.md: the memory file and skills are edited from what recorded agent sessions show happened, one bounded, human-reviewed step per run, not from what a person remembers (unmeasured)
 - sources/repos/openclaw__openclaw.md: a background review every 10 model iterations saves lessons as learned skills, and learned skills unused for 30 days are archived (unmeasured)
 - sources/repos/yamadashy__repomix.md: a notebook skill gives each note a 30-day lifespan that resets when it is read or applied, an explicit used call counting more than a read; stale notes move to trash (unmeasured)
+- sources/repos/yuplin2333__agent_memory_manage.md: besides outcome-based deletion, a dead-memory sweep removes entries older than a window that were retrieved fewer than N times in it, and a size cap forces out the worst entry (unmeasured in the repo)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -84,3 +85,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-18 b155: credit-insight-on-verified-fix (technique) attached from the RSIHub repo study; statement unchanged
 - 2026-11-18 f-b151: verifier b151 (log 20167): the counted line already lists 'notes/items/gh-qybaihe-mu.md (unfollowed lessons retire)'; a second study of one repository is not a second source; qybaihe__mu line removed; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
+- 2026-11-18 b165: Implementations line from the agent_memory_manage repo study (dead-memory sweep, not on the paper-note line); statement unchanged

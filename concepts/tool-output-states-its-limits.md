@@ -70,6 +70,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/surge-ai__handbook.md: file reads are paged by byte offset with a 200_000-byte default limit, and the tool description says to pass a previous call's next_offset to continue (unmeasured)
 - sources/repos/vincentkoc__tokenjuice.md: the footer calling compacted output complete and authoritative, with no rerun or flag changes, is added only when output shrank and every step was authoritative (the case to avoid, unmeasured)
 - sources/repos/vincentkoc__tokenjuice.md: installed guidance tells the agent to trust compacted output and gives exactly one raw-rerun escape hatch; a doctor check flags guidance lacking it or still naming a second hatch (unmeasured)
+- sources/repos/zilliztech__claude-context.md: indexing runs in the background and search works on the partial index, with each result warning that it may be incomplete until indexing completes (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -158,3 +159,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
 - 2026-11-18 b162: refined with a second tokenjuice note (escape-hatch guidance); statement unchanged
+- 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged

@@ -50,6 +50,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's metrics stage labels metrics with denominators under 5 directional-only and keeps them out of priority ranking (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: the task, not the seed, is the unit of inference; seeds collapse to a per-task mean and arms are compared by paired per-task tests (unmeasured)
 - sources/repos/proteus-evolve__Proteus.md: the measurement rules require that repeated seeds within each arm resemble one another before any arms are compared (unmeasured)
+- sources/repos/zou-group__textgrad.md: the authors report code-optimization results still vary after averaging 5 seeds, for the Reflexion baseline too, and few-example prompt optimization has high variance (no spread numbers in the repo)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -189,3 +190,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-18 b156: byte-identical-remeasure-spread, hard-task-subset-raised-paired-se, gate-bar-below-noise-accepted-nothing, small-effect-needs-178-trials-per-task, significance-subset-screen-never-fired, reachable-task-narrowing-false-accept, skill-stall-directive-gain-within-noise (evidence+) and incumbent-error-in-candidate-se (technique) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20422): a paper and its own repo is not a second source (verifier precedent, f-b144); the paper's test-choice rule is already the technique significance-test-decision-tree (notes/items/aclanthology-org-p18-1128.md), which was not in candidates_checked; rtmdrr__testSignificanceNLP line removed; statement unchanged
 - 2026-11-18 f-b156: null-spread-matched-candidate-spread (evidence+) attached from the cap-evolve repo study (verifier b156, missed item); statement unchanged
+- 2026-11-18 b165: Implementations line from the TextGrad repo study; statement unchanged
