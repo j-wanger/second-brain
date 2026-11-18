@@ -35,6 +35,7 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/jsdom__jsdom.md: jsdom's AGENTS.md forbids inventing test results or citations, and says to stop and ask the human when the environment prevents required tests or no test can be made to fail (unmeasured)
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: a MAST example: a proxy agent kept repeating instructions to an assistant that lacked information, where it should have supplied it or said it did not have it and ended the interaction (the case to avoid)
 - sources/repos/prmbiy__specguard.md: the repo README frames the tool as catching a broken objective before an agent or training run learns to cheat on it, since agents rarely report a test-description conflict (unmeasured here, cited)
+- sources/repos/saphan-ai__proven.md: an evidence-first code reviewer leaves out real bugs it cannot prove during review rather than guess at them, trading recall for precision (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -71,3 +72,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
 - 2026-11-18 b149: abstention-by-trace-regex-scored-on-failure (technique) attached from the HAL harness repo study; statement unchanged
 - 2026-11-18 b149: refined with the SpecGuard repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged

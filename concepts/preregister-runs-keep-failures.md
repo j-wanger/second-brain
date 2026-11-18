@@ -52,6 +52,8 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/iroiro147__dreambench-swe.md: traps are frozen before results, no trap may be authored after seeing performance, and a strong baseline passing counts as an outcome, not a defect to tune away (unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: the tool-use eval retries infrastructure failures (exit code 2, API error text, exit under 5 s), but its rerun script also replaces model 'fail' rows with fresh runs and recomputes totals (the case to avoid)
 - sources/repos/narumiruna__pi-extensions.md: schema-valid output can still break a required-refusal oracle, so register the allowed outputs per case before running and never add allowed results after seeing responses (unmeasured)
+- sources/repos/sarkar-dipankar__grite-corpus.md: detector definitions are declared pre-registered before measurement, yet the code implements only half of them and one rule differs from its documented definition (the case to avoid; unmeasured)
+- sources/repos/scaleapi__SWE-bench_Pro-os.md: v1 grading scores a missing output file or an evaluation exception as unresolved, so infrastructure failures stay in the denominator (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -137,3 +139,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b133: refined with the DreamBench-SWE repo study; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the grite-corpus repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the SWE-bench Pro repo study; statement unchanged

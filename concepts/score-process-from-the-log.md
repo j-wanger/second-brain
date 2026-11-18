@@ -16,6 +16,7 @@ Two runs with the same outcome can differ a lot in waste and looping. Score proc
 - sources/repos/agentclientprotocol__agent-client-protocol.md: tool-call events carry the programmatic tool name beside the display title, so evals can count which tools an agent used without parsing titles (unmeasured)
 - sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md: waste is content removable without losing useful work; restatement, duplicate fetches and padding are reported as strict waste, apart from detours that were reasonable exploration (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: rule-based analyzers mark a sample a badcase when identical tool calls (same name and arguments) run more than 5 steps in a row, and flag outputs truncated by stop reason (unmeasured)
+- sources/repos/sarkar-dipankar__grite-corpus.md: records the pre-PR coordination process of concurrent coding agents (claims, locks, edits, dependencies) as an append-only event log, since PR-level telemetry cannot show it (unmeasured)
 
 ## History
 - 2026-11-17 b76: created from ProcCtrlBench; overlaps count-feedback-rounds on what an outcome hides
@@ -25,3 +26,4 @@ Two runs with the same outcome can differ a lot in waste and looping. Score proc
 - 2026-11-17 b131: Implementations line from the agent-waste repo study; exact-repeats-rare-on-one-benchmark attached
 - 2026-11-17 b132: count-repeat-calls-reset-on-mutation (technique) attached from the dokimi repository; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
+- 2026-11-18 b154: Implementations line from the grite-corpus repo study; statement unchanged

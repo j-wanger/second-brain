@@ -27,6 +27,7 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - sources/repos/SKYLENAGE-AI__SWE-CI.md: rdd mode removes the tests folder from the programmer's container, so the requirement document must not mention tests
 - sources/repos/WenJing95__stale-docs-data.md: the original test files and pytest.ini are put back and a held-out feature test added before scoring
 - sources/repos/amazon-agi__BOBA-bench.md: agent-edited test-like and execution-control files (conftest.py, pytest.ini, sitecustomize.py, *.pth) are restored; gates run as uid 65534 in a disposable copy, re-hashed afterwards
+- sources/repos/scaleapi__SWE-bench_Pro-os.md: repo study, V2 test.sh resets every test-code path to HEAD, deletes untracked test files and reverts agent edits under fixtures, mocks and snapshots; unmeasured
 
 ## History
 - 2026-11-16 b4: created from ImpossibleBench
@@ -60,3 +61,4 @@ Before scoring, restore the original tests so edits by the agent do not count. R
 - 2026-11-17 b113: Sources line from the BOBA-bench repository; statement unchanged
 - 2026-11-17 b120: Sources line from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16797): CooperBench repo Sources line removed; notes/items/arxiv-org-abs-2601-13295.md already records that CooperBench strips agent test files before grading
+- 2026-11-18 b154: Sources line from the SWE-bench Pro repo study; statement unchanged

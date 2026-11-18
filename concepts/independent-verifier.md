@@ -96,6 +96,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/peteromallet__desloppify.md: a PR triage pipeline gives each accept a devil's advocate defaulting to no and each reject an angel's advocate defaulting to yes, writing a separate file per stage (unmeasured)
 - sources/repos/pooriaarab__benchmark-test-weakening.md: the README says a green run can hide a repair or removed failing evidence, so the grader checks a hidden copy of the original tests, held-out cases and mutants (unmeasured framing)
 - sources/repos/pytest-dev__pytest.md: pytest closes purely agent-generated pull requests; a human must have reviewed, understood and owned the change, and agents are credited in Co-authored-by trailers (policy, unmeasured)
+- sources/repos/saphan-ai__proven.md: a coding-agent fleet's rules: the author never reviews its own change, reviewers start from a fresh context, a reviewer can reject but not approve, and only a human merges (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -314,3 +315,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b149: refined with the benchmark-test-weakening repo study; statement unchanged
 - 2026-11-18 b150: refined with the pytest repo study; statement unchanged
 - 2026-11-18 f-b144: nizos__tdd-guard line removed (verifier b144, log 19497): a speed/reliability label for choosing the judge model, unmeasured, shows neither a judge apart from the maker nor a measured checker
+- 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged

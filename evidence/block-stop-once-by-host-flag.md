@@ -22,6 +22,7 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - sources/repos/MykytaStel__repopilot.md: repo study of guard.sh; exits 2 with the weakening signals' file:line list, passes when stop_hook_active is true, and raises each signal once per snapshot
 - sources/repos/cyrusagents__cyrus.md: RunnerConfigBuilder.ts blocks the first stop on uncommitted tracked changes or unpushed commits, asking for commit, push and PR; untracked files are ignored so they cannot wedge the session
 - sources/repos/fallow-rs__fallow.md: check-comment-quality.mjs, a stop hook that blocks on narration comments in the diff, passes when stop_hook_active is true
+- sources/repos/scanaislop__aislop.md: repo study, the Stop hook blocks on a score drop against the session baseline and returns early when stop_hook_active is set
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -45,3 +46,4 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-17 b99: Sources line from the RepoPilot repo study
 - 2026-11-17 b121: Sources line from the Cyrus repo study
 - 2026-11-17 b125: Sources line added from the fallow repo study
+- 2026-11-18 b154: Sources line from the aislop repo study; statement unchanged

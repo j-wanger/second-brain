@@ -33,6 +33,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - state-budget-standing-each-cycle
 - stop-search-when-evidence-suffices
 - summary-hides-the-gap
+- type-memory-by-distortion-tolerance
 - unknown-gaps-need-always-loaded-pointers
 - unrequested-context-gets-tighter-budget
 

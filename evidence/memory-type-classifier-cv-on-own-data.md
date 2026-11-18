@@ -1,0 +1,13 @@
+---
+name: "The shipped memory-type classifier was scored only on its own training data"
+kind: finding
+attached_to:
+  - {to: holdout-matches-the-claim, as: evidence+}
+---
+A shipped memory-type classifier reports macro-F1 0.88 (constraint F1 0.92) from 5-fold cross-validation on its own training set; the skill using it was not A/B tested on live sessions.
+
+## Sources
+- sources/repos/searchsim-org__knowledge-triage-skill.md: README.md; cross-validation on the training set only
+
+## History
+- 2026-11-18 b154: created from the knowledge-triage skill repo study; a score as general as its data, not as the claim
