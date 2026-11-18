@@ -30,7 +30,6 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - sources/repos/METR__inspect-agents.md: METR's action monitor sets its escalation threshold at 3, below the gap's midpoint, since a false escalation costs one review card and a miss defeats the gate (unmeasured)
 - sources/repos/SprocketLab__slop-code-bench.md: the quality judge must find every occurrence and flag doubtful spans at the lowest of five confidence levels, trading precision for recall (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the schema parses leniently only where a fallback means less (display annotations, metadata); values the receiver acts on stay strict and fail with an error rather than silently doing something else (unmeasured)
-- sources/repos/nirecom__agents.md: a review ledger binds findings across rounds only on declared identity, never similarity, since a wrong bind is silent and permanent while a missed bind is visible and cheap (unmeasured)
 - sources/repos/pnpm__pnpm.md: issue triage marks work ready for an agent only if it could likely finish it correctly in one pass, and picks the more cautious state when evidence sits between states (unmeasured)
 
 ## History
@@ -58,3 +57,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 f-b144: nirecom__agents line removed (verifier b144, log 19462): the declared-identity binding rule is stored as the technique bind-findings-only-on-declared-identity on this idea; one item may not be both
+- 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged

@@ -48,7 +48,6 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/eunomia-bpf__agentsight.md: trace analysis picks the source and privacy mode that answer the question with the least private data, reports sensitive access as a class and path pattern, and hands findings between skills without raw data (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: a code-mode proxy would inject credentials at dispatch so generated code never sees them, but the design review found they would land in session.jsonl and the milestone was dropped (the case to avoid, unmeasured)
 - sources/repos/mozilla__bugbug.md: Hackbot treats the agent container as least trusted: it holds no durable credential, a loopback broker keeps the keys and exposes only read servers, and every write goes through recorded actions (unmeasured)
-- sources/repos/nolabs-ai__nono.md: the sandboxed credential variable holds a per-session phantom token that also authenticates the child to the proxy and is never accepted upstream; the proxy swaps in the real secret (unmeasured)
 - sources/repos/pi-pod__pipod.md: a host git token reaches the sandbox only after the user approves, travels once in the clone request and is never written to pod files, logs, metadata or arguments; declining sends an archive (unmeasured)
 
 ## History
@@ -126,3 +125,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 b144: refined with the nono repo; credentials-held-by-proxy is at its body cap; statement unchanged
 - 2026-11-18 b149: refined with the pi pod repo study; statement unchanged
 - 2026-11-18 f-b144: nolabs-ai__nono line removed (verifier b144, log 19510): the b63 nono note line already holds the proxy swapping a placeholder for the real key; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
