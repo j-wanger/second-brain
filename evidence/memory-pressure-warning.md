@@ -5,13 +5,13 @@ attached_to:
   - {to: persist-state-before-context-loss, as: technique}
 aliases: [memory-pressure alert]
 ---
-The trigger is a context-use threshold: when it is passed, the system warns the agent, which then writes down what it must keep.
+Past a context-use threshold the agent is warned and writes down what it must keep.
 
 ## Sources
 
 - notes/items/arxiv-org-abs-2310-08560.md: MemGPT inserts a memory-pressure warning at ~70% of the window, flushes at 100%
 - sources/repos/eous__turnstone-memory.md: a soft threshold asks for goal and next steps; compaction waits for a hard ceiling
-- sources/repos/garrytan__gbrain.md: src/core/context/pressure.ts; about 80% full or growing fast, at most once per compaction segment, only when the save tool is callable
+- sources/repos/garrytan__gbrain.md: also fires on fast growth; only if the save tool is callable
 - notes/items/gh-garrytan-gbrain.md: gbrain adds one notice at 80% of the window to save what matters before compaction, at most once per compaction segment; unmeasured
 - notes/items/gh-openclaw-openclaw.md: OpenClaw runs a silent turn before compaction asking the agent to append new facts to the daily note; replayed paragraphs rejected by an exact-text check
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect compaction warns at 0.9 of the compaction threshold (default 0.9 of the window), asking for brief synthesized notes, not raw tool output; saved content is later stripped from the memory call arguments
@@ -25,3 +25,4 @@ The trigger is a context-use threshold: when it is passed, the system warns the 
 - 2026-11-17 b107: Sources line from the Inspect repo
 - 2026-11-17 b123: Sources line from the turnstone-memory repo study
 - 2026-11-17 b126: Sources line added from the gbrain repo study
+- 2026-11-17 m-b123: merge repair, body over cap after b123 and b126 each added a Sources line; statement tightened, b126 gbrain line cut to what the earlier gbrain line lacks
