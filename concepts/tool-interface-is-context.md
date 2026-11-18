@@ -125,3 +125,4 @@ Implementations
 - 2026-11-17 b120: read-only-wording-disabled-channel (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b121: two Implementations lines from the container-use repo study; statement unchanged
 - 2026-11-17 b121: (second line) single-session environment and its error text
+- 2026-11-17 b125: runnable-next-steps-in-output and surfaces-return-same-findings (technique) attached from the fallow repo study; statement unchanged

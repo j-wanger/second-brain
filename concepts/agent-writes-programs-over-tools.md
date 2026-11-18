@@ -20,3 +20,4 @@ Let an agent write and run a small program over its tools each turn, sequencing,
 - 2026-11-17 f-b90: created (verifier b90, log 13358): b90's own store_gap said no idea states code-as-action, which makes the outcome new, not an Implementations line on tool-interface-is-context; the BAML line moved here
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b115: refined with the pi-skills repo study; statement unchanged
+- 2026-11-17 b125: per-kind-host-call-budgets and shared-output-budget-across-batch (technique) attached from the fallow repo study; statement unchanged

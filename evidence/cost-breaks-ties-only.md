@@ -8,8 +8,10 @@ In prompt selection, a candidate wins if its mean reward gain exceeds one paired
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-37725.md: clm_icl/evolve.py and stepwise GRPO, Section 4.2
+- sources/repos/facebookresearch__context-language-models.md: clm_icl/evolve.py passes a candidate on d > SE, or a tie with lower mean cost; without dev tasks it selects on training tasks and records dev_equals_train
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
 - 2026-11-16 b40: Sources line from TestDino's harness overhead benchmark
 - 2026-11-16 f-b40: Sources line from testdino-com-blog-harness-overhead-benchmark removed (verifier b40, log 5776): the post selects nothing by cost; the tie-break is the note's plan, held as an applies line
+- 2026-11-17 b125: Sources line added from the Context Language Models repo study

@@ -96,6 +96,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/bubbleptr__awesome-pi.md: reading pinned code against extension READMEs found the docs narrower or wrong: a router said to send one request per prompt runs two in parallel, and a guard's project config can loosen protection (unmeasured)
 - sources/repos/dagoSte__squadra.md: a runner exit 0 without a completed turn or valid answer counts as failure, and acknowledgements and decisions must be registry events, never inferred from chat (unmeasured)
 - sources/repos/dubzzz__fast-check.md: an optimization brief tells one sub-agent per change to profile, benchmark several input sets, beware micro-benchmarks and always re-confirm results before a PR (unmeasured)
+- sources/repos/fallow-rs__fallow.md: the agent guide counts work done only when merged with CI green on the merged commit; a note or an open pull request is not done (unmeasured)
+- sources/repos/fallow-rs__fallow.md: every claim states a proof level from stated to reproduced, a safety claim needs ran or reproduced, and each no-finding test needs a positive control (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -283,3 +285,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 b122: refined with the fast-check repo note; statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-fix-b107 MemConflict repo line with the unsupported label clause removed; the corrected version stays; statement unchanged
+- 2026-11-17 b125: refined twice with the fallow repo study; statement unchanged
+- 2026-11-17 b125: judge-loop-progress-from-git-first (technique) attached from the Ralph repo study; statement unchanged

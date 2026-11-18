@@ -47,6 +47,10 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: a run that exits 0 but leaves an empty trace or missing metadata is relabelled a silent failure (rc 90); each run gets a fresh non-root container
 - sources/repos/R2E-Gym__R2E-Gym.md: the execution-free verifier gathers scores in completion order and zips them with trajectories in input order, so a probability can attach to the wrong trajectory (the case to avoid)
 - sources/repos/SohailTSM__Requirements-as-the-Oracle.md: hand-written reference plans run through the executor before any model is scored, so a later failure points at the model side (unmeasured)
+- sources/repos/facebookresearch__swe-sweep.md: the benchmark score is resolved bugs over all accepted bugs, and the docs warn that the harness's unweighted mean of task rewards is a different number (unmeasured)
+- sources/repos/facebookresearch__swe-sweep.md: one run decides each check and the grader has no re-run; flaky and environment-dependent tests are removed from the base list as benchmark defects (unmeasured)
+- sources/repos/facebookresearch__testgeneval.md: model output without a code fence is scored as a compilation error, so format compliance enters the test-generation score (unmeasured; the case to avoid)
+- sources/repos/fallow-rs__fallow.md: the performance-loop skill requires showing a known slowdown moves the benchmark before freezing it (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -243,3 +247,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b116: runner-defect-faked-false-oracles dropped as a duplicate of harness-defect-and-raw-test-gate (verifier b116); statement unchanged
 - 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark (evidence+) moved here from label-independent-of-compared-systems (verifier b117); statement unchanged
 - 2026-11-17 f-b118: latency-fit-from-one-provider (evidence+) moved here from cost-beside-accuracy (verifier b118); statement unchanged
+- 2026-11-17 b125: refined with the SWE-sweep repo study (two lines); regression-gate-empty-without-stable-base-passes (evidence+) and deselect-flags-never-reach-proving-test (technique) attached; statement unchanged
+- 2026-11-17 b125: refined with the TestGenEval repo study; statement unchanged
+- 2026-11-17 b125: refined with the fallow repo study; statement unchanged

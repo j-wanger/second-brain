@@ -14,9 +14,11 @@ Whether an AI tool speeds up its users is measured, not asked: randomize tasks b
 - notes/items/arxiv-org-abs-2507-09089.md: METR randomized 246 issues between AI-allowed and AI-disallowed for 16 experienced maintainers; the measured slowdown contradicted developers' forecasts and their beliefs afterwards
 - notes/items/arxiv-org-abs-2602-14690.md: a census of 2,853 repositories finds context files in 90.6%, but measures presence, not effect; adoption shows what is cheap to write, not what helps (the note's reading)
 - sources/repos/anthropics__skills.md: prompt-audit.md: probe behaviour before and after removing an instruction on a scratch copy; asking the model whether it needs the instruction is not a measurement (unmeasured)
+- sources/repos/fallow-rs__fallow.md: runs return a token an agent passes to its follow-up run, so the tool can measure whether the follow-up work improved findings; agents may not enable telemetry themselves (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from METR's early-2025 developer RCT; no idea covered judging an AI tool's value by measurement rather than user perception
 - 2026-11-17 b80: refined with the agent-configuration census; statement unchanged
 - 2026-11-17 b83: review-bot-slowed-closure (evidence+) attached from the Beko case study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b125: refined with the fallow repo study; statement unchanged

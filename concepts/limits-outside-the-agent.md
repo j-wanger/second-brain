@@ -191,3 +191,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 f-b117: blocked-status-as-routing-signal dropped (verifier b117); statement unchanged
 - 2026-11-17 f-b118: SWE-Effi blog futility-detection line removed (verifier b118: the counted arxiv 2509.09853 line already holds the same proposal); statement unchanged
+- 2026-11-17 b125: exit-needs-signal-and-indicators (technique) attached from the Ralph repo study; statement unchanged

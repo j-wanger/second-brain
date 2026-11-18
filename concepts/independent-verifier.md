@@ -75,6 +75,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/anthropics__claude-plugins-official.md: a pull-request review command launches one validation subagent per issue the reviewers flag (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: two model families review a diff independently, then each tries to refute the other's findings; mechanical rules go to tools, with no loop until agreement (unmeasured)
 - sources/repos/dagoSte__squadra.md: an independent reader gets a fresh context holding only the frozen candidate, task and contract, not the parent conversation, and returns short findings with artifact references (unmeasured)
+- sources/repos/facebookresearch__swe-sweep.md: the agent runs offline; a collect hook saves its binary git diff, graded in a separate network-less verifier environment (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -264,3 +265,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 f-b116: spec-only-tests-two-models (evidence+) moved here from measure-checker-on-a-panel (verifier b116); statement unchanged
+- 2026-11-17 b125: refined with the SWE-sweep repo study; statement unchanged
+- 2026-11-17 b125: judge-labels-cross-checked-by-lexical-baseline (technique) and question-match-judge-agreed-with-humans (evidence+) attached from the ClarifyCodeBench repo study; statement unchanged

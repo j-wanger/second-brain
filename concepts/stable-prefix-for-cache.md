@@ -29,6 +29,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/aerovato__operator-memory.md: the memory preamble is rendered once per session and cached by session id so the prefix stays cacheable; mid-session memory edits wait for the next session (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-caching.md: keep the system prompt frozen; pass dates, modes and names as message content or a mode tool, never by swapping tools, and serialize tools sorted by name (unmeasured)
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: each sub-agent's system prompt is compiled in a fixed order starting with a shared prefix, and the task is sent as the first message, never in the system prompt (unmeasured)
+- sources/repos/facebookresearch__context-language-models.md: the agent prompt teaches that an edit forces everything after it to be re-read, so batch compactions into one and be generous in the summary since the tail is re-read anyway (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -55,3 +56,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b122: refined with the pi-cowboy repo note; statement unchanged
 - 2026-11-17 f-b118: pi-context-prune repo line removed (verifier b118: the same rationale from the same repository already sits on keep-loaded-context-small); statement unchanged
 - 2026-11-17 m-b119: merge repair: the pi-context-prune repo line f-b118 removed, restored by the union merge, removed again; statement unchanged
+- 2026-11-17 b125: refined with the Context Language Models repo study; statement unchanged

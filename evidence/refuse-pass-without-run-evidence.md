@@ -15,6 +15,7 @@ Grade only the log between start and end markers. Refuse a pass when a marker sh
 - notes/items/gh-godagoo-slopcheck-deslop.md: unrun suite is -1, not zero
 - sources/repos/SKYLENAGE-AI__SWE-CI.md: run.py keeps an epoch only when pytest returns 0 or 1 and wrote a report; agents are told not to run tests themselves
 - sources/repos/SWE-bench__SWE-bench.md: grading.py voids a non-zero test exit with no failure in the log, and calls a run with no parsed results and no sign the suite ran invalid
+- sources/repos/facebookresearch__swe-sweep.md: cargo_snapshot.py marks an error when a non-zero exit reports no case, or a filter matches nothing
 
 ## History
 - 2026-11-16 b23: created from the SWE-bench harness
@@ -26,3 +27,4 @@ Grade only the log between start and end markers. Refuse a pass when a marker sh
 - 2026-11-16 b60: Sources line from slopcheck-deslop; statement unchanged
 - 2026-11-17 b104: Sources line from the SWE-CI repo study
 - 2026-11-17 b104: Sources line from the SWE-bench repo study
+- 2026-11-17 b125: Sources line added from the SWE-sweep repo study

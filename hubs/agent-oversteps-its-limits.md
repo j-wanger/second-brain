@@ -11,6 +11,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - agent-inherits-ambient-capabilities
 - agent-output-is-hostile-at-copy-out
 - bound-guard-cost-on-hostile-input
+- cancel-token-does-not-bound-work
 - check-a-setting-by-its-effect
 - check-agent-config-in-code
 - consent-names-the-dangerous-step
