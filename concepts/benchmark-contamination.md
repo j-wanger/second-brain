@@ -31,6 +31,7 @@ A public benchmark's score can reflect answers the model memorised in training r
 - sources/repos/hyang0129__onlycodes.md: task inputs are generated per instance from a hash of its id instead of committed files, so a memorised published answer cannot be reused (unmeasured)
 - sources/repos/mozilla__bugbug.md: the build-repair eval skips examples whose fix landed before the latest training cutoff among the models used (unmeasured)
 - sources/repos/logic-star-ai__swt-bench.md: a seeded subset balanced before and after a training cutoff (default 2023-04-30) compares scores across it (unmeasured)
+- sources/repos/thunlp__DebugBench.md: repo README: all instances were released after June 2022, to postdate older training data (unmeasured)
 
 ## History
 - 2026-11-16 f-b9: created from the SWE-bench Verified retirement writeup (verifier b9: the b9 resolver's store_gap said no idea covered pretraining contamination, so the outcome is new); models-reproduce-gold-patches (evidence+) and contamination-auditor-agent (technique) moved here from freeze-memory-before-scoring; post-cutoff-and-leak-filter (technique) also attached
@@ -64,3 +65,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 f-b139: verifier b139 (log 19064): Implementations line from the SWT-Bench repo study, moved from dated-items-cumulative-releases; statement unchanged
 - 2026-11-18 b152: reject-training-cases-near-sealed (technique) attached from the Governance-Agents repo study; statement unchanged
+- 2026-11-18 b159: Implementations line from the DebugBench repo study; statement unchanged

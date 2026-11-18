@@ -56,6 +56,7 @@ Applied to the eval environment: decide what information the question permits an
 - sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/METHODOLOGY.md and terminal_bench/README.md; future git history is stripped from task images, and web and browser tools stay off for leaderboard runs, the tool policy, not the network, keeping the solver off the fix (unmeasured)
 - bound: sources/repos/razzant__ouroboros.md: devtools/benchmarks/gaia/README_harness_compare.md; when the task needs the web, egress is not cut and honesty is checked after the run by an anti-lookup instruction and a rule plus judge trace scan
 - sources/repos/scaleapi__SWE-Atlas.md: test-writing and refactoring runs reach only an allowlist of package registries and language toolchains plus the agent's API host, and the harness disables one agent's web search and fetch tools, so reference solutions cannot be looked up (unmeasured)
+- sources/repos/terzioglub__invoices-api.md: rule adopted after leaks: neither the PR text nor the repo may state the planted problem, so the fake-data generator was removed and PR descriptions made neutral (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the eval-sandbox post as a child of freeze-memory-before-scoring; adds the environment, not only memory or helpers, as a leak path, and the information boundary as the control
@@ -153,3 +154,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b152: hosted-connector-leaked-review-answers (evidence+) attached from the ReviewBench repo study; statement unchanged
 - 2026-11-18 f-b154: Implementations line from the SWE Atlas repo study, moved from phase-scoped-network (verifier b154, log 20476); statement unchanged
+- 2026-11-18 b159: refined with the invoices-api experiment repo; statement unchanged

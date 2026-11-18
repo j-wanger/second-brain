@@ -30,6 +30,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - sources/repos/PrimeFoldTools__Andon.md: an advisory check flags the memory index past 200 lines or 25000 bytes for a steward role that merges duplicates, fixes stale dates and prunes dead pointers (unmeasured)
 - sources/repos/anthropics__skills.md: managed-agents-memory.md: memory is a mounted directory edited with ordinary file tools; every mutation is an immutable version for audit and rollback, with preconditions for concurrent writers (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD memory agents form one-subject files, keep handed-over material raw and distil it, replace standing sections rather than append, and evolve by periodic tending (merge duplicates, update contradicted files), deleting nothing for age (unmeasured)
+- sources/repos/tigerless-labs__agent-memory.md: repo study README: 127/240 = 52.9% on bounded LongMemEval-S against 86/240 for a competitor and 7/120 with no memory; one shared store across three hosts passed all 9 writer and reader pairs (whole-system, unattributed, protocol not in git)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -56,3 +57,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
 - 2026-11-17 b125: expand-memory-keys-and-queries (technique) attached from the PAHF repo study; statement unchanged
 - 2026-11-17 b127: extracted-facts-stand-alone (technique) attached from the Graphiti repo study; statement unchanged
+- 2026-11-18 b159: Implementations line from the agent-memory repo study; statement unchanged

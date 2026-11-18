@@ -1,0 +1,17 @@
+---
+name: Agents pile onto what a shared view shows first
+aliases: [frontier visibility, contribution concentration, hot and cold frontier]
+kind: principle
+parent: shared-work-view-carries-coordination
+hubs:
+  - {hub: work-split-across-agents, role: primary}
+relations:
+  - {to: search-from-an-archive, type: borrows_from, why: "weighting little-explored items beside good ones, applied to what many agents are shown rather than to one searcher's parents"}
+---
+Applied to a shared view many agents build on: they extend what it shows them, so a view ranked by impact can concentrate their work on a few items. Mixing little-explored items into the view spreads it.
+
+## Implementations
+- sources/repos/tianzizhiming-svg__agentbridge.md: AITRAP's shared thought tree, where agents extend, branch and converge on each other's nodes for rewards
+
+## History
+- 2026-11-18 b159: created from the agentbridge repo study as a child of shared-work-view-carries-coordination; adds that the view's ranking decides where many agents' contributions go

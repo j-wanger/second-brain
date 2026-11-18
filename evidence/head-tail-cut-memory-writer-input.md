@@ -8,7 +8,9 @@ Before a memory-writing model reads a tool call, cut each long tool field to 16,
 
 ## Sources
 - notes/items/gh-thedotmack-claude-mem.md: claude-mem's observer prompt cuts tool fields this way and strips images
+- sources/repos/thedotmack__claude-mem.md: src/sdk/prompts.ts; the observer is told not to infer the elided range, and images are stripped by content-block shape, not tool name
 
 ## History
 - 2026-11-16 b61: created from claude-mem
 - 2026-11-16 f-b61: moved from bound-durable-records to keep-loaded-context-small (verifier b61, log 9355): the cut bounds what the memory-writing model reads, not what a durable run record stores
+- 2026-11-18 b159: Sources line from the claude-mem repo study; statement unchanged

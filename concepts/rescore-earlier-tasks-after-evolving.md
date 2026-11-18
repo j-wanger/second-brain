@@ -15,6 +15,7 @@ Applied to an agent improved over a sequence of task types: re-score every earli
 ## Implementations
 - notes/items/arxiv-org-abs-2611-03219.md: evolve a harness on dataset A, then on dataset B for 5 more rounds, re-scoring A at the start and after rounds 3 and 5; forgetting is the relative drop on A
 - sources/repos/THU-Agent__continual-harness-evolution.md: the study's run scripts re-evaluate intermediate harnesses on the source dataset after target evolution and report absolute and relative drop
+- sources/repos/theseus-labs-rsi__SelfImprove-Bench.md: replay mode re-runs, every 5 training tasks, the task from 3 rounds earlier without refinement and scores the change from its pre-refinement score, normalized by the gap (unmeasured)
 
 ## History
 - 2026-11-16 b20: created from the continual harness-evolution paper; score-final-state covers turns within one run, not a harness evolved across task types
@@ -22,3 +23,4 @@ Applied to an agent improved over a sequence of task types: re-score every earli
 - 2026-11-16 f-b23: verifier b23 (log 2861): RSI-Flow line removed; it reran only one benchmark's failures, uncounted regressions within one task set, not forgetting across task types; moved to count-net-not-apparent-gain; statement unchanged
 - 2026-11-17 b95: overlaps relation to flat-curve-is-not-convergence added; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-18 b159: Implementations line from the SelfImprove-Bench repo study; statement unchanged

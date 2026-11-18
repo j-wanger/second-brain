@@ -41,6 +41,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - sources/repos/YiboWANG214__ProjectTest.md: ProjectTest runs the generated tests under coverage and sends the raw test output back in the same conversation for one fix round, asking for the whole fixed test file (unmeasured in the repo)
 - sources/repos/agentsmd__agents.md.md: listing tests and lint in the instruction file has the agent run them and fix failures before finishing (spec claim, unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: a skill self-improvement loop changes one thing per round, reverts any round that regresses and stops at a round bound, handing back to a human (unmeasured)
+- sources/repos/thomasjoshi__agents-never-forget.md: the SWE-Bench-CL code prefixes each stored attempt as a successful or failed solution by its test outcome, so retrieval sees the label (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -102,3 +103,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged
 - 2026-11-17 f-m-b115: BMAD-METHOD loop guards (one change per round, revert on regression, round bound) recorded here after the m-b115 repair dropped them (verifier m-b115, log 16644); statement unchanged
 - 2026-11-18 f-b139: compliant-runs-lost-more-without-tests (evidence+) attached, split from no-test-runs-barely-moved-resolve (verifier b139, log 19108); statement unchanged
+- 2026-11-18 b159: Implementations line from the agents-never-forget repo study; statement unchanged

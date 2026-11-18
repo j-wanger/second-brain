@@ -10,7 +10,9 @@ Denying whole-file reads at 32 KB or more cut cost on a 49 KB file 38% (Sonnet) 
 
 ## Sources
 - notes/items/gh-thedotmack-claude-mem.md: read-gate eval, gate ON vs OFF in real sessions, regex or tool-use graders; measures cost of one gate, not task quality
+- sources/repos/thedotmack__claude-mem.md: tests/evals/read-gate/README.md; second study; one question per file on two synthetic fixtures, list-price cost, prompts rewritten to ask for walkthroughs
 
 ## History
 - 2026-11-16 b61: created from claude-mem
 - 2026-11-16 f-b61: also attached as evidence- to keep-loaded-context-small (verifier b61, log 9359): the no-floor arm made keeping content out of context cost more
+- 2026-11-18 b159: Sources line from the claude-mem repo study; statement unchanged
