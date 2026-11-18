@@ -34,6 +34,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - sources/repos/NVIDIA__OpenShell.md: a maintenance agent's supervisor assembles the task prompt in memory and sends it on stdin each cycle, never from an agent-writable file; the docs say this is not a security boundary (unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: a plan file re-injected before every tool call could receive web content through allowed fetch and search tools, so those tools were removed (observed path, unmeasured)
 - bound: sources/repos/UCSC-VLAA__CIK-Bench.md: an agent runtime that cached bootstrap files in memory left memory and identity edits invisible to new sessions until restart, so a write reaches later sessions only where state is reloaded (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: the protocol's security rules ask agents to request permission before writing files that control execution or approval, such as version-control hooks, editor or agent settings and MCP configuration (spec rule, unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -76,3 +77,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 b109: refined with the pi-purge repo study; statement unchanged
 - 2026-11-17 f-b109: pi-purge line removed (verifier b109, log 15561): the override switch is set by the user, not written by the agent, so it does not instance agent-written state; statement unchanged
 - 2026-11-17 b116: one-way-note-lock (technique) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 f-b111: Implementations line from the Agent Client Protocol repo study (verifier b111, missed item); statement unchanged

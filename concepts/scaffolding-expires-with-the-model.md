@@ -49,6 +49,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/anthropics__skills.md: prompt-audit.md asks of each line whether the model could already know it; workarounds for failures the target model no longer has are removal candidates, reasons behind constraints are kept (unmeasured)
 - bound: sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD removes a policy or pitfall only when its subject is gone or a tool enforces it, never for an absence of recent failures, since a working rule erases the evidence it is still needed (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's eval runs each skill against the bare model and a minimal version, three runs per case as the floor; a skill the bare model matches is retired, and the baseline is repeated each model release (unmeasured)
+- sources/repos/anthropics__skills.md: prompt-audit.md: CAPS emphasis was an aid older, less steerable models needed; on current steerable models it over-applies, causing over-triggering and rigidity (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -114,3 +115,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b117: bound added from the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
+- 2026-11-17 f-b114: anthropics/skills forcefulness line moved here from instruction-fights-the-weights (verifier b114, log 16073); statement unchanged

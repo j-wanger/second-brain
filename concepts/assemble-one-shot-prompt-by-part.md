@@ -1,0 +1,17 @@
+---
+name: Assemble a one-shot generation prompt part by part
+aliases: [one-shot prompt assembly, single-call context]
+kind: principle
+parent: null
+hubs:
+  - {hub: context-budget, role: primary}
+relations:
+  - {to: keep-loaded-context-small, type: contrasts, why: "that one governs context loaded every turn; this one a prompt assembled once for a single generation call"}
+---
+For a single generation call, build the prompt from separate parts, such as the code being written, what it depends on and retrieved snippets, and decide each part's content and budget on its own.
+
+## Implementations
+- sources/repos/ZJU-ACES-ISE__chatunitest-core.md: each test-generation or repair prompt is built from the focal context, the test and the error text, each part selected and sized on its own within a cap of 2/3 of the model context (unmeasured)
+
+## History
+- 2026-11-17 f-fix-b111: created (verifier fix-b111, logs 16185 and 16186): two fixes logged a store_gap that no idea covers one-shot prompt assembly, which PROCESS makes new; focal-context-by-dependency-analysis restored and truncate-each-prompt-part-from-its-far-end moved here

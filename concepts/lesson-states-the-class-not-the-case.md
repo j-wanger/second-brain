@@ -35,3 +35,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b109: refined with the ExLabel repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
+- 2026-11-17 f-b114: oncall-kit line moved to fix-the-class-at-a-shared-point (verifier b114, log 16018): amending the shared playbook a repeated miss came from says nothing about whether a lesson's text states the class; statement unchanged

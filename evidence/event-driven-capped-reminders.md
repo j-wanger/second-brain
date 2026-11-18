@@ -19,3 +19,4 @@ After a tool result, detectors (failed tool not retried, completion with open to
 - 2026-11-17 b96: Sources line from the LivePlan repo
 - 2026-11-17 b113: Sources line from the claude-quickstarts repository; statement unchanged
 - 2026-11-17 b118: Sources line from the AHE repo study; statement unchanged
+- 2026-11-17 f-b113: claude-quickstarts Sources line removed (verifier b113, log 16005): the batch-tool nudge has no firing cap; moved to enforce-advice-at-action-points as an Implementations line

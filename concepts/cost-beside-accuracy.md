@@ -48,7 +48,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/QoderAI__better-harness.md: token-usage review holds that a long session alone proves no waste, a model-fit claim needs reviewed samples per model in one task family, and missing usage is never zero cost (unmeasured)
 
 - sources/repos/SprocketLab__librarydesignbench.md: each trial is repriced from retained token counts at list prices, so discounts and promotions do not skew arms, with the reported cost kept beside it (unmeasured)
-- bound: sources/repos/agentclientprotocol__agent-client-protocol.md: per-turn token usage stays a draft because input, output, reasoning and cache categories do not map cleanly across providers, and totals are ambiguous between turn and session (unmeasured)
 - sources/repos/anthropics__skills.md: cost-optimization.md optimizes cost per completed task, not per token, since each turn resends the growing conversation and a failed cheap model still bills its tokens and the retry (unmeasured)
 - bound: sources/repos/boyter__scc.md: scc's LOCOMO estimate prices regenerating known code, not creating it, which its authors say can cost orders of magnitude more, and ignores context shared across files (stated limit, unmeasured)
 - sources/repos/centre-for-software-excellence__SWE-Effi.md: the SWE-Effi leaderboard scores each scaffold-model pair by area under cumulative-solved curves against tokens, dollars, CPU time and inference time, each capped (2 million tokens) and normalised
@@ -179,3 +178,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b116: fairness-contract-across-surfaces (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b117: bound added from the scc repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the SWE-Effi repo; highest-resolve-scaffold-costliest and latency-fit-from-one-provider attached; statement unchanged
+- 2026-11-17 f-b111: Agent Client Protocol bound line removed (verifier b111, log 15748): token categories not mapping across providers is an obstacle to cost reporting, not a case where reporting cost beside accuracy fails; statement unchanged

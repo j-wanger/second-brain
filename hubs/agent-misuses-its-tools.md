@@ -16,6 +16,7 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 - tool-interface-is-context
 
 ## Also relevant
+- extension-placement-sets-its-reach
 - promote-actions-the-harness-must-see
 
 ## History

@@ -13,7 +13,7 @@ When a reasoning model works over several turns, send its earlier reasoning back
 ## Implementations
 - sources/repos/Chuw1__handoff-audit.md: the audit's runs on gpt-oss-20b send its reasoning back between turns after history without it broke later tool calls
 - bound: sources/repos/MSR-Orchard__Self-HPO.md: Self-HPO strips reasoning blocks from the assistant history when the trained policy serves as harness proposer through a proxy, the contrary practice; reason and effect not stated, so not shown to fail (unmeasured)
-- sources/repos/aisa-group__compaction.md: an optional compaction step keeps reasoning only for the most recent assistant turn by default and drops older reasoning from later prompts; its effect is not measured in the repo
+- bound: sources/repos/aisa-group__compaction.md: an optional compaction step keeps reasoning only for the most recent assistant turn by default and drops older reasoning from later prompts, the contrary practice; its effect is not measured, so not shown to fail (unmeasured)
 - sources/repos/allenai__sera-cli.md: the proxy re-wraps earlier assistant text in think tags, as in the model's training, when replaying history (unmeasured)
 
 ## History
@@ -22,3 +22,4 @@ When a reasoning model works over several turns, send its earlier reasoning back
 - 2026-11-17 f-b98: Self-HPO line marked as a contrary practice of unknown effect (verifier b98, log 14267): unmarked, it read as an instance; statement unchanged
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b112: refined with the sera-cli repo study; statement unchanged
+- 2026-11-17 f-b111: aisa-group compaction line marked as a contrary practice of unknown effect (verifier b111, log 15774): unmarked, it read as an instance, the defect f-b98 fixed for Self-HPO; statement unchanged

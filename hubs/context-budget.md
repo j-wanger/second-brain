@@ -7,11 +7,14 @@ status: agreed
 When everything the agent might need competes for a fixed context window, loading too much costs tokens and accuracy, and dropping too much loses state the work needs.
 
 ## Ideas
+- assemble-one-shot-prompt-by-part
 - bound-durable-records
 - calibrate-token-estimates-on-gated-content
 - compaction-carries-the-next-action
 - dont-prescribe-the-investigation
+- extension-placement-sets-its-reach
 - generation-unit-size-matters
+- injection-cap-depends-on-channel
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - learn-the-context-policy

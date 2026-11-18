@@ -40,7 +40,6 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker runs a code check on branch commit messages beside its model reviewers, flagging any that leak the agent session link or refer to the conversation (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: an opt-in session-bound identity lets a session act as agents it created without a registration token in the model-visible transcript (unmeasured)
 - sources/repos/GitGuardian__ggshield.md: on a blocked prompt the hook asks the agent to suppress the original prompt, which it would otherwise append to the block message, and censors matches in messages (unmeasured)
-- sources/repos/antfu__dev-container.md: dev-container brokers only tokens the agent passes along, as placeholders in the sandbox; values a process must hold stay inside, and brokering stops tokens leaving, not data, unless egress is allowlisted (unmeasured)
 - sources/repos/anthropics__claude-code-action.md: everything the agent posts to a public surface (comments, error details, turn logs) passes through vendor-agnostic credential redaction (unmeasured)
 - sources/repos/betterleaks__betterleaks.md: a secret scanner's model check sends the provider only an obfuscated candidate; context and paths stay in local filters (unmeasured)
 
@@ -100,3 +99,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b113: refined with the claude-code-action repository; statement unchanged
 - 2026-11-17 b116: handoff-from-public-messages-only (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b116: refined from the betterleaks repo note; statement unchanged
+- 2026-11-17 f-b113: dev-container repository line removed (verifier b113, log 15958): placeholder brokering and its token-not-data limit are already held as the credentials-held-by-proxy Sources line and the fixed-boundary-over-approvals bound; statement unchanged

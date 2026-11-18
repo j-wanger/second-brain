@@ -70,7 +70,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/OpenAgentEval__SWE-ABS.md: the SWE-ABS repo builds benchmark tests, generates mutation patches to challenge them and validates fixes with augmented tests, so test-passing patches are checked for abstract correctness
 - sources/repos/QoderAI__better-harness.md: warns that too-fine acceptance criteria lead AI-written tests to match skill text word by word, and that a regex assertion on source passes while the feature is broken (unmeasured)
 - sources/repos/Sunny4Coding__SWE-Mutation.md: the benchmark confronts model-written test suites with agent-made mutants of the golden solution instead of the golden solution alone, to judge them as verification oracles
-- sources/repos/allenai__signal-and-noise.md: an answer judge is given leniency rules (format ignored, broader entity accepted, any of several answers) with no measure of the wrong answers it then accepts (the case to avoid, unmeasured)
 - sources/repos/amazon-agi__BOBA-bench.md: BOBA-bench requires a hidden contract to accept any valid implementation of earlier requests and drops repositories whose tests need the human one, found by agent-prefix versus human-prefix counterfactuals
 - sources/repos/anthropics__skills.md: the skill-creator grader also critiques the evals: a pass on a trivially satisfied assertion creates false confidence, and an important outcome no assertion checks is flagged (unmeasured)
 - sources/repos/archiki__UTGenDebug.md: the evaluation script scores generated tests on attack rate (the input breaks the buggy code), output accuracy (the expected output is right) and their intersection (unmeasured in the repo)
@@ -292,3 +291,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b116: spec-only-tests-two-models (evidence+) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b116: raw-verifier-gate-blocked-correct-programs (evidence+) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b117: refined with the skeptic repo study; statement unchanged
+- 2026-11-17 f-b112: signal-and-noise line removed (verifier b112, log 15900): the note read one lenient judge prompt and cannot show its false accepts went unmeasured; a lenient judge is not an instance of measuring a checker on a panel; signed-off statement unchanged

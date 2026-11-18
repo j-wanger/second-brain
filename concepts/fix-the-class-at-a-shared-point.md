@@ -17,6 +17,7 @@ When one failure class recurs across many cases, fix it once at the shared point
 - notes/items/gh-bmad-code-org-bmad-method.md: one review prompt copied verbatim into three skills, and another in three drifting variants (the case to avoid, unmeasured)
 - notes/items/github-blog-open-source-git-highlights-from-git-2-54.md: ship one form of a guard, not two behind a version switch, which gives two paths to protect one file (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: the correction worker is told to remove each finding's failure mechanism, not only the reported line, because the next review matches findings by class (unmeasured)
+- sources/repos/anthropics__oncall-kit.md: a one-off miss is corrected in the thread; a repeated miss is fixed once in the playbook file every diagnosis passes through (unmeasured)
 
 ## History
 - 2026-11-16 b37: created from Node's test/common/tmpdir.js; no idea covered fixing a recurring class at a shared point
@@ -26,3 +27,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 - 2026-11-16 b63: ignore-stdin-at-the-launcher (technique) attached from Node issue 56537; statement unchanged
 - 2026-11-16 b66: refined with the Git 2.54 config-hooks study; statement unchanged
 - 2026-11-17 b97: refined with open-agent-harness; statement unchanged
+- 2026-11-17 f-b114: oncall-kit line moved here from lesson-states-the-class-not-the-case (verifier b114, log 16018); statement unchanged

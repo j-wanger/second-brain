@@ -233,3 +233,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b111: refined with the OpenEvolve repo study; statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 b118: second line from the AHE repo study; statement unchanged
+- 2026-11-17 f-b111: OpenEvolve line moved to a Sources line on protected-regions-in-evolved-text (verifier b111, log 15825): the marked-region technique it carries out is that evidence item; signed-off statement unchanged

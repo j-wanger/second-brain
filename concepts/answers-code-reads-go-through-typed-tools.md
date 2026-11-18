@@ -49,6 +49,8 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured; the case to avoid)
 - sources/repos/augmentcode__augment-swebench-agent.md: beside an explicit complete tool, the loop treats any turn with no tool call as task completion, so a plain-text reply ends the task (the case to avoid, unmeasured)
 - sources/repos/benomahony__testdesiderata.md: the model reviewer returns a typed schema, labels each issue with one of two fixed strings, and may return an empty list for acceptable tests (unmeasured)
+- bound: sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
+- bound: sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -133,3 +135,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b115: revalidate-schema-output-before-write (technique) attached from the uv repo study; statement unchanged
 - 2026-11-17 b115: refined with the Augment SWE-bench agent repo; statement unchanged
 - 2026-11-17 b116: refined from the testdesiderata repo note; statement unchanged
+- 2026-11-17 f-b114: both structure-gen lines marked bound (verifier b114, logs 16109 and 16115): a stated condition where strict formats may hurt, and schema-constrained decoding emptying the reason field, are limits of the typed approach, not support or the case to avoid; signed-off statement unchanged

@@ -2,7 +2,7 @@
 name: Cut each prompt part from the end that matters least
 kind: technique
 attached_to:
-  - {to: reading-is-a-stage, as: technique}
+  - {to: assemble-one-shot-prompt-by-part, as: technique}
 ---
 Give each prompt part a fixed token budget and cut it from its least useful end: the unfinished code from the left, keeping the cursor end, and retrieved context from the right, keeping the top-ranked snippets.
 
@@ -14,3 +14,4 @@ Give each prompt part a fixed token budget and cut it from its least useful end:
 - 2026-11-17 b109: created from the GrepRAG repo study
 - 2026-11-17 b113: Sources line from the Repoformer repository; statement unchanged
 - 2026-11-17 f-b109: moved from keep-loaded-context-small to reading-is-a-stage (verifier b109, log 15510): a one-shot completion prompt's per-part budget is not every-turn context; merge-overlapping-snippets from the same pipeline sits there
+- 2026-11-17 f-fix-b111: moved from reading-is-a-stage to the new idea assemble-one-shot-prompt-by-part (verifier fix-b111, log 16186): it also cuts the unfinished code, which is not retrieved material

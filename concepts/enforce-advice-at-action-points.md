@@ -95,6 +95,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/blader__taskmaster.md: a stop hook blocks unless the last message holds a session-scoped done token and returns the compliance prompt as the reason; the token is the agent's own claim (unmeasured)
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor prompt says a failure class that persists 2+ iterations after fixes at one level, such as prompt rules, should be rolled back and re-fixed at another, such as middleware or a tool (unmeasured)
 - sources/repos/clash-sh__clash.md: clash runs its conflict check as a pre-edit hook, and only where a runtime lacks hooks gives it as a rules-file instruction to run before editing; the README prefers the hook since nothing must be remembered (unmeasured)
+- sources/repos/anthropics__claude-quickstarts.md: after a lone click, type, key, scroll or wait call, the computer-use loop appends a reminder to batch actions; no firing cap shown (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -304,3 +305,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b116: continue-via-log-poll-without-stop-hook (technique) attached from the taskmaster repo note; statement unchanged
 - 2026-11-17 b118: refined with the AHE repo study; statement unchanged
 - 2026-11-17 b118: refined with the clash repo study; statement unchanged
+- 2026-11-17 f-b113: claude-quickstarts batch-tool reminder moved here from event-driven-capped-reminders (verifier b113, log 16005); statement unchanged
