@@ -73,6 +73,7 @@ Implementations
 - sources/repos/keyboardsamurai__mutagate.md: recovery advice names the exact wait to run, long enough for a full-budget run, after '+5 s' advice re-clipped a long run and the agent looped on it for 30 minutes (observed, unmeasured)
 - sources/repos/microsoft__AutoSaddler.md: when a tool's capability or signature changes, every agent-facing docstring and prompt it affects is updated in the same patch, and the rendered description is checked (unmeasured)
 - sources/repos/microsoft__lage.md: a skill has the agent write by hand the JSON file a CLI's interactive prompt would create, re-run the tool's own check to verify it, never invent a value, and ask the user before a major version (unmeasured)
+- sources/repos/mksglu__context-mode.md: every tool description follows WHEN, WHEN NOT, RETURNS and EXAMPLE sections, checked by a static test over every registered tool (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -148,3 +149,4 @@ Implementations
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
 - 2026-11-18 b140: Implementations line from the AutoSaddler repo study; statement unchanged
 - 2026-11-18 b141: refined with the lage repo study; statement unchanged
+- 2026-11-18 b142: refined with the context-mode repo study; statement unchanged

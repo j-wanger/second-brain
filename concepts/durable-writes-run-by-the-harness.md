@@ -20,6 +20,8 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - sources/repos/affaan-m__ECC.md: learning observation moved from a skill to hooks, since the authors say skills fire about 50-80% of the time on the model's judgment and hooks always fire (unmeasured)
 - sources/repos/OpenHands__extensions.md: when the agent conversation ends, the wrapper commits leftover changes and opens the PR if the agent did not; no commits posts the answer as an ambiguity report (unmeasured)
 - sources/repos/github__spec-kit.md: Spec Kit's mandatory extension hooks run only if the agent follows prompt text, so the prompt must say that emitting the hook block does not run it (the case to avoid, unmeasured)
+- sources/repos/microsoft__playwright-mcp.md: when the triage agent ends without its required issue comment, the publish job posts one naming why: setup failed, session failed or ran out of budget, or ended silently (unmeasured)
+
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first
 - 2026-11-17 b92: refined with the mcp_agent_mail_rust repo study; statement unchanged
@@ -32,3 +34,4 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 m-b135: trimmed after merging parallel lanes; same-round Letta Code and open-swe lines shortened for the 250-word cap; statement unchanged
+- 2026-11-18 b142: refined with the playwright-mcp repo study; statement unchanged

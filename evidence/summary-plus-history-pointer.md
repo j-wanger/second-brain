@@ -14,6 +14,7 @@ When a conversation is summarized, give the agent a pointer to the full chat his
 - sources/repos/NousResearch__hermes-agent.md: the summary ends with a footer naming the session search call over archived messages, and demoted tool outputs become one-line stubs with the same pointer
 - sources/repos/aisa-group__compaction.md: the full pre-compaction history is saved to a file and the summary ends with a hint to read it for missing details (unmeasured)
 - sources/repos/earendil-works__pi.md: history search and read tools after compaction; told not to guess
+- sources/repos/mksglu__context-mode.md: src/session/snapshot.ts; each section of the post-compaction resume snapshot is a summary plus a runnable search call into the full session store (unmeasured)
 
 ## History
 - 2026-11-16 b34: created from the Bugbot post
@@ -22,3 +23,4 @@ When a conversation is summarized, give the agent a pointer to the full chat his
 - 2026-11-17 b100: Sources line from the Hermes Agent repo study
 - 2026-11-17 b111: Sources line from the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b122: Sources line from the pi repo note
+- 2026-11-18 b142: Sources line from the context-mode repo study; statement unchanged

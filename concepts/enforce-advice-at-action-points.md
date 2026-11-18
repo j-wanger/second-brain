@@ -103,6 +103,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/eqtylab__cupcake.md: rules kept in agent instruction files become policies run before each action, using no context tokens; a block returns the reason so the agent can self-correct (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a post-edit hook runs the formatter on each edited Markdown file and ignores its exit status, so it fixes format at the action but never sends work back (unmeasured)
 - sources/repos/microsoft__AutoSaddler.md: a harness optimizer's steering skill puts tool-specific guidance in a targeted pre-tool-use reminder, keeping always-on prompt rules for broad behaviour (unmeasured)
+- sources/repos/microsoft__playwright.md: before writing its note, the triage agent is told to read the last paragraph against endings that make the run a failed one: a next step, a decision, a classification, a hypothesis; a prompt self-check, not code (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -327,3 +328,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b133: requirement-trace-gates-agent-changes (technique) attached from the OpenFastTrace repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-18 b140: Implementations line from the AutoSaddler repo study; statement unchanged
+- 2026-11-18 b142: refined with the Playwright repo study; statement unchanged

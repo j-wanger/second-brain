@@ -24,6 +24,7 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - notes/items/codeberg-org-mergiraf-mergiraf.md: a merge driver that resolves a conflict exits 0 and keeps its audit in a local cache neither reviewer nor CI sees, so its judgment never reaches review (the case to avoid, unmeasured)
 - notes/items/gh-winnin-farol.md: farol tells the approver of agent-written, agent-reviewed code what the change reaches and which files to read first; must-check items (findings, contract breaks, unread code) need their own confirmation (unmeasured)
 - sources/repos/OpenHands__extensions.md: each review ends with a LOW, MEDIUM or HIGH risk tier and HIGH blocks automatic merge and names the human expertise needed; a model, not code, assigns the tier (unmeasured)
+- sources/repos/mikolalysenko__instant-factory.md: in one agent factory CI capacity, not agent count, was the bottleneck: running agents more often only grew the queue of issues and PRs, since investigators outpace implementers and implementers outpace reviewers (unmeasured)
 
 ## History
 - 2026-11-16 b32: created from the Google SWE book ch. 22; no idea covered review load from cheap mass changes; anomaly-only-global-approver also attached here as technique
@@ -41,3 +42,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-17 b85: refined with farol; rank-review-by-static-reach (technique) attached; statement unchanged
 - 2026-11-17 f-b83: human-review-comments-beside-bot dropped (verifier b83, log 12731); statement unchanged
 - 2026-11-17 b101: refined with the OpenHands code-review skill; statement unchanged
+- 2026-11-18 b142: refined with the instant-factory repo; statement unchanged
