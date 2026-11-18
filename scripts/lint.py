@@ -43,7 +43,8 @@ for s, d in C.items():
     if words(d.statement) > 40: (warn if signed else err)(f, f'statement {words(d.statement)} words (cap 40)' + (' but signed off as is' if signed else '; cut words, keep the vocabulary'))
     if len(re.findall(r'[.!?](\s|$)', d.statement)) > 2: (warn if signed else err)(f, 'statement has more than 2 sentences' + (' but signed off as is' if signed else ''))
     if re.search(PERSON_WORDS, d.statement, re.I): err(f, 'statement uses "we/our/us"; state it for anyone')
-    if d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250; Implementations lines past the first 8 are not counted); shorten your own new text, never rewrite other sources\' lines')
+    if d.body_words > 250 and 'cap_exempt' in d.fm: W.append(f'{f}: over cap ({d.body_words}/250), exempt: {d.fm["cap_exempt"]}')
+    elif d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250; Implementations lines past the first 8 are not counted); shorten your own new text, never rewrite other sources\' lines')
     p = fm.get('parent')
     if p:
         if p not in live: err(f, f'parent "{p}" is not a live concept')
@@ -81,7 +82,8 @@ for s, d in V.items():
         if a.get('to') not in live: err(f, f'attached to "{a.get("to")}" which is not a live concept')
         if a.get('as') not in ATTACH_AS: err(f, f'attached as "{a.get("as")}" not in {sorted(ATTACH_AS)}')
     if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
-    if d.body_words > 150: err(f, f'body {d.body_words} words excluding History (cap 150; Sources lines past the first 6 are not counted)')
+    if d.body_words > 150 and 'cap_exempt' in d.fm: W.append(f'{f}: over cap ({d.body_words}/150), exempt: {d.fm["cap_exempt"]}')
+    elif d.body_words > 150: err(f, f'body {d.body_words} words excluding History (cap 150; Sources lines past the first 6 are not counted)')
     if not d.sources(): err(f, 'no source line')
     if re.search(PROJECT_WORDS, d.text): err(f, 'project or person name in brain layer')
     if s in live: err(f, f'slug "{s}" exists both as concept and evidence')
@@ -191,6 +193,10 @@ if '--agent' in args:
         if path.startswith(('review/verify-', 'extract/')): continue  # written by a verifier or extractors running alongside
         if not re.match(r'(concepts/|evidence/|hubs/proposed/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|review/rewording-proposals\.jsonl$)', path): err(path, 'outside the paths an ingest agent may write')
 
+# cap_exempt is set on main only, when restoring other sources' lines verbatim cannot fit; an agent may not add it
+if '--agent' in args:
+    for path in subprocess.run(['git', 'diff', '-U0', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split('\n'):
+        if path.startswith('+cap_exempt'): err('concepts/evidence', 'cap_exempt is set on main only; shorten your own new text instead')
 for w in W: print('WARN ', w)
 for e in E: print('ERROR', e)
 print(f'lint: {len(E)} errors, {len(W)} warnings, {len(live)} live ideas, {len(evid)} evidence items, {len(H)} hubs')

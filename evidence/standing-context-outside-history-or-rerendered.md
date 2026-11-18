@@ -1,4 +1,5 @@
 ---
+cap_exempt: "2026-11-18 set on main: other sources' lines restored verbatim (verifier m-b135) cannot fit the cap"
 name: Inject standing context outside history, or re-render it at each loss point
 kind: technique
 attached_to:
