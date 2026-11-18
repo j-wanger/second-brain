@@ -19,6 +19,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - keep-loaded-context-small
 - knowledge-moves-between-layers
 - learn-the-context-policy
+- one-fullness-measure-for-context-actions
 - one-unit-per-fresh-session
 - persist-state-before-context-loss
 - pull-status-not-pushed-nudges
@@ -33,6 +34,7 @@ When everything the agent might need competes for a fixed context window, loadin
 
 ## Also relevant
 - consolidate-tools-by-task
+- model-history-changed-only-where-content-enters
 - reading-is-a-stage
 - record-why-each-instruction-exists
 - represent-prompt-data-for-the-model

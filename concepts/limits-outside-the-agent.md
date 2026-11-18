@@ -65,6 +65,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/blader__taskmaster.md: the stop guard's block cap defaults to 0, unlimited, and subagents are skipped by guessing that transcripts under 20 lines are subagents (the case to avoid)
 - sources/repos/aisa-group__compaction.md: at the last allowed step the harness disables tools and demands a text summary of work done, remaining tasks and next steps (unmeasured)
 - sources/repos/dagoSte__squadra.md: review and build budgets are fixed before each cycle (3 plan reads, 1 build plus 2 fixes, 2 code reads), and only the owner extends them (unmeasured)
+- sources/repos/enes-alatas__spool.md: an agent sets its own next wake with a reply trailer such as [next-wake: 45m], parsed from the last 5 lines and clamped to an operator-set range (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -191,3 +192,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 f-b117: blocked-status-as-routing-signal dropped (verifier b117); statement unchanged
 - 2026-11-17 f-b118: SWE-Effi blog futility-detection line removed (verifier b118: the counted arxiv 2509.09853 line already holds the same proposal); statement unchanged
+- 2026-11-17 b123: Implementations line from the spool repo study

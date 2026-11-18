@@ -1,0 +1,21 @@
+---
+name: Change content only where it enters the agent's state
+aliases: [honest ledger, never rewrite what the model saw]
+kind: principle
+parent: null
+hubs:
+  - {hub: derived-memory-drifts, role: primary}
+  - {hub: context-budget, role: also}
+relations:
+  - {to: stable-prefix-for-cache, type: overlaps, why: "shared: earlier messages are not edited in place; differs: that one keeps the prefix stable for the cache, this one keeps the agent's record of what happened true"}
+  - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: incoming text is handled by where it came from; differs: this one says to clean incoming text once at entry and never edit the model's own words"}
+---
+Clean or shrink content where it enters the agent's state, never afterwards: do not trim, dedupe or re-render history the model saw, or edit what it wrote, to save cost. A record that must degrade is logged, not silently changed.
+
+## Implementations
+- sources/repos/eous__turnstone-memory.md: the honest-ledger rule: replay what happened, fabricate an acknowledgment if needed but never an outcome, and transform only new uploads, keeping stored images intact (unmeasured)
+- sources/repos/eous__turnstone-memory.md: at trust boundaries only incoming text (tool results, attachments, other participants) is cleaned; assistant turns, reasoning and tool-call arguments stay as written, and the compaction summarizer's output is saved as written (unmeasured)
+
+## History
+- 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered keeping the model's view of its own history unaltered for its own sake
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study

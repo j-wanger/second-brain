@@ -63,6 +63,9 @@ Implementations
 - sources/repos/commit-0__commit0.md: the prompt tells the model its edits apply by search/replace and that changing stub whitespace scores 0, making the model carry the edit tool's exact-match demand (unmeasured)
 - sources/repos/dagger__container-use.md: tool results tell the agent to warn the user that uncommitted host changes are excluded, not to switch environments without permission, and that background processes ignore later file changes (unmeasured)
 - sources/repos/dagger__container-use.md: in single-session mode tools drop the environment-id argument, and a second create fails with an error naming the open and allow_replace options (unmeasured)
+- sources/repos/entireio__pgr.md: a code-search tool server is built on the claim that faster search is not enough; what matters is whether a result helps the model choose a better next action (unmeasured)
+- sources/repos/eous__turnstone-memory.md: an error about an unavailable model says why and suggests retrying only if retryable, never another model, since a model told to switch does so at once, often to a pricier one (unmeasured)
+- sources/repos/eslint__rewrite.md: a one-tool lint server drops schema field descriptions because one client errors on them, so path guidance (absolute, OS-native) moves into the tool description text (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -125,3 +128,6 @@ Implementations
 - 2026-11-17 b120: read-only-wording-disabled-channel (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b121: two Implementations lines from the container-use repo study; statement unchanged
 - 2026-11-17 b121: (second line) single-session environment and its error text
+- 2026-11-17 b123: Implementations line from the pgr repo study
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b123: Implementations line from the eslint rewrite repo study

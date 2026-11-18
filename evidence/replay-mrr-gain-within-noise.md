@@ -8,6 +8,8 @@ In offline replay of recorded agent queries, ranked search raised first-search M
 
 ## Sources
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: pgr offline replay with paired confidence intervals; label taken from the baseline agent's later reads
+- sources/repos/entireio__pgr.md: offline replay of 50 first queries, Hit@1 26.0% to 34.0% with CI crossing zero; relevance labels are the files the baseline agent opened
 
 ## History
 - 2026-11-16 b31: created from Entire's agentic-search post
+- 2026-11-17 b123: Sources line from the pgr repo study

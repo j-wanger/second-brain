@@ -8,6 +8,8 @@ Place each fact on the lowest level that still reaches the agent in time: the sk
 
 ## Sources
 - notes/items/gh-nicobailon-skill-diet.md: skills/skill-diet/SKILL.md; unmeasured
+- sources/repos/eous__turnstone-memory.md: a fact only some sessions need, such as the working directory, goes in the descriptions of the tools that use it, not the system prompt, so it follows the tool set
 
 ## History
 - 2026-11-16 b37: created from skill-diet
+- 2026-11-17 b123: Sources line from the turnstone-memory repo study

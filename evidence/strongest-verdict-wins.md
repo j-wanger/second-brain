@@ -13,6 +13,7 @@ Evaluate every guard, then pick one verdict by strict priority (halt, deny, bloc
 - notes/items/gh-javierbrea-eslint-plugin-boundaries.md: the plugin lets the last matching policy decide, with disallow over allow per policy; a policy list an agent writes could flip a verdict by order alone (the case to avoid)
 - notes/items/learn-chatgpt-com-docs-agent-configuration-rules.md: Codex command rules: when several match, the strictest wins, forbidden then prompt then allow
 - notes/items/learn-chatgpt-com-docs-hooks.md: in Codex any deny wins across concurrent hooks, but competing rewrites resolve by nondeterministic completion order (the case to avoid for rewrites)
+- sources/repos/eqtylab__cupcake.md: synthesis/mod.rs (halt over deny or block over ask over modify over allow; modifications deep-merged, highest priority wins a key); global policies run first and a global block ends evaluation
 
 ## History
 - 2026-11-16 b36: created from Cupcake
@@ -24,3 +25,4 @@ Evaluate every guard, then pick one verdict by strict priority (halt, deny, bloc
 - 2026-11-17 b85: Sources line from the Codex hooks study
 - 2026-11-17 m-b83: union-merge repair: lanes' lines restored to base-then-appended order and this round's own new line shortened to fit the cap; no source dropped; statement unchanged
 - 2026-11-17 f-m-b83: b85's Codex hooks line gets back 'for rewrites' in its tag, 'input' cut to fit the cap (verifier m-b83, log 13077): without it '(the case to avoid)' could read as covering deny-wins, which this item recommends
+- 2026-11-17 b123: Sources line from the cupcake repo study

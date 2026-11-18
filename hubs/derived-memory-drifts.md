@@ -12,6 +12,7 @@ When memory holds notes, summaries or rewrites in place of the record they came 
 - derive-from-raw-not-prior-summaries
 - derived-knowledge-checkable-against-origin
 - hand-notes-hold-what-rarely-changes
+- model-history-changed-only-where-content-enters
 - note-what-the-record-lacks
 - raw-value-summary-key
 

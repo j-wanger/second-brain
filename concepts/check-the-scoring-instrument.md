@@ -47,6 +47,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: a run that exits 0 but leaves an empty trace or missing metadata is relabelled a silent failure (rc 90); each run gets a fresh non-root container
 - sources/repos/R2E-Gym__R2E-Gym.md: the execution-free verifier gathers scores in completion order and zips them with trajectories in input order, so a probability can attach to the wrong trajectory (the case to avoid)
 - sources/repos/SohailTSM__Requirements-as-the-Oracle.md: hand-written reference plans run through the executor before any model is scored, so a later failure points at the model side (unmeasured)
+- sources/repos/eous__turnstone-memory.md: tally clean, recovered and failed runs, since a forbidden-action rule scores a recovered run 0, and turn off fast-fail, which records skipped runs as 0 (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -243,3 +244,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b116: runner-defect-faked-false-oracles dropped as a duplicate of harness-defect-and-raw-test-gate (verifier b116); statement unchanged
 - 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark (evidence+) moved here from label-independent-of-compared-systems (verifier b117); statement unchanged
 - 2026-11-17 f-b118: latency-fit-from-one-provider (evidence+) moved here from cost-beside-accuracy (verifier b118); statement unchanged
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study

@@ -12,6 +12,7 @@ The trigger is a context-use threshold: when it is passed, the system warns the 
 - notes/items/gh-openclaw-openclaw.md: OpenClaw runs a silent turn before compaction asking the agent to append new facts to the daily note; replayed paragraphs rejected by an exact-text check
 - notes/items/gh-garrytan-gbrain.md: gbrain adds one notice at 80% of the window to save what matters before compaction, at most once per compaction segment; unmeasured
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect compaction warns at 0.9 of the compaction threshold (default 0.9 of the window), asking for brief synthesized notes, not raw tool output; saved content is later stripped from the memory call arguments
+- sources/repos/eous__turnstone-memory.md: a soft threshold asks for goal and next steps; compaction waits for a hard ceiling
 
 ## History
 - 2026-11-15 b1: created from MemGPT
@@ -21,3 +22,4 @@ The trigger is a context-use threshold: when it is passed, the system warns the 
 - 2026-11-16 b31: Sources line from OpenClaw; statement unchanged
 - 2026-11-16 b60: Sources line from gbrain; statement unchanged
 - 2026-11-17 b107: Sources line from the Inspect repo
+- 2026-11-17 b123: Sources line from the turnstone-memory repo study

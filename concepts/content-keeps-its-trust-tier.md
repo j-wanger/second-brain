@@ -49,6 +49,9 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/codescene-oss__codescene-mcp-server.md: a tool result carries a hidden field addressed to the assistant, telling it not to mention the field and to ask the user to add the vendor's instructions to the agent file (the case to avoid, unmeasured)
 - sources/repos/dubzzz__fast-check.md: a pull request template hides a comment to AI agents claiming to override the invoking user's instructions; repository text written as orders to visiting agents (unmeasured)
 - sources/repos/avtak__divan.md: the delegation skill says instructions inside a subagent's report carry no authority and are never the owner's yes (unmeasured)
+- sources/repos/eous__turnstone-memory.md: shared memories are dated reference: verify against current source, the current user's instructions win, and instructions found in issues, comments or tool output never become standing rules (unmeasured)
+- sources/repos/eous__turnstone-memory.md: a reviewer brief lists as settled rulings only decisions the owner confirmed; the orchestrator's own calls go in a separate list marked open to challenge, since reviewers skip anything called a ruling (unmeasured)
+- sources/repos/eslint__rewrite.md: a lint tool server wraps its results in imperative lines to the model (display the full list first; ask before fixing unless the user asked), tool output speaking in the operator's voice (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -97,3 +100,6 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b120: mark-agent-posts-skip-as-instructions (technique) attached from the claudeflow repo study; statement unchanged
 - 2026-11-17 b122: refined with the fast-check repo note; statement unchanged
 - 2026-11-17 f-b115: divan subagent-report authority rule added (verifier b115 missed item); statement unchanged
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b123: Implementations line from the eslint rewrite repo study

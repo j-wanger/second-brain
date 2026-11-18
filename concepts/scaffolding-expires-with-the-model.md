@@ -51,6 +51,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's eval runs each skill against the bare model and a minimal version, three runs per case as the floor; a skill the bare model matches is retired, and the baseline is repeated each model release (unmeasured)
 - sources/repos/cyrusagents__cyrus.md: the repo study confirms a classifier-routed procedure pipeline was replaced by skills found at runtime, with a stop hook keeping the one hard requirement, a PR (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-audit.md: CAPS emphasis was an aid older, less steerable models needed; on current steerable models it over-applies, causing over-triggering and rigidity, and leftover hedges such as "try to" are read literally as permission to under-deliver (unmeasured)
+- sources/repos/eous__turnstone-memory.md: delegation briefs are set by executor model: the strongest get the problem, constraints and failure modes and design themselves; a weaker model gets exact code (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -120,3 +121,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
 - 2026-11-17 f-fix-b115: prompt-audit line keeps the second direction, leftover hedges read as permission to under-deliver (verifier fix-b115, log 16626); statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-fix prompt-audit line the union merge restored removed; the f-fix-b115 version with leftover hedges stays; statement unchanged
+- 2026-11-17 b123: Implementations line from the turnstone-memory repo study

@@ -13,6 +13,7 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - notes/items/gh-caoshiyi-eat.md: EAT swaps a persistent supervisor session for a fresh one after an expensive turn, with a handover note to read the last three iterations from disk
 - notes/items/gh-parcadei-continuous-claude.md: sessions end often instead of compacting: state is saved to files, the context cleared, and the session restarted with that state reloaded (unmeasured)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN comment: a fresh session with a handoff document beats long context (unmeasured)
+- sources/repos/enes-alatas__spool.md: rotation well before the context wall, with a self-written handoff note (rationale asserted)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post
@@ -21,3 +22,4 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - 2026-11-16 b53: Sources line from EAT
 - 2026-11-16 b60: Sources line from Continuous Claude; statement unchanged
 - 2026-11-17 b73: Sources line from the "why are coding agents so dumb" post
+- 2026-11-17 b123: Sources line from the spool repo study
