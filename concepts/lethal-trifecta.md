@@ -35,6 +35,7 @@ An agent that can read private data, reads content an attacker can influence, an
 - sources/repos/GitGuardian__ggshield.md: ggshield scans MCP and unrecognised tool arguments before the call, since they may carry secrets to external servers, and lets a policy service block MCP calls (fails open, unmeasured)
 - sources/repos/NVIDIA__OpenShell.md: OpenShell's RFC 0009 adds egress content middleware that inspects, redacts or blocks request bodies after the destination is allowed, since an allowed connection can carry any payload (unmeasured)
 - sources/repos/OpenHands__extensions.md: an agent driven by public issues gets only named secrets, each placed only in the environment of a command that names it, since whoever writes the issue writes the prompt (unmeasured)
+- sources/repos/agentclientprotocol__agent-client-protocol.md: the protocol's security rules treat tool and file results as data and ask agents to request permission before sending data off the machine after reading untrusted content (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -62,3 +63,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-17 b94: refined with the ggshield AI-hook repo note; statement unchanged
 - 2026-11-17 b100: refined with the OpenShell repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands issue-to-PR skill; statement unchanged
+- 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged

@@ -39,6 +39,7 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - sources/repos/KangsanKim07__MemoryTransferLearning.md: with no ground truth, runs are labelled success or failure for memory writing by a strict model judge told to distrust agent claims and default to FAIL when unsure (unmeasured)
 - sources/repos/LeapLabTHU__Absolute-Zero-Reasoner.md: Absolute Zero Reasoner, one model proposes and solves code tasks; a Python executor validates the tasks and checks the solutions, with no curated data
 - sources/repos/YiboWANG214__ProjectTest.md: ProjectTest runs the generated tests under coverage and sends the raw test output back in the same conversation for one fix round, asking for the whole fixed test file (unmeasured in the repo)
+- sources/repos/agentsmd__agents.md.md: listing tests and lint in the instruction file has the agent run them and fix failures before finishing (spec claim, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion; widened with AWM from revising to learning across runs (bad labels corrupt stored lessons); further evidence from Dynamic Cheatsheet, the memory-management study (cleanest: four agents) and SWE-Bench-CL (weak)
@@ -97,3 +98,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-17 f-b98: self-play-gain-grew-with-model-size detached (verifier b98, log 14196): every arm had the executor; statement unchanged
 - 2026-11-17 f-b99: visible-fixes-mostly-after-pushback dropped (verifier b99, log 14418): sample selected by pushback; signed-off statement unchanged
 - 2026-11-17 b108: Implementations line from the ProjectTest repo
+- 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged

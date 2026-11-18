@@ -27,6 +27,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - bound: sources/repos/QoderAI__better-harness.md: a high configured tool or server count is inventory, not a finding; a large catalog can be healthy when the host loads tools lazily, so remedies follow only demonstrated pressure (unmeasured)
 - sources/repos/R-Suresh__ToolChoiceConfusion.md: names tool choice confusion, causally unnecessary tools distracting an agent; the README claims a larger menu can raise wrong-tool calls, premature actions and tokens (unmeasured; the repo's own tables show premature calls near zero in every arm)
 - sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
+- sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: 50+ tool-server tools burn context and confuse agents (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -45,3 +46,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 b103: refined with the ToolChoiceConfusion repo; tool-menu-hurt-weak-model-not-strong attached as evidence+ and evidence-; statement 'Overlapping tools distract the agent' softened to 'can distract', since the stronger model kept full success with all 100 tools
 - 2026-11-17 b105: refined with the LibraryDesignBench repo study; statement unchanged
 - 2026-11-17 f-b103: ToolChoiceConfusion line marked as the README's unmeasured claim (verifier b103, log 14857): the repo's tables show premature calls near zero in every arm
+- 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged

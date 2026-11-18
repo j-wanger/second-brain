@@ -18,6 +18,7 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - notes/items/arxiv-org-abs-2406-11695.md: MIPRO scores trials on minibatches; every 5 trials the best mean gets one full evaluation, and only fully evaluated programs can win
 - sources/repos/Tencent__SkillHone.md: the repo study: a candidate must gain at least 0.02 on probe before pr_val is spent, pr_val may regress at most 0.02, and optimize never reads test
 - sources/repos/TianyuCodings__JevHarness.md: the repo study: GEPA with an instance frontier, strict_improvement acceptance on the shared parent and child batch, and full validation of accepted candidates
+- sources/repos/algorithmicsuperintelligence__openevolve.md: the repo study: cascade evaluation stops scoring a candidate at the first stage threshold it misses (defaults 0.5, 0.75, 0.9)
 
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine
@@ -33,3 +34,4 @@ Run each new candidate on a few tasks first; only those above a bar go on to a l
 - 2026-11-16 b55: Sources line added, from the MIPRO paper note
 - 2026-11-17 b106: Sources line from the SkillHone repo study; statement unchanged
 - 2026-11-17 b106: Sources line from the JevHarness repo study; statement unchanged
+- 2026-11-17 b111: Sources line from the OpenEvolve repo study; statement unchanged

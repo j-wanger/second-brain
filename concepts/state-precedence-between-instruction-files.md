@@ -22,6 +22,8 @@ When several instruction files load into one context, state which wins on a conf
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: memory consolidation lets the checked-in instruction file win over a conflicting memory and flags a newer contradicting memory for the user instead of editing the file; 'the user corrected me' does not prove recency (unmeasured)
 - sources/repos/WenJing95__stale-docs-data.md: the paper's data repo holds the 39-token user-level sentence (follow the existing code when docs disagree, report each inconsistency) and the per-run results behind it
 - sources/repos/aerovato__operator-memory.md: setup merges existing AGENTS.md or CLAUDE.md into the one always-injected file and suggests removing the originals to avoid competing sources of truth (unmeasured)
+- sources/repos/agentsmd__agents.md.md: the convention states precedence: the instruction file nearest the edited file wins, and explicit user chat prompts override every file; one repository held 88 nested files (unmeasured)
+- sources/repos/aisa-group__compaction.md: only the first project-level instruction file found walking up loads, not every ancestor's; nearer files above a file the agent reads attach once per message (unmeasured)
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -38,3 +40,5 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b108: Implementations line from the stale-docs data repo
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged
+- 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged

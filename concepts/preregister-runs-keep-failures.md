@@ -40,6 +40,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/Qijia-He__agent-budget-control.md: execution verdicts give a crashed sandbox subprocess its own infra_error label, retried or dropped rather than counted against the model (unmeasured)
 - sources/repos/RealLcz__MGM.md: the README shows one evolved node at 210 / 225 on Polyglot without saying which node, model or run, how it was chosen, or any baseline (the case to avoid)
 - sources/repos/THU-Agent__continual-harness-evolution.md: a harness candidate gets a score only when every declared task by attempt has one terminal artifact, so missing or cancelled trials cannot be dropped (unmeasured)
+- sources/repos/akitaonrails__ai-memory.md: before a release-candidate run, write down the question, the slices that matter and the expected direction, then judge against measured run-to-run noise, not a percentage threshold
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -113,3 +114,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b102: refined with the agent-budget-control repo; statement unchanged
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
 - 2026-11-17 f-b106: refined with the continual-harness-evolution completeness rule, moved from validity-gate-before-scoring (verifier b106, log 15121); signed-off statement unchanged
+- 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
