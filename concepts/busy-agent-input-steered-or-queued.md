@@ -17,6 +17,7 @@ Input sent to an agent while it works is either steered into the running turn at
 - sources/repos/cyrusagents__cyrus.md: when a steer-only backend rejects a mid-turn comment because the turn just ended, the comment falls back to a fresh resume turn instead of being dropped (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: follow-ups and event notes wait in a thread inbox read before each model call; they stay owed until the run confirms the call went ahead, so a run that ends first leaves them for the next (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: an explicit mention interrupts the current run, while untagged follow-ups and automation notifications enqueue behind it (unmeasured)
+- sources/repos/omnara-ai__omnara.md: input to a busy agent is queued for new work or steered in at the next model call ahead of queued input; at most 50 pending, with subagent and process notices exempt (unmeasured)
 
 ## History
 - 2026-11-17 f-b97: created (verifier b97, log 14120): steering input into the running turn is what deliver-messages-when-agent-idle forbids, so steer-or-queue-never-drop could not be its technique; new idea under work-split-across-agents with a contrasts relation
@@ -25,3 +26,4 @@ Input sent to an agent while it works is either steered into the running turn at
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (inbox); statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (urgency routing); statement unchanged
+- 2026-11-18 b145: refined with the Omnara repo study; statement unchanged

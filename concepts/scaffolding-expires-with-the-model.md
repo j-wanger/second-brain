@@ -54,6 +54,7 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/eous__turnstone-memory.md: delegation briefs are set by executor model: the strongest get the problem, constraints and failure modes and design themselves; a weaker model gets exact code (unmeasured)
 - sources/repos/jennyzzt__dgm.md: the self-improvement meta-prompt says not to hard-wire tool use into the agent's flow, since the model picks common tools itself; only niche tools need explicit prompt instructions (unmeasured)
 - sources/repos/langchain-ai__deepagents.md: a per-model profile retries a tool-free turn cut off at the output cap once, with reasoning off and a forced tool call, scoped to the one provider where the stall was measured (unmeasured)
+- sources/repos/nus-apr__auto-code-rover.md: a stop-searching note is appended to the retrieval prompt only for Llama models, with a code comment naming the failure it answers (they keep calling search) (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from "Seeing like an agent"; no hub's problem fits (closest context-budget); proposal scaffolding-outlives-its-model
@@ -129,3 +130,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
 - 2026-11-18 f-b133: jameskomo__config-drift-checker line removed (verifier b133, log 18345): the repo-study line restates the instance this idea already holds from the same repository's earlier note (drop the model-default rule, keep its grader as a tripwire)
+- 2026-11-18 b145: refined with the AutoCodeRover repo study; statement unchanged

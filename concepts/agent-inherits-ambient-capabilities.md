@@ -26,6 +26,7 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a reviewer process runs from a private root with HOME, XDG and TMP redirected, never the checkout as working directory, authorized by a content-addressed manifest of exact runs; called not a sandbox (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: client tools run over the agent connection already authorized, since a separate listener or subprocess adds a communication path and makes isolation harder (unmeasured)
 - sources/repos/cyrusagents__cyrus.md: the changelog says subprocess credentials are scrubbed, but the session code overlays the full parent environment with the scrub flag off (the case to avoid, unmeasured)
+- sources/repos/omnara-ai__omnara.md: a subagent's config is copied from its parent with Git credentials, integration tools and interaction handlers removed, and spawning removed at the depth limit (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from the HN thread on a desktop agent forwarding the SSH agent; no idea covered capabilities inherited with no visible value
@@ -43,3 +44,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
 - 2026-11-17 f-b121: Cyrus env-scrub line moved here from keep-private-values-out-of-context (verifier b121, log 16851), marked the case to avoid; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16984): Gondolin repo line removed; the idea already holds Gondolin's tools-in-VM extension from the earlier note; statement unchanged
+- 2026-11-18 b145: refined with the Omnara repo study; statement unchanged

@@ -11,6 +11,7 @@ When a model call does work that code, or idle time before the question, could d
 - alternate-comparable-models-per-step
 - answers-code-reads-go-through-typed-tools
 - better-contract-over-more-reasoning
+- cheapen-mechanics-not-judgment
 - code-structure-sets-agent-cost
 - cost-penalty-within-reward-tier
 - coverage-then-selection

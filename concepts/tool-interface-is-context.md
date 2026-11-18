@@ -74,6 +74,7 @@ Implementations
 - sources/repos/microsoft__AutoSaddler.md: when a tool's capability or signature changes, every agent-facing docstring and prompt it affects is updated in the same patch, and the rendered description is checked (unmeasured)
 - sources/repos/microsoft__lage.md: a skill has the agent write by hand the JSON file a CLI's interactive prompt would create, re-run the tool's own check to verify it, never invent a value, and ask the user before a major version (unmeasured)
 - sources/repos/mksglu__context-mode.md: every tool description follows WHEN, WHEN NOT, RETURNS and EXAMPLE sections, checked by a static test over every registered tool (unmeasured)
+- sources/repos/omnara-ai__omnara.md: system-prompt guidance is assembled only for the tools present, such as the run_command note that a still-running command messages the agent when it ends, so do not poll (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -150,3 +151,4 @@ Implementations
 - 2026-11-18 b140: Implementations line from the AutoSaddler repo study; statement unchanged
 - 2026-11-18 b141: refined with the lage repo study; statement unchanged
 - 2026-11-18 b142: refined with the context-mode repo study; statement unchanged
+- 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
