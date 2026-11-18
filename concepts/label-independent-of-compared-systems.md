@@ -33,6 +33,7 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2609-00081.md: CAT grows its ground truth by pooling the confirmed reports of several strong models, systems of the kind the benchmark then ranks, until no new bug appears (the case to avoid)
 - sources/repos/DeusData__codebase-memory-mcp.md: an eval plan authors two question sets grep-first (never via the graph tool under test), two graph-first, and labels one set openly as graph-favouring (unmeasured)
 - sources/repos/anthropics__skills.md: eval-audit.md: gold taken from one model's outputs rewards imitating that model, worst in a migration, where it makes the incumbent look best by construction (unmeasured)
+- sources/repos/withmartian__code-review-benchmark.md: the methodology proposes over-generating candidate bugs with models and filtering them with humans or calibrated judges, since a human-written gold set caps recall at human performance; recognition is easier than generation (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -71,3 +72,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-18 b152: overlaps relation from own-benchmark-errors-flatter (created from the Reticle repo study); statement unchanged
 - 2026-11-18 b152: refined with the ReviewBench repo study; statement unchanged
 - 2026-11-18 f-b152: verifier b152 (log 20324): the same repository's same claim is already cited on this item: the ReviewBench post note already records the agent-dependent augmented-recall denominator; review-bench__ReviewBench line removed; statement unchanged
+- 2026-11-18 b163: refined with a second code-review-benchmark (withmartian) repo study; statement unchanged

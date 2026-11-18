@@ -59,6 +59,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - sources/repos/narumiruna__pi-extensions.md: a research note: worktrees isolate file mutations, not stale premises; reject or quarantine worker results whose base, dependencies or evidence changed and run acceptance checks on the assembled tree, since a clean merge is not semantic compatibility (unmeasured)
 - sources/repos/parcadei__Continuous-Claude-v3.md: every parallel implementer's prompt carries a type-ownership map, a search-before-create step and a type-check command it must pass before claiming done (unmeasured)
 - sources/repos/rm206__ParallACT_data_and_code.md: the grader scores contradictory pairs on the combined code against both agents' fail-to-pass tests together, since each patch can pass alone yet conflict when combined
+- sources/repos/wilsonzlin__fastrender.md: a generated capability backlog tells parallel agents to spread breadth-first across subsystems rather than pile onto one hotspot file, and says it is not a coordination mechanism (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -121,3 +122,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the ParallACT repo study; statement unchanged
+- 2026-11-18 b163: refined with the FastRender repo study; statement unchanged

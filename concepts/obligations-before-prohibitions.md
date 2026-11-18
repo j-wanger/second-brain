@@ -35,6 +35,7 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - sources/repos/microsoft__Loopsbench.md: a trial counts as resolved only if at least one test passed and none failed, so a run whose output parses to only a summary line is unresolved (unmeasured)
 - sources/repos/pepealonso95__TDAD.md: TDAD's paper proposes a net score, resolution minus alpha times regression with alpha above 1, since a fix that breaks other tests can be worth less than none (unmeasured)
 - sources/repos/vitest-dev__vitest.md: a test-writing subagent must assert whole output with inline snapshots, not toContain, and check the test tree, since substring checks miss extra output and silently skipped tests (unmeasured)
+- sources/repos/wilsonzlin__fastrender.md: agents are told budgets are boundaries, not a strategy: never meet a time budget by skipping work or degrading output, and 'looks better' without artifacts is not evidence (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from the always-on agents survey
@@ -78,3 +79,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-18 b140: Implementations line from the LoopsBench repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
+- 2026-11-18 b163: refined with the FastRender repo study; statement unchanged

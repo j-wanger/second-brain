@@ -29,6 +29,7 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - sources/repos/automazeio__ccpm.md: the next-task script's comment says tasks whose dependencies are closed are ready, while its code readies only tasks with no dependencies: the hand-written comment lags the code (the case to avoid, unmeasured)
 - sources/repos/continuedev__continue.md: a pull-request check updates AGENTS.md files with each code change, leaf first, placing each fact at the shallowest node covering all relevant code without repeating children (unmeasured)
 - sources/repos/dotnet__arcade.md: an AGENTS.md states that builds and tests may take 90+ minutes and gives explicit timeout values, and tells agents to trust it before searching (unmeasured)
+- sources/repos/wilsonzlin__fastrender.md: a per-page progress scoreboard (status, stage timings, hotspot, last good commit) is written by tooling and committed; agents are told never to hand-author it (unmeasured)
 
 ## History
 - 2026-11-16 b5: created from matklad's ARCHITECTURE.md as a child of note-what-the-record-lacks; adds rate of change as the test for what a hand note may hold
@@ -55,3 +56,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-17 b122: refined with the dotnet arcade repo note; statement unchanged
 - 2026-11-17 f-b115: CCPM next-task comment line removed (verifier b115: the source shows the script wrong, not the comment lagging the code; f-b73 already dropped that observation); statement unchanged
 - 2026-11-18 b156: skill-doc-drifted-from-code (evidence+) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b163: refined with the FastRender repo study; statement unchanged

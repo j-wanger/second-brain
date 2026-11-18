@@ -33,6 +33,7 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - sources/repos/fallow-rs__fallow.md: review agents get disjoint scopes, and approval votes do not outweigh a demonstrated defect (unmeasured)
 - sources/repos/hamelsmu__claude-review-loop.md: a different model fans out up to 4 parallel review sub-agents chosen by project type, then one consolidator deduplicates their findings into one severity-ordered file (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: debate panels moved to one model by default since the slowest model sets each round's pace, keeping a cross-family one-shot review of the final file for shared blind spots (unmeasured)
+- bound: sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: ARIS argues two model families capture most of the gain and more reviewers add cost and coordination with diminishing returns (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -66,3 +67,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 b133: complementary-reviewers-union (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
+- 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged

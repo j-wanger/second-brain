@@ -79,6 +79,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/thedotmack__claude-mem.md: a restarted observer generation gets the session-start memory block, told it is what it already recorded, not to re-record it nor read its absence as work not done (unmeasured)
 - sources/repos/trailofbits__claude-code-config.md: README: path-scoped rules return after compaction only on the next matching read, so unconditional rules go in the always-loaded file and must-hold ones in a hook (unmeasured)
 - bound: sources/repos/vercel-labs__durable-harness.md: a turn driven without a held queue message has a fixed 60 s deadline, so a long non-replayable command such as npm install is cut and comes back interrupted, a stated cost of avoiding heartbeats (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: the auto-review loop writes its round state to a JSON file after each round so a long loop resumes after automatic compaction (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -175,3 +176,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-18 b159: Implementations line from the claude-mem repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-config repo study; statement unchanged
 - 2026-11-18 b162: refined with the durable-harness repo study: a bound line; statement unchanged
+- 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged

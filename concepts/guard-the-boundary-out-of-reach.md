@@ -105,6 +105,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/umputun__revmux.md: a shell denylist cannot make a reviewer read-only, since a redirect is syntax, not a command; the author relies on the prompt plus removed edit tools and names a read-only checkout as the stronger fix (unmeasured)
 - sources/repos/vercel-labs__agent-browser.md: MCP tool calls that carry their own global flags, such as --allowed-domains in a selector, are rejected, since such an argument could override the server's allowlist (unmeasured)
 - sources/repos/vercel-labs__bash-tool.md: a host-supplied before-call hook can rewrite or block the agent's command before it runs, and an after-call hook can reshape the result before the model sees it (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a maximum effort setting was taken to guarantee audits, but audits were gated by content detectors and one reported run skipped all three submission audits; effort and strictness became separate settings (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -288,3 +289,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-18 b161: refined with the revmux repo note; statement unchanged
 - 2026-11-18 b162: refined with the agent-browser repo study; statement unchanged
 - 2026-11-18 b162: refined with the bash-tool repo study; statement unchanged
+- 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged

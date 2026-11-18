@@ -15,6 +15,7 @@ Record the person who runs a coding agent as the author of its commits, responsi
 - sources/repos/itsallcode__openfasttrace.md: the contribution policy accepts AI-assisted code but refuses pull requests submitted directly by agents; a real person must be responsible (unmeasured)
 - sources/repos/vitest-dev__vitest.md: the repository's AGENTS.md forbids visiting agents from opening PRs, issues or comments without the operator's manual approval, and from pretending to be human (unmeasured)
 - sources/repos/vitest-dev__vitest.md: the PR template tells AI agents not to open a PR whose code no real human approved; fully automated issues and PRs are labelled and closed after 1 day unless a person responds (unmeasured)
+- sources/repos/webpro-nl__knip.md: the contribution policy accepts AI-written code but rejects issues and pull requests opened by agents without a person who reviewed them and stands behind them (unmeasured)
 
 ## History
 - 2026-11-17 b121: created from the DataLad repo study
@@ -23,3 +24,4 @@ Record the person who runs a coding agent as the author of its commits, responsi
 - 2026-11-17 f-b127: beads Implementations line removed (verifier b127, log 17657): the signature records execution context, not who authors the commit; moved to record-harness-version
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vitest repo study (maintainer-side rule); statement unchanged
+- 2026-11-18 b163: refined with a second knip repo study; statement unchanged

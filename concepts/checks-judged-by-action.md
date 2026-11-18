@@ -62,6 +62,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - sources/repos/qybaihe__mu.md: kyrn/docs/08-jev-retrospective.md; judge features are reviewed along verdict, action and later outcome: a valid ledger answer is not a correct one, less text sent is not less money, a filter rate is not filter accuracy (unmeasured)
 - sources/repos/terzioglub__invoices-api.md: the review prompt reports a problem only with its input, code path and harm, never theoretical risks or general best practices, and never repeats an earlier thread (unmeasured)
 - sources/repos/tranhuuhuy297__narc.md: docs/ARCHITECTURE.md: precision over recall, since a false cheating accusation kills trust; each rule ships legitimate cases it must not fire on, and doubt lowers severity rather than drops the rule (unmeasured)
+- bound: sources/repos/withmartian__code-review-benchmark.md: the methodology argues a finding not acted on is not thereby wrong, and conditions precision on an explicit preference spec (agents.md, claude.md) given to both the reviewer and the grader (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -165,3 +166,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-18 b156: classifier-precision-fell-on-real-workflows and acceptance-rounds-and-old-debt-two-repos (evidence+) attached from the code-quality repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the invoices-api experiment repo; statement unchanged
 - 2026-11-18 b160: Implementations line from the narc repo study; statement unchanged
+- 2026-11-18 b163: refined with a second code-review-benchmark (withmartian) repo study; statement unchanged
