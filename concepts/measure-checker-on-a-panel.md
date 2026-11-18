@@ -84,6 +84,8 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/mizchi__mutator.md: a mutation tool gives the test-writing agent undetected mutants as its target, not coverage, since a test that runs code without asserting kills nothing (unmeasured)
 - sources/repos/reSHARMA__ContextCov.md: repo study: model-written checks are accepted once they parse and dry-run on empty input, with one regeneration from the error (the case to avoid)
 - sources/repos/sjarmak__codeprobe.md: a model reviewer must run each task's test script against both the oracle solution and an empty one and see the exit codes, since a script that always returns 0 is not evidence (unmeasured)
+- sources/repos/sourcefrog__cargo-mutants.md: coverage shows a line was reached, not checked; a test that checks a function's return value but not that its file was written lets the mutant returning Ok(()) survive (unmeasured)
+- sources/repos/sourcegraph__CodeScaleBench.md: before a task is published its verifier must score an empty answer at most 0.1, the golden answer at least 0.9 and a keyword-dump answer at most 0.5 (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -323,3 +325,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
 - 2026-11-18 b152: draft-check-run-on-real-repo (technique) attached from the ContextCov repo study; statement unchanged
 - 2026-11-18 b155: refined with the codeprobe repo study; null-golden-adversarial-triad-in-bands (evidence+) attached; statement unchanged
+- 2026-11-18 b157: refined with the cargo-mutants repo study; statement unchanged
+- 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged

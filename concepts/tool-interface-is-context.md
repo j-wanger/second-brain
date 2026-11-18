@@ -79,6 +79,7 @@ A tool's name, description, parameters, output and error text are context the ag
 - sources/repos/reticlehq__reticle.md: repo study: a tool that led detection under a scripted expert recipe was the costliest and least accurate once a real model chose every call, since its rich output was paid again each turn
 - sources/repos/rtk-ai__rtk.md: condensed command output must read as a shorter version of the real command's output, with no new format or tool-specific markers, more content under verbose flags, and a raw fallback (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: docs/MEASUREMENT_FINDINGS.md argues that for agents graded on end state the highest-yield audit is tool-surface fidelity: self-describing outputs, unambiguous arguments, delivered text equal to authored text; a defect's incidence does not predict its impact (unmeasured)
+- sources/repos/stanford-iris-lab__meta-harness-tbench2-artifact.md: the command tool's description itself carries operating rules: set a short duration, never wait longer than 60 seconds, poll for intermediate status (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -167,3 +168,4 @@ A tool's name, description, parameters, output and error text are context the ag
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
 - 2026-11-18 b156: edit-formats-saturated-one-line-fixes (finding), fuzzy-edit-match-needs-margin and hash-tagged-line-edits (techniques) attached from the Prospero repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b157: refined with the meta-harness Terminal-Bench 2 artifact repo study; statement unchanged

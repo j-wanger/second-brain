@@ -42,6 +42,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; the agent is told a tool-schema load can invalidate the cached prefix before it, so it loads together what the work will need (unmeasured)
 - sources/repos/rsanayei__Sauron.md: task-invariant prompt content comes before the criterion text, so the judging loops for sibling criteria of one task share a cacheable prefix
 - sources/repos/rtk-ai__rtk.md: a compressing proxy may apply only cache-stable rules to blocks already in the conversation, identical on every turn, since treating a block differently on one turn re-bills the whole prefix
+- sources/repos/stanfordnlp__dspy.md: the newer ReAct replays each completed turn as an append-only user, assistant and tool message group, where the older one reformats the whole growing trajectory as one input every iteration (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -84,3 +85,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
 - 2026-11-18 b156: nested-instructions-as-later-note (technique) attached from the Prospero repo study; statement unchanged
+- 2026-11-18 b157: refined with the DSPy repo study; statement unchanged

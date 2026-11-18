@@ -43,6 +43,7 @@ An agent that can read private data, reads content an attacker can influence, an
 - sources/repos/cloudflare__security-audit-skill.md: prompt injection alone is not a finding; it counts only with a code-level boundary failure, such as reaching another principal's context or data, or a sink the requester cannot reach (unmeasured)
 - sources/repos/earendil-works__gondolin.md: the docs treat the guest as adversarial with the host as the enforcement point, and warn that any allowed host can receive whatever the guest can read (unmeasured)
 - sources/repos/openqodex__openqodex.md: a reviewer that reads private code and untrusted change text and can open web addresses could be talked into putting that code into a URL, so a config switch removes its web tools (unmeasured)
+- sources/repos/snyk__agent-scan.md: since most agents already hold all three legs, the scanner flags each MCP server separately for untrusted content, private data access or destructive capability (unmeasured)
 
 ## History
 - 2026-11-16 b6: created from Willison's lethal trifecta post, partial overlap with agent-writable-state-is-attack-surface; no hub's problem fits (closest agent-changes-what-steers-it); proposal untrusted-input-steers-the-agent
@@ -78,3 +79,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
 - 2026-11-17 f-b123: overlaps relation to authorize-tool-calls-as-a-set added (verifier b123, log 17184); statement unchanged
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
+- 2026-11-18 b157: refined with the Snyk agent-scan repo study; statement unchanged

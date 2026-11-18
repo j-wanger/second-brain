@@ -59,6 +59,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/keyboardsamurai__mutagate.md: each time the agent writes a test, the code under test is mutated and the agent told which injected bugs slipped through, and it cannot finish while under 80% are caught (unmeasured)
 - sources/repos/kornysietsma__tool-gate-hook.md: a deny reason that echoes the matched command tells the model nothing actionable; per-rule reason text written for the model replaces it (unmeasured)
 - sources/repos/prateekmedia__pi-hooks.md: in headless mode a blocked command's reason names the current level, what it allows and the setting the user would rerun with, and the run continues (unmeasured)
+- sources/repos/smol-machines__smolvm.md: a host blocked by the sandbox allowlist fails as wget 'bad address', with nothing saying denied by policy, and the CLI's hint says to re-open the network (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -185,3 +186,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-18 b149: number-only-uncovered-lines-in-excerpt (technique) and coverup-flask-run-mostly-failed-attempts (evidence+) attached from the CoverUp repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19953): prateekmedia__pi-hooks line moved here from denial-points-to-proposal-channel; the block reason names the level and a rerun setting for the user; pi-hooks has no proposal, approval or resubmission step, so it does not carry out the proposal-channel technique; statement unchanged
 - 2026-11-18 b155: shown-failures-crowd-out-prior (evidence-) attached from the lineage-is-memory repo study; statement unchanged
+- 2026-11-18 b157: Implementations line from the smolvm repo study; statement unchanged

@@ -106,6 +106,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/qybaihe__mu.md: .pi/skills/agent-experience.md; every tool description and prompt line is paid in every request, so rare tools are found on demand; fewer characters count only if the model does not then re-read more (unmeasured)
 - sources/repos/reSHARMA__ContextCov.md: repo study: each instruction section is rewritten by a model into one self-contained rule from its heading path and leaf text, falling back to the raw text (untested as a smaller loaded form)
 - sources/repos/simple-agent-lab__RSIHub.md: trace analysis clips each trace field to 1200 characters with a marker naming how many were cut before the mutator reads it (unmeasured)
+- sources/repos/sourcegraph__CodeScaleBench.md: the agent instructions file is a small router whose default load is itself plus one skill plus one doc, never broad catalogs unless required (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -347,3 +348,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b156: prune-then-summarize-compaction (technique) attached from the Prospero repo study; statement unchanged
 - 2026-11-18 b156: budget-recurring-skill-tokens-only (technique) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b156: transcript-skeleton-to-scratch-file (technique) attached from the Happy repo study; statement unchanged
+- 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged

@@ -8,6 +8,8 @@ Across 910 runs offered 13-14 code-search tools, agents called read file 8,605 t
 
 ## Sources
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: CodeScaleBench technical report 11.10; usage, not outcome, with no per-tool outcome split
+- sources/repos/sourcegraph__CodeScaleBench.md: TECHNICAL_REPORT.md; one model and one preamble version
 
 ## History
 - 2026-11-16 b63: created from Sourcegraph's large-codebase post
+- 2026-11-18 b157: Sources line from the CodeScaleBench repo study; statement unchanged

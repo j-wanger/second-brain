@@ -50,6 +50,8 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/mozilla__bugbug.md: Hackbot treats the agent container as least trusted: it holds no durable credential, a loopback broker keeps the keys and exposes only read servers, and every write goes through recorded actions (unmeasured)
 - sources/repos/pi-pod__pipod.md: a host git token reaches the sandbox only after the user approves, travels once in the clone request and is never written to pod files, logs, metadata or arguments; declining sends an archive (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/features/permissions.md; a call whose input carries a credential value or a secret-shaped string always asks the user, with no judge and no session-wide allowance, and calls touching the agent's own settings folder are never judge-approved (unmeasured)
+- bound: sources/repos/smol-machines__smolvm.md: host-side substitution keeps the secret out of the guest, but an upstream can still return it in a response body; substitution is not data-loss prevention (the repo's own limit, unmeasured)
+- sources/repos/smol-machines__smolvm.md: a containment check that interpolated the secret into an exec command put it in the host console log, then found it in the machine record; the packet passes the value on stdin (the case to avoid, observed once)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -128,3 +130,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 f-b144: nolabs-ai__nono line removed (verifier b144, log 19510): the b63 nono note line already holds the proxy swapping a placeholder for the real key; a paper and its own repo, or a second study of one repository, is not a second source
 - 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 b157: bound line from the smolvm repo study; statement unchanged
+- 2026-11-18 b157: Implementations line from the smolvm repo study (secret in a check's command text); statement unchanged

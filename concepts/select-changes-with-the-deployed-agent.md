@@ -30,6 +30,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's fixer stage does not re-score the original traces, since prompt-only fixes show zero movement on recorded behaviour (unmeasured)
 - sources/repos/kodustech__kodus-ai.md: each eval calls the step's highest production entry point and supplies only data; copied glue drifts, so anything production does not run measures a product not shipped (unmeasured)
 - sources/repos/lyj20071013__repairs-for-whom.md: the paper's code states an executor as weights, prompt and history protocol, decoding and invalid-action rules; a repair label holds only for the executor that scored it
+- sources/repos/stanfordnlp__dspy.md: each step is a typed signature whose prompt an optimizer tunes for the model you pick, against a metric, instead of a hand-written prompt (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -70,3 +71,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
 - 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged
 - 2026-11-18 f-b132: self-made-memory-transferred-across-families (evidence-) attached beside the finding it conflicts with (verifier b132, log 18243); statement unchanged
+- 2026-11-18 b157: refined with the DSPy repo study; statement unchanged

@@ -100,6 +100,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/saphan-ai__proven.md: a coding-agent fleet's rules: the author never reviews its own change, reviewers start from a fresh context, a reviewer can reject but not approve, and only a human merges (unmeasured)
 - sources/repos/simple-agent-lab__RSIHub.md: an agent-evolution framework lets each method pick selection, analysis and mutation operators, but evaluation is never selectable and stays framework-owned (unmeasured)
 - sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: the verifier is never the author, the candidate SHAs are frozen, reviewers come from different model families, and blind QA writes scenarios from the spec before reading the diff (unmeasured)
+- sources/repos/stanford-iris-lab__meta-harness.md: the proposer agent is told it does not run benchmarks; it only writes candidate files, and the outer loop import-checks and scores each on validation (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -326,3 +327,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 f-b149: verifier b149 (log 19939): the b67 note already holds the same green-run-as-fix-or-removed-evidence framing; the earlier note on the same repository already holds this on the item, so one repository was cited twice; pooriaarab__benchmark-test-weakening line removed; statement unchanged
 - 2026-11-18 b155: refined with the RSIHub repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the code-quality repo study; statement unchanged
+- 2026-11-18 b157: refined with the Meta-Harness repo study; statement unchanged

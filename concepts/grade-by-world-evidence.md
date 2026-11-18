@@ -131,6 +131,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/proteus-evolve__Proteus.md: Proteus reads behaviour only from the harness's own logs, never the agent's self-report, and keeps self-assessment apart from the external score (unmeasured)
 - sources/repos/slopus__happy.md: docs/experimental/agents-engineer.md has engineer agents report work only typechecked or built as partial, not done, and say so when validation ran in the wrong environment (unmeasured)
 - sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: an executor's or QA's self-report without command, exit code and log path is not evidence; unchecked items go on a not-verified list (unmeasured)
+- sources/repos/smol-machines__smolvm.md: over the sandbox's local API a failed guest command still returns HTTP 200 with exitCode in the body, and an early upload returned 200 for a file then unreadable; assert the exit code, not the status
+- sources/repos/stanfordnlp__dspy.md: a release-notes skill treats PR titles as an index, not evidence for behavioural claims; it reads PR bodies, code, tests and docs at the target revision (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -366,3 +368,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 f-b150: verifier b150 (log 19999): proteus-evolve__Proteus line moved here from records-out-of-the-agents-reach; the source shows behaviour read from the run's logs instead of self-report, the parent's claim; it says nothing about those logs sitting out of the agent's reach, which is all records-out-of-the-agents-reach adds; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the code-quality repo study; statement unchanged
+- 2026-11-18 b157: Implementations line from the smolvm repo study; statement unchanged
+- 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
