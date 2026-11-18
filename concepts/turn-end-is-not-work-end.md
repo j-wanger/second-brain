@@ -4,7 +4,8 @@ aliases: [turn over not session over, pending wakeups]
 kind: principle
 parent: null
 hubs:
-  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: liveness-misjudged, role: primary}
+  - {hub: agent-changes-what-steers-it, role: also}
 relations:
   - {to: notify-owner-only-when-needed-or-ended, type: overlaps, why: "shared: a finished turn does not mean finished work, so 'done' waits for pending work; differs: that one picks which events reach the owner, this one keeps the session alive"}
 ---
@@ -23,3 +24,4 @@ An agent's turn can end while work it started is still pending, such as a schedu
 - 2026-11-18 b149: idle-stop-by-agent-work-state (technique) attached from the pi pod repo study; statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 b156: headless-team-run-left-orphaned-files (evidence+) attached from the Happy repo study; statement unchanged
+- 2026-11-18 f-b135: primary hub moved to liveness-misjudged (verifier b135, log 18662, hub accepted); agent-changes-what-steers-it kept as also

@@ -97,3 +97,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-18 f-b141: verifier b141 (log 19208): Implementations line from the SkillOpt repo study, replacing the dropped technique optimizer-chooses-edit-count; statement unchanged
 - 2026-11-18 b155: reject-near-duplicate-diffs (technique) attached from the RSIHub repo study; statement unchanged
 - 2026-11-18 b156: gated-optimizer-sealed-test-gains and optimizer-without-tool-guidance-edited-only-prompt (evidence+), minimum-edit-size-rule, graded-plateau-signal-with-noise-bar and bayesian-accept-with-canary-tasks (techniques) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 f-b137: langchain-ai__deepagents line removed (verifier b137, log 18747): the same better-harness example from the deepagents note is already on this idea as the case to avoid

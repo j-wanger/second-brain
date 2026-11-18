@@ -8,7 +8,6 @@ When an agent can change state that later steers it (memory, files, its own sche
 
 ## Ideas
 - agent-writable-state-is-attack-surface
-- descendant-holds-the-handle
 - edit-upstream-text-only-at-exact-anchors
 - gate-consolidation-on-replayed-tasks
 - gates-erode-redundant-safeguards
@@ -18,17 +17,18 @@ When an agent can change state that later steers it (memory, files, its own sche
 - review-instruction-file-edits
 - selective-repair
 - snapshot-before-destructive-action
-- stall-detector-outside-the-loop
-- turn-end-is-not-work-end
 - write-provenance-gate
 
 ## Also relevant
+- descendant-holds-the-handle
 - govern-agent-config-like-ci
 - guard-fails-closed
 - guard-the-boundary-out-of-reach
 - lethal-trifecta
 - limits-outside-the-agent
 - records-out-of-the-agents-reach
+- stall-detector-outside-the-loop
+- turn-end-is-not-work-end
 
 ## History
 - 2026-11-16 s2: created in hub review v2, signed off

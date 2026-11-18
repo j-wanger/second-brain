@@ -52,7 +52,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/enes-alatas__spool.md: agents send messages only through a hub tool that validates destination, recipients and reply reference and returns a typed error inside the turn; parsing messages from the final reply was rejected (unmeasured)
 - sources/repos/frankbria__ralph-claude-code.md: the agent must end every loop with a text status block, including the exit signal, that the harness parses for exit and progress (unmeasured; the case to avoid)
 - sources/repos/kirodotdev__KiroCrew.md: every agent turn ends with closing text or an explicit nothing_to_do call; a bare stop after a tool call is a contract violation met by silent replay, one continue nudge, then a give-up card (unmeasured)
-- sources/repos/langchain-ai__agent-inbox.md: types.ts declares per-interrupt allow flags and a HumanResponse of type accept, ignore, response or edit; the inbox always resumes the paused thread with a list holding one such record (unmeasured)
 - sources/repos/jeduden__mdsmith.md: a security-review skill has the agent author one structured findings file, and a command renders the report, SARIF and annotations from it; never hand-written SARIF (unmeasured)
 - sources/repos/nanocoai__nanoclaw.md: answers are parsed from a text format: only text in addressed message blocks is delivered, bare text is scratchpad, and an unwrapped final text needs a nudge quoting up to 3 earlier sends (the case to avoid, unmeasured)
 - sources/repos/slopus__happy.md: docs/competition/comparison-matrix.md: treat todos, permissions, questions and subagents as typed state channels in the session protocol, not assistant-text hacks or hidden local files (unmeasured)
@@ -151,3 +150,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged
 - 2026-11-18 f-b143: nanoclaw line marked as the case to avoid (verifier b143, log 19359): it parses a text-block format that needs a wrap nudge, the practice the idea warns against; statement unchanged
 - 2026-11-18 b156: provider-neutral-session-events (technique) attached and an Implementations line from the Happy repo study; statement unchanged
+- 2026-11-18 f-b136: langchain-ai__agent-inbox line removed (verifier b136, log 18737): the b72 note line already holds the same typed response contract

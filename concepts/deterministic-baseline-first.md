@@ -81,7 +81,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/huangd1999__UnLeakedTestBench.md: generated tests are scored by execution, branch coverage with pytest-cov and fault detection with Cosmic-Ray mutation testing, each under a timeout, with no model judge (unmeasured)
 - sources/repos/itsallcode__openfasttrace.md: the FAQ argues against having a model trace requirements itself, since the result is non-deterministic; the deterministic tool is a safety harness and saves tokens (unmeasured)
 - sources/repos/jeduden__mdsmith.md: mechanical prose tells (banned words, phrases, openers) are lint rules with no model; tells needing context stay with a writing skill, and a test keeps the two lists from diverging (unmeasured)
-- sources/repos/kunchenguid__backpass.md: every rule on the model's output (quotes, edit claims, budgets) is enforced in code and never only asked for in the prompt, since a rule the model can decline is not a rule (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: a review planner carries its plan across pushes, places only changed lines the plan does not already cover, and finishes without a model call when none are uncovered (unmeasured)
 - sources/repos/luci__luci-go.md: before an LLM names a culprit commit, code bounds the suspects by the changepoint's 99% confidence interval, then the nominal range, then the 50 commits before the failure (unmeasured)
 - sources/repos/microsoft__multilspy.md: monitor-guided decoding queries a language server during generation so identifiers, argument counts and call order stay valid in the repository; the README claims a large compilability gain with no numbers (unmeasured)
@@ -336,3 +335,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b162: refined with the Vite+ repo study (no polling); statement unchanged
 - 2026-11-18 f-b158: small-models-abstained-grounding-verifier-half detached (verifier b158, log 20960): it compares a code check with a statistical monitor, not with model judgment; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21320): the trailofbits skills line narrowed to its secondary point, the check placed in make check; the scaffolding-hurts-current-models claim moved to scaffolding-expires-with-the-model; statement unchanged
+- 2026-11-18 f-b136: kunchenguid__backpass line removed (verifier b136, log 18718): deterministic-memory-validator, verbatim-check-on-proposed-facts and measure-the-diff-not-the-description already hold these rules under this idea

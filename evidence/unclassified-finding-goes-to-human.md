@@ -8,8 +8,8 @@ Give each review finding an action (auto-fix, ask-user or no-op); a finding with
 
 ## Sources
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes internal/types/findings.go
-- sources/repos/kunchenguid__no-mistakes.md: internal/types/findings.go ActionOrDefault; covers legacy, IPC- and user-supplied findings on non-schema paths (unmeasured)
 
 ## History
 - 2026-11-16 b62: created, from the no-mistakes repo
 - 2026-11-18 b136: Sources line added from the no-mistakes repo study
+- 2026-11-18 f-b136: kunchenguid__no-mistakes line removed (verifier b136, log 18720): the b62 note line already cites findings.go

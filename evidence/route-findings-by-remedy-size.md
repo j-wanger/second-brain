@@ -8,8 +8,8 @@ Classify a review finding by its remedy, not its topic: if the smallest honest f
 
 ## Sources
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes review prompt, review.go
-- sources/repos/kunchenguid__no-mistakes.md: review.go prompt; the finding must say that the remedy, not the defect, needs authorization (unmeasured)
 
 ## History
 - 2026-11-16 b62: created, from the no-mistakes repo
 - 2026-11-18 b136: Sources line added from the no-mistakes repo study
+- 2026-11-18 f-b136: kunchenguid__no-mistakes line removed (verifier b136, log 18721): the b62 note line already cites the review.go prompt

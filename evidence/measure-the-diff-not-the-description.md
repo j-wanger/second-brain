@@ -8,8 +8,8 @@ Have the model edit a staging copy of the file, then compute the diff in code an
 
 ## Sources
 - notes/items/gh-kunchenguid-backpass.md: backpass synthesis step (unmeasured)
-- sources/repos/kunchenguid__backpass.md: README and src/proposal.js; every measured change must be claimed by exactly one annotated edit (unmeasured)
 
 ## History
 - 2026-11-16 b31: created from backpass
 - 2026-11-18 b136: Sources line added from the backpass repo study
+- 2026-11-18 f-b136: kunchenguid__backpass line removed (verifier b136, log 18713): the b31 note line already cites the synthesis step

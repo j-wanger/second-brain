@@ -80,6 +80,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/umputun__revdiff.md: when the shell call around a blocking human review times out, the agent is told the review is still open and not to retry the launcher, but to read the file written on quit (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: reviewer fallback downgrades the model only on an explicit capability error, never on timeouts, rate limits or parse errors, since a blind retry may double-run and double-bill a review that went through (unmeasured)
 - sources/repos/zlab-princeton__sweeper-bench.md: the agent prompt says a network or 403 error is final, since the egress proxy blocks by design: do not retry, switch mirrors or wait (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: a sub-agent task retries transient errors but returns errors the model can fix (invalid prompt, context length exceeded) to the model as its result (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -226,3 +227,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the SWEeper-Bench repo study; statement unchanged
+- 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, missed item): the sub-agent retry classification

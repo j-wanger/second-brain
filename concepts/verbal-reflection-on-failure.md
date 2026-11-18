@@ -32,6 +32,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - sources/repos/qodo-ai__qodo-cover.md: a second model call writes a short failure analysis from the run's output; failed tests plus that analysis go into the next generation prompt (unmeasured)
 - sources/repos/stanfordnlp__dspy.md: after a below-threshold reward, a model assigns blame to each contributing module and writes concrete advice, passed to that module's next attempt as a hint input (unmeasured)
 - sources/repos/yamadashy__repomix.md: cross-session notes keep a hypothesis ledger of ideas tried and ruled out, and why, so the next agent does not re-derive the same dead ends (unmeasured)
+- sources/repos/langchain-ai__langmem.md: the gradient optimizer recommends minimal prompt edits only when trajectories show failures, with up to 5 reflection steps, and a second call applies them (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -76,3 +77,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
+- 2026-11-18 f-b137: langmem gradient-optimizer line moved here from reflect-only-on-fixable-failures (verifier b137, log 18781), unchanged

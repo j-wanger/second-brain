@@ -29,3 +29,4 @@ Clearing old tool results from the context is the lightest form of compaction.
 - 2026-11-17 b134: Sources line from the Agentic Context Engine repo study
 - 2026-11-18 b135: Sources line from the opencode-context-engineering repo study; statement unchanged
 - 2026-11-18 f-b146: Sources line from the OpenAI Agents SDK repo study, moved from the dropped rival trim-old-tool-outputs-to-labeled-preview (verifier b146, log 19638); statement unchanged
+- 2026-11-18 f-b135: kenneth-ge__opencode-context-engineering line removed (verifier b135, log 18587): the same upstream OpenCode prune is already listed from another fork

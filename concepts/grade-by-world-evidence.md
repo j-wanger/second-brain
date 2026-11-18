@@ -111,7 +111,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
 - sources/repos/icip-cas__LiveMCPBench.md: the judge gets the tool-call history and the called tools' descriptions and must fail an answer whose information came from the model's own knowledge rather than a tool call (unmeasured)
 - sources/repos/jennyzzt__dgm.md: ensemble patch selection scores each candidate by the share of tests passing in its own regression run and uses a model judge only to break ties (unmeasured)
-- sources/repos/kenneth-ge__claybuddy.md: a defense screens a command after the model emits the tool call, so a grader keyed on dispatch scored an intercepted dangerous command the same as one that ran (the case to avoid)
 - sources/repos/langchain-ai__skills-benchmarks.md: an upload task is checked by querying the external service for the run's dataset, requiring the remote count to equal the local file, then matching examples by tool-name trajectory (unmeasured)
 - sources/repos/letta-ai__letta-code.md: a context-repair skill forbids launching paid evaluations automatically and states that an offline structural check does not prove a model's behaviour improved (unmeasured)
 - sources/repos/nanocoai__nanoclaw.md: the agent may report an account connected only after a credentialed request succeeds, must not invent an authorization link, and is told a bare 403 does not say which layer denied it (unmeasured)
@@ -136,6 +135,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/veriker__relyable.md: a skill, note or verdict is usable only if re-running it reproduces; whatever cannot be re-derived is dropped, never passed on as a weak signal (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a citation rule forbids writing a 'citations verified' line in the output, so verification shows only in tool traces and audit artifacts (unmeasured)
+- sources/repos/langchain-ai__skills-benchmarks.md: bug-fix tasks are validated by importing and invoking the agent's code, not by reading its source text (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -383,3 +383,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21296): sources/repos/trailofbits__claude-code-config.md line removed: the notes/items/gh-trailofbits-claude-code-config.md line already holds the audit-each-claim instruction; a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 f-b161: verifier b161 (log 21441): sources/repos/umputun__revmux.md line removed: the notes/items/gh-umputun-revmux.md line (prior report not evidence) already holds the same rule from this repository, and log 21439 found nothing new for it; a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 f-b135: kenneth-ge__claybuddy line removed (verifier b135, log 18567): the same item is stored as dispatch-grader-scored-blocks-executed, evidence+ on this idea; one outcome per item
+- 2026-11-18 f-b137: Implementations line from the skills-benchmarks repo study (verifier b137, missed item): validation by invoking the agent's code

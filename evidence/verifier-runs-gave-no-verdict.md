@@ -9,8 +9,8 @@ Across 154 production verifier runs, 20% gave no verdict, mostly because the run
 
 ## Sources
 - notes/items/kodus-io-en-ai-code-review-recall.md: evals/verifier-verdict/README.md; only the tool payload had been read
-- sources/repos/kodustech__kodus-ai.md: force-text-finalize.policy.ts; 16 of 24 sampled died on the final step still calling tools, and fail-open kept those candidates
 
 ## History
 - 2026-11-16 b39: created from the Kodus recall post
 - 2026-11-18 b136: Sources line added from the kodus-ai repo study
+- 2026-11-18 f-b136: kodustech__kodus-ai line removed (verifier b136, log 18665): the b39 note line already holds the same 154-run capture

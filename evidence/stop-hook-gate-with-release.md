@@ -10,9 +10,9 @@ A stop hook blocks an agent session from ending while its gates are unmet or sta
 ## Sources
 - notes/items/gh-kensuh-open-agent-harness.md: a 183-line hook in one harness; read, not run (unmeasured)
 - notes/items/gh-keyboardsamurai-mutagate.md: mutagate blocks Stop per target at most 2 rounds, then warns and allows; agent-caused errors block once, infrastructure errors never block
-- sources/repos/keyboardsamurai__mutagate.md: Stop, SubagentStop and TaskCompleted hooks block per target only while blocks are under maxRounds (default 2); an agent-caused error blocks once, an infrastructure error fails open
 
 ## History
 - 2026-11-16 b9: created from open-agent-harness
 - 2026-11-16 b53: Sources line from mutagate
 - 2026-11-18 b135: Sources line from the mutagate repo study; statement unchanged
+- 2026-11-18 f-b135: keyboardsamurai__mutagate line removed (verifier b135, logs 18606 and 18607): the b53 note line already records the 2-round release and the agent-caused versus infrastructure error rule

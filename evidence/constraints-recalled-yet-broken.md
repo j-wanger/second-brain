@@ -8,8 +8,8 @@ Under pressure turns in multi-turn ideation, models recalled their constraints 9
 
 ## Sources
 - notes/items/arxiv-org-abs-2604-28031.md: DriftBench, six turns of research-brief ideation, not code; one stretched constraint counts; first flag at turn 2 or earlier in 72% of drifting runs
-- sources/repos/kruthof__driftbench.md: dataset card; every untruncated final probe cleared the 80% cut (1,423 of 1,423); 91.1% of knows-but-violates runs are stretching, not violation
 
 ## History
 - 2026-11-16 b12: created from DriftBench
 - 2026-11-18 b136: Sources line added from the DriftBench repo study
+- 2026-11-18 f-b136: kruthof__driftbench line removed (verifier b136, log 18693): the dataset card restates the paper's result already cited, so one study was counted twice

@@ -29,3 +29,4 @@ Let an agent write and run a small program over its tools each turn, sequencing,
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
+- 2026-11-18 f-b138: langfuse__langfuse line removed (verifier b138, log 18855): the source demands one command per Bash call, which points away from combining calls in one program

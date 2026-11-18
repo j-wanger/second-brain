@@ -8,8 +8,8 @@ The reviewer records each finding through a tool that rejects, at creation, any 
 
 ## Sources
 - notes/items/gh-langchain-ai-open-swe.md: Open SWE tools/add_finding.py ("Do not re-anchor or retry")
-- sources/repos/langchain-ai__open-swe.md: openswe/tools/add_finding.py rejects a finding whose lines the PR did not change, with 'Do not re-anchor or retry'; unmeasured
 
 ## History
 - 2026-11-16 b28: created, from Open SWE
 - 2026-11-18 b137: Sources line from the open-swe repo study
+- 2026-11-18 f-b137: langchain-ai__open-swe line removed (verifier b137, log 18793): the open-swe note line already cites the same add_finding.py

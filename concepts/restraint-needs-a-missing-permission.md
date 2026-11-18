@@ -50,7 +50,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/github__gh-actions-lock.md: a lockfile tool's agent skill tells the agent to stop and ask on tampering categories and calls accepting a moved pin a human decision, never for automation; held by skill text only (the case to avoid, unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: at the step limit an assistant message says tools are disabled while the call still passes the tool list, so the limit rests on the prompt (the case to avoid, read in code)
 - sources/repos/langfuse__langfuse.md: CI agent security standards say the prompt guides and the workflow enforces: the LLM step gets only the model key and a read-only token, and a publish job that never runs the LLM holds write access (unmeasured)
-- sources/repos/javierbrea__eslint-plugin-boundaries.md: under a 100% coverage gate, a skill tells the agent not to change production code that looks obsolete without presenting evidence and getting user confirmation; the restraint is held by skill text (the case to avoid, unmeasured)
+- sources/repos/javierbrea__eslint-plugin-boundaries.md: under a 100% coverage gate, the agent may not change production code that looks obsolete to close a gap without presenting evidence and getting user confirmation; each coverage ignore needs a written justification (the case to avoid, unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: an agent-definition rule says a subagent whose role never edits gets no Write or Edit tools, so its restraint is held by a missing permission, not text (unmeasured)
 - sources/repos/openai__codex-plugin-cc.md: a delegation sub-agent must only forward the delegate's output verbatim, returning nothing on failure, and the host must never auto-apply review fixes; all of it is prompt text (the case to avoid, unmeasured)
 - sources/repos/pnpm__pnpm.md: adding a new third-party dependency or disabling lints, tests or CI checks to go green needs a human, held only by instruction-file text (unmeasured)
@@ -143,3 +143,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-18 b153: Implementations line from the ParallACT repo study; statement unchanged
 - 2026-11-18 b155: prompt-tool-rule-ignored-block-held (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
+- 2026-11-18 f-fix-b135: javierbrea__eslint-plugin-boundaries line restored whole (verifier fix-b135, log 19037): the f-b133 move had dropped that each coverage ignore needs a written justification

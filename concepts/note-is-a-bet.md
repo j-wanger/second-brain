@@ -86,3 +86,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the agent_memory_manage repo study (dead-memory sweep, not on the paper-note line); statement unchanged
 - 2026-11-18 f-b165: agent_memory_manage repo line removed (verifier b165, log 21793): its dead-memory sweep is the paper's periodical deletion, which the paper note already covers and finds a poor proxy, and a frequency sweep is not outcome-settled retirement; statement unchanged
+- 2026-11-18 f-b136: kunchenguid__backpass line removed (verifier b136, log 18707): the same repository is already counted on this idea, as the case to avoid

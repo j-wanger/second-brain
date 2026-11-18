@@ -33,7 +33,6 @@ New facts are added and linked to related old ones; old entries are marked inval
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's party memory is an append-only log per group; a new entry supersedes a wrong one, and a reader subagent distils the log into a brief of a few hundred tokens (unmeasured)
 - sources/repos/getzep__graphiti.md: a contradicted edge gets invalid_at set to the new fact's valid_at and an expiry, never deleted; a candidate that starts later expires the incoming edge instead (unmeasured)
 - sources/repos/illuin-tech__daedalus.md: the extractor rewrites the running memory in place, editing and dropping bullets, and is shown the agent's prompt so it does not restate it; not ablated against appending (the case to avoid)
-- sources/repos/langchain-ai__langmem.md: the memory manager passes existing memories with ids to a model that inserts, patches and removes them in one parallel tool call, max_steps 1 by default (the case to avoid, unmeasured)
 - bound: sources/repos/langchain-ai__langmem.md: the docs recommend a single profile document updated in place when only the latest state matters, to avoid storing extraneous memories (unmeasured)
 - sources/repos/mem0ai__mem0.md: a background consolidation pass marks a contradicted memory superseded and links it to the newer fact instead of deleting it; synthesized pattern memories link back to their sources (unmeasured)
 - sources/repos/pepealonso95__TDAD.md: TDAD's agent instructions make the experiment log its memory: every change or benchmark run is appended as a new entry with config, hypothesis, command and results, never edited (unmeasured)
@@ -81,3 +80,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
 - 2026-11-18 b158: Dynamic Cheatsheet whole-rewrite line added; statement unchanged
+- 2026-11-18 f-b137: langchain-ai__langmem memory-manager line removed (verifier b137, log 18777): the same memory manager is already the case to avoid from the langmem note

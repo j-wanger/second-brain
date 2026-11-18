@@ -106,6 +106,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/vincentkoc__tokenjuice.md: a closeout review by a second model is advisory; each finding is verified against the real code path, fixed and re-reviewed until none is actionable, with no nested reviewers (unmeasured)
 - sources/repos/slopus__happy.md: unsupervised agent work keeps development, QA, review and process cleanup as explicit separate roles (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: the self-improvement proposer has no write or edit tool and only stages patches; a separate human-invoked skill lands them, so the loop cannot apply its own change (unmeasured)
+- sources/repos/kruthof__driftbench.md: DriftBench picks each subject's judge from outside its model family by rule, but an explicit override bypasses the rule for crossed-judge rescoring (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -341,3 +342,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 f-b157: verifier b157 (log 20897): Meta-Harness repo line removed: the folded count line already holds notes/items/arxiv-org-abs-2603-28052.md (proposer never scores), the same system's same claim; a paper and its own repo are one source; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21505): sources/repos/veriker__relyable.md bound line removed: the Exp 2 limit is already in gated-skill-admission-held's statement, now attached as evidence-; one result is stored once; statement unchanged
+- 2026-11-18 f-b136: Implementations line from the DriftBench repo study (verifier b136, log 18699): cross-family judge routing with an override, moved from refuse-self-judge-before-spend

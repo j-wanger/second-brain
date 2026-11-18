@@ -58,3 +58,6 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
 - 2026-11-18 b155: diverse-failure-sample-by-shape (technique) attached from the lineage-is-memory repo study; statement unchanged
 - 2026-11-18 b155: fault-party-before-fault-type (technique) attached from the tau-bench repo study; statement unchanged
+- 2026-11-18 f-b136: kunchenguid__backpass line removed (verifier b136, log 18717): the earlier note line already holds harness-caused mistakes kept out of memory
+- 2026-11-18 f-b137: langchain-ai__langmem gradient-optimizer line moved to verbal-reflection-on-failure (verifier b137, log 18781): the source does not classify failure causes, which this child adds
+- 2026-11-18 f-b137: langchain-ai__langmem classifier line removed (verifier b137, log 18782): localize-the-edit-site already holds the same classifier from the langmem note

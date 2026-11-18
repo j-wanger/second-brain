@@ -39,3 +39,4 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-18 b150: Sources line from the Pydantic AI repo study; statement unchanged
 - 2026-11-18 b155: Sources line from the engineering-reliable-coding-agents repo study
 - 2026-11-18 b156: Sources line from the Prospero repo study
+- 2026-11-18 f-b137: langchain-ai__deepagents line removed (verifier b137, log 18739): the deepagents note line already cites the same filesystem.py eviction

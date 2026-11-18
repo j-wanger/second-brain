@@ -36,3 +36,4 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 f-b152: Implementations line from the ReviewBench repo study (verifier b152 missed item, log 20327): the agent-contract advice to cap findings and check the model's JSON parses was folded into another line's quote and never stored; statement unchanged
+- 2026-11-18 f-b138: langfuse__langfuse line moved to the new idea dry-run-without-the-model (verifier b138, log 18854): the source emits synthetic output, so it does not show fakes keeping real response shapes

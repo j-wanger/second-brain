@@ -8,8 +8,8 @@ Render each surviving mutant as a plain sentence from its source line, rank chan
 
 ## Sources
 - notes/items/gh-keyboardsamurai-mutagate.md: plainMutation() in scripts/mutagate.mjs
-- sources/repos/keyboardsamurai__mutagate.md: scripts/mutagate.mjs, at most 10 deduplicated survivor lines within 1800 characters and one shared footer to kill survivors with tests, not by weakening code
 
 ## History
 - 2026-11-16 b53: created from mutagate
 - 2026-11-18 b135: Sources line from the mutagate repo study; statement unchanged
+- 2026-11-18 f-b135: keyboardsamurai__mutagate line removed (verifier b135, log 18608): the b53 note line already cites scripts/mutagate.mjs and the statement holds the caps
