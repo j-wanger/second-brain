@@ -30,6 +30,7 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - sources/repos/haoyuwang99__AgentSpec.md: AgentSpec's self-reflection enforcement re-plans with the violating action and a critique appended to the user input; past a reflection depth of 3 the action is skipped (unmeasured)
 - sources/repos/jennyzzt__dgm.md: a separate diagnosis model reads a failing run's log, patch, the hidden test patch and results, and must propose one general improvement, phrased as an issue, that the agent then implements on its own code
 - sources/repos/noahshinn__reflexion.md: the released code prompts for a few sentences on why the tests failed, or a concise new plan naming the actions that should have been taken, stored for the next try
+- sources/repos/qodo-ai__qodo-cover.md: a second model call writes a short failure analysis from the run's output; failed tests plus that analysis go into the next generation prompt (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -69,3 +70,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-18 b141: failure-first-patch-merge (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b144: refined with the Reflexion repo; reflexion-react-hotpotqa-34-to-53 and reflexion-beat-last-trial-feedback (evidence+) attached; statement unchanged
+- 2026-11-18 b150: refined with the Qodo Cover repo study; statement unchanged

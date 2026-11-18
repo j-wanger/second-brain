@@ -8,6 +8,8 @@ Model annotators from different families agreed with each other at kappa 0.76-0.
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-31715.md: Appendix A.2; one human coder, 60 statements, stopped early
+- sources/repos/pzarzycki__github-coding-metastudy.md: companion site of the same census; Sonnet against Opus kappa 0.76-0.89, human against models 0.33-0.40 on statement kind
 
 ## History
 - 2026-11-16 b61: created from the AGENTS.md census (arXiv 2610.31715)
+- 2026-11-18 b150: Sources line from the agent-file census companion site; statement unchanged

@@ -103,6 +103,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/open-inspect__background-agents.md: for a multi-repository workspace a generated top-level AGENTS.md lists each member's own instruction files by absolute path instead of merging them (unmeasured)
 - sources/repos/openai__codex.md: connector tool definitions stay out of the prompt; a tool_search tool ranks their metadata with BM25 and loads matches for the next model call (unmeasured)
 - sources/repos/openai__openai-agents-python.md: skills are listed only as an index of name, description and path; a load_skill tool materializes one on demand, and the rules forbid bulk-loading references or deep reference-chasing (unmeasured)
+- sources/repos/python__cpython.md: CPython's AGENTS.md is a pointer to its external AI-tools policy plus five short principles, the first being to ask whether the change is needed (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -248,3 +249,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Codex repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b150: refined with the CPython repo study; statement unchanged

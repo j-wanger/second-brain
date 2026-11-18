@@ -85,6 +85,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/langchain-ai__open-swe.md: a review planner carries its plan across pushes, places only changed lines the plan does not already cover, and finishes without a model call when none are uncovered (unmeasured)
 - sources/repos/luci__luci-go.md: before an LLM names a culprit commit, code bounds the suspects by the changepoint's 99% confidence interval, then the nominal range, then the 50 commits before the failure (unmeasured)
 - sources/repos/microsoft__multilspy.md: monitor-guided decoding queries a language server during generation so identifiers, argument counts and call order stay valid in the repository; the README claims a large compilability gain with no numbers (unmeasured)
+- sources/repos/qodo-ai__qodo-cover.md: unit_test_validator.py keeps a generated test only if its run exits 0 and coverage strictly rises, writing the original test file back otherwise
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -297,3 +298,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 f-b132: executability-gates-test-update-score (technique) attached, moved from measure-checker-on-a-panel (verifier b132, log 18208)
 - 2026-11-18 b141: rule-gate-opened-judge-rarely (evidence+) attached from the TokenEconomizer repo study; statement unchanged
 - 2026-11-18 b141: refined with the multilspy repo study; analyze-partial-code-via-buffer-edit (technique) attached; statement unchanged
+- 2026-11-18 b150: refined with the Qodo Cover repo study; statement unchanged

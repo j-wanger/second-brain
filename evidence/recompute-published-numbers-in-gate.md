@@ -8,6 +8,8 @@ Recompute every published number from the released per-task rows with one script
 
 ## Sources
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: results/verify_numbers.py; read, not run
+- sources/repos/qyb156__PoisonedSkills.md: analysis/reproduce.py checks a SHA-256 manifest, recomputes rates with Wilson intervals on both denominators and raises if counts differ from the paper
 
 ## History
 - 2026-11-17 b92: created from the Memory-Collapse-Eval repo study
+- 2026-11-18 b150: Sources line from the PoisonedSkills repo study; statement unchanged
