@@ -28,7 +28,6 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - bound: sources/repos/OpenHands__benchmarks.md: an unattended eval harness answers any message to the user with a scripted reply to continue and never ask for help, and after 2 such replies offers the finish tool to give up (unmeasured)
 - sources/repos/common-pattern__claudeflow.md: an unattended run's skill says to ask on the issue and stop where anything is unclear, proposing a default so the cheapest reply is yes, since its work merges unread (unmeasured)
 - sources/repos/besionisrael__assure-harness.md: a case study seeds open spec gaps that no hidden test grades and scores whether each condition surfaces the question rather than resolving it silently (unmeasured)
-- sources/repos/facebookresearch__PAHF.md: the prompt makes asking mandatory for ambiguous references and subjective preferences; a separate call writes the question and the answer is stored as one sentence (unmeasured)
 - sources/repos/fallow-rs__fallow.md: before editing, open questions are sorted into fact (look it up), observable (probe a run) or decision (ask the maintainer once, with a recommended answer) (unmeasured)
 - bound: sources/repos/frankbria__ralph-claude-code.md: a headless loop matches the agent's output against fixed question phrases and tells it next loop no human will answer, so pick the most conservative default and proceed (unmeasured)
 
@@ -62,3 +61,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b125: score-question-timing-and-count (technique) attached from the ClarifyCodeBench repo study; statement unchanged
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17316): PAHF repo line removed; the PAHF paper line already records the same ask-then-store-one-sentence step; statement unchanged

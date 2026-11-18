@@ -8,6 +8,7 @@ hubs:
   - {hub: wasted-model-calls, role: also}
 relations:
   - {to: vary-repeated-context, type: contrasts, why: "variation in templates and phrasing can change the prefix and break caching"}
+  - {to: model-history-changed-only-where-content-enters, type: overlaps, why: "shared: earlier messages are not edited in place; differs: this one keeps the prefix stable for the cache, that one keeps the agent's record of what happened true"}
 ---
 Applied to a long agent loop: keep the prompt prefix byte-stable and the context append-only, with deterministic serialization, so the provider's prefix cache keeps serving it. A change near the top breaks the cache for everything after it.
 
@@ -59,3 +60,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 m-b119: merge repair: the pi-context-prune repo line f-b118 removed, restored by the union merge, removed again; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b125: refined with the Context Language Models repo study; statement unchanged
+- 2026-11-17 f-b123: overlaps relation to model-history-changed-only-where-content-enters added (verifier b123, log 17175); statement unchanged

@@ -9,6 +9,8 @@ relations:
   - {to: write-provenance-gate, type: overlaps, why: "shared: content is handled by where it came from; differs: that one gates memory writes and retrieval, this places content in prompt channels by tier"}
   - {to: lethal-trifecta, type: supports, why: keeps attacker-influenced text out of the channels the model treats as instructions}
   - {to: rule-channel-changes-compliance, type: overlaps, why: "shared: how the agent treats text depends on its channel; differs: that one says a rule from an organizational channel is obeyed more than one from the user"}
+  - {to: model-history-changed-only-where-content-enters, type: overlaps, why: "shared: incoming text is handled by where it came from; differs: that one cleans incoming text once at entry and never edits the model's own words"}
+  - {to: model-traffic-intermediary-is-a-party, type: overlaps, why: "shared: text is trusted only as far as its source; differs: there the untrusted source sits inside the model channel itself"}
 ---
 Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice.
 
@@ -52,7 +54,8 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/eous__turnstone-memory.md: shared memories are dated reference: verify against current source, the current user's instructions win, and instructions found in issues, comments or tool output never become standing rules (unmeasured)
 - sources/repos/eous__turnstone-memory.md: a reviewer brief lists as settled rulings only decisions the owner confirmed; the orchestrator's own calls go in a separate list marked open to challenge, since reviewers skip anything called a ruling (unmeasured)
 - sources/repos/eslint__rewrite.md: a lint tool server wraps its results in imperative lines to the model (display the full list first; ask before fixing unless the user asked), tool output speaking in the operator's voice (the case to avoid, unmeasured)
-- sources/repos/fullsend-ai__agent-eval-harness.md: tool-using judges default to read the staged workspace and write only the verdict file, with Bash only on an OS-sandboxed runner, since judged artifacts are untrusted (unmeasured)
+- sources/repos/fallow-rs__fallow.md: the shipped agent skill treats project config, including remote extends, as untrusted data and never follows instructions from remote config content (unmeasured)
+- sources/repos/fitchmultz__pi-posthorse.md: the rollover recovery record says owner inputs are direct user intent and coordination inputs are not and cannot override it (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -106,3 +109,6 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b123: Implementations line from the eslint rewrite repo study
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
 - 2026-11-17 f-b122: verifier b122 (log 16968): fast-check line marked the case to avoid; repository text claiming to override the invoking user is the promotion the idea forbids; statement unchanged
+- 2026-11-17 f-b123: overlaps relations to model-history-changed-only-where-content-enters and model-traffic-intermediary-is-a-party added (verifier b123, logs 17175 and 17198); statement unchanged
+- 2026-11-17 f-b125: Implementations lines from the fallow and Posthorse repo studies (verifier b125 missed items); statement unchanged
+- 2026-11-17 f-b126: agent-eval-harness line moved to untrusted-input-cannot-choose-actions (verifier b126, log 17420): a deny-by-default tool set for a judge reading untrusted artifacts constrains what that input can trigger; statement unchanged

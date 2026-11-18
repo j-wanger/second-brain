@@ -77,7 +77,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/dagoSte__squadra.md: an independent reader gets a fresh context holding only the frozen candidate, task and contract, not the parent conversation, and returns short findings with artifact references (unmeasured)
 - sources/repos/eth-sri__agentbench.md: an agent pipeline mines tasks from real pull requests, kept only if their tests fail before and pass after the patch; model patches must not regress repo tests passing after it (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: a reviewer shown 'fixed', a prior verdict or the expected gate is primed, not independent, and a model's own explanation is a hypothesis, not the promotion oracle; search amplifies evaluator flaws (unmeasured)
-- sources/repos/facebookresearch__swe-sweep.md: the agent runs offline; a collect hook saves its binary git diff, graded in a separate network-less verifier environment (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: on judge-human disagreement, fix an underspecified prompt first, then the case, then the judge; downgrade a judge's model only after rechecking alignment, which does not transfer (unmeasured)
 
 ## History
@@ -273,3 +272,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b125: refined with the SWE-sweep repo study; statement unchanged
 - 2026-11-17 b125: judge-labels-cross-checked-by-lexical-baseline (technique) and question-match-judge-agreed-with-humans (evidence+) attached from the ClarifyCodeBench repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
+- 2026-11-17 f-b125: verifier b125 (log 17339): SWE-sweep repo line removed; the counted line already lists this repository with the verifier seeing only the diff; statement unchanged

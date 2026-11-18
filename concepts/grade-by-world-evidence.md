@@ -101,7 +101,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/eunomia-bpf__agentsight.md: an evidence ladder ranks external outcome or user acceptance first, then tests or an independent grader, user corrections, clear tool errors; self-report and lexical heuristics only raise hypotheses (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the agent guide counts work done only when merged with CI green on the merged commit; a note or an open pull request is not done (unmeasured)
 - sources/repos/fallow-rs__fallow.md: every claim states a proof level from stated to reproduced, a safety claim needs ran or reproduced, and each no-finding test needs a positive control (unmeasured)
-- sources/repos/garrytan__g-harness-evals.md: predicates read only the evaluator-owned event log, turn windows and snapshots, never the agent's own logs; a trial passes when every required predicate holds and no forbidden effect occurred
+- sources/repos/enes-alatas__spool.md: an agent review skill built from real wrong approvals says to verify each author claim yourself and cite only what you opened in this review (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a tool's claimed read-only, no-network or workspace-local behaviour is the maker's report, checked against observed system behaviour, each control pass, fail or unknown (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -295,3 +296,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b125: refined twice with the fallow repo study; statement unchanged
 - 2026-11-17 b125: judge-loop-progress-from-git-first (technique) attached from the Ralph repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
+- 2026-11-17 f-b123: Implementations line from the spool repo study (verifier b123 missed item); statement unchanged
+- 2026-11-17 f-b124: AgentSight line moved here from tool-descriptions-are-untrusted-input (verifier b124, log 17277); statement unchanged
+- 2026-11-17 f-b126: g-harness-evals repo line removed (verifier b126, log 17449): the earlier g-harness-evals note line already records grading world state, never the reply; statement unchanged

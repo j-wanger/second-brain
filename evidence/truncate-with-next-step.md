@@ -19,7 +19,6 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - sources/repos/continuedev__continue.md: the cn CLI caps file reads at 100000 characters or 5000 lines, divided by the number of parallel tool calls, refusing with advice to use head, tail, sed or grep; terminal output keeps its tail; unmeasured
 - sources/repos/augmentcode__augment-swebench-agent.md: a file view over 200000 characters is clipped with a note telling the agent to find line numbers with grep -n and retry; unmeasured
 - sources/repos/facebookresearch__context-language-models.md: prompts.yaml keeps the first and last 5000 characters and suggests head, tail, sed, a narrower grep or redirecting to a file
-- sources/repos/facebookresearch__swe-sweep.md: mini_swe_agent.yaml keeps the first and last 5000 of output over 10000 characters, advising a narrower command or a file to search
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
@@ -37,3 +36,4 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - 2026-11-17 f-b115: Sources line from the Augment SWE-bench agent repo, moved from overflow-read-becomes-retry-notice (verifier b115); statement unchanged
 - 2026-11-17 b125: Sources line added from the Context Language Models repo study
 - 2026-11-17 b125: Sources line added from the SWE-sweep repo study
+- 2026-11-17 f-b125: verifier b125 (log 17340): SWE-sweep repo Sources line removed; its mini_swe_agent.yaml is mini-swe-agent's template, already cited

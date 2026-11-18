@@ -21,7 +21,6 @@ Applied to work longer than one context window: an outside list of small units w
 - +1 more like these: notes/items/gh-automazeio-ccpm.md (CCPM keeps numbered task files with status and depends_on frontmatter, synced to issues, so any session, agent or human can pick up a task (unmeasured))
 - +1 more like these: notes/items/gh-gastownhall-beads.md (Beads replaces markdown TODO plans with an issue database plus dependency edges; the agent asks for unblocked work, claims an item and closes it, with blocked state recomputed on every write (no outcome evaluation))
 - sources/repos/anthropics__claude-quickstarts.md: an initializer session writes a 200-item feature list; each fresh coding session takes the next failing feature and may change only its passes field (unmeasured)
-- sources/repos/frankbria__ralph-claude-code.md: the loop prompt allows one task per loop and caps testing at about 20% of effort (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -38,3 +37,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 f-b93: OpenSpec repository line removed (verifier b93, log 13783): one long session that survives compaction realizes the parent persist-state-before-context-loss, not this fresh-session loop; moved there
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17407): Ralph repo line removed; Ralph resumes one session across loops by default, so it is not a loop of fresh sessions; statement unchanged

@@ -60,6 +60,7 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - sources/repos/anthropics__claude-agent-sdk-python.md: a session kept in an external store is resumed by writing its transcript into a temporary directory laid out like the agent's local config dir (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: a session-end command reviews the session for missing context and writes one-line learnings into the instruction file (unmeasured)
 - sources/repos/disler__claude-code-hooks-mastery.md: a PreCompact hook can copy the full transcript before compaction, but only with a --backup flag the shipped settings do not pass (the case to avoid)
+- sources/repos/eous__turnstone-memory.md: work handed to a fresh session gets a continuation brief written while the findings are live, since the non-obvious discoveries are what a cold start misses (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of checkpoint-at-milestones and memory-pressure-warning (their overlaps relation named it: "the agent writes state to disk before losing context")
@@ -136,3 +137,4 @@ Before context is dropped by eviction, compaction or a session end, the agent wr
 - 2026-11-17 b120: resume-skips-initial-prompt (technique) attached from the Continue repo study; statement unchanged
 - 2026-11-17 b122: refined with the hooks-mastery repo note; statement unchanged
 - 2026-11-17 b125: recovery-gets-half-the-fresh-window (technique) attached from the Posthorse repo study; statement unchanged
+- 2026-11-17 f-b123: Implementations line from the turnstone-memory repo study (verifier b123 missed item); statement unchanged

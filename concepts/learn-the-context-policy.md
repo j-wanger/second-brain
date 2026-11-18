@@ -23,7 +23,6 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - sources/repos/aisa-group__compaction.md: a compact tool the model calls with its own summary (unmeasured)
 - bound: sources/repos/aisa-group__compaction.md: a fixed trigger compacts when provider-reported tokens reach the input limit minus a reserve of min(20,000, max output), the contrary practice; no failure of it shown (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: pruning is cheap now, maybe dearer later; summarizing costs a call (unmeasured)
-- sources/repos/facebookresearch__context-language-models.md: the harness mirrors every turn after the pinned system prompt and task to a file the model edits with shell commands, then parses it back (unmeasured)
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
@@ -46,3 +45,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-17 f-b111: aisa-group fixed-trigger line marked as the contrary practice (verifier b111, log 15779): a fixed threshold is what this idea argues against, and no failure of it is shown; statement unchanged
 - 2026-11-17 f-b118: pi-context-prune repo line removed (verifier b118: the b59 bound line already records the same prune tool and 8-12 call rule); statement unchanged
 - 2026-11-17 b125: refined with the Context Language Models repo study; seven evidence items attached (four techniques, three findings); statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17322): Context Language Models repo line removed; the CLM paper line already records the editable context file with the pinned system prompt and task; statement unchanged

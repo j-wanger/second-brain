@@ -9,9 +9,9 @@ At compaction, hide the old suffix without summarizing it, only if every fingerp
 ## Sources
 - notes/items/gh-narumiruna-pi-extensions.md: pi-context-management; off by default, the README warns it can lose detail, and it depends on the model saving notes
 - notes/items/gh-fitchmultz-pi-posthorse.md: Posthorse returns a deterministic recovery record plus a recent tail instead of a summary, with new_context, get_context_remaining, notes and history tools; guidance says do not guess remaining space; no cost or quality gain measured
-- sources/repos/fitchmultz__pi-posthorse.md: the extension never calls a summarization model; the model must restore notes and check live state before continuing; no claim it beats stock compaction on every task
 
 ## History
 - 2026-11-16 b53: created from pi-extensions
 - 2026-11-17 b75: Sources line from Posthorse
 - 2026-11-17 b125: Sources line added from the Posthorse repo study
+- 2026-11-17 f-b125: verifier b125 (log 17391): Posthorse repo Sources line removed; the Posthorse note line already cites the same no-summary rollover

@@ -11,6 +11,7 @@ relations:
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: text an attacker influences steers the agent; differs: there it persists in state and acts in later sessions, here it acts in the same session through an outbound channel"}
   - {to: write-provenance-gate, type: supports, why: "both treat untrusted text as unable to command the agent"}
   - {to: untrusted-input-cannot-choose-actions, type: overlaps, why: "shared: models cannot separate instructions from data, so design must hold; differs: this one removes a leg to stop leaks, that one constrains what read input can trigger"}
+  - {to: authorize-tool-calls-as-a-set, type: overlaps, why: "shared: harm comes from a combination of capabilities each allowed alone; differs: this one is about an agent's standing capabilities, that one checks the calls of one batch together"}
 ---
 An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three.
 
@@ -74,3 +75,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-17 f-b111: second Implementations line from the Agent Client Protocol repo study (verifier b111, missed item): the URL-fetch exfiltration path; statement unchanged
 - 2026-11-17 b119: refined with the security-audit-skill repo study; statement unchanged
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
+- 2026-11-17 f-b123: overlaps relation to authorize-tool-calls-as-a-set added (verifier b123, log 17184); statement unchanged

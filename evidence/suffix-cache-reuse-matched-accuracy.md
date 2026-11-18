@@ -11,3 +11,4 @@ Reusing cached spans after context edits matched standard serving at 65.5% of it
 
 ## History
 - 2026-11-17 b125: created from the Context Language Models repo study
+- 2026-11-17 f-b125: the concurrency-32 throughput drop is now its own evidence- finding, suffix-cache-reuse-throughput-drop (verifier b125, log 17335)

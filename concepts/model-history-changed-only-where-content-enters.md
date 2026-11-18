@@ -19,3 +19,4 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 ## History
 - 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered keeping the model's view of its own history unaltered for its own sake
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 f-b123: resolved as partial, overlaps relations mirrored on stable-prefix-for-cache and content-keeps-its-trust-tier (verifier b123, log 17175); append-only-memory checked, it governs stored memory entries, not the conversation the model saw; statement unchanged

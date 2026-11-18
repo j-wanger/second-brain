@@ -13,8 +13,8 @@ Agents writing a test plan from a task rarely list its unstated invariants, such
 
 ## Implementations
 - notes/items/arxiv-org-abs-2603-25226.md: WebTestBench's gold checklists carry a Constraint category for latent logical rules beside functionality, interaction and content
-- sources/repos/friedrichor__WebTestBench.md: the checklist prompt asks for specific, binary, debuggable items, and the benchmark targets latent constraints such as permission boundaries beside functional checks (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the WebTestBench paper note; no idea covered unstated invariants dropping out of agent-written tests
 - 2026-11-17 b125: refined with the WebTestBench repo study; statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17409): WebTestBench repo line removed; the paper line already records latent-constraint checklist items; statement unchanged

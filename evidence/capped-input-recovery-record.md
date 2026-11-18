@@ -8,8 +8,8 @@ At rollover, write a record whose preamble says it preserves inputs, not progres
 
 ## Sources
 - notes/items/gh-fitchmultz-pi-posthorse.md: Posthorse src/recovery.ts and src/retention.ts
-- sources/repos/fitchmultz__pi-posthorse.md: the record quotes owner requests and tool results as excerpts of up to 1,500 characters with entry ids to recover the rest, and says it holds inputs, not progress
 
 ## History
 - 2026-11-17 b75: created from Posthorse
 - 2026-11-17 b125: Sources line added from the Posthorse repo study
+- 2026-11-17 f-b125: verifier b125 (log 17392): Posthorse repo Sources line removed; the Posthorse note line already cites src/recovery.ts, and the cap is in the statement

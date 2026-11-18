@@ -14,7 +14,6 @@ The rung is the ingredient supplied perfectly. If even perfect content adds litt
 - notes/items/arxiv-org-abs-2607-24882.md: seed pilot arms none, random non-gold, three retrievers and oracle gold, with tool calls and read tokens fixed
 - notes/items/arxiv-org-abs-2603-25226.md: WebTestBench hands the detection agent the gold checklist, separating what to test from whether it can check
 - sources/repos/KaiserWhoLearns__ReasoningEffortLLM.md: an oracle router picks per instance the cheapest effort that solved it, a bound on what per-instance effort routing can save, not a policy
-- sources/repos/friedrichor__WebTestBench.md: defect_detection_based_gold.py gives the gold item descriptions only, so the agent infers actions and expected behavior; scoring aligns by checklist order
 
 ## History
 - 2026-11-15 b3: created from VitaBench 2.0 as a child of ablation-ladder; LongMemEval's oracle setting, already cited in long-context-degrades, added as a second instance
@@ -24,3 +23,4 @@ The rung is the ingredient supplied perfectly. If even perfect content adds litt
 - 2026-11-16 b55: Sources line added, from the WebTestBench paper note
 - 2026-11-17 b97: Sources line from the ReasoningEffortLLM repo
 - 2026-11-17 b125: Sources line added from the WebTestBench repo study
+- 2026-11-17 f-b125: verifier b125 (log 17413): WebTestBench repo Sources line removed; the paper line already records the gold-checklist oracle arm

@@ -19,7 +19,6 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - notes/items/preferencemodel-com-blog-terminal-bench-4-is-saturated.md: failing reference raises a grading error; work run twice and byte-compared
 - notes/items/gh-microsoft-swe-bench-live.md: gold patch run in three fresh containers, a test passes only if all three do; instances with no fail-to-pass test dropped
 - sources/repos/GAIR-NLP__OpenSWE.md: the test patch alone must exit non-zero and the gold fix exit 0, read from an echoed OPENSWE_EXIT_CODE marker in the output
-- sources/repos/facebookresearch__swe-sweep.md: the gold fix's visible run on the pristine tree must pass every base test; a failure is environment drift, reported as grader_failed rather than 0
 
 ## History
 - 2026-11-16 b18: created from Harness or Model?
@@ -37,3 +36,4 @@ Before scoring, check each grading environment: the gold patch passes and the ba
 - 2026-11-17 b68: Sources line from SWE-bench-Live
 - 2026-11-17 b94: Sources line from the OpenSWE repo note
 - 2026-11-17 b125: Sources line added from the SWE-sweep repo study
+- 2026-11-17 f-b125: verifier b125 (log 17338): SWE-sweep repo Sources line removed; the SWE-sweep note line already cites the gold-first environment-drift check
