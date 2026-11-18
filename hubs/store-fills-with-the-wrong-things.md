@@ -23,6 +23,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - write-skills-as-directives
 
 ## Also relevant
+- gate-consolidation-on-replayed-tasks
 - induce-routines-from-successes
 - knowledge-moves-between-layers
 - search-from-an-archive

@@ -37,6 +37,7 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - sources/repos/garrytan__g-harness-evals.md: loop rules: keep a change only past a measured noise floor, count breaks apart from fixes, re-confirm the top three on fresh tasks, give the proposer one bit from held-out data (unmeasured)
 - sources/repos/gepa-ai__gepa.md: against drift such as copied training keywords or a changed rating scale, the FAQ adds anti-overfit and task-preservation constraints to feedback or asks for the smallest targeted edit (unmeasured)
 - sources/repos/langchain-ai__deepagents.md: better-harness keeps a harness edit only if combined train plus holdout passes rise, so the holdout also drives selection and is not a clean held-out set (the case to avoid, unmeasured)
+- sources/repos/microsoft__SkillOpt.md: the authors say cosine edit-budget schedules beat constant ones, 4-16 edits per step beat extremes and skills converge in 2-4 epochs, with no data shown (unmeasured)
 
 ## History
 - 2026-11-16 b21: created from RRSI; no idea held constraining a search's moves to keep out-of-distribution gains; hub self-improvement-stalls (noise reported as a gain)
@@ -87,3 +88,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b127: proposer-new-mechanisms-no-delegation (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 f-b126: agent-eval-harness line removed (verifier b126, log 17421): its optimizer is cap-evolve, whose gate is already the technique paired-se-gate-on-validation here; stored as a Sources line there; statement unchanged
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
+- 2026-11-18 b141: refined with the SkillOpt repo study; no-gate-nightly-collapse (evidence+), accept-every-edit-beat-gate-strong-model (evidence-) and optimizer-chooses-edit-count (technique) attached; signed-off statement unchanged

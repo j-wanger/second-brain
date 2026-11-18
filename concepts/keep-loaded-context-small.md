@@ -93,6 +93,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/langchain-ai__open-swe.md: code mode keeps most tools off the model's list; a search_tools call returns matching operations with their schemas (unmeasured)
 - sources/repos/letta-ai__letta-code.md: core memory files are compiled into the system prompt, sized at 4 bytes per token, and at 30000 estimated tokens the agent is flagged for a context-repair skill (unmeasured)
 - sources/repos/letta-ai__letta-leaderboard.md: a file-navigation agent may hold at most 5 open files with a 12000-character view window each, all closed at start (unmeasured)
+- sources/repos/microsoft__acon.md: the authors note that also giving the observation compressor the prior history summary made its output worse, so it is off by default (no numbers; unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -310,3 +311,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18135): the log itself says the store already holds the same factor-3 claim from the same repository; one design is now on the idea twice
 - 2026-11-18 f-b131: humanlayer__advanced-context-engineering-for-coding-agents line removed (verifier b131, log 18144): the log says the instance is already held from the earlier note; one claim is now on the idea twice
 - 2026-11-18 f-fix-b131: screenshot-byte-cap-palette-first detached and dropped; its byte cap saves bandwidth and disk, not context (verifier b129 log 17922, via verifier fix-b131); statement unchanged
+- 2026-11-18 b141: cap-output-per-stream-and-per-line (technique) attached from the SWE-Edit repo study; statement unchanged
+- 2026-11-18 b141: refined with the ACON repo study; statement unchanged
+- 2026-11-18 b141: shrink-limit-on-overflow-error (technique) attached from the debug-gym repo study; statement unchanged

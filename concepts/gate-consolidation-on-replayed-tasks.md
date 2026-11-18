@@ -1,0 +1,19 @@
+---
+name: Gate offline consolidation on replayed tasks
+aliases: [safe update rule for consolidation, validation-gated consolidation]
+kind: process
+parent: capture-now-organize-later
+io: {input: "current memory or skill text and a candidate rewrite from an offline pass", operation: "replay held-out tasks under both and compare scores", output: "the rewrite staged for adoption, or rejected"}
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+  - {hub: store-fills-with-the-wrong-things, role: also}
+relations:
+  - {to: regularize-search-moves, type: overlaps, why: "shared: accept a text change only past a validation check; differs: that one regulates a harness search, this one the offline pass that rewrites standing memory"}
+---
+Applied to consolidation: an offline pass that rewrites memory or skills does not show the rewrite helps. Replay held-out tasks under old and new text and stage only changes that score better; the gate guards weak targets most.
+
+## Implementations
+- sources/repos/microsoft__SkillOpt.md: SkillOpt-Sleep mines a coding agent's sessions nightly, edits its memory and skill files, gates each change on replayed task performance and stages the result for the owner to adopt
+
+## History
+- 2026-11-18 b141: created from the SkillOpt repo study; consolidate-into-new-store-version and the other consolidation techniques write a new version with no check that it helps

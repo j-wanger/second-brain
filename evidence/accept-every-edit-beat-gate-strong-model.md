@@ -1,0 +1,14 @@
+---
+name: Accepting every edit beat a strict gate on the strongest target
+kind: finding
+attached_to:
+  - {to: regularize-search-moves, as: evidence-}
+  - {to: gate-consolidation-on-replayed-tasks, as: evidence-}
+---
+In a 499-run descriptive sweep, accepting every skill edit beat the fully gated baseline for the strongest target in 3 of 3 and 3 of 4 comparisons, but won only 1 of 4 for a weak target.
+
+## Sources
+- sources/repos/microsoft__SkillOpt.md: blog/gating-reflection-safe-updates; raw runs not public, no intervals for every cell, and the arms also change the slow-update policy, so the gate effect is not isolated
+
+## History
+- 2026-11-18 b141: created from the SkillOpt repo study

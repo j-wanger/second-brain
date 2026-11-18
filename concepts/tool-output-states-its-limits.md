@@ -60,6 +60,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/jennyzzt__dgm.md: tool output over 10000 characters is cut and marked <response clipped>, and the seed editor states it supports no partial views or edits (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview's recall skill says a no-hit result means only that the bounded search found nothing, and asks the agent to report the modes, queries, scope and limits used (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: agents read 'unscored (0/0)' as no mutants and stopped, so every non-passing result now carries a reason the agent can act on, and a killed run is never published as a result
+- sources/repos/microsoft__lage.md: a dependency skill tells the agent that an open remote security alert does not prove the local branch is vulnerable, and to classify each alert against the local tree (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -131,3 +132,6 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
+- 2026-11-18 b141: timeout-keeps-partial-output (technique) attached from the debug-gym repo study; statement unchanged
+- 2026-11-18 b141: refined with the lage repo study; statement unchanged
+- 2026-11-18 b141: retry-while-results-incomplete (technique) attached from the multilspy repo study; statement unchanged

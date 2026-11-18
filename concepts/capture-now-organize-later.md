@@ -41,3 +41,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-17 b132: refined with the dsh-soul repository note; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 f-b132: icyaaaww__dsh-soul line removed (verifier b132, log 18224): one repository's design is now stored on the same idea as a technique and as an Implementations line
+- 2026-11-18 b141: child gate-consolidation-on-replayed-tasks created from the SkillOpt repo study; statement unchanged

@@ -35,3 +35,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-17 b86: statement restored to the signed-off text (lint); the b42 ', if any,' wording filed with ./sb propose
 - 2026-11-17 f-b82: signed-off statement restored to the signed text (lint); the b42 wording with 'if any' filed with ./sb propose for the owner
 - 2026-11-17 b110: refined with the Who&When repo study; three-attribution-judge-protocols (technique) attached; statement unchanged
+- 2026-11-18 b141: step-then-category-failure-judge (technique) attached from the AgentRx repo study; statement unchanged

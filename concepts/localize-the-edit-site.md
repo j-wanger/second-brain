@@ -34,3 +34,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-17 b101: refined with the OpenHands trace-analysis tool; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
+- 2026-11-18 b141: single-sample-reflection-worst-cell (evidence+) attached from the SkillOpt repo study; statement unchanged

@@ -16,3 +16,4 @@ The same self-improvement loop can gain more on a larger base model and little o
 ## History
 - 2026-11-17 f-b98: created (verifier b98, log 14196): every arm of the self-play finding had the executor, so it bears on base-model dependence, not on whether an outside check is needed; no idea stated base-model dependence
 - 2026-11-17 b129: regularized-search-gains-on-flash (evidence-) attached from the RRSI repo study; statement unchanged, since it says only that a larger model can gain more
+- 2026-11-18 b141: weaker-target-gained-more-nightly attached as evidence- and evidence+: the weaker target gained more, tracking headroom, and the gain still differed by model from the SkillOpt repo study; statement unchanged

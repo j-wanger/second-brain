@@ -98,3 +98,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 b127: eval-server-sole-scoring-path (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 f-b125: tinyBenchmarks bound added (verifier b125, log 17389): released subsets selected as best of five seeds on the test set; statement unchanged
+- 2026-11-18 b141: synthetic-tasks-train-only (technique) attached from the SkillOpt repo study; statement unchanged

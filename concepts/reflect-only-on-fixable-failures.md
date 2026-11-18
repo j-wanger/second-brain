@@ -49,3 +49,4 @@ Applied to an optimizer that learns from failures: classify each failure's cause
 - 2026-11-18 b136: refined with the backpass repo study; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study (module classifier); statement unchanged
+- 2026-11-18 b141: lapse-or-defect-before-rule-edit (technique) attached from the SkillOpt repo study; statement unchanged

@@ -19,3 +19,4 @@ When a model edits a harness or prompt under search, the prompts that steer it d
 ## History
 - 2026-11-17 f-b96: created (verifier b96, log 14058): b96's own store_gap said no idea covers keeping measurement framing out of an optimizer's prompts, which makes the outcome new; the line moved from regularize-search-moves; gather-facts-blind-to-the-goal checked as a parent and kept as a relation, since it hides the goal from fact-gathering, not the measurement from an editor
 - 2026-11-17 b118: bound line from the FrugalEvo repo; statement unchanged
+- 2026-11-18 b141: generic-grader-feedback-to-optimizer (technique) attached from the SkillOpt repo study; statement unchanged

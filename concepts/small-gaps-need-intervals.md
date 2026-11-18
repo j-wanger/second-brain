@@ -180,3 +180,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
 - 2026-11-18 f-b131: hyang0129__onlycodes line moved here from paired-difference-comparison (verifier b131, log 18177): the repo runs a paired Wilcoxon test whose point is the unit of inference, not an interval on the per-item difference, so it is an instance of the idea, not this technique
 - 2026-11-18 f-b133: expand-runs-on-deviation moved to the child stop-repeats-on-the-decision (verifier b133, log 18339); statement unchanged
+- 2026-11-18 b141: task-cluster-bootstrap-over-seeds (technique) attached from the SkillOpt repo study; statement unchanged
