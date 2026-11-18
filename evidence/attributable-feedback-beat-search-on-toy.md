@@ -4,6 +4,7 @@ kind: finding
 attached_to:
   - {to: feedback-names-the-failure, as: evidence+}
   - {to: search-from-an-archive, as: evidence+}
+  - {to: search-from-an-archive, as: evidence-}
 ---
 On a 625-combination task scored only by modules correct, iterative refinement solved 1/3 trials and evolution 3/3 (52.3 iterations on average); given feedback naming each module, iterative refinement solved 3/3 in 3 iterations.
 
@@ -12,3 +13,4 @@ On a 625-combination task scored only by modules correct, iterative refinement s
 
 ## History
 - 2026-11-17 b111: created from the OpenEvolve repo study
+- 2026-11-17 f-b111: also attached as evidence- to search-from-an-archive (verifier b111, log 15827): with named feedback, greedy refinement solved it in 3 iterations against evolution's 52.3, so attribution, not archive search, was the main factor

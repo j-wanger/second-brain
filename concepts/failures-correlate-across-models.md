@@ -14,3 +14,4 @@ Different models tend to fail and pass the same tasks, far more often than their
 
 ## History
 - 2026-11-17 b113: created from the BOBA-bench repository; chain-failures-shared-across-models attached
+- 2026-11-17 f-b113: outcome reclassified from new to partial (verifier b113, log 15926): it overlaps same-model-swarms-fail-together, with the relation on both sides; files unchanged

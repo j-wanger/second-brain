@@ -62,6 +62,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/aaif-goose__goose.md: the subagent system prompt sets turn and timeout limits and says subagents cannot spawn further subagents (unmeasured; enforcement not shown in the note)
 - sources/repos/aisa-group__compaction.md: benchmark runs re-invoke the agent whenever it stops with text and no tool call, until the runner's timer or iteration cap ends the run (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: reference_loop/loop.py holds 25 turns, 400,000 tokens with subagent usage charged to the same budget, and 16 tool calls per turn, and refuses to build when a writing tool has no approval gate (unmeasured)
+- sources/repos/aisa-group__compaction.md: at the last allowed step the harness disables tools and demands a text summary of work done, remaining tasks and next steps (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -179,3 +180,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the single-agent-loop-kit repo; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the claude-code-system-prompts self-paced loop line removed; f-b102 marked it the case to avoid (verifier b102, log 14659), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 f-b111: aisa-group compaction line moved here from turn-limit-wrap-up-then-abort (verifier b111, log 15782): a step limit the harness holds, with no grace turns or abort; statement unchanged

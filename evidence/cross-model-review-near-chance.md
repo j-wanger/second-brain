@@ -2,7 +2,6 @@
 name: Cross-model review was near chance
 kind: finding
 attached_to:
-  - {to: run-the-change-to-verify, as: evidence+}
   - {to: independent-verifier, as: evidence+}
 ---
 Cross-model code review scored Youden J at most 0.15: lenient reviewers accepted 77-95% of wrong work, and strict ones rejected 41-58% of correct work.
@@ -14,3 +13,4 @@ Cross-model code review scored Youden J at most 0.15: lenient reviewers accepted
 ## History
 - 2026-11-16 b52: created from BOBA
 - 2026-11-17 b113: Sources line from the BOBA-bench repository; 'without tests' dropped from the name, since the repository shows reviewers could write and run tests; statement unchanged
+- 2026-11-17 f-b113: detached from run-the-change-to-verify (verifier b113, log 15913): reviewers could write and run tests, so near-chance review does not support 'reading a change cannot show how it behaves'; independent-verifier kept

@@ -62,7 +62,6 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/SprocketLab__librarydesignbench.md: only rate-limit, overload, 5xx, connection and stall errors are retried, at most 3 times with waits sized to outlast a rate-limit window; other exceptions are not (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: each pipeline step retries on exceptions and also on None or empty results, so an empty retrieval or model output counts as a retryable failure (unmeasured)
 - sources/repos/aisa-group__compaction.md: model-call retry never retries a context-overflow error, honours retry-after headers, otherwise backs off from 2 s doubling to a 30 s cap (unmeasured)
-- sources/repos/antfu__dev-container.md: a shipped skill maps each block code to who can fix it and forbids retrying a denied path in an encoded or reshaped form (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: the transcript mirror retries adapter failures with short backoff but never a timeout, since the in-flight call may still land; adapters dedupe by entry id (unmeasured)
 - sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (the case to avoid, unmeasured)
 
@@ -188,3 +187,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 f-b109: SWRench line marked the case to avoid (verifier b109, log 15541): the retry shrinks context without classifying the cause; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the SWRench line removed; f-b109 marked it the case to avoid (verifier b109, log 15541), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 f-b113: dev-container line moved to a Sources line on denial-points-to-proposal-channel (verifier b113, log 15957): an agent-facing denial protocol, not an automatic retry that classifies failures; statement unchanged

@@ -8,8 +8,8 @@ When the agent would stop, a separate grader agent reads the transcript against 
 
 ## Sources
 - notes/items/gh-langchain-ai-deepagents.md: middleware/rubric.py; a model judge, capped at max_iterations; unmeasured
-- sources/repos/anthropics__skills.md: managed-agents-outcomes.md: a grader in an independent context scores each iteration per criterion and feeds gaps back, up to max_iterations (default 3, max 20)
 
 ## History
 - 2026-11-16 b60: created from the Deep Agents repo study
 - 2026-11-17 b114: Sources line from the anthropics/skills repo study
+- 2026-11-17 f-b114: anthropics/skills Sources line moved to verifier-holds-termination (verifier b114, log 16104): the source never says the grader fails what it cannot positively confirm

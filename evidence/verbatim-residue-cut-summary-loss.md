@@ -1,13 +1,14 @@
 ---
-name: Appending omitted literals cut facts lost in summarizing
+name: Appending literals the input budget cut kept facts in the summarizer's input
 kind: finding
 attached_to:
-  - {to: raw-value-summary-key, as: evidence+}
+  - {to: derived-knowledge-checkable-against-origin, as: evidence+}
 ---
-Appending a bounded residue of regex-mined literal tokens the summarizer omitted cut lost facts from 8/15 to 3/15 on one generated session and raised at-risk recall from 0.000 to 0.200. Three runs per side, two cases, one model.
+Appending to the summarizer's input a bounded residue of regex-mined literal tokens from observations its input budget cut reduced facts missing from the input from 8/15 to 3/15 and raised at-risk page recall 0.000 to 0.200. One model.
 
 ## Sources
 - sources/repos/akitaonrails__ai-memory.md: consolidation literal-fidelity benchmark; kept-fact recall unchanged at 0.857; the mechanism was uncommitted when measured
 
 ## History
 - 2026-11-17 b111: created from the ai-memory repo study
+- 2026-11-17 f-b111: restated and reattached from raw-value-summary-key to derived-knowledge-checkable-against-origin, beside rank-observations-into-summary-budget (verifier b111, log 15791): the residue is added to the summarizer's input for what the projection budget cut, not to the summary for what the summarizer omitted

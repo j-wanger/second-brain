@@ -16,6 +16,7 @@ Fine-tuning a smaller model on agent trajectories, even a few hundred, from stro
 - bound: sources/repos/SWE-Gym__SWE-Gym.md: the OpenHands results come from one fork, and the authors expect notable differences on the latest version
 - sources/repos/SWE-Gym__SWE-Gym.md: SWE-Gym also fine-tunes on the model's own runs by rejection sampling in the MoatlessTools scaffold, giving absolute Lite scores with no before-tuning score (unmeasured lift)
 - sources/repos/allenai__SERA.md: training data carries the agent's real system prompt with tool definitions and trains loss only on assistant turns, both added in postprocessing because the trainer does neither (unmeasured)
+- sources/repos/allenai__SERA.md: a 32B model fine-tuned on 48000 GLM 4.6 trajectories from test-free synthetic tasks scores 51.7% on SWE-Bench Verified at 32K context, with no before-tuning score (unmeasured lift)
 
 ## History
 - 2026-11-17 b104: created from the SWE-Gym repo study; no idea stated that fine-tuning on a small trajectory set lifts an agent model
@@ -24,3 +25,4 @@ Fine-tuning a smaller model on agent trajectories, even a few hundred, from stro
 - 2026-11-17 f-b104: SWE-smith Implementations line removed; item already stored as synthetic-task-trajectories-lifted-32b and tag-trajectories-with-resolved-flag (verifier b104, log 14978)
 - 2026-11-17 f-b104: SWE-Gym rejection-sampling scores moved here as an unmeasured line; rejection-sampling-self-improvement-scores dropped (verifier b104, log 14929)
 - 2026-11-17 b112: refined with the SERA repo study; statement unchanged
+- 2026-11-17 f-b112: SERA score moved here as an unmeasured-lift line; synthetic-trajectories-lifted-32b-to-51 dropped (verifier b112, log 15886); statement unchanged

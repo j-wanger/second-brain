@@ -58,7 +58,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/Balanov__uncut.md: uncut's README says workspace checks on file tools do not constrain what a shell command can reach, and defers untrusted tasks to a disposable container (unmeasured)
 - sources/repos/ShengranHu__ADAS.md: model-written agent code runs through a bare exec in the host, with only a README warning and no sandbox (the case to avoid)
 - bound: sources/repos/NovaSky-AI__SkyThought.md: SkyThought runs model-generated code under a reliability guard that nulls os.kill and os.system, and its docstring says it is not a security sandbox (unmeasured)
-- sources/repos/anthropics__claude-code-action.md: by default the agent commits to a branch and returns a link, and the user creates the pull request (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: a person signs each agent kind's network ceiling, staging proposes rules from what sessions used for a person to merge, and every running policy is proved inside the ceiling (unmeasured)
 - sources/repos/anthropics__sandbox-runtime.md: the README states both filesystem and network isolation are required: without the first a process can exfiltrate SSH keys, without the second it can escape to unrestricted network access (unmeasured)
 - sources/repos/apple__container.md: one lightweight VM per container, each mounting only the data its workload needs, rather than one shared VM holding every mount any container may use (unmeasured)
@@ -152,3 +151,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the SkyThought line removed; f-b100 marked it bound (verifier b100, log 14479), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 f-b113: claude-code-action line removed (verifier b113, log 15975): a human creating each pull request is the per-action approval this idea replaces; statement unchanged

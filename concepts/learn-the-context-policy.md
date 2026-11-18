@@ -21,7 +21,7 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - notes/items/gh-piebald-ai-claude-code-system-prompts.md: lean, capped and short compaction and tool-description variants ship beside the defaults, which the note reads as A/B tests of context policy (inferred)
 - notes/items/arxiv-org-abs-2610-02163.md: the right moment to compact is a task-phase boundary, such as after a bug is localized and before the edit, not when context nears a length limit; the model learns when
 - sources/repos/aisa-group__compaction.md: a compact tool the model calls with its own summary (unmeasured)
-- sources/repos/aisa-group__compaction.md: a fixed trigger compacts when provider-reported tokens reach the input limit minus a reserve of min(20,000, max output) (unmeasured)
+- bound: sources/repos/aisa-group__compaction.md: a fixed trigger compacts when provider-reported tokens reach the input limit minus a reserve of min(20,000, max output), the contrary practice; no failure of it shown (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: pruning is cheap now, maybe dearer later; summarizing costs a call (unmeasured)
 
 ## History
@@ -41,3 +41,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b111: second line from the aisa-group compaction fork (fixed overflow threshold); statement unchanged
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
+- 2026-11-17 f-b111: aisa-group fixed-trigger line marked as the contrary practice (verifier b111, log 15779): a fixed threshold is what this idea argues against, and no failure of it is shown; statement unchanged

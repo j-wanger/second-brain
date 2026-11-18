@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: overlaps, why: "shared: a simulated user corrects the agent turn by turn; differs: this counts rounds, that one scores how each requirement surfaced (via hidden-requirement-status)"}
   - {to: feedback-names-the-failure, type: supports, why: rounds needed measures how usable each piece of feedback is}
+  - {to: strict-pass-beside-final-pass, type: overlaps, why: "shared: a final pass hides a costly path to it; differs: this one counts correction rounds, that one per-step delivery and breakage"}
   - {to: score-process-from-the-log, type: overlaps, why: "shared: a final pass hides how costly the path to it was; differs: this counts correction rounds with a user, that scores waste and loops read from the agent's own log"}
 ---
 Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.
@@ -27,3 +28,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-16 f-b51: app-build study Implementations line removed (verifier b51, log 7718): the technique first-try-repair-rubric already carries it; statement unchanged
 - 2026-11-17 b76: overlaps relation to score-process-from-the-log added; statement unchanged
 - 2026-11-17 b83: re-review-on-every-fix-redundant (evidence+) and feedback-only-on-new-failures (technique) attached from the Beko case study; statement unchanged
+- 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged

@@ -16,3 +16,4 @@ In a multi-step run, a final-state pass hides a step that delivered nothing when
 
 ## History
 - 2026-11-17 b113: created from the BOBA-bench repository
+- 2026-11-17 f-b113: outcome reclassified from new to partial (verifier b113, log 15931): reciprocal overlaps relations added on score-final-state and count-feedback-rounds; statement unchanged
