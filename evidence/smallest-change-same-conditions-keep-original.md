@@ -8,6 +8,8 @@ Before editing, state the smallest change and the behaviour it should change; co
 
 ## Sources
 - notes/items/gh-alibaba-skill-up.md: SKILL.md Step 8; prose only, not enforced in code
+- sources/repos/alibaba__skill-up.md: skill-upper SKILL.md steps 4-6, same engine, model, environment, inputs and judges; full suite; keeping the original is valid
 
 ## History
 - 2026-11-17 b81: created from Alibaba's skill-up
+- 2026-11-17 b112: Sources line from the skill-up repo study

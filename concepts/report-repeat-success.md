@@ -15,6 +15,7 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - notes/items/arize-com-resources-agent-evals-from-traces.md: 75% success per attempt gives pass@10 near 100% but pass^10 near 5.6% if attempts were independent; real failures correlate, so the tutorial calls it intuition, not an estimator
 - notes/items/arxiv-org-abs-2604-21505.md: same-model samples diverged on 14-28% of pairs, so one run per cell can flip a paired comparison; use repeated cells (inferred for newer models)
 - notes/items/gh-alibaba-skill-up.md: skill-up samples each case N times and labels it flaky if more than one status appeared, its whole stability analysis, with no rate or test (unmeasured)
+- bound: sources/repos/alibaba__skill-up.md: a reused host workspace keeps setup, fixtures, installed skills and agent changes across cases, retries and iterations, so repeats there are not independent trials without a reset
 
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
@@ -23,3 +24,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-16 b43: evidence attached from the dynamic-concurrency study; statement unchanged
 - 2026-11-17 b81: refined with Alibaba's skill-up; statement unchanged
 - 2026-11-17 b95: mean-up-all-trials-down (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
+- 2026-11-17 b112: bound from the skill-up repo study; statement unchanged

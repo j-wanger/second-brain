@@ -67,6 +67,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/SongT-50__ccr.md: an optional mode has a different verifier check each worker's findings, seeing only the artifact and that worker's output, and the merger sees verification reports, not raw reviews (unmeasured)
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect's policy for AI-written contributions requires disclosing the reviewing model, whether review ran in a fresh context or on a different model, the pass count, and each finding's disposition (unmeasured)
 - sources/repos/abhinavagarwal07__refute-or-promote.md: the Refute-or-Promote prompt runs creative sub-agents arguing a candidate is real against more adversarial ones trying to kill it; survivors move to rounds with more agents and a stronger model (unmeasured)
+- bound: sources/repos/alibaba__skill-up.md: several judges grading one run share its filesystem, so one judge's writes or installed skills can change what later judges see; separate sessions do not isolate them
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -246,3 +247,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 f-b100: same-product-review-not-quieter dropped (verifier b100, log 14451); signed-off statement unchanged
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
 - 2026-11-17 b110: refined with the refute-or-promote repo; statement unchanged
+- 2026-11-17 b112: bound from the skill-up repo study; statement unchanged
