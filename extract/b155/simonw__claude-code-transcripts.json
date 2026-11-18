@@ -1,0 +1,70 @@
+{
+ "source": "sources/repos/simonw__claude-code-transcripts.md",
+ "in_scope": true,
+ "summary": "Repo study of a Python CLI that converts Claude Code session logs into paginated HTML transcripts for reviewing and publishing what a coding agent did.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Anchor review of an agent session on its git commits: regex-extract commit hashes from tool output and merge them with user prompts into one timestamp-ordered timeline.",
+   "quote": "Build timeline items: prompts and commits merged by timestamp",
+   "limits": null,
+   "candidates": [
+    "anchor-index-at-compaction",
+    "pin-every-input-to-a-commit",
+    "render-transcript-at-depth",
+    "regex-severity-parser-broke-twice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Segment a transcript into turns at each real user prompt and summarise each turn by counts of tool calls per tool name, giving a compact line like N bash, M edit.",
+   "quote": "tool_counts[tool_name] = tool_counts.get(tool_name, 0) + 1",
+   "limits": null,
+   "candidates": [
+    "compaction-as-observer-transcript",
+    "seed-fake-prior-turns",
+    "context-usage-readout",
+    "rule-based-compaction-drops-long-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep context-compaction boundaries visible when reviewing a transcript: entries flagged as compaction summaries start a turn marked as a continuation, not a new user prompt.",
+   "quote": "is_compact_summary = entry.get(\"isCompactSummary\", False)",
+   "limits": null,
+   "candidates": [
+    "summaries-told-next-context-to-hide",
+    "compact-only-closed-history",
+    "session-log-user-entries-mostly-injected",
+    "compaction-as-observer-transcript",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When archiving agent sessions in bulk, hide sub-agent logs and trivial warmup sessions unless requested, keeping the archive to top-level human-driven sessions.",
+   "quote": "if not include_agents and session_file.name.startswith(\"agent-\"):",
+   "limits": null,
+   "candidates": [
+    "parallel-replace-dropped-scenario",
+    "success-as-observable-conditions",
+    "escalate-tool-errors-across-sessions",
+    "simplify-traces-before-reflection"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instruction file enforces test-first work and atomic commits bundling test, code and docs; the Claude-specific file just imports the shared AGENTS.md so one file serves several agents.",
+   "quote": "Commit early and often. Commits should bundle the test, implementation, and documentation changes together.",
+   "limits": null,
+   "candidates": [
+    "instruction-file-imports-one-source",
+    "state-precedence-between-instruction-files",
+    "symlink-agent-files-to-one-source",
+    "instruction-file-under-read-limit",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  }
+ ],
+ "none_reason": null
+}

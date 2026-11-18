@@ -1,0 +1,128 @@
+{
+ "source": "sources/repos/superradcompany__microsandbox.md",
+ "in_scope": true,
+ "summary": "microsandbox repo study: a local microVM sandbox for untrusted workloads such as AI agents, with host-side network policy and secret injection.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Never give the agent's execution environment the real credential: give it a placeholder and substitute the real value at the network boundary only for allowed destinations; the allowed endpoint still receives it.",
+   "quote": "So a workload can call an API with a credential it never actually holds.",
+   "limits": "the allowed endpoint receives the real credential; stops exfiltration only to other hosts",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "secret-hook-blocks-mostly-false-alarms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Host-side TLS proxy scans decrypted guest traffic for placeholders; a secret is substituted only if SNI matches its allowed hosts, DNS-pinned, and by default only on intercepted TLS; other placeholders trigger a block.",
+   "quote": "- **TLS identity.** By default a secret requires intercepted TLS, so it is never substituted over a connection the host can't see into.",
+   "limits": null,
+   "candidates": [
+    "egress-log-as-isolation-evidence",
+    "credentials-held-by-proxy",
+    "model-traffic-intermediary-is-a-party"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Default sandbox egress: allow DNS and the public internet, deny private ranges, loopback, link-local, cloud metadata (169.254.169.254) and the host itself.",
+   "quote": "- **Egress is deny-by-default** with one allowance: the public internet, plus DNS through the gateway. Private ranges, loopback, link-local, cloud metadata, and your host are all denied.",
+   "limits": null,
+   "candidates": [
+    "resolve-once-check-then-connect",
+    "approve-host-on-first-contact",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Snapshots and forks let agent work branch from a prepared sandbox state; a full snapshot captures memory and processes, and each restore creates a new sandbox leaving the source unchanged.",
+   "quote": "Save a prepared sandbox and reuse it as a starting point. Each restore creates a new sandbox and leaves the source unchanged.",
+   "limits": null,
+   "candidates": [
+    "fork-state-per-stage",
+    "reserve-snapshot-time-in-prompt-budget",
+    "fork-at-compaction-boundary"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contributor instructions tell coding agents to detect and report backward-compatibility risk and wait for human direction, rather than silently adding compatibility layers or fallbacks.",
+   "quote": "Do not silently add compatibility layers, migrations, legacy codecs, fallback paths, or downgrade behavior.",
+   "limits": null,
+   "candidates": [
+    "fail-run-on-effort-downgrade",
+    "unresolved-placeholder-fails-visibly",
+    "stale-ref-reported-not-refound"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write sandbox denials for the agent: blocked HTTP(S) gets a 403 whose text addresses the agent and tells it to ask the user to allow the host; JSON mode returns a stable code, message and domain.",
+   "quote": "Note to agent: `{host}` is not in the allowed-host list. \\",
+   "limits": null,
+   "candidates": [
+    "block-repeated-external-lookup",
+    "commit-hook-fails-with-prompt",
+    "report-lost-sends-next-turn"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strict hostname mode, on by default: hostname-based allow rules fail closed unless the proxy can inspect the request authority, so non-intercepted HTTPS allowed only by a hostname rule is denied.",
+   "quote": "Strict hostname policy mode is enabled by default: hostname allowlists fail closed unless microsandbox can inspect the request authority.",
+   "limits": null,
+   "candidates": [
+    "approve-host-on-first-contact",
+    "resolve-once-check-then-connect",
+    "launch-refuses-unconfirmed-guards"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent sandbox security model: the guest agent is fully untrusted; every file, network, secret and control interaction is brokered by trusted host code, and the control channel is host-driven.",
+   "quote": "Every interaction a workload has with the outside world, whether files, network, secrets, or the control channel, is brokered by host-side code on the trusted side of that boundary.",
+   "limits": null,
+   "candidates": [
+    "repo-config-allowlisted-keys",
+    "agent-output-is-hostile-at-copy-out",
+    "controller-token-only-on-opt-in"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Choose sandbox posture per threat model: for an AI agent with internet, default or allowlist egress, non-root restricted profile, read-only mounts; drop the network entirely when not needed.",
+   "quote": "If a workload doesn't need the network, remove it. Nothing to filter is the strongest filter.",
+   "limits": null,
+   "candidates": [
+    "heuristics-feed-observer-model",
+    "artifact-retrieval-survived-hardening",
+    "probe-reads-back-isolation-settings"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Credential-free repo handoff to a sandboxed agent: send only the committed tree via git archive, start a fresh git repo inside, and bring work back as a patch checked with git apply --check.",
+   "quote": "`git archive` excludes `.git`, checkout credentials, and untracked files such as a local `.env`; review the committed tree for secrets before sending it.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-injects-credentials",
+    "diff-structure-first-patch-on-request",
+    "bounded-model-facade-for-extensions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pay toolchain installation once: install into a base sandbox, capture an integrity-checked snapshot, and restore each worker from it with its own writable layer.",
+   "quote": "Package installation often costs more than sandbox boot.",
+   "limits": null,
+   "candidates": [
+    "spawn-latency-mostly-model-turns",
+    "cold-only-worker-trims-saved-in-replay",
+    "sandbox-denies-other-agents-memory"
+   ]
+  }
+ ]
+}

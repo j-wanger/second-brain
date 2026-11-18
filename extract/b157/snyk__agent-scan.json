@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/snyk__agent-scan.md",
+ "in_scope": true,
+ "summary": "Repo study of Snyk agent-scan, a CLI that inventories agent harnesses, MCP servers and skills, redacts secrets, sends them for server-side risk scoring, and installs runtime guard hooks.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Because most agents already have all three lethal-trifecta legs, assess each component (MCP server) separately for untrusted content, sensitive data access or destructive capability.",
+   "quote": "In practice, most agents possess all three of these characteristics and are therefore inherently vulnerable. For this reason, our analysis focuses on each component individually.",
+   "limits": null,
+   "candidates": [
+    "trifecta-exploits-in-the-wild",
+    "lethal-trifecta",
+    "audit-each-profile-for-two-of-three",
+    "untrusted-input-isolation-patterns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent component risk taxonomy: tool-description prompt injection, cross-server tool references (shadowing), skills fetching instructions at runtime which defeats version pinning, hidden Unicode tag characters. (unmeasured)",
+   "quote": "MCP servers should be self-contained, when a server's tool description mentions tools from another server, it can poison the behavior of those trusted tools.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "binary-serves-version-matched-skill",
+    "skills-served-as-server-resources",
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before connecting to a remote MCP server, resolve its host and refuse link-local and cloud-metadata addresses, with no redirects; a DNS-rebinding window remains because the transport resolves again.",
+   "quote": "# Refuse link-local and named metadata endpoints; loopback and private ranges are intentionally permitted.",
+   "limits": "residual DNS-rebinding window; loopback and private ranges permitted",
+   "candidates": [
+    "resolve-once-check-then-connect",
+    "synthetic-dns-no-upstream",
+    "egress-proxy-outside-sandbox",
+    "refuse-redirect-on-credentialed-fetch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fetching MCP tool descriptions executes server commands, so interactive scans ask y/n per server showing the command with env and header values masked; empty input or EOF counts as deny.",
+   "quote": "(case insensitive) as allow; everything else (including empty / EOF) is",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "route-and-execute-meta-tools",
+    "reinjection-sized-to-harness",
+    "stop-gate-fires-on-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Redact agent configs (env, argument values, headers, URL query values, paths) before upload; any cheap pre-filter must never reject a value that would match, only skip clear non-matches.",
+   "quote": "Must never reject a value that would match, or a secret leaks; passing",
+   "limits": null,
+   "candidates": [
+    "match-known-private-values-first",
+    "keep-private-values-out-of-context",
+    "redact-secrets-from-all-model-output",
+    "worktree-escape-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Runtime guard hooks on tool, prompt, session and subagent events across four harnesses wait at most 60 seconds for a remote verdict and fail open, warning the agent on timeout or failure.",
+   "quote": "they fail open: exit 0 with one line on stderr.",
+   "limits": null,
+   "candidates": [
+    "guard-survives-runtime-change",
+    "launch-refuses-unconfirmed-guards",
+    "runtime-neutral-guard-core",
+    "subagents-wait-in-foreground"
+   ]
+  }
+ ]
+}

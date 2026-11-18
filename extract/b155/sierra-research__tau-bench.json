@@ -1,0 +1,94 @@
+{
+ "source": "sources/repos/sierra-research__tau-bench.md",
+ "in_scope": true,
+ "summary": "Repo study of tau-bench, a customer-service tool-agent benchmark with an LLM-simulated user, a written policy, mock database tools, and success judged by final database state; tasks marked outdated.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade an agent by end state: hash the final database, reload a fresh copy, replay the gold actions, compare hashes for a binary reward, and require any expected output strings in the agent's replies.",
+   "quote": "Check if the database changes are correct. If they are not correct, then we set the reward to 0.",
+   "limits": null,
+   "candidates": [
+    "end-state-equals-goal-state",
+    "oracle-mutated-state-graded-reference",
+    "grade-replayed-tool-log",
+    "replay-reproduced-hashes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure consistency with pass^k, the probability all k trials of a task succeed, computed per task as C(c,k)/C(n,k) from c successes in n trials and averaged over tasks.",
+   "quote": "sum_task_pass_hat_k += comb(c, k) / comb(num_trials, k)",
+   "limits": null,
+   "candidates": [
+    "pass-hat-k-estimator",
+    "performance-profile-and-improvement-probability",
+    "report-repeat-success",
+    "paired-with-without-aid-arms"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Success across repeated trials falls well below single-trial success: the best tool-calling agent went from pass^1 0.460 to pass^4 0.225 (airline) and 0.692 to 0.462 (retail); ReAct and Act with gpt-4o scored below plain tool-calling.",
+   "quote": "| **0.692**     | **0.576**     | **0.509**     | **0.462**     |",
+   "limits": "tasks stated as outdated and later fixed in tau3-bench; trial count, task count and user-simulator model for leaderboard rows not stated (default simulator gpt-4o); several retail rows missing.",
+   "candidates": [
+    "mean-success-overstates-repeat-success",
+    "hop-task-collapsed-by-sixteen-steps",
+    "reflexion-react-hotpotqa-34-to-53",
+    "silent-policy-violations-dominated-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM user simulator gets the hidden task instruction and rules to reveal it one step at a time, never invent missing facts, and emit a stop token when done; a verify variant regenerates turns until an LLM supervisor accepts.",
+   "quote": "Do not give away all the instruction at once. Only provide the information that is necessary for the current step.",
+   "limits": null,
+   "candidates": [
+    "guarded-simulated-user",
+    "simulated-attackers-pass-when-goal-fails",
+    "self-written-evidence-passes-fabrication",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the agent a no-op think tool that changes no state and only appends the thought to the log, as a place for reasoning or scratch notes.",
+   "quote": "Use the tool to think about something. It will not obtain new information or change the database, ",
+   "limits": null,
+   "candidates": [
+    "thought-action-result-steps",
+    "one-thought-many-budgets",
+    "gate-audit-line-per-call",
+    "per-check-run-log",
+    "better-contract-over-more-reasoning"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use the domain policy document as the agent's whole system prompt, and enforce its one-tool-call-at-a-time rule in the loop by keeping only the first tool call of each assistant message.",
+   "quote": "You should at most make one tool call at a time, and if you take a tool call, you should not respond to the user at the same time.",
+   "limits": null,
+   "candidates": [
+    "keep-tool-call-with-its-result",
+    "sort-prompt-lines-five-ways",
+    "reserve-fixed-parts-then-drop-oldest",
+    "rule-channel-changes-compliance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage failed trajectories with an LLM classifier that first assigns fault to user, agent or environment against the gold actions, then labels the fault type.",
+   "quote": "Please note that this feature utilizes an LLM, which may lead to inaccurate error identifications.",
+   "limits": "the classifier is an LLM and may misidentify errors.",
+   "candidates": [
+    "action-spectrum-fault-localization",
+    "budget-correction-cut-triage-cost",
+    "exclude-environment-faults-from-comparisons",
+    "localize-the-edit-site",
+    "label-first-unrecoverable-step"
+   ]
+  }
+ ],
+ "none_reason": null
+}

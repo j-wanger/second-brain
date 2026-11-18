@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/stanford-iris-lab__meta-harness-tbench2-artifact.md",
+ "in_scope": true,
+ "summary": "Repo study of a Terminal-Bench 2.0 coding-agent harness found by automated harness evolution, whose main addition is an environment snapshot injected into the first prompt.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The evolved harness scores 76.4% on Terminal-Bench 2.0 (89 tasks x 5 trials, Claude Opus 4.6): Easy 100.0, Medium 81.1, Hard 64.7.",
+   "quote": "76.4% on Terminal-Bench 2.0 (89 tasks × 5 trials, Claude Opus 4.6).",
+   "limits": "single model, 5 trials per task; no ablation separating the bootstrap from the base harness; evolution method not yet documented",
+   "candidates": [
+    "harness-spread-terminal-bench-one-trial",
+    "harness-search-iteration-cost",
+    "personalized-failures-mostly-unasked",
+    "regularized-search-gains-on-flash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Environment bootstrapping: one guarded shell command gathers working directory, capped file listing, language and tool versions, package managers and memory, injected into the first prompt; any failure returns empty and the agent explores normally.",
+   "quote": "This saves 2-5 early exploration turns that the agent normally spends on `ls`, `which python3`, etc.",
+   "limits": "savings claim not measured by ablation",
+   "candidates": [
+    "environment-snapshot-at-start",
+    "practice-on-self-made-tasks",
+    "context-injection-failure-fails-run",
+    "harness-marker-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-step completion: the first task_complete returns a checklist (requirements, test/QA/user perspectives) with the original task and terminal state; only a second consecutive call ends the episode.",
+   "quote": "\"Are you sure you want to mark the task as complete?\\n\\n\"",
+   "limits": null,
+   "candidates": [
+    "checklist-before-oracle-call",
+    "review-turn-at-submit",
+    "plan-done-by-terminating-tool",
+    "exit-needs-signal-and-indicators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each terminal command send a unique echo marker and poll the pane, moving on when it appears rather than waiting the model-chosen duration; strip marker lines before the model sees output.",
+   "quote": "Sends a unique echo marker after each command. If the marker appears in",
+   "limits": null,
+   "candidates": [
+    "marker-based-command-completion",
+    "strip-control-chars-before-pasting",
+    "exit-marker-regex-misreads",
+    "status-marker-on-settled-event"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On context-length error, unwind messages to free 4000 tokens and summarize for handoff; if summarization fails, fall back to the original instruction plus the last 1000 characters of the screen.",
+   "quote": "self._unwind_messages_to_free_tokens(chat, target_free_tokens=4000)",
+   "limits": null,
+   "candidates": [
+    "summary-compaction-with-window-fallback",
+    "compaction-gap-questions",
+    "reserve-fixed-parts-then-drop-oldest",
+    "compact-and-retry-on-overflow-error"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap tool output at 30000 bytes; when the model's response is truncated, tell it so and ask for a shorter response with fewer commands.",
+   "quote": "\"Please provide a shorter response with fewer commands.\"",
+   "limits": null,
+   "candidates": [
+    "graded-fallback-output-cap",
+    "exempt-retrieval-output-from-collapse",
+    "check-compaction-in-tokens",
+    "output-folder-byte-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt caching marks only the 3 most recent messages with ephemeral cache_control for Anthropic models.",
+   "quote": "# Add cache_control to the most recent 3 messages",
+   "limits": null,
+   "candidates": [
+    "rolling-cache-breakpoint",
+    "uuid-cache-breaker-control",
+    "stable-prefix-for-cache",
+    "cache-was-most-of-the-bill"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool descriptions carry operational guidance: required analysis and plan fields, prefer short waits and polling, never wait over 60 seconds; prompt demands minimal state changes before completion. (unmeasured)",
+   "quote": "\"Never wait longer than 60 seconds; prefer to poll to see intermediate result status.\"",
+   "limits": null,
+   "candidates": [
+    "timeout-as-normal-result",
+    "print-state-only-on-change",
+    "supervised-optimizer-session",
+    "wait-on-the-condition-not-time"
+   ]
+  }
+ ]
+}

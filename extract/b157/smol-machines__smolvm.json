@@ -1,0 +1,223 @@
+{
+ "source": "sources/repos/smol-machines__smolvm.md",
+ "in_scope": true,
+ "summary": "Repo study of smolvm, a microVM runtime sold as branchable agent sandboxes, with credential substitution, mediated egress, branching and agent skill-packet docs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give the sandboxed agent an opaque credential placeholder; a host-side TLS interceptor replaces it with the real value only in request headers to bound hosts and refuses placeholders anywhere else.",
+   "quote": "Only the placeholder is replaced; the guest supplies `Bearer ` or any other",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-proxy-injects-credentials",
+    "keep-private-values-out-of-context",
+    "egress-log-as-isolation-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Credential substitution is not data-loss prevention: an upstream can still echo the credential back in its response body. (unmeasured)",
+   "quote": "An upstream can still return a credential in its response body. This is",
+   "limits": null,
+   "candidates": [
+    "action-reply-echoes-code",
+    "output-folder-byte-cap",
+    "fixed-section-tool-replies",
+    "planted-injection-in-eval-fixture"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mediated egress: each guest TCP flow, with up to 8 KiB of first bytes gathered for at most 100 ms, goes to a host loopback decider returning allow, deny or redirect; decider failure denies the flow and is audited.",
+   "quote": "Broker connection and decision failures deny the flow.",
+   "limits": null,
+   "candidates": [
+    "allow-only-known-protocols-per-flow",
+    "approve-host-on-first-contact",
+    "deny-raw-read-return-structure",
+    "egress-locked-no-push-pod"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A sandbox only supplies the boundary; every mount, open port, allowed host and forwarded secret is a capability the workload can use, so give an untrusted agent only what it needs.",
+   "quote": "Every folder you mount, port you open, host you allow, and secret or SSH agent you forward becomes something the workload can use, so give an untrusted workload only what it needs.",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "agent-output-is-hostile-at-copy-out",
+    "shadow-mount-hides-paths",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Coding agent runs in skip-permissions mode inside a persistent VM with the project mounted, API keys passed as host references never written to the machine record, optional private-range blocking. (unmeasured)",
+   "quote": "Pass API keys as references so they are read from your host",
+   "limits": null,
+   "candidates": [
+    "private-config-for-agent-cli",
+    "redact-before-persist-or-send",
+    "read-only-overlays-on-writable-mounts",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Docs as agent skill packets: README facts plus a SKILL.md procedure whose first step is a read-only preflight ending in result=ready, stamped with the release and platform it last ran on; no CI runs them. (unmeasured)",
+   "quote": "No CI runs the packet scripts.",
+   "limits": null,
+   "candidates": [
+    "stop-reuse-at-first-input-mismatch",
+    "ready-to-port-by-matched-callees",
+    "missing-caller-read-as-unowned",
+    "late-reached-files-to-start"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fan-out from a warm branch point: the workload marks where to fork after setup, and each copy-on-write child continues with its branch index and batch identity in its environment. (unmeasured)",
+   "quote": "To fan out many children from one checkpoint, the source's workload marks the",
+   "limits": null,
+   "candidates": [
+    "tell-agent-each-turn-replays-history",
+    "fork-state-per-stage",
+    "index-memory-at-write",
+    "agent-per-working-copy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Forking a warm VM is sub-second only with a small disk: a minimal golden forks in 0.2 s, but one with a 14 GB baked venv and model on a 30 GB disk takes about 26–30 s, disk-bound not GPU-bound.",
+   "quote": "Keep the forkable golden's disk small.",
+   "limits": "correction dated 2026-07-21 to earlier claims; smolvm v1.6.13 + PR #681; RTX 3070, A100 and H100 hosts; some load times included a model download",
+   "candidates": [
+    "hook-forks-blew-timeout",
+    "summary-off-hook-cut-forks-to-zero",
+    "fork-state-per-stage",
+    "dont-prescribe-the-investigation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose the sandbox egress floor from deployment context: locally deny cloud metadata and host loopback (a confused-deputy path to host services); multi-tenant nodes also deny internal ranges via an explicit fail-closed override.",
+   "quote": "a confused-deputy path onto host debuggers, Docker, and local databases.",
+   "limits": "docs say metadata is blocked in every mode, but the code has an Off floor that floors nothing",
+   "candidates": [
+    "resolve-once-check-then-connect",
+    "egress-locked-no-push-pod",
+    "egress-proxy-outside-sandbox",
+    "approve-host-on-first-contact"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Read-only mounts and agent forwarding do not protect secrets: a guest given ~/.ssh read-only printed the private key, and with --ssh-agent a guest could list the forwarded key and request signatures.",
+   "quote": "Read-only does not",
+   "limits": "v1.23.1, dummy key in a scratch HOME; single observation",
+   "candidates": [
+    "shared-daemon-crossed-signing-identity",
+    "agent-inherits-ambient-capabilities",
+    "pseudonymize-private-values-in-requests",
+    "one-privacy-key-list-two-callers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Sandbox denials surfacing as ordinary errors misdirect the agent: a blocked host reads as a DNS failure, and the CLI's hint to enable networking quietly turns an offline run into a networked one.",
+   "quote": "Nothing says \"denied by policy\". Do not spend time debugging the guest's resolver.",
+   "limits": null,
+   "candidates": [
+    "synthetic-dns-no-upstream",
+    "approval-mode-did-not-block-writes",
+    "redirect-deny-names-working-tool",
+    "probe-isolation-with-real-connect"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A check that a secret stayed out of a sandbox must not interpolate the secret into the command, because host-side command logs then hold it; pass it on standard input.",
+   "quote": "Pass it on standard input, as",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "backend-conformance-suite",
+    "allow-only-known-protocols-per-flow",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Credential substitution covered only HTTPS on port 443: a plain http:// request to the bound host passed through and got 200, so a placeholder would reach the server literally; a credential never widens network reach.",
+   "quote": "Only port 443 is",
+   "limits": "measured on v1.18.2 on 2026-09-24 on macOS arm64 and Linux aarch64 with a random throwaway value",
+   "candidates": [
+    "credentials-held-by-proxy",
+    "unique-substitution-placeholders",
+    "allow-only-known-protocols-per-flow",
+    "swallowed-hook-error-hid-https-break"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Interrupting a wrapper script did not stop the sandbox: a non-interactive shell backgrounds the CLI with SIGINT ignored, so Ctrl-C left CLI and VM running; record the VM pid and cancel by pid. Also, run returns before teardown completes.",
+   "quote": "**Do not rely on an interrupt to cancel a run.**",
+   "limits": "v1.20.2, measured 2026-09-29 on macOS 27.0.1 arm64 and Ubuntu 24.04 aarch64 with a sleep 600 workload; behaviour differs by release and boot route",
+   "candidates": [
+    "agent-passes-explicit-non-interactive-flags",
+    "inspect-before-destructive-command",
+    "force-foreground-subagents",
+    "kill-the-tree-while-the-child-lives"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-hosted agent workspaces on smolvm: spawn 2.9 s, pause 0.6–0.7 s, resume 0.9 s, delete 31 ms; a file and background process survived pause and resume, and repeated operations were idempotent.",
+   "quote": "were still there after pause and resume, and every operation repeated",
+   "limits": "smolvm 1.31.1 on one x86_64 Linux host with image pre-pulled; number of runs not stated",
+   "candidates": [
+    "process-and-scope-rules-lost-most",
+    "memory-update-delete-off-helped",
+    "resume-ignored-new-system-prompt",
+    "isolation-closed-answer-access"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A coding-agent VM installing agents once at init: first start 27 s with image pulled, 191 s with cold pull; restart under a second with both agents still installed.",
+   "quote": "27 s with the image already pulled and 191 s with a cold pull on top; a restart took under a",
+   "limits": "single measurement per platform; v1.27.4 Linux x86_64 and v1.29.0 macOS arm64",
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "spend-before-the-run",
+    "cold-start-help-only-dogfood",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an agent drives a sandbox over an API, transport success is not task success: a failed guest command still returns HTTP 200 with the exit code in the body; assert the exit code.",
+   "quote": "**A guest command that failed still returns HTTP 200.** The body carries `exitCode`; assert that,",
+   "limits": null,
+   "candidates": [
+    "allow-only-known-protocols-per-flow",
+    "model-tier-never-loosens-on-failure",
+    "fixture-copy-assert-end-state",
+    "swallowed-hook-error-hid-https-break"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Repo ships a threat model written for an automated LLM security scanner: attacker inputs mapped to files, ranked components, severity rubric and a list of what not to report. (unmeasured)",
+   "quote": "This file is read by Anthropic's OSS Scanner before it audits the repository.",
+   "limits": null,
+   "candidates": [
+    "isolated-threat-review-before-writes",
+    "test-defenses-against-adaptive-attackers",
+    "generated-inputs-break-constraints",
+    "stock-analyzers-flooded-review-inputs"
+   ]
+  }
+ ]
+}

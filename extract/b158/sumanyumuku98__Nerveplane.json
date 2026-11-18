@@ -1,0 +1,117 @@
+{
+ "source": "sources/repos/sumanyumuku98__Nerveplane.md",
+ "in_scope": true,
+ "summary": "Nerveplane repo study: a local daemon coordinating parallel coding agents over MCP (conflict detection, warnings, shared memory) with an evaluation suite reporting live-agent results including null results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An up-front plan naming the exact contract change fixed a breaking migration between parallel agents (CTSR 1.00 frontier, 0.60 Haiku); a vague reactive warning scored the same as no coordination (0.00).",
+   "quote": "a heads-up without the *specifics* + merge order buys nothing.",
+   "limits": "K=5 seeds contract scenario, K=3 fan-out; Claude family only; deliberately vague warning prompt; one contract shape; not a CI gate",
+   "candidates": [
+    "up-front-scope-plan-cleaned-merges",
+    "exact-contract-notice-fixed-migration",
+    "parallel-replace-dropped-scenario"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cross-session memory of a non-derivable team decision cut the repeated-mistake rate from 1.00 to 0.00 on both frontier and Haiku models; the gap is informational, not reasoning.",
+   "quote": "The correct choice is not recoverable from the repo, so no amount of model",
+   "limits": "K = 5 seeds per model, Claude Code only; task built so answer absent from repo; two validity bugs fixed before reported table",
+   "candidates": [
+    "fact-lifecycle-gate",
+    "hook-records-plus-model-progress-file",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context dilution did not reduce accuracy: frontier and Haiku were 100% correct from ~10k to ~100k tokens on 3-hop retrieval with traps; routing's win was 68× to 1296× less context and fitting Haiku's window.",
+   "quote": "Honest conclusion: routing's value is **cost + capacity/feasibility, not accuracy rescue**.",
+   "limits": "K=5; Claude only; synthetic codebases; gap may appear beyond ~200k, with aggregation, or weaker models (untested)",
+   "candidates": [
+    "memory-trades-accuracy-for-cost",
+    "long-context-degrades",
+    "on-demand-layout-fanout-tax"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A reported superseded-decision effect was retracted as a scorer artifact: a regex flagged correct replies that mentioned the wrong option in negation; lesson is to score structured output and log raw replies.",
+   "quote": "2. Lesson: **score structured output + log raw replies** — regex-on-prose negation caused a false effect.",
+   "limits": "original run K=20 frontier Claude; correction rests on a Haiku run and structured re-check, no new K stated",
+   "candidates": [
+    "structured-output-rerun-equal-or-better",
+    "prose-regex-linter-false-positive-tax",
+    "code-gates-before-rubric-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Real agents respected planner-assigned scopes (scope-leakage 0.00 over K=5), but made additive same-file edits that git merged cleanly, so the uncoordinated baseline already scored CTSR 1.00.",
+   "quote": "agents make *additive* edits (append a function) that git 3-way-merges cleanly, so",
+   "limits": "pilot, frontier Claude Code only, K = 5, one shared-file scenario; leakage measured only on easy case",
+   "candidates": [
+    "probe-conflicts-before-work",
+    "fragments-clear-appends-not-edits",
+    "generated-files-drove-lane-conflicts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A coordination planner turns predicted per-agent file scopes and producer-consumer dependencies into disjoint-scope parallel batches plus a topological merge order, flagging agents that must adapt.",
+   "quote": "touch) + producer→consumer dependencies into:",
+   "limits": null,
+   "candidates": [
+    "declared-scope-merge-plan",
+    "topological-order-raised-coding-agents",
+    "parallel-queues-for-independent-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook injects unread high-severity coordination warnings and teammate messages into context just before an edit, and always exits 0 so coordination failure never blocks the host agent.",
+   "quote": "warnings into the agent's context before it edits. Always exits 0 and never",
+   "limits": null,
+   "candidates": [
+    "swarm-broadcasts-before-each-tool-call",
+    "lint-each-edit-return-unfixable",
+    "guard-survives-runtime-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook blocks ending the turn if the agent recorded decisions, handed off tasks or changed many files without writing a memory; loop-safe via a block flag and per-agent nudge cursor.",
+   "quote": "when the agent deliberately ignores a nudge — only new work re-triggers.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "repetition-guard-before-continue",
+    "ranked-expiring-status-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shared memory keeps SQLite full-text as source of truth with best-effort semantic indexing; hybrid recall fuses keyword and semantic rankings by reciprocal-rank fusion (k=60) and boosts pinned records.",
+   "quote": "score-based) so it's robust to backends with unreliable scores (e.g. mem0's",
+   "limits": null,
+   "candidates": [
+    "agentic-hybrid-skill-search",
+    "fused-semantic-and-structural-ranks",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Text agents post to a shared coordination channel is regex-scanned for secrets (API keys, private keys, JWTs, high-entropy tokens) because other agents and the dashboard can read it.",
+   "quote": "agent pasting a credential there is a real leak. We scan outbound text for",
+   "limits": "cannot stop an agent that reads secrets from disk and acts outside the plane",
+   "candidates": [
+    "scan-secrets-at-three-hook-points",
+    "secrets-by-name-into-child-env",
+    "peer-message-delivered-unredacted"
+   ]
+  }
+ ]
+}

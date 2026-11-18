@@ -1,0 +1,483 @@
+{
+ "source": "sources/repos/skillberry-ai__cap-evolve.md",
+ "in_scope": true,
+ "summary": "Repo study of cap-evolve, an optimizer for agent-read artifacts (prompts, tool code, tool surfaces, skills) gated by val-only paired significance with a sealed test split, with detailed records of measurement noise on tau2-bench airline.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Accept a candidate edit only on the val split and only when the mean paired per-task delta exceeds k standard errors over the same tasks; gating on any other split raises an error.",
+   "quote": "Acceptance must be gated on VAL, got split={split!r}. Gating on",
+   "limits": null,
+   "candidates": [
+    "paired-se-gate-on-validation"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a search loop screens many candidates, a delta > 0 acceptance rule banks noise because the best-looking candidate wins by luck; the bar must be the measurement's own standard error.",
+   "quote": "search is a noise amplifier: screen enough candidates and the best-looking one",
+   "limits": null,
+   "candidates": [
+    "paired-se-gate-on-validation",
+    "placebo-arm",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Seal the held-out test split in code: a second scoring raises an error, so the headline number is produced exactly once.",
+   "quote": "TEST split already scored once this run. The held-out test set",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "freeze-experiment-then-seal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A coverage guard returns INDECISIVE rather than reject when too few val tasks produced a valid score, so infrastructure failures are not read as the edit's effect.",
+   "quote": "not the edit — not counted as a rejection.",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "delete-reward-on-grader-infra-failure",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At concurrency 300 a proxy queued requests, 292 of 300 rollouts timed out with median six-message traces, and val measured 0.0067 with no error raised; timeouts were then routed to the infrastructure-error path.",
+   "quote": "queues rather than serves: per-call latency went ~20 s → ~200 s and **292 of 300 rollouts ended",
+   "limits": "single run on tau2 airline with aws/gpt-oss-120b via one litellm proxy.",
+   "candidates": [
+    "delete-reward-on-grader-infra-failure",
+    "noise-rises-with-concurrency"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The optimizer cannot tamper with its own evaluation: a core-owned PreToolUse hook blocks edits to split ids, test rollouts and gold files, and protected eval files are content-hashed and re-verified before any rollout.",
+   "quote": "could silently inflate it. This hook is CORE-OWNED (not skill markdown), so a",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "protected-regions-in-evolved-text",
+    "proposer-feedback-outcome-labels-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each optimizer iteration sees only the current best's full trajectories plus per-task causal feedback (tasks each prior edit broke and fixed, and the passing set to protect), not every rejected attempt.",
+   "quote": "verbatim traces of the candidate it builds on, never the seed + every rejected attempt.",
+   "limits": null,
+   "candidates": [
+    "proposer-inputs-as-files-with-history",
+    "raw-traces-beat-summaries-for-optimizer",
+    "optimizer-sees-recent-feedback"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-measuring a byte-identical candidate repeatedly gave mean 0.669, SD 0.021, spread 5.6 points; the one accepted edit at +8.9 pp (4.3 SD) was judged believable against that floor.",
+   "quote": "Mean 0.669, SD 0.021, spread 5.6 points — from re-measurement alone.",
+   "limits": "tau2 airline 30/20 split, aws/gpt-oss-120b as agent and user simulator, 3 trials per task, one run.",
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "paired-se-gate-on-validation",
+    "refuse-promotion-without-noise-estimate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Identical code at temperature 0 with identical seeds did not reproduce: per-task movement between identical arms fell from 0.250 at concurrency 25 to 0.100 at concurrency 8; the remaining spread roughly matched binomial SE (ratio 1.27).",
+   "quote": "Dropping to concurrency 8 cut it to **0.100**, and arm-level movement from 0.1167 to",
+   "limits": "10 tasks at n=10 for the binomial check; physical cause unidentified; aws/gpt-oss-120b at temperature 0.",
+   "candidates": [
+    "noise-rises-with-concurrency",
+    "identical-arms-differ-at-temp-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A candidate first reported as a +0.0867 win decayed to zero across later seed blocks against a byte-identical control (combined +0.0283 ± 0.0199, t = 1.42) and was withdrawn.",
+   "quote": "+0.0283 ± 0.0199, t = 1.42",
+   "limits": "one candidate, tau2 airline, aws/gpt-oss-120b.",
+   "candidates": [
+    "apparent-win-decayed-on-remeasure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For judging a whole artifact, full val (30 tasks, n=10) gave paired-difference SE 0.0262 versus 0.0496 on 12 hard tasks; narrowing to hard tasks worsens noise; judge a mechanism only on tasks where it fires, at high n.",
+   "quote": "*mechanism* only on the tasks where it fires, at high `n`, with a per-task test — a mechanism firing",
+   "limits": "none stated",
+   "candidates": [
+    "zero-unreachable-task-deltas",
+    "high-snr-subsets-decide-better",
+    "act-marker-split"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verified per-task gains did not compose: merging ten independently verified branches measured −0.0617; in a later merge argrepair (+0.220 alone) inverted while the preview tool survived; per-task attribution needs n≈40.",
+   "quote": "Ten optimizer branches each independently verified a gain on its own task. Merged per-function with",
+   "limits": "tau2 airline only; at n=10 per task six of the moving tasks flipped sign between two blocks.",
+   "candidates": [
+    "verified-edits-did-not-compose",
+    "per-task-attribution-needs-forty-trials"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A no-regression veto rejects noise: a byte-identical seed copy reported 4 regressions, the veto would have blocked the only accepted edit, and at one trial a null edit gave paired delta -0.0833.",
+   "quote": "a byte-identical copy of the seed, reported 4 regressions (tasks 10, 20, 4, 5)",
+   "limits": "tau2 airline with gpt-oss-120b; the null edit was on 12 val tasks at num_trials: 1.",
+   "candidates": [
+    "control-replays-removed-false-blocks",
+    "paired-se-gate-on-validation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool descriptions were silently truncated on delivery to the model: 42% of docstring text never arrived (94% for one tool) and Returns sections were stripped entirely.",
+   "quote": "42% of docstring text never reached",
+   "limits": "tau2-bench airline tool surface only.",
+   "candidates": [
+    "tool-description-section-template",
+    "bounded-scan-of-remote-tool-descriptions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For agents graded on end state, the highest-yield audit is tool-surface fidelity: self-describing outputs, unambiguous arguments, delivered text equal to authored text; a defect's incidence does not predict its impact.",
+   "quote": "audit is not of the model's reasoning but of the *fidelity of its tool surface* — whether every",
+   "limits": null,
+   "candidates": [
+    "silent-policy-violations-dominated-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "95% of failures (162/170) were wrong database writes; failing episodes ran longer (median 24 vs 16 messages) though only 1 of 170 hit the step cap; rollouts with a tool-guard refusal passed 0.767 vs 0.702.",
+   "quote": "rollouts with a guard refusal pass at 0.767 vs 0.702 without.",
+   "limits": "tau2 airline, aws/gpt-oss-120b at temperature 0; guard comparison observational, not an ablation; a refusal naming no valid alternative can push the agent into an unauthorized workaround.",
+   "candidates": [
+    "silent-policy-violations-dominated-failures",
+    "tool-guards-raised-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The simulated user ends episodes it planned to continue: ~25/600 (4.2%) rollouts are lost, capping the achievable score near 0.958; one task scored 0.00 in 40/40 rollouts.",
+   "quote": "~25/600 = 4.2% of rollouts are lost this way, capping the achievable score at",
+   "limits": "user simulator aws/gpt-oss-120b; tau2 airline only.",
+   "candidates": [
+    "simulated-user-stops-when-satisfied",
+    "guarded-simulated-user"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Held-out results: tau2 airline sealed test rose 30.0 to 47.5 (+17.5 pp) on 20 tasks; a SkillsBench skill-package sealed test rose 0.556 to 0.667 on 3 tasks.",
+   "quote": "(20 tasks, scored once)",
+   "limits": "tau2 artifact not yet committed; SkillsBench test is 3 tasks; tau2 test tasks 30-49 are development-exposed per the holdout protocol.",
+   "candidates": [
+    "sealed-split-read-once"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On RH-SWE-bench with fit metric and no holdout, skill-package plus system-prompt edits went 0.580 to 0.765 on 119 tasks; the repo itself flags the figures as unconfirmed.",
+   "quote": "Until someone with the run says which, **treat both pairs as unconfirmed.**",
+   "limits": "fit metric (train == val == test == 119), no committed artifact, no trial count or cost.",
+   "candidates": [
+    "optimization-builders-closed-little-gap"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Calibrate the evaluation instrument before trusting any verdict: run two byte-identical arms with the same seeds at the intended load and use their difference as the acceptance bar.",
+   "quote": "Calibrate the instrument before trusting any verdict.",
+   "limits": null,
+   "candidates": [
+    "self-vs-self-noise-floor",
+    "canary-known-worse-config",
+    "identical-arms-differ-at-temp-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Runs at n=1 on 12-task splits accepted zero candidates because one task was 8.3 points and binomial SE about 0.13, so the significance bar sat below the noise floor; five of ten runs accepted nothing.",
+   "quote": "It was the gate being unable to resolve anything: the significance bar sat *below* the noise floor,",
+   "limits": "tau2 airline, gpt-oss-120b agent and user simulator; runs at 1 to 5 trials on 26/12/12 splits.",
+   "candidates": [
+    "exact-power-table-before-runs",
+    "run-agreement-under-nine-in-ten",
+    "underpowered-is-no-verdict"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Certifying a +0.02 val effect on tau2 airline needs about n=178 per task (~5,300 rollouts, ~26 h per arm), the size tool-surface edits produce; a sign test over pre-registered predictions (9/10 positive) gave p = 0.0107.",
+   "quote": "positive gave **p = 0.0107** where no single z reached 2.",
+   "limits": "tau2 airline, gpt-oss-120b; power estimate is derived, not run.",
+   "candidates": [
+    "per-task-attribution-needs-forty-trials",
+    "sequential-sign-test-fewer-pairs",
+    "exact-power-table-before-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Constraining edits beat informing ones on a multi-turn tool benchmark: in-code preconditions raised val 0.5889 to 0.6778, while four information-adding edits landed at or below the parent (0.6444, 0.6556, 0.6666, 0.5777).",
+   "quote": "an edit that CONSTRAINED behaviour (in-code preconditions, val 0.5889 → 0.6778,",
+   "limits": "one round of one run; the doc calls these observations, not rules; mid-tier runner.",
+   "candidates": [
+    "tool-guards-raised-repeat-success",
+    "silent-policy-violations-dominated-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding an Example header to a tool docstring broke tool registration, and all 90 rollouts of that candidate died as infrastructure errors; an import check does not prove the toolset still builds.",
+   "quote": "rollouts of that candidate died as `INFRASTRUCTURE_ERROR`** — an entire evaluation",
+   "limits": "one candidate on one harness.",
+   "candidates": [
+    "check-generated-code-shape-before-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Optimizer code that parses tool returns to build feedback breaks when a candidate changes the return shape, creating phantom defects; audit the measurement before believing a defect and make parsing tolerant.",
+   "quote": "PRISTINE shape, and a candidate is entitled to change it.",
+   "limits": null,
+   "candidates": [
+    "transcript-parser-wrong-shape",
+    "structured-validation-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When an agent analyzes but never calls the write tool, prose does not fix it; move the action into a composite write tool and remove raw primitives, since a wrapper beside its primitive leaves the unsafe path open. (unmeasured)",
+   "quote": "is still in the toolset — the model can call the primitive directly and reproduce",
+   "limits": null,
+   "candidates": [
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PostToolUse hook counts shell calls and every 12th call injects the stop-condition predicates plus measured spend, wallclock and regressed tasks as additionalContext, built from measured state, not memory.",
+   "quote": "Build the reminder text from MEASURED state — never from anything remembered.",
+   "limits": null,
+   "candidates": [
+    "goal-fact-value-falls-fast",
+    "computed-goal-predicate-in-stop-hook",
+    "reinjection-sized-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop/SubagentStop hook blocks the agent from finishing while the deterministic contract check is red or a regression marker exists, relenting after one block to avoid infinite stop loops.",
+   "quote": "# Avoid infinite Stop loops: if we've already blocked once this chain, relent.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-gate-with-release",
+    "stop-until-tests-pass-after-last-change",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select skill descriptions by measured trigger rate: should and should-not queries (near-misses as negatives) split 60/40 by seed, each judged 3 times, keeping the candidate with the best held-out score, never train.",
+   "quote": "The script splits 60/40 by seed and runs each query `--trials 3` times, so the",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "near-miss-negative-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A skill token budget counts only recurring cost: the always-loaded skill body is capped (5000 tokens at 4 chars per token) while references and scripts count zero until read or run.",
+   "quote": "the whole session — a *recurring* token cost — so it has a budget (<=500 lines;",
+   "limits": null,
+   "candidates": [
+    "always-loaded-token-budget",
+    "per-file-token-budget-lint",
+    "edit-count-scales-with-budget-overage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When agent-driven mode bypassed the shared optimizer-context assembler, 4 of 4 candidates in two CI runs edited only the prompt of a prompt-plus-tools capability, because guidance existed for prose but not tool code.",
+   "quote": "two measured CI runs, 4 of 4 candidates edited only the prompt file of a `[system-prompt, tools]`",
+   "limits": "two CI runs, 4 candidates; model not stated.",
+   "candidates": [
+    "optimizer-prompts-omit-measurement"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A headless host for an agent-driven optimization loop bounds it by turns and USD, raises the shell timeout so long evals survive, and seals the test itself if the agent did not, labelled as host-sealed. (unmeasured)",
+   "quote": "seal, the host does — through the same `measure.py` — and reports `seal: host` so it is never",
+   "limits": null,
+   "candidates": [
+    "timeout-as-normal-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split diagnosis from proposal: read-only diagnoser subagents on a cheaper model fan out in parallel per failure cluster; a single writing proposer on a stronger model makes one edit per iteration so the diff stays attributable.",
+   "quote": "Proposal is **not** fanned out per candidate: one edit per iteration keeps the",
+   "limits": null,
+   "candidates": [
+    "subagents-return-hypothesis-and-measurement",
+    "fixed-input-investigators",
+    "fan-out-only-for-separable-work"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A subset screen requiring significance never fired (0 kills across 7 candidates, 0/8 earlier) and cost 51 more rollouts than it saved, since subset SEs 0.11-0.17 exceeded real deltas 0.02-0.09; it now only kills gross negatives.",
+   "quote": "A subset screen may KILL a candidate. It may never ACCEPT one.",
+   "limits": "one run of 7 candidates plus one earlier run of 8; benchmark not named.",
+   "candidates": [
+    "privileged-screen-saved-rollouts-then-failed",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restricting the paired test to tasks an edit can reach applied to only 2 of 7 real edits; an earlier looser version narrowed one edit to 4 tasks at SE 0.0046 and accepted a docstring-only change on two flipped rollouts.",
+   "quote": "ABSTAINS instead of manufacturing confidence — an earlier revision of this module, which",
+   "limits": "one run, 7 candidates, 30 val tasks; measured on existing rollouts.",
+   "candidates": [
+    "zero-unreachable-task-deltas",
+    "paired-gate-suppressed-drift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute a rollout exception to the candidate and score it 0 when its traceback passes through the candidate's own files, instead of dropping it as infrastructure error, which would hide about 0.056 of regression.",
+   "quote": "own code raised it (an edited tool, a broken helper): that is a measured failure of the candidate, and",
+   "limits": null,
+   "candidates": [
+    "crash-means-undefined",
+    "audit-hook-around-candidate-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Minimum edit size: each candidate declares targeted failure clusters covering at least 2 tasks or 0.06 headroom, since a single-task edit's ceiling sits below run-to-run noise.",
+   "quote": "ceiling is 1/n_tasks of the mean — below the run-to-run sd, so unreadable.",
+   "limits": null,
+   "candidates": [
+    "few-tasks-detect-only-huge-effects",
+    "power-before-running"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plateau detection escalates (ok, warn, paradigm_shift, stop) with advice injected verbatim into the optimizer prompt, counting a gain only when it clears a noise bar built from the observations' own stderr.",
+   "quote": "noise bar built from the observations' own stderr (via ``stats.combined_stderr``),",
+   "limits": null,
+   "candidates": [
+    "plateau-streak-pivot-prompt",
+    "stall-slot-for-untried-component",
+    "escalate-effort-on-stagnation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Candidate-vs-incumbent SE must include the incumbent's error shared across repeated passes over a task (naive per-rollout SD understates SE by about 20% at n=147), taking the larger of model-based and heterogeneity SE.",
+   "quote": "task do not average it away (a naive per-rollout SD understates SE by about 20% at n=147).",
+   "limits": null,
+   "candidates": [
+    "clustered-standard-errors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sequential Bayesian accept rule: parent-stable tasks get a stronger prior as regression canaries needing at least 3 candidate trials before any accept; accept when P(delta > 0.02) >= 0.95.",
+   "quote": "move (K_IMPACT), stable passes are regression canaries (K_CANARY).",
+   "limits": null,
+   "candidates": [
+    "adopt-change-only-where-baseline-fails",
+    "prediction-before-query-keeps-validity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split the optimizer journal by authorship: the agent writes only its intent, and the framework stamps an objective RESULT line (outcome, delta, exact tasks broke and fixed) that later iterations read instead of self-reports.",
+   "quote": "You CANNOT know your own gate result while you write — the harness scores you AFTER you stop and stamps a **RESULT** line",
+   "limits": null,
+   "candidates": [
+    "read-only-follower",
+    "edit-ledger-for-proposer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Traces showed an agent stalling after loading skills, waiting for them to return; a directive saying skills do not run on their own was accepted at +0.095, but a later no-change candidate measured -0.095.",
+   "quote": "REJECTED (champion unchanged) · val=0.619 Δ=-0.095",
+   "limits": "SkillsBench, 7 val tasks at 3 trials; the equal-and-opposite delta of a no-op candidate shows the gain is within noise.",
+   "candidates": [
+    "stall-diagnosis-role-set-new-best",
+    "apparent-win-decayed-on-remeasure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cross-iteration optimizer memory as a weakness graph: one node per weakness with a frozen affected-task set, linked solution cards, and an append-only list of dead-end attempts so later iterations do not retry them. (unmeasured)",
+   "quote": "append dead-end attempts here so a later iteration does not retry them.",
+   "limits": null,
+   "candidates": [
+    "proposer-sees-last-rejection",
+    "edit-ledger-for-proposer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill description rules: front-load trigger words before the ~1,536-char listing cut, fix over-triggering with specificity and named near-misses rather than ALL-CAPS, and keep references one level deep. (unmeasured)",
+   "quote": "for ALL-CAPS — `CRITICAL`/`ALWAYS`/`MUST` *increase* over-triggering on current",
+   "limits": null,
+   "candidates": [
+    "near-miss-negative-tasks",
+    "when-to-use-in-description-only",
+    "skill-as-directives-tested-fresh"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Converting argument-level failures into executable guards with actionable errors inside existing tools moved single tasks 1/10 to 6/10, 3/10 to 9/10 and 2/10 to 10/10 on tau2 airline.",
+   "quote": "card (reward 1). Task went 1/10 → 6/10 the iteration the guard landed.",
+   "limits": "fit metric with no holdout, 10 trials per task, gpt-oss-120b; per-task numbers at n=10 are for hypotheses only per the repo.",
+   "candidates": [
+    "tool-guards-raised-repeat-success",
+    "silent-policy-violations-dominated-failures",
+    "per-task-attribution-needs-forty-trials"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An optional engine moves optimization loop control into code (promote, merge, stop); the LLM runs only bounded one-shot jobs with a per-job token cap, never polling, and stopping is structured, not parsed from prose. (unmeasured)",
+   "quote": "(propose, merge-resolve) with a per-job token cap, and never polls or waits.",
+   "limits": null,
+   "candidates": [
+    "limits-outside-the-agent",
+    "polling-loops-never-stopped-themselves"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A post-merge review found agent-facing skill docs drifted from code: a body reported as ~5,444 tokens measured 5,580 (11.6% over a 5,000 bar) and cross-file line citations rotted, arguing for citing symbols and testing properties.",
+   "quote": "#368 reported ~5,444; the real number was **5,580** — 11.6% over the ≤5,000 bar, and the PR flagged",
+   "limits": "one review of four merged PRs; tiktoken cl100k_base counts.",
+   "candidates": [
+    "static-checks-for-skill-files",
+    "skill-files-bloated-in-audit"
+   ]
+  }
+ ]
+}

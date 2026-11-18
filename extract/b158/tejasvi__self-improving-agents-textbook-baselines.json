@@ -1,0 +1,163 @@
+{
+ "source": "sources/repos/tejasvi__self-improving-agents-textbook-baselines.md",
+ "in_scope": true,
+ "summary": "Repo study of a pre-registered study re-testing self-improving coding-agent loops (DGM port on LiveCodeBench, DGM SWE-bench agents, ADAS) against textbook engineering changes, one-shot redesigns and placebo loops.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 232 fresh LiveCodeBench problems with Haiku 5.5, the model-loop fix L alone gained +20.9 points over the DGM seed (65.9%); combinations without L ranged -5.2 to -0.2; workflow prompt P alone cost 4.7 points.",
+   "quote": "L & 86.9 & $+20.9$ [$+16.2$, $+25.9$] & 8.7 & 4.7 \\\\",
+   "limits": "One task family, one task model (Haiku 5.5), two runs per problem in one batch; moves written while seeing pilot failures; 16,000 output-token cap; does not transfer to gpt-oss-120b (exploratory).",
+   "candidates": [
+    "workflow-prompt-hurt",
+    "cheap-baselines-before-crediting-search",
+    "best-of-archive-climbs-on-noise",
+    "exploration-prompt-gain-faded-on-newer-model",
+    "small-seed-effect-shrank"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The seed agent's 4096-token output cap was the main failure: 28% of seed runs ended with no solution; raising only the cap to 16000 gained +19.8 points.",
+   "quote": "cap-only seed & -- & -- & $+19.8$ [$+15.1$, $+24.6$] & -- & 7.6 \\\\",
+   "limits": "Cap-only seed is an exploratory arm; Haiku 5.5 only; under Haiku 4.5 the dominant failure is the agent process killed by a signal.",
+   "candidates": [
+    "effort-beat-addon-harnesses",
+    "typed-turn-end-reasons",
+    "truncated-curator-voided-arm",
+    "reflection-cap-hurt",
+    "weaker-target-gained-more-nightly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix the agent's model loop: raise max_tokens 4096 to 16000, answer every tool_use block, re-prompt once after a max_tokens stop with no tool call, and cap at 40 turns.",
+   "quote": "# Tool loop: answer every tool_use block of a response; bounded number of turns.",
+   "limits": null,
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "judge-retry-ladder-billed-by-ledger",
+    "retry-flag-never-set",
+    "nag-then-stop-on-repeated-call",
+    "fail-loud-on-truncated-reply"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Textbook model-loop fix L cost 45% of the best self-improvement loop agent's per-task cost and closed about nine tenths of the gap; the loop agent still led by 1 to 5 points (2.6 in round three).",
+   "quote": "\\newcommand{\\vgridLCostShare}{45}",
+   "limits": "Contrasts cross batches; registered H6 (textbook within 3 points of best loop) not supported; CIs hold realized loops fixed.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "best-of-archive-climbs-on-noise",
+    "diagnosis-beats-random-requests",
+    "dgm-best-agent-did-not-beat-start",
+    "typed-decision-leaderboard-cost-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Four of five one-shot Opus redesigns from five failure logs raised the output cap to 8192 and gained +19.6 to +22.2 points; redesigns without logs also found the fix in four of five.",
+   "quote": "Opus redesign 3 & 8192 & 86.4 & $+22.2$ [$+17.0$, $+27.4$] & 7.8 \\\\",
+   "limits": "Five samples per condition; Haiku 5.5 task model; Sonnet redesigns exploratory; best-of-five redesign still behind loop 3's agent.",
+   "candidates": [
+    "obvious-fix-recovers-most-loop-gain",
+    "cheap-baselines-before-crediting-search",
+    "thinking-model-empty-at-reply-cap",
+    "exploration-prompt-gain-faded-on-newer-model",
+    "regularized-search-gains-other-domains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Placebo loops whose children are exact copies still raised best selection score to 68 to 70% vs predicted order-statistics max 69%, from a seed at 62.5 ± 2.8%: about seven points of selection noise.",
+   "quote": "selection score therefore carries a noise term of about seven points, predictable from the rerun spread and the number of full evaluations.",
+   "limits": "Six placebo loops, about 80 copies each on a 50-problem selection set; DGM selection-minus-fresh inflation +3.9 [-1.3, +8.8], not significant.",
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "placebo-arm",
+    "resampling-matches-evolution",
+    "archive-beats-greedy-search",
+    "evolved-harness-gain-one-seed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Self-improvement claims need controls: gains on unseen tasks, a placebo loop or order-statistics prediction, seed resampled at matched cost, textbook moves and one-shot redesign in the same batch, and re-run on a newer model.",
+   "quote": "(ii) a placebo loop or its order-statistics prediction, (iii) the seed resampled at the agent's cost, (iv) the seed",
+   "limits": null,
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "cheap-baselines-before-crediting-search",
+    "self-improvement-gains-fade-up-the-ladder",
+    "obvious-fix-recovers-most-loop-gain",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On fresh SWE-bench Verified tasks with Sonnet 4.5, the DGM's released best agent resolved 43.1% vs 56.5% for its initial agent; initial plus three textbook moves resolved 73.6% at $1.20/run vs $4.48.",
+   "quote": "\\newcommand{\\vsweMovesFresh}{73.6}",
+   "limits": "One run per task; model change from Claude 3.5 Sonnet cannot be separated from replication failure; cause of 142 of 293 early endings not determined.",
+   "candidates": [
+    "dgm-best-agent-did-not-beat-start",
+    "archive-beats-greedy-search",
+    "self-spawned-subagents-cost-more-solve-less",
+    "sbfl-hints-single-run-gain",
+    "tuned-agents-plus-verifier-best-of-n"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent benchmark harness leaked hidden tests: a pytest cache remained in all 106 pytest-based tasks, and in the 3 inspected its lastfailed file named failing hidden tests.",
+   "quote": "files it modified. Afterwards a pytest cache directory remained in all 106 pytest-based tasks we ran (of 293; the django and sympy",
+   "limits": "Three tasks inspected; none of the DGM's released chats reads the cache.",
+   "candidates": [
+    "dgm-best-agent-did-not-beat-start",
+    "workspace-clean-of-grader-artifacts",
+    "cache-convention-double-counted-cost",
+    "busy-folder-was-a-leak",
+    "runner-ignores-workspace-config"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Random-diagnosis loops drawing generic improvement requests not aimed at the actual failure trailed diagnosis-driven DGM loops by 6.6 points (p=0.03).",
+   "quote": "\\newcommand{\\rcHfourteenAbs}{6.6}",
+   "limits": "Five random-diagnosis loops vs nine DGM loops; Welch test at loop level.",
+   "candidates": [
+    "diagnosis-beats-random-requests",
+    "archive-beats-greedy-search",
+    "timer-polling-woke-for-nothing",
+    "target-named-failure-classes",
+    "orchestration-realm-blocks-nondeterminism"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A host-side LLM proxy enforces per-token and global USD budgets, clamps max_tokens per run, and returns a synthetic end_turn message when budget is exhausted.",
+   "quote": "return self.send_json(200, synthetic_stop(model, '[budget exhausted]'))",
+   "limits": null,
+   "candidates": [
+    "proxy-side-run-guardrails",
+    "state-budget-standing-each-cycle",
+    "one-thought-many-budgets",
+    "grammar-forced-one-word-tags",
+    "per-file-token-budget-lint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a placebo arm of a self-improvement loop: children are exact parent copies on the same schedule, to measure selection noise against real edits.",
+   "quote": "patch = ''; m['kind'] = 'placebo'",
+   "limits": null,
+   "candidates": [
+    "placebo-arm",
+    "best-of-archive-climbs-on-noise",
+    "attention-matched-reminder-arm",
+    "length-matched-placebo-text",
+    "self-vs-self-noise-floor"
+   ]
+  }
+ ]
+}

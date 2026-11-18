@@ -1,0 +1,105 @@
+{
+ "source": "sources/repos/simple-agent-lab__RSIHub.md",
+ "in_scope": true,
+ "summary": "Repo study of RSIHub, a framework that composes agent-evolution methods from swappable operators, runs candidates against a framework-owned evaluator, and records lineage in git and an archive.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A framework for evolving agents should let each method choose selection, analysis and mutation while the framework alone owns evaluation, so comparisons stay honest and candidates cannot edit the evaluator.",
+   "quote": "Evaluation is never a selectable operator — it stays framework-owned.",
+   "limits": null,
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "evaluate-some-of-what-the-filter-skips",
+    "count-only-held-work",
+    "oracle-best-of-n-inflates",
+    "records-out-of-the-agents-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check every path changed by a candidate diff against the declared mutable surface; the evaluator, archive and framework code are always excluded, so edits there count as violations.",
+   "quote": "IMPLICIT_EXCLUDES = (\"evaluator/**\", \"archive.jsonl\", \".evolve/**\", \"evolve\")",
+   "limits": null,
+   "candidates": [
+    "check-edit-boundary-on-real-diff",
+    "edit-count-scales-with-budget-overage",
+    "flag-unrequested-changes",
+    "read-once-cache-with-diffs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split data into train, gate and sealed; also score the seed on the sealed split as a non-selectable anchor that is kept out of the feedback the mutator sees.",
+   "quote": "non-selectable `anchor`, is stored as auxiliary evidence, and is excluded from",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "proposer-sees-train-scores-only",
+    "routing-description-train-split",
+    "same-seed-agent-scores-differ-by-method"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass operators only a whitelist projection of evaluation feedback: listed numeric metrics and the gate verdict, with task vectors, free prose, verifier exceptions and private diagnostic text removed.",
+   "quote": "Exclude task vectors, free prose, verifier exceptions and arbitrary extras.",
+   "limits": null,
+   "candidates": [
+    "classify-prose-feedback-cannot-approve",
+    "verdict-read-path-recorded",
+    "interpret-model-code-never-eval",
+    "rule-registry-with-precedence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reject a candidate whose diff is at least 0.98 similar to any of the last 8 accepted diffs; an empty diff counts as a duplicate.",
+   "quote": "0.98). An empty diff (no-op candidate edit) is treated as a duplicate.",
+   "limits": null,
+   "candidates": [
+    "bugs-from-human-wrong-submissions",
+    "review-cascade-code-before-reviewer",
+    "plants-disjoint-from-tool-mutants",
+    "audit-file-tree-after-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Credit a generation's note as a playbook insight once its predicted fixes are verified, accumulating credit across the lineage in append-only records that later mutators consult.",
+   "quote": "op lines (append-only; folding by id gives current state) so an insight's credit",
+   "limits": null,
+   "candidates": [
+    "reviewer-approved-502-unchanged",
+    "attribute-by-run-boundary",
+    "edit-late-validate-more-across-agents",
+    "memory-can-raise-task-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clip each trace field to 1200 characters with a marker recording how many characters were cut, before traces reach the mutator.",
+   "quote": "def _clip(text: object, limit: int = 1200) -> str:",
+   "limits": null,
+   "candidates": [
+    "halve-trace-caps-before-dropping-examples",
+    "cap-output-with-removed-count",
+    "judge-sees-standing-instructions-whole",
+    "head-tail-clip-with-marker"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Evolving a poster-generation skill (instructions, references, validation scripts) raised the deterministic completion pass rate from 1/4 at Gen 0 to 4/4 at Gen 2, one attempt per task.",
+   "quote": "from **1/4** at Gen 0 to **4/4** at Gen 2. The trials ran concurrently through Harbor's local",
+   "limits": "4 papers, 1 attempt per task; authors call it a representative evolution run rather than a broad benchmark; paper fidelity was advisory reviewer feedback, not a gate.",
+   "candidates": [
+    "evolved-skill-claimed-gains",
+    "evolved-context-skill-raised-held-out-accuracy",
+    "evolved-skills-raised-qa-scores",
+    "skill-validation-step-helped-every-model"
+   ]
+  }
+ ],
+ "none_reason": null
+}

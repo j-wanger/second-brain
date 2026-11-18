@@ -1,0 +1,132 @@
+{
+ "source": "sources/repos/sisyphuslabs__dori-superagent.md",
+ "in_scope": true,
+ "summary": "Repo study of a multi-session coding-agent harness where a lead session talks to the human, each task runs in its own worker session, and supervision loops nudge workers, gate merges and pull backlog work.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Gate merges on a reviewer verdict receipt pinned to the exact PR head SHA plus at least one passing check; an empty check list is refused and a push after review invalidates the receipt.",
+   "quote": "A push after the review changes the head SHA, so the receipt no longer matches and the merge is refused",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "empty-check-list-is-not-green",
+    "bind-check-to-hash",
+    "merge-only-the-checked-head"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the reviewer as a fresh non-interactive agent session given only the PR at a pinned SHA; it must end with a verdict line, and without a parsable verdict no receipt is written.",
+   "quote": "if (!last) throw new Error(\"reviewer printed no VERDICT line; no receipt written\");",
+   "limits": null,
+   "candidates": [
+    "closed-verdict-grammar-with-malformed-state",
+    "nonce-on-judge-markers",
+    "self-written-evidence-passes-fabrication",
+    "hand-off-accepted-on-shape-alone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Never type messages into a busy agent's session; queue them in an inbox and deliver them as one batched prompt when the session goes idle.",
+   "quote": "messages arrived while you were busy:",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "one-conversation-per-turn",
+    "blocking-inbox-tool",
+    "ack-required-thread-messages",
+    "busy-agent-input-steered-or-queued"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nudge a silent worker session with a templated message at 10 and 20 idle minutes and escalate to the lead at 40; skip waiting or blocked workers, and reset the clock when it is working.",
+   "quote": "export const NUDGE_MINUTES = [10, 20, 40] as const;",
+   "limits": null,
+   "candidates": [
+    "idle-lane-nudge-ladder",
+    "keep-cache-warm-across-idle",
+    "resume-at-stated-reset-time",
+    "ration-push-notifications",
+    "working-time-limit-needs-clock-limit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a worker's done as a claim: require machine-checkable completion signals that can fail, have a watcher re-run them, and refuse to close while work is unpushed, after a 5-minute objection window.",
+   "quote": "Write the check so that it can fail. `command [\"bun\",\"test\"] stdout~\" 0 fail\"` is a real check, while `command [\"true\"]` checks nothing.",
+   "limits": null,
+   "candidates": [
+    "refuse-end-with-unpublished-work",
+    "tag-triggered-snapshot-grading",
+    "exit-needs-signal-and-indicators",
+    "deferred-check-ins-with-cap",
+    "notify-owner-only-when-needed-or-ended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep per-repo lessons in append-only JSONL with an outcome field (pending, helped, no-effect, harmful, encoded); prepend only pending or helped lessons, at most 8, to the next task brief.",
+   "quote": "export type LessonOutcome = \"pending\" | \"helped\" | \"no-effect\" | \"harmful\" | \"encoded\";",
+   "limits": null,
+   "candidates": [
+    "note-is-a-bet",
+    "one-change-per-variant",
+    "proposer-cites-discarded-attempts",
+    "capped-skeptical-lessons"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each worker session wall-clock, token and USD ceilings checked every sweep, and flag a hung call when its running timer grows with no report or file activity for 20 minutes.",
+   "quote": "timer.seconds >= (this.options.hungAfterMinutes ?? 20) * 60 &&",
+   "limits": null,
+   "candidates": [
+    "heartbeat-hang-limit-scaled-to-job",
+    "rerun-failures-in-fresh-subprocess",
+    "resume-at-stated-reset-time",
+    "session-outcome-by-ending-rules",
+    "pull-status-not-pushed-nudges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A worker's completion message is refused without at least one evidence link, and its session cannot close until a final answer is recorded.",
+   "quote": "if (evidence.length === 0) throw new Refusal(\"READY needs at least one --evidence link (a PR, a receipt, a file)\");",
+   "limits": null,
+   "candidates": [
+    "ready-needs-evidence-link",
+    "final-answer-at-budget-without-tools",
+    "detect-corrections-by-window-rules",
+    "final-context-only-from-read-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "One-voice rule: only the lead session talks to the human; workers route everything through it, and it asks the human only about irreversible or product decisions.",
+   "quote": "Never talk to the human directly. Every fact meant for them goes to the lead.",
+   "limits": null,
+   "candidates": [
+    "summary-in-users-voice-keeps-names",
+    "scoped-orchestrator-tools",
+    "laundered-line-executed-live",
+    "log-rulings-stop-only-on-irreversible"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admission-control autonomous work pulls: at most 3 open workers and 2 starts per run, none when load exceeds core count or free memory is under 10%; an item failing twice to start becomes a human question.",
+   "quote": "A failed lane start uses up that slot and the loop moves on to the next item; after 2 failed starts the item becomes a question, so it never blocks the items behind it.",
+   "limits": null,
+   "candidates": [
+    "autonomous-only-without-human-commits",
+    "self-wake-budget-per-human-message",
+    "cap-bot-started-runs-per-hour",
+    "any-failing-item-blocks-claim"
+   ]
+  }
+ ],
+ "none_reason": null
+}

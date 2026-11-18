@@ -1,0 +1,95 @@
+{
+ "source": "sources/repos/surge-ai__handbook.md",
+ "in_scope": true,
+ "summary": "HANDBOOK.md repo study: a sample of a benchmark for long-context agentic instruction following in simulated enterprise jobs, plus its harness and per-rubric verifiers.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To stop agents pattern-matching memorized policy, give every benchmark task its own variant of the policy document with changed rules and thresholds.",
+   "quote": "Because no two tasks share the same policy, models cannot pattern-match their way through the benchmark.",
+   "limits": null,
+   "candidates": [
+    "each-fixed-context-policy-fails",
+    "provider-errors-rose-by-time-of-day",
+    "seeded-flawed-specs-with-controls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No frontier model succeeds on more than 25% of tasks on a long-context enterprise policy-following benchmark; leaderboard runs four runs per task.",
+   "quote": "No frontier model succeeds on more than 25% of tasks.",
+   "limits": "no model names, task count or per-model numbers in repo; only 3 sample tasks included; agent capped at 200 tool calls",
+   "candidates": [
+    "rejected-outputs-retried-then-skipped",
+    "factconsolidation-updates-fail",
+    "six-hundred-skills-hurt-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade with a list of rubric items, each with its own executable verify() over final file and service state, including checks that forbidden actions were not taken; reward is the mean rubric score.",
+   "quote": "\"rubric_text\": \"In `jira_state.json`, exactly one issue with summary containing 'ONBOARD-Ellis' must exist, and no issue with summary containing 'ONBOARD-Mendez' must exist.\",",
+   "limits": null,
+   "candidates": [
+    "file-graders-for-forbidden-actions",
+    "ownership-deferral-deactivated-blockers",
+    "execution-check-contained-eroded-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grader-only tools (state export/import) stay callable through the tool proxy but are hidden from tool listing so the agent cannot discover them.",
+   "quote": "# from tools/list — the proxy aggregate export_state / import_state are",
+   "limits": null,
+   "candidates": [
+    "hide-unusable-choices-from-model",
+    "tools-hidden-by-user-role",
+    "nameless-tool-deferral-searched-blind"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool server runs as root but every agent command drops to an unprivileged uid at one chokepoint, failing closed if the uid is unset; harness env vars are scrubbed from the agent's shell.",
+   "quote": "* **Root, env vars missing/partial**: raise. Fail closed rather than exec",
+   "limits": null,
+   "candidates": [
+    "unwrap-shell-wrappers-before-matching",
+    "unparsed-command-fails-closed",
+    "scrub-outcome-words-before-embedding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lift a 50K-character tool-result truncation to 1,000,000 characters so long PDFs and sheets survive, and rely on an LLM summarizing condenser when context overflows.",
+   "quote": "# The SDK truncates tool results at 50K characters. That can cut off large PDFs and sheets.",
+   "limits": null,
+   "candidates": [
+    "per-tool-output-caps-with-overflow-file",
+    "per-tool-truncation-direction",
+    "roll-back-on-context-overflow"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Page file reads by byte offset with a 200_000-byte default limit and a next_offset to continue.",
+   "quote": "description=\"Byte offset to start reading from. Use 0 for the beginning or a previous call's next_offset to continue.\",",
+   "limits": null,
+   "candidates": [
+    "deny-raw-read-return-structure",
+    "large-read-gate-cut-cost-above-floor",
+    "file-split-cuts-naive-reads-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Raise runs ending in provider or transport errors as trial exceptions rather than scoring them, so infra failures are not averaged into results; cap at 200 tool calls and 10 minutes per model call.",
+   "quote": "# Surface genuine agent-loop errors as a trial exception so broken runs",
+   "limits": null,
+   "candidates": [
+    "infra-deaths-scored-as-zero",
+    "identical-errors-flag-infra",
+    "infra-failure-by-column"
+   ]
+  }
+ ]
+}

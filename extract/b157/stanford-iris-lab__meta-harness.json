@@ -1,0 +1,127 @@
+{
+ "source": "sources/repos/stanford-iris-lab__meta-harness.md",
+ "in_scope": true,
+ "summary": "Repo study of Meta-Harness, a framework where a coding agent searches over harness code around a fixed model using prior candidates, scores and traces, with an outer benchmarking loop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Optimize the harness around a fixed model with a strong coding agent as optimizer, given filesystem access to all prior candidate code, scores and full traces, while final test data stays outside its workspace.",
+   "quote": "Give it filesystem access to all search artifacts, including prior candidate code, scores, and full execution traces.",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "proposer-read-82-files",
+    "computed-diagnostics-to-proposer",
+    "audit-hook-around-candidate-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate proposing from scoring: the proposer agent only reads history and writes candidate files; the outer loop import-checks, benchmarks on validation, and appends one hypothesis-tagged result row per candidate.",
+   "quote": "**You do NOT run benchmarks.** You analyze results + prediction traces, prototype changes, and implement new systems.",
+   "limits": null,
+   "candidates": [
+    "proposer-sees-train-scores-only",
+    "mutation-reads-the-population",
+    "proposer-reads-score-intervals",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make test-set finalization a one-way lock: evolution uses validation only, the test step evaluates baselines and frontier once, and a finalized run refuses further evolution under the same name.",
+   "quote": "\"\"\"Evaluate test once, after freezing this run against further evolution.\"\"\"",
+   "limits": "test data is in the public repo, so this is operational isolation, not access control",
+   "candidates": [
+    "freeze-experiment-then-seal",
+    "decisive-error-before-lock-in-before-signal",
+    "evolution-erased-earlier-gains",
+    "one-way-note-lock"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Counter degenerate harness search: ban pure parameter variants, require a falsifiable hypothesis per candidate, mandatory prototyping on real logged examples, and a self-critique re-read that rewrites parameter-only changes.",
+   "quote": "parameter sweeps (pool sizes, retrieval counts, context budgets, similarity metrics) almost always regress or tie.",
+   "limits": null,
+   "candidates": [
+    "proposer-new-mechanisms-no-delegation",
+    "predicted-effect-per-proposal",
+    "validity-gate-before-scoring",
+    "guidance-rewrite-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard against benchmark overfitting by rejecting generated harness source containing any forbidden string: a universal denylist (/tests, test_outputs, verifier) plus per-task names declared in task config.",
+   "quote": "\"\"\"Return a rejection reason, or None for the minimal safe interface.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "regex-audit-for-task-names",
+    "leakage-denylist-before-critic",
+    "lint-task-image-for-test-leaks",
+    "critic-rejects-task-specific-persistence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two proposer skills disagree on delegation: one forbids subagents because constraints get lost (leading to parameter-only changes), the other splits analysis and implementation into one subagent each. (unmeasured)",
+   "quote": "Constraints get lost when you delegate, leading to parameter-only changes and skipped prototyping.",
+   "limits": null,
+   "candidates": [
+    "proposer-new-mechanisms-no-delegation",
+    "share-full-traces-between-agents",
+    "self-contained-subagent-brief",
+    "usage-rule-in-tool-description"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Double-confirmed completion: the first task_complete call returns the original task, terminal state and a test-engineer/QA/user checklist; only a second call ends the episode.",
+   "quote": "# Handle task completion with double confirmation",
+   "limits": null,
+   "candidates": [
+    "review-turn-at-submit",
+    "plan-done-by-terminating-tool",
+    "incident-set-as-reviewer-eval",
+    "simulated-user-holds-original-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End terminal command waits early via an echoed unique marker polled in the pane, strip markers before the model sees output, and cap output at 30000 bytes.",
+   "quote": "This reduces unnecessary wait time for fast commands.",
+   "limits": null,
+   "candidates": [
+    "marker-based-command-completion",
+    "strip-control-chars-before-pasting",
+    "retrievable-compression-marker",
+    "cap-persisted-output-head-tail"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One Terminal-Bench 2 harness search iteration (89x2 tasks, Opus 4.6, concurrency 50) takes about 4-6 hours and roughly $500; many failures at high concurrency are API-throughput timeouts, not reasoning failures.",
+   "quote": "Many failures at higher concurrency are timeout failures caused by insufficient API throughput, not necessarily reasoning failures.",
+   "limits": "approximate; depends on API tier and not sharing the key",
+   "candidates": [
+    "harness-search-iteration-cost",
+    "regularized-search-gains-on-flash",
+    "evolved-harness-gain-one-seed",
+    "suffix-cache-reuse-throughput-drop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the Harbor pilot with gpt-5.4-nano, harness search raised suite scores from 0.0 to 0.5 (TB2 Easy, 4 tasks), 0.7 (HumanEvalFix lite, 10 tasks) and at least 0.75 (CodePDE, 4 tasks), eval budget 8.",
+   "quote": "They are exploratory results from the same tasks used during optimization.",
+   "limits": "exploratory; scored on the same tasks used in optimization, no held-out set; 4-10 tasks per suite; single model; no trial count",
+   "candidates": [
+    "in-sample-harness-search-pilot",
+    "inspect-validate-harness-handmade",
+    "branched-harness-search-held-out-gains",
+    "evaluation-as-scarce-tool"
+   ]
+  }
+ ]
+}

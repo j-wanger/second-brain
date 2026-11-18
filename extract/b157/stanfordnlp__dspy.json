@@ -1,0 +1,291 @@
+{
+ "source": "sources/repos/stanfordnlp__dspy.md",
+ "in_scope": true,
+ "summary": "Repo study of DSPy: typed LM signatures/modules with prompt, demo, code and weight optimizers, plus agent modules (ReAct, RLM, CodeAct) and their context-handling mechanics.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Declare each LM step as a typed input/output signature and let an optimizer tune its prompt per model against a metric, instead of hand-writing prompts; steps stay inspectable, swappable and tunable.",
+   "quote": "The optimizer tunes the prompt for any model you pick, so a small, cheap model can often match or beat a hand-prompted frontier one.",
+   "limits": null,
+   "candidates": [
+    "evolved-prompts-beat-baselines-unmatched",
+    "grounded-instruction-proposer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "MIPROv2 in light mode on a ReAct Wikipedia-search agent with 500 HotPotQA question-answer pairs and gpt-4o-mini raised its score from 24% to 51%.",
+   "quote": "An informal run similar to this on DSPy 2.5.29 raises ReAct's score from 24% to 51%.",
+   "limits": "Informal run similar to this on DSPy 2.5.29; run count not stated, no seeds or variance; metric answer_exact_match.",
+   "candidates": [
+    "few-annotations-prompt-optimization-gain",
+    "reflexion-react-hotpotqa-34-to-53",
+    "grounded-instruction-proposer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Finetuning on bootstrapped traces (Banking77, first 2000 examples, ChainOfThought, GPT-4o-mini) raised score from 66% to 87%; a MIPROv2 RAG tutorial reports 53% to 61% on StackExchange subsets.",
+   "quote": "An informal run similar to this on DSPy 2.5.29 raises GPT-4o-mini's score 66% to 87%.",
+   "limits": "Informal run on DSPy 2.5.29; no trials or seeds stated; RAG setup only by link to a tutorial.",
+   "candidates": [
+    "bootstrap-demos-from-passing-traces",
+    "gain-from-finetuning-not-skipping"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep large inputs as REPL variables and show the model only name, type, length and a short preview; it pulls pieces in by code. REPL output is cut head+tail at 10_000 characters with true length and omitted count.",
+   "quote": "keeps the context in the REPL as variables and shows the model only metadata: each variable",
+   "limits": "Default max_output_chars is 10_000.",
+   "candidates": [
+    "offload-large-results-to-file",
+    "per-tool-output-caps-with-overflow-file",
+    "cap-persisted-output-head-tail",
+    "agent-writes-programs-over-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a per-run, thread-safe budget on sub-LLM calls (default 50), counting each batched prompt; exceeding it raises an error fed back telling the model to aggregate in Python instead.",
+   "quote": "Use Python code for aggregation instead of making more LLM calls.",
+   "limits": null,
+   "candidates": [
+    "agent-writes-programs-over-tools",
+    "budget-exhaustion-blamed-by-scope"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Recursive REPL agent pairs a strong planning model with a cheap sub-model for snippet reads, sandboxes generated code in a WASM interpreter with no filesystem or network, and runs an extract pass over history if iterations end without submission.",
+   "quote": "A common split pairs a strong model for planning with a cheap model for extraction, since reading one snippet is simpler than orchestrating the whole search.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "strong-plans-cheap-implements",
+    "cheap-worker-orchestrator-scored-lower",
+    "trace-fallback-to-assertion-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimizer metric returns a score plus textual feedback passed verbatim into the reflection prompt; a bare float degrades to a generic score sentence; perfect-score examples are dropped so reflection sees only failures.",
+   "quote": "The reflection LM then sees only failures, which is what you want",
+   "limits": "perfect_score default 1.0.",
+   "candidates": [
+    "metric-returns-feedback",
+    "skip-perfect-parents",
+    "pass-fail-minibatch-feedback-hurt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reflective prompt search samples parents from the per-example Pareto frontier for exploration but returns the highest-aggregate candidate; a strong reflection model proposes, a cheap task model runs, and reflection can cost more than evaluation (~12-36 reflection calls on medium).",
+   "quote": "The frontier is for exploration; the aggregate is for selection.",
+   "limits": "Unmeasured; cost claim is an estimate for a 2-predictor / 100-example task.",
+   "candidates": [
+    "pareto-parent-selection",
+    "optimizer-cost-is-evaluation",
+    "cheap-rollouts-strong-reflector-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before traces reach the reflection model, cut every tool result longer than 500 characters to 500 with a marker naming how many characters were removed; thoughts, tool names and arguments stay intact.",
+   "quote": "Thoughts, tool names, tool",
+   "limits": "Applies only to tool result values.",
+   "candidates": [
+    "halve-trace-caps-before-dropping-examples",
+    "simplify-traces-before-reflection",
+    "refuse-over-cap-not-truncate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On context-window overflow, drop the oldest complete thought/tool/args/observation group from the trajectory and retry, up to 3 attempts, then raise.",
+   "quote": "The context window was exceeded even after 3 attempts to truncate the trajectory.",
+   "limits": null,
+   "candidates": [
+    "drop-oldest-whole-tool-turns",
+    "roll-back-on-context-overflow",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a turn-budget input into every LM call stating the current turn and how many remain (e.g. Turn 3 of 10), and make a forced final call telling the model to submit now.",
+   "quote": "ReActV2 always tells the model how many turns it has.",
+   "limits": null,
+   "candidates": [
+    "state-budget-standing-each-cycle",
+    "submit-reminder-with-turn-budget",
+    "final-step-wrap-up-instruction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Replay agent history as append-only user/assistant/tool message groups rather than reformatting one growing trajectory field each turn, so earlier turns remain a stable, cacheable prompt prefix.",
+   "quote": "Structured history makes each completed turn an append-only message group.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "cache-mark-on-last-message",
+    "prefix-stable-template-cache-reuse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry a module after a below-threshold reward; an LM assigns blame to each contributing module and writes concrete advice, injected into the next attempt as a hint input field.",
+   "quote": "In the discussion, assign blame to each module that contributed to the final reward being below the threshold, if",
+   "limits": null,
+   "candidates": [
+    "failure-notice-alone-no-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the model's field-marker output fails to parse, catch the error and re-run the same request with a JSON output adapter; fallback is on by default and configurable.",
+   "quote": "The first time the LM produces malformed `[[ ## ## ]]` output, ChatAdapter catches the parse error and re-runs the request through JSONAdapter.",
+   "limits": null,
+   "candidates": [
+    "judge-transport-ladder",
+    "parse-failures-not-the-format-gap",
+    "discard-malformed-output-rerun"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Make a module's whole source code the optimized parameter: a code proposer rewrites it from whole-program failures, and candidates that fail to parse or crash score at the failure score so the search continues.",
+   "quote": "letting the search continue and simply not select the broken candidate.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "whole-agent-evolution-arc-gain",
+    "strong-model-writes-frozen-harness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reflective prompt optimization in light mode lifted gpt-5.4-nano on a multi-check haiku metric from 78.1% to 90.1% with gpt-5.4 reflecting; unoptimized gpt-5.4 scored 82.4%.",
+   "quote": "we saw our score climb from 78.1% to 90.1% against our full haiku metric. Compare this to baseline score of `gpt-5.4`, 82.4%.",
+   "limits": "One tutorial run; no seeds, trials or dataset size stated; metric is the authors' own spaCy-based haiku checker, not a standard benchmark.",
+   "candidates": [
+    "cheap-rollouts-strong-reflector-transfer",
+    "few-annotations-prompt-optimization-gain",
+    "tool-description-tuning-beat-prompt-tuning"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In reflective prompt search, put most data in the trainset and keep the valset the smallest representative sample: every candidate is scored on it, so a large valset buys fewer candidates; omitting it lets prompts overfit.",
+   "quote": "Every candidate is scored on the",
+   "limits": "Author states there is no universal split ratio; reusing trainset can suit inference-time search.",
+   "candidates": [
+    "reflect-on-train-select-on-val",
+    "size-search-budget-in-proposals",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sample several trajectories per example, pick examples with the largest best-to-worst score gap, and have an LM contrast the better and worse trajectory to write per-module conditional advice appended to instructions.",
+   "quote": "# STEP 3: Sort the training buckets by (max-to-min gap, max score, and max-to-avg gap).",
+   "limits": "The docs say it targets worst-scoring examples; the code ranks by score variability across samples.",
+   "candidates": [
+    "single-sample-reflection-worst-cell",
+    "metric-returns-feedback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split training inputs into positive and negative by metric, have an LM contrast them with the actions taken, then rewrite the tool-use instruction from that feedback, capped at 3 paragraphs and retaining prior guidelines.",
+   "quote": "(1) Firstly, identify and contrast the patterns of inputs that have achieved good results with those that have not.",
+   "limits": null,
+   "candidates": [
+    "optimize-tool-descriptions-with-prompt",
+    "tool-description-tuning-beat-prompt-tuning"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To resample an LM call despite a response cache, put a rollout id into the cache key (stripped before the provider call) with temperature forced to 1.0; warn if used at temperature 0.",
+   "quote": "Different values bypass DSPy's caches while still caching",
+   "limits": "rollout_id only affects generation when temperature is non-zero.",
+   "candidates": [
+    "judge-score-bound-to-input-identity",
+    "exact-cache-key-no-prefix-fallback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When bootstrapping demos from a teacher's successful traces, remove the example being run from the teacher's own demos so it cannot pass by copying its answer from context; restore demos after.",
+   "quote": "Right before running the teacher on example `e`, the optimizer strips `e` from every predictor",
+   "limits": null,
+   "candidates": [
+    "bootstrap-demos-from-passing-traces",
+    "strip-gold-tests-from-analysis-copy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Random search over demo sets always includes three pinned baseline candidates (zero-shot, labeled-only, unshuffled bootstrap) so the optimizer can return no optimization when a baseline wins on the valset.",
+   "quote": "Three of the N seeds are pinned baselines (zero-shot, labeled-only, unshuffled bootstrap); the rest are randomized.",
+   "limits": null,
+   "candidates": [
+    "zero-feedback-and-seed-reset-controls",
+    "fresh-from-description-operator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM-judge metric returns a continuous score at evaluation time but pass/fail (score >= 0.66 by default) when an optimizer passes a trace, so one judge serves reporting and search.",
+   "quote": "The pattern: at eval time you want a continuous score; at optimization time you want a clean pass/fail signal the search can chase.",
+   "limits": null,
+   "candidates": [
+    "graded-verdicts-when-judge-is-reward",
+    "continuous-metric-raises-snr"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A non-deterministic metric (LM judge, retrieval randomness) poisons any optimizer that filters traces by it: kept demos reflect metric noise as much as program quality; prefer deterministic metrics or average with a held-out valset.",
+   "quote": "The demos you end up with are a function of metric noise as much as program quality.",
+   "limits": null,
+   "candidates": [
+    "bootstrap-demos-from-passing-traces",
+    "optimizer-port-sign-flip-by-seed",
+    "continuous-metric-raises-snr"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Few-shot demos learned on a small trainset tend to overfit to it, while instruction rewrites tend to transfer; with a small or skewed eval set, lean toward instruction optimization.",
+   "quote": "An instruction rewrite, by contrast, captures patterns at a level above the examples and tends to transfer.",
+   "limits": "Stated as a useful default, not a universal law.",
+   "candidates": [
+    "demos-beat-instructions-in-prompt-search",
+    "instructions-carry-conditional-rules",
+    "raw-demos-beat-distilled-arc"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Code-acting agent receives tools as Python function source injected into its sandbox, so it calls them as ordinary code rather than JSON tool calls; only plain functions are accepted.",
+   "quote": "so the LM calls them as regular Python rather than as JSON-shaped tool calls.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "agent-writes-programs-over-tools",
+    "filter-tool-results-in-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A release-notes agent skill waits for maintainer highlights before drafting, decides inclusion by Git reachability, treats PR titles as an index not evidence, and bans unsupported claims like a subprocess being a sandbox.",
+   "quote": "Use PR titles as an index, not as sufficient evidence for behavioral claims.",
+   "limits": "Unmeasured.",
+   "candidates": [
+    "verify-claims-as-they-land",
+    "rereview-fix-rounds-as-claims"
+   ]
+  }
+ ]
+}

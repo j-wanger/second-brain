@@ -1,0 +1,55 @@
+{
+ "source": "sources/repos/sourcefrog__cargo-mutants.md",
+ "in_scope": true,
+ "summary": "Repo study of cargo-mutants, a Rust mutation-testing tool that injects plausible bugs and reports which ones the test suite fails to catch.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Line coverage shows code was reached, not checked; injecting bugs and seeing which survive reveals tests that run code without asserting its behavior, a check on agent-written test suites.",
+   "quote": "They don't tell you whether the test really _checks_",
+   "limits": null,
+   "candidates": [
+    "checked-coverage",
+    "generated-suites-weak-on-real-code",
+    "searched-small-suites-beat-larger",
+    "coverage-high-assertions-wrong"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Derive test timeouts from the unmodified baseline run: max(minimum, ceil(baseline x multiplier)), default 5 times baseline with a 20-second minimum, so injected hangs are killed and the run continues.",
+   "quote": "The default test timeout is 5 times the baseline test time, with a minimum of 20 seconds.",
+   "limits": null,
+   "candidates": [
+    "mutant-timeout-from-baseline",
+    "state-the-score-rule",
+    "watchdog-from-agent-events",
+    "verify-culprit-verdicts-by-rerun"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each child command in its own process group so a timeout kills the whole grandchild tree with killpg, and intercept Ctrl-C to forward it to that group.",
+   "quote": "pass it on to the subprocess group.",
+   "limits": null,
+   "candidates": [
+    "group-leader-tree-kill",
+    "per-test-hang-watchdog",
+    "kill-each-descendant-group",
+    "bound-every-child-wait"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope verification to a diff: test only mutants whose span intersects changed lines, after checking the diff matches the tree; the docs warn this is no substitute for a full run.",
+   "quote": "they're not a substitute for a full test run.",
+   "limits": "edits in one region can leave code elsewhere under-tested",
+   "candidates": [
+    "diff-mutant-survivors-mostly-real-gaps",
+    "verification-evidence-ledger",
+    "read-once-cache-with-diffs",
+    "diff-scoped-covered-mutants"
+   ]
+  }
+ ]
+}

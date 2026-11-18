@@ -1,0 +1,115 @@
+{
+ "source": "sources/repos/sourcegraph__CodeScaleBench.md",
+ "in_scope": true,
+ "summary": "Repo study of CodeScaleBench, a Sourcegraph benchmark of 370 large-codebase tasks measuring how a code-retrieval MCP server changes a coding agent's reward, retrieval, cost and time.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Claude Code (Haiku 4.5) with Sourcegraph MCP instead of local source gained +0.0349 mean reward (95% CI [+0.0130, +0.0579]) over 370 paired tasks; SDLC +0.0363 with CI crossing zero, Org +0.0339.",
+   "quote": "**Overall paired delta**: **+0.0349** across **n=370** paired tasks, 95% CI **[+0.0130, +0.0579]**.",
+   "limits": "single agent and model; 3+ runs per task; only MCP arm gets tool-guidance preamble; tasks partly selected by MCP-benefit score; run by the MCP vendor; V1 report +0.049 superseded",
+   "candidates": [
+    "search-arm-confounded-small-gain",
+    "harness-null-on-held-out-multi-user",
+    "target-low-nonzero-solve-rate",
+    "cost-breaks-ties-only"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "MCP sharply raised retrieval quality (precision at ten 0.095 to 0.313, recall 0.120 to 0.272, F1 0.091 to 0.240 on 329 pairs), but retrieval gain did not significantly correlate with reward gain (rho +0.1295, p 0.1533).",
+   "quote": "| Spearman rho (MRR delta vs reward delta) | +0.1295 |",
+   "limits": "correlation computed on only 2 paired tasks; numbers corrected after a normalization error; 488 of 799 event files skipped for missing ground truth",
+   "candidates": [
+    "effort-raised-review-recall-cut-precision",
+    "review-ensemble-gain-raised-volume",
+    "relational-retrieval-raised-recall",
+    "code-only-review-flooded-reports"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With MCP retrieval, cost per task fell from $0.7333 to $0.5121 (-30.16%) over 392 Haiku pairs and mean wall clock fell 36.22s (-9.87%).",
+   "quote": "| Mean paired wall-clock delta      | **−36.22s**  |",
+   "limits": "one model (haiku); one pair per task; filtered to output_tokens > 0 and agent_execution_seconds >= 10",
+   "candidates": [
+    "llm-monitor-overhead",
+    "faster-search-barely-moved-wall-clock",
+    "agents-md-cut-time-not-total-tokens",
+    "geometric-mean-cost-ratio"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents given 13 retrieval tools mostly used the simplest: 8.76 keyword searches and 1.11 semantic searches per run, Deep Search 0.0057 calls per run, over 910 MCP runs.",
+   "quote": "- Mean Deep Search calls: 0.0057/run",
+   "limits": "single model (Haiku 4.5) and one preamble version (V5)",
+   "candidates": [
+    "agents-favour-read-and-keyword-search",
+    "forced-semantic-tool-hurt",
+    "defer-tool-definitions-to-search",
+    "keyword-matched-embeddings-once-raw-indexed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Single-trial agent configuration comparisons overstate differences: best-of-1 gaps of +0.09 to +0.15 shrank to +0.05 to +0.06 with 3+ trials; Opus cut within-task variance 3 to 4x versus Haiku.",
+   "quote": "Single-trial MCP comparisons overstate differences on simpler tasks where variance is high.",
+   "limits": "20 tasks, 3+ trials per cell, Haiku 4.5 and Opus 4.6; one arm changed config between comparisons; internal inconsistency 0.56 vs 0.61",
+   "candidates": [
+    "single-run-lead-shrank-with-repeats",
+    "agent-human-gap-shrank-when-standardised",
+    "deny-wording-effect-split-by-model",
+    "repeats-shrank-search-provider-lead"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An external retrieval MCP's value depends on the agent's built-in search: +0.04 to +0.09 for Claude Code but +0.02 for Cursor, except a cross-file security task with +0.35 (0.29 to 0.64).",
+   "quote": "Native search already covers most use cases",
+   "limits": "Cursor on 15 of 20 tasks, Opus 4.6 only, 3 trials; Claude Code baseline is another MCP, not no-tool; Servo outlier",
+   "candidates": [
+    "memory-value-depends-on-backbone",
+    "fast-search-subagent-same-solves-less-time",
+    "structural-search-left-rerank-nothing",
+    "merged-agent-fixes-add-static-issues"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Verifiers are calibrated before publish with a triad: empty answer scores at most 0.1, golden answer at least 0.9, keyword-dump adversarial answer at most 0.5. (unmeasured)",
+   "quote": "* **null** — empty answer scores ≤ 0.1",
+   "limits": null,
+   "candidates": [
+    "lint-verifiers-for-brittle-anti-cheat",
+    "verifier-follows-tool-text",
+    "strong-signal-skip",
+    "deletion-grader-calibration-panel"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Make retrieval the only controlled variable: the MCP arm runs on truncated source, the full repo is restored at verification with edits overlaid; deterministic verifiers set the score and LLM judges never override it. (unmeasured)",
+   "quote": "Optional analysis layers (LLM judge, IR metrics, bootstrap CIs) are additive and do not override primary reward.",
+   "limits": null,
+   "candidates": [
+    "plan-done-by-terminating-tool",
+    "judge-retry-ladder-billed-by-ledger",
+    "similarity-floor-skips-retrievals",
+    "tool-call-grading-with-matched-baselines"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-facing AGENTS.md as a small router with a minimal loading policy: this file plus one skill plus one doc, avoiding broad catalogs. (unmeasured)",
+   "quote": "- Default load order: this file + one relevant skill + one relevant doc.",
+   "limits": null,
+   "candidates": [
+    "docs-index-in-agents-file-beat-skill",
+    "one-named-write-per-command",
+    "on-demand-no-gain-short-skill",
+    "skill-docs-reachable-from-entry"
+   ]
+  }
+ ]
+}

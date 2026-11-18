@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/suzgunmirac__dynamic-cheatsheet.md",
+ "in_scope": true,
+ "summary": "Dynamic Cheatsheet repo study: code for test-time learning in black-box LMs via a self-curated evolving memory of reusable strategies and code passed into each next query.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An LM can improve at inference time without weight updates by curating a concise memory of transferable strategies and code across queries, rather than keeping full transcripts.",
+   "quote": "* **Self-Curated Storage**: Automatically focuses on concise, transferable snippets rather than entire transcripts",
+   "limits": null,
+   "candidates": [
+    "expand-memory-keys-and-queries",
+    "cheating-strategies-by-model",
+    "reasoning-memory-webarena-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With an evolving self-curated cheatsheet, GPT-4o on Game of 24 rose from about 10% to 99%; Claude 3.5 Sonnet more than doubled on AIME; equation balancing near-perfect vs ~50%; +9% GPQA-Diamond, +8% MMLU-Pro Engineering and Physics.",
+   "quote": "* **Puzzles**: GPT-4o's success rate on Game of 24 increased from approximately 10% to 99% after discovering and reusing Python-based solutions",
+   "limits": "no limits stated in repo; variant per number not stated; temperature 0.0, one fixed shuffled query order (seed=10)",
+   "candidates": [
+    "second-pass-collapsed-weak-backbone-memory",
+    "rewrite-collapsed-at-constant-size",
+    "whole-sheet-rewrite-lost-the-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cumulative curation: a generator call uses the current cheatsheet, then a curator call sees question, full answer and old cheatsheet and rewrites the whole cheatsheet; if none returned, the old one is kept.",
+   "quote": "N.B. Keep in mind that once the cheatsheet is updated, any previous content not directly included will be lost and cannot be retrieved.",
+   "limits": null,
+   "candidates": [
+    "delta-ops-merged-by-code",
+    "empty-query-start-injection-off-topic",
+    "whole-sheet-rewrite-lost-the-label"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Curator prompt asks the model to judge the answer's correctness before storing it, tag entries with source questions, keep per-entry usage counts for prioritization, and cap at about 2000-2500 words; none enforced in code.",
+   "quote": "- Each entry must include a usage count: Increase the count every time a strategy is successfully used in problem-solving.",
+   "limits": null,
+   "candidates": [
+    "correctness-before-style-in-review",
+    "warn-memory-index-past-load-cap",
+    "retention-over-lifespan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieval-synthesis variant: embed past inputs, take top-k (default 3) by cosine similarity, place most-similar last next to the question, and have the curator synthesize them into a per-query cheatsheet.",
+   "quote": "# Add the previous input-output pairs to the cheatsheet (reverse order so most similar is last/closest to the question)",
+   "limits": null,
+   "candidates": [
+    "write-back-queries-and-evidence",
+    "examples-raised-adoption-definitions-raised-appreciation",
+    "reviewer-verdicts-as-generator-examples"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model-triggered code execution: when output ends a code block followed by a trigger phrase, the code runs (subprocess, 3 s timeout) and the result is fed back, up to max depth, with a last-round warning.",
+   "quote": "def execute_code_with_timeout(code: str, timeout: int = 3) -> str:",
+   "limits": null,
+   "candidates": [
+    "repair-feedback-loop-more-fixes",
+    "violation-trace-beat-model-critic",
+    "code-gate-before-model-review"
+   ]
+  }
+ ]
+}

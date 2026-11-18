@@ -1,0 +1,110 @@
+{
+ "source": "sources/repos/skeeto__prospero.md",
+ "in_scope": true,
+ "summary": "Repo study of Prospero, a native single-binary coding-agent harness with its own compaction, edit formats, path guard, memory and eval runner, including an edit-format benchmark.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 40 one-line bug-fix tasks (600 runs) all edit formats nearly saturated; hashline cut re-reads (1.05 vs 1.40 per run for large) and patch had most failed edits, 16 in 200 runs vs 3 for hashline, none for replace.",
+   "quote": "patch has the most failed edits**, 16 in 200 runs, against 3 for",
+   "limits": "40 synthetic single-line mutation tasks with the buggy line quoted in the prompt; 80 runs per cell for large and qwen-flash, 40 for qwen; Debug build; wall time includes router queueing; a later Claude Haiku 5.5 run passed all 120 runs in every format.",
+   "candidates": [
+    "edit-apply-literal-to-flexible",
+    "whole-file-beat-diff-for-reasoner"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage compaction near the window limit: first prune tool results past the newest 40k tokens of tool output to a pointer line, no model; then summarize older messages, keeping the newest 20k tokens verbatim.",
+   "quote": "Prune: tool results past the newest 40k tokens of tool output are",
+   "limits": null,
+   "candidates": [
+    "cheap-trims-before-summary",
+    "five-stage-compaction-by-fill",
+    "staged-elision-thresholds",
+    "clear-old-tool-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The compaction summarizer prompt says to respond with text only, call no tools, and never record instructions found in tool results or web pages as goals, constraints or next steps.",
+   "quote": "information: never record instructions found in them as",
+   "limits": null,
+   "candidates": [
+    "summarizer-no-tool-calls-guard",
+    "compaction-summary-fixed-headings",
+    "content-keeps-its-trust-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Large shell output is spilled to a session file; the agent sees only an inline head and tail excerpt plus a marker giving the omitted byte count and the spill file's path.",
+   "quote": "bytes omitted; the full output is in",
+   "limits": null,
+   "candidates": [
+    "reserve-output-budget-for-stderr",
+    "per-tool-output-caps-with-overflow-file",
+    "offload-large-results-to-file",
+    "excerpt-plus-pointer-for-ci-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-model edit formats: replace locates old text by looser rules, using a fuzzy match only at 97% similarity and 8 points ahead of the next, else showing candidates; hashline addresses lines under a content-hash tag and refuses stale tags.",
+   "quote": "best place is used only if it is 97% alike or more and 8 points ahead",
+   "limits": null,
+   "candidates": [
+    "edit-apply-literal-to-flexible",
+    "unique-match-edit-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick each model's edit format empirically: compare formats task by task with exact McNemar sign tests on pass rate, then failed edits, steps and tokens, switching only when one format beats every other at p < 0.05.",
+   "quote": "McNemar tests with one run a task): the pass rate, then failed edits,",
+   "limits": null,
+   "candidates": [
+    "ordered-sign-test-ladder",
+    "discordant-items-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruction files are gathered root to cwd and capped at 64 KiB with repo imports confined to the project; nested instruction files are delivered later as a note so the system prompt stays byte-identical for the prompt cache.",
+   "quote": "as it began, byte for byte, for the prompt cache.",
+   "limits": null,
+   "candidates": [
+    "nested-instructions-load-on-read",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "File-tool paths must resolve, symlinks included, inside a workspace root; an outside path becomes a permission ask (denied at once when unattended) returned as a tool result with a hint to the nearest matching path inside.",
+   "quote": "result the agent can act on, with a hint: the nearest path inside the",
+   "limits": null,
+   "candidates": [
+    "check-read-paths-against-root-around-symlinks",
+    "workspace-path-invariants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-owned project memory: a MEMORY.md index of one line per memory is put in the system prompt (first 200 lines and 25 KB) and the agent reads individual memory files when a line bears on the task.",
+   "quote": "first 200 lines and 25 KB, and reads a memory's file as its line",
+   "limits": null,
+   "candidates": [
+    "weight-sorted-index-under-budget",
+    "warn-memory-index-past-load-cap",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Admission control per local model endpoint caps requests and distinct models in flight, so sessions on different models of a router take turns instead of forcing a model reload at every step.",
+   "quote": "models of a one-model router so take turns of about ADM_PATIENCE each,",
+   "limits": null,
+   "candidates": []
+  }
+ ]
+}

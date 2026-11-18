@@ -1,0 +1,150 @@
+{
+ "source": "sources/repos/tanjalshukla__HedwigCLI.md",
+ "in_scope": true,
+ "summary": "Repo study of HedwigCLI, a governance layer for coding agents that decides per proposed file edit whether to auto-apply, flag, pause for review or deny, learning from per-repo decision traces.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Approval policy starts as a hand-weighted heuristic and hands over to an online logistic-regression classifier after 10 real decisions (calibration after 20), with no synthetic labels; each trace records which scorer fired.",
+   "quote": "MIN_SAMPLES_FOR_LEARNED: int = 10",
+   "limits": null,
+   "candidates": [
+    "scrub-outcome-words-before-embedding",
+    "strict-loop-rule-rarely-fired",
+    "approval-counts-as-oversight-only-when-tested",
+    "render-document-and-truth-from-one-list",
+    "score-trace-judge-against-human-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic security floor runs after learned and preference layers and can only tighten, forcing security-sensitive edits scored proceed to human check-in, because learned scorers drift toward approving everything.",
+   "quote": "The learned PolicyClassifier can drift toward \"approve everything\" after",
+   "limits": null,
+   "candidates": [
+    "rereview-every-fix-round-burdens",
+    "probe-text-then-check-behaviour",
+    "weekly-credit-taught-inaction",
+    "deterministic-risk-floor",
+    "consent-names-the-dangerous-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inferred user preferences live in a hypothesis bank accumulating evidence per trace; surface at 0.70 support over 3+ traces, prune at 0.30, and change nothing until the developer confirms.",
+   "quote": "SURFACE_CONFIDENCE = 0.70   # evidence_for / total >= this → surface",
+   "limits": null,
+   "candidates": [
+    "audit-traces-for-escape-and-awareness",
+    "steer-stalls-with-questions",
+    "cluster-every-failure-before-proposing",
+    "author-narrative-after-own-trace",
+    "diff-scoped-covered-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM noticer proposes preference patterns every 5 turns from a trace digest and must cite real trace IDs; candidates with no valid citation are dropped as hallucinated evidence.",
+   "quote": "# real traces backing it is dropped — that's the \"no hallucinated",
+   "limits": null,
+   "candidates": [
+    "mine-repeated-steering-into-rules",
+    "planted-defects-cite-real-failures",
+    "quote-bound-judgment",
+    "check-citations-are-brief-lines",
+    "memory-entry-bound-to-transcript-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Regret loop: an auto-approved action later denied, reverted or failing verification becomes a negative classifier update that does not count toward the sample gate.",
+   "quote": "auto-approved action followed by a denial, failure report, or verification",
+   "limits": null,
+   "candidates": [
+    "jailed-headless-proposer",
+    "label-known-and-new-flakes",
+    "approval-prompts-mostly-approved",
+    "permission-classifier-missed-scope-escalation",
+    "self-modification-request-validated-not-retried"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate a costly LLM adversarial-review call behind cheap deterministic triggers (new file, security-sensitive, blast radius 4+, diff 80+ lines); otherwise leave its score at neutral 0.5.",
+   "quote": "\"no opinion\" default, which contributes zero in the heuristic.",
+   "limits": null,
+   "candidates": [
+    "review-brief-ranked-by-blast",
+    "blast-radius-tool-before-edit",
+    "prompt-matrix-by-specificity-and-blast",
+    "gate-halved-cheap-model-merge-errors",
+    "lenses-stand-down-for-scanners"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reserve hard deny with actionable feedback for high-risk edits to existing files; never deny new files, to avoid trading prompt fatigue for retry fatigue.",
+   "quote": "actions — firing it on every check-in would trade prompt-fatigue for",
+   "limits": null,
+   "candidates": [
+    "edit-before-create",
+    "async-risk-reviewer-escalates-to-blocking",
+    "flag-strong-rules-no-hook-backs",
+    "caused-defects-never-deferred",
+    "outcomes-are-hindsight-for-proposer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Discount fast approvals as rubber stamps (under 5 s count 0.5x) and treat slow deliberate reviews as added trust in an approval policy.",
+   "quote": "| History | Prior approvals (rubber-stamp-discounted) | +0.4 per | Rubber-stamps <5s count 0.5× |",
+   "limits": null,
+   "candidates": [
+    "trust-profile-by-source-class",
+    "approval-names-head-sha",
+    "approval-counts-as-oversight-only-when-tested",
+    "correctness-before-style-in-review",
+    "severity-judge-near-random"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When the host hides approval clicks from hooks, learn oversight from edit outcomes: a surviving edit is positive, a reverted or failing one is regret (unmeasured).",
+   "quote": "- **Positive** — the edit survives the session.",
+   "limits": null,
+   "candidates": [
+    "approval-counts-as-oversight-only-when-tested",
+    "covered-outcomes-flip-unnoticed",
+    "split-tool-lifecycle-union-intervals",
+    "approve-repo-commands-by-hash",
+    "edit-guardrail-ablation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Oversight preferences are scoped per repo and session rather than per developer, citing SWE-chat ICC = 0.249 that developer style is unstable across sessions (unmeasured here).",
+   "quote": "noise — so preferences are per-session and per-repo, never per-person.",
+   "limits": null,
+   "candidates": [
+    "agent-only-session-share-rose",
+    "share-memory-as-widely-as-users-expect",
+    "deterministic-evidence-bundle-before-auditor",
+    "measure-oversight-in-deployment",
+    "implicit-reactions-taught-style"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a pilot of 2 tasks and 11 operations, the learned check-in policy caught 4/4 check-ins a cautious developer wanted, vs 2/4 for agent plus rules and 0/4 baseline.",
+   "quote": "shows Hedwig catching 4/4 cautious-developer check-ins vs. 2/4 for agent+rules",
+   "limits": "Pilot of 2 tasks, 11 ops; participants, trials and model not stated.",
+   "candidates": [
+    "hook-gate-caught-what-instruction-file-missed",
+    "runtime-ordering-check-raised-conformance",
+    "context-files-add-cost-not-success",
+    "pure-function-selection-rules",
+    "deferred-check-ins-with-cap"
+   ]
+  }
+ ]
+}

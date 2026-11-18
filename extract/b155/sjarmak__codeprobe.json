@@ -1,0 +1,345 @@
+{
+ "source": "sources/repos/sjarmak__codeprobe.md",
+ "in_scope": true,
+ "summary": "A repo study of CodeProbe, a harness that mines coding-agent eval tasks from merged PRs, runs agent configurations in isolated worktrees and containers, and scores them on quality, cost and latency, with many internal investigations.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a 5-repo comprehension preflight, pair yield ranged 0.429 to 0.857; 29 of 30 excluded candidates had no file-read footprint because the agent navigated only with Grep. Requiring a source-file Read gave 70 identical task pairs at K=3.",
+   "quote": "Of 30 excluded candidates, 29 lacked a repository file-read/write footprint.",
+   "limits": "Five repositories; claude-sonnet-4-6 and claude-haiku-4-5 with Bash disallowed; one Grep-only trial kept as an exception; Requests yield also depended on rebuilding the SCIP index.",
+   "candidates": [
+    "footprint-misreads-crafted-edits",
+    "transcript-as-file-for-worker",
+    "zero-unreachable-task-deltas",
+    "read-only-tool-builder-on-request",
+    "tools-declare-read-write-footprint"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Triage failed trials by precedence: typed infra error or verifier error first, then completion, then terminal subtype, and agent-influenceable error text last; infra failures leave the reward mean and the report gate blocks until re-run.",
+   "quote": "closes that: an agent cannot talk its way out of the reward population.",
+   "limits": null,
+   "candidates": [
+    "trial-analysis-separates-failure-causes",
+    "triage-failures-before-skill-edit",
+    "identical-errors-flag-infra",
+    "charge-harness-errors-to-harness",
+    "escalate-resources-only-for-resource-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One trial that overran the 32000-output-token CLI ceiling was recorded as 0.0 and dragged its arm's mean from 0.72 to 0.645.",
+   "quote": "and dragged that arm's mean 0.72 → 0.645.",
+   "limits": "A single trial in one run; arm size not stated.",
+   "candidates": [
+    "identical-errors-flag-infra",
+    "infra-failure-by-column",
+    "triage-failures-before-skill-edit",
+    "tri-state-gate-result",
+    "demos-leaked-eval-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score file-retrieval tasks by F1 against the oracle by default so a dump-the-repo answer (recall 1.0, precision about 0.02) scores about 0.04; recall-only is a per-task opt-in for triage tasks.",
+   "quote": "Default family is ``oracle_overlap_f1`` — F1 penalises both over-",
+   "limits": "Some docs in the repo still describe the reward as recall.",
+   "candidates": [
+    "retrieval-fixture",
+    "retrieval-coverage-curve-and-redundancy",
+    "files-and-ranges-graded-by-f1",
+    "known-wrong-answers-calibrate-judge",
+    "agents-favour-recall-over-precision"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A calibration triad through the production scorer over 7 tasks: null output averaged 0.000, golden 1.000, adversarial (oracle tokens plus distractor noise) 0.223, all within predeclared bands.",
+   "quote": "echoing oracle tokens with distractor noise should leave precision low enough that the headline reward is at most partial credit",
+   "limits": "7 tasks; synthetic fixtures, not agent runs.",
+   "candidates": [
+    "deletion-grader-calibration-panel",
+    "released-scorer-replay-matched",
+    "self-judge-lenient-vs-rule-scorer",
+    "cost-aware-admissibility",
+    "invalidate-scores-by-evaluator-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Flag as possibly tautological any config whose tool surface can reach the backend that produced the ground truth, without changing scores.",
+   "quote": "become tautological: the with-MCP config recovers the GT because it",
+   "limits": null,
+   "candidates": [
+    "unmatched-finding-not-fabricated",
+    "generated-task-solvable-gate",
+    "compress-call-and-result-together",
+    "debloaters-cut-needed-or-kept-bloat",
+    "learned-tester-reward-matched-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Emit an LLM-curator calibration profile only if the holdout has at least 100 tasks, at least 3 repos and inter-curator Pearson correlation of at least 0.6; otherwise refuse, to avoid calibration theatre.",
+   "quote": "R11 exists to prevent \"calibration theatre\" — reporting a",
+   "limits": null,
+   "candidates": [
+    "annotation-judge-near-human-agreement",
+    "defensive-slop-rules-with-file-minimum",
+    "cross-judge-on-stratified-sample",
+    "judge-labels-cross-checked-by-lexical-baseline",
+    "report-judge-panel-spread"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an end-to-end run the plain baseline beat a code-search-MCP preamble config on mean score (0.45 vs 0.24, 0.55 vs 0.47) while the MCP arm used 2.4x and 1.4x the output tokens.",
+   "quote": "Ground truth: grep-only (no Sourcegraph auth available)",
+   "limits": "5 tasks per repo, one run each, one model; several tasks hit a 180s timeout; ground truth grep-only; pass rates tied.",
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "loaded-tools-cheaper-than-lookup",
+    "semantic-code-search-halved-tokens-claim",
+    "code-graph-agent-cheaper-but-less-accurate",
+    "programmatic-tool-calls-24-percent-fewer-tokens"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Application code does IO, parsing, arithmetic and structural checks; semantic judgments (quality, difficulty, meaning) go to a model or the user, enforced by a blocking lint with an inventory of known violations (unmeasured).",
+   "quote": "difficulty, planning, or meaning belong to models or explicit user input, not",
+   "limits": null,
+   "candidates": [
+    "heuristics-feed-observer-model",
+    "agents-favour-read-and-keyword-search",
+    "cheapen-mechanics-not-judgment",
+    "per-turn-tool-call-rules",
+    "model-plans-code-compiles-tests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Eval runs refuse to start outside a container because they run a permission-skipping agent plus mined third-party verifier scripts; only the per-task worktree is writable and credentials enter via a whitelist (unmeasured).",
+   "quote": "`codeprobe run` also refuses to start outside a container (error code",
+   "limits": null,
+   "candidates": [
+    "nested-vm-sandbox",
+    "sandbox-provisioned-per-tool-call",
+    "fixed-boundary-over-approvals",
+    "cap-bot-started-runs-per-hour",
+    "idle-suspended-microvm-sandbox"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Max-turns sweep on 5 SDLC tasks, N=3: cap 50 gave mean reward 0.155 with 86.7% cap hits, cap 75 0.507, cap 90 0.502, uncapped 0.659 vs a 0.6831 uncapped baseline; one task needed 171 and 180 turns.",
+   "quote": "| 50 | 0.155 | −0.504 | 86.7% | $54 | collapsed |",
+   "limits": "5 tasks x N=3, one model; the 75 to uncapped gap is not statistically separable at N=3; a wall-clock guard still killed one uncapped trial; baselines reused from an earlier run.",
+   "candidates": [
+    "single-file-container-egress-proxy",
+    "shrink-structured-file-reads",
+    "bounded-load-reopened-huge-session",
+    "final-turn-single-call-or-zero",
+    "reissue-dropped-turn-capped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resolve each trial's turn cap by precedence: run cap, then task override, then per-family default, then a global 75; SDLC tasks uncapped, narrow comprehension tasks 50; record which rung won.",
+   "quote": "retune then confirmed every finite SDLC cap depresses reward, so SDLC is",
+   "limits": null,
+   "candidates": [
+    "give-small-lesson-set-whole-at-start",
+    "hard-cap-by-default",
+    "token-budget-excludes-cache-reads",
+    "run-caps-per-provider-with-queue",
+    "turn-budget-from-successes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A silent turn-cap kill switch gives the agent no signal to save partial work; with no live turns-remaining channel, the chosen fix was cap retuning plus a static 'turns are capped' preamble line (unmeasured).",
+   "quote": "The turn cap is a **silent, adapter-side kill-switch**. It is plumbed config → adapter → CLI flag, and the agent is never told it exists:",
+   "limits": null,
+   "candidates": [
+    "agents-optimistic-about-own-budget",
+    "handoff-tickets-omit-progress",
+    "state-budget-standing-each-cycle",
+    "continue-with-time-left",
+    "agent-predicts-own-remaining-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt rule to use local tools for local files was ignored (544 MCP read_file calls, reward 0.075); blocking the MCP read tool cut output tokens 53.5% and cost 21%, reward 0.323 vs baseline 0.197.",
+   "quote": "zero SG usage is the intended behaviour. The verbal guard is **ignored** in",
+   "limits": "5 SDLC tasks x N=3, one model; authors say the +0.126 gap over baseline is within noise; family-specific result.",
+   "candidates": [
+    "remove-tool-at-cli-not-prompt",
+    "instruction-position-in-long-prompt",
+    "subagent-prompt-gets-tool-bootstrap",
+    "tool-description-for-a-new-hire",
+    "tool-description-sections-checked-by-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In a tool A/B, the treatment arm blocks built-in Grep, Bash, Glob and Read by default so the agent cannot silently fall back to baseline behaviour; looser modes keep Read or everything with a validity warning.",
+   "quote": "behavior whenever the model decided to skip MCP — yielding a tied",
+   "limits": null,
+   "candidates": [
+    "code-tool-batched-only-for-parallel-callers",
+    "defer-tool-definitions-to-search",
+    "contain-file-tool-paths-by-realpath",
+    "overwrite-only-shared-memory-block",
+    "prompt-block-subset-beat-full-stack"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit each arm's declared tools against tools each trial called; flag zero-call surfaces as abandoned, only for trials that actually ran, so an ignored tool is not read as a null effect.",
+   "quote": "\"tooling effect\" was really \"the agent ignored the tooling\" — an INVALID",
+   "limits": null,
+   "candidates": [
+    "normalize-per-task-deviation",
+    "harness-gaps-inside-intervals",
+    "code-mode-meta-tools",
+    "hash-test-files-to-detect-tampering",
+    "agent-writes-programs-over-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before spending, check each arm's requested knobs against the agent adapter's declared capabilities and refuse the run on mismatch, with no override flag.",
+   "quote": "override flag: a knob that cannot be enforced must not be compared.",
+   "limits": null,
+   "candidates": [
+    "pass-cache-keyed-by-tree-and-toolchain",
+    "probe-served-model-backend",
+    "pin-fail-closed-edge-with-broken-checker",
+    "instruction-files-os-enforceable-lines",
+    "cumulative-coverage-floor-diet"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To force use of a remote code-search tool, stash local source during the trial and restore it after, keeping files the agent wrote; a scaffold mode leaves 0-byte placeholders for edit-in-place.",
+   "quote": "moves every non-kept top-level entry to a sibling stash on enter",
+   "limits": null,
+   "candidates": [
+    "search-arm-confounded-small-gain",
+    "gate-as-local-git-remote",
+    "bounded-scan-of-remote-tool-descriptions",
+    "quiet-flags-and-tail-noisy-builds",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An agent denied a field existed because the search index lagged the tree by 5 days; a 'verify before denying existence' prompt rule plus index refresh moved the task from 0.595 to 1.000 (3/3).",
+   "quote": "Both variables (preamble + index) changed between the 2txc reference and",
+   "limits": "One task, N=3 per cell; prompt and index changed together so contributions cannot be separated.",
+   "candidates": [
+    "did-you-mean-on-bad-lookup",
+    "exemption-needs-reason-and-a-hit",
+    "paired-ci-gate-cut-false-elimination",
+    "instruction-file-drifted-after-refactor",
+    "lexical-search-arm-against-index"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store the fully rendered instruction and resolved preambles in each trial's metadata; this showed an uncommitted preamble edit 35 minutes before a 'default preamble' run meant it measured the tuned one.",
+   "quote": "mcn7's writeup claims it ran under the \"current default preamble.\" That",
+   "limits": null,
+   "candidates": [
+    "provenance-record-per-rule-edit",
+    "keep-change-trajectory-with-inverses",
+    "context-file-three-arms",
+    "run-record-in-its-commit",
+    "log-run-length-per-cell"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 5 comprehension tasks all three configs scored 5/5, but the source-hidden MCP arm cost $1.20 with 46 calls vs the local-tools baseline $2.25 with 84 calls: 47% cheaper, 34% faster.",
+   "quote": "**with-sg-isolated vs baseline:** 47% cheaper, 34% faster.",
+   "limits": "5 tasks, single repeat; quality saturated so only cost and tool use vary.",
+   "candidates": [
+    "search-arm-confounded-small-gain",
+    "loaded-tools-cheaper-than-lookup",
+    "tool-search-missed-plain-requests",
+    "ranked-search-shifted-calls-to-reads",
+    "single-switch-ablation-kept-caching"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under recall reward, the MCP arm never beat baseline on any of 5 tasks over 30 trials (mean delta −0.211, Cohen's d −0.99); the trial-level CI excluded zero but the task-level CI did not.",
+   "quote": "task** — 3 task-level losses, 2 ties, 0 wins.",
+   "limits": "5 tasks x N=3 x 2 configs; recall-only metric later replaced; trial-level and task-level intervals disagree because n=5 tasks.",
+   "candidates": [
+    "proposer-reads-score-intervals",
+    "stop-repeats-at-interval-width",
+    "hierarchical-bootstrap-nested-levels",
+    "peeked-interval-missed-16-percent",
+    "replay-mrr-gain-within-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The oracle's own construction, a single git grep, scored mean F1 0.992 on a file-list pilot vs agents' 0.572 and 0.399; the metric measured regex reconstruction, and the ranking was retracted.",
+   "quote": "Both agents lose to `grep` by a wide margin. The metric scores regex",
+   "limits": "4 valid tasks from a 5-task pilot; arms also differed on three axes at once.",
+   "candidates": [
+    "no-evidence-is-not-converged",
+    "hidden-oracle-counts-check-gaming",
+    "one-moved-axis-per-comparison",
+    "vanished-method-overcounts-deletion",
+    "classify-deleted-test-on-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A run's timeout flag never reached the kill switch: across three runs every failed trial ended in a ~1.5s band around 300s whether the flag was unset or 1200, while successes never neared 300s.",
+   "quote": "single failure clusters in a ~1.5s band around exactly 300s —",
+   "limits": "Three pilot runs on 5 mined tasks; fixed in a later commit.",
+   "candidates": [
+    "time-split-with-residual-check",
+    "hidden-command-limit-decided-verdicts",
+    "hidden-tests-drive-fault-hook",
+    "score-zero-over-cost-cap",
+    "flaky-root-causes-timing-and-shared-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build ground-truth file sets from several search backends: keep files found by at least 2, send files found by one to an LLM curator for a strict keep/reject vote.",
+   "quote": "keep / reject judgment to a model call (default Haiku via",
+   "limits": null,
+   "candidates": [
+    "report-judge-panel-spread",
+    "three-run-label-agreement",
+    "llm-assist-no-gain-in-inspection",
+    "ground-truth-from-human-confirmed-bugs",
+    "debloaters-cut-needed-or-kept-bloat"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An LLM reviewer grades evidence, not code: one PASS/FAIL line per acceptance criterion citing an artifact, no subjective words, vague criteria failed, test scripts run against oracle and empty solutions (unmeasured).",
+   "quote": "Subjective language is forbidden in justifications.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "quote-near-cited-line",
+    "falsify-mined-rule-before-accepting",
+    "severity-capped-without-evidence",
+    "trace-criteria-by-code-markers"
+   ]
+  }
+ ]
+}

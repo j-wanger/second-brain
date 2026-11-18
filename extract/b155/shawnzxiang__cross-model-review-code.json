@@ -1,0 +1,69 @@
+{
+ "source": "sources/repos/shawnzxiang__cross-model-review-code.md",
+ "in_scope": true,
+ "summary": "Repo study of a controlled LiveCodeBench study of writer-reviewer pipelines between Claude Opus 4.7 and Codex GPT-5.5, where the reviewer statically rewrites the writer's solution without running tests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 116 LiveCodeBench tasks, static review-and-rewrite raised a weaker writer (71.6% to 89.7% with Claude review, 84.5% with self-review) but not a stronger one (91.4% solo; 82.8% under Codex review), at roughly double cost.",
+   "quote": "| OA | `C2_gpt55_writes_claude_reviews` | 104/116 | 89.7% | +18.1 pp | $0.443 | 112.4s | 2.03 | 4.3% |",
+   "limits": "one model pair and version each; one fixed prompt pair; high reasoning effort; single static review pass that must emit a replacement program, no reviewer tools; self-contained Python tasks; complete-case 116 of 137 tasks; AO vs OA not significant after BH correction (p_BH = .1444); independently sampled pipelines.",
+   "candidates": [
+    "cross-model-review-direction-pass-rates",
+    "frontier-judge-stop-monitor-lost-money",
+    "rubric-flip-rate-by-writer",
+    "same-model-self-review-no-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting invalid outputs (errors, timeouts, parse failures) as failures reorders pipeline rankings: on an 82-task hard slice Claude solo fell to 67.1% with 17 invalid, while Codex-writes/Claude-reviews led at 75.6%.",
+   "quote": "Reliability-inclusive analysis changes the deployment ranking on this slice: Codex",
+   "limits": "hard slice only (82 attempted tasks); same model/prompt/effort boundary as the pooled result.",
+   "candidates": [
+    "dropping-invalid-runs-reversed-advice",
+    "skill-use-rank-flips-by-harness",
+    "cross-model-review-direction-pass-rates",
+    "planned-denominator-strict-variant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Comparing a reviewed pipeline with a separately sampled solo run confounds writer sampling variance with the review; to attribute an effect to the reviewer, score the exact draft it received and count fix/regression transitions.",
+   "quote": "a given draft: the reviewed arm and the solo arm each sampled their own writer output,",
+   "limits": null,
+   "candidates": [
+    "cross-model-review-direction-pass-rates",
+    "rerun-each-stage-on-frozen-input",
+    "score-pool-and-delivered-apart",
+    "test-change-is-its-own-reviewed-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A review step that must rewrite the artifact can make good drafts worse when nothing preserves the draft; findings-only review adjudicated by the owner is a different intervention whose effect cannot be inferred from rewrite results.",
+   "quote": "A review pass that reports findings for an owner to adjudicate is a different",
+   "limits": null,
+   "candidates": [
+    "capped-input-recovery-record",
+    "delayed-debugger-never-worse",
+    "rewriting-reviewer-never-kept-draft",
+    "correctness-before-style-in-review"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent-eval harness retries incomplete tasks up to 4 attempts, re-runs a timed-out turn once with doubled timeout, enforces a per-task USD budget, and records a hash of every prompt.",
+   "quote": "max_task_attempts: int = 4,",
+   "limits": null,
+   "candidates": [
+    "overeager-rate-swings-by-harness",
+    "hook-crash-denies-timeout-allows",
+    "resume-timed-out-agent-for-report",
+    "bind-frozen-harness-to-hashes",
+    "state-budget-standing-each-cycle"
+   ]
+  }
+ ],
+ "none_reason": null
+}

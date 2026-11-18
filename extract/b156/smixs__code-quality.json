@@ -1,0 +1,134 @@
+{
+ "source": "sources/repos/smixs__code-quality.md",
+ "in_scope": true,
+ "summary": "Repo study of a code-quality advisor plugin for coding agents: hooks that flag test tampering and hook bypasses and score only changed lines, plus an acceptance runbook for agent-written changes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A Stop hook never blocks the turn; it queues its report per session and the next UserPromptSubmit injects it once as additionalContext, truncated to 9000 characters with a pointer to the full report file.",
+   "quote": "const NOTE_MAX = 9000;",
+   "limits": null,
+   "candidates": [
+    "once-per-session-map-under-hook-cap",
+    "overflow-context-to-file-preview",
+    "advisory-hook-never-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate Stop verdicts per session using only deterministic lines (excluding classifier notes), and judge a session only if it dirtied the source tree or moved HEAD since its last Stop.",
+   "quote": "A session judges only when it touched the repo: a dirty --src path, or HEAD moved since this",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "stop-until-tests-pass-after-last-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deterministic detectors for turning tests green by weakening evidence: newly skipped or focused tests, fewer assertions in a hunk, or a strong assertion swapped for a weak one, reported with file and line.",
+   "quote": "Deterministic checks for \"green\" changes that weaken the evidence instead of improving code.",
+   "limits": null,
+   "candidates": [
+    "flag-weakened-tests-and-suppressions",
+    "hack-diff-scan",
+    "weakening-detectors-held-out-precision"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PreToolUse hook on shell commands detects git invocations that skip verification hooks (--no-verify, commit -n, core.hooksPath) and annotates the result with a red flag rather than refusing.",
+   "quote": "skips verification hooks",
+   "limits": null,
+   "candidates": [
+    "git-bypass-blocklist-leaves-routes",
+    "known-attack-command-blocklist-hook",
+    "hooks-apply-agent-only-rules"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Quality tooling for agents should advise rather than gate: measure, show evidence and flag danger plainly, but leave the decision and its justification to the agent.",
+   "quote": "Nothing here stops the agent. No hook refuses a commit, a push, a shell command or the end of a turn.",
+   "limits": null,
+   "candidates": [
+    "place-checks-by-false-positive-bar",
+    "learned-check-stays-advisory",
+    "advisory-hook-never-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM classifier review asks one atomic yes/no question per property with fixed thresholds, pins the model version the thresholds were tuned on, uses a 5000 ms timeout, and logs every answer to JSONL for later retuning.",
+   "quote": "the thresholds were tuned on 1.13, so the pin stays",
+   "limits": null,
+   "candidates": [
+    "inline-failure-mode-monitor",
+    "append-jsonl-not-rewrite-array"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A test-tampering classifier question reached precision of only about 0.65 over whole real workflows, lower than on a curated sample, because real diffs contain fewer true positives.",
+   "quote": "true positives than in a curated sample, so `textual_test` precision is lower (about 0.65).",
+   "limits": "no sample size or curated-sample precision given",
+   "candidates": [
+    "rule-match-classifier-overcredited",
+    "weakening-detectors-held-out-precision"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On two production repos, one agent change took seven rounds over a day and a half, a comparable one two rounds in a day; the LLM classifier gave only false notes; whole-tree gating flagged old debt (827 findings).",
+   "quote": "Measured on two production repos in September 2026: one change took seven rounds and a day and a half; a comparable change took two rounds in one day.",
+   "limits": "two repos, September 2026, anecdotal comparison of two changes; no controls stated",
+   "candidates": [
+    "unscoped-review-loop-found-old-bugs",
+    "gate-on-new-finding-set",
+    "review-loop-round-cap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding a new mechanism during a repair round backfired: a snapshot mechanism added in a round-four repair brought five new findings, and every defect lay in a failure mode the spec had not described.",
+   "quote": "In the seven-round case, a snapshot mechanism added by a round-four repair brought five new findings.",
+   "limits": "a single case on one production repo",
+   "candidates": [
+    "fix-turns-introduce-new-findings",
+    "review-loop-round-cap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Acceptance protocol for agent changes: verifier is never the author, candidate SHAs frozen, reviewers from different model families, blind QA writes scenarios before reading the diff, one batched repair. (unmeasured)",
+   "quote": "The verifier is never the author.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "union-of-checkers-catches-more",
+    "spec-leak-lint-and-sealed-reviewers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An executor's self-report is not evidence unless each claim carries command, exit code and log path; unchecked items go to an explicit not-verified list. (unmeasured)",
+   "quote": "A self-report by the executor or QA without the command, exit code and log.",
+   "limits": null,
+   "candidates": [
+    "proof-of-work-log-reruns",
+    "present-claim-needs-named-anchor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Baseline ratchet: store existing findings as debt and report only new findings on changed lines, so the agent's feedback is about its own change.",
+   "quote": "A baseline snapshot keeps existing findings as debt. Only new findings on changed lines are reported.",
+   "limits": null,
+   "candidates": [
+    "gate-on-new-finding-set",
+    "lint-changed-lines-only",
+    "test-line-ratchet-grants-piled-up"
+   ]
+  }
+ ]
+}

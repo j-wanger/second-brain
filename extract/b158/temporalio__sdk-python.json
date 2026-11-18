@@ -1,0 +1,46 @@
+{
+ "source": "sources/repos/temporalio__sdk-python.md",
+ "in_scope": true,
+ "summary": "Repo study of the Temporal Python SDK; agent integrations are migration stubs, leaving a durable event stream for long-running agent progress and the repo's coding-agent instructions.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A long-running agent workflow publishes progress to a durable, offset-addressed log; publish batches are deduplicated atomically by (publisher_id, sequence), and subscribers long-poll by offset.",
+   "quote": "Deduplicates using (publisher_id, sequence). If publisher_id is",
+   "limits": null,
+   "candidates": [
+    "checkpoint-results-file-return-path",
+    "continue-via-log-poll-without-stop-hook",
+    "deterministic-log-shaping",
+    "restartable-living-plan",
+    "unattended-agent-leaves-patch-not-push"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a durable agent workflow continues-as-new, carry over stream log and dedup state, dropping dedup state for publishers idle beyond a TTL (default 900 s).",
+   "quote": "dedup state is dropped. Default 15 minutes.",
+   "limits": null,
+   "candidates": [
+    "no-unbounded-waits-unattended",
+    "durable-before-visible",
+    "stream-task-edits-into-running-session",
+    "floor-for-handle-and-error-results",
+    "bound-durable-records"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A repo agent-instruction file steers coding agents to targeted tests while iterating and away from broad refactors or unrelated cleanups (unmeasured).",
+   "quote": "* Avoid broad refactors, style churn, or unrelated cleanups in behavior changes.",
+   "limits": null,
+   "candidates": [
+    "review-instruction-file-edits",
+    "split-agents-file-into-wiki",
+    "lint-instruction-file",
+    "symlink-agent-files-to-one-source",
+    "search-share-overstated-by-label"
+   ]
+  }
+ ]
+}

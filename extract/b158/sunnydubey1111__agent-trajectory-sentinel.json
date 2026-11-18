@@ -1,0 +1,95 @@
+{
+ "source": "sources/repos/sunnydubey1111__agent-trajectory-sentinel.md",
+ "in_scope": true,
+ "summary": "agent-trajectory-sentinel repo study: a research system detecting LLM agent failures mid-run via a statistical monitor, deterministic recompute checks and a rollback-and-retry repair ladder, with measured results and limits.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "After rollback, naming the failed check (no values) recovered 45% of wrong runs vs 16% for plain resample; the finding with values (36%) or a calculator hint (28%) did no better; success 52% → 73%, zero correct runs broken.",
+   "quote": "`located` takes success **52% → 73%**, recovering 25 failures and breaking",
+   "limits": "n=55 wrong episodes, each rate mean of three repeats; one qwen2.5:7b booking task; repair fires on 46% of runs, ~1.3 extra calls and ~3.6 s per run",
+   "candidates": [
+    "located-hint-beat-resample",
+    "failed-check-feedback-raised-full-compliance",
+    "self-repair-modest-at-equal-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build repair hints only from the run's own check findings, with no path for ground truth into the prompt; the hint names the failing check without values; retry budget fixed in advance at 2 attempts.",
+   "quote": "question and would also let persistence stand in for repair.",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "execution-left-localization-unchanged",
+    "label-free-playbook-gains-vanished"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deterministic checks recomputing the answer from received tool results matched the statistical monitor's recall with 0 false positives (0/63 vs 11/63); frozen checks on 120 new episodes kept 0/64 false positives.",
+   "quote": "were collected afterwards and scored with the checks frozen: 93% caught with",
+   "limits": "checks written by inspecting serving arm's failures; one booking task with computable answer; qwen2.5:7b plus llama3.1:8b arm",
+   "candidates": [
+    "temporal-monitor-beat-agent-checker",
+    "observation-checks-caught-failures",
+    "stop-monitor-caught-few-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Deliberate elicitation produced zero numeric fabrications from small models in 91 episodes (they abstain or mis-add); a deterministic numeric-grounding verifier caught 0.55 of 11 provoked fabrications with 0 false positives on 55 healthy runs.",
+   "quote": "ungrounded-input fabrications in 120 episodes) it catches **0.55**. Specific,",
+   "limits": "qwen2.5:7b and :3b; 11 fabrications in provoked corpus; monetary claims only",
+   "candidates": [
+    "training-on-blind-rejects-collapsed",
+    "better-contract-over-more-reasoning",
+    "prefetched-dossiers-cost-no-grounding"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Numeric grounding check: every money figure the agent asserts must trace to a received tool result, an integer multiple, a subset-sum or a standard tax on them; otherwise flagged at first appearance, no ground truth needed.",
+   "quote": "- It needs NO ground-truth answer — only the tool results the agent saw —",
+   "limits": "unsupported legitimate operations (percentages, averages) may be false-flagged",
+   "candidates": [
+    "test-tool-descriptions-name-when",
+    "link-child-traces-by-named-id",
+    "regenerate-numbers-and-byte-compare"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A temporal monitor's detection advantage over a memoryless one grows with steps available after failure onset (+0.02 at ≤3 steps, +0.08 at 4–8, +0.25 at ≥9) over 1,765 injected episodes from 12 corpora.",
+   "quote": "The mechanism is post-onset horizon. Over 1,765 real injected episodes from 12",
+   "limits": "never computed per seed; negative on some deployments; generality corpora discarded 49–55% of episodes",
+   "candidates": [
+    "temporal-monitor-beat-agent-checker",
+    "replay-rules-over-stored-trajectories",
+    "check-properties-over-the-trace"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A failure monitor fitted on one harness did not transfer to other orchestrators (LangGraph false-alarm rate 0.958); refitting on each deployment's healthy runs cut it to 0.000 (LangGraph) and 0.125 (AutoGen); step latency varied 8.6x from host load alone.",
+   "quote": "orchestrator: 30 steps that are byte-identical in generated text,",
+   "limits": "24 held-out healthy episodes per framework; AutoGen 12.5% CI 2.7–32.4% missed the 5% budget; calibrated LangGraph detection fell 0.917 to 0.625",
+   "candidates": [
+    "stop-threshold-did-not-transfer",
+    "inline-failure-mode-monitor",
+    "monitor-release-gate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Episode-level AUC (max score over a whole run) is an offline ranking statistic, not a detection metric, and rises with episode length; compare monitors on length-matched episodes before claiming one is better.",
+   "quote": "offline ranking of an episode's maximum score against the healthy population —",
+   "limits": null,
+   "candidates": [
+    "judge-run-monitors-within-task",
+    "frontier-judge-stop-monitor-lost-money",
+    "static-fix-features-predicted-agent-success"
+   ]
+  }
+ ]
+}

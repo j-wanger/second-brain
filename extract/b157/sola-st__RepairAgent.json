@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/sola-st__RepairAgent.md",
+ "in_scope": true,
+ "summary": "Repo study of RepairAgent, an AutoGPT-derived autonomous Java program-repair agent on Defects4J with a three-state loop, structured rebuilt prompts, budget and repetition controls, and LLM patch mutants.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "RepairAgent fixed 164 Defects4J bugs vs ChatRepair 162, SelfAPR 110, ITER 107, AlphaRepair 100, Recoder 68; but its tools inject ground-truth buggy line locations (perfect fault localization), unmentioned in the comparison.",
+   "quote": "Note: RepairAgent encountered middleware exceptions on 29 bugs, which were not re-run.",
+   "limits": "29 bugs hit middleware exceptions and were not re-run; model, runs and cost not stated; perfect fault localization injected from data/buggy-lines",
+   "candidates": [
+    "repairagent-ablation-state-machine",
+    "realistic-localization-cut-fixes",
+    "perfect-kill-score-still-gaps",
+    "two-sided-spec-score-caught-real-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the agent as a state machine: each state swaps in its own description and command subset, and transitions fire on fixed marker strings in command results (e.g. discarded hypothesis returns to understanding).",
+   "quote": "self.prompt_dictionary[\"commands\"][2] = self.cmds_by_state[state_name]",
+   "limits": null,
+   "candidates": [
+    "marker-based-command-completion",
+    "marker-strings-graded-by-grep",
+    "hook-forks-blew-timeout",
+    "repairagent-ablation-state-machine"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instead of replaying chat history, rebuild each cycle one prompt of typed sections (bug report, hypotheses, files read, methods, fixes tried, searches) from history, then append only the last command and result.",
+   "quote": "- remove history of commands (saturates the prompt)",
+   "limits": null,
+   "candidates": [
+    "per-cycle-rebuilt-prompt",
+    "report-then-cut-with-build-gate",
+    "state-budget-standing-each-cycle",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the budget in the prompt: commands used, commands left and fixes still owed; a forced mode moves the agent to later states at cycle-count thresholds. Defaults 40-command limit, 4 fixes.",
+   "quote": "You have {} commands left. However, you need to suggest {} fixes before consuming all the left commands.",
+   "limits": null,
+   "candidates": [
+    "budget-line-each-cycle",
+    "state-budget-standing-each-cycle",
+    "per-cycle-rebuilt-prompt",
+    "per-kind-host-call-budgets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Break loops by comparing each proposed command verbatim with earlier ones; on a repeat, re-query demanding a totally different command, or ask for three candidates and take the first non-repeat.",
+   "quote": "Your next command should be totally different from this command:",
+   "limits": null,
+   "candidates": [
+    "base-command-loop-detector",
+    "save-test-output-rerun-on-change",
+    "stratified-context-hunters",
+    "ask-for-dissimilar-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On every proposed fix, a side LLM call generates 30 mutants of the buggy lines guided by mutation-operator hints; each is applied and tested, and one with 0 failing tests is kept as a plausible patch.",
+   "quote": "generate 30 mutants of the target buggy lines.",
+   "limits": null,
+   "candidates": [
+    "trace-guided-differential-test-prompt",
+    "locate-mutations-on-fix-trace",
+    "interface-hints-for-hidden-tests",
+    "ask-alternatives-after-plausible"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Observed GPT-3.5 attending to user messages more than system messages and ignoring command feedback, so all but the role description moved to the user turn. (unmeasured)",
+   "quote": "GPT3.5 gives more attention to user input and less attention to system messages",
+   "limits": null,
+   "candidates": [
+    "harness-text-in-user-role",
+    "trust-tier-channels",
+    "reserve-fixed-parts-then-drop-oldest",
+    "content-keeps-its-trust-tier"
+   ]
+  }
+ ]
+}

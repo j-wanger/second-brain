@@ -1,0 +1,82 @@
+{
+ "source": "sources/repos/sentient-agi__EvoSkill.md",
+ "in_scope": true,
+ "summary": "Repo study of EvoSkill, a loop that evolves a coding agent's skills or system prompt from benchmark failures, keeping a variant only if it scores well on a held-out set.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score each evolved skill or prompt variant on a validation set the proposer never sees; keep it only if it enters a top-N frontier of git branches, otherwise discard it.",
+   "quote": "**Validation set**: Used to test improvements (Step 5). The proposer NEVER sees these.",
+   "limits": null,
+   "candidates": [
+    "proposer-reads-score-intervals",
+    "prune-saturated-dev-cases",
+    "explicit-context-per-arm",
+    "reflect-on-train-select-on-val"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append every mutation's outcome (improved, kept, discarded; score and delta vs parent) to a feedback log given to the next proposer, which must cite related discarded attempts and say how its proposal differs.",
+   "quote": "DON'T ignore previous DISCARDED proposals for the same problem → explain how yours differs",
+   "limits": null,
+   "candidates": [
+    "proposer-cites-discarded-attempts",
+    "mutation-reads-the-population",
+    "yield-per-mutation-instruction",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the proposer call fails, retry with its context shrunk in levels (60k/60k head/tail, then 20k/10k with fewer feedback lines and failures, then 5k/2k), finally a single shortest failure.",
+   "quote": "All truncation levels failed, trying single-failure fallback...",
+   "limits": null,
+   "candidates": [
+    "shrink-proposer-input-on-overflow",
+    "context-failures-near-ceiling-easy-task",
+    "per-file-context-budgets",
+    "deny-resample-then-explain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cache evaluation results under a hash of only the files that affect agent behavior (skills, prompt) plus question, SDK and model, so metadata edits like scores do not invalidate the cache.",
+   "quote": "Excludes metadata files like .claude/program.yaml which contain",
+   "limits": null,
+   "candidates": [
+    "evaluate-each-commit",
+    "score-cache-keyed-by-context",
+    "content-hash-eval-cache",
+    "pass-cache-keyed-by-tree-and-toolchain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruct the skill proposer to first check whether an existing skill should have caught the failure and edit it instead of adding one, and to generalize across failures rather than fix one case.",
+   "quote": "Analyze the patterns across these failures to identify a GENERAL improvement, not a fix for any single case.",
+   "limits": null,
+   "candidates": [
+    "edit-before-create",
+    "edit-ladder-before-adding-a-line",
+    "lapse-or-defect-before-rule-edit",
+    "stratify-failures-for-proposer",
+    "learn-the-fix-not-the-failure"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An optimization loop clears its failure history when a candidate wins, on the view that failures against the old baseline may no longer apply; the repo's agent loop does not actually do this.",
+   "quote": "**Key insight**: When something works, you forget all the old failures. Why? Because you have a new baseline now — what failed against the old version might not be relevant anymore.",
+   "limits": null,
+   "candidates": [
+    "skill-merge-operations",
+    "skill-loop-no-better-than-one-shot",
+    "clear-tool-results-in-batches",
+    "rank-tests-by-failure-type-on-old-code",
+    "bad-runs-become-regression-cases"
+   ]
+  }
+ ],
+ "none_reason": null
+}

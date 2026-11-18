@@ -1,0 +1,129 @@
+{
+ "source": "sources/repos/shangliy__lineage-is-memory.md",
+ "in_scope": true,
+ "summary": "Repo study of a paper's code and pre-registered experiments on LLM-guided prompt/program evolution, separating parent inheritance (lineage) from which failures the proposer is shown, with comparisons to GEPA 0.0.7.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "In iterative LLM optimization, building on the best parent acts as memory: facts revealed by feedback accumulate in the candidate across generations and solved error modes drop out of later failure lists.",
+   "quote": "lever, and it works as memory: facts the feedback reveals accumulate in the prompt",
+   "limits": null,
+   "candidates": [
+    "carry-facts-into-candidate",
+    "outcomes-are-hindsight-for-proposer",
+    "searched-designs-beat-hand-designs",
+    "attributable-feedback-beat-search-on-toy",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Building on the best parent (lineage) raised prompt-evolution scores by +0.238 over 7 tasks on gpt-4.1-mini and +0.222 on claude-haiku-5-5; a stronger proposer gave -0.019; on public tasks the effect was only +0.088.",
+   "quote": "| lineage main effect, 7 tasks | +0.238 [+0.224, +0.252] |",
+   "limits": "pre-registered; 10 seeds per cell; budget 8 evaluations (prompt) / 12 (code); constructed tasks withhold rules from the seed, favoring accumulation; lineage effect on public benchmarks only +0.088 vs +0.225; two model families; 267 aborted runs quarantined and re-run.",
+   "candidates": [
+    "parent-inheritance-beat-seed-reset",
+    "harness-gains-transfer-across-models",
+    "build-on-the-surviving-parent",
+    "localized-skill-edits-fewer-regressions"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Telling the proposer the task model never sees feedback, so copy revealed facts into the prompt, lifted Banking77 parent-lineage from 0.372 to 0.856 (GEPA 0.664, 2.3x fewer tokens) but cost 0.061 on a fixed-option task.",
+   "quote": "| Banking77 held-out: parent + carry-facts vs GEPA 0.0.7 | 0.856 vs 0.664, 2.3x fewer tokens |",
+   "limits": "gpt-4.1-mini, 10 runs per cell; fix designed after inspecting Banking77 logs; Banking77 subsampled to 12 intents; GEPA comparison is system-level; without lineage the sentence does little (seed + carry-facts 0.317); hurt fixed-option reasoning task by 0.061.",
+   "candidates": [
+    "carry-facts-into-candidate",
+    "outcomes-are-hindsight-for-proposer",
+    "proposer-inputs-as-files-with-history",
+    "build-on-the-surviving-parent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failures shown to a proposer act as a spec and can crowd out its prior: with four unit-suffix duration failures 0/55 haiku proposals handled ISO 8601, vs 27/55 with no feedback; swapping in one ISO case gave 55/55.",
+   "quote": "(0/55) handled ISO 8601, against 27/55 with no feedback at all, and swapping one",
+   "limits": "claude-haiku-5-5, 5 runs per cell, budget 12; seed lineage only; effect absent with Sonnet and with parent lineage.",
+   "candidates": [
+    "warn-on-volatile-prefix-values",
+    "computed-diagnostics-to-proposer",
+    "two-proposers-no-better-than-one",
+    "parent-inheritance-beat-seed-reset"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Label-free diverse failure sample: keep the first failure, then greedily add the failure whose input shape (digits to 9, letter runs to a/A) has the largest edit distance to those already picked.",
+   "quote": "the first failure, then greedily the failure whose input has the",
+   "limits": null,
+   "candidates": [
+    "inject-platform-path-library",
+    "gated-reward-terms",
+    "low-overlap-needle-with-labelled-distractors",
+    "execution-first-best-of-n"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Diverse failure selection helped single rewrites from the seed (+0.061 over first-k) but not under parent lineage (-0.007); which failure sample wins depends on what the proposer already knows.",
+   "quote": "4) and the random minibatch does best. Which sample wins depends on what the",
+   "limits": "gpt-4.1-mini main grid, seven tasks, 10 seeds; diverse uses surface Levenshtein distance; on size with gpt-4.1-mini diverse did not win.",
+   "candidates": [
+    "single-sample-reflection-worst-cell",
+    "parent-inheritance-beat-seed-reset",
+    "build-on-the-surviving-parent",
+    "skip-perfect-parents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In GEPA the proposer is only 1–12% of tokens; evaluation and minibatch gating take the rest, and on a task one reflection solves it spent 64–82% of tokens re-checking an already-solved prompt; stopping when solved avoids this.",
+   "quote": "The proposer is 1–12% of the tokens. The difference from `evolve` is",
+   "limits": "traced reruns, 5 runs per cell, mostly gpt-4.1-mini; GEPA 0.0.7; GEPA reruns are a second set of 5 seeds; comparison is system-level.",
+   "candidates": [
+    "optimizer-cost-is-evaluation",
+    "skip-perfect-parents",
+    "tight-output-cap-no-cheaper-per-solve",
+    "staged-evaluation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "GEPA's best prompts were 1.2–7 times longer than the simpler evolve loop's (gpt-4.1-mini 1953 vs about 360 characters), making every task-model call dearer after deployment too.",
+   "quote": "budget. GEPA's best prompts are also 2–5 times longer (gpt-4.1-mini 1953 against",
+   "limits": "5 runs per cell; gpt-4.1-mini and claude-haiku-5-5; GEPA 0.0.7 at matched task-call budget; note states both 2–5 and 1.2–7 times.",
+   "candidates": [
+    "size-search-budget-in-proposals",
+    "obvious-fix-recovers-most-loop-gain",
+    "multi-task-search-beat-single-task-reruns",
+    "harness-gains-transfer-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Re-evaluating the selected winner always shrinks the winner's curse but costs budget: at noise sd 0.1 reported-minus-true fell from +0.228 to +0.078, while with no noise true quality dropped from 0.953 to 0.749.",
+   "quote": "`confirm` always shrinks the winner's curse (the reported best overstates less), but",
+   "limits": "simulation with no model: scalar quality, mutations N(-0.01, 0.03), Gaussian evaluator noise, budget 60, greedy selection, 200 runs per cell.",
+   "candidates": [
+    "selected-adapter-fell-on-test",
+    "validation-overstates-held-out-gain",
+    "size-budget-tests-ratchet-down",
+    "best-of-32-configs-shrank-on-reseed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pre-register hypotheses, thresholds and refutation rules before each experiment batch, timestamped and append-only, and report failed tests rather than drop them.",
+   "quote": "The pre-registrations were written in Chinese in `09-experiments.md` before each batch of runs, timestamped, and only appended to afterwards;",
+   "limits": null,
+   "candidates": [
+    "archive-transcript-then-advance-watermark",
+    "list-unnamed-inputs-prompt",
+    "inject-standing-rules-at-fresh-launch",
+    "dedupe-and-log-rejected-proposals"
+   ]
+  }
+ ],
+ "none_reason": null
+}

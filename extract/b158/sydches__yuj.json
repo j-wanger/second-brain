@@ -1,0 +1,150 @@
+{
+ "source": "sources/repos/sydches__yuj.md",
+ "in_scope": true,
+ "summary": "Repo study of Yuj, a terminal coding agent and research harness measuring how mechanical harness changes (context handling, stall detection, command safeguards) affect coding results with the model fixed.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Mechanical harness treatment raised Qwen3.6-35B-A3B SWE-bench Verified resolves from 43 to 72 of 169 at a 20,480-token window, but gave 102 vs 101 at 262,144 tokens.",
+   "quote": "| Qwen3.6-35B-A3B | SWE-bench Verified | 20,480 | 169 | 43 | 72 | 0.280 | 0.491 |",
+   "limits": "One control and one treatment run per task; package assigned as a whole, no per-rule attribution; recorded experiment versions not rerun with later harness fixes.",
+   "candidates": [
+    "harness-package-gain-tight-windows",
+    "harness-gain-vanished-wide-window",
+    "comparative-diagnosis-beat-single-failure",
+    "scaffold-cost-depends-on-model",
+    "overlay-restart-raised-resolve-at-token-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same frozen, untuned treatment raised resolves at a 20,480-token window on 169 SWE-bench Verified tasks for three other models: Devstral 22 to 53, Nemotron 16 to 25, Qwen3.8 32 to 54.",
+   "quote": "| Devstral Small 2 24B | SWE-bench Verified | 20,480 | 169 | 22 | 53 | 0.172 | 0.368 |",
+   "limits": "One pair per task; quantized weights; 480-second total attempt budget; package effect only; not rerun on current harness.",
+   "candidates": [
+    "harness-package-gain-tight-windows",
+    "in-task-tools-raised-verified",
+    "subtask-memory-gain-shrinks-with-model",
+    "action-preserving-compression-cut-tokens",
+    "regularized-search-gains-on-flash"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Context-pressure handling in a harness matters most when the context window is small; with ample context the same trimming yields no gain, so evaluate harness changes at several window sizes.",
+   "quote": "| Qwen3.6-35B-A3B | SWE-bench Pro | 262,144 | 316 | 101 | 99 | 0.448 | 0.445 |",
+   "limits": null,
+   "candidates": [
+    "harness-gain-vanished-wide-window",
+    "memory-pressure-warning",
+    "memory-trades-accuracy-for-cost",
+    "clear-arms-only-on-established-window",
+    "agentic-reviewer-gain-and-regressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Halflife context: keep transcript chronological and untouched until the prompt reaches 0.50 of the window, then keep the newest 4 tool results verbatim and clip older ones head/tail by age band with an omission marker.",
+   "quote": "activation_ratio: float = 0.50,",
+   "limits": null,
+   "candidates": [
+    "half-life-tool-output-view",
+    "observation-cap-and-middle-turn-drop",
+    "summarize-head-keep-half-budget-tail",
+    "rule-based-compaction-drops-long-results",
+    "head-tail-clip-with-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction as last resort: a deterministic digest capped at 10% of the window splits entries 20% earliest and 80% most recent; one compaction attempt only, ending the session as context_full rather than looping.",
+   "quote": "The deterministic digest uses at most 10% of the resolved context window.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "summary-free-rollover-with-recall",
+    "compaction-nudge-sized-from-recent-outputs",
+    "context-fill-from-last-call",
+    "debug-heavy-session-cues-doc-update"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM checkpoint summaries must follow seven fixed sections and are validated mechanically; an invalid summary falls back to the deterministic digest.",
+   "quote": "back to the deterministic digest. The hook cannot disable the overflow check.",
+   "limits": null,
+   "candidates": [
+    "derive-from-raw-not-prior-summaries",
+    "per-condition-return-lines",
+    "summary-hides-the-gap",
+    "anchored-incremental-summary",
+    "flag-non-summary-by-known-identifiers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-command output is condensed into a digest in context while raw output is saved to disk with a pointer; if saving fails, the raw result is kept instead of the lossy digest.",
+   "quote": "# A short digest cannot replace diagnostics whose saved",
+   "limits": null,
+   "candidates": [
+    "recall-line-to-raw-output",
+    "bound-durable-records",
+    "never-larger-than-raw",
+    "blocking-test-runs-saved-cost-unevenly",
+    "sequential-futility-test-kept-error-saved-sample"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip passing-test lines from test output and replace them with a neutral count, never claiming the suite passed; exit status and failure lines carry the verdict.",
+   "quote": "neutral omission count. It does not claim that the command or suite",
+   "limits": null,
+   "candidates": [
+    "verdict-from-exit-code",
+    "filters-carry-inline-tests",
+    "one-mutant-killed-needs-failing-count",
+    "refuse-pass-without-run-evidence",
+    "defect-ledger-with-review-by"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Model-free stall detection: hash execution-trace outputs to spot identical repeats or recurring failing output, then inject a fixed redirecting message.",
+   "quote": "stalled patterns, such as repeated attempts producing the same failure. The",
+   "limits": null,
+   "candidates": [
+    "hashed-trace-stall-ladder",
+    "group-samples-by-output",
+    "abort-on-repeated-stream-blocks",
+    "idle-by-unchanged-output-hash",
+    "code-gate-before-model-review"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every harness rewrite of a command, tool output or rendered context writes a ledger record with before/after byte counts and hashes, so verbatim controls can be checked and savings attributed.",
+   "quote": "Whenever the harness changes a command, a tool result, a stored tool result,",
+   "limits": null,
+   "candidates": [
+    "byte-savings-not-dollar-savings",
+    "probe-text-then-check-behaviour",
+    "prompt-render-hash-version",
+    "tree-hash-excludes-lifecycle-metadata",
+    "verifier-passed-wrong-terminal-status"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Released harness code differs from the paper's tested treatment: the stall backend now only records observations and does not apply the response ladder unless enabled (unmeasured).",
+   "quote": "backend records observations; it does not select hurdles or apply these overlays.",
+   "limits": null,
+   "candidates": [
+    "blind-tests-and-executor-both-needed",
+    "hashed-trace-stall-ladder",
+    "inject-failure-into-passing-run",
+    "action-reply-echoes-code",
+    "observation-summary-plus-file-link"
+   ]
+  }
+ ]
+}

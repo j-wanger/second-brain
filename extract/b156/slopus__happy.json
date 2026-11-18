@@ -1,0 +1,187 @@
+{
+ "source": "sources/repos/slopus__happy.md",
+ "in_scope": true,
+ "summary": "Repo study of Happy, a remote-control wrapper (CLI, daemon, relay, mobile app) around Claude Code, Codex and other coding agents, with a provider-neutral session protocol, sandbox and agent-workflow docs.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "When an OS-level sandbox is enabled, the agent's own permission prompts are switched off entirely (bypass mode), relying on the sandbox as the boundary.",
+   "quote": "When sandbox is enabled, we always force bypass permissions.",
+   "limits": "the code fails open: on Windows or a sandbox init error the session continues without the sandbox (prompts then stay on).",
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "approval-prompts-mostly-approved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sandbox write allowlists are set by isolation level (strict = session cwd), reads of ~/.ssh, ~/.aws and ~/.gnupg and writes to .env are denied by default, and the agents' own state dirs are always writable.",
+   "quote": "denyReadPaths: z.array(z.string()).default(['~/.ssh', '~/.aws', '~/.gnupg']),",
+   "limits": null,
+   "candidates": [
+    "sandbox-denies-other-agents-memory",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Remote tool-approval handler fails toward asking: an unknown permission mode is treated as default, user-question and exit-plan tools always go to a human, and a denial tells the agent to stop and wait.",
+   "quote": "auto-approval decisions so an unknown mode can only make us ask more,",
+   "limits": "approved Bash rules match by plain string prefix, so an approved prefix also admits chained commands that begin with it.",
+   "candidates": [
+    "typed-approval-subject",
+    "denial-points-to-proposal-channel",
+    "approval-mode-did-not-block-writes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Normalize every agent provider's stream into one flat provider-agnostic event protocol; subagent messages carry an adapter-generated id and orphan subagent messages are buffered until their parent registers.",
+   "quote": "if a subagent message arrives before its parent subagent registration, the CLI should buffer and emit it only after the parent is known.",
+   "limits": null,
+   "candidates": [
+    "subagents-as-child-sessions",
+    "normalize-usage-across-providers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A Claude Code agent-teams ping-pong test finished in ~13 seconds in -p mode, but no shutdown happened, team files were left orphaned, the requested team name was ignored and one inbox file was never written.",
+   "quote": "the `-p` session terminated before the lead could send shutdown requests, leaving orphaned team/task files on disk.",
+   "limits": "one prompt run once in -p mode and once interactively (2026-02-26); experimental feature flag.",
+   "candidates": [
+    "session-supervisor-restarts-and-reaps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unattended multi-agent teams stall mainly on permission prompts nobody can answer; programmatic orchestration should prefer plain subagents until teams support headless operation.",
+   "quote": "Without pre-approved permissions, teammates block on prompts with nobody to approve. #1 cause of stuck teams.",
+   "limits": null,
+   "candidates": [
+    "unattended-mode-turns-ask-to-deny",
+    "approval-prompts-mostly-approved",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An experiment with manager and engineer agent definitions meant to build and test a product autonomously had not sped up development and was shelved.",
+   "quote": "It hasn't sped up development yet. Will revisit later.",
+   "limits": "no measurement, setup or duration given",
+   "candidates": [
+    "weak-primary-cannot-escalate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unsupervised agent development needs an operator layer: an evidence-backed current-state ledger, separate dev/QA/review/process roles, end-to-end evidence-first acceptance, and fixing process docs when agents repeat a failure.",
+   "quote": "if agents repeatedly fail the same way, fix the process docs, not just the code",
+   "limits": null,
+   "candidates": [
+    "fix-the-class-at-a-shared-point",
+    "short-review-guidance"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-facing release rule written after an incident: release only from a freshly fetched main; a standing instruction from an earlier session does not count as permission for this one. (unmeasured)",
+   "quote": "A standing instruction from an earlier session is not that, and",
+   "limits": null,
+   "candidates": [
+    "consent-names-the-dangerous-step",
+    "recheck-instructions-on-every-release"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent acting on humans' behalf shows exact text before each action and treats any feedback, \"sure\" or mixed replies as still iterating, not approval; never batch actions across feedback boundaries. (unmeasured)",
+   "quote": "means we are still thinking. Do NOT execute actions until feedback",
+   "limits": null,
+   "candidates": [
+    "scope-permission-wording",
+    "consent-names-the-dangerous-step",
+    "approval-prompt-denies-by-default"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A recurring agent workflow keeps cross-session state in a checkpoint file: each session ends by recording done items, follow-ups and priorities; the next starts by reconciling it against reality. (unmeasured)",
+   "quote": "by reconciling the checkpoint against reality (new releases, reporter",
+   "limits": null,
+   "candidates": [
+    "persist-state-before-context-loss",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Search past agent sessions without flooding context: scripts reduce 1-7MB transcripts to skeletons in scratch files (thinking and tool results dropped, repeated tool calls collapsed), print one status line, and cap deep dives at 5 sessions for a subagent.",
+   "quote": "Session files can be 1-7MB. Always use the extraction scripts to filter first, then reason over the filtered output.",
+   "limits": null,
+   "candidates": [
+    "render-transcript-at-depth",
+    "model-shaped-test-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A manager agent dispatches engineer agents with separate control, code (per-task worktree) and validation (per-worktree environment) planes, and a report schema where build- or typecheck-only work must be called partial. (unmeasured)",
+   "quote": "There are three separate planes. Do not collapse them.",
+   "limits": null,
+   "candidates": [
+    "agent-per-working-copy",
+    "single-writer-agents",
+    "false-done-claims-all-success"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A fixture project with a scripted linear 24-step session exercises every agent protocol primitive (reject, allow once, allow always, web search, parallel subagents) so different agents can be compared step by step. (unmeasured)",
+   "quote": "24 steps against lab-rat-todo-project. One continuous session. Execute",
+   "limits": null,
+   "candidates": []
+  },
+  {
+   "kind": "instance",
+   "text": "OpenCode runs a subagent as a separate child session with its own transcript and permissions (denied task and todo tools, so it cannot spawn more), resumable by child session id. (unmeasured)",
+   "quote": "resumability is by child session id, returned as `task_id`",
+   "limits": null,
+   "candidates": [
+    "subagents-as-child-sessions",
+    "harness-scoped-child-agent",
+    "subagent-inheritance-flags"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An agent session protocol should carry todos, permissions, questions and subagents as explicit typed state channels, not infer them from assistant text or hidden local files.",
+   "quote": "Treat todos, permissions, questions, and subagents as first-class state channels, not assistant-text hacks.",
+   "limits": null,
+   "candidates": [
+    "typed-submit-ends-run",
+    "answers-code-reads-go-through-typed-tools",
+    "typed-approval-subject"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When a Codex permission request is rejected, Codex can emit turn_aborted without completing the pending tool call, so a client that does not abort its own controller on that event hangs indefinitely.",
+   "quote": "`turn_aborted` without completing the pending tool call response.",
+   "limits": "legacy codex mcp-server path; probe scripts, no trial count or Codex version stated.",
+   "candidates": [
+    "tool-failure-as-event-or-raise",
+    "interrupted-tool-call-outcome-unknown"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Adapters that parse an agent CLI's raw transcript keep real captured lines as fixtures, never hand-edit them, and add new fixtures with provenance when the format changes. (unmeasured)",
+   "quote": "Do not hand-edit fixture payloads. If Claude changes this transcript shape, add a new fixture with provenance instead of rewriting old evidence.",
+   "limits": null,
+   "candidates": [
+    "recorded-fixtures-not-model-calls"
+   ]
+  }
+ ]
+}

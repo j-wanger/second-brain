@@ -1,0 +1,55 @@
+{
+ "source": "sources/repos/smtg-ai__claude-squad.md",
+ "in_scope": true,
+ "summary": "Repo study of claude-squad, a Go terminal app running several CLI coding agents in parallel, each in its own tmux session and git worktree.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Each agent session gets its own git worktree on a fresh branch from HEAD; the start commit is recorded and review diffs are taken against it, with untracked files included via intent-to-add.",
+   "quote": "// recordBaseCommit stores the commit the session starts from. Diffs are computed",
+   "limits": null,
+   "candidates": [
+    "diff-from-recorded-base",
+    "temp-index-tree-snapshot",
+    "agent-per-working-copy",
+    "chained-diffs-name-modifying-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Auto-approve by screen-scraping each agent's terminal for a known approval prompt string and pressing Enter, with a daemon polling sessions while the UI is closed; a changed prompt string silently breaks it and MCP trust prompts get auto-approved.",
+   "quote": "approval is coupled to UI text, so a changed prompt string silently disables (or misfires) it",
+   "limits": null,
+   "candidates": [
+    "approval-prompts-mostly-approved",
+    "experienced-users-auto-approve-more",
+    "approve-repo-commands-by-hash",
+    "approval-prompt-denies-by-default"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect agent activity by hashing the captured terminal pane each tick and comparing with the previous hash.",
+   "quote": "if !bytes.Equal(t.monitor.hash(content), t.monitor.prevOutputHash) {",
+   "limits": null,
+   "candidates": [
+    "marker-based-command-completion",
+    "strip-control-chars-before-pasting",
+    "hash-test-files-to-detect-tampering",
+    "canonical-skill-directory-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pausing an agent session commits dirty work locally to its branch and removes the worktree, keeping the branch so the session can resume.",
+   "quote": "// Pause stops the tmux session and removes the worktree, preserving the branch",
+   "limits": null,
+   "candidates": [
+    "cleanup-spares-unmerged-work",
+    "snapshot-before-destructive-action",
+    "dispatched-agent-own-worktree",
+    "stop-hook-submits-forgotten-work"
+   ]
+  }
+ ]
+}
