@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/luci__luci-go.md",
+ "in_scope": true,
+ "summary": "Study of Chromium LUCI analysis service: an agent context file and an LLM culprit-finding feature for test regressions.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Bound the LLM's candidate set statistically before prompting: suspect commits come from the changepoint's confidence interval, narrowed to the nominal range, then capped at 50 commits before the failure.",
+   "quote": "Focus on the nominal range only (accurate for deterministic regressions only).",
+   "limits": null,
+   "candidates": [
+    "bisect-then-repeat-suspect",
+    "confidence-sequence-by-betting",
+    "probe-based-token-range",
+    "clt-interval-undercovers",
+    "hierarchical-bootstrap-nested-levels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Culprit-finding prompt: failure reason, line-numbered test file, each suspect commit with touched files capped at 100, then forced per-commit analysis before a conclusions section naming likely culprits.",
+   "quote": "Then, under a section heading for conclusions, identify the most likely commit(s).",
+   "limits": null,
+   "candidates": [
+    "many-breakages-had-no-culprit",
+    "flake-aware-culprit-search",
+    "count-introduced-static-findings",
+    "head-tail-cut-test-log",
+    "record-why-each-instruction-exists"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return the exact prompt alongside the model response, and treat context fetches such as test source download as best effort that never blocks the analysis.",
+   "quote": "Downloading code is best effort only, it should not block analysis.",
+   "limits": null,
+   "candidates": [
+    "exact-repeats-rare-on-one-benchmark",
+    "judge-score-bound-to-input-identity",
+    "label-trace-records-exact-or-inferred",
+    "focal-context-by-dependency-analysis",
+    "trust-profile-by-source-class"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Repo-level agent context file points to a nested one for a subtree and tells the agent to build and test only the directory it changes because whole-repo runs are slow.",
+   "quote": "As builds of the entire repository can take some time, it is best to only",
+   "limits": null,
+   "candidates": [
+    "rules-injected-by-file-glob",
+    "requirement-trace-gates-agent-changes",
+    "quick-suite-always-slow-tiers-by-path",
+    "split-agents-file-into-wiki",
+    "small-shards-localize-failures"
+   ]
+  }
+ ]
+}

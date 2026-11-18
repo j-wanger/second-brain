@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/microsoft__playwright.md",
+ "in_scope": true,
+ "summary": "Repo study of Playwright: browser tools for agents, planner/generator/healer test agents, and unattended triage and revision bots in GitHub Actions.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Give action tools an extra intent argument, journal each successful call's generated code under that intent, and have the agent write the test from the journal of actions it actually performed.",
+   "quote": "- Immediately after reading the test log, invoke `generator_write_test` with the generated source code",
+   "limits": null,
+   "candidates": [
+    "plan-then-validate-names",
+    "debug-from-runtime-facts",
+    "caller-identity-from-closure",
+    "gap-type-checklist-before-coding",
+    "buffered-call-says-tool-works"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent's file-write tool resolves the path within the root and refuses any file outside the configured test directories.",
+   "quote": "throw new Error(`Test file did not match any of the test dirs: ${dirs.join(', ')}`);",
+   "limits": null,
+   "candidates": [
+    "test-writer-tool-refuses-outside-test-dirs",
+    "check-read-paths-against-root-around-symlinks",
+    "scoped-orchestrator-tools",
+    "resolve-temp-root-once",
+    "audit-file-tree-after-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write page snapshots to a file with only a link in context, and offer a find tool that returns matching nodes with surrounding context instead of the whole snapshot.",
+   "quote": "Returns matching snapshot nodes with a few lines of surrounding context (like search snippets)",
+   "limits": null,
+   "candidates": [
+    "search-observation-with-ancestor-path",
+    "action-returns-snapshot-diff",
+    "check-snippet-for-duplicates-before-writing",
+    "ref-tagged-compact-tree",
+    "observation-summary-plus-file-link"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give tool output files a size budget; past it, delete the oldest files first, skipping files written by the current call.",
+   "quote": "* Threshold for evicting old output files, in bytes.",
+   "limits": null,
+   "candidates": [
+    "output-folder-byte-cap",
+    "drop-oldest-whole-tool-turns",
+    "observation-summary-plus-file-link",
+    "summarize-old-tool-pairs",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent types secrets by name; the tool substitutes the real value and redacts it as a named tag in every response, documented as a convenience, not a security feature.",
+   "quote": "text = text.replaceAll(secretValue, `<secret>${secretName}</secret>`);",
+   "limits": "source states it is a convenience, not a security feature",
+   "candidates": [
+    "loop-detector-read-wrong-argument-field",
+    "test-tool-descriptions-name-when",
+    "harnesses-answer-bad-tool-calls-differently",
+    "keep-private-values-out-of-context",
+    "value-provenance-capabilities"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The job running an agent on unreviewed code holds no write credentials; it lists intended GitHub calls in a file, and a separate job validates every call (none run if one fails) and rejects patches touching workflow files.",
+   "quote": "So the job that runs the agent has no credentials that can write.",
+   "limits": "the checks catch mistakes, not an agent that wants to do harm",
+   "candidates": [
+    "validated-write-requests",
+    "privileged-writer-applies-packaged-edits",
+    "regen-all-then-clean-tree",
+    "record-activities-replay-orchestration",
+    "isolated-threat-review-before-writes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The review context given to a revision agent keeps only comments from users with admin or write permission and from the bot itself.",
+   "quote": "// People with write access are the maintainers. The bot is the app; before the app posted",
+   "limits": null,
+   "candidates": [
+    "pass-claim-needs-write-access",
+    "re-review-on-every-fix-redundant",
+    "approval-prompts-mostly-approved",
+    "review-false-positives-from-missing-context",
+    "more-bot-comments-diluted-review"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An unattended agent under a credit budget writes its calls file atomically and marks each call as a complete result, so results written before the budget ran out are still published.",
+   "quote": "# A finished result is still useful if the session exhausts its budget.",
+   "limits": null,
+   "candidates": [
+    "checkpoint-results-file-return-path",
+    "budget-exhaustion-blamed-by-scope",
+    "rare-truncation-went-unnoticed",
+    "reasoning-ate-episode-budget",
+    "answer-in-prose-then-convert"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The triage guide lists note endings that count as a failed run: a next step the agent could take, a decision it could make, a classification instead of work, or a hypothesis.",
+   "quote": "Before you write the note, read its last paragraph. A note that ends in one of these is a failed",
+   "limits": null,
+   "candidates": [
+    "trim-by-what-the-next-step-used",
+    "send-back-announced-next-step",
+    "agents-patch-own-fix-errors",
+    "counterfactual-rerun-attribution",
+    "better-contract-over-more-reasoning"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The test-healer agent is non-interactive and has an exit: when confident the test is right and the app is broken, it marks the test fixme with a comment instead of looping.",
+   "quote": "Do not ask user questions, you are not interactive tool, do the most reasonable thing possible to pass the test.",
+   "limits": null,
+   "candidates": [
+    "mark-test-fixme-when-app-wrong",
+    "pass-claim-needs-write-access",
+    "flag-code-replaced-by-comments",
+    "repro-by-exit-and-assertion",
+    "exit-cuts-piped-output"
+   ]
+  }
+ ],
+ "none_reason": null
+}

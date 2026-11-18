@@ -1,0 +1,145 @@
+{
+ "source": "sources/repos/max-sixty__worktrunk.md",
+ "in_scope": true,
+ "summary": "Repo study note on a git-worktree manager CLI for running parallel coding agents, with harness plugins, a worktree skill whose rationale logs verified harness behavior and failed prompt wordings, and LLM commit messages.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Hold a diff to a 100_000-byte budget before it enters a commit-message prompt: drop lock files first, then cap each file at 50 lines of 500 bytes, adding files until the budget is spent and noting omitted files.",
+   "quote": "/// [`DIFF_BUDGET`] passes through unchanged. Over budget, lock-file sections",
+   "limits": null,
+   "candidates": [
+    "shrink-structured-file-reads",
+    "refuse-over-cap-not-truncate",
+    "instruction-length-cap",
+    "tiered-byte-budget-brief",
+    "list-what-was-cut",
+    "judge-budget-by-file-priority"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound every prompt input, not just the main one: cap the diffstat at 200 lines and list at most 200 commit subjects, with a synthetic entry standing in for the omitted tail.",
+   "quote": "/// \"(N earlier commits omitted)\" entry stands in for the older tail. This",
+   "limits": null,
+   "candidates": [
+    "head-tail-clip-with-marker",
+    "inline-memory-head-tail-over-budget",
+    "reserve-output-budget-for-stderr",
+    "marked-structural-excerpt",
+    "skill-body-byte-ratchet"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A permission hook auto-approves only one narrow call shape (entering a managed worktree of the current repo) and otherwise outputs nothing, leaving the human dialog in place.",
+   "quote": "Anything else leaves stdout empty, which leaves the dialog (or, where",
+   "limits": null,
+   "candidates": [
+    "approve-policy-change-by-new-findings",
+    "approval-prompts-mostly-approved",
+    "guard-log-record-shape",
+    "reread-before-injecting",
+    "agent-drafts-own-boundary-change",
+    "tier-actions-before-the-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track agent activity from harness hooks as a per-branch marker: prompt submit sets working, stop/notification/tool-use sets waiting, session end clears it; marker failures never fail the hook.",
+   "quote": "/// Marker failures never fail a Claude hook.",
+   "limits": null,
+   "candidates": [
+    "status-marker-on-settled-event",
+    "status-signals-labelled-by-source",
+    "agent-per-working-copy",
+    "retry-flag-never-set",
+    "stop-guard-while-run-live"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt wordings asking the agent to recognize a user's denial failed: in blind tests every wording sent the agent into recovery, into the worktree the user declined; the fix treats any denial as the user's answer.",
+   "quote": "The default falls on the safe side because denial texts don't",
+   "limits": "Number of blind tests and models not stated; Claude Code versions 2.1.173 to 2.1.316; source says to re-verify against current versions.",
+   "candidates": [
+    "allow-only-known-protocols-per-flow",
+    "unprivileged-grading-worker",
+    "denial-points-to-proposal-channel",
+    "wording-moved-scores-more-than-format",
+    "finish-unblocked-work-before-asking",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one user's sessions over 45 days, 14 of 16 skill invocations from inside a worktree hit a rejection and a workaround, leading to a design that leaves the old worktree first.",
+   "quote": "sessions over 45 days, 14 of 16 invocations from inside a worktree went that",
+   "limits": "One user's recorded sessions; 16 invocations.",
+   "candidates": [
+    "detect-corrections-by-window-rules",
+    "skill-keep-or-cut-by-reads-and-edits",
+    "quote-anchored-failure-records",
+    "codified-context-usage-and-upkeep",
+    "unchecked-evidence-raised-false-rejection",
+    "agent-count-budget-with-reserve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Moving a running agent session into another repo does not swap its instructions: three headless sessions kept the launch repo's AGENTS.md and memory index after re-rooting, so the agent must read the new repo's root files.",
+   "quote": "Re-rooting into another repo changes the cwd but not the instruction context.",
+   "limits": "Three sessions on one Claude Code version (2.1.296); source says to re-verify against current versions.",
+   "candidates": [
+    "cwd-relative-rule-path-disables-rules",
+    "higher-effort-longer-not-better",
+    "divergent-copies-differ-in-scope",
+    "headless-host-with-three-tools",
+    "implicit-reactions-taught-style",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skill wording that reads as permission or only orders steps let the model decide isolation was unneeded and skip a step on read-only tasks; stating the invocation itself is the explicit request fixed it.",
+   "quote": "The recurring failure: handed a research or read-only task, the model decided",
+   "limits": "No count of failures or models given.",
+   "candidates": [
+    "count-loaded-directives",
+    "rule-wording-compliance-by-model",
+    "regex-audit-for-task-names",
+    "selectivity-prompt-failed",
+    "skill-wording-little-effect",
+    "invoke-skip-branch-pairs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When an agent hits a boundary only the user can widen, escalate once with the concrete fix rather than silently degrading, and discover the boundary by attempting, not predicting.",
+   "quote": "So when the worktree is unreachable, the skill escalates with the concrete fix",
+   "limits": null,
+   "candidates": [
+    "clarify-with-a-concrete-test",
+    "hooks-failed-silently-despite-tests",
+    "batch-fix-degraded-health-more",
+    "skill-refinement-per-task-or-per-skill",
+    "specific-follow-up-questions-nudge",
+    "roll-back-on-context-overflow"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A narrow LLM text subcall runs hermetically: no tools, system prompt, thinking, session persistence, hooks or instruction files (unmeasured).",
+   "quote": "`--safe-mode` keeps the run hermetic — no hooks, plugins, MCP, skills, or CLAUDE.md — while leaving authentication working normally",
+   "limits": null,
+   "candidates": [
+    "narrow-tests-most-task-fixes",
+    "second-implementation-differs-on-purpose",
+    "actionability-filter-beat-llm-judge",
+    "harness-scoped-child-agent",
+    "event-stream-omits-system-prompt",
+    "summarizer-no-tool-calls-guard"
+   ]
+  }
+ ]
+}

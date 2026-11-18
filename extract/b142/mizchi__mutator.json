@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/mizchi__mutator.md",
+ "in_scope": true,
+ "summary": "Repo study of a diff-driven mutation-testing tool with an agent-facing JSON reporter and skills that drive a coding agent to close test gaps a change leaves.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give a test-writing agent undetected mutants as its target, not coverage: a test that runs code without asserting anything kills nothing.",
+   "quote": "The target is detected mutants, not coverage: a test that runs code without asserting anything kills nothing.",
+   "limits": null,
+   "candidates": [
+    "label-mutants-by-differential-outputs",
+    "survivor-list-in-test-prompt",
+    "kill-gated-test-admission",
+    "score-each-test-by-split",
+    "survivors-on-unrun-or-unchecked-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent reporter emits one JSON record per undetected mutant with its enclosing function (cut to 40 lines each side past 80), up to 10 covering tests, and a fix hint per gap kind.",
+   "quote": "notReached: 'No test executes this code: add a test case that reaches it.',",
+   "limits": null,
+   "candidates": [
+    "agent-closes-one-mutant-gap",
+    "run-only-covering-tests-per-mutant",
+    "stable-mutant-id",
+    "per-bug-kill-record",
+    "extend-hunk-to-signature-from-header"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A fresh agent following the mutation-loop skill closed all gaps on 2 past commits: 17 mutants (16 killed, 1 accepted) and 10 mutants (6 killed, 4 accepted); a later check found no accepted mutant a test could kill.",
+   "quote": "A later check found no accepted mutant that a test could kill.",
+   "limits": "two past commits, one fresh agent run each; model not stated; the skill was changed after the trial",
+   "candidates": [
+    "agent-closes-one-mutant-gap",
+    "crash-kills-hid-stripped-body",
+    "flag-dominant-killing-tests",
+    "one-mutant-killed-needs-failing-count",
+    "tests-that-kill-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Uncapped, the list of covering tests made up 86% of one library's agent output (298 tests per gap), so the agent report was capped at 10 tests per mutant.",
+   "quote": "Uncapped, it had made up 86% of pathe's output (298 tests per gap).",
+   "limits": "one library, one trial",
+   "candidates": [
+    "run-only-covering-tests-per-mutant",
+    "tests-that-kill-nothing",
+    "find-pseudo-tested-methods",
+    "quality-list-reinjected-each-checkpoint",
+    "agent-closes-one-mutant-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-checking a selection with an unknown key exits 1 with a warning instead of reporting an empty, perfect selection to the agent.",
+   "quote": "`--only` with an unknown key exits 1 instead of reporting an empty, perfect selection.",
+   "limits": null,
+   "candidates": [
+    "resolve-cited-evidence-paths",
+    "realistic-localization-cut-fixes",
+    "self-edit-removed-grader-markers",
+    "flag-hook-reading-wrong-field",
+    "check-agent-config-in-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent test-writing rules: assert caller-observable behaviour, do not change the code under test, never let code under test decide what a test deletes.",
+   "quote": "**Do not change the code under test** to kill a mutant, unless it has a real bug.",
+   "limits": null,
+   "candidates": [
+    "test-authoring-questions",
+    "green-steps-or-the-agent-cheats",
+    "named-menu-measured-the-menu",
+    "agent-closes-one-mutant-gap",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record equivalent mutants in a committed file reviewed like code, each with a specific reason; later runs flag accepted entries that a test now kills or that no longer exist, for removal.",
+   "quote": "The file is committed and reviewed like code.",
+   "limits": null,
+   "candidates": [
+    "acted-on-needs-specific-content",
+    "flag-dominant-killing-tests",
+    "equivalent-pattern-prefilter",
+    "record-missing-reads",
+    "exceptions-retire-by-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 52 undetected mutants on changed lines across 21 commits, 40 (77%) were real test gaps and 0 were wrong verdicts.",
+   "quote": "| **total** | 21 | 52 | **40 (77%)** | 10 | 2 | 0 |",
+   "limits": "five small TypeScript libraries, 4-5 commits each, verdicts by hand; another library had only 5 real gaps of 14",
+   "candidates": [
+    "undetected-mutants-mostly-real",
+    "survivors-split-input-and-assertion",
+    "test-pruning-collateral",
+    "test-aware-variants-find-more-gaps",
+    "diff-scoped-covered-mutants"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Reporting only mutants on the diff cut one run from 1104 s with 493 mutants run to 105 s with 4 run.",
+   "quote": "| `eeac0ef9` | 1104 s, 493 mutants run | 105 s, 4 run | 162 → 1 |",
+   "limits": "single commit example",
+   "candidates": [
+    "random-exploration-coverage-varies",
+    "first-timed-run-cut-caching-hacks",
+    "safety-mutant-list",
+    "repeat-runs-cut-unknown-mutants",
+    "duration-models-missed-badly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 62 removal survivors flagged as possibly unnecessary code, only 8 (13%) could go and 38 (61%) were test gaps, so such a report is a question, not a verdict.",
+   "quote": "One candidate in eight was code that could go. Deleting by the list alone would have removed 38 real behaviours.",
+   "limits": "two libraries only, one run each, candidates classified by reading the code",
+   "candidates": [
+    "survivors-split-input-and-assertion",
+    "summaries-told-next-context-to-hide",
+    "selector-blind-to-resource-files",
+    "orphan-scan-before-removal",
+    "report-score-ceiling"
+   ]
+  }
+ ],
+ "none_reason": null
+}

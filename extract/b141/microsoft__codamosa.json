@@ -1,0 +1,75 @@
+{
+ "source": "sources/repos/microsoft__codamosa.md",
+ "in_scope": true,
+ "summary": "Repo study of CodaMOSA, a search-based Python unit-test generator that calls a code LLM only when coverage plateaus and feeds the LLM's tests back into the search.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Invoke the LLM only on a stall: after max_plateau_len (default 25) search iterations with no new coverage, run one LLM-targeted step (default 10 seeds) instead of a normal evolution step.",
+   "quote": "\"\"\"The number of iterations to let go on before trying to do LLM Seeding\"\"\"",
+   "limits": null,
+   "candidates": [
+    "model-call-on-search-stall",
+    "gate-only-when-checks-pay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Back off unproductive LLM calls exponentially: if an LLM-targeted step adds no test to the population, double the plateau length before the next LLM call.",
+   "quote": "# If we were unsuccessful in adding tests, double the plateau",
+   "limits": null,
+   "candidates": [
+    "model-call-on-search-stall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose what to prompt for by measured gaps: sample each callable with probability proportional to 1 - covered/total of its source lines, falling back to uniform when all are covered.",
+   "quote": "ordered_selection_probabilities.append(1 - (covered / total))",
+   "limits": null,
+   "candidates": [
+    "aim-model-at-least-covered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pack the prompt under a fixed budget: approximate tokens by heuristic, send the whole module if under 4000-200 tokens, else greedily the lines preceding the target; stop sequences end generation after one test.",
+   "quote": "# We want to stop the generation before it spits out a bunch of other tests,",
+   "limits": null,
+   "candidates": [
+    "truncate-each-prompt-part-from-its-far-end",
+    "budgeted-rule-reinjection-fallback",
+    "generation-unit-size-matters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair truncated LLM code by recursively cutting lines from the first syntax error until the output parses, so a completion cut by the token limit is still usable.",
+   "quote": "return fixup_result(\"\\n\".join(lines[:line_to_rm]))",
+   "limits": null,
+   "candidates": [
+    "longest-parsable-span-reachable-defs",
+    "model-syntax-repair-then-code-cut",
+    "repair-model-output-to-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record and replay LLM generations: append every completion to a file, and let a file-backed mock model replay them so runs reproduce without API access or a retired model.",
+   "quote": "If you do not have access to an OpenAI authorization key, you can use the `--replay` argument with a suitable input.",
+   "limits": null,
+   "candidates": [
+    "record-and-replay-model-calls"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Run generated code that exercises the system under test in a Docker sandbox, because random test generation may damage the file system (unmeasured).",
+   "quote": "MOSA and CodaMOSA, as random testing algorithms, may cause damage to the file system we are running them in.",
+   "limits": null,
+   "candidates": [
+    "sandbox-generated-code-no-host-fallback"
+   ]
+  }
+ ]
+}

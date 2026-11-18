@@ -1,0 +1,119 @@
+{
+ "source": "sources/repos/microsoft__debug-gym.md",
+ "in_scope": true,
+ "summary": "A repo study of debug-gym, a Gymnasium-style environment giving LLM debugging agents pdb, bash and other tools in Docker terminals, with its context-trimming, recovery and sandboxing designs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Give debugging agents an interactive debugger (breakpoints, value inspection, ad hoc tests) instead of feeding terminal error messages back into the prompt and retrying until no error.",
+   "quote": "agents can set break points, navigate between break points, print necessary values at break points, or even generate small test functions on the fly while running the buggy code.",
+   "limits": null,
+   "candidates": [
+    "debug-from-runtime-facts",
+    "debugger-as-persistent-agent-tool",
+    "pdb-tool-raised-strong-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On context overflow keep the system message, the first user (task) message, then the most recent assistant/tool-result pairs that fit; drop orphan messages so a tool call never loses its result.",
+   "quote": "Orphan messages (without proper pairing) are dropped.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "keep-tool-call-with-its-result",
+    "reserve-fixed-parts-then-drop-oldest",
+    "drop-oldest-whole-tool-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Handle tokenizer mismatch: pre-trim to the context limit; if the API still reports context exceeded, cut the limit by 5% and re-trim, with max_retries = 3.",
+   "quote": "If API still complains (tokenizer mismatch), reduce limit by 5% and retry",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "compact-and-retry-on-overflow-error",
+    "pessimistic-token-estimate-then-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Trim long observations to a token budget (absolute or percent of context) by binary search over character positions, cutting the middle by default; eval output in the system prompt gets 0.8 of context.",
+   "quote": "search on character positions to find approximately where to cut the text.",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "observation-cap-and-middle-turn-drop",
+    "agent-truncates-middle-tool-outputs",
+    "shrink-largest-outputs-to-fit-summarizer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rebuild history each step, optionally capped by step count or token budget, always keeping the first 2 messages (system and instance prompts) and filling backwards from the newest.",
+   "quote": "keep at most max_history_steps_cutoff history messages including the first 2 messages (system and instance prompts)",
+   "limits": null,
+   "candidates": [
+    "keep-loaded-context-small",
+    "observation-cap-and-middle-turn-drop",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep debugger state across edits: restart pdb after a successful edit, drop breakpoints inside the edited span, shift later ones by the line delta, and auto-append `l .` source context to each pdb call.",
+   "quote": "if a breakpoint was set after the edited section, adjust its line number",
+   "limits": null,
+   "candidates": [
+    "debugger-as-persistent-agent-tool",
+    "debug-from-runtime-facts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On an unrecoverable terminal error or agent timeout, save the trajectory, create a fresh environment and replay the prior LLM actions before resuming new model calls.",
+   "quote": "Save trajectory before retry so we can replay actions",
+   "limits": null,
+   "candidates": [
+    "record-activities-replay-orchestration",
+    "persist-state-before-context-loss",
+    "isolate-the-retry",
+    "charge-harness-errors-to-harness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sanity-check each benchmark instance with an oracle agent: assert eval does not resolve before the gold patch, apply the gold patch, submit, and verify the debugger tool responds as expected.",
+   "quote": "Eval tool should not resolve before applying the gold patch.",
+   "limits": null,
+   "candidates": [
+    "check-the-scoring-instrument",
+    "polarity-and-determinism-gate",
+    "oracle-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound tool execution: bash commands default to a 30 s timeout clamped to 3600 s; a timed-out command returns partial output with a timeout message instead of hanging the agent.",
+   "quote": "DEFAULT_TIMEOUT = 30  # seconds",
+   "limits": null,
+   "candidates": [
+    "timeout-as-normal-result",
+    "tool-error-falls-back-to-full-suite",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "All agent terminal interaction runs inside a Docker container because LLM agents may hallucinate harmful file-system commands such as deleting random files; unmeasured design rationale.",
+   "quote": "we make sure all terminal interaction (i.e., pseudo terminals running debuggers and the test code) are inside a Docker container so the sandbox file system does not have access to the user’s true file system.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "agent-works-on-private-clone",
+    "refuse-run-on-escape-surfaces"
+   ]
+  }
+ ]
+}

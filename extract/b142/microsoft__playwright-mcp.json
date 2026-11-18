@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/microsoft__playwright-mcp.md",
+ "in_scope": true,
+ "summary": "Repo study of the packaging of Playwright's MCP browser server plus an unattended agent triage pipeline in GitHub Actions.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run the coding agent without write credentials; it records intended GitHub actions in a calls file, and a fresh credentialed job validates those calls as data and executes them, never running the agent's artifacts.",
+   "quote": "# Never execute code or scripts from the artifact in the app job. The calls are data.",
+   "limits": null,
+   "candidates": [
+    "regrade-from-recorded-artifacts",
+    "validated-write-requests",
+    "status-word-hides-cause",
+    "instruction-only-checklist-agent",
+    "untrusted-input-cannot-choose-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an unattended agent run ends without its required issue comment, a publish job posts a fallback comment stating why: setup failed, session failed or ran out of budget, or ended silently.",
+   "quote": "reason=\"the Copilot session failed or ran out of budget\"",
+   "limits": null,
+   "candidates": [
+    "unattended-agent-leaves-patch-not-push",
+    "continue-with-time-left",
+    "unattended-agents-codebase-decayed",
+    "agent-count-budget-with-reserve",
+    "prepush-reads-head-not-pushed-refs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "For coding agents a CLI exposed through skills is more token-efficient than an MCP server, since it avoids loading large tool schemas and verbose accessibility trees into context.",
+   "quote": "CLI invocations are more token-efficient: they avoid loading large tool schemas and verbose accessibility trees into the model context",
+   "limits": "claim only; no measurement given",
+   "candidates": [
+    "small-context-model-profile",
+    "route-and-execute-meta-tools",
+    "cli-preamble-dominated-reviewer-prompt",
+    "login-token-wider-than-inference",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Give the agent a structured accessibility snapshot with element references instead of screenshots, so actions are deterministic and no vision model is needed.",
+   "quote": "No vision models needed, operates purely on structured data.",
+   "limits": null,
+   "candidates": [
+    "address-elements-by-snapshot-uid",
+    "dom-only-browser-tester",
+    "prepare-screenshots-for-vision-judge",
+    "screenshot-byte-cap-palette-first",
+    "stale-ref-reported-not-refound"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep large observations out of context: a find tool searches the page snapshot and returns matching nodes with a few lines of context; snapshots can be depth-limited or saved to a file.",
+   "quote": "which is cheaper than capturing the whole snapshot when you only need to locate an element and its ref.",
+   "limits": null,
+   "candidates": [
+    "search-observation-with-ancestor-path",
+    "action-returns-snapshot-diff",
+    "check-snippet-for-duplicates-before-writing",
+    "ref-tagged-compact-tree",
+    "structure-tool-returns-id-tree"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Redact known secrets from tool responses before the model sees them, explicitly labeled a convenience rather than a security boundary; client-level permissions remain the real control.",
+   "quote": "It is a convenience and not a security feature,",
+   "limits": "stated by the source: easily worked around, not a security control",
+   "candidates": [
+    "simulated-user-via-real-client",
+    "redact-before-persist-or-send",
+    "pseudonymize-private-values-in-requests",
+    "extension-placement-sets-its-reach",
+    "system-prompt-explicit-mode"
+   ]
+  }
+ ],
+ "none_reason": null
+}

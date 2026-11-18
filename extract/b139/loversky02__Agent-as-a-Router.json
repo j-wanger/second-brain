@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/loversky02__Agent-as-a-Router.md",
+ "in_scope": true,
+ "summary": "Re-implementation of Agent-as-a-Router: a router picking which coding model handles each task from execution-verified per-dimension success statistics via Thompson sampling or an LLM.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Giving an LLM router (claude-haiku-4-5) retrieved per-task-dimension success statistics cut cumulative regret from 61.3 to 28.9 (~53%) over 500 held-out tasks; without stats it was near random (68.8).",
+   "quote": "Per-dimension statistics cut the real LLM router's regret by **~53%**. Vanilla ≈",
+   "limits": "only the routing decisions are real LLM calls; routed-to models are mock simulators with ground-truth success probabilities; stats trained on a mock stream; single run with one router model; the paper reports +15.3%.",
+   "candidates": [
+    "regret-against-per-task-oracle",
+    "router-gained-from-past-pass-rates",
+    "hint-regret-task-curriculum",
+    "rule-file-layout-no-effect",
+    "learned-rules-claimed-pass4-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In an offline mock simulation, per-dimension statistics cut a Thompson bandit's cumulative regret by 47.4% versus a global bandit (200.1 vs 380.8); authors say only the direction transfers.",
+   "quote": "Task-dimension stats cut cumulative regret by +47.4% vs the vanilla router.",
+   "limits": "synthetic task stream and mock providers; magnitude exceeds the paper's +15.3% because of synthetic per-dimension structure; no trial count or seeds reported.",
+   "candidates": [
+    "file-split-cuts-naive-reads-only",
+    "regret-against-per-task-oracle",
+    "per-file-failure-cap",
+    "bleu-gain-power-on-2000-sentences",
+    "advertest-beat-hits-and-evosuite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Execution-grounded routing memory: a persistent Beta posterior per (task dimension, model) updated from verified pass/fail, with a decay factor discounting old evidence so the router tracks model drift.",
+   "quote": "for label, decay in [(\"No forgetting (decay=1.0)\", 1.0), (\"Forgetting (decay=0.9)\", 0.9)]:",
+   "limits": null,
+   "candidates": [
+    "router-memory-from-local-checks",
+    "router-gained-from-past-pass-rates",
+    "match-compute-to-difficulty",
+    "discrimination-gates-coverage-score",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cost-aware Thompson sampling over models: sample success probability from each model's Beta posterior, subtract lambda times cost, take the argmax; posterior variance drives cold-start exploration.",
+   "quote": "score = p - self.lmbda * self.costs[m]",
+   "limits": null,
+   "candidates": [
+    "anneal-thompson-toward-greedy",
+    "thompson-parent-from-pooled-clade",
+    "check-posterior-ranked-wrong-outputs-better",
+    "step-accuracy-not-loop-success",
+    "pass-hat-k-estimator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-as-router with retrieved stats: prompt lists each candidate's measured success rate, run count and cost for the task's dimension; parse JSON reply, fall back to first model named, then first arm.",
+   "quote": "return models[0], why or \"fallback\"",
+   "limits": null,
+   "candidates": [
+    "parse-ladder-keyed-object",
+    "cheap-first-threshold-router",
+    "router-memory-from-local-checks",
+    "one-prompt-failure-scores-zero",
+    "router-gained-from-past-pass-rates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hierarchical priors for unseen task types: blend global, task-type and exact-dimension posteriors with weights 0.25, 0.5, 1.0 so a new dimension inherits coarser experience instead of cold-starting.",
+   "quote": "LEVEL_WEIGHTS = (0.25, 0.5, 1.0)",
+   "limits": null,
+   "candidates": [
+    "hierarchical-group-model-map",
+    "blend-observed-and-predicted-item-scores",
+    "rasch-ability-difficulty",
+    "router-beat-fixed-model-in-distribution",
+    "store-trial-count-per-cell"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "The routing decision-maker should be a cheap model: a router must cost less than the models it routes to.",
+   "quote": "A cheap model is the right choice here — the router should cost less than the",
+   "limits": null,
+   "candidates": [
+    "route-fails-closed-to-capable",
+    "router-memory-from-local-checks",
+    "solve-sets-nested-no-router-beat-strongest",
+    "ci-router-bugs-all-under-tested",
+    "cheap-first-threshold-router"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-based verifier for routing rewards: run generated code plus asserts in a subprocess with a 10 s timeout; success is a sentinel printed only after all asserts pass; explicitly not a security sandbox.",
+   "quote": "This is NOT a security sandbox: it executes model-generated code in a subprocess",
+   "limits": null,
+   "candidates": [
+    "revert-edit-on-suite-drop",
+    "assert-weakest-guaranteed-property",
+    "show-fix-only-after-checks-pass",
+    "marker-based-command-completion",
+    "trained-verifier-below-pass-at-k"
+   ]
+  }
+ ]
+}

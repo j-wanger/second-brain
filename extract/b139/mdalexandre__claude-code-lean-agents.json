@@ -1,0 +1,108 @@
+{
+ "source": "sources/repos/mdalexandre__claude-code-lean-agents.md",
+ "in_scope": true,
+ "summary": "Repo study note on two minimal Claude Code subagent definitions (worker and blind checker) plus scripts measuring subagent starting context and token burn from transcripts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "General-purpose subagents started at a median 131.1k tokens vs 7.4k and 7.8k for lean agents; 654 of 852 general-purpose runs (77%) never called an MCP tool.",
+   "quote": "And of those 852 general-purpose runs, 654 (77%) never called a single MCP tool, so they paid for a toolbox they never opened.",
+   "limits": "One heavy setup on Claude Code 2.1.296 on Linux; lean agents measured over only 15 and 6 runs; with a light setup the gap is smaller.",
+   "candidates": [
+    "subagent-inherited-context-131k-vs-7k",
+    "dispatch-hook-nudges-lean-subagent",
+    "first-call-context-ledger-row",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With deferred MCP tool definitions, connecting MCP servers added only about 15k tokens to a subagent's first request (121.5k vs 106.2k); CLAUDE.md files and the skills list are most of the rest.",
+   "quote": "connecting the MCP servers added about 15k tokens to the first request (121.5k with them, 106.2k with none).",
+   "limits": "One setup, Claude Code 2.1.301, headless all-tools subagent; no trial count stated.",
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "tool-definitions-55k-134k-tokens",
+    "tool-descriptions-are-untrusted-input",
+    "subagent-inherited-context-131k-vs-7k"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Shrink a subagent's starting context with a tool allowlist excluding skill and MCP tools plus omitting CLAUDE.md, replacing it with a few short house rules in the agent body.",
+   "quote": "House rules (these replace the CLAUDE.md files this agent does not load):",
+   "limits": null,
+   "candidates": [
+    "exploration-share-as-context-measure",
+    "harness-scoped-child-agent",
+    "bridge-inherited-tools-through-parent-hooks",
+    "steering-needs-name-in-context"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Everything in an agent's starting context is resent every turn, so a heavy start load multiplies with turn count; a lean agent therefore needs a self-contained brief.",
+   "quote": "A lean agent knows only what its brief says, so a vague brief gives a worse result than it would to an agent that read your CLAUDE.md.",
+   "limits": null,
+   "candidates": [
+    "self-contained-subagent-brief",
+    "delegation-sufficiency-check",
+    "subagent-inherited-context-131k-vs-7k",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-dispatch hook on subagent launch injects a reminder, or blocks, when a heavy general-purpose subagent is dispatched without naming MCP or a skill; it fails open on parse errors.",
+   "quote": "NEEDS_FULL = re.compile(r\"mcp__|\\bmcps?\\b|\\bskills?\\b\", re.IGNORECASE)",
+   "limits": null,
+   "candidates": [
+    "dispatch-hook-nudges-lean-subagent",
+    "subagent-inherited-context-131k-vs-7k",
+    "grade-dispatch-from-host-logs",
+    "block-stop-after-background-launch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A blind checker subagent never receives the producer's conclusion, cannot edit the artifact, and must report an untestable criterion as UNTESTED, never PASS.",
+   "quote": "A criterion you could not test is UNTESTED, never PASS.",
+   "limits": null,
+   "candidates": [
+    "refuting-fresh-verifier",
+    "blind-checker-verdict-contract",
+    "checker-independence-questions",
+    "graded-verdicts-when-judge-is-reward",
+    "per-arc-integration-checkers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Token accounting dedupes streamed copies of one API request by requestId, keeping each usage field's maximum; keeping the first copy would have dropped 4.4% of subagent output tokens on a 28 day history.",
+   "quote": "On one 28 day real history, keeping the first copy instead would have dropped 4.4% of subagent output tokens.",
+   "limits": null,
+   "candidates": [
+    "mixed-token-accounting-headline",
+    "calibrate-token-estimates-on-gated-content",
+    "capture-training-tokens-at-request",
+    "first-call-context-ledger-row",
+    "token-total-floor-invariant",
+    "stuck-subagent-burned-fifth-of-usage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lessons mined from agent transcripts climb a gated lifecycle; promotion to qualified requires a supporting replay, a checker other than the author, and at least one alternative explanation rejected by a test.",
+   "quote": "raise PromotionError(\"QUALIFIED needs at least one alternative rejected by a test\")",
+   "limits": null,
+   "candidates": [
+    "lesson-reach-needs-independent-cases",
+    "promote-lesson-seen-in-two-projects",
+    "replay-transcripts-across-compaction",
+    "strip-rejected-calls-before-replay",
+    "mean-gate-passed-one-task-gain",
+    "outside-reviewer-rejected-half-of-commits"
+   ]
+  }
+ ]
+}

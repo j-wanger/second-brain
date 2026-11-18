@@ -1,0 +1,372 @@
+{
+ "source": "sources/repos/mem0ai__mem0.md",
+ "in_scope": true,
+ "summary": "Repo study note on Mem0, a memory layer for agents (LLM-extracted facts with embeddings and entity links, hybrid search), its vendor benchmarks, and its Claude Code plugin and skills.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Vendor reports the new memory algorithm at 92.5 LoCoMo (old 71.4), 94.4 LongMemEval (old 67.8), 64.1 BEAM 1M, 48.6 BEAM 10M, about 7K tokens per query, single-pass retrieval at top_200.",
+   "quote": "Single-pass retrieval (one call, no agentic loops) at a top_200 retrieval budget.",
+   "limits": "Managed platform not OSS; model stack unnamed; plus or minus 1 point judge noise; vendor-run; no BEAM baseline.",
+   "candidates": [
+    "score-memory-by-injected-context",
+    "answer-prompt-beat-memory-system",
+    "memory-token-claim-counted-retrieval-only",
+    "memory-update-delete-off-helped",
+    "naive-raw-rag-first-in-six-of-seven"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At 10M tokens BEAM memory scores collapse on temporal reasoning (61.8 to 16.3), event ordering (53.6 to 20.2) and multi-session reasoning (65.2 to 26.1), while preference and instruction following hold.",
+   "quote": "Weaker categories at 10M (temporal reasoning, event ordering, multi-session reasoning) are open problems across the field.",
+   "limits": "Managed platform; 100 conversations per scale; plus or minus 1 point judge noise; vendor-run.",
+   "candidates": [
+    "memory-reasoning-near-floor",
+    "extracted-facts-stand-alone",
+    "record-activities-replay-orchestration",
+    "ordering-as-flow-over-approximation",
+    "memory-scoped-per-repo-and-cut"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ADD-only memory costs on knowledge updates: LongMemEval knowledge update 93.6 vs 98.6 and 98.2 for single-session recall, because older similar facts still surface beside newer ones.",
+   "quote": "Knowledge update (93.6) remains the hardest category for an additive, ADD-only architecture: older facts are preserved rather than overwritten, so semantically similar prior facts can still surface alongside newer ones.",
+   "limits": "Managed platform; LongMemEval 500 questions; plus or minus 1 point judge noise.",
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "stale-memory-worse-than-none",
+    "drop-stale-before-exposure",
+    "rewrite-memory-ops-to-append",
+    "lessons-with-support-and-counter-cases"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report memory-system accuracy alongside context tokens per query, and compare systems only at equal retrieval budget, model and latency budget.",
+   "quote": "Always compare systems using the same retrieval budget, the same model, and the same latency budget.",
+   "limits": null,
+   "candidates": [
+    "matched-frozen-agent-baseline",
+    "joint-cost-search-cuts-cost",
+    "exact-then-decimal-line-compare",
+    "priciest-rarely-on-frontier",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "ADD-only memory writes: one LLM call extracts new facts given related existing memories, the last 10 session messages and the new turn; nothing is updated or deleted, and exact repeats are dropped by hash.",
+   "quote": "The key architectural decision is **ADD-only extraction**. New facts are stored alongside old ones. Nothing is overwritten or deleted.",
+   "limits": null,
+   "candidates": [
+    "append-only-memory",
+    "summary-over-append-only-timeline",
+    "extracted-facts-stand-alone",
+    "write-intent-then-reconcile-by-read",
+    "pure-decide-over-event-log"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace long UUIDs with small integer ids in the prompt so the model references short ids it cannot garble, then map them back.",
+   "quote": "# Map UUIDs to integers (anti-hallucination)",
+   "limits": null,
+   "candidates": [
+    "short-id-aliasing",
+    "semantic-frame-flamegraph",
+    "evidence-backed-map-validator",
+    "grepable-file-to-test-map",
+    "reprompt-objective-at-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory extraction resolves every relative date against the conversation's observation date, never the current system date, so stored facts stay meaningful later.",
+   "quote": "CRITICAL: \"User went to Paris last week\" is useless 6 months later. \"User went to Paris the week of May 15, 2023\" is meaningful forever. Always ground relative references to specific dates.",
+   "limits": null,
+   "candidates": [
+    "ground-dates-record-old-and-new",
+    "session-file-named-by-timestamp",
+    "dated-title-restored-relative-dates",
+    "cross-drive-relative-reads-inside",
+    "unique-match-edit-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The memory extractor also stores what the assistant said (recommendations, plans, agreements), but excludes vague assistant characterizations unless the user confirms them.",
+   "quote": "Assistant messages contain recommendations, plans, suggestions, and actionable information the user may later reference.",
+   "limits": null,
+   "candidates": [
+    "harness-text-in-user-role",
+    "typed-session-graph-human-pins-only",
+    "entity-merge-without-model",
+    "detect-corrections-by-window-rules",
+    "summary-in-users-voice-keeps-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid memory retrieval gates on semantic score first, then adds sigmoid-normalized BM25 and an entity boost weighted 0.5, normalized by maximum possible sum 2.5; BM25 midpoint shifts with query length.",
+   "quote": "Threshold gates the semantic score BEFORE combining -- candidates",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "retrieval-fixture",
+    "similarity-matchers-missed-reversals",
+    "rank-memory-with-stale-down-weight",
+    "entity-merge-without-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Entities extracted from new memories are deduplicated by exact normalized text or embedding similarity of at least 0.95, and each entity keeps ids of memories mentioning it.",
+   "quote": "semantic_match = matches[0] if matches and matches[0].score >= 0.95 else None",
+   "limits": null,
+   "candidates": [
+    "entity-merge-without-model",
+    "embedding-gate-then-model-merge",
+    "hybrid-retrieval",
+    "flag-near-duplicate-memories",
+    "agent-prs-more-semantic-redundancy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Documentation describes retrieval features (temporal signal, graph memory) that the open-source SDK does not have; reported scores come from the platform, not the shipped code (unmeasured).",
+   "quote": "timestamp (Any, optional): Platform-only temporal parameter. Not supported in OSS.",
+   "limits": null,
+   "candidates": [
+    "reviewer-ninth-of-tokens-lower-recall",
+    "running-product-raised-agent-fixes",
+    "semantic-code-search-halved-tokens-claim",
+    "fixed-pipeline-matched-agents",
+    "rescoring-same-reviews-moved-catch-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Background memory consolidation that deletes nothing: contradicted facts marked superseded and linked to the newer one, near-duplicates merged, synthesized pattern memories link back to sources (unmeasured).",
+   "quote": "Each pattern memory keeps a link back to the specific memories it was distilled from, so an insight is always traceable to its evidence.",
+   "limits": null,
+   "candidates": [
+    "consolidate-into-new-store-version",
+    "append-only-memory",
+    "write-provenance-gate",
+    "dedupe-memory-at-write",
+    "raw-windows-beat-extracted-memory"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory decay as a bounded ranking bias, never a filter: access history (last 20 touches) gives a factor from 0.3x to 1.5x over a widened candidate pool (unmeasured).",
+   "quote": "It is **a soft ranking bias, never a filter.** Decay never zeroes a candidate out: at worst it scales its score by `0.3×`.",
+   "limits": null,
+   "candidates": [
+    "rank-memory-with-stale-down-weight",
+    "due-ness-ranked-card-showed-more-key-nodes",
+    "filter-eligibility-then-rank-by-product",
+    "rank-memory-by-reconfirmation-decay",
+    "retire-memory-by-recall-weight"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory expiration hides rather than deletes: reads skip memories past their expiration date, an unparseable date counts as not expired, and search over-fetches max(limit x 4, 60) before filtering.",
+   "quote": "**Expiration hides a memory, it does not delete it.**",
+   "limits": null,
+   "candidates": [
+    "text-search-gate-on-graph-deletions",
+    "sole-run-files-before-deleting",
+    "issue-tests-filter-patches",
+    "filter-eligibility-then-rank-by-product",
+    "uuid-cache-breaker-control"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Query-side entity boosting uses no LLM: spaCy rules extract up to 8 query entities, each embedded and matched against the entity store at similarity of at least 0.5, boosting linked memories.",
+   "quote": "Entity extraction from text using spaCy NLP.",
+   "limits": null,
+   "candidates": [
+    "entity-merge-without-model",
+    "extracted-facts-stand-alone",
+    "synthetic-queries-per-passage",
+    "rerank-helped-short-hurt-long-queries",
+    "retrieval-fixture"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM reranker scores each memory pointwise 0.0 to 1.0, truncates inputs to 4000 characters, keeps data in a separate message from instructions, clamps the score and falls back to neutral 0.5 on failure.",
+   "quote": "# Truncate inputs to prevent prompt flooding, then send as separate",
+   "limits": null,
+   "candidates": [
+    "skill-compression-cut-input",
+    "judge-score-bound-to-input-identity",
+    "llm-query-expansion-cut-recall",
+    "shrink-proposer-input-on-overflow",
+    "rerank-and-depth-moved-raw-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A chat proxy builds the memory search query from only the last 6 messages, writes the conversation to memory in a background thread, and puts retrieved memories beside the user question.",
+   "quote": "# Currently, only pass the last 6 messages to the search API to prevent long query",
+   "limits": null,
+   "candidates": [
+    "plan-as-retrieval-query",
+    "expand-memory-keys-and-queries",
+    "empty-query-start-injection-off-topic",
+    "write-back-queries-and-evidence",
+    "keyword-baseline-over-half"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Switching from two-pass extraction with UPDATE/DELETE to single-pass ADD-only halved p50 extraction latency (~2.0s to ~1.0s); the migration guide's scores (91.6, 93.4) differ from the README's (92.5, 94.4).",
+   "quote": "| **Extraction latency (p50)** | ~2.0s | **~1.0s** |",
+   "limits": "Managed platform; vendor-run; two docs disagree on scores without explanation; latency gain not separated from other v3 changes.",
+   "candidates": [
+    "entity-merge-without-model",
+    "extracted-facts-stand-alone",
+    "refuse-sessions-with-secret-findings",
+    "find-superseded-memory-by-old-preference",
+    "merge-amplified-label-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gated integration pipeline: implementation goes to a fresh-context subagent with a verbatim prompt and no access to the main agent's reasoning, at most 3 review loops; heal loop reverts any fix that breaks a different check.",
+   "quote": "Pass these verbatim. They are the only contract a fresh-context subagent gets,",
+   "limits": null,
+   "candidates": [
+    "review-rounds-bounded-by-arithmetic",
+    "compaction-gap-questions",
+    "reviewer-gets-owner-verbatim-turns",
+    "fresh-consumer-tests-library",
+    "subagent-fresh-history-last-message-back"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify agent changes for non-invasiveness in two passes: with the feature flag unset all pre-existing tests must pass (hard fail, not healable); with it set new tests pass; new tests must fail before implementation.",
+   "quote": "Run the tests. They **must fail**. If they pass before any implementation, the",
+   "limits": null,
+   "candidates": [
+    "execution-validated-task",
+    "harvest-bugs-from-feature-work",
+    "retry-until-plausible-raised-resolve",
+    "six-run-baseline-subtraction",
+    "review-check-as-worktree-patch"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill entry files load in full on every trigger, so SKILL.md stays under 500 lines with details in on-demand references (one went 620 to 220 lines); paired skills share state only through files (unmeasured).",
+   "quote": "`SKILL.md` is loaded in full every time the skill fires, so it is the expensive file. Keep it **under 500 lines**.",
+   "limits": null,
+   "candidates": [
+    "disclosure-skill-taught-deferral",
+    "root-file-with-open-triggers",
+    "inline-skills-under-token-cap",
+    "skill-as-directives-tested-fresh",
+    "skills-rarely-say-when-to-fetch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coding-agent session capture via hooks with no model call, flushed to memory by a detached worker after 5 exchanges, 10 messages or 40000 characters, never splitting an exchange, and on PreCompact and SessionEnd.",
+   "quote": "CHECKPOINT_EXCHANGES = 5",
+   "limits": null,
+   "candidates": [
+    "capture-hooks-spool-never-block",
+    "memory-loss-in-capture-not-ranking",
+    "archive-transcript-then-advance-watermark",
+    "compaction-dropped-rule-agent-deleted-mail",
+    "extractive-checkpoint-before-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Automatic recall once per session: on the first prompt (at least 20 characters) the raw prompt is the query, 5 memories searched with a 2-second timeout and injected; later recall is an explicit read-only tool.",
+   "quote": "\"\"\"Search once before the agent handles the first prompt in a session.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "empty-query-start-injection-off-topic",
+    "frozen-capped-memory-snapshot",
+    "related-entity-memory-distractors",
+    "standing-context-outside-history-or-rerendered",
+    "weight-sorted-index-under-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split coding-agent memory into a shared per-repo project pool and a private per-user pool; project memory keeps only accepted or completed changes and treats subagent output as evidence, not decisions.",
+   "quote": "Treat subagent responses as supporting repository evidence, not as decisions.",
+   "limits": null,
+   "candidates": [
+    "insert-mode-bypasses-agent-writes",
+    "promote-lesson-seen-in-two-projects",
+    "curator-agent-edits-live-store",
+    "write-provenance-gate",
+    "per-member-token-closed-memory-leaks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cheaper subagent works in its own git worktree, must stay in scope and end with a fixed report; corrections go back to the same subagent so it keeps what it learned.",
+   "quote": "Corrections go back to the same sidekick so it keeps what it learned.",
+   "limits": null,
+   "candidates": [
+    "bounded-correction-rounds",
+    "judge-transport-ladder",
+    "block-stop-after-background-launch",
+    "agent-per-working-copy",
+    "structured-reviewer-cheaper-and-better"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory attribution follows explicit scope ids passed by the caller, not message metadata: each fact carries user_id or agent_id by who said it, and a name field does not split profiles (unmeasured).",
+   "quote": "The `name` field is stored as extraction context only. Attribution follows the `user_id`/`agent_id`/`run_id` you pass to `add()`, never the `name`.",
+   "limits": null,
+   "candidates": [
+    "attempt-count-in-surviving-message",
+    "graph-from-build-metadata",
+    "read-time-belief-strength",
+    "short-id-aliasing",
+    "sdk-dropped-reasoning-effort"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Graph memory rebuilt as schema-free entity co-occurrence links that only affect ranking, replacing typed relations in an external graph database (unmeasured).",
+   "quote": "Graph Memory affects **ranking**, not the response shape.",
+   "limits": null,
+   "candidates": [
+    "retrieval-gate-named-rejections",
+    "did-you-mean-on-bad-lookup",
+    "typed-submit-ends-run",
+    "typed-session-graph-human-pins-only",
+    "related-entity-memory-distractors"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rerank only when a single top result reaches the prompt, since reranking adds latency (~150-200ms in one doc, ~200-400ms in another); scanned lists use plain search (unmeasured).",
+   "quote": "Note that reranking adds latency (~200-400ms) but can improve ordering quality for complex queries.",
+   "limits": null,
+   "candidates": [
+    "rerank-and-depth-moved-raw-retrieval",
+    "typed-decision-leaderboard-cost-gap",
+    "retrieve-wide-then-rerank-top-k",
+    "matched-frozen-agent-baseline",
+    "cost-instrument-errors"
+   ]
+  }
+ ],
+ "none_reason": null
+}

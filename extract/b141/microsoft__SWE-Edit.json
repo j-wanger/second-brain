@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/microsoft__SWE-Edit.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-Edit, a SWE-bench agent scaffold that replaces the file view/edit tool with an LLM viewer sub-agent and an LLM editor sub-agent.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On SWE-bench Verified (500 instances, 3 runs), viewer and editor sub-agents raised resolved rate from 69.9% to 72.0%, cut cost from $243.7 to $200.1 (-17.9%), and raised edit success from 93.4% to 96.9%.",
+   "quote": "| SWE-Edit      | **72.0 (+2.1)** | **200.1 (-17.9%)** | **96.9 (+3.5)** |",
+   "limits": "500 instances, 3 runs; models behind the table not stated; unclear whether the trained editor was used; no variance reported.",
+   "candidates": [
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Editing code through one tool couples reasoning with format-sensitive generation and floods the main agent's context with whole files; delegating viewing and editing to sub-agents keeps the main context to task-relevant snippets.",
+   "quote": "**Editor Subagent**: Executes modifications from natural language instructions, decoupling reasoning from format-sensitive generation",
+   "limits": null,
+   "candidates": [
+    "fan-out-only-for-separable-work",
+    "architect-editor-split-raised-edit-scores",
+    "small-model-for-narrow-helpers",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Query-scoped file view: viewing a file requires a natural-language query; a separate cheaper model reads the numbered file and returns JSON line ranges, which are clamped, merged within 3 lines, and shown with omission markers.",
+   "quote": "You must output your response as a JSON array of line ranges. Each range is an array of two integers [start_line, end_line] (inclusive, 1-indexed).",
+   "limits": null,
+   "candidates": [
+    "viewer-returns-line-ranges",
+    "filtered-view-missed-relevant-lines",
+    "small-model-for-narrow-helpers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Instruction-to-edit sub-agent: the main agent sends only an instruction; the editor model sees the full file, emits SEARCH/REPLACE blocks applied only on a unique match (empty SEARCH rewrites the file), and returns changed regions with 2 context lines.",
+   "quote": "4. Each SEARCH block must be unique in the file - if there are multiple matches, include more context",
+   "limits": null,
+   "candidates": [
+    "tool-less-edit-subagent",
+    "atomic-checked-edit-blocks",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cost accounting split by role: track the main agent's noncached and cached input, output, reasoning tokens, peak context size and rounds, with separate token counters for editor and viewer sub-agent calls.",
+   "quote": "\"peak_context_size\": 0,  # Maximum context size seen (capacity limit / memory bound)",
+   "limits": null,
+   "candidates": [
+    "split-run-cost-into-phases",
+    "normalize-usage-across-providers",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap shell tool output at 50_000 characters per stream and 2_000 characters per line, adding a truncation marker and a note telling the agent the limit was hit.",
+   "quote": "metadata.append(f\"[Output truncated: exceeded {MAX_OUTPUT_CHARS} character limit]\")",
+   "limits": null,
+   "candidates": [
+    "cap-output-with-removed-count",
+    "truncate-with-next-step",
+    "unbounded-tool-line-inflated-tokens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/microsoft__agentrx.md",
+ "in_scope": true,
+ "summary": "Repo study of AgentRx, a pipeline that diagnoses failed agent trajectories by synthesizing and checking invariants step by step, then having an LLM judge localize and classify the failure.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Localize agent failures by first producing an auditable log of constraint violations with evidence, then having a judge reason over that log, rather than asking a judge to read the raw trajectory alone.",
+   "quote": "produces an auditable validation log of constraint violations with associated evidence. An LLM-based judge uses this log to localize the critical step",
+   "limits": null,
+   "candidates": [
+    "guarded-trajectory-constraints",
+    "regex-flags-then-judge-labels-cause",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM turns a domain policy into executable Python assertions tied to tool-call triggers (preconditions, ordering, business rules, single-use limits); dynamic per-step invariants are generated and must not duplicate static ones.",
+   "quote": "You must extract checkable rules that can be programmatically verified when specific tool calls are made during an agent's execution.",
+   "limits": null,
+   "candidates": [
+    "guarded-trajectory-constraints",
+    "solver-checked-tool-ordering"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run LLM-generated check code via exec with restricted builtins and an import allowlist of 8 stdlib modules; this is in-process restriction, not an isolation boundary.",
+   "quote": "_allowed_modules = {\"json\", \"re\", \"math\", \"datetime\", \"collections\", \"itertools\", \"functools\", \"string\"}",
+   "limits": null,
+   "candidates": [
+    "guarded-trajectory-constraints",
+    "sandbox-generated-code-no-host-fallback"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Natural-language checks use a rubric biased against false failures: each criterion is CLEAR_PASS, CLEAR_FAIL or UNCLEAR, UNCLEAR is discarded, and ambiguity or missing evidence yields pass.",
+   "quote": "Ambiguity or missing evidence leads to PASS, not FAIL.",
+   "limits": null,
+   "candidates": [
+    "evidence-first-verifier-beat-rubric-judges",
+    "approximate-toward-the-cheap-error"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell the failure judge that violations may be false positives; optionally split judging in two calls: one picks the failure step index, a second classifies the category given that index, each with up to 3 parse retries.",
+   "quote": "Note that some violations may be false positives and not all violations may be relevant to the root cause failure.",
+   "limits": null,
+   "candidates": [
+    "judge-drifts-to-later-symptoms",
+    "regex-flags-then-judge-labels-cause"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A 10-category agent failure taxonomy separating agent errors (plan adherence, invented information, invalid invocation, misread tool output, intent misalignment) from environment causes, plus Inconclusive (unmeasured).",
+   "quote": "| 4 | **Misinterpretation of Tool Output** | Incorrect reasoning about tool results |",
+   "limits": null,
+   "candidates": [
+    "taxonomy-checklist-for-judge",
+    "decisive-errors-mostly-epistemic"
+   ]
+  }
+ ]
+}

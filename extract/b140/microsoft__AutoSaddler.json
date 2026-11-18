@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/microsoft__AutoSaddler.md",
+ "in_scope": true,
+ "summary": "Repo study note on AutoSaddler, an automatic harness optimizer that patches prompts, tools, hooks and loop code from failure traces and accepts only patches that improve matched training cases.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Trace-driven automatic harness optimization raised test Pass@1 by 9.0 pp on GAIA2 (53.0 to 62.0), 9.6 pp on SWE-Bench Pro (37.3 to 46.9) and 10.0 pp on Terminal-Bench 2.0 (40.0 to 50.0).",
+   "quote": "| SWE-Bench Pro | SWE-agent | 37.3 | **46.9** | **+9.6 pp** |",
+   "limits": "Marked preliminary; legacy V1 implementation; models, seeds and trial counts not stated; only GAIA2 integration shipped.",
+   "candidates": [
+    "harness-run-profiler-beat-prompt",
+    "optimizer-sees-aggregates-only",
+    "raw-traces-beat-summaries-for-optimizer",
+    "proposer-read-82-files",
+    "skill-loop-no-better-than-one-shot"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Optimize the agent harness (prompts, tool definitions, hooks, loop logic) from failure traces instead of model weights, requiring a causal earliest-divergence diagnosis before any patch.",
+   "quote": "An evaluator rationale is a lead, not a root cause. The earliest divergence",
+   "limits": null,
+   "candidates": [
+    "label-first-unrecoverable-step",
+    "first-divergence-useful-except-timeouts",
+    "first-divergence-of-pass-and-fail-traces",
+    "baseline-before-blaming-a-component",
+    "isolated-analyst-cites-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Accept a child harness only if its mean over matched valid (case, repetition) pairs on the identical training batch strictly exceeds the parent's; only accepted children get development evaluation.",
+   "quote": "accepted = after > before",
+   "limits": null,
+   "candidates": [
+    "detect-acceptance-by-content",
+    "median-of-three-rollouts-gate",
+    "history-only-for-a-blocking-question",
+    "replay-cases-where-changed-skills-fired",
+    "yield-per-mutation-instruction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Phased schedule: early iterations (1 in smoke, 25 in full config) may change code and tools; later steering iterations may only touch guidance or hook config, and the verifier rejects any Python change.",
+   "quote": "capability_phase_iterations: 25",
+   "limits": null,
+   "candidates": [
+    "scanners-missed-dependency-steering",
+    "memory-uptake-by-form",
+    "phased-document-carried-memory-gain",
+    "evidence-state-caps-score",
+    "regex-flags-then-judge-labels-cause"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anti-overfitting verifier rejects any changed harness file containing a training case identifier; development data is withheld from diagnosis and seen only as aggregates.",
+   "quote": "Train evidence can include case-level traces and scores. Development data is quarantined from",
+   "limits": null,
+   "candidates": [
+    "transfer-one-directional",
+    "one-change-per-variant",
+    "size-search-budget-in-proposals",
+    "search-on-never-solved-tasks",
+    "scan-learned-text-for-training-specifics"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prefer targeted PreToolUse hook reminders over always-on prompt rules for tool-specific guidance, and consolidate existing instructions instead of appending competing ones (unmeasured).",
+   "quote": "specific to one tool boundary, prefer a targeted PreToolUse reminder.",
+   "limits": null,
+   "candidates": [
+    "instruction-benchmark-mostly-boilerplate",
+    "merge-lessons-keep-exact-names",
+    "tool-filter-and-detector-cut-injection",
+    "must-hold-rules-first",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When a tool's capability or signature changes, update every agent-facing docstring and prompt in the same patch so the model can discover it (unmeasured).",
+   "quote": "every affected agent-facing docstring or prompt in the same mutation. Confirm",
+   "limits": null,
+   "candidates": [
+    "lost-result-sentinel",
+    "context-usage-readout",
+    "tool-description-tuning-beat-prompt-tuning",
+    "tool-descriptions-are-untrusted-input",
+    "deterministic-tool-description-smells"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reflection records only evidence-supported lessons and treats a score change without a link to the predicted mechanism as correlation (unmeasured).",
+   "quote": "that link is correlation, not a demonstrated mechanism.",
+   "limits": null,
+   "candidates": [
+    "capped-skeptical-lessons",
+    "retrieve-by-current-step",
+    "history-only-for-a-blocking-question",
+    "whole-delta-gauntlet-found-more",
+    "summary-plus-link-trailer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Event-sourced optimizer runs: an append-only event log is authoritative and completed evaluation attempts are reused on resume instead of re-paid (unmeasured).",
+   "quote": "Retries are durable. A resumed run reuses completed operations and evaluation attempts instead of",
+   "limits": null,
+   "candidates": [
+    "durable-before-visible",
+    "rate-limit-word-killed-healthy-runs",
+    "bound-durable-records",
+    "judge-score-bound-to-input-identity",
+    "approval-needs-a-completed-diff-read"
+   ]
+  }
+ ],
+ "none_reason": null
+}

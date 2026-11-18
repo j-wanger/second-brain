@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/meituan-longcat__vitabench-2.0.md",
+ "in_scope": true,
+ "summary": "Repo study note on a benchmark and harness for long-term personalization of tool-using agents with pluggable memory backends, judged per subtask by an LLM rubric.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Even with full interaction history in context the best model reached Avg@4 0.503 and Pass^4 0.337 on long-term personalization; under agentic memory (0.454) and RAG memory (0.430) it scored lower.",
+   "quote": "Our results show that even SOTA models reach only **~50% Avg@4** under Full Context and degrade further under realistic memory settings, indicating that long-horizon personalization and proactivity remain open challenges for current LLM agents.",
+   "limits": "56 users / 771 subtasks; 4 rollouts; Chinese-language tasks; LLM-judged; full context head-truncated at 102400 tokens.",
+   "candidates": [
+    "memory-systems-missed-implicit-staleness",
+    "memory-agents-beat-truncated-full-context",
+    "memory-trades-accuracy-for-cost",
+    "memory-reasoning-near-floor",
+    "gate-writes-by-expected-lifespan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For weaker models consolidated rewritten memory beat raw full context (GPT-3.5-Turbo Avg@4 0.231 vs 0.140; GPT-4o-mini 0.084 vs 0.067), while the strongest models did best with full context.",
+   "quote": "GPT-3.5-Turbo",
+   "limits": "Same 56-user set, 4 rollouts; no significance test; memory writer model set at run time.",
+   "candidates": [
+    "stronger-maintainers-grew-prompts-more",
+    "experience-memory-hurt-strong-models",
+    "second-pass-collapsed-weak-backbone-memory",
+    "raw-value-summary-key",
+    "raw-windows-beat-extracted-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory backend interface: update(interactions) runs between subtasks, read(query=subtask instruction) is injected into the system prompt, and backend methods marked as tools are auto-registered to the agent.",
+   "quote": "- read() output is injected into the agent's system prompt",
+   "limits": null,
+   "candidates": [
+    "memory-index-retrieve-read",
+    "memory-update-delete-off-helped",
+    "score-memory-by-injected-context",
+    "memory-view-first-system-prompt",
+    "deterministic-memory-validator"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rewrite memory: an LLM merges existing memory with new interactions (retain valid, update contradicted, add new), is told its token budget to avoid silent truncation, and falls back to appending raw interactions on error.",
+   "quote": "# Tell the model its output budget. Without this, the model has no",
+   "limits": null,
+   "candidates": [
+    "environment-snapshot-at-start",
+    "summarize-head-keep-half-budget-tail",
+    "thinking-model-empty-at-reply-cap",
+    "discard-malformed-output-rerun",
+    "spend-before-the-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Full-context memory keeps the most recent 102400 tokens, cutting from the head at a line boundary; RAG memory uses 512-token chunks and returns the top 8 above cosine 0.3.",
+   "quote": "max_tokens: 102400",
+   "limits": null,
+   "candidates": [
+    "reserve-fixed-parts-then-drop-oldest",
+    "memory-trades-accuracy-for-cost",
+    "freeze-full-chunks-reembed-tail",
+    "raw-rag-beat-memory-systems",
+    "naive-raw-rag-first-in-six-of-seven"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare memory backends between a no-memory lower bound and an oracle that injects ground-truth preferences, holding steps, concurrency and all LLMs identical across runs.",
+   "quote": "| `groundtruth` | Injects the canonical preference memory directly (oracle upper bound) |",
+   "limits": null,
+   "candidates": [
+    "oracle-arm",
+    "skill-access-realism-ladder",
+    "strict-bracket-line-no-crashes",
+    "clarification-delay-wastes-compute",
+    "fit-on-training-items-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "With outcome reward on, a subtask that performed a write action scores min(trajectory reward, action reward), so a good conversation cannot mask a wrong final action.",
+   "quote": "min(traj_reward, action_reward).",
+   "limits": null,
+   "candidates": [
+    "hidden-reward-drives-trace-tampering",
+    "reward-against-same-generation-random",
+    "score-each-test-by-split",
+    "async-observer-injects-guidance",
+    "final-turn-single-call-or-zero"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Personalization agent prompt ranks preference match above ratings and distance and tells the agent not to re-ask what memory already answers (unmeasured).",
+   "quote": "- Prioritize completing tasks based on preference memory; preference match takes precedence over store ratings, distance, and other factors",
+   "limits": null,
+   "candidates": [
+    "models-ask-rarely-and-late",
+    "late-nudges-redundant-or-costly",
+    "workspace-held-missing-information",
+    "scan-secrets-at-three-hook-points",
+    "removed-task-info-halved-pass-ask-recovered-part"
+   ]
+  }
+ ],
+ "none_reason": null
+}

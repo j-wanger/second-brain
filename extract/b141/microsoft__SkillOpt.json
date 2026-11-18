@@ -1,0 +1,295 @@
+{
+ "source": "sources/repos/microsoft__SkillOpt.md",
+ "in_scope": true,
+ "summary": "Repo study of SkillOpt, which optimizes a Markdown skill document for a frozen agent through gated, bounded optimizer edits, and SkillOpt-Sleep, which runs that loop nightly on a coding agent's sessions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Optimize an agent's skill document like weights: scored rollouts, optimizer-written bounded edits, a cap on edits per step, and a held-out validation gate, with no extra inference-time calls at deployment.",
+   "quote": "A separate optimizer model turns scored rollouts",
+   "limits": null,
+   "candidates": [
+    "protected-regions-in-evolved-text",
+    "paired-se-gate-on-validation",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validation gate: accept a candidate skill only if its hard, soft or weighted-mixed score is strictly greater than the current skill's; otherwise keep the current skill.",
+   "quote": "if cand_score > current_score:",
+   "limits": null,
+   "candidates": [
+    "paired-se-gate-on-validation",
+    "median-of-three-rollouts-gate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without the gate, GPT-5.4-nano on SearchQA learned a bad rule and collapsed from 0.554 to 0.026 (−52.8) over 5 nights; with the gate the edits were rejected and it stayed at 0.570.",
+   "quote": "| **no gate** | 0.554 → **0.026** | **−52.8** |",
+   "limits": "single seed (42); optimizer GPT-5.5; stress case with weak model and degraded single-sample reflection; 5 nights of 10 tasks; experiment configuration, not CLI default.",
+   "candidates": [
+    "gates-erode-redundant-safeguards",
+    "self-improvement-gain-tracks-base-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gating is not uniformly better: in a 499-run exploratory sweep, accepting every edit beat the fully gated baseline for gpt-5.5 in 3 of 3 SearchQA and 3 of 4 LiveMathematicianBench comparisons, but won only 1 of 4 for gpt-5.4-nano.",
+   "quote": "These observations motivate treating hard gating as a stability control rather",
+   "limits": "descriptive aggregation; raw artifacts not public; no repeated seeds or CIs for every cell; arms also change slow-update policy so the gate effect is not isolated; oracle max(best-on-val, final) scoring.",
+   "candidates": [
+    "behaviour-gated-merge-no-better",
+    "gates-erode-redundant-safeguards"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across an 18-cell sweep, diverse rollouts plus recall made nightly self-evolution safer: mean Δ −2.66 with single-sample reflection, +0.24 with K=5 diverse rollouts, +0.53 adding recall; worst cell −52.8, −4.0, −2.4.",
+   "quote": "| diverse rollouts (K=5), no recall | +0.24 | −4.0 | 6 / 18 | 7 / 18 |",
+   "limits": "single seed per cell; treat sub-~1.5 pt differences as noise; 3 benchmarks x 3 targets x 2 modes.",
+   "candidates": [
+    "vary-noise-sources-across-repeats",
+    "large-reflection-batch-lossy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recalling more similar past tasks raised the nightly gain on SearchQA with GPT-5.5 (gated) from +3.1 (recall_k=10) to +4.5 (recall_k=20); weaker GPT-5.4-nano gained +11.9 vs +6.0 for GPT-5.5, tracking headroom.",
+   "quote": "| `recall_k=20` | 0.803 → 0.848 | **+4.5** |",
+   "limits": "single seed (42); seed check on nano SearchQA gated gave −1.9 / +3.6 / +4.7 across seeds; does not establish a universal optimum.",
+   "candidates": [
+    "self-improvement-gain-tracks-base-model",
+    "retrieve-skills-by-past-effect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Edit budget as learning rate: when reflection yields more edits than the budget, the optimizer LLM ranks them and only the top max_edits are applied; on failure fall back to truncation.",
+   "quote": "Otherwise, calls the optimizer to rank and select the most impactful edits.",
+   "limits": null,
+   "candidates": [
+    "annealed-edit-budget",
+    "regularize-search-moves"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rejected-edit memory: feed each step's failure patterns, the edits a rejected step tried and its score drop into the optimizer's context so it avoids repeating ineffective edits.",
+   "quote": "\"Use it to avoid repeating ineffective edits and to prioritise \"",
+   "limits": null,
+   "candidates": [
+    "proposer-cites-discarded-attempts",
+    "search-memory-as-tested-factors",
+    "mutation-reads-the-population"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill-aware reflection: classify each failure as a skill defect (edit the skill body) or an execution lapse (a correct rule was ignored; add a reminder in a protected appendix), default lapse so valid rules are not deleted over one slip.",
+   "quote": "Discrimination test: \"Is there a rule in the current skill that, if followed,",
+   "limits": null,
+   "candidates": [
+    "triage-failures-before-skill-edit",
+    "reflect-only-on-fixable-failures",
+    "counters-inform-removal-not-trigger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Consolidating the reflection appendix after 20 notes recovered broad-memory regressions in three matched cells: +9.65 (mini SearchQA), +15.00 (mini SpreadsheetBench), +2.32 (nano SpreadsheetBench) over unconsolidated memory.",
+   "quote": "and adds consolidation after the appendix grows past 20 notes. This more",
+   "limits": "three cells only; no repeated seeds; raw artifacts not public; does not establish a generally safest threshold.",
+   "candidates": [
+    "consolidate-into-new-store-version",
+    "capture-now-organize-later"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prevent verifier leakage into the optimizer: rule judges pass only a semantic description of the check, non-rule judges' rationales are replaced by a fixed generic failure message, and raw evidence goes only to audit logs.",
+   "quote": "# Backend judge rationales are audit evidence and may contain provider",
+   "limits": null,
+   "candidates": [
+    "optimizer-copies-training-answers",
+    "keep-detectors-out-of-the-objective",
+    "ngram-overlap-leak-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When optimizer model work runs in the user's own agent session, answer each prompt with a fresh subagent given only the prompt text, because the session has seen held-out tasks and inline answers would contaminate the gate.",
+   "quote": "mined tasks and their references, so inline answers would contaminate",
+   "limits": null,
+   "candidates": [
+    "proposer-sees-train-scores-only",
+    "freeze-memory-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Nightly token budget (default 400000) checked before each stage; a started step always finishes, and skipped stages are named in the report rather than silently truncated.",
+   "quote": "# Never truncate silently: say which steps the budget stopped.",
+   "limits": null,
+   "candidates": [
+    "always-loaded-token-budget",
+    "state-budget-standing-each-cycle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Paper headline: the trained skill is best or tied-best in all 52 (model, benchmark, harness) cells and lifts GPT-5.5 no-skill accuracy by +23.5 (direct chat), +24.8 (Codex) and +19.1 (Claude Code).",
+   "quote": "average no-skill accuracy by **+23.5 points in direct chat, +24.8 inside",
+   "limits": "none stated in the repo; details deferred to the paper.",
+   "candidates": [
+    "hill-climbed-skill-beat-gepa-claim",
+    "curated-skills-raised-every-setup"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Epoch-boundary slow update: roll out the same tasks under the previous and current skill, bucket them regressed / persistent-fail / improved / stable, and have an optimizer rewrite a protected guidance block that step edits cannot touch.",
+   "quote": "step-level analyst edits — only the slow update process overwrites it.",
+   "limits": null,
+   "candidates": [
+    "bucket-items-by-transition",
+    "protected-regions-in-evolved-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimizer-side meta skill: a compact memory for the optimizer itself, distilled from adjacent-epoch comparisons and prepended to propose/merge/rank calls, with an instruction to drop it when current evidence contradicts it.",
+   "quote": "- Address the FUTURE OPTIMIZER directly, not the target.",
+   "limits": null,
+   "candidates": [
+    "evolve-the-mutation-instructions",
+    "search-memory-as-tested-factors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Failure-first hierarchical patch merge: merge per-minibatch patches in parallel level by level, failure and success groups separately, then combine with failure edits prioritized; merges carry support counts and fall back to concatenation.",
+   "quote": "3. Final merge: combine both groups with failure priority",
+   "limits": null,
+   "candidates": [
+    "hierarchical-reflection-groups",
+    "embedding-groups-then-model-merges-bullets"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Autonomous learning rate: ask the optimizer only how many proposed edits to apply this step, showing no default budget; clamp the answer to the available count and treat an unparseable reply as zero edits.",
+   "quote": "The prompt intentionally avoids default budgets, candidate budget lists, or",
+   "limits": null,
+   "candidates": [
+    "self-set-budget-under-hard-termination",
+    "annealed-edit-budget"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Authors report that deep-learning tuning intuitions transfer to skill optimization: cosine edit-budget schedules beat constant, moderate budgets (4-16 edits) beat extremes, skills converge in 2-4 epochs, larger rollout batches give diminishing returns.",
+   "quote": "From our experiments, these DL intuitions transfer well:",
+   "limits": "none stated; no data, models, benchmarks or run counts given behind these claims.",
+   "candidates": [
+    "annealed-edit-budget",
+    "size-search-budget-in-proposals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine training tasks from a coding agent's own transcripts without an API: the first substantive prompt is the intent, English approval or disapproval phrases label the outcome, and later prompts are kept as follow-up constraints.",
+   "quote": "# later prompts often carry the corrective detail / real constraints",
+   "limits": null,
+   "candidates": [
+    "distill-then-analyze-own-transcripts",
+    "session-outcome-by-ending-rules",
+    "learn-the-fix-not-the-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard a self-improvement grader against reward hacking: mine a task only when a checkable success criterion exists, make a rubric the primary grader, and flag judges made only of formatting checks since reformatting satisfies them.",
+   "quote": "constrain how an answer is formatted. They are trivially satisfiable by an",
+   "limits": null,
+   "candidates": [
+    "hacks-through-reachable-scorer",
+    "judge-grader-on-anchor-not-downstream",
+    "graded-verdicts-when-judge-is-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split hygiene for nightly learning: stable hash-based splits; val and test only from real tasks; synthetic rephrasings and recalled history only enlarge train; a gate whose val overlaps train stages edits but never certifies them.",
+   "quote": "and ``test`` are drawn ONLY from REAL mined tasks (origin=='real')",
+   "limits": null,
+   "candidates": [
+    "sealed-split-read-once",
+    "reflect-on-train-select-on-val",
+    "fit-on-training-items-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep learned memory inside a marked region of CLAUDE.md or SKILL.md; skip duplicate adds, and report edits that changed nothing as unmatched so a zero-edit night is not mistaken for an idle optimizer.",
+   "quote": "applied nor the gate-rejected set, so a night can report zero edits while",
+   "limits": null,
+   "candidates": [
+    "protected-regions-in-evolved-text",
+    "dedupe-memory-at-write"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-night evidence chain: an append-only JSONL records session, miner exchange, task, split, every replay, scores, reflection, gate arithmetic and staged output; redact strings before length-capping them.",
+   "quote": "# Redact first: truncating a structured secret such as a PEM block",
+   "limits": null,
+   "candidates": [
+    "gate-audit-line-per-call",
+    "append-jsonl-not-rewrite-array"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-proposed config changes are adopted transactionally: proposals and the live baseline are SHA-256 pinned, staging refuses if the live file changed since read, a journal with backups allows rollback (unmeasured).",
+   "quote": "refuses publication if either live bytes or canonical identity changed after",
+   "limits": null,
+   "candidates": [
+    "shadow-then-rollback",
+    "exposure-proof-before-adoption"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paired A/B evaluation: pair outcomes by task id, run McNemar on binary success plus a percentile-bootstrap CI on the delta; with repeated seeds average per task, resample whole tasks and omit McNemar.",
+   "quote": "The kit pairs outcomes by task id, runs McNemar's test on binary successes, and",
+   "limits": null,
+   "candidates": [
+    "significance-in-k-of-n-runs",
+    "sign-flip-over-items",
+    "paired-bootstrap-keep-threshold"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep all LLM-facing prompts in one registry for auditability, with a user override file re-read on modification time so edits apply on the next call of a running cycle.",
+   "quote": "what instructions each agent role receives, per stage.",
+   "limits": null,
+   "candidates": [
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Offline memory consolidation needs a safe update rule: reorganizing memory does not prove it helps, so gate each text change on replayed task performance and stage it for human adoption.",
+   "quote": "and **gates each change on replayed task performance**, so nightly evolution is",
+   "limits": null,
+   "candidates": [
+    "consolidate-into-new-store-version",
+    "wrong-note-stalled-until-checked",
+    "write-provenance-gate"
+   ]
+  }
+ ]
+}

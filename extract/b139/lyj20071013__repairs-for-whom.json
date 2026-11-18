@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/lyj20071013__repairs-for-whom.md",
+ "in_scope": true,
+ "summary": "Paper code and data measuring value lost when repairs for failed LLM agent trajectories are selected by evaluators other than the deployed executor, on gridworld, ALFWorld and WebShop.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Verify a candidate fix for a failed agent run with the same executor (weights, prompt protocol, decoding, invalid-action rules) that will run it; substitute evaluators pick repairs that cost the deployed agent value.",
+   "quote": "Which repair is best depends on who executes it. Evaluators that substitute for the deployed executor---greedy replay, environment oracles, LLM judges, and stronger models---choose repairs that cost the deployed agent real value.",
+   "limits": null,
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "select-changes-with-the-deployed-agent",
+    "running-beats-reading-the-log",
+    "verify-top-memory-or-inject-nothing",
+    "decode-then-keyword-then-regex"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Versus selecting repairs with the deployed agent's own rollouts, greedy replay loses 0.13 (ALFWorld) and 0.06 (WebShop); selecting with Qwen2.5-14B rollouts for a Qwen2.5-7B agent loses 0.25 and 0.07.",
+   "quote": "greedy replay loses 0.13 in expected net success gain in ALFWorld and 0.06 in net reward in WebShop, relative to selection with the deployed agent's own rollouts.",
+   "limits": "two deployed agents, three text environments, single-step repairs within fixed candidate sets; 60 failed trajectories per pool; 90% intervals, Holm-corrected pre-specified tests; analysis plan not an independently timestamped preregistration.",
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "executors-disagree-on-best-repair",
+    "select-changes-with-the-deployed-agent",
+    "candidate-set-is-the-bottleneck",
+    "running-beats-reading-the-log"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More rollouts of a mismatched executor close the gap slowly: twenty 14B rollouts reach 0.63, equal to one deployed-agent rollout, below five deployed rollouts (0.82), at 31--39 times the GPU time.",
+   "quote": "On the same A800 GPU, twenty 14B rollouts per candidate cost 31--39 times the GPU time of that one-rollout selection",
+   "limits": "unscreened 7B ALFWorld pool; budget curves differ from primary analysis by at most 0.005 due to different cross-fitting random streams.",
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "executors-disagree-on-best-repair",
+    "priciest-rarely-on-frontier",
+    "off-topic-text-hurts",
+    "candidate-set-is-the-bottleneck"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Published repair acceptance rules (2-of-3 replays, single-replay flip) lose 0.23--0.43 even on the deployed agent's rollouts; an LLM judge reading the log loses 0.53 in ALFWorld, the deployed model as judge 0.74.",
+   "quote": "do not rank the interventions they accept, and many accepted repairs succeeded by chance (losses 0.23--0.43)",
+   "limits": "screened pools (34 gridworld, 30 ALFWorld trajectories) that condition on failures where some single-step repair helps; bias-corrected 90% intervals.",
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "select-changes-with-the-deployed-agent",
+    "candidate-set-is-the-bottleneck",
+    "running-beats-reading-the-log",
+    "append-jsonl-not-rewrite-array"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repair-location labels depend on the scoring executor: 14B rollouts agree with the deployed agent's best repair position in 32% of ALFWorld trajectories vs 62% between halves of the deployed agent's own rollouts.",
+   "quote": "In ALFWorld, the position chosen by the 14B model's rollouts agrees with the deployed agent's in 32\\% [26, 38] of trajectories",
+   "limits": "exploratory; screened pools; 17 selection methods; method rankings correlate at Kendall tau 0.51.",
+   "candidates": [
+    "executors-disagree-on-best-repair",
+    "substitute-evaluators-pick-worse-repairs",
+    "oracle-invariants",
+    "candidate-set-is-the-bottleneck",
+    "select-changes-with-the-deployed-agent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Screening repair candidates with a privileged planner signal, then spending deployed-agent rollouts only on survivors, came within 0.009 of full selection using 19% of rollouts in ALFWorld but failed in WebShop.",
+   "quote": "ten rollouts per survivor come within 0.009 [0.004, 0.014] of matched selection on screened ALFWorld with 19\\% of its rollouts",
+   "limits": "screen was motivated by an ALFWorld observation; in WebShop the privileged action is best in only 29% / 20% of trajectories and the screen loses 0.26 on the Llama pool; cost counts deployed rollouts only.",
+   "candidates": [
+    "substitute-evaluators-pick-worse-repairs",
+    "candidate-set-is-the-bottleneck",
+    "one-raw-trajectory-most-gain",
+    "agent-passes-often-carry-no-bug-signal",
+    "selected-tests-passed-full-suite-failed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM proposing two fixes from a failed log, verified by 3 deployed-agent replays, gains 0.32 vs 0.22 unverified; the candidate set is the bottleneck, as the better proposal in hindsight is worth only 0.37.",
+   "quote": "The pipeline's gap lies mostly in its candidates: the better of its two proposals in hindsight is worth only 0.37",
+   "limits": "exploratory follow-up; 60 unscreened failed 7B logs; one proposer model; planner-action split is post hoc.",
+   "candidates": [
+    "candidate-set-is-the-bottleneck",
+    "substitute-evaluators-pick-worse-repairs",
+    "running-beats-reading-the-log",
+    "hindsight-oracle-suite",
+    "agent-perf-review-good-leads-bad-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-fitted selector evaluation: split deployed rollouts into two folds; the selector sees only the selection fold within budget and is scored on the other, with matched selection as reference and a positive control.",
+   "quote": "Only the selection outcomes reach the plugin. No held-out values or metadata.",
+   "limits": null,
+   "candidates": [
+    "positive-control-vs-random",
+    "fold-check-before-keeping",
+    "candidate-set-is-the-bottleneck",
+    "label-router-with-cheapest-passing-action",
+    "selection-view-eligibility"
+   ]
+  }
+ ]
+}

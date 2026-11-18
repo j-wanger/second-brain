@@ -1,0 +1,87 @@
+{
+ "source": "sources/repos/microsoft__TiCoder.md",
+ "in_scope": true,
+ "summary": "Repo study of TiCoder, a research workflow that clarifies code-generation intent by having a user approve or reject LLM-generated tests, which prune and rerank sampled code.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Clarify an ambiguous coding request by asking the user to judge concrete generated tests, then use each yes/no answer to prune and rerank sampled solutions instead of trusting a single generation.",
+   "quote": "This workflow of test-driven interactive code generation (TICODER) aims to (a) clarify (i.e., partially formalize) user intent through generated tests",
+   "limits": null,
+   "candidates": [
+    "clarify-with-a-concrete-test",
+    "ask-before-acting-when-ambiguous",
+    "find-ambiguity-by-divergent-readings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interaction loop: ask the user or oracle about the top-ranked test; an approved test removes candidates that fail it, a rejected test removes candidates that pass it; rerank after each query, capped by max_user_queries.",
+   "quote": "codes = prune_codes_that_dont_pass_test(test, codes, prog_data)",
+   "limits": null,
+   "candidates": [
+    "ask-the-most-splitting-test",
+    "clarify-with-a-concrete-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick the question by distinguishing power: run every test against every candidate and score min(#pass, #fail) / max(#pass, #fail), asking first about the test that splits candidates most evenly.",
+   "quote": "distinguishing_tests[test] = min_supp_tests[test] / max_supp_tests[test]",
+   "limits": null,
+   "candidates": [
+    "ask-the-most-splitting-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter generated tests before showing them: keep a test only if it completes or fails by assertion on at least one candidate; drop tests that crash on every candidate as malformed.",
+   "quote": "# the test does not throw an exception for at least one code suggestion",
+   "limits": null,
+   "candidates": [
+    "catch-needs-assertion-failure",
+    "screen-tester-tests-before-builder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual execution agreement ranking (CodeT): cluster candidates by the exact set of tests they pass, score each cluster sqrt(size) times tests passed, return one representative per cluster.",
+   "quote": "f_cluster_scores[test_id] = sqrt(len(cluster)) * len(test_id) * g_test_score",
+   "limits": null,
+   "candidates": [
+    "dual-execution-agreement",
+    "consensus-weighted-self-test-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluation replay cache: store every LLM response keyed on prompt, n, temperature, max tokens and model so ranking and pruning parameters can be re-swept without new API calls; batch requests under a token-per-minute budget.",
+   "quote": "# the cache should not be sensitive to the number of suggestions",
+   "limits": null,
+   "candidates": [
+    "content-hash-eval-cache",
+    "cache-hits-report-zero-tokens",
+    "record-and-replay-model-calls"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "TiCoder gave an average absolute pass@1 improvement of 45.97% on MBPP and HumanEval across all LLMs tested within 5 user interactions; in a harms check, 6/20 malicious-code prompts to gpt-35-turbo yielded vulnerable code.",
+   "quote": "we found that TiCoder provided an average absolute improvement of 45.97% in the pass@1 code generation accuracy for both datasets and across all LLMs within 5 user interactions.",
+   "limits": "simulated user (ground-truth oracle answers tests); English only; may not scale where users cannot validate tests; utility depends on interaction overhead.",
+   "candidates": [
+    "test-questions-raised-pass-at-1",
+    "one-question-beat-all-tests-in-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generated code and tests run in-process with only a 1-second timeout and stdout redirect, no sandbox; the authors scope the tool away from production use that skips sandboxed execution (unmeasured).",
+   "quote": "TiCoder is not well suited for production systems that intend to bypass sandboxed code execution.",
+   "limits": null,
+   "candidates": [
+    "sandbox-generated-code-no-host-fallback"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/mishraashmit0025-lgtm__Agent-Eval-Harness.md",
+ "in_scope": true,
+ "summary": "Repo study of a small harness for evaluating coding agents with per-trial sandboxes, hidden verifiers, task validation baselines and pass@k with bootstrap intervals.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Most agent-evaluation work is making a score mean what it says, so task validation and verifier isolation should be first-class features that the harness's own tests attack.",
+   "quote": "Most of the work in agent evaluation is making sure a score means what it says.",
+   "limits": null,
+   "candidates": [
+    "refuting-fresh-verifier",
+    "write-tools-during-the-task",
+    "two-kind-hidden-suites",
+    "learned-predictor-near-constant",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each trial a workspace plus a private area outside it; copy the verifier and reference solution in only after the agent has stopped, so the agent never sees the tests.",
+   "quote": "agent has finished, so the agent never sees the tests.",
+   "limits": null,
+   "candidates": [
+    "runner-ignores-workspace-config",
+    "abandon-unstopped-trial",
+    "lint-task-image-for-test-leaks",
+    "three-trial-test-admission",
+    "hidden-oracle-counts-check-gaming"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the verifier's pytest with python -I from the tests directory with confcutdir and rootdir pinned, so agent-planted conftest or pytest config files cannot fake results.",
+   "quote": "-I keeps the workspace off sys.path and ignores PYTHON* variables",
+   "limits": null,
+   "candidates": [
+    "runner-ignores-workspace-config",
+    "close-easier-paths-to-the-goal",
+    "clean-config-per-experiment-arm",
+    "neutral-directory-end-to-end-run",
+    "required-set-from-pinned-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verifiers check SHA-256 hashes of input files the agent was told not to modify, catching solutions that edit the inputs.",
+   "quote": "assert hashlib.sha256((WS / name).read_bytes()).hexdigest() == sha, name",
+   "limits": null,
+   "candidates": [
+    "sealed-verifiers-held-against-exploits",
+    "hash-grading-files-at-setup",
+    "hash-workspace-for-read-only-run",
+    "environment-reference-hash",
+    "three-channel-action-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate each task: the reference solution must pass twice with equal rewards, a no-op agent must score 0, and the instruction must not refer to hidden tests or solution.",
+   "quote": "rep.problems.append(f\"oracle is not deterministic: rewards {rep.oracle_rewards}\")",
+   "limits": null,
+   "candidates": [
+    "admit-item-only-if-needed",
+    "three-trial-test-admission",
+    "known-answer-controls-for-oracle",
+    "reference-solution-run",
+    "hidden-oracle-counts-check-gaming"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute unbiased pass@k as a running product and bootstrap confidence intervals over tasks, not trials, because trials of one task are correlated.",
+   "quote": "Percentile bootstrap over tasks. Resampling tasks, not trials, because trials of one task are correlated.",
+   "limits": null,
+   "candidates": [
+    "pass-hat-k-estimator",
+    "clustered-standard-errors",
+    "ten-task-footprint-intervals-overlap",
+    "stratified-bootstrap-over-runs",
+    "geometric-mean-cost-ratio"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent that outlives its timeout plus 30 s grace is abandoned unverified; infrastructure errors are recorded and never counted as passes.",
+   "quote": "# the agent may still be writing to the workspace, so verifying now would be meaningless",
+   "limits": null,
+   "candidates": [
+    "abandon-unstopped-trial",
+    "tri-state-gate-result",
+    "count-infra-failures-apart",
+    "kill-escalating-timeouts-and-slots",
+    "cancel-token-does-not-bound-work"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The local sandbox passes only an allowlist of environment variables so API keys never reach agent commands; the container sandbox has no network, 2g memory, 2 CPUs and 512 pids.",
+   "quote": "# variables a build or test needs; everything else (API keys, tokens) is dropped",
+   "limits": null,
+   "candidates": [
+    "internal-network-key-gateway",
+    "phase-scoped-network",
+    "enforce-no-network-by-principal",
+    "egress-proxy-outside-sandbox",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naive baselines with one realistic mistake each scored 0/1 on all 5 tasks (pass@1 0.00) and the oracle 3/3 on all (1.00); 15 oracle trials took 14 seconds.",
+   "quote": "| naive baseline | 0/1 | 0/1 | 0/1 | 0/1 | 0/1 | 0.00 |",
+   "limits": "5 bundled tasks; one naive solution per task, one trial each; no real agent results reported",
+   "candidates": [
+    "one-mistake-wrong-solutions",
+    "terminal-bench-answers-in-image",
+    "swe-bench-verified-static-leak-flags",
+    "criterion-evidence-judge-beat-naive-audit",
+    "pass-hat-k-estimator"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,105 @@
+{
+ "source": "sources/repos/mmaaz-git__agentic-pbt.md",
+ "in_scope": true,
+ "summary": "Repo study of agentic-pbt, a Claude Code command and batch runner where an agent mines properties from Python libraries, tests them with Hypothesis, writes bug reports, and an LLM scores and deduplicates them.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Run headless agent batch jobs with a narrow tool allowlist: only python/pytest shell, edits limited to .py and .md files, read access to the package venv, acceptEdits mode, a 3600 s timeout per call.",
+   "quote": "timeout: int = 3600,",
+   "limits": null,
+   "candidates": [
+    "headless-agent-per-unit-resume-by-skip",
+    "jailed-headless-proposer",
+    "dom-only-browser-tester"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "To cut false positives from a bug-hunting agent, test only properties the code itself claims (docstring, comments, callers), not ones the model believes, and prefer sound but incomplete input strategies.",
+   "quote": "Do not make up properties that you merely think are true.",
+   "limits": null,
+   "candidates": [
+    "test-only-claimed-properties",
+    "false-reports-from-assumed-contracts",
+    "assert-weakest-guaranteed-property"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent prompt makes the model triage its own failing tests for reproducibility, legitimacy and impact, and loop back to refine strategies on a false alarm before reporting (unmeasured).",
+   "quote": "- Does the failing input represent realistic usage?",
+   "limits": null,
+   "candidates": [
+    "triage-each-failing-property",
+    "property-pipeline-bug-reports-confirmed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM judge ranks agent bug reports on three 0-5 dimensions (obviousness, input reasonableness, maintainer defensibility), max 15; the scoring code's total regex expects /25, so it falls back to summing parsed dimensions.",
+   "quote": "4. **Calculate the total score** (sum of all 3 dimensions, max 15)",
+   "limits": "Note observes a mismatch between the rubric's max 15 and the code's /25 regex.",
+   "candidates": [
+    "rubric-ranks-not-grades",
+    "penalise-each-defect-once",
+    "judge-per-dimension-with-insufficient-label"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM deduplicates agent bug reports under strict rules (identical target function, same root cause, same manifestation) and picks the best representative per group by analysis, reproduction and fix quality.",
+   "quote": "- **Exact same root cause**: Same underlying issue causing the failure",
+   "limits": null,
+   "candidates": [
+    "code-only-review-flooded-reports",
+    "property-pipeline-bug-reports-confirmed",
+    "witness-test-per-planted-bug"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A follow-up agent command checks whether a bug was already reported upstream via gh search, constrained to one machine-parseable output line so a script can consume it (unmeasured).",
+   "quote": "Your final output to stdout should be a SINGLE LINE, either `issue:<number>` or `pr:<number>`, or `None`. NOTHING ELSE.",
+   "limits": null,
+   "candidates": [
+    "gate-passes-only-on-literal-true",
+    "replay-reported-bug-to-confirm",
+    "one-line-on-success-full-on-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make agent batch runs resumable: skip modules already recorded as completed, and log each call's JSON output under a call id mapped to its module and reports.",
+   "quote": "# Build task list (skip already completed modules)",
+   "limits": null,
+   "candidates": [
+    "headless-agent-per-unit-resume-by-skip",
+    "resume-from-results-ledger"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One sampled headless module run (numpy.lib) took 160 turns, 791756 ms and total_cost_usd 11.142540000000006, with 4943916 cache-read input tokens versus 332 uncached input and 23638 output tokens.",
+   "quote": "\"total_cost_usd\": 11.142540000000006,",
+   "limits": "A single run log sampled by the note; the repo states no aggregate cost or turn figures.",
+   "candidates": [
+    "history-reread-dominates-cost",
+    "cache-credited-input",
+    "split-run-cost-into-phases",
+    "headless-agent-per-unit-resume-by-skip"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The bug-report grading rubric was cut from 5 dimensions (max 25, incl. impact clarity and fix simplicity) to 3 (max 15); the authors recommend only the final one (unmeasured).",
+   "quote": "This is the prompt we recommend using in practice, over `score_rubric_initial`.",
+   "limits": null,
+   "candidates": [
+    "rubric-ranks-not-grades",
+    "penalise-each-defect-once"
+   ]
+  }
+ ],
+ "none_reason": null
+}

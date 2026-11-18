@@ -1,0 +1,109 @@
+{
+ "source": "sources/repos/microsoft__TokenEconomizer.md",
+ "in_scope": true,
+ "summary": "Repo study of TokenEconomizer, a hook-based plugin that cuts coding-agent cost by learning repository facts, pruning unused tools, and guarding failure loops across sessions.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Cut a black-box agent's cost by learning across sessions in the same repository and acting through what the agent already reads: repeated cost comes from rediscovered facts, unused tool schemas resent every turn, and repeated failing loops.",
+   "quote": "so much of that cost repeats: the same facts",
+   "limits": null,
+   "candidates": [
+    "controller-cut-cost-held-pass",
+    "idle-tool-schemas-cost-kilobytes-per-turn",
+    "learn-the-fix-not-the-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 277 SWE-Bench tasks from six repositories, mean cost fell 18.4–30.9% across five agent–model combinations, cheaper in all 30 repository-combination cells, Pass@1 up in 4 of 5; per cell 5–40%, Web-Bench 16–21% lower.",
+   "quote": "The paper ran five agent–model combinations on the same 277 SWE-Bench tasks from six repositories.",
+   "limits": "seeds 0, 1 and 2 per lane; Pass@1 fell in one combination; the plugin differs from the experimental setting; security benchmarks not graded.",
+   "candidates": [
+    "controller-cut-cost-held-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Learned-fact lifecycle: inject a fact only after 3 confirmations on tasks editing different files; contradictions weigh 5x with recency decay 0.8; high-stakes facts retire on one contradiction; require a 40% firing rate over at least 4 tasks.",
+   "quote": "A fact is a CANDIDATE until it is confirmed on K_PROMOTE tasks -- tasks that edited different",
+   "limits": null,
+   "candidates": [
+    "fact-lifecycle-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evidence-based tool pruning: deny a tool unused over 10 prompts across at least 2 sessions, or over 5 sessions, through the agent's own settings, written only after 60 idle minutes so a resumed conversation does not rewrite its prompt cache.",
+   "quote": "re-writes its whole history to the prompt cache -- hence the wait.",
+   "limits": null,
+   "candidates": [
+    "prune-unused-tools-with-reaudit",
+    "keep-cache-warm-across-idle",
+    "stable-prefix-for-cache"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying 61 recorded Claude Code sessions (12 projects, 893 prompts), pruning after 10 unused prompts in any one session made 7 wrong prunes; requiring 2+ sessions or 5 sessions made 1 while still leaving out 512 tools.",
+   "quote": "Ten prompts in one session pruned tools the next session needed (`ListAgents`,",
+   "limits": "one machine's recorded sessions; one tool catalog; Claude Code only.",
+   "candidates": [
+    "prune-unused-tools-with-reaudit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-tier loop guard: a free rule gate decides whether a turn merits a paid LLM judge; the judge aborts only at confidence >= 0.7; a hard backstop at 2.5x the p90 resolved-turn envelope fires regardless of the judge.",
+   "quote": "\"judge_confidence\": 0.7,  # LLM trace-judge must be >=this confident to drive an abort",
+   "limits": null,
+   "candidates": [
+    "turn-budget-from-successes",
+    "judgment-only-narrows-the-guard",
+    "two-model-loop-confirmation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replayed through the loop guard, recorded SWE-bench turns ended well in 85.6% (Claude Code, 13,312 sessions), 84.5% (Copilot, 6,710) and 87.8% (Codex, 2,653), and the judge's gate opened in only 18.1%, 15.8% and 5.8%.",
+   "quote": "the judge's gate opens in 18.1%, 15.8% and 5.8% of them.",
+   "limits": "replay of recorded benchmark sessions, not live use; whether a redirect changes a looping model's course is not established; a turn with no recognised verification counts as ended green.",
+   "candidates": [
+    "replayed-guard-over-recorded-calls",
+    "run-health-rates-beside-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In interactive use a loop guard redirects the agent with a mid-turn note and then only tells the person how to stop; it never kills the turn, unlike the autonomous benchmark arm (unmeasured).",
+   "quote": "the plugin never stops a turn, and `loopguard: stop` is read as `nudge`",
+   "limits": null,
+   "candidates": [
+    "block-reason-names-the-way-out",
+    "limits-outside-the-agent"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure agent cost as billed: most session tokens are cached re-reads, so compute cost with cache pricing and charge the optimizer's own model calls to the same ledger.",
+   "quote": "Cost is in cache-aware effective tokens and includes the arm's own model",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "cache-was-most-of-the-bill",
+    "cache-credited-input",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hooks that inject context or guards into an agent fail open: any exception yields an empty no-change output and a logged traceback, and no hook waits on a model call.",
+   "quote": "Every hook fails open: any error becomes an empty output (no change) and a traceback in",
+   "limits": null,
+   "candidates": [
+    "critic-hook-fails-open",
+    "guard-survives-runtime-change"
+   ]
+  }
+ ]
+}

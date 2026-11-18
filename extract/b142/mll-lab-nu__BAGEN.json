@@ -1,0 +1,52 @@
+{
+ "source": "sources/repos/mll-lab-nu__BAGEN.md",
+ "in_scope": true,
+ "summary": "Repo study of BAGEN, a benchmark and SFT/GRPO pipeline training agents to estimate from rollout prefixes whether a task can finish within its token budget and how much more it needs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A budget-aware agent treats its token, money or time budget as a control signal: mid-task it predicts upper and lower bounds on remaining cost and alerts when it is unlikely to finish.",
+   "quote": "money, or time) as an active control signal, not as a cost measured only after",
+   "limits": null,
+   "candidates": [
+    "agents-optimistic-about-own-budget",
+    "state-budget-standing-each-cycle",
+    "forecast-then-admit-budget",
+    "budget-estimator-training-transferred-poorly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build budget-estimation probes from finished rollouts at turn 0 and every N turns; ground truth is tokens actually spent afterwards, labelled impossible when the rollout failed or total tokens exceed the cap.",
+   "quote": "if (not task_success) or (not budget_ok):",
+   "limits": null,
+   "candidates": [
+    "agents-optimistic-about-own-budget",
+    "budget-estimator-training-transferred-poorly",
+    "trained-stop-monitor-beat-step-count"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward interval budget estimates with zero unless the interval covers the true remaining tokens, then 1 - width/actual weighted 1.8; a correct impossible call earns 0.2 and scalar answers earn nothing.",
+   "quote": "covered:  accuracy = max(0, 1 - width/actual)    -> accuracy * POSSIBLE_WEIGHT",
+   "limits": null,
+   "candidates": [
+    "budget-estimator-training-transferred-poorly",
+    "agents-optimistic-about-own-budget",
+    "target-low-nonzero-solve-rate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The estimation prompt supplies per-turn token usage so far and tells the model to put the can-finish judgment ahead of interval tightness (unmeasured).",
+   "quote": "4. Prioritize the can-finish judgment over interval tightness.",
+   "limits": null,
+   "candidates": [
+    "agents-optimistic-about-own-budget",
+    "state-budget-standing-each-cycle"
+   ]
+  }
+ ],
+ "none_reason": null
+}

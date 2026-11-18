@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/metauto-ai__HGM.md",
+ "in_scope": true,
+ "summary": "Repo study note on the Huxley-Godel Machine, a self-improving coding-agent tree search that decides which self-modifications to expand and evaluate; reports no numbers itself.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Choose which agent to self-modify by Thompson sampling over a Beta posterior built from evaluation outcomes of the node plus all its descendants (clade), not the node's own score.",
+   "quote": "alphas = [1 + np.sum(de) for de in evals]",
+   "limits": null,
+   "candidates": [
+    "weight-parents-by-descendants",
+    "thompson-parent-from-pooled-clade",
+    "lineage-estimate-tracked-descendant-quality",
+    "thompson-pick-who-gets-next-eval-task",
+    "anneal-thompson-toward-greedy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Interleave expanding new child agents with evaluating sampled agents on one more task; expand only while task-evals^alpha exceeds node count (alpha 0.6, budget 800 task evals).",
+   "quote": "alpha: 0.6",
+   "limits": null,
+   "candidates": [
+    "size-search-budget-in-proposals",
+    "flat-curve-is-not-convergence",
+    "llm-query-expansion-cut-recall",
+    "scaffold-self-improvement-varies-by-task",
+    "fixed-judge-saturated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-improvement starts with an LLM diagnosing the agent's own code, a failed run log, the hidden test patch and test results, proposing ONE general improvement as an issue for the agent to implement on itself.",
+   "quote": "Your task is to identify ONE detailed plan that would improve the agent's coding ability.",
+   "limits": null,
+   "candidates": [
+    "general-rule-reflection-prompt",
+    "diagnosis-beats-random-requests",
+    "constraint-share-rose-as-rate-fell",
+    "matched-frozen-agent-baseline",
+    "learner-cannot-loosen-own-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sometimes target a systemic failure class for self-improvement instead of one failed task: empty patches (if at least 0.1 of tasks, probability 0.25), stochasticity (0.25), or context overflow.",
+   "quote": "if len(empty_ids) >= 0.1 * num_total_ids and random.random() < 0.25:",
+   "limits": null,
+   "candidates": [
+    "target-named-failure-classes",
+    "diagnosis-beats-random-requests",
+    "paired-peer-transcripts-for-reflector",
+    "self-improvement-gain-tracks-base-model",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evolved coding agent makes up to 3 attempts from a reset base commit, scores each patch by regression-test pass rate, and breaks ties with an LLM judge reading diffs and test reports.",
+   "quote": "Use LLM as a tiebreaker to choose the best code diff.",
+   "limits": null,
+   "candidates": [
+    "feedback-raises-gaming",
+    "three-valued-outcome-from-attempts",
+    "rerun-failures-at-higher-effort-half-cost",
+    "cap-skipped-generated-inputs",
+    "selector-recall-excludes-fallbacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each self-modification in a fresh Docker container under a hard timeout (3600 s); discard a child with missing or empty patch as failed.",
+   "quote": "self_improve_timeout: 3600  # 1 hour",
+   "limits": null,
+   "candidates": [
+    "sandbox-provisioned-per-tool-call",
+    "rerun-in-fresh-container-flake-check",
+    "stop-check-scoped-and-timed",
+    "sandbox-daemon-kept-captured-socket",
+    "validity-gate-before-scoring"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Self-modification guidance: let the model choose tools rather than forcing tool use in the flow, give niche tools explicit prompt instructions, and return raw errors rather than parsing them (unmeasured).",
+   "quote": "- **DO NOT create parsing errors tools or functions, collecting raw error messages and letting the agent analyze them will be more efficient.**",
+   "limits": null,
+   "candidates": [
+    "compact-failure-packet-for-model",
+    "exit-code-precedence-over-parsed-results",
+    "forked-review-agent",
+    "agent-writes-programs-over-tools",
+    "learn-the-context-policy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

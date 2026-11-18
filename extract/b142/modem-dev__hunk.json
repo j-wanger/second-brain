@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/modem-dev__hunk.md",
+ "in_scope": true,
+ "summary": "Repo study of Hunk, a terminal diff viewer where coding agents drive a live review window through a session CLI to navigate, highlight and leave inline notes for a human.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Render the agent skill file from the typed CLI command specs and error table; a CI test fails when the checked-in SKILL.md drifts from the renderer.",
+   "quote": "`skillDocument.test.ts` fails CI when the checked-in file drifts from this renderer.",
+   "limits": null,
+   "candidates": [
+    "generate-agent-docs-from-command-spec",
+    "generate-host-adapters-from-neutral-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Install the skill as a pointer stub that tells the agent to load version-matched instructions from the installed binary, so copied skills cannot go stale.",
+   "quote": "This file is a pointer. The instructions live in the installed `hunk` CLI so they always match its version.",
+   "limits": null,
+   "candidates": [
+    "binary-serves-version-matched-skill",
+    "installed-skill-matches-bundled"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review query returns file and hunk structure by default and strips raw patch text unless the agent asks for it, keeping diffs out of agent context until needed.",
+   "quote": "/** Serialize one review-export file while keeping raw patch text opt-in for callers. */",
+   "limits": null,
+   "candidates": [
+    "diff-structure-first-patch-on-request",
+    "structure-tool-returns-id-tree"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Plan an agent's batch of comments against one state snapshot and either fail before publishing or commit the whole batch, so a rejected batch leaves no partial change.",
+   "quote": "or produces the whole batch, so a rejected intent leaves no partial change behind.",
+   "limits": null,
+   "candidates": [
+    "validated-all-or-nothing-edits",
+    "parallel-proposals-one-snapshot-one-reducer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent and human annotations are separate classes: agent notes start hidden until the user opts in, and agents cannot create or edit human notes (unmeasured).",
+   "quote": "Agents can remove or bulk-clear human notes for cleanup, but cannot create or edit them through the session CLI.",
+   "limits": null,
+   "candidates": [
+    "agents-cannot-author-human-notes",
+    "human-intent-apart-from-rebuildable-index"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent's role in review is to narrate for a human: steer the view to what matters and comment selectively on what the human would not spot (unmeasured).",
+   "quote": "Your role is to narrate: steer the user's view to what matters and leave comments that explain what they're looking at.",
+   "limits": null,
+   "candidates": [
+    "score-reviewer-by-human-response",
+    "diff-only-review-misses-outside-knowledge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pair every agent-facing error with a remedy in one table; a version-mismatch error returns structured facts and a recommendedAction under --json, and the remedy tells the agent to ask the user before restarting the daemon.",
+   "quote": "Structured facts behind `daemon-build-mismatch`, returned verbatim under `--json` so an agent",
+   "limits": null,
+   "candidates": [
+    "typed-exit-codes-mapped-to-recovery",
+    "failure-classes-carry-retryable-flag",
+    "snapshot-before-destructive-action",
+    "consent-names-the-dangerous-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Teach agents a markup format with an on-demand guide kept terse because each read costs tokens; a test renders every guide snippet, a preview command renders at live width, and bad markup degrades with render notes.",
+   "quote": "// It is loaded on demand (never embedded in a prompt), but agents pay its",
+   "limits": null,
+   "candidates": [
+    "disclosure-savings-grow-with-library",
+    "tool-descriptions-on-demand-cut-tokens",
+    "generate-agent-docs-from-command-spec"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag every review action on the wire with an actor kind (terminal, browser or agent) before any policy reads it, so later attribution and selection policy change behaviour rather than the schema.",
+   "quote": "answer needs a field before it needs a policy",
+   "limits": null,
+   "candidates": [
+    "agents-cannot-author-human-notes",
+    "canonicalize-input-before-all-policies"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A plugin API is designed with coding agents as its main authors, shipping an authoring skill that maps touchpoints and points to sources of truth rather than giving a recipe (unmeasured).",
+   "quote": "This skill is a map of the touchpoints, not a recipe.",
+   "limits": null,
+   "candidates": [
+    "inject-context-by-launch-extension",
+    "explore-agents-write-reference-skill"
+   ]
+  }
+ ],
+ "none_reason": null
+}

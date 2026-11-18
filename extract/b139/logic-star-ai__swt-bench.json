@@ -1,0 +1,137 @@
+{
+ "source": "sources/repos/logic-star-ai__swt-bench.md",
+ "in_scope": true,
+ "summary": "SWT-Bench repo study: benchmark and Docker harness grading agent-written reproducing tests by fail-before/pass-after execution against gold fixes.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Grade a generated test by differential execution: run before and after the gold fix; require new fail-to-pass tests beyond the existing suite and no new pass-to-fail or fail-to-fail tests.",
+   "quote": "Successful patches add a pass-to-fail test without causing existing tests to fail.",
+   "limits": null,
+   "candidates": [
+    "six-run-baseline-subtraction",
+    "run-only-agent-added-tests",
+    "no-new-fail-to-fail",
+    "execution-validated-task",
+    "drop-tasks-unstable-over-reruns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each prediction in 6 configurations (predicted, gold and no added tests, each before and after the gold code patch) so the agent's tests are compared against both a gold reference and the bare suite.",
+   "quote": "\"gold_pre\", \"gold_post\", \"base_pre\", \"base_post\"]",
+   "limits": null,
+   "candidates": [
+    "six-run-baseline-subtraction",
+    "four-cell-test-outcomes",
+    "run-only-agent-added-tests",
+    "gold-tests-carry-non-discriminating",
+    "drop-items-reference-tests-miss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Secondary metric coverage delta: share of executable lines changed by the gold patch that generated tests newly cover beyond the existing suite, traced only over changed files.",
+   "quote": "report_map[instance_id][\"coverage_delta_pred\"] = n_coverage_delta_pred / n_executable_lines",
+   "limits": null,
+   "candidates": [
+    "diff-coverage",
+    "overfit-patches-less-covered",
+    "minimise-patch-by-removal",
+    "split-survivors-by-reach",
+    "resolved-patches-touch-other-functions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cheaper reproduction-script mode scores a standalone script only by its exit code (zero pass, nonzero fail) without running the test suite.",
+   "quote": "status = TestStatus.PASSED.value if exit_code[0] == \"0\" else TestStatus.FAILED.value",
+   "limits": null,
+   "candidates": [
+    "zero-count-tokens-before-classifying",
+    "refuse-pass-without-run-evidence",
+    "discrimination-gates-coverage-score",
+    "four-cell-test-outcomes",
+    "reward-counts-word-in-stdout"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Drop flaky or broken benchmark instances: keep only those the gold solution resolves in every one of 5 repeated validation runs.",
+   "quote": "resolved_instances &= {instance_id for instance_id, report in reports.items() if report[\"resolved\"] and no_error_filter(report)}",
+   "limits": null,
+   "candidates": [
+    "known-answer-controls-for-oracle",
+    "refined-passes-mostly-overfit",
+    "code-tool-penalty-from-failing-runs",
+    "drop-events-replay-cannot-reproduce",
+    "keep-problems-few-models-solve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contamination check: build a seeded subset with equal numbers of instances created before and after a model training cutoff, and compare performance across it.",
+   "quote": "Creates a subset of the SWE-bench with a balanced number of instances before and after a cutoff date.",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "post-cutoff-scores-dropped",
+    "dated-items-cumulative-releases",
+    "private-or-post-cutoff-tasks",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Giving an agent (OpenHands, Claude Sonnet 3.5) a CI environment setup raised test-generation success from 22.8 to 28.3 and coverage increase from 43.6 to 52.4 on SWT-Bench Lite.",
+   "quote": "lite,,OpenHands,\"Cl. Sonnet 3.5, CI setup\",28.3,52.4,2025-02-18,unittest",
+   "limits": "leaderboard rows, one run per entry, no trials or seeds stated; unittest and reproduction modes are different tasks and not directly comparable; Lite has 276 instances.",
+   "candidates": [
+    "pdb-tool-raised-strong-models",
+    "own-prior-tests-raise-retry",
+    "branched-harness-search-held-out-gains",
+    "cost-per-kill-complete-test-spread",
+    "test-feedback-raised-pass-at-high-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Even gold reference tests cover only 71.84 / 69.12 / 65.13 coverage delta of changed lines on Lite, Verified and Full, so perfect tests do not cover all changed lines.",
+   "quote": "P->P (Gold)",
+   "limits": "gold reference runs only; README states Applicability, Success Rate, F->X and F->P are 100% each for gold.",
+   "candidates": [
+    "benchmark-graders-faulty",
+    "coverage-blind-to-correctness",
+    "resolved-patches-touch-other-functions",
+    "log-parser-errors-hid-wrong-patches",
+    "drop-items-reference-tests-miss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Before grading an agent's output, strip its side effects: discard stale top-level reproduction scripts and edits to dependency/setup files that conflict with repeated evaluation.",
+   "quote": "For our evaluation of OpenHands, we automatically discard all top-level files to remove stale reproduction scripts generated by the agent.",
+   "limits": null,
+   "candidates": [
+    "offline-dependency-closure",
+    "simplify-traces-before-reflection",
+    "replay-claim-then-strip",
+    "flag-files-outside-target-paths",
+    "grader-owns-the-tests"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Test-writing prompt uses a custom function-level diff format (rewrite/insert, approximate line numbers, EOF/BOF) instead of unified diffs, and forbids fixing the issue itself.",
+   "quote": "Make sure to implement only test cases and don't try to fix the issue itself.",
+   "limits": null,
+   "candidates": [
+    "edit-format-raised-patch-apply",
+    "flexible-patching-cut-edit-errors",
+    "unified-diff-cut-lazy-comments",
+    "inline-findings-at-their-lines",
+    "search-replace-beat-unified-diff"
+   ]
+  }
+ ]
+}

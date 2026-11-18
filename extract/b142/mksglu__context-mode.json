@@ -1,0 +1,190 @@
+{
+ "source": "sources/repos/mksglu__context-mode.md",
+ "in_scope": true,
+ "summary": "Repo study of an MCP server plus host hooks that keep raw tool output out of the context window via sandboxed execution and full-text indexing, and rebuild state after compaction.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Have the model program the analysis rather than compute it: run code over the data in a sandbox and let only the printed answer enter context.",
+   "quote": "The LLM should program the analysis, not compute it.",
+   "limits": "the 100x context saving is asserted without method",
+   "candidates": [
+    "final-answer-only-after-code-ran",
+    "agent-writes-programs-over-tools",
+    "filter-tool-results-in-code",
+    "measure-the-diff-not-the-description",
+    "proposer-context-value-varies-by-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Execution output over 5_000 bytes with a stated intent is indexed into a full-text store and only matching section titles and 120-char previews return; over 102_400 bytes it is indexed and searched for errors.",
+   "quote": "const INTENT_SEARCH_THRESHOLD = 5_000; // bytes — ~80-100 lines",
+   "limits": null,
+   "candidates": [
+    "index-large-output-return-previews",
+    "rewriting-reviewer-never-kept-draft",
+    "unlogged-firing-left-probe-inconclusive",
+    "compact-clipped-edit-judge-input",
+    "memory-loss-in-capture-not-ranking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 21 captured-fixture scenarios, 376 KB of raw tool output became 16.5 KB in context (96%); summarizing scenarios saved 98%, exact-chunk search scenarios 82%.",
+   "quote": "| Overall context savings | **96%** |",
+   "limits": "bytes only, no task-success measure; summaries lose detail",
+   "candidates": [
+    "compression-latency-depends-on-prefill",
+    "compressed-output-broke-exact-edits",
+    "truncation-zeroed-before-compaction",
+    "long-context-failures-after-retrieval",
+    "parser-excerpt-plus-saved-output"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Wording a redirect deny reason as \"redirected\" instead of \"blocked\" cut Opus 4.6 capitulation from 6/6 to 0/6, had no effect on Sonnet (6/6 either way), and was mildly regressive on Haiku.",
+   "quote": "corrective on Opus 4.6 (6/6 → 0/6 capitulation on the stress probe),",
+   "limits": "6 trials per stress-probe cell; cited audit file not in the repo",
+   "candidates": [
+    "lsp-token-cost-differed-by-model",
+    "deny-unredirected-noisy-output",
+    "rule-wording-compliance-by-model",
+    "skill-wording-little-effect",
+    "large-read-gate-cut-cost-above-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Heavy framing in a complex-contract tool description improved parameter fidelity on small models, 5/5 vs 3/5, contradicting the intuition that softer wording is safer.",
+   "quote": "rewrites cannot be one-size-fits-all and **must be probe-gated**.",
+   "limits": "38 A/B trials across 6 probes on Haiku and Sonnet; one tool",
+   "candidates": [
+    "tool-input-examples-raised-accuracy",
+    "bug-free-framing-collapsed-detection",
+    "tool-wording-moved-selection-share",
+    "tool-description-for-a-new-hire",
+    "five-pattern-tool-descriptions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool-description wording changes should be gated by per-model A/B probes, because the same wording helps one model, does nothing on another and hurts a third.",
+   "quote": "invisible on Sonnet (6/6 capitulate either way), and mildly regressive",
+   "limits": null,
+   "candidates": [
+    "ground-descriptions-in-tool-source",
+    "tool-wording-moved-selection-share",
+    "tool-descriptions-are-untrusted-input",
+    "write-tools-during-the-task",
+    "error-note-fixed-small-model-attachments"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool descriptions follow a fixed WHEN / WHEN NOT / RETURNS / EXAMPLE structure, enforced by a static contract test that scans every registered tool.",
+   "quote": "// Static contract test that scans every server.registerTool() block in",
+   "limits": null,
+   "candidates": [
+    "tool-description-section-template",
+    "structure-tool-returns-id-tree",
+    "harness-scoped-child-agent",
+    "contract-tests-held-every-constraint",
+    "test-tool-descriptions-name-when"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hook deny reasons separate redirects (name the alternative tool, affirm its capability, give a retry hint) from security denials (state the policy and pattern); redirects pass through when the alternative tools are not ready.",
+   "quote": "Blocked by security policy: shell code matches deny pattern",
+   "limits": null,
+   "candidates": [
+    "argument-provenance-policy-gate",
+    "approval-mode-did-not-block-writes",
+    "code-tool-policy-layer",
+    "strongest-verdict-wins",
+    "gate-replay-cut-bypasses-doubled-latency"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key a search flood guard per agent context: after 3 calls in a 60 s window return 1 result per query, after 8 refuse, so parallel subagents do not share one budget.",
+   "quote": "into one budget, so legitimate fan-out (\"10 agents x 2 calls\") trips the",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "context-string-with-each-hit",
+    "cache-worker-result-on-attested-inputs",
+    "fixed-input-investigators",
+    "status-query-start-brief"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before compaction, turn session events into a resume snapshot that is a table of contents: per-section summary plus a runnable search call, with full data kept in a session store.",
+   "quote": "contains a natural summary plus a runnable search tool call that retrieves",
+   "limits": null,
+   "candidates": [
+    "tool-output-dropping-ratchets",
+    "summary-plus-history-pointer",
+    "compaction-entry-points-not-copies",
+    "post-compaction-state-reinjection",
+    "multi-turn-eval-resumes-exact-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook appends tool-routing instructions to every subagent prompt, including a bootstrap step to load deferred tools, since subagents told to use tools they cannot yet invoke stall.",
+   "quote": "// Without a bootstrap step the subagent is told to use ctx_* tools it cannot yet",
+   "limits": null,
+   "candidates": [
+    "caused-defects-never-deferred",
+    "strip-agent-tools-from-subagents",
+    "dispatch-hook-nudges-lean-subagent",
+    "subagents-wait-in-foreground",
+    "hooks-leave-no-background-holder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Counting hook-captured bytes on both sides of the savings ratio gave 56%; counting only bytes that would have entered context gave 95.4%, with 496 duplicate copies of one instruction file inflating storage.",
+   "quote": "| % kept out | 0% (identity) | 56% (SLICE B incidental) | **95.4%** |",
+   "limits": "one reporter's machine; a change of metric definition, not of behaviour",
+   "candidates": [
+    "byte-savings-not-dollar-savings",
+    "text-rule-yields-to-authority-claim",
+    "authored-corpus-perfect-score-real-pair",
+    "consent-from-captured-human-prompt",
+    "instruction-file-imports-one-source"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Enforce tool routing with hooks rather than instruction files: hooks intercept and can block or redirect calls, while instructions only guide the model.",
+   "quote": "Instruction files guide the model via prompt instructions but cannot block anything.",
+   "limits": null,
+   "candidates": [
+    "throttle-repeated-search-calls",
+    "recheck-instructions-on-every-release",
+    "precondition-held-in-tool-hook",
+    "instruction-mutants-mostly-missed",
+    "text-tool-calls-for-non-native-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The source claims hook-enforced routing saves ~98% of context versus ~60% with instruction files alone.",
+   "quote": "| Claude Code | Yes (auto) | [`CLAUDE.md`](configs/claude-code/CLAUDE.md) | **~98% saved** | ~60% saved |",
+   "limits": "none stated; no setup, sample or method given for the figures",
+   "candidates": [
+    "hook-gate-caught-what-instruction-file-missed",
+    "caused-defects-never-deferred",
+    "check-note-against-cited-source",
+    "absent-everything-control",
+    "doc-drift-warning-at-session-start"
+   ]
+  }
+ ],
+ "none_reason": null
+}

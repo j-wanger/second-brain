@@ -1,0 +1,84 @@
+{
+ "source": "sources/repos/moonriver0922__DSAI6707-PACE.md",
+ "in_scope": true,
+ "summary": "Repo study of a course project on evolutionary prompt optimization (AG News, Qwen2.5-7B-Instruct) testing how to allocate a fixed eval budget and when to discard prompts, with pre-registered go/no-go gates.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Discard a candidate prompt only when a no-costlier rival beats it on a paired bootstrap CI over shared eval samples (lower bound > epsilon, at least n_min_common shared samples); keep unresolved ones in a bounded archive of mu+K.",
+   "quote": "q is eliminated by p if cost_pop(p)<=cost_pop(q) and L_pq > epsilon,",
+   "limits": null,
+   "candidates": [
+    "small-seed-effect-shrank",
+    "paired-bootstrap-keep-threshold",
+    "promote-loosely-select-at-the-end",
+    "best-per-goal-archive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In offline replay at budget 640, point-estimate truncation wrongly eliminated 18.3% of reference-Pareto prompts; the paired-CI gate plus archive cut that to 2.5% without worse retained-set regret.",
+   "quote": "Offline replay reduced false elimination from 18.3% to 2.5% at budget 640.",
+   "limits": "20 replay seeds on one frozen AG News x Qwen2.5-7B matrix; capacity confound (B0 keeps 8, PACE up to 16); replay seeds are not independent datasets; the gate has no coverage guarantee.",
+   "candidates": [
+    "small-seed-effect-shrank",
+    "promote-loosely-select-at-the-end",
+    "mean-gate-passed-one-task-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Online with matched capacity, budget and evaluation, the gate gave +1.70 points held-out accuracy (80.1% vs 78.4%) over 15 paired seeds, not significant: 95% CI [−0.65, 4.05], p 0.150; the first 3 exploratory seeds showed +0.0483.",
+   "quote": "The mean paired accuracy difference is **+1.70 percentage points**, with a",
+   "limits": "n = 15 seeds, one dataset (AG News), one model (Qwen2.5-7B-Instruct), shared 200-example test set; budget counter counts cache hits as observations; parent IDs incomplete in logs.",
+   "candidates": [
+    "small-seed-effect-shrank",
+    "prompt-search-null-on-strong-reasoners",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A decision-impact-weighted eval allocator (DICE) did not beat plain Paired Racing: mean selection regret 0.0141 vs 0.0058 at budget 640; uniform scored 0.0059; the project stopped rather than tune hyperparameters.",
+   "quote": "Do not scan hyper-parameters to force a win.",
+   "limits": "20 replay seeds on one 16-prompt AG News x Qwen2.5-7B matrix; uniform allocation about equal to racing at 640/1280.",
+   "candidates": [
+    "adaptive-eval-allocation-matched-uniform",
+    "uniform-query-competitive"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompts selected by NSGA-II under concentrated evaluation scored 1.000 search accuracy but 0.775 to 0.820 on test (gaps 0.180 to 0.225), read as overfitting of noisy search estimates.",
+   "quote": "- nsga2_racing s456: search=1.000, test=0.775, gap=0.225",
+   "limits": "3 seeds per arm; the same audit flags the NSGA vs random-search comparison as unfair (40 vs 24 new candidates, different operators).",
+   "candidates": [
+    "more-adaptive-rounds-wider-val-test-gap",
+    "validation-overstates-held-out-gain",
+    "flag-only-feedback-still-overfits"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Experiments run through pre-registered gates with a precommitted go/no-go rule, frozen configs and explicit non-claims; negative results are kept, not relabelled (unmeasured).",
+   "quote": "# Do not retune hyperparameters from interim results.",
+   "limits": null,
+   "candidates": [
+    "pilot-with-cost-and-signal-gates",
+    "controlled-study-rejected-gap-shrinks",
+    "edit-time-guard-no-gain-over-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Leak-test an eval-allocation policy by flipping unobserved oracle cells and asserting its chosen queries are unchanged; as written, the first test compares two identical states and never passes the flipped oracle to the policy.",
+   "quote": "\"\"\"Policies must not change when hidden (unobserved) oracle cells are flipped.\"\"\"",
+   "limits": "Note observes the test as written does not exercise the flipped oracle.",
+   "candidates": [
+    "scan-outputs-for-oracle-values",
+    "fit-on-training-items-only"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/microsoft__CABRA.md",
+ "in_scope": true,
+ "summary": "Repo study note on CABRA, a synthetic code-editing benchmark that scales task complexity along isolated axes and compares standalone LLMs with a tool-using coding agent.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 6,840 synthetic tasks, standalone LLM accuracy fell with complexity while tool-using coding agents stayed near perfect by offloading to tools like grep, degrading only on understanding-intensive tasks.",
+   "quote": "- Coding agents remain nearly perfect on many tasks by offloading work to executable tools (e.g., `grep` to efficiently search codebases).",
+   "limits": "Per-cell accuracies only in figures/paper; synthetic tasks; model versions may differ from published; token counting changed between runs.",
+   "candidates": [
+    "understanding-not-editing-limits-agents",
+    "agents-favour-read-and-keyword-search",
+    "offloading-cut-prompt-and-cost",
+    "search-arm-confounded-small-gain",
+    "agents-script-around-code-size"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On larger code-editing tasks, agents spent more tokens reading and analyzing code rather than making more edits.",
+   "quote": "- On larger tasks, agents spend more tokens reading and analyzing code, not simply making more edits.",
+   "limits": "Synthetic tasks; token counting changed between original and sandboxed runs.",
+   "candidates": [
+    "tool-definitions-55k-134k-tokens",
+    "experience-labeller-beat-coding-agents",
+    "understanding-not-editing-limits-agents",
+    "thinking-can-eat-the-reply-cap",
+    "multi-agent-15x-chat-tokens"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Diagnose coding-agent ability with synthetic tasks scaled along one controlled complexity axis at a time (propagation depth, distractors, runtime steps, constraints) rather than one aggregate benchmark score.",
+   "quote": "| **Function search** | Number of distractor functions in the codebase |",
+   "limits": null,
+   "candidates": [
+    "profile-agent-budget-by-semantic-labels",
+    "interquartile-mean-aggregate",
+    "static-difficulty-bands",
+    "agents-script-around-code-size",
+    "rater-scored-combined-bugs-hardest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Configure complexity sweeps as buckets: grow the edit DAG over 5, 10, 25, 50, 100, 200 nodes while the code DAG stays fixed at 25.",
+   "quote": "# Bucket sweeps. The main code DAG grows while the edit DAG stays fixed at 25.",
+   "limits": "The inline comment states the reverse of the configured values.",
+   "candidates": [
+    "hash-check-copied-grader-code",
+    "fixed-context-tricks-vary-by-repo",
+    "harness-moved-wall-time",
+    "self-test-rate-is-model-trait",
+    "focused-versus-full-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Analyze agent trajectories by having a small LLM classify each tool call's intent (read, search, understand, edit, test, summary, plan, other), with a larger model as fallback.",
+   "quote": "DEFAULT_CLASSIFIER_MODEL = \"Qwen/Qwen3-4B-Instruct-2507\" # the sglang model",
+   "limits": "Code has eight labels where the README lists six.",
+   "candidates": [
+    "distill-then-analyze-own-transcripts",
+    "read-calls-track-size-and-failure",
+    "training-trajectory-quality-filter",
+    "bucket-shell-calls-by-first-word",
+    "protect-code-from-compression"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each agent attempt in a fresh container as non-root with all capabilities dropped, no-new-privileges, only the task dir mounted, a 600 s timeout and one tool explicitly denied.",
+   "quote": "\"--cap-drop\", \"ALL\",",
+   "limits": null,
+   "candidates": [
+    "hardened-container-flags",
+    "sandbox-poll-bug-pegged-cpu",
+    "fixed-boundary-over-approvals",
+    "score-eligible-only-clean-rows",
+    "agent-inherits-ambient-capabilities"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Scoring executes model-generated code on the host outside the agent sandbox, an isolation gap in the evaluation itself (unmeasured).",
+   "quote": "> **Safety:** Scoring executes generated and model-produced Python code on the host, outside the Copilot Docker sandbox.",
+   "limits": null,
+   "candidates": [
+    "sandbox-results-as-json-not-pickle",
+    "score-cache-keyed-by-context",
+    "provision-sandbox-on-demand",
+    "split-enforced-by-the-run-tool",
+    "egress-proxy-outside-sandbox"
+   ]
+  }
+ ],
+ "none_reason": null
+}

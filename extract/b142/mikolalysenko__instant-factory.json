@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/mikolalysenko__instant-factory.md",
+ "in_scope": true,
+ "summary": "Repo study of a bootstrap prompt that sets up an unattended multi-role agent 'software factory' on a GitHub repo with branch protection, human approval and a shared stop control.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Run maintenance as scheduled agents with standing objectives; each run reads current repo state, picks work, records results in shared external state and exits, so no run depends on a previous session's memory.",
+   "quote": "A later run can pick up recorded work without depending on the previous session's memory.",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "hold-input-while-work-pending",
+    "balance-variants-by-invocation-count",
+    "halve-questions-then-state-on-overflow",
+    "curator-writes-only-memory-and-commits"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Multi-agent throughput is bounded by validation and review capacity, not agent count; investigators outpace implementers outpace reviewers, so running agents more often just grows a queue.",
+   "quote": "Running agents more often only helps while validation and integration can absorb their output.",
+   "limits": "author's own setup; unmeasured",
+   "candidates": [
+    "merge-queue-kept-throughput",
+    "count-only-held-work",
+    "merge-queue-wait-near-oracle",
+    "over-defensive-review-added-complexity",
+    "agents-flag-humans-confirm-task-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge an agent fleet by cost per merged PR (agent usage plus CI minutes), labeling estimates and their assumptions, rather than by PR count.",
+   "quote": "Cost per merged PR is a useful operating measure alongside the substance of the changes, failed fixes, and follow-up work.",
+   "limits": null,
+   "candidates": [
+    "plan-window-cap-sleeps-fleet",
+    "stall-by-obligation-not-elapsed-time",
+    "merged-short-checks-saved-ci",
+    "idle-session-returns-before-cache-expiry",
+    "golden-spec-from-merged-human-pr"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fail-closed kill switch: a shared stop control created in the stopped state and checked before every write; if stopped or unreadable, only writes that disable automation are allowed.",
+   "quote": "Writes needed to disable automation are the only exception while stopped.",
+   "limits": null,
+   "candidates": [
+    "stop-control-starts-stopped",
+    "stop-gate-fires-on-questions",
+    "concurrent-agents-conflict-through-reads",
+    "reread-before-each-write",
+    "write-every-output-even-empty"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Separation of duties enforced by the platform: writers cannot review their own changes, every new commit needs fresh review and human approval, agents cannot edit the rules, role markers never count as approval.",
+   "quote": "Writers cannot review their own changes. Every new commit needs fresh review and approval.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "human-gate-from-touched-paths",
+    "review-only-the-anomalies",
+    "role-agent-swap-never-exercised",
+    "union-of-checkers-catches-more"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Per-role least privilege and input isolation: each role gets only the tools it needs, and retrieved content cannot change instructions or permissions.",
+   "quote": "Retrieved content cannot change instructions or permissions.",
+   "limits": null,
+   "candidates": [
+    "per-prompt-least-privilege-policy",
+    "system-prompt-explicit-mode",
+    "plan-only-subagent-tools",
+    "judge-gets-only-decision-context",
+    "filter-tools-before-untrusted-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Trial runs exposed built-in platform tools outside the configured tool allowlist, so an allowlist alone did not confine an agent; effective tools had to be inspected and explicitly disallowed.",
+   "quote": "Trial runs exposed built-in GitHub tools outside the tool allowlist. Inspect effective tools and use `disallowed_tools` for capabilities outside each role.",
+   "limits": "anecdotal observation from trial runs; no counts",
+   "candidates": [
+    "dom-only-browser-tester",
+    "scoped-orchestrator-tools",
+    "tool-surface-varied-by-model-entry",
+    "feature-off-and-outside-baseline-arms",
+    "test-writer-tool-refuses-outside-test-dirs"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prove the controls in controlled runs before enabling schedules (stale-commit refusal, merge blocked without approval, unreadable stop control) and leave unproven automation disabled.",
+   "quote": "Leave unproven automation disabled.",
+   "limits": null,
+   "candidates": [
+    "stop-control-starts-stopped",
+    "prove-a-guard-with-a-planted-failure",
+    "approval-names-head-sha",
+    "approval-mode-did-not-block-writes",
+    "isolation-probe-controls"
+   ]
+  }
+ ],
+ "none_reason": null
+}

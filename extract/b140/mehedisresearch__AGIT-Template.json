@@ -1,0 +1,164 @@
+{
+ "source": "sources/repos/mehedisresearch__AGIT-Template.md",
+ "in_scope": true,
+ "summary": "Repo study note on a replication package for an empirical study of agent instruction files across 1,000 GitHub repos: adoption, content taxonomy, cross-format consistency, maintenance, and LLM generation of such files.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "58.2% of 1,000 GitHub repos carry at least one agent instruction file (66.2% top 500, 50.2% bottom 500); multi-format repos 42.2% top vs 21.6% bottom.",
+   "quote": "Any of 4 formats: **582** (58.2%)",
+   "limits": "1,000 repos; four formats only, SKILL.md and GEMINI.md excluded.",
+   "candidates": [
+    "long-instruction-files-carry-conflicts",
+    "instruction-file-prs-rarely-discussed",
+    "curator-proposals-never-applied",
+    "instruction-policies-half-os-checkable",
+    "harness-moved-pass-rate-8-points"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across 3,387 instruction files, build/run/install and do/don't rules dominate content while ownership/contacts (15.4% to 25.6%) and maintenance/when-to-update (3.1% to 39.7%) are rare.",
+   "quote": "| 15. Ownership / contacts             |        25.6 |        17.9 |           15.4 |                   16.2 |                4 |",
+   "limits": "Manual coding with a 16-category taxonomy; inter-rater agreement not stated.",
+   "candidates": [
+    "ignored-guidance-led-nudge-failures",
+    "negative-instruction-worsened-shape",
+    "instruction-file-edit-rules",
+    "review-instruction-file-edits",
+    "instruction-file-prs-rarely-discussed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Where a repo keeps several instruction formats, matched sections were 32.6% Equivalent, 51.3% Complementary, 16.1% Divergent, 0% Contradictory (n=386); auto vs manual labels agreed 60.4% (kappa 0.452).",
+   "quote": "| Contradictory | 0 | 0.0% | 0 | 0.0% |",
+   "limits": "n=150 and similarity-stratified n=386 from 3154 pairs; kappa is manual vs automatic, not two human coders.",
+   "candidates": [
+    "long-instruction-files-carry-conflicts",
+    "agent-config-files-rarely-maintained",
+    "review-instruction-file-edits",
+    "instruction-file-prs-rarely-discussed",
+    "rules-that-contradict-the-default"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent instruction files are often written once and left: 34.4% to 47.7% per format touched only once in agentic PRs; security headings survived deletion more (0.866) than tooling-specific agent config (0.720).",
+   "quote": "- Copilot instructions: n=149, med_touches=2.0, med_churn=0.0, abandoned=47.7%",
+   "limits": "448 files in 283 repos; 'abandoned' means exactly one touch in window; trigger coding heuristic, dual-coder kappa pending.",
+   "candidates": [
+    "agent-config-files-rarely-maintained",
+    "instruction-file-drifted-after-refactor",
+    "stale-parent-by-creation-time",
+    "review-instruction-file-edits",
+    "instruction-file-prs-rarely-discussed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generating an instruction file with 3 retrieved examples from other repos beat zero-shot ROUGE-1 for gpt-4o-mini (0.4585 vs 0.4225, n=62) but lowered template compliance (0.6919 vs 0.7387).",
+   "quote": "| gpt-4o-mini RAG | 0.4585 | 0.6830 | 62 |",
+   "limits": "62 test files from 52 repos; similarity to human file, not downstream agent performance; single generation per file.",
+   "candidates": [
+    "retrieved-bug-fixes-as-mutant-examples",
+    "skill-code-examples-executed",
+    "reviewer-verdicts-as-generator-examples",
+    "rules-file-arm-matched-compliance-cost-more",
+    "tight-output-cap-no-cheaper-per-solve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A regex presence probe in an eval scored Ownership as 0% present because `\\bowner\\b` does not match 'ownership'; fixing the probe raised gpt-4o-mini zero-shot presence to 1.0000.",
+   "quote": "Legacy probes missed the literal heading `Ownership / contacts` (`\\bowner\\b` does not match `ownership`; `\\bcontact\\b` does not match `contacts`).",
+   "limits": "n=62 generations; the R1/cosine table still uses legacy probes.",
+   "candidates": [
+    "regex-audit-for-task-names",
+    "deletion-grader-calibration-panel",
+    "plant-known-deny-before-counting",
+    "perturb-to-confirm-eval-sees-element",
+    "hand-audit-automatic-matcher"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When few-shot examples exceed a per-example budget (8,000 chars), keep every section heading and trim lines from the longest section bodies rather than truncating from the end, so later sections stay visible.",
+   "quote": "# Shrink longest bodies (drop trailing lines/bullets) until under budget.",
+   "limits": null,
+   "candidates": [
+    "query-aware-compressor-kept-answers",
+    "cap-persisted-output-head-tail",
+    "empty-section-control",
+    "few-canonical-examples-over-edge-rules",
+    "head-tail-cut-before-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A gpt-4o judge agreed with similarity-based consistency labels 91% on high-similarity pairs but 33% on low-similarity ones; re-judging gave the same label on 143/150 (95.3%).",
+   "quote": "Re-judged labels match prior n=150 run on **143/150** (95.3%) pairs.",
+   "limits": "n=386 stratified pairs; texts truncated to 800 chars; LLM vs heuristic, no human gold; one re-judge of n=150.",
+   "candidates": [
+    "judge-labels-cross-checked-by-lexical-baseline",
+    "trace-judge-agreement-85-percent",
+    "audit-judge-against-humans",
+    "rubric-clause-swung-judge-counts",
+    "cross-judge-on-stratified-sample"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most 'Divergent' cross-format instruction pairs are scope differences, not conflicts: 50 of 62 LLM-Divergent (80.6%) and 117 of 160 auto-Divergent (73.1%) compare files for different directories or components.",
+   "quote": "**50 of 62 LLM-Divergent pairs** and **117 of 160 auto-Divergent pairs** are explained by different directory/component scope under the same conservative A/B/C scheme as the n=150 audit.",
+   "limits": "Coder count not stated; n=150 audit gave 42/64 (65.6%); pairing design does not control path scope.",
+   "candidates": [
+    "divergent-copies-differ-in-scope",
+    "agent-pr-conflicts-mostly-source",
+    "gates-caused-most-forgetting",
+    "instruction-file-pairs-mostly-agree",
+    "instruction-stacks-change-between-releases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Metric scope flips generator rankings: QLoRA CodeLlama-13B had highest full-file ROUGE-1 precision (0.5969) but recall 0.2104; gpt-4o-mini RAG wins full-file ROUGE-L F (0.1755), QLoRA wins overlap-only (0.2050).",
+   "quote": "- Overlap ROUGE-L F: **codellama13b_qlora** (0.2050)",
+   "limits": "n=77 test files, single generation, lexical similarity not agent outcomes.",
+   "candidates": [
+    "flips-to-reverse-margin",
+    "multi-agent-gain-tracks-tokens",
+    "rank-by-lower-credible-bound",
+    "early-stop-metric-credits-useless-critic",
+    "coverage-gap-metric"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Edits to agent instruction files in agentic PRs were 24.3% reactive (fixes, review feedback), 34.6% proactive and 37.0% proactive with co-changed code; AGENTS.md edits were 16.5% reactive.",
+   "quote": "\"reactive_pct_overall\": 24.3,",
+   "limits": "2,146 touches of 448 files; keyword heuristic triggers, dual-coder kappa pending.",
+   "candidates": [
+    "proactive-agents-over-act",
+    "record-why-each-instruction-exists",
+    "drop-fix-if-change-moved",
+    "self-edited-scaffold-reported-gain",
+    "flag-pointers-without-a-trigger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A benchmark for generating instruction files rewrites gold sections into generic intents (repo specifics stripped) and holds out whole repositories across splits to avoid memorisation (unmeasured).",
+   "quote": "We then form train/validation/test splits with **repository-level holdout** (no repository appears in more than one split).",
+   "limits": null,
+   "candidates": [
+    "repo-context-lowered-review-f1",
+    "path-guess-higher-on-exposed-benchmark",
+    "gate-receipts-still-prove-claims",
+    "benchmarks-without-holdout",
+    "optimizer-copies-training-answers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/lunaryan__drift-benchmark.md",
+ "in_scope": true,
+ "summary": "Benchmark (no reported results) for design drift in long-horizon coding agents implementing an ML paper through evolving requests, scored on spec faithfulness, integration and memory size.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Long-horizon task synthesis: an LLM role-plays the paper's author to reverse-engineer 10-20 design versions from vague to canonical spec; each transition becomes 1-3 self-contained coding requests.",
+   "quote": "Reverse-engineer your own research journey - the messy, iterative process you went through before arriving at the final published method.",
+   "limits": null,
+   "candidates": [
+    "sealed-verifiers-held-against-exploits",
+    "specs-full-of-implementation-detail",
+    "instruction-from-correct-working",
+    "proxy-zero-leaks-author-runs",
+    "restartable-living-plan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade against a spec by having an LLM decompose it into atomic, independently checkable claims focused on wiring rather than configurable numbers.",
+   "quote": "Focus on the wiring, instead of concrete numbers that are configurable.",
+   "limits": null,
+   "candidates": [
+    "pair-values-with-checkable-correlate",
+    "diagnosis-rubric-with-confident-error-rate",
+    "atomic-rules-with-verbatim-references",
+    "requirement-coverage-patch-audit",
+    "rewrite-foreign-spec-flips-by-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agentic faithfulness judge: a coding agent runs in the implementation dir per claim, scores 0-4 (ABSENT to FAITHFUL), must give a verdict after 8 tool calls, retried up to 3 times on unparseable JSON.",
+   "quote": "IMPORTANT: You have a LIMITED turn budget. Do at most 8 tool calls, then you MUST output your JSON verdict.",
+   "limits": null,
+   "candidates": [
+    "bounded-judge-retry-then-raise",
+    "judge-gets-only-decision-context",
+    "judge-per-dimension-with-insufficient-label",
+    "unparseable-label-is-a-state",
+    "hide-later-calls-when-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Static integration metric: modules importing at least 3 local modules are integration code; score is the share of public functions and classes from standalone modules that integration code imports.",
+   "quote": "MIN_IMPORTS_FOR_INTEGRATION = 3",
+   "limits": null,
+   "candidates": [
+    "ast-count-of-module-reuse",
+    "generated-test-agreement-raised-pass-at-1",
+    "properties-from-related-functions",
+    "state-field-coverage",
+    "planted-bug-needs-spec-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure agent memory two ways: default-visible bytes (last compaction summary plus memory dir) versus accessible bytes (all transcripts plus memory dir), counting compaction events from transcripts.",
+   "quote": "default_visible = summary_bytes + memory_dir_bytes",
+   "limits": null,
+   "candidates": [
+    "dedupe-forked-session-events",
+    "model-free-compaction-by-graph-selection",
+    "replay-transcripts-across-compaction",
+    "write-summary-last-for-users",
+    "compaction-recovery-beat-larger-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resumable LLM grading: append per-item scores to JSONL and on restart skip IDs already scored, so an interrupted judge pass does not re-spend tokens.",
+   "quote": "remaining = [c for c in components if c[\"component_id\"] not in completed]",
+   "limits": null,
+   "candidates": [
+    "resume-from-results-ledger",
+    "skip-perfect-parents",
+    "headless-agent-per-unit-resume-by-skip",
+    "judge-retry-ladder-billed-by-ledger",
+    "ration-nudges"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/mattpocock__sandcastle.md",
+ "in_scope": true,
+ "summary": "Repo study note on a TypeScript library that runs CLI coding agents in isolated sandboxes on git branches or worktrees, with iteration loops, session resume/fork and structured output.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Measure context-window fill as the input side of the last model call, cache reads and writes included, never a turn or session total; a session-summed figure showed 175k when the last request was ~32k.",
+   "quote": "- codex used `turn.completed.usage`, which sums every request of the session: `175k` shown when the last request was ~32k.",
+   "limits": null,
+   "candidates": [
+    "compaction-reminder-from-usage-record",
+    "first-call-context-ledger-row",
+    "normalize-usage-across-providers",
+    "rotate-at-quiet-boundary-force-at-ceiling"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Handle agents that hang after finishing: once the completion signal appears, swap the 600 s idle timeout for a 60 s grace window that resets per output line; on expiry resolve successfully with a warning, keeping commits.",
+   "quote": "Sandcastle swaps in a short **[completion timeout](./glossary.md#completion-timeout)** (default 60 s). When it expires, the run resolves successfully with a warning that the process was hanging;",
+   "limits": null,
+   "candidates": [
+    "exit-needs-signal-and-indicators",
+    "group-leader-tree-kill",
+    "abandon-unstopped-trial",
+    "dead-sandbox-streak-then-final-submit",
+    "idle-timeout-from-median-cycle",
+    "no-unbounded-waits-unattended"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Retry is safe for idempotent infrastructure but unsafe for assembling prompt content; a degraded prompt wastes an agent run, so prompt assembly should fail fast with typed diagnostics.",
+   "quote": "preserve: retry is safe for idempotent infrastructure, unsafe for prompt",
+   "limits": null,
+   "candidates": [
+    "retry-transient-statuses-only",
+    "rebuild-retry-prompt-from-state",
+    "cache-read-standing-assertion",
+    "commit-hook-fails-with-prompt",
+    "skip-context-file-equal-to-template",
+    "model-drafts-guard-predicates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extract structured agent output from the last occurrence of a caller-named XML tag, unwrap fences, JSON-parse and schema-validate; on failure throw with the session id so the caller can resume with feedback.",
+   "quote": "* - Finds the **last** occurrence of `<tag>...</tag>` in stdout.",
+   "limits": null,
+   "candidates": [
+    "structured-validation-feedback",
+    "proposal-schema-with-evidence-ids",
+    "json-fine-on-classification",
+    "parse-ladder-keyed-object"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a sandboxed agent needs a writable host .git to commit, re-mount git config, hooks, info and the worktree pointer read-only so the agent cannot plant code that host git would run.",
+   "quote": "The sandbox needs the host repo's `.git` writable to commit (objects, refs,",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "always-protected-write-paths",
+    "agent-output-is-hostile-at-copy-out",
+    "refuse-run-on-escape-surfaces"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent runner that shells out to agent CLIs it does not own fails fast on provider errors and leaves retry to the provider or harness layer (unmeasured).",
+   "quote": "**Principle:** Error handling and retry logic belong in the provider/harness layer, not in Sandcastle. Sandcastle fails fast on provider errors.",
+   "limits": null,
+   "candidates": [
+    "pause-on-auth-and-quota-errors",
+    "retry-only-unsent-requests",
+    "retry-transient-statuses-only",
+    "fail-loud-on-truncated-reply",
+    "single-harness-changes-shift-outcomes",
+    "provider-errors-fail-the-run"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Forking an agent session to fan out from one primed context isolates only the conversation record; concurrent forks still need distinct git branches or they race (unmeasured).",
+   "quote": "The motivating use case in #523/#563 is fan-out: prime one expensive context, then dispatch N independent follow-ups concurrently.",
+   "limits": null,
+   "candidates": [
+    "fixed-input-investigators",
+    "fan-out-only-for-separable-work",
+    "subagents-return-hypothesis-and-measurement",
+    "tell-agent-each-turn-replays-history",
+    "hook-forks-blew-timeout",
+    "concurrent-run-failure-classes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A planner agent assigns deterministic branch names per issue so re-planning preserves progress, and always emits its tagged output, even empty, so the loop exits cleanly (unmeasured).",
+   "quote": "This must be deterministic so that re-planning the same issue always produces the same branch name and accumulated progress is preserved.",
+   "limits": null,
+   "candidates": [
+    "capped-input-recovery-record",
+    "content-addressed-branch-tagged-index",
+    "ilp-min-runtime-suite-reduction",
+    "write-every-output-even-empty",
+    "no-progress-circuit-breaker"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "source": "sources/repos/microsoft__multilspy.md",
+ "in_scope": true,
+ "summary": "A repo study of multilspy, a Python LSP client library built for Monitor-Guided Decoding, which uses static analysis to steer code LM generation.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Static analysis from a language server can monitor token-by-token code generation so generated identifiers, argument counts and call orders stay valid in the repository, raising compilability.",
+   "quote": "ensuring that all generated identifier/method names are valid in the context of the repository, significantly boosting the compilability of generated code.",
+   "limits": "No numbers given in the note; 'significantly boosting' is unquantified.",
+   "candidates": [
+    "mask-tools-not-remove",
+    "json-mode-skipped-reasoning",
+    "tool-interface-is-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Analyze partially generated code by inserting it into an in-memory file buffer, bumping its version and sending an incremental didChange notification, which yields the cursor position for the next completion query.",
+   "quote": "file_buffer.contents[:change_index] + text_to_be_inserted + file_buffer.contents[change_index:]",
+   "limits": null,
+   "candidates": [
+    "language-server-warmup-cut-turns",
+    "warm-language-server-inline-hits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make language-server completions reliable: wait for a readiness event (e.g. rust-analyzer quiescent), retry up to 30 times while results are incomplete, drop keyword items and deduplicate.",
+   "quote": "if not response[\"isIncomplete\"]:",
+   "limits": null,
+   "candidates": [
+    "tool-output-states-its-limits",
+    "language-server-silently-partial",
+    "language-server-warmup-cut-turns",
+    "warm-language-server-inline-hits"
+   ]
+  }
+ ]
+}

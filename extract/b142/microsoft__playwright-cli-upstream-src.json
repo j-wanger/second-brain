@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/microsoft__playwright-cli-upstream-src.md",
+ "in_scope": true,
+ "summary": "Repo study of an excerpt of Playwright's agent-facing browser backend: how tool responses, snapshots, secrets, output files and assertion tools are built for the model.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Write the page accessibility snapshot to a file by default and return only a link to it in the tool result, unless the caller explicitly asks for it inline.",
+   "quote": "const snapshotToFile = this._includeSnapshot !== 'explicit' || !!this._includeSnapshotFileName;",
+   "limits": null,
+   "candidates": [
+    "post-action-state-on-request",
+    "observation-summary-plus-file-link",
+    "heavy-artifact-to-file-by-size",
+    "address-elements-by-snapshot-uid",
+    "ref-tagged-compact-tree"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep a size budget on the tool output directory: after each response delete the oldest files by modification time until under budget, never deleting files the current response wrote.",
+   "quote": "entries.sort((a, b) => a.mtimeMs - b.mtimeMs);",
+   "limits": null,
+   "candidates": [
+    "output-folder-byte-cap",
+    "summarize-old-tool-pairs",
+    "drop-oldest-whole-tool-turns",
+    "copy-only-workspace-with-tripwire",
+    "observation-summary-plus-file-link"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pass every text response and every file written for the model through secret redaction, and have generated code reference secrets by name rather than value.",
+   "quote": "{ type: 'text', text: sanitizeUnicode(this._context.redactSecrets(serializedText)) },",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "alphabetic-redaction-tokens",
+    "redact-before-persist-or-send",
+    "secret-hook-blocks-mostly-false-alarms",
+    "name-relaxed-assumptions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Address verification tools in the snapshot's own vocabulary (role and accessible name) and record each passing check as an assertion in generated test code, so the agent's checks become replayable tests.",
+   "quote": "response.addAction({ name: 'assertVisible', selector: locatorSelector(resolved) });",
+   "limits": null,
+   "candidates": [
+    "anchor-tests-roll-back-edits",
+    "no-snapshots-from-test-designer",
+    "repair-prompt-per-failure-type",
+    "assertion-depends-on-code-under-test",
+    "guarded-trajectory-constraints"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Structure tool results as fixed markdown sections and add tab or page headers only when a snapshot is taken or a tab changed, keeping unchanged state out of context.",
+   "quote": "if (this._includeSnapshot !== 'none' || tabHeaders.some(header => header.changed)) {",
+   "limits": null,
+   "candidates": [
+    "compact-failure-packet-for-model",
+    "web-page-as-clean-markdown",
+    "merge-prior-snapshot-then-probe-omissions",
+    "tab-delimited-rule-store-cut-tokens",
+    "wait-on-last-changed-end-state"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/microsoft__acon.md",
+ "in_scope": true,
+ "summary": "Repo study of ACON, research code for LLM compression of long-horizon agent history and tool observations, with failure-driven optimization of the compression prompt and distillation to a small model.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "History compression triggers when history to summarize exceeds 4096 tokens; the session is rebuilt as system prompt, original task, a history summary, and the last k raw turns (k=1); the summary replaces rather than accumulates.",
+   "quote": "history_summarization_threshold: 4096",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression",
+    "compaction-as-observer-transcript"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate observation compression per tool result: only observations over 256 tokens go to an LLM that reasons, then writes a minimal-but-sufficient refined observation conditioned on the task and history.",
+   "quote": "In the \"Refined Observation\", include only the information that is minimal but sufficient for the next steps.",
+   "limits": null,
+   "candidates": [
+    "collapse-old-observations",
+    "compression-ratio-by-content-type",
+    "cut-refetchable-context-first"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimize the compression guideline by contrast: run uncompressed and compressed agents on the same tasks, collect tasks where only compression failed or took more steps, have an LLM find the first divergence and lost facts, then rewrite the compression prompt.",
+   "quote": "2. Identify the FIRST divergence point where the optimized trajectory meaningfully deviates from the successful & efficient baseline path.",
+   "limits": null,
+   "candidates": [
+    "contrastive-failure-set",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A second optimizer pass shortens summaries on tasks that still succeed, judging each summary item by whether the next session actually used it and emitting keep/drop rules with removal risk.",
+   "quote": "Propose precise, actionable edits that safely reduce the length of \"OUTPUT_SUMMARY\" of <<<OPTIMIZED_HISTORY>>> based on the given optimizer input (INPUT_PROMPT) and NEXT_SESSION info.",
+   "limits": null,
+   "candidates": [
+    "agreement-held-by-next-actions",
+    "compaction-carries-the-next-action"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A prompt that summarizes agent history should explicitly keep errors, failed attempts and every artifact needed to resume, so the agent continues without loss and does not repeat mistakes.",
+   "quote": "4. Include key info from errors or failed attempts to prevent repeated mistakes.",
+   "limits": null,
+   "candidates": [
+    "compaction-carries-the-next-action",
+    "check-compaction-summary-for-gaps",
+    "failed-attempt-output-carried-forward"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "History-management baselines behind one interface: keep only the last k turns (k=5), or embed past turns and retrieve the top-n by similarity to the latest turn (unmeasured).",
+   "quote": "# - discard: discard the previous turns and only keep the last k turns",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Authors note without numbers that feeding the prior history summary into the observation compressor made observation compression worse, so it defaults off (unmeasured).",
+   "quote": "#### 08/17: addition of previous history summary rather makes observation optimization worse.",
+   "limits": null,
+   "candidates": [
+    "threshold-triggered-compression"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The compressor is distilled from the optimized frontier compressor's logged calls into a LoRA on a 14B local model, with a second agent LoRA stacked on it (unmeasured).",
+   "quote": "Train a **local model** (e.g., `Qwen3-14B`) to perform context compression.",
+   "limits": null,
+   "candidates": [
+    "convert-agent-calls-to-small-models"
+   ]
+  }
+ ]
+}

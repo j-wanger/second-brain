@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/meridianlabs-ai__inspect_scout.md",
+ "in_scope": true,
+ "summary": "Repo study note on Inspect Scout, a tool for analysing agent transcripts at scale with LLM-judge scanners that cite message ids and are validated against human-labelled sets.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Stamp a random nonce on every structural marker of a transcript given to an LLM judge, so message text imitating a header, tool call or reasoning tag can be told apart; never hard-code the nonce.",
+   "quote": "write a literal nonce in code: an agent that can read the scanner",
+   "limits": null,
+   "candidates": [
+    "nonce-on-judge-markers",
+    "attested-plan-injection",
+    "tool-filter-and-detector-cut-injection",
+    "transcript-parsing-stop-guard-inert",
+    "llm-judges-rank-false-success-backwards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Render transcript messages with sequential ids ([M1], [M2]) shared across segments, ask the judge to cite them, and map citations back to real message ids as references.",
+   "quote": "Your answer should include an explanation of your assessment. It should include the message id's (e.g. '[M2]') to clarify which message(s) you are referring to.",
+   "limits": null,
+   "candidates": [
+    "quote-bound-judgment",
+    "resolve-cited-evidence-paths",
+    "check-citations-are-brief-lines",
+    "memory-entry-bound-to-transcript-digest",
+    "verify-finding-before-severity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split transcripts longer than the judge's window into segments of 80% of context minus measured template overhead, judge each, and combine with a reducer by answer type (any for boolean, mean for numeric).",
+   "quote": "# Measure template overhead by rendering with messages=\"\" so the",
+   "limits": null,
+   "candidates": [
+    "segment-long-trajectory-mark-incomplete",
+    "chunk-runs-by-whole-transcript",
+    "base-command-loop-detector",
+    "shrink-structured-file-reads",
+    "test-frame-error-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send the judge prompt as a cached transcript prefix plus a question suffix, so several questions about the same transcript reuse the cached prefix.",
+   "quote": "call_config = GenerateConfig(cache_prompt=True, cache=cache)",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "constant-reminder-for-cached-providers",
+    "prefix-stable-template-cache-reuse",
+    "cheap-stage-then-reasoning-on-flags",
+    "system-prefix-cache-left-tail-uncached"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Judging a compacted agent run requires choosing which compaction regions to reconstruct (all, last, or last n) before segmenting for the judge (unmeasured).",
+   "quote": "| `\"all\"` (default) | Merges across all compaction boundaries, reconstructing the full conversation for comprehensive analysis. |",
+   "limits": null,
+   "candidates": [
+    "replay-transcripts-across-compaction",
+    "compaction-vs-truncation-split-by-scenario",
+    "records-double-count-turns",
+    "late-constraints-survive-compaction",
+    "mid-task-compaction-by-tool-overlap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-agent transcripts judged per span of the agent tree, each span seeing only its own conversation, with single-turn helper spans excluded by default (unmeasured).",
+   "quote": "Utility spans (single-turn helper agents with different system prompts) are excluded from scanning by default, so the scanner focuses on the substantive agent interactions.",
+   "limits": null,
+   "candidates": [
+    "link-child-traces-by-named-id",
+    "compaction-kept-few-identifiers-index-recovered",
+    "point-of-use-memory-judge",
+    "equal-tests-four-times-cost",
+    "trajectory-span-checks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Develop LLM-judge prompts against human-labelled validation sets with dev/test splits so the prompt is not overfit to the tuning cases (unmeasured).",
+   "quote": "Maintaining this separation is often critical to ensure that your scanner prompts aren't overfit to your validation set.",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "named-failure-labels-raised-optimizer",
+    "agent-prs-rarely-weakened-checks",
+    "correct-judge-rate-by-tpr-tnr",
+    "judge-gold-by-instructed-compliance"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Model output shown to humans is untrusted by default; lowest trust wins, and a judge's output inherits the trust level of the transcript it was derived from (unmeasured).",
+   "quote": "A scanner's output is model output derived from the transcript, so it can't be more trusted than its input.",
+   "limits": null,
+   "candidates": [
+    "warn-on-untrusted-run-settings",
+    "value-provenance-capabilities",
+    "place-fact-on-lowest-timely-level",
+    "output-vote-filter",
+    "parser-returns-fix-flags"
+   ]
+  }
+ ],
+ "none_reason": null
+}

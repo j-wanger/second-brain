@@ -1,0 +1,80 @@
+{
+ "source": "sources/repos/microsoft__SWE-bench-Live.md",
+ "in_scope": true,
+ "summary": "Repo study of SWE-bench-Live, a continuously updated SWE-bench-style benchmark with its evaluation harness and automated task-curation pipeline.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Building one environment per repo and checking out other commits from that image, reusing extracted commands and parsers, gave >=98% success with 82% LM API cost and 78% Docker storage savings over 856 issues from 93 repos.",
+   "quote": "this method achieves >=98% success with 82% savings on LM API cost and 78% savings on Docker image storage space when creating execution environments for 856 GitHub issues from 93 repos.",
+   "limits": "one model (GPT-5.6-Sol-Medium); single reported run; baseline for the savings not described; code is in an absent submodule.",
+   "candidates": [
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Control benchmark contamination by time: only issues closed by a PR on or after a cutoff date become tasks; new verified tasks are added monthly while lite and verified splits stay frozen for comparability.",
+   "quote": "The `lite` and `verified` splits will remain frozen, ensuring fair leaderboard comparisons and keeping evaluation costs manageable.",
+   "limits": null,
+   "candidates": [
+    "post-cutoff-and-leak-filter",
+    "dated-items-cumulative-releases",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Filter flaky tests during task validation: apply the gold patch and run tests 3 times in fresh containers; a test passes only if it passed all 3, and a task needs at least one FAIL_TO_PASS test.",
+   "quote": "filtered_res = [i for i in results if len(i[\"FAIL_TO_PASS\"]) > 0]",
+   "limits": null,
+   "candidates": [
+    "rerun-in-fresh-container-flake-check",
+    "drop-tasks-unstable-over-reruns",
+    "execution-validated-task",
+    "check-new-tests-for-flakiness"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-judge task-quality filter (vague statement, tests demanding unstated requirements, leaked answer) biased toward keeping: the prompt says answer 4 if unsure, and up to 3 calls keep the task if any answers 4.",
+   "quote": "Be cautious to output 1,2,3 because it would delete this task. These tasks are expensive to create, so be tolerant and always output 4 if you are not sure.",
+   "limits": null,
+   "candidates": [
+    "generous-judge-passed-vague-answers",
+    "approximate-toward-the-cheap-error"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-eval protocol: the agent sees only the problem statement and the container, never test fields or the test patch, does a single rollout, and submissions include raw trajectories (at least 10 samples) for audit (unmeasured).",
+   "quote": "the agent may access only the `problem_statement` field of the Hugging Face dataset and the docker image of the task instance.",
+   "limits": null,
+   "candidates": [
+    "allowlist-task-metadata",
+    "freeze-memory-before-scoring",
+    "bound-eval-sandbox-by-information"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Docker does not make test outcomes reproducible across machines, so users re-run the gold patch three times locally and report success over the still-valid subset (unmeasured).",
+   "quote": "users have reported that different tests may fail on different machines -- docker does not guarantee full isolation.",
+   "limits": null,
+   "candidates": [
+    "drop-tasks-unstable-over-reruns",
+    "test-under-users-conditions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score an issue as resolved only when all FAIL_TO_PASS tests pass and no PASS_TO_PASS test regresses.",
+   "quote": "and (len(report[\"FAIL_TO_PASS\"][\"failure\"]) == 0) \\",
+   "limits": null,
+   "candidates": [
+    "full-partial-no-resolution",
+    "execution-validated-task"
+   ]
+  }
+ ]
+}

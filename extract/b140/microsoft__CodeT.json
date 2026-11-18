@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/microsoft__CodeT.md",
+ "in_scope": true,
+ "summary": "Repo study note on a Microsoft research monorepo with CodeT (select sampled programs by generated tests), RepoCoder (iterative retrieve-generate code completion) and DIVERSE (verifier-weighted voting).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Selecting among sampled solutions with model-generated tests (CodeT) raised HumanEval pass@1 to 65.8%, an absolute 18.8% gain on code-davinci-002.",
+   "quote": "For example, we improve the pass@1 on HumanEval to 65.8%, an increase of absolute 18.8% on the OpenAI *code-davinci-002* model",
+   "limits": "Only the named model; released samples use temperature 0.8, 100 samples.",
+   "candidates": [
+    "consensus-weighted-self-test-score",
+    "strong-model-tests-lift-weak-selection",
+    "unit-tests-caught-few-unsafe-refactors",
+    "test-filtered-patch-vote",
+    "dual-execution-agreement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual execution agreement: run every sampled solution on every generated test, group solutions by the exact set of tests passed, rank groups by tests passed times sqrt(group size).",
+   "quote": "The more test cases a solution can pass, and the more test-driven siblings the solution has, the better the solution is.",
+   "limits": null,
+   "candidates": [
+    "consensus-weighted-self-test-score",
+    "pass-correct-only-reward-lets-wrong-pass",
+    "dual-execution-agreement",
+    "score-each-test-by-split",
+    "three-trial-test-admission"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Iterative retrieval-generation (RepoCoder) improved zero-shot repository-level code completion by over 10% on RepoEval and beat single-pass retrieval-augmented completion.",
+   "quote": "We test the performance of RepoCoder and show that it significantly improves the zero-shot code completion baseline by over 10% and consistently outperforms the vanilla retrieval-augmented code completion approach.",
+   "limits": "Metric for the 10% not named; function-level execution evaluation uses an unreleased library.",
+   "candidates": [
+    "seed-the-loop-with-a-draft",
+    "agent-search-over-memory-backend",
+    "carry-only-workspace-between-checkpoints",
+    "grep-retrieval-beat-indexed-retrieval",
+    "merging-snippets-beat-reranking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Second retrieval pass uses the model's first draft completion as the query: splice the draft into the file, window it, and retrieve similar repository snippets for a second generation.",
+   "quote": "new_code_lines = code_lines[:line_no] + sample_lines",
+   "limits": null,
+   "candidates": [
+    "seed-the-loop-with-a-draft",
+    "query-rewriting-lowered-retrieval",
+    "preview-mass-change-diffs",
+    "drop-self-retrieval-in-eval",
+    "time-filter-retrieval-candidates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pack retrieved repo context under half the model window (2000 tokens Codex, 1000 CodeGen), at most 10 snippets, each prefixed with its source file path, most similar nearest the code.",
+   "quote": "self.max_examples = 10  # maximum number of examples to be included in the prompt",
+   "limits": null,
+   "candidates": [
+    "label-retrieval-need-by-contrast",
+    "summarize-retrieved-memory-against-task",
+    "bounded-context-dropped-current-fact",
+    "raw-spec-in-context-lowered-pass",
+    "similarity-floor-skips-retrievals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Exclude same-file windows that are not entirely before the completion point from retrieval, so the ground truth cannot leak into context; Jaccard similarity on 20-line windows with stride 2.",
+   "quote": "# now we know that the repo line is in the same file as the hole",
+   "limits": null,
+   "candidates": [
+    "declare-calibration-leakage",
+    "data-checked-from-code-visuals-by-judge",
+    "agent-review-precise-pipeline-broad",
+    "shift-ground-truth-and-retest",
+    "teacher-force-each-step"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "DIVERSE combines voting over many sampled reasoning chains with a trained verifier weighting candidates, and reports the no-verifier and no-voting ablations separately (unmeasured).",
+   "quote": "- `eval_voting_top1_accuracy@100`: solve rate of DIVERSE w/o verifier (i.e., each candidate is weighted equally);",
+   "limits": null,
+   "candidates": [
+    "test-filters-raised-patch-selection",
+    "test-filtered-patch-vote",
+    "success-decays-with-horizon",
+    "check-orchestration-regimes",
+    "skill-smell-detector-low-recall"
+   ]
+  }
+ ],
+ "none_reason": null
+}

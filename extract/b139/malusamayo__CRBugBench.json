@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/malusamayo__CRBugBench.md",
+ "in_scope": true,
+ "summary": "CRBugBench: 995 code-review tasks where a review agent reviews a real PR blind and an LLM judge panel decides whether it caught a known defect.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Prevent answer leakage from git history: check out the base commit, delete refs and partial-clone promisor markers, repack and prune, and fail the image build if any commit is unreachable from HEAD.",
+   "quote": "never prunes objects in a promisor pack, so `git gc` alone leaves the whole",
+   "limits": null,
+   "candidates": [
+    "scrub-history-abort-if-dirty",
+    "purge-future-refs-from-task-clone",
+    "rebuild-repo-as-one-commit",
+    "fresh-clone-for-agent-replay",
+    "egress-locked-no-push-pod"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade free-text output with a panel of three judge models given hidden ground truth; each says yes/partial/no, scored strict and lenient, with consensus, any-judge and agreement rates reported.",
+   "quote": "LEVEL_SCORE = {\"yes\": 1.0, \"partial\": 0.5, \"no\": 0.0}",
+   "limits": null,
+   "candidates": [
+    "attribution-code-leaks-ground-truth",
+    "cross-family-judge-panel",
+    "judge-panel-agreed-yet-goldens-incomplete",
+    "hit-matching-json-grader",
+    "execution-beat-judge-for-spec-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge prompt asks whether the review found this specific defect (same behaviour, root cause, code), strict on substance and lenient on wording, and makes the judge score each discrete review item.",
+   "quote": "cause, at the right code? Unrelated issues do NOT count. Be strict about",
+   "limits": null,
+   "candidates": [
+    "unchecked-cause-sent-back",
+    "judge-swap-moved-delta-by-0-15",
+    "cross-model-review-near-chance",
+    "clean-items-count-false-positives",
+    "claims-open-until-rescan"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count failures against the agent: an empty or missing output scores 0 without calling judges, and a trial with an agent error or no score counts as not detected.",
+   "quote": "(an agent error, or no review written) counts as not detected.",
+   "limits": null,
+   "candidates": [
+    "charge-harness-errors-to-harness",
+    "unparseable-output-is-error-not-zero",
+    "planned-denominator-strict-variant",
+    "discrimination-gates-coverage-score",
+    "count-form-failures-apart"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Ground truth for review agents mined from history: the bug a later fix closed traced back to the PR that introduced it, and bugs human reviewers flagged on a snapshot.",
+   "quote": "the snapshot a human reviewer saw | the bugs that reviewer flagged",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "reviewer-f1-hid-opposite-profiles",
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "rescoring-same-reviews-moved-catch-rate",
+    "diff-only-beat-more-review-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ship an oracle solution per task that restates the hidden ground truth, run to validate task wiring (should score about 1.0); it is an upper bound, not a baseline.",
+   "quote": "Used to validate task wiring -- it is the upper bound, not a realistic agent,",
+   "limits": null,
+   "candidates": [
+    "reference-solution-run",
+    "spec-guided-oracle-gain-capped",
+    "admit-item-only-if-needed",
+    "declared-ground-truth-keys",
+    "hidden-oracle-counts-check-gaming"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the judge panel a swappable config: a script rewrites only judge model lines in every task, leaving ground truth untouched, so others can score with models they can call.",
+   "quote": "panel can still score the benchmark with models they can call.",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "judge-accuracy-band-similar-results",
+    "judge-panel-agreed-yet-goldens-incomplete",
+    "render-document-and-truth-from-one-list",
+    "attribution-code-leaks-ground-truth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Subset runs use a deterministic seeded round-robin sample across repositories so a small sample is not dominated by repos with the most tasks.",
+   "quote": "A deterministic round-robin sample across repositories.",
+   "limits": null,
+   "candidates": [
+    "stratify-failures-for-proposer",
+    "heuristic-relabels-never-suppresses",
+    "subset-stratified-by-past-outcome",
+    "workflow-plugin-tied-or-blocked",
+    "most-tasks-always-pass-or-fail"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Mined-bug tasks record how confidently the bug was traced to the reviewed change (SZZ confidence, blamed-line share, detectability) so ground-truth quality can be filtered or stratified.",
+   "quote": "szz_confidence = \"high\"",
+   "limits": null,
+   "candidates": [
+    "blame-only-defect-labels-wrong",
+    "three-run-label-agreement",
+    "rerun-causes-runner-and-truncation",
+    "high-recall-reviewer-mostly-unmatched",
+    "judge-accuracy-band-similar-results"
+   ]
+  }
+ ]
+}

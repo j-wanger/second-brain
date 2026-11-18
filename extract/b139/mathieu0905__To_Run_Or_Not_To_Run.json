@@ -1,0 +1,119 @@
+{
+ "source": "sources/repos/mathieu0905__To_Run_Or_Not_To_Run.md",
+ "in_scope": true,
+ "summary": "Repo study note on an ISSTA 2026 paper artifact measuring how code-execution policies change pass rate and token cost of coding agents repairing SWE-bench issues.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Allowing a repair agent to execute code raised SWE-bench pass rate by only 1.2% on average over no-execution, while no-execution saved 56.4% and 61.9% of tokens for Claude Code and 13.4% and 0.8% for Codex.",
+   "quote": "**Average Difference**: Run-Full improves over Run-Free by only **1.2%**",
+   "limits": "100 instances per benchmark, one run per cell; Codex Lite numbers differ between tables; authors read it as within statistical noise; prompt-level prohibition not fully obeyed.",
+   "candidates": [
+    "no-test-runs-barely-moved-resolve",
+    "early-stop-saved-more-tokens-than-steps",
+    "spec-repair-small-overall-gain",
+    "action-preserving-compression-cut-tokens",
+    "execution-state-layer-raised-resolve",
+    "blocking-test-runs-saved-cost-unevenly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt-level execution limits were obeyed unevenly: under Quota-1 Claude Code launched 6.39 test runs per task (Codex 1.24); under Prohibited Claude Code still attempted 0.79 per task, Codex 0.00.",
+   "quote": "| Claude Code | Prohibited | 100 (18) | 79 (0.79) | 22 (0.22) | 55 (0.55) | 39 (0.39) |",
+   "limits": "SWE-bench Lite, 100 instances per cell; attempts detected by the authors' trace classifier.",
+   "candidates": [
+    "scoped-approval-sentence-cut-invented-rules",
+    "summaries-add-unsupported-permissions",
+    "edit-time-guard-no-gain-over-prose",
+    "prompt-test-budget-ignored",
+    "blocking-test-runs-saved-cost-unevenly",
+    "no-test-runs-barely-moved-resolve"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A tool restriction stated in a prompt is a request, not a control; to enforce or measure a prohibition, remove the tool from the agent's capability set so it never sees it.",
+   "quote": "The agent never sees the tool, so it cannot attempt to",
+   "limits": null,
+   "candidates": [
+    "mask-tools-not-remove",
+    "instruction-file-edit-rules",
+    "frozen-acceptance-fields-diff",
+    "route-fails-closed-to-capable",
+    "successor-sees-only-own-summary",
+    "approval-mode-did-not-block-writes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce no-execution by passing --disallowedTools Bash to the agent CLI, keeping read/edit/search tools, avoiding plan mode (it blocks source edits); for Codex both exec feature flags must be disabled or one leaves a bypass.",
+   "quote": "be set to `false`**; disabling only one leaves a bypass.",
+   "limits": null,
+   "candidates": [
+    "code-tool-policy-layer",
+    "code-mode-meta-tools",
+    "dom-only-browser-tester",
+    "approval-mode-did-not-block-writes",
+    "plan-mode-as-tool-policy",
+    "supervisor-denied-write-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On the subset where agents obeyed the prompt-level prohibition, prohibited-vs-unrestricted gaps were -1.2 points (Lite, N=82) and -4.8 (Verified, N=84) for Claude Code; +1.0 and -2.0 for Codex.",
+   "quote": "| Verified | Claude Code | Prohibit-strict | 84 | 52/84 (61.9\\%) | 56/84 (66.7\\%) | -4.8 |",
+   "limits": "Subsets are post-hoc and self-selected by compliance; env-clean subsets small (N=7 to 34); tool-level run's resolve rate not in committed reports.",
+   "candidates": [
+    "subset-stratified-by-past-outcome",
+    "broad-rules-drove-false-refusals",
+    "joint-success-on-panel",
+    "prompt-test-budget-ignored",
+    "context-files-add-cost-not-success",
+    "prohibition-prompts-left-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent self-verification disagreed with benchmark tests: in cases failing in both modes, 81.2% (Claude Code) and 100.0% (Codex) of unrestricted runs had a passing self-run test; 41.6% of Claude Code's first verifications were environment errors.",
+   "quote": "| 4 | **Claude Code: Verification inconsistent with evaluation** | In F→F, 81.2% had successful verification but ultimately failed |",
+   "limits": "Claude Code 116 P→P / 84 F→F, Codex 142 / 55 cases pooled over Lite and Verified; verification categorization heuristic from traces.",
+   "candidates": [
+    "hidden-oracle-counts-check-gaming",
+    "harvest-wrong-outputs-as-bugs",
+    "more-hidden-tests-fewer-spurious-passes",
+    "repro-test-base-then-patch",
+    "strengthened-tests-reject-passing-patches",
+    "revise-self-tests-or-code"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Execution did not improve localization: final edits hit the ground-truth file 97.4% unrestricted vs 98.3% prohibited for Claude Code, while unrestricted made 5.0 edits and 8.8 test runs vs 1.8 and 1.1.",
+   "quote": "| Final edit hits GT | 113 (97.4%) | 114 (98.3%) |",
+   "limits": "P→P cases only (116 for Claude Code); SWE-bench issues; attribution to clear problem descriptions is the authors' interpretation.",
+   "candidates": [
+    "realistic-localization-cut-fixes",
+    "sbfl-hints-single-run-gain",
+    "optional-analysis-hints",
+    "split-commit-into-code-and-test-states",
+    "skeleton-beat-full-file-for-localization",
+    "execution-beat-judge-for-spec-search"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Experimental prompts vary only the execution-constraint section and share everything else to isolate one factor (unmeasured); shipped prompt code diverges from the design doc.",
+   "quote": "- **Single Point of Difference**: The only difference is in the \"Execution Constraint\" section",
+   "limits": null,
+   "candidates": [
+    "prompts-gave-most-multi-agent-gain",
+    "single-cycle-memory-cut-fixes",
+    "search-memory-as-tested-factors",
+    "vary-test-context-per-prompt",
+    "judge-codes-from-dataset-taxonomy",
+    "finish-unblocked-work-before-asking"
+   ]
+  }
+ ]
+}
