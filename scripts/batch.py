@@ -13,7 +13,7 @@ def sh(*a, check=True):
     return r
 HERE = os.path.dirname(os.path.abspath(__file__))
 def sb(*a):  # run this checkout's tools (main's, not a lane's copy) against ROOT
-    return subprocess.run(['uv', 'run', '-q', '--with', 'pyyaml', 'python', os.path.join(HERE, a[0] + '.py'), *a[1:]],
+    return subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', os.path.join(HERE, a[0] + '.py'), *a[1:]],
                           cwd=ROOT, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': ROOT})
 def errs(lint): return [l for l in lint.stdout.split('\n') if l.startswith('ERROR')][:30] + lint.stdout.strip().split('\n')[-1:]
 def sha(path):
@@ -149,7 +149,7 @@ elif cmd == 'lane':
     sh('git', 'worktree', 'add', '-q', '-B', f'lane-{name}', wt, 'HEAD')
     out = {'worktree': wt, 'base': sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()}
     if len(sys.argv) > 3:
-        r = subprocess.run(['uv', 'run', '-q', '--with', 'pyyaml', 'python', os.path.join(HERE, 'batch.py'), 'open', sys.argv[3]],
+        r = subprocess.run(['uv', 'run', '-q', '--offline', '--with', 'pyyaml', 'python', os.path.join(HERE, 'batch.py'), 'open', sys.argv[3]],
                            cwd=wt, capture_output=True, text=True, env={**os.environ, 'SB_ROOT': wt})
         out['open'] = (r.stdout + r.stderr).strip(); out['ok'] = r.returncode == 0
     print(json.dumps(out))
