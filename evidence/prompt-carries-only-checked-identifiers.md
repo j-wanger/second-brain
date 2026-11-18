@@ -8,8 +8,8 @@ Write external text such as issue bodies only to a context file marked as data; 
 
 ## Sources
 - sources/repos/KKKKhazix__agent-autoloop.md: worker/contract.ts and protocol/validate.ts (unmeasured)
-- sources/repos/pnpm__pnpm.md: the triage workflow injects only GitHub-generated, non-freeform values; the agent fetches issue text itself and the skill limits it to read, label and comment
 
 ## History
 - 2026-11-17 b97: created from the agent-autoloop repo study
 - 2026-11-18 b149: Sources line from the pnpm repo study
+- 2026-11-18 f-b149: verifier b149 (log 19930): pnpm__pnpm line moved to untrusted-input-cannot-choose-actions; pnpm writes no data file, checks no characters and has no rule file picking agent and access, so it supports only one clause of the technique; it is an instance of untrusted text limited to safe actions; statement unchanged

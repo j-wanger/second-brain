@@ -21,7 +21,6 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - sources/repos/keyboardsamurai__mutagate.md: each live-eval cell runs twice and passes if either run passes (pass at 2, not repeat success)
 - sources/repos/kyy-logs__code-review-gate-skill.md: the skill regression protocol freezes the skill tree hash per run, judges hits against target checks rather than text similarity, asks 2 of 3 hits on key cases, and bans case-specific prompt additions (unmeasured)
 - sources/repos/mohsenhariri__scorio.md: returns repeat success as a vector over thresholds, from at least one success to all k, with no default scalar; any single number is an explicit weighting (unmeasured)
-- sources/repos/princeton-pli__hal-harness.md: HAL's baseline runs K identical repetitions of each task to score outcome consistency and confidence calibration beside accuracy (unmeasured in the repo)
 
 ## History
 - 2026-11-16 b13: created from tau-bench (partial overlap with small-gaps-need-intervals)
@@ -38,3 +37,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-18 m-b135: trimmed after merging parallel lanes; same-round mutagate line shortened for the 250-word cap; statement unchanged
 - 2026-11-18 b142: refined with the scorio repo study; signed-off statement unchanged
 - 2026-11-18 b149: refined with the HAL harness repo study; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19970): this repository's K-repeat consistency design is already on report-repeat-success through per-task-consistency-score; the earlier note on the same repository already holds this on the item, so one repository was cited twice; princeton-pli__hal-harness line removed; statement unchanged

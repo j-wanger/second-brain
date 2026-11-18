@@ -121,7 +121,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/obra__superpowers.md: a subagent reported a provider integration working on status 200 while the responses named another provider's model; the call succeeded but did not show the configured outcome (the case to avoid)
 - sources/repos/parcadei__Continuous-Claude-v3.md: the authors report an 80% false claim rate when grep hits were trusted without reading files, and a rule to mark claims verified, inferred or uncertain (anecdote, no sample size)
 - sources/repos/perplexityai__SPACE.md: agents may not claim more validation than the environment proves: no substrate proof from a local-OS-only run, dependency skips are not final validation, and fixtures fail closed (unmeasured)
-- sources/repos/peteromallet__desloppify.md: resolve and suppress require an attestation containing 'I have actually' and 'not gaming', checked by keyword, so only the typed words are checked (the case to avoid, unmeasured)
 - sources/repos/pnpm__pnpm.md: a testing skill lists how a scoped run passes without touching the change, such as a stale bundle, and makes the agent name exactly what ran instead of reporting tests pass (unmeasured)
 - sources/repos/prime-radiant-inc__shepherd-pr.md: a review bot's commit status reports success while its comment lists findings, so the agent reads the comment body and severity before closing a round (unmeasured)
 - sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; before claiming completion the agent re-reads the task, checks each requirement, verifies through the surface the consumer will use rather than a surrogate self-test, and re-derives numeric answers (unmeasured)
@@ -129,6 +128,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/rsanayei__Sauron.md: the verifier treats final environment state as ground truth and the trace as process evidence; the agent's narration never counts, and a state-trace disagreement is itself the finding
 - sources/repos/rsi-gear__gear.md: a candidate's authoritative diff and patch digest are computed from its git worktree at seal; the model's own file list or diff is never an authoritative input
 - sources/repos/rsi-gear__gear.md: evolved workflow guidance verifies each write at the destination by readback, since a successful API response proves only what it returns (unmeasured)
+- sources/repos/proteus-evolve__Proteus.md: Proteus reads behaviour only from the harness's own logs, never the agent's self-report, and keeps self-assessment apart from the external score (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -359,3 +359,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study (candidate diff); statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study (destination readback); statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19898): the b69 Desloppify note already holds the same keyword-attestation case to avoid; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19969): the b38 shepherd-pr note already holds 'green read as clean' as the case to avoid; the earlier note on the same repository already holds this on the item, so one repository was cited twice; prime-radiant-inc__shepherd-pr line removed; statement unchanged
+- 2026-11-18 f-b150: verifier b150 (log 19999): proteus-evolve__Proteus line moved here from records-out-of-the-agents-reach; the source shows behaviour read from the run's logs instead of self-report, the parent's claim; it says nothing about those logs sitting out of the agent's reach, which is all records-out-of-the-agents-reach adds; statement unchanged

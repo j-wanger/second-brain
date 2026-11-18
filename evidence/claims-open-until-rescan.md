@@ -8,8 +8,8 @@ Count an issue the agent marks fixed or false positive as still open until an in
 
 ## Sources
 - notes/items/gh-peteromallet-desloppify.md: verified_strict score mode; not run
-- sources/repos/peteromallet__desloppify.md: policy/core.py verified_strict counts fixed and false_positive as failures beside open and wontfix; not run
 
 ## History
 - 2026-11-16 b69: created from Desloppify
 - 2026-11-18 b149: Sources line from the Desloppify repo study
+- 2026-11-18 f-b149: verifier b149 (log 19894): the b69 Desloppify note already cites the verified_strict mode; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged

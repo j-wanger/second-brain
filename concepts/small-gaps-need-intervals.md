@@ -50,6 +50,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's metrics stage labels metrics with denominators under 5 directional-only and keeps them out of priority ranking (unmeasured)
 - sources/repos/hyang0129__onlycodes.md: the task, not the seed, is the unit of inference; seeds collapse to a per-task mean and arms are compared by paired per-task tests (unmeasured)
 - sources/repos/rtmdrr__testSignificanceNLP.md: the reference script picks a paired test by metric (permutation or bootstrap over per-example scores, McNemar for pass/fail) after a normality check on the score differences (unmeasured)
+- sources/repos/proteus-evolve__Proteus.md: the measurement rules require that repeated seeds within each arm resemble one another before any arms are compared (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -184,3 +185,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-18 b141: task-cluster-bootstrap-over-seeds (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b147: strict-acceptance-rule-low-power attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the testSignificanceNLP repo study; statement unchanged
+- 2026-11-18 f-b150: refined with the Proteus repo study's reproducibility-before-separation rule (verifier b150 missed items 77, 78); statement unchanged

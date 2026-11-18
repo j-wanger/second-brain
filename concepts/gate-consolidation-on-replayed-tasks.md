@@ -21,3 +21,4 @@ Applied to consolidation: an offline pass that rewrites memory or skills does no
 - 2026-11-18 b141: created from the SkillOpt repo study; consolidate-into-new-store-version and the other consolidation techniques write a new version with no check that it helps
 - 2026-11-18 b144: refined with the skill-diet repo; statement unchanged
 - 2026-11-18 f-b141: verifier b141 (log 19197): 'the gate guards weak targets most' removed, since a single-seed stress case and a confounded sweep dispute it; overlaps relation to induce-routines-from-successes added
+- 2026-11-18 f-b148: gated-self-edit-loop-gained-on-fixed-set (evidence+) attached from the TDAD repo study (verifier b148 missed item); statement unchanged

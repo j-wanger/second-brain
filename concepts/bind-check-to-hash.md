@@ -66,7 +66,6 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/lloydjf__ratchet.md: before any merge, the commits between main and a self-edit are listed, and the merge is refused if any belongs to another edit that is held or still being judged (unmeasured)
 - sources/repos/manaflow-ai__cmux.md: an agent review verdict counts only as a receipt naming the full head SHA; a later BLOCK beats an earlier SHIP; a high-risk PR needs a fresh verdict, not one carried across a base merge (unmeasured)
 - sources/repos/openqodex__openqodex.md: an auto-approve rule naming a tool server only by name is unsafe, since repository config can register another server under it; the installer pre-approves exact review command lines instead (unmeasured)
-- sources/repos/owainlewis__machinist.md: Machinist's foreman blocks a reviewer verdict that does not name the current PR URL and full head SHA, and routes revision findings back to repair (read in code)
 - sources/repos/pnpm__pnpm.md: a review round counts as finished only when every reviewer's summary names the head commit, since green checks and no comments look the same as a round not started (unmeasured)
 - sources/repos/rladr-org__reviewer-agent.md: the commit hook records git's write-tree digest of the staged set before review and compares it just before committing; an empty digest fails closed
 
@@ -172,3 +171,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 b149: review-currency-by-reviewed-sha (technique) and all-rollup-entries-wedged-green-head (evidence+) attached from the shepherd-pr repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the reviewer-agent repo study
+- 2026-11-18 f-b148: verifier b148 (log 19806): the earlier Machinist note's line already carries this same head-SHA review block, so one repository was counted twice; owainlewis__machinist line removed; statement unchanged

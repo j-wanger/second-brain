@@ -1,5 +1,6 @@
 ---
 name: Half of agent-file statements are rules; verify-before-done leads
+status: dropped
 kind: finding
 attached_to:
   - {to: enforce-advice-at-action-points, as: evidence+}
@@ -11,3 +12,4 @@ In a census sample of agent instruction files (median 818 words), 51.4% of state
 
 ## History
 - 2026-11-18 b150: created from the agent-file census companion site
+- 2026-11-18 f-b150: dropped (verifier b150, log 20036): verifier b150 logs 20036, 20037, 20039: shares of statements by kind and the commonest rule support no claim of enforce-advice-at-action-points or any held idea; prevalence only (store_gap); the '(median 818 words)' it added also belonged to the full census, not the coded sample

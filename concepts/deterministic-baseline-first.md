@@ -88,11 +88,11 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/openai__skills.md: log-reading tools for agents emit filenames, line ranges, matched rules and short excerpts by code, kept apart from the model's interpretation of them (unmeasured)
 - sources/repos/owainlewis__machinist.md: Machinist moves the repeatable delivery loop into code (when agents run, what feedback they get, when to stop) and leaves investigation and implementation to the coding agent (unmeasured)
 - sources/repos/parcadei__Continuous-Claude-v3.md: a skill forbids sleep-and-check polling of background agents, relying on pushed completion notices and reading output files only when needed, since polling burns tokens (unmeasured)
-- sources/repos/peteromallet__desloppify.md: LLM review carries 75% of the quality score and mechanical detectors 25%, on the stated view that quality lives in design judgment (the case to avoid, unmeasured)
 - sources/repos/qodo-ai__qodo-cover.md: unit_test_validator.py keeps a generated test only if its run exits 0 and coverage strictly rises, writing the original test file back otherwise
 - bound: sources/repos/razzant__ouroboros.md: BIBLE.md; semantic decisions (what to plan, delegate, conclude) stay with the model, and code that imitates them with keywords, regexes, thresholds or fixed workflows is ruled out (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: an exploring harness replays every saved flow with no model call and spends model budget only on journeys nothing has proved; a drive that saved nothing proved nothing (unmeasured)
 - sources/repos/scanaislop__aislop.md: a code-quality scanner keeps any model out of its runtime path (same code in, same score out) and labels human or model review apart from scanner output (unmeasured)
+- sources/repos/pnpm__pnpm.md: an agent keeps its PR in draft until CI and its own review are clean, since bot reviewers run only on ready PRs and each miss there burns a paid review round (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -315,3 +315,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b152: deterministic-replay-cut-tokens and select-only-driver-cheaper (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the aislop repo study; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19899): the b69 Desloppify note already records the 75% subjective weighting as the case to avoid; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
+- 2026-11-18 f-b149: refined with the pnpm repo study (verifier b149 missed item); statement unchanged

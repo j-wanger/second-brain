@@ -94,7 +94,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/owainlewis__machinist.md: in Machinist's native multi-agent mode, child reviewer feedback is advisory and only the primary agent's completion decides the run; enforced review gates exist only in the legacy pipeline (the case to avoid, unmeasured)
 - sources/repos/peteromallet__desloppify.md: once reviewer packets hid the target, the check flagging scores near the target as gaming was disabled in code, judged likelier to flag legitimate convergence; docs still describe it (unmeasured)
 - sources/repos/peteromallet__desloppify.md: a PR triage pipeline gives each accept a devil's advocate defaulting to no and each reject an angel's advocate defaulting to yes, writing a separate file per stage (unmeasured)
-- sources/repos/pooriaarab__benchmark-test-weakening.md: the README says a green run can hide a repair or removed failing evidence, so the grader checks a hidden copy of the original tests, held-out cases and mutants (unmeasured framing)
 - sources/repos/pytest-dev__pytest.md: pytest closes purely agent-generated pull requests; a human must have reviewed, understood and owned the change, and agents are credited in Co-authored-by trailers (policy, unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: the reviewer gets only the artifact, never the author's conversation, and counts whatever it cannot understand from the file alone as a defect of the file (unmeasured)
 - sources/repos/rsanayei__Sauron.md: the verifier prompt is made conservative because false awards are worse than false rejections once verdicts become reward signals (unmeasured)
@@ -322,3 +321,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Sauron repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19939): the b67 note already holds the same green-run-as-fix-or-removed-evidence framing; the earlier note on the same repository already holds this on the item, so one repository was cited twice; pooriaarab__benchmark-test-weakening line removed; statement unchanged

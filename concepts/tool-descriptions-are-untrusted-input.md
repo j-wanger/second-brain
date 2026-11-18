@@ -7,6 +7,7 @@ hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:
   - {to: lethal-trifecta, type: supports, why: "a connected server's descriptions are attacker-influenced content that is in context before any task starts"}
+  - {to: vet-skill-by-full-content, type: overlaps, why: "shared: third-party agent tooling text can carry an attack; differs: this one is the description entering context, that one a payload in a skill's body or files that a description check never sees"}
 ---
 Applied to tool definitions: a connected server's tool descriptions enter context in full while the user sees only names, so they can carry injections. One server's description can steer how the model uses another server's trusted tools, without being called.
 
@@ -25,3 +26,4 @@ Applied to tool definitions: a connected server's tool descriptions enter contex
 - 2026-11-18 b142: refined with the playwright-cli repo study; statement unchanged
 - 2026-11-18 b147: bounded-scan-of-remote-tool-descriptions (technique) attached from the OpenClaw repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 f-b150: overlaps relation to vet-skill-by-full-content (verifier b150, log 20059); statement unchanged

@@ -58,6 +58,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/haoyuwang99__AgentSpec.md: when a rule skips an action, the agent's next observation quotes the rule that skipped it, so the next plan can route around the block (unmeasured)
 - sources/repos/keyboardsamurai__mutagate.md: each time the agent writes a test, the code under test is mutated and the agent told which injected bugs slipped through, and it cannot finish while under 80% are caught (unmeasured)
 - sources/repos/kornysietsma__tool-gate-hook.md: a deny reason that echoes the matched command tells the model nothing actionable; per-rule reason text written for the model replaces it (unmeasured)
+- sources/repos/prateekmedia__pi-hooks.md: in headless mode a blocked command's reason names the current level, what it allows and the setting the user would rerun with, and the run continues (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -182,3 +183,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
 - 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged
 - 2026-11-18 b149: number-only-uncovered-lines-in-excerpt (technique) and coverup-flask-run-mostly-failed-attempts (evidence+) attached from the CoverUp repo study; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19953): prateekmedia__pi-hooks line moved here from denial-points-to-proposal-channel; the block reason names the level and a rerun setting for the user; pi-hooks has no proposal, approval or resubmission step, so it does not carry out the proposal-channel technique; statement unchanged

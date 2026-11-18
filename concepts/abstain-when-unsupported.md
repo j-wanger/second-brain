@@ -73,3 +73,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-18 b149: abstention-by-trace-regex-scored-on-failure (technique) attached from the HAL harness repo study; statement unchanged
 - 2026-11-18 b149: refined with the SpecGuard repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
+- 2026-11-18 f-b149: verifier b149 (log 19980): the SpecGuard paper note already holds the same framing; the paper note of the same study (this repository is its artifact) already holds this on the item, so one study was cited twice; prmbiy__specguard line removed; statement unchanged

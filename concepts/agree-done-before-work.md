@@ -40,3 +40,4 @@ Applied to defining done: before work starts, the maker proposes what done means
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
+- 2026-11-18 f-b147: verifier b147 (log 19720): the gh-fix-ci skill approves a fix plan before implementing; it states no done criterion or check, so it is not an instance of agreeing what done means; no held idea covers plan approval before acting; openai__skills line removed; statement unchanged

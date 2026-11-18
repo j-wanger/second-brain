@@ -15,7 +15,6 @@ Applied to judging a test suite: list the behaviours its intent documents and ch
 - notes/items/arxiv-org-abs-2606-10417.md: bFinder extracts expected behaviours from each method's Javadoc and code and maps each test to the behaviours it validates; untested behaviours are the set difference
 - notes/items/arxiv-org-abs-2408-01894.md: AutoE2E scores generated end-to-end tests by feature coverage, the share of ground-truth user features, each an ordered chain ending in a visible outcome, that some test exercises
 - bound: notes/items/arxiv-org-abs-2408-01894.md: exercising every feature or clause is not fault detection, since a test can cover each step and assert nothing; keep mutant kill as the main score (unmeasured)
-- sources/repos/parsaalian__autoe2e.md: AutoE2E's crawler gives model-ranked features a log-geometric score by rank, sums scores across observations, and explores the highest-scoring unfinished feature next at its deepest known action (unmeasured)
 
 ## History
 - 2026-11-16 b56: created from Beyond Coverage and Kill Scores; a child of measure-checker-on-a-panel, since it adds a measure against intent rather than against candidates
@@ -23,3 +22,4 @@ Applied to judging a test suite: list the behaviours its intent documents and ch
 - 2026-11-16 b70: bound line added from AutoE2E
 - 2026-11-17 b79: token-mutant-tests-missed-intent-faults (evidence+) attached from the intent-based mutation testing paper; statement unchanged
 - 2026-11-18 b148: Implementations line from the AutoE2E repo study; statement unchanged
+- 2026-11-18 f-b148: verifier b148 (log 19846): how the crawler orders its exploration does not grade a test suite by intended behaviours; parsaalian__autoe2e line removed; statement unchanged

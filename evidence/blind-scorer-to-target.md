@@ -8,8 +8,8 @@ Before a model judge scores, copy its input packet with every target or current-
 
 ## Sources
 - notes/items/gh-peteromallet-desloppify.md: runner_packets.py; keys containing 'target' or ending '_score' dropped, sha256 kept as provenance; not run
-- sources/repos/peteromallet__desloppify.md: packet/policy.py drops the target_strict_score key from reviewer config; the hash record is not in the files read; not run
 
 ## History
 - 2026-11-16 b69: created from Desloppify
 - 2026-11-18 b149: Sources line from the Desloppify repo study
+- 2026-11-18 f-b149: verifier b149 (log 19895): the b69 Desloppify note already cites the target-stripping packet code; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged

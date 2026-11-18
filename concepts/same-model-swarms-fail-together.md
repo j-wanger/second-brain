@@ -20,7 +20,6 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - notes/items/arxiv-org-abs-2606-05391.md: developers count two agents agreeing as extra confidence; same-lineage models share blind spots, so agreement is not verification (the note's reasoning, unmeasured)
 - notes/items/arxiv-org-abs-2608-21311.md: a same-family builder-reviewer warning keys on model family, not product or runtime, since one product can run several models (rests on cited self-preference work, unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: a design essay holds that an agent hierarchy must rest on asymmetric permission, context or verifier; agent B as agent A with another prompt buys only latency (unmeasured)
-- sources/repos/proteus-evolve__Proteus.md: CORAL-style workers keep a self-owned role file and a consolidated roster all read, so complementary roles come from a shared record, not emergence or assignment (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's multi-agent systems survey; no idea covered correlated failure of same-model swarms
@@ -35,3 +34,4 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-17 b113: overlaps relation to the new idea failures-correlate-across-models; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
+- 2026-11-18 f-b150: verifier b150 (log 20012): a self-maintained role file plus a shared roster is role specialization, which b150's store_gap said no idea covers; the line also added 'not emergence', which the source does not say; it now sits on the new idea shared-roster-lets-agents-pick-roles; proteus-evolve__Proteus line removed; statement unchanged
