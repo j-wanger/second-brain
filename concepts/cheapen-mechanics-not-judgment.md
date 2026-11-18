@@ -12,6 +12,8 @@ Applied to cutting cost: move to a cheaper model only mechanical decisions, thos
 
 ## Implementations
 - sources/repos/obra__superpowers.md: a cost-cutting design requires every rung to list which decisions it moves to a cheaper model and show each is mechanical; rungs were pre-registered to die on quality regression
+- sources/repos/parcadei__Continuous-Claude-v3.md: rules forbid the cheapest model for exploration that looks quick, since research needs cross-file tracing and a cheap model that misses connections wastes more time than it saves (unmeasured)
 
 ## History
 - 2026-11-18 b145: created from the superpowers repo study; child of small-model-for-narrow-helpers, adding the condition that decides which roles may move down
+- 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged

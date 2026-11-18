@@ -8,6 +8,8 @@ A prompt-submit hook adds a guidance line, such as how to run the tests, only wh
 
 ## Sources
 - sources/repos/eqtylab__cupcake.md: examples/fixtures/context_injection.rego
+- sources/repos/parcadei__Continuous-Claude-v3.md: skill-activation-prompt.ts routes skills by keyword and regex intent patterns and flags ambiguous keywords for the model to check; the 80% fewer false positives claim has no measurement in the repo
 
 ## History
 - 2026-11-17 b123: created from the cupcake repo study
+- 2026-11-18 b148: Sources line from the Continuous-Claude-v3 repo study

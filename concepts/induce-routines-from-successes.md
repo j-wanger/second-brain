@@ -35,6 +35,7 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - sources/repos/NJU-LINK__CodeTracer.md: for an unknown log format a model writes a parser and skill file, the parser is run in a subprocess with errors fed back up to 3 times, and the passing skill is cached for reuse (unmeasured)
 - sources/repos/QoderAI__better-harness.md: distils skills from session paths that recur across similar tasks and are backed by final output and verification, not from the most frequent calls, which are often rereads or retries (unmeasured)
 - sources/repos/anthropics__skills.md: when every test run of a skill has the agent write the same helper script, the script is bundled into the skill and the skill told to use it (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: a skill tallies patterns across session learnings and recommends a skill, hook or rule at 3+ sessions (step sequences become skills, event checks hooks); shipped rules cite their source sessions (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with capture-now-organize-later
@@ -87,3 +88,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-17 b110: promote-lesson-seen-in-two-projects (technique) attached from the ECC repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-18 f-b141: overlaps relation to gate-consolidation-on-replayed-tasks added (verifier b141, log 19197); statement unchanged
+- 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged

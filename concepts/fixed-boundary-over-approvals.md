@@ -72,6 +72,8 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/microsoft__debug-gym.md: all terminal interaction, debuggers and test code included, runs inside a container so commands an agent invents, such as deleting random files, cannot reach the user's file system (unmeasured)
 - sources/repos/omnara-ai__omnara.md: an example read-only investigator puts its boundary in a read-only cloud credential, runs its tools always-allowed, and reports a denied action instead of seeking a wider one (unmeasured)
 - sources/repos/openai__openai-agents-python.md: sticky always-approve decisions match a tool's type and name, not its owner, so after a handoff they can approve another agent's same-named tool with wider permissions (the case to avoid, unmeasured)
+- sources/repos/perplexityai__SPACE.md: the slop-score harness runs implementers in a disposable network-disabled VM, since offline flags and a shell allow-list confine the agent but not the code it builds (unmeasured)
+- sources/repos/perplexityai__SPACE.md: SPACE composes sandbox egress from named additive allow profiles; wildcard domains are rejected, invalid selectors fail startup, and explicit denies always win (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -177,3 +179,5 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b141: refined with the debug-gym repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged

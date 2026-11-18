@@ -1,0 +1,15 @@
+---
+name: Deny a raw read or search and answer with structure in the denial
+kind: technique
+attached_to:
+  - {to: keep-loaded-context-small, as: technique}
+---
+A pre-tool hook denies a whole-file read of a code file of 3000 bytes or more, and returns its syntax-tree and call-graph summary in the denial reason; reads with an offset or under 100 lines pass.
+
+## Sources
+- sources/repos/parcadei__Continuous-Claude-v3.md: tldr-read-enforcer.ts (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: smart-search-router.ts applies the same move to search: every grep call is denied, literal and structural patterns are redirected, and semantic ones are run with hits returned in the denial reason
+
+## History
+- 2026-11-18 b148: created from the Continuous-Claude-v3 repo study
+- 2026-11-18 b148: Sources line for the search-interception hook in the same repo

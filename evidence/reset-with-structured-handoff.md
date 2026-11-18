@@ -15,6 +15,7 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an HN comment: a fresh session with a handoff document beats long context (unmeasured)
 - sources/repos/enes-alatas__spool.md: rotation well before the context wall, with a self-written handoff note (rationale asserted)
 - sources/repos/gastownhall__gastown.md: a PreCompact hook cycles the worker to a fresh session with a handoff, and the successor picks up its assigned work through the SessionStart hook (unmeasured)
+- sources/repos/parcadei__Continuous-Claude-v3.md: README mantra 'compound, don't compact': extract learnings automatically, then start fresh with full context (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's harness-design post
@@ -25,3 +26,4 @@ Instead of compacting in place, end the session and start a fresh agent from a s
 - 2026-11-17 b73: Sources line from the "why are coding agents so dumb" post
 - 2026-11-17 b123: Sources line from the spool repo study
 - 2026-11-17 b127: Sources line from the Gas Town repo study; statement unchanged
+- 2026-11-18 b148: Sources line from the Continuous-Claude-v3 repo study

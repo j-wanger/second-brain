@@ -13,6 +13,8 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - sources/repos/AlexITC__expense-tracker.md: extraction retry injects the failure as a correction section, at most 3 attempts, and stops early when the same failure repeats; it keeps the best result rather than reporting blocked
 - sources/repos/nicobailon__pi-subagents.md: watchdog stalemateRepeats 3
 - sources/repos/nju-websoft__PairCoder.md: static-analysis fix loop stops on a repeated error; no blocked report
+- sources/repos/osf__tgen-e3jy6.md: TGen archive main.py: test memory per round; the same failing cases for MEM_MATCH_LIMIT = 2 rounds ends the loop as AI FAILED RESOLUTION
+- sources/repos/owainlewis__machinist.md: Machinist agent.py iterate(): at most three repair passes; a pass that leaves the head unchanged while the same CI checks still fail ends the run as blocked
 
 ## History
 - 2026-11-16 b14: created from Taskmaster
@@ -21,3 +23,5 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-18 b144: Sources line from the pi-subagents repo
 - 2026-11-18 b144: Sources line from the PairCoder repo
+- 2026-11-18 b148: Sources line from the TGen OSF archive
+- 2026-11-18 b148: Sources line from the Machinist repo study

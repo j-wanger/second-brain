@@ -91,6 +91,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/obra__superpowers.md: a session-data export runs a scrub agent, then an audit agent whose only job is finding what the scrub missed, repeated until clean, then a human review gate (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: one fixed judge scores every model under test, and a model never judges itself, which the docs call neither fair nor comparable (unmeasured)
 - sources/repos/openai__openai-agents-python.md: behaviour changes go to an independent reviewer agent with no inherited implementer conversation and no hinted findings, capped at six reviewed revisions, then two after handoff feedback (unmeasured)
+- sources/repos/owainlewis__machinist.md: in Machinist's native multi-agent mode, child reviewer feedback is advisory and only the primary agent's completion decides the run; enforced review gates exist only in the legacy pipeline (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -303,3 +304,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
+- 2026-11-18 b148: Implementations line from the Machinist repo study; statement unchanged
