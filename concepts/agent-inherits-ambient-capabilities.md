@@ -46,3 +46,4 @@ An agent's child processes inherit capabilities, not just secrets: an agent sock
 - 2026-11-17 f-b122: verifier b122 (log 16984): Gondolin repo line removed; the idea already holds Gondolin's tools-in-VM extension from the earlier note; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b147: headless-run-loads-user-config attached from the OpenQodex repo study; statement unchanged
+- 2026-11-18 b149: bounded-model-facade-for-extensions (technique) attached from the pi pod repo study; statement unchanged

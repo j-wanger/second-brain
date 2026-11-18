@@ -88,6 +88,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/openai__skills.md: log-reading tools for agents emit filenames, line ranges, matched rules and short excerpts by code, kept apart from the model's interpretation of them (unmeasured)
 - sources/repos/owainlewis__machinist.md: Machinist moves the repeatable delivery loop into code (when agents run, what feedback they get, when to stop) and leaves investigation and implementation to the coding agent (unmeasured)
 - sources/repos/parcadei__Continuous-Claude-v3.md: a skill forbids sleep-and-check polling of background agents, relying on pushed completion notices and reading output files only when needed, since polling burns tokens (unmeasured)
+- sources/repos/peteromallet__desloppify.md: LLM review carries 75% of the quality score and mechanical detectors 25%, on the stated view that quality lives in design judgment (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -303,3 +304,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Machinist repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
+- 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged

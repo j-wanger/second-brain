@@ -16,3 +16,4 @@ More findings per review may dilute attention to each, so findings get weaker an
 ## History
 - 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13456): f-b84 dropped more-bot-comments-diluted-review on a 'no idea covers finding volume diluting attention' store_gap, which PROCESS resolves as new; the finding restored as evidence+ and acted-on-share-against-finding-count attached as its technique; placed in unchecked-verdicts as the closest hub
 - 2026-11-17 b133: review-volume-traded-precision-for-recall (evidence+) attached from the code-review-benchmarks repo study; statement unchanged
+- 2026-11-18 b149: inline-only-high-severity-findings (technique) attached from the pnpm repo study; statement unchanged

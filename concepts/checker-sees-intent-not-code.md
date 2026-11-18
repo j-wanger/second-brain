@@ -140,3 +140,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 b136: refined with the jscpd repo study; statement unchanged
 - 2026-11-18 f-b131: huangd1999__AgentCoder line removed (verifier b131, log 18114): the same repository's blind test designer is already a Sources line on docstring-stub-for-test-designer, a technique on this idea, which was not in candidates_checked; the new Implementations line counts it twice
+- 2026-11-18 b149: conflict-certifier-varied-by-model and certifier-on-real-github-conflicts (evidence+) attached from the SpecGuard repo study; statement unchanged

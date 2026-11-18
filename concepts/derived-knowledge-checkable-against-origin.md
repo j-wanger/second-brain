@@ -164,3 +164,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b138: two Implementations lines from the langfuse repo study (neutral guidance source, audit memory snapshot); statement unchanged
 - 2026-11-18 b146: refined with the OpenTelemetry GenAI semantic conventions repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
+- 2026-11-18 b149: provenance-contrast-demotion-result (evidence+) attached from the flat-compaction-attacks repo study; statement unchanged
+- 2026-11-18 b149: symlink-agent-files-to-one-source (technique) attached from the pnpm repo study; statement unchanged

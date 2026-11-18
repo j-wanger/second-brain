@@ -72,6 +72,8 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/langchain-ai__open-swe.md: an emergency stop cancels live runs and clears queued work, then starts a read-only run allowed only one concise summary of where the work stands (unmeasured)
 - sources/repos/kenn-io__agentsview.md: a session with 150 tool calls and no user message in between is flagged as a runaway loop, sub-agents exempt (unmeasured)
 - bound: sources/repos/nicobailon__pi-subagents.md: hard tool-call or token caps are advised against on mutation-capable children, since counts do not show whether work is safe to hand off; caps stay for read-only agents (unmeasured)
+- sources/repos/preferencemodel__terminal-bench-4-karotte-port.md: each task declares CPU, memory and disk; the agent gets the task's memory minus 1 GiB kept for the harness, enforced by a watchdog on docker and podman (unmeasured)
+- sources/repos/prime-radiant-inc__shepherd-pr.md: the skill bundles bounded watch and settle tools and forbids agent-written polling loops, which multiply requests, hide failures and outlive their round (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -212,3 +214,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b144: bound line from the pi-subagents repo; statement unchanged
 - 2026-11-18 f-b142: budget-estimator-probes-and-interval-reward (technique) moved to the new idea agent-predicts-own-remaining-cost, with a contrasts relation (verifier b142, log 19314); statement unchanged
 - 2026-11-18 b147: post-compaction-loop-guard and loop-hash-on-stable-outcome (techniques) attached from the OpenClaw repo study; statement unchanged
+- 2026-11-18 b149: bound-language-server-footprint (technique) attached from the pi-hooks repo study; statement unchanged
+- 2026-11-18 b149: refined with the Terminal-Bench Karotte port repo study; statement unchanged
+- 2026-11-18 b149: refined with the shepherd-pr repo study; bounded-watch-batch-exits-on-change (technique) attached; statement unchanged

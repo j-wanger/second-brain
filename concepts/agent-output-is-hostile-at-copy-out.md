@@ -38,3 +38,5 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - 2026-11-17 b116: sandbox-results-as-json-not-pickle (technique) attached from the assure-harness repo note; statement unchanged
 - 2026-11-18 b140: Implementations line from the CABRA repo study; statement unchanged
 - 2026-11-18 b142: refined with the playwright-mcp repo study; statement unchanged
+- 2026-11-18 b149: interpret-model-code-never-eval (technique) attached from the benchmark-test-weakening repo study; statement unchanged
+- 2026-11-18 b149: mask-then-deny-proof-bypass-tokens (technique) attached from the SpecGuard repo study; statement unchanged

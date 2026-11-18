@@ -1,0 +1,13 @@
+---
+name: "Showing the test agent both test versions raised conflict detection"
+kind: finding
+attached_to:
+  - {to: check-the-scoring-instrument, as: evidence+}
+---
+When the test-translation agent saw the original and mutated tests together, conflict detection rose by 0.17 to 0.25 and certification by 0.11 to 0.19 across models, pointing to aligning tests with the spec as the weak stage.
+
+## Sources
+- sources/repos/prmbiy__specguard.md: RESULTS.md paired rows; an easier information setting than deployment, not directly comparable; four models, one run each
+
+## History
+- 2026-11-18 b149: created from the SpecGuard repo study

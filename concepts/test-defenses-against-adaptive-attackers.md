@@ -32,3 +32,4 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - 2026-11-17 f-b76: verifier b76 (log 11769): IssueTrojanBench line removed; a fixed template that mostly succeeded neither tests a defense against adaptive attackers nor trusts a near-zero result; statement unchanged
 - 2026-11-17 b92: refined with the PBT-Bench repo study; statement unchanged
 - 2026-11-18 b135: refined with the cc-safety-net repo study; statement unchanged
+- 2026-11-18 b149: syntax-allow-list-evaluator-escaped (evidence+) attached from the benchmark-test-weakening repo study; statement unchanged

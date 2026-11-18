@@ -38,3 +38,4 @@ Applied to records that grading or audit read: trust only those written where th
 - 2026-11-17 f-b130: the two lines kept as a +2 more line, since the counted lines leave no room under the cap
 - 2026-11-18 f-fix-b131: terminal-bench-2 entry restored whole; the f-b130 move had dropped that the verifier copies the test suite from a fresh clone (verifier fix-b131, log 18548)
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
+- 2026-11-18 b149: verify-shared-data-unwritable-at-start (technique) attached from the Terminal-Bench Karotte port repo study; statement unchanged

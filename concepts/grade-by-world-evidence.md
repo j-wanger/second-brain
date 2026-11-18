@@ -122,6 +122,9 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/obra__superpowers.md: a subagent reported a provider integration working on status 200 while the responses named another provider's model; the call succeeded but did not show the configured outcome (the case to avoid)
 - sources/repos/parcadei__Continuous-Claude-v3.md: the authors report an 80% false claim rate when grep hits were trusted without reading files, and a rule to mark claims verified, inferred or uncertain (anecdote, no sample size)
 - sources/repos/perplexityai__SPACE.md: agents may not claim more validation than the environment proves: no substrate proof from a local-OS-only run, dependency skips are not final validation, and fixtures fail closed (unmeasured)
+- sources/repos/peteromallet__desloppify.md: resolve and suppress require an attestation containing 'I have actually' and 'not gaming', checked by keyword, so only the typed words are checked (the case to avoid, unmeasured)
+- sources/repos/pnpm__pnpm.md: a testing skill lists how a scoped run passes without touching the change, such as a stale bundle, and makes the agent name exactly what ran instead of reporting tests pass (unmeasured)
+- sources/repos/prime-radiant-inc__shepherd-pr.md: a review bot's commit status reports success while its comment lists findings, so the agent reads the comment body and severity before closing a round (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -341,3 +344,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b145: second line from the superpowers repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
+- 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
+- 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+- 2026-11-18 b149: refined with the shepherd-pr repo study; statement unchanged

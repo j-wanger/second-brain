@@ -53,6 +53,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: under a 100% coverage gate, a skill tells the agent not to change production code that looks obsolete without presenting evidence and getting user confirmation; the restraint is held by skill text (the case to avoid, unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: an agent-definition rule says a subagent whose role never edits gets no Write or Edit tools, so its restraint is held by a missing permission, not text (unmeasured)
 - sources/repos/openai__codex-plugin-cc.md: a delegation sub-agent must only forward the delegate's output verbatim, returning nothing on failure, and the host must never auto-apply review fixes; all of it is prompt text (the case to avoid, unmeasured)
+- sources/repos/pnpm__pnpm.md: adding a new third-party dependency or disabling lints, tests or CI checks to go green needs a human, held only by instruction-file text (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -134,3 +135,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-18 f-b133: javierbrea__eslint-plugin-boundaries line moved here from green-steps-or-the-agent-cheats (verifier b133, log 18360): a prohibition plus confirmation is a restraint held by skill text, not the green-steps remedy
 - 2026-11-18 f-b133: javierbrea__eslint-plugin-boundaries line added (verifier b133, log 18352): missed item: the source states this idea's remedy, a role that never edits gets no write tools; the batch kept it only as description on self-contained-subagent-brief
 - 2026-11-18 b146: refined with the codex-plugin-cc repo study; statement unchanged
+- 2026-11-18 b149: refined with the pnpm repo study; statement unchanged

@@ -181,3 +181,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
 - 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged
+- 2026-11-18 b149: number-only-uncovered-lines-in-excerpt (technique) and coverup-flask-run-mostly-failed-attempts (evidence+) attached from the CoverUp repo study; statement unchanged

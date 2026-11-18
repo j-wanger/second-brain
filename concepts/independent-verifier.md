@@ -93,6 +93,9 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/openai__openai-agents-python.md: behaviour changes go to an independent reviewer agent with no inherited implementer conversation and no hinted findings, capped at six reviewed revisions, then two after handoff feedback (unmeasured)
 - sources/repos/opendev-to__opendev.md: a read-only verification subagent is told to find problems rather than confirm the change works, and reports each check as PASS, FAIL or CONCERN (unmeasured)
 - sources/repos/owainlewis__machinist.md: in Machinist's native multi-agent mode, child reviewer feedback is advisory and only the primary agent's completion decides the run; enforced review gates exist only in the legacy pipeline (the case to avoid, unmeasured)
+- sources/repos/peteromallet__desloppify.md: once reviewer packets hid the target, the check flagging scores near the target as gaming was disabled in code, judged likelier to flag legitimate convergence; docs still describe it (unmeasured)
+- sources/repos/peteromallet__desloppify.md: a PR triage pipeline gives each accept a devil's advocate defaulting to no and each reject an angel's advocate defaulting to yes, writing a separate file per stage (unmeasured)
+- sources/repos/pooriaarab__benchmark-test-weakening.md: the README says a green run can hide a repair or removed failing evidence, so the grader checks a hidden copy of the original tests, held-out cases and mutants (unmeasured framing)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -307,3 +310,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the Machinist repo study; statement unchanged
+- 2026-11-18 b149: refined with the Desloppify repo study (two lines); statement unchanged
+- 2026-11-18 b149: refined with the benchmark-test-weakening repo study; statement unchanged
