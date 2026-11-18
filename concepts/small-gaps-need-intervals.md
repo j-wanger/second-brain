@@ -43,6 +43,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/anthropics__oncall-kit.md: the setup gate's pass rate over 5-10 holdout incidents is presented as a smoke test, since one grade swings it about 14 points; the quantitative gate is a shadow period of consecutive helpful diagnoses (unmeasured)
 - sources/repos/TianyuCodings__S1-Arena.md: S1-Arena's paired item bootstrap stratified by task, the same resampled items for every model, gives 95% intervals and rank intervals per model (unmeasured)
 - sources/repos/cryer__agent-eval.md: a CI gate blocks a merge only on a statistically significant regression of the candidate against the baseline on the same cases, not on any drop (unmeasured)
+- sources/repos/dallascard__NLP-power-analysis.md: the companion code estimates power, Type-M and Type-S error before a comparison, since a significant underpowered result tends to overstate the gain or flip its sign (simulated)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -161,3 +162,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 f-fix-b107: refined with S1-Arena's paired item bootstrap, moved from stratified-bootstrap-over-runs (verifier fix-b107, log 15724); signed-off statement unchanged
 - 2026-11-17 b120: refined with the agent-eval repo study; statement unchanged
+- 2026-11-17 b121: refined with the NLP power-analysis repo; statement unchanged; agreement-sets-paired-power, preference-test-power-by-judgments, bleu-gain-power-on-2000-sentences and rater-count-power-in-likert-evals (evidence+) attached

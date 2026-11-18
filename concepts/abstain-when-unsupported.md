@@ -26,6 +26,7 @@ When needed information was never given or a premise is false, the agent should 
 - sources/repos/aerovato__operator-memory.md: a setup interview always offers Skip and leaves a skipped topic unfilled rather than inferring an answer or default; it asks only questions whose answers change the result (unmeasured)
 - sources/repos/astral-sh__uv.md: reproduction prompts forbid inferring that a bug reproduces from reading source or a related issue, and require observed behaviour kept apart from hypotheses and no unconfirmed root cause (unmeasured)
 - sources/repos/automazeio__ccpm.md: the changelog says context-generating commands gained self-verification checkpoints and an explicit 'Assumption - requires verification' flag for unverified claims (unmeasured)
+- sources/repos/dangtruong01__swe-cc-arxiv.md: a rule-extraction agent must fetch every page it assesses, never judge from navigation titles or prior knowledge, and mark a failed fetch rather than assert a file's contents (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -48,3 +49,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
 - 2026-11-17 b116: abstain-sentinel-scored-on-unanswerable (technique) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b121: Implementations line from the SWE-CC repo study; statement unchanged

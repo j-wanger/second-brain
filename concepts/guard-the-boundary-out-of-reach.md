@@ -89,6 +89,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor is told in its prompt not to modify llm_config, since such changes caused broad, hard-to-diagnose regressions; as read, the rule is prompt text (unmeasured)
 - sources/repos/cvikasreddy__reason-less-verify-more-code.md: with policy-permissive write tools, forbidden but well-formed writes leave silent wrong state no tool error or self-report exposes, so policy is checked by code before each write
 - bound: sources/repos/cvikasreddy__reason-less-verify-more-code.md: the README states gates add little where tools already enforce their own preconditions, per a self-enforcing retail domain and BFCL
+- sources/repos/daaain__claude-code-log.md: a dev-box skill tells the agent no push credential reaches the box, so the human pushes, and a host the egress proxy blocks is to be asked about, not routed around (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -240,3 +241,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b120: bound line from the Reason Less, Verify More code repo
 - 2026-11-17 b120: gates-helped-frontier-model (evidence+) attached from the Reason Less, Verify More code repo; statement unchanged
 - 2026-11-17 b120: pure-predicate-gates-before-tool-calls (technique) attached from the Reason Less, Verify More code repo; statement unchanged
+- 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged

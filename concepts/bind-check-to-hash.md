@@ -56,6 +56,7 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/agentclientprotocol__agent-client-protocol.md: clients should reveal or remove bidirectional, zero-width and tag characters in commands, paths, URLs, diffs and permission requests (spec rule, unmeasured)
 - sources/repos/astral-sh__uv.md: a follow-up agent's update to a shared investigation file is dropped if that file's branch moved while it worked; the agent may leave the file unchanged, and any other change fails the run (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: a merge needs the review bot's explicit approval of the latest head; green CI or a clean merge state is not approval, and any push voids it (unmeasured)
+- sources/repos/dagoSte__squadra.md: repo study: proofs and reviews bind to the frozen delivered candidate, and review or close on drifted source is refused with the moved files named (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -144,3 +145,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 m-b111: refined with the Agent Client Protocol repo study's hidden-character rule, moved from approve-exactly-what-runs (merged into this idea by f-b107 while b111 refined it); statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged

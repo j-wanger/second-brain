@@ -49,6 +49,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/anthropics__claudes-c-compiler.md: agent-written READMEs drifted from the code; an audit pass checked each against the source and recorded the false claims it fixed (unmeasured)
 - sources/repos/avtak__divan.md: agent memory is treated as an impression that never outranks a file in git, so the runtime's automatic memory is switched off (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage authors skills once in .agents/skills; a dev-shell hook generates the Claude-specific tree as links to them (unmeasured)
+- sources/repos/daaain__claude-code-log.md: an agent skill tells the agent to prefer the tool's own introspection output over any written summary, including the skill itself, since that output is always current (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -128,3 +129,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b115: refined with the divan repo study; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 b120: task-store-mirrored-read-only (technique) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged

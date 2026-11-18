@@ -41,6 +41,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - person-reviews-before-model-findings
 - plan-tests-before-test-code
 - plans-open-top-down
+- plant-a-fault-to-run-the-recovery-path
 - quote-bound-judgment
 - records-out-of-the-agents-reach
 - refine-to-green-overfits

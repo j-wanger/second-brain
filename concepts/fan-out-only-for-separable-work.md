@@ -50,6 +50,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/carlrannaberg__claudekit.md: claudekit research sub-agents write full reports to files and return only the path and a 2-3 sentence summary; the command claims a 90% token cut with no measurement (unmeasured)
 - sources/repos/championswimmer__pi-subagent-manager.md: the root prompt's opportunistic mode delegates only parallelizable, long-running or very large work; an orchestration mode instead delegates every task (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: in a planted example, the one subagent kept separate was the one doing a large log read its caller did not need, about 31,200 median input tokens per call (payoff unmeasured; planted example)
+- sources/repos/cyrusagents__cyrus.md: debugger and builder prompts order the agent never to read files directly for exploration, only through sub-agent tasks, loading just the files it edits (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -93,3 +94,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 f-b114: single-agent-loop-kit planted-example line moved here from the dropped large-unneeded-read-justified-subagent (verifier b114, log 16051); statement unchanged
 - 2026-11-17 b120: subagent-fresh-history-last-message-back (technique) attached from the Continue repo study; statement unchanged
+- 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged

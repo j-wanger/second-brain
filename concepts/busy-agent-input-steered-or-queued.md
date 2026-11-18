@@ -14,8 +14,10 @@ Input sent to an agent while it works is either steered into the running turn at
 - sources/repos/K9i-0__ccpocket.md: source of the steer-or-queue-never-drop technique; no separate instance
 - sources/repos/Xpropel__Pi-Remote.md: remote messages wait in an extension buffer; turn end releases steer items, the settled event releases follow-ups, and release stops at the first item not yet due, so order holds (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: a prompt sent during active work is held and inserted in order, never rejected; the request is acknowledged only when the message is inserted, with a message id (spec rule, unmeasured)
+- sources/repos/cyrusagents__cyrus.md: when a steer-only backend rejects a mid-turn comment because the turn just ended, the comment falls back to a fresh resume turn instead of being dropped (unmeasured)
 
 ## History
 - 2026-11-17 f-b97: created (verifier b97, log 14120): steering input into the running turn is what deliver-messages-when-agent-idle forbids, so steer-or-queue-never-drop could not be its technique; new idea under work-split-across-agents with a contrasts relation
 - 2026-11-17 b108: Implementations line from the Pi-Remote repo
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
+- 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged

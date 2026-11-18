@@ -65,6 +65,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/blader__taskmaster.md: the stop guard's block cap defaults to 0, unlimited, and subagents are skipped by guessing that transcripts under 20 lines are subagents (the case to avoid)
 - sources/repos/centre-for-software-excellence__SWE-Effi.md: the SWE-Effi authors name the missing futility detection behind expensive failures and propose scaffolds that detect stagnation and abort or redirect (unmeasured)
 - sources/repos/aisa-group__compaction.md: at the last allowed step the harness disables tools and demands a text summary of work done, remaining tasks and next steps (unmeasured)
+- sources/repos/dagoSte__squadra.md: review and build budgets are fixed before each cycle (3 plan reads, 1 build plus 2 fixes, 2 code reads), and only the owner extends them (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -188,3 +189,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 f-b111: aisa-group compaction line moved here from turn-limit-wrap-up-then-abort (verifier b111, log 15782): a step limit the harness holds, with no grace turns or abort; statement unchanged
 - 2026-11-17 b120: close-stdin-and-cap-each-command (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: stdin-blocked-calls-ate-hours (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged

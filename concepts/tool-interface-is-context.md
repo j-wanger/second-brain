@@ -61,6 +61,8 @@ Implementations
 - sources/repos/anthropics__skills.md: prompt-audit.md: the most common tool-description failure is under-description; write a man-page contract (what, when, when not, parameters, caveats) and move steering and worked examples to skills (unmeasured)
 - sources/repos/codescene-oss__codescene-mcp-server.md: the contributor guide calls tool descriptions runtime instructions for agents, not passive docs, and asks for complete but compact ones (unmeasured)
 - sources/repos/commit-0__commit0.md: the prompt tells the model its edits apply by search/replace and that changing stub whitespace scores 0, making the model carry the edit tool's exact-match demand (unmeasured)
+- sources/repos/dagger__container-use.md: tool results tell the agent to warn the user that uncommitted host changes are excluded, not to switch environments without permission, and that background processes ignore later file changes (unmeasured)
+- sources/repos/dagger__container-use.md: in single-session mode tools drop the environment-id argument, and a second create fails with an error naming the open and allow_replace options (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -121,3 +123,5 @@ Implementations
 - 2026-11-17 b120: refined with the Commit0 repo study; statement unchanged
 - 2026-11-17 b120: text-tool-calls-for-non-native-models (technique) attached from the Continue repo study; statement unchanged
 - 2026-11-17 b120: read-only-wording-disabled-channel (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b121: two Implementations lines from the container-use repo study; statement unchanged
+- 2026-11-17 b121: (second line) single-session environment and its error text

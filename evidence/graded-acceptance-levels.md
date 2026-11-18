@@ -8,6 +8,8 @@ Accept a child agent's work at a stated level: attested (a structured self-repor
 
 ## Sources
 - notes/items/gh-nicobailon-pi-subagents.md: acceptance gates in one pi extension; read, not run
+- sources/repos/cyrusagents__cyrus.md: orchestrator.md requires each child to return verification commands and expected outcomes; the parent runs them in the child's worktree before merging (unmeasured)
 
 ## History
 - 2026-11-16 b14: created from pi-subagents
+- 2026-11-17 b121: Sources line from the Cyrus repo study

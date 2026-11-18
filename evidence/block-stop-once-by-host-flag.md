@@ -20,6 +20,7 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - sources/repos/BloopAI__vibe-kanban.md: claude/client.rs blocks a stop while the worktree has uncommitted changes, giving a commit reminder and git status; approves once stop_hook_active is set
 - sources/repos/MicTx__spec-harness.md: repo study of claude_stop_guard.py; silent when stop_hook_active is set, keeping one enforcement round per turn
 - sources/repos/MykytaStel__repopilot.md: repo study of guard.sh; exits 2 with the weakening signals' file:line list, passes when stop_hook_active is true, and raises each signal once per snapshot
+- sources/repos/cyrusagents__cyrus.md: RunnerConfigBuilder.ts blocks the first stop on uncommitted tracked changes or unpushed commits, asking for commit, push and PR; untracked files are ignored so they cannot wedge the session
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -41,3 +42,4 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-17 b89: Sources line from the vibe-kanban repo note
 - 2026-11-17 b99: Sources line from the spec-harness repo study
 - 2026-11-17 b99: Sources line from the RepoPilot repo study
+- 2026-11-17 b121: Sources line from the Cyrus repo study

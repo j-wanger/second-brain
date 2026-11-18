@@ -14,6 +14,7 @@ Count a test as catching a bug, as a kill or a reproduction, only when an assert
 - notes/items/arxiv-org-abs-2610-32548.md: ObligBench: only an assertion failure kills; a crash scores 0
 - notes/items/gh-deepsoftwareanalytics-swe-factory.md: an import crash fails every mutant
 - notes/items/arxiv-org-abs-2412-14308.md: RLSQM note: flag setup-only tests that crash on mutants (inferred)
+- sources/repos/dagoSte__squadra.md: challenge.py counts a fix matched only when the original fails by assertion with exit 1 and the remedy and a positive control pass; import errors, missing files and timeouts are instrument errors
 
 ## History
 - 2026-11-16 b28: created, from the SWT-Bench repo
@@ -23,3 +24,4 @@ Count a test as catching a bug, as a kill or a reproduction, only when an assert
 - 2026-11-16 b56: Sources line from ObligBench; statement unchanged
 - 2026-11-16 b68: Sources line from SWE-Factory
 - 2026-11-16 b70: Sources line added, from RLSQM
+- 2026-11-17 b121: Sources line from the Squadra repo study

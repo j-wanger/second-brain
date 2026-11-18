@@ -15,6 +15,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - flaky-defect-sits-in-the-test
 - fork-state-per-stage
 - healthy-code-breaks-less
+- human-authors-agent-commits
 - judge-part-changes-by-whole-run
 - label-first-unrecoverable-step
 - record-harness-version
