@@ -88,6 +88,8 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/navels__neal.md: neal runs coder and reviewer on different vendors so a second model's blind spots check the first; the coder restarts fresh per scope while the reviewer keeps its context (unmeasured)
 - sources/repos/nirecom__agents.md: one provider's model drafts the plan and another provider's model reviews it turn by turn until both agree, with a same-provider reviewer as visible fallback (unmeasured)
 - sources/repos/nizos__tdd-guard.md: the docs call the smallest judge model fast but unreliable and the largest best but slowest, defaulting to a mid-tier model (unmeasured)
+- sources/repos/obra__superpowers.md: a session-data export runs a scrub agent, then an audit agent whose only job is finding what the scrub missed, repeated until clean, then a human review gate (unmeasured)
+- sources/repos/open-compass__AgentCompass.md: one fixed judge scores every model under test, and a model never judges itself, which the docs call neither fair nor comparable (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -297,3 +299,5 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b143: refined with the neal repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b144: refined with the TDD Guard repo; statement unchanged
+- 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
+- 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged

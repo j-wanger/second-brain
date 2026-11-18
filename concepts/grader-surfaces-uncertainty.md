@@ -74,6 +74,9 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/manaflow-ai__cmux.md: verification receipts fail a passed test step with zero executed tests, record omitted checks as skipped and not executed, and use null for unknown counts, not zero (unmeasured)
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the MAST judge-output parser tries several regex formats per failure code and records no when none matches, so an unparseable judgment counts as no failure (the case to avoid)
 - sources/repos/nolabs-ai__nono.md: a draft audit-log design records which enforcement sources were live, so an operator can tell nothing happened from could not see (draft, unmeasured)
+- sources/repos/open-compass__AgentCompass.md: infrastructure, quota and judge failures are FATAL and void the task's score, timeouts and turn limits are ERROR and still scored, and a missing observation is never filled with false or 0 (unmeasured)
+- sources/repos/open-compass__AgentCompass.md: avg@k exists only when all k attempts are valid, and pass@k is 0 only once all k are valid and false (unmeasured)
+- sources/repos/open-compass__AgentCompass.md: a failed or malformed answer-judge response is FATAL, not a wrong answer, and the judge has a third grade for incomplete, repetitive or refused answers (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -222,3 +225,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 f-b134: jisuzzzz__haechi line removed (verifier b134, log 18409): the same hooks/rules.md completion states of the same repository are now an instance twice on one idea
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
 - 2026-11-18 b144: refined with the nono repo; statement unchanged
+- 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
+- 2026-11-18 b145: second line from the AgentCompass repo study; statement unchanged
+- 2026-11-18 b145: third line from the AgentCompass repo study; statement unchanged

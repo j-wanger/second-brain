@@ -60,6 +60,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/langchain-ai__skills-benchmarks.md: the repo's instructions say validators must separate infrastructure failures from agent failures and be checked by hand against raw logs for false passes and false fails (unmeasured)
 - sources/repos/mmaaz-git__agentic-pbt.md: the bug-report rubric totals at most 15 but the scoring code's total pattern expects /25, so totals come only from a fallback that sums parsed dimensions (inferred, the case to avoid)
 - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the judge prompt and the definitions file number two verification failure codes the opposite way, so per-code judge counts do not line up with the definitions (the case to avoid)
+- sources/repos/open-compass__AgentCompass.md: adding a benchmark requires an alignment run against the official result, and a smoke-test pass must not be taken as score parity (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -277,3 +278,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b141: flag-shape-only-judges and report-unmatched-edits (technique) attached from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b142: refined with the agentic-pbt repo study; statement unchanged
 - 2026-11-18 b143: refined with the MAST repo study; statement unchanged
+- 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged

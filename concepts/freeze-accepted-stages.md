@@ -23,6 +23,7 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - sources/repos/GAIR-NLP__OpenSWE.md: a test-analysis agent writes guidance per stage agent and the manager re-opens only agents given guidance (unmeasured)
 - sources/repos/Greenfuze__Spade.md: each phase's store is validated after the run and only that phase retries, up to 10 times, with the errors appended (unmeasured)
 - sources/repos/itsallcode__openfasttrace.md: each reverse-engineering phase runs its trace with an artifact-type whitelist, so it checks only that phase's links and later-phase gaps do not fail it (unmeasured)
+- sources/repos/open-compass__AgentCompass.md: when only scoring failed, a retry restores the saved agent result and reruns scoring alone, so inference is not repeated (unmeasured)
 
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
@@ -40,3 +41,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-17 b118: refined with the AHE repo study; freeze-state-after-final-check attached; statement unchanged
 - 2026-11-17 f-b118: AHE repo freeze line removed (verifier b118: the same freeze is stored as freeze-state-after-final-check from this repository); statement unchanged
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
+- 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged

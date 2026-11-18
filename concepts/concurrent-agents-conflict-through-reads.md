@@ -16,6 +16,7 @@ Agents acting at once on one live shared system can each succeed yet leave a sta
 - notes/items/arxiv-org-abs-2606-15376.md: an agent that never writes the shared target needs no concurrency control, so a read-only grader or tool builder can run beside writers freely (unmeasured)
 - sources/repos/Dicklesworthstone__claude_code_agent_farm.md: parallel agents claim random chunks of one shared problem list by prepending a done mark to lines, with no lock, so two can claim the same lines (inferred, unmeasured)
 - sources/repos/nirecom__agents.md: subagent dispatch is parallel by default, serial dispatch must state its dependency, and a target that may be shared is treated as dependent (unmeasured)
+- sources/repos/omnara-ai__omnara.md: shared memory files keep each agent's last-seen digest and reject a write from an agent that never read the file or read it before its last change, telling it to read again (unmeasured)
 
 ## History
 - 2026-11-17 b75: created from CoAgent; no idea covered read-side conflicts between agents on live shared state
@@ -24,3 +25,4 @@ Agents acting at once on one live shared system can each succeed yet leave a sta
 - 2026-11-17 b111: refined with the Agent of Empires repo study; statement unchanged
 - 2026-11-17 f-b111: agent-of-empires line removed (verifier b111, log 15739): private per-session stores avoid shared live state, so they are not an instance of conflicts through reads on shared state; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b145: refined with the Omnara repo study; statement unchanged

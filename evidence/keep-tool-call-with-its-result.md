@@ -11,9 +11,11 @@ When compaction chooses where the kept recent messages start, never start on a t
 - sources/repos/earendil-works__pi.md: compaction walks back from the newest entry to keep about 20000 tokens and never cuts at a tool result
 - sources/repos/fitchmultz__pi-posthorse.md: the retained tail starts only where every tool call has its result, advancing past whole groups until it fits its budget, else keeping nothing
 - sources/repos/langchain-ai__langmem.md: short_term/summarization.py folds older messages into an extended running summary (max_summary_tokens 256) and pulls a trailing tool call's results in with it; unmeasured
+- sources/repos/omnara-ai__omnara.md: internal/compaction/planner.go keeps a verbatim recent tail of a quarter of usable input, capped at 20_000 tokens, cut only at ends that do not split a tool call from its result
 
 ## History
 - 2026-11-17 b102: created from the agent-context-lab repo note
 - 2026-11-17 b122: Sources line from the pi repo note
 - 2026-11-17 b125: Sources line added from the Posthorse repo study
 - 2026-11-18 b137: Sources line from the langmem repo study
+- 2026-11-18 b145: Sources line from the Omnara repo study; statement unchanged

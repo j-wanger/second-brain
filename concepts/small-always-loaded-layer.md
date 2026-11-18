@@ -98,6 +98,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/langchain-ai__open-swe.md: only integration group names and a loader reach the model up front; the costly tool build runs when the agent asks, and loaded schemas are added in place where the model allows, keeping the cache (unmeasured)
 - sources/repos/letta-ai__letta-code.md: a reminder lists only MCP server names and tells the agent to search tools, fetch one schema and call tools through a CLI, so no tool schema is always loaded (unmeasured)
 - sources/repos/nrwl__nx.md: the always-loaded instruction file keeps a short orientation and a MANDATORY pointer to a rules file that is not auto-loaded and must be opened before acting on that topic (unmeasured)
+- sources/repos/omnara-ai__omnara.md: tools or whole MCP servers marked deferred stay out of the request until tool search loads them, and the token estimate leaves them out (unmeasured)
+- sources/repos/omnara-ai__omnara.md: skills load lazily with only name and a 'Use when' description in context, and attached agents pick up the latest skill revision at each model call (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -238,3 +240,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 f-b133: skill-fired-on-out-of-scope-prompts also attached as evidence-, since on-request loading misfired (verifier b133, log 18343); statement unchanged
 - 2026-11-18 b144: refined with the Nx repo; statement unchanged
+- 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
+- 2026-11-18 b145: second line from the Omnara repo study; statement unchanged

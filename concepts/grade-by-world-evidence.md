@@ -118,6 +118,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/narumiruna__pi-extensions.md: a delegation skill says a writer subagent's statements about edits and tests are claims, not proof; the main agent inspects the actual diff and runs the checks itself (unmeasured)
 - sources/repos/nicobailon__pi-subagents.md: VISION.md: a child saying it is done is not completion; completion needs outputs, changed files, validation results or an explicit blocked state, and unproven behavior fails closed (unmeasured)
 - sources/repos/nirecom__agents.md: a model-written progress file given to a reviewer is headed as the model's own record, not evidence; the reviewer checks it against the actions, never the reverse (unmeasured)
+- sources/repos/obra__superpowers.md: a task-closing script runs the test command and appends the completion line to the progress ledger only if it succeeded, so a failing command records nothing (unmeasured)
+- sources/repos/obra__superpowers.md: a subagent reported a provider integration working on status 200 while the responses named another provider's model; the call succeeded but did not show the configured outcome (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -333,3 +335,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
 - 2026-11-18 b144: refined with the pi-subagents repo; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b145: refined with the superpowers repo study; statement unchanged
+- 2026-11-18 b145: second line from the superpowers repo study; statement unchanged
