@@ -45,3 +45,5 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 b107: Implementations line from the Skill-Usage repo; statement unchanged
 - 2026-11-17 b110: semantic-code-search-halved-tokens-claim (evidence+) attached from the ECC repo study; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
+- 2026-11-17 b116: fuse-max-plus-weighted-min (technique) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: retrieve-wide-then-rerank-top-k (technique) attached from the BEIR repo note; statement unchanged

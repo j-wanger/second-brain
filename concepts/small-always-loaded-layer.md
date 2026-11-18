@@ -76,6 +76,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/alphaXiv__agent-as-a-router-c4474ce1.md: a root research manifest with a suggested load order lets an agent judge relevance before loading deeper files; claims point to the evidence files to load (unmeasured)
 - sources/repos/anthropics__skills.md: skills load in three levels: name and description always in context (~100 words), the body on trigger, bundled resources and scripts only as needed (unmeasured)
 - sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: the injected brief ends with a recall prompt telling the agent to search memory before recall questions; the design says agents ignore injected context without it (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: the bundled assistant guide has agents fetch the docs index, then one page, and the full documentation only when needed (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -175,3 +177,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
 - 2026-11-17 f-b109: smell-check line removed (verifier b109, log 15548): the earlier smell-check note's line already records the short procedure file loading references on need; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: weaker-model-with-skills-beat-stronger (evidence+) attached from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b116: skill-invocation-46-to-99-percent (evidence+) attached from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b116: stub-only-read-hurt-one-task (evidence+) attached from the SkillsBench repo note; statement unchanged

@@ -232,3 +232,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b109: RewardHackingAgents repo line on the fallback hack patch removed (verifier b109, log 15486): the same paper-note line already records it; statement unchanged
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15532): the paper note's line already records the persona-based accept rule; statement unchanged
 - 2026-11-17 f-b109: SWRench line removed (verifier b109, log 15536): a swapped dataset filter is a stated limit of three-run-label-agreement, not a silent scoring failure; moved there as a Sources line; statement unchanged
+- 2026-11-17 b116: memory-answer-key-audits (evidence+) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: drop-self-retrieval-in-eval (technique) attached from the BEIR repo note; statement unchanged
+- 2026-11-17 b116: hole-at-k-unjudged-share (technique) attached from the BEIR repo note; statement unchanged
+- 2026-11-17 b116: fail-contaminated-trials-refuse-resume (technique) attached from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b116: runner-defect-faked-false-oracles (evidence+) attached from the assure-harness repo note; statement unchanged

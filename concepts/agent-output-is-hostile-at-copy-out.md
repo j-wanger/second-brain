@@ -32,3 +32,4 @@ When the host copies or applies what an agent wrote in its sandbox, treat it all
 - 2026-11-17 b75: evidence attached from revdiff; statement unchanged
 - 2026-11-17 b107: Implementations line from the Inspect repo; statement unchanged
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
+- 2026-11-17 b116: sandbox-results-as-json-not-pickle (technique) attached from the assure-harness repo note; statement unchanged

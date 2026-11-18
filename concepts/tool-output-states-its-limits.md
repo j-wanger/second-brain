@@ -110,3 +110,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
 - 2026-11-17 f-b109: smell-check evidence-rank line removed (verifier b109, log 15543): the earlier smell-check note's line already records the evidence rank; statement unchanged
+- 2026-11-17 b116: refusal-apart-from-unknown-outcome (technique) attached from the Basic Memory repo note; statement unchanged

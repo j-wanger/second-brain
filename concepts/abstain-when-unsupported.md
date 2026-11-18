@@ -43,3 +43,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b99: refined with the spec-harness repo study; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands evidence-based-citations skill; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b116: abstain-sentinel-scored-on-unanswerable (technique) attached from the Basic Memory repo note; statement unchanged

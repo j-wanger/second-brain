@@ -288,3 +288,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b110: swe-marathon line marked the case to avoid (verifier b110, log 15603): oracle 1.0 and no-op 0.0 admission is the reference-plus-unfixed check the statement says overrates a checker; signed-off statement unchanged
 - 2026-11-17 m-b111: ZJU-CTAG__PatchDiff line removed again: f-b109 removed (verifier b109, log 15518) it, and a parallel-lane merge brought it back; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the swe-marathon line removed; f-b110 marked it the case to avoid (verifier b110, log 15603), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 b116: spec-only-tests-two-models (evidence+) attached from the assure-harness repo note; statement unchanged
+- 2026-11-17 b116: raw-verifier-gate-blocked-correct-programs (evidence+) attached from the assure-harness repo note; statement unchanged

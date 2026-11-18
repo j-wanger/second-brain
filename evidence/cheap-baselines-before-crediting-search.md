@@ -12,9 +12,11 @@ Before crediting a search, score on fresh tasks: obvious hand fixes in every com
 - notes/items/doi-org-10-5281-zenodo-23720889.md: preprint §5.2; four of five one-shot redesigns by a strong model raised the cap with no evaluation feedback, so failure logs were not needed
 - notes/items/arxiv-org-abs-2407-01502.md: retry up to 5 times at temperature 0, warming (temperature 0, 0.3, 0.5) and escalation through stronger models as cost-matched baseline arms
 - notes/items/arxiv-org-abs-2407-21787.md: a variant must beat the baseline sampled k times at matched compute, not only sampled once (inferred, unmeasured)
+- sources/repos/benediktstroebl__agent-evals.md: warming retries at temperature 0.0, 0.3 then 0.5; escalation climbs a fixed model ladder; both stop at the first example-test pass
 
 ## History
 - 2026-11-16 b6: created from the textbook-baselines study
 - 2026-11-16 b7: Sources line from the textbook-baselines preprint; statement unchanged
 - 2026-11-16 b9: Sources line from AI Agents That Matter; statement unchanged
 - 2026-11-16 b16: Sources line from Large Language Monkeys; statement unchanged
+- 2026-11-17 b116: Sources line from the agent-evals repo note; statement unchanged

@@ -1,0 +1,13 @@
+---
+name: Agents invoked their given skills 46% to 99% of the time
+kind: finding
+attached_to:
+  - {to: small-always-loaded-layer, as: evidence+}
+---
+Across model and harness configurations, agents given task skills invoked them in 46% to 99% of runs, and some failed runs did invoke the skill.
+
+## Sources
+- sources/repos/benchflow-ai__skillsbench.md: v1.1 news post; counts task-specific skills only and depends on the harness exposing skill use
+
+## History
+- 2026-11-17 b116: created from the SkillsBench repo note

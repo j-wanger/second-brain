@@ -26,6 +26,8 @@ Record where each memory entry came from. Accept writes only from trusted source
 - notes/items/github-blog-ai-and-ml-github-copilot-building-an-agentic-memory-system-for-githu.md: only the root agent may store or vote on memories, subagents only read; secrets are rejected at write time; only contributors with write access cause repository facts
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor required the user to approve background-generated memories before keeping them, "to preserve trust" (unmeasured)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: with several people's memory repos loaded, the agent tracks who said what, writes each memory to its owner's repo, and asks when unclear (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: hook events stay raw trace on a promotion ladder (raw, summarized, candidate, accepted or rejected); only the raw stage exists in code (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: automatic capture writes only to the user's own memory; shared team memory is read into the brief but written only by a manual share (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -49,3 +51,5 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-17 b72: keep-only-closed-loop-fix-records (technique) attached from MemGovern; statement unchanged
 - 2026-11-17 b81: memory-entry-source-and-date (technique) attached from the Agent Memory Repo spec; statement unchanged
 - 2026-11-17 b86: refined with the AgentMemoryRepo note; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged

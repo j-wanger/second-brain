@@ -10,6 +10,8 @@ Over five runs on one coding benchmark, raising temperature on retries scored 93
 
 ## Sources
 - notes/items/arxiv-org-abs-2407-01502.md: Section 2, Table A1; the benchmark is saturated and easy, and the authors concede planning and reflection may matter on harder tasks
+- sources/repos/benediktstroebl__agent-evals.md: plot_data_0409.csv run 1 on 164 tasks; the README warns LATS .jsonl accuracy is wrong for interrupted runs
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter
+- 2026-11-17 b116: Sources line from the agent-evals repo note; statement unchanged

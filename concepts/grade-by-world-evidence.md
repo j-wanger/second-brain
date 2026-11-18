@@ -92,6 +92,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/anthropics__skills.md: build-eval.md grades a coding agent on a throwaway checkout's end state (hidden tests, diff scope, side effect) plus a no-op detector; transcript grading is the weakest signal (unmeasured)
 - sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain) (the case to avoid)
 - sources/repos/VectorSpaceLab__AgentSWE.md: one task's judge prompt holds launch, time, memory and missing-output gates as rules and tells the judge never to infer success from a report claim (unmeasured)
+- sources/repos/blader__taskmaster.md: Taskmaster's principle: progress is not completion, and an agent may not stop on a convincing summary alone (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -272,3 +273,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15530): the paper note's line already records the safe-set rule; signed-off statement unchanged
 - 2026-11-17 f-fix-b107: MemConflict line corrected (verifier fix-b107, log 15719): 'with no check against labels' is not in the source note, which lists only the keyword arrays; signed-off statement unchanged
 - 2026-11-17 m-b111: ZJU-REAL__KnowU-Bench line removed again: f-b109 removed (verifier b109, log 15530) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 b116: refined from the taskmaster repo note; statement unchanged

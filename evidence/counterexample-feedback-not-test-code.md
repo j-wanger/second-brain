@@ -8,6 +8,8 @@ Send failing checks back to the builder as guarantee, observed behaviour and fal
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-28667.md: agents.py counterexamples; the builder was always correct in the study, so the loop's value is unmeasured
+- sources/repos/besionisrael__assure-harness.md: study/assure/agents.py and prompts.py; budgets in PROTOCOL.md (unmeasured)
 
 ## History
 - 2026-11-16 b27: created from the independent verifier study
+- 2026-11-17 b116: Sources line from the assure-harness repo note; statement unchanged

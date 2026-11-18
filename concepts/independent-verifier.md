@@ -73,6 +73,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/anthropics__claude-plugins-official.md: a math skill verifies each proof in a fresh context with only the problem and the cleaned argument, since the solver's reasoning trace biases the verifier toward agreement (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: the math skill gives a weaker model more verifier votes (7, needing 5 to confirm or 3 to refute) than a stronger one (5, needing 4 or 2) (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: a pull-request review command launches one validation subagent per issue the reviewers flag (unmeasured)
+- sources/repos/basicmachines-co__basic-memory.md: two model families review a diff independently, then each tries to refute the other's findings; mechanical rules go to tools, with no loop until agreement (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -258,3 +259,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged

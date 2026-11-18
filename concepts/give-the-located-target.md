@@ -18,6 +18,7 @@ When an edit's target can be located in advance, give the agent its exact locati
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: a vendor argues coding agents fail on large repositories because they cannot find the right code, not because the model is weak (its headline is one task, unmeasured beyond it)
 - notes/items/arxiv-org-abs-2603-24560.md: SMART shows the whole method but names the lines the model may mutate (Java mutants)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: briefs name paths, lines, change (unmeasured)
+- sources/repos/bitselab__LLM4Refactoring.md: the repo's prompts move from a generic review request to the refactoring type to a named target, with the search space limited to the method or class (unmeasured)
 
 ## History
 - 2026-11-16 f-b33: created (verifier b33, log 4400): exact spans given before any attempt are missing location information, not feedback from a failed check or a check at an action point; exact-spans-beat-delete-instruction moved here
@@ -34,3 +35,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-17 b78: naming-target-line-helped-strong-models (evidence+ and evidence-: half the models gained little) attached from TESTEVAL; statement unchanged, as it does not claim every model gains
 - 2026-11-17 b79: qa-doc-removal-dropped-bug-finding (evidence+) attached from the CAT web-app testing benchmark; statement unchanged
 - 2026-11-17 f-b102: refined with the claude-code-system-prompts repo study (verifier b102, missed item at log 14637); signed-off statement unchanged
+- 2026-11-17 b116: refined from the LLM4Refactoring repo note; statement unchanged

@@ -20,3 +20,4 @@ Applied to a model judge: in one study, criteria written by a strong model with 
 - 2026-11-16 f-b50: statement hedged to one study, 'atomic' dropped as a cause (verifier b50, log 7483)
 - 2026-11-17 b72: refined with Martian's Code Review Bench; statement unchanged
 - 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged
+- 2026-11-17 b116: judge-model-flipped-one-verdict (evidence-) attached from the Basic Memory repo note; statement unchanged

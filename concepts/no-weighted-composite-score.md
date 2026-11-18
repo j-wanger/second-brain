@@ -35,6 +35,8 @@ Report a result per question or task class, not as one combined score. Weights a
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: an evaluator weights outcome, adherence and process 0.30, 0.50 and 0.20 and passes at 0.70 total with adherence at least 0.6, its default judge keyword matching (the case to avoid)
 - sources/repos/LiveCodeBench__LiveCodeBench.md: LiveCodeBench scores several code tasks separately because model rankings change between tasks (unmeasured in the repo; numbers only in images)
 - sources/repos/ShreshthRajan__codex-verify.md: analyzer scores combine by fixed weights (security 0.45, correctness 0.35, performance 0.15, style 0.05) with no measured basis shown (the case to avoid)
+- sources/repos/beir-cellar__beir.md: BEIR argues a single average over heterogeneous retrieval datasets is hard to read and compares models by per-dataset effect sizes (unmeasured)
+- sources/repos/benchflow-ai__skillsbench.md: a skill-lift probe reports substance, exact grounding and normalized grounding separately, since frontier models saturate substance and fail only on copy mechanics (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -91,3 +93,5 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 f-b102: multi-domain-halved-first-turn-success dropped (verifier b102, log 14673); signed-off statement unchanged
 - 2026-11-17 b109: refined with the KnowU-Bench repo study; proactive-rates-split-by-model attached; statement unchanged
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15529): the paper note's line already records the three separate proactive rates; statement unchanged
+- 2026-11-17 b116: refined from the BEIR repo note; statement unchanged
+- 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged

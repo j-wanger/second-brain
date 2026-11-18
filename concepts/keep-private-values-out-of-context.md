@@ -42,6 +42,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/GitGuardian__ggshield.md: on a blocked prompt the hook asks the agent to suppress the original prompt, which it would otherwise append to the block message, and censors matches in messages (unmeasured)
 - sources/repos/antfu__dev-container.md: dev-container brokers only tokens the agent passes along, as placeholders in the sandbox; values a process must hold stay inside, and brokering stops tokens leaving, not data, unless egress is allowlisted (unmeasured)
 - sources/repos/anthropics__claude-code-action.md: everything the agent posts to a public surface (comments, error details, turn logs) passes through vendor-agnostic credential redaction (unmeasured)
+- sources/repos/betterleaks__betterleaks.md: a secret scanner's model check sends the provider only an obfuscated candidate; context and paths stay in local filters (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -97,3 +98,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 f-b100: OpenShell repo-study line removed (verifier b100, log 14435): the technique is already held as credentials-held-by-proxy with a Sources line from the same repository; one outcome per item; statement unchanged
 - 2026-11-17 b113: refined with the dev-container repository; statement unchanged
 - 2026-11-17 b113: refined with the claude-code-action repository; statement unchanged
+- 2026-11-17 b116: handoff-from-public-messages-only (technique) attached from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b116: refined from the betterleaks repo note; statement unchanged
