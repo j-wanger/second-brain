@@ -12,6 +12,8 @@ Applied to a harness that runs on several models: judge a tool or harness change
 
 ## Implementations
 - sources/repos/NousResearch__hermes-agent.md: Hermes Agent's eval READMEs pick a frontier and a weaker model on purpose and state that weak or mid models are the signal for schema and read-tool changes
+- sources/repos/codescene-oss__codescene-mcp-server.md: the vendor reports older models often struggle with the server's usage constraints while frontier models adhere far better (unmeasured)
 
 ## History
 - 2026-11-17 b100: created from the Hermes Agent repo study; a child of select-changes-with-the-deployed-agent that adds which models reveal a harness change
+- 2026-11-17 b119: refined with the codescene-mcp-server repo study; statement unchanged

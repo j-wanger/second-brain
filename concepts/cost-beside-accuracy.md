@@ -51,6 +51,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/anthropics__skills.md: cost-optimization.md optimizes cost per completed task, not per token, since each turn resends the growing conversation and a failed cheap model still bills its tokens and the retry (unmeasured)
 - bound: sources/repos/boyter__scc.md: scc's LOCOMO estimate prices regenerating known code, not creating it, which its authors say can cost orders of magnitude more, and ignores context shared across files (stated limit, unmeasured)
 - sources/repos/centre-for-software-excellence__SWE-Effi.md: the SWE-Effi leaderboard scores each scaffold-model pair by area under cumulative-solved curves against tokens, dollars, CPU time and inference time, each capped (2 million tokens) and normalised
+- sources/repos/codeintegrity-ai__mutahunter.md: a provider-library callback sums each response's cost and reports the total with the mutation run summary (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -179,3 +180,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b117: bound added from the scc repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the SWE-Effi repo; highest-resolve-scaffold-costliest and latency-fit-from-one-provider attached; statement unchanged
 - 2026-11-17 f-b111: Agent Client Protocol bound line removed (verifier b111, log 15748): token categories not mapping across providers is an obstacle to cost reporting, not a case where reporting cost beside accuracy fails; statement unchanged
+- 2026-11-17 b119: refined with the Mutahunter repo; statement unchanged

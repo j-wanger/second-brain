@@ -12,9 +12,11 @@ Run a new labelling rule over past records without posting or acting, and explai
 - notes/items/gh-primefoldtools-andon.md: a pipe guard and a claim grammar replayed over recorded Bash calls before shipping; promotion proposed on a numeric bar
 - notes/items/gh-bekirefeoglu-proof-of-green.md: a status command replays the session ledger and prints the verdict the stop gate would give, changing nothing
 - notes/items/arxiv-org-abs-2606-00198.md: BAGEN runs the agent unconstrained, then replays each logged prefix to a separate estimator offline, so stop rules are scored before going live
+- sources/repos/clirimajeti__eslint-pattern-rules.md: try-rule.mjs runs one generated rule over the real codebase with the project's ESLint, config untouched; every hit is accounted for as a violation or a rule bug before reporting
 
 ## History
 - 2026-11-16 b8: created from Go's watchflakes
 - 2026-11-16 b38: Sources line from Andon
 - 2026-11-16 b44: Sources line added from proof-of-green
 - 2026-11-16 b67: Sources line from BAGEN
+- 2026-11-17 b119: Sources line from the eslint-pattern-rules repo study; statement unchanged

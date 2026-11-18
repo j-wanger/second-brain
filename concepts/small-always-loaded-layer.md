@@ -84,6 +84,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: sources/repos/bmad-code-org__BMAD-METHOD.md: several harnesses build the instruction chain once at session start, so a nested instruction file is invisible to a session that later edits into its subtree; BMAD-METHOD uses path-qualified lines at the root instead (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's root AGENTS.md holds only routing and policies true before any task; task detail lives in skills loaded on trigger, each rule in one place (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: only skill names and descriptions go in the system prompt; a load_skill tool returns a body on demand (unmeasured)
+- sources/repos/clirimajeti__agent-rules-bench.md: a rule in a short doc behind one clear link from the loaded file was followed in every run, while buried rules broke: text fails when missable, not because it is text
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -195,3 +196,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b117: bound added from the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 f-b114: Implementations line from the single-agent-loop-kit repo study, moved from the dropped skill-off-switch-ablation (verifier b114, log 16041); statement unchanged
+- 2026-11-17 b119: refined with the agent-rules-bench repo study; statement unchanged

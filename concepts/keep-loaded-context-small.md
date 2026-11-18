@@ -82,6 +82,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - bound: sources/repos/ccsnow127__TeSearch.md: a test-generation call asked to cover a module's lines gets the whole module and example suites, never truncated, since a clipped module hides the lines it must cover (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's skill-authoring rules: a 20-35 word description routes, SKILL.md stays under 160 lines since some agents preview 200, and only what the agent cannot derive is written (unmeasured)
 - sources/repos/chroma-core__context-rot.md: the repo README states that performance varies with input length even on simple tasks, so fitting in the window is not reliable use; numbers live in the external report (unmeasured here)
+- sources/repos/clirimajeti__eslint-pattern-rules.md: a convention as prose in an always-loaded doc is read every session, a lint rule costs nothing until broken; the skill says the larger saving is usually avoided fix rounds, not doc tokens (unmeasured)
+- sources/repos/cmpnd-ai__skilled-proposer.md: a skill's subfolder files are not inlined into a plain model call with no filesystem; the developer passes only the files that apply, since inlining the folder grows every call (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -264,3 +266,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b118: bound line from the TeSearch repo; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 b118: refined with the context-rot repo study; statement unchanged
+- 2026-11-17 b119: refined with the eslint-pattern-rules repo study; statement unchanged
+- 2026-11-17 b119: refined with the skilled-proposer repo study; statement unchanged

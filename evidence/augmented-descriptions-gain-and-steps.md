@@ -9,6 +9,8 @@ Fully augmented tool descriptions raised success a median 5.85 points and evalua
 
 ## Sources
 - notes/items/arxiv-org-abs-2602-14878.md: Sec 4.5, MCP-Universe; apparently single runs
+- sources/repos/codescene-oss__codescene-mcp-server.md: secondhand summary of the same study in a tool repo's docs: +5.85 points, +15.12%, steps +67.46%, regressed in 16.67% of cases
 
 ## History
 - 2026-11-16 b55: created, from the MCP tool-description smells note
+- 2026-11-17 b119: Sources line from the codescene-mcp-server repo study; statement unchanged

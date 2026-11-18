@@ -45,6 +45,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - records-out-of-the-agents-reach
 - refine-to-green-overfits
 - repaired-variants-as-differential-oracle
+- rerun-one-checker-and-merge
 - review-checks-correctness-not-need
 - review-only-the-anomalies
 - review-whole-change-after-slices

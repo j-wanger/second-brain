@@ -8,6 +8,8 @@ Send each candidate to a fresh verifier whose prompt says it did not write it an
 
 ## Sources
 - notes/items/gh-cloudflare-security-audit-skill.md: VALIDATION-AND-REPORTING.md Phase 3
+- sources/repos/cloudflare__security-audit-skill.md: VALIDATION-AND-REPORTING.md; the checking agent is never the one that found the candidate
 
 ## History
 - 2026-11-16 b45: created from Cloudflare's security-audit skill
+- 2026-11-17 b119: Sources line from the security-audit-skill repo study; statement unchanged
