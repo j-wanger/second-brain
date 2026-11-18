@@ -33,6 +33,7 @@ Agents do not reliably let a newer fact override an older one, even with both in
 
 - sources/repos/Homy-Xu__MemTrace.md: recalled traces are admitted only after a state check: the recorded repository state still matches and no later correction trace supersedes them; a nearby file or symbol is not evidence (unmeasured)
 - sources/repos/OpenHands__extensions.md: a reused review conversation re-fetches mutable PR state before each verdict and ignores earlier findings or verdicts that state no longer supports (unmeasured)
+- sources/repos/letta-ai__letta.md: the retired server repo's AGENTS.md tells coding agents not to infer current behaviour from it, and to stop rather than repair or benchmark integrations pointing at it (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from MemoryAgentBench
@@ -68,3 +69,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 f-b100: OpenShell watcher line removed (verifier b100, log 14444): the watcher retires its own outdated instructions, not a superseded fact in memory; now the idea check-own-instructions-current; signed-off statement unchanged
 - 2026-11-17 b125: find-superseded-memory-by-old-preference (technique) attached from the PAHF repo study; statement unchanged
 - 2026-11-17 b132: memory-systems-missed-implicit-staleness (evidence+) attached from the STALE repository; statement unchanged
+- 2026-11-18 b138: Implementations line from the letta repo study; statement unchanged

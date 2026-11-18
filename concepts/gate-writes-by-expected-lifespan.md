@@ -24,6 +24,7 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - sources/repos/anthropics__skills.md: prompt-audit.md's recency trap: one session's stumble kept as a permanent rule; before keeping a rule, ask whether it would have helped most recent sessions (unmeasured)
 - sources/repos/gastownhall__beads.md: operational runs such as release checklists are created as ephemeral task records, kept out of sync and deleted wholesale once closed (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: Auto Memory mines idle past sessions in the background, defaults to creating nothing unless the evidence is strong, and drafts patches to an inbox the user must approve (unmeasured)
+- sources/repos/letta-ai__letta-code.md: repo study: the reflection prompt skips ephemeral detail (one-off task state, line numbers, exact errors, temporary paths), ranks mistakes and corrections first, and makes at most one skill change per run (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)
@@ -42,3 +43,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
+- 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged

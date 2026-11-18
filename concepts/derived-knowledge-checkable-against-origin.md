@@ -59,6 +59,8 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/langchain-ai__deepagents.md: summarization keeps raw messages in state; a summarization event records the cutoff, summary and archive path and rebuilds the model input as summary plus retained suffix, a view over history rather than a replacement (unmeasured)
 - sources/repos/langchain-ai__deepagents.md: an example LLM wiki keeps immutable raw sources apart from agent-written pages, with an index read first and an append-only log, evolved by ingest, query and lint passes (unmeasured)
 - sources/repos/langchain-ai__langgraph.md: a pre-model hook may return a trimmed or summarized message list used only as the model's input, leaving the stored message history unchanged (unmeasured)
+- sources/repos/langfuse__langfuse.md: a tool-neutral .agents/ directory holds shared agent guidance as the single source, and the per-tool shims for each coding agent are generated from it (unmeasured)
+- sources/repos/langfuse__langfuse.md: a scheduled audit agent keeps one replaceable memory snapshot for orientation only; prices are never marked confirmed from it alone, and durable facts live in a separate reference file (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -155,3 +157,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
 - 2026-11-18 b137: refined with the deepagents repo study (LLM wiki example); statement unchanged
 - 2026-11-18 b137: refined with the langgraph repo study; statement unchanged
+- 2026-11-18 b138: two Implementations lines from the langfuse repo study (neutral guidance source, audit memory snapshot); statement unchanged

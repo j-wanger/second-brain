@@ -23,6 +23,7 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - notes/items/anthropic-com-research-components-of-agent-memory.md: four layers, bottom to top: searchable transcripts, agent-written notes, linked wiki pages, and a small injected context; an offline pass can promote notes upward while leaving links behind (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: design proposal: learned memory stays retrieval-only; only broad, durable one- or two-line rules are promoted into the always-loaded file, under a hard cap where admitting one evicts another (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: the append-only lessons log is searched by tag, never loaded whole; when a tag gathers 3 same-mechanism entries they are promoted by PR into that class's playbook and replaced by one pointer line (unmeasured)
+- sources/repos/langfuse__langfuse.md: a maintenance skill puts each durable convention or recurring pitfall a task reveals into the smallest relevant AGENTS.md or shared skill, keeping the root AGENTS.md concise (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -46,3 +47,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 b115: debug-heavy-session-cues-doc-update (technique) attached from the Codified Context companion repo; statement unchanged
+- 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged

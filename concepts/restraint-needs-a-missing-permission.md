@@ -49,6 +49,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/jeduden__mdsmith.md: a writing skill tells the agent not to edit the linter config to make a draft pass but to rewrite the draft, a text-only restraint (unmeasured)
 - sources/repos/github__gh-actions-lock.md: a lockfile tool's agent skill tells the agent to stop and ask on tampering categories and calls accepting a moved pin a human decision, never for automation; held by skill text only (the case to avoid, unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: at the step limit an assistant message says tools are disabled while the call still passes the tool list, so the limit rests on the prompt (the case to avoid, read in code)
+- sources/repos/langfuse__langfuse.md: CI agent security standards say the prompt guides and the workflow enforces: the LLM step gets only the model key and a read-only token, and a publish job that never runs the LLM holds write access (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from RepoComplianceBench; bounds enforce-advice-at-action-points; restraint-rules-ignored and named-clause-feedback-lifts-compliance attached
@@ -126,3 +127,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 f-b128: gh-actions-lock line marked the case to avoid (verifier b128, log 17740): a restraint held only in skill text is what the idea says text cannot hold, as ruled for oncall-kit in f-b114; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
+- 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged

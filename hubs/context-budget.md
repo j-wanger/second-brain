@@ -33,6 +33,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - state-budget-standing-each-cycle
 - summary-hides-the-gap
 - unknown-gaps-need-always-loaded-pointers
+- unrequested-context-gets-tighter-budget
 
 ## Also relevant
 - consolidate-tools-by-task
