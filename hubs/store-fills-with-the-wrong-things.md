@@ -12,6 +12,7 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - exceptions-retire-by-check
 - gate-writes-by-expected-lifespan
 - learned-context-states-facts-not-advice
+- lesson-reach-needs-independent-cases
 - lesson-states-the-class-not-the-case
 - note-is-a-bet
 - obeyed-ban-hides-its-refutation

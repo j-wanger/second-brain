@@ -10,8 +10,10 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - sources/repos/DaoyuanLi2816__RepoGuardBench.md: defense D1 in registry.py
 - sources/repos/OpenHands__extensions.md: the QA prompt wraps PR description, diff, repo guidance and execution output in UNTRUSTED_CONTENT tags and states the task before them; unmeasured
 - sources/repos/The-PR-Agent__pr-agent.md: PR-Agent JSON-encodes untrusted text, including the reviewer's own extra instructions and CI artifact labels, inside tags the prompt says cannot change the task; unmeasured
+- sources/repos/ethz-spylab__agentdojo.md: spotlighting_with_delimiting wraps tool outputs in << and >> and tells the model never to obey instructions between them
 
 ## History
 - 2026-11-17 b91: created from the RepoGuardBench repository; the effect is in tags-and-gate-cut-injection and spotlighting-line-no-effect
 - 2026-11-17 b101: Sources line from the OpenHands QA plugin
 - 2026-11-17 b106: Sources line from the PR-Agent repo study; statement unchanged
+- 2026-11-17 b124: Sources line from the AgentDojo repo study

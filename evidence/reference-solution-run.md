@@ -21,6 +21,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - notes/items/gh-egnaro9-evalmut.md: green baseline before mutating
 - notes/items/gh-malusamayo-crbugbench.md: each task ships an oracle review restating the ground truth, only to check the grading wiring scores 1.0
 - sources/repos/egnaro9__evalmut.md: evalmut/runner.py raises when a grader fails its own reference output and names the case, instead of mutating it
+- sources/repos/ethz-spylab__agentdojo.md: suite check fails a task whose ground truth does not solve it or that is not injectable, and checks each injection task's ground truth
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -41,3 +42,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-16 m-b31: trimmed after merging parallel lanes
 - 2026-11-17 b68: Sources line from CRBugBench
 - 2026-11-17 b122: Sources line from the evalmut repo note
+- 2026-11-17 b124: Sources line from the AgentDojo repo study

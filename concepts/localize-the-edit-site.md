@@ -19,6 +19,7 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - notes/items/gh-langchain-ai-langmem.md: LangMem's multi-prompt optimizer asks a model classifier which named prompts contributed to degraded performance and rewrites only those (unmeasured)
 - sources/repos/OpenHands__extensions.md: production signal events go to a model with the skill's own prompt files, which returns issues, frequencies, trace links and exact prompt diffs; no contrast with passing runs (unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: the evolver prompt calls partial-pass tasks the most valuable: compare passing and failing rollouts of the same task at the divergence point and make the winning strategy the default (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a failure is patched in the skill that owned the failed decision, not the downstream one where it surfaced, so later-stage skills do not pile up guards for upstream failures (unmeasured)
 
 ## History
 - 2026-11-16 b27: created from SkillMorph as a child of reflect-only-on-fixable-failures; it adds where in the edited part to change, found by contrast with passing runs
@@ -32,3 +33,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-17 b71: refined with LangMem; statement unchanged
 - 2026-11-17 b101: refined with the OpenHands trace-analysis tool; statement unchanged
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged

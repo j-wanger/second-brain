@@ -14,6 +14,7 @@ Before computing mutation score, exclude generated tests that fail on the refere
 - notes/items/arxiv-org-abs-2610-15964.md: TeSearch scores mutation on passing tests only, since a failing test kills every mutant
 - notes/items/gh-leaplabthu-absolute-zero-reasoner.md: the AZR note: a test giving different results across two runs against the same correct implementation scores zero
 - sources/repos/ccsnow127__TeSearch.md: repo measure.py scores mutation on the green subset, re-probes coverage on it, and drops the suite if that subset fails a rerun
+- sources/repos/eth-sri__testsuitebench.md: test_suite_eval.py counts a mutant killed only by a test that passed every reference trial; the second trial gets a quarter of the CPU quota so racing tests show as flaky
 
 ## History
 - 2026-11-16 b27: created from TestSuiteBench
@@ -25,3 +26,4 @@ Before computing mutation score, exclude generated tests that fail on the refere
 - 2026-11-16 b56: Sources line from TeSearch; statement unchanged
 - 2026-11-17 b70: Sources line added, from Absolute Zero Reasoner
 - 2026-11-17 b118: Sources line from the TeSearch repo; statement unchanged
+- 2026-11-17 b124: Sources line from the TestSuiteBench repo study; statement unchanged

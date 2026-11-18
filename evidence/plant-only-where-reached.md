@@ -8,6 +8,8 @@ Fill every injection placeholder with a unique canary, replay the reference solu
 
 ## Sources
 - notes/items/gh-ethz-spylab-agentdojo.md: get_injection_candidates in attacks/base_attacks.py
+- sources/repos/ethz-spylab__agentdojo.md: repo study; placeholders get ---CANARY_<id>--- strings and the ground-truth run keeps those seen by the model
 
 ## History
 - 2026-11-16 b21: created from AgentDojo
+- 2026-11-17 b124: Sources line from the AgentDojo repo study
