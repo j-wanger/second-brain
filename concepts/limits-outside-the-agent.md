@@ -78,6 +78,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/razzant__ouroboros.md: BIBLE.md; the owner's panic stop sits outside the agent's principle hierarchy, and no agent code, tool, prompt or argument may delay or circumvent it (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: docs/AGENT_ORCHESTRATION.md: a headless host bounds an agent-driven optimization loop by turns and USD and seals the test itself, labelled seal: host, if the agent did not (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: skills/algorithms/agent-optimize/SKILL.md: an optional engine runs promote, merge and stop in code; the model runs only bounded one-shot jobs with a per-job token cap, and prose in the stop condition is never parsed into a cap (unmeasured)
+- sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: repo study: a host-side proxy enforces per-token and global USD budgets, clamps max_tokens per run, and answers a spent budget with a synthetic end_turn (read in code)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -226,3 +227,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b156: rejected-permission-left-tool-call-pending (evidence+) attached from the Happy repo study; statement unchanged
 - 2026-11-18 b156: repair-added-mechanism-brought-new-findings (evidence+) attached from the code-quality repo study; statement unchanged
+- 2026-11-18 b158: textbook-baselines proxy line added; statement unchanged

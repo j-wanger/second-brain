@@ -52,6 +52,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/qybaihe__mu.md: kyrn/docs/features/permissions.md; a call whose input carries a credential value or a secret-shaped string always asks the user, with no judge and no session-wide allowance, and calls touching the agent's own settings folder are never judge-approved (unmeasured)
 - bound: sources/repos/smol-machines__smolvm.md: host-side substitution keeps the secret out of the guest, but an upstream can still return it in a response body; substitution is not data-loss prevention (the repo's own limit, unmeasured)
 - sources/repos/smol-machines__smolvm.md: a containment check that interpolated the secret into an exec command put it in the host console log, then found it in the machine record; the packet passes the value on stdin (the case to avoid, observed once)
+- sources/repos/superradcompany__microsandbox.md: repo study: the VM holds only a placeholder and the host swaps in the real value at the network boundary for allowed hosts; the docs warn the allowed endpoint still receives it (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -132,3 +133,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-18 b157: bound line from the smolvm repo study; statement unchanged
 - 2026-11-18 b157: Implementations line from the smolvm repo study (secret in a check's command text); statement unchanged
+- 2026-11-18 b158: microsandbox repo-study line added; statement unchanged

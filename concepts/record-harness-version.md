@@ -65,6 +65,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/scaleapi__SWE-bench_Pro-os.md: reports which run budget each result used (a $2 cost limit for paper runs, 250 turns and no cost limit for the leaderboard, 50 minutes per task in V2) (unmeasured)
 - sources/repos/shawnzxiang__cross-model-review-code.md: harness/core/pipeline.py stores a sha256 of every writer and reviewer prompt in the run record, beside a per-task dollar budget and capped attempts (unmeasured)
 - sources/repos/sjarmak__codeprobe.md: each trial's turn cap is resolved run, then task, then family default, then a global 75, and the rung that won is recorded (unmeasured)
+- sources/repos/sydches__yuj.md: the released trace_nets backend only records stall observations and no longer applies the paper's response ladder unless overlays are enabled, so the code differs from the tested treatment (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -205,3 +206,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-18 b155: refined with the cross-model-review-code repo study; statement unchanged
 - 2026-11-18 b155: refined with the codeprobe repo study; low-turn-cap-collapsed-long-tasks and stored-prompt-caught-mislabeled-run (evidence+) attached; statement unchanged
 - 2026-11-18 b156: pin-classifier-to-threshold-tuning-model (technique) attached from the code-quality repo study; statement unchanged
+- 2026-11-18 b158: Yuj released-code-differs line added; statement unchanged

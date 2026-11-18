@@ -79,6 +79,9 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/sjarmak__codeprobe.md: an eval run refuses to start outside a container because it runs a permission-skipping agent plus mined third-party verifier scripts; only the task worktree is writable and credentials enter by whitelist (unmeasured)
 - sources/repos/slopus__happy.md: when the OS sandbox is on, agent permission prompts are forced off; if sandbox setup fails the session runs unsandboxed with prompts left on (unmeasured)
 - sources/repos/slopus__happy.md: docs/research/agent-teams-claude-code.md: without pre-approved permissions, unattended teammates block on prompts nobody can answer, named the top cause of stuck teams (unmeasured)
+- sources/repos/stryker-mutator__stryker-js.md: contributors run the coding agent in a devcontainer that installs its CLI on an Ubuntu base image, keeping its shell commands off the host (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: repo study: the guest is untrusted and every file, network, secret and control interaction is brokered by host code; the control channel is host-driven (unmeasured)
+- sources/repos/tanjalshukla__HedwigCLI.md: hard deny with a reason is kept for high-risk edits to existing files and never used on new files, to avoid trading prompt fatigue for retry fatigue (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -191,3 +194,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 f-b147: verifier b147 (logs 19737, 19738): Symphony line now carries the boundary half (tools, credentials, paths and network cut to the minimum) beside the auto-approval, which alone is approval removed, not replaced; statement unchanged
 - 2026-11-18 b155: refined with the codeprobe repo study; statement unchanged
 - 2026-11-18 b156: sandbox-defaults-deny-credential-dirs (technique) attached and two Implementations lines from the Happy repo study; statement unchanged
+- 2026-11-18 b158: StrykerJS devcontainer line added; statement unchanged
+- 2026-11-18 b158: microsandbox security-model line added; statement unchanged
+- 2026-11-18 b158: HedwigCLI deny-scope line added; statement unchanged

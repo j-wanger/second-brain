@@ -81,6 +81,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/reSHARMA__ContextCov.md: repo study: a check whose parser backend is broken is recorded as skipped, never run without input and reported passed
 - sources/repos/reticlehq__reticle.md: repo study: only yes passes and a check that cannot decide returns unknown with its reason; a cheaper change ships only with evidence that verdicts stay correct (unmeasured)
 - sources/repos/saphan-ai__proven.md: asked to critique a proof-carrying reviewer, all 11 agents of one fleet asked for 'could not run' as its own outcome with a reason (opinion survey, unmeasured)
+- sources/repos/surge-ai__handbook.md: runs ending in a provider or transport error are raised as trial exceptions so broken runs are not averaged into results (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -243,3 +244,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
 - 2026-11-18 b155: infra-triage-agent-text-last (technique) and ceiling-overrun-scored-as-zero (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b156: candidate-crash-scores-zero (technique) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b158: HANDBOOK.md trial-exception line added; statement unchanged

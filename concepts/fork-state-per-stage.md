@@ -27,6 +27,8 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - bound: notes/items/nodejs-org-api-fs-html-fsrmpath-options-callback.md: silent best-effort removal is fine where leftovers do not change a later result (unmeasured)
 - notes/items/arxiv-org-abs-2406-04531.md: grading by exec() in the grader's own process with a signal timeout is Unix-only, can leak state between tests and isolates nothing (the case to avoid)
 - sources/repos/VectorSpaceLab__AgentSWE.md: each hidden case runs on a fresh writable copy of the frozen agent with a fresh runtime folder, and the hidden broker must start at zero calls; per-case broker deltas are recorded (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: a full sandbox snapshot captures disk, memory and processes, and each restore creates a new sandbox, leaving the source unchanged (unmeasured)
+- sources/repos/superradcompany__microsandbox.md: install the agent toolchain once, record an integrity-checked snapshot, and boot each worker from it with its own writable layer, since installation often costs more than boot (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemSecBench
@@ -49,3 +51,5 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-17 b122: refined with the E2B repo note; statement unchanged
 - 2026-11-17 f-b116: fork-builder-for-every-condition (technique) moved here from ablation-ladder (verifier b116); statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16974): E2B repo line removed; the idea already holds E2B's forking of many sandboxes from one warmed sandbox from the earlier note; statement unchanged
+- 2026-11-18 b158: microsandbox snapshot line added; statement unchanged
+- 2026-11-18 b158: microsandbox warm-worker line added; statement unchanged

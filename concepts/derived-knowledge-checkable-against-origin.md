@@ -67,6 +67,8 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/openai__skills.md: a threat-modeling skill requires every architectural claim in its report to carry at least one evidence anchor naming a repository path (unmeasured)
 - sources/repos/re-cinq__shift-log.md: repo study: the conversation that produced each commit is kept on that commit, so reviewers see how and why it was made and a resume command restarts the session from it (unmeasured)
 - sources/repos/rsi-gear__gear.md: raw experiment records stay the source of truth and bounded experience cards are derived from them, instead of the optimizing agent rewriting one global memory file (unmeasured)
+- sources/repos/strictdoc-project__strictdoc.md: a per-task Context.md is the only agent-maintained file, marked as working memory shared with other agents and not a source of truth; the task files stay read-only to agents (unmeasured)
+- sources/repos/strictdoc-project__strictdoc.md: a rewrite skill's audit asks whether the rewrite states any fact, name or number not in the source, and an STE rewrite must keep the source's hedges (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -172,3 +174,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b152: transcript-note-on-commit (technique) attached from the shift-log repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the Gear repo study; statement unchanged
 - 2026-11-18 b155: stale-index-false-denial (evidence+) attached from the codeprobe repo study; statement unchanged
+- 2026-11-18 b158: StrictDoc Context.md line added; statement unchanged
+- 2026-11-18 b158: StrictDoc rewrite-audit line added; statement unchanged

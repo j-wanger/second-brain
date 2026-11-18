@@ -110,6 +110,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/pnpm__pnpm.md: a prose linter flags text that reads as generated, such as em dashes, in docs and changesets; alerts are fixed by rewriting, and a rule is turned off only where the text quotes its words (unmeasured)
 - sources/repos/reSHARMA__ContextCov.md: repo study: compiles each instruction-file rule into a check (static analyzer, import-graph query, model review, command shim) and reports rules it could not compile as unenforced (unmeasured)
 - sources/repos/sierra-research__tau-bench.md: the policy says one tool call at a time, and the agent loop enforces it by keeping only the first tool call of each assistant message (unmeasured)
+- sources/repos/suzgunmirac__dynamic-cheatsheet.md: the curator prompt asks it to judge correctness before storing, keep per-entry usage counts and stay near 2000-2500 words; code enforces none of it (the case to avoid)
+- sources/repos/sverweij__dependency-cruiser.md: an AGENTS.md invariant for humans and agents says one full check command must pass before code is proposed or committed, with a targeted-test command for fix loops; prose, no hook (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -343,3 +345,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b152: deny-wrong-tool-in-command-position (technique) attached from the Renovate repo study; statement unchanged
 - 2026-11-18 b155: refined with the tau-bench repo study; statement unchanged
 - 2026-11-18 b156: wrong-writes-dominated-guarded-rollouts-passed-more, constraining-edit-beat-informing-edits and argument-guards-moved-single-tasks (evidence+) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b158: Dynamic Cheatsheet prompt-only-rules line added; statement unchanged
+- 2026-11-18 b158: dependency-cruiser check-invariant line added; statement unchanged

@@ -9,6 +9,8 @@ Three deterministic checks over what an agent run observed (required calls made,
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-02464.md: section 10, derail/verify/checks.py; same author's own failure set
+- sources/repos/sunnydubey1111__agent-trajectory-sentinel.md: repo README; checks frozen and rescored on 120 episodes at disjoint seeds kept 0/64 false positives; written from the serving arm's failures
 
 ## History
 - 2026-11-16 b33: created from Real-Time Detection and Repair of LLM Agent Failures
+- 2026-11-18 b158: Sources line from the agent-trajectory-sentinel repo study; statement unchanged

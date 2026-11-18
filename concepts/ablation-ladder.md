@@ -66,6 +66,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/kenneth-ge__claybuddy.md: enforce mode gave numbers identical to observe mode on three evals that produced no command rated 5, so an ablation there cannot credit or dismiss the classifier (unmeasured)
 - sources/repos/langchain-ai__skills-benchmarks.md: a treatment is a named list of skill references, materialized as one SKILL.md folder each, so any skill-aware agent runs the same arm (unmeasured)
 - sources/repos/sourcegraph__CodeScaleBench.md: the report calls retrieval the only controlled variable, yet its tool arm also runs on truncated source and alone receives a tool-guidance preamble (the case to avoid)
+- sources/repos/tejasvi__self-improving-agents-textbook-baselines.md: the study's recommendations ask self-improvement claims for unseen-task gains, a placebo loop or its prediction, the seed resampled at matched cost, textbook moves and a one-shot redesign in one batch, and a rerun on a newer model
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -207,3 +208,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-18 b137: refined with the skills-benchmarks repo study; statement unchanged
 - 2026-11-18 b155: treatment-arm-blocks-fallback-tools and stash-local-source-during-trial (technique) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged
+- 2026-11-18 b158: textbook-baselines recommendations line added; statement unchanged

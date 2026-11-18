@@ -8,6 +8,8 @@ With model, tasks, window, tools and evaluator fixed, one harness package raised
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-26218.md: Tables 2, 6-8; F2PF 28% to 49% on Verified; the frozen package transferred to three other models, Nemotron gaining least (16 to 25); tuned on the same benchmark families, not ablated, one greedy run per task, quantized local models
+- sources/repos/sydches__yuj.md: repo study of paper/README.md; one control and one treatment run per task, package not split per rule, not rerun on the current harness
 
 ## History
 - 2026-11-16 b54: created from Same Model, Different Harness
+- 2026-11-18 b158: Sources line from the Yuj repo study; statement unchanged
