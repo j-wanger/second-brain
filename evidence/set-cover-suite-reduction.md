@@ -12,9 +12,11 @@ Reduce a large test suite by greedy set cover over branches covered, mutants kil
 
 - notes/items/arxiv-org-abs-2308-16557.md: MuTAP keeps the assertion killing the most mutants, then the next, until no further gain
 - sources/repos/ExpertiseModel__MuTAP.md: greedy_test_generator.py runs each assertion on every mutant and keeps only those failing at least once, sorted by failure count
+- sources/repos/evalplus__evalplus.md: repo study, tools/tsr/minimization.py greedy min set cover
 
 ## History
 - 2026-11-16 b27: created from EvalPlus
 - 2026-11-16 b35: Sources line added from the test-suite reduction trade-offs paper
 - 2026-11-16 b54: gained a Sources line from MuTAP
 - 2026-11-17 b93: Sources line added from the MuTAP repo study
+- 2026-11-17 b124: Sources line from the EvalPlus repo study

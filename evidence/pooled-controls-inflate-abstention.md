@@ -8,6 +8,8 @@ Pooling 32 wrong-repo controls made lexical abstention look like a gain (0.461 t
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-24882.md: section 8.8; threshold tuned on repo-grouped folds, tested on held-out repos; every ranker got worse on natural cases alone
+- conflicts with: top-score-abstention-unreliable
 
 ## History
 - 2026-11-16 b30: created from Agent Retrieval Bench
+- 2026-11-17 b124: conflicts line added; the repo's paper text reports the 0.461 to 0.496 lift on the natural split, not the pooled one

@@ -54,6 +54,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/aisa-group__compaction.md: reasoning capture depends on harness flags: without an effort variant one vendor's thinking never engages, and without a persist flag reasoning tokens are spent but discarded (unmeasured)
 - sources/repos/benchflow-ai__skillsbench.md: benchmark versions are pinned by per-task content digest and never edited; fixes ship as a new version with its own leaderboard, never merged by default (unmeasured)
 - sources/repos/codeprakhar25__context-files-coding-agents.md: only tool calls, wall-clock time and output tokens compare across two agent CLIs; turn counts and prompt-cache tokens are specific to each and must not be compared (unmeasured)
+- sources/repos/eth-sri__testsuitebench.md: run_agents.sh gives every agent CLI identical task inputs, CPU limits, evaluator flags and layout, and each phase keeps a complete trajectory (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -179,3 +180,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-17 b116: replay-recorded-calls-on-rerun (technique) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b119: refined with the context-files-coding-agents repo study; statement unchanged
 - 2026-11-17 b120: non-streaming-upstream-fixed-tool-calls (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 b124: refined with the TestSuiteBench repo study; statement unchanged

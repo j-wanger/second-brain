@@ -9,6 +9,8 @@ With a five-turn diagnosing agent holding grep, read and tail tools, quality spr
 
 ## Sources
 - notes/items/arxiv-org-abs-2605-28876.md: LogDx-CI section 4.4; 35 cases, one agent setup
+- sources/repos/eyuansu62__LogDx.md: repo technical report; the weakest cut needed 2.60 tool calls per case against 0.97 for the top hybrid; one agent model, 18 of 350 rows over the 180k soft cap
 
 ## History
 - 2026-11-17 b84: created from LogDx-CI
+- 2026-11-17 b124: Sources line from the LogDx repo study

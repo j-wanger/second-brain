@@ -25,6 +25,7 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - sources/repos/EveryInc__compound-engineering-plugin.md: a strong model reasons past a misleading instruction and so masks a defensive prompt fix; skill prose is evaluated on weaker hosts too, with guard cases for the opposite failure (unmeasured)
 - sources/repos/FailproofAI__failproofai.md: model enforcement and audit-derived policies start in observe mode, recording what they would decide on live calls while the existing result applies, before being switched to enforce (unmeasured)
 - sources/repos/dbreunig__pi-mast-steer.md: failure-mode thresholds fit on judge-labelled multi-agent logs ship to a single agent with tools, as hints, with a shadow mode and check log to recalibrate; one mode fired on unfinished work (the case to avoid, unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a skill change is promoted only after a frozen held-out A/B against the baseline with positive, untriggered, regression and adversarial tasks, repeated trials and a predeclared rule; one agent may not write, see the oracle and grade (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Repairs for Whom; partial overlap with record-harness-version
@@ -58,3 +59,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 f-b99: new-skill-version-beat-deployed-on-two-cases dropped (verifier b99, log 14335); signed-off statement unchanged
 - 2026-11-17 f-b101: planning-skill-effect-differs-by-runner (evidence+) attached, moved from record-harness-version (verifier b101, log 14627); signed-off statement unchanged
 - 2026-11-17 b121: Implementations line from the pi-mast-steer repo study; statement unchanged
+- 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged

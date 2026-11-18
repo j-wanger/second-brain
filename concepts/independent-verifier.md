@@ -76,6 +76,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/basicmachines-co__basic-memory.md: two model families review a diff independently, then each tries to refute the other's findings; mechanical rules go to tools, with no loop until agreement (unmeasured)
 - sources/repos/dagoSte__squadra.md: an independent reader gets a fresh context holding only the frozen candidate, task and contract, not the parent conversation, and returns short findings with artifact references (unmeasured)
 - sources/repos/eth-sri__agentbench.md: an agent pipeline mines tasks from real pull requests, kept only if their tests fail before and pass after the patch; model patches must not regress repo tests passing after it (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: a reviewer shown 'fixed', a prior verdict or the expected gate is primed, not independent, and a model's own explanation is a hypothesis, not the promotion oracle; search amplifies evaluator flaws (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -266,3 +267,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 f-b116: spec-only-tests-two-models (evidence+) moved here from measure-checker-on-a-panel (verifier b116); statement unchanged
 - 2026-11-17 b123: Implementations line from the agentbench repo study
+- 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged

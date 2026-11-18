@@ -89,6 +89,8 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/cvikasreddy__reason-less-verify-more-code.md: with policy-permissive write tools, forbidden but well-formed writes leave silent wrong state no tool error or self-report exposes, so policy is checked by code before each write
 - bound: sources/repos/cvikasreddy__reason-less-verify-more-code.md: the README states gates add little where tools already enforce their own preconditions, per a self-enforcing retail domain and BFCL
 - sources/repos/daaain__claude-code-log.md: a dev-box skill tells the agent no push credential reaches the box, so the human pushes, and a host the egress proxy blocks is to be asked about, not routed around (unmeasured)
+- sources/repos/eunomia-bpf__ActPlane.md: the README ranks prompt rules as probabilistic and tool-layer guards as bypassed once the agent shells out, links an SDK or spawns a subprocess, so rules are enforced at the OS (unmeasured)
+- sources/repos/evalplus__evalplus.md: the in-process execution guard disables destructive calls and caps memory but says it is not a security sandbox; untrusted model code goes through Docker (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -243,3 +245,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
 - 2026-11-17 f-b115: revalidate-schema-output-before-write (technique) moved here from answers-code-reads-go-through-typed-tools (verifier b115); statement unchanged
 - 2026-11-17 f-b118: pi-subagent-manager repo line removed (verifier b118: the counted line already lists the same in-process tool-policy case from this repository); statement unchanged
+- 2026-11-17 b124: refined with the ActPlane repo study; statement unchanged
+- 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged

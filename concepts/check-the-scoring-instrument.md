@@ -48,6 +48,8 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/R2E-Gym__R2E-Gym.md: the execution-free verifier gathers scores in completion order and zips them with trajectories in input order, so a probability can attach to the wrong trajectory (the case to avoid)
 - sources/repos/SohailTSM__Requirements-as-the-Oracle.md: hand-written reference plans run through the executor before any model is scored, so a later failure points at the model side (unmeasured)
 - sources/repos/eous__turnstone-memory.md: tally clean, recovered and failed runs, since a forbidden-action rule scores a recovered run 0, and turn off fast-fail, which records skipped runs as 0 (unmeasured)
+- sources/repos/eunomia-bpf__agentsight.md: before counting failures, trajectory analysis keeps interactive, delegated child, replay and evaluator sessions apart and keeps parent-child lineage; a discovered-file count is not a unique-session count (unmeasured)
+- sources/repos/evalplus__evalplus.md: removing broken tasks from MBPP+ (399 to 378) is expected to raise pass@1 by about 4 points, so task defects move the score (stated expectation, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -245,3 +247,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark (evidence+) moved here from label-independent-of-compared-systems (verifier b117); statement unchanged
 - 2026-11-17 f-b118: latency-fit-from-one-provider (evidence+) moved here from cost-beside-accuracy (verifier b118); statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
+- 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged
