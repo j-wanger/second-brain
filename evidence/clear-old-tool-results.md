@@ -12,6 +12,7 @@ Clearing old tool results from the context is the lightest form of compaction.
 - sources/repos/Qin-sor__agent-context-lab.md: harness/context.py replaces old tool results over 150 estimated tokens with a placeholder giving their size and asking to re-call the tool, keeping the last 6 messages
 - sources/repos/UKGovernmentBEIS__inspect_ai.md: Inspect edit compaction clears thinking beyond the last turn and tool results beyond the 3 most recent, leaving a placeholder; tool_search results, which carry tool definitions, are never cleared
 - sources/repos/aisa-group__compaction.md: prunes backward, skipping the last 2 user turns and protecting the newest 40,000 tokens of tool output and the skill tool; acts only if over 20,000 tokens are freed, leaving a cleared placeholder
+- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE stubs tool results older than the last 10 iterations at 0.75 of 220000 tokens
 
 ## History
 - 2026-11-16 b58: created from Anthropic's context engineering post
@@ -19,3 +20,4 @@ Clearing old tool results from the context is the lightest form of compaction.
 - 2026-11-17 b102: Sources line from the agent-context-lab repo note (sources/repos path)
 - 2026-11-17 b107: Sources line from the Inspect repo
 - 2026-11-17 b111: Sources line from the aisa-group compaction fork repo study; statement unchanged
+- 2026-11-17 b118: Sources line from the AHE repo study; statement unchanged

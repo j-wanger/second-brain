@@ -65,6 +65,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/antfu__dev-container.md: a shipped skill maps each block code to who can fix it and forbids retrying a denied path in an encoded or reshaped form (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: the transcript mirror retries adapter failures with short backoff but never a timeout, since the in-flight call may still land; adapters dedupe by entry id (unmeasured)
 - sources/repos/ZZR0__SWRench.md: any failed review call cuts the context budget by 4000 tokens and rebuilds the prompt, up to 5 tries, whatever the failure was (the case to avoid, unmeasured)
+- sources/repos/chroma-core__context-rot.md: the context-rot eval runner reprocesses on rerun every row whose output is empty or contains ERROR, whatever caused it (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -188,3 +189,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 f-b109: SWRench line marked the case to avoid (verifier b109, log 15541): the retry shrinks context without classifying the cause; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the SWRench line removed; f-b109 marked it the case to avoid (verifier b109, log 15541), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 b118: refined with the context-rot repo study; statement unchanged

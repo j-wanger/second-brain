@@ -91,3 +91,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 f-b102: multi-domain-halved-first-turn-success dropped (verifier b102, log 14673); signed-off statement unchanged
 - 2026-11-17 b109: refined with the KnowU-Bench repo study; proactive-rates-split-by-model attached; statement unchanged
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15529): the paper note's line already records the three separate proactive rates; statement unchanged
+- 2026-11-17 b118: cost-aware-search-mixed-per-problem (evidence+) attached from the FrugalEvo repo; statement unchanged

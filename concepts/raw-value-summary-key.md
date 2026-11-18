@@ -23,6 +23,8 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - bound: notes/items/arxiv-org-abs-2610-30755.md: the authors say rebuilding state from raw windows depends on reader strength, so weaker readers may need more structure (second half the note's inference, unmeasured)
 - notes/items/cognition-com-blog-swe-grep.md: a retrieval subagent returns paths and line ranges, not a free-form summary, which is hard to grade (unmeasured)
 - sources/repos/Litmeb__RAW-RAG.md: second study of the same repo: 128 cosine candidates over raw windows, cross-encoder rerank to 15, optional chronological order for the reader
+- sources/repos/championswimmer__pi-context-prune.md: the deeper repo study: pruner.ts filters summarized tool results from each request while tool-call blocks stay; context_tree_query returns the full outputs from the index (unmeasured)
+- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: the AHE repo study: a debugger distils over 10M trace tokens per iteration into an overview and per-task reports the editor reads first; raw traces are the rare drill-down (unmeasured; a no-debugger config ships without numbers)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval, partial overlap with derived-knowledge-checkable-against-origin
@@ -51,3 +53,5 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-17 b81: refined with Cognition's SWE-grep post; statement unchanged
 - 2026-11-17 b98: refined with a second RAW-RAG repo study; freeze-full-chunks-reembed-tail (technique) attached; statement unchanged
 - 2026-11-17 f-b98: freeze-full-chunks-reembed-tail detached (verifier b98, log 14205): indexing cost is not returning raw text; statement unchanged
+- 2026-11-17 b118: refined with the pi-context-prune repo study; statement unchanged
+- 2026-11-17 b118: refined with the AHE repo study; statement unchanged

@@ -14,6 +14,8 @@ When a model edits a harness or prompt under search, the prompts that steer it d
 
 ## Implementations
 - sources/repos/Infini-AI-Lab__hermit.md: Harness² fills its editor prompts with levers, yardstick, domain guidance and selection checks that describe the work, and refuses the words benchmark, evaluation, grader, rubric and score there (unmeasured)
+- bound: sources/repos/chchenhui__frugalevo.md: FrugalEvo has a model read the evaluator before search and tell the strategist what it actually rewards, weights included, holding that guidance aimed at the nominal problem stalls when a term rewards something else (unmeasured)
 
 ## History
 - 2026-11-17 f-b96: created (verifier b96, log 14058): b96's own store_gap said no idea covers keeping measurement framing out of an optimizer's prompts, which makes the outcome new; the line moved from regularize-search-moves; gather-facts-blind-to-the-goal checked as a parent and kept as a relation, since it hides the goal from fact-gathering, not the measurement from an editor
+- 2026-11-17 b118: bound line from the FrugalEvo repo; statement unchanged

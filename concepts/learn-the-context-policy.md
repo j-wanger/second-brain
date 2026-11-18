@@ -23,6 +23,7 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - sources/repos/aisa-group__compaction.md: a compact tool the model calls with its own summary (unmeasured)
 - sources/repos/aisa-group__compaction.md: a fixed trigger compacts when provider-reported tokens reach the input limit minus a reserve of min(20,000, max output) (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: pruning is cheap now, maybe dearer later; summarizing costs a call (unmeasured)
+- sources/repos/championswimmer__pi-context-prune.md: in agentic-auto mode the model gets a context_prune tool and prompt rules to call it at a task boundary after about 8-12 related tool calls (unmeasured)
 
 ## History
 - 2026-11-16 b30: created from Context Language Models
@@ -41,3 +42,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b111: second line from the aisa-group compaction fork (fixed overflow threshold); statement unchanged
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
+- 2026-11-17 b118: refined with the pi-context-prune repo study; statement unchanged

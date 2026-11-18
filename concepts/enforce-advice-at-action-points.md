@@ -92,6 +92,8 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/ace-agent__ace.md: ACE's 80000-token playbook budget is only text in the curator prompt; no code measures or enforces it (the case to avoid, unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: at the end of each turn a hook sends the diff to a model security review and feeds high-severity findings back, capped at 3 firings per loop (unmeasured)
 - sources/repos/aaif-goose__goose.md: goal mode re-presents the stated goal as a check when the agent tries to end its turn, asking once whether it is fully met; the check is the agent's own (unmeasured)
+- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor prompt says a failure class that persists 2+ iterations after fixes at one level, such as prompt rules, should be rolled back and re-fixed at another, such as middleware or a tool (unmeasured)
+- sources/repos/clash-sh__clash.md: clash runs its conflict check as a pre-edit hook, and only where a runtime lacks hooks gives it as a rules-file instruction to run before editing; the README prefers the hook since nothing must be remembered (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -295,3 +297,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b109: refined with goose goal mode, moved from finish-unblocked-work-before-asking (verifier b109, log 15575); statement unchanged
 - 2026-11-17 f-b110: operator-memory tenet-placement line removed (verifier b110, log 15626): fixed tenets in a preamble are stored text, not advice enforced at the point of action; statement unchanged
 - 2026-11-17 m-b111: aerovato__operator-memory line removed again: f-b110 removed (verifier b110, log 15626) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 b118: refined with the AHE repo study; statement unchanged
+- 2026-11-17 b118: refined with the clash repo study; statement unchanged

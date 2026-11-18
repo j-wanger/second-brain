@@ -54,6 +54,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's red-team verifier designs test vectors from requirements only, never from implementation, and a regression test pins that phrase in the skill (unmeasured)
 - sources/repos/QoderAI__better-harness.md: the oracle must not be invented from the changed implementation, its sensitivity is shown by a known-good pass and known-bad fail, and the step that changed code never approves a new baseline (unmeasured)
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: the reference document the judge tests against is written by an agent from the source code, told to base every claim on the actual code (the case to avoid, unmeasured)
+- sources/repos/ccusage__ccusage.md: ccusage's TDD skill tells the agent the expected value comes from an independent source, never from rerunning the production algorithm, and never to weaken a valid test to get green (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -130,3 +131,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 b105: refined with the CATJudge repo study; statement unchanged
 - 2026-11-17 b109: refined with the chatunitest-core repo study; statement unchanged
 - 2026-11-17 f-b109: chatunitest-core line removed (verifier b109, log 15502): the earlier ChatUniTest note's line already records deleting tests that fail on the current code; statement unchanged
+- 2026-11-17 b118: refined with the ccusage repo; statement unchanged

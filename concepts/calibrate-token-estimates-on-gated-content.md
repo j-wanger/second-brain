@@ -11,6 +11,8 @@ A generic characters-per-token rule miscounts structured output such as numbered
 
 ## Implementations
 - sources/repos/YawLabs__ctxlint.md: ctxlint sets its large-read threshold in lines from tokens per line measured on a real transcript corpus, through the finding read-output-tokens-per-line
+- bound: sources/repos/ccusage__ccusage.md: for usage and cost accounting, ccusage estimates nothing from text length, since a transcript hides tokenizer behaviour, system context, cached input and tool-call overhead; it reports only recorded token counts (unmeasured)
 
 ## History
 - 2026-11-17 f-b108: created (verifier b108, log 15467): the b108 store_gap said no idea covers calibrating token estimates for thresholds, so the outcome is new; read-output-tokens-per-line moved here from keep-loaded-context-small
+- 2026-11-17 b118: bound line from the ccusage repo; statement unchanged

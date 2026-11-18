@@ -21,6 +21,7 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - notes/items/arxiv-org-abs-2606-24453.md: a belief-tracking controller over noisy critics before an expensive verifier; over a sweep, it, a single public-test gate, or verifying everything each won in a different regime
 - notes/items/arxiv-org-abs-2607-28871.md: replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time, a check cheap enough to run on every rollout ungated (gated and ungated not compared)
 - sources/repos/PointFiveLabs__ai-efficiency-benchmark.md: cheap evidence-preservation screens run before paid end-to-end runs, as necessary but not sufficient; they found the pipe-corruption class first (unmeasured)
+- sources/repos/ccsnow127__TeSearch.md: TeSearch repo README: the delivered suite runs on every proposed rewrite, so it is searched to be strong enough to catch a behaviour change and small enough to run each time
 ## History
 - 2026-11-16 b42: created from the Bayesian check-orchestration paper as a child of deterministic-baseline-first (adds: the gate pays only under stated cost and informativeness conditions)
 - 2026-11-16 f-b43: Chromium CQ opt-in depth line added (verifier b43, missed item); statement unchanged
@@ -33,3 +34,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-17 b72: refined with the code-model cascade paper; test-gated-cascade-saved-cost and weak-model-code-and-tests-agreed-wrong (evidence+) attached; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (log 11021, 11023) and m-b71 (log 11513): eslint-plugin-playwright line moved to keep-detectors-out-of-the-objective; it keeps a quality signal a column, not a gate
 - 2026-11-17 b102: refined with the PointFive context-optimization benchmark; statement unchanged
+- 2026-11-17 b118: refined with the TeSearch repo; statement unchanged

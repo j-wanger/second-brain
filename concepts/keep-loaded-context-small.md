@@ -77,6 +77,9 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/algorithmicsuperintelligence__openevolve.md: for large codebases, earlier and top programs enter the prompt as compact change descriptions instead of full code (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: a tool result over a per-tool character size is persisted to a file and shown as a preview (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: MCP guidance bounds tool count by context cost, since every schema is paid every turn, and past 30 tools switches to a search and execute pair (unmeasured)
+- bound: sources/repos/ccsnow127__TeSearch.md: a test-generation call asked to cover a module's lines gets the whole module and example suites, never truncated, since a clipped module hides the lines it must cover (unmeasured)
+- sources/repos/ccusage__ccusage.md: ccusage's skill-authoring rules: a 20-35 word description routes, SKILL.md stays under 160 lines since some agents preview 200, and only what the agent cannot derive is written (unmeasured)
+- sources/repos/chroma-core__context-rot.md: the repo README states that performance varies with input length even on simple tasks, so fitting in the window is not reliable use; numbers live in the external report (unmeasured here)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -252,3 +255,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 m-b111: gh-the-pr-agent-pr-agent line removed again: f-fix-b55 removed (verifier fix-b55, log 8998) it, and a parallel-lane merge brought it back; statement unchanged
 - 2026-11-17 m-b111: The-PR-Agent__pr-agent line removed again: f-b106 removed (verifier b106, log 15172) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 b118: bound line from the TeSearch repo; statement unchanged
+- 2026-11-17 b118: refined with the ccusage repo; statement unchanged
+- 2026-11-17 b118: refined with the context-rot repo study; statement unchanged
