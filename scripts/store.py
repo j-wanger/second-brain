@@ -33,7 +33,7 @@ class Doc:
     def live(self): return not self.fm.get('status') in ('dropped',) and not self.fm.get('merged_into')
     def lines(self, sec): return self.sections.get(sec, [])
     def sources(self):
-        return sorted(set(re.findall(r'(?:notes/items|sources/repos)/[\w.-]+\.md', '\n'.join(sum(self.sections.values(), [])))))
+        return sorted(set(re.findall(r'(?:notes/items|sources/repos|sources/runs)/[\w.-]+\.md', '\n'.join(sum(self.sections.values(), [])))))
 
 def load(kind):
     out, errs = {}, []
