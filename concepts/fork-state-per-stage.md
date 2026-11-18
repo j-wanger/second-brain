@@ -46,3 +46,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-17 b78: refined with the Node fs.rm docs study; statement unchanged
 - 2026-11-17 b78: refined with TESTEVAL; statement unchanged
 - 2026-11-17 b108: Implementations line from the AgentSWE repo
+- 2026-11-17 f-b116: fork-builder-for-every-condition (technique) moved here from ablation-ladder (verifier b116); statement unchanged

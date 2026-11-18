@@ -8,8 +8,8 @@ Classify each worker turn before waking anyone: a completion marker, an error or
 
 ## Sources
 - notes/items/gh-asheshgoplani-agent-deck.md: internal/session/turn_classify.go
-- sources/repos/asheshgoplani__agent-deck.md: a supervisor's heartbeat reply is parsed by tier: NEED or urgent lines reach the user now, info lines go to a digest, status lines stay local; unmeasured
 
 ## History
 - 2026-11-16 b44: created from agent-deck; code, not a model, decides when to wake
 - 2026-11-17 b115: Sources line from the agent-deck repo study; statement unchanged
+- 2026-11-17 f-b115: agent-deck repo Sources line removed (verifier b115: the supervisor model tags its own lines for the user, not code classifying a worker turn); moved to notify-owner-only-when-needed-or-ended

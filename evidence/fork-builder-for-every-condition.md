@@ -2,7 +2,7 @@
 name: Branch every condition from one forked builder state
 kind: technique
 attached_to:
-  - {to: ablation-ladder, as: technique}
+  - {to: fork-state-per-stage, as: technique}
 ---
 Let the builder produce its first program once, then fork its conversation and program for each condition, so differences between conditions come from the evidence each receives, not builder variance.
 
@@ -11,3 +11,4 @@ Let the builder produce its first program once, then fork its conversation and p
 
 ## History
 - 2026-11-17 b116: created from the assure-harness repo note
+- 2026-11-17 f-b116: moved from ablation-ladder to fork-state-per-stage (verifier b116: forking every variant from one verified state is that idea)

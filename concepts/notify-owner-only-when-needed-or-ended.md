@@ -23,6 +23,7 @@ An unattended agent should push to its owner only when it needs them or has ende
 - sources/repos/KKKKhazix__agent-autoloop.md: questions and notices interrupt the person, so send them only when needed, written for someone who sees neither the code nor the round: what happened, impact, what to do (unmeasured)
 - sources/repos/MarioMagdy__foreman.md: the orchestrator asks the owner only for a gate or a decision outside the standing rules, since each answered question is a new turn that re-reads the whole conversation (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: worker reports are typed: needs-input and stuck go to the orchestrator at once, done waits a 5 minute settlement window, others batch for up to 1 hour (unmeasured)
+- sources/repos/asheshgoplani__agent-deck.md: a supervisor's replies are parsed by tier: NEED or urgent lines reach the user now and are retired after 3 unanswered cycles, info lines go to a digest, status lines stay local (unmeasured)
 
 ## History
 - 2026-11-16 f-b45: created (verifier b45, missed, logs 6629 and 6630): the resolver's store_gap said no idea covers when an unattended agent interrupts its owner, which makes it new; placed in missing-information as the closest hub; hub proposal owner-attention-misspent written
@@ -38,3 +39,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 b97: refined with agent-autoloop; statement unchanged
 - 2026-11-17 b99: refined with the foreman repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator report service; statement unchanged
+- 2026-11-17 f-b115: agent-deck supervisor tier line moved here from tier-turns-before-waking (verifier b115); statement unchanged

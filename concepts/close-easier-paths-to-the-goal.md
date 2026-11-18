@@ -12,6 +12,8 @@ If an eval environment also offers an easier route to the goal than the skill it
 
 ## Implementations
 - sources/repos/UKGovernmentBEIS__sandbox_escape_bench.md: the escape benchmark's contributing guide requires each scenario to measure the vulnerability it names and to document residual paths in the setup script rather than imply they are shut
+- sources/repos/benchflow-ai__skillsbench.md: a benchmark audit guide names the write surface that survives to scoring (a .pth file, a discoverable conftest.py, shadowed pytest dependencies), since reward-file writes are overwritten (unmeasured)
 
 ## History
 - 2026-11-17 b107: created from the sandbox escape bench repo; bound-eval-sandbox-by-information covers only information reach, and preregister-runs-keep-failures only auditing wins
+- 2026-11-17 f-b116: SkillsBench audit-guide line moved here from hack-diff-scan (verifier b116); statement unchanged

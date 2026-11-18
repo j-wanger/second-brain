@@ -1,5 +1,6 @@
 ---
 name: Test a mid-conversation turn with a bracketed state prefix
+status: dropped
 kind: technique
 attached_to:
   - {to: measure-rule-compliance-per-turn, as: technique}
@@ -11,3 +12,4 @@ Evaluate a multi-turn skill single-shot: prepend a bracketed state prefix placin
 
 ## History
 - 2026-11-17 b117: created from the BMAD-METHOD repo study
+- 2026-11-17 f-b117: dropped (verifier b117: a single-shot state prefix does not measure compliance decay over turns; no idea covers cheap evaluation of a mid-conversation turn)

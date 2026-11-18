@@ -26,6 +26,7 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - bound: notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: an unattended overnight run stopped two minutes in to ask for a git branch name and waited all night; for trivia with no one to answer, pick a default, record it and continue (anecdote)
 - notes/items/gh-xpropel-pi-remote.md: an ask_user tool waits 10-600 s, then returns 'unanswered: make a reasonable assumption, continue, and state it' and never throws, so the model does not retry (unmeasured)
 - bound: sources/repos/OpenHands__benchmarks.md: an unattended eval harness answers any message to the user with a scripted reply to continue and never ask for help, and after 2 such replies offers the finish tool to give up (unmeasured)
+- sources/repos/besionisrael__assure-harness.md: a case study seeds open spec gaps that no hidden test grades and scores whether each condition surfaces the question rather than resolving it silently (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with abstain-when-unsupported
@@ -51,3 +52,4 @@ Before acting on an ambiguous task, raise the gap as one question aimed at a spe
 - 2026-11-17 b100: refined with the OpenHands benchmarks repo study; statement unchanged
 - 2026-11-17 b102: overlaps relation to finish-unblocked-work-before-asking (partial, from the Claude Code system-prompts archive); statement unchanged
 - 2026-11-17 f-b100: OpenHands benchmarks line marked bound (verifier b100, log 14520): a harness that forbids asking is the unattended case the idea already bounds; signed-off statement unchanged
+- 2026-11-17 f-b116: assure-harness open-gap line moved here from seeded-flawed-specs-with-controls (verifier b116); statement unchanged

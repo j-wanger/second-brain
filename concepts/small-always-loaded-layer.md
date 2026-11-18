@@ -76,7 +76,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/alphaXiv__agent-as-a-router-c4474ce1.md: a root research manifest with a suggested load order lets an agent judge relevance before loading deeper files; claims point to the evidence files to load (unmeasured)
 - sources/repos/anthropics__skills.md: skills load in three levels: name and description always in context (~100 words), the body on trigger, bundled resources and scripts only as needed (unmeasured)
 - sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
-- sources/repos/arisvas4__codified-context-infrastructure.md: hot memory is an always-loaded constitution; cold specs are fetched on demand by plain keyword scoring over a hand-written subsystem index, returning the top 5 subsystems and up to 10 files (unmeasured)
 - sources/repos/avtak__divan.md: instructions split into layers: hooks, an always-loaded file plus skill descriptions, a skill body loaded on trigger, sibling files on demand, because a longer standing prompt weakens each rule (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: the injected brief ends with a recall prompt telling the agent to search memory before recall questions; the design says agents ignore injected context without it (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: the bundled assistant guide has agents fetch the docs index, then one page, and the full documentation only when needed (unmeasured)
@@ -195,3 +194,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b117: bound added from the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 f-b114: Implementations line from the single-agent-loop-kit repo study, moved from the dropped skill-off-switch-ablation (verifier b114, log 16041); statement unchanged
+- 2026-11-17 f-b115: codified-context-quarter-of-code dropped (verifier b115: a size total says nothing about keeping the always-loaded layer to an index); statement unchanged
+- 2026-11-17 f-b115: codified-context repo hot/cold line removed (verifier b115: the arxiv 2602.20478 line already records the same split as a partial instance); statement unchanged
+- 2026-11-17 f-b116: skill-invocation-46-to-99-percent now evidence-, stub-only-read-hurt-one-task also evidence- (verifier b116); statement unchanged, it already says the layer works only if the agent reliably fetches

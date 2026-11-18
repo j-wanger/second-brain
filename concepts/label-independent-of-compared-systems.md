@@ -65,3 +65,5 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-17 b91: Implementations line from codebase-memory-mcp
 - 2026-11-17 f-b91: codebase-memory-mcp line corrected (verifier b91, log 13569): only two sets are grep-first, two are graph-first and unlabelled, and one is labelled graph-favouring
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 f-b116: hole-at-k-unjudged-share (technique) attached (verifier b116); statement unchanged
+- 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark moved to check-the-scoring-instrument (verifier b117); statement unchanged

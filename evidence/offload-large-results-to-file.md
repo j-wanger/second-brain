@@ -12,7 +12,6 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - sources/repos/OpenHands__software-agent-sdk.md: truncate.py saves clipped output to a hash-named file and the notice gives its path and the line where the cut starts; unmeasured
 - sources/repos/THU-Agent__continual-harness-evolution.md: an evolver middleware cuts tool output over 10000 characters to head and tail and saves the full text to a file; unmeasured
 - sources/repos/aaif-goose__goose.md: large_response_handler.rs; text over 200_000 characters goes to a temp file, and the context gets its size and path to search with other tools
-- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE evolver middleware
 
 ## History
 - 2026-11-16 b60: created from the Deep Agents repo study
@@ -21,3 +20,4 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-17 b106: Sources line from the continual-harness-evolution repo; statement unchanged
 - 2026-11-17 b109: Sources line from the goose repo study; statement widened to a size threshold and a size or preview
 - 2026-11-17 b118: Sources line from the AHE repo study; statement unchanged
+- 2026-11-17 f-b118: AHE repo Sources line removed (verifier b118: the THU-Agent line already cites a vendored copy of the same middleware)

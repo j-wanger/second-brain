@@ -135,3 +135,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b116: refined from the testdesiderata repo note; statement unchanged
 - 2026-11-17 f-b114: both structure-gen lines marked bound (verifier b114, logs 16109 and 16115): a stated condition where strict formats may hurt, and schema-constrained decoding emptying the reason field, are limits of the typed approach, not support or the case to avoid; signed-off statement unchanged
 - 2026-11-17 m-b115: merge repair: the two pre-fix structure-gen lines the union merge restored were removed; the f-b114 bound versions stay; statement unchanged
+- 2026-11-17 f-b115: revalidate-schema-output-before-write moved to guard-the-boundary-out-of-reach (verifier b115); statement unchanged

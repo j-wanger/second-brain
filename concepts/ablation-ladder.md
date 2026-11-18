@@ -184,3 +184,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 f-b109: refined with the ExLabel ablation script, moved from verbal-reflection-on-failure (verifier b109, log 15516); statement unchanged
 - 2026-11-17 b116: fork-builder-for-every-condition (technique) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
+- 2026-11-17 f-b116: fork-builder-for-every-condition moved to fork-state-per-stage (verifier b116); statement unchanged

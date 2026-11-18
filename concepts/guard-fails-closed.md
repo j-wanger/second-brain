@@ -284,3 +284,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b115: clear-arms-only-on-established-window (technique) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b115: check-resumed-session-artifact (technique) attached from the uv repo study; statement unchanged
 - 2026-11-17 b117: refined with the awesome-pi repo study; statement unchanged
+- 2026-11-17 f-b115: check-resumed-session-artifact moved to agent-writable-state-is-attack-surface (verifier b115); statement unchanged

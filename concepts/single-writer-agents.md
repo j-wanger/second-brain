@@ -37,7 +37,6 @@ When several agents work on one task, only one of them changes the work. Each ac
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a chat front-end agent relays to the project's one live orchestrator and never starts workers itself, since the orchestrator has more context (unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: the plan file is user-owned and agents never edit it; sub-agent returns go to a progress log, and the stop gate never runs commands written in the plan (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator runs read-only research workers in parallel freely but write-heavy implementation one at a time per set of files (unmeasured)
-- sources/repos/automazeio__ccpm.md: each parallel stream's subagent is told to work only in its assigned files, note and wait when it needs others, never force git, and report conflicts and pause rather than resolve them; prose only (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from Cognition's multi-agent posts; no idea covered agents splitting one task; closest hub missing-information (each writer acts on a guess at the others' unstated choices); clean-context-reviewer-reports attached to independent-verifier
@@ -76,3 +75,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-17 b101: refined with the planning-with-files agent rules; statement unchanged
 - 2026-11-17 f-b102: refined with the claude-code-system-prompts coordinator prompt (verifier b102, missed item at log 14654); signed-off statement unchanged
 - 2026-11-17 b115: refined with the CCPM repo study; statement unchanged
+- 2026-11-17 f-b115: CCPM repo prose file-assignment line removed (verifier b115: the gh-automazeio-ccpm note line already records it as the case to avoid); statement unchanged

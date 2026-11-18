@@ -8,8 +8,8 @@ Put a changing reminder, such as a count, at the end of the last tool result, so
 
 ## Sources
 - notes/items/gh-championswimmer-pi-context-prune.md: src/reminder.ts appends a pruner-note count
-- sources/repos/championswimmer__pi-context-prune.md: reminder.ts also keeps user, assistant and tool-result roles alternating, which some providers require
 
 ## History
 - 2026-11-16 b59: created from pi-context-prune
 - 2026-11-17 b118: Sources line from the pi-context-prune repo study; statement unchanged
+- 2026-11-17 f-b118: pi-context-prune repo Sources line removed (verifier b118: the b59 line already cites the same reminder.ts)

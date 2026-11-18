@@ -64,13 +64,10 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/akitaonrails__ai-memory.md: validity windows record only when the store learned or replaced a fact; model-extracted world-time validity was rejected as trusting a model to date facts (unmeasured)
 - sources/repos/alibaba__open-code-review.md: code owns file selection, rule resolution and comment location after pure-model reviewers cut corners and drifted positions; in delegate mode the host agent must instead mark every file reviewed or skipped with a reason (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-audit.md: count the model-call sites in every pipeline and ask of each whether its inputs fully determine its output; such calls go back into code (unmeasured)
-- sources/repos/arisvas4__codified-context-infrastructure.md: an MCP tool routes a task to a specialist agent by trigger-keyword score, multi-word and rare triggers weighted higher, returning confidence, a should-invoke flag and a tie hint; no model call (unmeasured)
 - sources/repos/astral-sh__uv.md: a post-edit hook formats every file the agent edits with the language's formatter (unmeasured)
-- sources/repos/automazeio__ccpm.md: the skill tells the agent to run a bash script for every read-and-report operation (status, standup, next, blocked, search, validate) and keep the model for writing, parallelism analysis and synthesis (unmeasured)
 - sources/repos/benomahony__testdesiderata.md: a test linter checks 10 of 12 test properties with static rules and gives a model reviewer only the 2 subjective ones, plus the blind spots static analysis states (unmeasured)
 - sources/repos/bitselab__LLM4Refactoring.md: RefactoringMirror detects which refactorings the model performed so a refactoring engine can reapply them; only detection is in the repo code (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's determinism lens puts work with one right answer per input in scripts and meaning in prose; a script classifying meaning by regex, or swallowing errors, is a defect the model reads as success (unmeasured)
-- sources/repos/chenyi6758-source__mutest.md: the repo study: an optional second-provider judge answers YES or NO at temperature 0 on each generated test, and a NO drops it before the free execution check (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -252,3 +249,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b116: refined from the LLM4Refactoring repo note; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the mutest repo study; statement unchanged
+- 2026-11-17 f-b115: codified-context repo trigger-routing line removed (verifier b115: the arxiv 2602.20478 line already records the same trigger-word matching from the same project); statement unchanged
+- 2026-11-17 f-b115: CCPM repo script-first line removed (verifier b115: the gh-automazeio-ccpm note line already records the same rule, with its caveat that two scripts read as wrong); statement unchanged
+- 2026-11-17 f-b118: mutest repo judge line removed (verifier b118: the b70 note line already records the same case to avoid); statement unchanged

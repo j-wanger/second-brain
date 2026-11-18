@@ -14,3 +14,4 @@ Compliance with a rule given once can fall as a conversation grows, and rules fa
 
 ## History
 - 2026-11-17 f-b108: created (verifier b108, log 15480): a decay metric does not carry out enforce-advice-at-action-points, and no idea covered measuring rule decay over turns, so the outcome is new; safe-turn-depth moved here
+- 2026-11-17 f-b117: state-prefix-mid-workflow-case dropped (verifier b117); statement unchanged

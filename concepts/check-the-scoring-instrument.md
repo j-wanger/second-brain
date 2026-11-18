@@ -237,3 +237,6 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-17 b116: hole-at-k-unjudged-share (technique) attached from the BEIR repo note; statement unchanged
 - 2026-11-17 b116: fail-contaminated-trials-refuse-resume (technique) attached from the SkillsBench repo note; statement unchanged
 - 2026-11-17 b116: runner-defect-faked-false-oracles (evidence+) attached from the assure-harness repo note; statement unchanged
+- 2026-11-17 f-b116: runner-defect-faked-false-oracles dropped as a duplicate of harness-defect-and-raw-test-gate (verifier b116); statement unchanged
+- 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark (evidence+) moved here from label-independent-of-compared-systems (verifier b117); statement unchanged
+- 2026-11-17 f-b118: latency-fit-from-one-provider (evidence+) moved here from cost-beside-accuracy (verifier b118); statement unchanged

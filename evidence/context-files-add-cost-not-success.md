@@ -22,3 +22,4 @@ On 138 repo tasks plus SWE-bench Lite, LLM-generated context files changed succe
 - 2026-11-16 b61: Sources line added from the AGENTS.md census
 - 2026-11-16 m-b59: b62 Sources line from the Vercel AGENTS.md post removed after the union merge: with the b61 census line the body reached 165 of 150 words; it is a secondhand citation of the study the agents-md.md line already restates
 - 2026-11-17 b117: Sources line from the BMAD-METHOD repo study (second-hand)
+- 2026-11-17 f-b117: BMAD stated limit (derivable context only) recorded as a bound on keep-loaded-context-small instead, since this body is at its word cap (verifier b117 missed item); statement unchanged
