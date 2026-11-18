@@ -8,6 +8,8 @@ Classify each negative signal against a rule as harm (following it caused damage
 
 ## Sources
 - notes/items/gh-kunchenguid-backpass.md: backpass proposal gates; the class comes from one unverified cheap model call
+- sources/repos/kunchenguid__backpass.md: README and src/proposal.js; minGapEvidence is 2; non-compliance argues for reinforcing the rule (unmeasured)
 
 ## History
 - 2026-11-16 b31: created from backpass
+- 2026-11-18 b136: Sources line added from the backpass repo study

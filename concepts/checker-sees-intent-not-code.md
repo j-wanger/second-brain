@@ -57,6 +57,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/ccusage__ccusage.md: ccusage's TDD skill tells the agent the expected value comes from an independent source, never from rerunning the production algorithm, and never to weaken a valid test to get green (unmeasured)
 - sources/repos/huangd1999__AgentCoder.md: AgentCoder's test designer is a separate agent given only the signature and docstring, never the candidate code (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview's testing skill tells agents never to compute expected values with the logic under test and to name the production change that should fail each test (unmeasured)
+- sources/repos/kucherenko__jscpd.md: a porting skill ports the tests before the code, since a port written before its tests can only be checked against the agent's reading of the source (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -138,3 +139,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-17 f-b122: verifier b122 (log 16967): fast-check repo line removed; the idea already holds the same fast-check skill warning from the earlier note; statement unchanged
 - 2026-11-17 b131: Implementations line from the AgentCoder repo study
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
+- 2026-11-18 b136: refined with the jscpd repo study; statement unchanged

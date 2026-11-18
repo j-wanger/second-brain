@@ -56,6 +56,7 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/archiki__UTGenDebug.md: each debug round appends one failing generated test as a user turn, with its input, actual output and expected output, and tests are regenerated for every task whose code was edited (unmeasured)
 - sources/repos/gepa-ai__gepa.md: with an LLM judge as evaluator, pass its written critique to the proposer, not only the rating, and return evaluator failures as low scores with error details rather than raising (unmeasured)
 - sources/repos/haoyuwang99__AgentSpec.md: when a rule skips an action, the agent's next observation quotes the rule that skipped it, so the next plan can route around the block (unmeasured)
+- sources/repos/kornysietsma__tool-gate-hook.md: a deny reason that echoes the matched command tells the model nothing actionable; per-rule reason text written for the model replaces it (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -177,3 +178,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b127: refined; Implementations line from the GEPA repo study; statement unchanged
 - 2026-11-17 b127: named-failure-labels-raised-optimizer (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 b130: refined with the AgentSpec repo study; statement unchanged
+- 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged

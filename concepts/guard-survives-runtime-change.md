@@ -13,6 +13,7 @@ A guard written for one agent runtime can fail open silently under another whose
 ## Implementations
 - notes/items/learn-chatgpt-com-docs-hooks.md: checked against a second runtime's hook source, a project's Stop and question guards would never fire and only one guard would carry over, failing open (inferred, not run)
 - sources/repos/cyrusagents__cyrus.md: tool permissions are translated per runtime (Bash to Shell, tool-server names) and synced before each run; unmapped tool events from one runtime once hid file edits (unmeasured)
+- sources/repos/kornysietsma__tool-gate-hook.md: keep the hook payload as a raw JSON value addressed by field path, since a fixed struct drops new fields and breaks when agents change what they send (unmeasured)
 
 ## History
 - 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13483): f-b85 dropped runtime-neutral-guard-core on a 'no idea covers keeping a guard working across agent runtimes' store_gap, which PROCESS resolves as new; the technique restored and attached here
@@ -22,3 +23,4 @@ A guard written for one agent runtime can fail open silently under another whose
 - 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged
 - 2026-11-17 b125: sandbox-globals-against-allowlist (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b133: hook-guards-absent-on-other-clis (evidence+) attached from the config-drift-checker repo study; statement unchanged
+- 2026-11-18 b136: refined with the tool-gate-hook repo study; statement unchanged

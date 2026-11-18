@@ -82,6 +82,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/harbor-framework__harbor.md: an agent sharing the grading environment could write a reward file the verifier never overwrote; Harbor now deletes reward files before verifying and stops mounting the verifier log folder into the agent's container
 - sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md: the taxonomy bars a judge from labelling its own model's traces to avoid self-preference, yet evaluate.py defaults the judge to the subject model (the case to avoid, unmeasured)
 - sources/repos/jennyzzt__dgm.md: an optional, off-by-default diagnosis has a separate model compare before and after logs, patches and test results and score a self-modification's impact from -2 to 2, listing regressions (unmeasured)
+- sources/repos/kodustech__kodus-ai.md: the agent harness keeps the in-loop policy that steers each step apart from the post-run verifier that judges each output candidate, so generator and evaluator differ (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -286,3 +287,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-17 f-b129: duplicate google__elephant-goldfish-model line removed (verifier b129, log 17905): a second study of one repository is not a second source; the idea already holds this repository's fresh reviewers that see only the document and a reading list; the link-approval detail does not bear on maker and judge being different
 - 2026-11-17 f-b130: Harbor reward-file line moved to records-out-of-the-agents-reach (verifier b130, log 17961), which states exactly this failure and fix
+- 2026-11-18 b136: refined with the kodus-ai repo study; statement unchanged

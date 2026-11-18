@@ -51,6 +51,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - bound: sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured)
 - sources/repos/enes-alatas__spool.md: agents send messages only through a hub tool that validates destination, recipients and reply reference and returns a typed error inside the turn; parsing messages from the final reply was rejected (unmeasured)
 - sources/repos/frankbria__ralph-claude-code.md: the agent must end every loop with a text status block, including the exit signal, that the harness parses for exit and progress (unmeasured; the case to avoid)
+- sources/repos/langchain-ai__agent-inbox.md: types.ts declares per-interrupt allow flags and a HumanResponse of type accept, ignore, response or edit; the inbox always resumes the paused thread with a list holding one such record (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -140,3 +141,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 f-b115: revalidate-schema-output-before-write moved to guard-the-boundary-out-of-reach (verifier b115); statement unchanged
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
+- 2026-11-18 b136: refined with the agent-inbox repo study; statement unchanged

@@ -8,6 +8,8 @@ Add a separate simplification review pass: list every component the change intro
 
 ## Sources
 - notes/items/gh-kunchenguid-no-mistakes.md: no-mistakes review prompt; added after a 13-round review spiral where each fix hardened an unneeded path
+- sources/repos/kunchenguid__no-mistakes.md: review.go; the pass asks whether the intent requires each component and forbids recommending hardening an unrequired one (unmeasured)
 
 ## History
 - 2026-11-16 b62: created, from the no-mistakes repo
+- 2026-11-18 b136: Sources line added from the no-mistakes repo study
