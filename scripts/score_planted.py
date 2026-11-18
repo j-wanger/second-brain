@@ -21,6 +21,7 @@ for n in exp['notes']:
         if l['action'] in ('refine', 'partial', 'new'): reach.setdefault(c, set()).add(l['action'])
         if l['action'] == 'attach':
             for to, a in att.get(c, []): reach.setdefault(to, set()).add(a)
+            if c not in att and os.path.exists(P('concepts', f'{c}.md')): reach.setdefault(c, set()).add('attach')  # log names the idea, not the evidence item
     news = sum(1 for l in got if l['action'] == 'new')
     for e in n['expected']:
         if e['outcome'] == 'already': ok = news == 0 and not any(l.get('concept') == e['target'] and l['action'] != 'none' for l in got)
