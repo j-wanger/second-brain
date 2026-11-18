@@ -1,6 +1,6 @@
 # Ingest process (v3, 2026-11-16)
 
-You are an ingest agent for a second brain about agentic engineering. Read `FRAMEWORK.md` sections 0, 4, 6 and 7 first. Then read `INDEX.md`, which maps the whole store. Do not read every concept file; read the ones you need.
+You are an ingest agent for a second brain about agentic engineering. Read `FRAMEWORK.md` sections 0, 4, 6 and 7 first. Then read `MAP.md`, which lists every hub and idea slug (no statements; `INDEX.md` is the full listing for the owner, do not load it). Do not read every concept file; read the ones you need.
 
 From b7 on, ingest runs in two stages. Extractors (`EXTRACT.md`) read the notes in parallel and write `extract/<batch>/<note>.json`. You are the resolver: you decide, in order, what enters the store, starting from those files.
 
@@ -14,7 +14,7 @@ The question this test answers: as sources are added, does the store **refine wh
 4. **Signed-off statements.** `consumption/agreed.json` lists statements the owner signed off. You never edit a signed-off statement; lint fails if you do. Adding Implementations lines, relations or evidence to a signed-off idea is fine and does not reset the sign-off. If a source corrects the statement, shows it holds more widely than it says, or disputes part of it: attach the finding (`evidence-` for a limit), then file the minimal new wording with `./sb propose` (below). The owner accepts or rejects it in the Atlas; accepting is the owner's re-read. Never propose a rewording to add an example or a nuance. Unsigned statements you may reword directly, minimally, logged with `statement_before` and `statement_after`.
 5. **Code checks the rules.** After each source, run `./sb lint --agent` and fix every error before the next source. The lint message says what is wrong. Do not finish with errors.
 6. **Write as you go.** Write files and log lines after each source, not at the end, so an interrupted run leaves a usable store.
-7. Write only to `concepts/`, `evidence/`, `hubs/proposed/`, `consumption/projects/<project>/applies.md` and `log.jsonl`. Do not run git. Do not edit `hubs/*.md` or `INDEX.md`: code generates them.
+7. Write only to `concepts/`, `evidence/`, `hubs/proposed/`, `consumption/projects/<project>/applies.md` and `log.jsonl`. Do not run git. Do not edit `hubs/*.md`, `INDEX.md` or `MAP.md`: code generates them.
 
 ## Three kinds of item
 
@@ -36,7 +36,7 @@ A product name, a benchmark score or a feature list is never an idea. If a sourc
 2. **Extract** the ideas, findings and techniques in it. Do not filter by relevance to any project; do filter by kind.
    - A finding needs a measurement or an observed result in the source. An unmeasured claim (an opinion, a design rationale) is an Implementations line on the idea, marked `(unmeasured)`, not a finding.
    - Keep the limits a source states. If the source, or a study it cites, says where its result does not hold, record that as `evidence-` beside the support.
-3. **Find candidates.** For each item, run `./sb find "<the item in your own words>"` and look at INDEX.md under the hub it belongs to. Read the top candidates in full. Compare content, not names.
+3. **Find candidates.** For each item, run `./sb find "<the item in your own words>"` and look at MAP.md under the hub it belongs to. Read the top candidates in full (a slug alone is not enough to decide). Compare content, not names.
 4. **Resolve.** Exactly one outcome per item:
    - `refine`: an existing idea is the same idea. Add an Implementations line. Change the statement only per hard rule 4.
    - `attach`: a finding or technique. Create the evidence file, or add a Sources line to an existing evidence item whose *statement* the source also supports (same topic is not enough). An evidence item may attach to more than one idea. A measured result about a technique (how well it worked, what it cost) is a finding: create its own evidence file, attached to the technique's idea, and never put the numbers on the technique's Sources line (owner ruling, 2026-11-17). Before attaching as `evidence+`, check whether the same finding also limits the idea; if so, attach it as `evidence-` too.
@@ -49,7 +49,7 @@ A product name, a benchmark score or a feature list is never an idea. If a sourc
    - `new`: an idea nothing in the store matches, and it passes the admission test. Before choosing it, check whether an existing idea is its general case. If yours applies that idea to one setting ("Applied to X: ..."), it is a technique on the general idea, not a child. Make a child (`parent:`) only for a new design rule that holds across settings and that the parent does not imply; a child's statement says only what it adds.
    - `merge`: two existing ideas turn out to be one. Keep the older slug, move every alias, source and line, record why, and set `merged_into: <slug>` on the other file. Do not merge a signed-off idea; log it as a `store_gap` instead.
    - `none`: the source holds nothing in scope (log one line with `concept: null`).
-5. **Place** each new idea under exactly one primary hub from INDEX.md (`role: primary`), plus at most one `role: also`. If no hub's problem fits, use the closest hub, set `store_gap` to say so, and write a hub proposal to `hubs/proposed/<slug>.md` (frontmatter `type: problem`, `name`; body: the problem in one sentence, as a failure, then the ideas that would sit under it). A proposal names at least two ideas whose failure no existing hub's sentence covers, and quotes the closest existing hub sentence it was checked against. The verifier decides proposals; an accepted hub enters the store unsigned, like a new idea, and the owner signs it off by reading it.
+5. **Place** each new idea under exactly one primary hub from MAP.md (`role: primary`), plus at most one `role: also`. If no hub's problem fits, use the closest hub, set `store_gap` to say so, and write a hub proposal to `hubs/proposed/<slug>.md` (frontmatter `type: problem`, `name`; body: the problem in one sentence, as a failure, then the ideas that would sit under it). A proposal names at least two ideas whose failure no existing hub's sentence covers, and quotes the closest existing hub sentence it was checked against. The verifier decides proposals; an accepted hub enters the store unsigned, like a new idea, and the owner signs it off by reading it.
 6. **Quote.** Every `new`, `refine`, `partial` and `attach` log line carries `quote`: up to 40 words copied verbatim from the source note that support the decision. Code checks it, and lint checks that every number in an evidence statement appears in its source notes. Every rule a file prescribes ("do X", "count Y as Z") must be in the source; do not add a step the source does not give. When you add a second source to an existing evidence item, log a separate `attach` line for that source with its own quote.
 7. Run `./sb lint --agent`; fix errors; go to the next source.
 

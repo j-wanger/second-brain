@@ -6,7 +6,7 @@
 import sys, os, json, subprocess, hashlib, glob
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0132anUgQYP28SY4EPmxDRH5'
-STORE = ['concepts', 'evidence', 'hubs', 'consumption/projects', 'log.jsonl', 'INDEX.md', 'review/rewording-proposals.jsonl']  # never consumption/agreed.json: only the orchestrator pulls sign-offs
+STORE = ['concepts', 'evidence', 'hubs', 'consumption/projects', 'log.jsonl', 'INDEX.md', 'MAP.md', 'review/rewording-proposals.jsonl']  # never consumption/agreed.json: only the orchestrator pulls sign-offs
 def sh(*a, check=True):
     r = subprocess.run(a, cwd=ROOT, capture_output=True, text=True)
     if check and r.returncode: sys.exit(f'{" ".join(a)} failed: {r.stdout}{r.stderr}')
@@ -164,7 +164,7 @@ elif cmd == 'merge':
             if l.strip(): st, f = l.split('\t', 1)[0], l.split('\t')[-1]; touched.setdefault(f, []).append(f'{n}:{st[0]}')
     overlap = {f: v for f, v in touched.items() if len(v) > 1}
     import re as _re
-    ALLOWED = _re.compile(r'^(concepts/|evidence/|hubs/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|INDEX\.md$|runs/[\w-]+\.json$|review/rewording-proposals\.jsonl$)')
+    ALLOWED = _re.compile(r'^(concepts/|evidence/|hubs/|consumption/projects/[\w-]+/applies\.md$|log\.jsonl$|INDEX\.md$|MAP\.md$|runs/[\w-]+\.json$|review/rewording-proposals\.jsonl$)')
     for n in list(names):
         mb = sh('git', 'merge-base', 'HEAD', f'lane-{n}').stdout.strip()
         bad = [f for f in sh('git', 'diff', '--name-only', mb, f'lane-{n}').stdout.split() if not ALLOWED.match(f) or (f.startswith('runs/') and f != f'runs/{n}.json')]

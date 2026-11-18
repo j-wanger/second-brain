@@ -1,0 +1,354 @@
+# Store index (small)
+
+19 problem hubs, 312 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+
+## agent-changes-what-steers-it
+- agent-writable-state-is-attack-surface
+- edit-upstream-text-only-at-exact-anchors
+- gates-erode-redundant-safeguards
+- hacks-spread-between-agents
+- record-actor-of-every-action
+- retry-only-on-the-cause
+- selective-repair
+- snapshot-before-destructive-action
+- write-provenance-gate
+
+## agent-misuses-its-tools
+- agent-writes-programs-over-tools
+- keep-own-reasoning-in-turn-history
+- remove-false-cue-before-adding-instruction
+- represent-prompt-data-for-the-model
+- see-the-set-before-a-sweeping-action
+- tool-exposure-timing
+- tool-interface-is-context
+  - consolidate-tools-by-task
+
+## agent-oversteps-its-limits
+- agent-inherits-ambient-capabilities
+- agent-output-is-hostile-at-copy-out
+- agent-predicts-own-remaining-cost
+- agent-reads-with-askers-access
+- authorize-tool-calls-as-a-set
+- block-only-high-risk-actions
+- bound-helper-process-footprint
+- check-a-setting-by-its-effect
+- check-agent-config-in-code
+- consent-names-the-dangerous-step
+- delegation-never-raises-authority
+- fixed-boundary-over-approvals
+  - agent-drafts-own-boundary-change
+- govern-agent-config-like-ci
+- guard-the-boundary-out-of-reach
+  - guard-fails-closed
+  - judgment-only-narrows-the-guard
+- least-privilege-covers-use
+- limits-outside-the-agent
+- promote-actions-the-harness-must-see
+- restraint-needs-a-missing-permission
+- working-time-limit-needs-clock-limit
+
+## context-budget
+- assemble-one-shot-prompt-by-part
+- bound-durable-records
+- dont-prescribe-the-investigation
+- extension-placement-sets-its-reach
+- generation-unit-size-matters
+- instruction-position-in-long-prompt
+- keep-loaded-context-small
+  - stable-prefix-for-cache
+- knowledge-moves-between-layers
+- learn-provider-limits-from-responses
+- learn-the-context-policy
+- measure-effective-context-length
+- one-fullness-measure-for-context-actions
+- persist-state-before-context-loss
+  - one-unit-per-fresh-session
+  - reset-context-to-break-fixation
+- pull-status-not-pushed-nudges
+- scaffolding-expires-with-the-model
+- shortened-context-keeps-next-action
+- state-budget-standing-each-cycle
+- stop-search-when-evidence-suffices
+
+## derived-memory-drifts
+- append-only-memory
+- derived-knowledge-checkable-against-origin
+  - derive-from-raw-not-prior-summaries
+  - note-what-the-record-lacks
+    - hand-notes-hold-what-rarely-changes
+  - raw-value-summary-key
+- model-history-changed-only-where-content-enters
+
+## ground-truth-unknown
+- evaluate-memory-over-time
+- label-independent-of-compared-systems
+- pin-live-answers-in-time
+- planted-ground-truth
+
+## liveness-misjudged
+- descendant-holds-the-handle
+- stall-detector-outside-the-loop
+- turn-end-is-not-work-end
+
+## memory-recall-misses
+- durable-writes-run-by-the-harness
+- hybrid-retrieval
+- memory-index-retrieve-read
+  - agent-search-over-memory-backend
+  - reading-is-a-stage
+  - retrieve-by-current-step
+- memory-store-outlives-the-harness
+- memory-timing-schedule
+- share-memory-as-widely-as-users-expect
+
+## misleading-scores
+- benchmark-contamination
+- check-the-scoring-instrument
+- close-easier-paths-to-the-goal
+- cost-beside-accuracy
+- count-feedback-rounds
+- error-analysis-before-evaluators
+- failures-correlate-across-models
+- flag-unrequested-changes
+- freeze-memory-before-scoring
+- holdout-matches-the-claim
+- human-time-is-a-chosen-difficulty-scale
+- isolate-the-retry
+- judge-run-monitors-within-task
+- keep-eval-tasks-comparable-in-size
+- keep-refactors-apart-from-fixes
+- measure-oversight-in-deployment
+- measure-tool-benefit-not-perceived
+- minimize-eval-to-production-gap
+- no-weighted-composite-score
+- obligations-before-prohibitions
+- open-output-over-multiple-choice
+- pass-on-one-platform-not-another
+- pass-rate-hides-code-efficiency
+- passing-code-still-erodes
+- penalise-each-defect-once
+- preregister-runs-keep-failures
+- pretraining-familiarity-need-not-help
+- report-repeat-success
+- report-the-tail-beside-the-median
+- score-decisions-as-made
+- score-decisions-with-probabilities
+- score-each-demand
+- score-final-state
+- score-process-from-the-log
+- score-resumption-after-handoff
+- score-under-meaning-preserving-changes
+- small-gaps-need-intervals
+  - judge-eval-by-signal-to-noise
+  - many-comparisons-inflate-the-best
+  - small-n-needs-exact-intervals
+  - stop-repeats-on-the-decision
+  - surrogate-scores-cut-eval-labels
+- structured-synthetic-eval-inputs
+- success-decays-with-horizon
+- task-hardness-by-spent-budget
+- test-defenses-against-adaptive-attackers
+- test-model-output-readers-with-real-shapes
+- test-under-users-conditions
+- thresholds-need-provenance
+- trivial-baseline-beside-skewed-scores
+- understanding-not-editing-limits-agents
+
+## missing-information
+- abstain-when-unsupported
+  - ask-before-acting-when-ambiguous
+- agent-text-stands-alone
+- build-on-what-the-workspace-holds
+- controlled-language-for-agent-read-text
+- diff-only-review-misses-outside-knowledge
+- finish-unblocked-work-before-asking
+- give-the-located-target
+- keep-agent-operated-processes-as-code
+- notify-owner-only-when-needed-or-ended
+- remind-holder-of-stalled-work
+- same-model-swarms-fail-together
+- scope-permission-wording
+- serve-a-working-default
+- share-full-traces-between-agents
+- single-writer-agents
+- surface-unstated-cases-before-done
+- tell-agent-pre-existing-failures
+- tool-output-states-its-limits
+
+## repeated-mistakes
+- advise-not-gate-quality-checks
+- agent-reports-its-own-failures
+- bad-runs-become-regression-cases
+- enforce-advice-at-action-points
+- feedback-names-the-failure
+- fix-the-class-at-a-shared-point
+- freeze-accepted-stages
+- induce-routines-from-successes
+- instruction-fights-the-weights
+- keep-failed-outputs-out-of-the-cache
+- match-instruction-form-to-failure
+- vary-repeated-context
+  - examples-obey-their-rules
+- verbal-reflection-on-failure
+
+## self-improvement-stalls
+- build-on-the-surviving-parent
+- evaluate-some-of-what-the-filter-skips
+- finetune-on-agent-trajectories
+- flat-curve-is-not-convergence
+- improve-scaffold-before-weights
+- label-each-text-with-its-role
+- localize-the-edit-site
+- mix-agent-training-data
+- optimize-related-tasks-together
+- optimizer-prompts-omit-measurement
+- pick-proposer-model-by-gain
+- refine-callees-before-callers
+- regularize-search-moves
+- rescore-earlier-tasks-after-evolving
+- search-from-an-archive
+  - evolve-the-mutation-instructions
+  - mutation-reads-the-population
+  - promote-loosely-select-at-the-end
+- search-memory-as-tested-factors
+- search-on-denser-proxy
+- select-changes-with-the-deployed-agent
+- size-search-budget-in-proposals
+- state-task-rules-in-the-seed
+- steer-stalls-with-questions
+- write-tools-during-the-task
+
+## stale-or-conflicting-facts
+- check-own-instructions-current
+- judge-liveness-by-process-identity
+- memory-fit-for-use
+  - drop-stale-before-exposure
+    - propagate-invalidation
+- one-hypothesis-per-quantity
+- pair-values-with-checkable-correlate
+- state-precedence-between-instruction-files
+- third-party-marker-shows-start-only
+
+## store-fills-with-the-wrong-things
+- capture-now-organize-later
+- learned-context-states-facts-not-advice
+- lesson-reach-needs-independent-cases
+- lesson-states-the-class-not-the-case
+- note-is-a-bet
+  - checks-judged-by-action
+  - exceptions-retire-by-check
+  - gate-writes-by-expected-lifespan
+  - record-why-each-instruction-exists
+- write-skills-as-directives
+
+## unattributed-results
+- ablation-ladder
+- assert-the-whole-assembled-prompt
+- attribute-by-run-boundary
+- compare-like-windows
+- credit-calls-not-episodes
+- fix-the-flaky-head
+- fork-state-per-stage
+- human-authors-agent-commits
+- judge-part-changes-by-whole-run
+- keep-a-reason-with-each-action
+- label-first-unrecoverable-step
+- record-harness-version
+- replay-diff-regression-noise-or-drift
+- separate-retrieval-from-use
+- small-shards-localize-failures
+- tests-own-their-data
+- time-bound-measures-the-platform
+- wait-on-the-condition-not-time
+
+## unchecked-verdicts
+- approval-counts-as-oversight-only-when-tested
+- approximate-toward-the-cheap-error
+- bind-check-to-hash
+- generated-test-oracles-fail-last
+- graded-verdicts-when-judge-is-reward
+- grader-surfaces-uncertainty
+- green-steps-or-the-agent-cheats
+- grow-the-harness-from-agent-asks
+- independent-verifier
+  - agree-done-before-work
+  - checker-sees-intent-not-code
+  - gather-facts-blind-to-the-goal
+  - grade-by-world-evidence
+    - completeness-query-before-work
+    - records-out-of-the-agents-reach
+  - judge-criteria-over-judge-model
+  - measure-checker-on-a-panel
+    - anchors-separate-judge-drift
+    - behaviour-coverage-against-intent
+  - self-correction-needs-external-signal
+    - flaky-results-mislead-agents
+    - refine-to-green-overfits
+    - revise-self-tests-or-code
+- keep-detectors-out-of-the-objective
+- more-findings-dilute-each
+- own-unchecked-output-compounds
+- person-reviews-before-model-findings
+- plan-tests-before-test-code
+- plans-open-top-down
+- plant-a-fault-to-run-the-recovery-path
+- quote-bound-judgment
+- rerun-one-checker-and-merge
+- review-checks-correctness-not-need
+- review-only-the-anomalies
+- review-whole-change-after-slices
+- run-the-change-to-verify
+  - check-properties-over-the-trace
+- scope-model-reviewer-to-narrow-checks
+- show-machine-fix-to-who-acts
+- small-diffs-for-review
+- union-of-checkers-catches-more
+
+## untrusted-input-steers-the-agent
+- content-keeps-its-trust-tier
+- keep-private-values-out-of-context
+- lethal-trifecta
+- model-traffic-intermediary-is-a-party
+- pin-installed-agent-tooling
+- simulated-attackers-pass-when-goal-fails
+- untrusted-input-cannot-choose-actions
+- vet-skill-by-full-content
+
+## wasted-model-calls
+- alternate-comparable-models-per-step
+- batch-judgments-by-shared-evidence
+- better-contract-over-more-reasoning
+- cost-penalty-within-reward-tier
+- coverage-then-selection
+- deliver-before-the-human-acts
+- deterministic-baseline-first
+  - answers-code-reads-go-through-typed-tools
+- dry-run-without-the-model
+- helper-family-need-not-match
+- incremental-index-work-bounded-by-new-content
+- match-compute-to-difficulty
+- precompute-before-the-question
+- provision-sandbox-on-demand
+- seed-the-loop-with-a-draft
+- send-pre-turn-questions-at-arrival
+- small-model-for-narrow-helpers
+- spend-before-the-run
+- subset-stratified-by-past-outcome
+- warm-cache-only-when-it-pays
+
+## work-split-across-agents
+- agent-as-tool-or-handoff-by-turn-owner
+- agent-per-working-copy
+- budget-risk-factors-per-task
+- busy-agent-input-steered-or-queued
+- cap-parallel-agents-at-the-constraint
+- concurrent-agents-conflict-through-reads
+- coordinate-for-agent-death
+- deliver-messages-when-agent-idle
+- discount-restated-contributions
+- fan-out-only-for-separable-work
+- merge-gate-placement-by-merge-rate
+- parallel-tasks-collide-in-shared-files
+- shared-roster-lets-agents-pick-roles
+- shared-work-view-carries-coordination
+

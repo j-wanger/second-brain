@@ -36,3 +36,9 @@ if os.path.isdir(pr) and any(f.endswith('.md') for f in os.listdir(pr)):
     out += ['', '## Proposed hubs (not yet signed off)', ''] + [f'- {f[:-3]}' for f in sorted(os.listdir(pr)) if f.endswith('.md')]
 open(P('INDEX.md'), 'w').write('\n'.join(out) + '\n')
 print(f'INDEX.md: {len(" ".join(out).split())} words')
+# MAP.md: the small map an agent loads (hubs and idea slugs, no statements); exp-index-size found it did at least
+# as well as the full index for resolvers, at fewer tokens. INDEX.md stays the full listing for the owner and the Atlas.
+import subprocess
+m = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'small_index.py')], capture_output=True, text=True, env={**os.environ, 'SB_ROOT': ROOT})
+open(P('MAP.md'), 'w').write(m.stdout)
+print(f'MAP.md: {len(m.stdout.split())} words')
