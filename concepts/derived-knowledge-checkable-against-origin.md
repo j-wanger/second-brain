@@ -67,6 +67,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/openai__skills.md: a threat-modeling skill requires every architectural claim in its report to carry at least one evidence anchor naming a repository path (unmeasured)
 - sources/repos/strictdoc-project__strictdoc.md: a per-task Context.md is the only agent-maintained file, marked as working memory shared with other agents and not a source of truth; the task files stay read-only to agents (unmeasured)
 - sources/repos/strictdoc-project__strictdoc.md: a rewrite skill's audit asks whether the rewrite states any fact, name or number not in the source, and an STE rewrite must keep the source's hedges (unmeasured)
+- sources/repos/wedow__ticket.md: a task tracker keeps plain markdown files in git as its only state, replacing a design whose SQLite copy had to be kept in sync and whose background daemon rewrote the agent's files (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -178,3 +179,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 f-b153: verifier b153 (log 20396): the source's point is deriving from raw records instead of an agent maintaining one memory file, and it does not say the cards point back to their records; rsi-gear__gear line moved to derive-from-raw-not-prior-summaries; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-18 b163: refined with a second tk (wedow/ticket) repo study; statement unchanged

@@ -137,6 +137,7 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/veriker__admit-only-what-rederives.md: reads, executions and which convention landed are counted from tool calls and by re-executing every candidate module; self-reports were ignored and lied in both directions
 - sources/repos/veriker__relyable.md: a skill, note or verdict is usable only if re-running it reproduces; whatever cannot be re-derived is dropped, never passed on as a weak signal (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: a verify stage judges bug versus intended behaviour from docs, tests and history without assuming the reporter is right, rating confidence high only for direct evidence (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: a citation rule forbids writing a 'citations verified' line in the output, so verification shows only in tool traces and audit artifacts (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -381,3 +382,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 b162: refined with the relyable repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 f-b158: grounding-verifier-caught-half-of-fabrications (evidence+) attached from the agent-trajectory-sentinel repo study (verifier b158, log 20960); statement unchanged
+- 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged

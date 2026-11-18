@@ -78,6 +78,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/se2p__pynguin.md: a batched whole-module refinement request falls back to per-test requests only for tests missing, truncated or unparseable in the batch reply (unmeasured)
 - sources/repos/tiann__hapi.md: when a send or steer to a peer session is unconfirmed, the agent inspects the target session before retrying and never resends automatically (unmeasured)
 - sources/repos/umputun__revdiff.md: when the shell call around a blocking human review times out, the agent is told the review is still open and not to retry the launcher, but to read the file written on quit (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: reviewer fallback downgrades the model only on an explicit capability error, never on timeouts, rate limits or parse errors, since a blind retry may double-run and double-bill a review that went through (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -222,3 +223,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b154: Implementations line from the Pynguin repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the HAPI repo study; statement unchanged
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
+- 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged

@@ -13,6 +13,8 @@ Quality checks on an agent's changes can advise rather than block: measure, show
 
 ## Implementations
 - sources/repos/smixs__code-quality.md: no hook refuses a commit, push, shell command or turn end; hooks measure the changed lines, flag dangers as red flags and say why (unmeasured)
+- sources/repos/winnin__farol.md: a merge-risk report runs in shadow mode: it informs the human approver and nothing it produces approves or blocks a pull request (unmeasured)
 
 ## History
 - 2026-11-18 b156: created from the code-quality repo study; no idea stated the advise-only stance, which existing advisory techniques use under other ideas
+- 2026-11-18 b163: refined with a second farol repo study; statement unchanged

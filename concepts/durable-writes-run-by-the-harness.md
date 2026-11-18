@@ -22,6 +22,7 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - sources/repos/github__spec-kit.md: Spec Kit's mandatory extension hooks run only if the agent follows prompt text, so the prompt must say that emitting the hook block does not run it (the case to avoid, unmeasured)
 - sources/repos/microsoft__playwright-mcp.md: when the triage agent ends without its required issue comment, the publish job posts one naming why: setup failed, session failed or ran out of budget, or ended silently (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: an agent passed on the user's request only when it remembered, so a prompt-submit hook hands over each prompt (unmeasured)
+- sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: two shipped bugs came from one skill calling another through prose with no shared helper, artifact or verifier, so the call silently did nothing; each integration now needs an activation predicate, a helper and an artifact (unmeasured)
 
 ## History
 - 2026-11-17 f-b64: created (verifier b64, log 9938): b64's store_gap said no idea states that durable writes should be harness-run commands rather than model tool calls, which makes the outcome new; memory-write-tool-went-missing moved here from deterministic-baseline-first
@@ -37,3 +38,4 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - 2026-11-18 m-b135: trimmed after merging parallel lanes; same-round Letta Code and open-swe lines shortened for the 250-word cap; statement unchanged
 - 2026-11-18 b142: refined with the playwright-mcp repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged

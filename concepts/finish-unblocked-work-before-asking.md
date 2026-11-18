@@ -17,6 +17,7 @@ Ending a turn stops all work until the user returns. So act on the likeliest rea
 - sources/repos/nanocoai__nanoclaw.md: the blocking ask tool is reserved for picking among concrete options with no reasonable default; for yes/no confirmations where no is the safe default the agent proceeds and the user can interrupt (unmeasured)
 - sources/repos/nirecom__agents.md: the agent tries the tool path before asking, escalates only when it is blocked, never repeats an ask, and bundles 2 or more dependent non-destructive steps into one script (unmeasured)
 - sources/repos/nirecom__agents.md: a rubric of five structural signals proceeds silently at 0-1 and only proposes a task split at 2 or more, never applying it without the user; ambiguity proceeds at the smaller scope (unmeasured)
+- sources/repos/winnin__farol.md: an unsupervised spec says to take the most conservative option on ambiguity, log it and move on without asking; after three failed attempts, log and fall back (unmeasured)
 
 ## History
 - 2026-11-17 b102: created from the Claude Code system-prompts archive; overlaps ask-before-acting-when-ambiguous
@@ -26,3 +27,4 @@ Ending a turn stops all work until the user returns. So act on the likeliest rea
 - 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b163: refined with a second farol repo study; statement unchanged
