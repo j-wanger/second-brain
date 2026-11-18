@@ -295,3 +295,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b131: Implementations line from the 12-factor agents repo study
 - 2026-11-17 b131: Implementations line from the advanced-context-engineering repo study
 - 2026-11-17 b131: Implementations line from the ReProAgent repo study
+- 2026-11-17 b132: graph-selection-won-only-at-tight-budgets (evidence+) attached from the dsh-soul repository note; statement unchanged
+- 2026-11-17 b132: skill-content-mostly-known-values-missing and span-selection-kept-protected-atoms (evidence+), guidance-cost-against-empty-workspace (technique) attached from the dokimi repository; statement unchanged

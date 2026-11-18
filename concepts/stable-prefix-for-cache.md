@@ -63,3 +63,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 b125: refined with the Context Language Models repo study; statement unchanged
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged; reserialized-reply-rewrote-cache and moved-breakpoint-grew-uncached-tail (evidence+), mature-reads-outside-cached-prefix, sort-tools-for-cache, warn-on-volatile-prefix-values and hash-early-prefix-for-drift (techniques) attached
 - 2026-11-17 f-b123: overlaps relation to model-history-changed-only-where-content-enters added (verifier b123, log 17175); statement unchanged
+- 2026-11-17 b132: quantised-clock-keeps-card-byte-stable (technique) attached from the dsh-soul repository note; statement unchanged

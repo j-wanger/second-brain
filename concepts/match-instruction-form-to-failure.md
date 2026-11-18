@@ -33,3 +33,4 @@ Pick an instruction's form by the failure it targets: a ban for a discrete actio
 - 2026-11-17 f-b97: overlaps relation added to the new idea better-contract-over-more-reasoning (verifier b97, missed item 24); statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 f-b124: AgentSight line removed (verifier b124, log 17260): cut to 'lesson routing table' it stated nothing, and written in full it puts the body at 272 words (cap 250); logged as none with a store_gap
+- 2026-11-17 b132: conditional-pointer-and-positive-instruction (evidence+) attached from the dokimi repository; statement unchanged

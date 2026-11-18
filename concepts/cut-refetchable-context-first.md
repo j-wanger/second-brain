@@ -15,3 +15,4 @@ Applied to shrinking history: cut tool output first, since it is bulky and can b
 
 ## History
 - 2026-11-17 b129: created from the Gemini CLI repo study; no idea covered which part of history to cut first
+- 2026-11-17 b132: pruning-reads-cheaper-than-compaction (evidence+) attached from the dokimi repository; statement unchanged

@@ -279,3 +279,6 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-17 b130: refined with the Harbor repo study; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17339): SWE-sweep repo line removed; the counted line already lists this repository with the verifier seeing only the diff; statement unchanged
 - 2026-11-17 b131: Implementations line from the agent-waste repo study; withhold-outcome-from-reasoning-judge attached
+- 2026-11-17 b132: judges-over-reported-tool-agent-success (evidence+) attached from the LiveMCPBench repository; statement unchanged
+- 2026-11-17 b132: practice-judge-rejected-more-than-it-passed-wrongly (evidence+) attached from the DAEDALUS repository; statement unchanged
+- 2026-11-17 b132: refuse-self-judge-before-spend (technique) attached from the dokimi repository; statement unchanged

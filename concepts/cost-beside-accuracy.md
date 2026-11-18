@@ -54,6 +54,7 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/cooperbench__CooperBench.md: the results table gives each framework's pass count on a 10-pair subset beside dollar cost and wall time, though one cost reads $0 from a missing price and each framework ran a different model
 - sources/repos/benediktstroebl__agent-evals.md: every model call is logged as a JSON line with prompt and completion tokens, model and timing, and a script sums and prices them per run (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: the authors advise comparing harnesses on cost per solved task on your own work and checking how much context each re-sends, since easy tasks cannot separate them on pass rate
+- sources/repos/integrallis__act-context.md: cost reported as tokens per resolve, total context tokens over instances resolved, not resolve rate over mean tokens, which rewards shrinking context on instances never solved (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; partial overlap with ablation-ladder (extra compute as a confound); simple-loops-match-complex-agents and joint-cost-search-cuts-cost attached; cost-per-correct-result also attached
@@ -192,3 +193,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
 - 2026-11-17 f-b120: verifier b120 (log 16753): commit0 repo line removed; a lone approximate run cost with no accuracy or baseline beside it does not realize the idea; statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17399): Posthorse repo line removed; no-summary-rollover-overlap-cost from the same repository is already attached here as evidence+; statement unchanged
+- 2026-11-17 b132: refined with the act-context repository; statement unchanged

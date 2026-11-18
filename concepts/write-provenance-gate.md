@@ -30,6 +30,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/basicmachines-co__basic-memory.md: automatic capture writes only to the user's own memory; shared team memory is read into the brief but written only by a manual share (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: shared agent memory records which agent and provider saved or updated each fact, and keeps superseded facts in a chain rather than overwriting (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: learned per-project rules go to a personal, gitignored local instruction file by default, not the team-shared one, so machine-specific findings stay out of it (unmeasured)
+- sources/repos/icedreamc__STALE.md: memory writes take at most two state-bearing chunks per session from user turns only; assistant text is never evidence (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -57,3 +58,5 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
 - 2026-11-17 b130: second line from the headroom repo study (personal rules file); statement unchanged
+- 2026-11-17 b132: refined with the STALE repository; statement unchanged
+- 2026-11-17 b132: typed-session-graph-human-pins-only (technique) attached from the dsh-soul repository note; statement unchanged

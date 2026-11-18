@@ -26,3 +26,4 @@ Applied to a new environment with no labelled tasks: the agent invents practice 
 - 2026-11-16 b28: novelty-by-tool-path-overlap (technique) attached; statement unchanged
 - 2026-11-17 b95: hint-regret-task-curriculum (technique) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b99: refined with the Voyager repo study; statement unchanged
+- 2026-11-17 b132: exploration-only-heuristics-below-no-memory and generated-tasks-ranked-models-like-test-set (evidence+) attached from the DAEDALUS repository; statement unchanged

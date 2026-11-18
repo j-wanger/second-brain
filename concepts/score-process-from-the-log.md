@@ -22,3 +22,4 @@ Two runs with the same outcome can differ a lot in waste and looping. Score proc
 - 2026-11-17 f-b99: rebuild-conversation-by-prefix-dedup detached (verifier b99, log 14378); statement unchanged
 - 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
 - 2026-11-17 b131: Implementations line from the agent-waste repo study; exact-repeats-rare-on-one-benchmark attached
+- 2026-11-17 b132: count-repeat-calls-reset-on-mutation (technique) attached from the dokimi repository; statement unchanged

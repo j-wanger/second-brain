@@ -135,3 +135,4 @@ Implementations
 - 2026-11-17 b125: runnable-next-steps-in-output and surfaces-return-same-findings (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b127: forbid-copying-schema-descriptions (technique) attached from the Graphiti repo study; statement unchanged
 - 2026-11-17 b128: refined with the gh-actions-lock repo study; statement unchanged
+- 2026-11-17 b132: deferred-tools-lost-near-duplicate-choice and tool-wording-moved-selection-share (evidence+) attached from the dokimi repository; statement unchanged

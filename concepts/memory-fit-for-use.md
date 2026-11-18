@@ -52,3 +52,6 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
+- 2026-11-17 b132: single-valued-slot-blocks-weak-overwrite (technique) attached from the STALE repository; statement unchanged
+- 2026-11-17 b132: supersede-only-on-shared-identifier (technique) attached from the dsh-soul repository note; statement unchanged
+- 2026-11-17 b132: similarity-matchers-missed-reversals (evidence+) attached from the dokimi repository; statement unchanged

@@ -101,3 +101,5 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b109: refined with the RewardHackingAgents repo study; statement unchanged
 - 2026-11-17 b110: refined with the ECC repo study; stonewalling-simulated-user (technique) attached; statement unchanged
 - 2026-11-17 b110: judge-codes-from-dataset-taxonomy (technique) attached from the Who&When Pro repo study; statement unchanged
+- 2026-11-17 b132: split-commit-into-code-and-test-states (technique) attached from the TEBench repository; statement unchanged
+- 2026-11-17 b132: evidence-preserving-truncation (technique) attached from the STALE repository; statement unchanged

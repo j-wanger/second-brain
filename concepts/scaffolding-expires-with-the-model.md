@@ -122,3 +122,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 f-fix-b115: prompt-audit line keeps the second direction, leftover hedges read as permission to under-deliver (verifier fix-b115, log 16626); statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-fix prompt-audit line the union merge restored removed; the f-fix-b115 version with leftover hedges stays; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b132: self-made-memory-transferred-across-families (evidence-) attached from the DAEDALUS repository; statement unchanged (it says an aid can constrain, not that every aid does)

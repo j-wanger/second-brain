@@ -77,3 +77,5 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-17 b126: refined; Implementations line from the gbrain repo study
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
 - 2026-11-17 b131: Implementations line from the Memory Tax repo study
+- 2026-11-17 b132: due-ness-ranked-card-showed-more-key-nodes (evidence+) attached from the dsh-soul repository note; statement unchanged
+- 2026-11-17 b132: child give-small-lesson-set-whole-at-start created from the DAEDALUS repository; statement unchanged

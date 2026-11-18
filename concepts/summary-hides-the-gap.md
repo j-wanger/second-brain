@@ -22,3 +22,4 @@ Applied to shortened context: in one study LLM summaries drew fewer re-reads of 
 - 2026-11-17 f-b101: patch-cuts-point-to-the-rest detached and the OpenHands extensions Implementations line removed (logs 14538, 14539): the line restated that technique, which belongs on tool-output-states-its-limits; one outcome per item (verifier b101, log 14539); statement unchanged
 - 2026-11-17 b120: generic-compaction-forced-re-exploration (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: statement reworded: 'is inferred' became support from one small replay, as generic-compaction-forced-re-exploration measured file:line quoting raising re-explore coverage
+- 2026-11-17 b132: compaction-kept-few-identifiers-index-recovered (evidence+) attached from the dsh-soul repository note; statement unchanged

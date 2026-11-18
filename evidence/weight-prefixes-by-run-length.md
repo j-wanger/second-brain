@@ -8,6 +8,8 @@ When every prefix of a run becomes a training row labelled with the final outcom
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-02783.md: EarlyEval, Section III-C; runs under 10 steps are dropped
+- sources/repos/inphotoo__earlyeval.md: sample_weight 1/denom in the robustness script; features include repeated identical actions and submitting without a test
 
 ## History
 - 2026-11-17 b77: created from EarlyEval
+- 2026-11-17 b132: Sources line added from the EarlyEval repository note

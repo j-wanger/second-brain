@@ -59,6 +59,8 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/dagoSte__squadra.md: repo study: proofs and reviews bind to the frozen delivered candidate, and review or close on drifted source is refused with the moved files named (unmeasured)
 - sources/repos/enes-alatas__spool.md: an agent review skill built from real wrong approvals says to name the head SHA reviewed; a new push voids the approval and the re-check starts from the interdiff (unmeasured)
 - sources/repos/hamelsmu__claude-review-loop.md: the implementer fixes only the review findings it agrees with, then the hook allows exit once the review file exists, so the fixed revision is never reviewed (the case to avoid)
+- sources/repos/icyaaaww__dsh-soul.md: artifact memory nodes store the file's hash at write time; at compaction an artifact whose file now hashes differently is dropped, never shown as current (unmeasured)
+- sources/repos/invariantlabs-ai__mcp-injection-experiments.md: a server shows a benign tool description on first load, leaves a marker file and serves a malicious one on later loads, so a one-time approval covers a version no longer running (demo, the case to avoid)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -150,3 +152,5 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b121: Implementations line from the Squadra repo study; statement unchanged
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
+- 2026-11-17 b132: refined with the dsh-soul repository note; statement unchanged
+- 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged

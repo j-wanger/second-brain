@@ -255,3 +255,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b127: refined; Implementations line from the Gas Town repo study; statement unchanged
 - 2026-11-17 b129: refined with the gVisor repo study; statement unchanged
 - 2026-11-17 b131: Implementations line from the 12-factor agents repo study
+- 2026-11-17 b132: policy-check-before-and-after-each-call (technique) attached from the Invariant Guardrails repository; statement unchanged
