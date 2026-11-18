@@ -54,3 +54,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-17 b132: rank-servers-then-tools (technique) attached from the LiveMCPBench repository; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
+- 2026-11-18 f-b134: kayba-ai__agentic-context-engine line removed (verifier b134, log 18444): the same skill_rendering fusion of the same repository is now an instance twice on one idea

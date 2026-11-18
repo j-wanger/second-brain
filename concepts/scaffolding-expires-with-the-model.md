@@ -52,7 +52,6 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - sources/repos/cyrusagents__cyrus.md: the repo study confirms a classifier-routed procedure pipeline was replaced by skills found at runtime, with a stop hook keeping the one hard requirement, a PR (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-audit.md: CAPS emphasis was an aid older, less steerable models needed; on current steerable models it over-applies, causing over-triggering and rigidity, and leftover hedges such as "try to" are read literally as permission to under-deliver (unmeasured)
 - sources/repos/eous__turnstone-memory.md: delegation briefs are set by executor model: the strongest get the problem, constraints and failure modes and design themselves; a weaker model gets exact code (unmeasured)
-- sources/repos/jameskomo__config-drift-checker.md: repo study: a rule the model follows with no plugin loaded is marked a model default; drop it from context but keep its grader as a tripwire for a release that stops the behaviour (unmeasured)
 - sources/repos/jennyzzt__dgm.md: the self-improvement meta-prompt says not to hard-wire tool use into the agent's flow, since the model picks common tools itself; only niche tools need explicit prompt instructions (unmeasured)
 - sources/repos/langchain-ai__deepagents.md: a per-model profile retries a tool-free turn cut off at the output cap once, with reasoning off and a forced tool call, scoped to the one provider where the stall was measured (unmeasured)
 
@@ -129,3 +128,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-17 b133: refined with the config-drift-checker repo study; statement unchanged
 - 2026-11-17 b133: refined with the DGM repo study; statement unchanged
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
+- 2026-11-18 f-b133: jameskomo__config-drift-checker line removed (verifier b133, log 18345): the repo-study line restates the instance this idea already holds from the same repository's earlier note (drop the model-default rule, keep its grader as a tripwire)

@@ -3,6 +3,7 @@ name: Memory generated with one model family helped agents of other families
 kind: finding
 attached_to:
   - {to: scaffolding-expires-with-the-model, as: evidence-}
+  - {to: select-changes-with-the-deployed-agent, as: evidence-}
 ---
 On AppWorld, all nine generator-by-agent pairs across three model families gained from the generated memory; GPT-5.4-mini gained +16.8 from another family's memory against +15.9 from its own.
 
@@ -12,3 +13,4 @@ On AppWorld, all nine generator-by-agent pairs across three model families gaine
 
 ## History
 - 2026-11-17 b132: created from the DAEDALUS repository
+- 2026-11-18 f-b132: also evidence- on select-changes-with-the-deployed-agent, where the finding it conflicts with, cross-model-memory-dropped-more, is evidence+ (verifier b132, log 18243)

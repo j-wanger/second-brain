@@ -22,3 +22,4 @@ Applied to cutting repeated eval trials: stop on what the result is used for. A 
 - 2026-11-17 b77: created from the Bayesian optimal-stopping paper, as a child of small-gaps-need-intervals: it adds when to stop adding repeats
 - 2026-11-17 b77: refined with the ICML workshop poster note on the same paper; statement unchanged
 - 2026-11-17 b79: stop-when-error-below-neighbour-gap (technique) attached from Fluid Benchmarking; statement unchanged
+- 2026-11-18 f-b133: expand-runs-on-deviation (technique) attached, moved from the parent small-gaps-need-intervals (verifier b133, log 18339); statement unchanged

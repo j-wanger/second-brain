@@ -8,8 +8,8 @@ A learned-rule library reportedly doubled pass^4 on an airline customer-service 
 
 ## Sources
 - notes/items/gh-kayba-ai-agentic-context-engine.md: Agentic Context Engine README claims, unverified by the note author
-- sources/repos/kayba-ai__agentic-context-engine.md: repo study README: Claude Haiku 4.5 agent, strategies learned on the train split, scored on a held-out test split of 20 airline tasks; values only in a chart, no seeds
 
 ## History
 - 2026-11-16 b31: created from the Agentic Context Engine repo
 - 2026-11-17 b134: Sources line from the Agentic Context Engine repo study
+- 2026-11-18 f-b134: kayba-ai__agentic-context-engine line removed (verifier b134, log 18446): the same README result is now counted twice for one finding

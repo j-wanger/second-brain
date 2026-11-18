@@ -60,7 +60,6 @@ Hash what was checked before and after the check, and attach the result to that 
 - sources/repos/enes-alatas__spool.md: an agent review skill built from real wrong approvals says to name the head SHA reviewed; a new push voids the approval and the re-check starts from the interdiff (unmeasured)
 - sources/repos/hamelsmu__claude-review-loop.md: the implementer fixes only the review findings it agrees with, then the hook allows exit once the review file exists, so the fixed revision is never reviewed (the case to avoid)
 - sources/repos/icyaaaww__dsh-soul.md: artifact memory nodes store the file's hash at write time; at compaction an artifact whose file now hashes differently is dropped, never shown as current (unmeasured)
-- sources/repos/invariantlabs-ai__mcp-injection-experiments.md: a server shows a benign tool description on first load, leaves a marker file and serves a malicious one on later loads, so a one-time approval covers a version no longer running (demo, the case to avoid)
 - sources/repos/jeduden__mdsmith.md: a merge gate ends with a high-effort automated review in fix mode; if it changes any file, the branch is not ready and goes back through CI and review (unmeasured)
 - sources/repos/jsdom__jsdom.md: jsdom's WPT-roll skill tells agents to tie reported results to the exact configuration tested, since earlier successful runs do not validate a later expectation rewrite (unmeasured)
 - sources/repos/kyy-logs__code-review-gate-skill.md: review start pins a snapshot of the reviewed source; the gate recomputes it and refuses with stale-review, writing no gate event, if the source changed (unmeasured)
@@ -162,3 +161,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-17 b134: refined with the jsdom repo study; statement unchanged
 - 2026-11-18 b136: refined with the code-review-gate-skill repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Ratchet repo study; statement unchanged
+- 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18301): the same whatsapp-takeover demo is now an instance twice on the same idea

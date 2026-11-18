@@ -13,7 +13,6 @@ Give each agent working in parallel a small subtask in its own working copy and 
 
 ## Implementations
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: one agent per small subtask, each in a copy-on-write worktree on its own branch, on the claim that a long list of expectations invites drift (unmeasured)
-- sources/repos/iSEngLab__TEBench.md: each evaluated model run gets its own isolated worktree copy, run headless with a 1800 s timeout; changed files read back with git status
 - sources/repos/jonwiggins__optio.md: Optio's coding prompt tells each concurrent task to stay on its own branch and worktree, ignore other agents' branches, and stop after opening the PR because the orchestrator owns CI and review (unmeasured)
 - sources/repos/kbwo__ccmanager.md: CCManager runs each agent session in its own git worktree, and a new worktree can copy the source worktree's conversation history (unmeasured)
 
@@ -23,3 +22,4 @@ Give each agent working in parallel a small subtask in its own working copy and 
 - 2026-11-17 b132: refined with the TEBench repository; statement unchanged
 - 2026-11-17 b134: refined with the Optio repo study; statement unchanged
 - 2026-11-17 b134: refined with the CCManager repo study; statement unchanged
+- 2026-11-18 f-b132: iSEngLab__TEBench line removed (verifier b132, log 18207): the candidate checked shows this exact design is held as a flaw, yet it was added as a plain instance of a work-split idea

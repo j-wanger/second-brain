@@ -8,8 +8,8 @@ In its author's A/B, a workflow plugin tied the baseline on constructed tasks (8
 
 ## Sources
 - notes/items/gh-jisuzzzz-haechi.md: docs/evaluation-results.md; the author's own small runs, no general advantage claimed, higher time and token use
-- sources/repos/jisuzzzz__haechi.md: repo study, docs/evaluation-results.md; results are for one frozen historical package, one model at medium effort, two repetitions per issue
 
 ## History
 - 2026-11-16 b45: created from the haechi study
 - 2026-11-17 b134: Sources line from the haechi repo study; statement unchanged
+- 2026-11-18 f-b134: jisuzzzz__haechi line removed (verifier b134, log 18399): the same results file of the same repository is now cited twice as two sources for one finding

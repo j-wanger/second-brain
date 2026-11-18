@@ -22,3 +22,4 @@ Applied to a model judge: in one study, criteria written by a strong model with 
 - 2026-11-17 b105: refined with the SlopCodeBench repo study; statement unchanged
 - 2026-11-17 b116: judge-model-flipped-one-verdict (evidence-) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b133: judge-swap-overturned-memory-verdict (evidence-) attached from the DreamBench-SWE repo study; statement unchanged
+- 2026-11-18 f-b133: judge-swap-overturned-memory-verdict dropped; its rescore's family verdicts were not computable, so it showed no overturned verdict (verifier b133, log 18310); statement unchanged

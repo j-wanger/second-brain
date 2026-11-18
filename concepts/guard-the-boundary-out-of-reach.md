@@ -261,3 +261,5 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b133: plan-files-blocked-from-release (technique) attached from the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-17 b134: refined with the pi-verified-goal repo study; statement unchanged
 - 2026-11-18 b135: refined with the mutagate repo study; statement unchanged
+- 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18137): same repository's pause between selection and invocation is now on the idea twice
+- 2026-11-18 f-b134: jkeskikangas__pi-verified-goal line removed (verifier b134, log 18411): the same repository's completion gate is now on this idea twice, once as the case to avoid and once as an instance, without reconciling them

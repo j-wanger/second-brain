@@ -8,8 +8,8 @@ Classify each finished turn with no model call (user correction, tool error, inc
 
 ## Sources
 - notes/items/gh-icyaaaww-dsh-soul.md: src/lesson.js and src/observe.js; nothing reaches the agent's context
-- sources/repos/icyaaaww__dsh-soul.md: src/lesson.js and src/store.js; a stale cluster is not a recurring pattern; compilation still needs an explicit evolve run
 
 ## History
 - 2026-11-16 b21: created from dsh-soul
 - 2026-11-17 b132: Sources line added from the dsh-soul repository note
+- 2026-11-18 f-b132: icyaaaww__dsh-soul line removed (verifier b132, log 18236): the same code of the same repository is cited twice

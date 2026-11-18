@@ -81,3 +81,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-17 b132: due-ness-ranked-card-showed-more-key-nodes (evidence+) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b132: child give-small-lesson-set-whole-at-start created from the DAEDALUS repository; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
+- 2026-11-18 f-b131: hexuan21__MemoryTax line moved to precompute-before-the-question (verifier b131, log 18111): building memory ahead of time is precomputing before the question, and its stated cost for unknown queries bounds this idea; memory-timing-schedule is about when memory is retrieved or injected

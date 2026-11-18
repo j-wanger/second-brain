@@ -16,3 +16,4 @@ Agents adopt values written in loaded guidance almost without question, even abs
 
 ## History
 - 2026-11-17 b132: created from the dokimi repository
+- 2026-11-18 f-b132: planted-skill-values-adopted dropped as a rival of experience-copying, which is attached here as evidence+ instead (verifier b132, log 18272); statement unchanged

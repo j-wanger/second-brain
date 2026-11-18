@@ -8,7 +8,6 @@ Wrap checks the agent runs so success prints one line and failure prints the ful
 
 ## Sources
 - notes/items/humanlayer-dev-blog-writing-a-good-claude-md.md: the root quality command; no measurement
-- sources/repos/humanlayer__humanlayer.md: run-silent.ts wraps quality and check scripts, printing one line on success and stdout plus stderr on failure (unmeasured)
 - sources/repos/jsdom__jsdom.md: repo study, AGENTS.md: always pass the min reporter, which prints one summary line for passing runs and full details for failures (unmeasured)
 
 ## History
@@ -17,3 +16,4 @@ Wrap checks the agent runs so success prints one line and failure prints the ful
 - 2026-11-17 f-b83: tokenjuice Sources line removed (verifier b83, log 12664): it compacts both success and failure output and clamps failures at 1200 characters, so it shares the topic, not the statement; its failure window is already on condense-command-output
 - 2026-11-17 b131: Sources line from the HumanLayer monorepo study
 - 2026-11-17 b134: Sources line from the jsdom repo study
+- 2026-11-18 f-b131: humanlayer__humanlayer line removed (verifier b131, log 18155): the post describes this same repository's quality command, so the run-silent.ts line counts one design twice

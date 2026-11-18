@@ -8,8 +8,8 @@ A LoRA Qwen-0.5B judge matched the classifier's fidelity in predicting run outco
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-02783.md: EarlyEval, Section V-D
-- sources/repos/inphotoo__earlyeval.md: README predictor table: LightGBM 34.8% coverage at 95.0% accuracy, the LoRA judge 18.7% at 90.7%
 
 ## History
 - 2026-11-17 b77: created from EarlyEval
 - 2026-11-17 b132: Sources line added from the EarlyEval repository note
+- 2026-11-18 f-b132: inphotoo__earlyeval line removed (verifier b132, log 18259): the same result is counted twice

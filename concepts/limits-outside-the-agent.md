@@ -69,6 +69,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/github__gh-aw.md: a start-time admission gate asks a central authority for per-run credit before inference, and the authors call it cooperative: hard quotas and mid-run cancellation need independently enforced backend controls (unmeasured)
 - sources/repos/langchain-ai__langgraph.md: the runtime tracks remaining steps against the recursion limit; with fewer than 2 left and tool calls pending, the agent ends with a fixed 'need more steps' message instead of raising (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: an emergency stop cancels live runs and clears queued work, then starts a read-only run allowed only one concise summary of where the work stands (unmeasured)
+- sources/repos/kenn-io__agentsview.md: a session with 150 tool calls and no user message in between is flagged as a runaway loop, sub-agents exempt (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -204,3 +205,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b128: refined with the gh-aw repo study; statement unchanged
 - 2026-11-18 b137: refined with the langgraph repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
+- 2026-11-18 f-b134: kenn-io__agentsview line added (verifier b134, log 18484): the runaway flag moved here from escalate-tool-errors-across-sessions; a loop limit set outside the agent, beside stuck-loop-from-failed-repeats

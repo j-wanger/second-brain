@@ -53,6 +53,7 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/frankbria__ralph-claude-code.md: the agent must end every loop with a text status block, including the exit signal, that the harness parses for exit and progress (unmeasured; the case to avoid)
 - sources/repos/kirodotdev__KiroCrew.md: every agent turn ends with closing text or an explicit nothing_to_do call; a bare stop after a tool call is a contract violation met by silent replay, one continue nudge, then a give-up card (unmeasured)
 - sources/repos/langchain-ai__agent-inbox.md: types.ts declares per-interrupt allow flags and a HumanResponse of type accept, ignore, response or edit; the inbox always resumes the paused thread with a list holding one such record (unmeasured)
+- sources/repos/jeduden__mdsmith.md: a security-review skill has the agent author one structured findings file, and a command renders the report, SARIF and annotations from it; never hand-written SARIF (unmeasured)
 
 ## History
 - 2026-11-16 f5: created from evidence/answer-through-typed-tool (b5), which verifier b5 judged a general claim stored as a technique under an unrelated idea; placed under deterministic-baseline-first (code reads typed fields, no parsing judgment) with a weak hub fit
@@ -144,3 +145,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b125: refined with the Ralph repo study; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b136: refined with the agent-inbox repo study; statement unchanged
+- 2026-11-18 f-b133: jeduden__mdsmith line added (verifier b133, log 18372): missed item: item 12's structured-output-rendered-by-code part, which the batch dropped while storing only its confidence labelling

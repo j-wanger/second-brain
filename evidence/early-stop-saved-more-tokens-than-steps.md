@@ -1,5 +1,6 @@
 ---
 name: Stopping runs early saved more tokens than steps
+status: dropped
 kind: finding
 attached_to:
   - {to: early-stop-pays-above-break-even, as: evidence+}
@@ -11,3 +12,4 @@ Halting eval runs once the outcome was predictable cut 26.0% of steps but 32.7% 
 
 ## History
 - 2026-11-17 b132: created from the EarlyEval repository
+- 2026-11-18 f-b132: dropped (verifier b132, log 18254): a rival finding for a result outcome-prediction-cut-eval-steps already holds from the same work (13-26% of steps, 33-44% of input tokens)

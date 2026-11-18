@@ -48,6 +48,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/google__gvisor.md: gVisor's performance skill requires raw benchstat output, run until n of at least 16 per side or p below 0.01, with no-change results included (unmeasured)
 - sources/repos/ironbee-ai__code-review-benchmarks.md: results reported as tie groups from a paired bootstrap over PRs with each PR's passes kept together; a configuration leaves the leader's group only if the leader wins at least 97.5% of draws
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's metrics stage labels metrics with denominators under 5 directional-only and keeps them out of priority ranking (unmeasured)
+- sources/repos/hyang0129__onlycodes.md: the task, not the seed, is the unit of inference; seeds collapse to a per-task mean and arms are compared by paired per-task tests (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -177,3 +178,5 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b133: refined with the code-review-benchmarks repo study; statement unchanged
 - 2026-11-17 b133: expand-runs-on-deviation (technique) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 f-b131: hyang0129__onlycodes line moved here from paired-difference-comparison (verifier b131, log 18177): the repo runs a paired Wilcoxon test whose point is the unit of inference, not an interval on the per-item difference, so it is an instance of the idea, not this technique
+- 2026-11-18 f-b133: expand-runs-on-deviation moved to the child stop-repeats-on-the-decision (verifier b133, log 18339); statement unchanged

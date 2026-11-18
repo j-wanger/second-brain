@@ -1,5 +1,6 @@
 ---
 name: Lessons from exploration alone scored below no memory; validated solver lessons scored highest
+status: dropped
 kind: finding
 attached_to:
   - {to: practice-on-self-made-tasks, as: evidence+}
@@ -11,3 +12,4 @@ In a cumulative AppWorld ablation, heuristics from exploration alone scored 35.7
 
 ## History
 - 2026-11-17 b132: created from the DAEDALUS repository
+- 2026-11-18 f-b132: dropped (verifier b132, log 18240): a rival node for the DAEDALUS ablation solver-traces-drive-heuristics already holds from the same repository; its numbers and Sources line moved there

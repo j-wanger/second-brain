@@ -13,7 +13,6 @@ When needed information was never given or a premise is false, the agent should 
 
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores abstention on false-premise questions as a separate ability
-- notes/items/arxiv-org-abs-2605-06527.md: STALE Premise Resistance asks questions that assume an outdated state; CUPMem extracts the query's presupposed states and blocks stale ones
 - notes/items/arxiv-org-abs-2603-13258.md: MemCoder note: when a reproduction test does not fail on the base code, the tester says so instead of inventing advice (adaptation, unmeasured)
 - bound: notes/items/arxiv-org-abs-2608-29460.md: on well-specified tasks an escalation exit may become a way of giving up; score it on the held-out outcome, not the escalation rate (inferred, untested)
 - notes/items/arxiv-org-abs-2503-18813.md: CaMeL's quarantined parser sets have_enough_information=false rather than guess, which raises an error so a missing value fails loudly
@@ -66,3 +65,4 @@ When needed information was never given or a premise is false, the agent should 
 - 2026-11-17 b132: loaded-artifact-weakened-premise-resistance (evidence+) attached from the dokimi repository; statement unchanged
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
 - 2026-11-17 b134: refined with the jsdom repo study; statement unchanged
+- 2026-11-18 f-b132: STALE paper line (CUPMem premise check) moved to the technique premise-check-needs-current-support's Sources, so one item has one outcome (verifier b132, log 18213)

@@ -75,3 +75,4 @@ Each note is a prediction that it will be useful later. A few well-chosen notes 
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b132: generated-memory-gain-peaked-then-fell (evidence+) attached from the DAEDALUS repository; statement unchanged
 - 2026-11-18 b136: refined with the backpass repo study; statement unchanged
+- 2026-11-18 f-b134: counters-inform-removal-not-trigger dropped as a rival of bullet-use-counters, from the same repository (verifier b134, log 18455); statement unchanged

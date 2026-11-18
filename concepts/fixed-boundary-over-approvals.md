@@ -170,3 +170,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 b132: refined with the mcp-injection-experiments repository; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
+- 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18302): the hidden-argument demo is already attached here as a finding, so this stores it a second time as an instance

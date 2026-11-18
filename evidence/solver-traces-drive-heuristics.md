@@ -5,10 +5,12 @@ attached_to:
   - {to: practice-on-self-made-tasks, as: evidence+}
   - {to: verbal-reflection-on-failure, as: evidence+}
 ---
-In an ablation of a memory-bootstrapping method, the solver's own trajectories were the key input for extracting good heuristics.
+In a cumulative AppWorld ablation, heuristics from exploration alone scored 35.7 mean success against 44.3 with no memory; drawing them from the solver's own trajectories added 15.8, and keeping each only after three straight successes added 4.5, reaching 59.0.
 
 ## Sources
 - notes/items/gh-illuin-tech-daedalus.md: DAEDALUS ablation as summarised in the note; tables unchecked
+- sources/repos/illuin-tech__daedalus.md: blog tables.ts ablation rows A to D; one generation run per row, five inference runs
 
 ## History
 - 2026-11-16 b28: created, from DAEDALUS
+- 2026-11-18 f-b132: statement gains the ablation's numbers and the repo's table line, moved from the dropped rival exploration-only-heuristics-below-no-memory (verifier b132, log 18240)

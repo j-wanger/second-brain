@@ -8,8 +8,8 @@ In an outcome predictor over trajectory prefixes, behavioural features (activity
 
 ## Sources
 - notes/items/arxiv-org-abs-2609-02783.md: EarlyEval ablation, Section V-C; reference-free benchmarks ranked with the failure head alone
-- sources/repos/inphotoo__earlyeval.md: README ablation: coverage 34.8% with all features, 23.4% without behavioural ones, 32.1% without reference ones
 
 ## History
 - 2026-11-17 b77: created from EarlyEval
 - 2026-11-17 b132: Sources line added from the EarlyEval repository note
+- 2026-11-18 f-b132: inphotoo__earlyeval line removed (verifier b132, log 18258): the same ablation is counted twice

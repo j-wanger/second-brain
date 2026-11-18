@@ -19,6 +19,7 @@ When the context is known before the question, spend idle time turning it into a
 - notes/items/arxiv-org-abs-2601-20404.md: the authors guess a root AGENTS.md stating architecture and conventions saves the agent exploration, which would explain its lower time and output tokens (untested)
 - notes/items/arxiv-org-abs-2601-10112.md: an agent given correct raw dependency edges did not walk them to a closure, so hand over the computed answer, such as a precomputed reverse closure of what a change affects (inferred from four regressions)
 - sources/repos/letta-ai__sleep-time-compute.md: the paper code prompts an offline agent to make as many inferences as it can about the context, and the answering agent to reuse the memory block rather than recompute (unmeasured)
+- bound: sources/repos/hexuan21__MemoryTax.md: memory built ahead of time for unknown queries must process more in more elaborate ways and grows costly; a middle path predicts demand from past access (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from sleep-time compute, partial overlap with capture-now-organize-later
@@ -32,3 +33,4 @@ When the context is known before the question, spend idle time turning it into a
 - 2026-11-17 b74: refined with RIG; build-graph-in-prompt-faster-answers (evidence+) and correct-graph-shallow-traversal (evidence-) attached; statement unchanged
 - 2026-11-17 b81: inject-once-query-many (technique) attached from the MemoryAgentBench repo; statement unchanged
 - 2026-11-18 b138: refined with the sleep-time-compute repo study; overwrite-only-shared-memory-block and split-problem-into-context-and-question (techniques) attached; statement unchanged
+- 2026-11-18 f-b131: hexuan21__MemoryTax line moved here from memory-timing-schedule (verifier b131, log 18111): building memory ahead of time is precomputing before the question, and its stated cost for unknown queries bounds this idea; memory-timing-schedule is about when memory is retrieved or injected

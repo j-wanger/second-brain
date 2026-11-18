@@ -87,8 +87,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/eous__turnstone-memory.md: a maintainer ruling caps any single tool result or admitted document at a 20% share of the window by default, never 50%, leaving room for siblings and the model's turn (unmeasured)
 - sources/repos/github__gh-aw.md: a workflow compiler swapped its browser tool server for a CLI the agent calls from bash, since every tool schema is paid in tokens each turn whether used or not (unmeasured)
 - sources/repos/google-research__harness2.md: Harness2's proposer prompt calls always-on prose the expensive option, paid on every run and competing with the output budget, and prefers on-demand components (unmeasured)
-- sources/repos/humanlayer__12-factor-agents.md: second study: factor 3 renders history in a custom token- and attention-efficient format and chooses what to store apart from what the model is shown (unmeasured)
-- sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md: second study: ace-fca.md calls the context window the only lever on output and ranks its worst failures as incorrect information, missing information, then noise (unmeasured)
 - sources/repos/iSEngLab__ReProAgent.md: pipeline stages pass structured results (suspicious locations, root-cause JSON, hints) as headed sections into the next stage's fresh input, not conversation history (unmeasured)
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: an agent-files rule: these files load into future sessions, so a line pays only if it changes what a future agent does; no status notes, restated code or emphasis; rewrite, not append (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: an always-injected memory core (identity, permanent rules, preferences) has a 64,000-character cap and fails loudly naming the source when over, rather than cutting the tail; facts and episodes come through a recall tool (unmeasured)
@@ -309,3 +307,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b137: refined with the open-swe repo study (tool search); statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the letta-leaderboard repo study; statement unchanged
+- 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18135): the log itself says the store already holds the same factor-3 claim from the same repository; one design is now on the idea twice
+- 2026-11-18 f-b131: humanlayer__advanced-context-engineering-for-coding-agents line removed (verifier b131, log 18144): the log says the instance is already held from the earlier note; one claim is now on the idea twice
+- 2026-11-18 f-fix-b131: screenshot-byte-cap-palette-first detached and dropped; its byte cap saves bandwidth and disk, not context (verifier b129 log 17922, via verifier fix-b131); statement unchanged

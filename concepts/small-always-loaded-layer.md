@@ -235,3 +235,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
+- 2026-11-18 f-b133: skill-fired-on-out-of-scope-prompts also attached as evidence-, since on-request loading misfired (verifier b133, log 18343); statement unchanged

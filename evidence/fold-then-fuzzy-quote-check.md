@@ -8,8 +8,8 @@ Every span a judge quotes must be found in the source, after folding curly quote
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-07238.md: LLMaJ/llmaj/evaluate/efficiency.py
-- sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md: second study of the repo: the span-marking judge must copy quotes word for word; an unlocated quote is recorded as a fabrication and contributes nothing
 
 ## History
 - 2026-11-16 b20: created from the token-waste paper
 - 2026-11-17 b131: Sources line from the agent-waste repo study
+- 2026-11-18 f-b131: huiminzeng__How_Do_AI_Agents_Waste_Your_Money line removed (verifier b131, log 18123): the paper note was read from the same repository file, so the new line cites the same code twice

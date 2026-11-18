@@ -1,5 +1,6 @@
 ---
 name: Failure was predictable from a run prefix where success was not
+status: dropped
 kind: finding
 attached_to:
   - {to: early-stop-pays-above-break-even, as: evidence+}
@@ -11,3 +12,4 @@ A failure head predicting run outcome from prefixes reached 89 to 99% precision 
 
 ## History
 - 2026-11-17 b132: created from the EarlyEval repository
+- 2026-11-18 f-b132: dropped (verifier b132, log 18257): its core claim duplicates behavior-features-carry-outcome-signal, which already states from the paper of the same study that the success head was weak without reference features; precision ranges not added
