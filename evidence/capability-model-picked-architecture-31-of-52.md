@@ -1,0 +1,13 @@
+---
+name: A capability-based scaling model picked the best agent architecture in 31 of 52 held-out sets
+kind: finding
+attached_to:
+  - {to: scaffolding-expires-with-the-model, as: evidence+}
+---
+Holding out each benchmark-model set in turn, a fitted scaling model chose the best of five single- and multi-agent architectures in 31 of 52 sets, against 22 for always single-agent, 22 for a benchmark-mean rule and 0.2538 chance.
+
+## Sources
+- sources/repos/ybkim95__agent-scaling.md: scripts/architecture_selection_eval.py; conditional evaluation with trace-derived coordination summaries fixed at published values, ties credited; predicting all five options gave 21 of 52; the paper note reports 87% of held-out configurations, a different unit of count
+
+## History
+- 2026-11-18 b164: created from the agent-scaling repo study

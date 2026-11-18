@@ -117,6 +117,7 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/theseus-labs-rsi__SelfImprove-Bench.md: self-refinement stops when the debugger agent returns no diagnosis or exhausts its budget, and model tools run only in bubblewrap with no unsandboxed fallback (unmeasured)
 - sources/repos/tillmeier__claude-code-guardrails.md: repo study: the sibling gitleaks hook returned exit 1 on secrets found, which the host treats as non-blocking, so it never blocked anything (the case to avoid)
 - sources/repos/trailofbits__skills.md: AGENTS.md house rule: a checker that inspects zero items must fail, not pass, and each counting check gets a fixture proving it detects its target; examples were green for months (unmeasured)
+- sources/repos/yongjip__mergetrain.md: a client whose support for the approval dialog cannot be read counts as unsupported and gets a refusal plus the terminal command, since assuming a dialog that never renders would ship unseen code (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -340,3 +341,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-18 b159: Implementations line from the SelfImprove-Bench repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the claude-code-guardrails repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits skills repo study; statement unchanged
+- 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
