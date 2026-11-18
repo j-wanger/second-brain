@@ -8,6 +8,8 @@ A model triage judge returns a verdict and calls no tools. Workflow code checks 
 
 ## Sources
 - sources/repos/ccusage__ccusage.md: contribution-gate verdict.nu and issue-judge.md; reason capped at 1200 characters (unmeasured)
+- sources/repos/giampaolo__psutil.md: the changelog bot forces one submit tool with enum fields; code validates the decision and makes the edit, raising on any mismatch so nothing is written (unmeasured)
 
 ## History
 - 2026-11-17 b118: created from the ccusage repo
+- 2026-11-17 b127: Sources line from the psutil repo study; statement unchanged

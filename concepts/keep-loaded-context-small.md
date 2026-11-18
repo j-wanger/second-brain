@@ -281,3 +281,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 m-b119: merge repair: the context-rot repo README line f-b118 removed, restored by the union merge, removed again; the pre-f-b58 2510.05381 bound version removed, the cut version stays; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b125: deny-unredirected-noisy-output (technique) attached from the fallow repo study; statement unchanged
+- 2026-11-17 b127: memory-agents-beat-truncated-full-context (evidence+) attached from the Memora repo study; statement unchanged
+- 2026-11-17 b127: large-reflection-batch-lossy (evidence+) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b127: hierarchical-reflection-groups (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b127: reflector-input-cuts-keep-trace (technique) attached from the GEPA repo study; statement unchanged

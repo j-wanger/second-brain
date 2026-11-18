@@ -22,6 +22,7 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - sources/repos/OpenHands__extensions.md: a repository memory skill saves only cross-task facts, never issue-specific fixes, and only the numbered items the user approves (unmeasured)
 - sources/repos/TianyuCodings__S1-Arena.md: a benchmark scores the write decision (store this turn?) apart from the retrieve decision, with crowdworkers' choices as gold (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-audit.md's recency trap: one session's stumble kept as a permanent rule; before keeping a rule, ask whether it would have helped most recent sessions (unmeasured)
+- sources/repos/gastownhall__beads.md: operational runs such as release checklists are created as ephemeral task records, kept out of sync and deleted wholesale once closed (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)
@@ -38,3 +39,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-17 b101: refined with the OpenHands agent-memory skill; statement unchanged
 - 2026-11-17 b106: refined with the S1-Arena repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged

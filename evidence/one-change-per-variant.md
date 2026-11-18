@@ -18,6 +18,7 @@ In a self-improvement loop, describe the strategy as a fixed schema and let each
 - notes/items/arxiv-org-abs-2410-10762.md: AFlow: one detail point, at most 5 changed lines
 - notes/items/gh-ace-agent-ace.md: one-line ADD mutator (unmeasured)
 - sources/repos/FoundationAgents__AFlow.md: optimize_prompt.py allows one detail point and at most 5 changed lines per modification
+- sources/repos/gepa-ai__gepa.md: for programs with several prompts, the default component selector mutates one component per iteration, round-robin per candidate (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism (TestHelix)
@@ -29,3 +30,4 @@ In a self-improvement loop, describe the strategy as a fixed schema and let each
 - 2026-11-16 b29: Sources line from AFlow (two older glosses shortened for room); statement unchanged
 - 2026-11-16 b31: Sources line from the ACE repo; statement unchanged
 - 2026-11-17 b94: Sources line from the AFlow repo note
+- 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged

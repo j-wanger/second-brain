@@ -33,6 +33,7 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - notes/items/arxiv-org-abs-2210-01948.md: e-hacking: trying many betting strategies or tuning lambda on the same data and reporting the best invalidates the test, so the bet is fixed before the outcome (unmeasured)
 - notes/items/gh-gostevehoward-confseq.md: e-values multiply across independent batches and can be averaged across variants, a way to carry evidence across rounds instead of rerunning fixed-n tests (inferred; not in the repo)
 - sources/repos/Kaleidophon__deep-significance.md: ASO raises its confidence level by (1 - level)/M for M comparisons, milder than the README's divide-by-M Bonferroni description (code differs from docs, unmeasured)
+- sources/repos/gepa-ai__gepa.md: the optimizer skill warns the chosen candidate is a max over noisy validation scores (a selected 0.87 against runner-up 0.60 and median 0.57) and asks for a separate held-out test score (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility, as a child of small-gaps-need-intervals (adds the many-comparisons mechanism); best-of-archive-climbs-on-noise attached
@@ -72,3 +73,4 @@ When many variants are compared, in one round, across rounds, or by rechecking e
 - 2026-11-17 b78: peeked-interval-missed-16-percent (evidence+) attached from CELEUS; statement unchanged
 - 2026-11-17 b95: search-best-overstates-remeasured (evidence+) attached from the Reef repo study; statement unchanged
 - 2026-11-17 b97: refined with deep-significance; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the GEPA repo study; statement unchanged

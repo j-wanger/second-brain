@@ -31,6 +31,7 @@ New facts are added and linked to related old ones; old entries are marked inval
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's briefing skill says a briefing tightened for its own sake loses old routes nobody chose to evict, so material is evicted to the store, not compressed (unmeasured)
 - sources/repos/ace-agent__ace.md: ACE repo README argues for incremental delta updates over rewrites, since rewriting erodes details over time (context collapse); the shipped curator only adds bullets (unmeasured here)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's party memory is an append-only log per group; a new entry supersedes a wrong one, and a reader subagent distils the log into a brief of a few hundred tokens (unmeasured)
+- sources/repos/getzep__graphiti.md: a contradicted edge gets invalid_at set to the new fact's valid_at and an expiry, never deleted; a candidate that starts later expires the incoming edge instead (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -65,3 +66,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-17 f-b101: OpenHands extensions line marked bound (verifier b101, log 14565): it corrects and deletes in place, which the statement says never to do; signed-off statement unchanged
 - 2026-11-17 b110: refined with the ACE repo study; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged

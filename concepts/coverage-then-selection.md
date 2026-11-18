@@ -19,6 +19,7 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - sources/repos/OpenAutoCoder__Agentless.md: Agentless draws 40 SEARCH/REPLACE candidates per issue (4 location sets, 10 samples each, 1 greedy) and then selects among them with tests and a vote
 - sources/repos/ScalingIntelligence__large_language_monkeys.md: every sample is stored with its own verifier flag, so coverage at any k is computed afterwards, apart from any selector (unmeasured in the repo)
 - sources/repos/anthropics__claude-code-action.md: a review command fans out to specialist reviewers told to report only noteworthy feedback, then posts only what the orchestrator also deems noteworthy (unmeasured)
+- sources/repos/gersteinlab__LocAgent.md: independent runs (default 2, temperature 1) are merged into one ranked list by majority vote or summed reciprocal rank; the merge's effect is not measured
 
 ## History
 - 2026-11-16 b55: created from the S* paper note; no idea split a sampling gain into coverage and selection
@@ -33,3 +34,4 @@ Extra samples raise coverage, the chance that some sample is right, but the resu
 - 2026-11-17 b105: refined with the Large Language Monkeys repo study; statement unchanged
 - 2026-11-17 b113: refined with the claude-code-action repository; statement unchanged
 - 2026-11-17 b115: model-judged-majority-over-diffs (technique) attached from the Augment SWE-bench agent repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the LocAgent repo study; statement unchanged

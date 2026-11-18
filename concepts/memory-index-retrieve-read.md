@@ -55,3 +55,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
 - 2026-11-17 b125: expand-memory-keys-and-queries (technique) attached from the PAHF repo study; statement unchanged
+- 2026-11-17 b127: extracted-facts-stand-alone (technique) attached from the Graphiti repo study; statement unchanged

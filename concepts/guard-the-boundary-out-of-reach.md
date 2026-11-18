@@ -91,6 +91,7 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/eunomia-bpf__ActPlane.md: the README ranks prompt rules as probabilistic and tool-layer guards as bypassed once the agent shells out, links an SDK or spawns a subprocess, so rules are enforced at the OS (unmeasured)
 - sources/repos/evalplus__evalplus.md: the in-process execution guard disables destructive calls and caps memory but says it is not a security sandbox; untrusted model code goes through Docker (unmeasured)
 - sources/repos/fallow-rs__fallow.md: a pre-tool hook intercepts the agent's git commit or push, runs the audit, blocks only on a fail verdict and writes the audit JSON to stderr so the agent can fix and retry (unmeasured)
+- sources/repos/gastownhall__gastown.md: a PreToolUse hook exits with code 2 on sudo, system package installs, rm -rf /, git push --force and git reset --hard, while allowing --force-with-lease (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Git hook frameworks comparison as a child of enforce-advice-at-action-points (adds: before an irreversible action and out of the actor's reach); no hub's problem fits (closest agent-changes-what-steers-it); proposal agent-oversteps-its-limits; pre-push-range-scan attached
@@ -249,3 +250,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16828): Reason Less, Verify More repo bound line removed; the same negative controls are already gate-hurt-where-tool-refuses (evidence-) on this idea from the same study; signed-off statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Gas Town repo study; statement unchanged

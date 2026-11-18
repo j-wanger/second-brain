@@ -194,3 +194,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 f-b118: SWE-Effi blog futility-detection line removed (verifier b118: the counted arxiv 2509.09853 line already holds the same proposal); statement unchanged
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b125: exit-needs-signal-and-indicators (technique) attached from the Ralph repo study; statement unchanged
+- 2026-11-17 b127: cross-check-liveness-before-stuck (technique) attached from the Gas Town repo study; statement unchanged
+- 2026-11-17 b127: eval-server-sole-scoring-path (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b127: agent-optimizer-keep-or-revert-loop (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b127: log-tail-supervisor-restarts (technique) attached from the sup repo study; statement unchanged

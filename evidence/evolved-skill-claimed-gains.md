@@ -9,6 +9,8 @@ Evolving a repo's skill file by reflective search was claimed to raise pass rate
 
 ## Sources
 - notes/items/gh-gepa-ai-gepa.md: gskill blog post; about 200 train, 50 validation and 60 test tasks; not verified by the note
+- sources/repos/gepa-ai__gepa.md: the gskill post: the learned skills under Claude Code raised Haiku 4.5 on Bleve from 79.3% to 98.3% (its summary says 100%); Sonnet 4.5 was saturated; about 60 test tasks per repository, trials not stated
 
 ## History
 - 2026-11-16 b8: created from GEPA
+- 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged

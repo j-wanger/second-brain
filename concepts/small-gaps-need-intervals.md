@@ -165,3 +165,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 b121: refined with the NLP power-analysis repo; statement unchanged; agreement-sets-paired-power, preference-test-power-by-judgments, bleu-gain-power-on-2000-sentences and rater-count-power-in-likert-evals (evidence+) attached
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
 - 2026-11-17 f-b120: verifier b120 (log 16818): agent-eval repo line removed; the same merge gate is already held via discordant-items-test from notes/items/gh-cryer-agent-eval.md; statement unchanged
+- 2026-11-17 b127: extraction-prompt-probe-gain-gold-flat (evidence+) attached from the Graphiti repo study; statement unchanged

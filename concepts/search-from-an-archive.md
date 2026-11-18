@@ -91,3 +91,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-17 f-b105: ShinkaEvolve repo fix-prompt line removed (verifier b105, log 15024): a repair prompt for an archive with no correct parent instances neither keeping varied variants nor weighted parent draws; statement unchanged
 - 2026-11-17 f-b106: continual-harness-evolution constants-only line moved to regularize-search-moves (verifier b106, log 15123): it limits what counts as a candidate, not where parents come from; statement unchanged
 - 2026-11-17 f-b118: parallel-editors-forced-apart dropped (verifier b118); statement unchanged
+- 2026-11-17 b127: batched-proposals-faster-and-better (evidence+) attached from the GEPA repo study; statement unchanged

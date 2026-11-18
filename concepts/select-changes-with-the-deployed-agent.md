@@ -10,7 +10,7 @@ relations:
   - {to: record-harness-version, type: overlaps, why: "shared: a result belongs to one model plus harness; differs: this is about who picks a change, not how results are recorded and compared"}
   - {to: grade-by-world-evidence, type: supports, why: running the change is the world evidence; a judge reading the log is a report}
 ---
-A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Choose changes by that agent's own runs, not a stronger model, replay or judge.
+A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Confirm changes by that agent's own runs, not a stronger model, replay or judge.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-38610.md: matched selection picks single-step repairs for failed runs from the deployed 7-8B agent's own rollouts; greedy replay, a 14B model and a log-reading judge each lose value against it
@@ -60,3 +60,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-17 f-b101: planning-skill-effect-differs-by-runner (evidence+) attached, moved from record-harness-version (verifier b101, log 14627); signed-off statement unchanged
 - 2026-11-17 b121: Implementations line from the pi-mast-steer repo study; statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
+- 2026-11-17 b127: cheap-rollouts-strong-reflector-transfer (evidence-) attached from the GEPA repo study; statement reworded minimally: 'Choose' to 'Confirm', since a cheaper model's runs ranked prompt edits that still gained on the stronger deployed model

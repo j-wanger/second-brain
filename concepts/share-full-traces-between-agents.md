@@ -71,3 +71,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
 - 2026-11-17 f-b120: overlaps relation to shared-work-view-carries-coordination (verifier b120, log 16803); signed-off statement unchanged
+- 2026-11-17 b127: fork-resume-predecessor-session (technique) attached from the Gas Town repo study; statement unchanged

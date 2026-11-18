@@ -135,3 +135,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 b125: generate-host-adapters-from-neutral-source (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 f-b121: claude-code-log line moved here from state-precedence-between-instruction-files (verifier b121, log 16874); statement unchanged
+- 2026-11-17 b127: idempotent-event-log-reserved-backfill (technique) attached from the beads repo study; statement unchanged
+- 2026-11-17 b127: refuse-write-on-stale-base (technique) attached from the psutil repo study; statement unchanged

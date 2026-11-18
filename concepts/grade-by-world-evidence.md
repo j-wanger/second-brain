@@ -295,3 +295,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 b125: refined twice with the fallow repo study; statement unchanged
 - 2026-11-17 b125: judge-loop-progress-from-git-first (technique) attached from the Ralph repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
+- 2026-11-17 b127: check-model-claims-against-tracker (technique) attached from the psutil repo study; statement unchanged

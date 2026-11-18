@@ -20,6 +20,7 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - sources/repos/augmentcode__augment-swebench-agent.md: a file view over 200000 characters is clipped with a note telling the agent to find line numbers with grep -n and retry; unmeasured
 - sources/repos/facebookresearch__context-language-models.md: prompts.yaml keeps the first and last 5000 characters and suggests head, tail, sed, a narrower grep or redirecting to a file
 - sources/repos/facebookresearch__swe-sweep.md: mini_swe_agent.yaml keeps the first and last 5000 of output over 10000 characters, advising a narrower command or a file to search
+- sources/repos/gastownhall__beads.md: the beads MCP server replaces lists over 20 results with a 5-item preview, the total count and a hint to filter, and serves a light tool catalog with detail on request
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post
@@ -37,3 +38,4 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - 2026-11-17 f-b115: Sources line from the Augment SWE-bench agent repo, moved from overflow-read-becomes-retry-notice (verifier b115); statement unchanged
 - 2026-11-17 b125: Sources line added from the Context Language Models repo study
 - 2026-11-17 b125: Sources line added from the SWE-sweep repo study
+- 2026-11-17 b127: Sources line from the beads repo study; statement unchanged

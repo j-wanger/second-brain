@@ -320,3 +320,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b123: Implementations line from the cupcake repo study
 - 2026-11-17 f-b122: verifier b122 (log 16940): hooks-mastery repo line removed; the earlier hooks-mastery line already records the builder's PostToolUse lint hook blocking on the edited file; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16976): E2B AGENTS.md line marked the case to avoid; prose-only advice with no check is the weak form this idea replaces; statement unchanged
+- 2026-11-17 b127: stop-hook-submits-forgotten-work (technique) attached from the Gas Town repo study; statement unchanged

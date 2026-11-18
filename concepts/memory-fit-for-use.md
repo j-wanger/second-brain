@@ -26,6 +26,8 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - sources/repos/TaoZhen1110__MemConflict.md: the benchmark's README splits tests into dynamic (current state after true updates), static (stable facts despite later false contradictions) and conditional (condition-value pairs) conflicts
 - sources/repos/aerovato__operator-memory.md: the repo's comparison doc: similarity ranks an obsolete decision beside its replacement and nothing marks which is current, so truth is kept by updating its canonical file (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: memory defrag resolves a contradiction only when a source dates the change, records changed facts as closed validity ranges, and leaves deletions and merges proposed unless told (unmeasured)
+- sources/repos/getzep__graphiti.md: the contradiction prompt forbids marking a fact contradicted unless the new fact explicitly makes it false, never from recency, dates or status-update headings alone (unmeasured)
+- sources/repos/getzep__graphiti.md: a planned or promised future fact is valid from the statement's reference time, and a soft deadline is not an invalidation time (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict as the general case of drop-stale-before-exposure, which covers only true updates
@@ -48,3 +50,5 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-17 b106: refined with the MemConflict repo; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
 - 2026-11-17 b116: refined from the Basic Memory repo note; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged

@@ -28,3 +28,6 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-17 f-b99: SICA line removed (verifier b99, log 14355): ordering edits within the scaffold by simplicity is not this comparison of scaffold with weights; statement unchanged
 - 2026-11-17 f-b103: refined with better-harness's scaffold-versus-capability rule (verifier b103, missed, log 14837)
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
+- 2026-11-17 b127: few-annotations-prompt-optimization-gain (evidence+) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b127: whole-agent-evolution-arc-gain (evidence+) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 b127: system-prompt-only-aime-gain (evidence+) attached from the GEPA repo study; statement unchanged

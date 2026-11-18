@@ -27,6 +27,7 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - sources/repos/anthropics__claude-agent-sdk-python.md: a verify skill has the agent run side-effecting release scripts against stub curl and bash on a temp PATH with an isolated HOME, never the real installer (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's debug skill runs a rendering change in a real terminal pane and reads it back, since piped stdout takes different width, colour and progress branches (unmeasured)
 - sources/repos/eous__turnstone-memory.md: before accepting a review finding reasoned from reading, probe the real path and ask what the probe would show if the bug did not exist; a reviewer's fix is a draft to test (unmeasured)
+- sources/repos/gastownhall__beads.md: contributor rules for agents require evidence that a change works end to end, since passing unit tests alone is not evidence (unmeasured)
 
 ## History
 - 2026-11-16 b48: created from Heal's PR-reviewer benchmark; no idea held that static reading cannot prove runtime behaviour
@@ -53,3 +54,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 b118: refined with the ccusage repo; statement unchanged
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
+- 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged

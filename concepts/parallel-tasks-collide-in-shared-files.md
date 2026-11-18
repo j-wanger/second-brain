@@ -55,6 +55,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: parallel coding agents each add exactly one plugin file on their own branch against a frozen contract they must not edit, and pass the test gate before a PR (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a separate workspace is an escalation, not the default; shared-checkout workers run under clean baseline, exclusive file ownership, no worker git operations and orchestrator-run verification (unmeasured)
 - sources/repos/earendil-works__pi.md: several sessions sharing one checkout must commit only their own paths and avoid broad git commands, since they otherwise stomp on each other's work (the case to avoid)
+- sources/repos/ghuntley__sup.md: unattended agents run in N tmux panes (default 4), one repository and one debug log per pane (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -113,3 +114,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b120: gold-patches-conflict-on-merge (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b122: pi repo shared-checkout line moved here from agent-per-working-copy as the case to avoid (verifier b122, log 16997); overlaps relation to agent-per-working-copy added (verifier b122, log 17015); statement unchanged
+- 2026-11-17 b127: refined; Implementations line from the sup repo study; statement unchanged
