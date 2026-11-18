@@ -26,6 +26,7 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - sources/repos/kayba-ai__agentic-context-engine.md: the repo study's skill_rendering.py fuses BM25 and embedding ranks (RRF_K = 60), adds 0.25 per matching keyword and returns the top 5 (unmeasured)
 - sources/repos/langchain-ai__langmem.md: the docs say recall should combine similarity with importance and recency-or-frequency strength, but the store manager ranks retrieved memories by search score alone (the case to avoid, unmeasured)
 - sources/repos/tigerless-labs__agent-memory.md: BM25 and vector hits fused by reciprocal-rank fusion with k=60 and normalized to 0..1 relevance (unmeasured)
+- sources/repos/zilliztech__claude-context.md: the code-search tool runs dense-vector and BM25 sparse search per query and merges them by reciprocal rank fusion (k=100) (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -57,3 +58,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-18 b137: refined with the langmem repo study; statement unchanged
 - 2026-11-18 f-b134: kayba-ai__agentic-context-engine line removed (verifier b134, log 18444): the same skill_rendering fusion of the same repository is now an instance twice on one idea
 - 2026-11-18 b159: Implementations line from the agent-memory repo study; statement unchanged
+- 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged

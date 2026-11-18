@@ -1,0 +1,13 @@
+---
+name: A semantic code-search tool cut tokens and calls at equal localization
+kind: finding
+attached_to:
+  - {to: hybrid-retrieval, as: evidence+}
+---
+Adding a hybrid semantic code-search tool to a read, grep and edit agent cut average tokens from 73,373 to 44,449 (-39.4%) and tool calls from 8.3 to 5.3, while file-localization F1 stayed at 0.40.
+
+## Sources
+- sources/repos/zilliztech__claude-context.md: evaluation/README.md, vendor-run; 30 SWE-bench Verified instances with two edited files, GPT-4o-mini only, 3 runs per method; quality not improved
+
+## History
+- 2026-11-18 b165: created from the claude-context repo study

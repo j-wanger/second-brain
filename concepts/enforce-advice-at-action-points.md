@@ -113,6 +113,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/sverweij__dependency-cruiser.md: an AGENTS.md invariant for humans and agents says one full check command must pass before code is proposed or committed, with a targeted-test command for fix loops; prose, no hook (unmeasured)
 - sources/repos/trailofbits__mewt.md: a contributor skill runs as phases with entry and exit criteria and forbids moving on until a phase's validation passes, held in skill text (unmeasured)
 - sources/repos/umputun__revdiff.md: implementation plans for agent executors make code-quality rules the gate for marking each task complete, with formatter, lint, tests and grep checks run per task (unmeasured)
+- sources/repos/zilliztech__claude-context.md: searching an unindexed codebase returns an error naming the index tool to call first, and a lost collection's error says to re-index with force (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -352,3 +353,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits mewt repo study; statement unchanged
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
+- 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged

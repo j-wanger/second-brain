@@ -39,6 +39,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/openai__openai-agents-python.md: memory consolidation weights user messages, explicit user adoption and validation evidence over assistant-authored recommendations, aims to reduce future user steering, and keeps the source's searchable wording (unmeasured)
 - sources/repos/mem0ai__mem0.md: the default extractor writes facts from assistant messages (recommendations, plans) into memory, excluding vague characterizations and acknowledgments (the case to avoid, unmeasured)
 - sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; memory keeps apart what someone said, what was observed and what is inferred, dated and sourced; a correction is evidence about that moment, not a standing rule unless the person makes it one (unmeasured)
+- sources/repos/yunjeongiya__claude-code-workflow-kit.md: on finishing a feature, generalizable learnings from the work log are added to the instruction file only if the user approves (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -77,3 +78,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-18 b147: least-trusted-origin-wins and recalled-memory-never-re-extracted (techniques) attached from the OpenClaw repo study; statement unchanged
 - 2026-11-18 f-fix-b143: mem0 case-to-avoid line corrected: the exclusions are vague characterizations and acknowledgments, so 'only' was unsupported (verifier fix-b143, log 19694); statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged
