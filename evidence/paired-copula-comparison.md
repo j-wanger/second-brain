@@ -8,8 +8,8 @@ For two models on the same binary items, fit a Gaussian copula to the both, A-on
 
 ## Sources
 - notes/items/gh-sambowyer-bayes-evals.md: paired_comparisons; read from code: no seed, no tests, no effective-sample-size check, weights collapse at large n or sharp gaps, and concordant cells sway the ranking
-- sources/repos/sambowyer__bayes_evals.md: paired_comparisons from the 2x2 table; the correlation prior is 2*Beta(4,2)-1
 
 ## History
 - 2026-11-16 b69: created from the bayes_evals repo
 - 2026-11-18 b153: Sources line from the bayes_evals repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20434): a second study of one repository is not a second source (verifier precedent, f-b144); paired_comparisons is already cited; sambowyer__bayes_evals line removed; statement unchanged

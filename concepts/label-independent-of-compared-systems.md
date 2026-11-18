@@ -33,7 +33,6 @@ Labels drawn from one compared system's output can favour that system: what only
 - notes/items/arxiv-org-abs-2609-00081.md: CAT grows its ground truth by pooling the confirmed reports of several strong models, systems of the kind the benchmark then ranks, until no new bug appears (the case to avoid)
 - sources/repos/DeusData__codebase-memory-mcp.md: an eval plan authors two question sets grep-first (never via the graph tool under test), two graph-first, and labels one set openly as graph-favouring (unmeasured)
 - sources/repos/anthropics__skills.md: eval-audit.md: gold taken from one model's outputs rewards imitating that model, worst in a migration, where it makes the incumbent look best by construction (unmeasured)
-- sources/repos/review-bench__ReviewBench.md: repo study: grounded metrics against the fixed labelled set are reported apart from augmented ones, whose recall denominator grows with each agent's own novel true positives, so augmented recall must not rank agents alone
 
 ## History
 - 2026-11-16 b10: created from BEIR; no idea covered labels pooled from a compared system
@@ -71,3 +70,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-17 f-b117: fixer-pass-filter-cut-review-benchmark moved to check-the-scoring-instrument (verifier b117); statement unchanged
 - 2026-11-18 b152: overlaps relation from own-benchmark-errors-flatter (created from the Reticle repo study); statement unchanged
 - 2026-11-18 b152: refined with the ReviewBench repo study; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20324): the same repository's same claim is already cited on this item: the ReviewBench post note already records the agent-dependent augmented-recall denominator; review-bench__ReviewBench line removed; statement unchanged

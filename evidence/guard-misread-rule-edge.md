@@ -8,8 +8,8 @@ A guard built by an outsider from a policy brief breached 2 of 340 episodes at e
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-01043.md: one policy test; the note says a tool-held ruling can be wrong silently
-- sources/repos/ricodoco__Governance-Agents.md: repo study, README.md: one brief, one brief writer, one episode author; the repair was made after the set was seen, so the clean rerun is diagnostic only
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules
 - 2026-11-18 b152: Sources line from the Governance-Agents repo study
+- 2026-11-18 f-b152: verifier b152 (log 20341): the same repository's same claim is already cited on this item: notes/items/arxiv-org-abs-2611-01043.md already sources the $475.00 result from this repository's paper; ricodoco__Governance-Agents line removed; statement unchanged

@@ -176,3 +176,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 f-b148: verifier b148 (log 19806): the earlier Machinist note's line already carries this same head-SHA review block, so one repository was counted twice; owainlewis__machinist line removed; statement unchanged
 - 2026-11-18 b158: StrictDoc second-pass line added; statement unchanged
 - 2026-11-18 b158: StrictDoc pass-order line added; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20348): a second study of one repository is not a second source (verifier precedent, f-b144); the idea already holds this repo's staged-tree hash check; rladr-org__reviewer-agent line removed; statement unchanged

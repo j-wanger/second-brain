@@ -176,3 +176,5 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-18 b155: stale-index-false-denial (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b158: StrictDoc Context.md line added; statement unchanged
 - 2026-11-18 b158: StrictDoc rewrite-audit line added; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20255): the same repository's same claim is already cited on this item: notes/items/gh-re-cinq-shift-log.md already records the conversation kept on its commit; the git-notes mechanism is now also the technique transcript-note-on-commit; re-cinq__shift-log line removed; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20396): the source's point is deriving from raw records instead of an agent maintaining one memory file, and it does not say the cards point back to their records; rsi-gear__gear line moved to derive-from-raw-not-prior-summaries; statement unchanged

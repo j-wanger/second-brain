@@ -9,8 +9,8 @@ Adding one owner's personal config (rules, skills, hooks) cost one harness 1.67x
 
 ## Sources
 - notes/items/harnesstax-github-io.md: harnesstax-replication, one model, 30 tasks x 3 runs; both success differences near the edge of their intervals
-- sources/repos/rbartoli__harnesstax-replication.md: README.md; the replication repo itself: same model, 30 tasks x 3 runs paired by task, geometric mean of per-task ratios; MCP servers left out, so the 1.35x is a floor
 
 ## History
 - 2026-11-16 b32: created from HarnessTax
 - 2026-11-18 b151: Sources line from the harnesstax-replication repo study; statement unchanged
+- 2026-11-18 f-b151: verifier b151 (log 20248): the harnesstax-github-io note line already sources this table from harnesstax-replication; rbartoli__harnesstax-replication line removed; statement unchanged

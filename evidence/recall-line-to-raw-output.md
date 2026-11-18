@@ -15,3 +15,4 @@ When a command fails, save its raw output to a store and append one line to the 
 - 2026-11-16 b14: created from rtk
 - 2026-11-18 b153: Sources line from the rtk repo study; statement unchanged
 - 2026-11-18 b158: Sources line from the Yuj repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20413): a second study of one repository is not a second source (verifier precedent, f-b144); the same tee and recall store is already cited; rtk-ai__rtk line removed; statement unchanged

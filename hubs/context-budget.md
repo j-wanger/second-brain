@@ -20,6 +20,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - instruction-position-in-long-prompt
 - keep-loaded-context-small
 - knowledge-moves-between-layers
+- learn-provider-limits-from-responses
 - learn-the-context-policy
 - measure-effective-context-length
 - one-fullness-measure-for-context-actions

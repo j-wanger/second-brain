@@ -349,3 +349,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b156: budget-recurring-skill-tokens-only (technique) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b156: transcript-skeleton-to-scratch-file (technique) attached from the Happy repo study; statement unchanged
 - 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20262): the same repository's same claim is already cited on this item: notes/items/gh-resharma-contextcov.md already records the per-segment model rewrite as an untested smaller form; reSHARMA__ContextCov line removed; statement unchanged

@@ -7,7 +7,7 @@ attached_to:
 Fingerprint each failure or warning fed back to an agent; when the same signature repeats (twice for one stop hook, three times in a row for one reviewer), stop the loop and report blocked instead of resending it.
 
 ## Sources
-- sources/repos/navels__neal.md: terminal block after 3 distinct blocking rounds (unmeasured)
+- sources/repos/navels__neal.md: one finding blocking 3 rounds is terminal (unmeasured)
 - sources/repos/nju-websoft__PairCoder.md: static-analysis fix loop stops on a repeated error; no blocked report
 - notes/items/gh-blader-taskmaster.md: proposed from the hook's dedupe; one continuation per failure signature, BLOCKED on a repeat (unmeasured)
 - notes/items/gh-nicobailon-pi-subagents.md: the watchdog declares a stalemate after three identical warnings in a row and ends the turn
@@ -28,3 +28,4 @@ Fingerprint each failure or warning fed back to an agent; when the same signatur
 - 2026-11-18 f-b143: Sources line from the neal repo study, moved from the dropped rival reopened-finding-blocks-run (verifier b143, log 19406); statement unchanged
 - 2026-11-18 f-b148: verifier b148 (log 19798): the TGen paper note already cites this same repeat-stop loop of the same main.py, so one repository was cited twice; osf__tgen-e3jy6 line removed; statement unchanged
 - 2026-11-18 f-fix-b147: verifier fix-b147 (log 20121): the moved neal line now carries 'distinct rounds' (not 'three times in a row'), the terminal block and the unmeasured hedge; the verifier's full wording (canonical id, file paths) overruns the 150-word cap and is held for an owner ruling; statement unchanged
+- 2026-11-18 f-fix-b151: verifier fix-b151 (log 20641): the shortened line read as a round cap; it now says one finding recurring across 3 blocking rounds is terminal, within the same word room; statement unchanged

@@ -152,3 +152,5 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b153: Implementations line from the rtk repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
 - 2026-11-18 b158: HANDBOOK.md paged-read line added; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20419): a second study of one repository is not a second source (verifier precedent, f-b144); the same awareness note is already held from notes/items/gh-rtk-ai-rtk.md (on derived-knowledge-checkable-against-origin, framed as the case to avoid); if this idea is its better home, move that entry rather than add a second, opposite-framed one; rtk-ai__rtk line removed; statement unchanged
+- 2026-11-18 f-b154: verifier b154 (log 20459): the Unrun section is the same 'could not run, with the reason' outcome as item 18's first half, already on grader-surfaces-uncertainty (which also holds the SPACE line that an agent review states its coverage gaps); one item, one outcome; saphan-ai__proven line removed; statement unchanged

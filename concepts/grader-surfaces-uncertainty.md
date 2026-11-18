@@ -78,8 +78,6 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/open-compass__AgentCompass.md: avg@k exists only when all k attempts are valid, and pass@k is 0 only once all k are valid and false (unmeasured)
 - sources/repos/perplexityai__SPACE.md: an agent review states its coverage gaps, marks itself Incomplete when a gap blocks it, and says no findings in the reviewed scope rather than that the code is safe (unmeasured)
 - sources/repos/proteus-evolve__Proteus.md: Proteus measurement rules: an undefined statistic raises an error or returns a named unavailable state, never a plausible zero; churn is not called quality (unmeasured)
-- sources/repos/reSHARMA__ContextCov.md: repo study: a check whose parser backend is broken is recorded as skipped, never run without input and reported passed
-- sources/repos/reticlehq__reticle.md: repo study: only yes passes and a check that cannot decide returns unknown with its reason; a cheaper change ships only with evidence that verdicts stay correct (unmeasured)
 - sources/repos/saphan-ai__proven.md: asked to critique a proof-carrying reviewer, all 11 agents of one fleet asked for 'could not run' as its own outcome with a reason (opinion survey, unmeasured)
 - sources/repos/surge-ai__handbook.md: runs ending in a provider or transport error are raised as trial exceptions so broken runs are not averaged into results (unmeasured)
 
@@ -245,3 +243,5 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-18 b155: infra-triage-agent-text-last (technique) and ceiling-overrun-scored-as-zero (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b156: candidate-crash-scores-zero (technique) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b158: HANDBOOK.md trial-exception line added; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20266): the same repository's same claim is already cited on this item: notes/items/gh-resharma-contextcov.md already records the broken-parser check reported skipped; reSHARMA__ContextCov line removed; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20296): the same repository's same claim is already cited on this item: notes/items/gh-reticlehq-reticle.md already records the yes/no/unknown verdicts; the cheaper-change rule is not about unsettled cases; reticlehq__reticle line removed; statement unchanged

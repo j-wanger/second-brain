@@ -8,8 +8,8 @@ A fine-tuned 1.5B flagger caught 95 of 96 judgment-only violations with 4 of 108
 
 ## Sources
 - notes/items/arxiv-org-abs-2611-01043.md: training code withheld; simulated requests
-- sources/repos/ricodoco__Governance-Agents.md: repo study, exp5/data/judgment_report.txt: guard alone caught 115/192, flagger alone 183/192, both 191/192; exact-rule breaches 0 with the guard against 12 without; each condition run once
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules
 - 2026-11-18 b152: Sources line from the Governance-Agents repo study
+- 2026-11-18 f-b152: verifier b152 (log 20337): the same repository's same claim is already cited on this item: notes/items/arxiv-org-abs-2611-01043.md, the paper whose code is this repository, already sources the same judgment-report result; ricodoco__Governance-Agents line removed; statement unchanged

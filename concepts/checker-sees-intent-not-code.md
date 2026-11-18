@@ -58,6 +58,7 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - sources/repos/kenn-io__agentsview.md: agentsview's testing skill tells agents never to compute expected values with the logic under test and to name the production change that should fail each test (unmeasured)
 - sources/repos/kucherenko__jscpd.md: a porting skill ports the tests before the code, since a port written before its tests can only be checked against the agent's reading of the source (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: a test-first skill makes the expected consequence an argument of the action call, fixed before the result is seen, then re-runs the same call unchanged, since an agent adjusts a later expectation to fit (unmeasured)
+- sources/repos/saphan-ai__proven.md: a shake-out checklist for a new coding-agent backend probes on purpose whether a test author makes an expected-failing test pass instead of leaving the failure (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the LLM-generated oracles paper as a child of independent-verifier; adds independence of information, not only of agent
@@ -143,3 +144,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-18 f-b131: huangd1999__AgentCoder line removed (verifier b131, log 18114): the same repository's blind test designer is already a Sources line on docstring-stub-for-test-designer, a technique on this idea, which was not in candidates_checked; the new Implementations line counts it twice
 - 2026-11-18 b149: conflict-certifier-varied-by-model and certifier-on-real-github-conflicts (evidence+) attached from the SpecGuard repo study; statement unchanged
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 f-b154: Implementations line from the proven repo study, moved from refine-to-green-overfits (verifier b154, log 20468); statement unchanged

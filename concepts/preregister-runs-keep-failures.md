@@ -53,11 +53,11 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/kenneth-ge__opencode-context-engineering.md: the tool-use eval retries infrastructure failures (exit code 2, API error text, exit under 5 s), but its rerun script also replaces model 'fail' rows with fresh runs and recomputes totals (the case to avoid)
 - sources/repos/narumiruna__pi-extensions.md: schema-valid output can still break a required-refusal oracle, so register the allowed outputs per case before running and never add allowed results after seeing responses (unmeasured)
 - sources/repos/rabbit0v0__Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests.md: README.md; failed generated tests are left out of adequacy averages, not scored zero, while an execution funnel counts compile and run successes and classifies failures by stage (unmeasured)
-- sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/CONTAMINATION_AUDIT.md; task defects are audited in a separate file that never changes a score, and every passing trial is swept by a model reward-hacking judge (unmeasured)
 - sources/repos/review-bench__ReviewBench.md: repo study: a benchmark run is all or nothing; one pull request that never succeeds fails the whole run rather than publishing a partial score (unmeasured)
 - sources/repos/sarkar-dipankar__grite-corpus.md: detector definitions are declared pre-registered before measurement, yet the code implements only half of them and one rule differs from its documented definition (the case to avoid; unmeasured)
 - sources/repos/scaleapi__SWE-bench_Pro-os.md: v1 grading scores a missing output file or an evaluation exception as unresolved, so infrastructure failures stay in the denominator (unmeasured)
 - sources/repos/shangliy__lineage-is-memory.md: hypotheses, thresholds and refutation rules written before each batch of runs, timestamped and only appended to; a failed test is reported in its own section (unmeasured)
+- sources/repos/scaleapi__SWE-bench_Pro-os.md: v1 grading silently scores a missing output file or an evaluation exception as unresolved, so infrastructure failures count as model failures instead of being kept as their own outcome (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -149,3 +149,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-18 b154: Implementations line from the grite-corpus repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the SWE-bench Pro repo study; statement unchanged
 - 2026-11-18 b155: refined with the lineage-is-memory repo study; statement unchanged
+- 2026-11-18 f-b151: verifier b151 (log 20219): the Ouroboros paper note line already holds this system's audit of the wins and keeping of failed attempts on this idea; razzant__ouroboros line removed; statement unchanged
+- 2026-11-18 f-b154: verifier b154 (log 20489): an ungraded run silently stored as a failure is a dropped outcome by another route, so the scaleapi__SWE-bench_Pro-os line is the case to avoid, not an instance; statement unchanged

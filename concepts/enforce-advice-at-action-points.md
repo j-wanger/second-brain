@@ -347,3 +347,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b156: wrong-writes-dominated-guarded-rollouts-passed-more, constraining-edit-beat-informing-edits and argument-guards-moved-single-tasks (evidence+) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b158: Dynamic Cheatsheet prompt-only-rules line added; statement unchanged
 - 2026-11-18 b158: dependency-cruiser check-invariant line added; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20260): the same repository's same claim is already cited on this item: the ContextCov paper (notes/items/arxiv-org-abs-2603-00822.md, in the +8 line) and the repo note's bound already hold this repository's compile-rules-into-checks instance; reSHARMA__ContextCov line removed; statement unchanged

@@ -41,6 +41,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - sources/repos/metauto-ai__HGM.md: the self-improvement diagnoser reads the hidden test patch and test results of the benchmark tasks the children are later scored on (the case to avoid; inherited from the DGM code)
 - sources/repos/proteus-evolve__Proteus.md: hidden evaluator scores never enter the agent's prompts but still drive outer-loop accept and reject (the case to avoid)
 - sources/repos/skillberry-ai__cap-evolve.md: docs/RESULTS.md reports 0.580 to 0.765 on 119 SWE-bench tasks with train equal to val and test, and itself marks the figures unconfirmed (the case to avoid)
+- sources/repos/searchsim-org__knowledge-triage-skill.md: a shipped memory-type classifier is scored only by cross-validation on its own training set while the skill claims it ties typing to live conversations, and the skill was not tested on live sessions (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -110,3 +111,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-18 b147: leak-check-on-harness-changes attached from the OpenQodex repo study; statement unchanged
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-18 f-b154: Implementations line from the knowledge-triage skill repo study, replacing the dropped finding memory-type-classifier-cv-on-own-data (verifier b154, log 20542); statement unchanged

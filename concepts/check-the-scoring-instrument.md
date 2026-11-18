@@ -64,9 +64,10 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/logic-star-ai__swt-bench.md: before grading an agent's patch, its top-level files (stale reproduction scripts) and its setup.py, pyproject.toml and requirements.txt edits are discarded, since they conflict with repeated evaluation (unmeasured)
 - sources/repos/patronus-ai__trail-benchmark.md: TRAIL's judge run records a trace that overflows the context window as an empty output rather than chunking it, so long traces count as misses (the case to avoid, read in code)
 - sources/repos/pixee__flat-compaction-attacks-oct-2027.md: experiment serializers reproduce the vulnerable upstream code exactly and must not be improved, and scoring is deterministic so metric changes re-apply to stored outputs without re-running (unmeasured)
-- sources/repos/qybaihe__mu.md: bench/harbor/README.md; without a plugin that stops the agent at its timeout, the benchmark runner let it keep editing files while they were graded; compared agents run at the same concurrency and time (unmeasured)
+- sources/repos/qybaihe__mu.md: bench/harbor/README.md; without a plugin that stops the agent at its timeout, the benchmark runner let it keep editing files while they were graded (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: the negative control scores the same transcript against a clean build as a false alarm, the noise floor is the observed spread within an arm, and fewer than two runs report inconclusive
 - sources/repos/safety-research__impossiblebench.md: a porting bug kept agents from modifying tests on one split regardless of the test-access setting, silently voiding that condition until a user reported it (the case to avoid)
+- sources/repos/scaleapi__lhaw.md: when the simulated user's model call fails every retry, it tells the agent to proceed with a reasonable default, so an infrastructure failure becomes a user answer inside the measured trial (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
@@ -296,3 +297,5 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b155: grep-navigation-left-no-read-footprint and oracle-method-beat-agents-on-own-metric (evidence+), refuse-thin-judge-calibration (technique) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b155: echo-agent-earned-verifier-credit (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged
 - 2026-11-18 b156: starved-eval-reported-confident-zero and simulated-user-quits-early-caps-score (evidence+) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 f-b151: verifier b151 (log 20195): the clause on running compared agents at the same concurrency and time is about fair comparison conditions, not a silently failing grader; dropped from the qybaihe__mu line; statement unchanged
+- 2026-11-18 f-b154: Implementations line from the LHAW repo study, replacing the dropped technique simulator-retries-fit-tool-timeout (verifier b154, log 20495); statement unchanged

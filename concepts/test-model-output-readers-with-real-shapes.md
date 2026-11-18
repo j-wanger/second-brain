@@ -19,6 +19,7 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - sources/repos/qodo-ai__qodo-cover.md: record_replay_manager.py stores real responses under source, test-file and prompt hashes, with a fuzzy match (threshold 95, first 1000 prompt characters) on a miss (unmeasured)
 - sources/repos/skillberry-ai__cap-evolve.md: optimizer code parsing tool returns assumed the original shape, so a candidate that changed it produced phantom defects (unmeasured)
 - sources/repos/slopus__happy.md: real captured fixtures, never hand-edited (unmeasured)
+- sources/repos/review-bench__ReviewBench.md: an agent contract says to cap findings and check the model's JSON reply parses before exiting; truncation lost one pull request (unmeasured)
 
 ## History
 - 2026-11-16 b42: created from the LLM-dependent harness testing paper as a child of answers-code-reads-go-through-typed-tools (adds: how to test the reading code, with contract-faithful fakes)
@@ -34,3 +35,4 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-18 b150: refined with the Qodo Cover repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
+- 2026-11-18 f-b152: Implementations line from the ReviewBench repo study (verifier b152 missed item, log 20327): the agent-contract advice to cap findings and check the model's JSON parses was folded into another line's quote and never stored; statement unchanged

@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b154, log 20475: stripping the agent's test-file edits before the hidden tests run is grader-owns-the-tests' first sentence, so this was a rival technique; the source is now a Sources line there"
 name: "Strip the agent's test-file edits for the test reward only"
 kind: technique
 attached_to:
@@ -11,3 +13,4 @@ Before running hidden tests on a refactoring, strip the agent's edits to known t
 
 ## History
 - 2026-11-18 b154: created from the SWE Atlas repo study
+- 2026-11-18 f-b154: dropped (verifier b154, log 20475: stripping the agent's test-file edits before the hidden tests run is grader-owns-the-tests' first sentence, so this was a rival technique; the source is now a Sources line there)

@@ -8,8 +8,9 @@ Test each mechanical verification shortcut on held-out real cases before keeping
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-17724.md: code comments in the released verifier
-- sources/repos/rsanayei__Sauron.md: code comments: artifact-existence routing agreed 23/23 with historical model verdicts and shipped; tool-argument routing disagreed on 2 of 18 and was reverted; agreement is against model verdicts, not human labels
+- sources/repos/rsanayei__Sauron.md: evidence_store.py code comments record each shortcut's held-out check and whether it shipped or was reverted
 
 ## History
 - 2026-11-16 b43: created from the Sauron evidence-first verifier paper
 - 2026-11-18 b153: Sources line from the Sauron repo study; statement unchanged
+- 2026-11-18 f-b153: verifier b153 (log 20386): the shortcuts' measured agreement moved off the rsanayei__Sauron Sources line into its own finding, held-out-shortcut-agreement-23-and-18, per the 2026-11-17 owner ruling; statement unchanged

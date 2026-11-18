@@ -9,7 +9,9 @@ Type-blind facility-location selection kept 0.9926 of constraints at ratio 0.5 b
 
 ## Sources
 - sources/repos/searchsim-org__cikm26-knowledge-triage.md: results/mars_baseline.json (n = 30) and results/strawman_safety_aware.json (n = 20); single runs; lexical constraint metric
+- conflicts with: type-aware-compaction-recall-by-ratio
 
 ## History
 - 2026-11-18 b154: created from the knowledge-triage repo study
 - 2026-11-18 b154: also attached to type-memory-by-distortion-tolerance as evidence-
+- 2026-11-18 f-b154: conflicts-with line (verifier b154, log 20537): its type-blind 0.9926 at ratio 0.5 conflicts with the 0.53 the paper gives for the best type-blind compactor at 50%; statement unchanged

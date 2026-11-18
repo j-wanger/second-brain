@@ -86,6 +86,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/sjarmak__codeprobe.md: a model reviewer must run each task's test script against both the oracle solution and an empty one and see the exit codes, since a script that always returns 0 is not evidence (unmeasured)
 - sources/repos/sourcefrog__cargo-mutants.md: coverage shows a line was reached, not checked; a test that checks a function's return value but not that its file was written lets the mutant returning Ok(()) survive (unmeasured)
 - sources/repos/sourcegraph__CodeScaleBench.md: before a task is published its verifier must score an empty answer at most 0.1, the golden answer at least 0.9 and a keyword-dump answer at most 0.5 (unmeasured)
+- sources/repos/saphan-ai__proven.md: a reviewer proves a 'this protection does not protect' finding by reverting or altering exactly one changed production line of the diff and showing which test notices; if none does, the green suite itself proves the finding (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -327,3 +328,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-18 b155: refined with the codeprobe repo study; null-golden-adversarial-triad-in-bands (evidence+) attached; statement unchanged
 - 2026-11-18 b157: refined with the cargo-mutants repo study; statement unchanged
 - 2026-11-18 b157: refined with the CodeScaleBench repo study; statement unchanged
+- 2026-11-18 f-b152: verifier b152 (log 20264): the same repository's same claim is already cited on this item: the +6 line already lists notes/items/gh-resharma-contextcov.md and the paper (checks validated only by not crashing; avoid); reSHARMA__ContextCov line removed; statement unchanged
+- 2026-11-18 f-b154: Implementations line from the proven repo study (verifier b154 missed item): mutating the diff's own lines to test whether the suite notices was not stored anywhere; statement unchanged

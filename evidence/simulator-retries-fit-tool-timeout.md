@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b154, log 20495: the default answer is not an approximate check erring toward its cheaper miss; it hides an infrastructure failure as a user reply inside the measured trial, now an Implementations line (case to avoid) on check-the-scoring-instrument"
 name: "Fit a simulated user's retries inside the tool timeout, then answer with a default"
 kind: technique
 attached_to:
@@ -11,3 +13,4 @@ Fit a simulated user's model call inside the 30s tool timeout with 3 attempts of
 
 ## History
 - 2026-11-18 b154: created from the LHAW repo study
+- 2026-11-18 f-b154: dropped (verifier b154, log 20495: the default answer is not an approximate check erring toward its cheaper miss; it hides an infrastructure failure as a user reply inside the measured trial, now an Implementations line (case to avoid) on check-the-scoring-instrument)
