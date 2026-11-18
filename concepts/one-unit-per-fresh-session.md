@@ -23,6 +23,8 @@ Applied to work longer than one context window: an outside list of small units w
 - sources/repos/anthropics__claude-quickstarts.md: an initializer session writes a 200-item feature list; each fresh coding session takes the next failing feature and may change only its passes field (unmeasured)
 - sources/repos/frankbria__ralph-claude-code.md: the loop prompt allows one task per loop and caps testing at about 20% of effort (unmeasured)
 - sources/repos/gastownhall__beads.md: the skill's test for a task note is whether a fresh instance could resume the work from the description alone; if not, add implementation details (unmeasured)
+- sources/repos/github__spec-kit.md: Spec Kit's docs blame long runs' lost plan and ignored tasks on a filling window; each run is scoped to a task range or phase, finished tasks are marked [X] in tasks.md and the next run resumes (unmeasured)
+- sources/repos/github__spec-kit.md: for a feature too large for one window, Spec Kit's docs escalate: cap tasks per run, then sub-agents, then both, then sub-specs with immutable IDs, recursing only as deep as needed (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -42,3 +44,5 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
 - 2026-11-17 b127: outside-waits-as-blocking-tasks (technique) attached from the beads repo study; statement unchanged
 - 2026-11-17 b127: fresh-triage-agent-per-tick (technique) attached from the Gas Town repo study; statement unchanged
+- 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
+- 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged

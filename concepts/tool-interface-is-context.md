@@ -66,6 +66,7 @@ Implementations
 - sources/repos/entireio__pgr.md: a code-search tool server is built on the claim that faster search is not enough; what matters is whether a result helps the model choose a better next action (unmeasured)
 - sources/repos/eous__turnstone-memory.md: an error about an unavailable model says why and suggests retrying only if retryable, never another model, since a model told to switch does so at once, often to a pricier one (unmeasured)
 - sources/repos/eslint__rewrite.md: a one-tool lint server drops schema field descriptions because one client errors on them, so path guidance (absolute, OS-native) moves into the tool description text (unmeasured)
+- sources/repos/github__gh-actions-lock.md: a lockfile tool's skill splits exit 1 (findings remain, report well-formed) from exit 2 (tool failed), keeps JSON on stdout, and tells the agent to act on each finding's remediation and doc URL, not its category name (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -133,3 +134,4 @@ Implementations
 - 2026-11-17 b123: Implementations line from the eslint rewrite repo study
 - 2026-11-17 b125: runnable-next-steps-in-output and surfaces-return-same-findings (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b127: forbid-copying-schema-descriptions (technique) attached from the Graphiti repo study; statement unchanged
+- 2026-11-17 b128: refined with the gh-actions-lock repo study; statement unchanged

@@ -8,6 +8,8 @@ Before the model audits an agent instruction file, plain code records its size a
 
 ## Sources
 - notes/items/gh-githubnext-gh-cao-issues-1578.md: the curator workflow's prefetch; its path checks gave false positives (see path-check-flags-all-false)
+- sources/repos/githubnext__gh-cao.md: the repo study: token estimate as bytes/4 against a size budget, backticked paths checked for existence, command conflicts across instruction files and lockfiles
 
 ## History
 - 2026-11-16 b36: created from the AGENTS.md curator issue
+- 2026-11-17 b128: Sources line from the Central Agentic Ops repo study

@@ -13,6 +13,7 @@ Erosion: give each function mass = cyclomatic complexity × √SLOC, and take th
 - notes/items/gh-godagoo-slopcheck-deslop.md: a TypeScript port (ts-morph); SLOC floored at 1; named callables only by default; the heaviest callables form the refactor worklist
 - sources/repos/SprocketLab__slop-code-bench.md: also per-checkpoint churn, lines added plus removed over prior total
 - sources/repos/gabeorlanski__scb-check.md: score.py
+- sources/repos/godagoo__slopcheck-deslop.md: repo study: src/metrics.ts mass and erosion definitions
 
 ## History
 - 2026-11-16 b11: created from Measuring Code Sloppiness
@@ -21,3 +22,4 @@ Erosion: give each function mass = cyclomatic complexity × √SLOC, and take th
 - 2026-11-16 b60: Sources line from slopcheck-deslop; statement unchanged
 - 2026-11-17 f-b105: Sources line for the per-checkpoint churn ratio, moved from passing-code-still-erodes (verifier b105, log 15097)
 - 2026-11-17 b126: Sources line added from the scb-check repo study
+- 2026-11-17 b128: Sources line from the slopcheck repo study

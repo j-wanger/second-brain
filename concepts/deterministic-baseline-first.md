@@ -72,6 +72,9 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/disler__claude-code-hooks-mastery.md: a meta-prompt generates plans in one fixed, vetted template so the output is known in advance and its sections can be checked by code (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: every model judge must state why a code check cannot verify its criterion, else move up the ladder (unmeasured)
 - bound: sources/repos/gastownhall__gastown.md: Gas Town's code only transports and dispatches; telling an agent composing a large artifact from one hung on a prompt is left to an agent, as code cannot (unmeasured)
+- sources/repos/github__gh-aw.md: deterministic steps and jobs collect and precompute data into files before the agent runs; the agent only reads the results and writes the insights (unmeasured)
+- sources/repos/github__spec-kit.md: Spec Kit's development process lets an agent pick which tests are relevant while the test commands run deterministically; repeatable checks and publishing stay with conventional automation (unmeasured)
+- sources/repos/githubnext__gh-cao.md: a workflow-smell catalogue names agentic overkill, where deterministic automation would be simpler and more predictable, and says to replace the agentic step with a script, action or query (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -265,3 +268,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-b120: verifier b120 (logs 16754, 16756): two claudeflow repo lines removed; the supervisor-merges-on-green design is already the technique supervisor-merges-green-agent-fixes-red here, and the backgrounded CI wait is an observed result, now the finding agent-backgrounded-ci-wait; statement unchanged
 - 2026-11-17 f-b122: verifier b122 (log 16946): hooks-mastery repo line removed; a model still writes the plan, so a fixed template is not code doing the step, and the 'checked by code' clause came from another item; statement unchanged
 - 2026-11-17 b127: refined; bound line from the Gas Town repo study; statement unchanged
+- 2026-11-17 b128: refined with the gh-aw repo study; statement unchanged
+- 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
+- 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged

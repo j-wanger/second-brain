@@ -23,6 +23,8 @@ A helper doing one narrow job for a main agent, such as returning the line range
 
 - sources/repos/Human-Agent-Society__reef.md: per-turn gates (risk check before a tool call, stuck checks, skill selection, keep-or-drop pruning of whole blocks) run on a cheap classifier-style model, not a chat model (unmeasured)
 - sources/repos/championswimmer__pi-context-prune.md: pi-context-prune's summarizer is a separate configurable model call, 1-3 bullets per tool call over results cut to 2000 characters; the README advises the smallest, fastest model on the plan (unmeasured)
+- sources/repos/githubnext__gh-cao.md: a token-optimizer prompt scores prompt sections for offloading to smaller-model sub-agents on independence, small-model adequacy, parallelism and size, recommending at most 3 and only when the gain is material (unmeasured)
+
 ## History
 - 2026-11-16 f-fix-b55: created (verifier fix-b55, log 8953): the f-b51 drop of small-model-helper-enough carried the store_gap 'no idea covers sizing the model per helper role', which makes the outcome new; the superpowers line moved here from cost-beside-accuracy (verifier b57, log 8728)
 - 2026-11-16 b63: small-model-labels-tool-calls (evidence+) attached from CABRA; statement unchanged
@@ -41,3 +43,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b95: refined, Implementations line from the Reef repo study
 - 2026-11-17 b118: refined with the pi-context-prune repo study; statement unchanged
+- 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged

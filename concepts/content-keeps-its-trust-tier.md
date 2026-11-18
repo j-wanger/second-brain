@@ -53,6 +53,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/eous__turnstone-memory.md: a reviewer brief lists as settled rulings only decisions the owner confirmed; the orchestrator's own calls go in a separate list marked open to challenge, since reviewers skip anything called a ruling (unmeasured)
 - sources/repos/eslint__rewrite.md: a lint tool server wraps its results in imperative lines to the model (display the full list first; ask before fixing unless the user asked), tool output speaking in the operator's voice (the case to avoid, unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: tool-using judges default to read the staged workspace and write only the verdict file, with Bash only on an OS-sandboxed runner, since judged artifacts are untrusted (unmeasured)
+- sources/repos/github__spec-kit.md: a bug-fix agent's prompt treats issue text, comments and fetched pages as untrusted data, never instructions, refuses loopback, private and cloud-metadata URLs and follows no redirects (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -106,3 +107,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b123: Implementations line from the eslint rewrite repo study
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
 - 2026-11-17 f-b122: verifier b122 (log 16968): fast-check line marked the case to avoid; repository text claiming to override the invoking user is the promotion the idea forbids; statement unchanged
+- 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
