@@ -8,6 +8,7 @@ hubs:
 relations:
   - {to: deliver-before-the-human-acts, type: overlaps, why: "shared: both time what reaches a person around when they act; differs: that one bounds the agent's latency, this one picks which events interrupt the owner"}
   - {to: remind-holder-of-stalled-work, type: overlaps, why: "shared: interrupt a person only when needed; differs: this one picks which of an unattended agent's events reach its own owner, that one which person a service reminds about stalled work"}
+  - {to: turn-end-is-not-work-end, type: overlaps, why: "shared: a finished turn does not mean finished work, so done waits for pending work; differs: this one picks which events reach the owner, that one keeps the session alive"}
 ---
 An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.
 
@@ -40,3 +41,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-17 b99: refined with the foreman repo study; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator report service; statement unchanged
 - 2026-11-17 f-b115: agent-deck supervisor tier line moved here from tier-turns-before-waking (verifier b115); statement unchanged
+- 2026-11-17 f-b121: overlaps relation to turn-end-is-not-work-end (verifier b121, log 16854); statement unchanged

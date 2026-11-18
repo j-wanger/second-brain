@@ -41,10 +41,8 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/GitGuardian__ggshield.md: on a blocked prompt the hook asks the agent to suppress the original prompt, which it would otherwise append to the block message, and censors matches in messages (unmeasured)
 - sources/repos/anthropics__claude-code-action.md: everything the agent posts to a public surface (comments, error details, turn logs) passes through vendor-agnostic credential redaction (unmeasured)
 - sources/repos/betterleaks__betterleaks.md: a secret scanner's model check sends the provider only an obfuscated candidate; context and paths stay in local filters (unmeasured)
-- sources/repos/cyrusagents__cyrus.md: the changelog says subprocess credentials are scrubbed, but the session code overlays the full parent environment with the scrub flag off (the case to avoid, unmeasured)
 - sources/repos/e2b-dev__E2B.md: a shipped agent skill says never print secret values, read only the needed variables, and never source .env as shell code or take keys from redacted JSON (unmeasured)
 - sources/repos/e2b-dev__E2B.md: SDK network rules hold placeholder strings that the egress proxy swaps for a freshly minted named token per request, as in credentials-held-by-proxy; an unregistered name throws client-side (unmeasured)
-- sources/repos/earendil-works__gondolin.md: the guest sees only random placeholders; the host swaps real values into outbound headers, decoding Basic auth, only for each secret's allowed hosts (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -108,3 +106,5 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b122: second E2B line (proxy-swapped placeholders); credentials-held-by-proxy is at its word cap; statement unchanged
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
 - 2026-11-17 m-b119: merge repair: the stale +3 count line removed; the +4 line with the Heal entry from b48 and f-b48 stays; statement unchanged
+- 2026-11-17 f-b121: verifier b121 (log 16851): Cyrus env-scrub line moved to agent-inherits-ambient-capabilities; credentials inherited through the environment are ambient capability, not a value in context; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16978): Gondolin repo line removed; the idea already holds Gondolin's placeholder swap from the earlier note; statement unchanged

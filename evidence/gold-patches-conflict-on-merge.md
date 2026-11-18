@@ -1,5 +1,6 @@
 ---
 name: Correct patches for features from one change conflicted
+status: dropped
 kind: finding
 attached_to:
   - {to: parallel-tasks-collide-in-shared-files, as: evidence+}
@@ -11,3 +12,4 @@ Gold patches for two features carved from one pull request conflicted under plai
 
 ## History
 - 2026-11-17 b120: created from the CooperBench repo study
+- 2026-11-17 f-b120: dropped (verifier b120, log 16813: the pairs were chosen from one pull request to edit the same files, so the 76.5% says nothing about how often separate tasks collide)

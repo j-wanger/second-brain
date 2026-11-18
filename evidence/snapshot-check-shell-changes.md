@@ -2,7 +2,7 @@
 name: Check shell changes after the fact against a snapshot
 kind: technique
 attached_to:
-  - {to: guard-the-boundary-out-of-reach, as: technique}
+  - {to: flag-unrequested-changes, as: technique}
 ---
 A shell command cannot be asked about first: store every file differing from HEAD before it runs, find every file it changed after, check each like an edit, and tell the agent to undo or ask the user.
 
@@ -11,3 +11,4 @@ A shell command cannot be asked about first: store every file differing from HEA
 
 ## History
 - 2026-11-17 b119: created from the codemyrules repo study
+- 2026-11-17 f-b119: verifier b119 (log 16662): moved from guard-the-boundary-out-of-reach (whose check runs before the action) to flag-unrequested-changes (finding the files a command actually changed); the pre-edit ask part is guard-check-config-edits

@@ -49,6 +49,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/avtak__divan.md: agent memory is treated as an impression that never outranks a file in git, so the runtime's automatic memory is switched off (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage authors skills once in .agents/skills; a dev-shell hook generates the Claude-specific tree as links to them (unmeasured)
 - sources/repos/daaain__claude-code-log.md: an agent skill tells the agent to prefer the tool's own introspection output over any written summary, including the skill itself, since that output is always current (unmeasured)
+- sources/repos/daaain__claude-code-log.md: CLAUDE.md states that code outranks the agent-facing architecture docs (if they disagree, the doc is wrong) and asks for the doc update in the same commit (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -130,3 +131,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b120: task-store-mirrored-read-only (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-f-b78 Harbor line removed; the version saying one adapter keeps native ids stays; statement unchanged
+- 2026-11-17 f-b121: claude-code-log line moved here from state-precedence-between-instruction-files (verifier b121, log 16874); statement unchanged

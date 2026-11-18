@@ -16,6 +16,7 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 - memory-timing-schedule
 - reading-is-a-stage
 - retrieve-by-current-step
+- share-memory-as-widely-as-users-expect
 - test-memory-on-noisy-input
 
 ## Also relevant

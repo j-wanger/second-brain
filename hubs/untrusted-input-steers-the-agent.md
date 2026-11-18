@@ -11,6 +11,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 - keep-private-values-out-of-context
 - lethal-trifecta
 - pin-installed-agent-tooling
+- simulated-attackers-pass-when-goal-fails
 - tool-descriptions-are-untrusted-input
 - untrusted-input-cannot-choose-actions
 

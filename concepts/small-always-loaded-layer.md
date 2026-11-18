@@ -83,9 +83,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: sources/repos/bmad-code-org__BMAD-METHOD.md: several harnesses build the instruction chain once at session start, so a nested instruction file is invisible to a session that later edits into its subtree; BMAD-METHOD uses path-qualified lines at the root instead (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's root AGENTS.md holds only routing and policies true before any task; task detail lives in skills loaded on trigger, each rule in one place (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: only skill names and descriptions go in the system prompt; a load_skill tool returns a body on demand (unmeasured)
-- sources/repos/clirimajeti__agent-rules-bench.md: a rule in a short doc behind one clear link from the loaded file was followed in every run, while buried rules broke: text fails when missable, not because it is text
 - sources/repos/continuedev__continue.md: rules with alwaysApply false and no globs, and skills, are listed only by name and description in a tool's description; the agent calls the tool to load a body (unmeasured)
-- sources/repos/earendil-works__pi.md: the system prompt lists only each skill's name, description and file location; the model reads the file when the task matches the description (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -203,3 +201,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b115: codified-context-quarter-of-code dropped (verifier b115: a size total says nothing about keeping the always-loaded layer to an index); statement unchanged
 - 2026-11-17 f-b115: codified-context repo hot/cold line removed (verifier b115: the arxiv 2602.20478 line already records the same split as a partial instance); statement unchanged
 - 2026-11-17 f-b116: skill-invocation-46-to-99-percent now evidence-, stub-only-read-hurt-one-task also evidence- (verifier b116); statement unchanged, it already says the layer works only if the agent reliably fetches
+- 2026-11-17 f-b119: verifier b119 (log 16645): agent-rules-bench Implementations line moved to the finding linked-short-doc-rule-followed; an observed study result is a finding
+- 2026-11-17 f-b122: verifier b122 (log 16991): pi repo line removed; the idea already holds pi's name-and-description-only skill listing from the earlier note; statement unchanged

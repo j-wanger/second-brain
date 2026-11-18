@@ -74,8 +74,6 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/archiki__UTGenDebug.md: the evaluation script scores generated tests on attack rate (the input breaks the buggy code), output accuracy (the expected output is right) and their intersection (unmeasured in the repo)
 - sources/repos/abundant-ai__swe-marathon.md: a task is accepted only if the oracle scores 1.0 and a no-op agent 0.0 through the real verifier; a model judge only if several different models always agree (the case to avoid, unmeasured)
 - sources/repos/bugyal__skeptic.md: skeptic's decisions note that a filter added to cut a probe's false positives can silence true signal, so each filter gets a test naming the specific signal it must not eat (unmeasured)
-- sources/repos/egnaro9__evalmut.md: each grader is tested with defects it must reject and equivalent outputs it must still pass, since a check that false-positives gets loosened until it misses (unmeasured)
-- sources/repos/benchflow-ai__skillsbench.md: a task whose answer comes from a live source must name a cutoff date, bundle a snapshot or use immutable IDs, or the checker fails an agent that correctly finds newer information (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -297,3 +295,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b116: spec-only-tests-two-models moved to independent-verifier (verifier b116); raw-verifier-gate-blocked-correct-programs dropped as a duplicate of harness-defect-and-raw-test-gate; statement unchanged
 - 2026-11-17 f-b116: SkillsBench time-anchor line added (verifier b116 missed item, raised twice); statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-fix-b51 claude-code-guardrails line removed; the case-to-avoid version stays; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 17003): evalmut repo line removed; the earlier evalmut note is already an instance on this idea (b27, in its more-like-these line); statement unchanged
+- 2026-11-17 f-fix-b119: verifier fix-b119 (log 17054): SkillsBench time-anchor line moved to the new idea pin-live-answers-in-time; it is a task-instruction fix, not scoring a checker on a panel; statement unchanged

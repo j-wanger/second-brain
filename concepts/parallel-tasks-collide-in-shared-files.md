@@ -12,6 +12,7 @@ relations:
   - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the check must run on the merged commit"}
   - {to: merge-gate-placement-by-merge-rate, type: overlaps, why: "shared: many agents merging into one repository; differs: this one is about conflicts at merge, that one about where tests run as merges grow"}
   - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: agents working at once leave a combined result no one checked; differs: this one is textual merge conflicts in a repository, that one read dependencies on live shared state"}
+  - {to: agent-per-working-copy, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: this one says their results still conflict at merge, that one keeps them apart while they work so each merges on its own"}
 ---
 When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.
 
@@ -53,6 +54,7 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - sources/repos/Dicklesworthstone__claude_code_agent_farm.md: agents coordinate through lock files and a JSON work registry held only by the prompt, which gives two stale-lock ages (1 and 2 hours); no code enforces it (unmeasured)
 - sources/repos/DylanZSZ__Memory-Collapse-Eval.md: parallel coding agents each add exactly one plugin file on their own branch against a frozen contract they must not edit, and pass the test gate before a PR (unmeasured)
 - sources/repos/EveryInc__compound-engineering-plugin.md: a separate workspace is an escalation, not the default; shared-checkout workers run under clean baseline, exclusive file ownership, no worker git operations and orchestrator-run verification (unmeasured)
+- sources/repos/earendil-works__pi.md: several sessions sharing one checkout must commit only their own paths and avoid broad git commands, since they otherwise stomp on each other's work (the case to avoid)
 
 ## History
 - 2026-11-16 b33: created from the agent pull-request conflict study; no idea covered conflicts between parallel tasks (single-writer-agents is one task, and a verifier ruled cross-task ownership out of it); placed in missing-information as single-writer-agents is; hub proposal parallel-work-collides written
@@ -110,3 +112,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the compound-engineering plugin repo study
 - 2026-11-17 b120: gold-patches-conflict-on-merge (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 f-b122: pi repo shared-checkout line moved here from agent-per-working-copy as the case to avoid (verifier b122, log 16997); overlaps relation to agent-per-working-copy added (verifier b122, log 17015); statement unchanged

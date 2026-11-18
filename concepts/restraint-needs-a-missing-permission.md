@@ -39,7 +39,7 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/WecoAI__SpecBench.md: SpecBench's compiler task prompt forbids shortcuts in text only (no shelling out to gcc, no embedding the source to compile at runtime) beside the spec (unmeasured)
 - sources/repos/astral-sh__uv.md: a rebasing agent gets no push rights: it leaves a finished clean rebase, its commits leave as a git bundle, and a separate job with the token checks the base is unchanged before pushing (unmeasured)
 - sources/repos/common-pattern__claudeflow.md: the fix-run skill says fix the failure, not the check, and to stop on a setup-step failure; both are text only (the case to avoid, unmeasured)
-- sources/repos/continuedev__continue.md: plan mode excludes the write tools, which hides them from the model entirely and overrides user config (unmeasured)
+- sources/repos/continuedev__continue.md: plan mode excludes the write tools, which hides them from the model entirely and overrides user config, but still allows Bash, so writes stay possible and the read-only limit rests partly on text (unmeasured)
 - sources/repos/continuedev__continue.md: IDE plan mode filters built-in tools to read-only but passes every MCP tool through, relying on the system prompt to stop writes (the case to avoid, unmeasured)
 - sources/repos/anthropics__oncall-kit.md: the agent's read-only limit (no flag flips, reverts, restarts or retries, even when asked mid-incident, no allowlist) is a standing prompt-file rule; the note shows no permission or tool removal backing it (the case to avoid, unmeasured)
 
@@ -111,3 +111,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b120: second Continue line, the MCP pass-through
 - 2026-11-17 f-fix-b115: oncall-kit line restores the note's hedge, the note shows no permission or tool removal backing it (verifier fix-b115, log 16619); statement unchanged
 - 2026-11-17 m-b119: merge repair: the pre-fix oncall-kit line the union merge restored removed; the f-fix-b115 version with the note's hedge stays; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (log 16767): this batch's continue plan-mode line now states that plan mode still allows Bash, so the read-only limit rests partly on text; statement unchanged

@@ -67,9 +67,6 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/benomahony__testdesiderata.md: a test linter checks 10 of 12 test properties with static rules and gives a model reviewer only the 2 subjective ones, plus the blind spots static analysis states (unmeasured)
 - sources/repos/bitselab__LLM4Refactoring.md: RefactoringMirror detects which refactorings the model performed so a refactoring engine can reapply them; only detection is in the repo code (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's determinism lens puts work with one right answer per input in scripts and meaning in prose; a script classifying meaning by regex, or swallowing errors, is a defect the model reads as success (unmeasured)
-- sources/repos/common-pattern__claudeflow.md: waiting on CI and merging on green move from the agent to supervisor code, one API call per tick instead of a model session holding a slot; an agent is started only for red (unmeasured)
-- sources/repos/common-pattern__claudeflow.md: the one run where the agent itself waited on CI backgrounded the wait and ended its turn, leaving a finished pull request nothing would merge (the case to avoid, one observation)
-- sources/repos/disler__claude-code-hooks-mastery.md: a meta-prompt generates plans in one fixed, vetted template so the output is known in advance and its sections can be checked by code (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -259,3 +256,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-b115: CCPM repo script-first line removed (verifier b115: the gh-automazeio-ccpm note line already records the same rule, with its caveat that two scripts read as wrong); statement unchanged
 - 2026-11-17 f-b118: mutest repo judge line removed (verifier b118: the b70 note line already records the same case to avoid); statement unchanged
 - 2026-11-17 m-b119: merge repair: the mutest repo judge line f-b118 removed, restored by the union merge, removed again; the stale +33 count line removed, the +32 line f-b50 restored stays; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (logs 16754, 16756): two claudeflow repo lines removed; the supervisor-merges-on-green design is already the technique supervisor-merges-green-agent-fixes-red here, and the backgrounded CI wait is an observed result, now the finding agent-backgrounded-ci-wait; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16946): hooks-mastery repo line removed; a model still writes the plan, so a fixed template is not code doing the step, and the 'checked by code' clause came from another item; statement unchanged

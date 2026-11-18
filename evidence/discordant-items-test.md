@@ -23,7 +23,6 @@ For two systems scored on the same items, test only the discordant items (one ri
 - notes/items/aclanthology-org-p18-1128.md: Dror et al. 2018 list McNemar for paired 2x2 outcomes; the note infers its exact form on few discordant cells is the binomial sign test (not stated by the paper)
 - notes/items/arxiv-org-abs-2606-15689.md: the note's habit for comparing reviewer models: replay real past changes with known findings and run an exact sign test on the items where the models disagree
 - sources/repos/Adkid-Zephyr__resolution-audit.md: p11 sizing rule, separation needs d >= 1.96*sqrt(m) on m discordant items
-- sources/repos/cryer__agent-eval.md: cli.py counts flips each way between baseline and candidate per case, runs exact McNemar beside a paired bootstrap interval, and exits 2 to block on a significant drop; unmeasured
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
@@ -45,3 +44,4 @@ For two systems scored on the same items, test only the discordant items (one ri
 - 2026-11-17 b82: Sources line from the LLM code review bake-off
 - 2026-11-17 b86: Sources line from the resolution-audit repo
 - 2026-11-17 b120: Sources line from the agent-eval repo study; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (log 16819): agent-eval repo Sources line removed; notes/items/gh-cryer-agent-eval.md already cites the same McNemar merge gate

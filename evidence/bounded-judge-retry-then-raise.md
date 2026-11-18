@@ -8,8 +8,8 @@ Parse a model verdict strictly (last non-empty line, only the allowed answers); 
 
 ## Sources
 - notes/items/arxiv-org-abs-2608-11242.md: probe parser accepts only A or B; judge retries three times, then raises
-- sources/repos/da-123-snake__Mutantion-Generation-Study.md: function.py retries a mutant-generation call up to 3 times, but its failure counter needs 5 failures, so exhausted retries are silently uncounted (the case to avoid)
 
 ## History
 - 2026-11-16 b42: created from the side-constraint compaction paper
 - 2026-11-17 b121: Sources line from the mutant-generation study repo
+- 2026-11-17 f-b121: verifier b121 (log 16865): mutant-generation study Sources line removed; its loose parse that never raises contradicts this technique; moved to grader-surfaces-uncertainty as the case to avoid

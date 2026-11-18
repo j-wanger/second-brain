@@ -21,6 +21,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - error-analysis-before-evaluators
 - failures-correlate-across-models
 - few-visible-examples-for-builders
+- fit-on-training-items-only
 - flag-unrequested-changes
 - freeze-memory-before-scoring
 - generated-instances-stay-distinct
@@ -85,6 +86,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - regularize-search-moves
 - required-set-from-pinned-source
 - rescore-earlier-tasks-after-evolving
+- simulated-attackers-pass-when-goal-fails
 - subset-stratified-by-past-outcome
 
 ## History

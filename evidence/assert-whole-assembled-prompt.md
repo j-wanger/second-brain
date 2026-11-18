@@ -1,5 +1,6 @@
 ---
 name: Assert the whole assembled prompt in tests
+status: dropped
 kind: technique
 attached_to:
   - {to: record-harness-version, as: technique}
@@ -11,3 +12,4 @@ Prompt-assembly tests assert the entire assembled system and user prompt, never 
 
 ## History
 - 2026-11-17 b121: created from the Cyrus repo study
+- 2026-11-17 f-b121: dropped, folded into the new idea assert-the-whole-assembled-prompt as its Implementations line (verifier b121, log 16850)

@@ -9,9 +9,9 @@ Leading models scored about 25% when two agents split overlapping features, abou
 ## Sources
 - notes/items/arxiv-org-abs-2601-13295.md: CooperBench sections 4-6, 652 tasks; the gap was largest at middle difficulty; the agent-count sweep used 46 tasks only
 - notes/items/gh-cooperbench-cooperbench.md: the repo README restates the headline: two cooperating agents score about half of one agent on the same workload
-- sources/repos/cooperbench__CooperBench.md: the deeper repo study: README restates about 25% for two cooperating agents, roughly half of one agent on both tasks; sample and setup not stated in the repo
 
 ## History
 - 2026-11-16 b13: created from CooperBench
 - 2026-11-16 b27: Sources line from the CooperBench repo
 - 2026-11-17 b120: Sources line from the CooperBench repo study; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (log 16784): CooperBench repo Sources line removed; notes/items/gh-cooperbench-cooperbench.md already cites the same README headline

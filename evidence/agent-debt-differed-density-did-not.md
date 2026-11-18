@@ -1,5 +1,6 @@
 ---
 name: Agents differed in technical debt, not in issue density
+status: dropped
 kind: finding
 attached_to:
   - {to: passing-code-still-erodes, as: evidence+}
@@ -11,3 +12,4 @@ Across 189 merged agent fix PRs that introduced static issues, issue density per
 
 ## History
 - 2026-11-17 b120: created from the MSR Mining 2026 replication repo
+- 2026-11-17 f-b120: dropped (verifier b120, log 16841: the density half is already merged-agent-fixes-add-static-issues from the same study, and agents differing in debt says nothing about passing code eroding)

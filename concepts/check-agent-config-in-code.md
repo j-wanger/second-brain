@@ -22,7 +22,6 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - sources/repos/anthropics__claude-agent-sdk-python.md: a script fails the build when a workflow job that calls the agent lacks auto permission mode, the egress firewall or the bar on publishing credentials (unmeasured)
 - bound: sources/repos/anthropics__claude-code-action.md: the hardening check reads only jobs that run the action or name its federation rule, so it cannot see a job calling the model another way
 - sources/repos/codeintegrity-ai__mutahunter.md: the system prompt tells the model to read a provided syntax tree, but the engine never passes one, so the model gets none (the case to avoid, unmeasured)
-- sources/repos/dripston__seatbelt.md: a pre-tool hook registered for the tool name Bash never ran where the host routed shell calls to a tool named PowerShell; found by live end-to-end checks, not unit tests (unmeasured)
 
 ## History
 - 2026-11-16 f-b47: created (verifier b47, log 6950): the b47 store_gap said no idea states it, which makes it new, not an attach to guard-the-boundary-out-of-reach; near-miss-config-key-check moved here; placed under agent-oversteps-its-limits as closest (an unwired guard leaves a limit unheld); no hub names broken configuration
@@ -46,3 +45,4 @@ A malformed agent configuration, such as a misspelt hook event or key, or a hook
 - 2026-11-17 b113: bound line from the claude-code-action repository; statement unchanged
 - 2026-11-17 b119: refined with the Mutahunter repo; statement unchanged
 - 2026-11-17 b122: refined with the seatbelt repo note; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16963): seatbelt line removed; a well-formed hook that never ran belongs on check-a-setting-by-its-effect, which is full; held for an owner ruling; statement unchanged

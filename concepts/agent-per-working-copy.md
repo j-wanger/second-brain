@@ -13,7 +13,7 @@ Give each agent working in parallel a small subtask in its own working copy and 
 
 ## Implementations
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: one agent per small subtask, each in a copy-on-write worktree on its own branch, on the claim that a long list of expectations invites drift (unmeasured)
-- sources/repos/earendil-works__pi.md: several sessions sharing one checkout must commit only their own paths and avoid broad git commands, since they otherwise stomp on each other's work (the case to avoid)
 
 ## History
 - 2026-11-17 b122: created from the pi-cowboy repo note, with the pi repo note's shared-checkout rule as the case to avoid
+- 2026-11-17 f-b122: verifier b122 (logs 16997, 17015): outcome is partial of parallel-tasks-collide-in-shared-files (reciprocal overlaps relation added there); pi shared-checkout line moved there as the case to avoid; statement unchanged

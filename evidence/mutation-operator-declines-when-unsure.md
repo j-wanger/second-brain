@@ -8,8 +8,8 @@ Each operator that mutates a passing output declines when it cannot prove the mu
 
 ## Sources
 - notes/items/gh-egnaro9-evalmut.md: evalmut/operator.py and operators.py, 25 operators; one author, 4 stars
-- sources/repos/egnaro9__evalmut.md: the paper frames it as giving up mutant complexity for provability; a hole is inferred only from an output proven wrong that the grader passed
 
 ## History
 - 2026-11-16 b27: created from evalmut
 - 2026-11-17 b122: Sources line from the evalmut repo note
+- 2026-11-17 f-b122: verifier b122 (log 17002): evalmut repo Sources line removed; the earlier evalmut line already cites operator.py and operators.py for this technique

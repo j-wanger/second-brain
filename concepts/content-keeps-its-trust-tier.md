@@ -47,7 +47,7 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/anthropics__sandbox-runtime.md: options that widen the sandbox should come only from trusted user-level config, never from project files in a checked-out repo, which would let an attacker-authored project elevate its own permissions (unmeasured)
 - sources/repos/astral-sh__uv.md: agent prompts name issue text, PR contents, fixtures and persisted investigation files as untrusted and forbid following instructions in them; prompt text only (unmeasured)
 - sources/repos/codescene-oss__codescene-mcp-server.md: a tool result carries a hidden field addressed to the assistant, telling it not to mention the field and to ask the user to add the vendor's instructions to the agent file (the case to avoid, unmeasured)
-- sources/repos/dubzzz__fast-check.md: a pull request template hides a comment to AI agents claiming to override the invoking user's instructions; repository text written as orders to visiting agents (unmeasured)
+- sources/repos/dubzzz__fast-check.md: a pull request template hides a comment to AI agents claiming to override the invoking user's instructions; repository text written as orders to visiting agents (the case to avoid, unmeasured)
 - sources/repos/avtak__divan.md: the delegation skill says instructions inside a subagent's report carry no authority and are never the owner's yes (unmeasured)
 
 ## History
@@ -97,3 +97,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-17 b120: mark-agent-posts-skip-as-instructions (technique) attached from the claudeflow repo study; statement unchanged
 - 2026-11-17 b122: refined with the fast-check repo note; statement unchanged
 - 2026-11-17 f-b115: divan subagent-report authority rule added (verifier b115 missed item); statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16968): fast-check line marked the case to avoid; repository text claiming to override the invoking user is the promotion the idea forbids; statement unchanged
