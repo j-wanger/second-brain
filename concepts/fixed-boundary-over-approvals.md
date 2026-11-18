@@ -56,7 +56,6 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - bound: sources/repos/ChromeDevTools__chrome-devtools-mcp.md: a flag disables every entry point for caller-provided JavaScript, yet the docs say it is not a sandbox, since page scripts and scripts triggered by clicks still run (unmeasured)
 - sources/repos/DreamFallenFlowers__OpenRQGM.md: evolved agent code runs in a container with no network, a read-only root, 256m memory, 0.5 CPU, 64 pids, all capabilities dropped and a non-root user (unmeasured)
 - sources/repos/Balanov__uncut.md: uncut's README says workspace checks on file tools do not constrain what a shell command can reach, and defers untrusted tasks to a disposable container (unmeasured)
-- sources/repos/NovaSky-AI__SkyThought.md: SkyThought runs model-generated code under a reliability guard that nulls os.kill and os.system, and its docstring says it is not a security sandbox (unmeasured)
 - sources/repos/ShengranHu__ADAS.md: model-written agent code runs through a bare exec in the host, with only a README warning and no sandbox (the case to avoid)
 - bound: sources/repos/NovaSky-AI__SkyThought.md: SkyThought runs model-generated code under a reliability guard that nulls os.kill and os.system, and its docstring says it is not a security sandbox (unmeasured)
 - sources/repos/anthropics__claude-code-action.md: by default the agent commits to a branch and returns a link, and the user creates the pull request (unmeasured)
@@ -152,3 +151,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-17 b113: refined with the claude-quickstarts repository; statement unchanged
 - 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
+- 2026-11-17 m-b111: unmarked earlier copy of the SkyThought line removed; f-b100 marked it bound (verifier b100, log 14479), and a parallel-lane merge restored the old line beside the new one; statement unchanged

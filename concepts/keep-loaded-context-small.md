@@ -37,7 +37,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - notes/items/anthropic-com-engineering-claude-code-best-practices.md: write into the instructions file only what fails two questions: could the agent find it by reading the code, and would it actually look? (vendor judgement, unmeasured)
 - notes/items/anthropic-com-engineering-effective-context-engineering-for-ai-agents.md: treats context as a finite attention budget because recall worsens as tokens grow, and aims for the smallest set of high-signal tokens (guidance, no evaluation of its own)
 - bound: notes/items/arxiv-org-abs-2510-05381.md: on strong closed models pure length cost little accuracy, so cutting rule text for length alone buys little; the bigger loss after compaction is dropped text (inferred)
-- notes/items/gh-the-pr-agent-pr-agent.md: PR-Agent extends each diff hunk upward to the enclosing function or class signature from the hunk header, at most 10 extra lines, with no parser (unmeasured)
 - bound: notes/items/arxiv-org-abs-2606-15828.md: cutting rules flagged as already lint-enforced without reading the repo's linter config can remove useful rules no tool enforces (inferred, unmeasured)
 - notes/items/arxiv-org-abs-2607-01456.md: some advice rules pull against each other (Context Bloat against Missing Example), so a linter flagging both sides pushes files longer (unmeasured)
 - notes/items/gh-championswimmer-pi-context-prune.md: each rewrite of earlier context busts the provider prefix cache, so when to prune matters as much as how; a context change is charged its cache misses, not only its tokens (unmeasured)
@@ -71,7 +70,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: entries past the memory index's read limit are silently dropped at load, so the write path warns the agent and asks it to compact below a target size (unmeasured)
 - sources/repos/QoderAI__better-harness.md: an instruction-file review treats every line as context cost, healthy at 80 lines or fewer, a finding at 200 or more, with commands and risk rules early (unmeasured)
 - sources/repos/SleepyWithoutCoffee__CATJudge.md: every tool result carries a fresh screenshot, and an option strips all but the latest image from history after each turn (unmeasured)
-- sources/repos/The-PR-Agent__pr-agent.md: PR-Agent's docs say excess context buries the changed lines and quality degrades as context grows, so extra lines are chosen per hunk rather than maximised (unmeasured)
 - sources/repos/aerovato__operator-memory.md: Codex loads only skill metadata until a skill is selected, within 2% of the context window or 8,000 characters, and stops combined AGENTS.md text at 32 KiB (documented, unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: a harness spec warns against putting long-term memory in system rules, since it bloats the context on every load (unmeasured)
 - sources/repos/agentskills__agentskills.md: put in a skill only what the agent would get wrong without it, chiefly a gotchas list of environment facts that defy reasonable assumptions; overly comprehensive skills can hurt (unmeasured)
@@ -252,3 +250,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b111: refined with the OpenEvolve repo study; statement unchanged
 - 2026-11-17 b113: refined with the Claude Agent SDK repository; statement unchanged
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
+- 2026-11-17 m-b111: gh-the-pr-agent-pr-agent line removed again: f-fix-b55 removed (verifier fix-b55, log 8998) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 m-b111: The-PR-Agent__pr-agent line removed again: f-b106 removed (verifier b106, log 15172) it, and a parallel-lane merge brought it back; statement unchanged

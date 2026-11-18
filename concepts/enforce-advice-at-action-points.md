@@ -90,7 +90,6 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/NVIDIA__OpenShell.md: a gh wrapper in the agent sandbox enforces the prompt's posting rules: one disposition per PR head SHA, head SHA and payload version in the body, no public post of a reviewer sub-agent failure (unmeasured)
 - sources/repos/QoderAI__better-harness.md: a harness audit counts instruction files only as context entrypoints and judges strength by whether they connect to executable, mechanically enforced feedback (unmeasured)
 - sources/repos/ace-agent__ace.md: ACE's 80000-token playbook budget is only text in the curator prompt; no code measures or enforces it (the case to avoid, unmeasured)
-- sources/repos/aerovato__operator-memory.md: fixed behavioural tenets sit after all memory files and before warnings, so they are closest to the first user turn (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: at the end of each turn a hook sends the diff to a model security review and feeds high-severity findings back, capped at 3 firings per loop (unmeasured)
 - sources/repos/aaif-goose__goose.md: goal mode re-presents the stated goal as a check when the agent tries to end its turn, asking once whether it is fully met; the check is the agent's own (unmeasured)
 
@@ -295,3 +294,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 f-b109: tellonce streak-bypass line removed (verifier b109, log 15494): the earlier tellonce note's line already holds this case to avoid; statement unchanged
 - 2026-11-17 f-b109: refined with goose goal mode, moved from finish-unblocked-work-before-asking (verifier b109, log 15575); statement unchanged
 - 2026-11-17 f-b110: operator-memory tenet-placement line removed (verifier b110, log 15626): fixed tenets in a preamble are stored text, not advice enforced at the point of action; statement unchanged
+- 2026-11-17 m-b111: aerovato__operator-memory line removed again: f-b110 removed (verifier b110, log 15626) it, and a parallel-lane merge brought it back; statement unchanged

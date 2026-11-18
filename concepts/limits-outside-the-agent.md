@@ -53,7 +53,6 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/CapeOfGoodCode__prepush-ci.md: the loop runtime sleeps the whole fleet at 90% of plan usage windows; idle wakes exit early, one item per wake, a third reject escalates to the human (unmeasured)
 - sources/repos/JetBrains-Research__the-complexity-trap.md: when the per-instance API call limit is spent, the summarizer is skipped and a placeholder checkpoint is inserted, so summarizing cannot overrun the budget (unmeasured)
 - sources/repos/OpenHands__extensions.md: a callback on every agent event reads accumulated model cost and raises past a budget (default 10.0), beside a 500-iteration cap (unmeasured)
-- sources/repos/Piebald-AI__claude-code-system-prompts.md: a self-paced loop ends unless each tick re-arms its own wakeup, flagging no-op ticks; event monitors wake it early and the wakeup is a fallback heartbeat (unmeasured)
 - sources/repos/RyanAlberts__best-of-Agent-Harnesses.md: a per-session dollar cap from transcript usage prices unknown models as the dearest of their family; at the cap every agent call but stop is blocked, so the agent cannot lift it (unmeasured)
 - sources/repos/SakanaAI__ShinkaEvolve.md: a run given no generation count must carry a dollar cap; the runner asserts one is set and stops there (unmeasured)
 - sources/repos/SakanaAI__ShinkaEvolve.md: an agent skill runs the search in human-gated batches by default, asking budget and config before each (unmeasured)
@@ -179,3 +178,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 b109: refined with the goose repo study; refuse-consecutive-identical-calls attached; statement unchanged
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the single-agent-loop-kit repo; statement unchanged
+- 2026-11-17 m-b111: unmarked earlier copy of the claude-code-system-prompts self-paced loop line removed; f-b102 marked it the case to avoid (verifier b102, log 14659), and a parallel-lane merge restored the old line beside the new one; statement unchanged

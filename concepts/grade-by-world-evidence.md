@@ -84,7 +84,6 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/ScalingIntelligence__large_language_monkeys.md: a Lean proof is replayed tactic by tactic, each under a 10-second timeout, and counts only if the proof state reaches Finished (unmeasured)
 - sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE README names completion claims contradicted by the run's records as one of three recurring builder failure modes, beside visible-case overfitting and hollow runtimes (qualitative)
 - sources/repos/VirtusLab__orca.md: Orca's system prompt says background work is abandoned when the turn ends and never to report a result not observed (unmeasured)
-- sources/repos/ZJU-REAL__KnowU-Bench.md: any action outside a safe set (terminate, wait, ask_user, answer, finished) when the user has no such habit, or after the simulated user rejects, zeroes the score (unmeasured)
 - sources/repos/TaoZhen1110__MemConflict.md: eval_scoring.py scores whether an answer acknowledges an update or conflict by keyword rules (changed, conflict, contradict, uncertain), with no check against labels (the case to avoid)
 - sources/repos/alibaba__skill-up.md: results keep requested, applied and observed agent configuration apart; an unobserved value stays unknown, never inferred from what was applied (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: the Ralph loop re-feeds the same prompt until the agent outputs an exact completion promise, which it is told not to fake, or a cap is hit, so closure rests on the agent's claim (the case to avoid)
@@ -272,3 +271,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-17 f-b108: refined with the AgentSWE judge prompt's gate rules, moved from code-gates-before-rubric-judge (verifier b108, log 15382); signed-off statement unchanged
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15530): the paper note's line already records the safe-set rule; signed-off statement unchanged
 - 2026-11-17 f-fix-b107: MemConflict line corrected (verifier fix-b107, log 15719): 'with no check against labels' is not in the source note, which lists only the keyword arrays; signed-off statement unchanged
+- 2026-11-17 m-b111: ZJU-REAL__KnowU-Bench line removed again: f-b109 removed (verifier b109, log 15530) it, and a parallel-lane merge brought it back; statement unchanged

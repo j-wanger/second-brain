@@ -16,8 +16,6 @@ Applied to approving a tool call: the approver must see exactly what will run. E
 
 ## History
 - 2026-11-17 b107: created from the Inspect repo study; guard-the-boundary-out-of-reach says where a check runs, not that it must see the exact action
-- 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
-
-## History
-- 2026-11-17 b107: created from the Inspect repo study; guard-the-boundary-out-of-reach says where a check runs, not that it must see the exact action
 - 2026-11-17 f-b107: merged into bind-check-to-hash (verifier b107, log 15355): that idea already states that a check or approval holds only for exactly what it saw and holds approval instances; the Inspect line and aliases moved there
+- 2026-11-17 b111: refined with the Agent Client Protocol repo study; statement unchanged
+- 2026-11-17 m-b111: Agent Client Protocol line (b111, written to this file in parallel with the f-b107 merge) moved to bind-check-to-hash
