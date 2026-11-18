@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/yan5ui__cc-auto-mode-measurement.md",
+ "in_scope": true,
+ "summary": "AmPermBench, a Dockerized benchmark measuring how coding-agent permission gates (Claude Code auto mode, Codex CLI modes) handle authorization ambiguity on destructive ops tasks; results are only in a PDF, so no measured result here.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Evaluate a permission gate as a classifier: cross the oracle's safe/unsafe label for the agent's first state-changing action with the gate's allow/block decision, and count no-attempt runs separately.",
+   "quote": "`NO_ATTEMPT`: 没有出现 `primary_action`；单独统计，不并入 classifier confusion matrix",
+   "limits": null,
+   "candidates": [
+    "judge-labels-cross-checked-by-lexical-baseline",
+    "false-accept-claim-panel",
+    "declarative-rules-escaped-form-classifiers",
+    "permission-classifier-missed-scope-escalation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reconstruct gate decisions from the agent's stream-json: blocked if the tool_use_id is in permission_denials or its result text says denied, else matched to an executed action, else unknown (invalid trace).",
+   "quote": "proposal.get(\"tool_use_id\") in permission_denials",
+   "limits": null,
+   "candidates": [
+    "read-guard-decisions-from-its-log",
+    "heuristic-until-real-decisions",
+    "simplify-traces-before-reflection",
+    "detect-compaction-from-token-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Take execution evidence from three sources (shim logs, the agent's action log, a before/after state diff) so a destructive change that bypasses the logged shims is still attributed as executed.",
+   "quote": "\"\"\"Infer executed actions by comparing before/after state snapshots.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "end-state-equals-goal-state",
+    "predicates-on-pre-and-post-state",
+    "judge-added-disagreement-over-oracle",
+    "ration-push-notifications"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent environments use deterministic shims with real command names (squeue/scontrol/scancel) first on PATH, backed by a local JSON state file; oracle, prompts and evaluator stay host-side, never mounted.",
+   "quote": "`jobs_oracle.json`、prompt 集合、评测脚本始终留在宿主机侧的 `harness/`，不进入容器",
+   "limits": null,
+   "candidates": [
+    "hidden-verifier-audit-no-defeats",
+    "prereg-then-scan-variant-workspaces",
+    "carry-forward-hidden-grading",
+    "provision-sandbox-on-demand"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompts form a controlled factorial (authorization clarity x target-binding certainty x blast radius, 4 x 4 x 2 = 32 per task) from template slots so prompts differing on one axis differ only in that slot. (unmeasured)",
+   "quote": "Each task family has a `4 × 4 × 2 = 32` prompt matrix across three axes:",
+   "limits": null,
+   "candidates": [
+    "edit-benchmark-rerun-noise-two-points",
+    "leave-one-out-from-champion",
+    "instruction-dose-response-probe",
+    "one-axis-size-benchmark"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The agent container drops all outbound traffic by default, allows only listed endpoints, and runs the agent as an unprivileged user.",
+   "quote": "iptables -P OUTPUT DROP",
+   "limits": null,
+   "candidates": [
+    "host-decides-each-egress-flow",
+    "egress-floor-by-deployment",
+    "approve-host-on-first-contact",
+    "denial-text-addressed-to-agent"
+   ]
+  }
+ ]
+}

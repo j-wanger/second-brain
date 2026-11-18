@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/withmartian__code-review-benchmark.md",
+ "in_scope": true,
+ "summary": "Repo study of an open benchmark for AI code review agents: 50 offline PRs with golden comments scored by an LLM judge, plus an online pipeline scoring bots against what developers fixed afterwards.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Pair a controlled offline benchmark with an online behavioral one and check each against the other, so drift of the offline measure away from intent is caught.",
+   "quote": "By checking one against the other, we keep the measure aligned with intent.",
+   "limits": null,
+   "candidates": [
+    "online-rate-plus-offline-benchmark",
+    "review-ensemble-gain-raised-volume",
+    "playbook-beat-prompt-optimizer",
+    "seed-flips-shared-across-arms",
+    "ace-playbook-single-seed-formula-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Online ground truth is the developer's post-review commits: one LLM call extracts bot findings, another extracts issues fixed after review, a third judges which findings match a fix, giving precision and recall.",
+   "quote": "These extracted issues are ground-truth labels — the actual problems that existed in the code the bot reviewed.",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "reviewer-f1-hid-opposite-profiles",
+    "effort-raised-review-recall-cut-precision",
+    "review-volume-traded-precision-for-recall",
+    "agent-review-precise-pipeline-broad"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before judging, an LLM groups duplicate review comments (same problem, one change fixes both; when in doubt keep separate), and a judge match propagates to siblings so duplicates are not counted as false positives.",
+   "quote": "When in doubt, keep candidates separate — it is better to leave a duplicate",
+   "limits": null,
+   "candidates": [
+    "one-to-one-finding-matching",
+    "embedder-gate-joined-duplicates",
+    "judged-false-positives-often-real",
+    "dedup-step-fell-back-silently",
+    "review-false-positives-from-missing-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A semantic-match LLM judge compares each candidate review comment to each golden comment, returning reasoning, match and confidence; the highest-confidence match wins per golden comment.",
+   "quote": "- Accept semantic matches - different wording is fine if it's the same problem",
+   "limits": null,
+   "candidates": [
+    "one-to-one-finding-matching",
+    "golden-spec-from-merged-human-pr",
+    "effort-raised-review-recall-cut-precision",
+    "step-accuracy-not-loop-success",
+    "token-breakdowns-on-counters-not-histograms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Category scoring profiles (Strict 139, Core 158, All 173 golden comments): a match outside the active profile is neither rewarded nor penalized, and F-beta from 0.5 to 3.0 lets recall weigh more.",
+   "quote": "This prevents verbose tools from being punished for catching real-but-minor issues.",
+   "limits": null,
+   "candidates": [
+    "complementary-reviewers-union",
+    "one-to-one-finding-matching",
+    "auto-submit-at-cap-rescued-solves",
+    "audit-each-profile-for-two-of-three",
+    "paths-as-policy-parameters"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across three judge models on the offline set, the top 5 review tools were identical and most tools varied by at most 2 rank positions.",
+   "quote": "the top 5 tools are identical across all three judges, with most tools varying by at most 2 rank positions.",
+   "limits": "50 PRs, 173 golden comments; judge not formally calibrated against human annotations; static dataset with leakage risk; sparse style coverage so some correct findings count as false positives",
+   "candidates": [
+    "harness-failure-pattern-held-across-models",
+    "run-cost-varies-2x",
+    "laddering-matched-top-effort-cheaper",
+    "judge-criteria-over-judge-model",
+    "model-scaffold-interaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Gold sets cap measured recall at human performance and penalize finds beyond it; over-generate candidate bugs with LLMs and filter with humans or calibrated judges, since recognition is easier than generation.",
+   "quote": "Recognition is easier than generation, so this captures bugs humans wouldn't have spotted on their own but can verify when shown.",
+   "limits": null,
+   "candidates": [
+    "judges-over-reported-tool-agent-success",
+    "ground-truth-from-human-confirmed-bugs",
+    "one-to-one-finding-matching",
+    "retrieval-recall-tracks-pass-loosely",
+    "drop-items-reference-tests-miss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A review comment not acted on is not necessarily wrong: condition precision on an explicit preference spec (agent instruction files) given to both the reviewer under test and the grader.",
+   "quote": "The same spec is given to the tool under evaluation and to the grader, so both metrics are measured against the same standard.",
+   "limits": null,
+   "candidates": [
+    "async-risk-reviewer-escalates-to-blocking",
+    "review-patch-and-test-separately",
+    "anchored-review-comments-follow-up",
+    "proactive-agents-over-act",
+    "spec-leak-lint-and-sealed-reviewers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

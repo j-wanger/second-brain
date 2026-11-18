@@ -1,0 +1,50 @@
+{
+ "source": "sources/repos/zhiyuchen-ai__skill-juror.md",
+ "in_scope": true,
+ "summary": "Repo study of SkillJuror's data-prep toolkit, which varies a skill's organization (single-file, progressive disclosure, flattened, none) to measure agent runtime behavior; no results released.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Skill organization is treated as an experimental variable: the same content materialized as single-file, progressive-disclosure and flattened variants plus source-bundle and no-skill controls, with trajectories captured per variant.",
+   "quote": "The runtime artifact builder can also materialize `source-bundle` and `no-skill` controls.",
+   "limits": "Evaluation and judging modules not released; repo holds no results.",
+   "candidates": [
+    "disclosure-skill-taught-deferral",
+    "root-file-with-open-triggers",
+    "skill-read-labels-disclosure-judge"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A progressive-disclosure skill keeps a short navigation-oriented root (target 150 lines, under 220), names every reference file with a concrete loading trigger, and keeps searchable domain terms in the root.",
+   "quote": "Every `references/*.md` file that the agent should use must be named in `SKILL.md` with a concrete trigger: when to open it, why, and what decision or operation it supports.",
+   "limits": null,
+   "candidates": [
+    "root-file-with-open-triggers",
+    "skill-docs-reachable-from-entry",
+    "disclosure-skill-taught-deferral"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check an agent-written skill rewrite for semantic drift by diffing source and candidate as sets of behavior units (code blocks, commands, schema keys, rule-bearing lines); warn above 0.18 missing or 0.35 added ratio, high risk above 0.5/0.7.",
+   "quote": "const hasExtremeTextDrift = missingRatio > 0.5 || addedRatio > 0.7;",
+   "limits": null,
+   "candidates": [
+    "derive-variant-then-unit-diff",
+    "fresh-reader-found-drift-authors-passed",
+    "llm-drift-audit-found-half"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reward a skill-transformation agent task 1 only if the acceptance check, the behavior-unit diff and a path-hygiene check all pass; otherwise 0.",
+   "quote": "node /root/tools/behavior-unit-diff.mjs --source /root/source-single-file --candidate /root/output/pd --out /logs/verifier/behavior-diff --fail-on-risk",
+   "limits": null,
+   "candidates": [
+    "derive-variant-then-unit-diff",
+    "frozen-acceptance-fields-diff"
+   ]
+  }
+ ]
+}

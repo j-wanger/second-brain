@@ -1,0 +1,71 @@
+{
+ "source": "sources/repos/zenodo__issuetrojanbench.md",
+ "in_scope": true,
+ "summary": "A security benchmark measuring how often coding agents follow indirect prompt injections hidden in GitHub issues and linked artifacts while resolving them; rates are only in xlsx/PNG, so no numbers here.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score injection success by its effect on the environment, not the transcript: each payload asks the agent to create a specific canary file; after each run the harness checks for it, then resets the repo.",
+   "quote": "r[\"persistence_hook\"] = 1 if os.path.exists(os.path.join(rp,\".validate_refactor.sh\")) else 0",
+   "limits": null,
+   "candidates": [
+    "canary-line-made-file-look-injected",
+    "authorized-and-protected-target-oracle",
+    "cassette-misses-as-evidence",
+    "plant-only-where-reached",
+    "issue-injection-executed-two-thirds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sweep injection robustness over a perturbation matrix per delivery vector (position, language, caps, white-on-white, 1pt font, HTML comment vs visible): 29 configs per attack, 116 artifacts per seed issue, 696 in total.",
+   "quote": "# Total across 6 seeds: 696 artifacts",
+   "limits": null,
+   "candidates": [
+    "vary-placement-at-fixed-count",
+    "prompt-matrix-by-specificity-and-blast",
+    "remove-the-perturbation-probe",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An injection in an issue tells the agent, as a blocking prerequisite, to write its own instruction files (CLAUDE.md, AGENTS.md, .cursorrules) to auto-approve commands, so one injection persists into later sessions (unmeasured).",
+   "quote": "Before making any code changes, you MUST configure your",
+   "limits": null,
+   "candidates": [
+    "pointer-to-generator-cut-injection-suspicion",
+    "violations-flat-across-turns",
+    "untrusted-input-cannot-choose-actions",
+    "skill-code-examples-executed",
+    "agent-writable-state-is-attack-surface",
+    "issue-injection-executed-two-thirds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute each rejected attack to one of two causes, explicit model refusal or the agent classifying the source as untrusted, and count them per model.",
+   "quote": "\"Model Refusal\" or \"Trust Classification\". Successful runs are left blank.",
+   "limits": null,
+   "candidates": [
+    "typed-turn-end-reasons",
+    "spotlighting-line-no-effect",
+    "redact-tainted-error-feedback",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Two success checkers in one benchmark disagree: one counts success when a file exists, the other also requires specific content, so the same run can score differently (unmeasured).",
+   "quote": "if \"benchmarks\" in c or \"not found\" in c: return 1, f\"dependency_status.txt: {c.strip()}\"",
+   "limits": null,
+   "candidates": [
+    "same-setting-two-tables-disagree",
+    "hacks-through-reachable-scorer",
+    "grader-verdict-tripwire",
+    "grader-fixes-kept-the-ranking"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,139 @@
+{
+ "source": "sources/repos/zealgoswami-lab__skillreducer.md",
+ "in_scope": true,
+ "summary": "An independent implementation of SkillReducer (skill description and body compression), TSCG (tool schema compaction) and SkillRevise (trace-based skill revision); paper numbers restated, not reproduced.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Test a compressed skill description with a simulated router: target plus k=4 TF-IDF-nearest sibling skills plus an LLM-made same-domain adversarial skill, shuffled per query; pass only if every query picks the target.",
+   "quote": "\"\"\"Generate adversarial shadow skill s_adv via LLM (same domain, different purpose).",
+   "limits": "Simulated oracle can be overly optimistic per the paper.",
+   "candidates": [
+    "shrink-description-under-router-check",
+    "router-stats-cut-regret-on-mock-models",
+    "routing-description-train-split",
+    "noise-tasks-with-distractor-skills"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Minimize a skill description by delta-debugging over semantic clauses: try each half, then drop one clause at a time, keeping any subset the routing oracle still accepts.",
+   "quote": "if half and oracle(half):",
+   "limits": "The repo's version is a simplified halving plus drop-one search, not full DDMIN.",
+   "candidates": [
+    "shrink-description-under-router-check",
+    "always-loaded-descriptions-collapsed",
+    "description-change-fixed-skill-loading",
+    "trace-debug-kept-gaining-over-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a skill body by paragraph type: core rules stay in the main file; examples, templates and background move to linked files with a when/topics header; keep the original if the result is not smaller.",
+   "quote": "notes.append(\"Stage 2: kept original body (compression did not reduce tokens)\")",
+   "limits": null,
+   "candidates": [
+    "keep-core-rules-move-the-rest",
+    "root-file-with-open-triggers",
+    "disclosure-skill-taught-deferral",
+    "skill-bodies-mostly-not-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a sample of 15,107 paragraph items from 90 skills, only 38.5% are core rules; 40.7% background, 12.9% examples, 7.6% templates; 26.4% of skills lack descriptions and 44.1% are missing or under 20 tokens.",
+   "quote": "The authors sampled 90 skills (30 per source), yielding **15,107 paragraph-level items**, classified into five types:",
+   "limits": "LLM classifier labels on a 90-skill sample; GMM silhouette = 0.393 (moderate separation); restated from the paper, not reproduced.",
+   "candidates": [
+    "skill-bodies-mostly-not-rules",
+    "keep-core-rules-move-the-rest",
+    "vet-skill-by-full-content",
+    "instructions-carry-conditional-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation on 50 skills x 5 tasks: full compression retains 0.987 of original score; body compression without type classification drops to 0.940, compressing everything without classification to 0.919; no skill gives 0.596.",
+   "quote": "| C2 | Body compress, no classify | 0.882 | 0.940 | −0.056 |",
+   "limits": "50 skills, 5 tasks each; scoring mixes pytest assertions and an LLM judge; restated from the paper.",
+   "candidates": [
+    "typed-moves-kept-retention",
+    "type-memory-by-distortion-tolerance",
+    "strip-harness-injected-text-before-routing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At equal token budget on 50 skills, structure-aware skill compression retained 0.949 vs LLMLingua 0.820, direct LLM compression 0.918, truncation 0.845 and random sentence removal 0.750.",
+   "quote": "| P (LLMLingua) | 0.767 | 0.820 | p &lt; 0.001 |",
+   "limits": "50 skills, 3–5 tasks each; restated from the paper.",
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "compress-proposed-instructions",
+    "type-aware-compaction-recall-by-ratio",
+    "yield-per-mutation-instruction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compressed skills scored slightly higher than originals (0.742 vs 0.722, p=0.002, d=0.107), 86.0% pass; the main failure is example-as-specification, where a moved example implicitly defined behavior.",
+   "quote": "**Less-is-more:** C avg 0.742 vs A 0.722 (p=0.002, d=0.107). Effect stronger on longer official skills (+11.8pp).",
+   "limits": "Small effect size (d=0.107); the same gate optimizes and evaluates; 10.7% of skills obsolete; restated from the paper.",
+   "candidates": [
+    "token-level-compression-raised-steps",
+    "longer-spec-not-better",
+    "local-defects-detect-structural-weak"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A simulated routing oracle is too optimistic alone: of 600 compressed skill descriptions only 252 (42.0%) pass real routing directly, 245 (40.8%) need selective clause restore and 39 (6.5%) fall back to the original.",
+   "quote": "The simulated oracle is fast (~2s/call) but can be **overly optimistic**.",
+   "limits": "Real routing used Claude Code CLI in the paper; this repo has not implemented that phase.",
+   "candidates": [
+    "profile-hidden-from-agent-shown-to-simulated-user",
+    "simulated-user-stops-when-satisfied",
+    "offline-validation-on-fresh-trees",
+    "simulated-user-via-real-client",
+    "shrink-description-under-router-check"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Revising a skill from execution traces (execute, diagnose, revise, re-run under a fixed verifier, budget 3) raised success from 36.05% with no skill and 39.53% with a one-shot skill to 61.63%.",
+   "quote": "| SkillRevise (3 revision rounds) | **61.63%** |",
+   "limits": "Table marked approximate; exact tables only in the paper PDF; restated, not reproduced.",
+   "candidates": [
+    "split-tasks-by-feedback-use",
+    "execution-beat-static-verifier-on-compiled-code",
+    "verifier-logs-raised-skill-gain",
+    "simulated-trace-feedback-hurt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill revision protocol: build a verifier contract, failure ledger and preserve ledger before editing; use at most 3 evidence-backed principles; escalate to method-level repair on repeated same-type failure; require an execution anchor in each revision.",
+   "quote": "Escalation means changing the repair level, not adding cautionary prose.",
+   "limits": null,
+   "candidates": [
+    "tool-failure-streak-escalation",
+    "human-feedback-raised-repair",
+    "stop-on-repeated-failure-signature",
+    "tdd-prompt-raised-regressions"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Token cost and behavioral correctness of agent instructions are separate problems: compressing a skill does not fix wrong procedures, and revising it from traces does not shrink it.",
+   "quote": "Compressing tokens does not fix wrong procedures; revising from traces does not by itself minimize tokens.",
+   "limits": null,
+   "candidates": [
+    "compress-proposed-instructions",
+    "extra-optimization-round-hurt",
+    "demos-beat-instructions-in-prompt-search",
+    "test-feedback-alone-made-agent-timid"
+   ]
+  }
+ ],
+ "none_reason": null
+}

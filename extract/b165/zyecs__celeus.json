@@ -1,0 +1,49 @@
+{
+ "source": "sources/repos/zyecs__celeus.md",
+ "in_scope": true,
+ "summary": "Repo study of CELEUS, reference code for label-efficient, statistically certified LLM evaluation using a surrogate model's scores, adaptive labeling and an anytime-valid confidence sequence; no results shipped.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Estimate a target LLM's risk from few labels plus a cheap surrogate: surrogate mean over the pool plus the average labeled residual plus an importance-weighted correction for the newest item.",
+   "quote": "R_hat_k = surrogate_mean + sum_past_residuals/N_k + (L_t - s_t)/(N_k * q_t)",
+   "limits": null,
+   "candidates": [
+    "surrogate-corrected-by-weighted-residual",
+    "surrogate-scores-cut-eval-labels",
+    "surrogate-sampling-halved-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop labeling with an anytime-valid rule: update an e-value confidence sequence after each round and stop once its width is at most epsilon (0.05, alpha 0.05), so peeking does not void the guarantee.",
+   "quote": "6. STOP: break if the population-corrected width `pop_w` is at most `epsilon`",
+   "limits": null,
+   "candidates": [
+    "confidence-sequence-by-betting",
+    "peeked-interval-missed-16-percent",
+    "stop-repeats-at-interval-width"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Spend labels where the surrogate is likely wrong: sample items in proportion to estimated residual magnitude, with a floor of beta_min/N_k (beta_min 0.05) so every item keeps nonzero probability.",
+   "quote": "with alpha = beta_min / N_k, and a uniform fallback when the residuals",
+   "limits": null,
+   "candidates": [
+    "floor-on-item-sampling-probability",
+    "surrogate-corrected-by-weighted-residual"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ablate surrogate quality by mixing its scores with uniform noise at weight gamma, to test how the estimator behaves as the cheap judge gets worse.",
+   "quote": "s_hat^(gamma) = gamma * s_hat + (1 - gamma) * U(0, 1)",
+   "limits": null,
+   "candidates": [
+    "surrogate-scores-cut-eval-labels",
+    "judge-accuracy-band-similar-results"
+   ]
+  }
+ ]
+}

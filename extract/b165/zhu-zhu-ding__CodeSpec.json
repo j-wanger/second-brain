@@ -1,0 +1,69 @@
+{
+ "source": "sources/repos/zhu-zhu-ding__CodeSpec.md",
+ "in_scope": true,
+ "summary": "Repo study of CodeSpec, a spec-driven coding agent where three sequential agents write an executable architecture spec, behavior tests, then the implementation that must pass both.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split coding into spec, test and implementation agents; the first two write executable checks that become the implementer's oracle, and submission is forbidden while any check fails.",
+   "quote": "are executable feedback tools. Run them after making changes and use their",
+   "limits": null,
+   "candidates": [
+    "stage-hooks-discover-and-validate",
+    "self-written-tests-gate-hidden-check",
+    "generated-test-filter-chain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-seed output artifacts with placeholder text; a stage that submits while its artifact is empty or still holds a placeholder is marked InvalidArtifacts and the pipeline stops.",
+   "quote": "if not content.strip() or any(marker in content for marker in placeholders):",
+   "limits": null,
+   "candidates": [
+    "artifact-done-by-output-file",
+    "match-claimed-counts-to-tool-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before the first agent runs, run a static analyzer (pyflakes) on task-relevant files found via interface symbols from the task, inject the issues into the spec prompt, and require a failing obligation for each.",
+   "quote": "Infer one path for each distinct behavior, not one path per symbol. Include a",
+   "limits": null,
+   "candidates": [
+    "count-introduced-static-findings",
+    "test-gain-confounded-with-lint-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generated checks must exercise real behavior along a caller-to-result chain and never pass on symbol existence, import success or a mock-only call.",
+   "quote": "Never use symbol existence, import success, or a mock-only call as the sole",
+   "limits": null,
+   "candidates": [
+    "test-writing-evidence-rules",
+    "test-imports-public-entry-only",
+    "must-and-must-not-verifiers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The implementer is told not to edit or weaken the generated tests and that passing them is not proof of correctness; the guard is prompt-only, code does not check for test edits.",
+   "quote": "Passing generated scripts is not proof that a public protocol was preserved",
+   "limits": "Prompt-only; no code check of test-file edits.",
+   "candidates": [
+    "guard-check-config-edits",
+    "generated-guard-quality-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap each pipeline stage separately: 200 steps for spec stages, 300 for implementation, cost limit 3.0, temperature 0.2, with an ablation switch that drops the test-generation stage.",
+   "quote": "implementation_step_limit: int = 300",
+   "limits": null,
+   "candidates": [
+    "stage-spend-caps-need-amendment",
+    "guard-stage-error-or-budget-denies"
+   ]
+  }
+ ]
+}

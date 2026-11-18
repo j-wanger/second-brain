@@ -1,0 +1,77 @@
+{
+ "source": "sources/repos/yifanxiong272__harnesstester_artifact.md",
+ "in_scope": true,
+ "summary": "Repo study of HarnessTester: static analysis locates the LLM-dependent harness code in agent projects, then LLM-driven test generation raises coverage or hunts bugs; no measured results in the checkout.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent's LLM-dependent harness (code building model payloads and handling responses) is a distinct under-tested surface; locate it by tracing data and control dependence from LLM call sites and target tests at it.",
+   "quote": "Named SDK calls and constructors use recognized module prefixes and exact API",
+   "limits": "Dataset and results not in the checkout; no measurements.",
+   "candidates": [
+    "runtime-evidence-beat-transcript-detector",
+    "replay-recorded-calls-on-rerun",
+    "test-model-output-readers-with-real-shapes",
+    "one-hop-static-reach-test-baseline",
+    "recorded-responses-credited-to-wrong-tests",
+    "code-review-missed-hollow-deliveries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM bug-hunting test plans name one oracle family per probe, ground the invariant in visible code rather than current output, skip families already tried, and may return an empty plan with an exhausted reason.",
+   "quote": "The current target output is reachability evidence, not an oracle.",
+   "limits": null,
+   "candidates": [
+    "generated-test-oracles-fail-last",
+    "checker-states-input-domain",
+    "oracle-state-per-turn",
+    "fault-family-brief",
+    "properties-mostly-from-docs",
+    "oracle-family-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Information hiding for an LLM test generator: the plan prompt bars issue/PR text, diffs, labels and comparison source, and the minimizer may only delete statements from a failing test, never rewrite oracles or mocks.",
+   "quote": "Delete existing statements only and preserve order.",
+   "limits": null,
+   "candidates": [
+    "action-spectrum-fault-localization",
+    "weakened-tests-hide-planted-bug",
+    "delete-setup-statement-probe",
+    "report-damage-and-rescue-apart",
+    "generated-statements-leaked-fix",
+    "ask-for-dissimilar-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Paired-revision validation: a generated test counts as a bug-reveal candidate only if it fails on the buggy revision and passes on the fixed revision; otherwise it is marked fixed_failed.",
+   "quote": "\"status\": \"reveal_candidate\" if raw_reveal else \"fixed_failed\",",
+   "limits": null,
+   "candidates": [
+    "four-cell-test-outcomes",
+    "generated-test-every-path-asserts",
+    "no-new-fail-to-fail",
+    "crash-means-undefined",
+    "per-function-bug-scoring",
+    "test-admission-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coverage-guided LLM test generation: each round's prompt lists the exact still-uncovered lines and branches; each generated test runs alone and is kept only if it passes, with failure output truncated to the last 20_000 characters.",
+   "quote": "result[\"failure_output\"] = output[-20_000:]",
+   "limits": null,
+   "candidates": [
+    "issue-test-subset-by-set-cover",
+    "number-only-uncovered-lines-in-excerpt",
+    "coverup-later-prompt-successes",
+    "grouped-capped-survivor-feedback",
+    "coverup-beat-codamosa-coverage",
+    "unique-line-coverage-score"
+   ]
+  }
+ ]
+}

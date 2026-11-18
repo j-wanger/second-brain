@@ -1,0 +1,94 @@
+{
+ "source": "sources/repos/yzhao062__agentpile.md",
+ "in_scope": true,
+ "summary": "A library that loads public agent-trajectory datasets, trace files and live runs into one ATIF v1.7 record with source labels and provenance, then exports to viewers, eval and analysis tools.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Derive dependencies between agent steps on request by named, versioned rules rather than storing them as facts; tag each edge with rule and version, and emit nothing when a rule lacks the data.",
+   "quote": "A rule that lacks the fields it needs produces",
+   "limits": null,
+   "candidates": [
+    "derived-edge-names-its-rule",
+    "human-gate-from-touched-paths",
+    "store-one-direction-derive-reverse",
+    "version-evaluator-identity"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Value-flow dependency inference: an id-like value appearing in a tool result links to any later call whose arguments contain it, recovering which earlier result each call reused.",
+   "quote": "- ``value_flow_v1``: an id-like value in a result feeds the later calls whose arguments contain it.",
+   "limits": null,
+   "candidates": [
+    "ordering-as-flow-over-approximation",
+    "argument-provenance-policy-gate",
+    "bind-run-ids-outside-tool-args",
+    "post-compaction-loop-guard"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A normalized trace record distinguishes a missing source value from null or empty, and keeps fields the standard schema lacks under a namespaced extension instead of inventing fields or steps.",
+   "quote": "\"\"\"The source had no value at all, as opposed to null or an empty string.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "mix-agent-training-data",
+    "closed-records-with-extra-field",
+    "fixed-field-failure-diagnosis",
+    "harness-builds-the-command",
+    "refuse-untested-format-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reconstruct a Claude Code session log into a trajectory: merge per-block assistant records by message id, pair tool results by tool-use id, keep compaction boundaries as system steps, link subagent files, and list dropped keys.",
+   "quote": "``source.lost_fields`` names the",
+   "limits": null,
+   "candidates": [
+    "render-transcript-at-depth",
+    "bucket-agent-time-from-logs",
+    "tool-output-dominates-agent-tokens",
+    "before-after-none-skill-eval"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Failure labels from different datasets (blamed step, error spans, failure-mode taxonomies) are kept beside the steps they target with their label source, so annotations can be compared in one table (unmeasured).",
+   "quote": "Who&When blames a step, TRAIL marks error spans, and MAST flags 14 failure modes per run.",
+   "limits": null,
+   "candidates": [
+    "llm-step-attribution-accuracy-low",
+    "label-target-and-source",
+    "isolated-analyst-cites-message",
+    "label-first-unrecoverable-step"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Synthetic timestamps are added only to order spans for sources lacking them, and docs warn that the durations a viewer shows for such runs are not measurements (unmeasured).",
+   "quote": "The durations a viewer shows for such a run are therefore not runtime measurements.",
+   "limits": null,
+   "candidates": [
+    "compact-trace-export-marks-cuts",
+    "outcome-classifier-beat-exit-code",
+    "each-fixed-context-policy-fails",
+    "report-unmatched-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Live-run trace capture attaches its span processor on entry and restores the host's tracer state on exit, never setting the global provider, so the host's own instrumentation keeps working.",
+   "quote": "Nothing here sets the global OpenTelemetry tracer provider.",
+   "limits": null,
+   "candidates": [
+    "three-phase-undoable-tools",
+    "stop-hook-trace-bypassed-redactor",
+    "archive-remove-smoke-test-config",
+    "extension-proxy-between-client-and-agent",
+    "count-dropped-trace-events"
+   ]
+  }
+ ],
+ "none_reason": null
+}

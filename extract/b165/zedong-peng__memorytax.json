@@ -1,0 +1,108 @@
+{
+ "source": "sources/repos/zedong-peng__memorytax.md",
+ "in_scope": true,
+ "summary": "Small empirical study on one LoCoMo conversation comparing designed agent memory (Mem0, Zep), BM25, full context and coding agents searching the raw file, with accuracy and full cost per cell, plus a replayable request log.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Designed memory helped only the weak model: Mem0 78% vs 74% full context with GPT-4o-mini, but 80% vs 92% with GPT-6 Luna and 95% vs 95% with Opus 5.5; Mem0's build alone cost more than a full-context rollout.",
+   "quote": "Mem0's build alone costs more than full context's whole rollout with the same model",
+   "limits": "One LoCoMo conversation (152 questions), one run per cell; GPT-4o-mini judge with lenient rubric; history fits every context window; default settings; list prices.",
+   "candidates": [
+    "agents-on-raw-history-beat-memory-stores",
+    "rewritten-memory-helped-only-weak-models",
+    "memory-agents-beat-truncated-full-context",
+    "memory-trades-accuracy-for-cost",
+    "memory-build-pays-back-late"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory quality is capped by the model that writes it: on Zep's GPT-4o-mini graph readers scored 43%, 43%, 45%; on the Opus 5.5 graph 66%, 71%, 87%. A stronger reader does not recover what the writer omitted.",
+   "quote": "A stronger reader does not recover what the writer left out.",
+   "limits": "One conversation, one run per cell, GPT-4o-mini judge; differences of a few questions may not hold in a second run.",
+   "candidates": [
+    "weak-writer-caps-memory-reader",
+    "read-only-follower",
+    "model-writes-only-what-tools-cannot-capture",
+    "probe-generation-limited-by-test-quality"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A coding agent searching the raw history file with its own tools (Pi, Opus 5.5) scored 99% for $6.95 per rollout vs full context 95% for $17.84, reading about 10,000 input tokens per question vs 28,900.",
+   "quote": "Pi scores 99\\% for \\$6.95 a rollout, while full context with the same model scores 95\\% for \\$17.84.",
+   "limits": "Most of the lead comes from photo captions only agents could read; on 88 photo-free questions methods differ by one answer; one conversation, one run per cell.",
+   "candidates": [
+    "agents-on-raw-history-beat-memory-stores",
+    "search-read-fewer-tokens-than-full-context",
+    "weak-model-agents-skipped-the-file",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a weak model, coding agents mostly skip their search tools: with GPT-4o-mini Codex scored 28% and Claude Code 29%, seldom opening the conversation file and answering from the question alone; Pi scored 63%.",
+   "quote": "Codex opens the conversation file for three questions in four and Claude Code almost never, and otherwise they answer from the question alone.",
+   "limits": "One conversation, one run per cell; GPT-4o-mini judge.",
+   "candidates": [
+    "on-request-skills-lose-at-fetching",
+    "orchestration-sign-by-model-habit",
+    "answers-without-looking-wrong",
+    "loaded-description-replaced-looking",
+    "weak-model-agents-skipped-the-file"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Designed memory fixes what to keep before any question arrives; a strong model may need less designed memory and better model-driven search over the raw record, with designed memory kept as a cost trade-off when many questions share one history.",
+   "quote": "More broadly, a strong model may need less designed memory and better tools: exact, semantic and vector search over the raw record, driven by the model itself",
+   "limits": "Stated as a hypothesis from one conversation; the study does not settle whether searching beats reading all of it.",
+   "candidates": [
+    "same-information-reflection-arm",
+    "commit-record-raw-plus-derived-fields",
+    "raw-output-per-session-not-transcribed",
+    "cancel-compaction-if-record-fails",
+    "agents-on-raw-history-beat-memory-stores",
+    "raw-rag-beat-memory-systems"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Save every model request before sending it, keyed by call sequence; on resume replay a verified saved response without paying again, and raise an error if a resumed request differs from the recorded one.",
+   "quote": "raise ValueError(\"Resumed API request differs from recorded request\")",
+   "limits": null,
+   "candidates": [
+    "record-and-replay-model-calls",
+    "replay-recorded-calls-on-rerun",
+    "label-trace-records-exact-or-inferred",
+    "capture-training-tokens-at-request"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A cost ledger includes failed or uncertain requests and reports an unknown cost as null rather than zero, so a total is never silently understated.",
+   "quote": "Failed or uncertain requests are in the ledger too; an unknown cost is null, never zero.",
+   "limits": null,
+   "candidates": [
+    "missing-stays-null",
+    "judge-view-cap-understated-waste",
+    "no-op-run-scores-null",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each agent question runs in a fresh container and session holding only the data file, with egress restricted to the model endpoint and web search off, so the agent cannot look the answer up (unmeasured).",
+   "quote": "Codex and Claude Code have web search off; Pi has none.",
+   "limits": null,
+   "candidates": [
+    "restricted-agents-cannot-launch-agents",
+    "expand-runs-on-deviation",
+    "strip-gold-tests-from-analysis-copy",
+    "single-file-container-egress-proxy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

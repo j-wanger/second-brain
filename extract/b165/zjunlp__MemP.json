@@ -1,0 +1,71 @@
+{
+ "source": "sources/repos/zjunlp__MemP.md",
+ "in_scope": true,
+ "summary": "Repo study of MemP, research code that distills agent trajectories into procedural-memory workflows, retrieves them for new tasks, and updates or deletes them by outcome; no numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build procedural memory from a trajectory either by asking the LLM for one workflow paragraph, or by first converting each step to a pre_state/action/new_state event and having the LLM select the critical steps.",
+   "quote": "Your task is to identify the critical events that have a significant impact on fulfilling the query.",
+   "limits": null,
+   "candidates": [
+    "abstract-over-concrete-memory",
+    "train-only-experience-distiller",
+    "induce-routines-from-successes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deprecate memory entries by usage: count hits and successes per retrieved workflow and delete any entry with at least 3 hits and a success rate under 0.5.",
+   "quote": "if doc.metadata.get(\"hit\") >=3 and doc.metadata.get(\"success\")/doc.metadata.get(\"hit\") < 0.5:",
+   "limits": null,
+   "candidates": [
+    "delete-only-reflection-filter",
+    "save-cache-only-on-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Three memory update policies: add every new trajectory, add only reward-positive ones, or add successes and have an LLM analyze each failure and rewrite the workflow that guided it.",
+   "quote": "refine the workflow to make it more accurate and robust, so that it can better guide the completion of the task.",
+   "limits": null,
+   "candidates": [
+    "reflect-failures-and-successes-apart",
+    "reflect-only-on-fixable-failures",
+    "rewrite-memory-ops-to-append"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the memory retrieval key switchable: embedding similarity on the query (threshold 0.5), on stringified task facts (0.4), random, or average per-fact similarity over shared fact keys.",
+   "quote": "return self.vector_store.similarity_search_with_score(key, k=self.retrieve_num, score_threshold=0.4)",
+   "limits": null,
+   "candidates": [
+    "expand-memory-keys-and-queries",
+    "retrieve-by-current-step",
+    "plan-as-retrieval-query"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Insert retrieved workflows as guidelines appended to the agent's first observation, tagged with the source task they came from, rather than in the system prompt.",
+   "quote": "ob = ob + f'Here are some guidelines of how to solve the similar task:\\n{workflow}\\n'",
+   "limits": null,
+   "candidates": [
+    "give-small-lesson-set-whole-at-start",
+    "skill-guidelines-with-examples-raised-target-use"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The README claims procedural memory built with a stronger model still helps when moved to a weaker model, and success rises as memory is refined; the repo holds no numbers.",
+   "quote": "procedural memory built from a stronger model retains its value migrating the procedural memory to a weaker model can also yield substantial performance gains.",
+   "limits": "No numbers in repo; claims from paper abstract.",
+   "candidates": [
+    "weaker-target-gained-more-nightly",
+    "strong-model-tests-lift-weak-selection",
+    "experience-memory-hurt-strong-models"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/wedow__ticket.md",
+ "in_scope": true,
+ "summary": "Repo study of tk, a single-file bash, git-backed issue tracker for AI coding agents with one markdown file per ticket.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Store agent task state as one markdown file per ticket so agents search and read only the relevant ticket instead of loading a monolithic JSONL file into context.",
+   "quote": "This allows AI agents to easily search them for relevant content without dumping ten thousand character JSONL lines into their context window.",
+   "limits": null,
+   "candidates": [
+    "task-store-mirrored-read-only",
+    "curator-agent-edits-live-store",
+    "tab-delimited-rule-store-cut-tokens",
+    "loading-probe-tokens",
+    "expand-memory-keys-and-queries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A ready command gives the agent a work queue: open or in-progress tickets whose dependencies are all closed.",
+   "quote": "# Find ready tickets: active with all deps closed",
+   "limits": null,
+   "candidates": [
+    "ready-list-from-dependency-graph",
+    "ready-to-port-by-matched-callees",
+    "handoff-tickets-omit-progress",
+    "show-only-next-queued-item",
+    "missing-hook-script-denies-everything"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make tool input tolerant of agent quirks: trim whitespace from IDs, allow partial matches, and error explicitly on ambiguous matches.",
+   "quote": "Ticket ID lookup now trims leading/trailing whitespace (fixes issue with AI agents passing extra spaces)",
+   "limits": null,
+   "candidates": [
+    "normalize-agent-input-quirks",
+    "canonicalize-input-before-all-policies",
+    "argument-provenance-policy-gate",
+    "unique-match-edit-tool",
+    "plan-mode-as-tool-policy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent onboarding is a one-line pointer in the instruction file telling the agent to run the tool's help on demand instead of pasting tool docs into context (unmeasured).",
+   "quote": "Run `tk help` when you need to use it.",
+   "limits": null,
+   "candidates": [
+    "pointer-line-to-tool-help",
+    "skill-trigger-table-in-loaded-file",
+    "file-line-pointer-cut-tool-calls",
+    "pointer-left-for-enforced-rule",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A task tracker replaces a database-plus-daemon design with plain files in git, avoiding sync state that drifts from or mangles the agent's edits (unmeasured).",
+   "quote": "without the need for keeping a SQLite file in sync or a rogue background daemon mangling your changes.",
+   "limits": null,
+   "candidates": [
+    "rebuildable-db-from-file-archive",
+    "env-snapshot-persisted-tokens",
+    "evaluator-drives-running-app",
+    "sync-check-after-every-edit-slow",
+    "agent-writable-state-is-attack-surface"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/yeonjun-in__PerMemBench.md",
+ "in_scope": true,
+ "summary": "Repo study of PerMemBench: personalized long-term memory benchmark with session-level store-or-skip gating in front of Mem0 and fact-retention evaluation under memory budgets.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Which sessions are worth storing differs per user; a universal memory-write policy wastes a fixed budget on transient sessions and evicts long-horizon context, and personalization matters most under tight budgets.",
+   "quote": "Existing LLM-based memory systems apply **universal, static policies** that overlook a fundamental reality: the contexts that are worth storing in memory are different across users.",
+   "limits": "Claimed in README; no numbers given in the note.",
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "memory-systems-missed-implicit-staleness",
+    "memory-can-raise-task-outcomes",
+    "write-summary-last-for-users",
+    "gate-session-lessons-before-proposal",
+    "pull-status-not-pushed-nudges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Session-level storage gate outside the memory system: an LLM keeps a structural note of projects vs isolated sessions, updated every 10 sessions; project sessions are stored, isolated ones skipped, unclassified default to store.",
+   "quote": "Sessions that are self-contained one-off requests (isolated) should go in isolated_sessions.",
+   "limits": "The evaluation labels are built from the final note after the loop, so earlier sessions are labeled with hindsight from later windows.",
+   "candidates": [
+    "gate-writes-by-expected-lifespan",
+    "agents-switched-off-the-merge-gate",
+    "guarded-writes-to-shared-git-store",
+    "promote-lesson-seen-in-two-projects",
+    "gate-session-lessons-before-proposal",
+    "isolated-threat-review-before-writes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run the memory system once without a budget, save per-session snapshots, then replay budgets and skip decisions post hoc (oldest-first eviction by insert order) to avoid repeated LLM cost.",
+   "quote": "Simulate memory system behavior from existing snapshots without re-running the memory system.",
+   "limits": null,
+   "candidates": [
+    "score-decisions-as-made",
+    "gated-evicted-memory-best",
+    "regrade-without-rerunning-agent",
+    "symptom-matching-replay",
+    "delayed-fifo-cap-retention-test",
+    "record-activities-replay-orchestration"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory retention metric: for each ground-truth fact, at each later snapshot retrieve top-k memories by embedding similarity and ask an LLM a YES/NO containment question; report retention rate and first failure session.",
+   "quote": "Does the text above contain the core meaning of this fact?",
+   "limits": null,
+   "candidates": [
+    "retention-over-lifespan",
+    "auto-memory-mostly-had-better-homes",
+    "judge-marks-mode-only-with-trace-example",
+    "raw-rag-beat-memory-systems",
+    "score-decisions-as-made",
+    "decayed-retention-with-reinforcement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Universal LLM memory-write baseline: decide store per turn, extract 1-3 sentence key facts, score importance 0.0-1.0, consolidate against the top related entry, evict lowest-importance-then-oldest over a token cap.",
+   "quote": "Summarize only the essential information worth remembering into 1-3 concise sentences.",
+   "limits": null,
+   "candidates": [
+    "dedupe-memory-at-write",
+    "gate-consolidation-on-replayed-tasks",
+    "sandboxed-two-phase-memory-consolidation",
+    "entity-merge-without-model",
+    "unseen-memory-rows-minted-new-keys",
+    "query-memory-with-doubling-windows"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context-aware gate baseline: predict whether the current session needs memory from summaries of the last 5 sessions, then append a short summary of the current session.",
+   "quote": "For current-session prediction, use past summaries only.",
+   "limits": null,
+   "candidates": [
+    "session-file-named-by-timestamp",
+    "gate-session-lessons-before-proposal",
+    "status-query-start-brief",
+    "flag-memories-citing-missing-paths",
+    "loaded-token-price-small-per-session",
+    "log-decisive-turn-before-routing"
+   ]
+  }
+ ]
+}

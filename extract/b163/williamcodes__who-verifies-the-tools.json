@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/williamcodes__who-verifies-the-tools.md",
+ "in_scope": true,
+ "summary": "Repo study of a paper artifact on 'warped' tool output formatters, with a paired wording A/B evaluation on agents and LLM verifiers, a deterministic disclosure checker and an audit prompt.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agents and verifiers see only the text a tool prints, so a formatter that omits scope, truncation, estimate status or identifier namespace misleads both even when the tool computed correctly.",
+   "quote": "Agents and verifiers only ever see the text a tool prints, and that text can misrepresent what the tool actually did, even when the tool's computation is correct.",
+   "limits": null,
+   "candidates": [
+    "derived-value-loses-estimate-label",
+    "tool-output-states-its-limits",
+    "formatter-contract-checker",
+    "verifier-follows-tool-text",
+    "disclosed-formatter-cut-overclaims"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the tool result fixed and only wording changed, agent overclaim fell from 120/120 to 9/120 (search scope), 74/120 to 0/120 (completeness), 120/120 to 24/120 (page estimate), but only 120/120 to 113/120 (identifier provenance).",
+   "quote": "The agent test keeps everything except the tool-output wording constant.",
+   "limits": "3 models, 5 replicates at temperature 1.0; one production system, four known defect families selected adversarially (stress test, not prevalence); single tool output, no tool loop; clear condition mixes disclosures with handling instructions",
+   "candidates": [
+    "disclosed-formatter-cut-overclaims",
+    "version-evaluator-identity",
+    "search-hit-states-match-kind",
+    "tier-claim-strength-by-coverage",
+    "refactoring-finds-rose-with-type-and-scope"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clear wording left residual errors: agents laundered estimates (hedged the labeled number, stated the derived page as fact, 20% overclaim), and only 7/120 said no scan ID was present; identifier namespaces need types or validation.",
+   "quote": "Identifier namespaces needed enforcement through types or validation rather than clearer formatting alone.",
+   "limits": "same setup as the paired evaluation (one system, adversarially selected cases)",
+   "candidates": [
+    "derived-value-loses-estimate-label",
+    "reviewer-rationale-contradicts-cited-line",
+    "formatter-contract-checker",
+    "stop-without-low-score-guard-overestimated",
+    "soft-deprecation-left-stale-docs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifiers judging a fixed false answer accepted it 30/30 under warped wording and 0/30 under clear wording in each of three families (90/90 flips); provenance moved only from 18/30 to 14/30.",
+   "quote": "Verifiers accepted the false answer 30/30 under the warped wording and 0/30 under the clear wording in each of the three families: 90/90 flips.",
+   "limits": "one hand-written false answer per case; three verifier models at temperature 0.0; single system, four families",
+   "candidates": [
+    "verifier-follows-tool-text",
+    "residual-risk-register",
+    "judge-families-lean-opposite-ways",
+    "stronger-verifier-over-rejects",
+    "disclosed-formatter-cut-overclaims"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Verifier failure was missing information, not weak judgment: false-answer acceptance was 88/92 with tool output only, 56/92 adding facts, 90/92 with a correctness question, 0/92 with both.",
+   "quote": "together they eliminated false acceptance, which indicates that the verifiers lacked information rather than ability.",
+   "limits": "46 answers from two families (scope, completeness) only, first replicate per model, two cross-vendor verifiers each",
+   "candidates": [
+    "verifier-follows-tool-text",
+    "zero-weight-trivial-claims",
+    "abstain-when-unsupported",
+    "added-prompt-test-sometimes-broke-answer",
+    "question-value-by-information-added"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic disclosure checker with no model applies plain rules over rendered tool text plus the case input (scope, completeness, estimate label, identifier namespace); it flags 40/40 warped and 0/40 clear texts but checks presence, not truth.",
+   "quote": "Four disclosure checks and their limits. It flags 40/40 A texts and 0/40 B texts.",
+   "limits": "verifies that a disclosure is present, not that it is true, and needs the tool's contract fields to be known",
+   "candidates": [
+    "formatter-contract-checker",
+    "disclosed-formatter-cut-overclaims",
+    "derived-value-loses-estimate-label",
+    "untrusted-input-cannot-choose-actions",
+    "presence-grounding-flags-paraphrase"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Tool output should state what was actually searched including limits, say when a list was cut or give the true total, mark derived values estimated or confirmed, and give every identifier its namespace.",
+   "quote": "2. Say when a result list was cut, or report the true total.",
+   "limits": null,
+   "candidates": [
+    "formatter-contract-checker",
+    "tool-output-states-its-limits",
+    "middle-truncate-with-original-size-header",
+    "byte-savings-not-dollar-savings",
+    "truncation-zeroed-before-compaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A short frozen audit prompt given to two coding agents (inventory every formatter, compare printed text with what the code did) rediscovered both live defects and reported twelve more uncatalogued ones.",
+   "quote": "Each harness independently rediscovered both defects that were live at that commit and did not flag the two already-fixed families.",
+   "limits": "authors' own demonstration; prompt written by people who already knew the defects; extra findings confirmed by adversarial model reviewers, a human reviewed only a selection",
+   "candidates": [
+    "formatter-audit-prompt",
+    "detect-change-by-content-hash",
+    "per-site-findings-rediscovered-class",
+    "proactive-prompt-model-dependent",
+    "paper-repair-loop-code-votes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-vendor grading: verifiers are every vendor except the agent's own, each answer is graded by a judge and a different-vendor meta-judge, and a human adjudicates disagreements; graders agreed on 1,147/1,199 (96%).",
+   "quote": "The different-vendor judge and meta-judge agreed on 1,147/1,199 dually graded answers (96%).",
+   "limits": null,
+   "candidates": [
+    "review-comment-judge-with-hunk-agreed-high",
+    "model-annotators-agree-not-with-human",
+    "practice-judge-rejected-more-than-it-passed-wrongly",
+    "unprivileged-grading-worker",
+    "judge-panel-agreed-yet-goldens-incomplete"
+   ]
+  }
+ ],
+ "none_reason": null
+}

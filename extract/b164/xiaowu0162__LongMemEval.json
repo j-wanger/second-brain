@@ -1,0 +1,79 @@
+{
+ "source": "sources/repos/xiaowu0162__LongMemEval.md",
+ "in_scope": true,
+ "summary": "LongMemEval benchmark and reference memory systems for long-term chat-assistant memory: 500 questions over timestamped multi-session histories with retrieval, key-expansion, time-aware pruning and reading baselines; paper numbers not in the repo.",
+ "items": [
+  {
+   "kind": "instance",
+   "text": "Memory benchmark as needle-in-a-haystack over timestamped multi-session chat, testing five abilities (extraction, multi-session reasoning, knowledge updates, temporal reasoning, abstention) with evidence turns labelled for recall scoring. (unmeasured)",
+   "quote": "We release 500 high quality questions to test five core long-term memory abilities:",
+   "limits": null,
+   "candidates": [
+    "rubric-per-question-type",
+    "memory-reasoning-near-floor",
+    "memory-temporal-categories-fell-at-10m",
+    "rewritten-memory-helped-only-weak-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chain-of-Note reading: the LLM first writes question-specific notes (or \"empty\") for each retrieved session; the notes, sorted by session date, go to the answerer instead of raw sessions.",
+   "quote": "Write reading notes to extract all the relevant user information relevant to answering the answer.",
+   "limits": null,
+   "candidates": [
+    "note-per-item-before-answer",
+    "premise-check-needs-current-support",
+    "reading-notes-raised-accuracy",
+    "date-frame-in-reader-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory index key expansion: LLM-written session summaries, keyphrases or standalone user facts (coreference removed) are added as separate keys, merged into the original key, or replace it.",
+   "quote": "Minimize the coreference across the facts, e.g., replace pronouns with actual entities.",
+   "limits": null,
+   "candidates": [
+    "raw-windows-beat-extracted-memory",
+    "raw-value-summary-key",
+    "expand-memory-keys-and-queries",
+    "near-duplicates-crowd-semantic-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Time-aware retrieval pruning: an LLM infers a date range from the question (or N/A); sessions with dated events inside the range widened by 2 days stay first, the rest move to the end.",
+   "quote": "Infer a potential time range such that the events happening in this range is likely to help to answer the question (a start date and an end date).",
+   "limits": null,
+   "candidates": [
+    "question-date-range-pruning",
+    "date-frame-raised-judged-accuracy",
+    "time-filter-retrieval-candidates",
+    "date-cutoff-on-memory-retrieval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retrieved-memory budget is model max length minus generation length (500, or 800 with CoT) minus 1000 tokens; the history is token-truncated to fit.",
+   "quote": "max_retrieval_length = model_max_length - gen_length - 1000",
+   "limits": null,
+   "candidates": [
+    "truncate-each-prompt-part-from-its-far-end",
+    "reserve-output-budget-for-stderr",
+    "compaction-escalation-ladder",
+    "middle-truncate-with-original-size-header"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-judge answer check uses a separate yes/no prompt per question type: tolerate off-by-one day counts, accept stale info alongside the updated answer, a rubric for preferences, an unanswerable check for abstention.",
+   "quote": "If the response contains some previous information along with an updated answer, the response should be considered as correct as long as the updated answer is the required answer.",
+   "limits": null,
+   "candidates": [
+    "rubric-per-question-type",
+    "strict-parse-typed-error-fallback",
+    "aggregate-hides-opposite-type-effects",
+    "undo-prediction-at-chance"
+   ]
+  }
+ ]
+}

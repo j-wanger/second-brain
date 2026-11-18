@@ -1,0 +1,108 @@
+{
+ "source": "sources/repos/zou-group__textgrad.md",
+ "in_scope": true,
+ "summary": "Repo study of TextGrad, a library that optimizes prompts, solutions and code by backpropagating natural-language LLM critiques through a graph of LLM calls and applying them with an LLM rewriter.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split critique from rewrite: the feedback LLM is forbidden to propose a new version and gives no feedback when the variable already works; a separate optimizer LLM applies the feedback, told it may be noisy.",
+   "quote": "DO NOT propose a new version of the variable, that will be the job of the optimizer.",
+   "limits": null,
+   "candidates": [
+    "critique-apart-from-rewrite",
+    "one-change-bot-with-default-reject-critic"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each optimizable text carries a role description, and feedback is propagated back through each upstream LLM call with the conversation and how its output was used downstream.",
+   "quote": "\"This conversation is part of a larger system. The <LM_OUTPUT> was later used as {response_desc}.\\n\\n\"",
+   "limits": null,
+   "candidates": [
+    "metric-returns-feedback",
+    "critique-apart-from-rewrite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To save tokens, show a long variable being critiqued only as its first and last 10 words joined by an elision marker, while keeping the full conversation as context.",
+   "quote": "This is sometimes to save tokens, sometimes to reduce repeating very long variables, such as code or solutions to hard problems.",
+   "limits": null,
+   "candidates": [
+    "head-tail-clip-with-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The rewriter must return the new text between tags that directly replace the variable; missing tags raise an error suggesting a stronger model or less context.",
+   "quote": "This can happen if the optimizer model cannot follow the instructions. You can try using a stronger model, or somehow reducing the context of the optimization.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "one-parser-for-retry-and-verdict"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate prompt optimization on a validation set: after each update evaluate the new prompt and revert to the previous one if validation accuracy dropped; minibatches of 3 are concatenated into one loss.",
+   "quote": "if val_performance < previous_performance:",
+   "limits": null,
+   "candidates": [
+    "revert-edit-on-suite-drop",
+    "accept-test-if-collects-else-revert",
+    "validation-overstates-held-out-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-time code optimization feeds local unit-test results to the critic, warns it the code will face harder hidden tests, and stops early once all local tests pass.",
+   "quote": "The code will be tested with harder tests, so do not just check if the code passes the provided tests.",
+   "limits": null,
+   "candidates": [
+    "self-written-tests-gate-hidden-check",
+    "self-debug-test-feedback-gains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Momentum: put past values of the variable in the update prompt and tell the rewriter that repeated similar feedback means changes were too small.",
+   "quote": "\"Similar feedbacks across different steps suggests that the modifications to the variable are insufficient.\"",
+   "limits": "In code the momentum optimizer's prompt builder has no return, and TGD's gradient_memory text is never placed in any template.",
+   "candidates": [
+    "optimizer-sees-recent-feedback",
+    "same-file-repeat-stuck-signal"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Solution optimization deliberately drives the model to explore, so the final answer is a majority vote over the solution trajectory rather than the last iterate.",
+   "quote": "For this reason, we used majority voting to get the final prediction.",
+   "limits": null,
+   "candidates": [
+    "test-filtered-patch-vote",
+    "judge-panel-majority-per-subquestion"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Execution of model-generated code in the evaluator is commented out and raises by default, so users must opt in and are told to use a sandbox.",
+   "quote": "our entire `py_eval.py` and `utils.py` are commented and raise exceptions to prevent running code without the user actually taking",
+   "limits": null,
+   "candidates": [
+    "sandbox-generated-code-no-host-fallback",
+    "check-generated-code-shape-before-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Textual-gradient optimization results are unstable: code optimization varies with minor code changes even averaged over 5 seeds (also for the Reflexion baseline), and few-example prompt optimization has high variance.",
+   "quote": "Getting stable results from the code optimization task is challenging. Minor changes in the code snippet can lead to different results.",
+   "limits": "5 seeds; LeetCode timeouts, rate limits and character rejection added noise; no accuracy numbers in repo text.",
+   "candidates": [
+    "optimizer-gains-without-variance",
+    "informal-optimizer-runs-raised-scores",
+    "validation-overstates-held-out-gain"
+   ]
+  }
+ ]
+}

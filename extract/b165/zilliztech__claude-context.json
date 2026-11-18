@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/zilliztech__claude-context.md",
+ "in_scope": true,
+ "summary": "Repo study of claude-context, an MCP server giving coding agents hybrid semantic code search over a Milvus index, with a small SWE-bench evaluation against a grep-only agent.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Adding a semantic code-search tool to a read/grep/edit agent cut average tokens from 73,373 to 44,449 (-39.4%) and tool calls from 8.3 to 5.3 (-36.3%) at equal file-localization F1 (0.40 vs 0.40).",
+   "quote": "| **Average Token Usage** | 73,373 | 44,449 | **-39.4%** |",
+   "limits": "30 SWE-bench_Verified instances (15-60 min, exactly 2 files modified); GPT-4o-mini only; 3 runs per method; vendor-run; results may vary between runs; F1 not improved.",
+   "candidates": [
+    "code-context-tool-cut-read-tokens",
+    "semantic-code-search-halved-tokens-claim",
+    "search-only-arm-cheaper-at-equal-quality"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In one Django case, the grep-only agent spent 130,819 tokens and 8 calls (one directory_tree call returned ~50k tokens) and hit 0% of target files, versus 9,036 tokens, 3 calls and 50% hit with semantic search.",
+   "quote": "Result: Retrieved 3000+ lines of directory structure (~50k tokens)",
+   "limits": "Single hand-picked instance (django_14170); GPT-4o-mini; vendor-selected case study.",
+   "candidates": [
+    "grep-floods-on-common-identifiers",
+    "subagent-preview-degrades-to-tree",
+    "code-context-tool-cut-read-tokens"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bound search tool output: cap results at 50, truncate each snippet to 5000 characters, and return each hit as file path plus line range so the agent reads more on demand.",
+   "quote": "const context = truncateContent(result.content, 5000);",
+   "limits": null,
+   "candidates": [
+    "per-tool-output-caps-with-overflow-file",
+    "truncate-with-next-step",
+    "offload-large-results-to-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid code retrieval: run dense-vector and BM25 sparse search per query and merge with reciprocal rank fusion (k=100).",
+   "quote": "params: { k: 100 }",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "keyword-store-truth-rank-fused-recall",
+    "fused-semantic-and-structural-ranks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make long-running indexing non-blocking: the index call returns at once, a status tool reports progress, and search works on partial results while warning that results may be incomplete.",
+   "quote": "- **`search_code`** - Searches codebase (works during indexing with partial results)",
+   "limits": null,
+   "candidates": [
+    "checkpoint-results-file-return-path",
+    "reminder-into-model-context"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool errors name the agent's next action (e.g. call index_codebase first, re-index with force=true), and tool descriptions tell the agent to ask the user before a destructive force re-index.",
+   "quote": "Please index it first using the index_codebase tool.",
+   "limits": null,
+   "candidates": [
+    "tool-output-names-next-action",
+    "truncation-specific-retry-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep an index fresh with a Merkle DAG of file hashes so re-indexing touches only added, removed or modified files; abort the whole pipeline on embedding failure to avoid a silently partial index.",
+   "quote": "This prevents silent partial indexing: Milvus would",
+   "limits": null,
+   "candidates": [
+    "incremental-index-work-bounded-by-new-content",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Chunk code on tree-sitter syntax nodes (functions, classes, methods), falling back to a character splitter for unsupported languages or parse failures.",
+   "quote": "Failed to parse AST for ${language}, falling back to LangChain",
+   "limits": null,
+   "candidates": [
+    "extract-interface-by-outline",
+    "ast-count-of-module-reuse"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "source": "sources/repos/wilsonzlin__fastrender.md",
+ "in_scope": true,
+ "summary": "Repo study of FastRender, a Rust browser engine built by many parallel AI coding agents; in scope are its agent operating manual and multi-agent build wrapper.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A cargo wrapper for multi-agent hosts caps concurrent builds with lock slots (about 1 per 48 hardware threads, clamped 1 to 8), splits -j across slots, enforces an address-space cap, and skips slots when nested to avoid deadlock.",
+   "quote": "# Avoid cargo stampedes: allow a few concurrent cargo commands, but not \"one per agent\".",
+   "limits": null,
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "run-caps-per-provider-with-queue",
+    "instruction-file-edit-rules",
+    "caps-failed-content-rules-held",
+    "standing-order-safeguards"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents must run every command under hard external limits the code cannot bypass (timeout with SIGKILL, memory caps, scoped runs); hitting a limit is a bug to investigate, not a limit to raise (unmeasured).",
+   "quote": "If a process exceeds limits, treat it as a bug to investigate — not a limit to raise.",
+   "limits": null,
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "per-turn-retrieval-fails-open",
+    "limits-outside-the-agent",
+    "close-stdin-and-cap-each-command",
+    "visible-bypass"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Parallel agent workstreams are partitioned by an explicit owns / does-not-own table in shared instructions so agents work concurrently without overlap (unmeasured).",
+   "quote": "Pick one workstream and follow its specific doc. Work can proceed **in parallel** across all workstreams.",
+   "limits": null,
+   "candidates": [
+    "what-does-not-count-list",
+    "shared-roster-lets-agents-pick-roles",
+    "tests-own-their-data",
+    "agent-per-working-copy",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Anti-drift rules: a change counts only if it lands a capability, fix or stability gain; tooling, perf-only or docs-only work does not, and improving the harness without changing behavior means stop (unmeasured).",
+   "quote": "If you find yourself \"improving the harness\" without changing renderer behavior, **stop and implement the missing behavior**.",
+   "limits": null,
+   "candidates": [
+    "what-does-not-count-list",
+    "higher-effort-longer-not-better",
+    "improve-scaffold-before-weights",
+    "evidence-state-caps-score",
+    "before-after-windows-must-match"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Planner/worker loop: the planner renders all pages, records metrics, classifies failures by hotspot and spawns tightly scoped workers split by failure class, not by page; a worker without a measurable delta is not done (unmeasured).",
+   "quote": "**Split by failure class / hotspot**, not by page.",
+   "limits": null,
+   "candidates": [
+    "planner-worker-handoff",
+    "route-scoped-snapshot-delta",
+    "worker-verifier-manager-split",
+    "self-review-word-spawned-reviewers",
+    "isolate-retries-in-a-fresh-worker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A committed tool-written scoreboard (one JSON per page with status, timings, hotspot, last good commit) makes multi-agent progress and regressions visible; agents must not hand-author it (unmeasured).",
+   "quote": "We track the pageset in-repo so progress/regressions are visible and undeniable.",
+   "limits": null,
+   "candidates": [
+    "regression-breakage-sinks-strict-pass",
+    "hand-notes-hold-what-rarely-changes",
+    "per-check-run-log",
+    "agent-files-mostly-multi-commit",
+    "harness-writes-progress-block"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Budgets are boundaries, not targets: agents must not meet a time budget by skipping work or degrading output, and 'looks better' without artifacts is not evidence (unmeasured).",
+   "quote": "Do not \"meet\" the budget by skipping work, clamping away correctness, or degrading output.",
+   "limits": null,
+   "candidates": [
+    "shared-roster-lets-agents-pick-roles",
+    "many-failing-suites-skip-retry",
+    "prefetched-dossiers-cost-no-grounding",
+    "low-score-needs-linked-finding",
+    "better-contract-over-more-reasoning"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents have been stuck for 24+ hours on hanging tests, which motivates limits that are external and unkillable by the code being limited.",
+   "quote": "agents have been stuck for 24+ hours on hanging tests.",
+   "limits": "anecdotal observation, no count of incidents or setup stated",
+   "candidates": [
+    "stall-nudge-forces-one-of-three",
+    "reviewer-proposals-limited-not-search",
+    "discovery-not-repair-limits-bug-finding",
+    "patch-selection-is-the-bottleneck",
+    "removed-line-left-agents-guessing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "OS caps stop a runaway process without saying why, so the project's binaries add cooperative per-stage deadlines and bounded caches that attribute a timeout to a pipeline stage (unmeasured).",
+   "quote": "OS caps are blunt: they stop the process, but don’t tell us *why*. For FastRender CLIs, prefer:",
+   "limits": null,
+   "candidates": [
+    "stage-spend-caps-need-amendment",
+    "rerun-each-stage-on-frozen-input",
+    "stress-repeat-with-per-run-timeout",
+    "host-caps-stop-continuations",
+    "stop-check-scoped-and-timed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Performance budgets ratchet so agents cannot quietly loosen them: new budget is observed time x 1.30, capped at 120_000 ms, and an increase above a 0.10 fraction is refused without an explicit flag.",
+   "quote": "const DEFAULT_BUDGET_MULTIPLIER: f64 = 1.30;",
+   "limits": null,
+   "candidates": [
+    "flag-new-uses-of-removed",
+    "bootstrap-budget-curves",
+    "per-kind-host-call-budgets",
+    "per-file-context-budgets",
+    "reserve-snapshot-time-in-prompt-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Baseline-ratchet lints: a committed baseline counts existing violations per path, kind and line text; CI fails only on new ones. Used for panics and for global-state mutation in tests.",
+   "quote": "/// Fail CI if new process-global state mutations are introduced inside `tests/`.",
+   "limits": null,
+   "candidates": [
+    "finding-fingerprint-tuple",
+    "baseline-known-violations",
+    "generated-db-tests-slightly-flakier",
+    "fix-backlog-before-blocking",
+    "retry-until-plausible-raised-resolve"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "To stop parallel agents stalling on build locks, build binaries once through the wrapper and run the built executables directly under resource limits instead of through cargo run.",
+   "quote": "easy for multi-agent hosts to stall when several workers run page-loop workflows at once.",
+   "limits": null,
+   "candidates": [
+    "kill-escalating-timeouts-and-slots",
+    "read-checker-exit-status-directly",
+    "agents-grew-test-binaries",
+    "closed-exit-status-set",
+    "continue-via-log-poll-without-stop-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A regression test checks that the agent build wrapper fails fast and never runs a stale previously built binary when the build fails, so agents cannot silently test old code.",
+   "quote": "# Regression test: `scripts/cargo_agent.sh xtask ...` must not execute an existing (stale)",
+   "limits": null,
+   "candidates": [
+    "replay-history-against-new-code",
+    "cache-keyed-by-executable-hash",
+    "exceptions-retire-by-check",
+    "post-exit-check-wrapper",
+    "test-asserts-its-own-precondition"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repo invariants that past changes broke are enforced by CI scripts whose errors cite the rule doc and print a fix hint; one exists because conflict markers once landed and broke compilation.",
+   "quote": "# Guardrail: never commit unresolved merge conflict markers into Rust sources.",
+   "limits": null,
+   "candidates": [
+    "conflict-rate-grows-with-concurrency",
+    "scan-memory-lines-for-injection",
+    "retired-reference-trace-rule",
+    "rule-based-cleanup-diffs-landed",
+    "replay-rule-absent-vs-present"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A generated prioritized capability backlog tells parallel agents to work breadth-first across subsystems and not pile onto one hotspot file; it is not a coordination mechanism (unmeasured).",
+   "quote": "avoid everyone piling onto the same hotspot file",
+   "limits": null,
+   "candidates": [
+    "shared-work-view-carries-coordination",
+    "parallel-tasks-collide-in-shared-files",
+    "exact-contract-notice-fixed-migration",
+    "shared-roster-lets-agents-pick-roles",
+    "same-model-swarms-fail-together"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Raw pixel diffs against a reference are noisy, so the agent triage loop ranks pages by a perceptual SSIM distance and records metric id and commit so scores from different metric versions are not compared (unmeasured).",
+   "quote": "It is usually a better indicator of **visually",
+   "limits": null,
+   "candidates": [
+    "pin-metric-tool-version",
+    "calibrate-judge-rules-on-past-hunks",
+    "invalidate-scores-by-evaluator-version",
+    "coverage-scoring-for-reviewers",
+    "scripted-flow-over-agent-primitives"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent-facing build guide prescribes the cheapest check that answers the question (type-check instead of full build, one named binary, scoped tests) because the 1.38M-line crate builds slowly (unmeasured).",
+   "quote": "- Use `cargo check` for validation, not `cargo build`",
+   "limits": null,
+   "candidates": [
+    "label-only-flake-list-red-normal",
+    "missing-gold-hook-passed-every-run",
+    "bind-egress-to-binary",
+    "validated-write-requests",
+    "degrade-history-blobs-to-file-stub"
+   ]
+  }
+ ],
+ "none_reason": null
+}

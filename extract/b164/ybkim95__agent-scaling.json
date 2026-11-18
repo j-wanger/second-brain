@@ -1,0 +1,91 @@
+{
+ "source": "sources/repos/ybkim95__agent-scaling.md",
+ "in_scope": true,
+ "summary": "Code and analysis for 'Capable language models can outgrow the benefits of collaboration': one single-agent and four multi-agent architectures across six benchmarks and nine models (260 configurations) with a mixed-effects scaling model.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Multi-agent coordination pays off less as the base model gets stronger; choose the architecture from the single-agent baseline rather than defaulting to more agents.",
+   "quote": "Capable language models can outgrow the benefits of collaboration",
+   "limits": null,
+   "candidates": [
+    "controlled-study-rejected-gap-shrinks",
+    "stronger-model-cut-unreliability",
+    "multi-agent-hurt-strongest-single-agents",
+    "subtask-memory-gain-shrinks-with-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "When single-agent performance is at least 0.45, the best of four multi-agent architectures does worse; sign matches in 15 of 16 SWE-bench Verified and Terminal-Bench pairs, but only 40 of 52 pairs at the best cut-off (0.41).",
+   "quote": "the threshold predicts a negative gain when P_SA >= 0.45 and a positive gain",
+   "limits": "16 pairs for the headline; mean-of-four endpoint gives 13 of 16; 52-pair cut-off fitted on the same data (descriptive); 0.40 gives 39 of 52.",
+   "candidates": [
+    "multi-agent-gain-ends-at-capability",
+    "multi-task-search-beat-single-task-reruns",
+    "multi-agent-helped-only-weak-model",
+    "prompt-compiled-from-model-profile"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Leave-one-out choice of the best architecture per (benchmark, model) with the fitted scaling model was right in 31 of 52 sets vs 22 for always-single-agent, 22 for the benchmark-mean rule and 0.2538 chance.",
+   "quote": "Each set is held out in turn and Equation 1 is refitted on the",
+   "limits": "conditional evaluation: trace-derived coordination summaries held fixed at published values; ties credited; all-five-options variant 21 of 52.",
+   "candidates": [
+    "multi-agent-gain-ends-at-capability",
+    "prefix-monitor-confirms-not-foresees",
+    "agents-cannot-predict-own-cost",
+    "reviewer-size-did-not-predict-catch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Coordination overhead relative to a single agent: 17.2x for independent agents, 7.8x decentralized, 5.1x hybrid, 4.4x centralized.",
+   "quote": "They measure the ratio of coordination overhead tokens",
+   "limits": "hardcoded from the paper's Table 4, not recomputed; estimated once from a sample of traced runs; architecture-level, not per model or dataset.",
+   "candidates": [
+    "unchecked-parallel-agents-amplify-errors",
+    "matched-compute-claim-unverified",
+    "rules-with-owner-only-exit-never-retire",
+    "time-only-the-agent-process"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A mixed-effects model on capability, tool count, agent count and coordination metrics gives R2_train = 0.463 and R2_CV = 0.373 (0.413 with ACI) over 260 configurations; the v2.1.3 scripts did not reproduce this.",
+   "quote": "the published regression values (R2_train = 0.463, R2_CV = 0.373, ACI R2_CV = 0.413) reproduce with this release and did not with v2.1.3.",
+   "limits": "v2.1.3 (cited in the manuscript) included ten out-of-sample rows and is superseded.",
+   "candidates": [
+    "snr-predicts-decision-accuracy",
+    "same-model-swarms-fail-together",
+    "agent-predicts-own-remaining-cost",
+    "decision-accuracy-pair-order"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Decentralized multi-agent: d rounds of peer debate where each agent sees all peer answers untruncated, then majority vote over final answers with a first-answer tie-break.",
+   "quote": "Consensus aggregation: majority vote over the final-round answers; the",
+   "limits": null,
+   "candidates": [
+    "test-filtered-patch-vote",
+    "strict-majority-split-is-ambiguous",
+    "verifier-vote-lost-real-bugs",
+    "test-filters-raised-patch-selection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Independent multi-agent as an ablation control: N agents run in parallel and an aggregator only concatenates outputs, no voting, isolating parallelism from coordination.",
+   "quote": "The synthesis_only aggregator concatenates sub-agent outputs without",
+   "limits": null,
+   "candidates": [
+    "batched-reflective-proposals",
+    "shared-work-view-carries-coordination",
+    "exact-contract-notice-fixed-migration",
+    "up-front-scope-plan-cleaned-merges"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/webpro-nl__knip.md",
+ "in_scope": true,
+ "summary": "Repo study of Knip, a JS/TS unused-code finder whose MCP server is built so a coding agent can configure and run it unattended.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Cap tool output for agents (50 unused files, 50 issues per type) with a truncated flag, full per-type counters and a workspace parameter to drill into the rest.",
+   "quote": "- truncated: true when the sample was capped; read counters for totals, or scope with workspace to see the rest",
+   "limits": null,
+   "candidates": [
+    "agent-facing-tool-output",
+    "log-whether-policy-fired",
+    "silent-tool-output-to-file",
+    "restricted-agents-cannot-launch-agents",
+    "trim-json-lists-with-more-counts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool results carry a state-dependent next-step hint chosen in code (looks unconfigured, clean and done, review config), giving the agent guidance and a stop signal matched to its result.",
+   "quote": "so this is a complete, successful result with nothing more to configure.",
+   "limits": null,
+   "candidates": [
+    "advisor-gives-one-step-no-commands",
+    "short-review-guidance",
+    "tool-output-names-next-action",
+    "done-judge-reason-is-next-instruction",
+    "stop-reuse-at-first-input-mismatch"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serve product docs to agents as tool resources transformed for cold reading: strip frontmatter, imports and JSX, and rewrite relative links into topic ids the agent can pass back to the docs tool.",
+   "quote": "Consult it to resolve a finding, hint, or error instead of guessing.",
+   "limits": null,
+   "candidates": [
+    "strip-own-example-from-teacher-demos",
+    "skills-served-as-server-resources",
+    "split-agents-file-into-wiki",
+    "weekly-agent-verification-kept-labels",
+    "outline-windows-and-shrink-guard"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent workflow prompt gives an explicit done condition and warns against over-action such as adding config for its own sake (unmeasured).",
+   "quote": "Don't add configuration just to have it.",
+   "limits": null,
+   "candidates": [
+    "fresh-model-done-judge",
+    "last-round-offers-only-output-and-done",
+    "promote-actions-the-harness-must-see",
+    "done-judge-reason-is-next-instruction",
+    "user-verified-step-needs-permission-prompt"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "AGENTS.md routes the agent to topic guides only when a task touches that area, and requires reproduce-first and fail-before-fix checks for bug reports (unmeasured).",
+   "quote": "- For a fix, revert the source change and confirm the new test fails for the",
+   "limits": null,
+   "candidates": [
+    "planted-bug-consistency-gates",
+    "eval-every-chain-one-change-per-run",
+    "test-admission-gate",
+    "review-best-run-not-reproduced",
+    "path-scoped-rule-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contribution policy accepts AI-written code but rejects agent-opened issues or PRs without a person who reviewed them and stands behind them, and unreproduced reports (unmeasured).",
+   "quote": "- Issues and pull requests opened by agents or bots without a person who",
+   "limits": null,
+   "candidates": [
+    "human-authors-agent-commits",
+    "record-actor-of-every-action",
+    "policy-file-rarely-opened",
+    "code-only-review-flooded-reports",
+    "human-gate-step-with-replay-resume"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give agents a negative-results memory: a reference listing measured dead ends not to re-chase and load-bearing code not to simplify, each with its reason, so agents do not redo falsified work.",
+   "quote": "## 5. Dead ends (measured; don't re-chase)",
+   "limits": null,
+   "candidates": [
+    "rejected-for-the-stated-reason",
+    "done-judge-reason-is-next-instruction",
+    "hacks-spread-between-agents",
+    "shared-work-view-carries-coordination",
+    "exemption-needs-reason-and-a-hit"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Readings taken while other agents ran on the same machine swung from +4% to -4% on one comparison, above the roughly 3% noise floor for mid and large repos; measure one run at a time on an idle machine.",
+   "quote": "Readings taken while other agents ran swung",
+   "limits": "none stated (number of runs, machines and agents not given)",
+   "candidates": [
+    "five-item-smoke-test-swung-widely",
+    "deliver-messages-when-agent-idle",
+    "same-run-reference-baseline",
+    "same-machine-ab-for-speed",
+    "reverify-in-clean-worktree"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,187 @@
+{
+ "source": "sources/repos/xz-Sean__cli_trajectory_analysis.md",
+ "in_scope": true,
+ "summary": "Replication package for an anatomy of CLI coding-agent failures: 1,794 human-annotated Terminal-Bench trajectories with error, lock-in and first-observable timestamps, a root-cause taxonomy, a prefix LLM failure monitor and an environment-replay validation.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "96.1% of passing runs verify before claiming done vs 24.4% of failing runs before lock-in; in 57 of 59 mixed tasks passing runs verified more, 0 the reverse.",
+   "quote": "pass 宣称前验证 **96.1%** [94.4–97.5] vs fail 锁死前验证 **24.4%** [22.0–26.9]",
+   "limits": "one annotator per trajectory; shipped results generated with n_boot 50; exploration difference not significant within tasks (27/59, p=0.6).",
+   "candidates": [
+    "surface-unstated-cases-before-done",
+    "concurrent-agents-conflict-through-reads",
+    "lint-out-done-advice",
+    "solves-plateau-early-in-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "57.9% of CLI-agent failures start from epistemic triggers (false premise 30.7%, spec neglect 14.9%) vs 32.8% capability and knowledge gaps; 56.3% after excluding all-fail tasks.",
+   "quote": "认知性触发占 **57.9%** [CI 0.55–0.61]:false_premise **30.7%** 居首、spec_neglect **14.9%**",
+   "limits": "1,184 failed trajectories, single annotator; knowledge_gap counted as capability by authors' choice (as epistemic the share would be 82%); categorical labels not replay-validated.",
+   "candidates": [
+    "plan-sanity-gate-polished-false-premises",
+    "spec-only-tests-two-models",
+    "decisive-errors-mostly-epistemic",
+    "ignored-guidance-led-nudge-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure is two-phase: decisive error (median step 7) precedes lock-in (median step 12); 60.9% of failures have at least a one-step window and 43.9% at least three, which agents almost never use.",
+   "quote": "60.9% 的轨迹有 ≥1 步的犯错—锁死窗口、43.9% 有 ≥3 步,但 agent 几乎从不利用。",
+   "limits": "human-annotated timestamps; replay shows lock-in is mostly behavioural, not unrecoverable state.",
+   "candidates": [
+    "decisive-error-before-lock-in-before-signal",
+    "locked-in-runs-still-solvable",
+    "three-attribution-judge-protocols",
+    "inject-failure-into-passing-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Environment replay of 434 failed trajectories: the reference solution still passed at every snapshot through lock-in+5 in 367/434 (84.6%), so annotated lock-in is behavioural, not an unrecoverable state.",
+   "quote": "| reference solution passes at every snapshot, t_err-1 .. t_lock+5 | 367 / 434 (84.6%) |",
+   "limits": "MiniSWE and Terminus2 trajectories only; t_err contradicted in 21/434, t_lock in 5/434.",
+   "candidates": [
+    "replay-from-flagged-step",
+    "exact-model-input-per-step",
+    "replay-rule-absent-vs-present",
+    "chat-answer-lost-state-graded-reward"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prefix-only failure monitor's recall rose from 18.2% to 28.8% (F1 29.8% to 41.1%) when given the task's core requirements; rewording criteria alone added 3.8 points; precision fell 82.0% to 71.9%.",
+   "quote": "| **V3** | calibrated | **spec** | **28.8%** | 71.9% | **41.1%** |",
+   "limits": "Sonnet 4.6 at temperature 0, one call per prefix (2659 prefixes from 600 trajectories); no repeats; unparseable outputs counted as no alarm (V3: 59).",
+   "candidates": [
+    "judge-sees-task-head-and-recent-window",
+    "judge-run-monitors-within-task",
+    "monitor-intervention-modes",
+    "small-stop-monitor-cheaper-than-judges"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The spec helped the monitor only on spec-relative failures: spec-neglect recall 3% to 22%, silent-failure recall 14.2% to 28.4%; self-revealing environment errors barely moved (38% to 42%).",
+   "quote": "| spec_neglect（漏需求） | 3% | **22%** | 规格相对，7× |",
+   "limits": "Sonnet 4.6, temp 0, single run; per-trigger counts not stated.",
+   "candidates": [
+    "green-ci-jobs-silently-failed",
+    "self-tests-matched-hidden-failures",
+    "flaky-tests-also-reveal-faults",
+    "drop-impossible-checks-by-spec-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Real-time prefix monitoring confirms failure rather than forewarning it: only 3.7%-8.7% of failures caught before lock-in, median lead 0 steps, though annotators saw precursors in hindsight in 68%.",
+   "quote": "几乎只在锁死当步或之后才报警(caught_before_commit 仅 3.7%–8.7%)",
+   "limits": "three prompt variants on the same 600 trajectories, Sonnet 4.6; hindsight precursors single-annotator.",
+   "candidates": [
+    "early-stop-pays-above-break-even",
+    "monitor-intervention-modes",
+    "stop-savings-from-few-runs",
+    "failure-mode-names-its-detector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Failure-monitor prompt reverses the burden of proof: a decisive error with no on-point fix counts as committed, busy activity is not recovery; output JSON with confidence, decisive step and a 25-word verbatim evidence quote.",
+   "quote": "A decisive error IS committed-to-failure once it is in place AND the agent is not, in the",
+   "limits": null,
+   "candidates": [
+    "check-citations-are-brief-lines",
+    "quote-anchored-failure-records",
+    "rule-registry-reappended-after-summary",
+    "failure-classifier-quotes-verbatim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate a failure monitor on prefixes labelled by the moment of lock-in, not task difficulty: early cuts of a failing run count as not-yet-failed, and early-prefix false alarms on successful runs test for difficulty leakage.",
+   "quote": "§4 泄漏检查** = 成功轨迹各深度前缀的误报率（靠难度作弊的话，早期前缀就该乱喊）。",
+   "limits": null,
+   "candidates": [
+    "prefix-monitor-confirms-not-foresees",
+    "trajectory-summary-hurt-monitor",
+    "behavior-features-carry-outcome-signal",
+    "judge-run-monitors-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On long trajectory prefixes the LLM monitor sometimes stopped judging and continued role-playing the agent; 59 V3 outputs were unparseable this way.",
+   "quote": "各版残留：V1=18(含8 POSITIVE)、V2=8(含1)、V3=59(含2)。",
+   "limits": "Sonnet 4.6; authors suggest an assistant prefill would remove it but did not test this.",
+   "candidates": [
+    "chunk-runs-by-whole-transcript",
+    "chunk-transcript-with-task-header",
+    "judge-score-bound-to-input-identity",
+    "judge-context-as-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "After lock-in, failing agents shift from exploring to verifying and claiming: exploration 43.1% to 7.7%, verification 4.5% to 29.9%, completion claims 0.1% to 16.9%.",
+   "quote": "验证 V 4.5%→29.9%(72.6% 上升);",
+   "limits": "per-trajectory paired comparison on annotated segments; single annotator.",
+   "candidates": [
+    "planted-bug-drove-fix-loop",
+    "verify-fix-through-detecting-signal",
+    "draft-as-retrieval-query",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stopping at the monitor's first alarm would save 27%-39% of failing-run steps at a cost of 1.4%-5.5% of successful-run steps (net 25%-34%); the higher-recall monitor saved barely more.",
+   "quote": "在首次报警处停手,save 27%–39%、cost 1.4%–5.5%、net 25%–34%。",
+   "limits": "counterfactual from logs, counting only alarms at or after lock-in; same monitor setup.",
+   "candidates": [
+    "stop-savings-from-few-runs",
+    "early-stop-pays-above-break-even",
+    "frontier-judge-stop-monitor-lost-money",
+    "step-monitor-synthetic-score-collapsed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pass/fail depends most on the model x scaffold pairing (interaction 40% of variance), but how failing runs fail is driven by the model: failure tail length 44% model vs 8% scaffold.",
+   "quote": "失败尾长 model 44% [0.18–0.53] vs agent 8% [0.02–0.21]——CI 干净分离",
+   "limits": "21 agent x model cells; wide bootstrap CIs; step-cap confounding ruled out (near-cap 0.2-0.3%).",
+   "candidates": [
+    "ability-adds-model-and-scaffold",
+    "model-scaffold-interaction",
+    "scaffold-cost-depends-on-model",
+    "self-edited-scaffold-reported-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fabrication appears in 25.7% of failures and 83.9% of it starts at or after lock-in, a coping exit rather than a cause; the same behaviour appears in 6.4% of passing runs.",
+   "quote": "fabrication 占失败 25.7%,其中 83.9% 起始于锁死当步或之后——是 coping 而非 root cause。",
+   "limits": "human labels; agreement of the rule-based fabrication check not in files read.",
+   "candidates": [
+    "prohibition-prompts-left-hacking",
+    "hack-judge-names-cheats",
+    "hacks-spread-between-agents",
+    "prompt-prohibition-delays-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Successful recoveries finish in a median of 5 steps, 91% within 20; failed recovery attempts drag a median of 13 steps (p90 62), so attempts past about 20 steps rarely succeed.",
+   "quote": "成功的恢复中位 5 步完成、91% 在 20 步内;失败的恢复尝试中位拖 13 步、p90 达 62 步、最多 122 次尝试。",
+   "limits": "single-annotator labels.",
+   "candidates": [
+    "label-router-with-cheapest-passing-action",
+    "difficulty-band-reward",
+    "empty-output-message",
+    "cutoff-recovery-not-significant"
+   ]
+  }
+ ]
+}

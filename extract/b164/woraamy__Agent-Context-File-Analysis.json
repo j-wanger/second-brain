@@ -1,0 +1,67 @@
+{
+ "source": "sources/repos/woraamy__Agent-Context-File-Analysis.md",
+ "in_scope": true,
+ "summary": "Replication package for an empirical study of AGENTS.md, CLAUDE.md and copilot-instructions context files: content taxonomy prevalence, commit histories, and a GPT-5 labeller.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In 332 hand-labelled agent context files, Testing (75.9%), Implementation Details (70.8%) and Architecture (68.1%) are common content; Security (14.8%) and Performance (14.5%) are rare.",
+   "quote": "test,Testing,252,75.9",
+   "limits": "332 labelled files (94 AGENTS.md, 118 CLAUDE.md, 120 copilot-instructions); public GitHub repos only; one manual classification sheet.",
+   "candidates": [
+    "self-audit-claims-success",
+    "isolated-threat-review-before-writes",
+    "agent-files-mostly-multi-commit",
+    "reviewer-prompt-confidence-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CLAUDE.md files include build-and-run commands far more often (85.6%) than AGENTS.md (52.1%) or copilot-instructions (49.2%); CLAUDE vs Copilot effect is medium (Cliff's d 0.36426553672316386).",
+   "quote": "claude,build_run,Build and Run,101,118,85.6",
+   "limits": "94/118/120 files per source; pairwise tests without stated multiple-comparison correction.",
+   "candidates": [
+    "cancel-reached-live-child-agents",
+    "deny-unredirected-noisy-output",
+    "named-commands-raised-format-passes",
+    "topological-order-raised-coding-agents"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A GPT-5 multi-label classifier of context-file content reached micro F1 0.7925 against human labels on 332 files, but AI Integration precision was 0.3286 and Project Management F1 0.4211.",
+   "quote": "micro avg: precision=0.7326 recall=0.8632 f1=0.7925 support=2069.0",
+   "limits": "single model, one run, 332 files; no seed or repeat count stated.",
+   "candidates": [
+    "context-file-labeler-weak-on-abstract",
+    "generated-context-leaked-excluded-content",
+    "context-files-add-cost-not-success",
+    "instruction-file-pairs-mostly-agree"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM content labelling with a strict JSON schema: a reasoning field before an enum-constrained label list and a 1-10 confidence, plus a per-label yes/no question and few-shot examples.",
+   "quote": "\"description\": \"Step-by-step analysis of the file. Identify key sections and explain why each chosen label applies.\"",
+   "limits": null,
+   "candidates": [
+    "json-fine-on-classification",
+    "forbid-copying-schema-descriptions",
+    "structured-output-rerun-equal-or-better",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent context files are revised like code: 922 CLAUDE.md files with 5655 commit rows, 694 AGENTS.md with 2767, 687 copilot-instructions with 2237.",
+   "quote": "claude,datasets/original/claude_dataset.csv,datasets/derived/commits/claude_commit_changes.csv,922,922,5655,922,5636",
+   "limits": "public GitHub repos only; no limits stated.",
+   "candidates": [
+    "govern-agent-config-like-ci",
+    "instruction-files-only-grow",
+    "never-mock-rule-broken",
+    "agent-files-mostly-multi-commit"
+   ]
+  }
+ ]
+}

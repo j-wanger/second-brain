@@ -1,0 +1,76 @@
+{
+ "source": "sources/repos/zorazrw__agent-workflow-memory.md",
+ "in_scope": true,
+ "summary": "Repo study of Agent Workflow Memory, research code that induces reusable workflows from web-agent trajectories (offline or online) and feeds them back into the agent's context on WebArena and Mind2Web.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent memory should store reusable sub-routines with example-specific values abstracted out rather than whole trajectories; they can be induced offline from annotated examples or online from the agent's own past runs.",
+   "quote": "A workflow is usually a common sub-routine in solving tasks, with example-specific contexts being abstracted out.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "abstract-over-concrete-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Workflow induction prompt: extract repeated action subsets of at least two steps, replace non-fixed values with named variables, keep invariant element ids, and avoid overlapping workflows.",
+   "quote": "Each workflow should be a commonly-reused sub-routine of the tasks. Do not generate similar or overlapping workflows. Each workflow should have at least two steps.",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "abstract-over-concrete-memory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Online loop: run the agent with the current workflow file, judge the trajectory with an LLM evaluator, re-induce the whole file from all judged-successful runs, and append it to the system message.",
+   "quote": "sys_msg += '\\n\\n' + open(self.flags.workflow_path).read()",
+   "limits": null,
+   "candidates": [
+    "induce-routines-from-successes",
+    "write-provenance-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The LLM success judge separates bot failure from tasks impossible in the environment, so the reward admitting experiences into memory needs no ground truth.",
+   "quote": "- task-impossible: The task is impossible to execute in nature given the user intent and the environment.",
+   "limits": null,
+   "candidates": [
+    "self-called-impossible-stop-replayed",
+    "llm-judges-rank-false-success-backwards"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Rule-based workflow induction keeps one successful example per task template, then one per abstract action signature, after dropping malformed steps.",
+   "quote": "# deduplicate by abstract trajectory",
+   "limits": null,
+   "candidates": [
+    "abstract-state-summary-as-context"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "In the Mind2Web online path workflows are re-induced from every past result with no success filter, unlike the WebArena path gated on the LLM judge.",
+   "quote": "result_list = [get_trajectory(rf) for rf in result_files]",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "generated-memory-gain-peaked-then-fell"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent Workflow Memory reports a 35.6% success rate on WebArena, described as state of the art at the time.",
+   "quote": "We achieve the state-of-the-art result -- 35.6% success rate.",
+   "limits": "Model, trials and baseline comparison not in repo text (only in a leaderboard image and the paper).",
+   "candidates": [
+    "reasoning-memory-webarena-gains",
+    "induce-routines-from-successes"
+   ]
+  }
+ ]
+}

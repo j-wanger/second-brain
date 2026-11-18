@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/winnin__farol.md",
+ "in_scope": true,
+ "summary": "Repo study of farol, a CLI and GitHub Action that triages mostly AI-written, AI-reviewed pull requests for the human approver with deterministic reach analysis and a merge risk score.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When agents write and review code, human approval is the scarce resource; spend it by each change's risk, using deterministic analysis to complement probabilistic AI review.",
+   "quote": "approval is the scarce part, and spread evenly over every pull request it turns into a skim, which is how a one-line",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "review-only-the-anomalies",
+    "deterministic-risk-floor",
+    "reviewers-habituate-to-agent-prs",
+    "local-precedent-count-drove-adoption"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A merge risk score combines per-item weights as noisy-OR, 100 x (1 - product of (1 - w)), so adding an item never lowers it; thresholds 25 and 60 set quick and careful review tiers.",
+   "quote": "export const CAREFUL_SCORE = 60",
+   "limits": null,
+   "candidates": [
+    "quick-suite-always-slow-tiers-by-path",
+    "budget-risk-factors-per-task",
+    "non-gating-review-risks-became-bugs",
+    "anchor-subset-predicts-full-eval",
+    "flag-weakened-tests-and-suppressions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail closed: when the analyzer cannot read part of a change it classifies it unknown, which forces a careful review instead of a fast track.",
+   "quote": "- Fail closed: when in doubt, `unknown` or `touches-existing`, never `isolated`. Never swallow exceptions.",
+   "limits": null,
+   "candidates": [
+    "light-route-under-size-policy",
+    "unparsed-command-fails-closed",
+    "trace-audit-fails-closed",
+    "proposer-sees-train-scores-only",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Calibrated against reverts and follow-up fixes on 528 commits in 3 repos, score AUC was 0.81, 0.83 and 0.57; fast track had 2 problems in 60 commits (3%) vs a 31–51% base rate; over 662 commits, 2/64 (3%).",
+   "quote": "\"Fast track\" had 2 problems in 60 commits (3%), against a 31–51% base rate, at every window.",
+   "limits": "labels are a proxy (a later fix touching the same files, or a revert); no coverage or lint reports in history runs; weights hand-set; Go signal weak on 106 commits; 4-repo result dominated by noisy labels; internal repos only",
+   "candidates": [
+    "mine-fix-on-fix-hotspots",
+    "squash-history-for-state-only-handoff",
+    "length-match-before-ranking-monitors",
+    "judge-run-monitors-within-task",
+    "cross-commit-flips-no-better-than-rule"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A spec written as a long-running unsupervised agent prompt: keep progress and dated decision logs, choose the conservative option instead of asking, and after three failed attempts record it and fall back (unmeasured).",
+   "quote": "When something is ambiguous, choose the most conservative option (the one that never classifies something doubtful as isolated), record it in DECISIONS.md and move on. Do not stop to ask.",
+   "limits": null,
+   "candidates": [
+    "restartable-living-plan",
+    "reset-context-to-break-fixation",
+    "sandbox-generated-code-no-host-fallback",
+    "cancel-compaction-if-record-fails",
+    "no-progress-cap-with-backoff"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Automated review signal runs in shadow mode: it informs the human approver and never approves or blocks a merge (unmeasured).",
+   "quote": "Nothing it produces approves or blocks a PR.",
+   "limits": null,
+   "candidates": [
+    "anomaly-only-global-approver",
+    "review-only-the-anomalies",
+    "review-precision-claim-not-recomputable",
+    "deletion-reason-feeds-analysis",
+    "outside-waits-as-blocking-tasks"
+   ]
+  }
+ ],
+ "none_reason": null
+}

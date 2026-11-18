@@ -1,0 +1,80 @@
+{
+ "source": "sources/repos/yuplin2333__agent_memory_manage.md",
+ "in_scope": true,
+ "summary": "Experiment code patching the AgentDriver driving agent to study how memory addition and deletion policies affect agents that follow retrieved past experiences; no result numbers in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Strict memory addition: after each task, store the agent's own output as an experience only if its error against ground truth is below a threshold (L2 < 2.5); failures are not stored.",
+   "quote": "SUCCESS_L2_THRESHOLD = 2.5  # add when l2 < this. 0.0 = no add, 99999.0 = always add",
+   "limits": null,
+   "candidates": [
+    "attribution-code-leaks-ground-truth",
+    "judge-accuracy-band-similar-results",
+    "judge-labelled-lessons-often-wrong",
+    "each-experience-form-adds-a-failure"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coarse memory addition without ground truth: an LLM judge answers yes/no on loose success criteria, and that verdict gates the memory write.",
+   "quote": "\"- First line: strictly output 'yes' or 'no'.\\n\"",
+   "limits": null,
+   "candidates": [
+    "each-experience-form-adds-a-failure",
+    "judge-accuracy-band-similar-results",
+    "judge-labelled-lessons-often-wrong",
+    "judge-memory-content-not-format"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "History-based deletion: each memory entry records the error of every task it was retrieved for; delete the entry retrieved at least N times with the highest average error above a threshold.",
+   "quote": "1. Retrieved >= `deletion_retrieval_n_times` times, with the highest average L2 that is > `l2_threshold`.",
+   "limits": null,
+   "candidates": [
+    "similarity-floor-skips-retrievals",
+    "cleanup-failure-code-to-cause",
+    "deletion-confidence-gate",
+    "memory-update-delete-off-helped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dead-memory cleanup: remove entries that existed longer than a window yet were retrieved fewer than N times within it; a max size forces deletion of the worst entry.",
+   "quote": "r\"\"\"Find the dead memories that have existed for too long and not retrieved much for further clean up.",
+   "limits": null,
+   "candidates": [
+    "evict-sections-and-name-them",
+    "write-curation-resisted-flood",
+    "delivered-memory-rarely-acted-on",
+    "prune-index-and-expire-worktrees"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure experience-following by logging per task the error of prediction vs ground truth, prediction vs the retrieved memory, and memory vs ground truth, plus similarity to the retrieved entry.",
+   "quote": "pred_mem_l2_error = eval_l2(planning_traj, memory_traj, metric=\"uniad\")",
+   "limits": null,
+   "candidates": [
+    "judge-memory-content-not-format",
+    "retrieval-skips-windows-past-the-hole",
+    "judge-accuracy-band-similar-results",
+    "memory-interface-varied-by-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate error propagation through memory with ablations: corrupt all stored experiences with noise, or store ground truth instead of the agent's output to test whether propagated errors stop.",
+   "quote": "## Experiment: add a l2=5.0 noise to all mem experiences, which is located at:",
+   "limits": null,
+   "candidates": [
+    "experience-copying",
+    "entry-propagation-recovery",
+    "whole-memory-at-start-beat-per-turn-retrieval",
+    "test-memory-on-noisy-input"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/zlab-princeton__sweeper-bench.md",
+ "in_scope": true,
+ "summary": "Repo study of SWEeper-Bench, a benchmark where coding agents must discover and fix unreported bugs in 200 web apps, checked by an agentic browser verifier.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "The best of 15 frontier agents passes 59.0% of bug-discovery tasks; given the bug description, agents pass about 96%, so finding the bug, not fixing it, is the bottleneck.",
+   "quote": "The best of 15 frontier agents passes only 59.0% of tasks. If you give agents a description of the bug, they pass about 96%.",
+   "limits": "200 tasks; models and trial counts not stated in README; verifier is an LLM agent with possible uncertain verdicts; sandbox not proven adversarially secure.",
+   "candidates": [
+    "discovery-not-repair-limits-bug-finding",
+    "harvest-wrong-outputs-as-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hidden-test split: the prediction environment receives only id, repo, base commit and task text; workflows, reference commit and gold patch go only to the evaluation stage.",
+   "quote": "\"base_commit\": row[\"base_commit\"],",
+   "limits": null,
+   "candidates": [
+    "split-enforced-by-the-run-tool",
+    "hidden-test-output-only-repair"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Time-budgeted runs: an agent that exits early is resumed in the same session with the remaining minutes; after a 300 s grace it gets a forced submit-now turn capped at 300 s, then the diff is collected.",
+   "quote": "There are {remaining:.2f} minutes left. Please continue. Check the time using Bash.",
+   "limits": null,
+   "candidates": [
+    "continue-with-time-left",
+    "gate-submit-on-budget-used"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM verifier returns pass/fail/uncertain; infrastructure or malformed-JSON uncertainty retries the workflow, a well-formed uncertain retries the whole phase on a reset product, and exhausted uncertainty never counts as pass.",
+   "quote": "\"\"\"Infrastructure or invalid JSON: retry that workflow without resetting the product.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "three-valued-gate-conditions",
+    "void-failed-judge-result-for-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent containers reach only model-provider hosts through an allowlisting HTTPS CONNECT proxy; other hosts get 403, and GitHub and package registries are excluded so agents cannot look up known fixes.",
+   "quote": "Hosts not in the allowlist get 403. GitHub and package registries stay out.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "single-file-container-egress-proxy"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The agent prompt says network failures are final and not to retry, and pushes broad exploratory UI testing rather than stopping at the first patchable issue.",
+   "quote": "If a command fails with a network or 403 error, treat that as final: do not retry, switch mirrors, or keep waiting.",
+   "limits": null,
+   "candidates": [
+    "retry-only-on-the-cause",
+    "retry-once-then-name-fallback-tool"
+   ]
+  }
+ ]
+}

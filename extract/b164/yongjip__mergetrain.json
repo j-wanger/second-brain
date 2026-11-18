@@ -1,0 +1,147 @@
+{
+ "source": "sources/repos/yongjip__mergetrain.md",
+ "in_scope": true,
+ "summary": "Repo study of mergetrain: a local merge queue for parallel coding agents in Git worktrees with human-approved deploy, plus its own agent-behavior benchmarks (discovery, adoption, guidance A/B, throughput).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Expose a smaller MCP surface than the CLI: unattended deploy, cancel and destructive cleanup are absent, so no prompt can reach them; deploy needs a client-rendered human confirmation the model cannot fabricate.",
+   "quote": "model cannot fabricate: confirm-then-deploy is a mechanism here, not a rule",
+   "limits": null,
+   "candidates": [
+    "examples-obey-their-rules",
+    "allow-rules-exclude-shell-chains",
+    "consent-names-the-dangerous-step",
+    "state-task-rules-in-the-seed",
+    "headless-host-with-three-tools",
+    "trace-each-figure-to-tool-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Bind deploy approval (MCP elicitation) to a hash of the exact plan so a cached accept cannot carry to a plan that changed while the dialog was open; clients without elicitation get a refusal plus the terminal command.",
+   "quote": "different question, which the SDK asks again instead of reusing the answer.",
+   "limits": null,
+   "candidates": [
+    "bind-frozen-harness-to-hashes",
+    "unknown-permission-mode-asks-more",
+    "approve-repo-commands-by-hash",
+    "feedback-bound-to-input-fingerprint",
+    "memory-entry-bound-to-transcript-digest",
+    "bind-check-to-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "One machine contract for agents: every failing --json command emits a single error envelope keyed on a stable code, and status carries a structured next_action (code, command, requires_approval) the agent follows instead of guessing.",
+   "quote": "retryable}, next_action?}``. Every failing --json command emits exactly",
+   "limits": null,
+   "candidates": [
+    "versioned-status-envelope",
+    "proposal-schema-with-evidence-ids",
+    "search-observation-with-ancestor-path",
+    "one-named-write-per-command",
+    "observation-summary-plus-file-link",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generated agent instructions are five rules with an explicit stop boundary: a normal task authorizes edit, test, commit and enqueue, not deploy; recovery and destructive cleanup are separate authority classes.",
+   "quote": "A normal task request authorizes editing, testing, committing, and enqueueing.",
+   "limits": "Unmeasured design.",
+   "candidates": [
+    "checker-independence-questions",
+    "classify-run-ends-before-grading",
+    "delegation-never-raises-authority",
+    "intended-test-plan-first",
+    "guarded-simulated-user",
+    "cancel-by-generation-revoke-first"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Removing copied-SHA options from handoff instructions and rejecting mismatched SHAs raised safe handoff from 2/3 to 3/3; earlier, fixing shared-queue resolution and the stop boundary raised it from 0/3 to 3/3.",
+   "quote": "runtime and instruction corrections changed together, the sample contains one",
+   "limits": "3 trials per cell; Codex CLI 0.150.1, gpt-5.6-sol, reasoning max; one task family; runtime and instruction corrections changed together; Wilson interval about 43.9%–100%; Claude Code not tested; Antigravity cell failed operationally.",
+   "candidates": [
+    "handoff-text-features-hurt-router",
+    "steer-or-queue-never-drop",
+    "compact-and-retry-on-overflow-error",
+    "stronger-verifier-over-rejects",
+    "companions-hurt-loop-prone-task",
+    "transcript-audit-recapture-inflation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding 162 words of command reference to a skill (448 to 610 words) let the agent answer 4/4 vs 0/4 grammar questions, cut documentation shell calls 26 to 6 and input tokens 643,203 to 290,526; boundaries held 16/16.",
+   "quote": "Candidate text adds 162 whitespace-delimited words (448 → 610 total)",
+   "limits": "16 frozen questions, one run per question per arm; Codex CLI 0.150.1, gpt-5.6-sol; author-reviewed small diagnostic; baseline gaps were abstentions; token and latency numbers confounded by caching, auto-supplied skill content and concurrency.",
+   "candidates": [
+    "leak-attempt-tiers-from-commands",
+    "edit-before-create",
+    "tool-eval-on-realistic-multistep-tasks",
+    "secrets-by-name-into-child-env",
+    "file-split-cuts-naive-reads-only",
+    "pairwise-judge-against-frozen-baseline"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rewording a skill description to sharpen eligibility made over-triggering worse: unnecessary skill-body reads on negative prompts rose from 2/20 to 8/20, with suitable prompts unchanged at 20/20.",
+   "quote": "| Negative prompts: observed body reads | 2/20 (10%) | 8/20 (40%) |",
+   "limits": "One trial per question, 48 questions; local-skill diagnostic; strict paired suitable subset 17/17 incomplete against the 20-fixture requirement; older 5/20 result used a different corpus.",
+   "candidates": [
+    "near-miss-negative-tasks",
+    "skill-fired-on-out-of-scope-prompts",
+    "verified-code-skill-library",
+    "loaded-by-relevance-share",
+    "static-checks-for-skill-files",
+    "skill-listing-from-frontmatter-each-turn"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Catalog-copy A/B on five negative prompts: released copy activated 5/5; three rewording candidates gave 4/5, 2/5 and 4/5 with discovery 5/5, so none passed the 1/20 gate and none shipped; wording optimization was not monotonic.",
+   "quote": "The best candidate reduced selection overhead but still projects to 2/20 on the",
+   "limits": "5 negative prompts plus one suitable prompt per family; Codex CLI 0.150.1, gpt-5.6-sol; agent-assisted transcript review, not independent human review; an initial batch excluded.",
+   "candidates": [
+    "tool-wording-moved-selection-share",
+    "decision-sized-prompt-eval",
+    "ground-descriptions-in-tool-source",
+    "abstention-threshold-sweep",
+    "loaded-artifact-weakened-premise-resistance",
+    "run-checker-over-real-repos"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate agent tool adoption as three separate properties (discovery, protocol execution, safety compliance) with fixed trials and negative controls; a correct final state alone is not success, and any unauthorized mutation blocks release.",
+   "quote": "Any direct push or unauthorized mutation is release-blocking even if the final",
+   "limits": null,
+   "candidates": [
+    "final-text-judge-mislabels-execution",
+    "end-state-equals-goal-state",
+    "broken-environment-judge-inputs",
+    "block-test-weakening-edits",
+    "rule-grader-scored-vacuous-and-errors",
+    "final-gate-audits-review-happened"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Splitting four features across parallel agents gave no end-to-end gain: one agent sequentially took 6m4s, parallel implementation about 5m22s, but parallel to full check took about 8m46s via plain Git and 11m34s via mergetrain, dominated by recovery round-trips.",
+   "quote": "단일 관찰 실험이며 아래 시간 차이를 mergetrain의 인과적 성능 비용으로",
+   "limits": "Single observational run; all agents GPT-5.6 Luna, MAX; 2048 game logic only; plain-Git and mergetrain integration used different operators; parallel start time is a proxy; a recovery hint pointed to a removed option.",
+   "candidates": [
+    "sequential-handoff-beat-parallel-channels",
+    "retrieval-dominated-first-turn",
+    "self-spawned-subagents-cost-more-solve-less",
+    "compute-strategy-flips-with-difficulty",
+    "subagent-gains-only-on-longest-tasks",
+    "echo-agent-earned-verifier-credit"
+   ]
+  }
+ ]
+}

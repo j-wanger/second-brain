@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/yausankit__clr-bench.md",
+ "in_scope": true,
+ "summary": "CLR-Bench, a benchmark for self-evolving agents (ACE, GEPA, Dynamic Cheatsheet and others) where each level adds a hidden category rule, practice feedback reveals one member, and tests check unseen members and look-alikes.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "To test whether a self-evolving agent learns a rule rather than memorizing corrections, make practice passable by an exception list and test on members it never saw.",
+   "quote": "**Practice can be passed by an exception list**, but only an agent that infers the category handles the test.",
+   "limits": null,
+   "candidates": [
+    "mine-chat-corrections-into-rules",
+    "practice-pass-overstated-learned-rule",
+    "matched-frozen-agent-baseline",
+    "self-improving-agent-below-base-on-reasoning"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On GPT-6-Luna self-evolving methods gain at most 5 points over the frozen agent (47.8) and exclude only 6-12% of unseen members vs 20% for raw history; a fixed lesson adds 14.5-16.5 points.",
+   "quote": "1. With GPT-6-Luna, the methods barely learn: the best gain at most 5 points over the frozen agent and exclude only",
+   "limits": "20 chains, levels 1-4, instance version 0 only; two base models; one repetition per condition apparently.",
+   "candidates": [
+    "self-evolving-memory-barely-beat-raw-history",
+    "raw-flat-distilled-collapsed",
+    "stronger-model-learned-from-feedback-alone",
+    "practice-pass-overstated-learned-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learned states record corrections as exceptions: the revealed member appears in 75-98% of final states while the class name almost never does.",
+   "quote": "2. Their states record corrections as exceptions: the revealed member appears in 75-98% of the final states, the",
+   "limits": null,
+   "candidates": [
+    "general-rule-reflection-prompt",
+    "general-advice-playbook-no-effect",
+    "stronger-model-learned-from-feedback-alone",
+    "practice-pass-overstated-learned-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Learning from feedback grows with the base model: on GPT-6-Sol ACE (78.3) and Dynamic Cheatsheet (78.5) beat raw history (70.3) without the lesson, while ReasoningBank (24.8) falls below the frozen agent (32.5).",
+   "quote": "3. Learning grows with the base model: with GPT-6-Sol, ACE and Dynamic Cheatsheet learn from feedback alone (78%)",
+   "limits": "two base models only; same chain set.",
+   "candidates": [
+    "self-improvement-gain-tracks-base-model",
+    "self-improving-agent-below-base-on-reasoning",
+    "scaffold-self-improvement-varies-by-task",
+    "fixed-parent-accumulated-feedback"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The convention part of the lesson carries the gain, not the procedure: ACE on GPT-6-Luna scores 71.5 with convention alone, 72.0 with the whole lesson, 55.0 with procedure alone, whose states hold exceptions in 86.2%.",
+   "quote": "\"\"\"Appendix table: text added to the update step of ACE and Dynamic Cheatsheet on GPT-6-Luna (procedure only, convention",
+   "limits": "n = 80 per arm; all variants under neutral heading; GPT-6-Luna only.",
+   "candidates": [
+    "summary-in-users-voice-keeps-names",
+    "convention-sentences-beat-procedure-text",
+    "stale-file-win-varies-by-choice-kind",
+    "write-command-plus-diff-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Append a fixed lesson to every update-step input of a self-evolving method under a \"verified lesson from the task designers\" heading; variants swap the heading or limit it to level 1.",
+   "quote": "Write that category by name into your notes together with the label.",
+   "limits": null,
+   "candidates": [
+    "inject-guidance-on-prompt-keywords",
+    "entry-propagation-recovery",
+    "rules-reinjected-after-compaction-and-spawn",
+    "agent-skipped-doc-upkeep"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Learned state enters the solver as a method-specific section appended to the system prompt (playbook, cheatsheet, skills list, experiences).",
+   "quote": "System prompt for the solver: the task's system text plus what the learned state contributes.",
+   "limits": null,
+   "candidates": [
+    "announce-skill-changes-as-message",
+    "general-advice-playbook-no-effect",
+    "format-reminder-at-tail-if-room",
+    "resume-ignored-new-system-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-written candidate programs run in a Docker container with no network, read-only root, all capabilities dropped, 2g memory and 128 pids.",
+   "quote": "'--network','none','--read-only','--cap-drop','ALL'",
+   "limits": null,
+   "candidates": [
+    "sandbox-results-as-json-not-pickle",
+    "fixed-boundary-over-approvals",
+    "test-container-no-network-no-pull",
+    "refuse-run-on-escape-surfaces"
+   ]
+  }
+ ]
+}

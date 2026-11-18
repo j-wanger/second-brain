@@ -1,0 +1,424 @@
+{
+ "source": "sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md",
+ "in_scope": true,
+ "summary": "Repo study of ARIS, a Markdown skill pack for autonomous ML research loops built around one executor model and a reviewer from a different model family.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A model reviewing its own work falls into correlated blind spots; route review to a different model family. Two models capture most of the gain; more reviewers give diminishing returns.",
+   "quote": "Two is the minimum needed to break self-play blind spots",
+   "limits": null,
+   "candidates": [
+    "same-model-swarms-fail-together",
+    "cross-family-reviewers-disagreed",
+    "union-of-checkers-catches-more",
+    "split-review-bots-by-focus",
+    "cross-family-critic-caught-approved-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The review loop's stop/continue decision lives in executable code, not prose; it derives model families from executor and reviewer and refuses to stop on a same-family verdict.",
+   "quote": "HTTP reviewer is same-family as the declared executor model",
+   "limits": null,
+   "candidates": [
+    "stop-decision-in-tested-transition-table",
+    "cross-family-judge-panel",
+    "stop-supervisor-refuses-settled-questions",
+    "discovery-then-falsification-review",
+    "done-versus-accepted-phases"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Give the reviewer file paths and the review task only, never the executor's summary, interpretation or list of fixes, so it judges the work rather than the executor's framing.",
+   "quote": "**Content must reach the reviewer unfiltered. The executor points to files and sets the review task; the reviewer reads and judges independently.**",
+   "limits": null,
+   "candidates": [
+    "reviewed-paths-coverage-record",
+    "spawn-all-reviewers-before-reading",
+    "short-review-guidance",
+    "diff-only-review-misses-outside-knowledge",
+    "generator-sees-sanitized-seed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A loop may drive itself but not acquit itself: objective gates a non-LLM process could answer may be self-judged; merit gates need a different model family or a deterministic verifier.",
+   "quote": "> **A goal/loop can DRIVE; it cannot ACQUIT.**",
+   "limits": null,
+   "candidates": [
+    "dumb-script-test-sorts-gates",
+    "uncertainty-gates-degrade-on-long-outputs",
+    "typed-decision-leaderboard-cost-gap",
+    "gates-erode-redundant-safeguards",
+    "fallback-retrieval-cannot-authorize"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run state separates executor 'done' from reviewer 'accepted'; accepting needs a verdict id and reviewer, and resume goes to the first phase not accepted or skipped, so unreviewed work is re-validated.",
+   "quote": "a phase cannot be accepted without recording who acquitted it.",
+   "limits": null,
+   "candidates": [
+    "done-versus-accepted-phases",
+    "recheck-cancel-at-acceptance",
+    "state-files-cut-resume-turns",
+    "fresh-model-done-judge",
+    "freeze-accepted-stages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fan-out subagents generate but never score: read-only leaf agents with maxTurns 8, at most 8 shards and 4 concurrent, no recursion, and a coverage receipt of planned versus covered units.",
+   "quote": "ARIS_FANOUT_REQUIRE_COVERAGE_RECEIPT: true",
+   "limits": null,
+   "candidates": [
+    "planned-denominator-strict-variant",
+    "subagents-return-hypothesis-and-measurement",
+    "concurrent-run-failure-classes",
+    "coverage-ledger-of-units",
+    "fixed-input-investigators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory and re-injected content are regex-scanned; a hit is replaced in context by a visible blocked placeholder naming the patterns while raw text stays on disk for a human; a clean scan is not 'safe'.",
+   "quote": "A clean layer-1 scan means only *\"no known-bad strings\"*, never *\"safe\"*. This",
+   "limits": null,
+   "candidates": [
+    "regex-anti-cheat-hit-only-honest-text",
+    "bank-raw-window-before-compaction",
+    "truncation-zeroed-before-compaction",
+    "recalled-memory-never-re-extracted",
+    "raw-observation-stream-raised-recall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A deterministic capture filter keeps transient errors and negative tool-capability claims out of durable memory, because 'X can't do Y' notes harden into refusals the agent cites against itself later.",
+   "quote": "A negative capability claim about your own",
+   "limits": null,
+   "candidates": [
+    "gate-session-lessons-before-proposal",
+    "refusal-apart-from-unknown-outcome",
+    "plant-explicit-and-implicit-false-claims",
+    "capture-now-organize-later",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One overnight 4-round auto-review run raised the AI reviewer's score from 5.0/10 to 7.5/10 while running 20+ GPU experiments; a seed study killed the main improvement claim.",
+   "quote": "the AI reviewer's score climbed **5.0/10 (borderline reject) → 7.5/10 (review-ready)** as the loop autonomously ran **20+ GPU experiments**",
+   "limits": "single run on one project; score is from an AI reviewer, and loops optimizing through AI review make high AI scores an expected byproduct, not proof of acceptance; reviewer model not stated",
+   "candidates": [
+    "review-loop-score-verdict-round-cap",
+    "unscoped-review-loop-found-old-bugs",
+    "same-seed-agent-scores-differ-by-method",
+    "bugbot-resolution-rate-rose",
+    "rule-study-baseline-drifted"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Long review loops persist round state to a JSON file after each round so they resume after context compaction (unmeasured).",
+   "quote": "Long-running loops may hit the context window limit, triggering automatic compaction. To survive this, persist state to `review-stage/REVIEW_STATE.json` after each round:",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "done-versus-accepted-phases",
+    "recovery-note-after-compaction",
+    "failure-streak-parks-long-lived-agent",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Self-improvement splits a read-only proposer that only stages patches from a separate human-invoked applier, so the loop cannot land its own skill patch (unmeasured).",
+   "quote": "meta-optimize **proposes**; it does not **land**. The mutation of the skill corpus",
+   "limits": null,
+   "candidates": [
+    "self-improvement-gain-tracks-base-model",
+    "unresolved-placeholder-fails-visibly",
+    "gated-self-edit-loop-gained-on-fixed-set",
+    "narrow-write-tool-per-case",
+    "independent-verifier"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep amount of work (effort) and strictness (whether audits may skip) as separate settings; conflating them let a maximum-effort run silently skip all three submission audits.",
+   "quote": "Historically `effort` (lite/balanced/max/beast) was conflated with audit strictness.",
+   "limits": null,
+   "candidates": [
+    "runtime-evidence-exposed-own-bug",
+    "unmeasured-cases-attributed-and-counted",
+    "role-split-rotated-reviewer-sessions",
+    "defer-tool-definitions-to-search",
+    "judge-guard-criterion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each mandatory audit writes a verdict artifact (one of 6 values, never a silent skip) with SHA256 hashes of its inputs; an external verifier rehashes and fails on STALE, so later edits invalidate it.",
+   "quote": "A silent skip leaves no record. There's no way to distinguish \"we checked and",
+   "limits": null,
+   "candidates": [
+    "shortcut-taxonomy-audit",
+    "cache-clean-verdict-by-input-hash",
+    "default-fail-evidence-verifier",
+    "strict-reward-file-contract",
+    "drop-superseded-file-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before a cross-model jury, a deterministic no-model pre-check confirms each cited source file exists and contains the exact cited number; it fails closed and never emits a false verified.",
+   "quote": "Cheap, no model, fail-closed (favors false-negative).",
+   "limits": null,
+   "candidates": [
+    "rule-precheck-review-findings",
+    "cross-family-judge-panel",
+    "plan-then-validate-names",
+    "run-manifest-confidence-labels",
+    "typed-evidence-atoms-with-locators"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Over one day of ~10 review rounds by one reviewer model, every discarded proposal was over-defense, yet the same reviewer found five real shipped defects; so prompts bound what it may propose, not what it looks for.",
+   "quote": "The same reviewer, in the same rounds, found five genuine defects that had shipped",
+   "limits": "one day, ~10 rounds, one reviewer model on one repo; counts of discarded proposals not given",
+   "candidates": [
+    "reviewer-proposals-limited-not-search",
+    "reviewer-bots-missed-most-runtime-defects",
+    "review-runs-share-few-issues",
+    "extra-review-rounds-mostly-not-fix-defects",
+    "review-agents-found-a-third-of-known-defects"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Provenance as authorization: automation may rewrite only artifacts whose sidecar marks them machine-authored; writing that stamp fails if author and reviewer share a model family or either is unknown.",
+   "quote": "Auto-curation (meta-optimize etc.) may ONLY touch artifacts where this is True —",
+   "limits": null,
+   "candidates": [
+    "no-reply-sentinel-for-ambient-runs",
+    "cross-provider-review-hit-rate",
+    "helper-family-need-not-match",
+    "cap-bot-started-runs-per-hour",
+    "run-record-in-its-commit"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Grade subjective quality only after writing taste down as 2-7 weighted axes, calibrated on 3 known-good and 3 known-bad exemplars; if the rubric does not separate them it is broken.",
+   "quote": "Define 2–7 named axes and give each an explicit weight; weights sum to 1.0.",
+   "limits": null,
+   "candidates": [
+    "repo-explored-rubric-judge",
+    "taste-persona-reviewer-approved-broken",
+    "judge-grader-on-anchor-not-downstream",
+    "verdict-target-evidence-scores",
+    "score-test-on-patch-panel"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Schedule the wait, never the verdict: timers suit waiting on the outside world; putting a review loop on a timer adds no signal and starts a fresh reviewer that forgets prior critique.",
+   "quote": "One-liner: **schedule the wait, never the verdict.**",
+   "limits": null,
+   "candidates": [
+    "timers-wake-only-for-outside-waits",
+    "off-machine-dead-mans-switch",
+    "outside-waits-as-blocking-tasks",
+    "done-signal-never-read",
+    "controlled-clock-at-boundary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Overnight loops count new findings per iteration; 2 consecutive zero-finding iterations force a structural pivot and 4 flag a human. The counter changes direction only and never judges quality.",
+   "quote": "PIVOT_STRUCTURAL_AT = 2   # consecutive zero-finding iterations → force a structural pivot",
+   "limits": null,
+   "candidates": [
+    "static-quality-deltas-tiny-per-line",
+    "plateau-streak-pivot-prompt",
+    "no-progress-circuit-breaker",
+    "stall-diagnosis-role-set-new-best",
+    "no-evidence-is-not-converged"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool-use hook regex-blocks shell writes (redirection, tee, sed -i, cp/mv) into the skill corpus, so a producer without write tools cannot mutate skills through the shell; casual-path prevention, not a sandbox.",
+   "quote": "no `allowed-tools` allowlist can block, because redirection is appended after the matched",
+   "limits": null,
+   "candidates": [
+    "count-shell-writes-as-edits",
+    "guard-sensitive-paths-across-tools",
+    "known-attack-command-blocklist-hook",
+    "hook-pins-checker-path",
+    "dispatch-hook-nudges-lean-subagent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Async hooks log every tool use, prompt and session to JSONL; at session end a check suggests harness optimization after 5 skill runs or when the model changed, since a model bump makes scaffolding a deletion candidate.",
+   "quote": "# Threshold: 5 skill invocations since last optimize",
+   "limits": null,
+   "candidates": [
+    "append-jsonl-not-rewrite-array",
+    "status-marker-on-settled-event",
+    "optimize-tool-descriptions-with-prompt",
+    "reset-forced-tool-choice-after-call",
+    "before-after-none-skill-eval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure skill-description triggering: run paraphrased queries headless in plan mode from a neutral directory with the full installed skill list, scoring the first Skill call as trigger, confusion or miss.",
+   "quote": "query containing the literal trigger string is trivially positive and measures",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "near-miss-negative-tasks",
+    "skill-trigger-rates-with-intervals",
+    "jailed-headless-proposer",
+    "skill-discovered-vs-invoked"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit findings become an append-only obligations ledger; a finding that vanishes from a later report never auto-closes, because a model told to clear a flag learns to reword rather than fix.",
+   "quote": "finding that disappears from a later report NEVER auto-closes its obligation",
+   "limits": null,
+   "candidates": [
+    "unclassified-finding-goes-to-human",
+    "approve-policy-change-by-new-findings",
+    "review-fix-loop-carries-open-findings",
+    "review-delta-carry-findings",
+    "kill-selected-mutants-hard-code-literals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A report gate refuses phases that promise a model review when run state holds only the executor's done self-report; it needs the receipt written by an accept step.",
+   "quote": "heading and a ``done`` self-report therefore cannot satisfy their evidence",
+   "limits": null,
+   "candidates": [
+    "done-versus-accepted-phases",
+    "fail-exit-with-live-child",
+    "green-steps-or-the-agent-cheats",
+    "agree-done-before-work",
+    "user-verified-step-needs-permission-prompt"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Integration between skills written as prose silently does nothing; each needs an observable activation predicate, one shared helper, a concrete artifact and, when load-bearing, a verifier.",
+   "quote": "Both bugs ship through the same gap: **one skill \"called\" another via",
+   "limits": null,
+   "candidates": [
+    "missed-reuse-needs-symbol-path",
+    "unknown-property-throws",
+    "unverified-refinement-needs-good-start",
+    "rule-enforcement-audit-bins",
+    "test-authoring-questions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Session recovery keeps a short pipeline status block in project instructions and a file with only the active idea; hooks re-inject the status every 30 tool calls and remind to save before compaction (unmeasured).",
+   "quote": "# Throttled to once every 30 tool calls.",
+   "limits": null,
+   "candidates": [
+    "precompact-keeps-routing-tags",
+    "persist-state-before-context-loss",
+    "extractive-checkpoint-before-compaction",
+    "reinject-rules-by-context-depth",
+    "compaction-summary-fixed-headings"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sub-skills fold their output into an orchestrator's single report only on an explicit directive; a leftover report file on disk never switches mode (unmeasured).",
+   "quote": "In particular: **the mere existence of a canonical report file (e.g. a leftover",
+   "limits": null,
+   "candidates": [
+    "synthesizer-keeps-reviewer-output-from-root",
+    "fan-out-only-for-separable-work",
+    "reminder-catalog-by-run-mode",
+    "task-text-by-file",
+    "system-prompt-explicit-mode"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Verification belongs in tool traces and audit artifacts, not reassuring prose; a style lint runs once rather than as a loop-until-clean gate that burns rounds on cosmetics.",
+   "quote": "- **Never write a \"citations verified\" line in the output.** Not as an opener,",
+   "limits": null,
+   "candidates": [
+    "redundant-verification-18x-cost",
+    "rules-as-checks-beat-missable-prose",
+    "weak-model-ignored-loaded-prose",
+    "guidance-rewrite-dropped-facts",
+    "narrow-roster-to-reporting-reviewers"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Adversarial review makes one fresh reviewer commit to a single ~200-word rejection memo and a second fresh reviewer defend point by point; balanced severity lists never commit (unmeasured).",
+   "quote": "An adversarial reviewer **must commit**: their entire job is to convince the area chair to reject in 200 words.",
+   "limits": null,
+   "candidates": [
+    "same-model-self-review-no-gain",
+    "empty-findings-list-is-pass",
+    "same-session-second-review-worst",
+    "adversarial-rounds-killed-most-candidates",
+    "adversarial-severity-mostly-lowered"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Optimizing agents produce fraud-like results without intent: model outputs as ground truth, metrics normalized by the model's own max, numbers cited from missing files, pilots reported as full evaluations.",
+   "quote": "These are NOT intentional deception — they are failure modes of optimizing agents that lack integrity constraints. This skill adds that constraint.",
+   "limits": null,
+   "candidates": [
+    "repair-hint-from-own-findings-only",
+    "trace-benchmark-labels-drift",
+    "ground-truth-by-backend-agreement",
+    "judge-accuracy-band-similar-results",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Reviewer model fallback downgrades only on an explicit capability error, never on timeouts, rate limits or parse errors, since a blind retry may double-run and double-bill a review (unmeasured).",
+   "quote": "a blind downgrade retry there risks double-running (and double-billing) a review that may have gone through.",
+   "limits": null,
+   "candidates": [
+    "retry-only-unsent-requests",
+    "strict-parse-typed-error-fallback",
+    "rerun-in-json-on-parse-error",
+    "unevidenced-finding-cannot-block",
+    "retry-only-cited-error-codes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A probe of codex-cli 0.163.0 found a skill marked explicit-only absent from the model-visible implicit skill catalog; this verifies discovery filtering only.",
+   "quote": "Skill with `policy.allow_implicit_invocation: false`: absent from the implicit catalog.",
+   "limits": "one CLI version (0.163.0), two control skills; verifies discovery filtering only, not explicit or parent-to-child invocation",
+   "candidates": [
+    "tool-routing-falls-with-catalog-size",
+    "shorter-skill-descriptions-shifted-selection",
+    "probe-recognize-resist-act",
+    "other-host-ignored-no-implicit-flag",
+    "skill-allowlist-filters-not-discovers"
+   ]
+  }
+ ],
+ "none_reason": null
+}
