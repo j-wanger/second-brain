@@ -81,6 +81,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/huangd1999__UnLeakedTestBench.md: generated tests are scored by execution, branch coverage with pytest-cov and fault detection with Cosmic-Ray mutation testing, each under a timeout, with no model judge (unmeasured)
 - sources/repos/itsallcode__openfasttrace.md: the FAQ argues against having a model trace requirements itself, since the result is non-deterministic; the deterministic tool is a safety harness and saves tokens (unmeasured)
 - sources/repos/jeduden__mdsmith.md: mechanical prose tells (banned words, phrases, openers) are lint rules with no model; tells needing context stay with a writing skill, and a test keeps the two lists from diverging (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: a review planner carries its plan across pushes, places only changed lines the plan does not already cover, and finishes without a model call when none are uncovered (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -288,3 +289,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b133: refined with the OpenFastTrace repo study; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-17 f-b127: gastown line changed from a bound to a plain Implementations line (verifier b127, log 17665): the idea already limits itself to steps code can do, so a step code cannot do is outside it, not a failure of it
+- 2026-11-18 b137: refined with the open-swe repo study; statement unchanged

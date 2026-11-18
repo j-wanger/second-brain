@@ -11,9 +11,11 @@ Give every wait a deadline (first byte, idle stream, progress) and cap retries w
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: a custom checkout aborts a stalled fetch after about 30 s and retries with backoff, built after real stalls on new runners
 - notes/items/linear-app-now-ci-bottleneck-reworked.md: git low-speed limits plus retry with backoff abort a stalled fetch after about 30 s
 - notes/items/gh-nodejs-node-pull-63361.md: the note's warning on a Node PR: its new readiness wait has no deadline, so a missed write becomes a silent 120 s runner timeout with no named cause
+- sources/repos/langchain-ai__open-swe.md: a 900-second model-call deadline; unmeasured
 
 ## History
 - 2026-11-16 b24: created from Prospero
 - 2026-11-16 b39: Sources line added from Linear's CI post (blog notes)
 - 2026-11-16 b39: Sources line added from the second Linear note
 - 2026-11-17 b68: Sources line from Node PR 63361
+- 2026-11-18 b137: Sources line from the open-swe repo study

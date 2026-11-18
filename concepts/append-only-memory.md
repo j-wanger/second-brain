@@ -34,6 +34,8 @@ New facts are added and linked to related old ones; old entries are marked inval
 - sources/repos/getzep__graphiti.md: a contradicted edge gets invalid_at set to the new fact's valid_at and an expiry, never deleted; a candidate that starts later expires the incoming edge instead (unmeasured)
 - sources/repos/icedreamc__STALE.md: an invalidated or replaced item is copied with status STALE and a revision-history entry, not deleted (code)
 - sources/repos/illuin-tech__daedalus.md: the extractor rewrites the running memory in place, editing and dropping bullets, and is shown the agent's prompt so it does not restate it; not ablated against appending (the case to avoid)
+- sources/repos/langchain-ai__langmem.md: the memory manager passes existing memories with ids to a model that inserts, patches and removes them in one parallel tool call, max_steps 1 by default (the case to avoid, unmeasured)
+- bound: sources/repos/langchain-ai__langmem.md: the docs recommend a single profile document updated in place when only the latest state matters, to avoid storing extraneous memories (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Mem0
@@ -71,3 +73,5 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
 - 2026-11-17 b132: refined with the STALE repository; statement unchanged
 - 2026-11-17 b132: refined with the DAEDALUS repository; statement unchanged
+- 2026-11-18 b137: refined with the langmem repo study; statement unchanged
+- 2026-11-18 b137: bound from the langmem repo study; statement unchanged

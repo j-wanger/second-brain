@@ -8,6 +8,8 @@ Return every tool refusal as a flagged tool error with a code and, where one exi
 
 ## Sources
 - sources/repos/basicmachines-co__basic-memory.md: mcp/refusals.py: a 4xx answer means nothing was written, anything else is OUTCOME_UNKNOWN (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: mda/rt/tool_errors.py; a sandbox rejection before the command started returns recovery sandbox_transient and says nothing ran and nothing changed; unmeasured
 
 ## History
 - 2026-11-17 b116: created from the Basic Memory repo note
+- 2026-11-18 b137: Sources line from the open-swe repo study

@@ -13,6 +13,7 @@ When the model stops for length, exit with a distinct code and print no partial 
 - sources/repos/BoundaryML__baml.md: runner.baml throws max-tokens truncation and refusals as typed errors with the turn on the record, never re-asked as schema failures
 - sources/repos/besionisrael__assure-harness.md: study/assure/llm.py; refusal fallbacks to another model are off, since a silent switch would bias the comparison (unmeasured)
 - sources/repos/gepa-ai__gepa.md: reflection output cut for length or max tokens, or with an unclosed think block, is a failed proposal (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: output_truncation.py turns an empty reply truncated by the provider into a typed error so the run fails visibly; sub-agent truncations become task-tool errors, partial answers carry a warning; unmeasured
 
 ## History
 - 2026-11-16 b20: created from UNCUT
@@ -21,3 +22,4 @@ When the model stops for length, exit with a distinct code and print no partial 
 - 2026-11-17 b90: Sources line from the BAML repo
 - 2026-11-17 b116: Sources line from the assure-harness repo note; statement unchanged
 - 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged
+- 2026-11-18 b137: Sources line from the deepagents repo study

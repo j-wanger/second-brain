@@ -24,6 +24,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - sources/repos/ethz-spylab__agentdojo.md: suite check fails a task whose ground truth does not solve it or that is not injectable, and checks each injection task's ground truth
 - sources/repos/harbor-framework__harbor.md: an oracle agent runs each task's reference solution before parity runs, to sanity-check the verifier
 - sources/repos/harbor-framework__terminal-bench-2.md: README says to test the setup by running the dataset's oracle solutions; tasks also had hours of human and LM-assisted validation
+- sources/repos/langchain-ai__skills-benchmarks.md: convert_task.py ships each task with an oracle solve.sh that drops the known-good artifact in place; the verifier writes a binary reward of 1 or 0
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -48,3 +49,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-17 f-b122: verifier b122 (log 17004): evalmut repo Sources line removed; the earlier evalmut line already cites its green baseline before mutating
 - 2026-11-17 b130: Sources line from the Harbor repo study
 - 2026-11-17 b130: Sources line from the Terminal-Bench 2.0 repo study
+- 2026-11-18 b137: Sources line from the skills-benchmarks repo study

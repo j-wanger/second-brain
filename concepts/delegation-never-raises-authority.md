@@ -20,6 +20,7 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 - sources/repos/enes-alatas__spool.md: an operator's managing agent gets its own token scoped by a tool server offering only list, pause and resume, expiring after 90 days, and may resume only loops an agent paused (unmeasured)
 - sources/repos/eous__turnstone-memory.md: sub-agents run the main session's approval, truncation and guard paths, since an agent-only path skipped the intent judge, admin deny policies and smart approvals the main session applies (unmeasured)
 - sources/repos/githubnext__gh-cao.md: only orchestrators discover targets and dispatch; each worker gets one target, read-only tools and declared outputs, may not escalate mode, and on missing facts fails, skips or reports incomplete, never inferring broader authority (unmeasured)
+- sources/repos/langchain-ai__deepagents.md: a filesystem tool allowlist is re-applied to every child; a precompiled sub-agent that cannot take it is refused (unmeasured)
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13079): b87 attached delegation-only-attenuates to limits-outside-the-agent, which holds budget and stop switches, while its own why said no item bounds a child's authority by the parent's, which makes the outcome new; delegation-only-attenuates moved here as its technique
@@ -29,3 +30,4 @@ When an agent delegates work to another agent, the child may keep or reduce the 
 - 2026-11-17 b123: Implementations line from the spool repo study
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b128: refined with the Central Agentic Ops repo study; statement unchanged
+- 2026-11-18 b137: refined with the deepagents repo study; statement unchanged

@@ -34,6 +34,7 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - sources/repos/facebookresearch__context-language-models.md: the agent prompt teaches that an edit forces everything after it to be re-read, so batch compactions into one and be generous in the summary since the tail is re-read anyway (unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: a proxy must forward the bytes it received unchanged outside what a transform edits; re-serializing JSON (separators, ASCII escapes) makes every request miss the cache (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine marks the trace analyser's large initial prompt (traces plus rule store) as a cache point with a 5-minute TTL so its many turns reuse it (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: sender metadata goes in separate messages rather than spliced into a past user message, since editing cached history would change the transcript later calls send (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from Manus's context-engineering post; cache techniques sat under keep-loaded-context-small with no idea stating prefix stability
@@ -66,3 +67,4 @@ Applied to a long agent loop: keep the prompt prefix byte-stable and the context
 - 2026-11-17 f-b123: overlaps relation to model-history-changed-only-where-content-enters added (verifier b123, log 17175); statement unchanged
 - 2026-11-17 b132: quantised-clock-keeps-card-byte-stable (technique) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
+- 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
