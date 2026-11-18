@@ -15,7 +15,7 @@ For every log line with action `new`, `refine`, `partial`, `attach` or `merge`, 
 - `correct`: the outcome is right, and the files say what the source supports.
 - `wrong`: name the failure, one of:
   - `retrieval`: the right existing item was not in `candidates_checked` (the agent never looked at it).
-  - `use`: the right item was checked, but the agent decided wrongly (for example `new` where it should refine).
+  - `use`: the right item was checked, but the agent decided wrongly (for example `new` where it should refine, or `new` for an item that fails the admission test in PROCESS.md).
   - `kind`: the item is the wrong kind (a finding or technique stored as an idea, or the reverse).
   - `support`: the source does not support what was written.
   - `placement`: wrong hub or parent, or a technique's measured result kept on its Sources line instead of its own finding (PROCESS step 3, `attach`).

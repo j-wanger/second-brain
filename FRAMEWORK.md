@@ -204,6 +204,10 @@ After sign-off, the store's own process was audited against the 51 agreed ideas;
 - Agents read a generated index (`INDEX.md`) and a keyword search (`./sb find`), not the whole store.
 - A signed-off statement is reworded only to correct it; limits attach as `evidence-` instead.
 
+## 8b. Idea admission test and consolidation (decided 2026-11-18)
+
+Owner: the store held redundant ideas and items that were not transferable design rules (422 live: 89 "Applied to X" specialisations, 128 single-source, 329 overlaps links never resolved, 10 governing any consumer feature). Decided: an idea passes the admission test in PROCESS.md (design rule for a different system; not a case of another idea; two independent sources or owner-signed). A one-off consolidation pass applies it to every idea: agents propose merge, demote (to a technique or finding on the parent) or drop, two verifiers must both accept, and `./sb consolidate` applies accepted decisions by code. Signed-off ideas are only proposed; the owner decides them in the Atlas.
+
 ## 9. Tried and set aside
 
 - **Six depth layers per concept** (what, why, how, limits, links, stance). Generic, and it filed the article without helping Jake learn it.

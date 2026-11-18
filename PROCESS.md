@@ -22,9 +22,11 @@ The store holds three kinds of item. Most of what a source says is not a new ide
 
 | Kind | What it is | Where it goes |
 |---|---|---|
-| **Idea** | A claim about how to build, run or judge agents that could hold in more than one implementation. It tells you what to do or what to expect. | `concepts/<slug>.md` |
+| **Idea** | A design rule for building, running or judging agents that passes the admission test below. It tells you what to do or what to expect. | `concepts/<slug>.md` |
 | **Finding** | A measured result or observation that supports (`evidence+`) or limits (`evidence-`) an idea, such as "plain retrieval beat LLM reranking, 0.630 vs 0.598". | `evidence/<slug>.md`, attached to the idea |
 | **Technique** | A specific way to carry out an idea, such as "give the reader an oracle arm". | `evidence/<slug>.md` with `kind: technique`, attached to the idea |
+
+An idea must pass all three parts of the **admission test** (owner decision 2026-11-18): (1) *design rule*: a builder could apply it when designing a different agent system; a measured result, a mechanism, or a workaround for one vendor, product or chat habit is not one; (2) *not a case of another idea*: if an existing idea covers it, it is a technique or evidence under that idea; (3) *independent support*: at least two independent sources (two studies of one system count once), or the owner signed it. An item that fails is a finding or technique on the nearest idea, with a `store_gap` saying what is missing.
 
 A product name, a benchmark score or a feature list is never an idea. If a source is only another instance of an existing idea, add one Implementations line to that idea, and do nothing else.
 
@@ -38,13 +40,13 @@ A product name, a benchmark score or a feature list is never an idea. If a sourc
 4. **Resolve.** Exactly one outcome per item:
    - `refine`: an existing idea is the same idea. Add an Implementations line. Change the statement only per hard rule 4.
    - `attach`: a finding or technique. Create the evidence file, or add a Sources line to an existing evidence item whose *statement* the source also supports (same topic is not enough). An evidence item may attach to more than one idea. A measured result about a technique (how well it worked, what it cost) is a finding: create its own evidence file, attached to the technique's idea, and never put the numbers on the technique's Sources line (owner ruling, 2026-11-17). Before attaching as `evidence+`, check whether the same finding also limits the idea; if so, attach it as `evidence-` too.
-   - If your `store_gap` would say "no idea covers this", the outcome is `new` (with a hub proposal if needed), never `attach` to the nearest idea.
+   - If no idea covers an item and it fails the admission test (for example, one source only), `attach` it to the nearest idea with a `store_gap` saying "no idea covers this yet". A second independent source for the same claim later makes it `new`. Never stretch an idea's statement to fit it.
    - When two findings contradict each other, attach both, and add a `- conflicts with: <slug>` line to each one's Sources. Do not pick a winner.
    - A measured result against an idea is an `evidence-` file, never a `bound:` line. `bound:` is for an unmeasured case or a stated condition.
    - Exactly one outcome per item: never store the same item as an evidence file and also as an Implementations line.
    - Once an unsigned idea has `evidence-` attached, its statement must not assert the disputed part as settled. For a signed-off idea, propose the rewording instead (hard rule 4).
    - `partial`: a real idea that overlaps an existing one without being the same. Create it with an `overlaps` relation on both sides that says which part is shared.
-   - `new`: an idea nothing in the store matches. Before choosing it, check whether an existing idea is its general case. If yours only adds an example, refine the general one. If it adds a real condition or mechanism, make it a child (`parent:`). A child's statement says only what it adds.
+   - `new`: an idea nothing in the store matches, and it passes the admission test. Before choosing it, check whether an existing idea is its general case. If yours applies that idea to one setting ("Applied to X: ..."), it is a technique on the general idea, not a child. Make a child (`parent:`) only for a new design rule that holds across settings and that the parent does not imply; a child's statement says only what it adds.
    - `merge`: two existing ideas turn out to be one. Keep the older slug, move every alias, source and line, record why, and set `merged_into: <slug>` on the other file. Do not merge a signed-off idea; log it as a `store_gap` instead.
    - `none`: the source holds nothing in scope (log one line with `concept: null`).
 5. **Place** each new idea under exactly one primary hub from INDEX.md (`role: primary`), plus at most one `role: also`. If no hub's problem fits, use the closest hub, set `store_gap` to say so, and write a hub proposal to `hubs/proposed/<slug>.md` (frontmatter `type: problem`, `name`; body: the problem in one sentence, as a failure, then the ideas that would sit under it). A proposal names at least two ideas whose failure no existing hub's sentence covers, and quotes the closest existing hub sentence it was checked against. The verifier decides proposals; an accepted hub enters the store unsigned, like a new idea, and the owner signs it off by reading it.
