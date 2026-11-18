@@ -137,7 +137,9 @@ for c in sorted(set(remap.values())):
 
 # rewording proposals for signed-off ideas (agents never edit signed text; the owner accepts or rejects here)
 props = [json.loads(l) for l in open(P('review', 'rewording-proposals.jsonl')) if l.strip()] if os.path.exists(P('review', 'rewording-proposals.jsonl')) else []
-props = [p for p in props if p['concept'] in C and C[p['concept']].statement == p['before']]  # applied or stale ones drop out
+DECS = json.load(open(P('review', 'proposal-decisions.json'))) if os.path.exists(P('review', 'proposal-decisions.json')) else {}
+stmt = lambda c: C[c].statement if c in C else None
+props = proposal_groups(props, DECS, stmt) + [p for p in props if (DECS.get(p['id']) or DECS.get(p['id'].replace('@', '__'))) and stmt(p['concept']) == p['before']]
 # counter-evidence that arrived after the owner signed: suggest a re-read (evidence- files created after the sign-off time)
 AG = agreed()
 created = {}

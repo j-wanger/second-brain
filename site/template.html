@@ -405,8 +405,9 @@ async function decide(p, decision) {
 function proposalBox(n) {
   const ps = n.slug ? pendingProps(n.slug) : []; if (!ps.length) return '';
   const dis = (db && !canWrite) ? 'disabled' : '';
-  return ps.map(p => `<div class="state"><span class="lab"><b>Proposed rewording</b> (${esc(p.batch)}): ${esc(p.why)}</span>
+  return ps.map(p => `<div class="state"><span class="lab"><b>Proposed rewording</b> (${esc(p.batch)}${(p.members || []).length > 1 ? `; ${p.members.length} proposals merged${p.variants > 1 ? `, latest of ${p.variants} wordings shown` : ', same wording'}` : ''}): ${esc(p.why)}</span>
     <div class="diff">${wordDiff(p.before, p.after)}</div>
+    ${(p.alts || []).length ? `<span class="lab">Earlier wording${p.alts.length > 1 ? 's' : ''} it replaces: ${p.alts.map(a => '“' + esc(a) + '”').join(' ')}</span>` : ''}
     ${(p.evidence || []).length ? `<span class="lab">Evidence: ${p.evidence.map(e => link('c:' + e)).join(', ')}</span>` : ''}
     <button class="primary" data-acc="${esc(p.id)}" ${dis}>Accept new wording</button><button data-rej="${esc(p.id)}" ${dis}>Keep signed wording</button></div>`).join('');
 }

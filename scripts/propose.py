@@ -18,6 +18,12 @@ for e in x.get('evidence') or []:
 p = {'id': f'{x["concept"]}@{x["batch"]}', 'batch': x['batch'], 'concept': x['concept'], 'before': A['statement'], 'after': after,
      'why': x['why'], 'evidence': x.get('evidence') or []}
 f = P('review', 'rewording-proposals.jsonl')
-if os.path.exists(f) and any(json.loads(l).get('id') == p['id'] for l in open(f) if l.strip()): sys.exit(f'propose: {p["id"]} already filed')
+old = [json.loads(l) for l in open(f) if l.strip()] if os.path.exists(f) else []
+if any(o['id'] == p['id'] for o in old): sys.exit(f'propose: {p["id"]} already filed')
+dp = P('review', 'proposal-decisions.json'); dec = json.load(open(dp)) if os.path.exists(dp) else {}
+pend = proposal_groups(old, dec, lambda c: A['statement'] if c == x['concept'] else None)
+if pend and pend[0]['after'] == after:
+    sys.exit(f'propose: this wording is already pending as {pend[0]["id"]}; attach your evidence to the idea and do not file it again')
+if pend: print(f'note: supersedes pending wording {pend[0]["id"]}; the owner will see only yours, with both reasons and evidence')
 with open(f, 'a') as fh: fh.write(json.dumps(p, ensure_ascii=False) + '\n')
 print('proposed', p['id'])

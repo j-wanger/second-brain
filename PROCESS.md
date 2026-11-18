@@ -117,7 +117,7 @@ JSON
 
 Quote the delimiter (`'JSON'`) so the shell leaves backticks and `$` alone.
 
-A rewording of a signed-off statement goes through `./sb propose` instead, which checks it and appends it to `review/rewording-proposals.jsonl`:
+A rewording of a signed-off statement goes through `./sb propose` instead, which checks it and appends it to `review/rewording-proposals.jsonl`. If the same wording is already pending it refuses; just attach your evidence. A different wording replaces the pending one for the owner, who sees one card per idea with every reason and all evidence, so file a new wording only when your source calls for a different one:
 
 ```
 ./sb propose <<'JSON'

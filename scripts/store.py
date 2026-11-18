@@ -55,6 +55,30 @@ def note_text(path):
     p = P(path) if path.startswith('sources/') else os.path.join(NOTES, path)  # repo study notes live in the store
     return open(p).read() if os.path.exists(p) else None
 def norm(s): return re.sub(r'\s+', ' ', re.sub(r'[*_`>]', '', s)).strip().lower()
+def proposal_groups(props, dec, statement_of):
+    """Pending rewording proposals, one per idea. Proposals for an idea against the same signed text form a group:
+    the latest filed wording is the candidate (later batches and fix lanes supersede earlier ones), evidence and reasons
+    are merged. A decision on any member settles every member filed before it, and any later member repeating a decided
+    wording. dec is keyed by proposal id (or id with @ as __)."""
+    D = lambda p: dec.get(p['id']) or dec.get(p['id'].replace('@', '__'))
+    by = {}
+    for p in props:
+        if statement_of(p['concept']) == p['before']: by.setdefault(p['concept'], []).append(p)
+    out = []
+    for c, ps in by.items():
+        last = max((i for i, p in enumerate(ps) if D(p)), default=-1)
+        settled = {p['after'] for p in ps if D(p)}
+        pend = [p for i, p in enumerate(ps) if i > last and p['after'] not in settled]
+        if not pend: continue
+        g = dict(pend[-1]); ev, why = [], []
+        for p in pend:
+            ev += [e for e in p.get('evidence') or [] if e not in ev]
+            if p['why'] not in why: why.append(p['why'])
+        g.update(evidence=ev, why=' | '.join(why), members=[p['id'] for p in pend], variants=len({p['after'] for p in pend}),
+                 alts=[a for a in dict.fromkeys(p['after'] for p in pend) if a != g['after']])
+        out.append(g)
+    return out
+
 def agreed():
     p = P('consumption', 'agreed.json')
     return json.load(open(p)) if os.path.exists(p) else {}
