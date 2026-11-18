@@ -22,6 +22,7 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/RealLcz__MGM.md: the self-improvement prompt bans hard-coded repo, file or library names and task-derived keyword tables and copying the donor's diff; decisions are computed at run time (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: the reflection prompt requires abstract, generalizable lessons that name no functions, variables or string contents from the code (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: repeated misses amend the playbook behind them (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's self-improvement guide says most auto-iterate loops end by fixing the example instead of the cause, and pairs it with one change per round, revert on regression and a round bound (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
@@ -33,3 +34,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
 - 2026-11-17 b109: refined with the ExLabel repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged

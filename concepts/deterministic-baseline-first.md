@@ -64,6 +64,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/akitaonrails__ai-memory.md: validity windows record only when the store learned or replaced a fact; model-extracted world-time validity was rejected as trusting a model to date facts (unmeasured)
 - sources/repos/alibaba__open-code-review.md: code owns file selection, rule resolution and comment location after pure-model reviewers cut corners and drifted positions; in delegate mode the host agent must instead mark every file reviewed or skipped with a reason (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-audit.md: count the model-call sites in every pipeline and ask of each whether its inputs fully determine its output; such calls go back into code (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's determinism lens puts work with one right answer per input in scripts and meaning in prose; a script classifying meaning by regex, or swallowing errors, is a defect the model reads as success (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -237,3 +238,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b112: refined with the open-code-review repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged

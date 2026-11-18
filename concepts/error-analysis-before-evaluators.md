@@ -35,6 +35,7 @@ Before building evaluators, read real traces, note the first thing that went wro
 - sources/repos/Arize-ai__phoenix.md: Phoenix's error-analysis skill open-codes sampled traces, then axial-codes the notes into narrow one-dimension labels with counts; its anti-patterns list says let observed failures drive evaluators (unmeasured)
 
 - sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: a survey frames agent failures as embedded in long, language-heavy trajectories rather than deterministic code bugs, so reading trajectories is the route to diagnosis and fixes (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's eval loop reads transcripts, not just grades: several approaches tried means a vague instruction, one misapplied too broad, stalling no default, a helper rewritten each run a script to bundle (unmeasured)
 ## History
 - 2026-11-16 b4: created from evals-skills; no idea in the store covers choosing what to measure
 - 2026-11-16 b5: refined with the grep-vs-embeddings post; statement unchanged
@@ -70,3 +71,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-17 f-b76: trace-errors-mostly-format detached and dropped (verifier b76, log 11685); statement unchanged
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the trajectory-analysis survey repo
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged

@@ -76,6 +76,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/alphaXiv__agent-as-a-router-c4474ce1.md: a root research manifest with a suggested load order lets an agent judge relevance before loading deeper files; claims point to the evidence files to load (unmeasured)
 - sources/repos/anthropics__skills.md: skills load in three levels: name and description always in context (~100 words), the body on trigger, bundled resources and scripts only as needed (unmeasured)
 - sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD puts all the agent must follow in AGENTS.md, since an index it must choose to fetch gets skipped; pointers out name a trigger it can observe (path, file type, task), never one it judges (unmeasured)
+- bound: sources/repos/bmad-code-org__BMAD-METHOD.md: several harnesses build the instruction chain once at session start, so a nested instruction file is invisible to a session that later edits into its subtree; BMAD-METHOD uses path-qualified lines at the root instead (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -175,3 +177,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged
 - 2026-11-17 f-b109: smell-check line removed (verifier b109, log 15548): the earlier smell-check note's line already records the short procedure file loading references on need; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
+- 2026-11-17 b117: bound added from the BMAD-METHOD repo study; signed-off statement unchanged

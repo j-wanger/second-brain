@@ -75,6 +75,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/anthropics__skills.md: the skill-creator grader also critiques the evals: a pass on a trivially satisfied assertion creates false confidence, and an important outcome no assertion checks is flagged (unmeasured)
 - sources/repos/archiki__UTGenDebug.md: the evaluation script scores generated tests on attack rate (the input breaks the buggy code), output accuracy (the expected output is right) and their intersection (unmeasured in the repo)
 - sources/repos/abundant-ai__swe-marathon.md: a task is accepted only if the oracle scores 1.0 and a no-op agent 0.0 through the real verifier; a model judge only if several different models always agree (the case to avoid, unmeasured)
+- sources/repos/bugyal__skeptic.md: skeptic's decisions note that a filter added to cut a probe's false positives can silence true signal, so each filter gets a test naming the specific signal it must not eat (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -288,3 +289,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 f-b110: swe-marathon line marked the case to avoid (verifier b110, log 15603): oracle 1.0 and no-op 0.0 admission is the reference-plus-unfixed check the statement says overrates a checker; signed-off statement unchanged
 - 2026-11-17 m-b111: ZJU-CTAG__PatchDiff line removed again: f-b109 removed (verifier b109, log 15518) it, and a parallel-lane merge brought it back; statement unchanged
 - 2026-11-17 m-b111: unmarked earlier copy of the swe-marathon line removed; f-b110 marked it the case to avoid (verifier b110, log 15603), and a parallel-lane merge restored the old line beside the new one; statement unchanged
+- 2026-11-17 b117: refined with the skeptic repo study; statement unchanged

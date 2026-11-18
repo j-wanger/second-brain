@@ -34,6 +34,7 @@ When a full record already exists, such as git history, rebuild views from it an
 
 - sources/repos/ImprintLab__git-context-controller.md: the released skill: the hash points to git truth, intent says why, and a note holds only decisions git cannot capture, such as rejected alternatives (unmeasured)
 - sources/repos/aerovato__operator-memory.md: the shipped preamble prompt tells the agent to record only contracts, invariants and decisions the code does not show, and to rewrite changed truth in place in the present tense (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's project-context files store only what is costly to derive (intent, rationale, rejected options, policy, pitfalls); what the agent can read first-hand is read live, since a stored copy goes stale (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from GCC's v2 skill, partial overlap with raw-value-summary-key
@@ -78,3 +79,4 @@ When a full record already exists, such as git history, rebuild views from it an
 - 2026-11-17 b95: model-writes-only-what-tools-cannot-capture (technique) attached from the MemTrace repo study; statement unchanged
 - 2026-11-17 b95: refined, Implementations line from the git-context-controller repo study; commit-then-index-entry (technique) attached
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged

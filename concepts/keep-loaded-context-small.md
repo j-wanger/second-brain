@@ -77,6 +77,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/algorithmicsuperintelligence__openevolve.md: for large codebases, earlier and top programs enter the prompt as compact change descriptions instead of full code (unmeasured)
 - sources/repos/anthropics__claude-agent-sdk-python.md: a tool result over a per-tool character size is persisted to a file and shown as a preview (unmeasured)
 - sources/repos/anthropics__claude-plugins-official.md: MCP guidance bounds tool count by context cost, since every schema is paid every turn, and past 30 tools switches to a search and execute pair (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's contributor rules say skill text is read in full every run, so length is paid every run and a corner case only when it occurs; leave exotic cases out and delete rather than hedge (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -252,3 +253,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-17 b113: refined with the official Claude Code plugins repository; statement unchanged
 - 2026-11-17 m-b111: gh-the-pr-agent-pr-agent line removed again: f-fix-b55 removed (verifier fix-b55, log 8998) it, and a parallel-lane merge brought it back; statement unchanged
 - 2026-11-17 m-b111: The-PR-Agent__pr-agent line removed again: f-b106 removed (verifier b106, log 15172) it, and a parallel-lane merge brought it back; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged

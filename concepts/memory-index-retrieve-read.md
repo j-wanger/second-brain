@@ -29,6 +29,7 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: retrieval is a side model choosing up to 5 memory files from names and descriptions only, keeping only those certain to help and matching what the question is about, not keyword overlap (unmeasured)
 - sources/repos/PrimeFoldTools__Andon.md: an advisory check flags the memory index past 200 lines or 25000 bytes for a steward role that merges duplicates, fixes stale dates and prunes dead pointers (unmeasured)
 - sources/repos/anthropics__skills.md: managed-agents-memory.md: memory is a mounted directory edited with ordinary file tools; every mutation is an immutable version for audit and rollback, with preconditions for concurrent writers (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD memory agents form one-subject files, keep handed-over material raw and distil it, replace standing sections rather than append, and evolve by periodic tending (merge duplicates, update contradicted files), deleting nothing for age (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -52,3 +53,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b102: refined with the Andon repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
