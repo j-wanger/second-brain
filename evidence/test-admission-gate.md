@@ -17,6 +17,7 @@ Before a generated test may judge a fix, run it on the original code; it must fa
 - sources/repos/astral-sh__uv.md: the fix agent must confirm the regression test fails for the reported reason before changing production code, and leave the checkout unchanged when the fix is speculative or needs a design decision; unmeasured
 - sources/repos/google-gemini__gemini-cli.md: applied to hand-written behavioral evals, whose README asks for tests that failed before the prompt or tool change; no skip rule; unmeasured
 - sources/repos/prime-radiant-inc__shepherd-pr.md: a fix for a review finding needs a test shown to fail when the fix is reverted or mutated; a test passing with and without the change is not evidence (skill text, unmeasured)
+- sources/repos/webpro-nl__knip.md: AGENTS.md: for a fix, revert the source change and confirm the new test fails for the reported reason; reports or fixes for unreproduced problems are rejected (unmeasured)
 
 ## History
 - 2026-11-16 b4: created from ExecCritic
@@ -28,3 +29,4 @@ Before a generated test may judge a fix, run it on the original code; it must fa
 - 2026-11-17 b115: Sources line from the uv repo study; statement unchanged
 - 2026-11-17 b129: Sources line from the Gemini CLI repo study; statement unchanged
 - 2026-11-18 b149: Sources line from the shepherd-pr repo study
+- 2026-11-18 f-b163: Sources line from the knip repo study (verifier b163: missed fail-before-fix rule)

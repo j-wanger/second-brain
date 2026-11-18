@@ -107,7 +107,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/simple-agent-lab__RSIHub.md: trace analysis clips each trace field to 1200 characters with a marker naming how many were cut before the mutator reads it (unmeasured)
 - sources/repos/sourcegraph__CodeScaleBench.md: the agent instructions file is a small router whose default load is itself plus one skill plus one doc, never broad catalogs unless required (unmeasured)
 - sources/repos/vincentkoc__tokenjuice.md: a hook that only adds a compacted summary beside the original tool result keeps the original, so it saves no tokens; compaction must replace the result or rewrite the command (unmeasured)
-- sources/repos/zealgoswami-lab__skillreducer.md: compression and trace-based revision are kept as separate tools, since cutting tokens does not fix wrong procedures and revising does not shrink a skill (unmeasured)
+- bound: sources/repos/zealgoswami-lab__skillreducer.md: shrinking a skill's loaded text does not fix wrong procedures in it; that needs revision from traces, a separate tool (unmeasured)
 - sources/repos/zilliztech__claude-context.md: search returns at most 50 hits, each snippet cut to 5000 characters with its file path and line range, so the agent reads more only on demand (unmeasured)
 
 ## History
@@ -356,3 +356,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b162: refined with a second tokenjuice note; statement unchanged
 - 2026-11-18 b165: Implementations line from the skillreducer reimplementation repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
+- 2026-11-18 f-b165: skillreducer line made a bound (verifier b165, log 21807): the source states a limit on what keeping context small achieves, not a way of keeping it small; statement unchanged

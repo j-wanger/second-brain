@@ -1,4 +1,6 @@
 ---
+status: dropped
+dropped_why: "verifier b163 (log 21632): note-what-the-record-lacks already states it (notes for what the record cannot show, such as rejected alternatives); its source line moved there"
 name: Record dead ends and load-bearing code where agents will read them
 aliases: [negative-results memory, don't re-chase list]
 kind: pattern
@@ -15,3 +17,4 @@ Keep an agent-facing record of approaches measured not to help and code that loo
 
 ## History
 - 2026-11-18 b163: created from a second knip repo study; no idea held a record of falsified work kept so agents do not redo it
+- 2026-11-18 f-b163: dropped (verifier b163, log 21632): a rival of note-what-the-record-lacks, which already holds a near-identical rejected-approaches list and was not checked; its knip line moved there

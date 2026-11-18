@@ -72,6 +72,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - sources/repos/voidzero-dev__vite-plus.md: a release skill resumes by auditing state from the earliest unfinished step, and checks its notes by diffing PR numbers, since a count hides one missing entry offset by one extra (unmeasured)
 - sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: an experiment-audit skill checks agent-built evaluations for ground truth made from model outputs, metrics divided by the model's own maximum, numbers from files never written, and pilots reported as full evaluations (unmeasured)
 
+- sources/repos/wilsonzlin__fastrender.md: the perceptual SSIM metric's implementation can change over time, so newer artifacts may record the metric id and commit to help interpret mixed historical values (unmeasured)
 ## History
 - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
 - 2026-11-16 b7: regrade-flip-count attached (Li Haoyi's flaky tests post); statement unchanged
@@ -306,3 +307,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21542): sources/repos/voidzero-dev__vite-plus.md line removed: a release skill's notes check and its resume-by-audit step are neither scoring nor logging instruments of a run, so the line stretched the idea; no held idea is about verifying an agent's own produced output by set difference (store_gap); statement unchanged
+- 2026-11-18 f-b163: Implementations line from the FastRender repo study, moved from record-harness-version (verifier b163, log 21663); statement unchanged

@@ -21,7 +21,6 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 - learn-the-fix-not-the-failure
 - match-instruction-form-to-failure
 - practice-on-self-made-tasks
-- record-dead-ends-and-load-bearing-code
 - reproduce-flake-before-fixing
 - user-reactions-as-labels
 - vary-repeated-context

@@ -8,6 +8,8 @@ Commands a repository supplies, such as lifecycle hooks and project-local tool s
 
 ## Sources
 - sources/repos/agent-of-empires__agent-of-empires.md: Agent of Empires stores repo trust decisions globally as hooks and server hashes (unmeasured)
+- sources/repos/yamadashy__repomix.md: a cloned repo's own config is not loaded by default; remembered trust is a sha256 of the config bytes, so a changed config prompts again (unmeasured)
 
 ## History
 - 2026-11-17 b111: created from the Agent of Empires repo study
+- 2026-11-18 f-b164: Sources line from the Repomix repo study, moved from content-keeps-its-trust-tier (verifier b164, log 21724)

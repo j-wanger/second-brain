@@ -86,6 +86,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - bound: sources/repos/trailofbits__claude-code-devcontainer.md: README: the container does not stop container escape, deferred escape, editor RPC to the host, the agent rewriting its own iptables via NET_ADMIN and sudo, or exfiltration of tokens inside it
 - sources/repos/superradcompany__microsandbox.md: the default Public egress profile allows DNS and the public internet and denies private ranges, loopback, link-local, cloud metadata and the host, a network limit on the boundary (unmeasured)
 - sources/repos/yan5ui__cc-auto-mode-measurement.md: the benchmark's agent container drops all outbound traffic except listed endpoints and runs the agent as an unprivileged user (unmeasured)
+- sources/repos/yausankit__clr-bench.md: the evaluator runs agent-written programs in a container with no network, a read-only root, all capabilities dropped, no-new-privileges, and memory and process caps (unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -210,3 +211,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 b164: refined with the AmPermBench repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21302): sources/repos/trailofbits__claude-code-devcontainer.md line removed: the idea already lists this repository's agent-removable firewall as the case to avoid; a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21303): sources/repos/trailofbits__coop.md line removed: the idea already lists notes/items/gh-trailofbits-coop.md (VM as blast radius); a second study of one repository is not a second source; statement unchanged
+- 2026-11-18 f-b164: Implementations line from the CLR-Bench repo study, moved from test-container-no-network-no-pull (verifier b164, log 21748); statement unchanged

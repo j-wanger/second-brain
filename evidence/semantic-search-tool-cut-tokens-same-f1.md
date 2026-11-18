@@ -2,7 +2,7 @@
 name: A semantic code-search tool cut tokens and calls at equal localization
 kind: finding
 attached_to:
-  - {to: hybrid-retrieval, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence+}
 ---
 Adding a hybrid semantic code-search tool to a read, grep and edit agent cut average tokens from 73,373 to 44,449 (-39.4%) and tool calls from 8.3 to 5.3, while file-localization F1 stayed at 0.40.
 
@@ -11,3 +11,4 @@ Adding a hybrid semantic code-search tool to a read, grep and edit agent cut ave
 
 ## History
 - 2026-11-18 b165: created from the claude-context repo study
+- 2026-11-18 f-b165: re-attached from hybrid-retrieval to keep-loaded-context-small (verifier b165, log 21836): a token and call cut at equal localization, with no single-signal arm, so no evidence that several ranking signals catch more

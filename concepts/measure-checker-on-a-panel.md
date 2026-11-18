@@ -85,7 +85,7 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - sources/repos/sourcefrog__cargo-mutants.md: coverage shows a line was reached, not checked; a test that checks a function's return value but not that its file was written lets the mutant returning Ok(()) survive (unmeasured)
 - sources/repos/sourcegraph__CodeScaleBench.md: before a task is published its verifier must score an empty answer at most 0.1, the golden answer at least 0.9 and a keyword-dump answer at most 0.5 (unmeasured)
 - sources/repos/saphan-ai__proven.md: a reviewer proves a 'this protection does not protect' finding by reverting or altering exactly one changed production line of the diff and showing which test notices; if none does, the green suite itself proves the finding (unmeasured)
-- sources/repos/yifanxiong272__harnesstester_artifact.md: a generated test is a reveal candidate only if it fails on the buggy revision and passes on the fixed one, else fixed_failed (unmeasured)
+- sources/repos/yifanxiong272__harnesstester_artifact.md: a generated test is a reveal candidate only if it fails on the buggy revision and passes on the fixed one, else fixed_failed (unmeasured) (the case to avoid)
 
 ## History
 - 2026-11-16 b7: created from TestPrism as a child of independent-verifier (adds the false-reject side of measuring a checker); joint-success-on-panel, reference-only-test-score-overstates and test-suite-failure-mix attached
@@ -332,3 +332,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 f-b155: verifier b155 (log 20734): codeprobe Implementations line removed; running the test script against the oracle and an empty solution is the stored technique known-answer-controls-for-oracle, where it now sits as a Sources line; statement unchanged
 - 2026-11-18 b164: refined with the HarnessTester artifact repo; statement unchanged
+- 2026-11-18 f-b164: HarnessTester line marked the case to avoid (verifier b164, log 21764): a fail-buggy, pass-fixed check is the two-state check this statement says overrates a checker; four-cell-test-outcomes has no room under its 150-word cap; statement unchanged

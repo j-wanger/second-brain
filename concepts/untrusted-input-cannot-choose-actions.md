@@ -28,7 +28,6 @@ Defend against injection by construction, not detection: after an agent has read
 - sources/repos/pnpm__pnpm.md: an issue-triage workflow puts only GitHub-generated, non-freeform values in the prompt; the agent fetches issue text itself and may only read, label and comment (unmeasured)
 - sources/repos/umputun__revdiff.md: a plan-review hook takes launcher overrides only from the user's data folder, never the project, so an opened repository cannot run code on routine agent actions (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: the issue-triage agent treats issue text, linked repos and command output as untrusted, may not post, push or spawn subagents, and the surrounding action holds every GitHub write (unmeasured)
-- sources/repos/yamadashy__repomix.md: a PR-feedback command treats review comment bodies as untrusted, using them only for the reviewer's intent; unsure items default to Discuss, which needs user confirmation (unmeasured)
 
 ## History
 - 2026-11-16 b55: created from the design-patterns paper note; lethal-trifecta covers leaks only (its own bound), and no idea stated the by-construction rule for any consequential action
@@ -51,3 +50,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
+- 2026-11-18 f-b164: Repomix line moved to content-keeps-its-trust-tier (verifier b164, log 21725): Fix and Improve items chosen from untrusted comment text still auto-apply, held only by a prompt sentence, which is not the by-construction constraint stated here; statement unchanged

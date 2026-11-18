@@ -64,7 +64,6 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/thunlp__DebugBench.md: a traceback setting runs the buggy code first and appends its runtime error to the debugging prompt, so execution feedback and static debugging are compared on the same instances
 - sources/repos/trailofbits__claude-code-config.md: pre-tool hooks regex-match the shell command and exit 2 with a message naming the alternative, such as feature branches instead of pushing to main or pnpm instead of npm (unmeasured)
 - sources/repos/wilsonzlin__fastrender.md: OS caps stop a runaway process without saying why, so the project's tools add per-stage deadlines and bounded caches that attribute a timeout to a pipeline stage (unmeasured)
-- sources/repos/trailofbits__claude-code-config.md: README only, not in the shipped settings: a Stop hook has a fast model review the final reply for cop-outs such as "pre-existing" or "out of scope" and feeds its reason back to force continuation (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -198,3 +197,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21290): sources/repos/trailofbits__claude-code-config.md line removed: block-reason-names-the-way-out, a technique on this idea, already cites this repository's exit-2 block hook; a full body cap is not a reason to store it twice; a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 f-b160: refined with the claude-code-config repo study, moved from done-judge-reason-is-next-instruction (verifier b160, log 21293); statement unchanged
+- 2026-11-18 f-fix-b163: trailofbits claude-code-config cop-out Stop hook line removed (verifier fix-b163, logs 21949, 21950): done-judge-reason-is-next-instruction, a technique on this idea, already cites this repository's same gate from the note; a second study of one repository is not a second source; statement unchanged
