@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/earendil-works__gondolin.md",
+ "in_scope": true,
+ "summary": "Repo study of Gondolin, a micro-VM sandbox for agent-generated code whose network and filesystem I/O is mediated by host-side policy so secrets never enter the guest.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Treat agent-run code as adversarial and put enforcement outside it: agents actively probe sandboxes, and any allowed egress host is an exfiltration channel for whatever the guest can read.",
+   "quote": "The guest should be treated as adversarial: the host is the enforcement point.",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "credentials-held-by-proxy",
+    "always-protected-write-paths",
+    "deny-list-sandbox-leaked-answer",
+    "shape-check-after-decode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The guest sees only random placeholders in env vars; the host proxy swaps in real secrets in outbound headers, including decoded Basic auth, only for that secret's allowed hosts.",
+   "quote": "4. On outbound HTTP, the host replaces placeholders with real values (only for allowed hosts)",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "egress-log-as-isolation-evidence",
+    "keep-private-values-out-of-context",
+    "phase-scoped-network",
+    "egress-proxy-outside-sandbox"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce placeholder hygiene at setup: a placeholder may not equal its secret, duplicate another or be a substring of another, since exact-byte substitution would misfire.",
+   "quote": "Custom placeholders must be high-entropy, unique values.",
+   "limits": null,
+   "candidates": [
+    "lint-instruction-file",
+    "secret-detector-chain-with-severity",
+    "plant-only-where-reached",
+    "scanner-misses-from-silent-skips",
+    "judge-direction-bias"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mediate egress with a userspace network stack, not NAT: each TCP flow is sniffed and only HTTP, TLS (intercepted and replayed) or configured SSH pass; unknown protocols and HTTP CONNECT are rejected.",
+   "quote": "return { status: \"deny\", reason: \"unknown-protocol\" } as const;",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "seccomp-closes-side-channels",
+    "stop-hook-gate-with-release",
+    "probe-isolation-with-real-connect",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Answer DNS synthetically on the host without querying upstream, closing DNS as an exfiltration channel, and check policy on host-side resolution at connect time to defeat DNS rebinding.",
+   "quote": "- This prevents using DNS as a network egress channel",
+   "limits": null,
+   "candidates": [
+    "allowlist-dns-resolver",
+    "action-classifier-miss-and-block-rates",
+    "block-level-runtime-trace",
+    "self-training-floored-above-corrective-synthetic",
+    "egress-locked-no-push-pod"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A shadowing filesystem layer hides secret files from a mounted workspace as ENOENT, checks the realpath to block symlink bypasses, and can redirect writes to memory.",
+   "quote": "* This blocks trivial symlink bypasses (e.g. `ln -s .envrc x; cat x`).",
+   "limits": null,
+   "candidates": [
+    "refuse-start-on-workspace-leaks",
+    "soft-isolation-leaked-source",
+    "read-only-overlays-on-writable-mounts",
+    "shadow-mount-hides-paths",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ask on first contact: the first request to each hostname blocks while a human chooses allow host, allow wildcard or deny; the decision is memorized for the VM's lifetime.",
+   "quote": "* - Decisions are memorized for the lifetime of the VM (this process)",
+   "limits": null,
+   "candidates": [
+    "isolation-closed-answer-access",
+    "network-block-held-hook-ignored",
+    "phase-scoped-network",
+    "fixed-boundary-over-approvals",
+    "user-space-kernel-grading-container"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-implement a coding agent's read/write/edit/bash tools to run inside the VM, mapping host paths into /workspace and rejecting any path that escapes the workspace.",
+   "quote": "* they execute inside a Gondolin micro-VM instead of on the host.",
+   "limits": null,
+   "candidates": [
+    "refuse-start-on-workspace-leaks",
+    "seed-workspace-from-committed-head",
+    "poka-yoke-tool-arguments",
+    "always-protected-write-paths",
+    "many-tools-agent-gave-up-or-thrashed"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An AGENTS.md rule written after agents destroyed uncommitted work: never git checkout or restore files without explicit approval. (unmeasured)",
+   "quote": "Previous sessions have had agents accidentally reset intentional working-tree changes.",
+   "limits": null,
+   "candidates": [
+    "phase-tool-lists",
+    "forgetting-search-state-beat-parallel",
+    "compaction-dropped-rule-agent-deleted-mail",
+    "rewind-session-to-message",
+    "hash-bound-doc"
+   ]
+  }
+ ],
+ "none_reason": null
+}

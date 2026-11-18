@@ -1,0 +1,103 @@
+{
+ "source": "sources/repos/codeprakhar25__context-files-coding-agents.md",
+ "in_scope": true,
+ "summary": "Repo study of a paper's code and data ablating AGENTS.md/CLAUDE.md delivery for Claude Code and Codex on merged-PR tasks, with a sandboxed harness.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Injecting a repo's AGENTS.md (none / always_on / selective) did not measurably change pass rate: Claude Code 53.3% / 55.6% / 55.6%, Codex 58.8% / 56.9% / 52.9%; permutation p = 1.000 (Claude); TOST bounds effect to ≤10pp / ≤15pp.",
+   "quote": "- Within-task omnibus permutation test: **p = 1.000** (Claude); no detectable effect on either agent.",
+   "limits": "15 tasks (Claude) and 17 tasks (Codex) from three Python repos, 3 repeats, 291 runs; minimum detectable effect >30pp, ~120 tasks needed for 10pp at 80% power; authors call it not a proof of zero.",
+   "candidates": [
+    "agents-md-delivery-flat",
+    "agents-md-cut-time-not-total-tokens",
+    "rule-reinjection-null-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Context changed process not outcome: an AGENTS.md warning that the suite is slow cut Claude Code's blind full-suite runs 3.67 → 2.44 → 1.67 and wall-clock time about 24% (mean +623s, faster on 4/5 tasks).",
+   "quote": "- mean Δ = +623s ; faster-with-context on 4/5 tasks",
+   "limits": "OpShin subset only (5 tasks duration, 4 tasks full-suite counts); sign-flip p=0.250 (n=4); exploratory post-hoc, not pre-registered; Claude Code only.",
+   "candidates": [
+    "cost-warning-changed-process",
+    "agents-md-cut-time-not-total-tokens",
+    "blocking-test-runs-saved-cost-unevenly"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A manipulation-validity probe on two skill-gated tasks: context was read and rated useful but never produced a pass absent without it; Codex 0/3 in every cell, Claude on one task 2/3 none, 1/3 always_on, 0/3 selective.",
+   "quote": "is live (the agent reads and rates the file as useful) yet does not flip",
+   "limits": "36-cell probe, 2 tasks x 3 strategies x 3 repeats per agent; tiny n, no significance test.",
+   "candidates": [
+    "agents-md-delivery-flat",
+    "paired-with-without-aid-arms"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Only tool calls, wall-clock duration and output tokens compare across agents; turn counts and prompt-cache tokens are agent-specific and must not be compared between Claude Code and Codex (unmeasured).",
+   "quote": "are comparable **across** agents; `total_turns` and the `cache_*` columns are",
+   "limits": null,
+   "candidates": [
+    "normalize-per-task-deviation",
+    "tool-metrics-point-to-fixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate the context variable: delete context files from the workspace in every arm and run the agent in bare mode (no global instruction file, hooks or auto-memory), so the only context is what is explicitly injected.",
+   "quote": "# This makes injection strategy the sole independent variable.",
+   "limits": null,
+   "candidates": [
+    "bare-mode-for-scripted-runs",
+    "explicit-context-per-arm",
+    "harness-scoped-child-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Selective, retrieval-style context: split AGENTS.md on level-2 headings into per-topic wiki files and give the agent only a hint to read or grep them; a file using only level-3 headings lands whole in one overview file.",
+   "quote": "\"Repository context is available in the wiki/ subdirectory of the workspace. \"",
+   "limits": "the shipped OpShin AGENTS.md uses only ### headings, so the split produced a single overview.md",
+   "candidates": [
+    "small-always-loaded-layer",
+    "agents-md-delivery-flat"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prevent gold leakage in PR-derived tasks: after checkout delete every ref past the base commit, expire the reflog and gc-prune, because an agent was observed reading the solving commit via git log and git show.",
+   "quote": "commit → `git show` it → read the answer. Observed on firebase#942 (agent ran",
+   "limits": null,
+   "candidates": [
+    "git-log-found-future-fix",
+    "git-history-leaked-task-fixes",
+    "rebuild-repo-as-one-commit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Layered push/PR blocking for agents run with permissions skipped: deny-pattern tool rules (added after an agent opened a real PR), a PreToolUse hook denying git push/commit/remote and gh, and a verified network egress lock to the code host.",
+   "quote": "# See PILOT_HANDOFF incident #12 (agent opened real PR #953).",
+   "limits": null,
+   "candidates": [
+    "egress-locked-no-push-pod",
+    "push-deny-rule-missed-spellings",
+    "always-protected-write-paths"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stream watchdog for headless agent CLIs: an inactivity timer (default 1800s) reset on each output line plus an absolute cap (default 7200s) kills a stuck agent process.",
+   "quote": "INACTIVITY_TIMEOUT, plus an absolute-cap timer. Resets per line.",
+   "limits": null,
+   "candidates": [
+    "multi-source-liveness",
+    "stall-watchdog-killed-or-hung",
+    "kill-escalating-timeouts-and-slots"
+   ]
+  }
+ ]
+}

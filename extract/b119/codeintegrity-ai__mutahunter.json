@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/codeintegrity-ai__mutahunter.md",
+ "in_scope": true,
+ "summary": "Small LLM-based mutation-testing tool: an LLM proposes single-line mutants and the user's tests judge each; a compact generate-then-verify loop with deterministic checks.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Gate LLM proposals with cheap deterministic checks before the expensive one: each mutant is spliced in and parsed with tree-sitter, rejected on any parse error, and only then is the test suite run.",
+   "quote": "raise SyntaxError(\"Mutant syntax is incorrect.\")",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "gate-only-when-checks-pay",
+    "cheap-tier-first-break-even",
+    "gate-model-mutants-before-scoring",
+    "parsed-command-similarity-80-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use test outcome as oracle: run each mutant with a 30-second timeout, always restore the backed-up original, and classify by return code (0 survived, 1 killed, other unexpected).",
+   "quote": "self.revert_file(module_path, backup_path)",
+   "limits": null,
+   "candidates": [
+    "ilp-min-runtime-suite-reduction",
+    "state-the-score-rule",
+    "one-mutant-killed-needs-failing-count",
+    "mutant-timeout-from-baseline",
+    "gate-model-mutants-before-scoring"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Baseline gate: the test command must pass on unmodified code before any mutant is tested, so failures can be attributed to the mutation.",
+   "quote": "\"Tests failed. Please ensure all tests pass before running mutation testing.\"",
+   "limits": null,
+   "candidates": [
+    "one-mutant-killed-needs-failing-count",
+    "stub-swap-every-listed-test-fails",
+    "exit-code-precedence-over-parsed-results",
+    "gate-model-mutants-before-scoring",
+    "mutant-timeout-from-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Structured-output repair loop: if the model's YAML fails to parse, send content and parser error back for a fix, up to MAX_RETRIES = 2, then fall back to an empty result instead of failing.",
+   "quote": "response = self.fix_format(e, response)",
+   "limits": null,
+   "candidates": [
+    "deterministic-parse-cascade",
+    "model-syntax-repair-then-code-cut",
+    "bounded-correction-rounds",
+    "bounded-judge-retry-then-raise",
+    "plan-and-repair-budget-caps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Line-addressable context: send source with \"N: \" line prefixes so the model returns a line number per edit, told not to echo numbers and to make single-line edits; apply edits by line replacement.",
+   "quote": "numbered_lines = [f\"{i+1}: {line}\" for i, line in enumerate(lines)]",
+   "limits": null,
+   "candidates": [
+    "atomic-checked-edit-blocks",
+    "edit-apply-literal-to-flexible",
+    "read-output-tokens-per-line",
+    "protected-regions-in-evolved-text",
+    "rejection-blocks-repeat-without-new-evidence"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompt and code disagree: the system prompt tells the model to read a provided AST, but the engine never passes one, so the model gets no AST (unmeasured; the case to avoid).",
+   "quote": "Use the provided Abstract Syntax Tree (AST) for context. Read the AST before mutating.",
+   "limits": null,
+   "candidates": [
+    "restraint-needs-a-missing-permission",
+    "share-full-traces-between-agents",
+    "content-keeps-its-trust-tier",
+    "tool-output-states-its-limits",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-run LLM cost accounting via a provider-library success callback that sums each response's cost and reports it with the run summary.",
+   "quote": "self.total_cost += response_cost",
+   "limits": null,
+   "candidates": [
+    "mixed-token-accounting-headline",
+    "provider-and-settings-move-the-mean",
+    "step-accuracy-not-loop-success",
+    "prompt-caching-cut-agent-cost",
+    "context-files-add-cost-not-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/commit-0__commit0.md",
+ "in_scope": true,
+ "summary": "Commit0 repo study: a benchmark where agents reimplement Python libraries from stubs, graded by the libraries' unit tests in containers, with an Aider-based baseline agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Have the agent implement stub files one at a time in topological order of the import graph, breaking cycles, so dependencies are written before files that import them; append imported modules' source to context.",
+   "quote": "def ignore_cycles(graph: dict) -> list[str]:",
+   "limits": null,
+   "candidates": [
+    "coverage-deps-include-mocks",
+    "dead-surface-delta",
+    "stage-hooks-discover-and-validate",
+    "measure-import-graph-before-rules",
+    "canonical-skill-directory-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Assemble the prompt from labelled sections (task, reference spec, repo tree, unit tests), each truncated separately to a character budget defaulting to 10000.",
+   "quote": "unit_tests_info = unit_tests_info[: agent_config.max_unit_tests_info_length]",
+   "limits": null,
+   "candidates": [
+    "label-sections-flag-injection-phrases",
+    "learned-tester-reward-matched-labels",
+    "drop-oldest-whole-tool-turns",
+    "separate-fields-for-injected-guidance",
+    "truncate-with-next-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compress code context by giving test files and the repo tree as regex-extracted function signatures instead of full source.",
+   "quote": "stubs.append(f\"def {name}({args_str}){return_annotation}: ...\")",
+   "limits": null,
+   "candidates": [
+    "hierarchical-localization",
+    "extract-interface-by-outline",
+    "file-skeleton-view",
+    "ranked-signature-repo-map",
+    "design-sketch-then-slices"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test-feedback mode: run each test file first and invoke the agent only on the failure output, capping reflection iterations at a max of 3 by default.",
+   "quote": "test_errors = coder.commands.cmd_test(test_cmd)",
+   "limits": null,
+   "candidates": [
+    "reflection-cap-hurt",
+    "uncapped-stop-guard-looped",
+    "stop-grader-fails-unconfirmed-criteria",
+    "refuse-over-cap-not-truncate",
+    "save-test-output-rerun-on-change"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Files over 1500 lines are silently skipped as edit targets, a hard context limit documented as a known caveat.",
+   "quote": "Currently, agent will skip file with more than 1500 lines.",
+   "limits": null,
+   "candidates": [
+    "list-what-was-cut",
+    "llm-check-timeout-from-stale-reading",
+    "protected-regions-in-evolved-text",
+    "context-usage-readout",
+    "search-observation-with-ancestor-path"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The prompt couples wording to the edit mechanism: it tells the model edits apply by search/replace and that breaking stub formatting yields a score of 0 (unmeasured).",
+   "quote": "otherwise we will not able to search/replace blocks for code modifications, and therefore you will receive a score of 0 for your generated code.",
+   "limits": null,
+   "candidates": [
+    "edit-apply-literal-to-flexible",
+    "atomic-checked-edit-blocks",
+    "edit-upstream-text-only-at-exact-anchors",
+    "search-replace-blocks-code-builds-diff",
+    "protected-regions-in-evolved-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Record an eval trajectory by running the full test suite after every agent commit, keyed by commit hash; final score is per-repo pass rate averaged across repos.",
+   "quote": "if agent_config.record_test_for_each_commit:",
+   "limits": null,
+   "candidates": [
+    "evaluate-each-commit",
+    "cost-warning-changed-process",
+    "content-hash-eval-cache",
+    "sidecar-record-keyed-by-own-hash",
+    "pass-cache-keyed-by-tree-and-toolchain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Running the baseline agent over the full all split costs approximately $100 with Claude Sonnet 3.5.",
+   "quote": "Running a full `all` commit0 split costs approximately $100 with Claude Sonnet 3.5.",
+   "limits": "approximate; single model; no run count or token breakdown stated",
+   "candidates": [
+    "tool-menu-hurt-weak-model-not-strong",
+    "instruction-following-falls-past-250",
+    "agent-search-lead-was-photo-captions",
+    "redundant-actions-share-by-harness",
+    "memory-strategy-ranking-flips-by-model"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/code-philia__Req2Test-Bench.md",
+ "in_scope": true,
+ "summary": "Benchmark and harness for coding agents writing executable tests from Gherkin requirements in real projects with hidden implementations, scored on real code and mutants in a restricted sandbox under a call budget.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Passing is far from adequate: the best agent's tests pass 93.2% of the time but only 36.4% kill every mutant the developers' test kills; across ten configurations KillComplete@1 ranges from 4.5 to 36.4.",
+   "quote": "| Codex CLI\u2021 | DeepSeek-V4.1-Flash | high | 93.2 | 36.4 | 71.0 | 85.3 | 85.9 |",
+   "limits": "equal-weight means over 8 projects; 2,037 of 2,051 instances scored; one generation per instance; one row partly on an updated model; some rows without runtime packs.",
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "hidden-code-moves-pass-not-adequacy",
+    "kill-gated-test-admission",
+    "kill-surviving-wrong-mutants",
+    "pin-seed-of-random-tests-in-grading"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Letting the agent run the project's code helps: Codex CLI with DeepSeek-V4.1-Flash scores 93.2 Pass@1 / 36.4 KillComplete@1 with runtime packs vs 82.8 / 33.8 without.",
+   "quote": "| Codex CLI\u2020 | DeepSeek-V4.1-Flash | high | 82.8 | 33.8 | 64.2 | 75.9 | 76.3 |",
+   "limits": "the two rows also differ in prompt and partly in model update; single generation per instance.",
+   "candidates": [
+    "refuse-context-file-over-host-limit",
+    "harness-moved-wall-time",
+    "supervisor-cut-rule-breaks",
+    "fresh-session-per-task-beat-one-session",
+    "post-exit-check-wrapper"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same model, different harness and reasoning setting swing results widely: DeepSeek-V4.1-Flash scores 82.8 Pass@1 in Codex CLI high reasoning, 57.6 reasoning off, 32.7 in OpenHands and 9.7 in Aider.",
+   "quote": "| Aider\u2020 | DeepSeek-V4.1-Flash | off | 9.7 | 4.5 | 6.6 | 8.0 | 8.5 |",
+   "limits": "no runtime packs; call and time figures for Aider and OpenHands cover only six and five projects; single generation per instance.",
+   "candidates": [
+    "harness-moved-wall-time",
+    "same-setting-two-tables-disagree",
+    "architect-editor-split-raised-edit-scores",
+    "requested-effort-resolved-differently",
+    "tool-surface-varied-by-model-entry"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cost per useful output differs more than cost per run: dollars per kill-complete test range from 0.15 (GPT-6 Luna) to 3.92 (GPT-6 Sol); Claude Code with Sonnet costs 0.680 per generation and 1.99 per kill-complete test.",
+   "quote": "| $ per kill-complete test | 1.56 | 1.21 | 0.49 | 1.99 | 0.55 | 0.74 | 0.15 | 3.92 |",
+   "limits": "list prices from recorded token counts; paper's runs without runtime packs; partial project coverage for some agents.",
+   "candidates": [
+    "frontier-judge-stop-monitor-lost-money",
+    "harness-lifted-cheap-model-only",
+    "log-tokens-not-dollars",
+    "stop-monitor-failed-across-model-family",
+    "stop-threshold-did-not-transfer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutation-based test adequacy: a generated test counts as KillComplete only if it passes on the real code and fails on every mutant the ground-truth test kills, excluding flaky and dropped pairs.",
+   "quote": "- **KillComplete**: the test passes and kills every scored pair of G_i",
+   "limits": null,
+   "candidates": [
+    "pass-rate-overstates-test-adequacy",
+    "kill-gated-test-admission",
+    "suite-gate-gold-base-bound-mutants",
+    "behaviour-coverage-against-intent",
+    "score-each-test-by-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce an LLM call budget outside the agent: a relay holding the API key forwards each call and answers the 201st with HTTP 429, then the harness stops the agent and scores what it wrote.",
+   "quote": "reaches its provider through a relay that holds the API key and stops Codex at",
+   "limits": null,
+   "candidates": [
+    "keyless-agent-budget-gateway",
+    "self-set-budget-under-hard-termination",
+    "answer-key-errors-cap-the-score",
+    "metering-gateway-spend-valve",
+    "conditional-write-per-agent-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Limit agent egress to the model provider: the sandbox has only loopback; a bridge passes proxy traffic over a unix socket to a CONNECT proxy outside that tunnels only to allowlisted host:port and never terminates TLS.",
+   "quote": "`CONNECT` proxy on a unix socket.  It opens a tunnel to an allowed",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "credentials-held-by-proxy",
+    "model-call-bridge-logs-every-call",
+    "egress-log-as-isolation-evidence",
+    "phase-scoped-network"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Answer-leak guard: the runner refuses to start if any path bound into the agent's sandbox contains the ground truth, the output directory, the harness clone or the user's home.",
+   "quote": "# Nothing bound for the agent may hold what it must not see (docs/agents.md).",
+   "limits": null,
+   "candidates": [
+    "grader-verdict-tripwire",
+    "validate-copy-out-paths",
+    "retry-leak-gate",
+    "refuse-start-on-workspace-leaks",
+    "guard-check-config-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make the agent's tool set host-independent: the sandbox masks project toolchains and ripgrep with /dev/null binds and empty read-only tmpfs, resolved at each launch.",
+   "quote": "A mask shadows a file with /dev/null and a directory with an empty",
+   "limits": null,
+   "candidates": [
+    "read-only-overlays-on-writable-mounts",
+    "credentials-held-by-proxy",
+    "probe-reads-back-isolation-settings",
+    "agent-works-on-private-clone",
+    "refuse-context-file-over-host-limit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Comparable agent runs need a fixed protocol: one scored generation per instance, re-run only for provider or environment interruptions, no evaluator feedback, and a prompt with no advice on how to work (unmeasured).",
+   "quote": "- **One scored generation per instance.** A generation is re-run only when a",
+   "limits": null,
+   "candidates": [
+    "learned-context-states-facts-not-advice",
+    "fixed-harness-board-cost-and-calls",
+    "stable-prefix-first-for-caching",
+    "tool-output-names-next-action",
+    "count-only-held-work"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The task view hides target implementations behind placeholders that fail with \"implementation hidden\", so the agent can build and run the project but not read the code under test (unmeasured).",
+   "quote": "(TH) view, the bodies of the instance's target methods, and the helpers they",
+   "limits": null,
+   "candidates": [
+    "hidden-body-placeholders",
+    "checker-sees-intent-not-code",
+    "lesson-states-the-class-not-the-case",
+    "lint-instruction-file",
+    "independent-implementation-and-exact-string-grep"
+   ]
+  }
+ ],
+ "none_reason": null
+}

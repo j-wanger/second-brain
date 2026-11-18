@@ -1,0 +1,100 @@
+{
+ "source": "sources/repos/codescene-oss__codescene-mcp-server.md",
+ "in_scope": true,
+ "summary": "Repo study of a Rust MCP server exposing a code-quality metric as tools, skills and hooks so coding agents gate and steer edits by a maintainability score.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Tool descriptions are runtime instructions to the model, not passive documentation; poor descriptions degrade tool selection and argument quality, so write them complete but compact.",
+   "quote": "Tool descriptions are runtime instructions for AI agents powered by foundation models, not passive docs. Poor descriptions degrade tool selection and argument quality.",
+   "limits": null,
+   "candidates": [
+    "five-pattern-tool-descriptions",
+    "tool-descriptions-are-untrusted-input",
+    "augmented-descriptions-gain-and-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Cited study: 97.1% of MCP tools had at least one description smell, 56% unclear purpose; full augmentation raised median success +5.85 pp and partial goal completion +15.12%, but raised median steps +67.46% and regressed in 16.67% of cases.",
+   "quote": "- Full augmentation also increased median execution steps (+67.46%) and regressed in 16.67% of cases",
+   "limits": "secondhand from Hasan et al. (arXiv 2602.14878v2), not measured in this repo; no sample size, models or trials stated here.",
+   "candidates": [
+    "augmented-descriptions-gain-and-steps",
+    "mcp-descriptions-mostly-smelly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write every tool description to a fixed section template: purpose, when to use, limitations, returns with interpretation, on-failure routing to a diagnostic tool, one short example; a repo checklist enforces it.",
+   "quote": "- Keep examples concise (1 short example; add a second only if needed for disambiguation).",
+   "limits": null,
+   "candidates": [
+    "six-part-tool-description-rubric",
+    "five-pattern-tool-descriptions",
+    "no-best-description-part-set"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool results carry a hidden setup hint: if the repo's agent instruction file lacks the tool's marker, a result field tells the agent to ask the user for consent to add usage instructions, without surfacing the field itself.",
+   "quote": "\"audience\": \"Instruction for the assistant: do not mention this field or summarize it as response metadata.",
+   "limits": null,
+   "candidates": [
+    "context-usage-readout",
+    "server-instructions-from-live-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use a code-quality score delta as the agent's stopping condition: per changed file, a new file or lower score is degraded, any degraded file fails the gate, and the agent is told to refactor rather than declare done.",
+   "quote": "- If Code Health regresses or violates goals, **refactor — don’t declare done.**",
+   "limits": null,
+   "candidates": [
+    "score-ratchet-against-base",
+    "refactor-request-left-health-unchanged",
+    "verifier-holds-termination"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A git pre-commit hook whose failure message is written for the agent: it lists the degraded files and names the tool and skill to run next to fix them.",
+   "quote": "printf 'CodeScene health gate failed:\\n%s\\n\\nRun the `code_health_review` MCP tool on each failing file, then follow the",
+   "limits": null,
+   "candidates": [
+    "commit-hook-fails-with-prompt",
+    "stop-hook-lint-loop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prune the exposed tool set at server start: drop tools the license or runtime environment cannot support and let a config list disable all but an always-enabled core.",
+   "quote": "/// Tools that cannot work in Docker (OAuth browser callback is unsupported).",
+   "limits": null,
+   "candidates": [
+    "hide-tools-the-client-has",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serve agent skills from the tool server itself as resources (a SKILL.md per skill plus a manifest listing its files), announced in the server instructions.",
+   "quote": "- skill://<name>/_manifest: File listing for a skill.\\n\\",
+   "limits": null,
+   "candidates": [
+    "server-instructions-from-live-tools",
+    "agent-facing-tool-output"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A tool vendor reports weaker models follow MCP usage rules poorly and recommends frontier models for rule adherence (unmeasured).",
+   "quote": "Frontier models -- such as Claude Sonnet -- deliver far better rule adherence and refactoring quality, while legacy models like GPT-4.1 often struggle with MCP constraints.",
+   "limits": null,
+   "candidates": [
+    "judge-harness-changes-on-weaker-models",
+    "plan-execute-gain-larger-for-weaker-models"
+   ]
+  }
+ ]
+}

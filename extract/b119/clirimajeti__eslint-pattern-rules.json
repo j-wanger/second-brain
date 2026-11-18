@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/clirimajeti__eslint-pattern-rules.md",
+ "in_scope": true,
+ "summary": "Agent skill that mines a codebase's conventions and turns each into a tested custom ESLint rule, then offers to remove the agent-doc lines the rule now enforces.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A convention written as prose in always-loaded agent docs costs context every session, while a lint rule costs nothing until broken; the bigger saving is usually the fix rounds a rule avoids, not doc tokens.",
+   "quote": "A rule also saves context: a convention written as prose in CLAUDE.md or AGENTS.md is read by every agent session, while a rule costs nothing until it is broken.",
+   "limits": null,
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "triage-doc-lines-after-enforcing",
+    "rules-as-checks-beat-missable-prose",
+    "short-loaded-prose-held",
+    "count-loaded-tokens-apart"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent-doc lines are classified always-loaded vs on-demand; a line a rule covers is deleted, or shortened to a pointer when the convention shapes code before it is written (unmeasured).",
+   "quote": "Always-loaded lines cost tokens in every session; on-demand lines mostly gain enforcement.",
+   "limits": null,
+   "candidates": [
+    "triage-doc-lines-after-enforcing",
+    "count-loaded-tokens-apart",
+    "retire-doc-lines-by-failure-log",
+    "loaded-by-relevance-share",
+    "cap-total-rule-words"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A rule existing code breaks goes into a separate suggestions config at error level, since agent feedback loops block only on errors, while CI's main config stays green (unmeasured).",
+   "quote": "with open hits it goes in the suggestions layer (step 4), so CI stays green while agent feedback loops, which block only on errors, still show it on new code.",
+   "limits": null,
+   "candidates": [
+    "reproducer-before-patch",
+    "flaky-results-mislead-agents",
+    "replay-real-payloads-through-guard",
+    "stop-hook-gate-with-release",
+    "block-stop-once-by-host-flag"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Bound an agent's change footprint: package.json and lockfile must stay unchanged when ESLint is already installed, graded by an LLM grader over the trace, against agents that bump deps and rewrite config (unmeasured).",
+   "quote": "**The Problem**: Ask an agent for a lint rule and it will often bump ESLint, add a plugin, rewrite your config, and touch half your source files along the way.",
+   "limits": null,
+   "candidates": [
+    "assert-negative-space",
+    "blind-reimplementation-check",
+    "order-independent-fragment-combine",
+    "run-checker-over-real-repos",
+    "keep-agent-operated-processes-as-code"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Autonomy graded by risk: in automatic mode the agent asks only at doc edits, contradictions and high-risk candidates (under 80% majority, over 20 flagged files); with nobody to answer it takes the safer, narrower option (unmeasured).",
+   "quote": "When the rule was selected automatically, or nobody can answer, answer with your recommendations and take the **safer** side: `suggest` over `fix` and the narrower scope.",
+   "limits": null,
+   "candidates": [
+    "labeller-overread-human-in-loop",
+    "deployed-labelling-pipeline",
+    "measure-oversight-in-deployment",
+    "model-gate-unparseable-is-safe-verdict",
+    "graded-fallback-output-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A helper runs one generated rule over the real codebase with the project's own ESLint without touching config; the agent must account for every hit as a violation or a rule bug before reporting.",
+   "quote": "// Prints every report from the rule plus parse errors, so false positives are easy to spot.",
+   "limits": null,
+   "candidates": [
+    "run-checker-over-real-repos",
+    "fix-backlog-before-blocking",
+    "strip-comments-from-planted-bugs",
+    "supervisor-cut-rule-breaks",
+    "violation-at-k"
+   ]
+  }
+ ],
+ "none_reason": null
+}

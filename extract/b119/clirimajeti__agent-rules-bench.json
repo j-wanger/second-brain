@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/clirimajeti__agent-rules-bench.md",
+ "in_scope": true,
+ "summary": "Benchmark harness and pre-registered studies measuring where a coding convention should live (linked doc, buried doc, always-loaded CLAUDE.md, lint rule with hook loop) for headless coding agents, and what each placement costs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Instruction text fails when the agent can miss it, buried among other text or behind a link it does not follow, not because it is text; a short rule in a loaded or clearly linked place is followed.",
+   "quote": "So text fails when it is buried among other text, not because it is text.",
+   "limits": null,
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "open-repos-followed-local-precedent",
+    "weak-model-ignored-loaded-prose",
+    "short-loaded-prose-held",
+    "observation-summary-plus-file-link"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose rules the agent could miss (linked or buried) broke in 17/56 runs vs 0/56 for lint rule plus pointer plus loop, at 14% lower cost (-22% to -5%); always-loaded prose 0/32 vs 0/32 at 0% cost change.",
+   "quote": "| prose the agent can miss (linked or buried) | all | 7 | -14% | -22% to -5% | 17/56 | 0/56 |",
+   "limits": "exploratory (not pre-registered); Haiku and Sonnet only; 8 runs per setup and model; one cell excluded; tasks designed so copying nearby code breaks a rule, so break rates are an upper bound; review-fix round idealised.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "weak-model-ignored-loaded-prose",
+    "many-loaded-conventions-prose-near-rules",
+    "short-loaded-prose-held",
+    "pointer-left-for-enforced-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ablation: removing the edit-time lint loop raised rule breaks from 0/48 to 8/48 (p = 0.001), all on a mechanical rule stated nowhere; removing the one-line pointer raised cost 13% (+3% to +24%) and loop catches 115 vs 45.",
+   "quote": "| H1: without the loop (`pointer_only`), more runs break a rule | 8/48 against 0/48; exact CMH p = 0.001 | supported |",
+   "limits": "confirmatory, pre-committed analysis; 144 runs, 3 studies, Sonnet and Haiku, 8 runs per arm; H1 rests on one mechanical rule with no prose; some test steps passed only on retry.",
+   "candidates": [
+    "pointer-left-for-enforced-rule",
+    "in-session-loop-removal-raised-breaks",
+    "triage-doc-lines-after-enforcing",
+    "rules-as-checks-beat-missable-prose",
+    "verifier-ablation-trace-mattered-most"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A large always-loaded CLAUDE.md (15.7k extra tokens) cost 20% more per run than lint rules (+1% to +42%, p = 0.016); rule breaks 3/16 vs 0/16 (p = 0.100, not significant).",
+   "quote": "| `prose_loaded_large` against `rules` (H5, H6) | 3/16 against 0/16, p = 0.100 | +20% | +1% to +42%, p = 0.016 |",
+   "limits": "16 runs per arm; the null on breaks is not evidence of equal compliance; one project and one large file; shared prompt cache makes measured tax differ from derived; all 3 breaks were Haiku.",
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "many-loaded-conventions-prose-near-rules",
+    "rules-as-checks-beat-missable-prose",
+    "pointer-left-for-enforced-rule",
+    "short-loaded-prose-held"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "40 conventions as 1.9k tokens of short always-loaded prose vs lint rules: 3/32 vs 0/32 broken (p = 0.121), cost +1%; omitting conventions entirely made every run break one and cost 35% more (+21% to +50%).",
+   "quote": "- Without the conventions every run broke one and cost 35% more (+21% to +50%), so stating them matters, as prose or as rules.",
+   "limits": "confirmatory, 96 runs, one project; pooled 7/64 vs none (p = 0.007) is exploratory, pooled after seeing both studies; only 4 of 40 conventions ever broken.",
+   "candidates": [
+    "many-loaded-conventions-prose-near-rules",
+    "weak-model-ignored-loaded-prose",
+    "short-loaded-prose-held",
+    "rules-as-checks-beat-missable-prose",
+    "rules-file-arm-matched-compliance-cost-more"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With a local model, the same always-loaded AGENTS.md broke the rule in 8/8 runs under pi but 3/8 under Codex; docs-only rule broke 16/16 in both harnesses, lint rules plus loop 1/16.",
+   "quote": "- With the rule only in the docs, every run broke it in both harnesses (16/16); with lint rules and the loop, 1 of 16 did.",
+   "limits": "exploratory; one model (qwen3.6:35b-a3b-coding Q4_K_M), one study, 8 runs per cell; the harnesses differ (Codex has a shell and no guard, pi neither).",
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "rules-as-checks-beat-missable-prose",
+    "many-loaded-conventions-prose-near-rules",
+    "pointer-left-for-enforced-rule",
+    "docs-index-in-agents-file-beat-skill"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-hook lint loop: PreToolUse asks the user before edits adding lint suppressions or touching protected config; PostToolUse lints changed lines of the edited file and blocks with exit 2; Stop lints the turn's files and blocks once.",
+   "quote": "return added ? { reason: `this edit adds or changes a lint suppression in ${rel}.` } : null;",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "hook-exit-1-blocked-nothing",
+    "text-rule-yields-to-authority-claim",
+    "guard-check-config-edits",
+    "verify-on-stop-veto"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate agent-eval arms: each runs in a fresh copy hard-reset to a tagged base before every session, with project-only settings, and copies live outside any tree whose CLAUDE.md/AGENTS.md would leak in as memory.",
+   "quote": "// Copies live outside any project tree by default: Claude Code loads every CLAUDE.md in the folders above",
+   "limits": null,
+   "candidates": [
+    "offline-validation-on-fresh-trees",
+    "shuffle-arms-from-fresh-state",
+    "copy-out-by-type-allowlist",
+    "reset-with-structured-handoff",
+    "fork-state-per-stage"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent eval prompts must be neutral and describe the task only: telling the agent to follow conventions sends every arm to the docs and hides the measured difference; every arm starts from an identically prepared copy.",
+   "quote": "- **Neutral prompts**: describe the task only. \"Follow the project's conventions\" sends every arm to the docs and hides the difference.",
+   "limits": null,
+   "candidates": [
+    "canary-isolation-calibration",
+    "telling-model-its-memory-is-wrong",
+    "hidden-oracle-counts-check-gaming",
+    "optimizer-prompts-omit-measurement",
+    "interleave-arms-in-one-batch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Derived from 377 sessions, 1000 extra always-loaded tokens cost $0.0056 per Sonnet session and $0.0004 per Haiku session; whether such text changes behaviour needs runs, not arithmetic.",
+   "quote": "Derived from 377 sessions: per-token prices fitted to each session's reported cost, then 1000 extra tokens in an always-loaded file priced as one cache write plus one cache read on every later turn.",
+   "limits": "assumes one API call per turn reading the cached prefix; ancillary calls not priced; measured tax in the large-context study was smaller and noisier than derived.",
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "admit-after-two-sightings",
+    "lsp-token-cost-differed-by-model",
+    "hook-cost-per-firing",
+    "count-loaded-tokens-apart"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skill that generated lint rules from docs found 6 of 6 known rules with correct hit counts, but only 1 of 6 reached the blocking loop, because rules existing code broke were set to warning.",
+   "quote": "Found: 6 of 6, with correct hit counts. Enforced by the loop: 1 of 6.",
+   "limits": "one Opus session per target, three projects; superseded by a later run with a suggestions layer where all 6 reach the loop.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "coverage-high-assertions-wrong",
+    "weak-model-ignored-loaded-prose",
+    "passing-llm-assertions-weak-kill",
+    "unit-tests-missed-tool-change-bug"
+   ]
+  }
+ ],
+ "none_reason": null
+}

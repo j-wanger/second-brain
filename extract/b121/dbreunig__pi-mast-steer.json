@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/dbreunig__pi-mast-steer.md",
+ "in_scope": true,
+ "summary": "Repo study of a Pi coding-agent extension that runs a classifier judge over the live transcript for five MAST failure modes and injects corrective notes when thresholds are crossed.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Runtime failure-mode monitor: after every third completed turn a classifier judges the transcript on five yes/no MAST failure questions; a mode at or above its calibrated threshold appends a corrective note to the agent's context.",
+   "quote": "After every third completed turn, the extension sends the current prompt's transcript to Jev with one yes/no question for each failure in the table.",
+   "limits": "first check never before the second completed turn; failed or retried turns don't count",
+   "candidates": [
+    "async-observer-injects-guidance",
+    "ngram-overlap-leak-check",
+    "dual-head-outcome-halt",
+    "mast-failure-mode-shares",
+    "flake-impact-score-auto-issue"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Steering notes use hysteresis: each failure mode is armed per prompt, fires once on crossing threshold, then re-arms only after a later check scores it below threshold, so the agent is not nagged repeatedly.",
+   "quote": "/** The armed modes at or above threshold, which are then disarmed. Modes below threshold re-arm. */",
+   "limits": null,
+   "candidates": [
+    "async-observer-injects-guidance",
+    "stop-repeats-at-interval-width",
+    "memory-pressure-warning",
+    "bug-policy-hysteresis-and-reopen",
+    "nudge-once-then-stop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build the monitor judge's input as the task (first 3,000 chars of the prompt's transcript) plus a window (last 40,000 chars); exclude thinking, images and the monitor's own notes, but keep other extensions' notes the model sees.",
+   "quote": "Other extensions' custom messages reach the model as context, so the judge sees them too.",
+   "limits": null,
+   "candidates": [
+    "chunk-transcript-with-task-header",
+    "fix-turn-budget-by-priority",
+    "static-checks-for-skill-files",
+    "capped-input-recovery-record",
+    "half-life-tool-output-view"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An inline agent monitor should fail open: bound the judge call with a 5-second timeout, skip the check on any error, offer a shadow mode that judges and logs without steering, and log checks for recalibration.",
+   "quote": "If Jev is unavailable (no key, a timeout, an error), the check is skipped, the footer shows `MAST unavailable`, and the agent carries on.",
+   "limits": null,
+   "candidates": [
+    "guard-fails-closed",
+    "evidence-backed-map-validator",
+    "async-observer-injects-guidance",
+    "small-stop-monitor-cheaper-than-judges",
+    "hook-crash-denies-timeout-allows"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Asking only five of fourteen MAST questions on jev-latest matched the full DSPy judge on jev-1.13.0 across 50 training traces (178 windows): Pearson r 0.983 to 0.999, decision agreement 98% to 100% per mode.",
+   "quote": "It shows that asking five questions instead of fourteen, on `jev-latest`, gives the same answers.",
+   "limits": "training traces, not held out; measures agreement with the original judge, not accuracy on Pi sessions; does not test transcript rendering; extension judges one trailing window vs the DSPy judge's max over all windows",
+   "candidates": [
+    "mast-failure-mode-shares",
+    "trace-judge-agreement-85-percent",
+    "harvested-verdict-table",
+    "rubric-per-question-type",
+    "audit-judge-against-humans"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A failure detector calibrated in one setting (multi-agent logs, LLM-judge labels) is deployed in another (single agent with tools) with its signals framed as hints plus a data path for recalibration.",
+   "quote": "The thresholds were fit on multi-agent logs labeled by an LLM judge. Pi sessions are one agent working with tools, so treat the notes as hints.",
+   "limits": "in early runs Broke the brief sometimes fired on unfinished work",
+   "candidates": [
+    "failure-label-totals-recover-agent",
+    "failure-labels-cost-expert-hours",
+    "single-line-agent-prompts",
+    "rolling-z-test-false-alarms",
+    "measure-oversight-in-deployment"
+   ]
+  }
+ ],
+ "none_reason": null
+}

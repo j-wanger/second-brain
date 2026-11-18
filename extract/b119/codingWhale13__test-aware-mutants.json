@@ -1,0 +1,50 @@
+{
+ "source": "sources/repos/codingWhale13__test-aware-mutants.md",
+ "in_scope": true,
+ "summary": "Repo study of code for an ESEM 2026 paper on LLM mutant generation that must pass visible tests but fail hidden EvalPlus tests; results are off-repo, so no numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Multi-turn self-correction driven by execution: classify each attempt and send status-specific feedback next turn (up to 3 failing inputs with expected vs got, or a prompt to try a qualitatively different strategy); keep the best-ranked attempt.",
+   "quote": "MAX_FEEDBACK_EXAMPLES = 3  # Number of failing test cases to show in feedback",
+   "limits": null,
+   "candidates": [
+    "retry-critic-failed-keep-best",
+    "fixed-parent-accumulated-feedback",
+    "self-debug-test-feedback-gains"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Visible vs held-out test oracle: an output must pass the tests the model saw, and success is judged only by hidden extended tests, giving four disjoint statuses (invalid, rejected, success, undetected).",
+   "quote": "- **SUCCESS**: Mutant passes base tests but is killed by an extended test",
+   "limits": null,
+   "candidates": [
+    "steer-on-visible-score-on-hidden",
+    "two-kind-hidden-suites",
+    "hidden-oracle-counts-check-gaming"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context ablation by paired prompts: each prompt has a test-blind twin identical except that the base tests are removed from the user and system messages, isolating the value of that context.",
+   "quote": "- `AGENT1-TB`: Same as `AGENT1-TA` but without mentioning base tests in the prompt",
+   "limits": null,
+   "candidates": [
+    "flip-only-the-skill",
+    "paired-with-without-aid-arms",
+    "reverse-apply-agent-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Structured reasoning scaffold: the system prompt demands fixed one-or-two-sentence fields (what it does, test coverage, blind spots, plan, per-test trace) instead of free reasoning, and output is parsed from a tagged block.",
+   "quote": "\"BASE TEST TRACE: [For each base test input, confirm in one word the mutant output matches expected]\\n\"",
+   "limits": null,
+   "candidates": [
+    "reason-in-prose-answer-in-block",
+    "taxonomy-checklist-for-judge"
+   ]
+  }
+ ]
+}

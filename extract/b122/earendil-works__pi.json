@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/earendil-works__pi.md",
+ "in_scope": true,
+ "summary": "Pi, a minimal extensible coding-agent harness: compaction, output truncation, codemode sandbox, progressive skills, history search after compaction, paired documentation evals, cache warming and a security stance.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Auto-compact when context tokens exceed window minus a 16384-token reserve; cut back from newest keeping about 20000 tokens, never at a tool result; insert a summary entry while originals remain stored.",
+   "quote": "Never cut at tool results (they must stay with their tool call).",
+   "limits": null,
+   "candidates": [
+    "keep-tool-call-with-its-result",
+    "compaction-costs-success-and-tokens",
+    "summary-claim-attribution-check",
+    "tool-output-dropping-ratchets",
+    "compaction-entry-points-not-copies"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serialize the transcript to tagged text before summarizing so the summarizer does not continue the conversation; cut tool results to 2000 characters, omit thinking, disable cache writes for the one-off summary request.",
+   "quote": "Do NOT continue the conversation. Do NOT respond to any questions in the conversation. ONLY output the structured summary.",
+   "limits": null,
+   "candidates": [
+    "rebuild-conversation-by-prefix-dedup",
+    "anti-cheating-rules-lost-per-compaction",
+    "compaction-analysis-then-sections",
+    "handover-transcript-since-compaction",
+    "byte-size-misreads-context-depth"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction and branch summaries carry cumulative read-file and modified-file lists extracted from tool calls, so file awareness survives repeated summarization.",
+   "quote": "Default compaction and branch summarization track files cumulatively. Both extract file operations from tool calls in the messages being summarized.",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-plus-recent-files",
+    "compaction-reinjects-user-messages",
+    "compaction-lists-what-survives",
+    "replay-transcripts-across-compaction",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Truncate tool output at 2000 lines or 50KB, whichever comes first, and tell the model the path of a file holding the full output.",
+   "quote": "text += `\\n\\n[Showing lines ${startLine}-${endLine} of ${truncation.totalLines}. Full output: ${snapshot.fullOutputPath}]`;",
+   "limits": null,
+   "candidates": [
+    "model-used-truncate-tool-correctly",
+    "truncate-with-next-step",
+    "truncate-old-output-with-rerun-marker",
+    "offload-large-results-to-file",
+    "parser-excerpt-plus-saved-output"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Codemode: the model writes a script run in a QuickJS sandbox that calls other tools; only script output (default 10000 tokens) reaches the model, inline tool declarations share a 3000-token budget, others found by search.",
+   "quote": "Only the script's output reaches the model, so a script can run calls in parallel and filter large results before the model sees them.",
+   "limits": null,
+   "candidates": [
+    "filter-tool-results-in-code",
+    "approval-mode-did-not-block-writes",
+    "agent-writes-programs-over-tools",
+    "code-mode-meta-tools",
+    "three-phase-undoable-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Progressive skill disclosure: only each skill's name, description and file location enter the system prompt; the model reads the full file when the task matches the description.",
+   "quote": "The description determines when the model considers loading the skill. State both what the skill does and when it applies.",
+   "limits": null,
+   "candidates": [
+    "inline-skills-under-token-cap",
+    "small-always-loaded-layer",
+    "defer-tool-definitions-to-search",
+    "disclosure-savings-grow-with-library",
+    "small-library-no-disclosure-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After compaction or handoff, give the agent history_search (keyword search bounded to entries before the context boundary) and history_read tools, and instruct it not to guess from the summary.",
+   "quote": "Search with history_search, then read only what you need with history_read (mode tail for what came right before the last boundary). Do not guess from the summary.",
+   "limits": null,
+   "candidates": [
+    "summary-plus-history-pointer",
+    "compaction-recovery-beat-larger-summary",
+    "agreement-held-by-next-actions",
+    "summary-free-rollover-with-recall",
+    "invented-rules-predate-summary"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Documentation-lift eval: paired with_docs/without_docs arms each in a fresh container, arm order alternated by run number; headline pass rate withheld if any pair is missing, duplicated or errored.",
+   "quote": "If any pair in an eval set is blocked, headline pass rates are withheld. Missing telemetry remains unavailable rather than being treated as zero.",
+   "limits": null,
+   "candidates": [
+    "withhold-headline-on-missing-pair",
+    "paired-with-without-aid-arms",
+    "supervisor-cut-rule-breaks",
+    "refuse-eval-on-ambient-skill",
+    "agent-pr-conflicts-mostly-source"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "From the authors' own usage, a real request arrives before an idle prompt-cache entry expires with probability 0.15; per-session estimates did not beat this constant; refreshes sent only above 0.05 dollars expected savings.",
+   "quote": "Chance that a real request arrives before the cache entry expires while the",
+   "limits": "no sample size, period or model given; a code comment, not a report",
+   "candidates": [
+    "keep-cache-warm-across-idle",
+    "atomic-session-registry-with-owner-pid",
+    "cache-keepalive-pings",
+    "multi-source-liveness",
+    "prefix-cache-expires-after-idle-gaps"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Prompt injection can arrive via files, comments, command output and model responses; safety comes from limiting what the agent can access (files, credentials, network), not from watching transcripts, trust prompts or reviewing changes.",
+   "quote": "Watching the transcript, using project trust, and reviewing changes do not create a security boundary.",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "agent-drafts-own-boundary-change",
+    "approval-prompts-mostly-approved",
+    "label-sections-flag-injection-phrases",
+    "reviewer-prompt-confidence-floor"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Instructions for concurrent agent sessions in one checkout: commit only your own files, stage explicit paths, never run stash/reset/clean commands that destroy other sessions' work.",
+   "quote": "Git operations that touch unstaged, staged, or untracked files outside your own changes will stomp on other sessions' work.",
+   "limits": null,
+   "candidates": [
+    "untracked-file-changed-merge-result",
+    "pin-every-input-to-a-commit",
+    "parallel-tasks-collide-in-shared-files",
+    "move-commit-shows-only-renames",
+    "change-coupling-from-log"
+   ]
+  }
+ ],
+ "none_reason": null
+}

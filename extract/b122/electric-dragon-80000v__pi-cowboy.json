@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/electric-dragon-80000v__pi-cowboy.md",
+ "in_scope": true,
+ "summary": "pi-cowboy, a multi-agent orchestrator extension for the pi coding agent that runs background sub-agents in copy-on-write git worktrees and handles merge, steering, handover and cleanup.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Compile sub-agent system prompts in a fixed order (shared prefix, identity, skills, branch/steering/deliverable contract, orchestrator guidance last); send the task as the first message, never in the system prompt.",
+   "quote": "shared prefix, identity, skills, spawn contract (branch, steering,",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "rolling-cache-breakpoint",
+    "prefix-stable-template-cache-reuse",
+    "stable-prefix-for-cache",
+    "volatile-system-prompt-broke-cache"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sub-agent deliverable is a file written once as its last action at a path both sides derive independently; the parent treats it final when it stops changing, so the child is told to verify before writing.",
+   "quote": "Verify before you write, not after; then reply with a one-line confirmation.",
+   "limits": null,
+   "candidates": [
+    "subagent-inheritance-flags",
+    "link-child-traces-by-named-id",
+    "subagents-as-child-sessions",
+    "judge-each-subagent-at-its-own-stop",
+    "untracked-file-changed-merge-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell every sub-agent that mid-run steering outranks its original prompt and that its final report must disclose any steering-caused divergence, so the orchestrator can tell requested changes from scope slip.",
+   "quote": "In your final report (written to the result file), you MUST explicitly disclose any steering or direction changes you received during implementation.",
+   "limits": null,
+   "candidates": [
+    "block-stop-after-background-launch",
+    "equal-tests-four-times-cost",
+    "rule-scope-names-where-not-to-fire",
+    "scope-judge-vetoed-then-dropped",
+    "port-agent-cheated-toward-green"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hand a session across harnesses as a plain transcript task: user/assistant turns from the latest compaction, thinking and tool calls dropped, quoted after an instruction to read the workspace; refuse if over 0.5 of records are unparseable.",
+   "quote": "`compaction` becomes the summary the transcript",
+   "limits": null,
+   "candidates": [
+    "handover-transcript-since-compaction",
+    "soft-isolation-leaked-source",
+    "carry-only-workspace-between-checkpoints",
+    "pin-project-root-at-first-call",
+    "session-id-commit-trailer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Template spawn and queue notifications to the orchestrator so it does not poll, check status, or re-delegate a task waiting behind the concurrency limit.",
+   "quote": "Do NOT re-delegate \u2014 this task IS in flight.",
+   "limits": null,
+   "candidates": [
+    "usage-rule-in-tool-description",
+    "self-contained-subagent-brief",
+    "scoped-orchestrator-tools",
+    "child-trace-left-out-of-count",
+    "notify-owner-only-when-needed-or-ended"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Copy-on-write worktrees for parallel agents took 75 MiB including untracked files, versus 479 MiB for plain git worktree without them and 27 GiB with them, on a repo of 153,607 files.",
+   "quote": "with 153,607 files in total (479 MiB tracked, 27 GiB total including untracked files):",
+   "limits": "One repository on macOS (APFS); single measurement; ext4 has no copy-on-write and falls back to checkout.",
+   "candidates": [
+    "worktree-hook-never-runs",
+    "parallel-tasks-collide-in-shared-files",
+    "diff-from-recorded-base",
+    "guarded-writes-to-shared-git-store",
+    "worktree-escape-hook"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Decompose work into small focused subtasks, one agent per subtask on its own branch, since a long list of expectations invites drift and per-branch output can be reviewed and merged separately.",
+   "quote": "A single task with clear instructions leaves little room for error, whereas a long list of expectations invites drift and over-engineering.",
+   "limits": null,
+   "candidates": [
+    "high-snr-subsets-decide-better",
+    "low-snr-subtasks-hold-label-errors",
+    "rerun-baseline-beside-candidate",
+    "prune-saturated-dev-cases",
+    "test-frame-error-lines"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Conservative agent cleanup: refuse running agents, keep worktrees with uncommitted changes, delete branches only if merged; only a human menu action, never the agent's tool, can force removal.",
+   "quote": "the `cleanup_cowboy_agent` tool never forces, and the menu only offers it for a settled agent",
+   "limits": null,
+   "candidates": [
+    "busy-folder-was-a-leak",
+    "permission-classifier-missed-scope-escalation",
+    "learned-check-stays-advisory",
+    "ai-review-actions-addressed-below-human",
+    "rule-tool-for-semantic-rewrites"
+   ]
+  }
+ ],
+ "none_reason": null
+}

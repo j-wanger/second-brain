@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/cmpnd-ai__skilled-proposer.md",
+ "in_scope": true,
+ "summary": "Custom instruction proposer for DSPy's GEPA prompt optimizer that pushes the reflection model to generalize, with reference skills, length caps, a proposal journal and trajectory compaction; benchmark harness but no reported results.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An automatic prompt optimizer that copies entities, numbers and answers from training traces into the instruction overfits; its meta-prompt should demand rules that transfer to unseen inputs, a risk worse for code proposals.",
+   "quote": "This helps with some tasks, but it can copy entities, numbers, and answers from your training examples into the prompt, and the prompt might perform worse on inputs it has never seen.",
+   "limits": null,
+   "candidates": [
+    "optimizer-copies-training-answers",
+    "raw-traces-beat-summaries-for-optimizer",
+    "general-rule-reflection-prompt",
+    "reflection-beats-rl-rollouts",
+    "encrypt-shared-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reflection meta-prompt with a fixed procedure (infer the task since the student sees only the instruction, diagnose each failure into a general rule, rewrite) and a rule that example entities belong to the examples, not the task.",
+   "quote": "these examples belong to the examples, not the task \u2014 a description of",
+   "limits": null,
+   "candidates": [
+    "general-rule-reflection-prompt",
+    "fixed-field-failure-diagnosis",
+    "examples-obey-their-rules",
+    "maintainer-only-instruction-comments",
+    "verbatim-memory-kept-shortcuts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A proposal journal gives a stateless optimizer proposer memory: entries record each proposal and whether it became a parent, and every 5 closed entries the LM distills task-level lessons placed atop later prompts.",
+   "quote": "Every `distill_every` closed entries, the proposer asks the reflection model to condense the whole journal into a short list of lessons about which kinds of changes this task rewards.",
+   "limits": null,
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "mutation-reads-the-population",
+    "optimizer-maps-agent-before-edit",
+    "candidate-case-cards",
+    "proposer-cites-discarded-attempts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a prompt length cap in three layers: a stated limit in the prompt, one LM compression pass that must keep every rule, then hard word truncation.",
+   "quote": "strategy, rule, and constraint; cut redundancy and verbosity. Do not add",
+   "limits": null,
+   "candidates": [
+    "instruction-length-cap",
+    "obvious-fix-recovers-most-loop-gain",
+    "rule-registry-reinject-then-enforce",
+    "three-zone-compression",
+    "compress-proposed-instructions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact agent trajectories for reflection: tool results keep their first 500 characters with a cut marker, thoughts and calls stay whole, repeated inputs written once; over budget, caps halve to floors (100/200) before dropping examples.",
+   "quote": "- Each tool result keeps its first `observation_chars` characters, 500 by default. A marker says how many characters were cut.",
+   "limits": null,
+   "candidates": [
+    "rule-based-compaction-drops-long-results",
+    "head-tail-cut-test-log",
+    "condense-longest-thoughts-for-judge",
+    "half-life-tool-output-view",
+    "capped-input-recovery-record"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Check proposed program source structurally before use (parses, defines a class with forward); a failed proposal keeps the current source, but provider errors always propagate so a dead key fails the run.",
+   "quote": "Either way, LM/provider errors (`LMError`) always propagate, so a dead API key fails the run instead of silently keeping unchanged text for the whole run.",
+   "limits": null,
+   "candidates": [
+    "gate-proposed-tasks-run-twice",
+    "passed-before-failed-after-label",
+    "key-hook-state-to-run",
+    "exclude-environment-faults-from-comparisons",
+    "reachability-first-run-counts-tiebreak"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill reference subfolders are not auto-inlined into a plain LM call with no filesystem; the developer picks the applicable files, since inlining a whole skill folder grows every call (unmeasured).",
+   "quote": "Inlining a whole skill folder would grow every proposal call for no benefit.",
+   "limits": null,
+   "candidates": [
+    "cap-diff-by-whole-file-sections",
+    "unforced-resume-gap-compressed",
+    "judge-context-as-files",
+    "skill-docs-reachable-from-entry",
+    "peer-host-isolated-skill-eval"
+   ]
+  }
+ ],
+ "none_reason": null
+}

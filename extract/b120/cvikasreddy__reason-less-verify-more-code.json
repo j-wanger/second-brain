@@ -1,0 +1,177 @@
+{
+ "source": "sources/repos/cvikasreddy__reason-less-verify-more-code.md",
+ "in_scope": true,
+ "summary": "Repo for a workshop paper on deterministic read-only pre-execution gates that block policy-violating write tool calls, evaluated on tau2-bench airline with retail and BFCL as negative controls.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "When write tools are policy-permissive, policy violations become silent wrong state that neither tool errors nor the agent's self-report expose; check policy outside the model before the write executes.",
+   "quote": "The result is a *silent wrong state* (a booking cancelled, a passenger count changed, a claim acted on without verification) that neither the tool nor the agent's self-report exposes.",
+   "limits": "Gates help when tools are policy-permissive and add little where tools already enforce their own preconditions (retail, BFCL controls).",
+   "candidates": [
+    "silent-policy-violations-dominated-failures",
+    "message-ledger-before-delivery",
+    "state-gated-agent-tools",
+    "exploits-start-mid-run",
+    "expose-next-tool-on-contract-path"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tau2-bench airline, 78% of a budget agent's observed failures are silent wrong-state failures with no tool error.",
+   "quote": "On the tau2-bench airline domain, 78% of a budget agent's observed failures are silent wrong-state failures with no tool error.",
+   "limits": "one domain, one budget agent",
+   "candidates": [
+    "silent-policy-violations-dominated-failures",
+    "identical-arms-differ-at-temp-zero",
+    "pre-write-gates-raised-success",
+    "error-carries-observed-state",
+    "tool-guards-raised-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gates add little where tools already enforce their own preconditions: in a self-enforcing retail domain and BFCL, the negative controls showed small benefit.",
+   "quote": "gates help when tools are policy-permissive and add little where tools already enforce their own preconditions.",
+   "limits": "two negative controls; no numbers given in the note",
+   "candidates": [
+    "gate-hurt-where-tool-refuses",
+    "policy-ablation-differs-by-domain",
+    "hide-tools-the-client-has",
+    "pilot-with-cost-and-signal-gates",
+    "wrap-hooks-to-record-firings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A four-gate deterministic suite raised tau2-bench airline pass^1 for gpt-4o-mini from 29.6% to 42.0% (+12.4pp, P=0.0012); a disjoint-seed replication gave +12.3pp (P=0.0008); non-firing tasks +5.0pp, P=0.1761.",
+   "quote": "| verified − vanilla, all 50 | **+12.4pp** | [+4.0, +21.2] | 0.0012 |",
+   "limits": "50 tasks, n=5 trials per task, replication n=15; user sim gpt-4.1; non-firing +5.0pp does not exclude zero.",
+   "candidates": [
+    "pre-write-gates-raised-success",
+    "silent-policy-violations-dominated-failures",
+    "apparent-win-decayed-on-remeasure",
+    "tool-guards-raised-repeat-success",
+    "self-made-practice-memory-gains"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gates widen the reliability gap as k grows: vanilla pass^k falls from 29.6% to 8.0% from k=1 to k=5, while optimal_plus gates hold 46.0% to 32.0%.",
+   "quote": "| optimal_plus | 46.0% | 37.2% | 34.0% | 32.4% | 32.0% |",
+   "limits": "n=5 trials per task, 50 airline tasks, gpt-4o-mini.",
+   "candidates": [
+    "success-decays-with-horizon",
+    "syntax-critic-near-zero-gap",
+    "backbone-moved-pass-not-context-f1",
+    "model-clarify-baselines-hurt",
+    "preamble-times-steps-sets-bill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gate precision varies and must be audited per gate: cancellation_eligibility was right in 161 of 161 fires, baggage_allowance in 2 of 42 (5%), and removing it improved results; the lift came almost entirely from one gate.",
+   "quote": "while a second gate (`baggage_allowance`) fires at only 5% precision, so gate precision must itself be audited.",
+   "limits": "pooled across airline configs; precision judged against ground-truth trajectory; removal effect from a separate ablation.",
+   "candidates": [
+    "one-gate-carried-the-bundle",
+    "removed-task-info-halved-pass-ask-recovered-part",
+    "gain-was-answer-form",
+    "per-guard-fire-and-precision",
+    "grounded-test-lines-fixed-reviewers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The silent-violation failure persists on a frontier model: gpt-5.2 rose from 61.2% to 71.6% (+10.4pp) with gates, and +33.3pp on 18 gate-firing tasks; gates tuned on gpt-4o-mini over-block 3 frontier tasks.",
+   "quote": "| Δ | +26 trials | **+10.4pp** |",
+   "limits": "n=5 per task, P=0.02, CI [+0.4, +20.8]; suggestive only, unreplicated; default reasoning; user sim gpt-4.1.",
+   "candidates": [
+    "pre-write-gates-raised-success",
+    "constraint-share-rose-as-rate-fell",
+    "do-less-rules-erode-under-pressure",
+    "fine-tuned-small-localizer-near-frontier",
+    "frontier-models-rarely-loop"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompting the agent on how to recover from gate rejections did not help: 43.2% with the addendum vs 46.0% without (-2.8pp, p=0.427).",
+   "quote": "- discordant = 57 ; two-sided exact binomial p = 0.427",
+   "limits": "250 paired trials, gpt-4o-mini; not significant; addendum inert on 170 trials with no gate fire.",
+   "candidates": [
+    "recovery-prompt-did-not-help-gates",
+    "design-prompt-cost-reliability",
+    "prompting-did-not-cut-reviewer-nits",
+    "raw-traces-beat-summaries-for-optimizer",
+    "reviewer-rationale-contradicts-cited-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gates are pure, side-effect-free, read-only predicates run short-circuit before each tool call; first rejection wins, a gate that raises fails open, and rejection returns to the agent as an error tool message with a reason.",
+   "quote": "Gates are evaluated short-circuit: the first reject wins. If a gate raises,",
+   "limits": null,
+   "candidates": [
+    "predicates-on-pre-and-post-state",
+    "approval-needs-a-completed-diff-read",
+    "pilot-with-cost-and-signal-gates",
+    "exit-zero-hides-provider-failure",
+    "must-read-before-write-gate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stateful must-read-before-write gate tracks record ids fetched this session and rejects writes to unread records with a nudge naming the read tool to call.",
+   "quote": "Rule: if the agent attempts a write on a record (reservation, order) it",
+   "limits": null,
+   "candidates": [
+    "must-read-before-write-gate",
+    "solver-checked-tool-ordering",
+    "gate-audit-line-per-call",
+    "records-double-count-turns",
+    "atomic-session-registry-with-owner-pid"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The must_read_before_write gate was correct in 70 of 90 fires (78%) and was harmful in the gate bundle.",
+   "quote": "| `must_read_before_write` | defer | 90 | 70 | 20 | **78%** | +3 | harmful-in-bundle |",
+   "limits": "pooled across airline configs",
+   "candidates": [
+    "one-gate-carried-the-bundle",
+    "must-read-before-write-gate",
+    "monitor-release-gate",
+    "gate-receipts-still-prove-claims",
+    "backend-conformance-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before an evaluator replays agent actions on a clean environment, scrub gate-rejected tool calls and their responses from history so blocked calls are not re-executed.",
+   "quote": "`set_state` patch: scrubs gate-rejected tool-call/response pairs from",
+   "limits": null,
+   "candidates": [
+    "strip-rejected-calls-before-replay",
+    "replay-from-flagged-step",
+    "judge-without-agent-prose-missed-less",
+    "gate-corpus-two-error-rates",
+    "scrub-history-abort-if-dirty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt placement matters: an addendum at the tail of the system prompt was observed to be ignored by gpt-4o-mini, so addenda go inside the instructions block before the long policy.",
+   "quote": "a tail-of-prompt addendum was empirically ignored by gpt-4o-mini.",
+   "limits": "observation in a code comment, no numbers or run reference.",
+   "candidates": [
+    "factconsolidation-updates-fail",
+    "harness-text-in-user-role",
+    "answer-prompt-beat-memory-system",
+    "head-tail-cut-before-judge",
+    "tag-untrusted-context-as-data"
+   ]
+  }
+ ],
+ "none_reason": null
+}

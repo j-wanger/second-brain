@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/clirimajeti__codemyrules.md",
+ "in_scope": true,
+ "summary": "Agent skill plus hook package that turns prose rules in agent docs into lint rules, slims the docs, and feeds lint failures back to the coding agent through harness hooks.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Prose rule in a linked file broken in most runs (Sonnet 8 of 8, Haiku 5 of 8); lint rule plus folder pointer: 0 broken, about 22% lower cost; always-loaded prose: 0 of 12 broken, rule adds +6%.",
+   "quote": "| Prose in a linked instructions file | most runs (Sonnet 8 of 8, Haiku 5 of 8) | baseline |",
+   "limits": "one module, two rules, 8-12 runs per setup with a wide spread, idealised review; 124 sessions; the +6% is inside the spread.",
+   "candidates": [
+    "rules-as-checks-beat-missable-prose",
+    "weak-model-ignored-loaded-prose",
+    "triage-doc-lines-after-enforcing",
+    "short-loaded-prose-held",
+    "many-loaded-conventions-prose-near-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prose rules repeated the same break in every follow-up session as the agent copied its own earlier code; the token saving comes from slimmer always-loaded docs and avoided fix rounds, not from rules themselves.",
+   "quote": "- Prose repeated the same break in every follow-up session, copying its own earlier code.",
+   "limits": "one module, two rules, 8-12 runs per setup with a wide spread, and an idealised review.",
+   "candidates": [
+    "weak-model-ignored-loaded-prose",
+    "rules-as-checks-beat-missable-prose",
+    "short-loaded-prose-held",
+    "many-loaded-conventions-prose-near-rules",
+    "count-loaded-directives"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Move mechanical rules out of agent prose into deterministic checks, which cost nothing until broken and say exactly what is wrong; keep a one-line folder-scoped pointer only for design-shaping rules.",
+   "quote": "So codemyrules recommends: for a mechanical rule, the rule only; for a design-shaping rule, the rule plus a one-line pointer in the folder-level `CLAUDE.md`.",
+   "limits": null,
+   "candidates": [
+    "triage-doc-lines-after-enforcing",
+    "pointer-left-for-enforced-rule",
+    "rules-as-checks-beat-missable-prose",
+    "scope-permission-wording",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stop hook lints only files edited this turn, keeps errors on lines changed since HEAD, blocks once with exit 2, and after that retry reports remaining failures to the user instead of looping.",
+   "quote": "// 'report': still failing after that retry, tell the user; 'pass': nothing to block (notes may still be set).",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "stop-until-tests-pass-after-last-change",
+    "block-stop-once-by-host-flag",
+    "verify-on-stop-veto",
+    "hooks-failed-silently-despite-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint feedback is silent when clean, capped at 20 findings plus a count of the rest, and carries its behavioural instruction (ask the user, never add ignore comments) only in the failure footer, needing no CLAUDE.md line.",
+   "quote": "That instruction arrives only when a rule fails, so it needs no line in CLAUDE.md.",
+   "limits": null,
+   "candidates": [
+    "review-fix-loop-carries-open-findings",
+    "reviewer-verdicts-as-generator-examples",
+    "test-feedback-raised-pass-at-high-cost",
+    "rotate-capped-rule-index",
+    "compaction-launders-forged-user-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pre-edit guard turns added or moved lint suppressions, lint-config edits and protected-path edits into a user permission prompt; shell commands are snapshotted before and checked after, then the agent is told to undo or ask.",
+   "quote": "It turns these into a permission prompt (`permissionDecision: \"ask\"`), so only the user can approve them:",
+   "limits": null,
+   "candidates": [
+    "guard-check-config-edits",
+    "path-mention-guard-blocked-reads",
+    "tell-agent-checks-run-automatically",
+    "count-shell-writes-as-edits",
+    "three-channel-action-audit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "All linters in a hook share one time budget (10 s after an edit, 60 s at turn end); a missing, crashing or over-budget linter never blocks and is reported as one note.",
+   "quote": "A linter that is missing, crashes or runs past the time budget never blocks: the hook prints one line, `codemyrules: <name> failed: <reason>`, and treats that linter as clean.",
+   "limits": null,
+   "candidates": [
+    "inject-missing-fact-at-fixed-points",
+    "lint-each-edit-return-unfixable",
+    "verify-on-stop-veto",
+    "lint-changed-lines-only",
+    "per-edit-judge-mostly-false-blocks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Baseline agent-doc token counts (characters / 4), split into always-loaded and on-demand docs, so later runs report growth in context that every session pays.",
+   "quote": "out.push(`always-loaded agent docs grew by ${now.always - b.alwaysTokens} tokens since ${since}, which every session pays: check whether the new lines could be rules.`);",
+   "limits": null,
+   "candidates": [
+    "count-loaded-tokens-apart",
+    "always-loaded-token-budget",
+    "frozen-capped-memory-snapshot",
+    "short-loaded-prose-held",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A skill eval case pairs an LLM grader on the final message with file-existence graders that check the agent did not do forbidden things, such as installing the feedback loop when told not to.",
+   "quote": "Our CLAUDE.md in shop-web keeps growing. Turn whatever a linter can enforce into lint rules. Don't set up the agent feedback loop for now.",
+   "limits": null,
+   "candidates": [
+    "script-pins-claim-graders-miss",
+    "install-and-rule-file-attacks-landed",
+    "always-pass-grader-trained-as-well",
+    "prove-a-guard-with-a-planted-failure",
+    "recall-precision-for-patches"
+   ]
+  }
+ ],
+ "none_reason": null
+}

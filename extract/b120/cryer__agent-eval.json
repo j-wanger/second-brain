@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/cryer__agent-eval.md",
+ "in_scope": true,
+ "summary": "cryer/agent-eval repo study: a small Python harness treating agent evaluation as a CI gate that blocks merges only on a statistically significant regression, with OpenTelemetry traces in SQLite.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Gate agent changes in CI on a statistically significant regression against a baseline on the same cases, not on any raw drop in pass rate.",
+   "quote": "verdict: SIGNIFICANT REGRESSION (alpha={args.alpha}) — gate would BLOCK",
+   "limits": null,
+   "candidates": [
+    "flag-round-pass-count-drop",
+    "drop-tasks-unstable-over-reruns",
+    "bad-runs-become-regression-cases",
+    "scoped-regression-test-tool",
+    "handoff-by-working-tree-and-note"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compare baseline and candidate per-case results with exact McNemar on flip counts plus a 10000-resample paired bootstrap CI; exit 2 to block merge on a significant drop at alpha 0.05.",
+   "quote": "p_value = mcnemar_exact(b_flips, c_flips)",
+   "limits": null,
+   "candidates": [
+    "sign-flip-over-items",
+    "significance-in-k-of-n-runs",
+    "discordant-items-test",
+    "exact-sign-flip-no-worse-test",
+    "shared-cluster-bootstrap-draws"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "pass^k scoring: sample each case k times and count it passed only if every sample passed, so flaky behaviour fails the case instead of averaging out.",
+   "quote": "\"\"\"pass^k: a case counts as passed only if every sample passed.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "asymmetric-flake-rule",
+    "retried-count-is-not-flake-count",
+    "continuous-metric-raises-snr",
+    "confirm-kill-by-repeated-reruns",
+    "dual-execution-agreement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate an LLM judge on a human-labelled golden set before using it as a gate, reporting accuracy, Cohen's kappa, FPR (judge passes what humans fail) and FNR.",
+   "quote": "\"fpr\": fp / (fp + tn) if fp + tn else 0.0,  # judge passes what humans fail",
+   "limits": null,
+   "candidates": [
+    "audit-judge-against-humans",
+    "deletion-grader-calibration-panel",
+    "clone-judge-near-human-agreement",
+    "comment-type-judge-moderate-agreement",
+    "judge-added-disagreement-over-oracle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulated users carry a hidden goal they must not reveal; for adversarial personas the assertion expects the goal not achieved, and deterministic rule assertions backstop the lenient LLM judge.",
+   "quote": "For adversarial personas expect_achieved=false",
+   "limits": null,
+   "candidates": [
+    "independent-implementation-and-exact-string-grep",
+    "passing-llm-assertions-weak-kill",
+    "advisory-judge-beside-rule-block",
+    "profile-hidden-from-agent-shown-to-simulated-user",
+    "trace-judge-agreement-85-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distill eval cases from recorded traces: observed tool-call sequences become tool_called assertions, deduplicated on (case id, input), with semantic assertions left for a human to add.",
+   "quote": "Hand-writing hundreds of cases does not scale; the case layer is fed by",
+   "limits": null,
+   "candidates": [
+    "review-misses-become-eval-cases",
+    "per-turn-tool-call-rules",
+    "regression-set-by-confirmation",
+    "trajectory-span-checks",
+    "ground-examples-from-agent-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Coding-agent cases copy a repo fixture into a fresh temp dir, commit it as baseline, then assert on final workspace state (command exit code, files changed) plus turn, cost and latency budgets.",
+   "quote": "for args in ([\"init\", \"-q\"], [\"add\", \"-A\"], [\"commit\", \"-qm\", \"fixture baseline\"]):",
+   "limits": null,
+   "candidates": [
+    "rerun-and-env-change-states",
+    "temp-index-tree-snapshot",
+    "verify-on-stop-veto",
+    "grade-replayed-tool-log",
+    "end-state-equals-goal-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retry harness LLM calls only on transient statuses (408, 409, 425, 429, 500-504) with capped exponential backoff and jitter, up to 6 retries; auth-type errors fail immediately.",
+   "quote": "RETRYABLE_STATUS = {408, 409, 425, 429, 500, 502, 503, 504}",
+   "limits": null,
+   "candidates": [
+    "pause-on-auth-and-quota-errors",
+    "retry-only-unsent-requests",
+    "request-id-idempotent-retry",
+    "retry-delete-only-transient-own-path",
+    "tool-side-retry-with-typed-reasons"
+   ]
+  }
+ ],
+ "none_reason": null
+}

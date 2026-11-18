@@ -1,0 +1,424 @@
+{
+ "source": "sources/repos/cooperbench__CooperBench.md",
+ "in_scope": true,
+ "summary": "CooperBench repo study: a multi-agent coding cooperation benchmark and harness whose changelog measures how harness defects, eval policy and prompt wording shape multi-agent results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Two cooperating agents (GPT-5, Claude Sonnet 4.5) reach only 25% success, roughly 50% lower than one agent doing both tasks; communication uses up to 20% of budget, reducing merge conflicts but not failures.",
+   "quote": "GPT-5 and Claude Sonnet 4.5 achieve only 25% success with two-agent cooperation, roughly 50% lower than when a single agent handles both tasks.",
+   "limits": "README summary of the paper; sample size, trials and exact setup not stated in the repo.",
+   "candidates": [
+    "memory-value-depends-on-backbone",
+    "peer-agents-score-below-solo",
+    "coordination-talk-fixes-where-not-what",
+    "redundant-actions-share-by-harness",
+    "frontier-judge-stop-monitor-lost-money"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 10-pair core subset in team mode, mini_swe_agent_v2 passed 6/10 ($13.37), openhands_sdk 4/10 ($31.90), claude_code 5/10 (~$8.5), codex 5/10; three tasks failed for every framework.",
+   "quote": "| `openhands_sdk` | **4 / 10** | $31.90 | 16m | `oh_team_core` |",
+   "limits": "10 pairs, one run per framework; different models per framework; codex cost shown as $0 from missing pricing; depends on eval policy.",
+   "candidates": [
+    "harness-swap-no-more-chains",
+    "cross-model-review-direction-pass-rates",
+    "perf-harness-doubled-expert-matches",
+    "redundant-actions-share-by-harness",
+    "model-not-harness-decided-injection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness bugs and eval policy moved multi-agent scores more than the model: a run scored 0/10 pairs mostly from mechanical losses, and re-evaluation alone moved claude_code and codex from 2/10 to 5/10.",
+   "quote": "`flash_10` run. That run scored 0/10 pairs and 6/20 features, and most of the losses were",
+   "limits": "10-pair subsets, single runs; the 2/10 to 5/10 jump comes from changing what is counted.",
+   "candidates": [
+    "harness-moved-library-score",
+    "judge-transport-moved-scores",
+    "tool-surface-varied-by-model-entry",
+    "harness-and-policy-gains-compound",
+    "harness-moved-score-like-retriever"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect peer death by heartbeat: each agent refreshes a Redis alive key with a 600s TTL every step; a lapsed key means the peer is gone, needing no cooperation from the dead process.",
+   "quote": "the signal, so death needs no cooperation from the dead.",
+   "limits": null,
+   "candidates": [
+    "takeover-by-redelivery-no-heartbeat",
+    "atomic-session-registry-with-owner-pid",
+    "local-defects-detect-structural-weak",
+    "long-chain-dead-step-track-failure",
+    "multi-source-liveness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Without exit detection, one agent issued 42 sleep commands totalling 91 minutes waiting on a dead peer; messages to departed peers were 31% lost (16 sent / 11 delivered) while the sender was told success.",
+   "quote": "Measured over 8 `flash_10` pairs, **16 messages sent / 11 delivered (31% lost)**;",
+   "limits": "8 flash_10 pairs for the loss rate; the 91-minute case is a single trajectory.",
+   "candidates": [
+    "steer-or-queue-never-drop",
+    "peers-copy-trace-tampering",
+    "done-nudge-followed-by-check",
+    "idle-lane-nudge-ladder",
+    "search-found-result-early"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A send to a departed peer returns failure with a non-zero result naming the cause and recovery path, instead of an unconditional false success.",
+   "quote": "`send()` now returns `False` for a departed peer and the agent receives a non-zero result naming the cause and the recovery path, rather than a false success.",
+   "limits": null,
+   "candidates": [
+    "regex-flags-then-judge-labels-cause",
+    "recovery-by-stall-cause",
+    "zero-graded-tests-is-grading-failure",
+    "trim-check-output-to-errors",
+    "timeout-as-normal-result"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Blocking questions failed from low salience, not delivery: over 62 timeouts the peer held the message and took a median 7 more actions without replying; longer timeouts rescue only 4/61 at 120s; marking BLOCKED did not correlate with pass rate (rho +0.25, p 0.31).",
+   "quote": "the waiter unblocked and pinged again, so a clean counterfactual rescues 4/61 at 120s and",
+   "limits": "two runs; authors call it a compute-efficiency fix with no measured score effect at this n.",
+   "candidates": [
+    "rerun-failures-at-higher-effort-half-cost",
+    "test-questions-raised-user-verification",
+    "caps-failed-content-rules-held",
+    "multi-source-liveness",
+    "simplicity-gamed-without-correctness"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A prompt calling the shared git remote read-only disabled the channel: 117 trajectories over three runs showed 292 git fetch and 0 git push, though the remote accepted writes.",
+   "quote": "Agents were following their instructions exactly; the instructions disabled the channel.",
+   "limits": "three flash_10 runs, one agent framework; no before/after pass rate stated.",
+   "candidates": [
+    "network-off-agents-switched-channel",
+    "pre-push-range-scan",
+    "local-hook-is-skippable",
+    "worktree-hook-never-runs",
+    "agents-flooded-job-queue"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run every sandbox command with stdin closed under a 300s per-command timeout, returning an explicit kill message; three stdin-blocked calls had consumed 3553s, 2353s and 2200s in one 27-pair run.",
+   "quote": "and 2200s, i.e. 2.25 hours, against a p50 tool call of 0.4s. This is what put the tail of",
+   "limits": "one 27-pair run",
+   "candidates": [
+    "liveness-as-pure-functions",
+    "message-ledger-before-delivery",
+    "kill-escalating-timeouts-and-slots",
+    "group-leader-tree-kill",
+    "step-accuracy-not-loop-success"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse episode end when the agent has uncommitted or unpushed work and no PR, giving it exact submit commands, capped at 2 nudges; motivated by one agent ending after 943 steps with nothing published.",
+   "quote": "did this after 943 steps of real work.",
+   "limits": "single observed trajectory motivates it; no measured effect",
+   "candidates": [
+    "event-driven-capped-reminders",
+    "delete-discards-only-what-was-shown",
+    "submit-sentinel-needs-clean-exit",
+    "silent-orphan-turn-watchdog",
+    "gate-submit-on-budget-used"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Grade a team as identical, then naive git merge, then lead's patch alone; union merge and member fallback were dropped because they reward lucky non-overlap rather than integration.",
+   "quote": "Rationale: union merge concatenates conflicting hunks, which usually produces syntactically broken code and rewards lucky non-overlap rather than real coordination.",
+   "limits": null,
+   "candidates": [
+    "lead-busy-while-team-tasks-open",
+    "one-record-per-line-for-union-merge",
+    "cascade-constants-unmeasured",
+    "up-front-scope-plan-cleaned-merges",
+    "cache-read-standing-assertion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Team lead prompt opens with a hard rule that integration is the job, requires a PLAN.md dividing file regions, and a five-item pre-submit checklist, because leads kept exiting after their own feature.",
+   "quote": "### The integration step is the WHOLE point of your job — DO NOT SKIP IT",
+   "limits": null,
+   "candidates": [
+    "plan-only-for-large-changes",
+    "examples-obey-their-rules",
+    "passing-llm-assertions-weak-kill",
+    "review-turn-at-submit",
+    "one-unit-per-fresh-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strip agent-written test files in any language from the graded patch, since they collide with hidden test patches and make git apply reject the whole patch; a Python-only rule killed 3 of 4 runs on one task.",
+   "quote": "# survived — which is what actually killed 3 of 4 runs on go_chi/26, not the merge.",
+   "limits": null,
+   "candidates": [
+    "drop-all-patches-if-one-unsafe",
+    "execution-validated-task",
+    "reverse-apply-agent-tests",
+    "strip-gold-tests-from-analysis-copy",
+    "regression-gate-on-base-passes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Environment defects silently discriminate between models: with cargo missing from PATH, one model wrote Rust for the whole task without compiling, while a model that searched for cargo recovered.",
+   "quote": "This is a silent discriminator rather than a nuisance:",
+   "limits": "anecdotal, single pair; models not fully named.",
+   "candidates": [
+    "rubric-writer-over-judge-strength",
+    "bug-free-framing-collapsed-detection",
+    "tool-surface-varied-by-model-entry",
+    "compiled-preference-checks-cut-violations",
+    "exclude-environment-faults-from-comparisons"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "24 of 199 benchmark features were not gradeable (tests did not fail on base or pass on gold), none findable by reading specs; one feature passed 6/6 on an untouched tree.",
+   "quote": "6/6 on an untouched tree, so it scored for any submission at all.",
+   "limits": "199 features checked by sweep; a later entry found 19 more features in 5 tasks failing.",
+   "candidates": [
+    "released-items-ungradeable",
+    "standing-gradeability-sweep",
+    "executable-specs-raised-feature-pass",
+    "lines-deleted-and-hunks-predicted-failure",
+    "two-kind-hidden-suites"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Task sandboxes built with git clone plus git checkout of a sha leak future upstream code through remote refs, tags and branches; setup must purge them from the object database, not just unreference them.",
+   "quote": "For any task derived from a real pull request, `git log --all -p` could therefore show the upstream implementation of the feature the agent was being asked to write.",
+   "limits": null,
+   "candidates": [
+    "pre-push-refuses-other-refs",
+    "records-outside-source-keyed-by-commit",
+    "scrub-history-abort-if-dirty",
+    "agent-works-on-private-clone",
+    "local-hook-is-skippable"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Forcing non-streaming upstream fixed tool-call stream desync for claude_code on vLLM-served Qwen3.5-9B: 4/6 agents submitted with 8 errors before, 8/8 with 0 errors after.",
+   "quote": "4/6 agents Submitted with 8 occurrences of `Content block not found` (streaming upstream) → **8/8 Submitted with 0 errors** (non-streaming upstream);",
+   "limits": "4-pair batch, one model (Qwen3.5-9B, vLLM 0.19.0); proxy later removed.",
+   "candidates": [
+    "tool-error-circuit-breaker",
+    "typed-submit-ends-run",
+    "silent-orphan-turn-watchdog",
+    "dropped-reasoning-broke-tool-format",
+    "tool-error-shows-correct-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One-feature-off team ablation (codex, gpt-5.5, 50 pairs): removing shared scratchpad cost 16 passes and task list 11; mcp and auto_refresh cost 1 each; removing typed protocol gained 4; messaging-only coop (26%) was worst, below coop+git (56%) and team (62%).",
+   "quote": "coop+git (git remote) reaches 56% and team (scratchpad+task_list) reaches 62% — both",
+   "limits": "single seed, n=50, codex/gpt-5.5 only; effective discriminating n smaller than 50; numbers hardcoded in report generator.",
+   "candidates": [
+    "strong-planner-cheap-executor-won",
+    "skill-guidelines-with-examples-raised-target-use",
+    "harness-parts-moved-cost-not-passes",
+    "plan-execute-gain-larger-for-weaker-models",
+    "bug-injection-style-matters"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In multi-agent coding, mechanisms that let agents see each other's work carry the coordination value; messaging alone does not, and without shared work two agents do worse than one.",
+   "quote": "account for nearly all of team mode's value.",
+   "limits": "See ablation limits: single seed, n=50, one model.",
+   "candidates": [
+    "compaction-alone-failed-long-build",
+    "multi-agent-15x-chat-tokens",
+    "tool-surface-varied-by-model-entry",
+    "rules-with-owner-only-exit-never-retire",
+    "coordination-failure-causes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build coordination features as independent toggles and measure them with an all-on baseline plus one-feature-off runs, about 1/5 the cost of the full 2^5 matrix, at the price of not estimating interactions.",
+   "quote": "# Marginal-effect design: baseline (all 5 on) + 5 one-feature-off",
+   "limits": null,
+   "candidates": [
+    "run-all-on-a-sample-of-changes",
+    "regression-replay-kept-features",
+    "full-suite-once-on-merge-commit",
+    "build-variance-hid-every-edit",
+    "feature-switches-with-explain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before every LLM call in a harness-owned loop, prepend a terse summary of the shared task list as a user message; any backend failure skips the injection.",
+   "quote": "The LLM sees the live state of the shared list without",
+   "limits": null,
+   "candidates": [
+    "ephemeral-injection-truncated-and-forgotten",
+    "summary-ranks-below-rebuilt-prompt",
+    "loop-detector-read-wrong-argument-field",
+    "cluster-every-failure-before-proposing",
+    "stuck-detector-equality-patterns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For opaque CLI agents, expose inbox delivery as an MCP tool that blocks server-side (Redis BLPOP, 100 to 30000 ms) so waiting for a peer is an idle tool call, not a busy loop.",
+   "quote": "*blocks server-side* until a message arrives — i.e. ``BLPOP`` on the",
+   "limits": null,
+   "candidates": [
+    "deliver-messages-when-agent-idle",
+    "advisory-hook-never-blocks",
+    "idle-lane-nudge-ladder",
+    "defer-tool-definitions-to-search",
+    "mcp-descriptions-mostly-smelly"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-model profile for small-context self-hosted models strips most built-in tool schemas and caps file reads at 4000 tokens, MCP output 2000, responses 4096; disables an attribution header that invalidates the KV cache (~90% slowdown).",
+   "quote": "backends (~90% slowdown) and is meaningless off real Anthropic.",
+   "limits": null,
+   "candidates": [
+    "agent-facing-tool-output",
+    "cpu-profile-missed-filter-io",
+    "compressor-saved-on-small-model-only",
+    "cost-estimate-as-floor",
+    "fix-turn-budget-by-priority"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generic compaction summaries lost read file contents, so agents re-explored and 91% (63/72 sampled) hit the 100-step limit; a structured summary with verbatim file:line quoting raised re-explore coverage from 40% to 57% on a 9-segment replay.",
+   "quote": "coverage of post-compaction re-explores went from 40% to 57% on a",
+   "limits": "one coop run for the 91% figure; fix measured by replaying 9 segments with a heuristic scorer, not by pass rate.",
+   "candidates": [
+    "compaction-cost-more-on-short-tasks",
+    "log-compaction-summaries-before-fixing",
+    "compaction-carries-the-next-action",
+    "summary-monitors-near-chance",
+    "summary-hides-the-gap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact at 28000 prompt tokens, keep system prompt, task and last 2 assistant turns verbatim, and summarize the rest as a tagged transcript inside one user message so the summarizer acts as an outside observer.",
+   "quote": "model as an outside observer producing a summary, preventing mode",
+   "limits": null,
+   "candidates": [
+    "summary-marked-not-from-user",
+    "rule-based-compaction-drops-long-results",
+    "summary-ranks-below-rebuilt-prompt",
+    "stub-low-relevance-messages",
+    "compact-only-closed-history"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Trajectories for token-level training should record the exact token IDs used at request time: re-tokenizing is not equivalent since BPE is non-injective, tool-call serialization differs, and compacted prompts no longer exist.",
+   "quote": "differ between inference and training, and under context compaction the prompt a turn",
+   "limits": null,
+   "candidates": [
+    "token-level-compression-raised-steps",
+    "anchor-index-at-compaction",
+    "training-trajectory-quality-filter",
+    "log-compaction-per-run",
+    "records-double-count-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cut long command output to the first and last 5000 characters with an elided-character count and a warning once it reaches 10000 characters.",
+   "quote": "\"warning\": \"Output too long.\"",
+   "limits": null,
+   "candidates": [
+    "truncate-with-next-step",
+    "trim-trajectory-for-judge",
+    "head-tail-cut-test-log",
+    "head-tail-cut-before-judge",
+    "head-tail-cut-memory-writer-input"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gold patches for two features carved from one pull request conflict under git merge for 499 of 652 pairs (76.5%); the benchmark treats this as the coordination it measures.",
+   "quote": "\"conflict_rate\": \"76.5%\",",
+   "limits": "naive git merge of gold patches, one sweep; says nothing about agent patches.",
+   "candidates": [
+    "agent-prs-overlap-and-conflict",
+    "merge-tree-pair-replay",
+    "crossover-by-git-merge",
+    "combine-validated-bugs",
+    "learned-predictor-near-constant"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Audit task specs by asking whether a perfect reasoner with only the spec and repo could derive every hidden assertion; state arbitrary choices as contracts, and reject wording only writable after seeing the reference.",
+   "quote": "A statement leaks if it could not have been written **without having seen the reference",
+   "limits": null,
+   "candidates": [
+    "spec-and-tests-cover-each-other",
+    "mutate-task-parameters",
+    "three-trial-test-admission",
+    "oracle-dialogue-below-full-spec",
+    "mutate-owner-confirm-red"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Auditing all 199 feature specs left 164 unchanged, amended 23 specs and 12 test patches; Go specs named no identifiers, and in Rust 7 of 10 features needed exact diagnostic text.",
+   "quote": "7 of 10 features there needed the exact text.",
+   "limits": "manual judgements by one auditor; same file elsewhere says 174 of 199 needed nothing.",
+   "candidates": [
+    "spec-audit-changed-a-sixth-of-features",
+    "released-items-ungradeable",
+    "lines-deleted-and-hunks-predicted-failure",
+    "text-plan-fell-behind-on-long-tasks",
+    "leaderboard-top-cannot-be-ordered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Draw a small core subset by stratified sampling: largest-remainder slots by repo pair counts, a floor of one per language, seed 42, so its pass rate tracks the full set without eval data.",
+   "quote": "tracks the overall dataset pass-rate without any per-task eval data.",
+   "limits": null,
+   "candidates": [
+    "consistency-group-quotas",
+    "subset-stratified-by-past-outcome",
+    "sampling-beat-greedy-by-emitting-more",
+    "unit-tests-missed-tool-change-bug",
+    "one-raw-trajectory-most-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep shared task state in one writable store and mirror it read-only into one JSON file per task plus index and audit log, written by temp file and rename, so agents inspect it with ls and cat.",
+   "quote": "The mirror is the read-only projection; Redis remains the source of",
+   "limits": null,
+   "candidates": [
+    "one-record-per-line-for-union-merge",
+    "contain-file-tool-paths-by-realpath",
+    "atomic-session-registry-with-owner-pid",
+    "temp-index-tree-snapshot",
+    "flake-record-keeps-error-code"
+   ]
+  }
+ ],
+ "none_reason": null
+}

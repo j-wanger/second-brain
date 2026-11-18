@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/e2b-dev__E2B.md",
+ "in_scope": true,
+ "summary": "Repo study of E2B's SDKs and CLI for running AI-generated code in cloud sandboxes, showing the client-side contract for egress, secrets, pausing and forking.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Credentials never pass through agent code: network transforms use placeholder strings that the egress proxy swaps for a freshly minted token per request; unregistered placeholder names throw client-side.",
+   "quote": "* The placeholder the egress proxy replaces with a freshly minted token. The",
+   "limits": null,
+   "candidates": [
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "egress-proxy-outside-sandbox",
+    "internal-network-key-gateway",
+    "fine-tuned-model-sees-its-training-format"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sandbox egress is an allow/deny policy where registering a host for header injection does not open it; deny-all plus an allowlist is the pattern. (unmeasured)",
+   "quote": "* Registering a host here does not allow egress on its own \u2014 the host must",
+   "limits": null,
+   "candidates": [
+    "egress-proxy-outside-sandbox",
+    "egress-locked-no-push-pod",
+    "lethal-trifecta",
+    "allowlist-dns-resolver",
+    "fixed-boundary-over-approvals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Serve tools from inside the sandbox: the SDK starts an MCP gateway there under a random per-sandbox access token and kills the sandbox if the gateway fails to start.",
+   "quote": "sandbox.mcpToken = crypto.randomUUID()",
+   "limits": null,
+   "candidates": [
+    "metering-gateway-spend-valve",
+    "gateway-runs-tool-loop",
+    "filter-tool-results-in-code",
+    "code-mode-meta-tools",
+    "tool-results-record-changed-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent environments are paused rather than killed at timeout, choosing between full memory snapshots with transparent auto-resume and filesystem-only snapshots that cold-boot. (unmeasured)",
+   "quote": "* (reboots) it from disk, losing running processes and open connections.",
+   "limits": null,
+   "candidates": [
+    "refuse-start-on-workspace-leaks",
+    "seed-workspace-from-committed-head",
+    "request-id-idempotent-retry",
+    "pause-on-no-progress-counts",
+    "compact-failure-packet-for-model"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A running sandbox can be forked into 1 to 20 copies from one snapshot, each succeeding or failing independently, supporting branching an agent's environment. (unmeasured)",
+   "quote": "* All forks boot from the same snapshot \u2014 the snapshot is captured once",
+   "limits": null,
+   "candidates": [
+    "replayable-install-recipe",
+    "fork-at-compaction-boundary",
+    "environment-snapshot-at-start",
+    "env-snapshot-persisted-tokens",
+    "environment-reference-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent skill on secrets: never print them, do not trust redacted JSON output as a key source, read only needed variables, never source .env as shell code. (unmeasured)",
+   "quote": "Read only the variables you need from `.env`; do not source `.env` as shell code:",
+   "limits": null,
+   "candidates": [
+    "canary-secrets-in-agent-container",
+    "readable-source-hides-detection",
+    "recorded-deps-blind-spots",
+    "untrusted-repo-resources-ignored",
+    "marked-flakes-fixed-within-weeks"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instructions demand parity across language SDKs and forbid hand-editing synced specs, pointing the agent at the regeneration command instead. (unmeasured)",
+   "quote": "When modifying the SDK packages, ensure equivalent changes are applied to both JS as well as sync and async Python implementations.",
+   "limits": null,
+   "candidates": [
+    "reseed-from-stage-log",
+    "tell-agent-checks-run-automatically",
+    "recreate-branch-on-current-base",
+    "affected-tests-per-edit-full-suite-at-end",
+    "always-on-retrieval-mostly-unchanged"
+   ]
+  }
+ ],
+ "none_reason": null
+}

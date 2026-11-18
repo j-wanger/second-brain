@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/egnaro9__evalmut.md",
+ "in_scope": true,
+ "summary": "evalmut, a deterministic mutation-testing tool for LLM eval graders that injects defects of provable polarity and reports blind, brittle or vacuous graders without an LLM judge.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure an eval grader by mutation testing using only mutants whose wrongness or equivalence is provable from the case's own reference; decline elsewhere rather than using an LLM judge to label mutants.",
+   "quote": "Our contribution is a trade: we give up mutant *complexity* to buy",
+   "limits": null,
+   "candidates": [
+    "script-pins-claim-graders-miss",
+    "near-identical-pair-fixture",
+    "extreme-mutation-cheap-but-coarse",
+    "survivor-triage-allows-unresolved",
+    "adversary-raised-property-mutation-score"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Test a grader in both directions: defects it must reject (blind spots) and equivalent outputs it must still accept (brittle spots), because a false-positive check gets loosened until it stops catching real failures.",
+   "quote": "false-positive check is quietly recalibrated until it stops catching the real thing.",
+   "limits": null,
+   "candidates": [
+    "single-run-comparison-error-rates",
+    "retry-once-misses-many-flakes",
+    "grader-mutation-outcome-classes",
+    "permission-classifier-missed-scope-escalation",
+    "test-check-shortcuts-on-held-out-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse to mutate any case whose grader fails (or raises on) its own reference output, collecting these as baseline failures instead of silently skipping them.",
+   "quote": "output ({baseline.detail}). Fix the reference or the grader before mutating.",
+   "limits": null,
+   "candidates": [
+    "regrade-flip-count",
+    "grader-mutation-outcome-classes",
+    "three-trial-test-admission",
+    "polarity-and-determinism-gate",
+    "workspace-clean-of-grader-artifacts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Key run-to-run diffs on (case, operator) and classify a vanished hole as 'no longer tested' separately from 'fixed', so deleting cases or narrowing scope cannot pass as eval improvement.",
+   "quote": "Both make the hole count fall. Both make the score rise.",
+   "limits": null,
+   "candidates": [
+    "sealed-eval-pack-regrade-apart",
+    "run-diff-flags-dropped-questions",
+    "executed-set-diff-against-last-good",
+    "invert-fix-real-fault-set",
+    "flat-curve-is-not-convergence"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On ports of six promptfoo deterministic assertions, mutation score was 45.5% (5 caught / 11 applied; 79 n/a) with 6 holes: substring checks blind to negation, keys-only JSON check blind to wrong values, word-count vacuous.",
+   "quote": "mutation score    45.5%   (5 caught / 11 applied; 79 n/a)",
+   "limits": "Six checks written by the author against ports of promptfoo's documented rules, not promptfoo itself; deterministic, identical across 3 runs; probes only shallow syntactic/structural failure modes.",
+   "candidates": [
+    "ported-assertions-half-blind",
+    "passing-llm-assertions-weak-kill",
+    "static-test-report-as-feedback",
+    "two-by-two-checker-grid",
+    "one-aspect-asserts-trade-power"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Eight rounds of adversarial cold review by independent agents drove the tool's own false-hole count from about a dozen at the peak to zero by round six on well-formed suites, holding through rounds seven and eight; ninety regression tests pin them.",
+   "quote": "Over **eight rounds of adversarial cold review**",
+   "limits": "Self-audit with agents, not human third parties; zero only for well-formed suites; the repo's status audit states independent review stands at zero.",
+   "candidates": [
+    "same-thread-review-rounds-raised-false-positives",
+    "isolated-verifier-olympiad-no-false-positives",
+    "adversarial-rounds-killed-most-candidates",
+    "review-false-positives-from-missing-context",
+    "judged-false-positives-often-real"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The tool's dogfood run against its own grading dependency scored 91.3% (42 caught / 46 applied; 223 n/a) with 4 holes (2 blind, 2 coverage-gap).",
+   "quote": "mutation score    91.3%   (42 caught / 46 applied; 223 n/a)",
+   "limits": "The paper's dated snapshot gives 91.4% with three holes, so the number moved with the tool; all surviving holes trace to the author's own corpus (16 of 25 operator origins internal).",
+   "candidates": [
+    "script-pins-claim-graders-miss",
+    "require-the-arm-fired",
+    "agent-reported-mutation-score-off",
+    "grader-port-changed-the-bar",
+    "mutation-score-also-size-confounded"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A holdout hash published by the suite's own author is binding but not hiding; seal a preregistered selection rule over future defect reports instead of a set the author has seen.",
+   "quote": "A hash published by the same person who revises the suite is **binding and not hiding.**",
+   "limits": null,
+   "candidates": [
+    "mined-rule-cites-supporting-incidents",
+    "seed-fake-prior-turns",
+    "test-weakening-judge-mimics-rule",
+    "contamination-evidence-tiers",
+    "benchmarks-without-holdout"
+   ]
+  }
+ ],
+ "none_reason": null
+}

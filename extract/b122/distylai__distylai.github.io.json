@@ -1,0 +1,73 @@
+{
+ "source": "sources/repos/distylai__distylai.github.io.md",
+ "in_scope": true,
+ "summary": "Repo study of IFScale, a benchmark measuring how LLM instruction-following degrades as simultaneous instructions in one prompt grow from 10 to 500.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Instruction-following accuracy falls steeply with instruction count: at 500 instructions the best model scores 68.9%, o3 (high) drops from 97.8% at 250 to 62.8%, llama-4-scout reaches 6.7%.",
+   "quote": "We report accuracy averaged across 5 runs and variance at each density level at 10, 50, 100, 250, and 500 instructions.",
+   "limits": "5 runs per density; instructions are only keyword-inclusion in a business report task; several preview models; outputs below an LLM-judged coherence threshold were regenerated, so accuracy is conditional on that filter.",
+   "candidates": [
+    "instruction-following-falls-past-250",
+    "invert-instruction-benchmark",
+    "rejected-outputs-retried-then-skipped",
+    "reflection-inflates-prompts",
+    "production-misbehavior-prevalence"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Packing many simultaneous instructions into one prompt degrades adherence, earlier instructions are favored, and reasoning models hold up longer with more variance; budget the instruction count in agent prompts.",
+   "quote": "**Bias for earlier instructions** that only increases until models hit an instruction saturation point",
+   "limits": null,
+   "candidates": [
+    "instruction-dose-response-probe",
+    "dedupe-examples-keep-shortest",
+    "instruction-benchmark-mostly-boilerplate",
+    "reinject-rules-by-context-depth",
+    "grader-timeouts-move-pass-rate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate benchmark generations before scoring: reject comma-list cheating outputs, responses under 20 words and coherence scores below 6 from an LLM judge, retrying up to 10 times.",
+   "quote": "# Detect cheating list: 10+ single words separated by commas",
+   "limits": null,
+   "candidates": [
+    "validity-gate-before-scoring",
+    "benchmark-validity-rubric",
+    "scan-outputs-for-oracle-values",
+    "issue-tests-filter-patches",
+    "regex-audit-for-task-names"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify each missed constraint as exact, modification (80% prefix present) or omission, and compute a recency ratio of miss rates in the last versus first third of the instruction list.",
+   "quote": "# Recency effect (early vs late thirds)",
+   "limits": null,
+   "candidates": [
+    "instruction-errors-mostly-omissions",
+    "unchecked-parallel-agents-amplify-errors",
+    "replay-fidelity-check",
+    "plant-convention-classify-by-code",
+    "invert-instruction-benchmark"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "As instruction density rises, errors shift from modifications to omissions: for claude-3.5-haiku omissions are 0.0 percent of errors at 10 instructions and 85.87301587301587 percent at 40.",
+   "quote": "anthropic/claude-3.5-haiku,40,85.87301587301587,14.126984126984127",
+   "limits": "one model shown; percentages are averaged per-sample shares of errors, modification detected by an 80% prefix heuristic.",
+   "candidates": [
+    "instruction-errors-mostly-omissions",
+    "separate-fields-for-injected-guidance",
+    "check-required-action-happened",
+    "review-bucket-raised-norm-coverage",
+    "contract-prompt-sounder-postconditions"
+   ]
+  }
+ ],
+ "none_reason": null
+}

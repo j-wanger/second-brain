@@ -1,0 +1,60 @@
+{
+ "source": "sources/repos/ebtesam25__diffmodel-esem.md",
+ "in_scope": true,
+ "summary": "Replication package for an empirical paper predicting a coding agent's success on SWE-style tasks from static gold-patch, repository and prompt features with gradient-boosted trees and SHAP.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Static task features predict whether an agent solves a SWE task: XGBoost test ROC-AUC 0.8631226623172059 for any_success, R2 0.40833839501395086 for pass rate.",
+   "quote": "\"auc\": 0.8631226623172059,",
+   "limits": "One agent model (Qwen3-Coder-480B), one scaffold (OpenHands v0.52.1), up to 8 runs per task; SWE-Smith and SWE-Rebench only; one seed (42); task-level split not grouped by repo, so repo leakage not ruled out (note author's observation); gold-patch features unavailable for unseen tasks, so not a deployable pre-run predictor.",
+   "candidates": [
+    "static-difficulty-bands",
+    "lines-deleted-and-hunks-predicted-failure",
+    "behavior-features-carry-outcome-signal",
+    "statement-hides-patch-details",
+    "turns-tokens-did-not-predict-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt features alone barely predict agent success (AUC 0.5989815850642412; pass-rate R2 0.02451862599014709), while patch features alone reach AUC 0.8462644231438646, repo 0.838616507325682, all 54 features 0.8629894339783555.",
+   "quote": "any_success,prompt,27,False,,,,0.5989815850642412,0.5989815850642412,0.7372046721209156,0.21406719088554382",
+   "limits": "Same dataset, agent and split as the main result; prompt features are 27 static text statistics, not semantic content, so 'prompt does not matter' does not follow.",
+   "candidates": [
+    "lines-deleted-and-hunks-predicted-failure",
+    "behaviour-features-predict-merge",
+    "tier-success-by-beta-shrinkage",
+    "behavior-features-carry-outcome-signal",
+    "tester-gets-app-description"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Top SHAP drivers of agent success are edit shape: lines deleted (0.4063009888619255), hunk count (0.26101255915239235), mean hunk gap (0.19570938084748277), ahead of repository-size features.",
+   "quote": "patch_lines_deleted,0.4063009888619255",
+   "limits": "SHAP on one tuned XGBoost model for one agent; associations, not causal effects; 9 collinear features removed by VIF (threshold 10) before fitting.",
+   "candidates": [
+    "author-difficulty-moderate",
+    "agent-fixed-versus-task-fixed",
+    "task-difficulty-rubric",
+    "lines-deleted-and-hunks-predicted-failure",
+    "human-time-is-a-chosen-difficulty-scale"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent task difficulty is largely a property of how scattered the fix is across the codebase, so evaluation sets should report and stratify by edit fragmentation and repo size, not only by issue description.",
+   "quote": "patch_num_hunks,0.26101255915239235",
+   "limits": null,
+   "candidates": [
+    "understanding-not-editing-limits-agents",
+    "subset-stratified-by-past-outcome",
+    "agent-fixed-versus-task-fixed",
+    "more-hidden-tests-fewer-spurious-passes",
+    "match-tasks-on-difficulty-proxy"
+   ]
+  }
+ ],
+ "none_reason": null
+}

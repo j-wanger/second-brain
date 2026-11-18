@@ -1,0 +1,47 @@
+{
+ "source": "sources/repos/cynthia247__MSR-Mining-2026.md",
+ "in_scope": true,
+ "summary": "Replication package for an MSR 2026 Mining Challenge study running SonarQube over merged bug-fix PRs by AI coding agents in Python repos, comparing issue incidence, density and technical debt by agent.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Judge agent PRs only on the code they add: scan base SHA then merge SHA into one SonarQube project with a previous-version new-code period and fetch only issues since the leak period.",
+   "quote": "# Configure New Code period to use previous version",
+   "limits": "the scanner call sets no projectVersion, so the split is unverified.",
+   "candidates": [
+    "merged-agent-fixes-add-static-issues",
+    "pre-push-range-scan",
+    "scan-whole-changed-files",
+    "drop-assertions-passing-without-skill",
+    "skill-merge-operations"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Of 1210 merged agent fix PRs in 206 Python repos, 181 introduced SonarQube issues: 1107 issues, 48 BUG and 1059 CODE_SMELL; share with issues ranged from 53.33% (Claude_Code, 15 PRs) to 13.17% (OpenAI_Codex, 949 PRs).",
+   "quote": "Total issues across all pull requests: 1107",
+   "limits": "one SonarQube run per PR; merged fix PRs from AIDev only; per-agent samples very unequal (15 to 949 PRs).",
+   "candidates": [
+    "merged-agent-fixes-add-static-issues",
+    "reviewer-bots-missed-most-runtime-defects",
+    "reverse-bug-fix-prs-for-reviewer-eval",
+    "flag-only-fixable-introduced-bugs",
+    "reviewer-f1-hid-opposite-profiles"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Normalized for size, issue density per KLOC (189 PRs with issues) did not differ by agent (Kruskal-Wallis H 3.0450, p 5.5032e-01), while technical debt did (H 38.4903, p 8.8769e-08).",
+   "quote": "H-statistic: 38.4903",
+   "limits": "density test covers only PRs with at least one issue (189 of 1210); debt is SonarQube's remediation estimate.",
+   "candidates": [
+    "merged-agent-fixes-add-static-issues",
+    "verification-threshold-no-sft-difference",
+    "prompt-style-moved-not-removed-smells",
+    "guard-per-failure-harness-growth",
+    "path-guess-higher-on-exposed-benchmark"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,38 @@
+{
+ "source": "sources/repos/codescene-research__ai-friendliness-forge-2026.md",
+ "in_scope": true,
+ "summary": "Repo study of analysis notebooks and data testing whether code quality (CodeHealth) makes 5,000 Python files easier for LLMs to rewrite without breaking tests.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "LLM rewrites of healthy code (CodeHealth >= 9) broke tests less often than of unhealthy code for all 7 models, e.g. gemma 44.26% vs 59.38%, qwen3 19.27% vs 27.85%, claude 3.81% vs 5.19%.",
+   "quote": "\"qwen3            19.27           27.85\\n\",",
+   "limits": "chi-square with Holm correction; significant for five open models (5000 files each) but not for claude and sonnet (1000 files each, p_holm 0.439); single run per file; 60-120 SLOC competitive-programming Python; model versions not stated.",
+   "candidates": [
+    "healthy-code-breaks-less",
+    "code-structure-sets-agent-cost",
+    "file-size-absorbed-health-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model perplexity barely differs between healthy and unhealthy code: after outlier removal, Mann-Whitney with Holm correction finds tiny mixed-sign differences for three of five models, all with negligible effect size.",
+   "quote": "\"Across five LLMs, Mann–Whitney tests with Holm correction show tiny but statistically detectable ppl differences for three models—with mixed signs—and negligible practical effect overall.\"",
+   "limits": "five open models, 5000 files each before filtering; outliers (robust z > 2.5) removed; one model shows no difference.",
+   "candidates": [
+    "perplexity-unlinked-to-code-health"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CodeHealth, perplexity and SLOC only weakly predict whether an LLM rewrite passes tests: depth-3 decision trees reach 5-fold CV AUC 0.554 to 0.586, though CodeHealth carries most importance (per-SD odds ratio 1.215 to 1.421).",
+   "quote": "\"gemma           0.019          1.421   0.940    1.007  codehealth, ppl, sloc  \\n\",",
+   "limits": "five open models, 5000 files each; tree max_depth=3, min_samples_leaf=25; odds ratios from full-data logistic fit on standardized inputs; tokens dropped as collinear with SLOC (Spearman 0.729).",
+   "candidates": [
+    "code-health-weak-single-predictor",
+    "healthy-code-breaks-less",
+    "match-tasks-on-difficulty-proxy"
+   ]
+  }
+ ]
+}

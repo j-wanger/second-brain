@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/deep-spin__SEQUOR.md",
+ "in_scope": true,
+ "summary": "Repo study of SEQUOR, a multi-turn constraint-following benchmark where mined constraints are LLM-judge filtered and then held, replaced or accumulated across up to 50 turns; result numbers are only in the paper.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Keep benchmark constraints only if LLM judges rate them satisfiable, non-trivial (not already met by responses produced without the constraint) and objective (high agreement among several judges), each above a 70% threshold.",
+   "quote": "We pair constraints with tasks, collect model responses to the tasks without specifying any constraint, and use LLM judges to determine whether the constraint is nevertheless satisfied.",
+   "limits": null,
+   "candidates": [
+    "source-blind-selector",
+    "keep-rule-only-if-untold-break-it",
+    "keep-only-separable-constraints",
+    "novelty-rejection-before-evaluation",
+    "goal-names-outcome-evidence-threshold"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate an LLM judge with labels made by construction: strong models answer 500 task-constraint prompts once told to follow the constraint and once told not to, yielding gold Yes/No responses to score candidate judges.",
+   "quote": "Evaluates judgments on positive.jsonl (gold: Yes) and negative.jsonl (gold: No)",
+   "limits": null,
+   "candidates": [
+    "judge-score-from-token-probabilities",
+    "judges-favor-own-output",
+    "three-attribution-judge-protocols",
+    "audit-judge-against-humans",
+    "shadow-replay-blind-pairwise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge multi-turn instruction adherence turn by turn and one constraint at a time, at temperature 0, with the judge prompt sent as a user message; parse the last 'Final Verdict' match with a looser fallback.",
+   "quote": "The judge model (e.g., `openai__gpt-oss-120b`) evaluates constraint adherence turn by turn, considering one constraint at a time.",
+   "limits": null,
+   "candidates": [
+    "one-parser-for-retry-and-verdict",
+    "constraints-recalled-yet-broken",
+    "bounded-judge-retry-then-raise",
+    "rolling-cache-breakpoint",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge task completion separately from constraint adherence, using a judge that does not see the constraints, so a response cannot score by obeying constraints while ignoring the task.",
+   "quote": "The judge model evaluates, turn by turn, whether each model response meaningfully addresses the given task without seeing the associated constraints.",
+   "limits": null,
+   "candidates": [
+    "score-pool-and-delivered-apart",
+    "checker-blind-to-unencoded-demands",
+    "unsourced-constraint-diff",
+    "diagnosis-cost-mostly-constraint-generation",
+    "score-each-demand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Test instruction drift over 50-turn conversations with distinct regimes: one constraint held, three held together, a constraint replaced every 5 or 10 turns, constraints accumulated every 5 or 10 turns up to three, and a mix.",
+   "quote": "Constraints accumulate; once introduced, they must be followed thereafter.",
+   "limits": null,
+   "candidates": [
+    "rules-stated-once-decayed-over-50-turns",
+    "late-constraints-survive-compaction",
+    "contract-tests-held-every-constraint",
+    "constraint-violation-top-visible-failure",
+    "constraints-recalled-yet-broken"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Screen multi-constraint tuples for contradictions by judge agreement, keeping a tuple-task pair only when all judges agree a sampled response satisfies every constraint, then apply a 70% threshold filter.",
+   "quote": "checks judge agreement to filter out tuples with contradictory constraints.",
+   "limits": null,
+   "candidates": [
+    "several-judges-all-must-pass",
+    "pairwise-outcome-conflict-rate",
+    "test-filtered-patch-vote",
+    "spec-clarity-judges-low-recall",
+    "judges-agree-two-thirds"
+   ]
+  }
+ ],
+ "none_reason": null
+}

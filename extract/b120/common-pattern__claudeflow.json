@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/common-pattern__claudeflow.md",
+ "in_scope": true,
+ "summary": "claudeflow repo study: a Go supervisor running a coding-agent CLI unattended on GitHub issues, where the supervisor rather than the agent watches CI, merges and dispatches fix runs.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Move waiting and mechanical follow-up (polling CI, merging on green) out of the agent into a supervisor; the agent stops at PR open, and only red checks spawn a fresh fix agent given the failure.",
+   "quote": "Green lands without an agent at all. Red is the only case that needs one, and",
+   "limits": null,
+   "candidates": [
+    "inconclusive-mutants-out-of-count",
+    "supervised-optimizer-session",
+    "verify-fix-through-detecting-signal",
+    "verify-at-stop-before-pr",
+    "supervisor-checks-stay-out-of-inboxes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Supervisor polls checks once per tick, merges green without an agent, and on red starts a fresh fix agent naming the failing checks, up to fixAttempts 3 before marking the issue blocked.",
+   "quote": "fixAttempts: 3",
+   "limits": null,
+   "candidates": [
+    "bounded-cycle-result-sentinel",
+    "tell-agent-pre-existing-failures",
+    "count-red-merges-of-green-parents",
+    "fix-loop-escalates-to-fresh-stronger",
+    "full-suite-once-on-merge-commit"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The one run where the agent itself waited for CI backgrounded the wait and ended its turn, leaving a finished pull request nothing would merge (unmeasured, single observation).",
+   "quote": "reached this point backgrounded the wait and ended its turn, leaving a",
+   "limits": null,
+   "candidates": [
+    "fixed-step-compaction-rarely-fired",
+    "teammates-ended-turn-with-command-running",
+    "free-observation-then-cluster",
+    "log-decisive-turn-before-routing",
+    "third-party-marker-shows-start-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tag every comment the agent posts with an invisible marker and ignore marked comments when reading new instructions, since the agent posts as the operator and would otherwise answer itself in a loop.",
+   "quote": "const AgentMarker = \"<!-- claudeflow:agent -->\"",
+   "limits": null,
+   "candidates": [
+    "strip-comments-from-planted-bugs",
+    "fixed-heading-progress-comment",
+    "delegation-sufficiency-check",
+    "ignore-stdin-at-the-launcher",
+    "peer-host-isolated-skill-eval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify usage-limit refusals by matching only what the CLI itself said (final result, rejected rate-limit event, stderr), not tool output; on a hit pause dispatch for 1h and re-queue the issue.",
+   "quote": "account is its closing result, a rate limit event that was refused, and any",
+   "limits": null,
+   "candidates": [
+    "write-every-output-even-empty",
+    "hold-input-until-limit-reset",
+    "context-usage-readout",
+    "named-infra-failure-classes",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A run that dies still holding the working label (crash, timeout, restart) is marked blocked with its transcript link, not retried, since an unexplained death usually repeats.",
+   "quote": "will usually die the same way and eat a slot each time.",
+   "limits": null,
+   "candidates": [
+    "summary-plus-link-trailer",
+    "crashes-never-forgiven-by-retry",
+    "label-only-flake-list-red-normal",
+    "handoff-by-working-tree-and-note",
+    "status-signals-labelled-by-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge gating treats absent checks as failed: zero reported checks is never green and a missing required check counts as not passed, so a PR cannot land before CI runs.",
+   "quote": "// No checks yet is not evidence of anything. In particular it is not",
+   "limits": null,
+   "candidates": [
+    "eval-gate-unmeasurable-exit",
+    "main-green-half-before-merge-queue",
+    "retry-counts-only-if-rerun-ran",
+    "failed-fetch-reads-unavailable",
+    "count-red-merges-of-green-parents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Unattended-run skill: the agent has no second turn so never background a long command; ask on the issue with a proposed default when unclear; stop for sign-off on schema migrations (unmeasured).",
+   "quote": "So **never start something long and then end your turn.** Not `verify` in the",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "disable-option-never-disabled",
+    "teammates-ended-turn-with-command-running",
+    "unattended-agent-leaves-patch-not-push",
+    "hook-writes-files-agent-runs-job"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fix-run skill forbids making checks green by weakening them and tells the agent to call setup-step failures infrastructure and stop rather than edit code (unmeasured).",
+   "quote": "**Fix the failure, not the check.** Deleting an assertion, loosening a type,",
+   "limits": null,
+   "candidates": [
+    "triage-failures-before-skill-edit",
+    "edit-ladder-before-adding-a-line",
+    "grepable-file-to-test-map",
+    "reissue-dropped-turn-capped",
+    "feedback-only-on-new-failures"
+   ]
+  }
+ ],
+ "none_reason": null
+}

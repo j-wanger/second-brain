@@ -1,0 +1,116 @@
+{
+ "source": "sources/repos/coldteadotai__abide.md",
+ "in_scope": true,
+ "summary": "Repo study of Abide, a coding-agent hook that compiles instruction-file rules into a rubric judged per edit and per turn by a small classifier-style model, feeding violations back as repair requests.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Enforce natural-language instruction-file rules outside the agent's context: a separate cheap judge sees one rule and the diff, not the transcript, so late edits are judged like early ones regardless of context length.",
+   "quote": "Jev sees the rule and the diff, never the conversation, so edit 200 is checked like edit 1.",
+   "limits": "the judge does receive the last user prompt cut to 600 characters; 'never the conversation' means no transcript, not no prompt.",
+   "candidates": [
+    "judge-sees-only-the-reply",
+    "per-edit-judge-mostly-false-blocks",
+    "advisory-judge-beside-rule-block",
+    "cadence-diff-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two check moments: edit-phase rules on each edit's hunk; turn-phase rules once at turn end on the git diff from a turn-start working-tree snapshot, catching shell-made changes; an over-budget turn diff is reported incomplete, not judged in part.",
+   "quote": "The test: if a careful reviewer would want to see the whole change before answering, it is `\"turn\"`.",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "temp-index-tree-snapshot",
+    "turn-end-check-cannot-block"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Band judge probabilities: at or above 0.8 block the agent and ask for repair; 0.5 to 0.8 show only the human a note; below, nothing. Choice and score questions convert to violation probability by summing mass on violating options.",
+   "quote": "export const DEFAULT_THRESHOLDS: Thresholds = { act: 0.8, flag: 0.5 };",
+   "limits": null,
+   "candidates": [
+    "advisory-judge-beside-rule-block",
+    "findings-turn-advisory-by-round"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repair-loop guards: one rule may block the same file at most 2 times per turn, a turn gets at most 2 stop checks, and an unchanged diff after a block counts as the agent declining, so it notifies instead.",
+   "quote": "// Same diff as the last block: the agent declined, so don't loop.",
+   "limits": null,
+   "candidates": [
+    "deny-and-continue-with-block-cap",
+    "review-rounds-bounded-by-arithmetic",
+    "plan-and-repair-budget-caps"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Calibrate judge rules on historical git hunks: max below 0.7 with median at or above 0.25 is weak, one with fire rate at or above 0.6 is noisy; both switch off until rewritten; under 5 hunks skips.",
+   "quote": "export const MIN_CALIBRATION_STATES = 5;",
+   "limits": null,
+   "candidates": [
+    "judge-distilled-from-execution-labels",
+    "path-scan-for-stale-lines-noisy",
+    "prove-a-guard-with-a-planted-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Route each rule to the cheapest checker that can answer it (linter for patterns, script for counting, diff-only judge for local judgments, deferred or unenforceable otherwise); phrase judge questions as existence checks; vague questions score about 0.4 and never fire.",
+   "quote": "A vague question scores about 0.4 on everything and never fires, and the user reads that silence as good news.",
+   "limits": null,
+   "candidates": [
+    "sort-rules-by-checker",
+    "cheapest-component-ladder",
+    "judge-cascade-with-untrusted-capabilities"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Send all in-scope rules to the judge in one call, grouped by the set of files each rule's scope globs match so no rule sees an out-of-scope file; cap the diff sent as state at 24_000 characters.",
+   "quote": "/** Rules grouped by the files each one applies to, so no rule ever sees a file outside its scope. */",
+   "limits": null,
+   "candidates": [
+    "rank-diff-hunks-for-judge",
+    "judge-error-becomes-block",
+    "judge-context-as-files"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying 93 Claude Code sessions (1,256 edits, 147 turns) against their AGENTS.md rubrics: edits 39 flagged, 10 confirmed (26%); turns 15 flagged, 11 confirmed (73%); 1 turn in 13 ends with a confirmed violation; judge cost $0.22.",
+   "quote": "So across 1,256 edits and 147 turns: 8 confirmed violations per 1,000 edits, and 1 turn in 13 ends with a confirmed violation of a rule no linter could express.",
+   "limits": "two repos, both the author's own; confirmation by one Claude reviewer plus owner spot-check of four flags; one rule hand-tightened; shell changes not judged; pre-calibration; repair not measured; recall checked only on 20 near-threshold cleared hunks (one miss).",
+   "candidates": [
+    "per-edit-judge-mostly-false-blocks",
+    "constraint-violation-top-visible-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule-violation rate did not rise with turn number: about 2.5% flat across turns in one repo, falling from 5.8% early to 1.3% late in the other, attributed to big new-file writes happening early.",
+   "quote": "coldtea falls from 5.8% early to 1.3% late, because the big new-file writes happen early.",
+   "limits": "same two-repo replay; flagged rate (judge at 0.8+), not reviewer-confirmed; author says 'in my test'.",
+   "candidates": [
+    "constraint-share-rose-as-rate-fell",
+    "per-edit-judge-mostly-false-blocks",
+    "violation-tracks-rule-survival"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A per-edit check against a 13-rule rubric cost 1,000 to 1,600 input tokens, $0.00004 to $0.00007, about 300 ms judge latency and about 1 s for the whole hook.",
+   "quote": "A check on this repo's 13 rules is 1,000 to 1,600 input tokens: $0.00004 to $0.00007, about 300 ms for Jev and about 1 s for the whole hook including Node startup.",
+   "limits": "one repo's rubric, one date (2026-09-18), direct API; vendor price list observed 2026-09-17.",
+   "candidates": [
+    "hook-cost-per-firing",
+    "frozen-harness-decision-latency",
+    "gate-only-when-checks-pay"
+   ]
+  }
+ ]
+}

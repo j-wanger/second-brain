@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/disler__claude-code-hooks-mastery.md",
+ "in_scope": true,
+ "summary": "Repo study of a Claude Code hooks demo repo: lifecycle hooks, sub-agents and a builder/validator team, with hooks that block, inject context and validate output.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A Stop hook checks that a new spec file exists and contains required section headings; failing checks block stopping, so the agent keeps working until its output meets the schema.",
+   "quote": "Each section must appear exactly as shown above (case-sensitive). ",
+   "limits": null,
+   "candidates": [
+    "stop-until-tests-pass-after-last-change",
+    "stop-gate-on-run-keyed-artifact",
+    "completion-hook-blocks-done",
+    "hooks-leave-no-background-holder",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write validator failure messages as instructions to the agent: what failed, the exact missing items, which tool to use to fix it, and keep working until the check passes.",
+   "quote": "\"Do not stop until all required sections are present in the file.\"",
+   "limits": null,
+   "candidates": [
+    "lint-message-names-the-fix",
+    "evidence-backed-map-validator",
+    "mirror-only-stuck-redirect",
+    "judge-error-becomes-block",
+    "validate-report-before-return"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A PostToolUse hook on Write/Edit runs ruff on the single changed Python file and returns a block decision with the first 500 chars of errors; it fails open when ruff is missing.",
+   "quote": "\"reason\": f\"Lint check failed:\\n{error_output[:500]}\"",
+   "limits": null,
+   "candidates": [
+    "lint-each-edit-return-unfixable",
+    "reject-edit-raising-parse-errors",
+    "post-compaction-state-reinjection",
+    "in-session-loop-removal-raised-breaks",
+    "rules-as-checks-beat-missable-prose"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Pair a builder agent with a separate read-only validator agent whose write tools are removed by configuration, not by instruction. (unmeasured)",
+   "quote": "disallowedTools: Write, Edit, NotebookEdit",
+   "limits": null,
+   "candidates": [
+    "verifier-holds-termination",
+    "supervisor-denied-write-tools",
+    "separate-verifier-env-closed-most",
+    "validated-write-requests",
+    "verifier-passed-wrong-terminal-status"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A sub-agent starts with no conversation history and answers the parent's prompt, so the delegation prompt must carry everything it needs; the description field decides when it is chosen.",
+   "quote": "- Sub-agents start fresh with no conversation history",
+   "limits": null,
+   "candidates": [
+    "gate-delegation-out-warn-on-return",
+    "carry-only-workspace-between-checkpoints",
+    "several-judges-all-must-pass",
+    "fresh-session-from-gathered-file",
+    "rewrite-scratchpad-not-append"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "PreToolUse guardrail as a regex denylist blocks rm -rf variants and .env access with exit code 2, error shown to the model; any exception in the hook exits 0, so it fails open.",
+   "quote": "sys.exit(2)  # Exit code 2 blocks tool call and shows error to Claude",
+   "limits": "the hook fails open: any exception allows the call",
+   "candidates": [
+    "dispatch-hook-nudges-lean-subagent",
+    "flag-hook-reading-wrong-field",
+    "hook-shim-fails-open-when-missing",
+    "known-attack-command-blocklist-hook",
+    "guard-fails-closed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A SessionStart hook injects startup context: timestamp, git branch, uncommitted-file count, the first 1000 chars of project context files and recent issues.",
+   "quote": "context_parts.append(content[:1000])  # Limit to first 1000 chars",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "standing-context-outside-history-or-rerendered",
+    "capped-instinct-injection-at-start",
+    "harness-scoped-child-agent",
+    "hook-injection-silent-no-op"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Back up the full transcript in a PreCompact hook before context compaction, so the lossy summary does not destroy the original record.",
+   "quote": "\"\"\"Create a backup of the transcript before compaction.\"\"\"",
+   "limits": "the copy runs only with a --backup flag, which the repo's settings.json does not pass",
+   "candidates": [
+    "archive-transcript-then-advance-watermark",
+    "handover-transcript-since-compaction",
+    "byte-size-misreads-context-depth",
+    "compaction-lists-what-survives",
+    "drift-despite-history-pointer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A meta-prompt that generates plans in a fixed, vetted template makes agent output predictable. (unmeasured)",
+   "quote": "you know the outcome your agent will generate because you've templated the format.",
+   "limits": null,
+   "candidates": [
+    "decision-complete-plan",
+    "mix-agent-training-data",
+    "response-format-switch",
+    "truncation-specific-retry-message",
+    "verdict-parser-grew-per-format"
+   ]
+  }
+ ],
+ "none_reason": null
+}

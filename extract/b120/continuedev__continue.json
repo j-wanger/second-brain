@@ -1,0 +1,281 @@
+{
+ "source": "sources/repos/continuedev__continue.md",
+ "in_scope": true,
+ "summary": "Continue repo study: open-source coding-agent platform (IDE extensions, cn CLI, core library) covering compaction, tool output caps, permissions, sub-agents, rules, indexing and PR check agents.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Auto-compact when input tokens reach context limit minus max output minus a buffer of min(max(maxTokens, (1 - 0.8) of usable), 15_000); replace history with one LLM summary after the system message.",
+   "quote": "export const AUTO_COMPACT_BUFFER_CAP = 15_000;",
+   "limits": null,
+   "candidates": [
+    "summary-compaction-with-window-fallback",
+    "overflow-retry-with-fitted-max-tokens",
+    "compact-only-closed-history",
+    "checkpoint-nudge-before-rollover",
+    "learn-the-context-policy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compaction prompt asks for one summary making the current stream of work explicit; on overflow, prune trailing messages so history never ends on a dangling tool call.",
+   "quote": "Make sure it is clear what the current stream of work was at the very end prior to compaction so that you can continue exactly where you left off without missing any information.",
+   "limits": null,
+   "candidates": [
+    "cheap-trims-before-summary",
+    "summary-plus-history-pointer",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "one-hypothesis-then-yield",
+    "keep-tool-call-with-its-result"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap tool output per tool: file reads at 100000 chars or 5000 lines divided by parallel calls, refused with advice to use head/tail/grep; terminal output at 50000 chars keeping the tail.",
+   "quote": "// Divide limits by parallel tool call count to avoid context overflow",
+   "limits": null,
+   "candidates": [
+    "head-tail-cut-before-judge",
+    "truncate-with-next-step",
+    "per-file-context-budgets",
+    "cap-persisted-output-head-tail",
+    "observation-cap-and-middle-turn-drop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The edit tool refuses to edit a file the agent has not read this session and returns an error naming the read tool.",
+   "quote": "`You must use the ${readFileTool.name} tool to read ${file_path} before editing it.`,",
+   "limits": null,
+   "candidates": [
+    "must-read-before-write-gate",
+    "unique-match-edit-tool",
+    "gate-submit-on-budget-used",
+    "atomic-checked-edit-blocks",
+    "delete-discards-only-what-was-shown"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool permissions are allow/ask/exclude, first match wins with argument globs; excluded tools are hidden from the model entirely, and plan mode excludes write tools overriding user config.",
+   "quote": "- `exclude`: This tool will be completely excluded, so the model won't even know it exists",
+   "limits": null,
+   "candidates": [
+    "peer-host-isolated-skill-eval",
+    "tool-failure-as-event-or-raise",
+    "strongest-verdict-wins",
+    "poisoned-tool-leaked-ssh-key",
+    "glob-table-review-dispatch"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Spec and code diverge: headless spec says ask-tools exit, but code auto-allows Bash and all tools in headless; read-only plan mode still allows Bash (unmeasured; the case to avoid).",
+   "quote": "- **Headless mode**: Same default policies, but tools requiring confirmation (`ask`) will cause the process to exit with an error message",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "guard-fails-closed",
+    "approval-mode-did-not-block-writes",
+    "read-only-tool-builder-on-request",
+    "restraint-needs-a-missing-permission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A sub-agent runs in a fresh history with only its prompt plus parent and agent-specific system messages; only its last message returns to the parent with a status tag.",
+   "quote": "// The last message (mostly) contains the important output to be submitted back to the main agent",
+   "limits": null,
+   "candidates": [
+    "rebuild-retry-prompt-from-state",
+    "rolling-cache-breakpoint",
+    "stable-prefix-first-for-caching",
+    "stub-low-relevance-messages",
+    "forked-review-agent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject rules conditionally: global rules always, others only when files named in the message or context match their globs/regex, and a nested rule only for files under its directory.",
+   "quote": "// Root-level rules with no globs or regex are implicitly global",
+   "limits": null,
+   "candidates": [
+    "flag-strong-rules-no-hook-backs",
+    "cwd-relative-rule-path-disables-rules",
+    "compaction-reinjects-user-messages",
+    "trust-only-own-prefix-paths",
+    "chain-rewrites-to-fixed-point"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For models without native tool calling, render tool definitions into a tagged system-message block with example calls and parse tool calls back out of the text.",
+   "quote": "export const TOOL_INSTRUCTIONS_TAG = \"<tool_use_instructions>\";",
+   "limits": null,
+   "candidates": [
+    "schema-parsing-beat-native-calls-vendor",
+    "prefix-stable-template-cache-reuse",
+    "ref-tagged-compact-tree",
+    "render-structured-only-message",
+    "event-stream-omits-system-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Content-addressed codebase index: files keyed by content hash and tagged per branch so branch switches re-index only new content; per-file progress avoids falsely marking files indexed after interruption.",
+   "quote": "When you change branches, Continue will only re-index the files that are newly modified and that we don't already have a copy of.",
+   "limits": null,
+   "candidates": [
+    "snapshot-before-destructive-action",
+    "commit-then-index-entry",
+    "temp-index-tree-snapshot",
+    "offline-web-copy",
+    "fix-loop-escalates-to-fresh-stronger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Code-review checks are markdown prompts in the repo run by an agent over changed files, each tightly scoped: one concern, at most one file, do nothing if clean (unmeasured).",
+   "quote": "Stick to a single file maximum. If no changes are necessary, then do nothing.",
+   "limits": null,
+   "candidates": [
+    "stop-check-scoped-and-timed",
+    "path-scoped-reviewer-rules",
+    "keep-agent-operated-processes-as-code",
+    "analyzer-output-in-review-prompt",
+    "diff-scoped-covered-mutants"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each review check runs in its own temporary git worktree with the user's state committed first, so the diff is only the agent's edits; no edits means pass; diff in prompt cut at 50KB.",
+   "quote": "// Commit the initial state so captureWorktreeDiff only captures agent changes",
+   "limits": null,
+   "candidates": [
+    "chained-diffs-name-modifying-check",
+    "dispatched-agent-own-worktree",
+    "diff-view-from-two-builds",
+    "temp-index-tree-snapshot",
+    "reported-test-edits-against-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fit chat history by reserving system message, tools, last user/tool sequence, min(1000, maxTokens) output and a min(1000, 0.02 of context) buffer, then dropping oldest messages and orphaned tool results.",
+   "quote": "- Never allow orphaned tool responses without their corresponding tool calls",
+   "limits": null,
+   "candidates": [
+    "prefix-stable-template-cache-reuse",
+    "drop-oldest-whole-tool-turns",
+    "stub-low-relevance-messages",
+    "summary-compaction-with-window-fallback",
+    "format-reminder-at-tail-if-room"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count tokens for all models with one fast local tokenizer scaled by per-family safety multipliers (Claude 1.23, Gemini 1.18, Mistral 1.26) instead of vendor tokenizers or counting APIs.",
+   "quote": "const ANTHROPIC_TOKEN_MULTIPLIER = 1.23;",
+   "limits": null,
+   "candidates": [
+    "act-then-settle-compact-outcome",
+    "first-call-tokens-by-harness",
+    "closed-models-small-length-penalty",
+    "pessimistic-token-estimate-then-count",
+    "jobs-in-equals-jobs-out"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fill autocomplete context greedily from snippet sources in priority order (clipboard, recent files, edits, git diff, imports) into a token budget, skipping snippets already in the cursor window.",
+   "quote": "// TODO: diff is commonly too large, thus anything lower in priority is not included.",
+   "limits": null,
+   "candidates": [
+    "merge-overlapping-snippets",
+    "judge-budget-by-file-priority",
+    "truncate-each-prompt-part-from-its-far-end",
+    "fix-turn-budget-by-priority",
+    "list-what-was-cut"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lazy-load instructions: rules without globs marked not always-apply, and skills, are listed by name and description in a tool's description; the agent calls the tool to load the full body.",
+   "quote": "Use this tool to read the content of a skill by its name. Skills contain detailed instructions for specific tasks.",
+   "limits": null,
+   "candidates": [
+    "trust-gate-project-skills",
+    "when-to-use-in-description-only",
+    "small-always-loaded-layer",
+    "skill-off-switch-ablation",
+    "skill-bodies-mostly-not-rules"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "IDE plan mode filters built-in tools to read-only but passes all MCP tools through, relying on the system prompt to stop writes (unmeasured; the case to avoid).",
+   "quote": "// For now, all MCP tools are included so model can decide if they are read-only",
+   "limits": null,
+   "candidates": [
+    "fixed-boundary-over-approvals",
+    "approval-mode-did-not-block-writes",
+    "restraint-needs-a-missing-permission",
+    "guard-fails-closed",
+    "offloading-cut-prompt-and-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A PR check agent keeps AGENTS.md/CLAUDE.md files in sync with code changes, updating leaf files first and placing each fact at the shallowest node covering the relevant code (unmeasured).",
+   "quote": "4. Use the LCA principle: place facts at the shallowest node that covers all relevant code",
+   "limits": null,
+   "candidates": [
+    "compaction-summary-fixed-headings",
+    "review-only-the-anomalies",
+    "fact-forcing-first-touch-gate",
+    "sync-check-after-every-edit-slow",
+    "scope-flags-mostly-environment-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "On resume via the same entrypoint, reload the session by id and queue the initial prompt only if history holds no non-system messages, so resume does not resend the first prompt.",
+   "quote": "// If there are any non-system messages, we already have conversation context",
+   "limits": null,
+   "candidates": [
+    "takeover-by-redelivery-no-heartbeat",
+    "rewind-session-to-message",
+    "multi-turn-eval-resumes-exact-session",
+    "standing-context-outside-history-or-rerendered",
+    "summary-compaction-with-window-fallback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Project rules target agent failure modes: no unrequested features, no reflexive agreement when challenged, and on vague requests ask or explore with grep/glob first (unmeasured).",
+   "quote": "Avoid over-eagerly adding new features. You should solve the problem at hand and then can propose further work.",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "scope-permission-wording",
+    "plan-only-subagent-tools",
+    "mast-failure-mode-shares",
+    "reviewer-without-secrets"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Next-edit prediction sends an editable range of plus or minus 5 lines around the cursor plus the user's latest edit as a unified diff, replacing the range with the model's rewrite (unmeasured).",
+   "quote": "We define an editable range, ±5 lines from the current cursor position.",
+   "limits": null,
+   "candidates": [
+    "ppi-mean-with-tuned-weight",
+    "flexible-patching-cut-edit-errors",
+    "inline-findings-at-their-lines",
+    "compact-only-closed-history",
+    "search-replace-blocks-code-builds-diff"
+   ]
+  }
+ ],
+ "none_reason": null
+}

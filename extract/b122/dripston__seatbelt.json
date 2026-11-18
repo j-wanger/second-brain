@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/dripston__seatbelt.md",
+ "in_scope": true,
+ "summary": "Repo study of a Claude Code plugin that re-injects CLAUDE.md/AGENTS.md rules after compaction, on resume and at context depth, and asks before commands matching tagged rules.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Re-inject standing rules on compaction and resume but not cold start, and at estimated depth: first at 100000 tokens, then every 50000, at least 10 turns apart.",
+   "quote": "// Per DESIGN.md: only re-inject on compact/resume, not plain \"startup\"",
+   "limits": null,
+   "candidates": [
+    "reinject-rules-by-context-depth",
+    "rules-reinjected-after-compaction-and-spawn",
+    "byte-size-misreads-context-depth",
+    "rule-registry-reinject-then-enforce",
+    "standing-context-outside-history-or-rerendered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Select rules for re-injection under a budget: whole file if under 1500 tokens, else user-marked critical blocks, else the 40-line window densest in list and heading lines plus a truncation note.",
+   "quote": "of the file with the highest density of list-item / heading lines",
+   "limits": null,
+   "candidates": [
+    "critical-rules-resist-broad-relaxation",
+    "reinject-rules-by-context-depth",
+    "rotate-capped-rule-index",
+    "rule-registry-reinject-then-enforce",
+    "other-vendor-reviewer-found-after-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Estimate context depth cheaply from transcript file size at about 4 characters per token, adequate for a threshold decision but not exact accounting.",
+   "quote": "// a threshold decision (not for exact billing/context math).",
+   "limits": null,
+   "candidates": [
+    "calibrate-token-estimates-on-gated-content",
+    "count-loaded-tokens-apart",
+    "read-output-tokens-per-line",
+    "pessimistic-token-estimate-then-count",
+    "token-estimate-missed-cjk"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A byte-size depth estimate was fooled by the compaction summary: a session with two one-word messages and one compact measured ~118K estimated tokens from a ~190KB summary, double-firing re-injection; fixed by resetting state on compact.",
+   "quote": "// ~118K estimated tokens purely from the ~190KB compaction summary.",
+   "limits": "a single live reproduction session; no model or version stated.",
+   "candidates": [
+    "byte-size-misreads-context-depth",
+    "log-compaction-per-run",
+    "token-estimate-missed-cjk",
+    "compaction-reminder-from-usage-record",
+    "compaction-cap-under-price-tier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Frame injected hook context as plain project information, not a directive envelope, because the harness's prompt-injection defenses flag directive-styled text and show it as a warning instead of using it.",
+   "quote": "// prompt-injection defenses can flag hook text framed as an out-of-band",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "constraint-fact-timing-mixed",
+    "fixed-payload-separator-ladder",
+    "injected-context-missed-subagents",
+    "capped-instinct-injection-at-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook matches shell commands against patterns the user attached to rules and returns a permission ask naming the rule, never deny, for when the rule is in context but ignored.",
+   "quote": "quoting a rule proves it loaded, not that it's still governing behavior.",
+   "limits": null,
+   "candidates": [
+    "deny-piped-test-without-pipefail",
+    "path-mention-guard-blocked-reads",
+    "check-agent-config-in-code",
+    "per-turn-rule-beat-startup-file",
+    "rule-placement-compliance"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A general dangerous-command classifier was cut after recall on unfamiliar tools came out 12%, then 60%, then 40% across three independent blind holdout tests, even with 0% false positives.",
+   "quote": "recall on unfamiliar tools was unstable and ecosystem-dependent \u2014 **12% \u2192 60% \u2192 40%** across three independent holdout tests, even with 0% false positives.",
+   "limits": "three holdout tests; test sizes, models and details are on another branch, not read.",
+   "candidates": [
+    "cascade-local-scorer-then-llm",
+    "narrow-questions-beat-one-danger-question",
+    "reviewer-has-no-write-tools",
+    "count-shell-writes-as-edits",
+    "shell-grammar-classifies-commands"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rule re-injection at depth was verified correct but showed no measurable improvement in rule-following: a null result in real test runs, not a clear signal either way.",
+   "quote": "Whether it measurably improves rule-following at depth produced a null result in real test runs, not a clear signal either way",
+   "limits": "number of runs, model and task not stated.",
+   "candidates": [
+    "rule-reinjection-null-result",
+    "pinned-rules-restored-compliance",
+    "instruction-dose-response-probe",
+    "reinject-rules-by-context-depth",
+    "cue-once-requirements-lost-in-compaction"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Hook tool-name matchers silently go inert when the harness swaps tools (Bash routed to PowerShell on Windows); found only by live end-to-end checks, not unit tests. (unmeasured)",
+   "quote": "so on any such machine the `PreToolUse` dispatcher never invoked the script at all: completely inert, silently",
+   "limits": null,
+   "candidates": [
+    "flag-hook-reading-wrong-field",
+    "rules-listed-on-never-fire",
+    "warn-rule-path-agent-never-sends",
+    "guard-survives-runtime-change",
+    "advisory-hook-never-blocks"
+   ]
+  }
+ ],
+ "none_reason": null
+}
