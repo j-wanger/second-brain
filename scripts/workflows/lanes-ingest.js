@@ -20,7 +20,7 @@ const ROOT = '/Users/jwang/second-brain'
 const LANES_DIR = '/Users/jwang/second-brain-lanes'
 const LANES = 4
 const CHUNK = 8
-const PY = `uv run -q --with pyyaml python ${ROOT}/scripts/batch.py`
+const PY = `uv run -q --offline --with pyyaml python ${ROOT}/scripts/batch.py`
 const ids = Object.keys(args.sizes).sort((a, b) => +a.slice(1) - +b.slice(1)).map(id => ({ id, size: args.sizes[id] }))
 const rounds = []
 for (let k = 0; k < ids.length; k += LANES) rounds.push(ids.slice(k, k + LANES))
