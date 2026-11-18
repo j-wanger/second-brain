@@ -66,6 +66,7 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - sources/repos/bugyal__skeptic.md: when reducing a multi-key reward to one score is ambiguous, skeptic returns ERROR listing the keys rather than averaging or taking the minimum, refusing to present a guess as a finding (unmeasured)
 - sources/repos/cchoi1__anchored_self_play.md: a reward that runs real unit tests scores correct programs as failures when the environment lacks the tests' imports, so the training signal is silently wrong rather than loudly broken (the case to avoid, unmeasured)
 - sources/repos/gasper60ti__flow-a11y.md: the judge prompt allows fail only on direct evidence and routes weak keyword or static signals to warning or incomplete (unmeasured)
+- sources/repos/da-123-snake__Mutantion-Generation-Study.md: function.py parses loosely (first [...] block), retries a generation call up to 3 times, and its failure counter needs 5 failures, so exhausted retries go silently uncounted (the case to avoid)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -203,3 +204,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-17 b117: refined with the skeptic repo study; signed-off statement unchanged
 - 2026-11-17 b117: refined with the anchored_self_play repo study; signed-off statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the flow-a11y repo study
+- 2026-11-17 f-b121: case-to-avoid line from the mutant-generation study repo, moved from bounded-judge-retry-then-raise (verifier b121, log 16865); statement unchanged

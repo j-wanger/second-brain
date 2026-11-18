@@ -1,5 +1,6 @@
 ---
 name: Gates' gain grew as more trials had to pass
+status: dropped
 kind: finding
 attached_to:
   - {to: report-repeat-success, as: evidence+}
@@ -11,3 +12,4 @@ Without gates, pass^k fell from 29.6% at k=1 to 8.0% at k=5; with the stronger g
 
 ## History
 - 2026-11-17 b120: created from the Reason Less, Verify More code repo
+- 2026-11-17 f-b120: dropped (verifier b120, log 16830: the widening pass^k gap from the same study is already in pre-write-gates-raised-success, now also attached to report-repeat-success)

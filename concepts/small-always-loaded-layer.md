@@ -83,7 +83,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - bound: sources/repos/bmad-code-org__BMAD-METHOD.md: several harnesses build the instruction chain once at session start, so a nested instruction file is invisible to a session that later edits into its subtree; BMAD-METHOD uses path-qualified lines at the root instead (unmeasured)
 - sources/repos/ccusage__ccusage.md: ccusage's root AGENTS.md holds only routing and policies true before any task; task detail lives in skills loaded on trigger, each rule in one place (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: only skill names and descriptions go in the system prompt; a load_skill tool returns a body on demand (unmeasured)
-- sources/repos/clirimajeti__agent-rules-bench.md: a rule in a short doc behind one clear link from the loaded file was followed in every run, while buried rules broke: text fails when missable, not because it is text
 - sources/repos/continuedev__continue.md: rules with alwaysApply false and no globs, and skills, are listed only by name and description in a tool's description; the agent calls the tool to load a body (unmeasured)
 - sources/repos/earendil-works__pi.md: the system prompt lists only each skill's name, description and file location; the model reads the file when the task matches the description (unmeasured)
 - sources/repos/eous__turnstone-memory.md: guardrail memories stay in the main index, not behind a hub, since routine work never opens a hub; the full index sits in the stable prefix and bodies load on demand, never relevance-filtered (unmeasured)
@@ -214,3 +213,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 b125: tool-description-byte-ratchet (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the gbrain repo study
 - 2026-11-17 b126: refined; second Implementations line from the gbrain repo study
+- 2026-11-17 f-b119: verifier b119 (log 16645): agent-rules-bench Implementations line moved to the finding linked-short-doc-rule-followed; an observed study result is a finding
+- 2026-11-17 f-b122: verifier b122 (log 16991): pi repo line removed; the idea already holds pi's name-and-description-only skill listing from the earlier note; statement unchanged

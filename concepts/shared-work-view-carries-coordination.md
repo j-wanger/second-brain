@@ -7,8 +7,9 @@ hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: that one keeps one writer, this one says what helps when several write: a view of each other's work, not messages"}
+  - {to: share-full-traces-between-agents, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one passes earlier traces along in sequence, this one gives parallel writers a live view of each other's work"}
 ---
-When several agents write parts of one change, letting each see the others' actual work, such as a shared scratchpad, task list or git remote, carries the coordination; messages alone do not, and can leave two agents below one.
+When several agents write parts of one change, letting each see the others' actual work, such as a shared scratchpad, task list or git remote, can carry the coordination; messages alone do not, and can leave two agents below one.
 
 ## Implementations
 - sources/repos/cooperbench__CooperBench.md: the team harness builds five coordination mechanisms as toggles; the authors read the ablation as code-sharing being the load-bearing mechanism (one model, one seed)
@@ -17,3 +18,4 @@ When several agents write parts of one change, letting each see the others' actu
 - 2026-11-17 b120: created from the CooperBench repo study; single-writer-agents keeps one writer and says nothing about what makes several writers work
 - 2026-11-17 b120: blocking-questions-held-unanswered (evidence+) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 b120: coordination-ablation-sharing-carries-value (evidence+) attached from the CooperBench repo study; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (log 16803): now a partial of share-full-traces-between-agents, overlaps relation on both sides; prior-edit-history-doubled-overwrites attached as evidence-, so the statement says seeing others' work 'can carry' rather than 'carries' the coordination

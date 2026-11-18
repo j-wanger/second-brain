@@ -8,6 +8,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 
 ## Ideas
 - ablation-ladder
+- assert-the-whole-assembled-prompt
 - attribute-by-run-boundary
 - compare-like-windows
 - credit-calls-not-episodes
@@ -17,6 +18,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - healthy-code-breaks-less
 - human-authors-agent-commits
 - judge-part-changes-by-whole-run
+- keep-a-reason-with-each-action
 - label-first-unrecoverable-step
 - record-harness-version
 - replay-diff-regression-noise-or-drift

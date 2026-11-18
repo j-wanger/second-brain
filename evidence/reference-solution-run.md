@@ -43,3 +43,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-17 b68: Sources line from CRBugBench
 - 2026-11-17 b122: Sources line from the evalmut repo note
 - 2026-11-17 b124: Sources line from the AgentDojo repo study
+- 2026-11-17 f-b122: verifier b122 (log 17004): evalmut repo Sources line removed; the earlier evalmut line already cites its green baseline before mutating

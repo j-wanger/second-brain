@@ -98,8 +98,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/anthropics__claude-quickstarts.md: after a lone click, type, key, scroll or wait call, the computer-use loop appends a reminder to batch actions; no firing cap shown (unmeasured)
 - sources/repos/coldteadotai__abide.md: instruction-file rules are judged outside the agent by a small model that sees one rule and the diff, never the transcript, so a late edit is checked like an early one (unmeasured)
 - sources/repos/dequelabs__axe-core.md: the agent context file states the most often rejected review mistake as a hard rule and points to mined review feedback, held in the prompt only (the case to avoid, unmeasured)
-- sources/repos/disler__claude-code-hooks-mastery.md: a PostToolUse hook runs ruff on the one edited Python file and returns a block with the first 500 characters of errors; it passes when ruff is missing (unmeasured)
-- sources/repos/e2b-dev__E2B.md: AGENTS.md asks for equal changes to the JS and both Python SDKs and forbids hand edits of synced specs, naming the regeneration command; prose only in this note (unmeasured)
+- sources/repos/e2b-dev__E2B.md: AGENTS.md asks for equal changes to the JS and both Python SDKs and forbids hand edits of synced specs, naming the regeneration command; prose only in this note (the case to avoid, unmeasured)
 - sources/repos/blader__taskmaster.md: the stop re-prompt switches its preamble to resolve errors first when the last 40 transcript lines hold a tool error (unmeasured)
 - sources/repos/eqtylab__cupcake.md: rules kept in agent instruction files become policies run before each action, using no context tokens; a block returns the reason so the agent can self-correct (unmeasured)
 
@@ -319,3 +318,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b122: refined with the E2B repo note; statement unchanged
 - 2026-11-17 f-b116: Taskmaster error-preamble line added (verifier b116 missed item); statement unchanged
 - 2026-11-17 b123: Implementations line from the cupcake repo study
+- 2026-11-17 f-b122: verifier b122 (log 16940): hooks-mastery repo line removed; the earlier hooks-mastery line already records the builder's PostToolUse lint hook blocking on the edited file; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16976): E2B AGENTS.md line marked the case to avoid; prose-only advice with no check is the weak form this idea replaces; statement unchanged

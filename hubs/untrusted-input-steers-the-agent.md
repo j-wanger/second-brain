@@ -12,6 +12,7 @@ When an agent reads text an attacker can influence (a web page, an issue, a tool
 - lethal-trifecta
 - model-traffic-intermediary-is-a-party
 - pin-installed-agent-tooling
+- simulated-attackers-pass-when-goal-fails
 - tool-descriptions-are-untrusted-input
 - untrusted-input-cannot-choose-actions
 

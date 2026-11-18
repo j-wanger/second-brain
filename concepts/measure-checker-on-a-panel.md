@@ -305,3 +305,5 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged
 - 2026-11-17 b125: refined with the TestGenEval repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 17003): evalmut repo line removed; the earlier evalmut note is already an instance on this idea (b27, in its more-like-these line); statement unchanged
+- 2026-11-17 f-fix-b119: verifier fix-b119 (log 17054): SkillsBench time-anchor line moved to the new idea pin-live-answers-in-time; it is a task-instruction fix, not scoring a checker on a panel; statement unchanged

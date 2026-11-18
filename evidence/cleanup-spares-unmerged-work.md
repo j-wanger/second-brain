@@ -8,8 +8,8 @@ Agent worktree cleanup never removes a dirty worktree and deletes a branch only 
 
 ## Sources
 - notes/items/gh-electric-dragon-80000v-pi-cowboy.md: src/agents/cleanup-policy.ts
-- sources/repos/electric-dragon-80000v__pi-cowboy.md: README: cleanup refuses running agents too, and only a human menu action, never the agent's tool, can force removal
 
 ## History
 - 2026-11-16 b45: created from the pi-cowboy study
 - 2026-11-17 b122: Sources line from the pi-cowboy repo note
+- 2026-11-17 f-b122: verifier b122 (log 17017): pi-cowboy repo Sources line removed; the earlier pi-cowboy line already cites the same cleanup policy (cleanup-policy.ts)

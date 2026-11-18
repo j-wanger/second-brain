@@ -50,3 +50,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-17 b118: refined with the FrugalEvo repo; statement unchanged
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the scb-check repo study
+- 2026-11-17 f-b121: verifier b121 (log 16874): claude-code-log line moved to derived-knowledge-checkable-against-origin; code outranking docs derived from it is not precedence between loaded instruction files; statement unchanged

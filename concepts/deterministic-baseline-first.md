@@ -261,3 +261,5 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 f-b118: mutest repo judge line removed (verifier b118: the b70 note line already records the same case to avoid); statement unchanged
 - 2026-11-17 m-b119: merge repair: the mutest repo judge line f-b118 removed, restored by the union merge, removed again; the stale +33 count line removed, the +32 line f-b50 restored stays; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the agent-eval-harness repo study
+- 2026-11-17 f-b120: verifier b120 (logs 16754, 16756): two claudeflow repo lines removed; the supervisor-merges-on-green design is already the technique supervisor-merges-green-agent-fixes-red here, and the backgrounded CI wait is an observed result, now the finding agent-backgrounded-ci-wait; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16946): hooks-mastery repo line removed; a model still writes the plan, so a fixed template is not code doing the step, and the 'checked by code' clause came from another item; statement unchanged

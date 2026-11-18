@@ -51,7 +51,6 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - sources/repos/anthropics__skills.md: cost-optimization.md optimizes cost per completed task, not per token, since each turn resends the growing conversation and a failed cheap model still bills its tokens and the retry (unmeasured)
 - sources/repos/centre-for-software-excellence__SWE-Effi.md: the SWE-Effi leaderboard scores each scaffold-model pair by area under cumulative-solved curves against tokens, dollars, CPU time and inference time, each capped (2 million tokens) and normalised
 - sources/repos/codeintegrity-ai__mutahunter.md: a provider-library callback sums each response's cost and reports the total with the mutation run summary (unmeasured)
-- sources/repos/commit-0__commit0.md: the docs state a full-split baseline run costs about $100 with one model, without an accuracy or baseline beside it
 - sources/repos/cooperbench__CooperBench.md: the results table gives each framework's pass count on a 10-pair subset beside dollar cost and wall time, though one cost reads $0 from a missing price and each framework ran a different model
 - sources/repos/benediktstroebl__agent-evals.md: every model call is logged as a JSON line with prompt and completion tokens, model and timing, and a script sums and prices them per run (unmeasured)
 - sources/repos/fitchmultz__pi-posthorse.md: the investigation notes that skipping the summary call does not guarantee lower cost, since large contexts kept until rollover can amplify cached-input volume (unmeasured)
@@ -192,3 +191,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-17 f-b118: latency-fit-from-one-provider moved to check-the-scoring-instrument; cost-aware-search-mixed-per-problem (evidence+) attached here from no-weighted-composite-score (verifier b118); statement unchanged
 - 2026-11-17 b125: refined with the Posthorse repo study; statement unchanged
 - 2026-11-17 b126: refined; Implementations line from the g-harness-evals repo study
+- 2026-11-17 f-b120: verifier b120 (log 16753): commit0 repo line removed; a lone approximate run cost with no accuracy or baseline beside it does not realize the idea; statement unchanged

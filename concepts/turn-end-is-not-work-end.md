@@ -11,9 +11,9 @@ relations:
 An agent's turn can end while work it started is still pending, such as a scheduled wakeup or a background task. A runner that closes the session at turn end kills that work silently; check pending work before closing.
 
 ## Implementations
-- sources/repos/cyrusagents__cyrus.md: the runner keeps the agent's input open after a turn while the stop hook reports pending wakeups or background tasks
 - sources/repos/daaain__claude-code-log.md: in one agent CLI a background sub-agent's spawn returns a stub at once, and its final answer arrives later as an injected notification message (documented from transcripts, unmeasured)
 
 ## History
 - 2026-11-17 b121: created from the Cyrus repo study
 - 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
+- 2026-11-17 f-b121: verifier b121 (log 16854): outcome is partial of notify-owner-only-when-needed-or-ended (reciprocal overlaps relation added there); Cyrus Implementations line removed, it repeats the technique hold-input-while-work-pending; statement unchanged

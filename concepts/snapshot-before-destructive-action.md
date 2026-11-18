@@ -15,7 +15,7 @@ Before an action that discards current work, such as a restore that resets the b
 - notes/items/gh-nolabs-ai-nono.md: file rollback from content-addressed baseline and incremental snapshots in a Merkle tree, with walk budgets (2 GiB default) to bound large trees
 - notes/items/gh-smtg-ai-claude-squad.md: pausing an agent commits its dirty work before the worktree is removed, keeping the branch, so nothing is lost (unmeasured)
 - sources/repos/JunjieChen0__SimGlot.md: the fixed reward snapshots data, actions and user before replaying the reference solution to hash it, and restores them in a finally block
-- sources/repos/earendil-works__gondolin.md: AGENTS.md forbids git checkout or restore on files without the user's approval, written after agents reset intentional working-tree changes; a prose rule, no checkpoint (unmeasured)
+- sources/repos/earendil-works__gondolin.md: AGENTS.md forbids git checkout or restore on files without the user's approval, written after agents reset intentional working-tree changes; a prose rule, no checkpoint (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 f-b46: created (verifier b46, log 6742): the resolver's store_gap said no idea covers making a destructive action reversible by snapshotting first, which makes it new; the pi-hooks instance held here as an Implementations line and the technique checkpoint-before-restore dropped, since the idea now states it
@@ -24,3 +24,4 @@ Before an action that discards current work, such as a restore that resets the b
 - 2026-11-17 b75: three-phase-undoable-tools attached from CoAgent; statement unchanged
 - 2026-11-17 b96: refined with the SimGlot repo; statement unchanged
 - 2026-11-17 b122: refined with the Gondolin repo note; statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16985): Gondolin AGENTS.md line marked the case to avoid; agents resetting intentional changes is the failure the idea warns against, answered with prose, not a checkpoint; statement unchanged

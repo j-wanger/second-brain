@@ -8,8 +8,8 @@ A test-writing rule: make sure each test breaks if the behaviour it tests is dro
 
 ## Sources
 - notes/items/gh-dubzzz-fast-check.md: a rule in the maintainer's test-writing skill for agents (unmeasured)
-- sources/repos/dubzzz__fast-check.md: the same rule in the shipped javascript-testing-expert skill: drop the condition Y and see the test fail before keeping it (unmeasured)
 
 ## History
 - 2026-11-16 b57: created from fast-check
 - 2026-11-17 b122: Sources line from the fast-check repo note
+- 2026-11-17 f-b122: verifier b122 (log 16966): fast-check repo Sources line removed; the earlier fast-check note's line already cites this rule in the maintainer's test-writing skill

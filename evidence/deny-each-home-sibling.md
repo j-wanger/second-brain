@@ -2,7 +2,7 @@
 name: Deny reads on every home sibling outside the allowed paths
 kind: technique
 attached_to:
-  - {to: check-a-setting-by-its-effect, as: technique}
+  - {to: fixed-boundary-over-approvals, as: technique}
 ---
 When a deny pattern on the home folder cannot express exceptions, and a `~` pattern never matched because `~` is not expanded, walk each ancestor of the allowed paths and deny Read on every child not leading to one.
 
@@ -11,3 +11,4 @@ When a deny pattern on the home folder cannot express exceptions, and a `~` patt
 
 ## History
 - 2026-11-17 b121: created from the Cyrus repo study
+- 2026-11-17 f-b121: verifier b121 (log 16843): moved from check-a-setting-by-its-effect to fixed-boundary-over-approvals; enumerating sibling denies carries out a filesystem read boundary

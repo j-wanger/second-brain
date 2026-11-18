@@ -8,8 +8,8 @@ Read in code, an instruction-following benchmark retries outputs judged cheating
 
 ## Sources
 - notes/items/arxiv-org-abs-2507-11538.md: src/util.py call_model and runner.py process_model_task; that this flatters weak models is inferred
-- sources/repos/distylai__distylai.github.io.md: src/util.py and config.json: comma-list cheating, under 20 words or an o4-mini coherence score below 6 is rejected and retried, max_retries 10
 
 ## History
 - 2026-11-16 b58: created from IFScale (arXiv 2507.11538)
 - 2026-11-17 b122: Sources line from the IFScale repo note
+- 2026-11-17 f-b122: verifier b122 (log 16949): IFScale repo Sources line removed; the paper note's line already reads the same src/util.py rejection-and-retry code

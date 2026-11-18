@@ -95,10 +95,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/anthropics__sandbox-runtime.md: the standalone proxy holds no policy and forwards only when a separate decider allows; a destination no rule decided goes to an ask callback and is denied when none is set (unmeasured)
 - sources/repos/anthropics__sandbox-runtime.md: an empty, unreadable or invalid settings file stops srt instead of falling back to defaults, which would silently drop the file's deny and credential rules (unmeasured)
 - sources/repos/bubbleptr__awesome-pi.md: a model-judge tool-call guard defaults to fail-open: on judge failure it falls back to built-in rules, adding no hold where none hits; judging is capped at 500 requests per session (the case to avoid, unmeasured)
-- bound: sources/repos/clirimajeti__codemyrules.md: a lint feedback loop, not a safety guard, treats a missing, crashing or over-budget linter as clean so it never blocks, with one note line (unmeasured)
 - sources/repos/continuedev__continue.md: the spec says headless mode, where no one can answer, exits on ask tools, but the code allows every tool there; read-only plan mode also allows Bash (the case to avoid, unmeasured)
 - bound: sources/repos/dbreunig__pi-mast-steer.md: an inline steering monitor, which only advises, fails open: a 5-second judge timeout, the check skipped on any error, and a shadow mode that logs without steering (unmeasured)
-- sources/repos/disler__claude-code-hooks-mastery.md: a PreToolUse regex guard against rm -rf and .env access exits 0 on any exception, allowing the call (the case to avoid)
 - sources/repos/e2b-dev__E2B.md: when tools are requested, the SDK starts a tool gateway inside the sandbox under a random per-sandbox token and kills the sandbox if the gateway fails to start (unmeasured)
 - bound: sources/repos/enes-alatas__spool.md: a hook meant only to catch an agent's slips, with containment held elsewhere, lets unreadable input through so a format change does not stop the agent (design rationale, unmeasured)
 - sources/repos/friedrichor__WebTestBench.md: the tester must execute every checklist item and mark any it could not do FAIL with a concrete reason, never skip it (unmeasured)
@@ -300,3 +298,5 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 m-b119: merge repair: the pre-f-b86 Agile-V repo line with the staged-rollout clause removed; the cut version stays; statement unchanged
 - 2026-11-17 b123: bound line from the spool repo study
 - 2026-11-17 b125: refined with the WebTestBench repo study; statement unchanged
+- 2026-11-17 f-b119: verifier b119 (log 16663): codemyrules repo bound line removed; the same fail-open linter is already this idea's case to avoid (notes/items/gh-clirimajeti-codemyrules.md); signed-off statement unchanged
+- 2026-11-17 f-b122: verifier b122 (log 16943): hooks-mastery repo line removed; guard-fails-closed already holds the same fail-open guard as the case to avoid from the earlier hooks-mastery note; signed-off statement unchanged

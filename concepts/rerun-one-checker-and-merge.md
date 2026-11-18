@@ -2,16 +2,17 @@
 name: One run of a model checker finds only part of what reruns find
 aliases: [repeated audit runs, rerun and merge]
 kind: principle
-parent: null
+parent: coverage-then-selection
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: union-of-checkers-catches-more, type: overlaps, why: "shared: combining finders that miss different cases catches more; differs: here the finders are reruns of one checker on the same input, not checkers built by different methods"}
 ---
-One run of a model-based checker, such as a reviewer or security auditor, finds only part of what repeated runs on the same input find. Rerun it and merge the findings rather than trusting one pass.
+For a model-based checker, such as a reviewer or security auditor, the coverage gain from reruns ships without a selector: findings from repeated runs on the same input can simply be merged.
 
 ## Implementations
-- sources/repos/cloudflare__security-audit-skill.md: the authors report one audit run found roughly half of what repeated runs found in total; later runs reuse prior ledgers to target gaps (unmeasured: no run counts given)
+- sources/repos/cloudflare__security-audit-skill.md: runs on the same repository are treated as additive; later runs reuse prior ledgers and findings to target gaps (unmeasured)
 
 ## History
 - 2026-11-17 b119: created from the security-audit-skill repo study; union-of-checkers-catches-more covers differently built checkers, and verifier b45 ruled reruns of one skill outside it
+- 2026-11-17 f-b119: verifier b119 (log 16672): made a child of coverage-then-selection (the general case: more samples raise coverage) and reworded to say only what it adds, that a checker's findings need no selection; the roughly-half report moved to the finding one-audit-run-found-half

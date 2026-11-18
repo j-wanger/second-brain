@@ -87,7 +87,6 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - sources/repos/algorithmicsuperintelligence__openevolve.md: edit scope is enforced in code, not only the prompt: edits outside the marked evolvable regions are reverted, and a child whose markers changed or whose edits were all outside is rejected (unmeasured)
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor is told in its prompt not to modify llm_config, since such changes caused broad, hard-to-diagnose regressions; as read, the rule is prompt text (unmeasured)
 - sources/repos/cvikasreddy__reason-less-verify-more-code.md: with policy-permissive write tools, forbidden but well-formed writes leave silent wrong state no tool error or self-report exposes, so policy is checked by code before each write
-- bound: sources/repos/cvikasreddy__reason-less-verify-more-code.md: the README states gates add little where tools already enforce their own preconditions, per a self-enforcing retail domain and BFCL
 - sources/repos/daaain__claude-code-log.md: a dev-box skill tells the agent no push credential reaches the box, so the human pushes, and a host the egress proxy blocks is to be asked about, not routed around (unmeasured)
 - sources/repos/eunomia-bpf__ActPlane.md: the README ranks prompt rules as probabilistic and tool-layer guards as bypassed once the agent shells out, links an SDK or spawns a subprocess, so rules are enforced at the OS (unmeasured)
 - sources/repos/evalplus__evalplus.md: the in-process execution guard disables destructive calls and caps memory but says it is not a security sandbox; untrusted model code goes through Docker (unmeasured)
@@ -249,3 +248,4 @@ Applied to irreversible actions such as publishing: the check runs before the ac
 - 2026-11-17 b124: refined with the ActPlane repo study; statement unchanged
 - 2026-11-17 b124: refined with the EvalPlus repo study; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (log 16828): Reason Less, Verify More repo bound line removed; the same negative controls are already gate-hurt-where-tool-refuses (evidence-) on this idea from the same study; signed-off statement unchanged

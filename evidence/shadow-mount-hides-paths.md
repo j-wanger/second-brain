@@ -9,8 +9,8 @@ Serve each sandbox mount through a host-side provider; a shadow provider hides p
 
 ## Sources
 - notes/items/gh-earendil-works-gondolin.md: ShadowProvider in host/src/vfs/shadow.ts; the test-writer use is the note's proposal
-- sources/repos/earendil-works__gondolin.md: the shadow layer hides entries such as .env as ENOENT, omits them from listings, checks realpath against symlink bypass, and denies or redirects writes to memory
 
 ## History
 - 2026-11-16 b63: created from Gondolin
 - 2026-11-17 b122: Sources line from the Gondolin repo note
+- 2026-11-17 f-b122: verifier b122 (log 16982): Gondolin repo Sources line removed; the earlier Gondolin line already cites ShadowProvider in host/src/vfs/shadow.ts

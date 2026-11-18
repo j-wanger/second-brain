@@ -19,7 +19,6 @@ An agent that conditions on its own earlier output before anything has checked i
 - notes/items/arxiv-org-abs-2506-18403.md: Debugging Decay Index: effectiveness of feedback attempts decays within one conversation; a history reset to the original problem at the decay point is tested
 - notes/items/arxiv-org-abs-2607-09510.md: Failure as a Process: the note proposes prompting rediagnosis after failure events (untested)
 - notes/items/arxiv-org-abs-2609-01660.md: the author argues step-level checks would catch compounding failures early in long dependent chains; no feedback arm was run (unmeasured)
-- sources/repos/commit-0__commit0.md: the baseline agent edits stub files in topological import order and appends the imported modules' source, its own earlier untested code, to each file's context (the case to avoid)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/own-earlier-code-order-hurt (b14, Commit0), which verifier b14 judged an item no idea covered (b14 store_gap), wrongly attached to build-on-what-the-workspace-holds
@@ -39,3 +38,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-17 b74: agents-patch-own-fix-errors attached as evidence+ from the trajectory study (2511.00197); statement unchanged
 - 2026-11-17 b77: refined with the long-horizon degradation paper; per-step-accuracy-falls-within-run (evidence+) attached; statement unchanged
 - 2026-11-17 b120: refined with the Commit0 repo study; statement unchanged
+- 2026-11-17 f-b120: verifier b120 (log 16746): commit0 repo line removed; the same import-order design is already the case-to-avoid line from notes/items/gh-commit-0-commit0.md; statement unchanged

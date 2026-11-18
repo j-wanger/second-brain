@@ -7,6 +7,7 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
   - {to: single-writer-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one passes the earlier decisions along, that one keeps a single writer"}
+  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one gives parallel writers a live view, this one passes earlier traces along in sequence"}
 ---
 When several agents work on one task, pass each one the full trace of earlier actions, not just a task message. Earlier turns and tool calls carry decisions a copied task leaves out.
 
@@ -69,3 +70,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
 - 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged
+- 2026-11-17 f-b120: overlaps relation to shared-work-view-carries-coordination (verifier b120, log 16803); signed-off statement unchanged

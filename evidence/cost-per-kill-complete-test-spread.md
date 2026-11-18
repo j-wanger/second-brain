@@ -1,5 +1,5 @@
 ---
-name: Cost per adequate test spread far wider than cost per run
+name: Cost per adequate test reordered the configurations
 kind: finding
 attached_to:
   - {to: cost-beside-accuracy, as: evidence+}
@@ -11,3 +11,4 @@ Across eight agent configurations, dollars per kill-complete test ranged from 0.
 
 ## History
 - 2026-11-17 b119: created from the Req2Test-Bench repo
+- 2026-11-17 f-b119: verifier b119 (log 16697): renamed; the per-generation spread (0.039 to 1.16) is no narrower than per-test (0.15 to 3.92), but the order of configurations changes

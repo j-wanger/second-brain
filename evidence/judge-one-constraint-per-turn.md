@@ -2,7 +2,7 @@
 name: Judge each constraint separately at each turn
 kind: technique
 attached_to:
-  - {to: score-each-demand, as: technique}
+  - {to: measure-rule-compliance-per-turn, as: technique}
 ---
 Judge multi-turn adherence turn by turn and one constraint at a time, at temperature 0, and take the last explicit final-verdict line, with a looser fallback pattern.
 
@@ -11,3 +11,4 @@ Judge multi-turn adherence turn by turn and one constraint at a time, at tempera
 
 ## History
 - 2026-11-17 b121: created from the SEQUOR repo study
+- 2026-11-17 f-b121: verifier b121 (log 16923): moved from score-each-demand to measure-rule-compliance-per-turn, which says score each rule at each turn
