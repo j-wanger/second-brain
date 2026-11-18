@@ -13,6 +13,7 @@ Before computing mutation score, exclude generated tests that fail on the refere
 - notes/items/dropbox-tech-tech-2019-05-athena-our-automated-build-health-management-system.md: the note's inference: run each generated test a few times against correct implementations and drop tests that flip before scoring
 - notes/items/arxiv-org-abs-2610-15964.md: TeSearch scores mutation on passing tests only, since a failing test kills every mutant
 - notes/items/gh-leaplabthu-absolute-zero-reasoner.md: the AZR note: a test giving different results across two runs against the same correct implementation scores zero
+- sources/repos/ccsnow127__TeSearch.md: repo measure.py scores mutation on the green subset, re-probes coverage on it, and drops the suite if that subset fails a rerun
 
 ## History
 - 2026-11-16 b27: created from TestSuiteBench
@@ -23,3 +24,4 @@ Before computing mutation score, exclude generated tests that fail on the refere
 - 2026-11-16 f-b40: Sources line from slack-engineering-handling-flaky-tests-at-scale-auto-detection-suppression removed (verifier b40, log 5761): Slack does no mutation scoring; the plan is held as an applies line
 - 2026-11-16 b56: Sources line from TeSearch; statement unchanged
 - 2026-11-17 b70: Sources line added, from Absolute Zero Reasoner
+- 2026-11-17 b118: Sources line from the TeSearch repo; statement unchanged

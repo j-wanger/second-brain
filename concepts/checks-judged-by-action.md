@@ -56,6 +56,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 
 - sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md: the survey calls for judging failure-attribution methods by repair utility rather than attribution accuracy alone (position, unmeasured)
 - sources/repos/MarioMagdy__foreman.md: fix rounds go out as new briefs with the orchestrator's ruling per finding, the smallest mechanism that closes it or rejected with a reason, not reviewers' proposals verbatim, since reviewers over-build (unmeasured)
+- sources/repos/ccusage__ccusage.md: ccusage's PR skill has the agent classify each bot review item as actionable, question, false positive or informational, fix only actionable ones and reply with the validation that passed (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -150,3 +151,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b101: score-reviewer-by-human-response (technique) attached from the OpenHands extensions repo; statement unchanged
 - 2026-11-17 b101: review-agent-suggestions-mostly-unreflected (evidence+) attached from the OpenHands extensions repo; statement unchanged
 - 2026-11-17 b110: regex-anti-cheat-hit-only-honest-text (evidence+) attached from the swe-marathon repo study; statement unchanged
+- 2026-11-17 b118: refined with the ccusage repo; statement unchanged

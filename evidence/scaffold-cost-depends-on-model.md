@@ -8,6 +8,8 @@ One coding scaffold used 181 calls and 8.1M input tokens per issue for 10% resol
 
 ## Sources
 - notes/items/arxiv-org-abs-2509-09853.md: SWE-Effi, single runs on 50 SWE-bench Verified issues, no variance or significance tests
+- sources/repos/centre-for-software-excellence__SWE-Effi.md: SWE-Effi blog, same numbers; AutoCodeRover with Qwen3-32B reached 38% on 14.7 calls and 55.5K input tokens
 
 ## History
 - 2026-11-16 b16: created from SWE-Effi
+- 2026-11-17 b118: Sources line from the SWE-Effi repo; statement unchanged

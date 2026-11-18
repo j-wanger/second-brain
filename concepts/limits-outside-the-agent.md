@@ -63,6 +63,7 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - sources/repos/aisa-group__compaction.md: benchmark runs re-invoke the agent whenever it stops with text and no tool call, until the runner's timer or iteration cap ends the run (unmeasured)
 - sources/repos/anthropics__single-agent-loop-kit.md: reference_loop/loop.py holds 25 turns, 400,000 tokens with subagent usage charged to the same budget, and 16 tool calls per turn, and refuses to build when a writing tool has no approval gate (unmeasured)
 - sources/repos/blader__taskmaster.md: the stop guard's block cap defaults to 0, unlimited, and subagents are skipped by guessing that transcripts under 20 lines are subagents (the case to avoid)
+- sources/repos/centre-for-software-excellence__SWE-Effi.md: the SWE-Effi authors name the missing futility detection behind expensive failures and propose scaffolds that detect stagnation and abort or redirect (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -182,3 +183,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-17 m-b111: unmarked earlier copy of the claude-code-system-prompts self-paced loop line removed; f-b102 marked it the case to avoid (verifier b102, log 14659), and a parallel-lane merge restored the old line beside the new one; statement unchanged
 - 2026-11-17 b115: self-check-loop-no-external-done (evidence+), stall-nudge-forces-one-of-three, no-progress-cap-with-backoff and token-budget-excludes-cache-reads (techniques) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b116: refined from the taskmaster repo note; statement unchanged
+- 2026-11-17 b118: refined with the SWE-Effi repo; statement unchanged

@@ -17,6 +17,7 @@ When agents running at once can message each other, hold a message for a busy ag
 - notes/items/gh-tiann-hapi.md: the note proposes the opposite for a tester and builder: steer the running builder mid-turn instead of waiting for the turn to end (unmeasured; HAPI does not test whether steering helps)
 - notes/items/gh-manaflow-ai-cmux.md: cmux queues agent-to-agent messages; a hook wakes an idle session and a prompt-submit hook attaches the queue at the next turn, so messages cannot land in a draft the human is typing (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: messages arriving during an active provider turn are queued and sent together as one input when the turn completes (unmeasured)
+- sources/repos/championswimmer__pi-subagent-manager.md: detached child results wait until no detached agent, nested ones included, is running, then one message starts a single main-agent turn; one automatic turn is reserved at a time (unmeasured)
 
 ## History
 - 2026-11-16 b47: created from the dori-superagent study; no idea covered when messages between concurrent agents are delivered; placed under missing-information, the closest hub
@@ -29,3 +30,4 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 b97: steer-or-queue-never-drop (technique) attached from ccpocket; statement unchanged
 - 2026-11-17 b101: refined with the agent-orchestrator chat queue; statement unchanged
 - 2026-11-17 f-b97: steer-or-queue-never-drop detached (verifier b97, log 14120): mid-turn steering is the opposite of this idea; it now sits on busy-agent-input-steered-or-queued, with a contrasts relation; statement unchanged
+- 2026-11-17 b118: refined with the pi-subagent-manager repo study; statement unchanged

@@ -25,6 +25,7 @@ When several instruction files load into one context, state which wins on a conf
 - sources/repos/agentsmd__agents.md.md: the convention states precedence: the instruction file nearest the edited file wins, and explicit user chat prompts override every file; one repository held 88 nested files (unmeasured)
 - sources/repos/aisa-group__compaction.md: only the first project-level instruction file found walking up loads, not every ancestor's; nearer files above a file the agent reads attach once per message (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: the on-call agent re-reads its policy and lessons files from disk at the start of every investigation; when channel memory and the files disagree, the files win and the agent says so (unmeasured)
+- sources/repos/chchenhui__frugalevo.md: FrugalEvo quotes the task's system prompt as JSON background in the strategy call and states that its output-format rules apply to implementation calls, not this one (unmeasured)
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -44,3 +45,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-17 b111: refined with the AGENTS.md spec site study; statement unchanged
 - 2026-11-17 b111: refined with the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
+- 2026-11-17 b118: refined with the FrugalEvo repo; statement unchanged

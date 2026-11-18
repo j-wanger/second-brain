@@ -70,6 +70,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/benomahony__testdesiderata.md: a test linter checks 10 of 12 test properties with static rules and gives a model reviewer only the 2 subjective ones, plus the blind spots static analysis states (unmeasured)
 - sources/repos/bitselab__LLM4Refactoring.md: RefactoringMirror detects which refactorings the model performed so a refactoring engine can reapply them; only detection is in the repo code (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's determinism lens puts work with one right answer per input in scripts and meaning in prose; a script classifying meaning by regex, or swallowing errors, is a defect the model reads as success (unmeasured)
+- sources/repos/chenyi6758-source__mutest.md: the repo study: an optional second-provider judge answers YES or NO at temperature 0 on each generated test, and a NO drops it before the free execution check (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -250,3 +251,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b116: refined from the testdesiderata repo note; statement unchanged
 - 2026-11-17 b116: refined from the LLM4Refactoring repo note; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
+- 2026-11-17 b118: refined with the mutest repo study; statement unchanged

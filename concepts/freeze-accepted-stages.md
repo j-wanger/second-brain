@@ -22,6 +22,7 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: constraint tests and fixes are written only after the bug and functional tests pass validation (unmeasured)
 - sources/repos/GAIR-NLP__OpenSWE.md: a test-analysis agent writes guidance per stage agent and the manager re-opens only agents given guidance (unmeasured)
 - sources/repos/Greenfuze__Spade.md: each phase's store is validated after the run and only that phase retries, up to 10 times, with the errors appended (unmeasured)
+- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: the harness AHE evolved mostly validates against the evaluator's literal contract and freezes the published state once an end-to-end check passes, rather than adding capabilities (unmeasured)
 ## History
 - 2026-11-16 f-b15: created from veriker admit-only-what-rederives (verifier b15: recovering a pipeline by freezing accepted work is a different claim from fork-state-per-stage, which isolates stages to measure them); freezing-stages-beat-final-check moved here as evidence+
 - 2026-11-16 b32: refined with the Google SWE book ch. 23; statement unchanged
@@ -35,3 +36,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-17 b91: Implementations line from SWE-Gate
 - 2026-11-17 b94: refined with the OpenSWE repo note; statement unchanged
 - 2026-11-17 b94: refined with the Spade repo note; statement unchanged
+- 2026-11-17 b118: refined with the AHE repo study; freeze-state-after-final-check attached; statement unchanged

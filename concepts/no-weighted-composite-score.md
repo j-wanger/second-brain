@@ -95,3 +95,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 f-b109: KnowU-Bench repo line removed (verifier b109, log 15529): the paper note's line already records the three separate proactive rates; statement unchanged
 - 2026-11-17 b116: refined from the BEIR repo note; statement unchanged
 - 2026-11-17 b116: refined from the SkillsBench repo note; statement unchanged
+- 2026-11-17 b118: cost-aware-search-mixed-per-problem (evidence+) attached from the FrugalEvo repo; statement unchanged

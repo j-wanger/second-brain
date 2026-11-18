@@ -48,6 +48,7 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - sources/repos/akitaonrails__ai-memory.md: a model pass merging cold memory never deletes its sources, records which sources fed each merge, runs dry first and cancels when the operator becomes active (design, unmeasured)
 - sources/repos/anthropics__claudes-c-compiler.md: agent-written READMEs drifted from the code; an audit pass checked each against the source and recorded the false claims it fixed (unmeasured)
 - sources/repos/avtak__divan.md: agent memory is treated as an impression that never outranks a file in git, so the runtime's automatic memory is switched off (unmeasured)
+- sources/repos/ccusage__ccusage.md: ccusage authors skills once in .agents/skills; a dev-shell hook generates the Claude-specific tree as links to them (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -125,3 +126,4 @@ Anything derived, such as a note, summary or view, points back to its origin and
 - 2026-11-17 b113: refined with the claudes-c-compiler repository; statement unchanged
 - 2026-11-17 b115: human-intent-apart-from-rebuildable-index (technique) attached from the agent-deck repo study; statement unchanged
 - 2026-11-17 b115: refined with the divan repo study; statement unchanged
+- 2026-11-17 b118: refined with the ccusage repo; statement unchanged

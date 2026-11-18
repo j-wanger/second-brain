@@ -19,6 +19,7 @@ When an edit's target can be located in advance, give the agent its exact locati
 - notes/items/arxiv-org-abs-2603-24560.md: SMART shows the whole method but names the lines the model may mutate (Java mutants)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: briefs name paths, lines, change (unmeasured)
 - sources/repos/bitselab__LLM4Refactoring.md: the repo's prompts move from a generic review request to the refactoring type to a named target, with the search space limited to the method or class (unmeasured)
+- sources/repos/chenyi6758-source__mutest.md: mutest's test-writing prompt names the target mutant's operator, line, original and mutated snippet, beside the module cut to 6000 characters and existing tests cut to 4000 (unmeasured)
 
 ## History
 - 2026-11-16 f-b33: created (verifier b33, log 4400): exact spans given before any attempt are missing location information, not feedback from a failed check or a check at an action point; exact-spans-beat-delete-instruction moved here
@@ -37,3 +38,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-17 f-b102: refined with the claude-code-system-prompts repo study (verifier b102, missed item at log 14637); signed-off statement unchanged
 - 2026-11-17 b115: user-picks-elements-agent-gets-selectors (technique) attached from the pi-skills repo study; statement unchanged
 - 2026-11-17 b116: refined from the LLM4Refactoring repo note; statement unchanged
+- 2026-11-17 b118: refined with the mutest repo study; statement unchanged
