@@ -36,6 +36,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - bound: sources/repos/UCSC-VLAA__CIK-Bench.md: an agent runtime that cached bootstrap files in memory left memory and identity edits invisible to new sessions until restart, so a write reaches later sessions only where state is reloaded (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the protocol's security rules ask agents to request permission before writing files that control execution or approval, such as version-control hooks, editor or agent settings and MCP configuration (spec rule, unmeasured)
 - sources/repos/icyaaaww__dsh-soul.md: compaction by code, not a summarizer, so injected conversation text cannot argue its way into the summary (unmeasured)
+- sources/repos/openai__openai-agents-python.md: serialized run snapshots and stored session history are not authenticated; a schema check does not authenticate a snapshot, and edits to the history table flow into the next run (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -82,3 +83,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-17 f-b115: check-resumed-session-artifact (technique) moved here from guard-fails-closed (verifier b115); statement unchanged
 - 2026-11-17 b125: scan-instruction-files-for-hidden-unicode (technique) attached from the fallow repo study; statement unchanged
 - 2026-11-17 b132: refined with the dsh-soul repository note; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

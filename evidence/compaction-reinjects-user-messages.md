@@ -13,6 +13,7 @@ When compacting context, re-inject the user's earlier messages verbatim in the n
 - sources/repos/METR__inspect-agents.md: METR inspect-agents re-appends the task instructions when no user message survives compaction, and disables provider-native compaction because it drops them
 - sources/repos/aisa-group__compaction.md: optionally re-appends the first user message, the original task, verbatim after the summary (unmeasured)
 - sources/repos/narumiruna__pi-extensions.md: a documented Codex revision keeps user messages newest-first, about 20,000 tokens, beside the summary (unmeasured)
+- sources/repos/openai__codex.md: compact.rs keeps recent user messages verbatim, newest first, beside the summary (unmeasured)
 
 ## History
 - 2026-11-16 b33: created from the Harness Engineering source study
@@ -21,3 +22,4 @@ When compacting context, re-inject the user's earlier messages verbatim in the n
 - 2026-11-17 b98: Sources line from the METR inspect-agents repo study
 - 2026-11-17 b111: Sources line from the aisa-group compaction fork repo study; statement unchanged
 - 2026-11-18 b143: Sources line from the pi-extensions repo study
+- 2026-11-18 b146: Sources line from the OpenAI Codex repo study

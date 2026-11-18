@@ -29,6 +29,7 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: 50+ tool-server tools burn context and confuse agents (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: a conductor that only analyzes, dispatches and organizes mounts only the platform's own servers and named skills; every new server or skill goes to workers (a design decision, unmeasured)
+- sources/repos/openai__openai-agents-python.md: deferred tools are grouped into small namespaces, ideally fewer than 10 functions, so a tool search loads only the needed subset (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post as a child of tool-interface-is-context
@@ -50,3 +51,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
 - 2026-11-17 b125: dom-only-browser-tester (technique) attached from the WebTestBench repo study; statement unchanged
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

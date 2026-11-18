@@ -100,6 +100,8 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/narumiruna__pi-extensions.md: side questions run in a tool-less side thread kept out of the main conversation; only context the user brings back is loaded, as JSON-quoted background messages (unmeasured)
 - sources/repos/nicobailon__skill-diet.md: a skill only the user starts is marked not model-invocable, so its description costs no context until started (unmeasured)
 - sources/repos/nirecom__agents.md: shell output is compressed by an external tool, but the harness's own workflow commands are always exempt so control signals reach the model at full fidelity (unmeasured)
+- sources/repos/open-inspect__background-agents.md: when embedding a third-party agent CLI, the platform switches off the CLI's file-based auto memory so only one memory system competes for the system prompt (unmeasured)
+- sources/repos/openai__openai-agents-python.md: sandbox guidance keeps instructions to stable role, workflow rules and success criteria; one-off task specs and reference material go to workspace files, and tool docs the harness injects are not restated (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -325,3 +327,5 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
 - 2026-11-18 b144: refined with the skill-diet repo; skill-diet-cut-tokens-kept-results (evidence+) attached; statement unchanged
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
+- 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

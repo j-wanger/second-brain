@@ -32,6 +32,8 @@ When several instruction files load into one context, state which wins on a conf
 - sources/repos/kenryu42__cc-safety-net.md: a guard merges repo-committed project policy over user policy; its security doc says projects may only tighten, but the code drops weakenings only when an opt-in flag is set (docs and code disagree; the case to avoid)
 - sources/repos/langchain-ai__open-swe.md: after each file read, ancestor AGENTS.md files are appended to the result shallowest to deepest, size-capped, with a reminder that more deeply nested instructions take precedence (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: a stated authority order puts repository AGENTS.md above repository, environment and sender-level instructions; repository instructions are fixed per thread while each sender's are re-read per message (unmeasured)
+- sources/repos/openai__codex.md: instruction files are concatenated from project root down to the working directory in that order, capped at 32 * 1024 bytes by default, and not loaded for untrusted projects (unmeasured)
+- sources/repos/openai__openai-agents-python.md: the default sandbox coding prompt says more deeply nested AGENTS.md files win on a conflict (unmeasured)
 
 ## History
 - 2026-11-16 f-b31: created (verifier b31, logs 4039 and 4165): the b31 store_gap said no idea covers conflicting instructions; the Claude Code memory line moved here from memory-fit-for-use and the OpenClaw rank-order entry from content-keeps-its-trust-tier
@@ -59,3 +61,5 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-18 b135: refined with the cc-safety-net repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (nested AGENTS.md); statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study (authority order); statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Codex repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

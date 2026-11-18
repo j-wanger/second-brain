@@ -8,6 +8,8 @@ Flag a finding only if the change introduced it, it is discrete, the author woul
 
 ## Sources
 - notes/items/alignment-openai-com-scaling-code-verification.md: codex-rs/prompts/templates/review/rubric.md, eight flagging conditions; findings carry P0-P3 tags
+- sources/repos/openai__codex.md: codex-rs/prompts/templates/review/rubric.md, read in the repo (unmeasured)
 
 ## History
 - 2026-11-16 b32: created from OpenAI's code-verification post
+- 2026-11-18 b146: Sources line from the OpenAI Codex repo study

@@ -17,3 +17,8 @@ An agent that serves several people should read stores and search on behalf of t
 ## History
 - 2026-11-17 b126: created from the g-harness-evals repo study; no idea bound an agent's reads to the requester's own access
 - 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged
+- sources/repos/open-inspect__background-agents.md: bot-triggered review and mention sessions, and autofix turns that are not the owner's prompt, cannot read or save the owner's personal memories; the control plane decides from the calling service (unmeasured)
+
+## History
+- 2026-11-17 b126: created from the g-harness-evals repo study; no idea bound an agent's reads to the requester's own access
+- 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged

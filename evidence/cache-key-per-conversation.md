@@ -8,6 +8,8 @@ Derive the prompt-cache affinity key per conversation (session, task type, hashe
 
 ## Sources
 - sources/repos/alibaba__open-code-review.md: llm/sessionkey.go; key at most 64 characters
+- sources/repos/openai__openai-agents-python.md: src/agents/run_internal/prompt_cache_key.py: one hashed key per conversation, session or group id, persisted for resume; with no grouping id the key lives only for the run (unmeasured)
 
 ## History
 - 2026-11-17 b112: created from the open-code-review repo study
+- 2026-11-18 b146: Sources line from the OpenAI Agents SDK repo study

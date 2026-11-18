@@ -100,6 +100,9 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/nrwl__nx.md: the always-loaded instruction file keeps a short orientation and a MANDATORY pointer to a rules file that is not auto-loaded and must be opened before acting on that topic (unmeasured)
 - sources/repos/omnara-ai__omnara.md: tools or whole MCP servers marked deferred stay out of the request until tool search loads them, and the token estimate leaves them out (unmeasured)
 - sources/repos/omnara-ai__omnara.md: skills load lazily with only name and a 'Use when' description in context, and attached agents pick up the latest skill revision at each model call (unmeasured)
+- sources/repos/open-inspect__background-agents.md: for a multi-repository workspace a generated top-level AGENTS.md lists each member's own instruction files by absolute path instead of merging them (unmeasured)
+- sources/repos/openai__codex.md: connector tool definitions stay out of the prompt; a tool_search tool ranks their metadata with BM25 and loads matches for the next model call (unmeasured)
+- sources/repos/openai__openai-agents-python.md: skills are listed only as an index of name, description and path; a load_skill tool materializes one on demand, and the rules forbid bulk-loading references or deep reference-chasing (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -242,3 +245,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b144: refined with the Nx repo; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b145: second line from the Omnara repo study; statement unchanged
+- 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Codex repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

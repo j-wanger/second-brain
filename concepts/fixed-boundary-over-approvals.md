@@ -71,6 +71,7 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - sources/repos/kirodotdev__KiroCrew.md: a design essay holds that at ten or more concurrent agents per person, per-action approval becomes a reflex, so policy the agent cannot raise keeps it safe and people move agents between trust tiers by record (unmeasured)
 - sources/repos/microsoft__debug-gym.md: all terminal interaction, debuggers and test code included, runs inside a container so commands an agent invents, such as deleting random files, cannot reach the user's file system (unmeasured)
 - sources/repos/omnara-ai__omnara.md: an example read-only investigator puts its boundary in a read-only cloud credential, runs its tools always-allowed, and reports a denied action instead of seeking a wider one (unmeasured)
+- sources/repos/openai__openai-agents-python.md: sticky always-approve decisions match a tool's type and name, not its owner, so after a handoff they can approve another agent's same-named tool with wider permissions (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b15: created from Anthropic's sandboxing post; no idea covered replacing per-action approval with a boundary; hub agent-oversteps-its-limits (an approval people stop reading is a skippable check)
@@ -175,3 +176,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 f-b132: invariantlabs-ai__mcp-injection-experiments line removed (verifier b132, log 18302): the hidden-argument demo is already attached here as a finding, so this stores it a second time as an instance
 - 2026-11-18 b141: refined with the debug-gym repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
+- 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged

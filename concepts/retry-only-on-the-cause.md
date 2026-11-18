@@ -74,6 +74,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/manaflow-ai__cmux.md: a proposed fan-out of one prompt to N agents is an idempotent operation: a retry returns the existing operation and never starts another child, and the server never silently retries an agent process (unmeasured)
 - sources/repos/mattpocock__sandcastle.md: a runner over agent CLIs it does not own fails fast on provider errors, since blind retry on any non-zero exit would mask bad prompts, auth and config errors (unmeasured)
 - sources/repos/omnara-ai__omnara.md: when a machine goes offline the agent gets a retryable machine_unreachable result with the command's last known state and a warning that redoing it elsewhere can repeat it (unmeasured)
+- sources/repos/open-inspect__background-agents.md: a provider timeout, transport exception or lost response is an unknown outcome, and aborting locally does not establish remote cancellation, so the controller keeps its exclusion until a settle time (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -211,3 +212,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-17 f-b127: LocAgent line marked the case to avoid (verifier b127, log 17708): the log called it retrying without classifying the cause, but the line carried no marker; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
+- 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
