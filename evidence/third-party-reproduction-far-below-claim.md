@@ -1,0 +1,13 @@
+---
+name: A third-party rerun scored far below a published memory result
+kind: finding
+attached_to:
+  - {to: check-the-scoring-instrument, as: evidence+}
+---
+A third party reproduced a memory system at 38.38% against its claimed 92.32%, on one conversation of 152 questions.
+
+## Sources
+- sources/repos/dial481__locomo-audit.md: one external report on one conversation; the maintainers say tests work on their end; status open
+
+## History
+- 2026-11-17 b121: created from the locomo-audit repo study

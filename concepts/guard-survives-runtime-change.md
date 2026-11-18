@@ -12,9 +12,11 @@ A guard written for one agent runtime can fail open silently under another whose
 
 ## Implementations
 - notes/items/learn-chatgpt-com-docs-hooks.md: checked against a second runtime's hook source, a project's Stop and question guards would never fire and only one guard would carry over, failing open (inferred, not run)
+- sources/repos/cyrusagents__cyrus.md: tool permissions are translated per runtime (Bash to Shell, tool-server names) and synced before each run; unmapped tool events from one runtime once hid file edits (unmeasured)
 
 ## History
 - 2026-11-17 f-fix-b87: created (verifier fix-b87, log 13483): f-b85 dropped runtime-neutral-guard-core on a 'no idea covers keeping a guard working across agent runtimes' store_gap, which PROCESS resolves as new; the technique restored and attached here
 - 2026-11-17 b102: refined with the siftwise repo study; statement unchanged
 - 2026-11-17 f-b102: siftwise line removed: plain tool schemas involve no guard and no fail-open; moved to tool-interface-is-context (verifier b102, log 14693); statement unchanged
 - 2026-11-17 b110: injected-context-missed-subagents (evidence+) and steering-file-self-load-fallback (technique) attached from the operator-memory repo study; statement unchanged
+- 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged

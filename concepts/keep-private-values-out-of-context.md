@@ -42,6 +42,7 @@ A private value in an agent's context can surface in its tool calls, such as com
 - sources/repos/GitGuardian__ggshield.md: on a blocked prompt the hook asks the agent to suppress the original prompt, which it would otherwise append to the block message, and censors matches in messages (unmeasured)
 - sources/repos/anthropics__claude-code-action.md: everything the agent posts to a public surface (comments, error details, turn logs) passes through vendor-agnostic credential redaction (unmeasured)
 - sources/repos/betterleaks__betterleaks.md: a secret scanner's model check sends the provider only an obfuscated candidate; context and paths stay in local filters (unmeasured)
+- sources/repos/cyrusagents__cyrus.md: the changelog says subprocess credentials are scrubbed, but the session code overlays the full parent environment with the scrub flag off (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the Aident post on agent git identity; no hub's problem fits (closest untrusted-input-steers-the-agent, which needs attacker text); agent-email-leaks attached
@@ -100,3 +101,4 @@ A private value in an agent's context can surface in its tool calls, such as com
 - 2026-11-17 b116: handoff-from-public-messages-only (technique) attached from the Basic Memory repo note; statement unchanged
 - 2026-11-17 b116: refined from the betterleaks repo note; statement unchanged
 - 2026-11-17 f-b113: dev-container repository line removed (verifier b113, log 15958): placeholder brokering and its token-not-data limit are already held as the credentials-held-by-proxy Sources line and the fixed-boundary-over-approvals bound; statement unchanged
+- 2026-11-17 b121: Implementations line from the Cyrus repo study; statement unchanged

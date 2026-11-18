@@ -57,6 +57,7 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - sources/repos/alibaba__skill-up.md: benchmark mode runs every case with the skill installed and removed and reports pass-rate uplift and time and token deltas, at twice the cost (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: the ablation script runs no bank, no rerank, masked experience field, masked mistakes field, and both masked, so each memory component is removed in turn (no results in the repo text)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD judges a prompt's structure by running it against a five-line version on the same input; cheaper signals are five runs of one input and output sameness across inputs (unmeasured)
+- sources/repos/dial481__locomo-audit.md: the audit argues a memory benchmark needs a full-context baseline with the same answer prompt, or prompt and answer-length effects are credited to the memory system (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Dynamic Cheatsheet; Reflexion's ablation added as a second instance
@@ -184,3 +185,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-17 f-b109: refined with the ExLabel ablation script, moved from verbal-reflection-on-failure (verifier b109, log 15516); statement unchanged
 - 2026-11-17 b116: fork-builder-for-every-condition (technique) attached from the assure-harness repo note; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; signed-off statement unchanged
+- 2026-11-17 b121: Implementations line from the locomo-audit repo study; statement unchanged

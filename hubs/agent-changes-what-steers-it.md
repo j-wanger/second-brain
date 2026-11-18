@@ -16,6 +16,7 @@ When an agent can change state that later steers it (memory, files, its own sche
 - review-instruction-file-edits
 - selective-repair
 - snapshot-before-destructive-action
+- turn-end-is-not-work-end
 - write-provenance-gate
 
 ## Also relevant

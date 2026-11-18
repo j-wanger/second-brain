@@ -9,6 +9,8 @@ Write a generative process for the data under an assumed effect, sample many dat
 
 ## Sources
 - notes/items/arxiv-org-abs-2010-06595.md: Card et al., Section 2 and Appendix B; compute_power() draws 2x2 tables and runs McNemar, about 25 lines
+- sources/repos/dallascard__NLP-power-analysis.md: accuracy.ipynb builds a 2x2 joint-correctness table from baseline accuracy, delta and agreement, draws multinomial test sets and runs McNemar on each
 
 ## History
 - 2026-11-16 b7: created from With Little Power Comes Great Responsibility
+- 2026-11-17 b121: Sources line from the NLP power-analysis repo

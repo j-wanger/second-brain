@@ -59,6 +59,8 @@ Implementations
 - sources/repos/anthropics__skills.md: MCP tool names carry a service prefix against collisions with other servers, and errors are reported inside the result with a suggested next step (unmeasured)
 - sources/repos/badlogic__pi-skills.md: each tool is a small CLI script with a SKILL.md whose short description is written for the agent, not a resident tool server; the same folder works in several harnesses (unmeasured)
 - sources/repos/anthropics__skills.md: prompt-audit.md: the most common tool-description failure is under-description; write a man-page contract (what, when, when not, parameters, caveats) and move steering and worked examples to skills (unmeasured)
+- sources/repos/dagger__container-use.md: tool results tell the agent to warn the user that uncommitted host changes are excluded, not to switch environments without permission, and that background processes ignore later file changes (unmeasured)
+- sources/repos/dagger__container-use.md: in single-session mode tools drop the environment-id argument, and a second create fails with an error naming the open and allow_replace options (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -115,3 +117,5 @@ Implementations
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 b115: refined with the pi-skills repo study; statement unchanged
 - 2026-11-17 f-b114: anthropics/skills man-page contract line moved here from five-pattern-tool-descriptions (verifier b114, log 16074); statement unchanged
+- 2026-11-17 b121: two Implementations lines from the container-use repo study; statement unchanged
+- 2026-11-17 b121: (second line) single-session environment and its error text

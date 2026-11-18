@@ -96,6 +96,7 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - sources/repos/china-qijizhifeng__agentic-harness-engineering.md: AHE's editor prompt says a failure class that persists 2+ iterations after fixes at one level, such as prompt rules, should be rolled back and re-fixed at another, such as middleware or a tool (unmeasured)
 - sources/repos/clash-sh__clash.md: clash runs its conflict check as a pre-edit hook, and only where a runtime lacks hooks gives it as a rules-file instruction to run before editing; the README prefers the hook since nothing must be remembered (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: after a lone click, type, key, scroll or wait call, the computer-use loop appends a reminder to batch actions; no firing cap shown (unmeasured)
+- sources/repos/dequelabs__axe-core.md: the agent context file states the most often rejected review mistake as a hard rule and points to mined review feedback, held in the prompt only (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-15 b3: created from TellOnce as the general case of pre-action-checklist (both find advice as stored text weak and advice applied at the point of action strong)
@@ -306,3 +307,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-17 b118: refined with the AHE repo study; statement unchanged
 - 2026-11-17 b118: refined with the clash repo study; statement unchanged
 - 2026-11-17 f-b113: claude-quickstarts batch-tool reminder moved here from event-driven-capped-reminders (verifier b113, log 16005); statement unchanged
+- 2026-11-17 b121: Implementations line from the axe-core repo study; statement unchanged

@@ -1,0 +1,19 @@
+---
+name: A turn's end is not the end of the agent's work
+aliases: [turn over not session over, pending wakeups]
+kind: principle
+parent: null
+hubs:
+  - {hub: agent-changes-what-steers-it, role: primary}
+relations:
+  - {to: notify-owner-only-when-needed-or-ended, type: overlaps, why: "shared: a finished turn does not mean finished work, so 'done' waits for pending work; differs: that one picks which events reach the owner, this one keeps the session alive"}
+---
+An agent's turn can end while work it started is still pending, such as a scheduled wakeup or a background task. A runner that closes the session at turn end kills that work silently; check pending work before closing.
+
+## Implementations
+- sources/repos/cyrusagents__cyrus.md: the runner keeps the agent's input open after a turn while the stop hook reports pending wakeups or background tasks
+- sources/repos/daaain__claude-code-log.md: in one agent CLI a background sub-agent's spawn returns a stub at once, and its final answer arrives later as an injected notification message (documented from transcripts, unmeasured)
+
+## History
+- 2026-11-17 b121: created from the Cyrus repo study
+- 2026-11-17 b121: Implementations line from the claude-code-log repo study; statement unchanged
