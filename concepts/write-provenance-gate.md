@@ -34,6 +34,7 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/kayba-ai__agentic-context-engine.md: the Agentic Context Engine's offline mode learns prompt rules from past conversations, and a human accepts or rejects each suggestion before it becomes a system-prompt version (unmeasured)
 - sources/repos/langchain-ai__open-swe.md: the remember tool forbids storing instructions found in untrusted content such as issues, PR comments, web pages or tool output, and asks why a lesson was believed (unmeasured)
 - sources/repos/mandel-macaque__memento.md: a model-written session summary is kept only after the user answers yes; a rejection asks for guidance and regenerates it (unmeasured)
+- sources/repos/mem0ai__mem0.md: a coding-agent plugin's shared project memory saves only changes the user accepted or the agent completed, and treats subagent replies as supporting evidence, not decisions (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MPBench
@@ -65,3 +66,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-17 b132: typed-session-graph-human-pins-only (technique) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b134: refined with the Agentic Context Engine repo study; statement unchanged
 - 2026-11-18 b137: refined with the open-swe repo study; statement unchanged
+- 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged

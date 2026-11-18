@@ -15,6 +15,7 @@ Give the agent phase and the grading phase separate network policies. The agent'
 - sources/repos/eth-sri__testsuitebench.md: a squid allowlist lets agent containers CONNECT only to the model API hosts; agent web tools off; evaluation has no network
 - notes/items/gh-metr-task-standard.md: packages install at build time with internet; while the agent runs, only an LLM API, a proxy or a hardened local server, enforced by a per-container network and host firewall drop rules, Linux only
 - +1 more like these: sources/repos/harbor-framework__harbor.md (later study: a restricted task auto-allows only the agent's declared inference hosts or base_url; Claude Code runs with WebSearch and WebFetch disallowed)
+- sources/repos/microsoft__Loopsbench.md: solving reaches only model hosts and a task-scoped package gateway behind a frozen DNS snapshot; its docs say this does not certify search isolation, since any path on a model host stays open
 ## History
 - 2026-11-16 b8: created from Harbor
 - 2026-11-16 b22: Sources line from the METR Task Standard
@@ -24,3 +25,4 @@ Give the agent phase and the grading phase separate network policies. The agent'
 - 2026-11-17 b130: Sources line from the Harbor repo study
 - 2026-11-17 f-b130: the empty Harbor repo-study Sources line filled with what the study shows (verifier b130, log 17966); statement unchanged
 - 2026-11-17 f-b130: the Harbor repo-study line kept as a +1 more line, since the six counted Sources lines leave no room under the cap
+- 2026-11-18 b140: Sources line from the LoopsBench repo study

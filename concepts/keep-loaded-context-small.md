@@ -94,6 +94,7 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - sources/repos/letta-ai__letta-code.md: core memory files are compiled into the system prompt, sized at 4 bytes per token, and at 30000 estimated tokens the agent is flagged for a context-repair skill (unmeasured)
 - sources/repos/letta-ai__letta-leaderboard.md: a file-navigation agent may hold at most 5 open files with a 12000-character view window each, all closed at start (unmeasured)
 - bound: sources/repos/mdalexandre__claude-code-lean-agents.md: a lean agent knows only what its brief says, so a vague brief gives a worse result than it would to an agent that loaded the rules file (unmeasured)
+- sources/repos/mem0ai__mem0.md: since a skill's entry file loads in full each time it fires, it stays under 500 lines and the rest moves to references read on demand; one skill went from 620 to 220 lines (unmeasured)
 
 ## History
 - 2026-11-15 s1: created as the unstated shared idea of small-always-loaded-layer and bounded-recent-memory (their overlaps relation named it: "what is loaded every turn stays small because of context cost")
@@ -311,3 +312,4 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 f-b131: humanlayer__12-factor-agents line removed (verifier b131, log 18135): the log itself says the store already holds the same factor-3 claim from the same repository; one design is now on the idea twice
 - 2026-11-18 f-b131: humanlayer__advanced-context-engineering-for-coding-agents line removed (verifier b131, log 18144): the log says the instance is already held from the earlier note; one claim is now on the idea twice
 - 2026-11-18 f-fix-b131: screenshot-byte-cap-palette-first detached and dropped; its byte cap saves bandwidth and disk, not context (verifier b129 log 17922, via verifier fix-b131); statement unchanged
+- 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
