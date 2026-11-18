@@ -123,6 +123,7 @@ for (let r = 0; r < rounds.length; r++) {
   const fixDone = fixLane ? await fixLane : null
   const toMerge = [...done, ...(fixDone ? [fixDone] : [])]
   const failedLanes = R.map(b => b.id).filter(id => !done.includes(id))
+  if (fixLane && !fixDone) failedLanes.push(fixName)  // a fix lane that could not commit was silently skipped in r-b139
 
   const mg = await clerk(ROOT, [`${PY} merge ${toMerge.join(' ')}`], `merge ${R[0].id}..`)
   const mj = jsonLines(mg && mg.output).find(x => x.merged) || null
