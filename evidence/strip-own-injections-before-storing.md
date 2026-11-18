@@ -1,0 +1,13 @@
+---
+name: Strip the memory's own injected blocks before storing a capture
+kind: technique
+attached_to:
+  - {to: dedupe-memory-at-write, as: technique}
+---
+Before storing captured prompts and tool input or output, strip the memory system's own injected context blocks, harness wrappers and user-marked private spans, so memory never re-ingests memory; remove a tag only when a real closing tag exists.
+
+## Sources
+- sources/repos/thedotmack__claude-mem.md: src/utils/tag-stripping.ts; an unclosed tag in ordinary prose is left alone (unmeasured)
+
+## History
+- 2026-11-18 b159: created from the claude-mem repo study

@@ -8,6 +8,8 @@ Before passing a model's failure explanation to the repair step, strip any code 
 
 ## Sources
 - notes/items/arxiv-org-abs-2306-09896.md: explain.py clean_explanation()
+- sources/repos/theoxo__self-repair.md: OAIModel.py; the feedback model's system prompt says it will not generate any code, so another model can give the repairer feedback (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Is Self-Repair a Silver Bullet
+- 2026-11-18 b159: Sources line from the self-repair repo study; statement unchanged

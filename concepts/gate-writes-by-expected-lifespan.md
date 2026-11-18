@@ -28,6 +28,7 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - sources/repos/mandel-macaque__memento.md: the session-summary skill drops dead-end attempts and personal data and keeps only context useful for understanding the code and its decisions (unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: the shared memory file is written only at archive time, entry by entry with the user's approval, under one test: does it hold for the next feature? (unmeasured)
 - sources/repos/oraios__serena.md: the memory maintenance prompt admits only stable, non-obvious project conventions that avoid costly rediscovery, and rules out quick-read facts, generic knowledge, one-off task notes and volatile details (unmeasured)
+- sources/repos/thedotmack__claude-mem.md: the mode-authoring guide requires at least one skip rule per recording mode, since a mode that records everything quickly becomes noise (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from PerMemBench as a child of note-is-a-bet (the bet made at write time rather than settled by outcomes)
@@ -49,3 +50,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-18 b138: Implementations line from the Letta Code repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 f-b147: refined with the Serena repo study's memory write rule (verifier b147 missed item); statement unchanged
+- 2026-11-18 b159: Implementations line from the claude-mem repo study; statement unchanged

@@ -101,6 +101,7 @@ Whoever judges whether work is right, including whether it is done, should not b
 - sources/repos/simple-agent-lab__RSIHub.md: an agent-evolution framework lets each method pick selection, analysis and mutation operators, but evaluation is never selectable and stays framework-owned (unmeasured)
 - sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: the verifier is never the author, the candidate SHAs are frozen, reviewers come from different model families, and blind QA writes scenarios from the spec before reading the diff (unmeasured)
 - sources/repos/stanford-iris-lab__meta-harness.md: the proposer agent is told it does not run benchmarks; it only writes candidate files, and the outer loop import-checks and scores each on validation (unmeasured)
+- sources/repos/tillmeier__claude-code-guardrails.md: with no independent reviewer backend the review command stops (exit 3, or 4 on backend failure) rather than let the author model review its own diff, which would read as an independent review (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from Reflexion
@@ -328,3 +329,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b155: refined with the RSIHub repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the code-quality repo study; statement unchanged
 - 2026-11-18 b157: refined with the Meta-Harness repo study; statement unchanged
+- 2026-11-18 b159: Implementations line from the claude-code-guardrails repo study; statement unchanged

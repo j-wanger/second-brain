@@ -76,6 +76,7 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - sources/repos/open-inspect__background-agents.md: a provider timeout, transport exception or lost response is an unknown outcome, and aborting locally does not establish remote cancellation, so the controller keeps its exclusion until a settle time (unmeasured)
 - sources/repos/rfa-rodrigo__SDD---Template.md: agent guidelines: after verification fails twice for different reasons, stop and report rather than keep patching, and never change the check to make it pass (unmeasured)
 - sources/repos/se2p__pynguin.md: a batched whole-module refinement request falls back to per-test requests only for tests missing, truncated or unparseable in the batch reply (unmeasured)
+- sources/repos/tiann__hapi.md: when a send or steer to a peer session is unconfirmed, the agent inspects the target session before retrying and never resends automatically (unmeasured)
 
 ## History
 - 2026-11-16 b7: created from the GitHub Actions concurrency docs and incident analysis; status-word-hides-cause, self-inflicted-retry-failures and superseded-tip-guard attached
@@ -218,3 +219,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 b147: two-retry-delays-by-exit-kind (technique) attached from the Symphony repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the Pynguin repo study; statement unchanged
+- 2026-11-18 b159: Implementations line from the HAPI repo study; statement unchanged

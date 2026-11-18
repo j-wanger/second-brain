@@ -8,6 +8,8 @@ Run the reviewer with read-only tools and without the caller's settings or hooks
 
 ## Sources
 - notes/items/gh-tillmeier-claude-code-guardrails.md: scripts/review-backend.sh and review-findings.schema.json; an empty result envelope counts as failed; unmeasured
+- sources/repos/tillmeier__claude-code-guardrails.md: repo study: a headless run with only Read, Grep and Glob, write and exec tools disallowed by name, no MCP, no saved session, schema-bound JSON
 
 ## History
 - 2026-11-16 b47: created from the claude-code-guardrails study
+- 2026-11-18 b159: Sources line from the claude-code-guardrails repo study; statement unchanged

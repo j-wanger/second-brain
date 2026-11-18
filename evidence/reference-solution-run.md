@@ -27,6 +27,7 @@ Run the task's reference solution through the same harness in place of a model, 
 - sources/repos/langchain-ai__skills-benchmarks.md: convert_task.py ships each task with an oracle solve.sh that drops the known-good artifact in place; the verifier writes a binary reward of 1 or 0
 - sources/repos/malusamayo__CRBugBench.md: repo study; solve.sh restates the known defect so every judge scores it detected; an upper bound, not a baseline
 - sources/repos/microsoft__Loopsbench.md: a contributed task is accepted only after static checks (acyclic requirement graph, provenance fields, gold-patch paths) and an oracle agent run of its gold patches in the same harness
+- sources/repos/thunlp__DebugBench.md: seed solutions are first run through the same online judge used for scoring, so each bug has an oracle known to pass
 
 ## History
 - 2026-11-16 b8: created from Harbor
@@ -53,3 +54,4 @@ Run the task's reference solution through the same harness in place of a model, 
 - 2026-11-17 b130: Sources line from the Terminal-Bench 2.0 repo study
 - 2026-11-18 b137: Sources line from the skills-benchmarks repo study
 - 2026-11-18 b140: Sources line from the LoopsBench repo study
+- 2026-11-18 b159: Sources line from the DebugBench repo study; statement unchanged

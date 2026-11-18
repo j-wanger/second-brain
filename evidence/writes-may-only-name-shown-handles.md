@@ -8,6 +8,8 @@ Give the distilling model a sheet of existing memory handles and let each operat
 
 ## Sources
 - notes/items/gh-tigerless-labs-agent-memory.md: core/reconcile.py; rejected ops get bounded repair rounds, then a pending queue
+- sources/repos/tigerless-labs__agent-memory.md: repo study: a handle is nameable for update or supersede only after the sheet or a tool result showed it, so steering can at most produce a new file (unmeasured)
 
 ## History
 - 2026-11-16 b61: created from tigerless-labs/agent-memory
+- 2026-11-18 b159: Sources line from the agent-memory repo study; statement unchanged
