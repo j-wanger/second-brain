@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/itsallcode__openfasttrace.md",
+ "in_scope": true,
+ "summary": "A repo study of OpenFastTrace, a requirement-tracing tool linking spec items to code and tests, which ships agent skills that use the trace as a machine check on agent-driven spec, design and code work.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Check agent changes with a deterministic requirement trace: CI runs a self-trace over specs, code and tests and fails the build on broken requirement-implementation-test links; the agent file tells agents to run it.",
+   "quote": "- Review all changes with `./oft-self-trace.sh` to ensure tracing completeness.",
+   "limits": null,
+   "candidates": [
+    "properties-from-acceptance-criteria",
+    "trace-criteria-by-code-markers",
+    "validate-report-before-return",
+    "last-test-run-before-claim"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Spec-first agent workflow with mandatory human checkpoints: requirements, then design, then a per-issue plan, then code, with forced stops for user review after requirements and after design (unmeasured).",
+   "quote": "- [ ] Stop and ask user for a review of the system requirements",
+   "limits": null,
+   "candidates": [
+    "agree-done-before-work",
+    "review-checks-correctness-not-need",
+    "stage-hooks-discover-and-validate",
+    "judge-returns-verdict-workflow-acts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When reverse-engineering specs from code, the agent labels confidence by agreement of evidence sources, records contradictions as open issues for the user instead of resolving them silently, and must not invent coverage (unmeasured).",
+   "quote": "The user guide is closest to product intent. If code and user guide disagree, prefer neither silently. Record the contradiction and ask the user to decide.",
+   "limits": null,
+   "candidates": [
+    "short-id-aliasing",
+    "unmeasured-cases-attributed-and-counted",
+    "recall-block-labelled-historical",
+    "proposal-schema-with-evidence-ids"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Scope verification to the current phase: traces run with an artifact-type whitelist so downstream gaps out of scope for that phase do not count as failures (unmeasured).",
+   "quote": "Run traces with the narrowest artifact scope for the current reverse-engineering phase. The `-a` switch is a whitelist of artifact types included in the scan.",
+   "limits": null,
+   "candidates": [
+    "branch-arms-from-frozen-draft",
+    "entity-level-merge",
+    "judge-run-by-scope-and-recount",
+    "grade-removal-incomplete-vs-invalid"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Contribution policy accepts AI-assisted code but refuses PRs submitted directly by agents; a real person must be responsible for submitted code (unmeasured).",
+   "quote": "We **do not accept** contributions submitted directly by AI agents. A real person must always be responsible for the submitted code.",
+   "limits": null,
+   "candidates": [
+    "human-authors-agent-commits",
+    "agent-failures-mostly-red-ci",
+    "approval-counts-as-oversight-only-when-tested",
+    "submit-rate-far-above-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep the check deterministic and outside the model: asking an LLM to trace requirements itself gives non-deterministic results; a deterministic tool acts as a safety harness and saves tokens (unmeasured).",
+   "quote": "Consider it a safety harness around handling requirements with AI.",
+   "limits": null,
+   "candidates": [
+    "compaction-as-observer-transcript",
+    "clear-old-tool-results",
+    "offload-large-results-to-file",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "No MCP server by design: a CLI with a well-defined interface plus agent skills suffices, since models already write the input format and read the reports (unmeasured).",
+   "quote": "Because it does not add any real benefit over the existing CLI and skills. LLMs have no problems writing OFT specification items or coverage markers. They can also read the reports just fine.",
+   "limits": null,
+   "candidates": [
+    "tool-interface-is-context",
+    "skills-served-as-server-resources",
+    "in-memory-tracker-drive",
+    "docstring-stub-for-test-designer"
+   ]
+  }
+ ],
+ "none_reason": null
+}

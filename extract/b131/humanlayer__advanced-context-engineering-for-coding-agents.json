@@ -1,0 +1,150 @@
+{
+ "source": "sources/repos/humanlayer__advanced-context-engineering-for-coding-agents.md",
+ "in_scope": true,
+ "summary": "Study note on HumanLayer essays about coding agents in large codebases: frequent intentional compaction, why lights-off software factories fail, and SlopCodeBench run write-ups.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Design the whole coding workflow around context management: compact deliberately into structured artifacts (research, plan, progress), keep context utilization around 40%-60%, and start fresh windows rather than letting a session fill.",
+   "quote": "Essentially, this means designing your ENTIRE WORKFLOW around context management, and keeping utilization in the 40%-60% range (depends on complexity of the problem ).",
+   "limits": null,
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "reset-with-structured-handoff",
+    "post-compaction-state-reinjection",
+    "orient-and-retest-before-new-work",
+    "persist-state-before-context-loss"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each agent turn is a stateless function of its context window, so optimize context for correctness, completeness, size and trajectory; worst failures in order: incorrect information, missing information, then noise.",
+   "quote": "That is, the contents of your context window are the ONLY lever you have to affect the quality of your output.",
+   "limits": null,
+   "candidates": [
+    "sample-one-noise-type-per-dialogue",
+    "workspace-held-missing-information",
+    "reason-needs-outcome-and-recurrence",
+    "size-code-map-to-window",
+    "cue-ladder"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Subagents are for context control, not role-play: use a fresh window to search and summarize so the parent never sees the search and read noise, and have the subagent return a compact result.",
+   "quote": "The most common/straightforward use case for subagents is to let you use a fresh context window to do finding/searching/summarizing that enables the parent agent to get straight to work",
+   "limits": null,
+   "candidates": [
+    "stateless-subagents",
+    "reminder-catalog-by-run-mode",
+    "compact-only-closed-history",
+    "harness-scoped-child-agent",
+    "subagent-fresh-history-last-message-back"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Put human review where errors multiply: a bad research line can cause thousands of bad code lines and a bad plan line hundreds, so reviewing research and plans gives more leverage than reviewing code.",
+   "quote": "When you review the research and the plans, you get more leverage than you do when you review the code.",
+   "limits": null,
+   "candidates": [
+    "review-checks-correctness-not-need",
+    "researched-plan-fixed-right-place",
+    "fix-plan-review-held-one-round",
+    "plan-time-design-review-fewer-rounds",
+    "plan-sanity-gate-polished-false-premises"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Coding RL rewards only passing tests, so nothing penalises eroding maintainability; more review agents raise the floor but cannot move the ceiling set by training, since maintainability has no fast oracle.",
+   "quote": "If the tests pass, we win, but there is **no penalty** for eroding codebase maintainability.",
+   "limits": null,
+   "candidates": [
+    "hindsight-oracle-suite",
+    "tests-pass-structure-fails",
+    "deterministic-risk-floor",
+    "prompt-prohibition-delays-hacking",
+    "human-oracle-wins-maintainability-index"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On full SlopCodeBench (36 problems, 196 checkpoints per setting), ten frontier campaigns had strict pass rates of 12.24-16.33% but core pass rates of 65.8-74.0%.",
+   "quote": "For comparison, the benchmark also reports a \"core pass rate\" which is less strict, which lands in the **65.8-74.0%** pass rate for these models.",
+   "limits": "One run per model and effort setting; stock prompt, seed 42; leader ahead by two checkpoints; costs are estimates.",
+   "candidates": [
+    "regression-breakage-sinks-strict-pass",
+    "erosion-rose-in-most-trajectories",
+    "pass-and-quality-moved-apart",
+    "anti-slop-prompt-shifted-level-not-slope",
+    "unit-tests-missed-tool-change-bug"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Higher reasoning effort did not reliably buy strict passes: XHigh vs Medium cost 4.22x for Opus 5.5 (28 to 25 strict), 2.11x for GPT-6 SOL (30 to 26), 2.91x for GPT-6 Astra (29 to 32).",
+   "quote": "It says **higher effort was not a reliable way to buy more strict passes in these runs**.",
+   "limits": "One campaign per setting, so run-to-run variation unknown; does not isolate effort as the cause; three complete pairs.",
+   "candidates": [
+    "effort-change-flipped-by-model",
+    "higher-effort-raised-first-try-perfect",
+    "pass-and-quality-moved-apart",
+    "effort-beat-addon-harnesses",
+    "review-peer-effort-tier-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Slop-rule presence did not track correctness: Opus XHigh had the lowest slop percentage (77.75%) yet fewer strict passes (25 vs 28) than Opus Medium (94.25%), on 28 matched problems.",
+   "quote": "Opus XHigh has the lowest slop percentage at **77.75%**, versus **94.25%** for Opus Medium.",
+   "limits": "28 of 36 problems; rules built from older agent PRs may miss newer patterns; author calls the rules a bit over-aggressive.",
+   "candidates": [
+    "pass-and-quality-moved-apart",
+    "effort-change-flipped-by-model",
+    "code-in-json-scored-lower",
+    "mean-up-all-trials-down",
+    "unstable-until-n-consecutive-passes"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 3-problem, 17-checkpoint subset with a fresh context per checkpoint, Opus 5 got 4 of 17 strict passes vs 1 of 17 for Opus 4.8 and Sonnet 5, writing 29,065 source lines (51% tests) against roughly 9,000 each.",
+   "quote": "as far as strict passes go, Opus 5 got four of them (24% pass rate)",
+   "limits": "3 problems picked by Claude, single run; text also states 23% for the same 4/17; not comparable with the full benchmark.",
+   "candidates": [
+    "self-edit-gain-mostly-faster-editing",
+    "regression-breakage-sinks-strict-pass",
+    "search-read-fewer-tokens-than-full-context",
+    "cheapest-run-passed-more",
+    "effort-change-flipped-by-model"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Measure maintainability by handoff: a strong model builds checkpoints 1..N and a weaker model attempts N+1, scoring the strong model by how easily another agent can change its code (proposed, not yet run).",
+   "quote": "the idea is to have a small dumb model try each checkpoint.",
+   "limits": null,
+   "candidates": [
+    "weak-model-handoff-oracle",
+    "evaluator-epochs-at-spaced-checkpoints",
+    "classify-attempt-and-reprompt",
+    "chained-tasks-dropped-pass-rate",
+    "raw-trace-helped-downshift"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Front-load alignment before agent coding: product review, architecture, then program shape (types, signatures, call stacks), then vertical slices reviewed 1-3 at a time; about 40% of tasks still one-shot (unmeasured).",
+   "quote": "we go a level down from architecture into the **shape of code**: the types, the method signatures, the program layout, and the call stacks.",
+   "limits": null,
+   "candidates": [
+    "design-sketch-then-slices",
+    "review-whole-change-after-slices",
+    "measure-import-graph-before-rules",
+    "gap-type-checklist-before-coding",
+    "extend-hunk-to-signature-from-header"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/huangd1999__AgentCoder.md",
+ "in_scope": true,
+ "summary": "Study note on AgentCoder research code, a programmer / test designer / test executor code-generation pipeline on HumanEval and MBPP with no results reported in the repo.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Sample 5 candidate programs and 10 independently generated test sets, run every candidate on every test set, keep the candidate passing most, and accept the task once 3 or more test sets pass.",
+   "quote": "if max_correct >= 3: # GPT-3.5-turbo-1106's test case accuracy is about 67%.",
+   "limits": null,
+   "candidates": [
+    "cross-vote-code-and-test-samples",
+    "ask-the-most-splitting-test",
+    "consensus-weighted-self-test-score",
+    "accept-rewrite-if-divergence-drops",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When generated tests are themselves unreliable, set the acceptance bar from the measured accuracy of the test generator instead of requiring every test to pass.",
+   "quote": "GPT-3.5-turbo-1106's test case accuracy is about 67%. So we choice 60% as the bar.",
+   "limits": null,
+   "candidates": [
+    "cross-vote-code-and-test-samples",
+    "report-unfiltered-pass",
+    "generated-test-agreement-raised-pass-at-1",
+    "generated-test-every-path-asserts",
+    "llm-tests-beat-random-generator-coverage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tests are written by a separate agent that sees only the specification, not the candidate code, so tests are not biased toward the implementation (unmeasured).",
+   "quote": "The test designer agent generates diverse and objective test cases independently, ensuring comprehensive testing of the generated code.",
+   "limits": null,
+   "candidates": [
+    "invariants-before-reading-code",
+    "checker-sees-intent-not-code",
+    "green-steps-or-the-agent-cheats",
+    "independent-implementation-and-exact-string-grep",
+    "selection-view-eligibility"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A documented executor-to-programmer error-feedback loop is absent in the shipped code: the loops only resample candidates, and the fix-bug path calls plain generation (unmeasured).",
+   "quote": "The test executor agent executes the generated test cases against the code and provides feedback to the programmer agent for iterative code refinement.",
+   "limits": null,
+   "candidates": [
+    "paper-repair-loop-code-votes",
+    "agentcoder-loop-rounds-added-points",
+    "script-test-executor",
+    "shared-cluster-bootstrap-draws",
+    "plant-a-fault-to-run-the-recovery-path"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The test-designer prompt asks for basic, edge and large-scale test categories, but the script loads an updated prompt that drops those category instructions (unmeasured).",
+   "quote": "These test cases should encompass Basic, Edge, and Large Scale scenarios to ensure the code's robustness, reliability, and scalability.",
+   "limits": null,
+   "candidates": [
+    "basic-edge-large-test-groups",
+    "assert-carries-reason-string",
+    "agents-md-category-subsets-flat",
+    "stale-file-win-varies-by-choice-kind",
+    "blind-tests-and-executor-both-needed"
+   ]
+  }
+ ]
+}

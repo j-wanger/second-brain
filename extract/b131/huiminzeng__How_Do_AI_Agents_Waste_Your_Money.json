@@ -1,0 +1,163 @@
+{
+ "source": "sources/repos/huiminzeng__How_Do_AI_Agents_Waste_Your_Money.md",
+ "in_scope": true,
+ "summary": "Study note on a framework that measures token waste in agent trajectories with a tracing cost proxy and an LLM judge that marks removable spans, converted to billed tokens and dollars.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Measure agent waste by minimalism: content is waste if it can be removed without losing useful work; report strict waste (restatement, duplicate fetches, padding) separately from detours that were reasonable exploration.",
+   "quote": "content is waste when it can be removed without eliminating useful work.",
+   "limits": null,
+   "candidates": [
+    "waste-varies-by-task-and-harness",
+    "judge-excused-retry-loops",
+    "exploration-share-as-context-measure",
+    "skipped-waste-saved-its-reasoning-too",
+    "model-controllers-near-fixed-restatement"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Span-marking waste judge: it quotes each removable stretch verbatim with a kind, up to 40 per stream; unmarked text is a literal claim of necessity; quotes that cannot be located count as fabrications and score nothing.",
+   "quote": "Whatever you do not mark is your claim that those characters were load-bearing,",
+   "limits": null,
+   "candidates": [
+    "fold-then-fuzzy-quote-check",
+    "verbatim-atom-recall-against-regex",
+    "delete-and-resume-shift-test",
+    "quote-bound-judgment",
+    "session-log-user-entries-mostly-injected"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact quote matching overstated judge fabrication: 2.12% of spans, rising 0.7% to 5.6% with trajectory length, but 84% was tidied punctuation or whitespace; the real rate was 0.18%. Fuzzy threshold 0.90: 100% sensitivity, 1.1% false accept.",
+   "quote": "read 2.12% of all spans and rose with trajectory length, 0.7% -> 5.6%, which",
+   "limits": "Measured on the 386 quotes exact matching rejected across 20 cells; controls n=2,437 and n=2,365.",
+   "candidates": [
+    "exact-match-overstates-fabrication",
+    "fold-then-fuzzy-quote-check",
+    "name-unverified-quotes-on-judge-retry",
+    "normalized-max-over-gold-scoring",
+    "judge-strategy-by-trajectory-length"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Clipping what a judge sees understates measured waste: render caps of 1,000 and 2,000 characters on visible and action streams understated waste by 0.2% to 9.3% of characters, so the caps were raised to 8000.",
+   "quote": "understated by 0.2% to 9.3% of characters depending on the agent, worst on",
+   "limits": "Four agents, three cells; reasoning cap of 8000 kept although not shown to bind.",
+   "candidates": [
+    "judge-sees-task-head-and-recent-window",
+    "prepare-screenshots-for-vision-judge",
+    "shared-rules-section-stable-order",
+    "prune-judge-missed-gate",
+    "judged-false-positives-often-real"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Find duplicate tool calls mechanically (same call, same normalised response) and hide them from the judge, so the judge's own duplicate-fetch marking can be scored for recall and precision against ground truth.",
+   "quote": "No model opinion is involved, so this is ground truth - and it is deliberately",
+   "limits": null,
+   "candidates": [
+    "reviewer-f1-hid-opposite-profiles",
+    "recall-ceiling-is-thoroughness",
+    "agent-review-precise-pipeline-broad",
+    "cot-monitor-recall",
+    "contextcov-headline-circular"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Exact duplicate tool fetches were rare on kimi-k3/tau2: 32 repeats in 29 of 656 trajectories, 27,611 characters re-entering context, 0.7% of 4,563 calls.",
+   "quote": "response): 32 repeats in 29 trajectories, 27,611 characters of identical response",
+   "limits": "One model (kimi-k3), one benchmark (tau2).",
+   "candidates": [
+    "verdict-cache-rarely-hit",
+    "stuck-loop-from-failed-repeats",
+    "local-defects-detect-structural-weak",
+    "tool-output-dominates-agent-tokens",
+    "input-tokens-dominate-agent-runs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A judge labelling reasoning state sees only what the model saw before reasoning; the prompt builder structurally never reads round number, benchmark, outgoing tool call or outcome, so labels cannot be primed by outcome.",
+   "quote": "emits a string, and it simply never reads `round`, the benchmark, or anything",
+   "limits": null,
+   "candidates": [
+    "filter-tools-before-untrusted-input",
+    "model-history-changed-only-where-content-enters",
+    "compact-clipped-edit-judge-input",
+    "submit-reminder-with-turn-budget",
+    "proposer-sees-train-scores-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show the judge the agent's standing instructions in full, never truncated, so whether text restates something already in context stays checkable; clip received tool text instead (1200 characters).",
+   "quote": "Shown in full, never truncated. A policy clipped in the middle makes \"is this",
+   "limits": null,
+   "candidates": [
+    "budget-grader-logs-flag-truncated",
+    "head-tail-clip-with-marker",
+    "probe-text-then-check-behaviour",
+    "nonce-on-judge-markers",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Returned thinking text is not always the reasoning chain: gemini-3.1-pro thought text had chars-per-billed-token P95/P5 of 4.1 vs 1.5 for its visible text; three identical calls returned 2080, 2960 and 2 characters.",
+   "quote": "gemini-3.1-pro returned thought parts of 2080, 2960 and **2** characters while billing",
+   "limits": "12 sampled calls for visible-text reconciliation; the specified labelling is not implemented yet.",
+   "candidates": [
+    "abort-on-repeated-stream-blocks",
+    "thinking-model-empty-at-reply-cap",
+    "thinking-can-eat-the-reply-cap",
+    "reasoning-gain-small-at-cost",
+    "one-thought-many-budgets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Kimi K3 reasons on fewer turns as a trajectory proceeds: the share of turns that think falls from 100% at round 1 to 8% by round 16; 59% of its tau2 turns carry no reasoning text vs 1% on swe_bench.",
+   "quote": "round-dependent: K3's share of turns that think at all falls monotonically from 100% at",
+   "limits": "One model (kimi-k3); four benchmarks, 2,139 trajectories; counts still rising at time of writing.",
+   "candidates": [
+    "tool-output-dominates-agent-tokens",
+    "early-turns-raised-route-auc",
+    "pruned-waste-kept-solve-rate",
+    "keep-own-reasoning-in-turn-history",
+    "sequential-defect-sample"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A judge must not label traces from its own model, to avoid self-preference (unmeasured); the repo's evaluate script nonetheless defaults the judge to the subject model.",
+   "quote": "**A judge must not label its own traces.** The traces are Kimi K3's; a K3 judge is",
+   "limits": null,
+   "candidates": [
+    "judges-favor-own-output",
+    "self-preference-tracks-quality",
+    "grader-self-test-on-original-repo",
+    "judge-per-dimension-with-insufficient-label",
+    "user-reactions-as-labels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Track agent cost by pointing the agent's client at a proxy and stamping a trace header on every call; read a process-wide base context from an env var because ContextVar scopes do not reach thread-pool workers.",
+   "quote": "run id, task id) on every outgoing call, point the agent's client at the proxy, and",
+   "limits": null,
+   "candidates": [
+    "reads-parallel-then-writes-in-order",
+    "model-call-bridge-logs-every-call",
+    "extension-placement-sets-its-reach",
+    "tools-declare-read-write-footprint",
+    "extend-hunk-to-signature-from-header"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/humanlayer__humanlayer.md",
+ "in_scope": true,
+ "summary": "Study note on HumanLayer's monorepo: a daemon and UI that run and steer coding agents through research-plan-implement, plus the repo's own agent hooks, skills and small LLM helpers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A pre-tool hook rejects test, typecheck or lint commands piped into head/tail/grep, telling the agent to run them unfiltered and grep the harness's spooled output file instead of re-running with different filters.",
+   "quote": "That way you never have to re-run the same long-running test command with different text filtering chains",
+   "limits": null,
+   "candidates": [
+    "block-filtering-of-check-output",
+    "deny-unredirected-noisy-output",
+    "tell-agent-checks-run-automatically",
+    "truncate-with-next-step",
+    "flag-masked-exit-status"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap repo check scripts in a silent runner that prints one line on success and the full output only on failure, so routine agent checks cost almost no context.",
+   "quote": "silent wrapper and swallow output unless something fails, so they will NOT blow up your context.",
+   "limits": null,
+   "candidates": [
+    "one-line-on-success-full-on-failure",
+    "cadence-guard-ends-most-firings",
+    "trim-check-output-to-errors",
+    "cheap-worker-orchestrator-scored-lower",
+    "turn-limit-wrap-up-then-abort"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stop hook runs build, quality and typecheck when the agent tries to finish and blocks with the output if any fail; during an in-progress merge it instead tells the agent to keep resolving the merge.",
+   "quote": "Typecheck and quality checks are failing due to an ongoing merge. Please continue working on the merge conflict with the user before worrying about typecheck and quality.",
+   "limits": null,
+   "candidates": [
+    "verify-at-stop-before-pr",
+    "stop-hook-gate-with-release",
+    "hooks-leave-no-background-holder",
+    "block-stop-once-by-host-flag",
+    "computed-goal-predicate-in-stop-hook"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine recurring user steering from team conversations into one-to-two-sentence standing instructions with a small model, excluding ones semantically covered by released or dismissed ones, and reject output citing unknown message IDs.",
+   "quote": "Only propose a shard when the conversation evidence shows recurring or clearly reusable steering, ideally repeated across sessions or users.",
+   "limits": null,
+   "candidates": [
+    "rule-registry-reappended-after-summary",
+    "capped-hypotheses-cite-finding-ids",
+    "log-all-and-mine-for-repeats",
+    "carry-findings-by-stable-id",
+    "regex-kept-details-llm-dropped"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject mined standing instructions as one stable system-prompt block on fresh launches only; resumed and forked sessions never query or inject them, and a failed fetch launches without them.",
+   "quote": "continuation never queries or injects shards",
+   "limits": null,
+   "candidates": [
+    "standing-change-note-on-resume",
+    "stream-task-edits-into-running-session",
+    "standing-context-outside-history-or-rerendered",
+    "weight-loops-over-one-off-failures",
+    "text-tool-calls-for-non-native-models"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Auto-advance workflow phases: when a session becomes ready for input, a transition table checks an enabled flag, the session's phase label, completion (artifact type or an LLM-extracted next-step prompt) and a dedup label before launching the next session.",
+   "quote": "Fires as a fire-and-forget after session transitions to ready_for_input.",
+   "limits": null,
+   "candidates": [
+    "fresh-session-from-gathered-file",
+    "stage-hooks-discover-and-validate",
+    "optimizer-maps-agent-before-edit",
+    "split-run-cost-into-phases",
+    "done-versus-accepted-phases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A post-tool hook on skill invocation injects workflow-specific routing context telling the agent which skill to suggest next, depending on the task's workflow type and worktree timing.",
+   "quote": "When you finish the implementation plan, suggest /rpi:implement-plan as the next step.",
+   "limits": null,
+   "candidates": [
+    "post-compaction-state-reinjection",
+    "inject-newest-violation-after-tool-call",
+    "skills-uninvoked-despite-prompt",
+    "skill-invocation-46-to-99-percent",
+    "commit-hook-fails-with-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope research subagents by tool list and role: the file locator gets search tools but no file read, and research prompts forbid critique or suggestions so agents only document what exists.",
+   "quote": "ONLY describe what exists, how it works, and how components interact",
+   "limits": null,
+   "candidates": [
+    "agents-favour-read-and-keyword-search",
+    "dont-prescribe-the-investigation",
+    "reminder-catalog-by-run-mode",
+    "defer-tool-definitions-to-search",
+    "eval-agent-critiques-tools"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Keep research blind to the task: research questions must not leak the intended change, and the research agent may not read the ticket, so findings describe the codebase rather than what the ticket wants (unmeasured).",
+   "quote": "research must stay objective about the current codebase, not be influenced by what a ticket wants to build.",
+   "limits": null,
+   "candidates": [
+    "research-blind-to-the-task",
+    "gather-facts-blind-to-the-goal",
+    "edit-hook-names-coupled-docs",
+    "keep-only-separable-constraints",
+    "pull-status-not-pushed-nudges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wrap model calls in middleware that retries the primary model on an exponential schedule (250ms base, factor 2, up to 3 retries), then falls back to a secondary model on the same schedule before failing.",
+   "quote": "Default backoff schedule - 250ms ** 2, 3x - 250ms, 500ms, 1000ms",
+   "limits": null,
+   "candidates": [
+    "repair-request-before-each-call",
+    "retry-transient-statuses-only",
+    "rename-aside-to-same-volume-sibling",
+    "compact-and-retry-on-overflow-error",
+    "show-only-the-failing-case"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "In shared multi-person sessions, wrap each person's turn in attributed message blocks and, while collaboration is live, add a system-prompt contract that these are instructions and the later one wins on conflict; test attribution offline.",
+   "quote": "When blocks in one turn conflict, follow the later one and say which person's instruction you followed.",
+   "limits": null,
+   "candidates": [
+    "tag-untrusted-context-as-data",
+    "stable-prefix-first-for-caching",
+    "rolling-cache-breakpoint",
+    "in-task-tools-beat-offline-search",
+    "concurrent-agents-conflict-through-reads"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent instruction files scope each rule in a conditional block naming the situation it applies to (unmeasured).",
+   "quote": "<important if=\"you are fixing a previous commit or doing a quick follow on\">",
+   "limits": null,
+   "candidates": [
+    "block-message-names-next-action",
+    "match-instruction-form-to-failure",
+    "flag-unrequested-changes",
+    "instruction-file-under-read-limit",
+    "direct-order-scope-in-object"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Implement a plan phase by phase: a short prompt sends one phase to an implementer subagent that stops after automated verification, the orchestrator re-runs checks, and a human verifies manually before the next phase (unmeasured).",
+   "quote": "IMPORTANT - keep your prompt short, do not duplicate details that are already in the plan, because the implementer agent will read the plan.",
+   "limits": null,
+   "candidates": [
+    "stop-on-plan-mismatch",
+    "stage-hooks-discover-and-validate",
+    "judge-returns-verdict-workflow-acts",
+    "supervised-optimizer-session",
+    "deliver-before-the-human-acts"
+   ]
+  }
+ ]
+}

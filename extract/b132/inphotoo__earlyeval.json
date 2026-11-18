@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/inphotoo__earlyeval.md",
+ "in_scope": true,
+ "summary": "earlyeval: research code that cuts agent-benchmark cost by stopping each run once its pass/fail outcome is predictable from the trajectory prefix, using calibrated LightGBM success and failure heads.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An agent's final outcome is often evident from intermediate behavior long before the run ends, so evaluation cost can be cut within each task, complementary to using fewer tasks.",
+   "quote": "An agent's final outcome is often evident from its intermediate behavior long",
+   "limits": null,
+   "candidates": [
+    "count-feedback-rounds",
+    "offline-validation-on-fresh-trees",
+    "must-and-must-not-verifiers",
+    "learned-allocator-cut-evaluations",
+    "trajectory-skills-raised-score"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Dual-head safe-stop rule: after a minimum step, stop when calibrated success or failure probability crosses its threshold for k consecutive prefixes; if both fire, the larger margin wins; defaults 0.95/0.95, k=1.",
+   "quote": "The consecutive gate avoids stopping on a single probability spike.",
+   "limits": null,
+   "candidates": [
+    "dual-head-outcome-halt",
+    "steering-note-rearms-below-threshold",
+    "rewrite-one-heuristic-per-failure",
+    "bug-policy-hysteresis-and-reopen",
+    "behavior-features-carry-outcome-signal"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Train the predictor on every prefix of each trajectory labeled with the final outcome, weighting each prefix 1/T so long runs do not dominate; features include stall signals like repeated identical actions.",
+   "quote": "frame[\"sample_weight\"] = (1.0 / denom).astype(np.float32)",
+   "limits": null,
+   "candidates": [
+    "weight-prefixes-by-run-length",
+    "behavior-features-carry-outcome-signal",
+    "log-stall-counts-per-run",
+    "shared-advantage-across-compaction-segments",
+    "outcome-labelled-stop-monitor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "At threshold 0.95 on SWE-bench Verified, early stopping cut 26.0% of steps, 32.7% input and 28.7% output tokens with 1.1 pp resolve-rate deviation; token savings exceed step savings because the expensive tail is cut.",
+   "quote": "early stopping truncates the long,",
+   "limits": "Leave-one-agent-out; 500 tasks/16 agents, one scaffold; seed 42; adds ~1-2 pp systematic deviation; not for headline scores or new benchmarks without prior runs.",
+   "candidates": [
+    "outcome-prediction-cut-eval-steps",
+    "byte-savings-not-dollar-savings",
+    "asking-recovered-most-of-full-issue",
+    "harness-releases-raise-tokens-not-resolve",
+    "edit-site-only-access-cut-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Leaderboard ranking survives early stopping: Spearman rho 0.991 on SWE-bench Verified and 0.959 to 0.994 elsewhere, though exact rank was kept only 59% to 81% of the time.",
+   "quote": "| SWE-bench Verified | 16 | **0.991** | 81% | −26.0% |",
+   "limits": "Leave-one-agent-out; single seed; reference-free benchmarks rank with the failure head alone.",
+   "candidates": [
+    "outcome-prediction-cut-eval-steps",
+    "minimal-agent-trails-on-swe-bench",
+    "passing-patches-kept-code-to-delete",
+    "leaderboard-top-cannot-be-ordered",
+    "grader-fixes-kept-the-ranking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stopping threshold is a monotone cost/fidelity knob: 0.75 cuts 63.4% steps and 81.5% input tokens at 4.1 pp deviation; 0.97 cuts 16.6% steps at 0.6 pp.",
+   "quote": "| 0.97 | 93.5% | 98.3% | −16.6% | −22.0% | −18.0% | 0.6 pp |",
+   "limits": "SWE-bench Verified only, 16 agents, single scaffold.",
+   "candidates": [
+    "small-judge-saved-half-the-steps",
+    "normalize-per-task-deviation",
+    "verbatim-residue-cut-summary-loss",
+    "calibrate-token-estimates-on-gated-content",
+    "read-cost-times-carry-turns"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failure is more predictable than success without reference solutions: failure head 89-99% precision everywhere, success head 88-94% only on SWE-bench Verified; the two heads almost never fire on one run.",
+   "quote": "the failure head stays strong everywhere",
+   "limits": "Success-head numbers on reference-free benchmarks not given.",
+   "candidates": [
+    "behavior-features-carry-outcome-signal",
+    "higher-effort-longer-not-better",
+    "dual-head-outcome-halt",
+    "no-new-fail-to-fail",
+    "benchmark-graders-faulty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Behavioral features drive early-stop coverage: removing them drops coverage from 34.8% to 23.4%, removing gold-reference features only to 32.1%, so the method works without gold solutions.",
+   "quote": "| w/o Behavioral | 23.4% | 94.7% | −16.4% | 0.8 pp |",
+   "limits": "SWE-bench Verified, threshold 0.95, one feature family removed at a time.",
+   "candidates": [
+    "behavior-features-carry-outcome-signal",
+    "benchmark-graders-faulty",
+    "drop-items-reference-tests-miss",
+    "decouple-tests-from-reference",
+    "first-test-saturates-line-coverage"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cheap LightGBM model beat neural and LLM judges as step-level outcome predictor: 34.8% coverage at 95.0% accuracy vs a fine-tuned Qwen LoRA judge at 18.7% and 90.7%.",
+   "quote": "| Local LLM judge (Qwen LoRA) | 18.7% | 90.7% | −17.9% | 0.8 pp |",
+   "limits": "SWE-bench Verified, identical protocol at threshold 0.95; TF-IDF model looks safe only because it rarely intervenes.",
+   "candidates": [
+    "trained-monitor-chance-within-task",
+    "small-judge-saved-half-the-steps",
+    "judge-distilled-from-execution-labels",
+    "fine-tuned-small-localizer-near-frontier",
+    "convert-agent-calls-to-small-models"
+   ]
+  }
+ ],
+ "none_reason": null
+}

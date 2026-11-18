@@ -1,0 +1,224 @@
+{
+ "source": "sources/repos/ironbee-ai__code-review-benchmarks.md",
+ "in_scope": true,
+ "summary": "A repo study of a harness benchmarking raw LLMs as single-call PR reviewers on 50 PRs with 173 golden comments, scored by a cross-family three-judge panel, with all replies and costs published.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Raising reasoning effort to the highest level raised review recall significantly for 13 of 18 models but cut precision significantly for 11, mostly by producing more findings; cost rose x1.1 to x3.5.",
+   "quote": "highest vs low: cost x1.1 to x3.5; time x1.1 to x18.1",
+   "limits": "50 PRs, three passes pooled; paired bootstrap over PRs (4,000 draws); LLM judges; PRs public so possibly in training data; one prompt for all models.",
+   "candidates": [
+    "higher-effort-raised-first-try-perfect",
+    "review-ensemble-gain-raised-volume",
+    "effort-raised-suite-strength-log-linear",
+    "find-missed-round-traded-noise-for-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "More review findings per PR trade precision for recall: configurations under 3.5 findings averaged precision 49.7 and recall 43.1; over 6.5 findings, precision 27.9 and recall 70.0.",
+   "quote": "findings > 6.5: 12 configurations, mean precision 27.9, mean recall 70.0:",
+   "limits": "52 configurations on 50 PRs; precision is a lower bound because the golden list does not hold every real issue.",
+   "candidates": [
+    "judge-families-lean-opposite-ways",
+    "review-filter-traded-recall",
+    "review-recall-by-bug-class",
+    "matched-only-precision-ignores-volume"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A single raw-model call at low effort (F2 64.4, $0.142/PR) ranked above all 21 commercial review tools judged by the same panel (best tool F2 62.2), though both sit in the same tie group.",
+   "quote": "1 | Sonnet 5.5 low | raw model | 46.0 | 71.5 | 56.0 | 64.4",
+   "limits": "Tools judged once from published findings, models three passes; same tie group so order not significant; authors build a competing product.",
+   "candidates": [
+    "raw-reviewer-effort-flat-score",
+    "retrieve-tools-by-task-text",
+    "metadata-only-file-grouping",
+    "reviewer-model-critical-recall-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Across three identical passes a code-review configuration's F2 moved by a median 2.6 points and at most 7.5; re-judging the same reviews moved F2 by 0 to 1.6 points.",
+   "quote": "- **Run it more than once.** Across three passes with nothing changed, a configuration's F2 moved by a median of 2.6",
+   "limits": "52 configurations, 3 passes; re-judging check covers 3 configurations; 50 PRs.",
+   "candidates": [
+    "review-benchmark-rerun-noise",
+    "harness-moved-pass-rate-8-points",
+    "single-run-cells-flip-both-ways",
+    "monitor-scores-noisy-between-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Prompt effect is model-specific: a neutral review prompt vs the task-tuned one changed F2 by -4.3, -4.5, -0.4 and +6.4 on the four best configurations.",
+   "quote": "Opus 5.5 default: neutral 68.2; pass 1 62.6 (neutral +5.7 [+0.9,+10.6]);",
+   "limits": "Neutral prompt run once on four configurations chosen from the first pass; paired bootstrap over PRs, 4,000 draws.",
+   "candidates": [
+    "retained-proposals-task-specific",
+    "best-of-32-configs-shrank-on-reseed",
+    "union-of-cells-covers-more-bugs",
+    "forced-skills-rarely-move-pass-rate"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Review models are complementary: the union of 19 models found nearly all 158 core goldens, and the three cheapest configurations together beat the best single configuration.",
+   "quote": "complementarity (19 models at their best level, 158 core goldens, averaged over repeats): union 151.33333333333334, found by all in every repeat 14, by none in every repeat 4",
+   "limits": "Recall only (precision of the union not reported); averaged over 3 repeats; 50 PRs.",
+   "candidates": [
+    "union-of-cells-covers-more-bugs",
+    "three-model-union-solved-more",
+    "review-tools-union-beats-best",
+    "test-writers-union-beats-best"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A cross-family LLM judge panel agreed closely (Fleiss' kappa median 0.94, lowest 0.85) and matched the benchmark's own judge within one F2 point on three tools.",
+   "quote": "kappa median 0.94, lowest 0.85",
+   "limits": "Calibration on 3 tools; agreement between LLM judges is not ground truth; a false-positive audit of 48 findings shows precision is a lower bound.",
+   "candidates": [
+    "question-match-judge-agreed-with-humans",
+    "multi-family-jury-agreed",
+    "review-comment-judge-with-hunk-agreed-high",
+    "cross-family-judge-panel"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Draw the judge panel from outside the contestant's model family and take a 2-of-3 majority vote; findings the judges split on count neither way.",
+   "quote": "\"\"\"The first `per_candidate` judges whose family is not the contestant's, in pool order.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "cross-family-judge-panel",
+    "strict-majority-split-is-ambiguous",
+    "shuffle-and-vote-selector",
+    "findings-only-scoring-understated-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Put a local proxy between eval steps and judge APIs that repairs judge replies without changing verdicts: take the last JSON object after prose, and retype string \"false\"/\"0.9\" values.",
+   "quote": "obj = last_json_object(content or \"\")",
+   "limits": null,
+   "candidates": [
+    "parse-ladder-keyed-object",
+    "verdict-consistency-checks",
+    "json-mode-skipped-reasoning",
+    "agent-caller-gets-json-diagnostics"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Re-ask unparseable model replies up to 2 times; a finished reply with broken JSON keeps every complete finding, but a reply cut at the output cap counts as an empty review.",
+   "quote": "- **Replies break.** 121 of the 7,980 reviews needed a second call because the reply was not the JSON asked for.",
+   "limits": null,
+   "candidates": [
+    "thinking-model-empty-at-reply-cap",
+    "json-format-reask-rare",
+    "tool-failure-streak-escalation",
+    "continue-cut-reply-with-delivered-tail"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget PR context in the prompt: files over 60000 chars shown as diff only, full contents capped at 500000 chars admitting smallest files first, patches over 40000 chars cut with a marker.",
+   "quote": "files_chars_budget: 500000    # total characters of full file contents per prompt; the largest files drop to patch-only first",
+   "limits": null,
+   "candidates": [
+    "fewest-cut-first-for-shared-budget",
+    "per-file-context-budgets",
+    "head-tail-cut-test-log",
+    "list-what-was-cut"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make eval runs resumable keyed on provenance: a stored run is redone when its prompt hash, parameters or provider pin differ, so stale runs are never mixed into results.",
+   "quote": "\"\"\"A run is made again when forced, when it has no reply, or when it was made with another prompt, other",
+   "limits": null,
+   "candidates": [
+    "eval-record-keyed-by-prompt-and-pin",
+    "content-hash-eval-cache",
+    "cache-paid-calls-by-input-hash",
+    "cache-keyed-by-executable-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pin the serving provider with fallbacks off for eval runs, because the same open model behaved differently across hosts (one mapped low to high; others emitted 30,000 to 42,000 output tokens).",
+   "quote": "- **Pin the provider.** The same open model behaves differently on different hosts. DeepSeek V4 Pro on one host cut",
+   "limits": null,
+   "candidates": [
+    "plausible-patches-diverge",
+    "input-tokens-dominate-agent-runs",
+    "eval-record-keyed-by-prompt-and-pin",
+    "truncated-curator-voided-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A pipeline step silently fell back to \"no duplicates\" for hundreds of reviews during judge-call failure storms with nothing in its exit status; repaired groups changed no scores.",
+   "quote": "review, records \"no duplicates\" and moves on. Twice, judge calls failed in bulk (a credit refusal storm, an upstream",
+   "limits": "Two incidents; the detection check is described in docs, not located in the code read.",
+   "candidates": [
+    "jobs-in-equals-jobs-out",
+    "metadata-only-file-grouping",
+    "severity-judge-near-random",
+    "stop-gate-on-unrun-flow-or-weakened-asserts"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Some models cannot stop thinking: one spent its whole 65,536-token budget on every real PR tried, and one review looped to 538 findings, 359 with the same title; use hard output caps and time limits.",
+   "quote": "- **Models loop.** One review wrote 538 findings, 359 with the same title. Expect outliers that stress every later",
+   "limits": "Anecdotal observations from the runs; number of PRs tried not stated.",
+   "candidates": [
+    "thinking-can-eat-the-reply-cap",
+    "hard-cap-by-default",
+    "task-hardness-by-spent-budget",
+    "agents-cannot-predict-own-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token counts are not comparable across vendors: Claude's tokenizer counts the same prompt as about 1.6 times as many tokens as GPT's.",
+   "quote": "- **Tokens are not tokens.** Claude's tokenizer counts the same prompt as about 1.6 times as many tokens as GPT's.",
+   "limits": "Models and versions not named.",
+   "candidates": [
+    "read-output-tokens-per-line",
+    "swarm-bug-yield-per-token",
+    "token-total-floor-invariant",
+    "closed-models-small-length-penalty"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report LLM-benchmark results as statistical tie groups from a paired bootstrap over tasks (passes of a task kept together), not as ranks, because runs and judges both add noise.",
+   "quote": "A configuration stays in its group unless the group's leader is better in at least 97.5% of draws; inside a group, the",
+   "limits": null,
+   "candidates": [
+    "review-benchmark-rerun-noise",
+    "clustered-standard-errors",
+    "same-task-peer-ratio",
+    "stratified-bootstrap-over-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Audit what each eval pipeline step silently drops or defaults on failure, and verify completeness (a verdict from every judge on every item) after each pass.",
+   "quote": "longer. One review with 538 findings needed 36 minutes of the slowest judge; the lanes allow 90. `crbench check`",
+   "limits": null,
+   "candidates": [
+    "defaulting-judge-passed-baselines",
+    "memory-step-transition-audit",
+    "jobs-in-equals-jobs-out",
+    "every-item-answered-check"
+   ]
+  }
+ ],
+ "none_reason": null
+}

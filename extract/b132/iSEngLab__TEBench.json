@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/iSEngLab__TEBench.md",
+ "in_scope": true,
+ "summary": "TEBench: a benchmark and harness evaluating coding agents on project-level test evolution (find and update broken, stale or missing tests after a production-code change).",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On test identification after a code change, seven agent configurations cluster within a 3.7-point F1 band (45.7 to 49.4%); backbone variation contributes about 3.6 F1 points, framework variation only about 1.2.",
+   "quote": "with backbone variation contributing ≈ 3.6 F1 points and framework variation only ≈ 1.2 points",
+   "limits": "314 task instances from 10 Java projects (Defects4J); results quoted from the paper; runs per configuration not stated.",
+   "candidates": [
+    "test-questions-raised-pass-at-1",
+    "agents-left-far-breaking-tests",
+    "naive-raw-rag-first-in-six-of-seven",
+    "multi-agent-gain-ends-at-capability",
+    "within-task-quality-and-cost-variation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stale tests (still passing after the change, so no execution-failure signal) are hardest: average F1 about 35.8%; all configurations over-predict, recall exceeding precision by a mean 13.7 points.",
+   "quote": "stale tests still pass on the updated code, so no execution-failure signal is available, and configurations must rely on proactive semantic reasoning",
+   "limits": "314-task setup; runs per configuration not stated.",
+   "candidates": [
+    "prefix-monitor-confirms-not-foresees",
+    "agents-miss-stale-tests",
+    "average-normalized-change",
+    "one-hop-static-reach-test-baseline",
+    "regressions-cap-long-runs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents produce executable updated tests easily (87.7 to 99.2%), but executability exceeds similarity to developer-intended modifications by 33.7 to 48.9 points; composite update scores 63.6 to 72.3%.",
+   "quote": "producing executable tests is far easier than producing tests that align with developer intent",
+   "limits": "Modification similarity is token-level Jaccard against one developer ground truth, a reference rather than an absolute oracle; runs not stated.",
+   "candidates": [
+    "router-memory-from-local-checks",
+    "agents-skip-test-cleanup",
+    "redundant-test-deletion-lost-coverage",
+    "incremental-index-work-bounded-by-new-content",
+    "intent-statements-matched-pr-titles"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build agent tasks from real commits by splitting each diff into source and test parts: the agent sees the source-only state and the developer's full commit becomes ground truth.",
+   "quote": "only production-code changes applied; test files are left unchanged. This is the state the coding agent sees",
+   "limits": null,
+   "candidates": [
+    "ground-truth-from-human-confirmed-bugs",
+    "handoff-as-historical-notes",
+    "clarify-benchmark-by-deletion",
+    "full-suite-once-on-merge-commit",
+    "commit-memory-ablation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Use one prompt shared across all agent frameworks, not varied by task type, with explicit forbidden edits and stop conditions including no actionable new signal versus the previous verification run.",
+   "quote": "A new verification run shows no actionable new signal compared with the previous run.",
+   "limits": null,
+   "candidates": [
+    "model-outweighs-framework",
+    "suffix-cache-reuse-after-edit",
+    "mast-failure-mode-shares",
+    "user-reactions-as-labels",
+    "shared-advantage-across-compaction-segments"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each evaluation task headless in its own worktree with permissions skipped, streamed JSON logs, a 1800 s timeout, changed files read back via git status; parallel models get separate worktree copies.",
+   "quote": "Create an isolated copy of a worktree for a specific model run.",
+   "limits": null,
+   "candidates": [
+    "headless-agent-per-unit-resume-by-skip",
+    "chained-diffs-name-modifying-check",
+    "agent-per-working-copy",
+    "route-tool-output-by-content-type",
+    "guarded-writes-to-shared-git-store"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate the update score on full executability: score 0 unless all tests pass, then weight 0.6 coverage overlap plus 0.4 modification similarity (the README documents a different formula with 0.5 partial credit).",
+   "quote": "if scores['executability'] < 1.0:",
+   "limits": "Code and README formulas disagree.",
+   "candidates": [
+    "partial-credit-sign-test",
+    "full-partial-no-resolution",
+    "coupling-by-trigger-tests",
+    "exact-success-hidden-by-mean",
+    "freeze-full-chunks-reembed-tail"
+   ]
+  }
+ ],
+ "none_reason": null
+}

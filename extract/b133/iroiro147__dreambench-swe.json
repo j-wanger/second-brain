@@ -1,0 +1,104 @@
+{
+ "source": "sources/repos/iroiro147__dreambench-swe.md",
+ "in_scope": true,
+ "summary": "A repo study of DreamBench-SWE, a preregistered benchmark for memory hygiene in multi-session coding agents (use a memory when it applies, suppress it when stale or out of scope), with a reference typed-memory system and baselines.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 60 traps x 3 seeds, S3 pass@1 was 0.117 with no memory, 0.494 with verbatim event memory and 0.528 with a typed+raw hybrid; hybrid vs verbatim was not significant (Holm p 1).",
+   "quote": "| DF hybrid | 95/180 = 0.528 |",
+   "limits": "60 traps, 3 seeds (180 S3 cells per condition), one benchmark family on three fixture repos; baselines are synthetic harness substitutes; stratum validity failed overall (C9 stratum: no-memory B0 passed 12/12); system reported only as a reference probe.",
+   "candidates": [
+    "verbatim-memory-matched-typed-pipeline",
+    "failure-memory-arms-on-retry",
+    "reviewer-gets-owner-verbatim-turns",
+    "distilled-lessons-below-no-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A typed memory consolidation pipeline cost 348,639 tokens per successful task against 7,509 for verbatim memory (46.4x); raw-only memory cost 0.9x verbatim at near-equal success.",
+   "quote": "Key: DF-raw-only is Pareto-competitive with B5 (0.9x cost, 0.712 vs 0.727 success). The typed",
+   "limits": "Earlier confirmatory fold (22 traps, n=66 S3 cells), not the v2 fold; tokens summed across result directories; in v2 the USD cost-per-success ratio DF-hybrid/B5 is 0.970, so token and dollar views disagree.",
+   "candidates": [
+    "verbatim-memory-matched-typed-pipeline",
+    "raw-flat-distilled-collapsed",
+    "forced-consolidation-scored-lower",
+    "token-log-near-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hosted Mem0 scored 6/66 = 0.091 (b=46, c=0 vs hybrid): retrieval found the memory, but LLM fact extraction rewrote an exact token (ASCII hyphen to U+2011), so recalled values were byte-wrong.",
+   "quote": "+exact non-inferable token.  For example, it rewrites the ASCII hyphen (U+002D) in the",
+   "limits": "Supplemental comparison outside the preregistered Holm family; pinned hosted-Mem0 configuration only; in v2, B5-MEM0 (0.117) equals no memory (B0, 0.117).",
+   "candidates": [
+    "ground-dates-record-old-and-new",
+    "narrow-fuzzer-passed-wrong-kernels",
+    "entity-merge-without-model",
+    "retrieval-width-decides-composition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Treating each seed as independent overstated significance: a comparison with pooled Holm p 0.000246167182922 became Holm p 0.1953125 after trap-majority collapse, and only 1 of 3 seeds was significant alone.",
+   "quote": "it is not significant after complete 3-seed trap-majority collapse (Holm p=0.1953125; raw collapse p=0.0390625).",
+   "limits": "22 trap clusters, 3 seeds, earlier confirmatory fold; one cell missing for DF.",
+   "candidates": [
+    "count-per-task-when-seeds-share-noise",
+    "sign-flip-over-items",
+    "seed-zero-merge-wins-shrank",
+    "failure-memory-arms-on-retry"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory retrieval gate: apply hard vetoes first (inactive, expired, scope conflict, active superseder, risk or staleness at or above 0.95, ungrounded provenance), then a weighted score threshold, then a read-token budget.",
+   "quote": "if q.require_provenance and not memory.provenance.is_grounded():",
+   "limits": null,
+   "candidates": [
+    "retrieval-gate-named-rejections",
+    "filter-eligibility-then-rank-by-product",
+    "deterministic-risk-floor",
+    "stamp-last-reverified-not-edited"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Construct-validity check for memory benchmarks: fail a trap if any single injected memory event contains the decisive answer literal, so verbatim recall alone cannot pass a non-recall trap.",
+   "quote": "- No single injected event covers all `required_fact_ids` for non-C1 traps.",
+   "limits": null,
+   "candidates": [
+    "verbatim-memory-matched-typed-pipeline",
+    "log-decisive-turn-before-routing",
+    "grader-verdict-tripwire",
+    "verbatim-atom-recall-against-regex"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark preregistration freezes traps before results and refuses to retune traps so a strong baseline fails; a baseline passing is an outcome, not an authoring defect (unmeasured).",
+   "quote": "rule: no new v2 trap may be authored after looking at any v2 performance result.",
+   "limits": null,
+   "candidates": [
+    "grader-mutation-outcome-classes",
+    "frozen-outcome-predictions",
+    "outcome-classifier-beat-exit-code",
+    "unresolved-scored-as-penalty"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping the hygiene judge model to glm-latest overturned the earlier hygiene verdict on the same stored records (132 judge calls): the best-or-tied verdict did not survive.",
+   "quote": "- 4/5 independent-family best-or-tied verdict survives: `false`",
+   "limits": "Same stored records rescored, no agent rerun, pass@1 untouched; family verdicts not_computable; 66 records per condition, B5 vs DF-HYBRID only.",
+   "candidates": [
+    "best-retriever-depends-on-budget",
+    "judge-distilled-from-execution-labels",
+    "ask-gate-halved-judge-calls",
+    "judge-returns-verdict-workflow-acts"
+   ]
+  }
+ ],
+ "none_reason": null
+}

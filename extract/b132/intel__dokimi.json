@@ -1,0 +1,307 @@
+{
+ "source": "sources/repos/intel__dokimi.md",
+ "in_scope": true,
+ "summary": "dokimi: an A/B evaluation framework for agent context (skills, AGENTS.md, docs, MCP) with paired with/without runs and a novelty analysis, plus a research register of measured context effects.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Most of a skill's content is already known to a frontier model under lenient grading (0.700, n=573), but under strict grading 0.382 is still missing with the skill loaded; exact values and qualifiers are what skills supply.",
+   "quote": "Qualifiers and exact values are what these skills are for.",
+   "limits": "One corpus of 33 skills; prototype run, not a regression baseline; LLM judge agreement 0.664 six-way, 0.852 binary; no human gold.",
+   "candidates": [
+    "cross-pointer-with-content",
+    "skill-loaded-steps-not-followed",
+    "long-policy-compliance-low",
+    "judge-only-rubric-skills",
+    "skill-load-rate-falls-with-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Same-length off-topic placebo text dropped grok-4.6 from 0.352 to 0.104 and claude-haiku-4-5 from 0.340 to 0.130; strong models ignored it, so a context gain must beat a length-matched placebo.",
+   "quote": "irrelevant context actively",
+   "limits": "Five models, same 33-skill corpus and LLM judge.",
+   "candidates": [
+    "off-topic-text-hurts",
+    "length-matched-placebo-text",
+    "attention-matched-reminder-arm",
+    "repo-injection-rates-small-coders",
+    "placebo-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A plausible wrong value planted in a skill was repeated 94% of the time and one 64x off 85%; only 3 of 93 adoptions flagged the conflict; only values with an independent anchor resisted.",
+   "quote": "A plausible wrong value is repeated 94% of the time.",
+   "limits": "20 atoms, 8 artifacts, 3 models; numeric values only; Wilson intervals narrower than clustered ones would be.",
+   "candidates": [
+    "experience-copying",
+    "plausible-patches-diverge",
+    "infra-deaths-scored-as-zero",
+    "flagged-patches-mostly-uncertain",
+    "lesson-reach-needs-independent-cases"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "State a decision value in agent guidance together with an independently checkable correlate, because models defer almost completely to loaded values and rarely flag conflicts.",
+   "quote": "state a decision value together with an independently checkable correlate.",
+   "limits": null,
+   "candidates": [
+    "witness-replay-acceptance",
+    "rederive-flags-at-read",
+    "loaded-rule-value-peaks-then-falls",
+    "false-success-common-when-agent-alone-writes-state",
+    "memory-fit-for-use"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Loading the artifact made models worse at resisting a false premise: pooled 45 worse, 14 better, 103 unchanged, sign p 7e-05, all five models the same direction.",
+   "quote": "loaded into context is a lever on confidence, so content correctness must be gated before content",
+   "limits": "No single model significant; pooled p assumes independence that does not hold; LLM judge.",
+   "candidates": [
+    "long-improved-prompt-made-agent-worse",
+    "pooled-controls-inflate-abstention",
+    "exact-sign-flip-no-worse-test",
+    "perplexity-unlinked-to-code-health",
+    "skill-validation-step-helped-every-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 714 constructed pairs, embedding and lexical matchers had 0.00 contradiction recall (cannot tell restates from reverses); direct LLM judging scored macro-F1 0.953, a hybrid 0.848 at 25.6% of LLM calls.",
+   "quote": "Embedding and lexical matchers cannot distinguish *restates* from *reverses*.",
+   "limits": "Constructed pairs; construction-blind agreement 0.961.",
+   "candidates": [
+    "llm-query-expansion-cut-recall",
+    "repo-level-bm25-vs-embedders",
+    "agentic-hybrid-skill-search",
+    "agent-review-precise-pipeline-broad",
+    "credit-calls-not-episodes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Retention oracle cascade: lexical overlap decides confident ends, the ambiguous band escalates to an LLM, no adjudicator resolves to absent, and failed calls are never cached.",
+   "quote": "so a transient error does not become a cached verdict that",
+   "limits": "Code differs from the evidence doc's described retrieval-NLI-LLM pipeline.",
+   "candidates": [
+    "cascade-replay-assumes-perfect-verifier",
+    "retention-over-lifespan",
+    "verdict-from-severity-counts-with-round-cap",
+    "skill-judge-failed-own-format",
+    "grading-cascade"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Knowledge-aware span selection beat LLMLingua-2 at equal tokens on protected atoms (negations, gates, thresholds): +0.115 lenient and +0.199 strict, 8 of 8 cells; token-level compressors drop not.",
+   "quote": "A token-level compressor drops `not` for one token's saving and keeps",
+   "limits": "Effective n is four artifacts; retention only, not behavioral; scored by the study's own oracle.",
+   "candidates": [
+    "token-level-compression-raised-steps",
+    "tuned-single-agent-beat-scaling-per-token",
+    "alphabetic-redaction-tokens",
+    "boundary-contract-cut-extra-edits",
+    "compare-within-one-judge-paired"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A progressive-disclosure SKILL.md made grok-4.6 defer instead of answer on 6 of 8 tasks, scoring 0.047 versus 0.537 with no skill.",
+   "quote": "teaches the model to postpone answering; with no skill at all the same model scored 0.537.",
+   "limits": "One skill, one model, 8 tasks; under-powered.",
+   "candidates": [
+    "inline-skills-under-token-cap",
+    "scalar-feedback-hurts-transfer",
+    "before-after-none-skill-eval",
+    "root-file-with-open-triggers",
+    "same-model-companion-no-effect"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Naming format/check commands plus one AGENTS.md line raised CI format-check passes from 5/16 to 12/16 (p = 0.016); a pinned formatter on PATH without naming it reached only 7/16.",
+   "quote": "CI format check passed: `off` 5/16, `fmtenv` 7/16, `tools` 12/16.",
+   "limits": "16 cells per arm, one model, one Claude Code version; small samples; on newer models hidden-test effects did not improve.",
+   "candidates": [
+    "containment-check-with-isabsolute",
+    "hook-install-doctor",
+    "variable-without-flag-invented-flag",
+    "removed-line-left-agents-guessing",
+    "paired-replay-every-pair-wins"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A navigation tool alone was called in 2 of 24 runs; with a guidance line it was called 13 of 24 and cut Sonnet cost per run from $0.136 to $0.074 while F1 rose to 0.968.",
+   "quote": "The tool was called in 2 and 1 of 24 `tool` runs, and in 13 and 16 of 24 `tool+guidance` runs (Haiku, Sonnet).",
+   "limits": "24 cells per arm, one repository; elsewhere the tool was called 0 of 12 and 0 of 20 even with guidance.",
+   "candidates": [
+    "all-checkpoints-passed-erosion-varied",
+    "stop-monitor-failed-across-model-family",
+    "self-tooling-hurt-weak-models",
+    "tool-descriptions-on-demand-cut-tokens",
+    "large-read-gate-cut-cost-above-floor"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A conditional pointer (Before X, read Y) was followed 10/12 vs 3/12 for bare index lines; prohibitions gave 0/48 violations but reached the preferred target only 28/48 vs 48/48 for a positive instruction.",
+   "quote": "Conditional 'Before X, read Y' 10/12 vs bare/descriptive 3/12 (Haiku)",
+   "limits": "Synthetic fixtures, Haiku/Sonnet; real-repo transfer untested; confidence med.",
+   "candidates": [
+    "instruction-file-edit-rules",
+    "policy-file-rarely-opened",
+    "step-zero-prompt-followed-3-of-3",
+    "compactor-keeps-negations",
+    "prompt-prohibition-delays-hacking"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Under deferred MCP tool loading, near-duplicate tools were chosen correctly 1/40 since descriptions are not seen at selection; flat loading got 56/56 at +9k-22k tokens per call, so the distinction must be in the name.",
+   "quote": "Descriptions are not seen at selection time.",
+   "limits": "Local run, setup sparsely described; confidence med.",
+   "candidates": [
+    "defer-tool-definitions-to-search",
+    "tool-deferral-cut-tokens-lost-asking",
+    "test-tool-descriptions-name-when",
+    "tool-folder-per-group",
+    "consolidate-tools-by-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Pruning reads beat compaction: compaction cut only ~7% of tokens (107,547 to 99,842) at 5/6 accuracy while pruning peaked at 9.6k/5.8k tokens with 6/6; 150k irrelevant history kept accuracy but cost 16-31x.",
+   "quote": "prune ~10-20x cheaper than compaction at equal accuracy.",
+   "limits": "421 runs, n=3-5 per cell, directional; experiment inconclusive; confidence low.",
+   "candidates": [
+    "compaction-cut-tokens-no-loss",
+    "summarizers-differ-in-dropping-incidentals",
+    "history-rewrite-breaks-cache-savings",
+    "optimized-compression-kept-accuracy",
+    "memory-ingest-cost-vs-raw-index"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "For weaker models the skill effect was all invocation: done right 11/11 when invoked, 0/25 when not; a trigger-heavy description raised invocation 2/12 to 7/12 (p=0.087) and a Stop hook removed the dependency.",
+   "quote": "When invoked done right 11/11, not invoked 0/25",
+   "limits": "Haiku/Sonnet; p=0.087 not significant; confidence med.",
+   "candidates": [
+    "other-host-ignored-no-implicit-flag",
+    "skill-listing-from-frontmatter-each-turn",
+    "skills-uninvoked-despite-prompt",
+    "skill-wording-little-effect",
+    "replay-what-the-edit-can-reach"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Harness-reported success was 100% in every arm and carried no information; after a transient failure 0/24 final answers mentioned it; grade outcome and process separately.",
+   "quote": "Grade outcome and process separately; tool-call grain must split shell commands.",
+   "limits": "96 runs, one procedure task; confidence med.",
+   "candidates": [
+    "behavior-features-carry-outcome-signal",
+    "same-information-reflection-arm",
+    "regenerate-to-grade-process",
+    "isolate-the-retry",
+    "false-done-claims-all-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rewriting agent guidance with a writing-for-agents skill shrank it and dropped facts (57% kept in one case); a lint-only gate kept 93-100% of facts.",
+   "quote": "Skill rewrite shrank text and dropped facts (57% kept in one case); lint-only gate kept 93-100% of facts.",
+   "limits": "72 runs, local.",
+   "candidates": [
+    "shared-memory-table-lost-facts",
+    "summarizers-differ-in-dropping-incidentals",
+    "gate-beat-guidance-and-prose",
+    "test-breaks-without-its-target",
+    "gate-writes-by-expected-lifespan"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Tool-selection share between equivalent tools moved +0.3 to +0.45 with assertive wording and +0.1 to +0.25 with a longer description, so a selection rate measured on one wording says little about the next.",
+   "quote": "A selection rate measured on",
+   "limits": "Models measured so far; models, groups and reps not stated.",
+   "candidates": [
+    "description-dimensions-raised-selection",
+    "random-tool-names-isolate-description",
+    "tool-success-rate-in-description",
+    "ground-descriptions-in-tool-source",
+    "same-agent-runs-plateau-spread"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge noise sets a floor: two graders differ +7.7pp strict and -11.6pp lenient, delta-of-deltas 0.149 (95% CI [0.106, 0.194]), so no difference below 0.15 is quoted.",
+   "quote": "Measured delta-of-deltas across graders is 0.149,",
+   "limits": "n=25 dual-graded probes; adopted as a quoting band, not a gate floor.",
+   "candidates": [
+    "paired-se-gate-on-validation",
+    "large-read-gate-cut-cost-above-floor",
+    "compare-within-one-judge-paired",
+    "selective-traversal-fixed-most-flakes",
+    "always-pass-grader-trained-as-well"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refuse, before any paid call, a judge model that is the same model or alias family as the answering model, unless explicitly overridden.",
+   "quote": "the model that produced it inflates the score.",
+   "limits": null,
+   "candidates": [
+    "cache-paid-calls-by-input-hash",
+    "independence-enforced-before-spawn",
+    "assert-served-model",
+    "view-before-patch-guard",
+    "grading-cascade"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Red-team the grader before a run: score each question against a canary that must pass and planted-wrong, empty and hedging answers that must fail; any violation blocks, unmeasured questions make the run inconclusive.",
+   "quote": "any violation blocks the run.",
+   "limits": null,
+   "candidates": [
+    "known-green-known-red-harness-check",
+    "run-diff-flags-dropped-questions",
+    "execution-validated-task",
+    "known-wrong-answers-calibrate-judge",
+    "stonewalling-simulated-user"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count repeated tool calls (same name and input on the same thread) as wasted context, clearing the record after any mutating tool and not counting retries of failed calls.",
+   "quote": "seen.clear()  # the workspace may differ now, on every thread",
+   "limits": null,
+   "candidates": [
+    "hash-tool-surface-per-run",
+    "sidecar-fingerprint-stop-after-three",
+    "identical-call-loop-asks-user",
+    "loop-detector-read-wrong-argument-field",
+    "context-cost-loop-warnings"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure loaded guidance's per-call cost by diffing the first-call prompt with guidance against a free run in an empty workspace with no inherited CLAUDE.md files above it.",
+   "quote": "is what the guidance costs on every call",
+   "limits": null,
+   "candidates": [
+    "first-call-context-ledger-row",
+    "large-loaded-file-cost-more-than-rules",
+    "loading-probe-tokens",
+    "injected-context-missed-subagents",
+    "score-attack-stages-apart"
+   ]
+  }
+ ],
+ "none_reason": null
+}

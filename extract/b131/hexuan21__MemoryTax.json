@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/hexuan21__MemoryTax.md",
+ "in_scope": true,
+ "summary": "Study note on the Memory Tax evaluation repo, which compares 11 agent memory systems against naive RAG over raw history on three long-term memory benchmarks and three backbones.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 11 memory systems, 3 benchmarks and 3 backbones, 90 of 99 memory results fell below naive RAG over raw history chunks.",
+   "quote": "Across 11 representative memory systems, 3 benchmarks and 3 backbones, we find many dedicated memory systems",
+   "limits": "Subsets of each benchmark (LongMemEval-s 500 questions, PersonaMem-v2 934 questions, MINT-Eval 1,557 questions); single LLM judge (Qwen3.6-27B); harness code not yet released.",
+   "candidates": [
+    "memory-papers-skip-raw-baseline",
+    "naive-raw-rag-first-in-six-of-seven",
+    "memory-systems-differ-in-coverage",
+    "raw-rag-beat-memory-systems",
+    "memory-ingest-cost-vs-raw-index"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge a memory system per question against naive RAG on the same questions: questions only memory answers are benefit, questions only RAG answers are tax; net value is benefit minus tax.",
+   "quote": "We match each memory system against naive RAG (1 round) on the same questions.",
+   "limits": null,
+   "candidates": [
+    "benefit-and-tax-per-query",
+    "verbatim-rag-matches-memory-systems",
+    "memory-strategy-ranking-flips-by-model",
+    "rubric-per-question-type",
+    "generous-judge-passed-vague-answers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieving from raw history alongside memory and reranking both jointly cut memory tax on LongMemEval-s (Qwen3.6): SimpleMem 73.6 to 82.8 accuracy (tax 12.0 to 5.2), MemoryOS 73.4 to 76.4, Mem-T 75.0 to 80.0.",
+   "quote": "we retrieve from the raw history alongside memory and rerank both jointly",
+   "limits": "Qwen3.6-27B only; three systems; LongMemEval-s and PersonaMem-v2 only; presented as a proof of concept.",
+   "candidates": [
+    "raw-value-summary-key",
+    "raw-rag-beat-memory-systems",
+    "benefit-and-tax-per-query",
+    "memory-papers-skip-raw-baseline",
+    "memory-ingest-cost-vs-raw-index"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory construction always deviates from raw history and some deviations hurt later queries; since they cannot be removed entirely, keep a lightweight path back to the source so harmful deviations are recoverable.",
+   "quote": "a more practical goal is to make them <b>recoverable</b> through a lightweight path back to the source.",
+   "limits": null,
+   "candidates": [
+    "judged-harm-rate-always-zero",
+    "write-back-queries-and-evidence",
+    "one-writer-per-source-read-only-queries",
+    "read-time-belief-strength",
+    "memory-construction-lost-facts"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Memory tax has three sources: lossy construction drops or distorts evidence (faithfulness), memory buries evidence deeper for retrieval (accessibility), and swapping the answering model hurts memory more than RAG (robustness).",
+   "quote": "Memory operations such as compression and rewriting may drop or distort evidence before retrieval begins, and such loss cannot be recovered later.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "memory-papers-skip-raw-baseline",
+    "retrieval-hit-overstated-answers",
+    "write-back-queries-and-evidence",
+    "reading-notes-raised-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Long-term memory benchmarks leave little headroom over simple retrieval: an IDF-keyword matcher using the two rarest query words passes 50% on some, and RAG-Hybrid reaches about 70%.",
+   "quote": "an IDF-keyword matcher passes 50% on some, and RAG-Hybrid reaches about 70%.",
+   "limits": "Qwen3.6-27B; holds on some benchmarks, not all; exact per-benchmark numbers only in a figure.",
+   "candidates": [
+    "keyword-baseline-over-half",
+    "llm-query-expansion-cut-recall",
+    "rerank-helped-short-hurt-long-queries",
+    "hybrid-stack-latency",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep the judge out of scoring where possible: fix one judge model across backbones at temperature 0, score multiple-choice answers by exact letter match, and send only unparsable replies to the judge, which accepts one committed option only.",
+   "quote": "The judge model is fixed across backbones (Qwen3.6-27B, temperature 0, reasoning",
+   "limits": null,
+   "candidates": [
+    "normalized-max-over-gold-scoring",
+    "grep-retrieval-beat-indexed-retrieval",
+    "closed-choice-needs-escape-option",
+    "deterministic-copy-task-scoring",
+    "open-output-over-multiple-choice"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Ahead-of-time memory must process everything for unknown queries and grows expensive; just-in-time memory moves cost to query time; a middle path predicts demand from past access patterns to spend construction effort selectively.",
+   "quote": "To cover a broader range of possible queries, AoT systems may need to process more information in more elaborate ways, making it increasingly expensive.",
+   "limits": null,
+   "candidates": [
+    "memory-build-time-apart",
+    "one-writer-per-source-read-only-queries",
+    "write-back-queries-and-evidence",
+    "expand-memory-keys-and-queries",
+    "fixed-cohort-rules-out-mix-shift"
+   ]
+  }
+ ]
+}

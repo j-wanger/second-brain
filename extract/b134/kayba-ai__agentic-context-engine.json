@@ -1,0 +1,359 @@
+{
+ "source": "sources/repos/kayba-ai__agentic-context-engine.md",
+ "in_scope": true,
+ "summary": "Repo study of an Agentic Context Engineering implementation where a Reflector analyses execution traces and a SkillManager agent curates a persistent Skillbook of strategies injected into the agent prompt.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two-tier compaction on context overflow: first replace all but the 3 most recent tool results with a placeholder; only if nothing was cleared, LLM-summarize (at most 3 rounds) and continue with an instruction not to repeat work.",
+   "quote": "placeholder: str = \"[cleared — use tools to re-inspect if needed]\",",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "cheap-trims-before-summary",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "staged-elision-cheapest",
+    "clearing-before-summary-beat-summary-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate token budget from context pressure: exhausting the 500_000-token or 50-request budget ends the run with a fallback output, while hitting the context window triggers compaction instead.",
+   "quote": "max_tokens: int = 500_000",
+   "limits": null,
+   "candidates": [
+    "harness-gain-vanished-wide-window",
+    "truncation-zeroed-before-compaction",
+    "compaction-reminder-from-usage-record",
+    "fresh-session-from-gathered-file",
+    "budget-exhaustion-blamed-by-scope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Recursive sub-agent sessions get their own sandbox and a budget of max(10_000, remaining tokens x 0.5); at max depth 2 the recurse tool is not registered, so the agent must analyse directly.",
+   "quote": "| `max_depth` | `2` | Max recursion depth. At max depth, `recurse` tool is not registered. |",
+   "limits": null,
+   "candidates": [
+    "spawn-depth-cap-in-control-plane",
+    "plan-only-subagent-tools",
+    "summarize-head-keep-half-budget-tail",
+    "state-budget-standing-each-cycle",
+    "truncate-old-output-with-rerun-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A trace-analysing agent works by writing Python against the trace in a persistent sandbox; code errors return as a retry, and a validator rejects a final answer until code has run at least once.",
+   "quote": "\"Use execute_code first, then provide your final answer.\"",
+   "limits": "not a security sandbox; relies on trusting the LLM not to generate malicious code",
+   "candidates": [
+    "check-generated-code-shape-before-run",
+    "final-context-only-from-read-files",
+    "validate-report-before-return",
+    "debug-from-runtime-facts",
+    "deterministic-mutant-acceptance"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Attribute learned strategies by injection rather than citation: record every strategy rendered into the prompt and bump its use count; citation scanning was dropped as fragile and biased because agents forget to cite.",
+   "quote": "**Injection is ground truth; citation dropped.**",
+   "limits": null,
+   "candidates": [
+    "unused-helper-reverted",
+    "standing-change-note-on-resume",
+    "cited-memory-raised-merge-rate",
+    "weekly-credit-taught-inaction",
+    "compaction-strategy-sets-violation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The memory curator is an agent with atomic add, update, remove and tag tools plus read-only search on the live store, replacing a one-shot plan-then-apply that could not inspect the store or dedupe before adding.",
+   "quote": "**SkillManager mutates directly; Reflector is analysis-only.**",
+   "limits": null,
+   "candidates": [
+    "rewrite-memory-ops-to-append",
+    "send-before-recording-delivery",
+    "agentic-card-search-beat-one-shot-rag",
+    "requirement-coverage-patch-audit",
+    "memory-index-retrieve-read"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Strategy search fuses BM25 and embedding rankings by reciprocal rank fusion with k=60, adds 0.25 per matching keyword, and returns the top 5.",
+   "quote": "RRF_K = 60",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "fused-semantic-and-structural-ranks",
+    "agentic-hybrid-skill-search",
+    "keyword-matched-embeddings-once-raw-indexed",
+    "verify-top-memory-or-inject-nothing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Consolidate similar strategies with an embedding-similarity pass (threshold 0.85, within section) that runs only every 10 samples because it is O(n^2).",
+   "quote": "similarity_threshold: float = 0.85",
+   "limits": null,
+   "candidates": [
+    "consolidate-into-new-store-version",
+    "rule-blocker-and-comment-dedupe",
+    "memory-index-retrieve-read",
+    "embedding-swap-at-fixed-cutoff",
+    "embedding-filter-beat-judge-add"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tau2-bench airline with a Claude Haiku 4.5 agent, 15 strategies learned on the train split without reward signals doubled pass^4 on the held-out test split.",
+   "quote": "*pass^k = probability all k independent attempts succeed. ACE doubles consistency at pass^4 with 15 learned strategies.*",
+   "limits": "absolute values only in a chart; test split of 20 airline tasks; one model; no seeds or variance reported",
+   "candidates": [
+    "learned-rules-claimed-pass4-gain",
+    "proposer-sees-train-scores-only",
+    "tool-guards-raised-repeat-success",
+    "holdout-matches-the-claim",
+    "silent-policy-violations-dominated-failures"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On tau-bench, using the wrong user-simulator model gives about 50% lower scores; the stated setup fixes the simulator model, max_steps=200, temperature 0, seed 300 and k=4.",
+   "quote": "- **User simulator must be `gpt-4.1-2025-04-14`** — wrong model gives ~50% lower scores.",
+   "limits": "no runs or models listed for the ~50% figure",
+   "candidates": [
+    "reviewer-ninth-of-tokens-lower-recall",
+    "pin-the-verifier",
+    "seed-test-as-setup-and-exemplar",
+    "benchmark-validity-rubric",
+    "skill-boundaries-beat-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Rendering the strategy store as tab-delimited TOON with internal metadata dropped, instead of markdown, gave 16-62% token savings.",
+   "quote": "- **Reason**: 16-62% token savings for improved scalability and reduced inference costs",
+   "limits": "no measurement setup stated; current code renders skills as XML, so the change appears superseded",
+   "candidates": [
+    "represent-prompt-data-for-the-model",
+    "trained-small-explorer-cheap-gain",
+    "compact-failure-packet-for-model",
+    "merge-stderr-inside-container",
+    "type-definitions-beat-json-schema"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With the learning system, Claude Code translated the library from Python to TypeScript in about 4 hours, 119 commits, about 14,000 lines, 0 build errors, at about $1.50 learning cost.",
+   "quote": "| Learning cost | ~$1.50 |",
+   "limits": "single run; no baseline without the learning system reported",
+   "candidates": [
+    "agent-dead-code-pass-gate-caught-few",
+    "forged-agent-extension-ran-at-load",
+    "cli-preamble-dominated-reviewer-prompt",
+    "reachability-cleanup-removed-28k-lines",
+    "confined-llm-bugs-valid-and-cheap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Samples are kept independent; the strategy store is the only cross-sample state, and a rolling window of recent reflections was rejected.",
+   "quote": "All rejected — each sample should be independent. The only cross-sample coupling is the skillbook itself.",
+   "limits": null,
+   "candidates": [
+    "bounded-recent-memory",
+    "memory-outgrew-injection-window",
+    "session-file-named-by-timestamp",
+    "episode-memory-flat-on-claude",
+    "recovery-gets-half-the-fresh-window"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Traces are not forced into a typed schema; the reflector receives whatever shape the framework produced and makes sense of it.",
+   "quote": "Instead, `ctx.trace` is `object | None` and the Reflector makes sense of whatever it receives.",
+   "limits": null,
+   "candidates": [
+    "decision-first-schema-locked-choice",
+    "typed-failure-classes-to-reflector",
+    "taste-persona-reviewer-approved-broken",
+    "simplify-traces-before-reflection",
+    "bullet-use-counters"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split learned rules into context (what the agent should do; insight required) and harness (runtime or environment problems); only the insight reaches the agent prompt, while issue and keywords serve retrieval and curation.",
+   "quote": "- `insight` is the only part of the skill that gets injected into the downstream \\",
+   "limits": null,
+   "candidates": [
+    "one-trigger-one-action-rules",
+    "learned-context-states-facts-not-advice",
+    "memory-entry-source-and-date",
+    "reflect-only-on-fixable-failures",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fix the shape of a learned rule: one trigger plus one imperative action in 15-50 words; split compound multi-trigger rules, and merge rules with the same action and only surface-different triggers.",
+   "quote": "Two skills with the SAME action and only surface-different triggers are ONE skill, \\",
+   "limits": null,
+   "candidates": [
+    "one-trigger-one-action-rules",
+    "rule-registry-with-precedence",
+    "replay-rules-over-stored-trajectories",
+    "match-instruction-form-to-failure",
+    "tool-output-names-next-action"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generalization gate: write or widen a cross-domain rule only with at least 3 confirming instances across at least 2 domains, a runtime-filled slot, no API-specific names and a verifiable trigger; otherwise keep it narrow.",
+   "quote": "- **Scope is emergent.** New issues start narrow; the SkillManager widens the scope text recursively as it sees the same issue recur across domains/traces.",
+   "limits": null,
+   "candidates": [
+    "broad-rule-needs-cross-domain-instances",
+    "lesson-states-the-class-not-the-case",
+    "lift-shared-slot-rules-to-global",
+    "egress-proxy-injects-credentials",
+    "one-trigger-one-action-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Effectiveness counters are evidence, not a removal rule: tag only rules the reflection implicates, remove only on consistent evidence, soft-remove by default, and above 50 rules prefer update over add.",
+   "quote": "A heavily-used skill can legitimately accumulate harmful_count while still being \\",
+   "limits": null,
+   "candidates": [
+    "bullet-use-counters",
+    "one-place-per-fact-edit-stale",
+    "lessons-with-support-and-counter-cases",
+    "selective-repair",
+    "tag-rules-by-deciding-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Every add, update, tag or soft-remove appends a provenance record (trace id, epoch, learning text) to the rule; any content change clears its embedding, kept in a disposable sidecar cache so the JSON stays diffable.",
+   "quote": "- `skillbook.embeddings.npz` — `numpy.savez_compressed`, keyed by `skill_id`, float32. **Cache only.** Can be deleted and recomputed lazily.",
+   "limits": null,
+   "candidates": [
+    "write-provenance-gate",
+    "rewrite-memory-ops-to-append",
+    "plan-as-retrieval-query",
+    "stable-prefix-for-cache",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run learning off the agent's hot path: reflection moves to background threads (3 reflectors in parallel, 1 serialized memory writer), agents read an eventually consistent store; the docs claim about 3x faster learning.",
+   "quote": "This gives ~3x faster learning when the Reflector LLM calls run concurrently.",
+   "limits": "the ~3x figure is a docs claim with no setup given",
+   "candidates": [
+    "rule-development-cycle",
+    "one-writer-per-source-read-only-queries",
+    "six-pair-admission-check",
+    "capture-now-organize-later",
+    "conditional-write-per-agent-file"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tell a trace-analysis agent to minimize turns because each replays the whole conversation, batch independent reads, stop when it has enough, and fan out child calls once a trace exceeds about 400k characters.",
+   "quote": "- **Minimize turns.** Every turn replays the full conversation, so each tool call costs more than the last.",
+   "limits": null,
+   "candidates": [
+    "stop-hook-trace-bypassed-redactor",
+    "child-trace-left-out-of-count",
+    "dead-sandbox-streak-then-final-submit",
+    "serialize-transcript-for-summarizer",
+    "share-full-traces-between-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark the trace analyser's large initial prompt (traces plus store) as a prompt-cache point with a 5-minute TTL by default, so the many turns of one analysis session reuse it.",
+   "quote": "cache_ttl: Literal[\"5m\", \"1h\"] = \"5m\"",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "prefix-stable-template-cache-reuse",
+    "rolling-cache-breakpoint",
+    "first-divergence-of-pass-and-fail-traces",
+    "stable-prefix-first-for-caching"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Meter tokens in a model wrapper that fires a usage callback after every request, including completed streams, so orchestrator, sub-agent and tool follow-up calls are counted in one place; callback errors are logged, never raised.",
+   "quote": "every agent-driven LLM call — orchestrator turns, sub-agent runs, tool-call",
+   "limits": null,
+   "candidates": [
+    "retry-only-unsent-requests",
+    "compaction-reminder-from-usage-record",
+    "cost-over-every-branch",
+    "tool-less-edit-subagent",
+    "stuck-subagent-burned-fifth-of-usage"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Offline mode learns prompt rules from past conversations with a replay agent, then a human accepts or rejects each suggestion before it becomes a system-prompt version.",
+   "quote": "Feed historical data, let ACE analyze patterns, then have a human review and choose what to implement.",
+   "limits": null,
+   "candidates": [
+    "bot-skill-edits-mostly-rejected",
+    "dry-run-rule-over-history",
+    "mine-review-comments-into-rules",
+    "handoff-as-historical-notes",
+    "replay-rules-over-stored-trajectories"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A shipped skill runs trace-driven agent repair as 7 sub-agent stages; a human gate defaults on, and the fixer does not re-score old traces because prompt-only fixes would show zero movement on them.",
+   "quote": "Re-running against the same traces will show zero movement for prompt-only fixes and is misleading.",
+   "limits": null,
+   "candidates": [
+    "grade-review-by-fix-outcome",
+    "verbal-reflection-on-failure",
+    "hidden-test-failures-reached-repair",
+    "pass-streak-accepts-flake-fix",
+    "score-reviewer-by-human-response"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rules for metrics mined from agent traces: denominators under 5 are directional-only, 0% or 100% needs a justification, metrics sharing over 70% of events are merged, at most 3 iterations, and claims are checked against the preceding tool response.",
+   "quote": "This stage is iterative. You cycle through define → implement → run → review, with a hard cap of **3 iterations**.",
+   "limits": null,
+   "candidates": [
+    "match-claimed-counts-to-tool-results",
+    "response-format-switch",
+    "runtime-evidence-beat-transcript-detector",
+    "rules-declare-their-action-points",
+    "guard-survives-runtime-change"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fixes from trace analysis are triaged code-vs-prompt (prompt fix if the agent had the tools, data and context) and ranked by Impact x Confidence x Tier Bonus / Risk, with a 1.5x bonus for leading metrics.",
+   "quote": "Priority Score = Impact × Confidence × Tier Bonus ÷ Risk Factor",
+   "limits": null,
+   "candidates": [
+    "targeted-retries-cut-flaky-red-builds",
+    "proposer-context-value-varies-by-task",
+    "risk-tiered-supervisor-actions",
+    "three-verdicts-code-checked",
+    "counterfactual-rerun-attribution"
+   ]
+  }
+ ],
+ "none_reason": null
+}

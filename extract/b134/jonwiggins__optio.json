@@ -1,0 +1,151 @@
+{
+ "source": "sources/repos/jonwiggins__optio.md",
+ "in_scope": true,
+ "summary": "Repo study of Optio, a self-hosted orchestration layer that runs coding agents in Kubernetes pods for issue-to-PR tasks, scheduled and event runs and long-lived persistent agents, driven by a reconciler.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Decide agent-run state with a pure function over a frozen world snapshot; the executor applies one typed action under compare-and-swap, and a lost compare-and-swap re-enqueues a fresh pass instead of retrying with stale data.",
+   "quote": "A failed CAS re-enqueues the job for a fresh pass rather than retrying with stale data.",
+   "limits": null,
+   "candidates": [
+    "pure-function-selection-rules",
+    "pure-decide-over-event-log",
+    "one-selection-function-for-preview-and-run",
+    "durable-before-visible",
+    "overflow-read-becomes-retry-notice"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "CI failure, merge conflicts or requested review changes on an agent's PR auto-resume the agent, capped per repo (default 10 between manual actions); past the cap the task goes to needs_attention for a human.",
+   "quote": "| `OPTIO_MAX_AUTO_RESUMES`          | `10`              | Cap on `auto_resume_*` events between manual actions     |",
+   "limits": null,
+   "candidates": [
+    "usage-limit-resume-capped-per-input",
+    "retry-budget-then-escalate",
+    "all-failures-in-one-capped-resume",
+    "shared-changelog-conflicts",
+    "merge-tree-pair-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent output goes to an append-only file; any API instance can re-attach via a 60 s lease renewed every 20 s, with writes as compare-and-swap on the hold, and spend recorded once at settle.",
+   "quote": "The job that claims a run (its state-machine claim) takes the lease and renews it every 20 s; a lease lasts 60 s.",
+   "limits": null,
+   "candidates": [
+    "fenced-lease-writes",
+    "run-log-as-git-notes",
+    "open-agent-dirs-by-descriptor",
+    "replay-recorded-model-run",
+    "settle-on-exit-plus-bounded-drain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject messages from users, agents, systems and webhooks into a turn's prompt as one uniform delimited JSON envelope with a typed sender id, so the receiving agent handles all inputs the same way.",
+   "quote": "// across user, agent, and system senders so the receiving agent can handle",
+   "limits": null,
+   "candidates": [
+    "compaction-reinjects-user-messages",
+    "deliver-messages-when-agent-idle",
+    "dead-peer-waits-and-false-sends",
+    "coordination-talk-fixes-where-not-what",
+    "typed-answers-all-valid"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Long-lived agents get continuity without session resume: each turn is a fresh invocation fed a constant system prompt, the drained inbox, and a persistent workspace where the agent keeps its own memory file.",
+   "quote": "PAs do not (yet) use native CLI session-resume across turns. Each turn is a",
+   "limits": null,
+   "candidates": [
+    "check-own-instructions-current",
+    "reset-with-structured-handoff",
+    "fresh-session-from-gathered-file",
+    "memory-can-raise-task-outcomes",
+    "share-memory-as-widely-as-users-expect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A persistent agent that fails 3 consecutive turns (default) moves to a failed state that requires manual resume; a successful turn resets the counter.",
+   "quote": "- After `consecutive_failure_limit` (default 3), the PA transitions to",
+   "limits": null,
+   "candidates": [
+    "dead-sandbox-streak-then-final-submit",
+    "supervised-optimizer-session",
+    "usage-limit-resume-capped-per-input",
+    "charge-unparseable-calls-to-budget",
+    "default-zero-tool-calls-with-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write the task body to a file in the worktree and have the prompt only point to it; untrusted titles interpolated into shell commands in the prompt are collapsed to one line and escaped.",
+   "quote": "export const TASK_FILE_PATH = \".optio/task.md\";",
+   "limits": null,
+   "candidates": [
+    "issue-text-without-the-fix",
+    "escaped-line-anchored-review-records",
+    "trust-tier-channels",
+    "misconfigured-containers-escaped",
+    "tooling-persists-shell-secrets"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Prompts fence concurrent agents into their own scope (stay on their branch and worktree, ignore other agents' work) and tell the coder to stop after opening the PR because the orchestrator owns CI and review.",
+   "quote": "7. After opening the PR, you are done. Do NOT wait for CI checks or monitor them.",
+   "limits": null,
+   "candidates": [
+    "orchestrator-overrode-its-own-stop-checks",
+    "single-writer-agents",
+    "planner-worker-handoff",
+    "what-does-not-count-list",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review agent writes its verdict to a JSON draft file instead of posting; the orchestrator reads it, refusing symlinks and capping it at 262144 bytes, and clears the path before the agent runs.",
+   "quote": "- Do NOT submit the review to GitHub. Do NOT run \\`gh pr review\\`. Only write your findings to a file.",
+   "limits": null,
+   "candidates": [
+    "check-read-paths-against-root-around-symlinks",
+    "agent-output-is-hostile-at-copy-out",
+    "freeze-delivery-by-tree-digest",
+    "validate-copy-out-paths",
+    "refuse-context-file-over-host-limit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents get the orchestrator's own control tools via MCP only when a run opts into read or manage access (default off), using a token scoped to that run, kind, workspace and owner; untrusted review workers get none.",
+   "quote": "Shell-only work and untrusted review workers receive no controller credential.",
+   "limits": null,
+   "candidates": [
+    "scoped-orchestrator-tools",
+    "lethal-trifecta",
+    "workspace-sandbox-stopped-no-injection",
+    "frozen-decision-point-scenario-eval",
+    "permission-profile-per-agent-step"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify run failures by pattern into categories with a remedy and a retryable flag, so permanent failures such as bad credentials or secondary rate limits are not blindly retried.",
+   "quote": "retryable: false,",
+   "limits": null,
+   "candidates": [
+    "escalate-resources-only-for-resource-failures",
+    "crashes-never-forgiven-by-retry",
+    "flag-non-summary-by-known-identifiers",
+    "route-findings-by-remedy-size",
+    "bounded-jittered-retry"
+   ]
+  }
+ ],
+ "none_reason": null
+}

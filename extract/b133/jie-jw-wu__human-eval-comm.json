@@ -1,0 +1,68 @@
+{
+ "source": "sources/repos/jie-jw-wu__human-eval-comm.md",
+ "in_scope": true,
+ "summary": "A repo study of HumanEvalComm, a benchmark measuring whether code LLMs and a small agent ask clarifying questions when HumanEval descriptions are made ambiguous, inconsistent or incomplete, with an LLM playing the user.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Code LLMs mostly answer underspecified coding tasks with code instead of clarifying questions: more than 60% of responses generate code on the modified problems.",
+   "quote": "More than 60% of responses from Code LLMs still generate code rather than ask questions when the problem descriptions are manually modified according to different clarification categories.",
+   "limits": "762 modified problems from 164 HumanEval problems; five models; trials not stated.",
+   "candidates": [
+    "code-models-rarely-ask-on-flawed-specs",
+    "fewer-questions-scored-higher",
+    "ask-before-acting-when-ambiguous",
+    "agents-rarely-ask-unprompted"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A clarify-step agent raised communication rate from 14.21% to 72.73% and Pass@1 on modified problems from 31.34% to 39.62%, but cut Pass@1 on unmodified problems from 65.58% to 27.45% (over-asking).",
+   "quote": "| **Okanagan (Base=ChatGPT)**      | 27.45%     | **39.62%** | 33.45%             | **56.98%**         | **72.73%**     | **52.24%**             |",
+   "limits": "The drop on unmodified problems is visible in the table but not discussed in the README; runs and seeds not stated; one base model.",
+   "candidates": [
+    "write-then-ask-gain-and-false-alarms",
+    "execution-state-layer-raised-resolve",
+    "deleted-facts-cut-pass-despite-asking",
+    "constraint-evidence-raised-step-accuracy"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clarify-before-commit agent: generate code, then a separate call asks whether the problem needs clarifying questions, returning a NO_QUESTIONS sentinel otherwise; questions replace the code when present.",
+   "quote": "If no need to ask clarifying questions, return strictly \\'NO_QUESTIONS\\' only. Otherwise, return the clarifying questions.",
+   "limits": null,
+   "candidates": [
+    "write-then-ask",
+    "cap-open-markers-state-assumptions",
+    "clarify-benchmark-by-deletion",
+    "ask-before-acting-when-ambiguous"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Simulated user for multi-turn evaluation: an LLM sees the original and modified descriptions plus the model's questions, grades question quality 1 to 3 and writes answers fed back for a second generation round.",
+   "quote": "Please provide an integer representing the quality of questions (3: Good questions that recover the modified requirements; 2: Fair questions but they cannot help recover the modified requirements; 1: No questions).",
+   "limits": null,
+   "candidates": [
+    "simulated-user-stops-when-satisfied",
+    "stonewalling-simulated-user",
+    "guarded-simulated-user",
+    "no-pass-without-deciding-fact"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build a clarification benchmark by perturbing a solved one: edit each description to be ambiguous, inconsistent or incomplete, giving 762 variants of 164 problems, each manually verified to need questions.",
+   "quote": "Each modified problem description is manually verified to ensure it triggers clarifying questions.",
+   "limits": null,
+   "candidates": [
+    "code-models-rarely-ask-on-flawed-specs",
+    "seeded-flawed-specs-with-controls",
+    "per-step-tool-reminder-raised-solve",
+    "test-questions-raised-user-verification"
+   ]
+  }
+ ],
+ "none_reason": null
+}

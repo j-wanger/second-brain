@@ -1,0 +1,140 @@
+{
+ "source": "sources/repos/javierbrea__eslint-plugin-boundaries.md",
+ "in_scope": true,
+ "summary": "A repo study of an ESLint plugin enforcing architectural import boundaries, whose repo carries a worked agent configuration (tiered AGENTS.md, path-scoped rules, skills, coordinator/coder/reviewer subagents).",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Put per-file-type conventions in rule files whose front-matter paths glob loads them only when the agent touches matching files; if a scope can be written as a glob it is a rule, not an agent-file section.",
+   "quote": "If the scope can be written as a glob it is a rule, not an `AGENTS.md` section — and a rule only loads for the files it governs.",
+   "limits": null,
+   "candidates": [
+    "lint-doc-routing-front-matter",
+    "refuse-unrequested-rule-file-edits",
+    "copy-out-by-type-allowlist",
+    "fold-computes-first-deletes-what-it-read"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent instruction files load into every future session, so each line must change what a future agent does; exclude status notes, restated code and emphasis words, and rewrite sections rather than append caveats.",
+   "quote": "These files are loaded into the context of sessions that have not started yet, so a line only pays for itself if it changes what a **future** agent does — and every line added dilutes the ones already there.",
+   "limits": null,
+   "candidates": [
+    "append-jsonl-not-rewrite-array",
+    "edit-ladder-before-adding-a-line",
+    "standing-change-note-on-resume",
+    "record-why-each-instruction-exists"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A coordinator subagent gets no Write/Edit tools and may spawn only named subagents; implementation goes to a cheaper coder model with a self-contained brief, review to read-only reviewers.",
+   "quote": "Assume the coder shares none of your context and sees only what you pass, so include: the exact files and symbols involved, the interfaces the change crosses, the architect's placement decision,",
+   "limits": null,
+   "candidates": [
+    "self-contained-subagent-brief",
+    "forked-review-agent",
+    "supervisor-denied-write-tools",
+    "specs-full-of-implementation-detail"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "PR review runs three perspectives as parallel subagents, dedups, drops low-confidence findings, previews to a human and posts only as a comment, never an approve or reject verdict (unmeasured).",
+   "quote": "- Drop speculative or low-confidence findings — do not report a \"maybe\" as a finding.",
+   "limits": null,
+   "candidates": [
+    "reviewer-verdicts-as-generator-examples",
+    "verdict-from-validated-findings",
+    "executable-findings-only-become-checks",
+    "judge-returns-verdict-workflow-acts"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-session work uses a plan of self-contained phase files; every phase starts by re-reading sources and rewriting the plan, with a status line rewritten rather than appended and settled decisions not reopened (unmeasured).",
+   "quote": "The first task of every phase is to bring the plan up to date, because what earlier phases found changes what later ones must do:",
+   "limits": null,
+   "candidates": [
+    "append-jsonl-not-rewrite-array",
+    "inject-the-active-plan-phase",
+    "restartable-living-plan",
+    "fresh-session-from-gathered-file"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Where a constraint is enforced by linter config, agents read the config as ground truth rather than trusting prose paraphrases of it (unmeasured).",
+   "quote": "read the config for the exact policy in force rather than trusting a paraphrase.",
+   "limits": null,
+   "candidates": [
+    "checker-blind-to-unencoded-demands",
+    "context-file-smells-lint-leakage",
+    "hand-audit-automatic-matcher",
+    "attribution-code-leaks-ground-truth"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "For bulk codebase analysis, delegate raw grep extraction to a subagent that returns only an aggregated folder-to-folder edge list, keeping raw output out of the main context (unmeasured).",
+   "quote": "delegate this extraction to a subagent (`Agent`, `general-purpose`) so raw grep/file output doesn't fill your context",
+   "limits": null,
+   "candidates": [
+    "simplify-traces-before-reflection",
+    "fan-out-only-for-separable-work",
+    "subagent-reply-schema-checked-in-code",
+    "count-leftover-scratch-lines"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent plan files may live on integration branches only; a CI step fails any push or PR into release branches while plan files are still tracked.",
+   "quote": "# NOTE: Plans are shared only on integration branches, and removed before they merge into release (write-plan skill)",
+   "limits": null,
+   "candidates": [
+    "retry-ban-reverted-on-release-branches",
+    "reuse-pass-only-at-identical-inputs",
+    "abandon-unstopped-trial",
+    "mine-bugs-at-peak-release"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skills treat authentication or authorization errors as terminal: stop with no retry loops or alternative flows, and return the computed artifact so a human can file it by hand (unmeasured).",
+   "quote": "- Never enter retry loops with shell commands when authorization or authentication failures are detected.",
+   "limits": null,
+   "candidates": [
+    "decisive-errors-mostly-epistemic",
+    "bounded-jittered-retry",
+    "rename-retry-destination-guard",
+    "zero-file-id-is-unknown"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A multi-phase release skill stops after each phase until a human reports the out-of-band merge, and requires a preview plus explicit confirmation before every commit, push, PR, tag, release, comment or branch deletion (unmeasured).",
+   "quote": "- Never commit, push, open a PR, tag, create a release, post a comment or delete a branch without showing a preview and obtaining explicit confirmation in the same phase.",
+   "limits": null,
+   "candidates": [
+    "full-suite-once-on-merge-commit",
+    "bind-check-to-hash",
+    "consent-names-the-dangerous-step",
+    "verification-skill-requires-artifact"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Under a 100% coverage gate the agent may not delete production code to close a gap without presenting evidence and getting user confirmation; coverage ignores need a written justification (unmeasured).",
+   "quote": "5. If uncovered logic appears obsolete, **do not change production code** — present evidence and request user confirmation first.",
+   "limits": null,
+   "candidates": [
+    "promote-rule-to-gate-by-rederived-precision",
+    "agents-cannot-author-human-notes",
+    "consent-names-the-dangerous-step",
+    "restated-rule-still-broken-without-gate"
+   ]
+  }
+ ],
+ "none_reason": null
+}

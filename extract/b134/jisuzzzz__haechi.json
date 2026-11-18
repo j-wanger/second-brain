@@ -1,0 +1,164 @@
+{
+ "source": "sources/repos/jisuzzzz__haechi.md",
+ "in_scope": true,
+ "summary": "Repo study of Haechi, a Claude Code/Codex plugin of task playbooks, session-rule hooks, delegation packets and verification tools, which publishes its own null and negative evaluation results.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On 6 real repositories at first use, baseline solved 12/12 vs plugin 0/12 because it waited for setup confirmation; after setup both 12/12; quality checks 145/146 vs 146/146; constructed tasks 8/8 vs 8/8 and 16/16 vs 16/16: no advantage shown.",
+   "quote": "| 실제 저장소 6개, 첫 사용 | 12/12 해결 | 0/12 해결 | 해치가 초기 설정 확인을 기다려 코딩 효과를 분리하지 못함 |",
+   "limits": "one historical frozen package, not the current version; one model at medium reasoning effort, 600 s cap, no token cap; two repetitions per issue; quality and report-accuracy differences did not reproduce in both; plugin used more time and tokens",
+   "candidates": [
+    "workflow-plugin-tied-or-blocked",
+    "single-trial-reads-reversed",
+    "test-feedback-after-edit-raised-repair",
+    "system-prompt-cut-no-measurable-loss",
+    "run-checker-over-real-repos"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replacing seven role agents with one generic worker: on six fresh CLI tasks all runs chose direct main execution, all 36 frozen criteria passed, tokens 303,830 vs 300,601, time 151.444 vs 158.631 s; no superiority claimed.",
+   "quote": "Total workload tokens were 303,830 versus 300,601; episode time was 151.444 versus 158.631 seconds. The new graph publication path was not used, so these differences do not establish its performance effect.",
+   "limits": "one trial per task, cache uncontrolled, the new path was never exercised, Claude execution not measured",
+   "candidates": [
+    "isolate-retries-in-a-fresh-worker",
+    "reference-only-test-score-overstates",
+    "cold-start-help-only-dogfood",
+    "self-audit-claims-success",
+    "success-claims-blind-to-hidden-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A restored answer-shaping prompt: 8 synthetic cases, 32 fresh responses, both variants passed content criteria; two blind model judges preferred baseline/candidate/tie 5/4/7 and 5/3/8, so readability gain was inconclusive.",
+   "quote": "Both variants passed the frozen content criteria; two blind model judges preferred baseline/candidate/tie in 5/4/7 and 5/3/8 pairs. The aggregate was **inconclusive**: better readability or reduced repetition was not established.",
+   "limits": "synthetic cases; model judges only, no human comprehension measured; Claude live behavior not measured",
+   "candidates": [
+    "pairwise-judge-against-frozen-baseline",
+    "judge-gold-by-instructed-compliance",
+    "ported-search-gain-within-noise",
+    "pairwise-win-needs-both-orders",
+    "invariants-and-controls-disjoint"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding an optional eval skill to feature guidance (5,663 to 11,630 bytes) changed nothing: both passed 2/2 on each of two constructed cases, so it was inconclusive and not adopted; no baseline failure was reproduced.",
+   "quote": "Baseline: saved feature guidance, 5,663 bytes. Candidate: the same guidance plus the new optional eval skill, 11,630 bytes. This tested adding instructions to a decision context, not the installed plugin's end-to-end execution.",
+   "limits": "constructed scenarios, prompt-only decisions, final responses not full transcripts; model identifier unavailable; no baseline failure reproduced, so the comparison could not show improvement",
+   "candidates": [
+    "one-of-twelve-gap-not-reproduced",
+    "drop-assertions-passing-without-skill",
+    "phase-loaded-kernels-kept-behavior",
+    "refuse-eval-on-ambient-skill",
+    "missing-caller-read-as-unowned"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Two reader/decision studies of document-template routing changes (4 cases, 16/16/4 writers/readers/judges; 5 cases, 20/20/5) both rejected the candidate; candidates lost qualifiers and stated unknown assignment as unassigned.",
+   "quote": "Candidate failures included lost contract qualifiers, decision conditions moved out of the main text, and unknown assignment stated as unassigned. Baseline documents also had errors.",
+   "limits": "two trials per variant and case; model readers and judges, no human participants; audits found inconsistent answer aggregation; baseline documents also had errors",
+   "candidates": [
+    "weak-writer-caps-memory-reader",
+    "outcome-grounded-decision-items",
+    "model-clustering-rounds",
+    "swap-author-labels-to-probe-judge",
+    "versioned-status-envelope"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Prompt-change adoption gate: a hashed plan, frozen pre-run, needs at least 2 trials and both a target and a regression case; supported only if a target fails on baseline and passes on candidate in every trial with no candidate failure.",
+   "quote": "requireThat(Number.isSafeInteger(plan.trials) && plan.trials >= 2, 'plan needs at least two trials per side and case')",
+   "limits": null,
+   "candidates": [
+    "pairwise-judge-against-frozen-baseline",
+    "single-trial-reads-reversed",
+    "efficiency-win-needs-both-pass",
+    "review-best-run-not-reproduced",
+    "lesson-reach-needs-independent-cases"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep observed agent failures as evaluation inputs rather than lessons injected into future sessions; a single failure should not silently become a permanent rule, and guidance changes only after a baseline/candidate comparison supports them.",
+   "quote": "A single failure never silently becomes a permanent rule. Two repeatable trials are a conservative screening floor, not statistical proof; widen cases or repetitions when the intended claim needs it.",
+   "limits": "two trials are a screening floor, not statistical proof",
+   "candidates": [
+    "gate-session-lessons-before-proposal",
+    "rerun-baseline-beside-candidate",
+    "build-on-the-surviving-parent",
+    "pack-failure-as-replay-case",
+    "bad-runs-become-regression-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject session rules in full on the first prompt and the first prompt after compaction, a one-line reminder otherwise; since prompt-time context does not reach subagents, append repo facts to each subagent's spawn prompt.",
+   "quote": "// prompt.submit context does not reach subagents; their task message is the only way in",
+   "limits": null,
+   "candidates": [
+    "rules-reinjected-after-compaction-and-spawn",
+    "reinject-rules-by-context-depth",
+    "inject-guidance-on-prompt-keywords",
+    "rule-registry-reinject-then-enforce",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A verifier parses test-runner summaries rather than trusting exit codes: zero tests, skips or missing summaries make the check unverified, and reported failures count as failed even when the wrapper exits 0.",
+   "quote": "- Source: the earlier verifier printed completion after successful commands, including commands that could collect no tests.",
+   "limits": null,
+   "candidates": [
+    "test-count-or-unverified",
+    "collected-equals-executed",
+    "zero-tests-read-as-success",
+    "refuse-pass-without-run-evidence",
+    "fail-on-zero-collected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delegation packets assemble the full bodies of required skills and principle sections with per-source SHA-256 hashes; packets over 128 KiB are refused rather than truncated, and a changed playbook hash forces re-review.",
+   "quote": "A packet hash proves consistency, not receipt, compliance or quality.",
+   "limits": "a packet hash proves consistency, not receipt, compliance or quality",
+   "candidates": [
+    "bounded-resume-packet",
+    "light-route-under-size-policy",
+    "hash-sampling-repeats-subsets",
+    "hash-grading-files-at-setup",
+    "environment-reference-hash"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agents report four completion states (passed, failed, unverified, needs decision); work lacking proof is reported as implemented but unverified, and stopping is not success.",
+   "quote": "Report implemented work lacking proof as \"implemented · unverified: X (why)\".",
+   "limits": null,
+   "candidates": [
+    "success-claims-blind-to-hidden-tests",
+    "conforms-apart-from-tests-ran",
+    "fresh-check-ledger-before-judge",
+    "audit-tasks-by-defect-class",
+    "unapproved-check-reported-skipped"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An evidence-strength ladder for agent claims from 1 stated to 5 reproduced in the running app; a defect claim needs level 3 (traced failing path) or higher, otherwise it is an open question.",
+   "quote": "Say how strong each claim is: 1 stated, 2 pointed to file:line, 3 traced the failing path step by step, 4 ran a script or test, 5 reproduced in the running app.",
+   "limits": null,
+   "candidates": [
+    "evidence-ladder-for-defect-claims",
+    "tier-claim-strength-by-coverage",
+    "claim-strength-capped-by-cited-evidence",
+    "prove-each-defect-with-a-failing-test",
+    "contamination-evidence-tiers"
+   ]
+  }
+ ],
+ "none_reason": null
+}

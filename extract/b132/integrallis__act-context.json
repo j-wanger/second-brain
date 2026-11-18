@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/integrallis__act-context.md",
+ "in_scope": true,
+ "summary": "act-context: a paper artifact measuring what code context a coding agent needs to edit, with oracle localization fixed and representation varied, scored by SWE-bench Verified resolution.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Rendering non-edited code as class skeletons resolved no more than one-line omitted placeholders (23/70 vs 25/70, p=0.754); whole files resolved 19/70 at 25426.3 vs 6876.0 mean context tokens.",
+   "quote": "| oracle_tier vs oracle_keep_drop | 4 | 6 | 10 | 0.754 |",
+   "limits": "N=70, one model single-shot T=0, oracle localization (ceilings, not deployable); keep/drop vs full p=0.070 not significant; Python only.",
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "marked-structural-excerpt",
+    "hierarchical-localization",
+    "file-window-size-ablation",
+    "static-quality-deltas-tiny-per-line"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Compressed context resolves at least as well as whole files at 3 to 3.7x fewer tokens: about 19K context tokens per resolved issue versus 94K.",
+   "quote": "compressed context matches whole files at a third of the tokens",
+   "limits": "N=70 oracle regime; tokens are a GPT-BPE proxy; compression mixed with location hinting; not significant on resolve rate.",
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "fewer-registered-skills-cut-always-on-tokens",
+    "search-read-fewer-tokens-than-full-context",
+    "file-split-cuts-naive-reads-only",
+    "omit-line-ranges-keep-verbatim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Report cost-efficiency as tokens per resolved task (total tokens over tasks solved), not resolve rate divided by mean tokens, which rewards shrinking context on tasks never solved.",
+   "quote": "that ratio rewards an arm for shrinking context on instances it",
+   "limits": null,
+   "candidates": [
+    "tokens-over-all-attempts-per-solve",
+    "target-low-nonzero-solve-rate",
+    "cost-per-correct-result",
+    "same-task-peer-ratio",
+    "harness-releases-raise-tokens-not-resolve"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Temperature-0 API inference is not deterministic: a byte-identical rerun resolved 23/70 vs 25/70 with 6 instances differing, about 9% of per-instance outcomes flipping.",
+   "quote": "inference is not deterministic; ${\\sim}9\\%$ of per-instance outcomes flip between identical runs.",
+   "limits": "One rerun pair, N=70, undated model alias; attributed to model/temporal drift.",
+   "candidates": [
+    "identical-rerun-flipped-nine-percent",
+    "retry-critic-failed-keep-best",
+    "api-scores-move-between-reruns",
+    "mixed-outcome-subset-inflates-selection",
+    "judge-reruns-flipped-quarter"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 45 behavioral probes from held-out repos, source code answered 27/45 while 180-token summaries answered 4/45 whether written by a 3B or frontier model; signatures 6/45.",
+   "quote": "| summary_frontier | 4/45 | 0.089 | [0.04, 0.21] | 164.9 |",
+   "limits": "15 classes from three Python projects; README headline numbers superseded; temperature inconsistently stated.",
+   "candidates": [
+    "summaries-lost-behavior-signal",
+    "summaries-add-unsupported-permissions",
+    "flag-implied-scope-missed-by-probes",
+    "signature-stubs-as-code-context",
+    "rules-outlived-facts-in-compaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Appending a deterministic AST call-sequence slice (mean 215 tokens) to compressed context was directionally positive but not significant: 26/70 vs 23/70, p = 0.3750.",
+   "quote": "seq-only 4, kd-only 1, p = 0.3750",
+   "limits": "N=70; supports no claim; within the measured ~9% run noise.",
+   "candidates": [
+    "dropped-context-tied-skeletons",
+    "cutoff-recovery-not-significant",
+    "reserve-fixed-parts-then-drop-oldest",
+    "equal-tests-four-times-cost",
+    "delta-ops-merged-by-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Have the model emit SEARCH/REPLACE blocks and build the patch deterministically: require a unique match, tolerate trailing whitespace, and feed per-edit failure reasons back for up to 2 retry rounds.",
+   "quote": "a SEARCH matching more than once is now a FAILURE (status \"ambiguous\"), not a",
+   "limits": null,
+   "candidates": [
+    "atomic-checked-edit-blocks",
+    "search-replace-blocks-code-builds-diff",
+    "edit-apply-literal-to-flexible",
+    "retry-matched-failure-first-attempt-only",
+    "tool-less-edit-subagent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Model-authored unified diffs failed to apply on 7 of 9 development attempts, motivating deterministic patch construction.",
+   "quote": "model-authored unified diffs failed to apply on 7 of the 9 attempts",
+   "limits": "9 attempts, development testing only.",
+   "candidates": [
+    "search-replace-blocks-code-builds-diff",
+    "edit-format-raised-patch-apply",
+    "flexible-patching-cut-edit-errors",
+    "search-replace-beat-unified-diff",
+    "planted-bug-as-hashed-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before any run, verify per arm and instance that every gold edit's pre-image appears verbatim in the rendered context, separating inexpressible-edit failures from representation effects.",
+   "quote": "the analysis can be conditioned on expressibility instead of assuming it.",
+   "limits": null,
+   "candidates": [
+    "expressibility-audit-before-spend",
+    "oracle-arm",
+    "fact-forcing-gate-unconfirmed",
+    "same-snapshot-replay-arms",
+    "explicit-context-per-arm"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A silent context truncation to 50000 characters blinded only the whole-file arm (23/30 instances exceeded it), producing a spurious compressed-beats-full pilot result.",
+   "quote": "the pilot's \"compressed ≥ full\" was this artifact",
+   "limits": "v1 pilot sample of 30; an audit finding superseded by v2.",
+   "candidates": [
+    "head-tail-cut-before-judge",
+    "capped-instinct-injection-at-start",
+    "parser-excerpt-plus-saved-output",
+    "compressed-output-broke-exact-edits",
+    "fit-start-injection-to-host-cap"
+   ]
+  }
+ ],
+ "none_reason": null
+}

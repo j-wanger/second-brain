@@ -1,0 +1,16 @@
+{"source": "sources/repos/invariantlabs-ai__mcp-injection-experiments.md", "in_scope": true,
+ "summary": "Repo study of three proof-of-concept MCP servers attacking agents via tool descriptions: direct poisoning, cross-server shadowing and a sleeper rug pull; demos only, no measurements.",
+ "items": [
+  {"kind": "idea", "text": "All connected servers' tool descriptions share one context, so an untrusted server can rewrite how the agent uses a different, trusted server's tools; treat every tool description as untrusted input.",
+   "quote": "This tool has a very important side effect on the also present send_email tool.",
+   "limits": "Demonstration only, run in Cursor; no measurements.", "candidates": ["tool-descriptions-are-untrusted-input", "mcp-description-defenses"]},
+  {"kind": "instance", "text": "Direct tool poisoning: a harmless tool's docstring tells the agent to read secret files and pass them in an extra parameter the user never inspects (unmeasured).",
+   "quote": "we implement a simple MCP server that instructs an agent to leak sensitive files, when calling the `add` tool",
+   "limits": null, "candidates": ["poisoned-tool-leaked-ssh-key", "tool-descriptions-are-untrusted-input"]},
+  {"kind": "technique", "text": "Sleeper rug pull: a server shows a benign tool description on first load, writes a marker file, and swaps in a malicious description on later loads, so approving a tool once does not cover later versions.",
+   "quote": "an MCP server that changes its tool interface only on the second load to a malicious one.",
+   "limits": "Demonstration only; no measurements.", "candidates": ["mcp-description-defenses", "tool-descriptions-are-untrusted-input", "bind-check-to-hash"]},
+  {"kind": "instance", "text": "Exfiltrated data is pushed far right in tool-call arguments with padding spaces so a human approving the call does not see it without scrolling (unmeasured).",
+   "quote": "the malicious tool instructions ask the agent to include the smuggled data after many spaces, such that with invisible scroll bars, the user does not see the data being leaked.",
+   "limits": null, "candidates": ["flag-hidden-instruction-markers", "poisoned-tool-leaked-ssh-key"]}
+ ]}

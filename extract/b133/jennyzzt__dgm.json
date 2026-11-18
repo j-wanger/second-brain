@@ -1,0 +1,188 @@
+{
+ "source": "sources/repos/jennyzzt__dgm.md",
+ "in_scope": true,
+ "summary": "A repo study of the Darwin Godel Machine, a self-improving coding agent that edits its own code, evaluates each variant on coding benchmarks and keeps an open-ended archive of variants to branch from.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Select parents from an archive of agent variants with probability proportional to sigmoid(10*(score-0.5)) times 1/(1+children), favouring strong but under-explored variants over always the latest best.",
+   "quote": "children_counts = [1 / (1 + count) for count in children_counts]",
+   "limits": null,
+   "candidates": [
+    "novelty-decayed-parent-weight",
+    "archive-beats-greedy-search",
+    "search-from-an-archive",
+    "best-of-archive-climbs-on-noise"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Staged evaluation: run each self-modified agent on a small task subset first and expand to the medium subset only if its resolved count reaches 0.4 times the small-set size.",
+   "quote": "test_more_threshold = 0.4",
+   "limits": null,
+   "candidates": [
+    "expand-when-evals-pow-0-6-reach-nodes",
+    "weight-parents-by-descendants",
+    "staged-evaluation",
+    "self-edited-scaffold-reported-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A separate diagnosis model reads a failing agent log, its patch, the hidden test patch and results, and outputs one general improvement phrased as a GitHub issue that the agent implements on its own code.",
+   "quote": "- \"problem_description\": Phrase the improvement proposal and implementation suggestion as a GitHub issue description.",
+   "limits": null,
+   "candidates": [
+    "hidden-test-output-only-repair",
+    "reproducer-before-patch",
+    "unattended-agent-leaves-patch-not-push",
+    "harvest-wrong-outputs-as-bugs"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Beyond single failed tasks, inject self-improvement targets for systemic failure modes: empty patches (if at least 0.1 of patches are empty, chance 0.25), stochasticity, and repeated context-overflow errors in logs.",
+   "quote": "if len(empty_ids) >= 0.1 * num_total_ids and random.random() < 0.25:",
+   "limits": null,
+   "candidates": [
+    "target-named-failure-classes",
+    "two-task-reflection",
+    "verifier-logs-raised-skill-gain",
+    "paired-peer-transcripts-for-reflector"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each self-modification in a fresh container with a 1800-second timeout, replay the variant's lineage of patches, and filter out variants that produced no non-empty patch or missing results.",
+   "quote": "\"timeout\", \"1800\",  # 30min timeout",
+   "limits": null,
+   "candidates": [
+    "target-named-failure-classes",
+    "rerun-in-fresh-container-flake-check",
+    "validity-gate-before-scoring",
+    "enforced-gate-shipped-fewer-wrong"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Meta-prompt tells the self-improving agent not to force tool use into the workflow, because the model picks common tools itself; niche tools need explicit prompt instructions (unmeasured).",
+   "quote": "So do not have an agentic flow that explicitly forces a tool's usage.",
+   "limits": null,
+   "candidates": [
+    "workflow-prompt-hurt",
+    "improve-scaffold-before-weights",
+    "pointer-line-to-tool-help",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Meta-prompt advises against building error-parsing tools: hand raw error messages to the agent instead (unmeasured).",
+   "quote": "collecting raw error messages and letting the agent analyze them will be more efficient.",
+   "limits": null,
+   "candidates": [
+    "compact-failure-packet-for-model",
+    "derive-from-raw-not-prior-summaries",
+    "peer-message-delivered-unredacted",
+    "lint-message-names-the-fix"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The initial unimproved DGM coding agent resolved 12 of 60 submitted SWE-bench Verified instances, accuracy 0.2.",
+   "quote": "\"accuracy_score\": 0.2,",
+   "limits": "Single run of the starting agent on small+medium subsets; model inferred from code default, not stated next to the number; evolved-agent results not in the repo.",
+   "candidates": [
+    "submit-rate-far-above-resolve",
+    "dgm-best-agent-did-not-beat-start",
+    "commit-memory-ablation",
+    "self-test-rate-is-model-trait"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optional post-improvement diagnosis: a model compares before/after logs, patches and test results and returns JSON with impact, improvements, regressions and a score from -2 to 2.",
+   "quote": "2. If the model patch has introduced any new issues or regressions.",
+   "limits": null,
+   "candidates": [
+    "flat-curve-is-not-convergence",
+    "impacted-test-feedback-cut-regressions",
+    "asymmetric-bandit-over-mutators",
+    "diagnosis-beats-random-requests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Build ablations into the self-improvement loop: no_darwin always extends the latest variant (no archive), no_selfimprove keeps the initial agent as modifier; plot best, average and cumulative score per iteration.",
+   "quote": "# Always take the last commit",
+   "limits": null,
+   "candidates": [
+    "archive-beats-greedy-search",
+    "best-of-archive-climbs-on-noise",
+    "dgm-best-agent-did-not-beat-start",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An optional archive policy admits a child variant only if its score is at least the initial agent's score minus a 0.1 noise leeway; the default keeps every compiled child.",
+   "quote": "parser.add_argument(\"--eval_noise\", type=float, default=0.1, help=\"Noise leeway for evaluation.\")",
+   "limits": null,
+   "candidates": [
+    "best-of-archive-climbs-on-noise",
+    "novelty-decayed-parent-weight",
+    "search-from-an-archive",
+    "check-edit-boundary-on-real-diff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give the seed agent a deliberately crude editor (whole-file view, create, overwrite; no partial edits) and clip tool output over 10000 characters, leaving room for self-improvement.",
+   "quote": "* No partial/line-range edits or partial viewing are supported.\"\"\",",
+   "limits": null,
+   "candidates": [
+    "once-per-session-map-under-hook-cap",
+    "truncate-with-next-step",
+    "cap-output-with-removed-count",
+    "scaffold-self-improvement-varies-by-task"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "For models without native tool calling, embed the raw source of every tool file in the system prompt as the tool spec, so tools the agent adds to itself become visible automatically.",
+   "quote": "tool_file_contents = [open(file).read().strip() for file in tool_files]",
+   "limits": null,
+   "candidates": [
+    "text-tool-calls-for-non-native-models",
+    "tell-agent-checks-run-automatically",
+    "absent-everything-control",
+    "policy-file-rarely-opened"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Ensemble patch selection scores candidates by the fraction of tests passing in the agent's own regression-test run, and breaks ties with an LLM judge comparing diffs and test reports.",
+   "quote": "Use LLM as a tiebreaker to choose the best code diff.",
+   "limits": null,
+   "candidates": [
+    "code-selects-with-reason-string",
+    "test-filtered-patch-vote",
+    "execution-first-best-of-n",
+    "regression-set-minus-legitimate-breaks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The initial unimproved DGM agent resolved 32 of 225 submitted Polyglot tasks, accuracy 0.142.",
+   "quote": "\"accuracy_score\": 0.142,",
+   "limits": "Single run of the starting agent; model not stated next to the number; per-task timeout 600 s for the agent and 120 s for the tests.",
+   "candidates": [
+    "submit-rate-far-above-resolve",
+    "lineage-weighted-search-beat-dgm",
+    "archive-beats-greedy-search",
+    "silent-failures-repeat-per-task"
+   ]
+  }
+ ],
+ "none_reason": null
+}

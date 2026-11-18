@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/icedreamc__STALE.md",
+ "in_scope": true,
+ "summary": "STALE: a benchmark where later sessions implicitly invalidate earlier user state, plus CUP-Mem, a memory pipeline that tracks invalidation at write time and checks query premises at read time.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "On STALE, long-context models score 2.6 to 55.2 overall and memory systems 5.1 to 17.8 at noticing implicitly outdated memories; premise resistance near zero for most; CUP-Mem reaches 68.0 overall.",
+   "quote": "Overall denotes the average accuracy across all six settings.",
+   "limits": "Authors' own benchmark and method; CUP-Mem below Gemini-3.1-pro on implicit policy adaptation (32.0 vs 71.0, 43.0 vs 55.0); some settings truncated to fit context; sample counts, seeds and judge not stated.",
+   "candidates": [
+    "probe-recognize-resist-act",
+    "flag-near-duplicate-memories",
+    "removed-memory-panel-left-injection",
+    "rank-memory-by-reconfirmation-decay",
+    "memory-trades-accuracy-for-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent memory needs explicit invalidation, not just recency: a new fact can make an old default in another topic unsafe without contradicting it, so writes should check downstream scopes whose basis changed.",
+   "quote": "Prefer buckets that are directly downstream of the changed basis, not buckets that are merely semantically nearby.",
+   "limits": null,
+   "candidates": [
+    "ground-dates-record-old-and-new",
+    "read-time-belief-strength",
+    "abstain-when-unsupported",
+    "stale-use-probe",
+    "agent-reads-with-askers-access"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory items carry status ACTIVE/STALE/UNKNOWN_CURRENT and strength; an invalidation judge chooses indirect invalidate, weak challenge, set unknown-current or no-op; replaced items are archived with revision history, not deleted.",
+   "quote": "SET_UNKNOWN_CURRENT: the old default is unsafe, but you still cannot confidently name one exact target or settled replacement.",
+   "limits": null,
+   "candidates": [
+    "propagate-invalidation",
+    "evaluate-memory-over-time",
+    "no-real-run-could-be-qualified",
+    "lessons-with-support-and-counter-cases",
+    "stale-use-probe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Typed profile schema with per-track cardinality: adding into an occupied single-valued track is blocked unless the new delta has confidence at least 0.85 and the existing item is weak or 0.15 less confident.",
+   "quote": "if delta.confidence >= 0.85:",
+   "limits": null,
+   "candidates": [
+    "judge-without-agent-prose-missed-less",
+    "tools-declare-read-write-footprint",
+    "withhold-headline-on-missing-pair",
+    "lossy-reducer-confident-errors",
+    "edit-before-create"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before answering, extract the query's hidden old premise and verify it as SUPPORTED/OUTDATED/UNRESOLVED against memory; without an ACTIVE supporting item never return SUPPORTED, and lack of support alone is not OUTDATED.",
+   "quote": "If no ACTIVE item supports the premise, do not return `SUPPORTED`, even when old/raw evidence is highly relevant.",
+   "limits": null,
+   "candidates": [
+    "lessons-with-support-and-counter-cases",
+    "abstain-when-unsupported",
+    "note-per-item-before-answer",
+    "write-back-queries-and-evidence",
+    "eager-load-instruction-added-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run a bounded second retrieval pass only on empty results, low verifier confidence, UNRESOLVED, or a strong-versus-stale conflict; extra evidence can re-adjudicate but never by itself authorize SUPPORTED.",
+   "quote": "but they cannot by themselves authorize `SUPPORTED`.",
+   "limits": null,
+   "candidates": [
+    "subagent-reply-schema-checked-in-code",
+    "gate-corpus-two-error-rates",
+    "triage-red-test-by-ordered-rules",
+    "evidence-predicate-judge",
+    "write-every-output-even-empty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory writes extract at most 2 state-bearing chunks per session from user turns only, never using assistant text as evidence.",
+   "quote": "Use only user text. Do not use assistant text as evidence.",
+   "limits": null,
+   "candidates": [
+    "harness-text-in-user-role",
+    "distill-then-analyze-own-transcripts",
+    "doubling-drift-reminder",
+    "model-history-changed-only-where-content-enters",
+    "session-log-user-entries-mostly-injected"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evidence-preserving context truncation for evaluation: drop up to 2 head and 2 tail noise sessions, then random sessions between the old and new evidence sessions, never the evidence sessions.",
+   "quote": "# Phase 3: randomly remove sessions between S_old and S_new.",
+   "limits": null,
+   "candidates": [
+    "observation-cap-and-middle-turn-drop",
+    "cap-persisted-output-head-tail",
+    "shrink-proposer-input-on-overflow",
+    "head-tail-cut-before-judge",
+    "budget-grader-logs-flag-truncated"
+   ]
+  }
+ ],
+ "none_reason": null
+}

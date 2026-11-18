@@ -1,0 +1,236 @@
+{
+ "source": "sources/repos/jeduden__mdsmith.md",
+ "in_scope": true,
+ "summary": "A repo study of mdsmith, a Go Markdown linter/formatter with generated sections and an LSP shipped into coding agents as plugins; its repo uses it to keep agent instruction files indexed, budgeted and in sync.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Progressive disclosure for agent docs: the always-loaded agent file carries a one-line index per doc, and the agent reads a full file only when a task makes it relevant, instead of loading all docs eagerly.",
+   "quote": "the easy default and the wrong one: 60 docs at 2 000",
+   "limits": null,
+   "candidates": [
+    "docs-as-one-line-directory-index",
+    "docs-index-in-agents-file-beat-skill",
+    "large-loaded-file-cost-more-than-rules",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Each index line must name the specific data a file holds; a vague summary forces the agent to open the file just to decide whether it needed it.",
+   "quote": "Tier 1 is the bottleneck. A vague index (\"docs page",
+   "limits": null,
+   "candidates": [
+    "small-always-loaded-layer",
+    "consent-names-the-dangerous-step",
+    "property-as-trigger-outcome-observations",
+    "child-holds-lock-prints-ready"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate the agent file's doc index from each doc's summary front matter, with a lint check failing in CI when the index drifts; ~110 docs compress to ~3 400 tokens.",
+   "quote": "The ~110-doc tree compresses to ~3 400 tokens of index.",
+   "limits": null,
+   "candidates": [
+    "lint-doc-routing-front-matter",
+    "docs-as-one-line-directory-index",
+    "doc-gardening-agent",
+    "tiered-failure-digest"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one source of agent instructions: AGENTS.md is a thin shim that includes CLAUDE.md through a generated include directive, so several agent CLIs read the same text.",
+   "quote": "Instructions for AI coding agents (Codex, Copilot,",
+   "limits": null,
+   "candidates": [
+    "content-keeps-its-trust-tier",
+    "write-provenance-gate",
+    "binary-serves-version-matched-skill",
+    "instruction-file-imports-one-source"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A lint rule caps each Markdown file's token count (default 8000, heuristic 1.33 tokens per word, or a real tokenizer) with per-glob budgets, used as a canary on the agent file's size.",
+   "quote": "rule on `CLAUDE.md` is the canary: if the index",
+   "limits": null,
+   "candidates": [
+    "calibrate-token-estimates-on-gated-content",
+    "pessimistic-token-estimate-then-count",
+    "read-output-tokens-per-line",
+    "replayed-reasoning-token-delta"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split LLM-prose checks into a deterministic layer (banned words, phrases and openers as lint rules, no model) and a contextual layer left to a writing skill, with a test keeping the two lists from diverging.",
+   "quote": "// the docs-author slop-patterns catalog. It fails CI when an item is",
+   "limits": null,
+   "candidates": [
+    "skill-prose-regression-tests",
+    "same-loaded-rule-split-by-harness",
+    "many-loaded-conventions-prose-near-rules",
+    "per-turn-tool-call-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A post-edit hook runs the formatter on any edited Markdown file and ignores its exit status, so formatting never blocks the agent.",
+   "quote": "\"matcher\": \"Edit|Write|MultiEdit\",",
+   "limits": null,
+   "candidates": [
+    "lint-changed-lines-only",
+    "verify-on-stop-veto",
+    "exit-status-not-stderr-text",
+    "completion-hook-blocks-done"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Each work plan declares the model size it needs in front matter, and a planning skill dispatches the implementation subagent at that model, defaulting to the largest for unsized work (unmeasured).",
+   "quote": "| empty/`\"\"`  | `opus` (default — biggest model for unsized work) |",
+   "limits": null,
+   "candidates": [
+    "subagents-wait-in-foreground",
+    "planning-skill-effect-differs-by-runner",
+    "hooks-failed-silently-despite-tests",
+    "plan-only-for-large-changes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Skill eval pinned to one commit: a mechanical layer grades the structured findings file in tests, prose expectations are human-judged, and a complacent negative fixture must fail to prove the grader has teeth.",
+   "quote": "// The complacent negative fixture (sees the exec sink but rates it",
+   "limits": null,
+   "candidates": [
+    "canary-isolation-calibration",
+    "decision-sized-prompt-eval",
+    "oracle-invalid-and-unmatched-to-human",
+    "file-graders-for-forbidden-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A review subagent loads its rule-backed patterns from the tool's CLI at review time and uses the signal and fix text verbatim, so new rules reach the agent without a plugin update.",
+   "quote": "fields as-is. Do not paraphrase them.",
+   "limits": null,
+   "candidates": [
+    "render-transcript-at-depth",
+    "forged-update-broke-pinned-rules",
+    "few-rulings-are-one-call-patterns",
+    "flag-new-uses-of-removed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Expose the linter to the coding agent as an LSP server through the plugin manifest, so diagnostics and cross-file navigation reach the agent after every edit.",
+   "quote": "After install, the agent sees Markdown diagnostics",
+   "limits": null,
+   "candidates": [
+    "warm-language-server-inline-hits",
+    "language-server-warmup-cut-turns",
+    "language-server-silently-partial",
+    "lint-each-edit-return-unfixable"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A security-review skill has the agent author one structured findings file (severity, confidence 'confirmed' only when the code path was traced, coverage notes for inconclusive areas), and a program renders all reports from it.",
+   "quote": "All three outputs are rendered from one **findings file** by the",
+   "limits": null,
+   "candidates": [
+    "three-verdicts-code-checked",
+    "find-all-then-filter-downstream",
+    "self-rated-severity-never-used",
+    "one-clean-review-round-not-converged"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Recurring agent audits are incremental: each run reads the last audited commit from the log, reviews only the range since, appends dated findings and advances the checkpoint (unmeasured).",
+   "quote": "Read the last audit SHA from the",
+   "limits": null,
+   "candidates": [
+    "review-delta-carry-findings",
+    "ack-required-thread-messages",
+    "per-commit-walk-not-net-diff",
+    "wake-prints-memory-map-not-contents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skills tell the agent to run each command as its own shell call without chaining, variable prefixes or captures, because tool allowlists match on the command's leading token (unmeasured).",
+   "quote": "Run each fenced Bash block as its own Bash call.",
+   "limits": null,
+   "candidates": [
+    "context-injection-failure-fails-run",
+    "truncation-specific-retry-message",
+    "prefixes-over-entropy-where-digests-abound",
+    "bucket-shell-calls-by-first-word"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The merge gate ends with a high-effort automated code review in fix mode; if it changes any file the branch goes back through CI and review (unmeasured).",
+   "quote": "If the review changes any files, the branch is not",
+   "limits": null,
+   "candidates": [
+    "deletion-reason-feeds-analysis",
+    "metadata-only-file-grouping",
+    "review-only-the-anomalies",
+    "reviewed-auto-deletions-still-slipped"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A PR-fixup skill polls CI and review threads by re-invoking itself every minute via a loop command instead of blocking shell loops, and cancels once CI is green and no thread is open (unmeasured).",
+   "quote": "Use the `/loop` skill to re-invoke `/gh-pr-fixup` every",
+   "limits": null,
+   "candidates": [
+    "supervisor-merges-green-agent-fixes-red",
+    "no-progress-circuit-breaker",
+    "fix-the-class-at-a-shared-point",
+    "final-gate-audits-review-happened"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Lint agent skill files as a document kind: every SKILL.md is checked against a schema prototype (name pattern, non-empty description, typed front-matter keys) and capped at 600 lines.",
+   "quote": "path-pattern: \"{.claude/skills,editors/claude-code-*/skills}/{proto.md,*/SKILL.md}\"",
+   "limits": null,
+   "candidates": [
+    "lint-doc-routing-front-matter",
+    "render-variants-from-one-source",
+    "subagent-reply-schema-checked-in-code",
+    "static-checks-for-skill-files"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When removing LLM tells, recast the sentence rather than swap the word, since a synonym yields different slop; fix the draft rather than loosening the linter config to make it pass.",
+   "quote": "*delve* with *explore* yields different slop.",
+   "limits": null,
+   "candidates": [
+    "platform-fix-moved-the-flake",
+    "exclude-copied-sentences",
+    "minimise-patch-by-removal",
+    "make-test-pass-disabled-auth"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Token budgets are only accurate with the target model's tokenizer; heuristic counts are fast but skew on code-heavy files, and a single doc should get a set share (e.g. 20 to 30 percent) of the prompt budget.",
+   "quote": "That means token budgets are only accurate when they use the same tokenizer as the target model.",
+   "limits": null,
+   "candidates": [
+    "size-code-map-to-window",
+    "one-tokenizer-with-family-multipliers",
+    "pessimistic-token-estimate-then-count",
+    "budgeted-context-yield"
+   ]
+  }
+ ],
+ "none_reason": null
+}

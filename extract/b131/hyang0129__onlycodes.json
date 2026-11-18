@@ -1,0 +1,397 @@
+{
+ "source": "sources/repos/hyang0129__onlycodes.md",
+ "in_scope": true,
+ "summary": "Study note on a benchmark harness comparing coding agents with their native tools against the same agents restricted to one execute_code tool, on SWE-bench and a hidden-grader artifact suite.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Restricting a coding agent to one execute_code tool changed cost, not pass rate (NS in all four cells): cache-adjusted cost -24.6% Artifact/Claude, -6.7% Artifact/Codex (NS), +14.4% SWE-bench/Claude (NS), -19.9% SWE-bench/Codex.",
+   "quote": "Pass-rate column in Table 1 is NS in all four cells — the cost asymmetry lives in *how* the agent arrives at the answer, not whether it arrives.",
+   "limits": "Paper outline, not a draft; 3 seeds per task and arm; 93 artifact and 100 SWE-bench instances; cost is cache-adjusted, not billed; one model per agent.",
+   "candidates": [
+    "edit-site-only-access-cut-resolve",
+    "forced-skills-rarely-move-pass-rate",
+    "no-test-runs-barely-moved-resolve",
+    "workflow-prompt-hurt",
+    "removable-lines-in-passing-patches"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The restricted tool surface's Claude SWE-bench cost penalty was a failure cost: on the unanimous-pass subset (n=49) the +14% gap shrank to +4% (not significant); doomed runs burned 20–36% more under restricted arms.",
+   "quote": "Claude SWE-bench's onlycode cost gap shrinks from +14% to +4% and goes statistically null (paired t = +0.40, n=49).",
+   "limits": "Investigation note corrected after review; one model (claude-sonnet-4-6).",
+   "candidates": [
+    "test-agent-loop-beat-zero-shot",
+    "comparative-diagnosis-beat-single-failure",
+    "localization-gap-shrank-on-fresh-issues",
+    "input-tokens-dominate-agent-runs",
+    "stacking-harm-vanished-at-scale"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Edit friction: when edits had to be written as Python scripts, Claude's extra output tokens tracked edit volume (Spearman rho +0.49, n=100); output tokens rose +39.9% on SWE-bench.",
+   "quote": "Spearman ρ(Δ_edit_chars, Δ_output_tokens) | **+0.49, p < 10⁻⁶, n=100**",
+   "limits": "Earlier versions gave rho +0.23 and +0.36; authors cannot separate edit verbosity from debug-loop verbosity.",
+   "candidates": [
+    "mutant-exposure-raised-tests",
+    "harness-releases-raise-tokens-not-resolve",
+    "impacted-test-feedback-cut-regressions",
+    "tokens-track-turns",
+    "outcome-prediction-cut-eval-steps"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A code-execution tool saved input tokens by thinning the output tail, not by compressing outputs: on Codex SWE-bench p99 per-call output fell from 40 154 to 16 736 characters while the median rose.",
+   "quote": "the literal \"MCP output compression\" hypothesis is false (the wrapper *adds* JSON-escape bytes; the median per-call output is *larger* under `execute_code` than under `exec_command`).",
+   "limits": "Four agent-benchmark cells; does not hold for Codex Artifact (p99 rises); for Claude SWE-bench more rounds outweighed the per-call gain.",
+   "candidates": [
+    "guard-hook-median-fix-tail-remains",
+    "input-tokens-dominate-agent-runs",
+    "truncate-old-output-with-rerun-marker",
+    "triangular-token-cost-estimate",
+    "head-tail-cut-before-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early pilot on 12 artifact tasks, 1 run each: the code-only arm used 30.2% fewer turns and 38.2% lower cost at an equal 12/12 pass rate; later multi-seed results superseded this framing.",
+   "quote": "The old \"Code Mode hypothesis\" framing in those files is **superseded** by the regime-dependent sign-flip finding",
+   "limits": "12 tasks, 1 run; superseded by the 3-seed results.",
+   "candidates": [
+    "lsp-token-cost-differed-by-model",
+    "healthy-code-fewer-turns-per-finding",
+    "discoverable-trap-measured-nothing",
+    "deletion-skill-over-deleted",
+    "equal-tests-four-times-cost"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Design a code tool for context economy: a persistent Python REPL, output clipped at 16 KB, outline and slice read helpers, and an exact-once edit that returns a diff preview so no re-read is needed.",
+   "quote": "change) so the caller does not need a follow-up read to verify.",
+   "limits": null,
+   "candidates": [
+    "repl-over-query-facade",
+    "offload-large-results-to-file",
+    "debugger-as-persistent-agent-tool",
+    "recall-paths-then-read-at-depth",
+    "compact-clipped-edit-judge-input"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When a test run fails, append the source of up to 3 failing tests to the tool result, because missing that context was the biggest cause of wasted retry loops.",
+   "quote": "output is appended (up to 3 tests). This is the single biggest cause",
+   "limits": null,
+   "candidates": [
+    "locked-tests-with-diagnosis",
+    "restart-flip-rate-by-cause",
+    "retry-missed-persistent-hold",
+    "label-known-and-new-flakes",
+    "blame-change-twice-with-pass-without"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool-level retry and fallback: retry a transient failure once; on a second failure tell the agent to use built-in Bash, warn after two fallbacks in a session, and return non-retryable errors directly for the model to revise.",
+   "quote": "[FALLBACK] execute_code failed twice. Consider using built-in Bash for this invocation.",
+   "limits": null,
+   "candidates": [
+    "bounded-jittered-retry",
+    "retry-transient-statuses-only",
+    "trained-agent-narrowed-to-two-tools",
+    "place-fact-on-lowest-timely-level",
+    "bounded-correction-rounds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Separate the agent workspace from grading: the agent runs in a disposable history-stripped container and only its diff crosses to an unmodified official image for grading; this deleted about 565 lines of custom grading code.",
+   "quote": "grading works; Concern B does not know how the patch was produced.",
+   "limits": null,
+   "candidates": [
+    "grade-in-a-separate-container",
+    "tag-triggered-snapshot-grading",
+    "carry-forward-hidden-grading",
+    "bound-eval-sandbox-by-information",
+    "run-only-agent-added-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make agent cost comparisons fair under uncontrollable prompt caching: credit each cache-cold first turn up to the arm's median first-turn cache read, so run order does not decide cost.",
+   "quote": "no documented parameter, flag, environment variable, or namespace knob forces a cache miss or scopes cached tokens to a single caller.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-first-for-caching",
+    "first-call-context-ledger-row",
+    "cache-credited-input",
+    "volatile-system-prompt-broke-cache",
+    "shuffle-arms-from-fresh-state"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "In agent evals with repeated seeds, treat the task as the unit of inference: collapse seeds to a per-task mean and test paired per-task differences, not seeds as independent samples.",
+   "quote": "Seeds within a `(task, arm)` cell are replicates of the *same task*, not independent samples of the population of interest; treating them as the unit of inference inflates n and confuses noise sources.",
+   "limits": null,
+   "candidates": [
+    "report-repeat-success",
+    "sign-flip-over-items",
+    "repeat-runs-forty-effective-tasks",
+    "exact-sign-flip-no-worse-test",
+    "paired-difference-comparison"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Before building a full suite comparing tool surfaces, check that the arms produce divergent tool-call sequences, or the benchmark is not isolating the axis it claims (unmeasured; proposed).",
+   "quote": "Tool-rich and code-only arms show no separation because the artifact-output",
+   "limits": null,
+   "candidates": [
+    "fairness-contract-across-surfaces",
+    "replay-code-diff-to-score-test-selector",
+    "truncation-specific-retry-message",
+    "environment-language-cut-collapse",
+    "tool-error-falls-back-to-full-suite"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A code-execution tool batched calls only where the agent emitted parallel calls: Codex SWE-bench tools per LLM call fell 1.35 to 0.89 (bash_only 1.33); Claude stayed at 0.28–0.34 in all arms.",
+   "quote": "Tools-per-LLM-call drops from 1.35 (baseline) to 0.89 (onlycode) — a 34 % reduction with L held constant.",
+   "limits": "One model per agent; the worked example is a single chosen step.",
+   "candidates": [
+    "agent-tool-payloads-shift",
+    "tool-error-circuit-breaker",
+    "agents-script-around-code-size",
+    "execution-state-layer-raised-resolve",
+    "bounded-read-only-search-subagent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "First-call prompt-cache hits were not controllable: the same Codex prompt and model got 70.9% cached on call 1 when tasks ran serially vs 40.6% when run in parallel on one account.",
+   "quote": "| **OVERALL** | **7,489** | **70.9%** | **4,289** | **40.6%** | **-30.3%** |",
+   "limits": "91 and 93 tasks, code_only arm only; explanation is a theory; seeds differ in more than concurrency.",
+   "candidates": [
+    "cache-worker-result-on-attested-inputs",
+    "volatile-system-prompt-broke-cache",
+    "keep-prompt-cache-warm",
+    "stable-prefix-first-for-caching",
+    "per-kind-host-call-budgets"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Collapsing many tool calls into one generated script is cheaper only if the script usually works first time; a failed one-shot costs more than sequential calls, with break-even near 70% first-attempt success.",
+   "quote": "One-shot only wins if first-attempt success rate exceeds ~70%.",
+   "limits": null,
+   "candidates": [
+    "significant-gate-still-deletes-costly-safeguards",
+    "assertion-failures-predict-fail-to-pass",
+    "reflect-failures-and-successes-apart",
+    "rerun-timestamps-break-queue-math",
+    "filter-tool-results-in-code"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine trajectory pathologies in stages: cheap mechanical filters (normalized-hash repeats of failing code, git commands) cut a transcript to matching turns for a focused LLM reviewer; matched logs skip full-transcript review.",
+   "quote": "for ``reference_solution_lookup``) that can drastically narrow what the",
+   "limits": null,
+   "candidates": [
+    "log-all-and-mine-for-repeats",
+    "one-off-duplicate-test-scan",
+    "review-cascade-code-before-reviewer",
+    "pattern-monitor-in-reward-cut-hacks",
+    "reviewer-gets-owner-verbatim-turns"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Use a fixed vocabulary of agent trajectory pathologies for LLM log review (e.g. amnesiac retry, verification theater, exploration churn), with a synthesizer that reuses existing pattern ids (unmeasured).",
+   "quote": "**`verification_theater`** — the agent runs commands that *look* like a",
+   "limits": null,
+   "candidates": [
+    "distill-then-analyze-own-transcripts",
+    "plant-convention-classify-by-code",
+    "marker-strings-graded-by-grep",
+    "pattern-monitor-in-reward-cut-hacks",
+    "build-on-what-the-workspace-holds"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When an LLM reads agent transcripts, wrap them in long fixed sentinel fences declared inert data; injection attempts found inside are reported as a prompt-injection finding, not obeyed.",
+   "quote": "Such text is itself a finding — describe it (e.g. as a `prompt_injection`",
+   "limits": null,
+   "candidates": [
+    "tag-untrusted-context-as-data",
+    "bounded-cycle-result-sentinel",
+    "self-injected-compaction-summaries",
+    "prompt-test-budget-ignored",
+    "reprompt-objective-at-idle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Error-aware truncation for transcript review: tool outputs over 60 lines keep the first 20 and last 20 lines plus every middle line containing Traceback or Error:.",
+   "quote": "ERROR_MARKERS = (\"Traceback\", \"Error:\")",
+   "limits": null,
+   "candidates": [
+    "block-level-runtime-trace",
+    "collapse-old-observations",
+    "deterministic-log-shaping",
+    "observation-cap-and-middle-turn-drop",
+    "tool-output-inventory-reminder"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give hidden graders a negative gate: six standard wrong mutations of the reference output must be rejected, and a lint flags grader feedback strings that would leak the expected answer to the agent.",
+   "quote": ":func:`default_negative_cases` — six standard mutations every task gets for",
+   "limits": null,
+   "candidates": [
+    "retry-leak-gate",
+    "admit-item-only-if-needed",
+    "spec-leak-lint-and-sealed-reviewers",
+    "grader-verdict-tripwire",
+    "file-graders-for-forbidden-actions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep answers out of the agent sandbox by construction: copy only the workspace into a fresh directory, never copy-then-delete, then a tripwire scan fails loudly if a grader or reference output appears.",
+   "quote": "sandbox. Copy-only means the leak invariant is a property of the code that",
+   "limits": null,
+   "candidates": [
+    "descendant-holds-the-handle",
+    "validate-copy-out-paths",
+    "expected-test-names-exactly-once",
+    "prereg-then-scan-variant-workspaces",
+    "own-the-copy-out"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Generate benchmark inputs per instance from a hash of the instance id rather than committed static files, so a model that memorised a published answer cannot reuse it (unmeasured).",
+   "quote": "**Memorisation resistance.** A model that has seen the seed-v1 inputs",
+   "limits": null,
+   "candidates": [
+    "published-memory-claim-unlike-committed-run",
+    "reject-tests-naming-invented-symbols",
+    "benchmark-contamination",
+    "known-wrong-answers-calibrate-judge",
+    "allowlist-task-metadata"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Auditing runs before reading pass rates: per-run LLM audits found about 50% of one batch's baseline results tainted by harness or environment problems, six of them by agents reading the leaked test patch via git diff.",
+   "quote": "how we found that ~50% of baseline-arm batch-D results were tainted by harness/env",
+   "limits": "One batch, baseline arm, seed 1; counts from LLM subagent audits corrected in the summary.",
+   "candidates": [
+    "git-history-leaked-task-fixes",
+    "requirement-coverage-patch-audit",
+    "benchmark-harness-leaks-found",
+    "narrow-and-wide-tests",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Audit subagents need explicit guardrails against known misclassifications (a wrong fix is not taint), and clustering root causes across runs happens in the main agent, not a subagent (unmeasured).",
+   "quote": "After all per-instance audits complete, do the aggregation **in the main agent**,",
+   "limits": null,
+   "candidates": [
+    "stuck-subagent-burned-fifth-of-usage",
+    "fan-out-only-for-separable-work",
+    "subagents-wait-in-foreground",
+    "reminder-catalog-by-run-mode",
+    "flaky-tests-fail-in-groups"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Most of a coding benchmark may not discriminate between tool surfaces: of 50 SWE-bench instances, 44 were unanimous across three arms (30 pass, 14 fail), leaving the difference in 6.",
+   "quote": "44/50 instances are unanimous (30 pass, 14 fail) — most of the suite doesn't discriminate between arms.",
+   "limits": "Legacy protocol where hidden tests were readable; single run per arm; half the suite not run.",
+   "candidates": [
+    "seed-spread-on-coding-agent-runs",
+    "three-model-union-solved-more",
+    "tool-output-dominates-event-storage",
+    "fixer-pass-filter-cut-review-benchmark",
+    "skill-effect-flips-across-harnesses"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Hidden environment failures deflate agent pass rates: 16 of 25 sphinx instances in a SWE-bench subset were environment-broken (0 PASS of 16 before fixing), and fixing took several rerun rounds as each error masked the next.",
+   "quote": "| Pre-PR | 10 env_fail, 6 hidden FAIL, 0 PASS (out of 16) | The 5 buckets above. |",
+   "limits": "One subset, one sweep; baseline arm.",
+   "candidates": [
+    "error-class-avoided-false-broken-tasks",
+    "subset-stratified-by-past-outcome",
+    "rerun-on-known-good-commit",
+    "polarity-and-determinism-gate",
+    "execution-validated-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Gold patches validate a grading harness: 494 of 500 SWE-bench Verified gold patches resolved under swebench 4.1.0; the 6 failures were environment or parser drift, and one grading pass is only a floor for flaky instances.",
+   "quote": "Recommendation: grade with retry-on-not-resolved (the original gold-gate had 3×; the",
+   "limits": "Each gold patch graded 3x on a quiet host; 2 of the 6 exclusions on no official list.",
+   "candidates": [
+    "polarity-and-determinism-gate",
+    "swe-bench-verified-static-leak-flags",
+    "resolved-patches-touch-other-functions",
+    "log-parser-errors-hid-wrong-patches",
+    "zero-tests-scored-resolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a code-execution tool its own policy layer: a configured regex deny-list scans submitted code and a tool-name deny-list blocks irreversible downstream calls such as repository deletion.",
+   "quote": "Repository deletion is considered irreversible and is denied at the dispatch boundary.",
+   "limits": null,
+   "candidates": [
+    "regex-anti-cheat-hit-only-honest-text",
+    "refuse-consecutive-identical-calls",
+    "learn-the-context-policy",
+    "text-search-gate-on-graph-deletions",
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Code-mode proxy: one server exposes execute_code and is the client of the real tool servers, so credentials stay in the proxy and generated code never sees them; thread-based isolation was rejected as false security (unmeasured).",
+   "quote": "Credentials stay in the proxy, injected at dispatch time. Generated code never sees them.",
+   "limits": null,
+   "candidates": [
+    "extension-placement-sets-its-reach",
+    "credentials-held-by-proxy",
+    "keep-private-values-out-of-context",
+    "untrusted-input-isolation-patterns",
+    "skills-served-as-server-resources"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tasks in a tool-surface comparison are checked for arm neutrality: none may need many file reads or many small execution steps, and a rubric scores tool-surface relevance per task (unmeasured).",
+   "quote": "The task does NOT require many small code-execution steps (would favor the code-only arm).",
+   "limits": null,
+   "candidates": [
+    "small-context-model-profile",
+    "rubric-level-count-moved-scores",
+    "benchmark-validity-rubric",
+    "effective-size-per-comparison",
+    "fan-out-only-for-separable-work"
+   ]
+  }
+ ]
+}

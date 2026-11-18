@@ -1,0 +1,72 @@
+{
+ "source": "sources/repos/huangd1999__UnLeakedTestBench.md",
+ "in_scope": true,
+ "summary": "Study note on UnLeakedTestBench, an LLM unit-test generation benchmark on real-world Python functions built to remove leaked tests, paired with a leaked variant to measure contamination.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Contamination inflates test-generation scores: averaged over 12 LLMs, the leaked set gives 47.07% Pass@1 and 40.07% branch coverage vs 41.32% and 30.22% on the decontaminated set; TestEval gives 91.79% Pass@1.",
+   "quote": "**Data contamination inflates performance**, particularly for branch coverage",
+   "limits": "12 open models up to 33B; 3,909 vs 18,169 functions, all cyclomatic complexity >= 10; ground-truth tests not released.",
+   "candidates": [
+    "paired-leaked-control-split",
+    "union-of-sampled-suites",
+    "survivor-feedback-test-generation-scores",
+    "earlier-tests-shown-beat-ask-different",
+    "naming-target-line-helped-strong-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "LLM test-generation ability on the benchmark correlates strongly with code-generation ability (rho = 0.79, p = 0.002).",
+   "quote": "**Strong correlation with code generation ability** (ρ = 0.79, p = 0.002)",
+   "limits": "Only the 12 evaluated LLMs.",
+   "candidates": [
+    "population-mean-start-ability",
+    "drop-items-passable-by-transcription",
+    "fisher-information-item-selection",
+    "drop-items-reference-tests-miss",
+    "vary-noise-sources-across-repeats"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep a benchmark's ground-truth answers private so they cannot leak into future training sets; publish inputs and results only.",
+   "quote": "To preserve benchmark integrity and prevent test case leakage into future LLM training sets, we do **not** release the ground-truth tests.",
+   "limits": null,
+   "candidates": [
+    "encrypt-shared-traces",
+    "benchmark-canary-and-gated-posting",
+    "trifecta-exploits-in-the-wild",
+    "optimizer-copies-training-answers",
+    "trace-benchmark-labels-drift"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generate tests iteratively in one conversation: keep all earlier outputs and append a fixed user turn each round demanding a different test that covers different statements and branches.",
+   "quote": "Your answer must be different from previously-generated test cases, and should cover different statements and branches.",
+   "limits": null,
+   "candidates": [
+    "tag-forced-outputs-apart",
+    "earlier-tests-shown-beat-ask-different",
+    "fixed-parent-accumulated-feedback",
+    "generated-instances-stay-distinct",
+    "generator-plus-checker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge generated tests by execution, not by a model: branch coverage via pytest-cov and fault detection via mutation testing with Cosmic-Ray, each under a timeout.",
+   "quote": "result = subprocess.run(['pytest', abs_test_file_path, f'--cov={abs_source_code_path}', '--cov-branch'], cwd=temp_dir, capture_output=True, text=True, timeout=30)",
+   "limits": null,
+   "candidates": [
+    "mutation-score-beats-coverage-on-real-faults",
+    "llm-tests-beat-random-generator-coverage",
+    "execution-beat-judge-for-spec-search",
+    "split-survivors-by-reach",
+    "unique-kills-add-no-coverage"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/jkeskikangas__pi-verified-goal.md",
+ "in_scope": true,
+ "summary": "Repo study of an extension for the pi coding agent that keeps an agent working on a goal across turns, with completion gated by a harness-run verify command and an independent read-only auditor.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "An autonomous agent should not be able to declare its own goal done; the completion gates (objective, verify command, audit) are set by the user and cannot be changed by the agent's tools or files.",
+   "quote": "The objective, verify command and audit settings are set only by `/goal` and stored in the session. Tools can't change them, and no file the agent can write affects them.",
+   "limits": null,
+   "candidates": [
+    "fresh-model-done-judge",
+    "record-marks-own-completion",
+    "tag-claims-untrusted-facts-harness",
+    "stop-gate-fires-on-questions",
+    "objective-survives-replay"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A completion auditor runs as a separate process with no session, skills or context files and only read, grep, find and ls; it gets the objective, the agent's summary marked untrusted, verify output and a harness-computed diff.",
+   "quote": "- Reject if tests, assertions, lint rules or verify scripts were weakened, skipped or deleted to make checks pass.",
+   "limits": null,
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "harness-scoped-child-agent",
+    "untrusted-repo-resources-ignored",
+    "fan-out-only-for-separable-work",
+    "consulted-files-from-trace"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Fail-safe verdict parsing: approval counts only as the exact last line, a rejection anywhere counts; a missing verdict is retried once and then pauses the goal; 3 rejections block for human review.",
+   "quote": "* A rejection line anywhere counts, so a format slip fails safe instead of stalling.",
+   "limits": null,
+   "candidates": [
+    "missing-verdict-pauses-not-rejects",
+    "bounded-judge-retry-then-raise",
+    "reprompt-until-format-then-parse",
+    "answers-code-reads-go-through-typed-tools",
+    "check-command-per-subcommand"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stall detection: after each run the harness snapshots the working tree as a git tree id using a private index copy; 5 consecutive unchanged fingerprints pause the goal, with 30 continuations capped by default.",
+   "quote": "export const DEFAULT_LIMITS: GoalLimits = { continuations: 30, idleRuns: 5, rejections: 3 };",
+   "limits": null,
+   "candidates": [
+    "temp-index-tree-snapshot",
+    "tag-triggered-snapshot-grading",
+    "index-tree-unchanged-check",
+    "pause-on-no-progress-counts",
+    "agent-works-on-private-clone"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the token budget (input + output + cache writes, checked every turn) runs out, the agent gets one wrap-up turn with all non-goal tools blocked and must summarize progress without claiming completion.",
+   "quote": "Do not start new work. In this reply, summarize the progress made, what remains, any blockers, and the most useful next step for the user. Do not claim the goal is complete.",
+   "limits": null,
+   "candidates": [
+    "token-budget-excludes-cache-reads",
+    "split-run-cost-into-phases",
+    "normalize-usage-across-providers",
+    "summarize-tool-output-in-side-call",
+    "state-budget-standing-each-cycle"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each continuation re-sends the objective as escaped untrusted data with rules against scope shrinkage: keep the full objective, never redefine success around an easier task, never weaken tests, map each requirement to evidence.",
+   "quote": "- Keep the full objective intact. If it cannot be finished now, make concrete progress toward the real requested end state and do not redefine success around a smaller or easier task.",
+   "limits": null,
+   "candidates": [
+    "trust-tier-channels",
+    "goal-names-outcome-evidence-threshold",
+    "reprompt-objective-at-idle",
+    "score-each-demand",
+    "filter-tools-before-untrusted-input"
+   ]
+  }
+ ],
+ "none_reason": null
+}

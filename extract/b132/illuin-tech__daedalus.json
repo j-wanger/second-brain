@@ -1,0 +1,177 @@
+{
+ "source": "sources/repos/illuin-tech__daedalus.md",
+ "in_scope": true,
+ "summary": "DAEDALUS research code: builds an agent's operational memory before deployment from self-generated practice tasks, evaluated on AppWorld, tau2-bench and AutomationBench against memory baselines.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate each memory heuristic in a solver loop: after every failure an extractor rewrites one heuristic and the solver retries with it; stop after 3 consecutive successes (keep) or 8 failures.",
+   "quote": "Successes never update the",
+   "limits": null,
+   "candidates": [
+    "rewrite-one-heuristic-per-failure",
+    "futility-stop-count",
+    "failure-memory-cured-inaction",
+    "practice-on-self-made-tasks",
+    "stop-monitor-caught-few-failures"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Self-play curriculum: an explorer emits a grounded task with success conditions, an LLM judge grades solver attempts, and tasks too easy or too hard are refined up to 5 times.",
+   "quote": "the Explorer explores and emits a grounded, feasible task with success conditions;",
+   "limits": null,
+   "candidates": [
+    "practice-on-self-made-tasks",
+    "bank-lesson-only-on-turnaround",
+    "forecast-gap-within-allowance",
+    "weakened-tests-hide-planted-bug",
+    "trained-monitor-chance-within-task"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-generated memory adds +15.9, +10.0 and +4.3 mean success over no memory on three benchmarks, pass^5 up to 2.2x, and is only 0.6, 2.5 and 4.0 points behind the same loop on curated training tasks.",
+   "quote": "+15.9, +10.0 and +4.3 MSR over no memory, pass^5 up to 2.2×",
+   "limits": "GPT-5.4-mini agent only; five inference runs; tau2 retail only, AutomationBench Operations only; baselines are re-implementations.",
+   "candidates": [
+    "self-made-practice-memory-gains",
+    "harness-moved-cost-more-than-success",
+    "self-written-skills-below-none",
+    "no-new-fail-to-fail",
+    "exact-success-hidden-by-mean"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AppWorld ablation: heuristics from exploration alone hurt (35.7 vs 44.3 no memory); heuristics from solver traces add +15.8; validating until three successes adds +4.5 (59.0); a target task distribution cuts generation cost 48%.",
+   "quote": "validation removes the noisy lessons.",
+   "limits": "AppWorld only; one generation run per row; later rows within error of D on success.",
+   "candidates": [
+    "solver-traces-drive-heuristics",
+    "diagnosis-cost-mostly-constraint-generation",
+    "feed-order-moved-memory-score",
+    "crash-read-as-failure",
+    "harness-library-ablation"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Injecting the whole consolidated memory at task start (60.2) beat top-5 per-turn retrieval by BM25 (52.0), embeddings (54.3) or random (51.7), and unconsolidated whole memory (49.5), at no-memory cost.",
+   "quote": "embeddings and a random pick are all within error of each other.",
+   "limits": "AppWorld test_normal, GPT-5.4-mini, five runs; the explanation for retrieval's weakness is not separately tested.",
+   "candidates": [
+    "retrieve-by-current-step",
+    "expand-memory-keys-and-queries",
+    "plan-as-retrieval-query",
+    "rerank-and-depth-moved-raw-retrieval",
+    "empty-query-start-injection-off-topic"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Per-turn similarity retrieval fits procedural lessons poorly: the needed heuristic warns about a mistake still ahead and does not resemble the current turn; a small consolidated memory given whole at start avoids this.",
+   "quote": "Give the agent the whole consolidated memory at the start of the task: it beats per-turn retrieval, at the inference cost of no memory.",
+   "limits": "Mechanism is the authors' interpretation, not separately tested.",
+   "candidates": [
+    "retrieve-by-current-step",
+    "memory-trades-accuracy-for-cost",
+    "empty-query-start-injection-off-topic",
+    "block-comments-like-past-downvotes",
+    "distilled-lessons-below-no-memory"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Generated memory transfers across model families: all nine generator-by-agent gains positive; GPT-5.4-mini gains +16.8 from the Qwen-generated memory vs +15.9 from its own.",
+   "quote": "All nine gains are positive.",
+   "limits": "AppWorld only; three generator families; DeepSeek-V4-Flash gain from its own memory within error.",
+   "candidates": [
+    "harness-gains-transfer-across-models",
+    "generated-tests-lift-debugging",
+    "architect-editor-split-raised-edit-scores",
+    "file-search-agent-locomo-74",
+    "discriminating-tester-lifts-selection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-generated tasks proxy the real test set: on 81 generated AppWorld tasks, nine models' ranking matched test_normal with Kendall tau 0.889, 34 of 36 pairs concordant.",
+   "quote": "\"concordant\": 34,",
+   "limits": "Nine models; AppWorld only; absolute scores higher on generated tasks, calibrated to the generating solver.",
+   "candidates": [
+    "timing-profiles-task-intrinsic",
+    "high-information-items-rank-better",
+    "bootstrap-rank-stability-biased",
+    "split-half-rank-agreement",
+    "kill-complete-test-metric"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An LLM judge replacing benchmark verifiers agreed with them at kappa above 0.7 and with itself across five calls above 0.8; precision beats recall, so it errs toward rejecting successes.",
+   "quote": "Its precision beats its recall everywhere: it rejects some successes rather",
+   "limits": "n = 168, 40 and 70 trajectories per benchmark.",
+   "candidates": [
+    "judge-families-lean-opposite-ways",
+    "shortcut-judges-weakest-on-recall",
+    "judge-direction-bias",
+    "multi-family-jury-agreed",
+    "word-match-on-prose-disagrees"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory generation saturates: 5 sessions give more than half of the 90-session peak gain, and beyond 90 sessions success drops as memory keeps growing; a mini auxiliary model still adds 6.9 points.",
+   "quote": "Past 90 sessions, success drops while the memory keeps growing.",
+   "limits": "One generation run evaluated at checkpoints; AppWorld only.",
+   "candidates": [
+    "memory-can-raise-task-outcomes",
+    "hardened-container-flags",
+    "instruction-only-control-arm",
+    "floor-for-handle-and-error-results",
+    "state-check-half-judge-half-strict-pass"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Judge prompt grades effects not narration, and treats a group outcome (every, all) as unmet unless the trajectory establishes the group's size, since a partial listing can look complete.",
+   "quote": "\"done\" or otherwise signaling completion does NOT by itself prove anything.",
+   "limits": null,
+   "candidates": [
+    "auto-record-writes-constant-outcome",
+    "centroid-pick-within-stratum",
+    "judge-memory-content-not-format",
+    "prompt-makes-asking-expected",
+    "learned-check-stays-advisory"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Consolidate redundant per-task notes into atomic, deduplicated heuristics that keep exact tool and parameter names but drop task-specific recipes; when unsure two notes match, keep both.",
+   "quote": "Concreteness is the whole point; never abstract a real call into vague advice.",
+   "limits": null,
+   "candidates": [
+    "merge-lessons-keep-exact-names",
+    "keep-core-rules-move-the-rest",
+    "tool-metrics-point-to-fixes",
+    "deterministic-tool-description-smells",
+    "drop-oldest-whole-tool-turns"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory extraction rewrites the running memory rather than appending, and is shown the agent's prompt so it does not spend bullets restating what the prompt already says.",
+   "quote": "If a memory already exists, rewrite it rather than appending",
+   "limits": null,
+   "candidates": [
+    "delta-ops-merged-by-code",
+    "hard-cap-by-default",
+    "rewind-session-to-message",
+    "precompute-before-the-question",
+    "ambiguity-raises-output-disagreement"
+   ]
+  }
+ ],
+ "none_reason": null
+}

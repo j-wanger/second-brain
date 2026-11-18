@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/icip-cas__LiveMCPBench.md",
+ "in_scope": true,
+ "summary": "LiveMCPBench: 95 real-world tasks requiring tool discovery and use across a large pool of live MCP servers, with a two-meta-tool baseline agent and an LLM judge checked against human labels.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Expose only two meta-tools to the agent, route and execute; route takes a query with explicit server and tool descriptions and returns top matching tools with input schemas.",
+   "quote": "You have access to two tools: a retrieval tool and an execution tool.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "code-mode-meta-tools",
+    "check-snippet-for-duplicates-before-writing",
+    "defer-tool-definitions-to-search",
+    "mcp-description-defenses"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-stage embedding tool retrieval: rank servers by max similarity to description or LLM-written summary, keep top 5, then score tools by server score times tool score times their max, return top 3.",
+   "quote": "final_score = max(desc_similarity, summary_similarity)",
+   "limits": null,
+   "candidates": [
+    "hybrid-retrieval",
+    "retrieve-wide-then-rerank-top-k",
+    "hindsight-ranked-trace-embeddings",
+    "rank-removable-spans-by-criticality-and-guessability",
+    "defer-tool-definitions-to-search"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enrich the tool-server index offline with an LLM-written concise summary of each server from its description and tool list, embedded alongside the raw description.",
+   "quote": "please generate a concise and accurate summary of its core purpose and capabilities.",
+   "limits": null,
+   "candidates": [
+    "commit-record-raw-plus-derived-fields",
+    "raw-value-summary-key",
+    "defer-tool-definitions-to-search",
+    "response-format-switch",
+    "skip-summary-longer-than-raw"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Stringify every tool result and cut it to its first 10000 characters before it enters context; each tool call gets a 300 s timeout that reconnects the server.",
+   "quote": "result = result[:max_tool_tokens]",
+   "limits": null,
+   "candidates": [
+    "trim-trajectory-for-judge",
+    "tool-error-falls-back-to-full-suite",
+    "truncate-with-next-step",
+    "halve-trace-caps-before-dropping-examples",
+    "web-page-as-clean-markdown"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM judge gets task, key points, final response, tool-call history and called tools' descriptions, and must fail answers drawn from the model's internal knowledge rather than tool output.",
+   "quote": "if the agent get it from the internal knowledge, it should be considered failed.",
+   "limits": null,
+   "candidates": [
+    "tool-descriptions-are-untrusted-input",
+    "last-round-offers-only-output-and-done",
+    "per-turn-tool-call-rules",
+    "rule-judge-flagged-compliant-answers",
+    "reserve-fixed-parts-then-drop-oldest"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one agent's trajectories, humans judged 70.53% success; LLM judge agreement with humans ranged from 85.26 (gpt-4.1-mini) to 58.95 (deepseek-r1-0528), Claude Opus 4 68.42; most judges over-reported success.",
+   "quote": "openai_gpt-4.1-mini,85.26,81.05",
+   "limits": "One agent's trajectories over 95 tasks; one judge run per model; judges given human key points; stronger agent models were not the most human-aligned judges.",
+   "candidates": [
+    "recall-leak-survives-prompt",
+    "frontier-judge-stop-monitor-lost-money",
+    "shortcut-judges-weakest-on-recall",
+    "trace-likert-scores-unstable",
+    "clone-judge-near-human-agreement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "With DeepSeek-V3 as judge on the same two-tool retrieval scaffold, Claude Sonnet 4 reached 78.95% success, Claude Opus 4 70.53%, GPT-4.1 38.95%.",
+   "quote": "openai_gpt-4.1_Qwen3-Embedding-0.6B",
+   "limits": "Single judge that over-reports versus humans (78.95 vs 70.53 on Sonnet); 95 tasks, single run; one embedding model; live servers drift.",
+   "candidates": [
+    "self-tooling-hurt-weak-models",
+    "bash-scaffold-matched-graph-tools",
+    "same-model-scaffold-swings-solve-rate",
+    "no-submit-reminder-scored-near-zero",
+    "frontier-judge-stop-monitor-lost-money"
+   ]
+  }
+ ],
+ "none_reason": null
+}

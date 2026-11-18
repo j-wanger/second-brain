@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/jameskomo__config-drift-checker.md",
+ "in_scope": true,
+ "summary": "A repo study of a CI harness that turns a coding agent's instruction files (CLAUDE.md, skills, hooks) into eval cases re-run on every PR and harness release against a pinned baseline, with noise handling, mutation testing and skill-trigger measurement.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Agent instructions drift when the harness, the model behind an alias or a teammate's edit changes, so test them like code on every change and every harness release.",
+   "quote": "model behind an alias changes without a changelog, and a teammate's one-line edit to a skill can",
+   "limits": null,
+   "candidates": [
+    "quick-suite-always-slow-tiers-by-path",
+    "snapshot-check-shell-changes",
+    "shared-changelog-conflicts",
+    "flip-centered-release-gate"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Run a pinned track (fixed model id and harness version, only your setup changes) apart from a canary track (alias model, latest harness) so every regression is attributable; canary failures never move the baseline.",
+   "quote": "baseline. Every report stamps the resolved model and version, so a red row is always attributable",
+   "limits": null,
+   "candidates": [
+    "baseline-test-status-at-start",
+    "record-harness-version",
+    "search-on-never-solved-tasks",
+    "single-harness-changes-shift-outcomes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-case noise band (max minus min of past run scores) widens the regression threshold; a drop inside it is 'noisy', escalated to regressed if no current run reaches baseline or the drop persists.",
+   "quote": "// noise band: spread of with-arm run scores across the baseline and history runs; null = not enough evidence",
+   "limits": null,
+   "candidates": [
+    "noise-band-needs-recovery-and-no-persistence",
+    "calibrate-tasks-to-solver-band",
+    "cost-aware-admissibility",
+    "calibrate-judge-rules-on-past-hunks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sequential testing for agent evals: run a cheap first look (one run per case), and add more runs (default 2) only when a grader failed.",
+   "quote": "// sequential testing: the configured runs are the cheap first look; only a deviation buys more evidence.",
+   "limits": null,
+   "candidates": [
+    "tutorial-skills-cost-without-gain",
+    "sequential-test-two-root-n",
+    "one-run-unique-successes-are-flips",
+    "hook-answers-agent-questions-in-eval"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify a failing eval run as a likely model refusal, not setup drift, when it took at most 1 turn, made no tool calls, replied under 600 characters, and the case's baseline runs do use tools.",
+   "quote": "// runs that look like the model declined the task: ≤1 turn, no tool use, a SHORT reply, scored below",
+   "limits": null,
+   "candidates": [
+    "agent-with-tools-flattened-log-cut-gap",
+    "builder-sessions-tool-time-majority",
+    "noise-band-needs-recovery-and-no-persistence",
+    "rerun-baseline-beside-candidate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Snapshot which skills were discovered at run start; when a skill-fired grader fails, report either 'not discovered' (packaging) or 'discovered but never invoked' (suspect the trigger description).",
+   "quote": "return `\\`${hit.dir}\\` is on disk and parseable, discovered but never invoked: suspect the trigger description, not packaging`;",
+   "limits": null,
+   "candidates": [
+    "skill-allowlist-filters-not-discovers",
+    "other-host-ignored-no-implicit-flag",
+    "replay-what-the-edit-can-reach",
+    "skills-uninvoked-despite-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Measure skill trigger reliability as rates: run each prompt as a fresh one-turn session with Skill as the only tool, record the first skill called, and report fire and false-fire rates with Wilson 95% intervals and a collision matrix.",
+   "quote": "// with a Wilson 95% interval, and a confusion matrix of intended skill against the skill that fired. A prompt",
+   "limits": null,
+   "candidates": [
+    "oracle-state-per-turn",
+    "small-n-needs-exact-intervals",
+    "one-report-call-per-finding",
+    "per-turn-tool-call-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A skill fired on 88% of in-scope and 21% of out-of-scope prompts after its description was rewritten to say what it is not for, versus 81% and 20% before; a named out-of-scope prompt still fired 3 of 3.",
+   "quote": "fixed prompts run 3 times each: the Spring Boot skill fires on 88% of in-scope prompts and on 21%",
+   "limits": "25 fixed prompts, 3 runs each, one skill; the 95% ranges overlap, so the change is within the noise.",
+   "candidates": [
+    "place-fact-on-lowest-timely-level",
+    "hooks-failed-silently-despite-tests",
+    "rewritten-description-won-selection",
+    "named-requirement-still-violated"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mutation-test an agent's eval suite: sabotage temp copies of the setup (delete or invert a rule, delete a section, blur a trigger, drop a skill, disable a hook), one change per copy, and score killed vs survived vs uncovered.",
+   "quote": "| `mutate.mjs` | mutation testing: sabotaged temp copies of the setup (delete or invert a rule, blur a trigger, drop a skill, disable a hook), the relevant cases run against each, killed vs survived vs uncovered |",
+   "limits": null,
+   "candidates": [
+    "mutate-instruction-files",
+    "filter-suite-before-mutation-score",
+    "mutate-guard-suite-must-fail",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An instruction the model already follows with no plugin costs context without steering; drop it, but keep its grader as a tripwire for a model release that stops the behaviour.",
+   "quote": "// marked as a model default: today the model does it anyway, so the rule is not steering anything, but its",
+   "limits": null,
+   "candidates": [
+    "keep-rule-only-if-untold-break-it",
+    "render-transcript-at-depth",
+    "steering-needs-name-in-context",
+    "noisy-tests-skip-presubmit-still-count"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An instruction eval suite first caught 6 of 15 sabotages; after a no-plugin arm showed the model followed some rules anyway and those were cut, a re-run caught 7 of 19, with 7 of 12 misses being model defaults.",
+   "quote": "[re-run](https://jameskomo.github.io/config-drift-checker/mutation/report.html) catches 7 of 19:",
+   "limits": "One run per mutant ('a single miss is a lead, not a verdict'); one example suite; rule-to-grader matching is a word-overlap heuristic.",
+   "candidates": [
+    "instruction-mutants-mostly-missed",
+    "select-cases-by-changed-rules",
+    "selection-caught-all-saved-little",
+    "advisory-selection-before-promotion"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A careless rewrite of one skill's trigger description dropped an instruction suite from 1.00 to 0.56; a repair skill fixed the description and a verification re-run went green for $0.28 of a $2.00 budget.",
+   "quote": "Verification: `--runs 2 --ablation none --scaffold --budget 2`, Claude Code 2.1.273, claude-sonnet-5, judge haiku. Spent $0.28 of the $2.00 budget. First attempt was green.",
+   "limits": "Deliberately injected break; verification re-ran only some failing cases with 2 runs; full suite not re-run.",
+   "candidates": [
+    "over-limit-rewrite-quotes-draft",
+    "routing-description-train-split",
+    "replay-what-the-edit-can-reach",
+    "docs-index-in-agents-file-beat-skill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The same six-case instruction suite scored 1.00 on Claude Code, 0.77 on Gemini CLI and 0.63 on Codex CLI; bridged rules carried over, but hooks did not run elsewhere, so hook-based guards gave no protection.",
+   "quote": "- **Rules carry over, hooks do not.** CLAUDE.md is bridged to `AGENTS.md` for Codex and `GEMINI.md`",
+   "limits": "One suite, one day, 3 runs per case, 54 runs; skill-trigger case skipped on Gemini and Codex; not a ranking of the agents.",
+   "candidates": [
+    "strongest-verdict-wins",
+    "guard-the-boundary-out-of-reach",
+    "runtime-neutral-guard-core",
+    "hooks-failed-silently-despite-tests"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A budget-skipped canary sat untested for eleven releases while the check stayed green; the fix is a free floor of checks and an explicit 'untested' state that never displays as green.",
+   "quote": "We added this after our own canary sat behind the budget for eleven releases while the check",
+   "limits": null,
+   "candidates": [
+    "test-reimplemented-fix-stayed-green",
+    "green-suite-startup-never-ran",
+    "noop-ablation-exposed-displaced-library",
+    "unexecutable-hooks-went-unseen"
+   ]
+  }
+ ],
+ "none_reason": null
+}

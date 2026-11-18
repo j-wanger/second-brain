@@ -1,0 +1,111 @@
+{
+ "source": "sources/repos/humanlayer__12-factor-agents.md",
+ "in_scope": true,
+ "summary": "Study note on the 12-factor agents essay guide of design principles for production LLM agents, plus a small TypeScript/BAML workshop agent; almost no measurements.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Own the context window format: instead of the standard chat-message list, render agent history in a custom token- and attention-efficient format, and choose what to store versus what to show the model.",
+   "quote": "You'll get better quality if you have the flexibility to experiment with different context structures and what you store vs. what you pass to the LLM.",
+   "limits": null,
+   "candidates": [
+    "render-transcript-at-depth",
+    "keep-own-replies-in-thread-history",
+    "truncation-specific-retry-message",
+    "task-list-summary-before-each-call",
+    "size-code-map-to-window"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep one event list (the thread) and serialize it per model call as XML-like blocks named by each event's intent with key: value lines, sent as a single user message.",
+   "quote": "You are working on the following thread:",
+   "limits": null,
+   "candidates": [
+    "thread-as-typed-event-log",
+    "assert-next-intent-on-fixed-thread",
+    "task-list-summary-before-each-call",
+    "not-logged-distinct-from-empty",
+    "guard-log-record-shape"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pause between tool selection and invocation: run low-risk tools inline, but when the model picks a high-stakes tool, return the thread for persistence and resume it by webhook after human approval.",
+   "quote": "a working agent and resume later, ESPECIALLY between the moment of tool **selection** and the moment of tool **invocation**.",
+   "limits": null,
+   "candidates": [
+    "delegation-never-raises-authority",
+    "labeller-overread-human-in-loop",
+    "timestamp-gap-overstates-tool-time",
+    "deployed-labelling-pipeline",
+    "reads-parallel-then-writes-in-order"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Unify execution state with business state: derive current step, waiting-on-human and similar from the event thread, so the thread is the single serializable source of truth that can be resumed or forked anywhere.",
+   "quote": "In reality, you can engineer your application so that you can infer all execution state from the context window.",
+   "limits": null,
+   "candidates": [
+    "thread-as-typed-event-log",
+    "provision-sandbox-on-demand",
+    "fresh-call-per-step-with-state",
+    "forge-identity-to-test-guard",
+    "rebuild-retry-prompt-from-state"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Feed tool errors back into context so the model can self-heal, but cap consecutive errors at about 3, then break out, restructure the context or escalate to a human, because repeated raw errors make agents spin.",
+   "quote": "I'm sure you will find that if you do this TOO much, your agent will start to spin out and might repeat the same error over and over again.",
+   "limits": null,
+   "candidates": [
+    "compact-errors-then-escalate",
+    "no-progress-cap-with-backoff",
+    "self-check-loop-no-external-done",
+    "tool-call-fingerprint-loop-detector",
+    "normalize-agent-input-quirks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Keep each agent small and focused, about 3-10 or at most 20 steps, inside a mostly deterministic system, because as context grows the model loses focus; widen scope only as models prove reliable.",
+   "quote": "By keeping agents focused on specific domains with 3-10, maybe 20 steps max, we keep context windows manageable and LLM performance high.",
+   "limits": null,
+   "candidates": [
+    "one-unit-per-fresh-session",
+    "long-context-degrades",
+    "context-edit-growth-gate",
+    "lint-errors-in-enclosing-scope",
+    "keep-eval-tasks-comparable-in-size"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Pre-fetch context the model will almost certainly ask for: call the predictable tool deterministically, put its result in context, and remove that tool from the model's choices, saving a round trip.",
+   "quote": "If you already know what tools you'll want the model to call, just call them DETERMINISTICALLY and let the model do the hard part of figuring out how to use their outputs",
+   "limits": null,
+   "candidates": [
+    "prefetch-likely-tool-call",
+    "repair-request-before-each-call",
+    "one-request-isolated-questions",
+    "edit-rework-unpredictable",
+    "unchecked-cause-sent-back"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Unit-test the next-step prompt: feed a fixed serialized thread to the decision function and assert on the chosen intent.",
+   "quote": "@@assert(intent, {{this.intent == \"multiply\"}})",
+   "limits": null,
+   "candidates": [
+    "assert-next-intent-on-fixed-thread",
+    "agent-closes-one-mutant-gap",
+    "thread-as-typed-event-log",
+    "inline-findings-at-their-lines",
+    "compaction-carries-the-next-action"
+   ]
+  }
+ ]
+}

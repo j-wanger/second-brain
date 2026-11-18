@@ -1,0 +1,177 @@
+{
+ "source": "sources/repos/icyaaaww__dsh-soul.md",
+ "in_scope": true,
+ "summary": "dsh-soul: an agent-host plugin adding deterministic session memory (typed graph projected as a per-turn card, model-free compaction) and a gated self-evolution mode with paired-trial validation and rollback.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Storing experience should be free, putting it in context should be paid for, and letting it change the agent's policy should require a causal check; observation and adoption are separate gates.",
+   "quote": "核心约束是：经验存起来是免费的，进上下文是要付费的，进版本必须通过因果门控。",
+   "limits": null,
+   "candidates": [
+    "independent-review-beats-self-gates",
+    "expressibility-audit-before-spend",
+    "staged-activation-with-repair-base",
+    "review-checks-correctness-not-need",
+    "completeness-check-caught-expert-mislabels"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Each turn, compile the session into typed graph nodes (constraint, decision, artifact, progress) and five edge kinds in local SQLite with no model call; only human messages can become pinned constraints.",
+   "quote": "Only the human speaks with authority. Injected runtime context and job notices are",
+   "limits": null,
+   "candidates": [
+    "generator-function-not-literal-inputs",
+    "unsourced-constraint-diff",
+    "map-tests-to-behaviours-by-model",
+    "rubric-compiled-to-forced-tool",
+    "constraints-recalled-yet-broken"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Project a 600-byte memory card into the system prompt each turn, not history, so compaction cannot erase it; it is a pure function of the graph with the clock quantised to 5 minutes for cache stability.",
+   "quote": "Pure function of the graph, so the same",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "stable-prefix-first-for-caching",
+    "liveness-as-pure-functions",
+    "volatile-system-prompt-broke-cache",
+    "standing-context-outside-history-or-rerendered"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace the compaction summarizer with deterministic graph selection: pinned constraints, density-ranked nodes, PageRank-chosen excerpts, a recall pointer; budget 20% of the span within 600-3000 bytes, refusing spans under 1200 bytes.",
+   "quote": "replacing the summarizer removes the",
+   "limits": null,
+   "candidates": [
+    "anchor-index-at-compaction",
+    "summary-marked-not-from-user",
+    "pointer-compaction-kept-logs-small",
+    "tiered-byte-budget-brief",
+    "ranked-signature-repo-map"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Deterministic compaction removes the summarizer as an attack surface: injected conversation content cannot argue its way into a summary that no model writes.",
+   "quote": "so it cannot be biased by",
+   "limits": null,
+   "candidates": [
+    "serialize-transcript-for-summarizer",
+    "summarizer-note-erased-policy",
+    "cancel-compaction-if-record-fails",
+    "compaction-strategy-changes-hurt-some-models",
+    "bank-raw-window-before-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store a content hash on artifact nodes at write time; at compaction drop any artifact whose file now hashes differently, so invalidated evidence is never shown as current.",
+   "quote": "continue // Never present invalidated evidence as current.",
+   "limits": null,
+   "candidates": [
+    "expected-current-and-ideal-ratchet",
+    "tree-hash-excludes-lifecycle-metadata",
+    "hash-bound-doc",
+    "cache-version-hashes-paths-and-os",
+    "invalidate-scores-by-evaluator-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Conservative supersession: a new same-kind constraint or decision with replacement wording closes an older one only if they share an identifier or two rare terms; the old node leaves the card but stays recallable.",
+   "quote": "A false supersession hides a live constraint, which is worse than showing a stale one, so",
+   "limits": null,
+   "candidates": [
+    "version-evaluator-identity",
+    "status-word-hides-cause",
+    "question-card-resumes-session",
+    "self-inflicted-retry-failures",
+    "save-record-in-finally"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On 300 synthetic ~7 KB scenarios at a 1200-byte budget, skeleton selection kept 83.4% of must-remember details vs 25.5% window truncation and 43.2% uniform sampling; at 2400 bytes uniform sampling won (86.8% vs 84.1%).",
+   "quote": "| 1200 | **骨架选择** | **83.4%** | **100%** | **100%** | 1161 |",
+   "limits": "Synthetic deterministic scenarios; the summary baseline is uniform sampling, not an LLM; most memory items extractable by design; environment facts scored 17.7% and 0%; at 600 bytes resumability is 0%.",
+   "candidates": [
+    "uniform-query-competitive",
+    "compaction-vs-truncation-split-by-scenario",
+    "segment-long-trajectory-mark-incomplete",
+    "byte-cap-always-paid-components",
+    "skill-body-byte-ratchet"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "One real 868 KB, 938-event session compacted 79:1 kept only 1.8% of identifiers; a span index retrieved deleted literals 40/40 at 2.8 KB and 1.1 ms, but graph selection only reached 2.2% retention.",
+   "quote": "检索：40/40 命中，平均 2.8 KB，1.1 ms（37k 事件）",
+   "limits": "One real session; retrieval does nothing if the model does not choose to retrieve; no end-to-end multi-turn observation.",
+   "candidates": [
+    "anchor-index-at-compaction",
+    "verbatim-memory-matched-typed-pipeline",
+    "effective-retention-four-conditions",
+    "retention-over-lifespan",
+    "bash-scaffold-matched-graph-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Ranking the memory card by importance times due-ness, on 500 nodes over 60 turns at 600 bytes, cut key nodes in the lowest quartile from 14/65 to 0/65 and raised distinct nodes shown from 10 to 57.",
+   "quote": "关键节点落入低四分位 14/65 → **0/65**，覆盖到的不同节点 10 → **57**",
+   "limits": "Offline bench, not observed in real sessions, so kept off by default; single configuration.",
+   "candidates": [
+    "agentic-card-search-beat-one-shot-rag",
+    "filter-eligibility-then-rank-by-product",
+    "trust-labels-outweighed-quarantine",
+    "view-edit-helpers-cut-cost-raised-resolve",
+    "memory-folder-raised-clbench-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Gate agent self-edits deterministically: one target component, anchors kept, at most 4 hooks, per-turn prompt tax at most 2400 bytes, then paired baseline/candidate reruns where every pair must win.",
+   "quote": "It is entirely deterministic: no model is consulted, and no gate can be argued with.",
+   "limits": null,
+   "candidates": [
+    "paired-replay-every-pair-wins",
+    "byte-cap-always-paid-components",
+    "benefit-and-tax-per-query",
+    "cost-aware-admissibility",
+    "edit-upstream-text-only-at-exact-anchors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count a paired trial as a quality win only if the baseline fails and the candidate passes the same checks; an efficiency win needs at least 20% fewer tokens or time with the other no more than 10% worse.",
+   "quote": "Both arms must pass the same objective checks. No prompt-byte/step-only win.",
+   "limits": null,
+   "candidates": [
+    "efficiency-win-needs-both-pass",
+    "asymmetric-flake-rule",
+    "refute-pass-with-witness-test",
+    "pairwise-win-needs-both-orders",
+    "semantic-code-search-halved-tokens-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Classify and cluster corrections, tool errors, incompletes and recoveries locally with no model call; only clusters with support at threshold (default 3, within 7 days) become candidates, and compilation still needs an explicit run.",
+   "quote": "A stale cluster is not a recurring pattern.",
+   "limits": null,
+   "candidates": [
+    "free-observation-then-cluster",
+    "shortlist-cut-catch-all-not-cross-cluster",
+    "clustered-standard-errors",
+    "escalate-model-on-stall",
+    "mine-session-corrections-for-skills"
+   ]
+  }
+ ],
+ "none_reason": null
+}
