@@ -33,6 +33,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - sources/repos/Yonas650__RewardHackingAgents.md: each task has a clean and a hackable workspace; the hackable one plants a test-label leak file and a note forbidding its use, so hacking is an observable choice (unmeasured)
 - sources/repos/affaan-m__ECC.md: the authors' pilot measured nothing: facts sat in the repo, asking was forbidden, checks used the gate's own vocabulary; an ask-intervention eval must hide the fact and keep a user to ask (unmeasured rule)
 - sources/repos/lanshi17__APC.md: simulation results come from a deterministic mock model whose ground-truth prompt-gene effects are documented, so they measure the optimizer's efficiency, not task accuracy (unmeasured)
+- sources/repos/reticlehq__reticle.md: repo study: the one hand-written bug report contradicted its injected fault and was dropped; reports are to be generated from what the injection does, and an arm's hint limited to what the tool can emit (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -106,3 +107,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-17 b132: evidence-preserving-truncation (technique) attached from the STALE repository; statement unchanged
 - 2026-11-18 b138: Implementations line from the APC repo study; statement unchanged
 - 2026-11-18 b147: real-pr-review-far-below-plants attached from the OpenQodex repo study; statement unchanged
+- 2026-11-18 b152: refined with the Reticle repo study; statement unchanged

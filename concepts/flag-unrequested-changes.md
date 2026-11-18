@@ -25,6 +25,7 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - sources/repos/MicTx__spec-harness.md: ADR 0007 replaces parsing shell commands with an acceptance audit of the repository diff against the task boundary, unexplained paths becoming review findings (unmeasured)
 - sources/repos/SkeinRank__claim-plane.md: the verifier parses the integrated commit's zero-context diff and flags every changed path outside the admitted scope as an undeclared change (unmeasured)
 - sources/repos/clirimajeti__eslint-pattern-rules.md: a rule-writing skill's eval requires package.json and the lockfile unchanged when ESLint is installed, graded by an LLM over the trace, against agents that bump deps and rewrite config (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: a file inventory taken before execution and after each block halts the run on any change outside the union of the tasks' declared files, since the subagent's report is only what it says (unmeasured)
 
 ## History
 - 2026-11-16 b66: created from the MSR '26 study of review themes on agent-authored PRs; the store held findings on unrequested changes (production-misbehavior-prevalence, divergence-types) and a technique (flag-files-outside-target-paths) but no idea stating them
@@ -50,3 +51,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-17 f-b120: verifier b120 (log 16782): continue repo line removed; a prose rule against extra features neither flags nor grades unrequested changes; statement unchanged
 - 2026-11-17 b130: refined with the claude-review-loop repo study; statement unchanged
 - 2026-11-17 f-b130: claude-review-loop line removed (verifier b130, log 17931): a reviewer's agent-readiness checklist is not an agent's out-of-scope edit, and the source never calls it a problem
+- 2026-11-18 b152: refined with the SDD template repo study; statement unchanged

@@ -11,6 +11,7 @@ Map trust tiers to message channels: operator text to system, user text to user,
 - notes/items/arxiv-org-abs-2610-29869.md: Compaction Laundering's root fix: escape role labels inside untrusted content before flattening, keep messages typed, or give summaries their own role (proposed, not directly tested)
 - notes/items/arxiv-org-abs-2611-01043.md: untrusted text is a string type set by the channel it arrived through, never by its content
 - sources/repos/agentclientprotocol__agent-client-protocol.md: client-supplied instructions go to the system or developer slot, since as user-role messages they compete with user content
+- sources/repos/ricodoco__Governance-Agents.md: repo study of exp5/sim/untrusted.py: an Untrusted string type set by channel code, flattened to one line without double quotes and capped at 300 characters (unmeasured)
 
 ## History
 - 2026-11-16 b14: created from Pydantic AI
@@ -18,3 +19,4 @@ Map trust tiers to message channels: operator text to system, user text to user,
 - 2026-11-16 b19: Sources line added from Compaction Laundering
 - 2026-11-16 b43: Sources line from Dependable Agents Need Hard and Fuzzy Rules; statement unchanged
 - 2026-11-17 b111: Sources line from the Agent Client Protocol repo study; statement unchanged
+- 2026-11-18 b152: Sources line from the Governance-Agents repo study

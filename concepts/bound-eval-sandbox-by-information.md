@@ -150,3 +150,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b152: hosted-connector-leaked-review-answers (evidence+) attached from the ReviewBench repo study; statement unchanged

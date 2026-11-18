@@ -16,6 +16,7 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - sources/repos/kbwo__ccmanager.md: the auto-approval judge prompt fences terminal output in tags declared untrusted; unmeasured
 - sources/repos/mandel-macaque__memento.md: the transcript-summary prompt fences the session as untrusted data with a do-not-follow rule, capped at 2000 characters per message and 24000 per transcript (unmeasured)
 - sources/repos/openqodex__openqodex.md: repository-written instructions reach the reviewer only as quoted lines, labelled as writable by anyone and not a command; in CI they are read from the base branch (unmeasured)
+- sources/repos/review-bench__ReviewBench.md: findings are escaped and quoted in tags; text addressing the judge carries no weight and marks a low-quality finding (unmeasured)
 
 ## History
 - 2026-11-17 b91: created from the RepoGuardBench repository; the effect is in tags-and-gate-cut-injection and spotlighting-line-no-effect
@@ -26,3 +27,4 @@ Wrap each piece of untrusted repository text in explicit untrusted tags, and add
 - 2026-11-17 b131: Sources line from the onlycodes repo study
 - 2026-11-17 b134: Sources line from the CCManager repo study
 - 2026-11-18 b147: Sources line added from the OpenQodex repo study
+- 2026-11-18 b152: Sources line from the ReviewBench repo study

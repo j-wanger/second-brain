@@ -63,3 +63,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-17 b131: Implementations line from the onlycodes repo study
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 f-b139: verifier b139 (log 19064): Implementations line from the SWT-Bench repo study, moved from dated-items-cumulative-releases; statement unchanged
+- 2026-11-18 b152: reject-training-cases-near-sealed (technique) attached from the Governance-Agents repo study; statement unchanged

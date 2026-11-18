@@ -145,3 +145,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b145: second line from the Omnara repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 b152: cap-printed-not-examined and lossy-transform-declaration-lint (techniques) and caveat-block-cut-false-greens (evidence+) attached from the Reticle repo study; statement unchanged

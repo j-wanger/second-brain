@@ -30,7 +30,6 @@ A tool's name, description, parameters, output and error text are context the ag
 - notes/items/arxiv-org-abs-2602-18914.md: an agent picks a tool from its name, description and schema alone, never the code, so description quality is a measurable cause of wrong or missed selection
 - notes/items/docs-claude-com-en-docs-agents-and-tools-tool-use-memory-tool.md: the model's built-in description says create overwrites while the reference handler errors on an existing file; the docs call both valid, so results can vary with the model's guess unless one behaviour is pinned (inferred, unmeasured)
 - sources/repos/PramodBasavarajMenasi__siftwise.md: tool schemas are kept plain, every parameter described and no anyOf with null, because some clients' schema converters mishandle them (unmeasured)
-Implementations
 - notes/items/arxiv-org-abs-2606-15376.md: the authors attribute a tool-table gain to the list acting as a checklist, a tool's name (list_service_ports) suggesting a check the agent would not otherwise make (unmeasured attribution)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: Chrome DevTools MCP's design principles: token-optimized summaries instead of raw JSON, small composable tools, actionable errors, and file paths for heavy assets (unmeasured)
 - notes/items/arxiv-org-abs-2602-20426.md: Trace-Free+ targets descriptions written for humans (vague scope, unstated parameter formats, unnamed upstream dependencies), whose failures grow as more similar tools sit in context
@@ -77,6 +76,7 @@ Implementations
 - sources/repos/mozilla__bugbug.md: Hackbot builds each tool's model-visible schema from the function's docstring and parameter descriptions, which its docs call the prompt for that tool, so description and code cannot drift (unmeasured)
 - sources/repos/omnara-ai__omnara.md: system-prompt guidance is assembled only for the tools present, such as the run_command note that a still-running command messages the agent when it ends, so do not poll (unmeasured)
 - sources/repos/openai__skills.md: a tool's companion skill is kept smaller than its README and teaches the path through the tool in the order an agent should use it, not a tour of every feature (unmeasured)
+- sources/repos/reticlehq__reticle.md: repo study: a tool that led detection under a scripted expert recipe was the costliest and least accurate once a real model chose every call, since its rich output was paid again each turn
 
 ## History
 - 2026-11-16 b49: created from Anthropic's writing-tools post; no idea covered tool design as context tuned by evaluation; hub proposal agent-misuses-its-tools
@@ -160,3 +160,5 @@ Implementations
 - 2026-11-18 b147: answer-unsupported-tool-calls (technique) attached from the Symphony repo study; statement unchanged
 - 2026-11-18 b147: dispatch-absorbs-model-mistakes (technique) attached from the OpenDev repo study; statement unchanged
 - 2026-11-18 b147: symbol-edits-pay-off-by-edit-size (finding) attached from the Serena repo study; statement unchanged
+- 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b152: diffed-reread-cut-tokens (evidence+) and route-scoped-snapshot-delta (technique) attached from the Reticle repo study; statement unchanged

@@ -54,6 +54,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/narumiruna__pi-extensions.md: schema-valid output can still break a required-refusal oracle, so register the allowed outputs per case before running and never add allowed results after seeing responses (unmeasured)
 - sources/repos/rabbit0v0__Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests.md: README.md; failed generated tests are left out of adequacy averages, not scored zero, while an execution funnel counts compile and run successes and classifies failures by stage (unmeasured)
 - sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/CONTAMINATION_AUDIT.md; task defects are audited in a separate file that never changes a score, and every passing trial is swept by a model reward-hacking judge (unmeasured)
+- sources/repos/review-bench__ReviewBench.md: repo study: a benchmark run is all or nothing; one pull request that never succeeds fails the whole run rather than publishing a partial score (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -141,3 +142,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Beyond Coverage and Mutation repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b152: refined with the ReviewBench repo study; statement unchanged

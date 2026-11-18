@@ -107,6 +107,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/oraios__serena.md: agent memory is plain Markdown files: only the name list is given up front, a core entry links to focused memories, and there is no search index or harness injection (unmeasured)
 - sources/repos/python__cpython.md: CPython's AGENTS.md is a pointer to its external AI-tools policy plus five short principles, the first being to ask whether the change is needed (unmeasured)
 - sources/repos/openai__openai-agents-python.md: deferred tools are grouped into small namespaces, ideally fewer than 10 functions, so a tool search loads only the needed subset of schemas (unmeasured)
+- sources/repos/reticlehq__reticle.md: repo study: agent-facing docs tell the agent to read a small llms.txt index first, which names the one page that answers, before any full dump (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -256,3 +257,6 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 b147: refined with the Serena repo study; statement unchanged
 - 2026-11-18 b150: refined with the CPython repo study; statement unchanged
 - 2026-11-18 f-b146: Implementations line from the OpenAI Agents SDK repo study's namespace sizing, moved from consolidate-tools-by-task; defer-tool-definitions-to-search, the closer item, is at its counted-body cap (verifier b146, log 19659); statement unchanged
+- 2026-11-18 b152: flag-overlapping-skill-descriptions (technique) attached from the harness-eval repo study; statement unchanged
+- 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
+- 2026-11-18 b152: below-hot-set-tool-cuts-hurt (evidence-) attached from the Reticle repo study; the statement already conditions on reliable fetching; statement unchanged

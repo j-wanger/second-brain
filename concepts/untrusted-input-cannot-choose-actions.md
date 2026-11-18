@@ -42,3 +42,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-17 f-b126: Implementations line moved here from content-keeps-its-trust-tier (verifier b126, log 17420); statement unchanged
 - 2026-11-17 b132: refined with the Invariant Guardrails repository; statement unchanged
 - 2026-11-17 f-fix-b127: fullsend line corrected (verifier fix-b127, log 18087): web and sub-agent are denied with no exception; only Bash is enabled, on an OS-sandboxed runner; statement unchanged
+- 2026-11-18 b152: injection-moved-proposals-guard-held (evidence+) attached from the Governance-Agents repo study; statement unchanged

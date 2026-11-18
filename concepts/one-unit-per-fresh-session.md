@@ -28,6 +28,7 @@ Applied to work longer than one context window: an outside list of small units w
 - sources/repos/javierbrea__eslint-plugin-boundaries.md: multi-session work runs from an index and self-contained phase files; each phase first re-reads sources and rewrites the plan, its status line rewritten, never appended, and settled decisions not reopened (unmeasured)
 - sources/repos/microsoft__Loopsbench.md: when a run ends on its own, the harness starts a fresh session with the full task plus completed and remaining requirement slugs, until coverage is complete; a session may work on several units (unmeasured)
 - sources/repos/neul-labs__grite.md: an agent playbook: at startup pull state and list open work, select exactly one issue, post a plan comment before coding, checkpoint after milestones and post verification notes before closing (unmeasured)
+- sources/repos/rfa-rodrigo__SDD---Template.md: each task goes to a fresh executor subagent with only its task block, no spec, plan or conversation; a task that is not self-sufficient is reported, and the orchestrator never writes code (unmeasured)
 
 ## History
 - 2026-11-16 b49: created from Anthropic's long-running harness post; persist-state-before-context-loss is the general case, this adds the unit list and one-unit sessions
@@ -57,3 +58,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-18 b143: refined with the grite repo study; statement unchanged
 - 2026-11-18 f-b140: verifier b140 (log 19177): LoopsBench line moved to the parent persist-state-before-context-loss; its sessions attempt every requirement, not one unit each; statement unchanged
 - 2026-11-18 b149: fresh-subprocess-loop-shell-stop (technique) attached from the pi-hooks repo study; statement unchanged
+- 2026-11-18 b152: refined with the SDD template repo study; statement unchanged

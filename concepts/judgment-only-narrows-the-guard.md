@@ -25,6 +25,7 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - sources/repos/kbwo__ccmanager.md: CCManager runs a regex blocklist of dangerous commands before its model approval judge, so the judge only decides what the blocklist lets through; git force-push and hard reset are left to the judge (unmeasured)
 - sources/repos/narumiruna__pi-extensions.md: a least-privilege research note: models propose actions, a separate trusted mechanism decides authorization; a judge may stop, narrow, re-plan or escalate but never grant, and untrusted observations never create authority (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/01-jev-integration-brainstorm.md; the judge judges and code acts: it may add confirmation or refusal but never lift a gate for the user, and hard rules and the sandbox, not the judge, are the safety boundary (unmeasured)
+- sources/repos/ricodoco__Governance-Agents.md: repo study: narrow() turns a flagged would-execute proposal into an approval request and passes everything else unchanged; the combine step checks on every row that no flag widened a decision (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
@@ -41,3 +42,4 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - 2026-11-17 b134: refined with the CCManager repo study; statement unchanged
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged

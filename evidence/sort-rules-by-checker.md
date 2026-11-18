@@ -15,6 +15,7 @@ Tag each instructing sentence by its checker: a linter, a script (counting, orde
 - notes/items/gh-resharma-contextcov.md: the same router in src/router.py; one rule may get several engines
 - notes/items/arxiv-org-abs-2605-11495.md: Hedwig sorts each plain-language rule into a hard constraint the CLI enforces or guidance retrieved into the prompt, and shows that reading before saving
 - sources/repos/coldteadotai__abide.md: the compile guide
+- sources/repos/reSHARMA__ContextCov.md: repo study: few-shot router; a vague rule such as "write clean code" returns no engine
 
 ## History
 - 2026-11-16 b5: created from Abide
@@ -26,3 +27,4 @@ Tag each instructing sentence by its checker: a linter, a script (counting, orde
 - 2026-11-16 f-b39: ctxlint Sources line removed (verifier b39, log 5414): auditing for a missing enforcing hook is a different statement; now its own technique flag-strong-rules-no-hook-backs
 - 2026-11-17 f-b71: verifier b71 (log 11091): Sources line from Hedwig, moved from flag-strong-rules-no-hook-backs; statement unchanged
 - 2026-11-17 b119: Sources line from the Abide repo study; statement unchanged
+- 2026-11-18 b152: Sources line from the ContextCov repo study
