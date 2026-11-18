@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/benomahony__testdesiderata.md",
+ "in_scope": true,
+ "summary": "A study note on a static linter for Python tests against Kent Beck's Test Desiderata, with an LLM reviewer for the two properties static analysis cannot judge.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Split a quality check: deterministic AST rules cover the mechanically detectable properties (10 of 12), and an LLM judge with a typed output schema reviews only the 2 subjective ones, one call per test in parallel.",
+   "quote": "testdesiderata covers 10 of the 12 with static rules and the remaining 2 (Inspiring, Writable) via AI review.",
+   "limits": null,
+   "candidates": [
+    "advisory-judge-beside-rule-block",
+    "sort-rules-by-checker",
+    "integrity-rules-checked-on-diff",
+    "per-turn-tool-call-rules",
+    "trace-judge-agreement-85-percent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Scope the LLM judge prompt to named properties with concrete flag conditions, constrain its label to a fixed set of strings, and explicitly allow an empty result for acceptable inputs.",
+   "quote": "Return an empty violations list for reasonable tests.",
+   "limits": null,
+   "candidates": [
+    "judge-reruns-flipped-quarter",
+    "void-failed-judge-result-for-retry",
+    "empty-findings-list-is-pass",
+    "tag-forced-outputs-apart",
+    "refuse-untested-format-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Static checks run before tests without execution, and their stated blind spots (meaningful assertions, realistic mocks, edge-case data) are routed to the LLM reviewer.",
+   "quote": "The tradeoff is that static analysis cannot detect runtime behavior.",
+   "limits": null,
+   "candidates": [
+    "review-patch-and-test-separately",
+    "runtime-evidence-beat-transcript-detector",
+    "code-review-missed-hollow-deliveries",
+    "recorded-deps-blind-spots",
+    "focal-context-by-dependency-analysis"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An MCP docs server confines reads with a lexical is_relative_to check without resolving the path, so '../' segments pass; a path guard must resolve before comparing.",
+   "quote": "the path is never resolved, so \"../\" segments would pass the check (code shows the guard is weaker than intended)",
+   "limits": "the weakness is read from code, not demonstrated by an exploit",
+   "candidates": [
+    "containment-check-with-isabsolute",
+    "resolve-named-paths-suggest-renames",
+    "resolve-temp-root-once",
+    "tier-claim-strength-by-coverage",
+    "typed-evidence-atoms-with-locators"
+   ]
+  }
+ ]
+}

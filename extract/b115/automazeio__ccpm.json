@@ -1,0 +1,80 @@
+{
+ "source": "sources/repos/automazeio__ccpm.md",
+ "in_scope": true,
+ "summary": "Study of CCPM, an agent skill for spec-driven delivery (PRD to epic to tasks to GitHub issues, then parallel sub-agents per work stream) with state in markdown files and read-only reporting in bash scripts.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Route deterministic read-and-report operations (status, standup, next, blocked, search, validate) to scripts instead of the LLM; reserve the model for work that needs reasoning.",
+   "quote": "Use the LLM for work that requires reasoning: writing PRDs, analyzing parallelism, launching agents, synthesizing updates.",
+   "limits": null,
+   "candidates": [
+    "validate-report-before-return",
+    "closed-session-state-enum",
+    "status-signals-labelled-by-source",
+    "pure-function-selection-rules"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skill vs no-skill eval: PRD creation 4/4 vs 2/4, issue execution 4/4 vs 0/4, standup 3/3 vs 1/3; overall 100% vs 27.7%.",
+   "quote": "| **Overall** | **100%** | **27.7%** |",
+   "limits": "none stated; 11 checks across 3 scenarios, model, harness and trials not given; criteria score adherence to the skill's own conventions, so the baseline is graded on rules it was never told.",
+   "candidates": [
+    "in-task-tools-raised-verified",
+    "planning-skill-effect-differs-by-runner",
+    "built-agents-fit-dev-cases",
+    "no-test-runs-barely-moved-resolve"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sub-agent prompts scope each parallel stream to an explicit file list; going out of scope means note it and wait, conflicts are never auto-resolved, and progress is reported through files and commits (unmeasured).",
+   "quote": "Conflicts are never auto-resolved — agents report them and pause.",
+   "limits": null,
+   "candidates": [
+    "candidate-state-on-disk-kept-from-adversaries",
+    "commit-only-assigned-paths",
+    "no-progress-circuit-breaker",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Task files carry scheduling frontmatter (depends_on, parallel, conflicts_with) so an orchestrator can decide what runs concurrently; the main conversation conducts while sub-agents hold implementation context (unmeasured).",
+   "quote": "Each agent handles its own context in isolation. Your main conversation becomes the conductor — it never drowns in implementation details.",
+   "limits": null,
+   "candidates": [
+    "single-writer-agents",
+    "fan-out-only-for-separable-work",
+    "injected-context-missed-subagents",
+    "parallel-runs-declared-done-unchecked"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute ready tasks by reading dependency frontmatter; the shipped script treats only tasks with empty depends_on as ready, though its comment claims tasks with closed dependencies also qualify.",
+   "quote": "# Find tasks that are open and have no dependencies or whose dependencies are closed",
+   "limits": "code and comment disagree: closed dependencies are not checked.",
+   "candidates": [
+    "ready-list-from-dependency-graph",
+    "ready-needs-evidence-link",
+    "evidence-declares-invalidation-dependencies",
+    "matched-compute-claim-unverified"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Rules against hallucination in generated context docs: mandatory self-verification checkpoints, evidence-based analysis, and an explicit marker for unverified assumptions (unmeasured; described only in a changelog).",
+   "quote": "Added uncertainty flagging with `⚠️ Assumption - requires verification`",
+   "limits": null,
+   "candidates": [
+    "claim-vs-trace-four-verdicts",
+    "better-contract-over-more-reasoning",
+    "verification-skill-requires-artifact",
+    "verification-steps-track-success"
+   ]
+  }
+ ],
+ "none_reason": null
+}

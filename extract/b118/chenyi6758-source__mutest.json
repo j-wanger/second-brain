@@ -1,0 +1,47 @@
+{
+ "source": "sources/repos/chenyi6758-source__mutest.md",
+ "in_scope": true,
+ "summary": "mutest repo study: a mutation-testing tool that asks an LLM for targeted tests against surviving mutants and accepts them only after execution checks, with an optional cross-model judge.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Accept LLM-generated tests only by execution: they must pass on the original code (else the whole generated file is discarded), then targeted mutants are re-run to count which are actually killed.",
+   "quote": "the new tests must pass on your original code and fail on the mutant. Score goes up only when the tests *provably* kill.",
+   "limits": null,
+   "candidates": [
+    "planted-bug-consistency-gates",
+    "deterministic-mutant-acceptance",
+    "one-mutant-killed-needs-failing-count",
+    "crash-means-undefined",
+    "kill-gated-test-admission"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An optional second model, meant to be from a different provider, judges each generated test with a one-word YES/NO at temperature 0 before the execution check; a NO drops the test.",
+   "quote": "\"You are a strict test reviewer. Answer with exactly one word: \"",
+   "limits": null,
+   "candidates": [
+    "failed-review-calls-scored-as-clean",
+    "cross-provider-review-hit-rate",
+    "cross-model-pair-union-beat-same-model-pair",
+    "assertions-plus-trace-markers",
+    "model-annotators-agree-not-with-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The generation prompt gives the exact target (operator, line, original and mutated snippet) plus the module truncated to 6000 characters and existing tests truncated to 4000 as a style reference.",
+   "quote": "\"Write ONE pytest test function that PASSES on the original code \"",
+   "limits": null,
+   "candidates": [
+    "survivor-feedback-test-generation-scores",
+    "generated-test-oracles-fail-last",
+    "gate-model-test-rewrite-by-code",
+    "llm-survivors-one-fifth-equivalent",
+    "intent-summary-beat-mutant-feedback"
+   ]
+  }
+ ],
+ "none_reason": null
+}

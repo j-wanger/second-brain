@@ -1,0 +1,104 @@
+{
+ "source": "sources/repos/arisvas4__codified-context-infrastructure.md",
+ "in_scope": true,
+ "summary": "Study of a companion repo to a single-developer paper on scaling coding-agent context (always-loaded constitution, trigger-routed specialist agents, on-demand specs via MCP, session-start drift detection) for a 108,000-line codebase.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across one developer's coding-agent logs, 2,801 human prompts led to 1,197 agent invocations and 16,522 agent turns (13.8 turns per invocation); 57% of classified invocations used project-specific agents.",
+   "quote": "Agent amplification | 2,801 prompts → 1,197 agent invocations → 16,522 agent turns",
+   "limits": "one developer, one project, observational, no control condition; agent stats only from the last 31 days; only 757 of 1,197 invocations could be typed; tool counts undercounted; early JSONL lost and partly reconstructed; prompt categories by unvalidated keyword matching.",
+   "candidates": [
+    "codified-context-usage-and-upkeep",
+    "log-regexes-classified-a-third",
+    "published-stuck-rule-fired-on-most-sessions",
+    "trace-judge-agreement-85-percent"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A mature codified context infrastructure reached about 26,000 lines, a knowledge-to-code ratio of about 24%, for a 108,000-line system over 283 sessions.",
+   "quote": "Context infrastructure | ~26,000 lines across constitution + 34 specs + 19 agents",
+   "limits": "single project; descriptive size metric with no outcome comparison; case studies are observational.",
+   "candidates": [
+    "codified-context-usage-and-upkeep",
+    "agent-code-survival-in-real-sessions",
+    "reachability-cleanup-removed-28k-lines",
+    "hooks-failed-silently-despite-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A session-start hook diffs the last 10 commits against a subsystem code-to-doc map and injects drift warnings by priority: HIGH means update docs first, MEDIUM means ask the user, LOW is suppressed; warnings auto-dismiss after 2 showings.",
+   "quote": "**HIGH**: Automatically update the flagged context docs before starting other work. Read the changed code files, update the doc, then proceed with the user's request.",
+   "limits": "The README claims a validation script checks all cross-references on every session start, but the shipped hook runs only the drift check; validate-architecture.sh is a manual step.",
+   "candidates": [
+    "doc-drift-warning-at-session-start",
+    "post-compaction-state-reinjection",
+    "deterministic-preamble-sorted-docs",
+    "restated-claims-trigger-fresh-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score recent session logs for debugging intensity (edit-build cycles, debug prompts, build count); above a threshold of 50, prompt the agent to record lessons learned in the context docs.",
+   "quote": "If bugs revealed gaps in documentation, consider updating",
+   "limits": null,
+   "candidates": [
+    "capped-instinct-injection-at-start",
+    "learn-the-context-policy",
+    "ngram-overlap-leak-check",
+    "debugger-as-persistent-agent-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Route a task to a specialist agent by trigger-keyword matching that weights multi-word and rare triggers, returning a confidence level, a should-invoke flag and a tie-break hint.",
+   "quote": "# Uniqueness bonus: triggers in fewer agents score higher",
+   "limits": null,
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "purge-answer-leaks-from-workspace",
+    "open-output-over-multiple-choice",
+    "bug-recall-falls-with-trigger-difficulty"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split hot memory (an always-loaded constitution) from cold memory (spec documents retrieved on demand by plain keyword scoring over a hand-written subsystem index, not embeddings).",
+   "quote": "Hot/cold memory separation. The constitution (hot memory) is always present. Specifications (cold memory) are loaded on demand via MCP retrieval.",
+   "limits": null,
+   "candidates": [
+    "keyword-baseline-over-half",
+    "count-loaded-tokens-apart",
+    "lexical-search-arm-against-index",
+    "small-always-loaded-layer"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Grow agent context reactively: write a doc when an agent makes a mistake or a context search returns nothing, and add a specialist agent when a domain shows recurring failures (unmeasured).",
+   "quote": "Documents were created when agents made mistakes, not as a planning exercise. Start small and add context as patterns emerge.",
+   "limits": null,
+   "candidates": [
+    "grow-the-harness-from-agent-asks",
+    "doc-gardening-agent",
+    "thin-run-harness-per-domain",
+    "one-mistake-wrong-solutions"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An always-loaded instruction file routes work with prescriptive MUST-invoke trigger tables, including post-change reviewer triggers, and keeps each feature to 5-10 line breadcrumbs pointing to on-demand docs (unmeasured).",
+   "quote": "Agent triggers use prescriptive language — \"MUST invoke if condition matches\", not \"can be used for\".",
+   "limits": null,
+   "candidates": [
+    "skill-trigger-table-in-loaded-file",
+    "docs-index-in-agents-file-beat-skill",
+    "loaded-by-relevance-share",
+    "cap-total-rule-words"
+   ]
+  }
+ ],
+ "none_reason": null
+}

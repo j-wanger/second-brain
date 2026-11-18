@@ -1,0 +1,124 @@
+{
+ "source": "sources/repos/cai-jianfeng__compact-bench.md",
+ "in_scope": true,
+ "summary": "A study of compact-bench, a harness and protocol (no result numbers) measuring whether coding-agent context compaction preserves task success and literal details, including across production compaction chains.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Judge compaction by outcome with counterfactual replay: from one frozen agent state, one arm continues with full history and one with only the summary, both judged by fail-to-pass tests.",
+   "quote": "The task report separates preserved, damaged, rescued and unsolved cases.",
+   "limits": null,
+   "candidates": [
+    "fork-at-compaction-boundary",
+    "compaction-carries-the-next-action",
+    "shared-advantage-across-compaction-segments",
+    "compaction-cost-more-on-short-tasks",
+    "five-way-outcome-split"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Count compaction damage only when the full-history arm passes and the summary arm fails, re-checked over three seeds; stable damage needs two failures, and pending verification is never scored as zero.",
+   "quote": "Damage = PRE passes and POST fails. Stable damage = POST fails in at least two",
+   "limits": null,
+   "candidates": [
+    "fork-at-compaction-boundary",
+    "compaction-damage-varies-by-summarizer",
+    "self-edited-context-results",
+    "compaction-cost-more-on-short-tasks",
+    "same-snapshot-replay-arms"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A secondary compaction-cost signal counts redo reads: files the post-compaction agent reads again that it had already read or named in commands before the boundary.",
+   "quote": "# v1.5: file paths appearing in phase-A commands also count as \"read\"",
+   "limits": null,
+   "candidates": [
+    "drop-compaction-caused-rereads",
+    "cpu-profile-missed-filter-io",
+    "compaction-lists-what-survives",
+    "instruction-file-prefetch-checks",
+    "skill-keep-or-cut-by-reads-and-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score summary retention without an LLM judge: recall is the fraction of hindsight-annotated literal atoms (paths, SHAs, PR numbers, errors, URLs) appearing verbatim in the summary, against a regex-only anchor baseline.",
+   "quote": "recall is the fraction of the session's hindsight-verified",
+   "limits": null,
+   "candidates": [
+    "regex-kept-details-llm-dropped",
+    "append-extracted-ids-to-summary",
+    "judge-history-head-tail-summary",
+    "skill-judge-failed-own-format",
+    "dedupe-keeps-prefix-verbatim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Multi-boundary drift: score atoms used in the next at most 5 real requests; flag temporal disorder when a file finished before the boundary appears in the summary near a pending marker.",
+   "quote": "fraction of the atoms used in the following real requests (at most 5)",
+   "limits": null,
+   "candidates": [
+    "flag-done-work-listed-as-pending",
+    "distinct-outcome-words",
+    "compaction-carries-the-next-action",
+    "marker-based-command-completion",
+    "log-compaction-summaries-before-fixing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give a thinking-model summarizer a large output cap (16384 not 6144 tokens), since reasoning consumes output budget first and a small cap can leave the visible summary empty.",
+   "quote": "# first, and a small cap can leave the visible summary empty.",
+   "limits": null,
+   "candidates": [
+    "thinking-model-empty-at-reply-cap",
+    "one-thought-many-budgets",
+    "fix-turn-budget-by-priority",
+    "truncated-curator-voided-arm",
+    "reasoning-gain-small-at-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Five production compaction prompts (Claude Code, Codex, opencode, Gemini CLI, Kimi) are kept as comparable variants, from a sectioned structured summary to a handoff note for another LLM.",
+   "quote": "Create a handoff summary for another LLM that will resume the task.",
+   "limits": null,
+   "candidates": [
+    "compaction-analysis-then-sections",
+    "handoff-style-compaction-prompt-best",
+    "compaction-carries-the-next-action",
+    "rule-compaction-beat-llm-summarizer",
+    "five-handoff-erosion-codes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before serializing history for a summarizer, cap each block (4000 chars text, 500 chars tool use/result) and keep only the last 250_000 chars of the transcript.",
+   "quote": "\"\"\"E2 serialization: 4000/500 per-block caps, then the overall tail cap.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "summarizer-saw-capped-tool-results",
+    "capped-input-recovery-record",
+    "fit-start-injection-to-host-cap",
+    "overflow-context-to-file-preview",
+    "plan-block-injected-not-stored"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Redact credentials in released agent traces by replacing each secret with one deterministic alphabetic token everywhere, so redaction cannot create spurious numeric matches against literal atoms.",
+   "quote": "# Alphabetic identifiers avoid introducing accidental numeric matches",
+   "limits": null,
+   "candidates": [
+    "redact-wider-than-block",
+    "redact-every-field-by-default",
+    "redact-tainted-error-feedback",
+    "secret-prefixes-with-length-floor",
+    "redact-before-persist-or-send"
+   ]
+  }
+ ]
+}

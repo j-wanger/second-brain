@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/avtak__divan.md",
+ "in_scope": true,
+ "summary": "Study of the governance layer of a personal markdown-in-git system that several coding agents work in (short AGENTS.md, lazily loaded skills, hooks, commit lint, lesson register and replay), backed by a six-week case study of its own harness.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Lessons can outlive their failures: on Sonnet 5.5, 3 of 4 replayed past failures did not recur even without their fix, while the one drift failure recurred 3 of 3 without its lint check and 0 of 2 with it.",
+   "quote": "The one drift replay, a stale count: failed without its lint check, then with it",
+   "limits": "exploratory; one repository and one owner; three runs per condition; 4 finished replays; model Claude Sonnet 5.5.",
+   "candidates": [
+    "replayed-lessons-mostly-inert",
+    "prose-rule-moved-nothing",
+    "replayed-failure-fixture",
+    "start-summaries-and-raw-traces-no-gain"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Stale documentation (drift) was the largest agent failure class, 48 of 118 failures in six weeks; one LLM audit run found about 50% of 47 known drift items, three runs together 30 of 47, with precision 0.93 to 1.00.",
+   "quote": "Drift found by one LLM audit run (Claude Sonnet 5.5, mean of 3 runs, 47 known items)",
+   "limits": "one repository; 35 of the 48 drift items came from a single audit day; recall measured against 47 known items, mean of 3 runs.",
+   "candidates": [
+    "stale-docs-led-failure-ledger",
+    "llm-drift-audit-found-half",
+    "random-exploration-coverage-varies",
+    "agents-left-far-breaking-tests"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Audit docs for drift by running a read-only headless agent three times with the file order rotated (and reversed on even runs), then merge the reports with a fourth tool-less call.",
+   "quote": "Each reads the files in a different order. A fourth call with no tools merges the three",
+   "limits": null,
+   "candidates": [
+    "concatenated-read-truncated",
+    "one-report-call-per-finding",
+    "headless-host-with-three-tools",
+    "subsample-rerun-agreement"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In a drift audit, one agent run found 22 to 25 of 47 real stale statements, two merged runs 27 to 29, three runs 30, at about $1.40 a run.",
+   "quote": "two runs merged 27 to 29, three runs 30, at about $1.40 a run.",
+   "limits": "one repository; Sonnet; small study.",
+   "candidates": [
+    "llm-drift-audit-found-half",
+    "fresh-reader-found-drift-authors-passed",
+    "stale-docs-led-failure-ledger",
+    "conversion-audit-found-dropped-prompt"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replay a lesson: a clone at the commit before the lesson (A) and one with only the lesson added (B) each get the original task headless, risky tools denied; if A no longer fails, the lesson is a retirement candidate.",
+   "quote": "If the failure no longer happens in A, the lesson is a retirement candidate. The owner decides.",
+   "limits": null,
+   "candidates": [
+    "replay-rule-absent-vs-present",
+    "stateless-subagents",
+    "paired-replay-every-pair-wins",
+    "headless-host-with-three-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Replaying old tasks has a clock confound: the agent read the host date, old deadlines looked close, and a skill refused the task in 7 of 30 runs; replay now shifts the clone's dates forward.",
+   "quote": "deadlines looked close and the focus-guard skill refused the task in 7 of 30 runs.",
+   "limits": "30 replay runs in one repository; the libfaketime alternative is not verified.",
+   "candidates": [
+    "replay-read-host-clock",
+    "fresh-clone-for-agent-replay",
+    "ground-dates-record-old-and-new",
+    "replay-what-the-edit-can-reach"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give every lesson a register row with its file, an exact anchor phrase, the model in use, a re-test date and what it should stop; lint warns when the anchor leaves its file or the re-test date passes.",
+   "quote": "Why: lessons outlive their failures, and only a recorded model and prediction let a later replay (`make replay`) retire them.",
+   "limits": null,
+   "candidates": [
+    "lesson-register-with-retest-date",
+    "lesson-states-the-class-not-the-case",
+    "exceptions-retire-by-check",
+    "prompts-immutable-by-name"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent rule text keeps growing: total rule words went from 4,921 to 17,366; a hand pass cut 32 %, then it grew 27 % again; capping the root file moved rules into skills, so lint enforces a total budget.",
+   "quote": "Total rule text, start to peak (words). A hand pass cut 32 %, then it grew 27 % again",
+   "limits": "one repository and one owner over six weeks; capping AGENTS.md alone moved rule text into skills rather than reducing it.",
+   "candidates": [
+    "rule-text-grew-add-only",
+    "cap-total-rule-words",
+    "instruction-file-imports-one-source",
+    "triage-doc-lines-after-enforcing"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A context-size hook reads the real input plus cache tokens of the last assistant turn from the transcript and injects one handover note per band, first at 700_000 tokens then every 100_000; it never blocks.",
+   "quote": "transcript (input + cache read + cache write = what the last request carried).",
+   "limits": null,
+   "candidates": [
+    "cache-credited-input",
+    "checkpoint-nudge-before-rollover",
+    "compaction-reminder-from-usage-record",
+    "triangular-token-cost-estimate"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A dangerous-command guard parses shell words and matches each simple command separately, dropping git global flags and ignoring quoted mentions; unparseable text is matched whole so it fails closed.",
+   "quote": "be parsed, the whole string is matched as before, so an odd command fails closed.",
+   "limits": null,
+   "candidates": [
+    "unwrap-shell-wrappers-before-matching",
+    "unparsed-command-fails-closed",
+    "known-attack-command-blocklist-hook",
+    "guard-matches-option-prefixes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After each edit, a hook tells the agent which docs describe the edited file, from the same coupled-files map the commit lint uses, so drift is flagged during the work rather than at commit.",
+   "quote": "Docs that describe a changed file go stale even when every check passes.",
+   "limits": null,
+   "candidates": [
+    "lint-each-edit-return-unfixable",
+    "tell-agent-checks-run-automatically",
+    "grepable-file-to-test-map",
+    "freeze-the-evolvable-surface"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Files in git are canon and agent memory is an impression that never outranks a file, so the runtime's automatic memory is turned off (unmeasured).",
+   "quote": "Agent memory never outranks a file, so `.claude/settings.json` turns Claude Code's automatic memory off.",
+   "limits": null,
+   "candidates": [
+    "typed-session-handoff",
+    "network-off-agents-switched-channel",
+    "cwd-relative-rule-path-disables-rules",
+    "user-space-kernel-grading-container"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Split instructions into load layers (hooks, always-loaded instructions plus skill descriptions, skill body on trigger, sibling files on demand) because standing prompt length dilutes rule-following (unmeasured).",
+   "quote": "the longer the standing prompt, the less reliably any single rule is followed.",
+   "limits": null,
+   "candidates": [
+    "loaded-by-relevance-share",
+    "pin-loaded-instructions-through-compaction",
+    "small-always-loaded-layer",
+    "on-demand-files-opened-rarely"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Delegate to a subagent with a fixed six-field brief and treat its report as a claim the main agent spot-checks before acting (unmeasured).",
+   "quote": "A report is a claim. Before it reaches the owner, check the one or two findings that change a decision yourself and say which you checked.",
+   "limits": null,
+   "candidates": [
+    "delegation-sufficiency-check",
+    "concurrent-agents-conflict-through-reads",
+    "receiver-restates-handoff",
+    "peer-messages-read-too-late"
+   ]
+  }
+ ],
+ "none_reason": null
+}

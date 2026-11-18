@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/championswimmer__pi-subagent-manager.md",
+ "in_scope": true,
+ "summary": "pi-subagent-manager repo study: a coding-agent extension for forked and fresh subagent threads with code-enforced addressing, depth and concurrency limits, report-only timeouts and batched completions.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "A forked child's context is a frozen copy of its parent's conversation with the parent's system prompt removed, errored or aborted assistant turns dropped, and only matched tool-call/result pairs kept.",
+   "quote": "/** Snapshot conversation, not the parent's prompt/loadout; retain only matched tool exchanges. */",
+   "limits": null,
+   "candidates": [
+    "stateless-subagents",
+    "forked-review-agent",
+    "subagent-inheritance-flags",
+    "share-full-traces-between-agents",
+    "copied-records-faked-resumes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Delegation tools bind the caller's identity by closure, not model input; each agent may address only its own descendants, and depth and a shared concurrency cap are enforced in code.",
+   "quote": "/** All threads see the same verbs, with caller identity bound by closure, never model input. */",
+   "limits": null,
+   "candidates": [
+    "pin-remotely-moved-defaults",
+    "spawn-depth-cap-in-control-plane",
+    "child-session-limits-held-by-server",
+    "judge-score-bound-to-input-identity",
+    "link-child-traces-by-named-id"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Report-only timeouts for background children: past timeoutMs (30000–300000) the parent gets a status event with elapsed time, tokens and recent output, but the child keeps running until the parent decides.",
+   "quote": "If the child is still running after this many ms, a status event is sent to you; the child keeps running.",
+   "limits": null,
+   "candidates": [
+    "timeout-with-exit-zero-means-held-pipe",
+    "kill-the-tree-while-the-child-lives",
+    "judge-each-subagent-at-its-own-stop",
+    "one-stop-path-escalates",
+    "per-test-hang-watchdog"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Completion batching: detached results wait until no detached agent (nested included) is still running, then one message starts a single main-agent turn; only one automatic turn is reserved at a time.",
+   "quote": "- **One automatic turn at a time:** `rootTurnRunning` reserves a requested turn until main's `agent_settled`. Results arriving during it remain pending for a follow-up.",
+   "limits": null,
+   "candidates": [
+    "judge-each-subagent-at-its-own-stop",
+    "tier-turns-before-waking",
+    "stateless-subagents",
+    "idle-signal-before-background-work-ended",
+    "batched-reflective-proposals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two delegation policies: orchestration mode, where the root only plans, assigns and synthesizes, and opportunistic mode, which delegates only parallelizable, long-running or very large work.",
+   "quote": "Delegate only when work can be parallelized, is long-running, or is very large; do not spawn agents for small, quick, straightforward tasks.",
+   "limits": null,
+   "candidates": [
+    "one-run-unique-successes-are-flips",
+    "single-writer-agents",
+    "self-spawned-subagents-cost-more-solve-less",
+    "fan-out-only-for-separable-work",
+    "gate-in-worktree-before-cleanup"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Fresh no-history subagents are recommended for adversarial review and clean-slate research, given a self-contained task without the parent's conclusions.",
+   "quote": "Use fresh agents for adversarial review or clean-slate research; give them a self-contained task without the current thread's conclusions.",
+   "limits": "unmeasured",
+   "candidates": [
+    "clean-context-reviewer-reports",
+    "same-session-second-review-worst",
+    "review-lineage-label",
+    "self-audit-claims-success",
+    "independent-review-beats-self-gates"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap child results entering the parent's context: tool views truncate output at 16000 characters, and full output is read in pages (default 8000 characters with an offset for the rest).",
+   "quote": "return { ...thread, output: thread.output.slice(0, 16000), outputTruncated: true };",
+   "limits": null,
+   "candidates": [
+    "tool-output-inventory-reminder",
+    "model-used-truncate-tool-correctly",
+    "judge-each-subagent-at-its-own-stop",
+    "most-web-commands-flaky-prone",
+    "stateless-subagents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Children inherit parent tools only through a bridge that runs them in the parent's pipeline so permission and result hooks apply; unbridgeable tools are refused, and tool-discovery tools are rebuilt on the child's allowlist.",
+   "quote": "// These orchestrators must see the CHILD loadout. Forwarding root codemode would",
+   "limits": null,
+   "candidates": [
+    "bounded-read-only-search-subagent",
+    "visible-bypass",
+    "git-bypass-blocklist-leaves-routes",
+    "injected-context-missed-subagents",
+    "durable-writes-run-by-the-harness"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tool allowlists and prompt rules are not a sandbox: with unrestricted bash, prompt bans on mutation and treating fetched text as data only mitigate behaviour and do not enforce it.",
+   "quote": "These prompt instructions mitigate behavior; with unrestricted bash they do **not** provide an enforced sandbox.",
+   "limits": "unmeasured",
+   "candidates": [
+    "prompt-only-cap-drifted",
+    "deny-silently-discarded-by-harness",
+    "optimize-tool-descriptions-with-prompt",
+    "sort-prompt-lines-five-ways",
+    "rule-as-trigger-predicate-enforcement"
+   ]
+  }
+ ],
+ "none_reason": null
+}

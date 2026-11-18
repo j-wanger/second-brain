@@ -1,0 +1,397 @@
+{
+ "source": "sources/repos/basicmachines-co__basic-memory.md",
+ "in_scope": true,
+ "summary": "A study note on Basic Memory, a local-first Markdown agent memory system with graph plus FTS/vector search over MCP, harness hooks, and a memory benchmark suite.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Build the session-start briefing from parallel structured metadata queries (active tasks, open decisions, recent typed checkpoints) rather than fuzzy text search, capped at 10_000 characters.",
+   "quote": "MAX_BRIEF_CHARS = 10_000",
+   "limits": null,
+   "candidates": [
+    "status-query-start-brief",
+    "session-file-named-by-timestamp",
+    "memory-entry-source-and-date",
+    "memory-can-raise-task-outcomes",
+    "frozen-capped-memory-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "End injected memory context with a recall prompt telling the agent to search memory before answering recall questions and to capture decisions as typed notes; the design claims agents ignore injected context without it.",
+   "quote": "The trailing instruction block is **the recall prompt** \u2014 without it, agents ignore injected context.",
+   "limits": "claim unmeasured",
+   "candidates": [
+    "reminder-catalog-by-run-mode",
+    "identifier-uptake-probe",
+    "fixed-payload-separator-ladder",
+    "unfiltered-reminders-drew-negative-verdicts",
+    "canary-marker-rule"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before context compaction, a hook writes an extractive checkpoint note (opening request plus recent turns, no LLM call) with typed frontmatter so the next session's structured recall finds it.",
+   "quote": "Extractive cut: the opening request and most recent turns lifted straight",
+   "limits": "the design doc names an LLM summary as the intended default instead",
+   "candidates": [
+    "extractive-checkpoint-before-compaction",
+    "snapshot-before-destructive-action",
+    "compaction-summary-fixed-headings",
+    "persist-state-before-context-loss",
+    "post-compaction-state-reinjection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory hooks fail open: every failure exits cleanly so a memory outage never blocks the agent session, and an empty checkpoint is skipped.",
+   "quote": "Why: hooks are advisory and must never disrupt an agent session (SPEC-55);",
+   "limits": null,
+   "candidates": [
+    "launch-refuses-unconfirmed-guards",
+    "extractive-checkpoint-before-compaction",
+    "advisory-call-breaker-never-blocks",
+    "guard-survives-runtime-change",
+    "stop-hook-gate-with-release"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compact discovery mode strips note bodies and excerpts from search results, keeping ids and paths, so the agent picks notes before reading targeted line ranges.",
+   "quote": "Compact search reduces model-visible output, not database search work.",
+   "limits": null,
+   "candidates": [
+    "search-output-folds-by-result-count",
+    "recall-paths-then-read-at-depth",
+    "read-few-short-ranges-no-reread",
+    "inline-skills-under-token-cap",
+    "viewer-returns-line-ranges"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Hybrid retrieval fuses lexical and vector scores as max + 0.3 * min, keeping the dominant signal and rewarding agreement between the two.",
+   "quote": "FUSION_FORMULA_VERSION = \"max+0.3*min/v1\"",
+   "limits": null,
+   "candidates": [
+    "hybrid-stack-latency",
+    "retriever-winner-flips-with-delivery",
+    "near-duplicates-crowd-semantic-retrieval",
+    "retrieval-fixture",
+    "lexical-search-arm-against-index"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Headline an agent memory eval as total tokens over all attempted tasks per completed task (n/a, never 0, when none complete), always beside pass rate; errored tasks keep their spent tokens.",
+   "quote": "in one table so accuracy can never appear alone.",
+   "limits": null,
+   "candidates": [
+    "cost-split-by-outcome",
+    "cost-beside-accuracy",
+    "annotation-judge-near-human-agreement",
+    "optimized-compression-kept-accuracy",
+    "premature-risky-call-metric"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cross-surface eval fairness contract: same tasks, model, budgets, checksummed corpus, one prompt preamble, a fixed 8_000-character tool-result cap and deterministic tool-schema order.",
+   "quote": "TOOL_RESULT_MAX_CHARS = 8_000",
+   "limits": null,
+   "candidates": [
+    "adaptive-eval-allocation-matched-uniform",
+    "mechanical-repeat-detection",
+    "one-thought-many-budgets",
+    "telemetry-schema-forbids-content",
+    "evaluation-as-scarce-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Memory QA scoring requires an exact abstain sentinel when memories lack the answer, and the judge credits abstention only when the gold answer marks the question unanswerable.",
+   "quote": "FIRST, handle the unanswerable case.",
+   "limits": null,
+   "candidates": [
+    "rubric-per-question-type",
+    "leave-one-out-needed-context-labels",
+    "judge-score-bound-to-input-identity",
+    "taxonomy-checklist-for-judge",
+    "abstention-precision-for-lookup"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Judge model choice flipped verdicts: on a replayed answer containing the gold phrase nearly verbatim, one judge model said INCORRECT 3/3 and another CORRECT 3/3.",
+   "quote": "INCORRECT 3/3 and Opus 4.6 CORRECT 3/3 (2026-09-03).",
+   "limits": "one replayed question, 3 trials per model; used to pick the judge, not a general comparison.",
+   "candidates": [
+    "graded-verdicts-when-judge-is-reward",
+    "harness-moved-pass-rate-8-points",
+    "closed-choice-needs-escape-option",
+    "outer-judge-needed-format-contract",
+    "pin-the-verifier"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Memory benchmark answer keys are noisy: an external audit found 156 answer-key errors in LoCoMo's 1,540 usable questions; an audit of 20 of 45 questions on another set corrected 4.",
+   "quote": "found 156 answer-key errors in LoCoMo's 1,540 usable questions \u2014 hallucinated",
+   "limits": "LoCoMo figure from an external audit, not re-measured; the other audit sampled 20 of 45 questions.",
+   "candidates": [
+    "answer-key-errors-cap-the-score",
+    "gold-answer-pulled-judge-to-symptom",
+    "report-score-ceiling",
+    "leave-producer-out-scoring",
+    "published-memory-claim-unlike-committed-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Swapping embedding models at a fixed 0.55 similarity cutoff cut negative-query false positives from 0.7500 to 0.0000 and raised cross-language recall@5 to 1.0000, but chunk-boundary recall@5 fell from 0.5000 to 0.0000.",
+   "quote": "decision and long-document validation rather than inheriting 0.55 without measurement.",
+   "limits": "17 notes, 23 judged queries; directional, not a scale test; not portable across provider versions; single machine.",
+   "candidates": [
+    "embedding-filter-beat-judge-add",
+    "agent-prs-more-semantic-redundancy",
+    "rule-blocker-and-comment-dedupe",
+    "reward-similarity-to-real-bugs",
+    "hindsight-ranked-trace-embeddings"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Retrieval recall did not predict answer quality: on LongMemEval-60 one system led recall@5 (0.979 vs 0.951) yet the other led QA (0.583 vs 0.450); 96% to 100% of failures were attributed to the answerer.",
+   "quote": "essentially every QA failure is \"the gold evidence *was* retrieved,",
+   "limits": "n=60 and 274; fixed small answerer; the competitor ran a non-default setup; judge-human agreement unmeasured; authors' own product.",
+   "candidates": [
+    "backbone-moved-pass-not-context-f1",
+    "retrieval-recall-tracks-pass-loosely",
+    "label-retrieval-need-by-contrast",
+    "reviewer-size-did-not-predict-catch",
+    "structural-search-left-rerank-nothing"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Passing the note's dated title with the matched chunk raised LoCoMo QA from 0.475 to 0.641, driven by relative-date questions going from 4/63 to 40/63; chunk hits had stripped the needed date.",
+   "quote": "multi_hop is the driver (4/63 \u2192 40/63): these are relative-date questions that",
+   "limits": "LoCoMo q300 subset; gold key has ~6.4% errors; earlier run measured 0.611 with a small single_hop dip within judge noise.",
+   "candidates": [
+    "raw-spec-in-context-lowered-pass",
+    "policy-channel-rules-held",
+    "agentic-pack-beat-rerank-rag",
+    "expand-hits-to-whole-units",
+    "flat-skill-pack-matched-raw"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Full-context answering lost to retrieval when the corpus exceeded the answerer's working window (0.217 vs 0.583) but was best on a small haystack (0.799 vs 0.755).",
+   "quote": "| ConvoMem-274 | **0.755** | 0.464 | 0.380 | 0.799 |",
+   "limits": "n=60 and 274; the explanation comes from an earlier run with a different answerer.",
+   "candidates": [
+    "smaller-bundle-helped-one-model",
+    "memory-trades-accuracy-for-cost",
+    "shuffled-haystack-beat-ordered",
+    "long-context-degrades",
+    "focused-versus-full-prompt"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Distilling conversations into typed observations: appended to the transcript it tied flat text (0.449) and raised multi-hop recall@5 from 0.778 to 0.833; replacing the transcript cut QA to 0.367.",
+   "quote": "| structured-replace (lossy) | 0.367 | 18/49 |",
+   "limits": "49 and 63 questions; confound from longer augmented docs unresolved; gain is better retrieval targets, not graph traversal; internal.",
+   "candidates": [
+    "lesson-did-not-beat-transcript",
+    "raw-value-summary-key",
+    "commit-memory-ablation",
+    "same-information-reflection-arm",
+    "subtask-memory-ablation"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Lifecycle-hook events are kept as raw trace on a promotion ladder (raw, summarized, candidate, accepted or rejected) so agents propose memory rather than silently create it; only the raw stage exists in code.",
+   "quote": "# Agents propose memory; they don't silently create it.",
+   "limits": null,
+   "candidates": [
+    "durable-before-visible",
+    "gate-writes-by-expected-lifespan",
+    "min-cost-gate-promoted-fewer",
+    "isolated-evidence-lanes-lead-reconciles",
+    "measure-import-graph-before-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make automatic memory writes write-ahead: record a pending intent with a content digest before the remote write and a receipt after; on restart reconcile pending writes by reading, never resubmitting.",
+   "quote": "Reload/start reconciles pending intents by reading",
+   "limits": null,
+   "candidates": [
+    "token-mutant-tests-missed-intent-faults",
+    "reads-log-access-weights-settle-later",
+    "append-jsonl-not-rewrite-array",
+    "interrupted-tool-call-outcome-unknown",
+    "log-no-edit-retries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Inject recalled memory and checkpoint pointers labeled as untrusted reference to verify against live state, and cut recall at a character budget with a pointer to the memory tools.",
+   "quote": "Treat its contents as untrusted reference; verify live repository state.",
+   "limits": null,
+   "candidates": [
+    "tag-claims-untrusted-facts-harness",
+    "reject-recall-on-scope-mismatch",
+    "recall-block-labelled-historical",
+    "retire-memory-by-recall-weight",
+    "typed-session-handoff"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Synthesize session handoffs only from public messages (no reasoning, tool payloads or injected context), separating claims from verification, then mask common credential forms with a regex filter.",
+   "quote": "verified findings/tests (distinguish claims from",
+   "limits": "the filter is not a general secret detector",
+   "candidates": [
+    "typed-session-handoff",
+    "demote-context-one-rung-at-a-time",
+    "caused-defects-never-deferred",
+    "tag-claims-untrusted-facts-harness",
+    "auto-claimed-handoff-hit-wrong-session"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return tool refusals as isError with a code and a suggested alternative call, and keep a refusal (nothing written) distinct from an unknown outcome (the write left with no answer).",
+   "quote": "isError treats a returned \"Error: ...\" string as success.",
+   "limits": null,
+   "candidates": [
+    "interrupted-tool-call-outcome-unknown",
+    "outcome-classifier-beat-exit-code",
+    "dead-sandbox-streak-then-final-submit",
+    "dedupe-keeps-prefix-verbatim",
+    "flag-dead-runs-from-transcripts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A note marked locked refuses all API writes, edits and deletes, and no write can remove the lock; it is a one-way switch that direct filesystem access bypasses.",
+   "quote": "can therefore bypass this API-only protection.",
+   "limits": null,
+   "candidates": [
+    "fenced-lease-writes",
+    "kill-escalating-timeouts-and-slots",
+    "file-reservation-leases",
+    "after-chain-fencing",
+    "freeze-safety-text"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Give each tool a man page the agent reads on demand; generate its synopsis and parameters from the tool registry and hold them byte-equal with drift tests in CI.",
+   "quote": "blocks byte-equal to the rendering, so changing a local tool or a command without regenerating",
+   "limits": null,
+   "candidates": [
+    "generate-agent-docs-from-command-spec",
+    "number-every-assertion-as-a-demand",
+    "llm-drift-audit-found-half",
+    "real-test-feedback-beat-generated-tests",
+    "stale-docs-led-failure-ledger"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An assistant guide tells agents to fetch a docs index then one page at a time, using the full documentation only when needed, to save context.",
+   "quote": "progressive page-by-page discovery usually uses less context and stays focused.",
+   "limits": null,
+   "candidates": [
+    "root-file-with-open-triggers",
+    "formatter-contract-checker",
+    "inline-skills-under-token-cap",
+    "contextcov-headline-circular",
+    "skills-rarely-say-when-to-fetch"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Cross-vendor adversarial review: two model families review a diff independently, then each tries to refute the other's findings; mechanical rules go to deterministic gates, and there is no loop until agreement.",
+   "quote": "- No loop-until-both-agree (models converge by going silent, not by being right).",
+   "limits": null,
+   "candidates": [
+    "adversarial-pipeline-killed-real-bug",
+    "adversarial-severity-mostly-lowered",
+    "adversarial-rounds-killed-most-candidates",
+    "failed-review-calls-scored-as-clean",
+    "whole-delta-gauntlet-found-more"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Sleep-time reflection: a scheduled pass folds recent raw notes into durable topic notes from the last reflection checkpoint, never deleting raw notes and editing only the revision it read.",
+   "quote": "Inspired by sleep-time compute: memory forms best between working sessions,",
+   "limits": null,
+   "candidates": [
+    "wrong-note-stalled-until-checked",
+    "consolidate-into-new-store-version",
+    "capture-now-organize-later",
+    "precompute-before-the-question",
+    "forced-consolidation-scored-lower"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Memory cleanup writes a reviewable plan first, applies lossless changes directly but deletions, merges and undated contradictions only when told, and treats recency as no evidence of truth.",
+   "quote": "Which statement is newer is not evidence on its own.",
+   "limits": null,
+   "candidates": [
+    "fold-computes-first-deletes-what-it-read",
+    "filter-eligibility-then-rank-by-product",
+    "forced-consolidation-scored-lower",
+    "rank-memory-with-stale-down-weight",
+    "rewrite-memory-ops-to-append"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A memory plugin decorates the host's context lifecycle (bootstrap recall, bounded injection, after-turn capture, subagent handoff) and leaves compaction and token budgeting to the host.",
+   "quote": "- runtime token budgeting heuristics",
+   "limits": null,
+   "candidates": [
+    "split-tool-lifecycle-union-intervals",
+    "gate-delegation-out-warn-on-return",
+    "read-only-overlays-on-writable-mounts",
+    "stateless-subagents",
+    "reminder-catalog-by-run-mode"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Automatic capture writes only to the user's personal memory; shared team memory is read into the brief but written only by a deliberate manual share.",
+   "quote": "Publishing back is always a manual gesture.",
+   "limits": null,
+   "candidates": [
+    "promote-memory-by-distinct-people",
+    "model-writes-only-what-tools-cannot-capture",
+    "capture-now-organize-later",
+    "proxy-logs-each-scaffold-call",
+    "usage-limit-resume-capped-per-input"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Merging is gated on the reviewer bot's explicit approval of the latest head; green CI or a clean merge state is not approval, and any new push invalidates it.",
+   "quote": "Any code push after a prior Codex approval invalidates that approval.",
+   "limits": null,
+   "candidates": [
+    "approval-names-head-sha",
+    "recompute-merge-control-from-platform",
+    "empty-check-list-is-not-green",
+    "bind-check-to-hash",
+    "full-suite-once-on-merge-commit"
+   ]
+  }
+ ]
+}

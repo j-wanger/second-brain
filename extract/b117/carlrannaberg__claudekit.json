@@ -1,0 +1,98 @@
+{
+ "source": "sources/repos/carlrannaberg__claudekit.md",
+ "in_scope": true,
+ "summary": "A study of claudekit, a toolkit of Claude Code hooks, slash commands and sub-agent definitions that guard edits, file access and stopping, inject context, and run multi-agent research.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Self-review stop gate: a stop hook blocks the agent with one randomized review question per focus area, only when code files changed since the last review marker, and never inside a stop-hook loop.",
+   "quote": "const hasChanges = parser.hasFileChangesSinceMarker(SELF_REVIEW_MARKER, targetPatterns);",
+   "limits": null,
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "block-stop-once-by-host-flag",
+    "stop-until-tests-pass-after-last-change",
+    "stop-gate-on-run-keyed-artifact"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Todo-completion stop gate: a stop hook reads the latest todo state from the transcript and blocks stopping while any item is not completed, listing the open items back to the agent.",
+   "quote": "const incompleteTodos = todoState.filter((todo) => todo.status !== 'completed');",
+   "limits": null,
+   "candidates": [
+    "stop-gate-fires-on-questions",
+    "completion-hook-blocks-done",
+    "stop-hook-blocks-with-reason"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anti-shortcut edit check: after an edit, a hook flags code replaced by comment-only text of similar size in non-doc files and returns exit code 2 telling the agent to delete code cleanly.",
+   "quote": "if (newIsAllComments && isLikelyReplacement) {",
+   "limits": null,
+   "candidates": [
+    "benchmark-failure-mode-counters",
+    "reject-edit-raising-parse-errors",
+    "completion-hook-blocks-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Once-per-session codebase map: a session-start or prompt hook injects a project map as context, sets a per-session flag so it is not repeated, and truncates it to 9000 characters under a 10000-character hook limit.",
+   "quote": "const MAX_CONTEXT_LENGTH = 9000; // Leave 1,000 chars for other hooks",
+   "limits": null,
+   "candidates": [
+    "standing-context-outside-history-or-rerendered",
+    "weight-sorted-index-under-budget",
+    "frozen-capped-memory-snapshot"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-sub-agent hook opt-out: an agent definition lists hooks to disable; on subagent stop the hook base finds the running sub-agent type from the last 50 transcript entries and skips those hooks.",
+   "quote": "// We look at the last 50 entries to find a Task tool use",
+   "limits": null,
+   "candidates": [
+    "block-stop-after-background-launch",
+    "dispatch-hook-nudges-lean-subagent",
+    "gate-delegation-out-warn-on-return"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Sensitive-file guard: a pre-tool hook on read, edit, write and shell tools denies paths matching merged AI-ignore files or default patterns, with regex heuristics for shell pipelines like find .env piped to xargs cat.",
+   "quote": "matcher: 'Read|Edit|MultiEdit|Write|Bash',",
+   "limits": null,
+   "candidates": [
+    "keep-private-values-out-of-context",
+    "canary-secrets-in-agent-container",
+    "guard-protects-its-own-state"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Research sub-agents write full reports to files and return only the path plus a short summary; the lead reads files to synthesize. The command claims a 90% token reduction without measurement.",
+   "quote": "- 90% reduction in token usage (passing paths vs full reports)",
+   "limits": "Claimed in the command text; no measurement reported.",
+   "candidates": [
+    "observation-summary-plus-file-link",
+    "tiered-failure-digest",
+    "fan-out-only-for-separable-work",
+    "index-large-output-return-previews"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reasoning-effort injection: a prompt-submit hook appends a thinking keyword to every prompt as hidden context, configurable from level 0 (none) to 3, default level 2.",
+   "quote": "const level = config.level ?? 2;",
+   "limits": null,
+   "candidates": [
+    "least-effort-classifier",
+    "reasoning-effort-cost-wall-time",
+    "prompt-wording-multiplied-reasoning"
+   ]
+  }
+ ],
+ "none_reason": null
+}

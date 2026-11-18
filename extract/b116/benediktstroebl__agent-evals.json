@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/benediktstroebl__agent-evals.md",
+ "in_scope": true,
+ "summary": "A study note on the code and logs for 'AI Agents That Matter', which re-runs published agents beside simple baselines and logs cost and time.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge agent designs on a joint cost-accuracy Pareto frontier of non-dominated agents rather than on accuracy alone.",
+   "quote": "We define the Pareto frontier as the set of points (agents) that are non-dominated by any other agent in terms of mean cost and accuracy.",
+   "limits": null,
+   "candidates": [
+    "cost-accuracy-hull-with-origin",
+    "score-memory-by-injected-context",
+    "four-tool-harness-on-frontier",
+    "paper-pareto-code-scalar",
+    "priciest-rarely-on-frontier"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalation baseline: try a cheap model first and move up a fixed model ladder (llama3-8b first, gpt-4-turbo last) only when the candidate fails the task's visible example tests.",
+   "quote": "Escalation baseline: try a cheap model first and fall back up a fixed model ladder (llama3-8b first, gpt-4-turbo last) only when the candidate fails the task's visible example tests.",
+   "limits": null,
+   "candidates": [
+    "route-on-early-turn-evidence",
+    "router-ood-gain-from-grader-cascade",
+    "strong-signal-skip",
+    "weak-primary-cannot-escalate",
+    "escalate-model-on-stall"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Warming baseline: retry the same model up to 5 times while the answer fails example tests, raising temperature from 0.0 to 0.3 to 0.5 across attempts.",
+   "quote": "Warming baseline: retry the same model up to 5 times while the answer fails example tests, raising temperature from 0.0 to 0.3 to 0.5 across attempts.",
+   "limits": null,
+   "candidates": [
+    "simple-loops-match-complex-agents",
+    "retry-unparsed-output-warmer",
+    "complexity-law-gap-shrinks-claimed",
+    "retry-critic-failed-keep-best",
+    "stub-swap-every-listed-test-fails"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On HumanEval (164 tasks, run1), LATS on GPT-4-turbo cost about fifty times the warming baseline yet scored lower; the escalation cascade cost least and scored lowest of the three.",
+   "quote": "On HumanEval (164 tasks, run1), LATS on GPT-4-turbo cost about fifty times the warming baseline yet scored lower; the escalation cascade cost least and scored lowest of the three.",
+   "limits": "single run (run1) of five per configuration shown; HumanEval only; costs at the authors' API prices; LATS .jsonl accuracy wrong for interrupted runs. Note-taker's own aggregation over five runs keeps the ordering.",
+   "candidates": [
+    "simple-loops-match-complex-agents",
+    "complexity-law-gap-shrinks-claimed",
+    "tool-input-examples-raised-accuracy",
+    "reasoning-gain-small-at-cost",
+    "pdb-no-gain-on-simple-functions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Per-call cost accounting: every LLM call is logged as a JSON line with prompt and completion tokens, model and timing; a script sums tokens from the log and prices them per 1M tokens.",
+   "quote": "Per-call cost accounting: every LLM call is logged as a JSON line with prompt/completion tokens, model and timing, and a script sums tokens from the log and prices them per 1M tokens.",
+   "limits": null,
+   "candidates": [
+    "log-tokens-not-dollars",
+    "matched-compute-claim-unverified",
+    "append-jsonl-not-rewrite-array",
+    "per-tool-plan-injection-cost",
+    "matched-frozen-agent-baseline"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Published benchmark results can hinge on unreported per-condition harness choices: one agent tailored its prompt to each WebArena site, another used different internal-test counts per model.",
+   "quote": "The authors evaluate their agent on each WebArena site separately and modify the agent prompt based on the website of the given task.",
+   "limits": null,
+   "candidates": [
+    "core-numbers-took-five-reruns",
+    "stale-file-win-varies-by-choice-kind",
+    "code-wins-sentence-fixed-stale-docs",
+    "evolved-harness-named-benchmark-tasks",
+    "stale-file-beat-code"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "source": "sources/repos/cchoi1__anchored_self_play.md",
+ "in_scope": true,
+ "summary": "A study of the code for Anchored Self-Play for Code Repair: one policy RL-trained as bug generator and fixer, anchored to real bugs, plus BugSourceBench; the repo reports no result numbers.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Generator reward shaped on the fixer's solve rate over K attempts: +1 inside a difficulty band (0.25 to 0.75), a penalty of 0.2 at solve rate 0 or 1, and -1 for invalid bugs.",
+   "quote": "Penalizing solve_rate==0 prevents \"unsolvable\" bugs dominating.",
+   "limits": null,
+   "candidates": [
+    "difficulty-band-reward",
+    "target-low-nonzero-solve-rate",
+    "calibrate-tasks-to-solver-band"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Anchor generated bugs to realism with an auxiliary reward (weight 0.20): kNN cosine similarity of the bug diff to a real-bug pool minus similarity to a negative pool, centred by an EMA baseline.",
+   "quote": "margin = sim_to_target_pool - sim_to_negative_pool",
+   "limits": null,
+   "candidates": [
+    "reward-similarity-to-real-bugs",
+    "real-bug-anchor-steered-repair",
+    "test-only-bug-generation-drifts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Reference-bug mixing: with probability 0.5 the fixer trains on a real reference bug instead of the generator's bug, so it keeps seeing the target distribution.",
+   "quote": "PREGEN_BUG_TRAIN_PROB=0.5",
+   "limits": null,
+   "candidates": [
+    "real-bug-anchor-steered-repair",
+    "test-only-bug-generation-drifts"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A generated bug is valid only if it compiles and fails at least one unit test; compile and import errors are detected by matching runner diagnostics.",
+   "quote": "2) Fail at least one unit test (passed_tests < total_tests OR all_passed=False)",
+   "limits": null,
+   "candidates": [
+    "fail-to-pass-validates-synthetic-bug",
+    "harvest-wrong-outputs-as-bugs",
+    "test-writing-injector-gamed-reward"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The fixer prompt includes the buggy program's failed unit-test output, truncated to 4000 characters, enabled by default in training.",
+   "quote": "Failed unit test output from running the buggy implementation:",
+   "limits": null,
+   "candidates": [
+    "one-failing-test-in-prompt",
+    "failing-line-beat-full-test-body",
+    "repair-prompt-per-failure-type"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A test-executing reward fails silently when the environment lacks the tests' imports: correct programs score as failures, so the training signal is wrong rather than broken.",
+   "quote": "If those are missing the tests fail on import, so correct programs score as",
+   "limits": "Design rationale from a README; no measurement.",
+   "candidates": [
+    "env-barriers-in-failures",
+    "exact-status-map-reward"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A repair benchmark holds task, spec and unit tests fixed and varies only the bug source (human, human-edited LM, weaker LM, stronger LM) to compare repair across bug distributions.",
+   "quote": "holds task, spec, and unit tests fixed while varying the bug source",
+   "limits": null,
+   "candidates": [
+    "real-bug-anchor-steered-repair",
+    "agent-fixed-versus-task-fixed",
+    "natural-mutants-harder-than-seeded"
+   ]
+  }
+ ],
+ "none_reason": null
+}

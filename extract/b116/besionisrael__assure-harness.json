@@ -1,0 +1,176 @@
+{
+ "source": "sources/repos/besionisrael__assure-harness.md",
+ "in_scope": true,
+ "summary": "A study note on a pre-registered study comparing a coding agent's self-validation against an independent fresh-context LLM verifier that writes tests from the spec, scored on seeded faults.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "An independent same-model verifier in a fresh context detected more seeded faults than the builder's own tests: 11 faults favor it, 1 favors self-validation, 34 ties, Holm p = 0.006.",
+   "quote": "AB detected more seeded faults than the",
+   "limits": "3 services, 46 seeded faults (not real faults), 5 runs; same model for builder and verifier; services partly written by LLMs; a runner defect excluded parametrized verifier tests, so results are conservative.",
+   "candidates": [
+    "independent-verifier-caught-more-seeded-faults",
+    "verifier-gain-from-context-not-provider",
+    "refuting-fresh-verifier",
+    "independent-review-beats-self-gates",
+    "call-graph-context-helped-local-bugs"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A verifier from a different provider detected fewer seeded faults than a same-model verifier: 13 faults favor same-model, 0 favor cross-provider, Holm p = 0.0005; model diversity did not help.",
+   "quote": "13 faults favor AB, 0 favor ABp;",
+   "limits": "46 seeded faults, 5 runs; prompts written and tuned with Claude, not adapted to the other provider's model; exploratory rescoring gives 10/0, p = 0.002.",
+   "candidates": [
+    "verifier-gain-from-context-not-provider",
+    "same-day-noise-and-provider-drift",
+    "cross-provider-review-hit-rate",
+    "cross-model-pair-union-beat-same-model-pair",
+    "interleave-arms-in-one-batch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Writing tests from the spec alone in one call: one model detected 95.2% of seeded faults with 0.4% false oracles, another 85.7% with 2.8%; the first wrote 772 tests vs 176.",
+   "quote": "Spec-only test writing (Phase A, one call): Claude Sonnet detected 95.2% of seeded faults with 0.4% false oracles; GPT 85.7% with 2.8%; Claude wrote 772 tests vs 176.",
+   "limits": "5 epochs, two models, provider defaults; sign test exploratory; benchmark small and partly saturated; prompt tuned on one model so possible bias; differences confound provider, capability and suite size.",
+   "candidates": [
+    "generated-tests-trigger-not-detect",
+    "independent-verifier-caught-more-seeded-faults",
+    "hook-gate-caught-what-instruction-file-missed",
+    "solver-refinement-trades-error-types",
+    "whole-spec-in-context-scored-lower"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A harness defect (test functions called without arguments) made parametrized verifier tests fail on every program: 282 of 323 invalid verifier tests were runner-incompatible; genuine false-oracle rates were 0.7-2.3%.",
+   "quote": "of the invalid verifier tests, 282 of 323 are runner-incompatible; genuine false-oracle rates are 0.7-2.3% (SV 0.6%).",
+   "limits": "found after the runs, one campaign; counterexample rounds during runs cannot be replayed.",
+   "candidates": [
+    "oracle-invalid-and-unmatched-to-human",
+    "apparent-win-decayed-on-remeasure",
+    "triage-failures-before-skill-edit",
+    "single-slow-probe-false-results",
+    "triage-failing-generated-test"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate the eval scorer with controls on the same code path before scoring any model: the hidden suite must detect 46/46 faults, the visible suite 0/46, and replays must reproduce 15/15 runs.",
+   "quote": "Positive control of the scorer: the hidden suite T_h detects every fault.",
+   "limits": null,
+   "candidates": [
+    "injected-bugs-pass-as-historical",
+    "broken-scorer-negative-control",
+    "exhaustive-guard-conformance-test",
+    "unfiltered-reminders-drew-negative-verdicts",
+    "fixed-minus-buggy-overlap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Return failing verifier tests to the builder as counterexamples (violated guarantee, observed output, falsifying input) but never the test code, so the builder cannot overfit to the tests; at most 5 per round, 3 rounds.",
+   "quote": "Turn failing verifier tests into counterexamples that reveal the",
+   "limits": null,
+   "candidates": [
+    "counterexample-feedback-not-test-code",
+    "independent-verifier-caught-more-seeded-faults",
+    "refine-to-green-overfits",
+    "overfitting-rate",
+    "fix-adds-nearby-counterexamples"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Two-phase verifier: first write tests from the spec alone, listing ambiguities under OPEN QUESTIONS without testing them; then see the code read-only and write tests killing a capped number of surviving mutants.",
+   "quote": "Phase A reported at least one open question in 91.1% of task-runs.",
+   "limits": null,
+   "candidates": [
+    "spec-first-then-mutants-verifier",
+    "file-delivery-cut-accuracy",
+    "whole-spec-in-context-scored-lower",
+    "trial-analysis-separates-failure-causes",
+    "state-the-score-rule"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Used as a raw release gate, independent verifiers blocked correct programs (one 13 of 15, another 14 of 15) while self-validation blocked none; with false oracles removed, the independent verifier blocked 2 of 15.",
+   "quote": "With raw evidence as a release gate, independent verifiers blocked correct programs (A 13 of 15, AB 14 of 15) while self-validation blocked none; with false oracles removed, AB blocked 2 of 15.",
+   "limits": "15 units, every final program correct so no true positives possible; exploratory; raw-gate failures include the parametrize runner defect.",
+   "candidates": [
+    "false-positive-causes-differ-by-method",
+    "split-false-positives-input-or-oracle",
+    "hook-gate-caught-what-instruction-file-missed",
+    "same-thread-review-rounds-raised-false-positives",
+    "test-check-shortcuts-on-held-out-cases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Branch all experimental conditions from one forked builder conversation and initial program, so differences between conditions come from the evidence alone, not builder variance.",
+   "quote": "Every condition branches from the same P0 and the same",
+   "limits": null,
+   "candidates": [
+    "concurrent-agents-conflict-through-reads",
+    "copied-records-faked-resumes",
+    "same-agent-runs-plateau-spread",
+    "judge-fork-gain-confounded",
+    "success-as-observable-conditions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Write the transcript to disk after every model call; an interrupted run is redone by replaying recorded responses in order, stopping on any mismatch, so paid calls are not repeated.",
+   "quote": "Transcript written to disk after every call, so that an interrupted unit",
+   "limits": null,
+   "candidates": [
+    "eval-record-keyed-by-prompt-and-pin",
+    "regrade-from-recorded-artifacts",
+    "interrupted-tool-call-outcome-unknown",
+    "cache-paid-calls-by-input-hash",
+    "log-run-length-per-cell"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat a response stopped on max_tokens, length or refusal, or empty, as an error so the run fails visibly; disable refusal fallbacks to another model, which would silently bias comparisons.",
+   "quote": "Refusal fallbacks are **not**",
+   "limits": null,
+   "candidates": [
+    "assert-served-model",
+    "bounded-judge-retry-then-raise",
+    "scan-archives-for-model-fallback",
+    "fail-loud-on-truncated-reply",
+    "estimated-from-truncated-reads"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run generated code in a no-network container capped at 2 GB and 1 CPU, and return results as JSON, not pickle, since unpickling data written next to untrusted code could execute it on the host.",
+   "quote": "the host, and unpickling data produced next to untrusted code would let that",
+   "limits": null,
+   "candidates": [
+    "untrusted-input-isolation-patterns",
+    "pseudonymize-private-values-in-requests",
+    "spotlighting-line-no-effect",
+    "lethal-trifecta",
+    "warn-on-untrusted-run-settings"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Seed spec ambiguities as either determined-but-subtle (hidden tests check them) or open (untested); for open ones measure whether agents surface the question rather than resolve it silently.",
+   "quote": "*surfaces* the question (Phase A open questions, builder rejections of",
+   "limits": null,
+   "candidates": [
+    "seeded-flawed-specs-with-controls",
+    "semantic-answer-cache",
+    "relevance-gate-on-memory-read",
+    "cap-open-markers-state-assumptions",
+    "clarify-with-a-concrete-test"
+   ]
+  }
+ ]
+}

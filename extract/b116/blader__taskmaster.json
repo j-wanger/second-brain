@@ -1,0 +1,87 @@
+{
+ "source": "sources/repos/blader__taskmaster.md",
+ "in_scope": true,
+ "summary": "Repo study of taskmaster, a completion guard for Claude Code and Codex that blocks the agent from stopping until it emits a session-scoped done token, re-prompting with a goal-check prompt.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Progress is not completion: an agent should not be allowed to stop on a convincing summary; completion must be explicit and machine-checkable evidence.",
+   "quote": "Taskmaster is built around one idea: progress is not completion.",
+   "limits": null,
+   "candidates": [
+    "independent-verifier",
+    "grade-by-world-evidence",
+    "completion-hook-blocks-done",
+    "explicit-checklist-guard-at-stop"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A Stop hook blocks stopping unless the last assistant message (or transcript tail) contains a session-scoped done token TASKMASTER_DONE::<session_id>, returning the compliance prompt as the block reason.",
+   "quote": "jq -n --arg reason \"$REASON\" '{ decision: \"block\", reason: $reason }'",
+   "limits": "The done token is emitted by the agent itself.",
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "completion-hook-blocks-done",
+    "uncapped-stop-guard-looped",
+    "self-written-evidence-passes-fabrication"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The completion hook skips subagents by treating transcripts under 20 lines as subagent runs, and caps blocks with TASKMASTER_MAX, default 0 meaning unlimited.",
+   "quote": "# Optional escape hatch. Default is infinite (0) so hook keeps firing.",
+   "limits": null,
+   "candidates": [
+    "uncapped-stop-guard-looped",
+    "host-caps-stop-continuations",
+    "capped-stop-hook-then-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the last 40 transcript lines contain a tool error, the re-prompt's preamble tells the agent to resolve the errors before declaring done.",
+   "quote": "PREAMBLE=\"Recent tool errors were detected. Resolve them before declaring done.\"",
+   "limits": null,
+   "candidates": [
+    "stop-until-tests-pass-after-last-change",
+    "diagnostics-at-agent-end-follow-up",
+    "completion-hook-blocks-done"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The continuation prompt makes the agent restate the user's goal verbatim, answer strictly yes or no whether it is met now, treats named stop rationalizations as invalid, and requires actually running planned verification steps.",
+   "quote": "b. Is it achieved RIGHT NOW? Answer \"yes\" or \"no\". Not \"partially\", not \"mostly\", not \"significant progress was made\". Yes or no.",
+   "limits": null,
+   "candidates": [
+    "explicit-checklist-guard-at-stop",
+    "grade-by-world-evidence",
+    "compaction-reinjects-user-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Where the host exposes no writable stop hook (Codex TUI), a wrapper polls the session log for task completion and injects the continuation prompt into the same running process via its PTY.",
+   "quote": "Codex TUI does not currently expose arbitrary writable stop hooks, so this",
+   "limits": null,
+   "candidates": [
+    "stop-hook-blocks-with-reason",
+    "supervised-optimizer-session",
+    "host-caps-stop-continuations"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An incomplete turn is recovered by continuing in the same running session rather than restarting, and the user's latest stop or skip instructions override the completion push. (unmeasured)",
+   "quote": "When a turn is incomplete, the right move is to continue in the same running",
+   "limits": null,
+   "candidates": [
+    "spend-before-the-run",
+    "finish-unblocked-work-before-asking",
+    "developers-restart-rather-than-redirect"
+   ]
+  }
+ ],
+ "none_reason": null
+}

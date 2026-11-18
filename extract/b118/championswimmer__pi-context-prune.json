@@ -1,0 +1,99 @@
+{
+ "source": "sources/repos/championswimmer__pi-context-prune.md",
+ "in_scope": true,
+ "summary": "pi-context-prune repo study: a coding-agent extension that summarizes and prunes tool results from context, keeps full outputs retrievable by ID, and batches pruning to protect the prefix cache.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Prune-with-recall: summarized tool results are filtered from each request's context while tool-call blocks stay; full outputs live in an index keyed by tool-call ID and return through a query tool.",
+   "quote": "2. **Cold memory:** full raw tool outputs stored in the pruner index and retrievable by ID",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "collapse-repeats-keep-tail",
+    "summarize-old-tool-pairs",
+    "omit-line-ranges-keep-verbatim",
+    "tool-output-dominates-event-storage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summaries name pruned calls with short aliases (t1, t2) instead of provider tool-call IDs; the alias-to-ID map sits in metadata the model never sees, and the recall tool accepts the aliases.",
+   "quote": "The LLM only sees the short refs in future context; the full IDs stay in the stored details used by `context_tree_query` and internal tree/browser recovery.",
+   "limits": null,
+   "candidates": [
+    "short-id-aliasing",
+    "represent-prompt-data-for-the-model",
+    "compressed-graph-json-scored-lower",
+    "reset-with-structured-handoff",
+    "readable-ids-cut-hallucinated-ids"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Net-savings guard: if a batch's summary is longer than the raw tool-result text, skip pruning and keep the raw results, but still advance a persisted prune frontier so the same range is not retried forever.",
+   "quote": "const shouldSkipOversized = summaryText.length > batchRawCharCount;",
+   "limits": null,
+   "candidates": [
+    "unsourced-constraint-diff",
+    "compaction-reinjects-user-messages",
+    "graded-fallback-output-cap",
+    "skip-summary-longer-than-raw",
+    "pin-loaded-instructions-through-compaction"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Rewriting earlier context to save tokens breaks the provider's prefix cache, so batch compaction: accumulate many tool turns, prune once at a work boundary, then leave the shorter prefix stable.",
+   "quote": "In other words: pruning too often can save tokens in-context while still hurting overall performance by repeatedly busting the provider cache.",
+   "limits": null,
+   "candidates": [
+    "stable-prefix-for-cache",
+    "fix-prefix-across-variants-log-cache",
+    "keep-prompt-cache-warm",
+    "cliff-compaction-at-threshold",
+    "prompt-rules-did-not-trigger-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agent-decided compaction: expose a context_prune tool with prompt rules to prune at a task boundary after about 8–12 related tool calls, not after every 2–3 and not past 12–13.",
+   "quote": "- Avoid pruning too early: calling context_prune after every 2–3 tool calls hurts prompt-cache efficiency.",
+   "limits": null,
+   "candidates": [
+    "learn-the-context-policy",
+    "successor-sees-only-own-summary",
+    "context-usage-readout",
+    "hide-tools-the-client-has",
+    "rule-based-compaction-drops-long-results"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context-pressure nudge: before each LLM call, append the unpruned tool-call count as a note to the last tool result rather than a new message, preserving role alternation and the cached prefix.",
+   "quote": "*   - Preserves user/assistant/toolResult role alternation. A synthetic",
+   "limits": null,
+   "candidates": [
+    "stuck-detector-equality-patterns",
+    "flag-unseen-failure-lines",
+    "stub-low-relevance-messages",
+    "changing-reminder-at-tail",
+    "cache-mark-on-last-message"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Summarize with a separate configurable model call that sees each tool result cut to 2000 characters, asks for 1-3 bullets per call, runs one call per batch in parallel, and uses the smallest, fastest model available.",
+   "quote": "> **Rule of thumb:** pick the smallest/fastest model available on your current subscription or API plan.",
+   "limits": null,
+   "candidates": [
+    "shrink-largest-outputs-to-fit-summarizer",
+    "summary-monitors-near-chance",
+    "summarize-tool-output-in-side-call",
+    "prompt-fixes-kept-under-40-percent",
+    "summarize-old-tool-pairs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,85 @@
+{
+ "source": "sources/repos/c-CRAB-Benchmark__dataset.md",
+ "in_scope": true,
+ "summary": "A study of c-CRAB, a code-review benchmark that turns human review comments into fail-before/pass-after tests and scores AI review tools by whether an agent applying their findings passes those tests.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Score code-review tools executably: a coding agent in Docker applies the tool's findings, and the result is judged against tests generated from human reviewers' comments.",
+   "quote": "invoking Claude Code inside",
+   "limits": null,
+   "candidates": [
+    "diff-only-beat-more-review-context",
+    "grade-review-by-fix-outcome",
+    "generated-review-comments-rarely-published",
+    "ai-review-actions-addressed-below-human",
+    "judged-false-positives-often-real"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The resolving agent never sees the oracle: its prompt carries comment text, file path and diff hunk, and excludes test code, the merged patch and after-file content.",
+   "quote": "Excludes: test code, merged_patch, after-file content.",
+   "limits": null,
+   "candidates": [
+    "diff-structure-first-patch-on-request",
+    "three-channel-action-audit",
+    "successor-sees-only-own-summary",
+    "judge-sees-the-cited-span",
+    "harness-builds-the-command"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Generated tests get a repair loop of up to 3 attempts; the failure output is classified (import, path, config, build, runtime) and fed back with a matching strategy hint.",
+   "quote": "\"The test PASSES on BOTH the 'before' and 'after' versions, \"",
+   "limits": null,
+   "candidates": [
+    "repro-test-feedback-raised-repair",
+    "stop-on-repeated-failure-signature",
+    "truncated-failure-code-feedback",
+    "paper-repair-loop-code-votes",
+    "measure-import-graph-before-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The test-generation prompt forbids early returns, skips and fallback paths so a generated test cannot silently pass on the before code.",
+   "quote": "Do NOT include early returns, skip conditions, or fallback paths that could cause the test to silently pass. Every test path must reach an assertion.",
+   "limits": null,
+   "candidates": [
+    "scan-guard-counts-visited",
+    "collected-equals-executed",
+    "test-asserts-its-own-precondition",
+    "run-by-default-skip-needs-reason",
+    "stale-if-source-newer-than-generation"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM filter drops review comments that give a near-verbatim code fix, so a benchmark item cannot be passed by transcription instead of review ability.",
+   "quote": "making it possible to pass by transcription rather than demonstrating code-improvement ability.",
+   "limits": null,
+   "candidates": [
+    "benchmark-filter-excluded-test-fixes",
+    "fisher-information-item-selection",
+    "actionability-filter-beat-llm-judge",
+    "judge-filtered-review-rejections-trivial-or-wrong",
+    "review-filter-traded-recall"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Building the benchmark kept 184 of 671 instances (234 of 1313 comments): 410 survived the LLM comment filter, 339 got a verified fail-to-pass test, 184 were resolved by the agent.",
+   "quote": "| Stage 4 | `stage4_agent_resolved.jsonl` | 184 | 234 |",
+   "limits": "Single pipeline run on the SWE-CARE test split; models per stage not given.",
+   "candidates": [
+    "exit-code-judge-matched-manual",
+    "forced-resolution-labels-mostly-resolved",
+    "three-model-union-solved-more",
+    "strengthened-tests-reject-passing-patches",
+    "judge-filtered-review-rejections-trivial-or-wrong"
+   ]
+  }
+ ]
+}

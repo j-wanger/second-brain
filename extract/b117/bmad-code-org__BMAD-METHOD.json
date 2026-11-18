@@ -1,0 +1,449 @@
+{
+ "source": "sources/repos/bmad-code-org__BMAD-METHOD.md",
+ "in_scope": true,
+ "summary": "A study of the BMAD-METHOD repo: agent skills and helper scripts for agent-assisted delivery, covering project-context files, memory agents, subagent patterns, code review lenses and a skill eval runner.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Instruction text is paid on every run while a corner case is paid only when it happens, so omit instructions for exotic cases and prefer deleting an instruction over hedging it.",
+   "quote": "Length and ambiguity are paid on every run; a corner case is paid only when it occurs. So do not add instructions for exotic cases",
+   "limits": null,
+   "candidates": [
+    "no-hint-cases-for-model-downgrade",
+    "failing-case-only-raised-fixes",
+    "select-cases-by-changed-rules",
+    "stale-line-drove-dead-path-use",
+    "no-plugin-arm-flags-model-defaults"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On framework APIs absent from training data, a compressed docs index in AGENTS.md scored 100% vs 53% with no docs, 53% unaided skill, 79% skill with invoke instructions; the unaided skill was never invoked in 56% of cases.",
+   "quote": "The unaided skill was **never invoked in 56%",
+   "limits": "Second-hand from an unnamed controlled comparison; one task family; model, sample size and trials not stated; outcomes swung on small wording changes.",
+   "candidates": [
+    "docs-index-in-agents-file-beat-skill",
+    "must-invoke-wording-anchored",
+    "absent-available-told-arms",
+    "agents-built-covert-channel-unaided",
+    "unknown-gaps-need-always-loaded-pointers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agent instruction files compressed from 40KB to an 8KB index showed no loss in performance in the same comparison.",
+   "quote": "index was 8KB, compressed from 40KB with no loss in performance.",
+   "limits": "Second-hand from an unnamed comparison; sample size and model not stated.",
+   "candidates": [
+    "slim-index-cut-diagnosis-tokens",
+    "bash-only-agent-matched-aci",
+    "state-files-cut-resume-turns",
+    "harness-moved-wall-time",
+    "edit-tool-scaffold-raised-vrr-not-detection"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Repository instruction files measured present vs absent gave no success-rate improvement and +20% inference cost; in one study randomly generated rules matched expert-curated ones.",
+   "quote": "Measured present versus absent, repository instruction files show **no",
+   "limits": "Cited studies unnamed; they measured derivable written context (restatements of the repo), not written context in general.",
+   "candidates": [
+    "context-files-add-cost-not-success",
+    "rules-file-arm-matched-compliance-cost-more",
+    "count-introduced-static-findings",
+    "spliced-expert-calls-below-baseline",
+    "instruction-file-pairs-mostly-agree"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents skip retrieval they must choose to do, so anything the agent must follow belongs in always-loaded context, and pointers out of it need an observable trigger (path, file type, task), not a judgment.",
+   "quote": "out of it must name a trigger the agent can *observe* — a path, a file type, a",
+   "limits": null,
+   "candidates": [
+    "unknown-gaps-need-always-loaded-pointers",
+    "cross-pointer-with-content",
+    "skill-trigger-table-in-loaded-file",
+    "declare-trigger-paths-or-always-run",
+    "pointer-line-to-tool-help"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Store in agent context only what is costly to derive (intent, rationale, rejected options, policy, pitfalls), never what the code already says; remove a rule only when its subject is gone, not because failures stopped.",
+   "quote": "of recent failures is never grounds: a working rule erases the evidence that",
+   "limits": null,
+   "candidates": [
+    "note-what-the-record-lacks",
+    "typed-approval-subject",
+    "finding-fingerprint-tuple",
+    "agent-drafts-own-boundary-change",
+    "model-annotators-agree-not-with-human"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A memory agent's wake script prints identity files plus a memory map (folder counts, newest 8 dated files, undistilled raw files, last-tended date), not memory contents, so waking cost stays flat as memory grows.",
+   "quote": "The memory files themselves do not load. The agent reads what a conversation reaches, so waking costs the same however much it knows.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "long-instruction-files-carry-conflicts",
+    "grepable-file-to-test-map",
+    "count-loaded-directives",
+    "cache-mark-on-last-message"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Agent memory as small one-subject files: standing files replaced not appended, handed-over material kept raw then distilled, memory periodically tended (merge, update contradicted files) rather than grown; nothing deleted for age.",
+   "quote": "Memory stays useful by being tended, not by growing.",
+   "limits": null,
+   "candidates": [
+    "distilled-lessons-below-no-memory",
+    "rule-registry-reappended-after-summary",
+    "raw-trace-arm-beside-distilled",
+    "distilled-lessons-beat-raw-trajectories",
+    "raw-flat-distilled-collapsed"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Subagents save parent context only if the parent does not read the material first; parallel reviewers help only when given the material and a lens, not the parent's conclusion, which they tend to confirm.",
+   "quote": "Parallel reviewers only help if they judge independently. Give each one the material and a strong persona or lens, not your conclusion. A reviewer handed your opinion tends to confirm it.",
+   "limits": null,
+   "candidates": [
+    "stateless-subagents",
+    "stable-prefix-first-for-caching",
+    "repo-context-lowered-review-f1",
+    "diff-only-beat-more-review-context",
+    "unread-context-scores-as-absent"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Launch code-review lens subagents with file paths, never diff text in the prompt, and spawn all reviewers before reading any reviewer output.",
+   "quote": "When running lenses as subagents, spawn every reviewer before reading or reacting to any of their output; begin collection only once all are launched.",
+   "limits": null,
+   "candidates": [
+    "independence-enforced-before-spawn",
+    "diff-only-review-misses-outside-knowledge",
+    "code-gates-before-rubric-judge",
+    "union-of-checkers-catches-more",
+    "path-scoped-reviewer-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An unattended build worker caps its review-repair loop at 5 iterations then halts as blocked; orchestrators read status fields in the plan file, not chat output, and treat blocked as a routing signal.",
+   "quote": "Handle `blocked` as a routing signal, not just a failure signal",
+   "limits": null,
+   "candidates": [
+    "no-progress-circuit-breaker",
+    "status-signals-labelled-by-source",
+    "plan-and-repair-budget-caps",
+    "review-rounds-bounded-by-arithmetic",
+    "attested-plan-injection"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect whether a skill loaded with a per-attempt canary token placed only in the skill body, so a harness that lists skill names cannot fake a trigger; run each query several times.",
+   "quote": "The skill's name and description never contain the token, so a",
+   "limits": null,
+   "candidates": [
+    "eager-skill-loading-collapsed-with-size",
+    "report-repeat-success",
+    "request-capture-exposure-check",
+    "diff-repeated-runs-for-first-divergence",
+    "log-compaction-per-run"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Evaluate a skill against the bare model and a minimal version, at least three runs per case; retire a skill the bare model matches, and repeat baselines since the bare model improves each release.",
+   "quote": "A skill the bare model matches should be retired, not patched. The bare model improves with each release, so a baseline run is worth repeating.",
+   "limits": null,
+   "candidates": [
+    "before-after-none-skill-eval",
+    "minimal-agent-trails-on-swe-bench",
+    "missing-caller-read-as-unowned",
+    "run-agreement-under-nine-in-ten",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split documents past about 50 KB word for word into named shards with a map file, and check by script that the shards join back exactly into the original.",
+   "quote": "A document agents work from is past about 50 KB (roughly 8,000 words).",
+   "limits": null,
+   "candidates": [
+    "shard-by-measured-duration",
+    "small-shards-localize-failures",
+    "carry-findings-by-stable-id",
+    "segment-long-trajectory-mark-incomplete",
+    "verify-grader-fix-four-ways"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Add a named-set generalization pass to a code reviewer: flag diffs that special-case some members of a fixed set (enum, status code, flag) and leave the rest as silent implicit branches.",
+   "quote": "Catches diffs that special-case some members of a fixed set (enum, status code, sentinel, flag) while leaving the rest as silent unhandled branches.",
+   "limits": null,
+   "candidates": [
+    "review-cascade-code-before-reviewer",
+    "closed-verdict-grammar-with-malformed-state",
+    "other-host-ignored-no-implicit-flag",
+    "order-free-children-keep-both",
+    "closed-exit-status-set"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The named-set generalization pass raised the Edge Case Hunter reviewer's catch rate from 50% to 100% on a real regression, at a 19% token cost per run.",
+   "quote": "Measured catch-rate improvement of 50% to 100% on a real regression, at a 19% token cost per run.",
+   "limits": "Single real regression; runs, model and how catch rate was computed not stated; changelog entry.",
+   "candidates": [
+    "run-checker-over-real-repos",
+    "token-level-compression-raised-steps",
+    "replay-diff-regression-noise-or-drift",
+    "feedback-raises-gaming",
+    "subtask-memory-gain-shrinks-with-model"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Claims check: the reviewer reads the plan only after tracing the code paths, treats the plan as testimony not evidence, and files a finding for each claim it falsifies against the traced code.",
+   "quote": "The plan is the change's own account of itself: testimony, not evidence",
+   "limits": null,
+   "candidates": [
+    "author-narrative-after-own-trace",
+    "evidence-ladder-for-defect-claims",
+    "diff-ships-with-run-evidence",
+    "quote-bound-judgment",
+    "material-finding-test-for-reviewer"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A verification-gap reviewer files a missing-test finding only when it can name the concrete regression the test would catch; source-text, no-throw, snapshot-only, mock-call and mocked-integration tests do not count as coverage.",
+   "quote": "File it only when you can name a specific regression that test would catch. If no such test is worth writing, there is nothing to file.",
+   "limits": null,
+   "candidates": [
+    "junk-test-patterns",
+    "coverage-deps-include-mocks",
+    "material-finding-test-for-reviewer",
+    "escaped-bugs-most-needed-running-product",
+    "checked-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Verify research claims as material lands with fresh-context verifier subagents rather than an end-of-run rewrite; log status changes append-only (last wins); a red-team skeptic gets only the conclusion, no supporting evidence.",
+   "quote": "Late-pass rewrites degrade reports; landing-time checks improve them.",
+   "limits": null,
+   "candidates": [
+    "rewrite-scratchpad-not-append",
+    "refuting-fresh-verifier",
+    "material-rewrite-needs-untouched-verifier",
+    "changing-reminder-at-tail",
+    "baseline-test-status-at-start"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Keep research claims honest over time with deterministic helpers: per-claim-class re-check windows in months from publication date, and re-finding cited path:line@sha anchors in git as anchored, moved, incomplete or missing.",
+   "quote": "re-check date, flag stale ones, and report the earliest re-check.",
+   "limits": null,
+   "candidates": [
+    "anchored-confidence-levels",
+    "quote-near-cited-line",
+    "claim-strength-capped-by-cited-evidence",
+    "resolve-cited-evidence-paths",
+    "tier-claim-strength-by-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An LLM grader puts the burden of proof on passing (uncertain means fail, no partial credit) and also critiques the rubric: assertions a wrong output would pass and outcomes no assertion covers.",
+   "quote": "The burden of proof is on a passing grade, so when the evidence is uncertain the expectation fails.",
+   "limits": null,
+   "candidates": [
+    "partial-credit-sign-test",
+    "passing-llm-assertions-weak-kill",
+    "tri-state-gate-result",
+    "kill-minus-reference-failures",
+    "full-partial-no-resolution"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tune skill descriptions on about twenty near-miss queries split 60/40 stratified and fixed; the improver sees train failures plus its earlier attempts, up to five rounds, winner chosen by held-out test score.",
+   "quote": "Without this, the loop tends to oscillate between two phrasings that each fix one failure and reintroduce the other.",
+   "limits": null,
+   "candidates": [
+    "routing-description-train-split",
+    "cross-fit-select-and-score",
+    "sealed-split-read-once",
+    "compaction-summary-plus-recent-files",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An automated prompt-improvement loop changes one thing per round, reverts regressions, stops at a round bound, and fixes the failure class not the case; reaching for ALL-CAPS rules signals symptom patching.",
+   "quote": "The failure that ends most auto-iterate loops is fixing the example instead of the cause.",
+   "limits": null,
+   "candidates": [
+    "instruction-fights-the-weights",
+    "edit-manifest-scored-by-sets",
+    "stratify-failures-for-proposer",
+    "first-try-repair-rubric",
+    "recurring-class-scan-replayed"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Evaluate multi-turn skills single-shot by prepending a bracketed state prefix that places the skill mid-workflow and states what the user already said.",
+   "quote": "One input then exercises any mid-workflow moment: a clarifying turn, a correction, a resume after an interruption.",
+   "limits": null,
+   "candidates": [
+    "one-shot-self-skills-barely-beat-none",
+    "inline-skills-under-token-cap",
+    "tool-eval-on-realistic-multistep-tasks",
+    "rule-lists-in-three-places-drifted",
+    "approved-observation-to-regression-case"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Write a prompt's destination, not its route: stance, outcome, consumer, bar and non-inferables; when adding a line after a failure, classify the failure first, since each kind needs a different form.",
+   "quote": "When a line exists because of a failure you saw, decide what kind of failure it was before writing the line, since each kind takes a different form.",
+   "limits": null,
+   "candidates": [
+    "declared-evidence-kinds",
+    "pin-one-metric-definition",
+    "tiered-failure-digest",
+    "fresh-consumer-tests-library",
+    "first-attempt-and-twin-runs"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Judge prompt structure by running it against a roughly five-line version on the same input; cheaper signals are variance over five runs of one input and sameness of outputs across different inputs.",
+   "quote": "You cannot judge structure from inside one run. Write the smallest version, around five lines: role, outcome, consumer, and any rule whose absence has done damage. Run both on the same input.",
+   "limits": null,
+   "candidates": [
+    "executed-selection-beat-predicted-outputs",
+    "generator-plus-checker",
+    "distinguishing-inputs-pairwise-judge",
+    "version-vs-deployed-before-deploy",
+    "group-samples-by-output"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Split work at the script/prose boundary: one-right-answer work goes in scripts; a script that classifies meaning by regex, or swallows errors, is a defect because the model treats its output as success.",
+   "quote": "The bar: a script does work with one right answer per input; prose does work that turns on meaning. A line crossing either way is a defect.",
+   "limits": null,
+   "candidates": [
+    "tool-subagent-or-prose-by-spec",
+    "structured-output-rerun-equal-or-better",
+    "cheapest-component-ladder",
+    "defective-input-answer",
+    "route-tool-output-by-content-type"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mine skill candidates from session logs: count repeated requests and tool sequences and flag user corrections by opening words; corrections are the know-how, and a request with none likely needs no skill.",
+   "quote": "The corrections are the know-how a skill encodes; a request with none is probably one the model already does well and needs no skill.",
+   "limits": null,
+   "candidates": [
+    "before-after-none-skill-eval",
+    "unknown-gaps-need-always-loaded-pointers",
+    "mine-chat-corrections-into-rules",
+    "log-all-and-mine-for-repeats",
+    "exclude-copied-sentences"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Read eval transcripts, not just grades, to diagnose prompt defects (many attempts = vague, misapplied = too broad, stalling = no default, rewritten helper = bundle a script); an assertion passing in both arms tests nothing.",
+   "quote": "Read the transcripts, not just the grades.",
+   "limits": null,
+   "candidates": [
+    "lint-tests-that-check-nothing",
+    "compaction-defect-needs-withheld-context",
+    "rubric-trusted-self-report-audit",
+    "stacked-default-reviewers-added-little",
+    "evaluator-agent-read-not-ran"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Nested AGENTS.md files may never load because several harnesses build the instruction chain once at session start; prefer path-qualified lines at the root, and do not delete instructions for brevity or discoverability.",
+   "quote": "several harnesses build the instruction chain once at session start, root down to the working directory, so a nested file is invisible to the session that later edits into that subtree.",
+   "limits": null,
+   "candidates": [
+    "path-scan-for-stale-lines-noisy",
+    "triage-doc-lines-after-enforcing",
+    "state-precedence-between-instruction-files",
+    "count-loaded-directives",
+    "instruction-file-edit-rules"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Multi-agent shared memory is an append-only log per group; on entry a reader subagent distills it into a brief of a few hundred tokens, and corrections are appended entries that supersede old ones.",
+   "quote": "To correct a wrong memory, append a new entry that supersedes it; the room reads the latest state.",
+   "limits": null,
+   "candidates": [
+    "append-jsonl-not-rewrite-array",
+    "push-catalog-pull-entry",
+    "tiered-memory-readback",
+    "session-log-user-entries-mostly-injected",
+    "append-only-memory"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Multi-persona discussion runs one standing subagent per persona hearing the whole room each round, with free reasoning but constrained form; mailbox-style agent teams are point-to-point, so the lead must relay turns.",
+   "quote": "Constraining length and stance protects the conversation; constraining their reasoning kills it.",
+   "limits": null,
+   "candidates": [
+    "message-ledger-before-delivery",
+    "share-full-traces-between-agents",
+    "correctness-before-style-in-review",
+    "approve-exactly-what-runs",
+    "delegation-never-raises-authority"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After an agent rewrites a prompt, a script diffs before and after for content that must survive character for character (template constructs, root-path variables, frontmatter, protected sections), leaving rule survival to a checker.",
+   "quote": "cut_check: what a rewrite dropped that must survive character for character.",
+   "limits": null,
+   "candidates": [
+    "authorized-and-protected-target-oracle",
+    "check-agent-config-in-code",
+    "context-injection-failure-fails-run",
+    "blocked-action-leaves-no-trace",
+    "cap-total-rule-words"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Review-pipeline tuning from use: severity triage reads surrounding source rather than the diff hunk, and a standalone deletion-audit layer was retired for near-zero yield against its cold-start cost.",
+   "quote": "Retires the standalone deletion-contract auditor layer, which added cold-start cost for near-zero yield",
+   "limits": null,
+   "candidates": [
+    "separate-deletion-reviewer-retired",
+    "plan-sanity-gate-polished-false-premises",
+    "review-recall-by-bug-class",
+    "severity-judge-near-random",
+    "verify-finding-before-severity"
+   ]
+  }
+ ]
+}

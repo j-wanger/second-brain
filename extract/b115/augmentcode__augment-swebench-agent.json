@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/augmentcode__augment-swebench-agent.md",
+ "in_scope": true,
+ "summary": "Study of a small open-source coding agent (bash, editor, sequential-thinking, complete tools) with a SWE-bench Verified harness and an LLM majority-vote ensembler over candidate patches.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A coding agent driven by Claude Sonnet 3.7, with OpenAI o1 picking among candidate patches, scored 65.4% on SWE-bench Verified.",
+   "quote": "To achieve a 65.4% success rate on our first-ever SWE-bench submission we combined Claude Sonnet 3.7 as our core driver, along with OpenAI’s o1 as our ensembler.",
+   "limits": "none stated; candidate count used in the submission not given, no ablation of ensembler vs single rollout, one submission (no seeds or trials).",
+   "candidates": [
+    "execution-first-best-of-n",
+    "resolved-patches-touch-other-functions",
+    "few-hundred-trajectories-lifted-32b-agent",
+    "models-reproduce-gold-patches"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Once the dialog passes 120_000 estimated tokens, replace tool outputs and large tool inputs in all but the last 3 turns with a placeholder telling the model to re-run the tool.",
+   "quote": "[Truncated...re-run tool if you need to see output again.]",
+   "limits": "token count is a characters-divided-by-3 estimate, not a tokenizer; edit payloads and thinking-tool thoughts are blanked too.",
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "clear-old-tool-results",
+    "shrink-largest-outputs-to-fit-summarizer",
+    "always-loaded-token-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Place prompt-cache breakpoints on the last 4 messages of every request, the maximum the API allows.",
+   "quote": "Anthropic supports up to 4 cache breakpoints, so we put them on the last 4 messages.",
+   "limits": null,
+   "candidates": [
+    "rolling-cache-breakpoint",
+    "forked-review-agent",
+    "keep-cache-warm-across-idle",
+    "stub-low-relevance-messages"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Show an LLM judge all candidate diffs for a task and ask it to pick the majority-vote solution, returning its index in XML tags that code parses.",
+   "quote": "Pick the majority vote solution. Explicitly write the number of one example of the majority vote solution inside XML tags",
+   "limits": "the prompt refers to candidate explanations that are never supplied; only diffs are passed.",
+   "candidates": [
+    "shuffle-and-vote-selector",
+    "strict-majority-split-is-ambiguous",
+    "static-checks-for-skill-files",
+    "pickers-plateau-below-coverage"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clip long file views with an in-band note telling the model to grep for line numbers and retry; the limit was raised from 16000 to 200000 characters.",
+   "quote": "To save on context only part of this file has been shown to you. You should retry this tool after you have searched inside the file with `grep -n`",
+   "limits": null,
+   "candidates": [
+    "head-tail-clip-with-marker",
+    "overflow-read-becomes-retry-notice",
+    "consensus-file-hint-directional",
+    "checkpoint-nudge-before-rollover"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A task prompt prescribes reproduce-first debugging: write a repro script, list 5-7 candidate causes, narrow to 1-2, and add logs to validate before fixing (unmeasured).",
+   "quote": "Reflect on 5-7 different possible sources of the problem, distill those down to 1-2 most likely sources, and then add logs to validate your assumptions",
+   "limits": null,
+   "candidates": [
+    "reproduce-flake-under-load",
+    "flake-record-keeps-messages",
+    "cheapest-component-ladder",
+    "reproduce-flake-before-fixing"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent loop allows one tool call per turn and treats a turn with no tool call as task completion, alongside an explicit complete tool (unmeasured).",
+   "quote": "# No tools were called, so assume the task is complete",
+   "limits": null,
+   "candidates": [
+    "last-round-offers-only-output-and-done",
+    "agent-writes-programs-over-tools",
+    "event-driven-capped-reminders",
+    "read-set-from-tool-logs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,42 @@
+{
+ "source": "sources/repos/clash-sh__clash.md",
+ "in_scope": true,
+ "summary": "Clash: a Rust CLI that predicts merge conflicts between git worktrees for people running parallel coding agents, plugged into Claude Code as a pre-write hook.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Coordinate parallel agents with a pre-write hook: on every Write/Edit/MultiEdit the target file is checked against all other worktrees, and on conflict the hook returns permission ask with the reason also injected as context.",
+   "quote": "permission_decision: \"ask\",",
+   "limits": null,
+   "candidates": [
+    "probe-conflicts-before-work",
+    "parallel-tasks-collide-in-shared-files",
+    "single-writer-agents"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Predict conflicts by an in-memory three-way merge of each worktree pair's committed HEADs (repository untouched) plus a per-file check of uncommitted on-disk changes in other worktrees; the merge simulation sees only committed work.",
+   "quote": "let base_id = repo1.merge_base(head1, head2)?;",
+   "limits": "Merge simulation covers only committed work, despite README's 'during development' framing.",
+   "candidates": [
+    "probe-conflicts-before-work",
+    "merge-tree-pair-replay",
+    "merge-probe-fast-found-generated-conflicts",
+    "parallel-tasks-collide-in-shared-files"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Where an agent runtime lacks hooks, the same guard is given as a standing instruction in project rules files to run the check before editing; the README prefers the hook since it needs no remembering (unmeasured).",
+   "quote": "A single line in your settings and every file edit is guarded \u2014 no prompts to remember, no commands to run:",
+   "limits": null,
+   "candidates": [
+    "remembered-rules-regressed-test-backed-held",
+    "harnesses-moving-policy-into-hooks",
+    "guard-survives-runtime-change"
+   ]
+  }
+ ],
+ "none_reason": null
+}

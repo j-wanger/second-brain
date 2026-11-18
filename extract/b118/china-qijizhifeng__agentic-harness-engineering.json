@@ -1,0 +1,156 @@
+{
+ "source": "sources/repos/china-qijizhifeng__agentic-harness-engineering.md",
+ "in_scope": true,
+ "summary": "AHE repo: a meta-agent iteratively rewrites a fixed-model coding agent's harness in an evaluate-analyze-improve loop on Terminal-Bench 2, with distilled trace analyses as evidence.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Ten evaluate-analyze-improve harness evolution iterations raised Terminal-Bench 2 pass@1 from 69.7% to 77.0% on GPT-5.4, above hand-written Codex (71.9%); the frozen harness reportedly transferred to SWE-bench-verified and four other base models.",
+   "quote": "lifts Terminal-Bench 2 pass@1 from **69.7% to 77.0%** on GPT-5.4, surpasses the hand-written Codex (71.9%)",
+   "limits": "README summary of the paper; no trial count or variance given; default k=2 rollouts per task; transfer results only as figures; no ablation numbers in text.",
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "improve-scaffold-before-weights",
+    "scaffold-self-improvement-varies-by-task",
+    "harness-only-evolution-frozen-small-model"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AHE on GPT-5.5 scored 84.7% on the Terminal-Bench 2.0 leaderboard, ranked #3 as of 2026-05-15.",
+   "quote": "AHE (on GPT-5.5) ranked **#3** on the",
+   "limits": "Leaderboard submission; no setup, rollout count or same-model comparison harness stated.",
+   "candidates": [
+    "evolved-harness-gain-one-seed",
+    "harness-null-held-on-terminal-bench",
+    "regularized-search-gains-in-and-out"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Treat each harness edit as a falsifiable hypothesis: it must cite failure evidence, a root cause, a targeted fix and predicted task fixes and risks, so the next evaluation confirms or refutes it.",
+   "quote": "**Every change must be traceable to specific failure evidence.** Do not make changes based on intuition, speculation, or \"best practices\" alone.",
+   "limits": null,
+   "candidates": [
+    "predicted-effect-per-proposal",
+    "edit-manifest-scored-by-sets",
+    "error-analysis-before-evaluators"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Automatic per-change attribution: intersect each change's predicted fixes and risk tasks with observed fail-to-pass and pass-to-fail sets, label it EFFECTIVE, PARTIALLY_EFFECTIVE, MIXED, INEFFECTIVE or HARMFUL, and feed this back as rollback guidance.",
+   "quote": "HARMFUL and INEFFECTIVE changes should be prioritized for rollback.",
+   "limits": null,
+   "candidates": [
+    "edit-manifest-scored-by-sets",
+    "predicted-effect-per-proposal",
+    "per-task-attribution-needs-forty-trials"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "When a failure class persists across iterations despite fixes at one harness component level (such as prompt rules), roll back and re-fix it at a different level (middleware, tool implementation) instead of adding more of the same.",
+   "quote": "If the same failure class persists across 2+ iterations despite fixes at one component level, that level may be the wrong choice.",
+   "limits": null,
+   "candidates": [
+    "cheapest-component-ladder",
+    "shadow-then-rollback",
+    "anchor-tests-roll-back-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Optimize on distilled traces: an LLM debugger compresses each iteration's raw traces (over 10M tokens) into a cross-task overview and per-task reports the meta-agent reads first, using raw traces only as rare drill-down.",
+   "quote": "compresses each iteration's raw traces (routinely >10M tokens) into layered reports:",
+   "limits": null,
+   "candidates": [
+    "raw-traces-beat-summaries-for-optimizer",
+    "simplify-traces-before-reflection",
+    "error-analysis-before-evaluators",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Post-validation publish guard: once a shell command described as a final check exits 0, protected files are recorded and later deletes, rewrites, generator reruns or git-history edits on them are blocked with exit code 90.",
+   "quote": "reason = \"mutate git history or repository metadata after publish state\"",
+   "limits": null,
+   "candidates": [
+    "freeze-accepted-stages",
+    "freeze-experiment-then-seal",
+    "score-final-state",
+    "block-test-weakening-edits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After-tool middleware detects recurring failure patterns (same error signature twice, repeated failed dependency probes, long steps) and appends targeted execution-note hints to tool output, at most 2 per call and each once per run.",
+   "quote": "The same error family just repeated. Stop retrying the same command pattern; inspect the contract/path/tool signature once, then switch strategy.",
+   "limits": null,
+   "candidates": [
+    "tool-call-middleware",
+    "middleware-rewrites-tools-per-call",
+    "tool-interface-is-context",
+    "vary-repeated-context"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The evolved harness concentrates on validating against the evaluator's literal contract and freezing state after a check passes, rather than adding capabilities (unmeasured).",
+   "quote": "Once an evaluator-style end-to-end check passes, freeze the published state.",
+   "limits": null,
+   "candidates": [
+    "evolved-harness-named-benchmark-tasks",
+    "freeze-accepted-stages",
+    "score-final-state"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Tool outputs over 10000 characters are cut to head and tail (50/30 lines or 5000/5000 chars), the full text saved to a temp file, and a pointer left so the model can read_file it.",
+   "quote": "Writes the **full** output to a temporary file under ``temp_dir`` via the",
+   "limits": null,
+   "candidates": [
+    "offload-large-results-to-file",
+    "cap-persisted-output-head-tail",
+    "excerpt-plus-pointer-for-ci-output",
+    "tool-output-states-its-limits"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Context compaction triggers at 0.75 of 220000 tokens and replaces tool results older than the last 10 iterations with a stub, keeping all user and assistant messages in full.",
+   "quote": "Older tool results with compacted content: \"Tool call result has been compacted\"",
+   "limits": null,
+   "candidates": [
+    "clear-old-tool-results",
+    "collapse-old-observations",
+    "compaction-keeps-evicted-on-disk"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Best-of-N harness evolution: N parallel meta-agents each get a mandatory strategy constraint (structural code changes versus guidance/prompt changes); all variants are evaluated, the best adopted, and the comparison shown next iteration.",
+   "quote": "You MUST focus on STRUCTURAL changes: middleware, tool implementations, or sub-agents.",
+   "limits": "Disabled by default (enabled: false, n: 2); no results given.",
+   "candidates": [
+    "mutation-reads-the-population",
+    "search-from-an-archive",
+    "many-comparisons-inflate-the-best",
+    "search-strategies-no-difference-mle"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The harness-evolving meta-agent is barred from editing model/LLM config because such changes reportedly cause broad, hard-to-diagnose regressions; it edits only the harness workspace (unmeasured).",
+   "quote": "LLM config changes consistently cause broad, hard-to-diagnose regressions.",
+   "limits": null,
+   "candidates": [
+    "freeze-the-evolvable-surface",
+    "select-changes-with-the-deployed-agent"
+   ]
+  }
+ ],
+ "none_reason": null
+}

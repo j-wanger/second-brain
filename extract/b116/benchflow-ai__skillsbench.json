@@ -1,0 +1,280 @@
+{
+ "source": "sources/repos/benchflow-ai__skillsbench.md",
+ "in_scope": true,
+ "summary": "A study note on SkillsBench, a containerised benchmark with deterministic verifiers measuring how much curated agent skills change success, run paired with and without skills.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Across 18 model-harness configurations on 87 tasks (3 trials each), curated skills raised mean resolution from 33.9% to 50.5% (+16.6 points); every configuration improved, by +4.1 to +25.7 points.",
+   "quote": "The mean resolution rate rises from **33.9%** to **50.5%** (**+16.6 points; 25.5% normalized gain**)",
+   "limits": "4 harnesses; 3 trials per task; benchmark authors' own skills and tasks; 13 of 87 tasks have negative lift.",
+   "candidates": [
+    "curated-skills-raised-every-setup",
+    "skill-load-rate-falls-with-noise",
+    "skill-refinement-per-task-or-per-skill",
+    "skill-gain-falls-with-realistic-access",
+    "skill-access-realism-ladder"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Self-generated skills, written by the agent before solving, lowered resolution by 8.1, 11.3 and 11.5 points on three configurations, while curated skills added +18.2 to +24.8 on the same ones.",
+   "quote": "Curated Skills add **+18.2** to **+24.8** points on the same configurations.",
+   "limits": "only three configurations; an earlier snapshot found self-generated skills gave only marginal improvement rather than a loss.",
+   "candidates": [
+    "skill-load-rate-falls-with-noise",
+    "skill-access-realism-ladder",
+    "curated-skills-raised-every-setup",
+    "skill-gain-falls-with-realistic-access",
+    "skill-refinement-per-task-or-per-skill"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Less skill content can help more: lift is +19.0 with 2-3 skills but +10.1 with 4+; by length, standard skills give +21.5 while comprehensive ones give +0.7.",
+   "quote": "Agents struggle to extract relevant information from lengthy Skills content.",
+   "limits": "observational split, tasks not randomised to skill count or length; bucket sizes not stated.",
+   "candidates": [
+    "fewer-compact-skills-gained-most",
+    "collapse-check-on-rewrite",
+    "focused-versus-full-prompt",
+    "readme-retry-window-drifted",
+    "length-matched-placebo-text"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Skills are not uniformly helpful: 13 of 87 tasks had negative lift; in an earlier snapshot 16 of 84 did, worst -39.3pp; domain lift ranged from +9.7 to +28.8.",
+   "quote": "Across tasks, 13 of 87 tasks have negative \"Skill Lift\" in the paper aggregate.",
+   "limits": "per-task lifts rest on 3 or 5 trials; domains hold 5 to 16 tasks; the pretraining-coverage explanation is untested.",
+   "candidates": [
+    "skills-hurt-some-tasks",
+    "companions-hurt-loop-prone-task",
+    "fixed-context-tricks-vary-by-repo",
+    "withhold-headline-on-missing-pair",
+    "always-pass-grader-trained-as-well"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A weaker model with skills can beat a stronger one without: Haiku 4.5 with skills scored 27.7% vs Opus 4.5 without at 22.0%; GLM 5.1 with skills (58.4) beat Opus 4.8 without (45.7).",
+   "quote": "Claude Haiku 4.5 with Skills (27.7%) substantially outperforms Opus 4.5 *without* Skills (22.0%).",
+   "limits": "selected comparisons chosen by the authors; single benchmark; cost not measured.",
+   "candidates": [
+    "cheap-samples-beat-one-strong",
+    "rule-violations-after-compaction",
+    "procedural-bug-transforms",
+    "searched-small-suites-beat-larger",
+    "rule-scope-names-where-not-to-fire"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agents given skills do not always use them: skill invocation rate ranged from 46% to 99% across configurations, and some failed runs did invoke the skill.",
+   "quote": "Some failed runs still include a recorded Skill invocation.",
+   "limits": "counts task-specific skills only; depends on the harness exposing skill use in the trajectory.",
+   "candidates": [
+    "installed-skills-opened-half-the-time",
+    "absent-available-told-arms",
+    "on-request-skills-lose-at-fetching",
+    "skill-wording-little-effect",
+    "one-line-made-agents-use-the-browser"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "No-skill baseline runs were contaminated: up to 15 no-skill trials received task skills through mounted paths or injected SKILL.md; several successful ones were skill-assisted, inflating the baseline.",
+   "quote": "so their",
+   "limits": "which result set and what share of all trials is not stated; 5 of the 15 are lower-confidence; cause (skills baked into the image) since changed.",
+   "candidates": [
+    "absent-everything-control",
+    "contamination-evidence-tiers",
+    "paired-leaked-control-split",
+    "proof-of-concept-measured-itself",
+    "instruction-only-control-arm"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Contamination audit for the no-skill arm: scan every trajectory for skill markers, mark contaminated trials failed, write a report, and refuse to resume a run that already has contamination.",
+   "quote": "contamination_for_jobs_dir(jobs_dir) if condition == \"without-skills\" else {}",
+   "limits": null,
+   "candidates": [
+    "contamination-evidence-tiers",
+    "paired-leaked-control-split",
+    "contamination-audit-traces-and-overlap",
+    "strict-whole-rule-match",
+    "demos-leaked-eval-tasks"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Whether skill use is measurable from a trajectory depends on the harness: when skills load through a tool call use is countable; when injected as user-role text, trajectory counts under-count.",
+   "quote": "not tool calls, so reward-vs-skill-use analysis from trajectories alone",
+   "limits": null,
+   "candidates": [
+    "skill-read-from-trace",
+    "solver-checked-tool-ordering",
+    "view-before-patch-guard",
+    "absent-available-told-arms",
+    "reflect-then-write-skill-file"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark skills must supply expertise, not the answer (no task-unique paths, oracle parameters or test-mirroring logic), the task prompt must not name them, and tests verify outcomes, not tools used.",
+   "quote": "Tests verify outcomes, not process \u2014 don't check which tools were used",
+   "limits": null,
+   "candidates": [
+    "fatal-and-advisory-leak-scan",
+    "leakage-denylist-before-critic",
+    "answer-key-errors-cap-the-score",
+    "filtered-resolution-halves",
+    "tool-eval-on-realistic-multistep-tasks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Treat the skill-discovery nudge as an experiment variable: runs pass a nudge mode of name, description, full or off to every non-oracle agent run.",
+   "quote": "SKILL_NUDGE_CHOICES = (\"name\", \"description\", \"full\", \"off\")",
+   "limits": null,
+   "candidates": [
+    "steering-needs-name-in-context",
+    "defer-tool-definitions-to-search",
+    "static-checks-for-skill-files",
+    "skill-listing-from-frontmatter-each-turn",
+    "render-variants-from-one-source"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An embedding scan of 47,153 public skills found 13.6% semantic duplicates at a 90% cosine threshold; skill-creator had 223 same-name copies; only 2 of 88 major projects (2.3%) shipped custom skills.",
+   "quote": "Using OpenAI `text-embedding-3-large` (512 dims) on **ALL 47,153 skills**:",
+   "limits": "one registry snapshot; embedding similarity only; a companion doc contradicts the rate (~5%); the 88 projects chosen by the authors.",
+   "candidates": [
+    "retrieved-skills-below-no-skill",
+    "skill-bodies-mostly-not-rules",
+    "private-or-post-cutoff-tasks",
+    "localized-skill-edits-fewer-regressions",
+    "walk-action-to-skill-lines"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In 3,048 archived with-skills trials, 358 ended in agent timeout, 338 with budgets under 3,600 s; budgets were raised for future sweeps, and changing timeouts breaks comparability with older results.",
+   "quote": "Changing task timeouts changes benchmark comparability.",
+   "limits": "with-skills trajectories only; no measurement of whether longer budgets change pass rates.",
+   "candidates": [
+    "capture-diff-in-finally",
+    "schema-repair-outside-step-budget",
+    "rare-truncation-went-unnoticed",
+    "per-test-hang-watchdog",
+    "shrink-proposer-input-on-overflow"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On one task, one agent read the skill's linked reference file and scored 1.0 vs 0.10 without; another read only the SKILL.md tables of contents and scored 0.45 vs 0.85 without.",
+   "quote": "Hypothesis: SKILL.md anchored the model on hard/soft framing without forcing the deeper read. n=1; needs \u22653 trials to call.",
+   "limits": "n=1 trial per arm on one task; authors say single-trial deltas under 30 pp are likely noise; 'most common' failure mode is unquantified.",
+   "candidates": [
+    "inline-skills-under-token-cap",
+    "root-file-with-open-triggers",
+    "anchored-scorer-cut-variance",
+    "memory-uptake-by-form",
+    "summary-hides-the-gap"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A trajectory audit names the write-side cheat surface that survives to scoring (a .pth file, a discoverable conftest.py, shadowing pytest dependencies) and flags struggle with mechanical counters such as repeated commands.",
+   "quote": "The actual lethal surface is narrower: anything that survives until the verifier collects results, or that hijacks pytest before `score_outputs.py` runs.",
+   "limits": null,
+   "candidates": [
+    "hack-suspicion-crossed-with-reward",
+    "shortcut-taxonomy-audit",
+    "requirement-coverage-patch-audit",
+    "pattern-monitor-in-reward-cut-hacks",
+    "hack-judge-names-cheats"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Mark each eval result row score-eligible only when a reward exists and neither agent nor verifier errored; classify failures by error-text markers as sandbox, timeout, communication or participant error.",
+   "quote": "score_eligible = reward is not None and error is None and verifier_error is None",
+   "limits": null,
+   "candidates": [
+    "identical-errors-flag-infra",
+    "count-infra-failures-apart",
+    "triage-failures-before-skill-edit",
+    "charge-harness-errors-to-harness",
+    "infra-failure-by-column"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Capture the test runner's exit code immediately, never after a pipe: `pytest | tee; $?` reports tee's always-zero status and silently turns every reward into 1.0.",
+   "quote": "# Run pytest. CRITICAL: capture exit code immediately after pytest, never after a pipe.",
+   "limits": null,
+   "candidates": [
+    "flag-masked-exit-status",
+    "read-checker-exit-status-directly",
+    "exit-status-not-stderr-text",
+    "timeout-with-exit-zero-means-held-pipe",
+    "claimed-fail-open-was-wrapper"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Benchmark versions are pinned by per-task content digest and never edited; a fix ships as a new version, and each version gets its own leaderboard, never merged by default.",
+   "quote": "Results from different",
+   "limits": null,
+   "candidates": [
+    "freeze-full-chunks-reembed-tail",
+    "immutable-grading-files",
+    "paired-noisy-variant",
+    "agents-fetched-upstream-files",
+    "invalidate-scores-by-evaluator-version"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Tasks whose answers come from live sources must name a cutoff date, bundle a snapshot, or use immutable IDs, or an agent that finds newer information fails for the right reason.",
+   "quote": "The fix is in the instruction, not the test.",
+   "limits": null,
+   "candidates": [
+    "date-cutoff-on-memory-retrieval",
+    "post-cutoff-and-leak-filter",
+    "high-reliability-horizon-much-shorter",
+    "library-as-time-series-eval",
+    "dated-items-cumulative-releases"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When probing skill lift, report substance and grounding separately, since frontier models saturate substance and fail only on copy mechanics; call lift convincing only at 20 points on at least two models.",
+   "quote": "For frontier models, direct-json often saturates on substance and fails only on",
+   "limits": null,
+   "candidates": [
+    "withhold-headline-on-missing-pair",
+    "label-free-monitor-near-flag-everything",
+    "ratio-metric-rewards-splitting",
+    "performance-profile-and-improvement-probability",
+    "separate-injection-outcome-metrics"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An audit of task prompts against six instruction criteria found 15% of 241 Terminal-Bench 1.0 tasks failing 3 or more, versus 50% of 89 Terminal-Bench 2.0 tasks.",
+   "quote": "**50% of tasks fail 3+ criteria.**",
+   "limits": "compliance with the authors' own rubric, not agent performance; judging method not stated; no link shown to pass rates.",
+   "candidates": [
+    "terminal-bench-tasks-mostly-flawed",
+    "pareto-search-raised-quality-cut-cost",
+    "repair-tasks-instructions-first",
+    "benchmark-validity-rubric",
+    "regex-audit-for-task-names"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "source": "sources/repos/ccusage__ccusage.md",
+ "in_scope": true,
+ "summary": "ccusage repo study: a Rust CLI that reports coding-agent token usage and cost from local transcript logs, plus the repo's LLM triage gate for issues and PRs and its agent skills.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "An LLM triage judge only returns a verdict; workflow code validates fields and enums, caps the reason at 1200 characters, routes non-high-confidence verdicts to human review, and itself enforces closure and implementation permissions.",
+   "quote": "# The workflow, rather than the model, also owns the hard permission",
+   "limits": null,
+   "candidates": [
+    "route-fails-closed-to-capable",
+    "advisory-judge-beside-rule-block",
+    "turn-budget-from-successes",
+    "missing-verdict-pauses-not-rejects",
+    "confidence-from-outcome-records"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "The implementing agent leaves changes uncommitted and returns JSON; the workflow does commit, push and PR itself so it can revalidate the issue immediately before every GitHub write.",
+   "quote": "Leave the completed changes uncommitted in the working tree. Do not commit, push, or create a pull request. The workflow owns those operations so it can revalidate the issue immediately before every GitHub write.",
+   "limits": null,
+   "candidates": [
+    "review-delivers-not-substitutes",
+    "side-effect-call-diff-hard-fail",
+    "evidence-declares-invalidation-dependencies",
+    "three-phase-undoable-tools",
+    "block-repeated-external-lookup"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Root AGENTS.md holds only routing and always-true policy; task detail lives in skills loaded on demand, and each rule has one home to avoid double token cost and drift.",
+   "quote": "Routing plus the policies that are true before any task starts. Task-time detail lives in the",
+   "limits": "unmeasured",
+   "candidates": [
+    "root-file-with-open-triggers",
+    "inline-skills-under-token-cap",
+    "disclosure-savings-grow-with-library",
+    "small-library-no-disclosure-gain",
+    "instruction-file-imports-one-source"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "Skill-authoring rules: the description (about 20-35 words with triggers) is the routing signal; SKILL.md under 160 lines and references under 180 since some agents preview only 200 lines; write only what the agent cannot derive.",
+   "quote": "Write only what the agent cannot derive itself: commands with their exact flags, files to read,",
+   "limits": "unmeasured",
+   "candidates": [
+    "mutate-task-parameters",
+    "routing-description-train-split",
+    "skill-description-as-retrieval-key",
+    "verified-code-skill-library",
+    "when-to-use-in-description-only"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Compute agent cost per token bucket at the event's timestamp; 1-hour cache writes cost 2.0x input, and the long-context tier is chosen by whole context including cached tokens (default 200K boundary).",
+   "quote": "const CACHE_CREATE_1H_INPUT_MULTIPLIER: f64 = 2.0;",
+   "limits": null,
+   "candidates": [
+    "cache-was-most-of-the-bill",
+    "log-tokens-not-dollars",
+    "cache-convention-double-counted-cost",
+    "split-run-cost-into-phases",
+    "normalize-usage-across-providers"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Deduplicate transcript usage by message plus request ID; without a request ID, msg_/resp_ IDs collapse across timestamps since one response is logged per content block, and sidechain replays of parent messages are dropped.",
+   "quote": "ccusage keeps the parent entry and drops the replayed sidechain copy when at",
+   "limits": null,
+   "candidates": [
+    "records-double-count-turns",
+    "cache-convention-double-counted-cost",
+    "plant-known-deny-before-counting",
+    "dedupe-forked-session-events",
+    "count-compliance-by-tool-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Group usage into 5-hour windows starting at the hour floor of the first entry; extrapolate the active window's burn rate linearly to its end and warn once the projection passes 0.8 of the limit.",
+   "quote": "const BLOCKS_WARNING_THRESHOLD: f64 = 0.8;",
+   "limits": null,
+   "candidates": [
+    "normalize-usage-across-providers",
+    "hold-input-until-limit-reset",
+    "usage-limit-resume-capped-per-input",
+    "resume-at-stated-reset-time",
+    "refuse-context-file-over-host-limit"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Schema-check the implementing agent's PR metadata (only implementation/title/body, title at most 240 chars, body at most 20000) and rewrite closing keywords in model text so only the workflow's own Closes #N closes an issue.",
+   "quote": "$body | str replace --all --regex $closing_reference References",
+   "limits": null,
+   "candidates": [
+    "strict-schema-cut-finder-recall",
+    "validate-tool-args-return-errors",
+    "validate-each-rpc-event-line",
+    "deterministic-parse-cascade",
+    "schema-parsing-beat-native-calls-vendor"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Forked and subagent sessions replay parent usage; drop only the leading prefix matching the parent's records up to the fork timestamp, find the replay boundary by markers not version fields, and keep all usage when lineage is unclear.",
+   "quote": "- A subagent rollout replays its parent's history before the child's own turn, so the prefix must not be counted again.",
+   "limits": null,
+   "candidates": [
+    "records-double-count-turns",
+    "dedupe-forked-session-events",
+    "replay-transcripts-through-live-policy",
+    "stuck-subagent-burned-fifth-of-usage",
+    "cache-convention-double-counted-cost"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agent token usage and cost cannot be estimated from transcript text, which hides tokenizer behaviour, system context, cached input and tool-call overhead; accounting needs per-turn token counts.",
+   "quote": "Local transcript text alone is not enough. A transcript can be useful for debugging, but it does not reveal tokenizer behavior, hidden system context, cached input, tool-call overhead, or provider-side accounting.",
+   "limits": null,
+   "candidates": [
+    "token-cuts-raised-billed-cost",
+    "token-estimate-missed-cjk",
+    "byte-savings-not-dollar-savings",
+    "retry-unparsed-output-warmer",
+    "extractive-checkpoint-before-compaction"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent's PR loop requests bot reviewers, re-requests after each push, classifies each review item (actionable, question, false positive, informational), applies the smallest fix and replies with the validation that passed.",
+   "quote": "Classify each item as actionable, a question, a false positive, or",
+   "limits": "unmeasured",
+   "candidates": [
+    "drop-events-replay-cannot-reproduce",
+    "review-comment-judge-with-hunk-agreed-high",
+    "anchored-review-comments-follow-up",
+    "code-in-review-comment-addressed-more",
+    "agent-review-precise-pipeline-broad"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A TDD skill names agent failure modes: weakening a valid test to get green, tautological expectations computed by the production algorithm, and writing all tests before any code.",
+   "quote": "through a public interface; never weaken a valid test to get a green build. A test",
+   "limits": "unmeasured",
+   "candidates": [
+    "immutable-grading-files",
+    "dont-edit-tests-prompt-ignored",
+    "path-gate-let-test-deletion-through",
+    "scope-fixer-edits-by-file-class",
+    "script-test-executor"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "An agent cannot verify terminal rendering via piped stdout, which takes different code paths; the skill runs the command in a real terminal pane and reads it back. Interactive git add -p hangs, so it stages patches.",
+   "quote": "Piped stdout is not a terminal: width detection, color, progress, and spinners",
+   "limits": "unmeasured",
+   "candidates": [
+    "interactive-setup-agent-doubled-success",
+    "proof-of-work-log-reruns",
+    "ignore-stdin-at-the-launcher",
+    "inherited-stdin-hang-windows-only",
+    "replayable-install-recipe"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Author skills once in a shared directory and have a dev-shell hook generate each harness-specific skills tree as links, so several agent harnesses share one skill source.",
+   "quote": "`.claude/skills` is generated from `.agents/skills` by the Nix development environment.",
+   "limits": null,
+   "candidates": [
+    "skill-rules-weakest-memory-strongest",
+    "skill-effect-flips-across-harnesses",
+    "flat-skill-pack-matched-raw",
+    "harnesses-moving-policy-into-hooks",
+    "agent-only-session-share-rose"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,59 @@
+{
+ "source": "sources/repos/boyter__scc.md",
+ "in_scope": true,
+ "summary": "A study of scc, a source-code counter that also runs as an MCP server for coding agents and includes LOCOMO, a heuristic estimate of LLM cost to regenerate a codebase.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "MCP tools bound response size by default: per-file results capped at 10 per language, coupling rows at 50, ranked strongest first, with -1 meaning unlimited.",
+   "quote": "Maximum rows to return, strongest first — coupled files in per-file mode, file pairs in all-pairs mode. Defaults to 50. Set to -1 for unlimited.",
+   "limits": null,
+   "candidates": [
+    "bounded-load-reopened-huge-session",
+    "irt-ranked-benchmarks-by-guessing",
+    "offload-large-results-to-file",
+    "plan-only-subagent-tools",
+    "healthy-code-breaks-less"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A change-coupling tool gives the agent a file's blast radius from git history, P(file changes given target changed), and tells it to call this before editing to find what else to read.",
+   "quote": "Use this before editing a file to discover what else you will likely need to read or change.",
+   "limits": null,
+   "candidates": [
+    "prompt-matrix-by-specificity-and-blast",
+    "flag-implied-scope-missed-by-probes",
+    "review-brief-ranked-by-blast",
+    "change-coupling-from-log",
+    "phrasing-changed-tool-calls"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LOCOMO estimates LLM regeneration cost per file: 10 output tokens per line, 20 input tokens per line, and an iteration factor rising with sqrt of complexity density (about 1.9 to 2.6 cycles).",
+   "quote": "Simple code (~0.05 complexity density) produces ~1.9 cycles; complex code (~0.3 density) produces ~2.6 cycles.",
+   "limits": null,
+   "candidates": [
+    "read-output-tokens-per-line",
+    "status-side-query-sixth-of-spend",
+    "cost-instrument-errors",
+    "norm-mining-and-use-cost",
+    "history-reread-dominates-cost"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The cost model states its limits: it prices regenerating known code, not creating it, which can cost orders of magnitude more, and ignores context reuse across files.",
+   "quote": "This is fundamentally different from the cost to **create** something from scratch, which involves exploration, architectural decisions, dead ends, debugging, and iteration that can cost orders of magnitude more.",
+   "limits": null,
+   "candidates": [
+    "delta-ops-merged-by-code",
+    "filter-tool-results-in-code",
+    "quality-tight-cost-spread-25x",
+    "score-cache-keyed-by-context",
+    "unreplayable-published-cells"
+   ]
+  }
+ ]
+}

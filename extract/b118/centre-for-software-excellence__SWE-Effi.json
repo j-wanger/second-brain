@@ -1,0 +1,112 @@
+{
+ "source": "sources/repos/centre-for-software-excellence__SWE-Effi.md",
+ "in_scope": true,
+ "summary": "SWE-Effi repo study: a leaderboard and blog re-evaluating SWE-bench scaffolds with three LLMs on resolve rate under token, cost, CPU-time and inference-time budgets.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Judge an agent by how many tasks it solves within a resource budget, not resolve rate alone: area under cumulative-solved-versus-budget curves for tokens, dollars, CPU time and inference time, each capped and normalised.",
+   "quote": "To create a standardized \"score\" for each dimension of effectiveness, we first calculate the Area Under the Curve (AUC) for each metric.",
+   "limits": null,
+   "candidates": [
+    "budget-aware-auc",
+    "expand-when-evals-pow-0-6-reach-nodes",
+    "workflow-prompt-hurt",
+    "sequential-milestones-score-far-lower",
+    "edit-helper-alone-raised-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Failed runs cost far more than successes: SWE-Agent with GPT-4o-mini used 8.8 million tokens and 658 s on failures versus 1.8 million and 167.2 s on successes; OpenHands with Llama 238.9 s versus 79 s.",
+   "quote": "a failed attempt consumes over 8.8 million tokens and 658 seconds, while a successful one requires just 1.8 million tokens and 167.2 seconds.",
+   "limits": "50 SWE-bench Verified issues (stratified sample), 5 scaffolds x 3 LLMs at default iteration limits with parallelism disabled; the authors say the results are \"not intended to be a final, definitive verdict\"; number of trials per issue not stated.",
+   "candidates": [
+    "failed-runs-still-touched-gold-file",
+    "signals-seen-alike-acted-on-unlike",
+    "failed-runs-kept-repairing-wrong-problem",
+    "short-titled-lesson-items",
+    "dev-loop-submit-tool"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Agents need futility detection: progress-aware scaffolds should detect stagnation and abort or redirect unproductive trajectories instead of looping until an external budget stops them.",
+   "quote": "This “fail expensively” behavior highlights a critical capability gap: the lack of futility detection.",
+   "limits": null,
+   "candidates": [
+    "unproductive-mutants-majority",
+    "concurrent-run-failure-classes",
+    "repetition-guard-before-continue",
+    "abort-on-repeated-stream-blocks",
+    "cue-once-requirements-lost-in-compaction"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Token snowball: with naive append-everything memory, per-call input tokens grow steadily with call count without progress; SWE-Agent with GPT-4o-mini often entered long high-token trajectories without converging.",
+   "quote": "As the number of calls increases, input token consumption of each API call grows steadily in both cases—but crucially, this growth is roughly linear per call.",
+   "limits": "the per-call growth plot shows one task instance per scaffold for three scaffolds; the claimed loss of reasoning quality from stale context is asserted, not measured.",
+   "candidates": [
+    "cache-mark-on-last-message",
+    "tokens-track-turns",
+    "append-jsonl-not-rewrite-array",
+    "per-tool-plan-injection-cost",
+    "history-reread-dominates-cost"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scaffold results depend on the model: SWE-Agent resolved 28% with Qwen3-32B (35.5 calls, 440K tokens) but 10% with GPT-4o-mini (181 calls, 8.1M tokens); AutoCodeRover reached 38% with Qwen3-32B on 14.7 calls, 55.5K tokens.",
+   "quote": "SWE-Agent paired with Qwen3-32B achieves a 28% resolution rate with 35.5 API calls and 440K input tokens, but this drops to just 10% when using GPT-4o-mini",
+   "limits": "50 SWE-bench Verified issues, default scaffold configurations, scaffolds modified where needed for API behaviour (e.g. Qwen3-32b streaming-only output); trials per issue not stated.",
+   "candidates": [
+    "write-tools-during-the-task",
+    "code-index-tools-raised-resolve",
+    "scaffold-cost-depends-on-model",
+    "model-scaffold-interaction",
+    "improve-scaffold-before-weights"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Number of calls, not per-call intensity, drives total cost: with AutoCodeRover the reasoning model Qwen needed 15 calls versus 38 for Llama and used fewer total tokens.",
+   "quote": "the primary driver of an AI system's total cost is the number of interactions, not the intensity of each one.",
+   "limits": "same 50-issue subset and three models; Llama-3.3-70b was served FP8-quantized via Together.AI.",
+   "candidates": [
+    "tokens-track-turns",
+    "ranked-search-shifted-calls-to-reads",
+    "rule-triggered-advice-cut-steps-raised-cost",
+    "keep-own-reasoning-in-turn-history",
+    "first-call-context-ledger-row"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Agentless had the highest resolve rate (48% with Qwen3-32B) but at 83.1 calls, 209.1 s inference and 727.9 s CPU time per issue, from generating multiple patches and running regression tests.",
+   "quote": "it consumes an average of 83.1 API calls, 209.1s inference time, and 727.9s CPU time—among the highest in the table.",
+   "limits": "50 SWE-bench Verified issues; scaffold default generation limits; parallelism disabled to measure sequential time.",
+   "candidates": [
+    "feedback-raises-gaming",
+    "selection-halved-cost-at-high-recall",
+    "run-health-rates-beside-resolve",
+    "power-before-running",
+    "hash-sampling-repeats-subsets"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A linear regression on 515,041 GPT-4o-mini call logs (9:1 split) predicts call time as 1.457 s overhead plus 4.266e-5 s per input token and 4.999e-3 s per output token, R² 0.79 on validation.",
+   "quote": "we trained a predictive linear regression model based on 515,041 individual API call logs from our experiments running five scaffolds with GPT-4o-mini.",
+   "limits": "fitted on GPT-4o-mini via the OpenAI API only, then applied to all models and providers; the regression code is not in the repo.",
+   "candidates": [
+    "cost-instrument-errors",
+    "first-call-context-ledger-row",
+    "time-only-the-agent-process",
+    "judge-part-changes-by-whole-run",
+    "per-cycle-rebuilt-prompt"
+   ]
+  }
+ ],
+ "none_reason": null
+}

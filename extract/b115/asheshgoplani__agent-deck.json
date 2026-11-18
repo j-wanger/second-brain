@@ -1,0 +1,164 @@
+{
+ "source": "sources/repos/asheshgoplani__agent-deck.md",
+ "in_scope": true,
+ "summary": "Study of a terminal/web mission control that runs many coding agents in tmux, detects their status, and adds persistent conductor agents that supervise the fleet, pursue goals under an external verifier, and mine their own transcripts.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "A supervising agent woken by an hourly self-check returned the same status reply for up to 18 consecutive checks with no progress, and wrote ESCALATE without any escalation, because nothing outside it checked whether the goal was done.",
+   "quote": "The conductor literally said `next=finish completes -> ESCALATE for user` and didn't actually escalate, because the string \"ESCALATE\" had no mechanism behind it.",
+   "limits": "observed in 4 transcripts of one conductor (5, 5, 15 and 18 checks); found by the repo's own transcript analysis; no controlled comparison.",
+   "candidates": [
+    "no-progress-circuit-breaker",
+    "handoff-tickets-omit-progress",
+    "refiner-blind-to-observed-values",
+    "grade-by-world-evidence"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split a long-running goal into worker, verifier and manager: done is a shell command's exit code, never the worker's claim; progress is a receipt line; a long idle triggers nudge, escalation, then a cycle cap.",
+   "quote": "Three entities, not one. Worker (does the work). Verifier (judges done). Manager (decides when to nudge). Collapsing any two into one creates conflict of interest — the bug we observed for 18 hours.",
+   "limits": null,
+   "candidates": [
+    "idle-lane-nudge-ladder",
+    "deferred-check-ins-with-cap",
+    "checkpoint-nudge-before-rollover",
+    "no-unbounded-waits-unattended"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A stall nudge restates the last receipt and a fresh verifier result, then forces one choice within 5 minutes: try a different angle, verify and report an external blocker as STUCK, or write STUCK and exit.",
+   "quote": "Try a different angle. The previous direction didn't produce a receipt — what's a different decomposition of the goal?",
+   "limits": null,
+   "candidates": [
+    "nudge-once-then-stop",
+    "keep-cache-warm-across-idle",
+    "refuting-fresh-verifier",
+    "stall-by-obligation-not-elapsed-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A no-progress cap counts consecutive empty wakes then escalates or stops; wakes back off by doubling, a worktree content-hash change counts as progress, and the verifier is skipped while the worktree is unchanged since it last failed.",
+   "quote": "a change of the worktree content hash counts as progress too. A new receipt always does.",
+   "limits": null,
+   "candidates": [
+    "standing-order-safeguards",
+    "harness-writes-progress-block",
+    "event-driven-capped-reminders",
+    "idle-by-unchanged-output-hash"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A goal's token budget counts input, output and cache-write tokens but not cache reads, which grow with conversation length rather than work; a cap whose usage cannot be read is logged once as unmeasured rather than enforced.",
+   "quote": "Cache reads are left out: every turn re-reads the cached context, so they grow with the conversation length rather than with the work done",
+   "limits": null,
+   "candidates": [
+    "state-token-summing-rules",
+    "normalize-usage-across-providers",
+    "log-tokens-not-dollars",
+    "split-run-cost-into-phases"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A destructive proactive context clear for a long-lived orchestrator fails closed: it arms only when the context window size is established, not inferred from the model id, since the same id runs with different windows.",
+   "quote": "So the decision fails closed on the denominator.",
+   "limits": null,
+   "candidates": [
+    "verdict-cache-in-worker-memory",
+    "cached-go-test-15x-slower-on-windows",
+    "reset-context-to-break-fixation",
+    "check-own-instructions-current"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Wake an orchestrator agent on a heartbeat only when something is actionable (a waiting or errored child, pending inbox) and that set differs from the last delivered wake, so an unchanged fleet costs no model turn.",
+   "quote": "A tick is delivered only when there is something to act on",
+   "limits": null,
+   "candidates": [
+    "notify-owner-only-when-needed-or-ended",
+    "diagnostics-at-agent-end-follow-up",
+    "deliver-messages-when-agent-idle",
+    "send-before-recording-delivery"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Detect agent status first from harness lifecycle hooks, trusted only while fresh (2 minutes for Claude, 20 s/5 s for Codex, 30 s for OpenCode), then fall back to classifying the terminal frame, tested against a golden pane corpus.",
+   "quote": "timestamp on every received line, so 30s of silence means the stream",
+   "limits": null,
+   "candidates": [
+    "status-signals-labelled-by-source",
+    "marker-based-command-completion",
+    "max-effort-no-gain-over-xhigh",
+    "harness-moved-wall-time"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Agents analyze their own past transcripts: a no-LLM distiller keeps user text, abbreviated tool calls, tool errors and assistant text; one LLM session per transcript reports, a synthesizer merges, and filing needs an independent auditor's SAFE_TO_SHARE verdict.",
+   "quote": "Keeps: user text, tool_use (name + abbreviated args), tool errors, assistant text.",
+   "limits": null,
+   "candidates": [
+    "flag-dead-runs-from-transcripts",
+    "harness-text-in-user-role",
+    "records-double-count-turns",
+    "cascade-failure-signal-read-wrong-message"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "The transcript distiller compressed about 30x across 7 conductors and 83 transcripts of varied content; a first end-to-end analysis run cost about $5 and 35 minutes per conductor.",
+   "quote": "Compression: ~30× consistently across conductors with very different content (CLI work, business orchestration, research). The distiller's filter generalizes.",
+   "limits": "one run; figures are approximate; the cost table is a typical-run estimate; whether distillation loses findings is not measured.",
+   "candidates": [
+    "run-cost-varies-2x",
+    "harness-prefix-5-30x-cost",
+    "within-task-quality-and-cost-variation",
+    "read-output-tokens-per-line"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Split agent memory into durable human intent (hints, tags, links) and a disposable, rebuildable transcript search index, so deleting and rebuilding the index never loses anything a person wrote.",
+   "quote": "Durable human intent (hints, tags, links) is NOT here; it lives in",
+   "limits": null,
+   "candidates": [
+    "consent-from-captured-human-prompt",
+    "anchor-index-raised-needle-recall",
+    "index-large-output-return-previews",
+    "self-checking-task-author-more-valid"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A supervisor agent may auto-answer only waiting (never running) sessions, always escalates destructive actions, and its replies are parsed by tier so only urgent lines reach the user now and info lines go to a digest (unmeasured).",
+   "quote": "Never auto-respond with destructive actions (deleting files, force-pushing, dropping databases). Always escalate those.",
+   "limits": null,
+   "candidates": [
+    "tier-turns-before-waking",
+    "risk-tiered-supervisor-actions",
+    "descendant-holds-the-handle",
+    "agent-drafts-own-boundary-change"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "A worker brief must include a gate whose first item is the user journey as literal keystrokes, written before implementation, because a feature was once declared done on analysis and review while nobody pressed the key (unmeasured).",
+   "quote": "The rule exists because a feature was once declared done on code analysis, corpus replay and adversarial review while nobody ever pressed the key.",
+   "limits": null,
+   "candidates": [
+    "agree-done-before-work",
+    "review-round-stop-rules",
+    "loop-agents-declared-done-demos-failed",
+    "assert-negative-space"
+   ]
+  }
+ ],
+ "none_reason": null
+}

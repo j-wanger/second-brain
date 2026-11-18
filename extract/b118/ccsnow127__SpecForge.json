@@ -1,0 +1,86 @@
+{
+ "source": "sources/repos/ccsnow127__SpecForge.md",
+ "in_scope": true,
+ "summary": "SpecForge repo study: searches for natural-language module documentation under which an LLM regenerates code passing the module's tests, using diagnosis/prescription refinement, bandit entity selection and a Pareto archive.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Documentation written for agents can be optimized by its effect: regenerate code from the doc alone, run the tests, and refine the doc until the regenerated code passes.",
+   "quote": "SpecForge searches for natural-language documentation of a Python module under which an LLM can regenerate code that passes the module's tests",
+   "limits": "The repo reports no result numbers.",
+   "candidates": [
+    "properties-mostly-from-docs",
+    "ground-examples-from-agent-traces",
+    "regex-anti-cheat-hit-only-honest-text",
+    "per-block-verdict",
+    "stale-docs-led-failure-ledger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Refine a document in two LLM calls: a diagnosis comparing reference and generated code plus test failures to form a hypothesis, then a prescription rewriting the doc with that hypothesis as the priority fix.",
+   "quote": "Compare the reference implementation against the generated code. Identify all behavioral divergences that cause the test failures, then write a hypothesis describing what the documentation should say to prevent these bugs.",
+   "limits": null,
+   "candidates": [
+    "validation-overstates-held-out-gain",
+    "optimize-tool-descriptions-with-prompt",
+    "reflect-on-train-select-on-val",
+    "one-question-then-rewrite-doc",
+    "cited-cause-full-rewrite-proposals"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Diversify the W children of a search node (default 3) by giving each a different random half (ceil(n/2)) of the failing tests as feedback.",
+   "quote": "target = (n + 1) // 2  # ceil(n / 2)",
+   "limits": null,
+   "candidates": [
+    "error-diversified-children",
+    "random-exploration-coverage-varies",
+    "earlier-tests-shown-beat-ask-different",
+    "split-work-against-reference-oracle",
+    "self-edited-scaffold-reported-gain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Choose which entity to refine with a discounted UCB bandit (gamma 0.95) weighted by pass-rate gap, restricted to unsolved entities whose callees are already solved or exhausted.",
+   "quote": "gamma: 0.95           # D-UCB discount factor (~20-step effective window)",
+   "limits": null,
+   "candidates": [
+    "refine-callees-before-callers",
+    "artifact-done-by-output-file",
+    "weighted-parents-and-bandit-beat-greedy",
+    "pick-proposer-model-by-gain",
+    "force-first-search-end-on-answer-tool"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Pick the node to expand from a Pareto archive over (entities solved, overall pass rate), weighted by how many entities each front node is best at; stop at a 50-LLM-call budget.",
+   "quote": "budget: 50            # Total LLM-call budget B",
+   "limits": null,
+   "candidates": [
+    "pareto-parent-selection",
+    "archive-beats-greedy-search",
+    "mutation-reads-the-population",
+    "pareto-selection-little-difference",
+    "search-from-an-archive"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Validate synthesized tests against the reference implementation: a failing test has its assertion values auto-patched to the reference's output and is kept if it then passes, else discarded.",
+   "quote": "# Test failed — try assertion auto-fix before discarding",
+   "limits": "README says only that failing tests are discarded; the code also auto-patches assertions.",
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "score-oracle-against-intent-and-code",
+    "reference-run-oracles-to-coverage",
+    "generators-discard-bug-finding-tests",
+    "contract-filter-on-generated-inputs"
+   ]
+  }
+ ],
+ "none_reason": null
+}

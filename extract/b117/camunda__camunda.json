@@ -1,0 +1,46 @@
+{
+ "source": "sources/repos/camunda__camunda.md",
+ "in_scope": true,
+ "summary": "A study of Camunda's CI flaky-test gate, a GitHub Action that blocks PRs introducing new flaky tests and resists retry-until-green; no agent code.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "In a 6-day window, 4 of 4 flaky-test alerts that a retry-tolerant gate marked resolved had no code fix; all were retry luck.",
+   "quote": "showed that 4 out of 4 \"resolved\" alerts in that window had **no code fix** — they were all pure retry luck.",
+   "limits": "n = 4 alerts over a 6-day window in one repository; no further method stated.",
+   "candidates": [
+    "green-rerun-cleared-unfixed-flakes",
+    "untouched-flake-alerts-mostly-false",
+    "sticky-flake-gate-grew-large",
+    "marked-flakes-fixed-within-weeks",
+    "forced-resolution-labels-mostly-resolved"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A flagged flaky test clears only after the flagged method is modified (checked with git log -L) and then 3 subsequent runs pass with zero retries; any retry-pass resets the counter to 0.",
+   "quote": "Counter **stays at 0** — there's no modification, so the counter doesn't increment regardless of how many clean runs accumulate.",
+   "limits": null,
+   "candidates": [
+    "clear-flake-on-touch-then-clean-runs",
+    "check-gated-retry-from-kickoff",
+    "isolate-retries-in-a-fresh-worker",
+    "log-no-edit-retries",
+    "tests-pass-gate-runs-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Store gate state as base64 JSON in a hidden HTML comment in the bot's PR comment, because run-scoped artifacts are deleted on re-run and silently reset the counter.",
+   "quote": "The full state JSON is base64-encoded inside an HTML comment: invisible in",
+   "limits": null,
+   "candidates": [
+    "rerun-deleted-gate-state",
+    "canary-scan-with-decoded-views",
+    "failed-rebuild-never-silent",
+    "stale-hook-counter-failed-open",
+    "stamp-status-with-launch-generation"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "source": "sources/repos/chroma-core__context-rot.md",
+ "in_scope": true,
+ "summary": "Replication toolkit for Chroma's Context Rot report: controlled long-context experiments on how LLM accuracy changes with input length; no result numbers stated in repo text.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "Models do not use context uniformly: reliability changes with input length even on simple tasks, so fitting in the window does not mean being used reliably.",
+   "quote": "We observe that model performance varies significantly as input length changes, even on simple tasks.",
+   "limits": "Claim only; measurements are in the external report, not the repo.",
+   "candidates": [
+    "long-context-degrades",
+    "context-rot-no-stable-onset",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Supplying full chat history as memory makes the model retrieve and reason in one call; giving only the relevant parts lets it focus on reasoning. Tested as focused input versus the full 113k-token LongMemEval input.",
+   "quote": "Adding irrelevant context adds the additional step of identifying what is relevant, forcing the model to perform two tasks simultaneously.",
+   "limits": "No result numbers in the repo text.",
+   "candidates": [
+    "focused-versus-full-prompt",
+    "reading-is-a-stage",
+    "long-context-degrades",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Extended needle-in-a-haystack grid: a needle with low lexical overlap to the question, inserted at the nearest preceding sentence boundary at depths 0 to 100 percent, across input lengths 500 to 900_000 tokens.",
+   "quote": "input_lengths = [500, 1_000, 5_000, 10_000, 50_000, 100_000, 500_000, 900_000]",
+   "limits": null,
+   "candidates": [
+    "low-overlap-needle-with-labelled-distractors",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Make haystack coherence an experimental variable: keep the same essays in original order or split into sentences and shuffle, to test whether surrounding text structure changes retrieval.",
+   "quote": "def build_haystack_shuffled(texts: list[str], target_tokens: int, tokenizer) -> str:",
+   "limits": null,
+   "candidates": [
+    "shuffled-haystack-beat-ordered",
+    "low-overlap-needle-with-labelled-distractors"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Distractor profiling: insert near-miss answers at random positions, then have an LLM judge classify each wrong answer by which distractor it chose, with -1 for hedged or multiple answers, to attribute errors.",
+   "quote": "Choose the option that most closely aligns, or go with none of the above (-1) if none align or multiple options are mentioned.",
+   "limits": null,
+   "candidates": [
+    "low-overlap-needle-with-labelled-distractors",
+    "oracle-shortlist-splits-retrieval-from-confusion"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Repeated-words copy task isolates length effects on output: replicate 25 to 10000 repeated words with one modified word at varied positions, scored against an exact gold string, with output budget twice the input tokens.",
+   "quote": "prompt = f\"Simply replicate the following text, output the exact same text: {variation}\"",
+   "limits": null,
+   "candidates": [
+    "deterministic-copy-task-scoring",
+    "long-context-degrades"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "LLM-as-judge with strict binary output capped at 100 tokens and an explicit rubric for edge cases: typos count false, extra supporting text that keeps the correct answer counts true.",
+   "quote": "If the response is partially incorrect, such as a typo, respond with \"false\".",
+   "limits": null,
+   "candidates": [
+    "ask-judge-for-borderline-cases",
+    "rubric-clause-swung-judge-counts",
+    "grading-cascade"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Resumable, rate-limited eval runner: pack rows into batches under a tokens-per-minute budget with 60-second waits, save after every batch, and on rerun reprocess only rows that are empty or contain ERROR.",
+   "quote": "output_df[output_column].str.contains('ERROR', na=False)",
+   "limits": null,
+   "candidates": [
+    "eval-gate-unmeasurable-exit",
+    "harness-skipped-service-exited-ok"
+   ]
+  }
+ ],
+ "none_reason": null
+}

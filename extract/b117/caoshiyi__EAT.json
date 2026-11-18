@@ -1,0 +1,150 @@
+{
+ "source": "sources/repos/caoshiyi__EAT.md",
+ "in_scope": true,
+ "summary": "A study of Evolving Agent Teams: a supervisor Claude Code session repeatedly designs a team of agents, the team optimizes a program against a fixed eval, and the supervisor redesigns from transcripts and score within a dollar budget.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "The supervisor's only deliverable is a structured team config (roles, prompts, phases); it is denied Agent, Write and Edit tools so it cannot spawn agents or touch the solution.",
+   "quote": "your ONLY deliverable is the team configuration block.",
+   "limits": null,
+   "candidates": [
+    "supervisor-denied-write-tools",
+    "swarm-prompt-variants-little-difference",
+    "paraphrase-fixed-task-prompts",
+    "verbal-reflection-on-failure",
+    "swallowed-job-assignment-failure"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "A meta-agent should improve how the worker team is organized (roles, information flow, reflection), not give domain hints, and treat a reported plateau as the team's ceiling rather than the problem's.",
+   "quote": "The ceiling is the team's ceiling, not the problem's ceiling.",
+   "limits": null,
+   "candidates": [
+    "same-information-reflection-arm",
+    "verbal-reflection-on-failure",
+    "rules-need-conditions-patterns-cannot-encode",
+    "requested-tool-table-raised-pass-rate",
+    "steer-stalls-with-questions"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "After every team, the harness runs the official eval on the committed state and feeds that score, the last 80 lines of each agent's result and score history to the supervisor, independent of self-reports.",
+   "quote": "# Official score of what the team left in place, independent of agents' self-reports",
+   "limits": null,
+   "candidates": [
+    "bounded-cycle-result-sentinel",
+    "post-merge-regeneration-costs",
+    "post-compaction-state-reinjection",
+    "noise-band-needs-recovery-and-no-persistence",
+    "supervisor-denied-write-tools"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Enforce a dollar budget in the loop: book each session's cost (resumed sessions by delta only), state remaining budget in every supervisor prompt, and stop when cumulative cost reaches the budget.",
+   "quote": "Design the team size and agent timeouts accordingly — do not overspend.",
+   "limits": null,
+   "candidates": [
+    "frugal-search-beat-baselines-per-dollar",
+    "state-budget-standing-each-cycle",
+    "forecast-then-admit-budget",
+    "limits-outside-the-agent",
+    "budget-aware-auc"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Replace a persistent supervisor session whose turn cost exceeds a threshold with a fresh session given a handover note: read the last three iterations' configs and evals, then reflect on team design.",
+   "quote": "the next iteration starts a new supervisor session with a handover note; unset or 0 disables",
+   "limits": null,
+   "candidates": [
+    "reset-with-structured-handoff",
+    "threshold-triggered-compression",
+    "supervisor-denied-write-tools",
+    "supervised-optimizer-session",
+    "handover-transcript-since-compaction"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "When the supervisor output lacks the required role lines, re-prompt up to 5 times with the template plus its previous output; each retry is costed and budget-checked.",
+   "quote": "# Retry up to 5 times if no roles found (supervisor didn't follow template)",
+   "limits": null,
+   "candidates": [
+    "reprompt-until-format-then-parse",
+    "per-cycle-rebuilt-prompt",
+    "drop-template-parts-to-budget",
+    "failure-notice-alone-no-gain",
+    "tee-before-parse"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "An agent killed at its timeout is resumed once (15 minute cap, 6 max turns) and told to stop working and write a final report; leftover background processes are killed by an environment tag.",
+   "quote": "Do not start new experiments, evals or edits. Reply now with your final report",
+   "limits": null,
+   "candidates": [
+    "resume-timed-out-agent-for-report",
+    "block-stop-after-background-launch",
+    "state-budget-standing-each-cycle",
+    "state-the-score-rule",
+    "mutant-timeout-from-baseline"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Independent verification re-runs the eval 3 times on the iteration's commit in a fresh git worktree and drops reads more than 2% below the best as co-tenant noise.",
+   "quote": "# a read > 2 % below the best one had a co-tenant",
+   "limits": null,
+   "candidates": [
+    "reverify-in-clean-worktree",
+    "worktree-hook-never-runs",
+    "husky-runner-exits-0-when-hook-missing",
+    "diff-from-recorded-base",
+    "agent-bypassed-hook-despite-bans"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Clean-room runs: sandbox with no network except a proxy allowing only model-API hosts, then audit every transcript tool call for web use, and check line overlap with forbidden post-cutoff sources.",
+   "quote": "A line found in (b) but not",
+   "limits": null,
+   "candidates": [
+    "contamination-audit-traces-and-overlap",
+    "phase-scoped-network",
+    "summarize-old-tool-pairs",
+    "map-then-reuse-audit",
+    "nonce-on-judge-markers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "In the MI350X kernel run the supervisor used 42 distinct roles over 73 iterations; after iterations 57 and 58 shipped nothing it added a role for iteration 59, which set a new best (2.90×); the run reached 3.03×.",
+   "quote": "That iteration set a new best (2.90×), and the run went on to 3.03×.",
+   "limits": "Single run reported; no ablation against a fixed team.",
+   "candidates": [
+    "test-loop-coverage-flat-after-ten",
+    "role-upgrade-grid-shapley",
+    "routing-description-train-split",
+    "perturb-to-confirm-eval-sees-element",
+    "verifier-fixes-raised-chatdev-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "An evolved agent team's code policy calling a frozen VLA model and an LLM raised the RoboDojo leaderboard score from 11.4 to 62.1 on held-out seeds, above the best entry (55.3).",
+   "quote": "raised RoboDojo's leaderboard score from 11.4 to **62.1 on held-out seeds, above every entry on",
+   "limits": "Number of seeds and runs not given.",
+   "candidates": [
+    "localized-skill-edits-fewer-regressions",
+    "intent-tester-raised-skill-pass",
+    "world-model-memory-hidden-policy",
+    "evolved-harness-gain-one-seed",
+    "harness-only-evolution-frozen-small-model"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "source": "sources/repos/ccsnow127__TeSearch.md",
+ "in_scope": true,
+ "summary": "TeSearch repo study: a quality-diversity LLM search for unit-test suites that are both strong (coverage, mutation score) and small, meant as the verifier a self-evolving agent runs on each rewrite.",
+ "items": [
+  {
+   "kind": "idea",
+   "text": "A self-evolving agent's verifier runs on every proposed rewrite, so it must be strong enough to catch behaviour changes and small enough to run each time; optimize test suites for both.",
+   "quote": "every proposed rewrite of the module, so it has to be strong enough to catch a",
+   "limits": null,
+   "candidates": [
+    "gate-only-when-checks-pay",
+    "backend-conformance-suite",
+    "cheap-baselines-before-crediting-search",
+    "strong-plans-cheap-implements",
+    "accepted-witnesses-become-regression-suite"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Correct LLM size-instruction drift: model realized size as requested size times a learned per-module log bias, update it by LMS (eta 0.2) after each call, and request a pre-compensated size within 2.5x of target.",
+   "quote": "Asking for a suite of exactly n tests does not reliably produce n tests, and the",
+   "limits": null,
+   "candidates": [
+    "judges-favor-own-output",
+    "self-requested-help-beat-pushed",
+    "collapse-check-on-rewrite",
+    "compact-and-retry-on-overflow-error",
+    "prior-edit-history-doubled-overwrites"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed verifier residue back inline: mark uncovered lines and surviving mutants as comments on the exact source lines in the prompt, and mark failing tests at their def line with the exception.",
+   "quote": "What the best example still misses is marked inline, at the end of the line it",
+   "limits": null,
+   "candidates": [
+    "eval-agent-critiques-tools",
+    "ready-list-from-dependency-graph",
+    "one-place-per-fact-edit-stale",
+    "inline-findings-at-their-lines",
+    "strip-code-from-feedback"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "The prompt never truncates the module or example suites, because clipping hides the very lines the call must cover and cuts tests in half.",
+   "quote": "Nothing is ever truncated: a clipped module hides the very lines the call",
+   "limits": "unmeasured",
+   "candidates": [
+    "instruction-length-cap",
+    "procedure-masked-truncation",
+    "cap-persisted-output-head-tail",
+    "half-trace-kept-accuracy",
+    "swap-author-labels-to-probe-judge"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Few-shot parents are two prior candidates nearest the target size, ordered weakest first so the strongest sits last, each labelled with measured metrics and a numeric comparison note.",
+   "quote": "\"\"\"Weakest first, so the strongest example sits last in the prompt.",
+   "limits": null,
+   "candidates": [
+    "more-prompt-context-barely-moved-mutants",
+    "skill-rules-weakest-memory-strongest",
+    "reviewer-verdicts-as-generator-examples",
+    "prompting-did-not-cut-reviewer-nits",
+    "bootstrap-demos-from-passing-traces"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Score generated tests only on their passing subset, since a failing test trivially kills every mutant; re-probe coverage on that subset and drop the suite if it is flaky on rerun.",
+   "quote": "A failing test trivially \"kills\" every mutant, so mutation is scored on the green",
+   "limits": null,
+   "candidates": [
+    "filter-suite-before-mutation-score",
+    "generated-suites-weak-on-real-code",
+    "agents-build-what-they-cannot-test",
+    "consensus-weighted-self-test-score",
+    "adversary-ablation-cost-points"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Guard against overfitting the search signal: 60 mutants score the search, and a disjoint held-out set of 800 mutants scores only the delivered output, once.",
+   "quote": "eval_mutants: 800  # held-out mutants, used only on the delivered suite",
+   "limits": null,
+   "candidates": [
+    "fixed-plus-fresh-iteration-set",
+    "regularized-search-gains-in-and-out",
+    "validation-overstates-held-out-gain",
+    "more-adaptive-rounds-wider-val-test-gap",
+    "holdout-matches-the-claim"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A bandit chooses which output size to request next; a size penalty switches on only once best quality passes a gate (H 0.85), so search favours compact outputs after quality is reached.",
+   "quote": "\"\"\"Strength of the size penalty: zero until quality passes the gate.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "lexicographic-strategy-adoption",
+    "promote-loosely-select-at-the-end",
+    "large-read-gate-cut-cost-above-floor",
+    "quality-gated-size-pressure",
+    "size-penalty-cost-little-quality"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A harness failure costs one LLM call rather than the whole run; three consecutive measurement failures abort it.",
+   "quote": "except Exception as exc:  # noqa: BLE001 — a harness hiccup costs one call, not the run",
+   "limits": null,
+   "candidates": [
+    "provider-failover-breaker",
+    "tool-error-circuit-breaker",
+    "compact-errors-then-escalate",
+    "cap-consecutive-blocks",
+    "rewrite-one-heuristic-per-failure"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Example run with gpt-5.4 at 50 calls per module delivered 7 tests (held-out hv 0.972, largest tried 102) for pytest evaluate.py and 21 tests (held-out hv 1.000, largest tried 124) for django boundfield.py.",
+   "quote": "| `django/forms/boundfield.py` | 21 | 1.000 | 1.000 | 124 | 1.000 |",
+   "limits": "two modules from TestGenEval-lite, a single run each, one model (gpt-5.4); no baseline comparison in the repo.",
+   "candidates": [
+    "criteria-barely-beat-random-on-llm-bugs",
+    "generated-suites-weak-on-real-code",
+    "pooled-model-suites-added-little",
+    "generated-suites-run-but-rarely-discriminate",
+    "searched-small-suites-beat-larger"
+   ]
+  }
+ ],
+ "none_reason": null
+}

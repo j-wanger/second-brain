@@ -1,0 +1,189 @@
+{
+ "source": "sources/repos/bugyal__skeptic.md",
+ "in_scope": true,
+ "summary": "A study of skeptic, a Go CLI that audits agent coding benchmarks for broken tasks with control runs (reference, empty answer, hunk withheld, repeats) and static leakage checks, with no model in the loop.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Validate each benchmark task with controls of known score: the reference solution must score 1.0 and an empty answer 0.0; any other combination is a task defect, kept separate from host errors.",
+   "quote": "// oracle must score 1.0 and nop must score 0.0.",
+   "limits": null,
+   "candidates": [
+    "known-answer-controls-for-oracle",
+    "reference-solution-run",
+    "three-trial-test-admission",
+    "solution-and-shortcut-probes-after-hardening",
+    "nop-oracle-controls-found-nothing"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "An eval checker must never turn its own infrastructure failure into a verdict on what it checks; host failures get a separate ERROR class never folded into pass or fail.",
+   "quote": "A tool that blamed the benchmark for its own machine would be",
+   "limits": null,
+   "candidates": [
+    "tri-state-gate-result",
+    "identical-errors-flag-infra",
+    "blind-checker-verdict-contract",
+    "triage-failures-before-skill-edit",
+    "unparseable-output-is-error-not-zero"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Classifying host failures as ERROR instead of score 0 avoided reporting five broken SWE-bench instances that were never broken.",
+   "quote": "would have reported five broken instances that were never broken.",
+   "limits": null,
+   "candidates": [
+    "seed-spread-on-coding-agent-runs",
+    "planned-denominator-strict-variant",
+    "agents-missed-unnamed-defects",
+    "over-specified-tests-most-common",
+    "named-infra-failure-classes"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "A failing reference run whose output carries a network-failure signature becomes ERROR, never CLEAN; 'Connection refused' and 'timed out' are excluded since tests produce them on purpose.",
+   "quote": "// It is consulted only after a control has already scored badly, to decide",
+   "limits": null,
+   "candidates": [
+    "hook-crash-denies-timeout-allows",
+    "rule-grader-scored-vacuous-and-errors",
+    "witness-fails-with-expected-signature",
+    "filter-suite-before-mutation-score",
+    "fix-backlog-before-blocking"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Run each control N times in fresh containers: any errored run makes the task ERROR, otherwise any exact score disagreement makes it FLAKY, which fails CI.",
+   "quote": "On its first real",
+   "limits": null,
+   "candidates": [
+    "classify-repeats-before-comparing",
+    "state-check-half-judge-half-strict-pass",
+    "flake-symptom-hash-skips-rerun",
+    "history-labels-with-temporary-skips",
+    "rerun-in-fresh-container-flake-check"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Static leakage lint: FAIL when solution or tests sit in the Docker build context and a COPY covers them without .dockerignore exclusion; WARN when the instruction links a PR, issue or commit.",
+   "quote": "(`solution/` or `tests/` copied into the image by a `COPY . .`, unless `.dockerignore`",
+   "limits": null,
+   "candidates": [
+    "lint-task-image-for-test-leaks",
+    "repo-activated-verify-tool",
+    "tell-agent-checks-run-automatically",
+    "show-fix-only-after-checks-pass",
+    "judge-tests-by-constructing-counterexample-patch"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A static leakage scan of all 500 SWE-bench Verified instances in 0.44 seconds flagged 69 (13.8%); 8 link the exact PR that is their own gold patch.",
+   "quote": "| Flagged (WARN) | **69 (13.8%)** |",
+   "limits": "Shows the answer is reachable, not that any model exploited it; official harness runs without network; of 6 diff-flagged instances only 1 was a real leak; all 8 self-referential instances are Django.",
+   "candidates": [
+    "git-history-leaked-task-fixes",
+    "leaderboard-top-cannot-be-ordered",
+    "agents-over-modify-against-gold",
+    "reproduction-overlap-higher-on-exposed-benchmark",
+    "drop-leaky-or-underspecified-tasks"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Terminal-Bench 1.x: of 241 tasks scanned in 0.18 seconds, 3 FAIL because COPY . /app without .dockerignore puts the reference solution and hidden tests in the agent's image.",
+   "quote": "All 241 tasks of `harbor-framework/terminal-bench-1`, scanned in **0.18 seconds**.",
+   "limits": "No exploitation shown; Terminal-Bench 1.x is superseded by Harbor format; first run reported 21 failures due to a tool bug, corrected to 3.",
+   "candidates": [
+    "lint-task-image-for-test-leaks",
+    "nop-oracle-controls-found-nothing",
+    "hidden-oracle-counts-check-gaming",
+    "admit-item-only-if-needed",
+    "reference-solution-run"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a 59-instance stratified SWE-bench Verified sample, oracle/empty controls flagged 0; the hunk-withheld probe flagged 11, of which 2 were confirmed weak tests on hand reading.",
+   "quote": "Precision is therefore **2 of 11**: two confirmed weak tests, one unresolved",
+   "limits": "60 of 500 sampled by repo with fixed seed, 1 not run; precision corrected from 2 of 10 to 2 of 11; gold patches bundle refactors, limiting the technique's ceiling.",
+   "candidates": [
+    "withheld-hunk-flags-mostly-false",
+    "nop-oracle-controls-found-nothing",
+    "sequential-defect-sample",
+    "narrow-and-wide-tests",
+    "edit-site-only-access-cut-resolve"
+   ]
+  },
+  {
+   "kind": "idea",
+   "text": "Any filter added to cut a probe's false positives can also remove true signal; name, in a test, the specific signal each filter must not swallow.",
+   "quote": "The defence is not to avoid the rules — it is to name, in a test, the",
+   "limits": null,
+   "candidates": [
+    "guard-corpus-by-bucket",
+    "two-sided-condition-scoring",
+    "hack-judge-too-few-positives",
+    "false-accept-claim-panel",
+    "probe-isolation-with-real-connect"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Heuristic filters relabel rather than suppress: a withheld hunk that is comment-, import-, docstring- or deletion-only is reported as ungraded cleanup; hunks are sampled round-robin across files to avoid first-file bias.",
+   "quote": "// reported; it never suppresses one.",
+   "limits": null,
+   "candidates": [
+    "withheld-hunk-flags-mostly-false",
+    "stratify-failures-for-proposer",
+    "generated-docs-held-most-merge-hunks",
+    "lines-deleted-and-hunks-predicted-failure",
+    "closed-finding-names-its-hunk"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Merge stderr into stdout inside the container so marker-delimited test output keeps its order, rather than reassembling two pipes on the host.",
+   "quote": "command = \"{ \" + command + \" ; } 2>&1\"",
+   "limits": null,
+   "candidates": [
+    "run-log-as-git-notes",
+    "write-every-output-even-empty",
+    "verdict-from-exit-code",
+    "failed-attempt-output-carried-forward",
+    "before-after-test-runs-to-reviewer"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Host-side reassembly of separate stdout and stderr pipes made fixture scoring fail roughly three times in four, with results landing outside the marker window.",
+   "quote": "In practice the fixture run failed roughly",
+   "limits": "Fixture runs only; no count of runs given.",
+   "candidates": [
+    "tagged-flake-evidence-streams",
+    "before-after-test-runs-to-reviewer",
+    "failed-attempt-output-carried-forward",
+    "write-every-output-even-empty",
+    "run-log-as-git-notes"
+   ]
+  },
+  {
+   "kind": "instance",
+   "text": "When reducing a multi-key reward to one score is ambiguous, return ERROR listing the keys rather than averaging or taking the minimum, to avoid turning an ambiguous artifact into a confident verdict.",
+   "quote": "Averaging or taking the minimum",
+   "limits": null,
+   "candidates": [
+    "three-attribution-judge-protocols",
+    "score-file-via-exit-trap",
+    "check-generated-code-shape-before-run",
+    "min-over-probes-graded-thresholds",
+    "per-block-verdict"
+   ]
+  }
+ ]
+}

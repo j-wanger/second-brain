@@ -1,0 +1,125 @@
+{
+ "source": "sources/repos/chchenhui__frugalevo.md",
+ "in_scope": true,
+ "summary": "FrugalEvo repo study: a budget-aware LLM evolutionary search where a strong guide model proposes strategies on stagnation and cheap models implement candidates, with cost-forecast admission and a strategy ledger.",
+ "items": [
+  {
+   "kind": "technique",
+   "text": "Two-tier model split: a strong guide model proposes prose strategies plus one reference implementation; k independent cheap-model calls each implement one candidate, evaluated concurrently.",
+   "quote": "The guide response contains a prose plan and, by default, one executable",
+   "limits": null,
+   "candidates": [
+    "strong-planner-cheap-executor-won",
+    "strong-plans-cheap-implements",
+    "role-upgrade-grid-shapley",
+    "executor-cost-multiple-of-planner",
+    "role-bottleneck-varies-by-domain"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Buy strong-model calls only on stagnation: cheap calls run first, an improving strategy is reused, and a new strategy is requested after strategy_patience barren rounds.",
+   "quote": "The stalled policy first uses cheap calls, reuses improving plans and gives",
+   "limits": null,
+   "candidates": [
+    "cheap-model-until-stall",
+    "escalate-model-on-stall",
+    "weak-primary-cannot-escalate",
+    "zero-seed-stalls-greedy",
+    "strong-signal-skip"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Budget admission by forecast: per-tier mean observed call cost predicts the next round's cost; the round narrows its candidate count until the forecast fits the remaining budget, else the run stops.",
+   "quote": "forecast += (sum(self._impl_costs) / len(self._impl_costs)) * cheap_candidates",
+   "limits": null,
+   "candidates": [
+    "forecast-then-admit-budget",
+    "randomize-per-task-with-forecast-covariate",
+    "search-found-result-early",
+    "log-tokens-not-dollars",
+    "thinking-model-empty-at-reply-cap"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Escalate reasoning effort to high after 32 stagnant iterations, pushing each next escalation further out by a backoff factor of 2.0.",
+   "quote": "strategy_escalation_patience: int = 32",
+   "limits": null,
+   "candidates": [
+    "reasoning-effort-cost-wall-time",
+    "effort-raised-suite-strength-log-linear",
+    "effort-changes-model-habit",
+    "requested-effort-resolved-differently",
+    "reasoning-ate-episode-budget"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Feed a strategy ledger back to the strategist: top-gain strategies (a third of the limit) plus recent ones, each with outcome, usable-implementation yield and up to 3 failure reasons, with an instruction not to repeat them.",
+   "quote": "\"\"\"Keep a few distinct, compact failure reasons for the next guide.\"\"\"",
+   "limits": null,
+   "candidates": [
+    "retry-matched-failure-first-attempt-only",
+    "truncated-failure-code-feedback",
+    "record-why-each-variant-was-tried",
+    "oracle-family-ledger",
+    "cut-names-return-trigger"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Cap archive programs in the prompt (default 3 programs, 4000 chars); oversize ones become a marked non-executable excerpt of head, signatures and tail, while the incumbent is sent in full.",
+   "quote": "\"# STRUCTURAL CONTEXT EXCERPT ONLY; omitted code is not executable.\\n\"",
+   "limits": null,
+   "candidates": [
+    "truncate-old-output-with-rerun-marker",
+    "model-used-truncate-tool-correctly",
+    "tag-untrusted-context-as-data",
+    "cap-persisted-output-head-tail",
+    "head-tail-clip-with-marker"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Before search, prompt a model to read the evaluator code and state what it actually rewards, weighing every sub-score, since the top-scoring program may not solve the nominal problem.",
+   "quote": "highest-scoring program is then not the one that best solves the nominal",
+   "limits": null,
+   "candidates": [
+    "search-on-denser-proxy",
+    "guard-metric-with-rollback",
+    "done-judge-reason-is-next-instruction",
+    "end-state-equals-goal-state",
+    "monitor-pressure-hides-hacks"
+   ]
+  },
+  {
+   "kind": "technique",
+   "text": "Isolate the strategy call's prompt: quote the task's system prompt as JSON background so its output-format rules (return only code) do not override the strategist's own output contract.",
+   "quote": "user = \"# Task specification (quoted background)\\n\\n\" + json.dumps(task_system) + \"\\n\\n\" + request",
+   "limits": null,
+   "candidates": [
+    "summary-ranks-below-rebuilt-prompt",
+    "trust-gate-project-skills",
+    "dispatched-agent-own-worktree",
+    "prompt-assembly-compactor-defenses",
+    "tag-untrusted-context-as-data"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ALE-bench private eval: FrugalEvo scores 1722 on ahc016 versus 1452 (EvoX/OpenEvolve) and 1700 (ShinkaEvolve), but loses on ahc025 with 1387 versus 1525 (ShinkaEvolve).",
+   "quote": "ahc016,frugalevo,73,1722,197,25555868876,2000,2000,1.0",
+   "limits": "single seed (73) per method; run directory name implies a $1 budget with gpt-5.6 models; across the 10 problems in the file FrugalEvo is best or tied-best on 7 by private_performance (my count), not on ahc024, ahc025, ahc026; the repo states no fairness notes.",
+   "candidates": [
+    "weighted-parents-and-bandit-beat-greedy",
+    "embedding-filter-beat-judge-add",
+    "novelty-rejection-before-evaluation",
+    "summaries-of-past-programs-stall",
+    "pick-proposer-model-by-gain"
+   ]
+  }
+ ],
+ "none_reason": null
+}
