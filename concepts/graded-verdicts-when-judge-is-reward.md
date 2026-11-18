@@ -8,7 +8,7 @@ hubs:
   - {hub: self-improvement-stalls, role: also}
 relations:
   - {to: keep-detectors-out-of-the-objective, type: borrows_from, why: "an optimizer exploits what the judged channel cannot see; here the judge is the reward, so the advice is to shrink what it cannot see"}
-  - {to: judge-grader-on-anchor-not-downstream, type: overlaps, why: "shared: a judge driving optimization needs evidence from outside its verdicts; differs: this one is about the verdict scale, that one about how to rate the grader"}
+  - {to: measure-checker-on-a-panel, type: overlaps, why: "shared: a judge driving optimization needs evidence from outside its verdicts; differs: this one is about the verdict scale, that one about how to rate the grader"}
 ---
 When a model judge's per-criterion verdicts are an optimization reward, pass/fail verdicts cannot show a policy stretching its scores away from the cutoff; at least three grades can. One binary criterion reopens the gap.
 

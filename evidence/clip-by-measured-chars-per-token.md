@@ -2,7 +2,7 @@
 name: Clip included files by their own characters-per-token ratio
 kind: technique
 attached_to:
-  - {to: calibrate-token-estimates-on-gated-content, as: technique}
+  - {to: one-fullness-measure-for-context-actions, as: technique}
 ---
 Cap extra context files at a token budget (20000 by default); on overflow, count the text's own tokens, derive its characters-per-token ratio, cut to 0.9 of the characters that ratio allows, and mark the text truncated.
 

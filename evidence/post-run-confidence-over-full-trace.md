@@ -2,7 +2,7 @@
 name: "Ask for confidence after the run, over the full trace, without the outcome"
 kind: technique
 attached_to:
-  - {to: confidence-from-outcome-records, as: technique}
+  - {to: grade-by-world-evidence, as: technique}
 ---
 To measure calibration, append a 0-100 self-assessment prompt to the agent's full conversation, tool calls included, after the run, and leave the task outcome out; an earlier prompt that stated the outcome was dropped.
 

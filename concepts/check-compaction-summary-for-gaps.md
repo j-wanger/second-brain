@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: context-budget, role: primary}
 relations:
-  - {to: compaction-carries-the-next-action, type: overlaps, why: "shared: a compaction summary can drop what the work needs; differs: that one says what the summary must hold, this one audits it for gaps before it replaces history"}
+  - {to: persist-state-before-context-loss, type: overlaps, why: "shared: a compaction summary can drop what the work needs; differs: that one says what the summary must hold, this one audits it for gaps before it replaces history"}
   - {to: agent-text-stands-alone, type: overlaps, why: "shared: a reader without the session tests text for what it silently depends on; differs: here the text replaces history for the same agent, there it is left in the code for later readers"}
 status: dropped
 demoted_to: check-compaction-summary-for-gaps

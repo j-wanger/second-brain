@@ -2,7 +2,7 @@
 name: Halt a run when either calibrated outcome head is confident
 kind: technique
 attached_to:
-  - {to: gate-only-when-checks-pay, as: technique}
+  - {to: deterministic-baseline-first, as: technique}
 ---
 Train one calibrated classifier for will-succeed and one for will-fail on labelled trajectory prefixes; halt at the first step either passes its threshold (default 0.95), after a minimum step count and a streak of consecutive hits.
 

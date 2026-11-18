@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: score-final-state, type: overlaps, why: "shared: credit only what still holds later; differs: this one also requires that the agents cannot edit the evaluator that decides it"}
   - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "the evaluator sits where the agents cannot change it"}
+status: dropped
+demoted_to: count-only-held-work
 ---
 When agents file the work, edit the checks and merge, merge counts overstate progress. Count a change only once an evaluator the agents cannot edit judges it correct, after a fixed audit window.
 
@@ -22,3 +24,4 @@ When agents file the work, edit the checks and merge, merge counts overstate pro
 - 2026-11-17 b79: refined with the AIDev dataset paper; statement unchanged
 - 2026-11-17 b110: refined with the PRarena repo study; statement unchanged
 - 2026-11-18 b142: refined with the instant-factory repo; statement unchanged
+- 2026-11-18 c: demoted to technique count-only-held-work on independent-verifier: 'Count a change only once an evaluator the agents cannot edit judges it correct' carries out 'Whoever judges whether work is right... should not be the one who made it' for progress metrics, adding an audit window.

@@ -2,7 +2,7 @@
 name: "Contract prompting made the postconditions themselves sounder"
 kind: finding
 attached_to:
-  - {to: checker-states-input-domain, as: evidence+}
+  - {to: checker-sees-intent-not-code, as: evidence+}
 ---
 Even under the reference precondition, postconditions written under the contract prompt were about 10 points more sound; the models split them into many small asserts.
 

@@ -2,7 +2,7 @@
 name: Full summarizer input did not guarantee exact recall
 kind: finding
 attached_to:
-  - {to: compaction-carries-the-next-action, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 A plaintext compaction kept only the first 2000 characters of each tool result, so exact values never reached its summarizer; an alternative that sent the full history still failed to recall five of those values.
 

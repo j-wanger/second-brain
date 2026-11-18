@@ -9,7 +9,6 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 ## Ideas
 - agent-search-over-memory-backend
 - durable-writes-run-by-the-harness
-- give-small-lesson-set-whole-at-start
 - hybrid-retrieval
 - memory-can-raise-task-outcomes
 - memory-index-retrieve-read

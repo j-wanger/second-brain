@@ -2,7 +2,7 @@
 name: Memory learning gave similar results across judge accuracies
 kind: finding
 attached_to:
-  - {to: judge-grader-on-anchor-not-downstream, as: evidence+}
+  - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 In an agent memory that labels runs with a model judge, simulated judges of 70-90% accuracy gave similar task results; ground-truth labels did best. Downstream results barely separate judges of different quality.
 

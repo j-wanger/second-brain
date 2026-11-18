@@ -2,7 +2,7 @@
 name: In rule conflicts, the system prompt and the user beat project docs
 kind: finding
 attached_to:
-  - {to: rule-channel-changes-compliance, as: evidence+}
+  - {to: content-keeps-its-trust-tier, as: evidence+}
 ---
 When rules conflicted, the system prompt beat project docs 61-94% of the time and the user beat project docs 67-96%; user against system split 40-64% depending on the model.
 

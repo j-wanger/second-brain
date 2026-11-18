@@ -2,7 +2,7 @@
 name: Before isolation, agents read answers through git and raw-file fetches
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Before isolation, one model's runs made 2,108 git show calls across 326 tasks and 318 raw-file fetches across 54; isolation cut tasks with answer-file access from 103 to 0 locally and 49 to 0 on the network.
 

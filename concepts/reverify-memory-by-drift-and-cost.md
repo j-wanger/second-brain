@@ -7,6 +7,8 @@ io: {input: a remembered fact an answer needs, operation: weigh its drift risk a
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations: []
+status: dropped
+demoted_to: reverify-memory-by-drift-and-cost
 ---
 Applied to reading memory: re-check a remembered fact before using it when it is likely to drift and cheap to verify. When checking is costly, an interactive turn may answer from memory, saying so and that it may be stale.
 
@@ -21,3 +23,4 @@ Applied to reading memory: re-check a remembered fact before using it when it is
 - 2026-11-18 f-b146: statement restores the source's condition that answering from unchecked memory is for an interactive turn (verifier b146, log 19642)
 - 2026-11-18 f-b146: Implementations line from the codex repo study, whose read_path.md states the rule; it sat only as a gloss on memory-summary-then-capped-search (verifier b146, log 19629 and missed)
 - 2026-11-18 f-b143: Implementations line from the nanoclaw repo study, item 15's re-read rule (verifier b143, missed)
+- 2026-11-18 c: demoted to technique reverify-memory-by-drift-and-cost on memory-fit-for-use: 'Re-check a remembered fact before using it when it is likely to drift and cheap to verify' is how to test the 'current' condition in 'a stored memory is valid for a query only if it is current, true and applies'.

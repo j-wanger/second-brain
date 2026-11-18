@@ -2,7 +2,7 @@
 name: Declare hidden and read-only paths for the agent in files
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 One file lists paths hidden from the agent, another lists paths it may read but not change, such as tests that stay visible but read-only.
 

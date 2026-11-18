@@ -2,7 +2,7 @@
 name: A cheap pre-check skips the tester when the issue has no reproducible example
 kind: technique
 attached_to:
-  - {to: gate-only-when-checks-pay, as: technique}
+  - {to: deterministic-baseline-first, as: technique}
 ---
 Before running a test-writing agent, one cheap model call answers in JSON whether the issue holds a reproducible example; if not, the reproducer step is skipped.
 

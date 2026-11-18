@@ -3,7 +3,7 @@ name: A bug-hunting test generator sees only the target revision, and its minimi
 status: dropped
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Give a model hunting bugs with generated tests only the target revision: no issue or PR text, diffs, labels or comparison source. Its minimizer may only delete statements from a failing test, never rewrite imports, mocks, inputs or the oracle.
 

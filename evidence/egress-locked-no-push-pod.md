@@ -2,7 +2,7 @@
 name: Run coding agents in an egress-locked pod that cannot push
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Run each coding-agent cell in an egress-locked pod with code-host DNS blackholed, git remotes scrubbed, PATH shims that deny push, and history after the base commit pruned.
 

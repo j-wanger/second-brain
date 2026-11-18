@@ -2,7 +2,7 @@
 name: Rerun under stricter isolation and diff the scores
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Measure how much of a score came from leakage: rerun a few runs with stricter isolation (no git history, no hidden files in the mount, network blocked) and diff the scores against the original runs.
 

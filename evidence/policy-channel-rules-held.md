@@ -2,7 +2,7 @@
 name: Rules from a policy document or tool held better than user-stated ones
 kind: finding
 attached_to:
-  - {to: rule-channel-changes-compliance, as: evidence+}
+  - {to: content-keeps-its-trust-tier, as: evidence+}
 ---
 With full context, rules delivered as a retrieved organization document or a policy tool were violated in 0% of runs, against 25.0% when the user stated the rule and 16.1% when the agent wrote it to a file.
 

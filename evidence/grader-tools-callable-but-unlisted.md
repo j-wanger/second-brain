@@ -2,7 +2,7 @@
 name: Keep grader-only tools callable but out of the agent's tool listing
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Tag tools the grading harness needs, such as state export and import, so the tool proxy still serves calls to them but strips them from the tool list the agent sees, so the agent cannot discover them.
 

@@ -2,7 +2,7 @@
 name: Judge each constraint separately at each turn
 kind: technique
 attached_to:
-  - {to: measure-rule-compliance-per-turn, as: technique}
+  - {to: score-each-demand, as: technique}
 ---
 Judge multi-turn adherence turn by turn and one constraint at a time, at temperature 0, and take the last explicit final-verdict line, with a looser fallback pattern.
 

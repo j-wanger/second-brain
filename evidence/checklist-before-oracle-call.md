@@ -2,7 +2,7 @@
 name: Spend an oracle call only after the progress checklist is complete
 kind: technique
 attached_to:
-  - {to: gate-only-when-checks-pay, as: technique}
+  - {to: deterministic-baseline-first, as: technique}
 ---
 Give the agent a mandatory progress checklist, and have the orchestrator spend no expensive oracle call until every step is ticked.
 

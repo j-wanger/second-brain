@@ -2,7 +2,7 @@
 name: Pass the agent only an allowlist of task metadata
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Give the agent only allowlisted task fields (problem statement, requirements, interface) and replace the instance ID with an anonymized one, so metadata such as a target SHA or repo name cannot point to the answer.
 

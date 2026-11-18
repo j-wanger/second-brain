@@ -2,7 +2,7 @@
 name: Self-rated severity on review findings informed no decision
 kind: finding
 attached_to:
-  - {to: confidence-from-outcome-records, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 Across 205 review findings in six runs, the model's own severity label gave zero Critical and 80% Info, and the fixer declined none of the 64 findings it received, so the severity and confidence labels were removed.
 

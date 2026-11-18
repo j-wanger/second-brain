@@ -2,7 +2,7 @@
 name: Within one repository the agent test-double gap was small
 kind: finding
 attached_to:
-  - {to: agents-add-more-test-doubles, as: evidence-}
+  - {to: passing-code-still-erodes, as: evidence-}
 ---
 Within one repository, the agent versus other gap in test-double use was negligible below 50 agent commits (Cliff's delta 0.002); at 50 or more it was 36% against 28%, a small effect (delta 0.252).
 

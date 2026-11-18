@@ -59,3 +59,4 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-17 b127: refined; Implementations line from the beads repo study; statement unchanged
 - 2026-11-18 b144: refined with the Nx repo; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
+- 2026-11-18 c: stub-only-what-the-agent-sandbox-lacks demoted to technique stub-only-what-the-agent-sandbox-lacks, attached here ('let the build detect that sandbox and stub only the missing step, so the agent can still run the build and its local checks' is one repo's way to keep running the change possible, which run-the-change-to-verify decides ('spend extra verification on running it').)

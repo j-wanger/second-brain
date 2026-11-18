@@ -2,7 +2,7 @@
 name: Agent PRs added tests more and deleted them less, least in cleanup
 kind: finding
 attached_to:
-  - {to: agents-skip-test-cleanup, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 Within repositories, agent PRs added tests more often (OR 1.50 to 1.58), modified (0.70 to 0.76) and deleted (0.51 to 0.77) them less; the deletion gap was largest for test-only cleanup, smallest for linked tests.
 

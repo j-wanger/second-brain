@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: agents-add-more-test-doubles, type: overlaps, why: "shared: compares tests agents write with tests people write; differs: that one counts test doubles, this one the tests' power to catch faults"}
+  - {to: passing-code-still-erodes, type: overlaps, why: "shared: compares tests agents write with tests people write; differs: that one counts test doubles, this one the tests' power to catch faults"}
   - {to: measure-checker-on-a-panel, type: borrows_from, why: "scoring each test against injected faults is that idea's panel applied test by test"}
 status: dropped
 demoted_to: agent-tests-judged-per-test-not-by-author

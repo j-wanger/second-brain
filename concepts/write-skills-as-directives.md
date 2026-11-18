@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:
-  - {to: skill-file-smells-persist, type: overlaps, why: "shared: a skill file's quality decides what the agent does; differs: that one finds smells persist across revisions, this one says how to write and test the file"}
+  - {to: learned-context-states-facts-not-advice, type: overlaps, why: "shared: a skill file's quality decides what the agent does; differs: that one finds smells persist across revisions, this one says how to write and test the file"}
   - {to: learned-context-states-facts-not-advice, type: contrasts, why: "that one admits environment facts and no behavioural advice; this one writes a hand-authored skill as directives and cuts what the agent already knows"}
 ---
 Write an agent skill as directives, telling the agent what to do rather than why, and cut what it already knows. Test the skill on a fresh agent with a realistic task, since its author knows too much context.

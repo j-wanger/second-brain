@@ -2,7 +2,7 @@
 name: Some agent fixes escaped despite near-total human approval
 kind: finding
 attached_to:
-  - {to: count-only-held-work, as: evidence+}
+  - {to: independent-verifier, as: evidence+}
 ---
 At least 25 of 450 agent fixes (5.6%) were escapes and 7 shipped unfixed, though a human approved 534 of 541 merges; cost was $17 per merge on one sampled day.
 

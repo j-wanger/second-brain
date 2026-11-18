@@ -2,7 +2,7 @@
 name: Cheaper models in review roles let planted defects ship
 kind: finding
 attached_to:
-  - {to: cheapen-mechanics-not-judgment, as: evidence+}
+  - {to: small-model-for-narrow-helpers, as: evidence+}
 ---
 Cheaper review roles failed on one project: with the same sonnet reviewers, a planted defect shipped in 4/5 runs under a sonnet controller, caught 5/5 under opus; forced-haiku task reviewers flagged 0 of 10 planted defects at correct severity.
 

@@ -33,3 +33,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-17 b127: system-prompt-only-aime-gain (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-17 f-b126: agent-eval-harness line removed (verifier b126, log 17424): holding the model fixed and editing docs compares no scaffold edit with a weight edit; statement unchanged
 - 2026-11-18 b150: refined with the RSI-Flow repo study; statement unchanged
+- 2026-11-18 c: scaffold-self-improvement-varies-by-task demoted to finding scaffold-self-improvement-varies-by-task, attached here (A measured result ("gain on multi-step coding tasks yet give little on reasoning benchmarks") that limits the scaffold lever improve-scaffold-before-weights prefers; it decides no choice itself.)

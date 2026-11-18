@@ -15,3 +15,4 @@ Build synthetic eval inputs over dimensions chosen to target failures, not by as
 
 ## History
 - 2026-11-17 f-b130: created (verifier b130, log 17941): the log's store_gap said no idea covers building synthetic eval inputs, so the outcome is new; two-step-synthetic-inputs moved here from error-analysis-before-evaluators
+- 2026-11-18 c: generated-instances-stay-distinct demoted to technique generated-instances-stay-distinct, attached here ('keep each new instance from copying the seed... and the other instances' is a specific check on how synthetic eval inputs are built, a choice decided by 'Build synthetic eval inputs over dimensions chosen to target failures'.)

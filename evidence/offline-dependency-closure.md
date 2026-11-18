@@ -2,7 +2,7 @@
 name: Bake only the dependency closure and cut every registry
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Bake only the third-party dependency closure into the image and cut all package registries; refuse to launch when a sandbox policy is missing; mask test files with chmod 000 and strip inline tests.
 

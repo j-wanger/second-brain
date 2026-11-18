@@ -13,15 +13,10 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - approximate-toward-the-cheap-error
 - behaviour-coverage-against-intent
 - bind-check-to-hash
-- brief-generators-by-fault-family
 - check-new-tests-for-flakiness
 - check-properties-over-the-trace
 - checker-sees-intent-not-code
-- checker-states-input-domain
 - completeness-query-before-work
-- confidence-from-outcome-records
-- correctness-before-style-in-review
-- critique-before-agreeing
 - flaky-results-mislead-agents
 - gather-facts-blind-to-the-goal
 - generated-test-oracles-fail-last
@@ -31,9 +26,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - green-steps-or-the-agent-cheats
 - grow-the-harness-from-agent-asks
 - independent-verifier
-- judge-a-change-by-its-measured-effect
 - judge-criteria-over-judge-model
-- judge-grader-on-anchor-not-downstream
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - more-findings-dilute-each
@@ -52,11 +45,9 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - revise-self-tests-or-code
 - run-the-change-to-verify
 - scope-model-reviewer-to-narrow-checks
-- security-review-asks-for-proof-not-attack
 - self-correction-needs-external-signal
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
-- stub-only-what-the-agent-sandbox-lacks
 - union-of-checkers-catches-more
 
 ## Also relevant

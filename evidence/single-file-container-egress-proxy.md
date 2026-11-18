@@ -2,7 +2,7 @@
 name: Run each eval task in a fresh container holding only the needed file
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Run each eval question in a fresh container whose workspace holds only the needed file, with egress limited to the model endpoint through a proxy on the docker bridge, a fresh key per run, and turn and time caps.
 

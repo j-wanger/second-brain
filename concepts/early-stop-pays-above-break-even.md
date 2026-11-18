@@ -2,7 +2,7 @@
 name: An early-stop monitor pays only above its break-even
 aliases: [stop-monitor break-even]
 kind: tradeoff
-parent: gate-only-when-checks-pay
+parent: deterministic-baseline-first
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

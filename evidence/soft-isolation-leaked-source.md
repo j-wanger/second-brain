@@ -2,7 +2,7 @@
 name: Asking agents not to read present source code did not hide it
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 The library source stayed in the workspace with only a prompt asking the agent not to read it first, and agents reached .orig backup files in 8% of runs.
 

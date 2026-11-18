@@ -2,7 +2,7 @@
 name: Training cut compaction summaries missing state or next action
 kind: finding
 attached_to:
-  - {to: compaction-carries-the-next-action, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 After training, compaction summaries missing state fell from 3.1% to 0.2%, and those missing the next action from 8.2% to 2.2%.
 

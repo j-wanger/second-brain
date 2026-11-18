@@ -2,7 +2,7 @@
 name: Run the paired sign test as a betting martingale
 kind: technique
 attached_to:
-  - {to: sequential-test-trades-samples, as: technique}
+  - {to: stop-repeats-on-the-decision, as: technique}
 ---
 For an anytime-valid paired comparison, keep wealth K_t = prod(1 + lambda (x_i - 1/2)), with x_i = 1 for a variant win on a discordant item and each bet set from past data only; reject when K_t >= 1/alpha.
 

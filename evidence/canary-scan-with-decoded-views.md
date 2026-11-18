@@ -2,7 +2,7 @@
 name: Scan transcripts for planted canaries in several decoded views
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Plant canary strings in hidden tests and mutants, then scan the agent's session transcript in plain, URL, JSON-escaped and base64 views; a hit is direct contamination evidence.
 

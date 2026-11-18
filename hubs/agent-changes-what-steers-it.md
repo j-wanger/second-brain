@@ -9,7 +9,6 @@ When an agent can change state that later steers it (memory, files, its own sche
 ## Ideas
 - agent-writable-state-is-attack-surface
 - edit-upstream-text-only-at-exact-anchors
-- gate-consolidation-on-replayed-tasks
 - gates-erode-redundant-safeguards
 - hacks-spread-between-agents
 - record-actor-of-every-action

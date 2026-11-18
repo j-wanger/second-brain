@@ -2,7 +2,7 @@
 name: Purge later commits from a task's cloned repository
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 After cloning a task repository and checking out the task commit, remove the remote, remote refs, tags and leftover branches, expire the reflog and prune, so later commits are gone from the object database, not merely unreferenced.
 

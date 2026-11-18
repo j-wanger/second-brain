@@ -8,7 +8,7 @@ hubs:
   - {hub: context-budget, role: primary}
   - {hub: wasted-model-calls, role: also}
 relations:
-  - {to: compaction-carries-the-next-action, type: overlaps, why: "shared: a shortened context is judged by the next action it supports; differs: that one says what a compaction summary must hold, this one is a step-level sameness check for any neutral change"}
+  - {to: persist-state-before-context-loss, type: overlaps, why: "shared: a shortened context is judged by the next action it supports; differs: that one says what a compaction summary must hold, this one is a step-level sameness check for any neutral change"}
 ---
 Judge a change meant to leave behaviour alone, such as compressed tool output or a trimmed document, by whether the agent's next action under it matches its action under the original. It is cheap but measures sameness, not quality.
 

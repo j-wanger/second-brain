@@ -2,7 +2,7 @@
 name: Review a patch with staged explanations and fixed deductions
 kind: technique
 attached_to:
-  - {to: correctness-before-style-in-review, as: technique}
+  - {to: scope-model-reviewer-to-narrow-checks, as: technique}
 ---
 Have a model explain the issue, code, patch and new issues before an integer score: 0 for the wrong function, minus 2 for new issues, minus 1 per contradiction with the code. Score correctness only, not style.
 

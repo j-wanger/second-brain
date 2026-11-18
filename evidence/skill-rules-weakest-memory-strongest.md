@@ -2,7 +2,7 @@
 name: Rules from skills were followed least, rules from memory files most
 kind: finding
 attached_to:
-  - {to: rule-channel-changes-compliance, as: evidence+}
+  - {to: content-keeps-its-trust-tier, as: evidence+}
 ---
 In a benchmark of coding agents obeying rules spread across system prompt, instruction files, skills, memory and tool schemas, compliance varied by the rule's source: skill rules were weakest and memory rules strongest.
 

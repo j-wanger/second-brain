@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: shortened-context-keeps-next-action, type: overlaps, why: "shared: a shortened context is judged by the next action it supports; differs: this one says what a compaction summary must hold, that one is a step-level sameness check for any neutral change"}
   - {to: share-full-traces-between-agents, type: overlaps, why: "shared: a summary keeps the content while losing what drives the next step; differs: that one is a blocker's force across agents, this one is working progress within one run"}
+status: dropped
+demoted_to: compaction-carries-the-next-action
 ---
 Applied to a compaction summary: keeping the relevant facts is not keeping the working progress. It must carry the decision made and the next action, or an agent holding the right file and code can still fail to finish.
 
@@ -39,3 +41,4 @@ Applied to a compaction summary: keeping the relevant facts is not keeping the w
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-18 b141: refined with the ACON repo study; statement unchanged
 - 2026-11-18 c: check-compaction-summary-for-gaps demoted to technique check-compaction-summary-for-gaps, attached here (It is a specific procedure ('a reader without the history asks what the summary misses') for ensuring what compaction-carries-the-next-action requires a summary to hold ('the decision made and the next action'); one source.)
+- 2026-11-18 c: demoted to technique compaction-carries-the-next-action on persist-state-before-context-loss: 'Applied to a compaction summary': says the saved state 'must carry the decision made and the next action', a narrower content condition on the parent's 'writes what it must keep to durable storage' before compaction.

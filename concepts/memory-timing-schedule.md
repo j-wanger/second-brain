@@ -90,3 +90,4 @@ Memory can act never, once at task start, on a trigger, on the agent's request, 
 - 2026-11-18 f-b153: verifier b153 (log 20440): the keyword-triggered guidance files are what the technique inject-guidance-on-prompt-keywords states; sani903__InteractiveSWEAgents line moved there as a Sources line; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged
+- 2026-11-18 c: give-small-lesson-set-whole-at-start demoted to technique give-small-lesson-set-whole-at-start, attached here (Fails (4): 'load it whole at task start rather than retrieving top matches each turn' picks one schedule ('once at task start') from the choice memory-timing-schedule decides.)

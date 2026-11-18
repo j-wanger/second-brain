@@ -3,7 +3,7 @@ name: Stopping runs early saved more tokens than steps
 status: dropped
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 Halting eval runs once the outcome was predictable cut 26.0% of steps but 32.7% of input tokens on SWE-bench Verified, with 1.1 pp resolve-rate deviation; the cut falls on the long late tail where each step costs most.
 

@@ -2,7 +2,7 @@
 name: Removing a short QA project document sharply cut bugs found
 kind: finding
 attached_to:
-  - {to: tester-gets-app-description, as: evidence+}
+  - {to: diff-only-review-misses-outside-knowledge, as: evidence+}
 ---
 Removing the QA-oriented project document (features, key state variables, interaction surface) from a web-app testing agent's input dropped bug recall and precision by more than five run-to-run standard deviations.
 

@@ -2,7 +2,7 @@
 name: Delete patch backups and hint comments from the agent's workspace
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Before the run, delete files that leak the answer from the agent's workspace, such as patch backups (.orig, .rej) holding the pre-bug source, and hint-bearing comments and docstrings in existing tests matched by a keyword regex.
 

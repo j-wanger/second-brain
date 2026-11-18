@@ -2,7 +2,7 @@
 name: "Scan generated outputs for hidden oracle values before scoring"
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Before scoring, scan the artifacts a system generated for the hidden oracle's values, so a leaked label is caught as a tripwire rather than counted as a correct answer.
 

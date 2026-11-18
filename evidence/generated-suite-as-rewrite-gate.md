@@ -2,7 +2,7 @@
 name: A small generated suite caught more behaviour changes than repo tests, with some false alarms
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
   - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 On 470 rewrites of eight agent modules, a small mutation-strong generated suite rejected 59.9% of behaviour-changing rewrites against 25.3% for the repo's tests, but falsely rejected 4.0% (10 of 253) of behaviour-preserving ones; repo tests rejected none.

@@ -2,7 +2,7 @@
 name: Detect test-double commits from identifiers added and not deleted
 kind: technique
 attached_to:
-  - {to: agents-add-more-test-doubles, as: technique}
+  - {to: passing-code-still-erodes, as: technique}
 ---
 Count a test commit as adding a double when its added lines carry an identifier containing dummy, stub, spy, mock, fake or monkeypatch that is absent from its deleted lines; 94% precision on 100 hand checks.
 

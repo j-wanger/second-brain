@@ -2,7 +2,7 @@
 name: A gated self-edit loop gained on a small fixed set
 kind: finding
 attached_to:
-  - {to: gate-consolidation-on-replayed-tasks, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
 ---
 A loop keeping an agent's own tool edits only when tests passed and the benchmark did not regress accepted 4 of 15; resolution rose 12% to 60%, generation 28% to 80%, on a fixed 10-instance set, possibly overfit.
 

@@ -3,7 +3,7 @@ name: Accepting every edit beat a strict gate on the strongest target
 kind: finding
 attached_to:
   - {to: regularize-search-moves, as: evidence-}
-  - {to: gate-consolidation-on-replayed-tasks, as: evidence-}
+  - {to: select-changes-with-the-deployed-agent, as: evidence-}
 ---
 In a 499-run descriptive sweep, accepting every skill edit beat the fully gated baseline for the strongest target in 3 of 3 and 3 of 4 comparisons, but won only 1 of 4 for a weak target.
 

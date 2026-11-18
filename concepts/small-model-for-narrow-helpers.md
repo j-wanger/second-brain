@@ -50,3 +50,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-17 b134: refined with the agentsview repo study; statement unchanged
 - 2026-11-18 f-b133: jeduden__mdsmith line removed (verifier b133, log 18368): the source sizes the main implementing agent per task by declared difficulty, which is choosing compute per task, not sizing narrow helpers per role; not moved to match-compute-to-difficulty, which is at its body cap
 - 2026-11-18 b152: trained-small-flagger-beat-prompted-base (evidence+ and evidence-) attached from the Governance-Agents repo study; statement unchanged
+- 2026-11-18 c: cheapen-mechanics-not-judgment demoted to technique cheapen-mechanics-not-judgment, attached here ("Applied to cutting cost: move to a cheaper model only mechanical decisions" is the criterion for carrying out small-model-for-narrow-helpers's "Size models per role"; the per-role sizing choice is decided by the parent.)

@@ -2,7 +2,7 @@
 name: Remove gold test files from the analyser's workspace copy
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Give the step that analyses past runs a workspace copy with the files holding the gold test patch removed, so it cannot read the answers.
 

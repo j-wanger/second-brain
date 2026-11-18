@@ -2,7 +2,7 @@
 name: Rule violations did not rise with turn number in one replay
 kind: finding
 attached_to:
-  - {to: measure-rule-compliance-per-turn, as: evidence-}
+  - {to: score-each-demand, as: evidence-}
 ---
 Replaying one author's coding-agent sessions, flagged rule violations stayed about 2.5% across turns in one repo and fell from 5.8% early to 1.3% late in the other, where large new-file writes came early.
 

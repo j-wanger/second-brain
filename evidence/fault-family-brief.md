@@ -2,7 +2,7 @@
 name: Give the generator a short brief per fault family
 kind: technique
 attached_to:
-  - {to: brief-generators-by-fault-family, as: technique}
+  - {to: checker-sees-intent-not-code, as: technique}
 ---
 Write a short brief for a test or input generator: for each fault family, why it survives the current checks and what input kills it, plus the hard rule that the correct implementation must still pass.
 

@@ -2,7 +2,7 @@
 name: Code health split outcomes first but classified them poorly
 kind: finding
 attached_to:
-  - {to: healthy-code-breaks-less, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 In decision trees over code health, perplexity and size, health was the root split in all five (near 8.3 to 9.2), but AUC was only 0.54 to 0.57; the odds ratio for passing was 1.2 to 1.4 per standard deviation.
 

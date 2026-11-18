@@ -123,7 +123,7 @@ for k, d in FT.items():
         if g.get('status') == 'met' and check_kind(g.get('check')) != 'code': warn(f, f'{c}: met, but the check is not code ("{g.get("check")}"): a claim, not a verification')
         if g.get('status') != 'met' and not any(l.startswith(f'- {c}:') for l in d.lines('Gaps')): err(f, f'{c} is {g.get("status")} but has no line under ## Gaps')
     if fm.get('status') == 'built':
-        repo = os.path.expanduser(PJ.get(fm.get('project')).fm.get('repo', '')) if fm.get('project') in PJ else ''
+        repo = os.path.expanduser(PJ.get(fm.get('project')).fm.get('repo') or '') if fm.get('project') in PJ else ''
         for path in fm.get('implemented_in') or []:
             if repo and not os.path.exists(os.path.join(repo, path)): err(f, f'implemented_in path {path} does not exist in {repo}')
 for p, c, _ in applies():

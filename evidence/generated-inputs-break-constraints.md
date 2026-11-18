@@ -3,7 +3,7 @@ name: "Two in five model-written test inputs broke the input constraints"
 kind: finding
 attached_to:
   - {to: measure-checker-on-a-panel, as: evidence+}
-  - {to: checker-states-input-domain, as: evidence+}
+  - {to: checker-sees-intent-not-code, as: evidence+}
 ---
 In a pilot, 40.10% of LLM-written test inputs broke the program's stated input constraints, so such tests would fail correct programs.
 

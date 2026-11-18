@@ -4,7 +4,7 @@ aliases: [e-values, anytime-valid test, Ville's inequality]
 kind: technique
 attached_to:
   - {to: many-comparisons-inflate-the-best, as: technique}
-  - {to: sequential-test-trades-samples, as: technique}
+  - {to: stop-repeats-on-the-decision, as: technique}
 ---
 Start wealth at 1 and multiply it per observation by a payoff whose expected value under the null is at most 1; reject the first time wealth reaches 1/alpha. The test stays valid when checked after every observation.
 

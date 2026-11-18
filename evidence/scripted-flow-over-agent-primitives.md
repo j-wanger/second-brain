@@ -3,7 +3,7 @@ status: dropped
 name: One scripted session exercises every agent permission and protocol primitive
 kind: technique
 attached_to:
-  - {to: guard-survives-runtime-change, as: technique}
+  - {to: check-a-setting-by-its-effect, as: technique}
 ---
 Run one linear 24-step session against a fixture project that exercises each primitive an agent offers, such as reject, allow once, allow always, web search and parallel subagents, so different agent runtimes can be compared step by step.
 

@@ -14,9 +14,7 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - agent-reads-with-askers-access
 - authorize-tool-calls-as-a-set
 - block-only-high-risk-actions
-- bound-guard-cost-on-hostile-input
 - bound-helper-process-footprint
-- cancel-token-does-not-bound-work
 - check-a-setting-by-its-effect
 - check-agent-config-in-code
 - consent-names-the-dangerous-step
@@ -24,16 +22,12 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - fixed-boundary-over-approvals
 - govern-agent-config-like-ci
 - guard-fails-closed
-- guard-survives-runtime-change
 - guard-the-boundary-out-of-reach
 - judgment-only-narrows-the-guard
 - least-privilege-covers-use
 - limits-outside-the-agent
 - promote-actions-the-harness-must-see
 - restraint-needs-a-missing-permission
-- rule-channel-changes-compliance
-- run-each-runtime-through-one-scripted-session
-- self-granted-gate-exceptions-pile-up
 - working-time-limit-needs-clock-limit
 
 ## Also relevant

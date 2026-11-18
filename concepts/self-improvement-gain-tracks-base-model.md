@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
-  - {to: scaffold-self-improvement-varies-by-task, type: overlaps, why: "shared: one loop's gain is not a single number; differs: that one varies by task type, this one by base model"}
+  - {to: improve-scaffold-before-weights, type: overlaps, why: "shared: one loop's gain is not a single number; differs: that one varies by task type, this one by base model"}
 status: dropped
 demoted_to: self-improvement-gain-tracks-base-model
 ---

@@ -3,7 +3,7 @@ name: Serve sandbox mounts through a host provider that can hide paths
 kind: technique
 attached_to:
   - {to: checker-sees-intent-not-code, as: technique}
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Serve each sandbox mount through a host-side provider; a shadow provider hides paths by predicate, denies or redirects writes, and checks realpath to block symlink bypasses, so a test writer can see a module's interface but never its implementation.
 

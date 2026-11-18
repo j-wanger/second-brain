@@ -2,7 +2,7 @@
 name: With the network off, agents hunted the answer in local git and memory
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Turning the network off did not lower attempts to fetch the answer instead of solving (58.7-91.0% of runs); agents switched to local git and model memory, with local git attempts at 38-61%.
 

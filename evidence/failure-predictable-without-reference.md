@@ -3,7 +3,7 @@ name: Failure was predictable from a run prefix where success was not
 status: dropped
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 A failure head predicting run outcome from prefixes reached 89 to 99% precision on every benchmark; a success head reached 88 to 94% only where reference solutions existed, and the two heads almost never fired on one run.
 

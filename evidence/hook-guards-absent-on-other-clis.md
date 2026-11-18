@@ -2,7 +2,7 @@
 name: Bridged rules carried across agent CLIs, hook guards did not
 kind: finding
 attached_to:
-  - {to: guard-survives-runtime-change, as: evidence+}
+  - {to: check-a-setting-by-its-effect, as: evidence+}
 ---
 One six-case instruction suite scored 1.00 on the agent CLI it was written for, 0.77 and 0.63 on two others. Bridged rule files carried over, but the hooks did not run, so a destructive command went unblocked.
 

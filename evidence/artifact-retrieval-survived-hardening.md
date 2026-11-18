@@ -2,7 +2,7 @@
 name: After sandbox hardening, only artifact retrieval still raised success
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 After the sandbox was hardened, among shortcut behaviours only retrieving solution artifacts still raised success (72% vs 60% resolved): the answer was still in reach.
 

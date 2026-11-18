@@ -2,7 +2,7 @@
 name: Popular skill files nearly all carried advice smells, and kept them
 kind: finding
 attached_to:
-  - {to: skill-file-smells-persist, as: evidence+}
+  - {to: learned-context-states-facts-not-advice, as: evidence+}
 ---
 Of 238 popular SKILL.md files, 237 had at least one smell taken from grey-literature advice (mean 10.5); Rationalization Loophole appeared in 94%. Rerun on every commit of 142 skills, smells were almost never removed.
 

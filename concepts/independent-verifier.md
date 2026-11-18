@@ -343,3 +343,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21505): sources/repos/veriker__relyable.md bound line removed: the Exp 2 limit is already in gated-skill-admission-held's statement, now attached as evidence-; one result is stored once; statement unchanged
 - 2026-11-18 f-b136: Implementations line from the DriftBench repo study (verifier b136, log 18699): cross-family judge routing with an override, moved from refuse-self-judge-before-spend
+- 2026-11-18 c: count-only-held-work demoted to technique count-only-held-work, attached here ('Count a change only once an evaluator the agents cannot edit judges it correct' carries out 'Whoever judges whether work is right... should not be the one who made it' for progress metrics, adding an audit window.)

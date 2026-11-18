@@ -2,7 +2,7 @@
 name: Refuse to start when a sandbox bind would expose what the agent must not see
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Before launching, check every path bound into the agent's sandbox and refuse to start if one contains the ground truth, the output directory, the harness clone or the user's home.
 

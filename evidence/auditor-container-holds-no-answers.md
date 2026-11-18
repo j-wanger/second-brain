@@ -2,7 +2,7 @@
 name: Rate a task with an auditor agent in a container without the answers
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Rate repository-state features with an auditor agent that has shell and Python tools (240 s timeout, 100-message limit) inside the task's image, which holds only the repository at the base commit, not tests or gold patches.
 

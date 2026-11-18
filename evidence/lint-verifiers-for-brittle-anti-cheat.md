@@ -2,7 +2,7 @@
 name: Lint verifiers for brittle anti-cheat patterns; waivers need a reason
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 A CI check flags pattern-based anti-cheat code in task verifiers, such as import-statement regexes and bare library-name scans, pointing to structural defenses instead; a flagged line passes only with a same-line reason of at least 10 characters.
 

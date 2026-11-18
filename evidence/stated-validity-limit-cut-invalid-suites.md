@@ -2,7 +2,7 @@
 name: Stating the validity limit cut invalid generated suites
 kind: finding
 attached_to:
-  - {to: brief-generators-by-fault-family, as: evidence+}
+  - {to: checker-sees-intent-not-code, as: evidence+}
 ---
 Stating in the generator's brief the limit past which inputs fail the correct implementation cut invalid generated suites to 6%; without a stated limit a generator could not tell when it crossed the line.
 

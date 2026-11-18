@@ -24,3 +24,4 @@ A reviewer given only a change's diff misses defects whose needed knowledge lies
 - 2026-11-17 b89: second Implementations line from the vibe-kanban repo note
 - 2026-11-17 b94: refined with SWE-PRBench; diff-only-beat-more-review-context attached as evidence-; statement reworded so it no longer settles that added context helps
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
+- 2026-11-18 c: tester-gets-app-description demoted to technique tester-gets-app-description, attached here (diff-only-review-misses-outside-knowledge decides that a checking agent gets "the intent and interface", not only the artifact; this applies it to a testing agent ("a short description of its features, key state and interaction surface, not only access to the running application").)

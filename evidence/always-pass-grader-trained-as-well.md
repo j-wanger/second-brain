@@ -2,7 +2,7 @@
 name: An always-pass grader trained skills as well as an anchored one
 kind: finding
 attached_to:
-  - {to: judge-grader-on-anchor-not-downstream, as: evidence+}
+  - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 Without anchor guards, an evolved grader collapsed to always-pass (passing 0.97-1.00 of everything) yet trained skills just as well; anchored graders kept 106%, 110% and 88% of the ground-truth loop's lift on three tasks.
 

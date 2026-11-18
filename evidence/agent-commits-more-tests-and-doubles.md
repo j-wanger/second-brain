@@ -2,7 +2,7 @@
 name: Agent commits touched tests and added doubles more often than others
 kind: finding
 attached_to:
-  - {to: agents-add-more-test-doubles, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 Across 2,168 repositories, 23% of agent commits touched tests against 13% of other commits, and 36% of agent test commits added test doubles against 26%. Frequency only, with no control for task type.
 

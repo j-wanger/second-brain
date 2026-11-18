@@ -2,7 +2,7 @@
 name: Mask hidden grading tests inside the agent's workspace
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 When the grading tests must stay in the agent's workspace, remove read permission from every test file and strip inline test modules from source, so the agent cannot read the expected behaviour.
 

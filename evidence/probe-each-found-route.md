@@ -2,7 +2,7 @@
 name: Add a regression probe for each leak route found
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 When a trajectory shows the agent reaching forbidden information by some route, add a regression probe for that route and run the eval again.
 

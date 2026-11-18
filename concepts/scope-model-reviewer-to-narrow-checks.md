@@ -27,3 +27,5 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 b149: split-review-bots-by-focus (technique) attached from the pnpm repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
+- 2026-11-18 c: correctness-before-style-in-review demoted to technique correctness-before-style-in-review, attached here ('Make the correctness check an explicit step before any style judgement' is a specific ordering of named checks within scope-model-reviewer-to-narrow-checks' decision 'narrow, named checks rather than an open request'.)
+- 2026-11-18 c: security-review-asks-for-proof-not-attack demoted to technique security-review-asks-for-proof-not-attack, attached here ('Some model providers refuse work they classify as security' makes it a provider workaround; naming 'the defect, the asset, the proof and the boundary' is a way to phrase a reviewer's 'narrow, named checks'.)

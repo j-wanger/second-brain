@@ -2,7 +2,7 @@
 name: Drop every agent command to an unprivileged user at one chokepoint
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
   - {to: guard-fails-closed, as: technique}
 ---
 A tool server running as root drops every agent-facing command to an unprivileged user at one chokepoint, so it cannot read grading data; if the target user is unset it raises rather than run as root; harness variables are scrubbed.

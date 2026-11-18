@@ -3,7 +3,7 @@ name: Replaying agent checks on buggy code cost 3.3% of wall time
 status: dropped
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 Replaying a repair agent's checks on the buggy code cost a median 11 seconds per rollout, 3.3% of wall time.
 

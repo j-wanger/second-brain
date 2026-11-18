@@ -2,7 +2,7 @@
 name: Past two visible cases, more did not help
 kind: finding
 attached_to:
-  - {to: few-visible-examples-for-builders, as: evidence+}
+  - {to: self-correction-needs-external-signal, as: evidence+}
 ---
 Going from 0 to 2 visible dev cases added about 30 points; four cases added nothing on one task and dropped another from 33.5 to 15.2. Three runs per cell, large spread.
 

@@ -2,7 +2,7 @@
 name: A hook that starts an interpreter on every call costs tens of milliseconds
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 Per shell call, a pure-bash hook prefilter took 11.2 ms against 35.6 ms for the full Python path (n=100), and a hook spawning python3 unconditionally cost about 65 ms, which got a secret-scan hook removed.
 

@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: measure-checker-on-a-panel, type: borrows_from, why: "whether a cheap check is worth running depends on how well it separates correct from wrong work, which that idea measures"}
   - {to: match-compute-to-difficulty, type: overlaps, why: "shared: no single way of spending checks or compute wins everywhere; differs: that one picks by task difficulty, this one by verifier cost and critic informativeness"}
+status: dropped
+demoted_to: gate-only-when-checks-pay
 ---
 Applied to gating an expensive check with cheaper ones: it pays only when the expensive check costs much relative to the reward and the cheap checks separate correct from wrong work. Otherwise verify everything, or keep one strong gate.
 
@@ -43,3 +45,4 @@ Applied to gating an expensive check with cheaper ones: it pays only when the ex
 - 2026-11-17 f-b118: TeSearch repo line removed (verifier b118: the arxiv 2610.15964 note line already records the same gate); statement unchanged
 - 2026-11-18 b143: refined with the bugbug repo study; statement unchanged
 - 2026-11-18 c: merged in early-stop-pays-above-break-even (Same break-even rule: "pays only when the execution it avoids exceeds the monitor's own cost plus the successes it wrongly kills" is gate-only-when-checks-pay's "pays only when the expensive check costs much ... and the cheap checks separate correct from wrong work", with a run monitor as the cheap check.)
+- 2026-11-18 c: demoted to technique gate-only-when-checks-pay on deterministic-baseline-first: "Applied to gating an expensive check with cheaper ones: it pays only when ..." adds a condition to deterministic-baseline-first's "cheap code checks gate the paid model step", which decides the cascade; this bounds when to carry it out.

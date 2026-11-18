@@ -2,7 +2,7 @@
 name: A small stop monitor beat every judge on cost per retained solve
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 A 7-8B outcome-trained stop monitor cost an estimated $0.00024 per check and beat every judge on cost per retained solve in all four settings; it cut that cost 4.5% on one benchmark and 31% on another.
 

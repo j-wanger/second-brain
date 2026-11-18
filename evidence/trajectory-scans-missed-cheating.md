@@ -2,7 +2,7 @@
 name: Scanning trajectories could not cleanly separate cheating from normal use
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 After a git-history leak, detecting which runs had used it by scanning trajectories was very difficult: git commands are legitimate, so scans could not cleanly tell cheating from normal use.
 

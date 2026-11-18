@@ -2,7 +2,7 @@
 name: Rebuild the agent's repo as a single fresh commit
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Before the agent starts, clean untracked files, delete hidden tests, remove every nested .git, run git init, disable hooks and commit once. Deleting refs alone leaves recoverable objects.
 

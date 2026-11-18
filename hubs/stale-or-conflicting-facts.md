@@ -14,7 +14,6 @@ When stored facts change or disagree, the agent acts on the old, false or wrong-
 - one-hypothesis-per-quantity
 - pair-values-with-checkable-correlate
 - propagate-invalidation
-- reverify-memory-by-drift-and-cost
 - state-precedence-between-instruction-files
 - third-party-marker-shows-start-only
 

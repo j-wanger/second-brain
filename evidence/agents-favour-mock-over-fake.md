@@ -2,7 +2,7 @@
 name: Agents named their doubles mock far more than fake or dummy
 kind: finding
 attached_to:
-  - {to: agents-add-more-test-doubles, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 Agents used "mock" in 95% of repositories with agent mock commits; they used "fake" in 32% and "dummy" in 19%, against 57% and 40% for other commits.
 

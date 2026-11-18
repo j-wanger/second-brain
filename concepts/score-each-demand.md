@@ -65,3 +65,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 f-b99: rebuild-conversation-by-prefix-dedup attached (verifier b99, log 14378); statement unchanged
 - 2026-11-17 b127: correctness-only-score-gamed (evidence+) attached from the GEPA repo study; statement unchanged
+- 2026-11-18 c: measure-rule-compliance-per-turn demoted to technique measure-rule-compliance-per-turn, attached here ('Score each rule at each turn' adds a per-turn setting to 'Score each demand as checked in the output, not only whether the task passed'.)

@@ -2,7 +2,7 @@
 name: Agent PRs rarely weakened checks, merged or closed
 kind: finding
 attached_to:
-  - {to: agents-skip-test-cleanup, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 In 98 held-out merged PRs touching tests, blind labels found unexplained check weakening in 0/42 agent PRs and 3/56 human ones, and rewritten expectations in 4/42 and 10/56. Closed unmerged agent PRs showed 2/62.
 

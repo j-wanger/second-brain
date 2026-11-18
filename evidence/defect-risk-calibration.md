@@ -2,7 +2,7 @@
 name: Calibrating defect scores to observed risk cut calibration error
 kind: finding
 attached_to:
-  - {to: confidence-from-outcome-records, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 Mapping process-defect scores to a risk calibrated on human-labelled cases cut expected calibration error from 0.227 to 0.138.
 

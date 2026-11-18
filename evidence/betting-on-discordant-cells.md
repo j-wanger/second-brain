@@ -2,7 +2,7 @@
 name: Bet on each discordant item to compare two variants sequentially
 kind: technique
 attached_to:
-  - {to: sequential-test-trades-samples, as: technique}
+  - {to: stop-repeats-on-the-decision, as: technique}
 ---
 For each discordant item, multiply wealth by (1 + lambda) on a variant win and (1 - lambda) on a loss, lambda fixed in advance. Promote when wealth reaches 1/alpha; drop when the mirror bet on the champion does.
 

@@ -2,7 +2,7 @@
 name: A short first-person handoff prompt preserved the most repairs
 kind: finding
 attached_to:
-  - {to: compaction-carries-the-next-action, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 With the summarizer fixed, the compaction prompt alone moved summary-only passes from 16/22 to 19/22; a short first-person handoff note ("so you can seamlessly continue") preserved the most repairs.
 

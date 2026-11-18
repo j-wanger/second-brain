@@ -9,8 +9,6 @@ When everything the agent might need competes for a fixed context window, loadin
 ## Ideas
 - assemble-one-shot-prompt-by-part
 - bound-durable-records
-- calibrate-token-estimates-on-gated-content
-- compaction-carries-the-next-action
 - dont-prescribe-the-investigation
 - extension-placement-sets-its-reach
 - generation-unit-size-matters

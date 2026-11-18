@@ -2,7 +2,7 @@
 name: Three Terminal-Bench 1.x tasks copied the answer into the agent's image
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 A static scan of all 241 Terminal-Bench 1.x tasks took 0.18 seconds; 3 failed because COPY . /app with no .dockerignore put the reference solution and hidden tests in the agent's image, confirmed by building. No exploitation was shown.
 

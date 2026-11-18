@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "one enforced boundary instead of rules the actor can route around"}
   - {to: close-easier-paths-to-the-goal, type: overlaps, why: "shared: an agent reaches the goal by a route the eval did not intend; differs: this one bounds information reach, that one any easier route"}
+status: dropped
+demoted_to: bound-eval-sandbox-by-information
 ---
 Applied to the eval environment: decide what information the question permits and enforce that at one boundary, such as the workspace. An agent searches its whole environment, so a list of denied commands always lags its routes to the answer.
 
@@ -157,3 +159,4 @@ Applied to the eval environment: decide what information the question permits an
 - 2026-11-18 f-b154: Implementations line from the SWE Atlas repo study, moved from phase-scoped-network (verifier b154, log 20476); statement unchanged
 - 2026-11-18 b159: refined with the invoices-api experiment repo; statement unchanged
 - 2026-11-18 f-b164: Implementations line from the HarnessTester artifact repo, split out of the dropped bug-hunter-sees-only-target-revision (verifier b164, log 21763); statement unchanged
+- 2026-11-18 c: demoted to technique bound-eval-sandbox-by-information on freeze-memory-before-scoring: 'Applied to the eval environment: ... enforce that at one boundary' is how to carry out 'any helper... must see no more than the agent may... Otherwise test information leaks in'; the parent decides what the agent may see.

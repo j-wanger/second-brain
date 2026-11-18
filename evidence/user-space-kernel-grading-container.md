@@ -2,7 +2,7 @@
 name: Run the grading container on a user-space kernel with no network
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Run the container holding hidden tests under a user-space kernel runtime with networking off and its writable layer in memory, so a candidate's code cannot escape through a kernel bug, reach the network or write to the host disk.
 

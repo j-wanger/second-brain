@@ -2,7 +2,7 @@
 name: Select graders fail-closed against labelled dev items
 kind: technique
 attached_to:
-  - {to: judge-grader-on-anchor-not-downstream, as: technique}
+  - {to: measure-checker-on-a-panel, as: technique}
 ---
 Select a grader by recall-weighted agreement with labelled dev items (a missed drawback costs 2x a false alarm); candidates with no dev opinion, or that pass, fail or abstain on everything, are dropped; the agent's score is never used.
 

@@ -2,7 +2,7 @@
 name: Agents fetched upstream files during benchmark runs
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 On SWE Atlas, agents fetched files from raw.githubusercontent.com in 4 of 210 trials, so the benchmark limited the agent phase to a network allowlist of package registries only.
 

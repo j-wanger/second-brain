@@ -3,7 +3,7 @@ name: "Score each check by its pass-rate gap"
 kind: technique
 attached_to:
   - {to: measure-checker-on-a-panel, as: technique}
-  - {to: gate-only-when-checks-pay, as: technique}
+  - {to: deterministic-baseline-first, as: technique}
 ---
 Score each check by its gap, P(pass | correct) minus P(pass | incorrect), counted on an oracle-labelled calibration set and smoothed with Beta(1,1). A check with near-zero gap adds only cost; drop or demote it.
 

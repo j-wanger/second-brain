@@ -2,7 +2,7 @@
 name: An ablation's deleted context file stayed readable in git
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 In a context-file ablation, the no-file arm deleted AGENTS.md from the working tree but left it in git HEAD in 113 of 113 runs, so the agent could see the deletion and read the file through git.
 

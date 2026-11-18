@@ -3,7 +3,7 @@ name: Accepted harness edits often gained without fixing what they targeted
 kind: finding
 attached_to:
   - {to: ablation-ladder, as: evidence+}
-  - {to: judge-a-change-by-its-measured-effect, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 In one harness search, eleven of 40 accepted edits repaired none of their planned target tasks while gaining on other tasks; four more of 75 acceptances in later loops did the same.
 

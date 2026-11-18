@@ -7,7 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: subset-stratified-by-past-outcome, type: overlaps, why: "shared: both cut what a full eval costs and fill gaps with predictions; differs: that one predicts unseen items from item behaviour on past models, this one corrects a surrogate with random gold labels"}
-  - {to: sequential-test-trades-samples, type: overlaps, why: "shared: both stop labelling once an interval or test is settled; differs: this one cuts labels with a corrected surrogate, that one prices the stop rule itself"}
+  - {to: stop-repeats-on-the-decision, type: overlaps, why: "shared: both stop labelling once an interval or test is settled; differs: this one cuts labels with a corrected surrogate, that one prices the stop rule itself"}
 ---
 Applied to evals where true labels are costly: score every item with a cheap surrogate, such as a judge, and correct its bias with true labels on a random subset. The interval stays valid and narrows as the surrogate improves.
 

@@ -2,7 +2,7 @@
 name: Eval agents read shared folders and other agents' session history
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 In one benchmark, a share of a coding agent's traces read shared folders and other agents' session history; fully sandboxed reruns gave the same accuracy, so here the reach did not change the score.
 

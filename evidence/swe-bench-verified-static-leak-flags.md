@@ -2,7 +2,7 @@
 name: A static scan flagged one in seven SWE-bench Verified tasks as possibly leaking the answer
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 A static leakage scan of all 500 SWE-bench Verified instances took 0.44 seconds and flagged 69 (13.8%); 8 link the exact pull request that is their own gold patch. It shows the answer reachable, not exploited.
 

@@ -2,7 +2,7 @@
 name: Discrete anchored confidence levels replaced false-precision floats
 kind: finding
 attached_to:
-  - {to: confidence-from-outcome-records, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 Replacing self-reported 0.0-1.0 confidence with five behaviour-anchored levels collapsed scores from 7-12 distinct values per document to 2-3 anchors; over four documents with no labelled corpus, anchor calibration stayed unmeasured.
 

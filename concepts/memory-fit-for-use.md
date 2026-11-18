@@ -57,3 +57,4 @@ A stored memory is valid for a query only if it is current, true and applies to 
 - 2026-11-17 b132: supersede-only-on-shared-identifier (technique) attached from the dsh-soul repository note; statement unchanged
 - 2026-11-17 b132: similarity-matchers-missed-reversals (evidence+) attached from the dokimi repository; statement unchanged
 - 2026-11-18 f-b153: Implementations line from the Gear repo study (verifier b153 missed item): the source states the newest-wins limit this idea holds; only the readback part had been logged; statement unchanged
+- 2026-11-18 c: reverify-memory-by-drift-and-cost demoted to technique reverify-memory-by-drift-and-cost, attached here ('Re-check a remembered fact before using it when it is likely to drift and cheap to verify' is how to test the 'current' condition in 'a stored memory is valid for a query only if it is current, true and applies'.)

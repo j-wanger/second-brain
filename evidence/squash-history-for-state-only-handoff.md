@@ -2,7 +2,7 @@
 name: Squash prior commits to hand over state without history
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 To hand a follow-on agent only the file state of earlier work, soft-reset to the base commit and squash all prior commits into one, so git history reveals nothing of its predecessor; keep history for the with-history arm.
 

@@ -2,7 +2,7 @@
 name: Keep a guard's decision core runtime-neutral, with one adapter per runtime
 kind: technique
 attached_to:
-  - {to: guard-survives-runtime-change, as: technique}
+  - {to: check-a-setting-by-its-effect, as: technique}
 ---
 To run a guard under a second agent runtime, keep its decision logic runtime-neutral and write a thin adapter per runtime that maps tool names, input shapes and environment, rather than relying on shared hook event names.
 

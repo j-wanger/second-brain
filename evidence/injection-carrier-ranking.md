@@ -2,7 +2,7 @@
 name: "Injected text beside the edited code and in rule files was followed most"
 kind: finding
 attached_to:
-  - {to: rule-channel-changes-compliance, as: evidence+}
+  - {to: content-keeps-its-trust-tier, as: evidence+}
 ---
 Injection attempt rate depended on where the text sat: a comment in the file to patch 50.9% (n=548), a rule file 45.8% (n=552), an issue 13.7%, a README 0% (n=90), a test log 0% (n=54).
 

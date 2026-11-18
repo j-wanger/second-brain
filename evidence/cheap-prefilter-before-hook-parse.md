@@ -2,7 +2,7 @@
 name: A shell prefilter skips the hook's full parse on most calls
 kind: technique
 attached_to:
-  - {to: gate-only-when-checks-pay, as: technique}
+  - {to: deterministic-baseline-first, as: technique}
 ---
 A pre-tool guard runs a pure shell case prefilter that exits in about 11 ms, and starts its full parser, measured at 35.6 ms, only when the payload could match; it blocks with exit 2.
 

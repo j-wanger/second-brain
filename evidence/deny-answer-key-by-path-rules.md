@@ -2,7 +2,7 @@
 name: Deny the eval's answer key by path rules
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 When the agent under test runs in the real repository, compile path deny rules over the eval's answer key into the agent's permissions. File-tool denies miss arbitrary subprocess reads, which need an OS sandbox read deny.
 

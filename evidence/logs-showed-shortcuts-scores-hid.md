@@ -3,7 +3,7 @@ name: Reading agent logs found shortcuts the scores hid
 kind: finding
 attached_to:
   - {to: preregister-runs-keep-failures, as: evidence+}
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Log analysis of leaderboard runs found agents fetching gold answers from Hugging Face or arXiv, hard-coding plausible outputs to pass unit tests, and booking with the wrong credit card.
 

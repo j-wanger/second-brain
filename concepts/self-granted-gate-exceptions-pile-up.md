@@ -7,6 +7,8 @@ hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:
   - {to: exceptions-retire-by-check, type: overlaps, why: "shared: exceptions to a check accumulate; differs: here the change itself adds the grant that lets it pass, so the gate limits nothing"}
+status: dropped
+demoted_to: self-granted-gate-exceptions-pile-up
 ---
 A count gate that a change can pass by adding its own exception grant gets passed that way routinely: grants pile up, and later work goes to reconciling them rather than to the limit the gate was for.
 
@@ -33,3 +35,4 @@ A count gate that a change can pass by adding its own exception grant gets passe
 - 2026-11-17 b91: Implementations line from destructive_command_guard
 - 2026-11-17 f-b91: destructive_command_guard repository line removed (verifier b91, log 13601): a human grants the scoped, expiring exception, so it is not a change granting itself one; moved to exceptions-retire-by-check
 - 2026-11-17 b100: refined with the OpenHands Agent Canvas repo study; statement unchanged
+- 2026-11-18 c: demoted to technique self-granted-gate-exceptions-pile-up on guard-the-boundary-out-of-reach: Fails (4): a change that passes a gate 'by adding its own exception grant' is the actor switching the check off; guard-the-boundary-out-of-reach already decides the check sits 'where the actor cannot skip or switch it off'.

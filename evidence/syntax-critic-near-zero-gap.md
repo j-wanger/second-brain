@@ -2,7 +2,7 @@
 name: "A syntax check barely separated correct from wrong patches"
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
   - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 On function-level coding tasks, a syntax critic had a pass-rate gap near zero between correct and incorrect candidates, while public tests had a large gap.

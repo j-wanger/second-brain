@@ -3,7 +3,7 @@ name: Remove an ablated element from history too, then probe for it
 kind: technique
 attached_to:
   - {to: ablation-ladder, as: technique}
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 When an arm ablates a context element, remove it from version-control history as well as the working tree, or never commit it, and probe after the run that the agent could not find it.
 

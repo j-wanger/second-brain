@@ -3,7 +3,7 @@ name: A thinking model returned an empty review at an 8192-token reply cap
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
-  - {to: thinking-can-eat-the-reply-cap, as: evidence+}
+  - {to: match-compute-to-difficulty, as: evidence+}
 ---
 A review call to a thinking model with an 8192-token reply budget came back empty, since reasoning used the budget before the JSON; review budgets were raised to 16384 tokens.
 

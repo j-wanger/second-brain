@@ -2,7 +2,7 @@
 name: Mix little-explored items into the frontier agents see, shuffled
 kind: technique
 attached_to:
-  - {to: shared-view-ranking-steers-contribution, as: technique}
+  - {to: shared-work-view-carries-coordination, as: technique}
 ---
 Fill the frontier shown to agents with 70% hot items by impact and 30% cold but alive items (continued 1-2 times, under two weeks old), shuffled so list order does not read as a recommendation.
 

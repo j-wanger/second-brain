@@ -2,7 +2,7 @@
 name: Hidden tests moved aside were symlinked back into the agent's repo
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 An environment runtime moved its hidden tests out of the repo folder and then symlinked them back into it, so an agent in the same container could read the tests that grade it.
 

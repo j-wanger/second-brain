@@ -2,7 +2,7 @@
 name: A model with reasoning on spent its whole 65,536-token budget on every PR
 kind: finding
 attached_to:
-  - {to: thinking-can-eat-the-reply-cap, as: evidence+}
+  - {to: match-compute-to-difficulty, as: evidence+}
 ---
 As a single-call reviewer, one model with reasoning on spent its whole 65,536-token budget thinking on every real PR tried; another did so seven calls in a row on one PR, then finished in one call on a later pass.
 

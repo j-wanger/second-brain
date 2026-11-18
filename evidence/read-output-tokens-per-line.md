@@ -2,7 +2,7 @@
 name: Whole-file read output ran about 13.5 tokens per line
 kind: finding
 attached_to:
-  - {to: calibrate-token-estimates-on-gated-content, as: evidence+}
+  - {to: one-fullness-measure-for-context-actions, as: evidence+}
 ---
 Across 739 whole-file reads in 149 transcripts, read output with line-number prefixes ran a median 13.5 tokens per line, so a 4,000-token threshold is about 300 lines; a chars/4 estimate gave 12.2 tokens per line.
 

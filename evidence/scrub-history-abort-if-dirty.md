@@ -2,7 +2,7 @@
 name: Scrub the answer from git history before each cell, abort if dirty
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Before each cell, remove the fix commits from git history, prune unreachable objects and check the object set; a dirty scrub aborts the cell before the agent runs.
 

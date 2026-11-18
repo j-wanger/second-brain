@@ -4,7 +4,7 @@ kind: technique
 attached_to:
   - {to: independent-verifier, as: technique}
   - {to: measure-checker-on-a-panel, as: technique}
-  - {to: checker-states-input-domain, as: technique}
+  - {to: checker-sees-intent-not-code, as: technique}
 ---
 Ask for input strategies that are sound, producing only inputs the code expects, before complete; 90% complete is enough.
 

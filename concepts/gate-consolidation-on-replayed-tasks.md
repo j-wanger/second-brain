@@ -10,6 +10,8 @@ hubs:
 relations:
   - {to: regularize-search-moves, type: overlaps, why: "shared: accept a text change only past a validation check; differs: that one regulates a harness search, this one the offline pass that rewrites standing memory"}
   - {to: induce-routines-from-successes, type: overlaps, why: "shared: organized lessons are tested against the raw runs before use; differs: that one distills successful runs into routines, this one gates an offline rewrite of standing memory on replayed tasks"}
+status: dropped
+demoted_to: gate-consolidation-on-replayed-tasks
 ---
 Applied to consolidation: an offline pass that rewrites memory or skills does not show the rewrite helps. Replay held-out tasks under old and new text and stage only changes that score better.
 
@@ -22,3 +24,4 @@ Applied to consolidation: an offline pass that rewrites memory or skills does no
 - 2026-11-18 b144: refined with the skill-diet repo; statement unchanged
 - 2026-11-18 f-b141: verifier b141 (log 19197): 'the gate guards weak targets most' removed, since a single-seed stress case and a confounded sweep dispute it; overlaps relation to induce-routines-from-successes added
 - 2026-11-18 f-b148: gated-self-edit-loop-gained-on-fixed-set (evidence+) attached from the TDAD repo study (verifier b148 missed item); statement unchanged
+- 2026-11-18 c: demoted to technique gate-consolidation-on-replayed-tasks on select-changes-with-the-deployed-agent: 'Replay held-out tasks under old and new text and stage only changes that score better' carries out 'Confirm changes by that agent's own runs' for memory rewrites; its parent capture-now-organize-later does not decide acceptance, but select-changes does.

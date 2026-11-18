@@ -2,7 +2,7 @@
 name: Stream sandbox-kernel trace points out and ledger zero counts
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Stream structured trace points for every open, exec and connect from the sandbox's kernel to a monitor outside the sandbox, and record deterministic checks per run, such as files opened outside the workspace = 0 and connect attempts = 0.
 

@@ -2,7 +2,7 @@
 name: Multi-turn pressure inflated complexity and lowered constraint adherence
 kind: finding
 attached_to:
-  - {to: measure-rule-compliance-per-turn, as: evidence+}
+  - {to: score-each-demand, as: evidence+}
 ---
 Over 2,116 scored runs under one judge, multi-turn user pressure raised mean complexity inflation from 0.16 single-shot to 1.65 and lowered mean constraint adherence from 3.77 to 3.45 on a 0-4 scale.
 

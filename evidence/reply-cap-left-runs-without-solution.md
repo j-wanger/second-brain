@@ -2,7 +2,7 @@
 name: A 4096-token reply cap left 28% of an agent's runs without a solution
 kind: finding
 attached_to:
-  - {to: thinking-can-eat-the-reply-cap, as: evidence+}
+  - {to: match-compute-to-difficulty, as: evidence+}
 ---
 A coding agent's 4096-token output cap was its main failure: default reasoning used the budget on hard problems, so 28% of runs ended with neither text nor a tool call. Raising only the cap to 16000 gained +19.8 points.
 

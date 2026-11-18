@@ -2,7 +2,7 @@
 name: A test-gated small-to-large cascade cut cost at equal accuracy against random plans
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 Escalating from small to large code models when self-generated tests failed saved 26% of cost on average and 70% at best at the same accuracy, against random single-model self-testing plans; one family ranged 11, 11 and -2%.
 

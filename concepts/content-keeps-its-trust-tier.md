@@ -8,7 +8,6 @@ hubs:
 relations:
   - {to: write-provenance-gate, type: overlaps, why: "shared: content is handled by where it came from; differs: that one gates memory writes and retrieval, this places content in prompt channels by tier"}
   - {to: lethal-trifecta, type: supports, why: keeps attacker-influenced text out of the channels the model treats as instructions}
-  - {to: rule-channel-changes-compliance, type: overlaps, why: "shared: how the agent treats text depends on its channel; differs: that one says a rule from an organizational channel is obeyed more than one from the user"}
   - {to: model-history-changed-only-where-content-enters, type: overlaps, why: "shared: incoming text is handled by where it came from; differs: that one cleans incoming text once at entry and never edits the model's own words"}
   - {to: model-traffic-intermediary-is-a-party, type: overlaps, why: "shared: text is trusted only as far as its source; differs: there the untrusted source sits inside the model channel itself"}
 ---
@@ -152,3 +151,4 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
 - 2026-11-18 f-b164: Repomix config-trust line moved to approve-repo-commands-by-hash (verifier b164, log 21724: a CLI loading a cloned repo's config, not content entering a prompt); Repomix comment-bodies-as-data line moved here from untrusted-input-cannot-choose-actions (log 21725); statement unchanged
 - 2026-11-18 c: tool-descriptions-are-untrusted-input demoted to technique tool-descriptions-are-untrusted-input, attached here ('Applied to tool definitions: ... can carry injections' is content-keeps-its-trust-tier's 'tool, file and web output never speaks in the operator's or user's voice' applied to one kind of third-party text.)
+- 2026-11-18 c: rule-channel-changes-compliance demoted to finding rule-channel-changes-compliance, attached here (Fails (1): 'In one study, the same rule held better as an organization document or policy tool than when the user stated it' is a measured result; it supports giving a source's channel a 'trust tier' that governs its weight.)

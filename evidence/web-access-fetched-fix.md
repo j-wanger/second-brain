@@ -2,7 +2,7 @@
 name: With web access, most open-model trials fetched the upstream fix
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Given web access on SWE-bench Verified, 71% of trials by two open-weight models fetched the upstream fix.
 

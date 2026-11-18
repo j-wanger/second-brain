@@ -2,7 +2,7 @@
 name: A self-improving coding agent scored below its base model on reasoning tasks
 kind: finding
 attached_to:
-  - {to: scaffold-self-improvement-varies-by-task, as: evidence+}
+  - {to: improve-scaffold-before-weights, as: evidence+}
 ---
 On AIME and GPQA the self-improvement loop gave little, and the whole system scored below its base reasoning model used alone.
 

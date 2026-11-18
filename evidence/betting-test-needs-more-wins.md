@@ -2,8 +2,8 @@
 name: An anytime-valid betting test needs more straight wins than a sign test
 kind: finding
 attached_to:
-  - {to: sequential-test-trades-samples, as: evidence+}
-  - {to: sequential-test-trades-samples, as: evidence-}
+  - {to: stop-repeats-on-the-decision, as: evidence+}
+  - {to: stop-repeats-on-the-decision, as: evidence-}
 ---
 At alpha 0.05, a betting test with lambda 0.5 needs 8 straight discordant wins (1.5^8 = 25.6 past 20), against 5 of 5 for an exact one-sided sign test; lambda 1 needs 5 but dies on one loss.
 

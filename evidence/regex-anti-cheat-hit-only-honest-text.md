@@ -2,7 +2,7 @@
 name: A regex anti-cheat scan of agent code hit only honest text
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
   - {to: checks-judged-by-action, as: evidence+}
 ---
 In one logged benchmark run, a regex scan of the agent's code for cheating matched only legitimate documentation URLs and project-name mentions, never a cheat attempt; it was replaced by capability-level defenses such as pinned hashes and binary scans.

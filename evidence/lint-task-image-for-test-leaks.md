@@ -2,7 +2,7 @@
 name: Lint each task's image for leaked tests or solution
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Before a task is admitted, deterministic checks require a canary string, a Dockerfile that never references tests or solution, and no privileged containers; the harness flags any COPY or ADD of tests or solution into the agent image.
 

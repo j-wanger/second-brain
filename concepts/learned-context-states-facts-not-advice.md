@@ -6,7 +6,6 @@ parent: null
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:
-  - {to: skill-file-smells-persist, type: overlaps, why: "shared: advice written into agent-facing files misleads and stays; differs: this sets what learned context may admit at all"}
 ---
 Admit to learned context only claims that can be judged against the environment, not advice on how a model should behave. Agents act on every sentence they read, hedges included: "do not assume X" reads as a ban on X.
 
@@ -19,3 +18,4 @@ Admit to learned context only claims that can be judged against the environment,
 - 2026-11-17 b96: created from the Hermit repo; lint-out-done-advice held the technique, but no idea stated the admission rule
 - 2026-11-17 f-b96: verifier b96 (log 14041 and missed items): the one-hypothesis-per-quantity clause moved to the new idea one-hypothesis-per-quantity, and the compression-bias half moved to append-only-memory; neither illustrates this idea; statement unchanged
 - 2026-11-17 b111: refined with the ai-memory repo study; statement unchanged
+- 2026-11-18 c: skill-file-smells-persist demoted to finding skill-file-smells-persist, attached here (An observed result (smells are "common" and "later revisions almost never remove them") supporting learned-context-states-facts-not-advice, which bars "advice on how a model should behave" from agent-read files.)

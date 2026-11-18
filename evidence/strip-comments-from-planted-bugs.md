@@ -2,7 +2,7 @@
 name: Strip comments from generated bugs before anyone sees them
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Remove comments from every model-generated mutant before it reaches a judge, grader or agent: generated mutants often carry a comment that states the bug, which leaks the answer.
 

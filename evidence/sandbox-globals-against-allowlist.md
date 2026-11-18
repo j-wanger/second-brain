@@ -2,7 +2,7 @@
 name: "Test a sandbox's globals against a reviewed allowlist"
 kind: technique
 attached_to:
-  - {to: guard-survives-runtime-change, as: technique}
+  - {to: check-a-setting-by-its-effect, as: technique}
 ---
 Remove dynamic-code globals such as eval, Function and fetch, and seal the constructor slots on function prototypes; a test checks the remaining globals against a reviewed allowlist, so a runtime upgrade that adds one fails the build.
 

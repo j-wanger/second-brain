@@ -2,7 +2,7 @@
 name: A sequential test ran longer with no effect and saved samples with a strong one
 kind: finding
 attached_to:
-  - {to: sequential-test-trades-samples, as: evidence+}
+  - {to: stop-repeats-on-the-decision, as: evidence+}
 ---
 Under no effect the 2 sqrt(N) sequential test ran longer than a fixed-N test; with a true effect twice the design lift it saved 25 to 53% of samples.
 

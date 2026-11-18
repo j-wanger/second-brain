@@ -2,7 +2,7 @@
 name: A test-line ratchet's exception grants piled up within weeks
 kind: finding
 attached_to:
-  - {to: self-granted-gate-exceptions-pile-up, as: evidence+}
+  - {to: guard-the-boundary-out-of-reach, as: evidence+}
 ---
 A ratchet failing changes that grow test lines unless they add a per-change grant drew 1,045 grants totalling 114,335 lines (median 54) in about ten days; seven of the baseline file's ten commits in five days reconciled test-line debt.
 

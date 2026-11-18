@@ -2,7 +2,7 @@
 name: Run the repair agent in a detached clone and import only a clean commit
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Run the agent that edits the candidate in a temporary clone with the remote removed and no eval repo beside it; fetch back only a clean, committed result and fast-forward it with an expected old value.
 

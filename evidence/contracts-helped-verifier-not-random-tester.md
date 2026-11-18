@@ -2,8 +2,8 @@
 name: "Contracts helped a symbolic verifier find real bugs, not a random tester"
 kind: finding
 attached_to:
-  - {to: checker-states-input-domain, as: evidence+}
-  - {to: checker-states-input-domain, as: evidence-}
+  - {to: checker-sees-intent-not-code, as: evidence+}
+  - {to: checker-sees-intent-not-code, as: evidence-}
 ---
 On 31 real bugs, a symbolic verifier with contracts found 14 against 3-5 with postconditions only; a random/search tester gained nothing (7-8 against 6-9), spending its budget satisfying preconditions.
 

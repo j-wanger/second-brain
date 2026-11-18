@@ -7,8 +7,7 @@ hubs:
   - {hub: missing-information, role: primary}
   - {hub: agent-oversteps-its-limits, role: also}
 relations:
-  - {to: compaction-carries-the-next-action, type: overlaps, why: "shared: a summary keeps the content while losing what drives the next step; differs: that one is working progress within one run, this one a blocker's force across agents"}
-  - {to: persist-state-before-context-loss, type: overlaps, why: "shared: a rewrite of context drops what later steps must keep; differs: that one is about compaction in one agent, this one about a blocker's force across agents"}
+  - {to: persist-state-before-context-loss, type: overlaps, why: "shared: a summary keeps the content while losing what drives the next step; differs: that one is working progress within one run, this one a blocker's force across agents"}
   - {to: enforce-advice-at-action-points, type: supports, why: "a check at the moment of action contained what the eroded handoff let through"}
 status: dropped
 demoted_to: handoff-keeps-words-loses-force

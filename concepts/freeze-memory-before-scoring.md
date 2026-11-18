@@ -98,3 +98,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-18 b155: whitelist-feedback-projection (technique) attached from the RSIHub repo study; statement unchanged
 - 2026-11-18 f-b158: repair-hint-from-own-findings-only (technique) also attached (verifier b158, log 20958); statement unchanged
 - 2026-11-18 f-b159: refined with the agents-never-forget repo study (verifier b159, log 21210): moved from the technique memory-scoped-per-repo-and-cut, whose fresh-instance, time-cut and gold-patch rules the source does not state; statement unchanged
+- 2026-11-18 c: bound-eval-sandbox-by-information demoted to technique bound-eval-sandbox-by-information, attached here ('Applied to the eval environment: ... enforce that at one boundary' is how to carry out 'any helper... must see no more than the agent may... Otherwise test information leaks in'; the parent decides what the agent may see.)

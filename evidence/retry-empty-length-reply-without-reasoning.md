@@ -2,7 +2,7 @@
 name: Retry an empty length-capped reply once with reasoning off
 kind: technique
 attached_to:
-  - {to: thinking-can-eat-the-reply-cap, as: technique}
+  - {to: match-compute-to-difficulty, as: technique}
 ---
 Treat an empty reply with finish reason length from a reasoning model as a failure: log it and retry once with reasoning off, within the batch's send budget, and give reasoning its own cap on top of the answer's.
 

@@ -7,7 +7,7 @@ hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
   - {to: passing-code-still-erodes, type: supports, why: "eroded structure that a pass rate hides still costs later agent work"}
-  - {to: healthy-code-breaks-less, type: overlaps, why: "shared: the structure of the code an agent works in moves the agent's results; differs: here the tokens a pass spends, there how often an edit breaks the code"}
+  - {to: passing-code-still-erodes, type: overlaps, why: "shared: the structure of the code an agent works in moves the agent's results; differs: here the tokens a pass spends, there how often an edit breaks the code"}
 status: dropped
 demoted_to: code-structure-sets-agent-cost
 ---

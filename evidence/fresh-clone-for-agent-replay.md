@@ -2,7 +2,7 @@
 name: Replay old work in a fresh clone, not a worktree
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 When an agent replays old work, give it a fresh clone at the old base with only that ref. Git worktrees share one object store, so the agent could read the branch holding the later fix.
 

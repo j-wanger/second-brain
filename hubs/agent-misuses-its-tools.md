@@ -12,7 +12,6 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 - keep-own-reasoning-in-turn-history
 - remove-false-cue-before-adding-instruction
 - represent-prompt-data-for-the-model
-- return-what-the-agent-would-forget
 - see-the-set-before-a-sweeping-action
 - tool-exposure-timing
 - tool-interface-is-context

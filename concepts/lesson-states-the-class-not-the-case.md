@@ -48,3 +48,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
 - 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged
+- 2026-11-18 c: rule-scope-names-where-not-to-fire demoted to technique rule-scope-names-where-not-to-fire, attached here ("Applied to a learned rule's scope": stating "where it must not fire" refines how the class in lesson-states-the-class-not-the-case is written.)

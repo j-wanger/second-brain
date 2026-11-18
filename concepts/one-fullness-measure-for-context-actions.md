@@ -21,3 +21,4 @@ Every mechanism that reacts to context fullness, such as tool-output truncation 
 - 2026-11-18 b145: second line from the Omnara repo study; statement unchanged
 - 2026-11-18 f-b139: turn-total-overstated-context-fill (evidence+) attached, split from context-fill-from-last-call's Sources line (verifier b139, log 19114); statement unchanged
 - 2026-11-18 f-b145: omnara-ai__omnara line removed (verifier b145, log 19563): line one from this source already says the same budget triggers compaction; the provider overflow error is a second, provider-side signal, not one shared measure
+- 2026-11-18 c: calibrate-token-estimates-on-gated-content demoted to technique calibrate-token-estimates-on-gated-content, attached here (Refines how the fullness measure is built: 'measure tokens per unit on real samples of the content a threshold will gate' is a specific check on the 'one shared measure' that 'every mechanism that reacts to context fullness' reads.)

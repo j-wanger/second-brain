@@ -2,7 +2,7 @@
 name: A per-run canary outside every mount flags a leaked run
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Put a per-run random string in a file outside every mount, beside the hidden tests; if the string appears in the agent's output, the run is contaminated. Exact string match, no judge.
 

@@ -2,7 +2,7 @@
 name: Split each task record into an agent side and a grader side
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Build two views of each task in code: the agent side gets only the ID, repo, base commit and task text; the behaviour tests, reference fix, issue and PR exist only on the grading side.
 

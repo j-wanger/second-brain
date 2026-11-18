@@ -2,7 +2,7 @@
 name: Agent refactorings left design smell counts unchanged
 kind: finding
 attached_to:
-  - {to: judge-a-change-by-its-measured-effect, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 Across agent refactoring commits, design smell counts changed by a median 0.00 (effect size about -0.03); medium-level changes cut the refactored class's lines by a median -15.25, counted only on classes present before and after.
 

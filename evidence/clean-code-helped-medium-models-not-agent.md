@@ -3,7 +3,7 @@ name: Clean code cut refactoring breaks for medium models but not for an agentic
 kind: finding
 attached_to:
   - {to: match-compute-to-difficulty, as: evidence+}
-  - {to: healthy-code-breaks-less, as: evidence+}
+  - {to: passing-code-still-erodes, as: evidence+}
 ---
 In a cited study, clean code (CodeHealth 9 or above) cut refactoring break rates by 15-30% for medium LLMs, while agentic Claude Code showed no significant difference.
 

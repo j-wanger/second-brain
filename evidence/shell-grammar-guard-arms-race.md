@@ -2,7 +2,7 @@
 name: A guard that parses shell kept finding new wrong inputs
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 A guard that parsed shell commands with a 1,689-line grammar met 14 to 24 new wrong inputs in each cross-model review round, and its strict mode credited under 1% of honest test runs.
 

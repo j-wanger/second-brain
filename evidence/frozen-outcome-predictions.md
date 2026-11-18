@@ -2,7 +2,7 @@
 name: Freeze per-episode outcome predictions before a candidate runs
 kind: technique
 attached_to:
-  - {to: judge-a-change-by-its-measured-effect, as: technique}
+  - {to: grade-by-world-evidence, as: technique}
 ---
 Before a candidate runs, a separate analyst reads its proposal, code diff and a seeded sample of 8 failed and 4 successful parent episodes and predicts each outcome; frozen predictions are scored by weighted Brier against a parent-persistence baseline.
 

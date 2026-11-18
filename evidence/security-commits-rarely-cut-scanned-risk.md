@@ -2,7 +2,7 @@
 name: Security-motivated skill commits rarely lowered scanned risk
 kind: finding
 attached_to:
-  - {to: judge-a-change-by-its-measured-effect, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 Of 876 security-motivated skill commits, scanners saw fewer high risks after only 15.2% (Cisco) and 10.8% (Snyk), and more after 12.5% and 7.3%.
 

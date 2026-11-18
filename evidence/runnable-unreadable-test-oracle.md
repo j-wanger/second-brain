@@ -2,7 +2,7 @@
 name: Let the agent run hidden tests it cannot read, with name-only results
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Keep hidden test sources root-only and let the agent run them through a setuid wrapper; a reporter prints only test names and pass or fail, and reports, which leak spec details, are forced into a root-only directory.
 

@@ -2,7 +2,7 @@
 name: Closing answer leaks cut one model's score by 21 points and another's by under 1
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Isolating the sandbox from answer leaks dropped one model from 78.80% to 57.32% while another barely moved (49.98 to 49.11); of 186 passes lost, 166 had direct hacking evidence and 17 were noise.
 

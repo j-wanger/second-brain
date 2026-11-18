@@ -6,7 +6,7 @@ parent: check-the-scoring-instrument
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: thinking-can-eat-the-reply-cap, type: overlaps, why: "shared: billed reasoning tokens and returned text can diverge; differs: that idea is about the reply losing its budget, this about analysing the returned reasoning"}
+  - {to: match-compute-to-difficulty, type: overlaps, why: "shared: billed reasoning tokens and returned text can diverge; differs: that idea is about the reply losing its budget, this about analysing the returned reasoning"}
 status: dropped
 demoted_to: returned-reasoning-may-not-be-the-chain
 ---

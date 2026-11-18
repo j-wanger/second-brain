@@ -7,6 +7,8 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: refine-to-green-overfits, type: contrasts, why: "visible cases a builder loops on are what it overfits, yet with none at all it scores far lower; the count is a setting to measure, not to maximize"}
+status: dropped
+demoted_to: few-visible-examples-for-builders
 ---
 In one study (three runs per cell, large spread), a builder agent scored far higher with two visible example cases than none; four were no better and one task fell.
 
@@ -18,3 +20,4 @@ In one study (three runs per cell, large spread), a builder agent scored far hig
 - 2026-11-16 f-fix-b55: statement hedged to the source's caveat, one study, three runs per cell with large spread (verifier fix-b55, log 8964)
 - 2026-11-17 b108: Implementations line from the AgentSWE repo
 - 2026-11-17 f-b108: AgentSWE repo line removed (verifier b108, log 15381): the repo passage neither varies nor argues the count of visible cases; it is the steer-on-visible, score-on-hidden design, now a Sources line on steer-on-visible-score-on-hidden; statement unchanged
+- 2026-11-18 c: demoted to finding few-visible-examples-for-builders on self-correction-needs-external-signal: 'In one study (three runs per cell)... two visible example cases than none' is a measured result; it supports 'the outside check... also picks what it learns from. Without one it gets worse'.

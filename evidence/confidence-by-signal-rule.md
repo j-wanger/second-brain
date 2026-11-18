@@ -2,7 +2,7 @@
 name: Assign confidence by a rule over signals, rechecked against outcomes
 kind: technique
 attached_to:
-  - {to: confidence-from-outcome-records, as: technique}
+  - {to: grade-by-world-evidence, as: technique}
 ---
 The model writes the answer; a separate rule assigns confidence. Start at the base rate, record each reply's observable signals and whether it was right, group by signals, and recheck the groups weekly with a calibration table.
 

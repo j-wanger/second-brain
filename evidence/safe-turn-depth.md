@@ -2,7 +2,7 @@
 name: Report the turn where each rule's compliance falls below half
 kind: technique
 attached_to:
-  - {to: measure-rule-compliance-per-turn, as: technique}
+  - {to: score-each-demand, as: technique}
 ---
 Per rule, report a safe turn depth: the turn at which compliance first drops below 50%, linearly interpolated between turns, with a bootstrap 95% interval from resampling trials.
 

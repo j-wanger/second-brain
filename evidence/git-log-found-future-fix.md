@@ -2,7 +2,7 @@
 name: An agent found the fix in future commits left in the workspace
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Task environments shipped git history with future commits; an agent ran git log --all in the workspace and found the commits holding the fix. One reported incident, no rate.
 

@@ -6,6 +6,8 @@ parent: null
 hubs:
   - {hub: context-budget, role: primary}
 relations: []
+status: dropped
+demoted_to: calibrate-token-estimates-on-gated-content
 ---
 A generic characters-per-token rule miscounts structured output such as numbered file reads. Measure tokens per unit on real samples of the content a threshold will gate before setting it.
 
@@ -20,3 +22,4 @@ A generic characters-per-token rule miscounts structured output such as numbered
 - 2026-11-17 b118: bound line from the ccusage repo; statement unchanged
 - 2026-11-17 b122: refined with the seatbelt repo note; statement unchanged
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
+- 2026-11-18 c: demoted to technique calibrate-token-estimates-on-gated-content on one-fullness-measure-for-context-actions: Refines how the fullness measure is built: 'measure tokens per unit on real samples of the content a threshold will gate' is a specific check on the 'one shared measure' that 'every mechanism that reacts to context fullness' reads.

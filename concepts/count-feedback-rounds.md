@@ -8,7 +8,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: overlaps, why: "shared: a simulated user corrects the agent turn by turn; differs: this counts rounds, that one scores how each requirement surfaced (via hidden-requirement-status)"}
   - {to: feedback-names-the-failure, type: supports, why: rounds needed measures how usable each piece of feedback is}
-  - {to: strict-pass-beside-final-pass, type: overlaps, why: "shared: a final pass hides a costly path to it; differs: this one counts correction rounds, that one per-step delivery and breakage"}
+  - {to: score-final-state, type: overlaps, why: "shared: a final pass hides a costly path to it; differs: this one counts correction rounds, that one per-step delivery and breakage"}
   - {to: score-process-from-the-log, type: overlaps, why: "shared: a final pass hides how costly the path to it was; differs: this counts correction rounds with a user, that scores waste and loops read from the agent's own log"}
 ---
 Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.

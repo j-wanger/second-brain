@@ -1,7 +1,7 @@
 ---
 type: project
 name: nana-pi
-repo: null
+repo: ~/nana-pi
 status: frozen
 ---
 Jake's shared toolkit for running coding agents on pi (aliases: nana pi, the toolkit, the seat): the seat (orchestrating session), builder and reviewer lanes, CI and land gates, setup and templates; frozen 2026-11-15 and separate from na-na.

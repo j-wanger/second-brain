@@ -2,7 +2,7 @@
 name: Without a validation gate, nightly skill learning collapsed
 kind: finding
 attached_to:
-  - {to: gate-consolidation-on-replayed-tasks, as: evidence+}
+  - {to: select-changes-with-the-deployed-agent, as: evidence+}
   - {to: regularize-search-moves, as: evidence+}
 ---
 With a weak target and single-sample reflection, nightly skill learning without a validation gate fell from 0.554 to 0.026 over 5 nights; with the gate every edit was rejected and the score held at 0.570.

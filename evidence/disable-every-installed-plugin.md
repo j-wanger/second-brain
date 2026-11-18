@@ -2,7 +2,7 @@
 name: Disable every installed plugin when building an eval workspace
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Keep eval sessions apart from the operator's own setup by listing every installed plugin when the workspace is built and disabling each one, since an absent entry means enabled and a hand-kept denylist goes stale.
 

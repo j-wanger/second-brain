@@ -2,7 +2,7 @@
 name: A good-taste reviewer persona approved simple-looking broken code
 kind: finding
 attached_to:
-  - {to: correctness-before-style-in-review, as: evidence+}
+  - {to: scope-model-reviewer-to-narrow-checks, as: evidence+}
 ---
 A model's analysis of a PR-review agent's traces found it approved clean or simple-looking PRs with functional bugs or incomplete fixes in 15% of traces, attributed to its good-taste persona. A model, not hand labelling, produced the frequency.
 

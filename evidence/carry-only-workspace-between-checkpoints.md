@@ -2,7 +2,7 @@
 name: Carry only the workspace between checkpoints
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 In an iterative benchmark, run each checkpoint in a fresh container and carry forward only the workspace, not the prior conversation, with the tests hidden, so the agent must read its own code.
 

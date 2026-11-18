@@ -2,7 +2,7 @@
 name: Count a merge as held only if no fix touches it within a window
 kind: technique
 attached_to:
-  - {to: count-only-held-work, as: technique}
+  - {to: independent-verifier, as: technique}
 ---
 Count a merged change as held only if no later fix touches its files within a fixed window, such as 7 days, and report the held share beside throughput.
 

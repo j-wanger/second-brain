@@ -2,7 +2,7 @@
 name: Compaction damage ranged from 5% to 64% across summarizers
 kind: finding
 attached_to:
-  - {to: compaction-carries-the-next-action, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 Across 14 summarizer backbones, stable compaction damage ranged from 5% to 64% of 22 repairs that full-history continuations solved.
 

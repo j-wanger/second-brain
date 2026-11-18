@@ -3,7 +3,7 @@ name: Test a mid-conversation turn with a bracketed state prefix
 status: dropped
 kind: technique
 attached_to:
-  - {to: measure-rule-compliance-per-turn, as: technique}
+  - {to: score-each-demand, as: technique}
 ---
 Evaluate a multi-turn skill single-shot: prepend a bracketed state prefix placing the skill mid-workflow and stating what the user already said, so one input exercises a clarifying turn, a correction or a resume.
 

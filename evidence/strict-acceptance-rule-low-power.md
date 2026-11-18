@@ -3,7 +3,7 @@ name: A strict acceptance rule held errors but missed most real gains at 50 case
 kind: finding
 attached_to:
   - {to: small-gaps-need-intervals, as: evidence+}
-  - {to: sequential-test-trades-samples, as: evidence+}
+  - {to: stop-repeats-on-the-decision, as: evidence+}
 ---
 In simulation, a sequential acceptance rule accepted no do-nothing change in 1,000 sequences, but with about 50 cases and 20 clean ones accepted a real gain in only 4 of 40 tries; about half with 200 cases.
 

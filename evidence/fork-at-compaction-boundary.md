@@ -2,7 +2,7 @@
 name: Fork a run at a compaction boundary into full history and summary only
 kind: technique
 attached_to:
-  - {to: compaction-carries-the-next-action, as: technique}
+  - {to: persist-state-before-context-loss, as: technique}
 ---
 Freeze a run's history and working-tree snapshot, then continue once with full history and once with only the summary, same step budget, judged by the repo's tests; label each cell preserved, damaged, rescued or unsolved.
 

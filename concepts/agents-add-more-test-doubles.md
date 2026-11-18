@@ -7,7 +7,9 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: passing-code-still-erodes, type: supports, why: "a test that mocks its collaborators can pass without exercising them, one way a pass rate can hide weak checking"}
-  - {to: agents-skip-test-cleanup, type: overlaps, why: "shared: agent changes add tests more often than other changes; differs: there the doubles inside new tests, here modifying and deleting existing tests"}
+  - {to: passing-code-still-erodes, type: overlaps, why: "shared: agent changes add tests more often than other changes; differs: there the doubles inside new tests, here modifying and deleting existing tests"}
+status: dropped
+demoted_to: agents-add-more-test-doubles
 ---
 Coding agents add tests, and test doubles in them, more often than other committers, mostly as generic mocks; within one repository the gap is small. Harm is unmeasured, so count doubles in agent tests rather than cut by density.
 
@@ -19,3 +21,4 @@ Coding agents add tests, and test doubles in them, more often than other committ
 - 2026-11-17 b79: created from the over-mocking study; no idea covered how often agents use test doubles
 - 2026-11-17 f-fix-b79: overlaps relation to the new agents-skip-test-cleanup; statement unchanged
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
+- 2026-11-18 c: demoted to finding agents-add-more-test-doubles on passing-code-still-erodes: 'add tests, and test doubles in them, more often... harm is unmeasured' is an observed rate, not a decision; it is one way 'agent code can pass its tests while' weak checking hides behind 'a pass rate'.

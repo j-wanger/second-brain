@@ -7,6 +7,8 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: checks-judged-by-action, type: borrows_from, why: "both rate a model output by its recorded outcomes rather than by what it says about itself"}
+status: dropped
+demoted_to: confidence-from-outcome-records
 ---
 Applied to confidence: a model's stated confidence is a plausible next token, not a measurement. Assign confidence by a rule over observable signals, checked against recorded outcomes, and never gate on the stated number.
 
@@ -24,3 +26,4 @@ Applied to confidence: a model's stated confidence is a plausible next token, no
 - 2026-11-17 f-b66: rumple bound replaced by the source's real counterpoint, small 3-5 level rubrics working for some, and the hosted-model caution kept as a plain line (verifier b66, log 10241); statement unchanged
 - 2026-11-17 b83: severity-judge-near-random (evidence+) attached from Greptile; statement unchanged
 - 2026-11-18 b149: post-run-confidence-over-full-trace (technique) attached from the HAL harness repo study; statement unchanged
+- 2026-11-18 c: demoted to technique confidence-from-outcome-records on grade-by-world-evidence: 'never gate on the stated number' and 'assign confidence by a rule over observable signals' carry out grade-by-world-evidence's decision that 'the agent's words are the maker's report' and count 'only as a last resort'.

@@ -2,7 +2,7 @@
 name: A fake-data script and a PR description leaked planted answers to a reviewer
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 In a planted-defect review experiment, the prompt-only reviewer read the planted problems from the fake-data script left in the repo, and one PR description stated the problem; both runs were discarded and re-run.
 

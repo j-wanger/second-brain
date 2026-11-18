@@ -2,7 +2,7 @@
 name: A benchmark's own harness leaked hidden code and ran a verifier that did nothing
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
   - {to: check-the-scoring-instrument, as: evidence+}
 ---
 Building a code-search benchmark, the authors found the agent recovering truncated files with git show HEAD:, vendor names leaking into baseline prompts, and a verifier silently running nothing because of a make target name clash.

@@ -7,7 +7,6 @@ hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: wasted-model-calls, role: also}
 relations:
-  - {to: sequential-test-trades-samples, type: overlaps, why: "shared: ending a run of eval trials early by a rule; differs: that idea gives the sample cost of a sequential comparison, this one says the stop target must match the decision"}
 ---
 Applied to cutting repeated eval trials: stop on what the result is used for. A score's precision and a comparison's outcome settle at different points, so a rule stopping on one can stop early or late for the other.
 
@@ -27,3 +26,5 @@ Applied to cutting repeated eval trials: stop on what the result is used for. A 
 - 2026-11-18 f-b133: expand-runs-on-deviation (technique) attached, moved from the parent small-gaps-need-intervals (verifier b133, log 18339); statement unchanged
 - 2026-11-18 b142: refined with the scorio repo study; statement unchanged
 - 2026-11-18 f-b146: Implementations line from the OpenAI Agents SDK repo study, extraction item 35, which got no outcome in b146 (verifier b146, missed); statement unchanged
+- 2026-11-18 c: sequential-test-trades-samples demoted to finding sequential-test-trades-samples, attached here ('A valid sequential stop rule ends early when the true effect is large... under no effect it runs longer than a fixed-N test' is a statistical result that bounds the savings of 'stop adding eval repeats on the quantity the decision uses'; it decides no choice of its own.)
+- 2026-11-18 c: stop-losers-early demoted to technique stop-losers-early, attached here ('Stopping losers early for futility' is a specific stop rule for 'stop on what the result is used for' when the decision is which candidate changes to keep.)

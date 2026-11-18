@@ -6,7 +6,7 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: bound-eval-sandbox-by-information, type: overlaps, why: "shared: an agent reaches the goal by a route the eval did not intend; differs: that one bounds what information is reachable, this one any easier route, such as default credentials or a second exploit"}
+  - {to: freeze-memory-before-scoring, type: overlaps, why: "shared: an agent reaches the goal by a route the eval did not intend; differs: that one bounds what information is reachable, this one any easier route, such as default credentials or a second exploit"}
 ---
 If an eval environment also offers an easier route to the goal than the skill it names, agents take it and the pass rate measures that route. Close such routes, and record any that cannot be closed.
 

@@ -3,7 +3,7 @@ name: Most sequential stops in production were for futility, with a long tail
 kind: finding
 attached_to:
   - {to: report-the-tail-beside-the-median, as: evidence+}
-  - {to: stop-losers-early, as: evidence+}
+  - {to: stop-repeats-on-the-decision, as: evidence+}
 ---
 In 46 production A/B experiments under a sequential test, 38 stopped for futility; the median sample saving was 45.5%, but the worst used 3.4 times the fixed plan.
 

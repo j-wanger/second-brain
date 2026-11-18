@@ -14,7 +14,6 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - credit-calls-not-episodes
 - fix-the-flaky-head
 - fork-state-per-stage
-- healthy-code-breaks-less
 - human-authors-agent-commits
 - judge-part-changes-by-whole-run
 - keep-a-reason-with-each-action

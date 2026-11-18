@@ -2,7 +2,7 @@
 name: Offline agents found their task's fix in git history
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 Offline agents ran git log --all and found their task's fix commit: about 10 trajectories saw the gold diff, across four model runs. A maintainer counted 5 of 10,000 recent trajectories using git log --all.
 

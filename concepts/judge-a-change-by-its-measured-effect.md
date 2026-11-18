@@ -7,6 +7,8 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: check-the-scoring-instrument, type: borrows_from, why: "an unchanged measure may mean the instrument cannot see the fix, not that the fix failed"}
+status: dropped
+demoted_to: judge-a-change-by-its-measured-effect
 ---
 Applied to changes made for a stated purpose, such as a security fix: count one as effective only when a measure shows the effect, and check first that the measure can see that kind of fix.
 
@@ -31,3 +33,4 @@ Applied to changes made for a stated purpose, such as a security fix: count one 
 - 2026-11-17 b95: refined, Implementations line from the dsh-harness-evolution repo study
 - 2026-11-17 b98: refined with a second LiveCodeBench repo study; statement unchanged
 - 2026-11-17 f-b95: frozen-outcome-predictions (technique) attached (verifier b95, log 13972); statement unchanged
+- 2026-11-18 c: demoted to technique judge-a-change-by-its-measured-effect on grade-by-world-evidence: 'count one as effective only when a measure shows the effect' applies grade-by-world-evidence's 'judge by resulting state first' to purposed changes; checking 'that the measure can see that kind of fix' is the extra condition it adds.

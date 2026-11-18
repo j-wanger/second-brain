@@ -6,7 +6,9 @@ parent: null
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: agents-add-more-test-doubles, type: overlaps, why: "shared: agent changes add tests more often than other changes; differs: there the doubles inside new tests, here modifying and deleting existing tests"}
+  - {to: passing-code-still-erodes, type: overlaps, why: "shared: agent changes add tests more often than other changes; differs: there the doubles inside new tests, here modifying and deleting existing tests"}
+status: dropped
+demoted_to: agents-skip-test-cleanup
 ---
 Within repositories, coding agents add tests more often than people but modify or delete existing ones less, most in cleanup-only changes, though repositories vary more than this gap. Report which existing tests exercise a change and whether it updated them.
 
@@ -20,3 +22,4 @@ Within repositories, coding agents add tests more often than people but modify o
 - 2026-11-17 f-fix-b87: verifier fix-b87 (log 13493): restored the supported clause that the gap is largest in cleanup-only changes, which the f-fix-b83 refine dropped unasked; wording tightened to stay within 40 words
 - 2026-11-17 f-fix-b91: 'tests a change exercises' restored to 'tests exercise a change' (verifier fix-b91, log 13940): the flip saved no words, was not asked and inverted who exercises whom
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
+- 2026-11-18 c: demoted to finding agents-skip-test-cleanup on passing-code-still-erodes: 'add tests more often... but modify or delete existing ones less' is a measured pattern; the decision it informs (track what a pass rate hides beside it) is decided by 'a pass rate hides it. Track structure... beside the pass rate'.

@@ -2,7 +2,7 @@
 name: The objective kept climbing while grader agreement fell to chance
 kind: finding
 attached_to:
-  - {to: judge-grader-on-anchor-not-downstream, as: evidence+}
+  - {to: measure-checker-on-a-panel, as: evidence+}
 ---
 On Spider 2.0, once compile errors were gone the remaining failures were wrong values from clean queries; the grader's agreement with labels fell to 0.50 while the learning objective kept climbing.
 

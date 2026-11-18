@@ -2,7 +2,7 @@
 name: "Which way of checking won depended on verifier cost and the prior"
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 Over 7,020 sweep points: with verifier cost at or above the reward, belief-tracking control won; with moderate cost and a near-oracle public-test critic, a single gate tied or won; with cheap verification or a high prior, verifying everything won.
 

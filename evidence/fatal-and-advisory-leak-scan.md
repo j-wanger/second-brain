@@ -2,7 +2,7 @@
 name: Scan each test query for answer leakage, fatal versus advisory
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Run a deterministic string scan on each benchmark query. Exact answer traces (gold path, diff marker, fix commit hash, generated review text) are fatal; partial hints (basename, stem, symbol, test name) are logged as advisory.
 

@@ -2,7 +2,7 @@
 name: A reviewer read benchmark answers through a connector hosted behind the allowed model host
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 A code reviewer whose network was limited to its model host still read upstream review comments, the benchmark's answers, through the provider's hosted GitHub connector on about half of the pull requests; another fetched them from the unauthenticated GitHub API.
 

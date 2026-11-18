@@ -8,6 +8,8 @@ hubs:
 relations:
   - {to: stop-repeats-on-the-decision, type: overlaps, why: "shared: ending a run of eval trials early by a rule; differs: this idea gives the sample cost of a sequential comparison, that one says the stop target must match the decision"}
   - {to: surrogate-scores-cut-eval-labels, type: overlaps, why: "shared: both stop labelling once an interval or test is settled; differs: that one cuts labels with a corrected surrogate, this one prices the stop rule itself"}
+status: dropped
+demoted_to: sequential-test-trades-samples
 ---
 Applied to looking at a running comparison after every result: a valid sequential stop rule ends early when the true effect is large and the sample is not tiny, but under no effect it runs longer than a fixed-N test.
 
@@ -30,3 +32,4 @@ Applied to looking at a running comparison after every result: a valid sequentia
 - 2026-11-17 f-b78: CELEUS replicate-stopping line moved here from early-stop-pays-above-break-even (verifier b78, log 11927); statement unchanged
 - 2026-11-17 b130: refined with the confseq repo study; statement unchanged
 - 2026-11-18 b147: sign-flip-test-with-alpha-spending attached from the OpenQodex repo study; statement unchanged
+- 2026-11-18 c: demoted to finding sequential-test-trades-samples on stop-repeats-on-the-decision: 'A valid sequential stop rule ends early when the true effect is large... under no effect it runs longer than a fixed-N test' is a statistical result that bounds the savings of 'stop adding eval repeats on the quantity the decision uses'; it decides no choice of its own.

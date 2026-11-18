@@ -11,13 +11,11 @@ When a model call does work that code, or idle time before the question, could d
 - answers-code-reads-go-through-typed-tools
 - batch-judgments-by-shared-evidence
 - better-contract-over-more-reasoning
-- cheapen-mechanics-not-judgment
 - cost-penalty-within-reward-tier
 - coverage-then-selection
 - deliver-before-the-human-acts
 - deterministic-baseline-first
 - dry-run-without-the-model
-- gate-only-when-checks-pay
 - helper-family-need-not-match
 - incremental-index-work-bounded-by-new-content
 - match-compute-to-difficulty
@@ -28,7 +26,6 @@ When a model call does work that code, or idle time before the question, could d
 - small-model-for-narrow-helpers
 - spend-before-the-run
 - subset-stratified-by-past-outcome
-- thinking-can-eat-the-reply-cap
 - warm-cache-only-when-it-pays
 
 ## Also relevant

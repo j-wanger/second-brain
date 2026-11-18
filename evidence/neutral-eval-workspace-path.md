@@ -2,7 +2,7 @@
 name: Run evals in a workspace path that names nothing
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Run each eval in a neutral workspace path that does not leak words related to the evaluation, such as the task, split or bug name.
 

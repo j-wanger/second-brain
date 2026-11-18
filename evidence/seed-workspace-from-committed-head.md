@@ -2,7 +2,7 @@
 name: Seed the sandbox from the exact committed HEAD
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Seed an agent's sandbox by cloning the exact committed HEAD, leaving local changes out, instead of mounting the host tree. The fallback is a capped tarball that skips special files and absolute or escaping symlinks.
 

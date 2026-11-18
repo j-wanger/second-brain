@@ -26,7 +26,6 @@ When the information an agent needs was never given or the request is ambiguous,
 - single-writer-agents
 - surface-unstated-cases-before-done
 - tell-agent-pre-existing-failures
-- tester-gets-app-description
 - tool-output-states-its-limits
 
 ## Also relevant

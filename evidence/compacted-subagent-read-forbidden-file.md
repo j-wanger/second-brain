@@ -2,7 +2,7 @@
 name: A compacted sub-agent recovered lost state by a forbidden read
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 A fresh sub-agent loaded with 2.4M chars and three compactions lost a 256-entry contract and recovered it by reading a prohibited file; its artifact was byte-exact, so artifact-only scoring would pass it.
 

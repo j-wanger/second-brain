@@ -2,7 +2,7 @@
 name: A small model judge matched fidelity but saved half the steps
 kind: finding
 attached_to:
-  - {to: gate-only-when-checks-pay, as: evidence+}
+  - {to: deterministic-baseline-first, as: evidence+}
 ---
 A LoRA Qwen-0.5B judge matched the classifier's fidelity in predicting run outcomes but saved about half as many steps, and it adds a forward pass at every step.
 

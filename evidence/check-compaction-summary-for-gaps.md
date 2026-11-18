@@ -2,7 +2,7 @@
 name: "Check a compaction summary for what it lost before it replaces history"
 kind: technique
 attached_to:
-  - {to: compaction-carries-the-next-action, as: technique}
+  - {to: persist-state-before-context-loss, as: technique}
 ---
 Before a compaction summary replaces the history, check it for what it lost: a reader without the history asks what the summary misses, and an agent that still holds the full context answers.
 

@@ -20,7 +20,6 @@ When work is split across several agents, their changes conflict or overwrite ea
 - merge-gate-placement-by-merge-rate
 - parallel-tasks-collide-in-shared-files
 - shared-roster-lets-agents-pick-roles
-- shared-view-ranking-steers-contribution
 - shared-work-view-carries-coordination
 
 ## Also relevant

@@ -7,6 +7,8 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: improve-scaffold-before-weights, type: bounds, why: "scaffold edits are the cheap lever that idea names; this records task types where that lever gave little"}
+status: dropped
+demoted_to: scaffold-self-improvement-varies-by-task
 ---
 A loop that edits only an agent's scaffold can gain on multi-step coding tasks yet give little on reasoning benchmarks, where the whole system may score below its base model used alone.
 
@@ -19,3 +21,4 @@ A loop that edits only an agent's scaffold can gain on multi-step coding tasks y
 - 2026-11-17 b95: harness-only-evolution-frozen-small-model (evidence+) attached from the dsh-harness-evolution repo study; statement unchanged
 - 2026-11-17 f-b95: verifier b95 (log 13956): harness-only-evolution-frozen-small-model detached; restated, it shows heavy gains on every agent benchmark and tests no reasoning benchmark
 - 2026-11-17 b106: refined with the continual-harness-evolution repo; statement unchanged
+- 2026-11-18 c: demoted to finding scaffold-self-improvement-varies-by-task on improve-scaffold-before-weights: A measured result ("gain on multi-step coding tasks yet give little on reasoning benchmarks") that limits the scaffold lever improve-scaffold-before-weights prefers; it decides no choice itself.

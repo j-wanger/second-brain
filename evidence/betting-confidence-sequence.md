@@ -3,7 +3,7 @@ merged_into: confidence-sequence-by-betting
 name: Build an anytime-valid interval from hedged bets per candidate mean
 kind: technique
 attached_to:
-  - {to: sequential-test-trades-samples, as: technique}
+  - {to: stop-repeats-on-the-decision, as: technique}
 ---
 For each candidate mean on a grid, run hedged up and down log-wealth bets with capped sizes; reject a candidate forever once its wealth reaches 1/alpha. The interval is the surviving range, valid however often it is checked.
 

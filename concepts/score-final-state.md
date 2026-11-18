@@ -7,8 +7,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: grade-by-world-evidence, type: supports, why: "the world's end state is what the user gets"}
-  - {to: count-only-held-work, type: overlaps, why: "shared: credit only what still holds later; differs: that one also requires an evaluator the agents cannot edit"}
-  - {to: strict-pass-beside-final-pass, type: overlaps, why: "shared: a multi-step run is scored on what holds, not on any turn's pass; differs: that one adds that a final pass also hides steps that broke or delivered nothing when asked"}
+  - {to: independent-verifier, type: overlaps, why: "shared: credit only what still holds later; differs: that one also requires an evaluator the agents cannot edit"}
 ---
 In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.
 
@@ -38,3 +37,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-17 b98: refined with a second METR task-standard study; statement unchanged
 - 2026-11-17 f-b98: the second METR task-standard line removed (verifier b98, log 14248): a duplicate of the gh-metr-task-standard line, and it read the standard's intermediate scoring as an instance; statement unchanged
 - 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged
+- 2026-11-18 c: strict-pass-beside-final-pass demoted to technique strict-pass-beside-final-pass, attached here ('Report a strict per-step score beside it' is an extra diagnostic on top of 'in a multi-turn run, judge what holds at the end'; score-final-state still decides what is credited.)

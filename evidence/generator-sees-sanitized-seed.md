@@ -2,7 +2,7 @@
 name: Give an instance generator a sanitized seed summary and a blacklist
 kind: technique
 attached_to:
-  - {to: generated-instances-stay-distinct, as: technique}
+  - {to: structured-synthetic-eval-inputs, as: technique}
 ---
 When a model generates eval instances from a real seed, give it only a whitelisted summary with no file paths or code, plus a blacklist of instances already made from that seed, and forbid reading earlier run outputs.
 

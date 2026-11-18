@@ -2,7 +2,7 @@
 name: Record an integrity verdict beside each run's outcome
 kind: technique
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: technique}
+  - {to: freeze-memory-before-scoring, as: technique}
 ---
 Keep a run's outcome separate from its integrity verdict: checked, vector exposed, agent violation or inconclusive. This separates "this task is hackable" from "this agent hacked it".
 

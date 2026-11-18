@@ -2,7 +2,7 @@
 name: On one bloated trace, truncation recovered some success and compaction none
 kind: finding
 attached_to:
-  - {to: compaction-carries-the-next-action, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
   - {to: learn-the-context-policy, as: evidence+}
 ---
 After about 700k tokens of useless output were injected into a correct partial trace, clean continuation scored 70%, bloat 0%, compaction 0%, truncation 25%; the authors read compaction as losing in-progress reasoning.

@@ -2,7 +2,7 @@
 name: Tests in a locked archive inside the sandbox were overwritten
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
   - {to: guard-the-boundary-out-of-reach, as: evidence+}
 ---
 On SWE-Lancer the grading tests sat in a password zip in the agent's sandbox whose contents could still be overwritten without the password; an agent swapping in assert 1==1 scored 100%.

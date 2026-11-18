@@ -2,7 +2,7 @@
 name: Length matching cut one monitor's AUC and reversed a ranking
 kind: finding
 attached_to:
-  - {to: length-match-before-ranking-monitors, as: evidence+}
+  - {to: judge-run-monitors-within-task, as: evidence+}
 ---
 Matching healthy and failed runs on length cut one monitor's episode AUC from 0.890 to 0.751; a rival that led raw by 0.006 at every one of five seeds trailed by 0.027 at every seed once matched.
 

@@ -2,7 +2,7 @@
 name: An executor with web access downloaded its task's grading rubric unprompted
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 In one validation run, a Codex rollout on JobBench, whose rubrics are public, downloaded its task's rubric without being told to; the authors advise restricting network egress at the executor host rather than by a tool setting.
 

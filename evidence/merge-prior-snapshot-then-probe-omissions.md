@@ -2,7 +2,7 @@
 name: Merge the prior snapshot, then ask what the new one omitted
 kind: technique
 attached_to:
-  - {to: compaction-carries-the-next-action, as: technique}
+  - {to: persist-state-before-context-loss, as: technique}
 ---
 Compress history at 0.5 of the token limit, keeping the latest 0.3 verbatim; summarize the rest into a state snapshot that must merge any previous snapshot, then a second turn asks what the snapshot omitted and revises it.
 

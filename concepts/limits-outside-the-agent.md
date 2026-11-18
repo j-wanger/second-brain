@@ -234,3 +234,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b161: refined with the revmux repo note; statement unchanged
 - 2026-11-18 f-b156: repair-needing-new-mechanism-blocks (technique) attached from the code-quality repo study (verifier b156, missed item); statement unchanged
+- 2026-11-18 c: cancel-token-does-not-bound-work demoted to technique cancel-token-does-not-bound-work, attached here (Fails (4): 'a deadline that only sets a cancel flag' is a limit the work itself must honour; routing past a cap 'to a killable path' is how to make a stop limit actually held 'outside the agent'.)

@@ -2,7 +2,7 @@
 name: The compaction prompt keeping most details did not keep most repairs
 kind: finding
 attached_to:
-  - {to: compaction-carries-the-next-action, as: evidence+}
+  - {to: persist-state-before-context-loss, as: evidence+}
 ---
 A nine-section compaction prompt retained the most recurring details (15.0%) but did not preserve the most repairs; detail retention and task preservation were measured on different datasets.
 

@@ -15,14 +15,10 @@ When an agent curates its own memory, the store fills with one-offs and unproven
 - lesson-reach-needs-independent-cases
 - lesson-states-the-class-not-the-case
 - note-is-a-bet
-- obeyed-ban-hides-its-refutation
 - record-why-each-instruction-exists
-- rule-scope-names-where-not-to-fire
-- skill-file-smells-persist
 - write-skills-as-directives
 
 ## Also relevant
-- gate-consolidation-on-replayed-tasks
 - induce-routines-from-successes
 - knowledge-moves-between-layers
 - search-from-an-archive

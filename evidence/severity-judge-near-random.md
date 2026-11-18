@@ -2,7 +2,7 @@
 name: A model judge's severity scores for review comments were near random
 kind: finding
 attached_to:
-  - {to: confidence-from-outcome-records, as: evidence+}
+  - {to: grade-by-world-evidence, as: evidence+}
 ---
 A second model call scoring each review comment with its diff for severity from 1 to 10, dropping anything under 7, gave scores the authors called nearly random, and the extra call made reviews slow.
 

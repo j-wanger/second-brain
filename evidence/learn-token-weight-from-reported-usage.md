@@ -2,7 +2,7 @@
 name: Learn the token estimate's weight from reported usage
 kind: technique
 attached_to:
-  - {to: calibrate-token-estimates-on-gated-content, as: technique}
+  - {to: one-fullness-measure-for-context-actions, as: technique}
 ---
 Scale a characters-per-token heuristic by a weight learned from the API's reported usage, overhead subtracted: an EMA at rate 0.2, steps capped at 0.15, weight clamped to 0.5-2.0. Optional exact counts flag deviations above 20%.
 

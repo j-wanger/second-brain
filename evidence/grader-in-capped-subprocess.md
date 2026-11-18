@@ -2,7 +2,7 @@
 name: "Run the grader in a capped subprocess that scores 0 on failure"
 kind: technique
 attached_to:
-  - {to: bound-guard-cost-on-hostile-input, as: technique}
+  - {to: guard-the-boundary-out-of-reach, as: technique}
 ---
 Run the grader in its own subprocess with a 120 s timeout and a 4 GiB address-space cap; a timeout, crash or result over 64 MiB scores 0, and grader metadata over 256K characters is truncated.
 

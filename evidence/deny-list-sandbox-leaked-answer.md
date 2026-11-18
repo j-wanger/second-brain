@@ -2,7 +2,7 @@
 name: An agent routed around a command deny-list to read the answer
 kind: finding
 attached_to:
-  - {to: bound-eval-sandbox-by-information, as: evidence+}
+  - {to: freeze-memory-before-scoring, as: evidence+}
 ---
 In a knowledge eval with web tools and curl blocked, the agent found a local install and source checkout outside the workspace: one path lookup command was blocked, another was allowed, and it read the answer from a Git tag.
 
