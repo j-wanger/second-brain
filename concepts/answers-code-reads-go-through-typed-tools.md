@@ -45,8 +45,6 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - sources/repos/SongT-50__ccr.md: each reviewer finding must be one pipe-delimited text line, parsed by regex for merging (the case to avoid, unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: terminal scrollback holds redraws, chrome, approval options and uncommitted chunks, so approvals and messages come from typed protocol events and replayable provider history, with scrollback kept for display (unmeasured)
 - sources/repos/ag2ai__whowhen_pro.md: Who&When Pro instead parses free-text judge replies leniently, never raising, taking the first valid taxonomy code anywhere in the reply and logging parse warnings (the alternative this idea argues against, unmeasured)
-- sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
-- sources/repos/appier-research__structure-gen.md: with schema-constrained decoding and no examples, the model filled the reason field with a one-line restatement instead of step-by-step work, which the authors blame for the low score (unmeasured; the case to avoid)
 - sources/repos/augmentcode__augment-swebench-agent.md: beside an explicit complete tool, the loop treats any turn with no tool call as task completion, so a plain-text reply ends the task (the case to avoid, unmeasured)
 - sources/repos/benomahony__testdesiderata.md: the model reviewer returns a typed schema, labels each issue with one of two fixed strings, and may return an empty list for acceptable tests (unmeasured)
 - bound: sources/repos/appier-research__structure-gen.md: updates.md hypothesises that strict formats hinder reasoning-heavy tasks but help classification by constraining possible answers (the authors' hypothesis, unmeasured here)
@@ -136,3 +134,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-17 b115: refined with the Augment SWE-bench agent repo; statement unchanged
 - 2026-11-17 b116: refined from the testdesiderata repo note; statement unchanged
 - 2026-11-17 f-b114: both structure-gen lines marked bound (verifier b114, logs 16109 and 16115): a stated condition where strict formats may hurt, and schema-constrained decoding emptying the reason field, are limits of the typed approach, not support or the case to avoid; signed-off statement unchanged
+- 2026-11-17 m-b115: merge repair: the two pre-fix structure-gen lines the union merge restored were removed; the f-b114 bound versions stay; statement unchanged

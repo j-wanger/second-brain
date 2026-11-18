@@ -21,8 +21,7 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/NJU-LINK__CodeTracer.md: a background extractor every 8 steps or 30000 new tokens keeps only new reusable insights about the agent type, never task file or variable names, in a per-type file capped at 50,000 characters (unmeasured)
 - sources/repos/RealLcz__MGM.md: the self-improvement prompt bans hard-coded repo, file or library names and task-derived keyword tables and copying the donor's diff; decisions are computed at run time (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: the reflection prompt requires abstract, generalizable lessons that name no functions, variables or string contents from the code (unmeasured)
-- sources/repos/anthropics__oncall-kit.md: repeated misses amend the playbook behind them (unmeasured)
-- sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD's self-improvement guide says most auto-iterate loops end by fixing the example instead of the cause, and pairs it with one change per round, revert on regression and a round bound (unmeasured)
+- sources/repos/bmad-code-org__BMAD-METHOD.md: auto-iterate loops mostly fix examples, not causes (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
@@ -36,3 +35,5 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 b117: refined with the BMAD-METHOD repo study; statement unchanged
 - 2026-11-17 f-b114: oncall-kit line moved to fix-the-class-at-a-shared-point (verifier b114, log 16018): amending the shared playbook a repeated miss came from says nothing about whether a lesson's text states the class; statement unchanged
+- 2026-11-17 m-b115: merge repair: the oncall-kit line f-b114 moved to fix-the-class-at-a-shared-point, restored by the union merge, removed again; statement unchanged
+- 2026-11-17 m-b115: merge repair: removing the restored oncall-kit line brought the b117 BMAD-METHOD line into the counted first 8 (274 words, cap 250); that same-round line cut to its claim about lessons; statement unchanged

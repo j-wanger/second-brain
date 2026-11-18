@@ -37,7 +37,6 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - sources/repos/OpenHands__software-agent-sdk.md: a code-explorer sub-agent gets the full terminal tool and is kept read-only only by its prompt, not by a tool restriction (the case to avoid, unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a design record says reviewer CLIs with shell escapes cannot be made read-only by prompt text or launch flags, so the runtime refuses isolation it cannot prove (unmeasured)
 - sources/repos/WecoAI__SpecBench.md: SpecBench's compiler task prompt forbids shortcuts in text only (no shelling out to gcc, no embedding the source to compile at runtime) beside the spec (unmeasured)
-- sources/repos/anthropics__oncall-kit.md: the agent's read-only limit (no flag flips, reverts, restarts or retries, even when asked mid-incident, no allowlist) is a standing rule in its prompt file; the note shows no permission or tool removal backing it (unmeasured)
 - sources/repos/astral-sh__uv.md: a rebasing agent gets no push rights: it leaves a finished clean rebase, its commits leave as a git bundle, and a separate job with the token checks the base is unchanged before pushing (unmeasured)
 - sources/repos/anthropics__oncall-kit.md: the agent's read-only limit (no flag flips, reverts, restarts or retries, even when asked mid-incident, no allowlist) is a standing prompt-file rule; no permission or tool removal backs it (the case to avoid, unmeasured)
 
@@ -103,3 +102,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 b115: refined with the uv repo study; statement unchanged
 - 2026-11-17 f-b114: oncall-kit line marked the case to avoid (verifier b114, log 16027): a read-only restraint held only by a prompt-file rule is what the idea says text cannot hold; statement unchanged
+- 2026-11-17 m-b115: merge repair: the pre-fix oncall-kit line the union merge restored was removed; the f-b114 case-to-avoid version stays; statement unchanged
