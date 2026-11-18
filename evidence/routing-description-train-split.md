@@ -10,8 +10,10 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - notes/items/gh-agentskills-agentskills.md: Agent Skills eval guidance; no measured results reported
 - notes/items/gh-anthropics-skills.md: skill-creator: a trigger counts when the first tool call loads the skill; the improver sees train failures with test scores stripped; up to 5 iterations
 - sources/repos/UCSB-NLP-Chang__Skill-Usage.md: vendored skill-creator run_loop.py; holdout 0.4, 3 runs per query, threshold 0.5, up to 5 iterations, best picked by test score
+- sources/repos/anthropics__skills.md: skill-creator run_loop.py: split stratified by should_trigger, 3 runs per query, threshold 0.5, up to 5 iterations, best by held-out test score
 
 ## History
 - 2026-11-16 b10: created from the Agent Skills spec
 - 2026-11-16 b31: Sources line from anthropics/skills; statement unchanged
 - 2026-11-17 b107: Sources line from the Skill-Usage repo
+- 2026-11-17 b114: Sources line from the anthropics/skills repo study

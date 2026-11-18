@@ -21,6 +21,7 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/NJU-LINK__CodeTracer.md: a background extractor every 8 steps or 30000 new tokens keeps only new reusable insights about the agent type, never task file or variable names, in a per-type file capped at 50,000 characters (unmeasured)
 - sources/repos/RealLcz__MGM.md: the self-improvement prompt bans hard-coded repo, file or library names and task-derived keyword tables and copying the donor's diff; decisions are computed at run time (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: the reflection prompt requires abstract, generalizable lessons that name no functions, variables or string contents from the code (unmeasured)
+- sources/repos/anthropics__oncall-kit.md: repeated misses amend the playbook behind them (unmeasured)
 
 ## History
 - 2026-11-16 b62: created from CLR-Bench (arXiv 2610.40758); fix-the-class-at-a-shared-point covers code fixes, not the text of learned lessons
@@ -31,3 +32,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b99: refined with the CodeTracer repo study; statement unchanged
 - 2026-11-17 b103: refined with the MGM repo study; statement unchanged
 - 2026-11-17 b109: refined with the ExLabel repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged

@@ -13,6 +13,8 @@ Count a human approval as oversight only when it rests on an independent prior e
 
 ## Implementations
 - sources/repos/Agile-V__agile_v_skills.md: Agile V's oversight skill counts an approval as authority evidence by default, and as oversight-effectiveness evidence only with an independent expectation, resolved surprises, a falsification attempt and recovery capability; it tracks gate bypass and waiver frequency (unmeasured)
+- sources/repos/anthropics__oncall-kit.md: the weekly handoff trends a rubber-stamp fraction, diagnoses a human acted on with no recorded verification step, as the only early warning that the team stopped cross-examining a confident diagnosis (unmeasured)
 
 ## History
 - 2026-11-17 f-b87: created (verifier b87, log 13081): b87 filed this as an Implementations line on fixed-boundary-over-approvals, but Agile V keeps its gates and states when an approval counts, a different idea; the line moved here, overlaps relation on both sides
+- 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged

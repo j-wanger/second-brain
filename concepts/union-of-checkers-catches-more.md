@@ -28,6 +28,7 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - sources/repos/QoderAI__better-harness.md: spec review runs at least two different agent CLIs on the same read-only prompt, the lead merges, and acceptance needs no P1 or P2 finding rather than an average score (unmeasured)
 - sources/repos/SongT-50__ccr.md: N reviewers run as separate calls with rotating perspective prompts (security, logic, design) on one model, and a director merges them; consensus comes from the director's own attribution, not a code match (unmeasured)
 - sources/repos/abhinavagarwal07__refute-or-promote.md: a surviving candidate gets a final critique from another vendor's model, given a minimal prompt, and all its objections must be addressed before acceptance (unmeasured)
+- sources/repos/antithesishq__bombadil.md: property-based UI exploration is pitched as covering what example tests written by people or coding agents never thought to test (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -54,3 +55,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-17 b103: refined with the better-harness repo study; statement unchanged
 - 2026-11-17 b105: refined with the ccr repo study; statement unchanged
 - 2026-11-17 b110: refined with the refute-or-promote repo; statement unchanged
+- 2026-11-17 b114: Implementations line from the bombadil repo; statement unchanged

@@ -73,6 +73,8 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - sources/repos/SYSUSELab__RepoNorm.md: RepoNorm tells the agent to read the start file once, consult rules for the affected area, and check compliance with the repository's own checks, since reading a rule is not satisfying it (unmeasured)
 - sources/repos/Zhen-Bo__smell-check.md: a validator fails the skill if its main file passes 300 lines; reference files are linked with open-when hints (unmeasured)
 - sources/repos/aerovato__operator-memory.md: the preamble holds guidance, instructions, catalogs and the main code index; other documents stay on disk, read when a catalog entry's Read If matches the task (unmeasured)
+- sources/repos/anthropics__skills.md: skills load in three levels: name and description always in context (~100 words), the body on trigger, bundled resources and scripts only as needed (unmeasured)
+- sources/repos/apple__container.md: the always-loaded SKILL.md is kept short, with detail in a references folder (unmeasured)
 
 ## History
 - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
@@ -167,3 +169,5 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-17 f-b100: keep-ask-tool-out-of-deferral (technique) attached, moved from prompt-makes-asking-expected (verifier b100, log 14470); signed-off statement unchanged
 - 2026-11-17 b109: refined with the smell-check repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the apple/container repo; statement unchanged

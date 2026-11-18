@@ -61,6 +61,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - sources/repos/VirtusLab__orca.md: Orca runs the formatter as a script at each review round's start; telling the coder to format was rejected as unreliable and token-costly (unmeasured)
 - sources/repos/YeranG30__alignment-decay.md: TASEF scores 8 session rules with one string or regex check each, with no model judge (unmeasured)
 - sources/repos/aerovato__operator-memory.md: deterministic setup work lives in a CLI helper whose output is the agent's context; judgment work lives in phased guides the helper emits (unmeasured)
+- sources/repos/anthropics__skills.md: prompt-audit.md: count the model-call sites in every pipeline and ask of each whether its inputs fully determine its output; such calls go back into code (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
@@ -231,3 +232,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-17 b108: Implementations line from the TASEF repo
 - 2026-11-17 b110: embedding-groups-then-model-merges-bullets (technique) attached from the ACE repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged

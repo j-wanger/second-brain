@@ -41,6 +41,9 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: fork a context-inheriting copy when the intermediate tool output is not worth keeping, judged by whether the output is needed again, not task size; reading the fork mid-flight defeats it (unmeasured)
 - sources/repos/QuantaAlpha__MemGovern.md: memory retrieval can run as a subagent that searches and reads past fixes over several rounds and returns only a compact guidance summary to the coding agent (unmeasured)
 - sources/repos/aerovato__operator-memory.md: under about 150 files the main agent writes the code index alone; larger codebases get one sub-agent per subindex with a fixed prompt forbidding other edits, then the main agent assembles and lints (unmeasured)
+- sources/repos/anthropics__single-agent-loop-kit.md: the audit keeps a subagent only for large unneeded reads, parallel or blind independent work, or tool overload skills cannot fix, asks first whether the tool could return less, and rejects ownership, persona or many tools (unmeasured)
+- sources/repos/anthropics__skills.md: managed-agents-multiagent.md delegates only independent pieces, each in a fresh context returning only its report, so the coordinator's context stays small (unmeasured)
+- bound: sources/repos/anthropics__skills.md: managed-agents-multiagent.md: for agents answering one question at a time, no checker, voter or re-check passes, however much accuracy is stressed; each multiplies the cost of every answer (unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -74,3 +77,6 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-17 b102: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-17 b103: refined with the MemGovern repo study; statement unchanged
 - 2026-11-17 b110: refined with the operator-memory repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the single-agent-loop-kit repo; statement unchanged
+- 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
+- 2026-11-17 b114: bound line from the anthropics/skills repo study; statement unchanged

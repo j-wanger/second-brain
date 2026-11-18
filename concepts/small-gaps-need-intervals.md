@@ -40,6 +40,7 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - sources/repos/FoundryHQ-AI__swe-prbench.md: SWE-PRBench ranks review models on 100 PRs with one judge, the top three within 0.003 of each other, and no spread, though it expects run-to-run variation (the case to avoid)
 - sources/repos/Kaleidophon__deep-significance.md: the README warns that conclusions drawn from single scores or a few runs often cannot show one model is better, and advises varying every source of randomness between runs (unmeasured)
 - sources/repos/UCSB-NLP-Chang__Skill-Usage.md: reports mean and standard deviation across runs formed by randomly assigning each task's trials to runs (seed 42) (unmeasured)
+- sources/repos/anthropics__oncall-kit.md: the setup gate's pass rate over 5-10 holdout incidents is presented as a smoke test, since one grade swings it about 14 points; the quantitative gate is a shadow period of consecutive helpful diagnoses (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from MemConflict, with pi-Bench as the positive case
@@ -155,3 +156,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-17 f-b96: harness-adapter-evolution-officeqa (evidence+) attached (verifier b96, log 14024); statement unchanged
 - 2026-11-17 b107: Implementations line from the Skill-Usage repo; statement unchanged
 - 2026-11-17 b110: baseline-drop-made-apparent-win (evidence+) attached from the ECC repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged

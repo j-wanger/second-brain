@@ -91,6 +91,8 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - sources/repos/OpenHands__software-agent-sdk.md: security analyzers are fused by worst-case risk and a crashing analyzer contributes HIGH, logged, so a broken analyzer cannot silently weaken the guard (unmeasured)
 - sources/repos/aaif-goose__goose.md: an optional model reviewer of shell calls against user-written rules allows the call when its review fails (the case to avoid, unmeasured)
 - bound: sources/repos/acoyfellow__write-judge.md: the README argues a guard that breaks the agent is worse than none, so the edit goes through on no tests or an unreachable judge, after up to 4 retries that skip 401 and 403
+- sources/repos/anthropics__sandbox-runtime.md: the standalone proxy holds no policy and forwards only when a separate decider allows; a destination no rule decided goes to an ask callback and is denied when none is set (unmeasured)
+- sources/repos/anthropics__sandbox-runtime.md: an empty, unreadable or invalid settings file stops srt instead of falling back to defaults, which would silently drop the file's deny and credential rules (unmeasured)
 
 ## History
 - 2026-11-16 b8: created from the ggshield pre-push reference as a child of guard-the-boundary-out-of-reach (adds: the guard's own failure must block); overlaps grader-surfaces-uncertainty
@@ -273,3 +275,4 @@ Applied to a guard's own failures: when it cannot read or compute what to check 
 - 2026-11-17 b101: refined with the OpenHands software agent SDK security ensemble; statement unchanged
 - 2026-11-17 b109: refined with the goose repo study; statement unchanged
 - 2026-11-17 b110: refined with the write-judge repo study (bound); statement unchanged
+- 2026-11-17 b114: two Implementations lines from the sandbox-runtime repo study; statement unchanged

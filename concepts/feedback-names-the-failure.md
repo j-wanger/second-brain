@@ -50,6 +50,8 @@ The outside check should return the failing case and why it failed, not only a p
 - sources/repos/VirtusLab__orca.md: Orca's structured-output retry re-prompts with the parser error and the failed response and asks for the result through a structured-output tool call (unmeasured)
 - sources/repos/ZJU-ACES-ISE__ChatUniTest.md: the umbrella repo's docs describe generate, verify, then fix from the compiler's error messages, iterating until the tests run or an iteration cap (unmeasured)
 - sources/repos/ZJU-ACES-ISE__chatunitest-core.md: compile and run each generated test, return compiler or runtime errors for repair, up to 5 rounds per attempt and 5 independent attempts per method by default (unmeasured)
+- sources/repos/anthropics__sandbox-runtime.md: per-command sandbox violations are appended to the command's stderr in a sandbox_violations block, with optional model-facing deny reasons naming what is blocked and the sanctioned alternative (unmeasured)
+- sources/repos/archiki__UTGenDebug.md: each debug round appends one failing generated test as a user turn, with its input, actual output and expected output, and tests are regenerated for every task whose code was edited (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from PAHF, partial overlap with self-correction-needs-external-signal
@@ -161,3 +163,5 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-17 b109: refined with the chatunitest-core repo study; test-frame-error-lines attached; statement unchanged
 - 2026-11-17 b110: name-unverified-quotes-on-judge-retry (technique) attached from the swe-marathon repo study; statement unchanged
 - 2026-11-17 f-b104: SWE-ReX repo line removed (verifier b104, log 14942): re-raising the sandbox's exception class is remote error plumbing for the programmer, not a check telling the agent which case failed; signed-off statement unchanged
+- 2026-11-17 b114: Implementations line from the sandbox-runtime repo study; statement unchanged
+- 2026-11-17 b114: Implementations line from the UTGenDebug repo; statement unchanged
