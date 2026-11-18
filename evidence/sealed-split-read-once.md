@@ -12,6 +12,7 @@ Assign train, gate and sealed splits once, by a seeded hash; check disjointness.
 - notes/items/arxiv-org-abs-2610-15964.md: TeSearch searches against 60 mutants and scores the delivered suite once on about 800 held-out mutants split by function and operator family
 - sources/repos/ccsnow127__TeSearch.md: repo config: 60 search mutants, 800 held-out mutants used only once on the delivered suite
 - sources/repos/rsi-gear__gear.md: held-out protection is checked only by the final gate, and its task IDs are absent from algorithm and optimizer inputs; unmeasured
+- sources/repos/skillberry-ai__cap-evolve.md: splits.py raises on a second test scoring
 
 ## History
 - 2026-11-16 b23: created from RSIHub
@@ -19,3 +20,4 @@ Assign train, gate and sealed splits once, by a seeded hash; check disjointness.
 - 2026-11-16 b56: Sources line from TeSearch; statement unchanged
 - 2026-11-17 b118: Sources line from the TeSearch repo; statement unchanged
 - 2026-11-18 b153: Sources line from the Gear repo study; statement unchanged
+- 2026-11-18 b156: Sources line from the cap-evolve repo study

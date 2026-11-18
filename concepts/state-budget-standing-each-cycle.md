@@ -23,6 +23,7 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - sources/repos/prmbiy__specguard.md: the spec agent's loop has 120 turns and 10 submissions, and each tool result it gets back, tail-cut to 12000 characters, ends with the turns remaining (unmeasured)
 - sources/repos/safety-research__impossiblebench.md: an optional warning appended to every observation states messages used out of the limit and the share spent, in a multi-submission loop with test feedback (unmeasured)
 - sources/repos/sjarmak__codeprobe.md: the turn cap is a silent adapter-side kill switch the agent is never told about, so cut-off work scores zero; with no live count, the fix was cap retuning and a static capped-turns line (the case to avoid)
+- sources/repos/skillberry-ai__cap-evolve.md: goal_reminder.py: every 12th shell call a hook re-injects the stop predicates with measured spend, wallclock and regressed tasks, built from measured state, never memory (unmeasured)
 
 ## History
 - 2026-11-16 f-fix-b59: created (verifier fix-b59, log 9721; verifier b58, log 8872): budget-line-each-cycle sat on learn-the-context-policy, which both sides called wrong, with a store_gap that no idea covers telling an agent each cycle where it stands against its work budget; PROCESS makes that outcome new
@@ -41,3 +42,4 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - 2026-11-18 b149: refined with the SpecGuard repo study; statement unchanged
 - 2026-11-18 b153: Implementations line from the ImpossibleBench repo study; statement unchanged
 - 2026-11-18 b155: refined with the codeprobe repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged

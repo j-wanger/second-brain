@@ -344,3 +344,6 @@ Whatever is loaded into context on every turn stays small. It costs tokens every
 - 2026-11-18 b152: print-only-failed-checks-filtered (technique) attached from the Renovate repo study; statement unchanged
 - 2026-11-18 b152: narrow-queries-cut-observation-tokens and mcp-definition-tax-cut (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b155: refined with the RSIHub repo study; statement unchanged
+- 2026-11-18 b156: prune-then-summarize-compaction (technique) attached from the Prospero repo study; statement unchanged
+- 2026-11-18 b156: budget-recurring-skill-tokens-only (technique) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-18 b156: transcript-skeleton-to-scratch-file (technique) attached from the Happy repo study; statement unchanged

@@ -21,3 +21,4 @@ When replaying recorded agent runs to catch regressions, tell a true regression 
 - 2026-11-17 b96: refined with the LivePlan repo; statement unchanged
 - 2026-11-17 b133: refusal-shaped-failure-not-drift (technique) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-18 f-b146: Implementations line from the OpenAI Agents SDK repo study, the known-good control of extraction item 35 (verifier b146, missed); statement unchanged
+- 2026-11-18 b156: no-regression-veto-blocked-noise (evidence+) attached from the cap-evolve repo study; statement unchanged

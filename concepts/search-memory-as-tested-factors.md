@@ -22,6 +22,7 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - notes/items/arxiv-org-abs-2504-15228.md: the SICA paper copies a free-text agent_change_log.md forward every iteration for the self-editing agent to read (unmeasured)
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: each self-edit enters the change log as pending, its effect judged next iteration (unmeasured)
 - sources/repos/SakanaAI__ShinkaEvolve.md: a running global-insights scratchpad must carry earlier insights forward and feeds recommendations into mutation prompts, barred from recommending evaluation-code changes; the free-text form (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: skills/memory/wiki/SKILL.md keeps optimizer memory as a weakness graph: one node per weakness with an affected-task set frozen after discovery, linked solutions, and appended dead-end attempts so later iterations do not retry them (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)
@@ -34,3 +35,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - 2026-11-16 b67: refined with the SICA paper; statement unchanged
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged

@@ -22,3 +22,4 @@ An agent's turn can end while work it started is still pending, such as a schedu
 - 2026-11-17 b133: refined with the mdsmith repo study; statement unchanged
 - 2026-11-18 b149: idle-stop-by-agent-work-state (technique) attached from the pi pod repo study; statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
+- 2026-11-18 b156: headless-team-run-left-orphaned-files (evidence+) attached from the Happy repo study; statement unchanged

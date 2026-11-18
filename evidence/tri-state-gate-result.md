@@ -23,6 +23,7 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - notes/items/arxiv-org-abs-2606-15689.md: the Martian review benchmark's judge turns a timeout or JSON parse failure into an explicit error, counted apart from non-matches and retried on resume
 - sources/repos/HarminChee__WitnessGym.md: outcomes classed as timeout, harness failure, no tests, pass, compile error, test failure or other; only a semantic test failure counts as triggering the bug
 - sources/repos/VectorSpaceLab__AgentSWE.md: each executed case is infrastructure_invalid, unresolved, candidate_zero or scoreable; a candidate zero needs evaluator-observed attribution evidence, and only scoreable or candidate_zero outcomes consume a round
+- sources/repos/skillberry-ai__cap-evolve.md: core/cap_evolve/gate.py returns INDECISIVE, not a rejection, when too few val tasks produced a valid score, since the evaluation then measured the infrastructure
 
 ## History
 - 2026-11-16 b14: created from the ExecCritic repo
@@ -42,3 +43,4 @@ A test gate returns one of three results: pass, hard fail (an assertion or test 
 - 2026-11-17 b82: Sources line from the LLM code review bake-off (Martian judge code)
 - 2026-11-17 b94: Sources line from the WitnessGym repo note
 - 2026-11-17 b108: Sources line from the AgentSWE repo
+- 2026-11-18 b156: Sources line from the cap-evolve repo study

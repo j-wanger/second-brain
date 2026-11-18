@@ -35,3 +35,4 @@ A well-formed setting can have no effect, for example an off switch wired as one
 - 2026-11-18 b149: pr-skill-no-gain-over-compliant-control (evidence+) attached from the shepherd-pr repo study; statement unchanged
 - 2026-11-18 b155: flag-abandoned-tool-surface and refuse-unenforceable-arm-knobs (technique), timeout-flag-never-reached-kill-switch (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b155: configured-treatment-never-executed (evidence+) attached from the engineering-reliable-coding-agents repo study; statement unchanged
+- 2026-11-18 b156: docstring-edit-broke-tool-registration (evidence+) attached from the cap-evolve repo study; statement unchanged

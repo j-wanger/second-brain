@@ -18,6 +18,7 @@ Before trusting a paired test of a variant, run the current system against itsel
 - notes/items/thinkingmachines-ai-blog-defeating-nondeterminism-in-llm-inference.md: proposed: per-cell flip rate over k unchanged runs
 - notes/items/vercel-com-blog-agents-md-outperforms-skills-in-our-agent-evals.md: three A/A batches set the noise floor before the A/B wording test, judged by Fisher's exact test
 - notes/items/gh-lloydjf-ratchet.md: each contested pair is replayed once with the unchanged parent skill; if that control also diverges, the pair passes as a noisy task
+- sources/repos/skillberry-ai__cap-evolve.md: docs/MEASUREMENT_FINDINGS.md: two byte-identical arms with the same seeds, at the load you intend to gate at, give the bar; cheap, and it invalidates most small accepts
 
 ## History
 - 2026-11-16 b8: created from SWE-Skills-Bench
@@ -31,3 +32,4 @@ Before trusting a paired test of a variant, run the current system against itsel
 - 2026-11-16 b20: Sources line from the signal-and-noise repo
 - 2026-11-16 b25: Sources line from Thinking Machines' nondeterminism post; one earlier gloss shortened for room
 - 2026-11-17 b68: Sources line from Ratchet
+- 2026-11-18 b156: Sources line from the cap-evolve repo study

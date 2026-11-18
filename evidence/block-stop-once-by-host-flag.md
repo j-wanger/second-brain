@@ -24,6 +24,7 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - sources/repos/fallow-rs__fallow.md: check-comment-quality.mjs, a stop hook that blocks on narration comments in the diff, passes when stop_hook_active is true
 - sources/repos/renovatebot__renovate.md: repo study of stop-check.ts: blocks a stop on a failed full check of files changed since the merge base, output cut to head and tail, and lets the next stop through
 - sources/repos/scanaislop__aislop.md: repo study, the Stop hook blocks on a score drop against the session baseline and returns early when stop_hook_active is set
+- sources/repos/skillberry-ai__cap-evolve.md: plugins/cap-evolve/hooks/require_green_check.py blocks the stop while the contract check is red or a regression marker exists, and relents once stop_hook_active is set
 
 ## History
 - 2026-11-16 b14: created from claudekit
@@ -49,3 +50,4 @@ Every stop check passes while the host's stop-hook-active flag is set, so a stop
 - 2026-11-17 b125: Sources line added from the fallow repo study
 - 2026-11-18 b152: Sources line from the Renovate repo study
 - 2026-11-18 b154: Sources line from the aislop repo study; statement unchanged
+- 2026-11-18 b156: Sources line from the cap-evolve repo study

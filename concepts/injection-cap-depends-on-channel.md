@@ -15,3 +15,4 @@ One host can cut injected context in one channel and pass it whole in another. C
 
 ## History
 - 2026-11-17 f-fix-b111: created (verifier fix-b111, missed item; verifier b110, log 15631): the 36,009-character prompt-section result was removed from overflow-context-to-file-preview and filed nowhere; no idea held per-channel injection caps, so the outcome is new
+- 2026-11-18 b156: tool-descriptions-truncated-on-delivery (evidence+) attached from the cap-evolve repo study; statement unchanged

@@ -41,3 +41,4 @@ Applied to records that grading or audit read: trust only those written where th
 - 2026-11-18 b149: verify-shared-data-unwritable-at-start (technique) attached from the Terminal-Bench Karotte port repo study; statement unchanged
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
 - 2026-11-18 f-b150: verifier b150 (log 19999): proteus-evolve__Proteus line moved to grade-by-world-evidence; the source shows behaviour read from the run's logs instead of self-report, the parent's claim; it says nothing about those logs sitting out of the agent's reach, which is all records-out-of-the-agents-reach adds; statement unchanged
+- 2026-11-18 b156: optimizer-cannot-edit-its-eval and framework-stamps-result-under-intent (techniques) attached from the cap-evolve repo study; statement unchanged

@@ -342,3 +342,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b152: refined with the ContextCov repo study; statement unchanged
 - 2026-11-18 b152: deny-wrong-tool-in-command-position (technique) attached from the Renovate repo study; statement unchanged
 - 2026-11-18 b155: refined with the tau-bench repo study; statement unchanged
+- 2026-11-18 b156: wrong-writes-dominated-guarded-rollouts-passed-more, constraining-edit-beat-informing-edits and argument-guards-moved-single-tasks (evidence+) attached from the cap-evolve repo study; statement unchanged

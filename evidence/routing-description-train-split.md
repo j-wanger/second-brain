@@ -13,6 +13,7 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - sources/repos/anthropics__skills.md: skill-creator run_loop.py: split stratified by should_trigger, 3 runs per query, threshold 0.5, up to 5 iterations, best by held-out test score
 - notes/items/gh-anthropics-skills.md: skill-creator: a trigger counts when the first tool call loads the skill; the improver sees train failures with test scores stripped; up to 5 iterations
 - sources/repos/bmad-code-org__BMAD-METHOD.md: BMAD-METHOD description optimizer, same procedure; improver also sees earlier attempts
+- sources/repos/skillberry-ai__cap-evolve.md: skills/capabilities/skill-package/scripts/trigger_eval.py: should and should-not queries split 60/40 by seed, each judged 3 times; keep the best held-out score, never train
 
 ## History
 - 2026-11-16 b10: created from the Agent Skills spec
@@ -24,3 +25,4 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - 2026-11-17 f-b107: Skill-Usage Sources line removed (verifier b107, log 15338): the vendored skill-creator is already cited from its own repository (gh-anthropics-skills)
 - 2026-11-17 m-b111: merge repair: the Skill-Usage Sources line that f-b107 removed came back through the lane union merge; removed again, layout restored
 - 2026-11-17 b117: Sources line from the BMAD-METHOD repo study
+- 2026-11-18 b156: Sources line from the cap-evolve repo study

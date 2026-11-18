@@ -31,6 +31,8 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - sources/repos/SprocketLab__slop-code-bench.md: the quality judge must find every occurrence and flag doubtful spans at the lowest of five confidence levels, trading precision for recall (unmeasured)
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the schema parses leniently only where a fallback means less (display annotations, metadata); values the receiver acts on stay strict and fail with an error rather than silently doing something else (unmeasured)
 - sources/repos/pnpm__pnpm.md: issue triage marks work ready for an agent only if it could likely finish it correctly in one pass, and picks the more cautious state when evidence sits between states (unmeasured)
+- sources/repos/slopus__happy.md: a maintainer skill treats any feedback, 'sure' or a mixed reply as still iterating, never approval, and never batches actions across feedback (unmeasured)
+- sources/repos/slopus__happy.md: permissionHandler.ts matches approved shell rules by plain string prefix, so an approved prefix also admits chained commands that begin with it (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
@@ -58,3 +60,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 f-b144: nirecom__agents line removed (verifier b144, log 19462): the declared-identity binding rule is stored as the technique bind-findings-only-on-declared-identity on this idea; one item may not be both
 - 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
+- 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged

@@ -7,6 +7,7 @@ status: agreed
 When an agent has failed, been corrected, or solved a similar task before, it repeats the same mistake or re-derives the same fix.
 
 ## Ideas
+- advise-not-gate-quality-checks
 - agent-reports-its-own-failures
 - bad-runs-become-regression-cases
 - enforce-advice-at-action-points

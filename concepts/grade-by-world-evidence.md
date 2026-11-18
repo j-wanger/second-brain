@@ -129,6 +129,8 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - sources/repos/rsi-gear__gear.md: a candidate's authoritative diff and patch digest are computed from its git worktree at seal; the model's own file list or diff is never an authoritative input
 - sources/repos/rsi-gear__gear.md: evolved workflow guidance verifies each write at the destination by readback, since a successful API response proves only what it returns (unmeasured)
 - sources/repos/proteus-evolve__Proteus.md: Proteus reads behaviour only from the harness's own logs, never the agent's self-report, and keeps self-assessment apart from the external score (unmeasured)
+- sources/repos/slopus__happy.md: docs/experimental/agents-engineer.md has engineer agents report work only typechecked or built as partial, not done, and say so when validation ran in the wrong environment (unmeasured)
+- sources/repos/smixs__code-quality.md: skills/acceptance/SKILL.md: an executor's or QA's self-report without command, exit code and log path is not evidence; unchecked items go on a not-verified list (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -362,3 +364,5 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-18 f-b149: verifier b149 (log 19898): the b69 Desloppify note already holds the same keyword-attestation case to avoid; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19969): the b38 shepherd-pr note already holds 'green read as clean' as the case to avoid; the earlier note on the same repository already holds this on the item, so one repository was cited twice; prime-radiant-inc__shepherd-pr line removed; statement unchanged
 - 2026-11-18 f-b150: verifier b150 (log 19999): proteus-evolve__Proteus line moved here from records-out-of-the-agents-reach; the source shows behaviour read from the run's logs instead of self-report, the parent's claim; it says nothing about those logs sitting out of the agent's reach, which is all records-out-of-the-agents-reach adds; statement unchanged
+- 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
+- 2026-11-18 b156: Implementations line from the code-quality repo study; statement unchanged

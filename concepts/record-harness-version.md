@@ -204,3 +204,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-18 b154: Implementations line from the SWE-bench Pro repo study; statement unchanged
 - 2026-11-18 b155: refined with the cross-model-review-code repo study; statement unchanged
 - 2026-11-18 b155: refined with the codeprobe repo study; low-turn-cap-collapsed-long-tasks and stored-prompt-caught-mislabeled-run (evidence+) attached; statement unchanged
+- 2026-11-18 b156: pin-classifier-to-threshold-tuning-model (technique) attached from the code-quality repo study; statement unchanged
