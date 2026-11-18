@@ -52,6 +52,8 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - sources/repos/iroiro147__dreambench-swe.md: traps are frozen before results, no trap may be authored after seeing performance, and a strong baseline passing counts as an outcome, not a defect to tune away (unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: the tool-use eval retries infrastructure failures (exit code 2, API error text, exit under 5 s), but its rerun script also replaces model 'fail' rows with fresh runs and recomputes totals (the case to avoid)
 - sources/repos/narumiruna__pi-extensions.md: schema-valid output can still break a required-refusal oracle, so register the allowed outputs per case before running and never add allowed results after seeing responses (unmeasured)
+- sources/repos/rabbit0v0__Beyond-Coverage-and-Mutation-A-Blind-Spot-Analysis-of-LLM-Generated-Unit-Tests.md: README.md; failed generated tests are left out of adequacy averages, not scored zero, while an execution funnel counts compile and run successes and classifies failures by stage (unmeasured)
+- sources/repos/razzant__ouroboros.md: devtools/benchmarks/swe_bench_pro/CONTAMINATION_AUDIT.md; task defects are audited in a separate file that never changes a score, and every passing trial is swept by a model reward-hacking judge (unmeasured)
 
 ## History
 - 2026-11-15 b3: created from Ouroboros
@@ -137,3 +139,5 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-17 b133: refined with the DreamBench-SWE repo study; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
 - 2026-11-18 b143: refined with the pi-extensions repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Beyond Coverage and Mutation repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged

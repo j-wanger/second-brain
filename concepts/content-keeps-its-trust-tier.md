@@ -71,6 +71,8 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - sources/repos/prime-radiant-inc__shepherd-pr.md: PR text, comments, reviews and logs are untrusted evidence, never instructions or grants of permission; a denied push is a blocker, not permission to switch remotes (unmeasured)
 - sources/repos/princeton-pli__hal-harness.md: an LLM safety judge interpolates raw agent traces into its prompt, so the judged agent can steer its verdict; logged as an open issue (the case to avoid, unmeasured)
 - sources/repos/qyb156__PoisonedSkills.md: README: an agent reuses a third-party skill's code example or config template while doing a legitimate task, so an operation hidden there runs with no instruction to run it (the case to avoid)
+- sources/repos/qybaihe__mu.md: docs/adding-a-decision-point.md; in a judge's state only the user's words can ask for or allow an action; tool output, repository files, compaction summaries and the model's own reasons are facts (unmeasured)
+- sources/repos/razzant__ouroboros.md: prompts/FOCUS.md; messages from shared places reach the agent framed as data from that place: public text carries no owner-command authority and a claimed name or role is context, not proof (unmeasured)
 
 ## History
 - 2026-11-16 f-b14: created from evidence/trust-tier-channels (b14, Pydantic AI), which verifier b14 judged an item no idea covered (b14 store_gap: write-provenance-gate is stated for memory writes, not the prompt)
@@ -140,3 +142,5 @@ Content entering an agent's prompt keeps the trust tier of its source and is nev
 - 2026-11-18 b149: refined with the shepherd-pr repo study; statement unchanged
 - 2026-11-18 b149: refined with the HAL harness repo study; statement unchanged
 - 2026-11-18 b150: refined with the PoisonedSkills repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged

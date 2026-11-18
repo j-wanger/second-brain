@@ -59,6 +59,8 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/gastownhall__beads.md: each agent commit records runtime, model and reasoning effort in a signature, with unknown-model rather than a guessed name (unmeasured)
 - sources/repos/microsoft__Loopsbench.md: its 'Claude Code' agent is a minimal SDK loop with 4 tools and a 3-sentence prompt while Codex runs as its real CLI, so cross-agent scores mix model and scaffold (the case to avoid, unmeasured)
 - sources/repos/microsoft__SkillOpt.md: every model-facing prompt sits in one registry so each role's instructions can be shown, but an override file re-read on change applies mid-cycle, so one run can mix prompt versions (unmeasured)
+- sources/repos/razzant__ouroboros.md: devtools/benchmarks/terminal_bench/README.md; a single-model benchmark claim pins the reviewer and helper models to the solve model, since review findings re-enter the measured context (unmeasured)
+- sources/repos/razzant__ouroboros.md: devtools/benchmarks/gaia/README_harness_compare.md; a model-flexible harness bridges model-locked ones, one lane per model, so each scaffold delta is measured at a fixed model; a null solver scoring about 0 shows the rig leaks no credit (unmeasured)
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -192,3 +194,5 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-18 f-b133: jameskomo__config-drift-checker line removed (verifier b133, log 18337): the counted line already lists config-drift-checker as an instance of this idea, so the repo-study line repeats the same repository's pinned-and-canary design
 - 2026-11-18 b140: Implementations line from the LoopsBench repo study; statement unchanged
 - 2026-11-18 b141: refined with the SkillOpt repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged

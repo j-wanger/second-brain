@@ -59,6 +59,7 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - sources/repos/ccusage__ccusage.md: ccusage's PR skill has the agent classify each bot review item as actionable, question, false positive or informational, fix only actionable ones and reply with the validation that passed (unmeasured)
 - sources/repos/fallow-rs__fallow.md: the review skill filters reviewer findings before acting (trace the call site, drop preferences, check the cited diff) and records dismissals; more than about five blocks signals a weak filter (unmeasured)
 - sources/repos/langfuse__langfuse.md: review-agent instructions: look for evidence that disproves each finding, require a reachable trigger and consequence for every bug, allow at most two nits, and repeat no resolved feedback on re-review (unmeasured)
+- sources/repos/qybaihe__mu.md: kyrn/docs/08-jev-retrospective.md; judge features are reviewed along verdict, action and later outcome: a valid ledger answer is not a correct one, less text sent is not less money, a filter rate is not filter accuracy (unmeasured)
 
 ## History
 - 2026-11-16 b11: created from Lessons from Building Static Analysis Tools at Google; child of note-is-a-bet
@@ -157,3 +158,4 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-17 b120: must-read-gate-harmful-in-bundle (evidence+) attached from the Reason Less, Verify More code repo; statement unchanged
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged

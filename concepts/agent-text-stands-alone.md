@@ -1,0 +1,17 @@
+---
+name: Text an agent leaves in a repository must stand alone
+aliases: [session traces in comments, reasoning leakage]
+kind: principle
+parent: null
+hubs:
+  - {hub: missing-information, role: primary}
+relations:
+  - {to: check-compaction-summary-for-gaps, type: overlaps, why: "shared: a reader without the session tests text for what it silently depends on; differs: there the text replaces history for the same agent, here it is left in the code for later readers"}
+---
+Comments and notes an agent writes into a repository carry traces of its session, such as plan codes, "this PR" or replies to a reviewer. Check each passage by whether a reader with only the repository can resolve every reference.
+
+## Implementations
+- sources/repos/qybaihe__mu.md: .pi/skills/trim-reasoning-leakage.md; a cleanup skill restates each fact so it stands alone and deletes passages with no fact in them (unmeasured)
+
+## History
+- 2026-11-18 b151: created from the mu repo study; no idea covered agent-written repository text that depends on its writing session

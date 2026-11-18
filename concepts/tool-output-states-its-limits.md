@@ -66,6 +66,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - sources/repos/omnara-ai__omnara.md: large completed tool output becomes three quarters head and one quarter tail with an inline count of omitted bytes, and metadata records original and omitted sizes (unmeasured)
 - sources/repos/omnara-ai__omnara.md: command results keep the first 2 KiB and the end within 16 KiB, with byte offsets of the omitted span that a process-read tool can page (unmeasured)
 - sources/repos/openqodex__openqodex.md: code-graph context marks caller lists as floors and records every cut, such as 20 nearest kept of over 40 callers and a walk stopped at 200 symbols (unmeasured)
+- sources/repos/qybaihe__mu.md: kyrn/docs/03-local-judge.md; a small judge service keeps the head of over-long state and cuts the tail silently (the case to avoid), so each decision's state puts the decisive field first, locked by a test (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
@@ -143,3 +144,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b145: refined with the Omnara repo study; statement unchanged
 - 2026-11-18 b145: second line from the Omnara repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenQodex repo study; statement unchanged
+- 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
