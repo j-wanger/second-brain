@@ -37,7 +37,6 @@ Report a result per question or task class, not as one combined score. Weights a
 - sources/repos/ShreshthRajan__codex-verify.md: analyzer scores combine by fixed weights (security 0.45, correctness 0.35, performance 0.15, style 0.05) with no measured basis shown (the case to avoid)
 - sources/repos/beir-cellar__beir.md: BEIR argues a single average over heterogeneous retrieval datasets is hard to read and compares models by per-dataset effect sizes (unmeasured)
 - sources/repos/benchflow-ai__skillsbench.md: a skill-lift probe reports substance, exact grounding and normalized grounding separately, since frontier models saturate substance and fail only on copy mechanics (unmeasured)
-- sources/repos/felipemaiapolo__tinyBenchmarks.md: balancing weights make each MMLU subject count equally in the aggregate instead of by item count, a weighting choice built into the score (unmeasured)
 
 ## History
 - 2026-11-15 b1: created from SWE-Bench-CL
@@ -99,3 +98,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-17 b118: cost-aware-search-mixed-per-problem (evidence+) attached from the FrugalEvo repo; statement unchanged
 - 2026-11-17 f-b118: cost-aware-search-mixed-per-problem moved to cost-beside-accuracy (verifier b118); statement unchanged
 - 2026-11-17 b125: refined with the tinyBenchmarks repo study; statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17390): tinyBenchmarks repo line removed; the balancing weights are already stored from this repository on anchor-items-by-clustering, and equal subject weighting is not the combined score this idea warns against; statement unchanged

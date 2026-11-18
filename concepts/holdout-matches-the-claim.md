@@ -35,6 +35,7 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - sources/repos/MrZoyo__deslop-GPT.md: field trials on real repositories stay out of skill tuning, and their reviewed patches are not golden solutions (unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a cross-vendor survival claim is made only for providers passed end-to-end with real credentials; shared fake-process coverage must not be reported as vendor coverage (unmeasured)
 - sources/repos/eunomia-bpf__agentsight.md: the evaluation is a claim ledger marking each claim supported, partial or unsupported with its scope, plus a list of conclusions that may not be written, such as user speed-up without participants (unmeasured)
+- bound: sources/repos/felipemaiapolo__tinyBenchmarks.md: each released anchor subset is the best of five random seeds chosen on the test set, so its reported error is selected on the data it reports (unmeasured)
 
 ## History
 - 2026-11-16 b9: created from AI Agents That Matter; no idea set how far the test set must sit from what the agent was built on; benchmarks-without-holdout attached
@@ -96,3 +97,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-17 b101: refined with the agent-orchestrator persistent-host research; statement unchanged
 - 2026-11-17 b124: refined with the AgentSight repo study; statement unchanged
 - 2026-11-17 b127: eval-server-sole-scoring-path (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 f-b125: tinyBenchmarks bound added (verifier b125, log 17389): released subsets selected as best of five seeds on the test set; statement unchanged

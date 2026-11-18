@@ -42,6 +42,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - obligations-before-prohibitions
 - open-output-over-multiple-choice
 - pass-on-one-platform-not-another
+- pass-rate-hides-code-efficiency
 - passing-code-still-erodes
 - penalise-each-defect-once
 - preregister-runs-keep-failures

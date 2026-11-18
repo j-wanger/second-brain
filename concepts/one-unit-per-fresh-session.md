@@ -46,3 +46,4 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-17 b127: fresh-triage-agent-per-tick (technique) attached from the Gas Town repo study; statement unchanged
 - 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
 - 2026-11-17 b128: refined with the Spec Kit repo study; statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17407): Ralph repo line removed; Ralph resumes one session across loops by default, so it is not a loop of fresh sessions; statement unchanged

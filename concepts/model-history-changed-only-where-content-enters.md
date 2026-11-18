@@ -23,3 +23,4 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - 2026-11-17 b123: Implementations line from the turnstone-memory repo study
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged
 - 2026-11-17 b130: second line from the headroom repo study (admission before context); statement unchanged
+- 2026-11-17 f-b123: resolved as partial, overlaps relations mirrored on stable-prefix-for-cache and content-keeps-its-trust-tier (verifier b123, log 17175); append-only-memory checked, it governs stored memory entries, not the conversation the model saw; statement unchanged

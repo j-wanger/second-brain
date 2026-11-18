@@ -21,6 +21,7 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - judge-part-changes-by-whole-run
 - keep-a-reason-with-each-action
 - label-first-unrecoverable-step
+- profile-agent-budget-by-semantic-labels
 - record-harness-version
 - replay-diff-regression-noise-or-drift
 - retry-budget-not-a-time-bound

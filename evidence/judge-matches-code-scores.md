@@ -8,8 +8,8 @@ A model maps each predicted test item to at most one gold item and does nothing 
 
 ## Sources
 - notes/items/arxiv-org-abs-2603-25226.md: eval/scoring.py, match_item.py, Table 4
-- sources/repos/friedrichor__WebTestBench.md: match_item.py allows many-to-one matches and no forced match; scoring.py counts an uncovered gold bug as a miss and a matched group as passing only if all its predictions pass
 
 ## History
 - 2026-11-16 b55: created, from the WebTestBench paper note
 - 2026-11-17 b125: Sources line added from the WebTestBench repo study
+- 2026-11-17 f-b125: verifier b125 (log 17412): WebTestBench repo Sources line removed; the paper line already cites eval/scoring.py and match_item.py

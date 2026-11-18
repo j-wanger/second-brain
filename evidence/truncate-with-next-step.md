@@ -39,3 +39,4 @@ Paginate, filter and truncate tool output with defaults, such as a 25,000-token 
 - 2026-11-17 b125: Sources line added from the Context Language Models repo study
 - 2026-11-17 b125: Sources line added from the SWE-sweep repo study
 - 2026-11-17 b127: Sources line from the beads repo study; statement unchanged
+- 2026-11-17 f-b125: verifier b125 (log 17340): SWE-sweep repo Sources line removed; its mini_swe_agent.yaml is mini-swe-agent's template, already cited

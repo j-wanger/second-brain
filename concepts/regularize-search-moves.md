@@ -34,7 +34,6 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 
 - sources/repos/THU-Agent__continual-harness-evolution.md: a proposer skill demands one mechanism per candidate, no task names, and rules useful to a human on many unfamiliar tasks (unmeasured)
 - sources/repos/THU-Agent__continual-harness-evolution.md: a memory-system proposer is told parameter sweeps almost always regress or tie, and a candidate differing from its base only in constants must be rewritten with a new mechanism (unmeasured)
-- sources/repos/fullsend-ai__agent-eval-harness.md: cap-evolve accepts an edit only past k_se standard errors on validation, calls smaller changes indecisive, scores a sealed test once, and warns a proxy judge invites reward hacking (unmeasured)
 - sources/repos/garrytan__g-harness-evals.md: loop rules: keep a change only past a measured noise floor, count breaks apart from fixes, re-confirm the top three on fresh tasks, give the proposer one bit from held-out data (unmeasured)
 - sources/repos/gepa-ai__gepa.md: against drift such as copied training keywords or a changed rating scale, the FAQ adds anti-overfit and task-preservation constraints to feedback or asks for the smallest targeted edit (unmeasured)
 
@@ -85,3 +84,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-17 b126: refined; second Implementations line from the g-harness-evals repo study
 - 2026-11-17 b127: refined; Implementations line from the GEPA repo study; statement unchanged
 - 2026-11-17 b127: proposer-new-mechanisms-no-delegation (technique) attached from the GEPA repo study; statement unchanged
+- 2026-11-17 f-b126: agent-eval-harness line removed (verifier b126, log 17421): its optimizer is cap-evolve, whose gate is already the technique paired-se-gate-on-validation here; stored as a Sources line there; statement unchanged

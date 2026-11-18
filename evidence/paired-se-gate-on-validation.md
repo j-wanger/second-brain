@@ -8,6 +8,8 @@ Accept a candidate only when its mean per-task delta on the validation split exc
 
 ## Sources
 - notes/items/gh-skillberry-ai-cap-evolve.md: core/cap_evolve/gate.py paired mode and paired_se_floor; shared by all five search algorithms so the gate cannot be forked; unmeasured
+- sources/repos/fullsend-ai__agent-eval-harness.md: the harness's guide runs cap-evolve, which accepts an edit only past k_se standard errors on validation and calls smaller changes indecisive (unmeasured)
 
 ## History
 - 2026-11-16 b23: created from cap-evolve
+- 2026-11-17 f-b126: Sources line from the agent-eval-harness repo study, moved from regularize-search-moves (verifier b126, log 17421)

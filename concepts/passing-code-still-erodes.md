@@ -9,6 +9,7 @@ relations:
   - {to: code-structure-sets-agent-cost, type: supports, why: "structure a pass rate hides still sets the cost of later agent work"}
   - {to: keep-detectors-out-of-the-objective, type: supports, why: "a structure measure stays a secondary signal; optimized directly, such as line count, it breaks"}
   - {to: deterministic-baseline-first, type: borrows_from, why: "the structure measure is plain code, not a model judge"}
+  - {to: pass-rate-hides-code-efficiency, type: overlaps, why: "shared: a pass rate hides a quality of code that passes; differs: this one is structure growing verbose across iterations, that one is how fast the passing code runs"}
 ---
 Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.
 
@@ -97,3 +98,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-17 b105: refined with the SlopCodeBench repo study (structure metrics; anti-slop prompt arm); statement unchanged
 - 2026-11-17 f-b105: slop-code-bench repo metrics line removed (verifier b105, log 15097): mass and high-complexity share are erosion-and-verbosity-metrics' statement from this repo; the churn ratio moved there as a Sources line; statement unchanged
 - 2026-11-17 b120: agent-debt-differed-density-did-not (evidence+) attached from the MSR Mining 2026 replication repo; statement unchanged
+- 2026-11-17 f-b124: overlaps relation to the new idea pass-rate-hides-code-efficiency (verifier b124, log 17289); statement unchanged
