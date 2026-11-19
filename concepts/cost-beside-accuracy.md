@@ -9,7 +9,6 @@ hubs:
 relations:
   - {to: ablation-ladder, type: overlaps, why: "shared: extra compute can pass for a feature's gain; differs: this keeps cost as a reported axis of every comparison, not one rung of an ablation"}
   - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a saving counts only beside what it misses; differs: that one governs which checks run per change, not how agents are compared"}
-  - {to: choose-the-work-mode, type: overlaps, why: "shared: a cheaper non-agent option is weighed before an agent; differs: this reports cost when comparing agents, that picks the mode for one piece of work"}
 ---
 Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.
 
@@ -216,3 +215,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-18 c: adaptive-eval-gain-is-early demoted to finding adaptive-eval-gain-is-early, attached here (Statement is a measured result ("saved about the first ten items; methods converged by about 40, with no reliable adaptive gain over uniform sampling"), not a rule; it supports cost-beside-accuracy's "compare it with simple baselines given the same budget".)
 - 2026-11-19 b170: overlaps relation to the new idea validate-test-selection-against-full-suite (consolidation, partial); statement unchanged
 - 2026-11-19 b174: overlaps relation to the new idea choose-the-work-mode; statement unchanged
+- 2026-11-19 f-b174: overlaps relation to choose-the-work-mode removed (the owner did not decide that running cost is part of choosing a mode)

@@ -14,7 +14,6 @@ relations:
   - {to: controls-follow-cost-level, type: borrows_from, why: "the checkability gate is judged at the work's cost level, and a level A action in a standing loop drops it one rung"}
   - {to: remeasure-checker-on-change, type: borrows_from, why: "a standing loop drops one rung when its checker re-measures worse"}
   - {to: measure-tool-benefit-not-perceived, type: borrows_from, why: "a mode is judged by measured outcomes, not by how fast it felt, since felt speed can be wrong in sign"}
-  - {to: cost-beside-accuracy, type: overlaps, why: "shared: a cheaper non-agent option is weighed before an agent; differs: that reports cost when comparing agents, this picks the mode for one piece of work and judges it by rework and escaped defects"}
   - {to: fan-out-only-for-separable-work, type: overlaps, why: "shared: an agent arrangement is used only where the work fits it; differs: that decides whether to split work across sub-agents, this whether and how far to hand work to an agent at all"}
 ---
 Choose a work mode by asking in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist.
@@ -31,3 +30,4 @@ Choose a work mode by asking in order: is the premise right, can code do it, can
 
 ## History
 - 2026-11-19 b174: created from the owner's choosing-the-work decision record; the loop promotion and demotion rule kept in Notes, since it only refines when the top rung applies
+- 2026-11-19 f-b174: overlaps relation to cost-beside-accuracy removed (the owner did not decide that running cost is part of choosing a mode)
