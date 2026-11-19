@@ -35,3 +35,5 @@ One batch, 20 plants from one planting model, two runs, one model family. The le
 
 ## Follow-up (2026-11-19)
 The 9 unplanted lines the lens runs flagged were rechecked against production (log lines there are 273 higher). 7 were real errors the production verifier passed: 3 still wrong and fixed in f-b150-lens (19718 stream accuracy called private accuracy; 19760 attached to the wrong idea; 19791 the authors' caveat dropped), and 4 already fixed by the later f-b150 fix lane. 1 is correct (19721, an open owner question). So H's one "false alarm" (19760) was a real error: false alarms per lens run were 0 and 0, and the lens runs found real errors the production pass missed.
+
+Correction (2026-11-19, from verify-b171): the 9 flagged lines are 8 real errors and 1 correct line; the 8 lines are 7 distinct items, because 19763, 19764 and 19766 are three log lines of one item. "7 real errors" above counts items.
