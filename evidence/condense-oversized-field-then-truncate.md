@@ -2,7 +2,7 @@
 name: Condense an oversized field once, then fall back to truncation
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: reduce-bulky-input-before-the-model-reads-it, as: technique}
 ---
 Hand an oversized tool field to one bounded model pass that rewrites it to fit (one attempt, a wall-clock timeout); any failure, including output still too long or cut off, falls back to head and tail truncation.
 
@@ -11,3 +11,4 @@ Hand an oversized tool field to one bounded model pass that rewrites it to fit (
 
 ## History
 - 2026-11-18 b159: created from the claude-mem repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to reduce-bulky-input-before-the-model-reads-it (consolidation): member of the new idea reduce-bulky-input-before-the-model-reads-it

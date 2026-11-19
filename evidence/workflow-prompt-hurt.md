@@ -3,7 +3,7 @@ name: Adding a workflow prompt lowered the pass rate
 aliases: [prompt instructions hurt]
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: dont-prescribe-the-investigation, as: evidence+}
 ---
 A workflow prompt added to a coding agent's harness alone cost 4.7 points of pass rate (CI -8.4 to -1.3), while tool and budget fixes helped.
 
@@ -14,3 +14,4 @@ A workflow prompt added to a coding agent's harness alone cost 4.7 points of pas
 ## History
 - 2026-11-16 b6: created from the textbook-baselines study
 - 2026-11-18 b158: Sources line from the textbook-baselines repo study; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to dont-prescribe-the-investigation (consolidation): a prescribed workflow lowered pass rate

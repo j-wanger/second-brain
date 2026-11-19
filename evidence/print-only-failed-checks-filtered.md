@@ -2,7 +2,7 @@
 name: Report only failed checks, with passing test lines dropped
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 The check runner an agent's stop hook calls prints only the checks that failed, and filters test output to failure lines (failures, expected and received values, summaries), dropping passing-test lines.
 
@@ -11,3 +11,4 @@ The check runner an agent's stop hook calls prints only the checks that failed, 
 
 ## History
 - 2026-11-18 b152: created from the Renovate repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): check tool output filtered for the agent

@@ -2,7 +2,7 @@
 name: Written guidelines mattered more than persona or extra text in a review prompt
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: assemble-one-shot-prompt-by-part, as: evidence+}
 ---
 In review-prompt ablations, removing written review guidelines cost 5 points of location match, while persona, chain-of-thought, PR text and Jira text each moved results only 1 to 3 points.
 
@@ -11,3 +11,4 @@ In review-prompt ablations, removing written review guidelines cost 5 points of 
 
 ## History
 - 2026-11-16 b32: created from RovoDev Code Reviewer
+- 2026-11-19 b169: moved from keep-loaded-context-small to assemble-one-shot-prompt-by-part (consolidation): ablation of review-prompt parts shows part value differs

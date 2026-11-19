@@ -2,7 +2,7 @@
 name: Pin the metric tool's version across compared runs
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: state-the-score-definition, as: technique}
 ---
 Pin the version of the tool that computes a score when comparing runs, because rule changes in the tool make its scores incomparable across versions.
 
@@ -35,3 +35,4 @@ Pin the version of the tool that computes a score when comparing runs, because r
 - 2026-11-17 b128: Sources line from the slopcheck repo study
 - 2026-11-17 b130: Sources line from the evals-skills repo study
 - 2026-11-17 f-b128: slopcheck repo-study Sources line moved to pin-one-metric-definition (verifier b128, log 17821): it speaks only of the callable definition, not a tool or rule-pack version
+- 2026-11-19 b169: moved from check-the-scoring-instrument to state-the-score-definition (consolidation): member of the new idea state-the-score-definition

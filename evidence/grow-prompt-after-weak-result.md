@@ -2,7 +2,7 @@
 name: Grow the prompt one part at a time after each weak result
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: assemble-one-shot-prompt-by-part, as: technique}
 ---
 Start with a minimal prompt (the signature); after each weak result, push refined prompts that each add one part (usage snippets, doc comment, body, or the failing test plus its error), skip identical prompts, and record which refiner made each.
 
@@ -17,3 +17,4 @@ Start with a minimal prompt (the signature); after each weak result, push refine
 - 2026-11-16 f-b54: Sources line qualifying the technique with the 7.3% regression, moved from the dropped bigger-prompt-lost-passes (verifier b54, log 8165)
 - 2026-11-16 b57: Sources line from the TestPilot repo study
 - 2026-11-17 b128: Sources line from the TestPilot repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to assemble-one-shot-prompt-by-part (consolidation): grows a one-shot prompt part by part

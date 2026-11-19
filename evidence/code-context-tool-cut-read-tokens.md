@@ -2,7 +2,7 @@
 name: Structured code context cut read tokens against whole files
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: tool-interface-is-context, as: evidence+}
 ---
 On one 26-file project, structured code context (syntax tree, call graph) instead of whole-file reads cut tokens from 187,760 to 21,580 (89%) over four scenarios: 22% for one file, 99% for a function plus callees.
 
@@ -11,3 +11,4 @@ On one 26-file project, structured code context (syntax tree, call graph) instea
 
 ## History
 - 2026-11-18 b148: created from the Continuous-Claude-v3 repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): structured code context tool vs whole-file reads

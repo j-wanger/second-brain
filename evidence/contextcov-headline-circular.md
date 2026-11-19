@@ -3,7 +3,7 @@ name: A rule-check tool's compliance headline was scored by the checks it saw in
 kind: finding
 attached_to:
   - {to: enforce-advice-at-action-points, as: evidence-}
-  - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: independent-verifier, as: evidence+}
 ---
 A rule-check tool's 88.3% clean-patch headline was scored by the same checks its agent saw in the loop, while baselines faced them after the fact; an independent model critic found 30.1% clean against 29.2% for prompt only.
 
@@ -12,3 +12,4 @@ A rule-check tool's 88.3% clean-patch headline was scored by the same checks its
 
 ## History
 - 2026-11-16 b41: created from the ContextCov repo
+- 2026-11-19 b169: moved from check-the-scoring-instrument to independent-verifier (consolidation): the headline was scored by the checks the agent itself ran in its loop, and an independent critic found the gain vanished

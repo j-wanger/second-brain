@@ -2,7 +2,7 @@
 name: Score a reviewer by which reference issues its comments cover
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: state-the-score-definition, as: technique}
 ---
 A judge maps each generated comment to every reference issue in the same file it covers; one comment may cover many. For precision, a comment counts only if it covers a reference no earlier comment covered.
 
@@ -13,3 +13,4 @@ A judge maps each generated comment to every reference issue in the same file it
 ## History
 - 2026-11-16 b36: created from AACR-Bench
 - 2026-11-17 b112: Sources line from the aacr-bench repo study
+- 2026-11-19 b169: moved from check-the-scoring-instrument to state-the-score-definition (consolidation): member of the new idea state-the-score-definition

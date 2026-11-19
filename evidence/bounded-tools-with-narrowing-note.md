@@ -3,7 +3,6 @@ name: Cap tool output and tell the model how to narrow
 kind: technique
 attached_to:
   - {to: tool-output-states-its-limits, as: technique}
-  - {to: keep-loaded-context-small, as: technique}
 ---
 Replace bash with bounded tools: reads cap at 500 lines, search at 100 matches and 10 s, and a capped result says it was capped and how to narrow the query.
 
@@ -12,3 +11,4 @@ Replace bash with bounded tools: reads cap at 500 lines, search at 100 matches a
 
 ## History
 - 2026-11-16 b33: created from OpenCodeReview
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-output-states-its-limits (consolidation): capped result says it was capped and how to narrow

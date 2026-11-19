@@ -2,7 +2,7 @@
 name: Showing the agent a notice counted as a false positive
 kind: finding
 attached_to:
-  - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: state-the-score-definition, as: evidence+}
 ---
 A guard that showed its notifications to the agent scored 18 false positives against 1 with notifications hidden, mostly from visible notices, under a metric counting a discouraged compliant agent as a false positive.
 
@@ -11,3 +11,4 @@ A guard that showed its notifications to the agent scored 18 false positives aga
 
 ## History
 - 2026-11-17 b124: created from the ActPlane repo study
+- 2026-11-19 b169: moved from check-the-scoring-instrument to state-the-score-definition (consolidation): member of the new idea state-the-score-definition

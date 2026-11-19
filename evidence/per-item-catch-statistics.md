@@ -2,7 +2,7 @@
 name: Audit items with three per-item counts instead of a fitted model
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: judge-eval-by-signal-to-noise, as: technique}
 ---
 Per item over archived runs: pass or catch rate, fixed trivial baseline's rate, point-biserial correlation with total. Never caught suggests a dead item; baseline-caught adds no signal.
 
@@ -21,3 +21,4 @@ Per item over archived runs: pass or catch rate, fixed trivial baseline's rate, 
 - 2026-11-17 b80: Sources line from the tinyBenchmarks repo
 - 2026-11-17 m-b79: over the body cap after the union merge of lanes b79 and b80: statement trimmed (same three counts) and the Fluid Benchmarking gloss shortened, wording only; no source dropped
 - 2026-11-17 f-m-b79: statement restores 'pass or catch rate' and 'fixed' (verifier m-b79, log 12645); the shortened Fluid Benchmarking Sources line could not be restored here, since its earlier wording is not in the working tree
+- 2026-11-19 b169: moved from check-the-scoring-instrument to judge-eval-by-signal-to-noise (consolidation): per-item catch and baseline rates find dead and non-discriminating items to drop, raising an eval's signal to noise

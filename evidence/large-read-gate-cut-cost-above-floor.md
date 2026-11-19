@@ -2,7 +2,6 @@
 name: Denying whole reads of large files cut cost only above a size floor
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: mixed}
   - {to: judge-part-changes-by-whole-run, as: evidence+}
 ---
 Denying whole-file reads at 32 KB or more cut cost on a 49 KB file 38% (Sonnet) and 30% (Opus), answers all correct, 3 and 2 runs; below the floor it changed 0-1%; with no floor Opus cost 20% more.
@@ -16,3 +15,4 @@ Denying whole-file reads at 32 KB or more cut cost on a 49 KB file 38% (Sonnet) 
 - 2026-11-16 f-b61: also attached as evidence- to keep-loaded-context-small (verifier b61, log 9359): the no-floor arm made keeping content out of context cost more
 - 2026-11-18 b159: Sources line from the claude-mem repo study; statement unchanged
 - 2026-11-18 x: attached both for and against keep-loaded-context-small; now one mixed attachment (owner ruling: mixed type)
+- 2026-11-19 b169: moved from keep-loaded-context-small to judge-part-changes-by-whole-run (consolidation): a per-call read gate was judged by whole-session cost, which moved only above a file-size floor; not standing context

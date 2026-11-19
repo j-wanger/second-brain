@@ -22,6 +22,7 @@ When everything the agent might need competes for a fixed context window, loadin
 - one-unit-per-fresh-session
 - persist-state-before-context-loss
 - pull-status-not-pushed-nudges
+- reduce-bulky-input-before-the-model-reads-it
 - reset-context-to-break-fixation
 - scaffolding-expires-with-the-model
 - shortened-context-keeps-next-action

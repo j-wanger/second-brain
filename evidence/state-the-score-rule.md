@@ -2,7 +2,7 @@
 name: Write down how each ambiguous outcome counts in the score
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: state-the-score-definition, as: technique}
 ---
 Define the score explicitly instead of inheriting a tool's: the mutation-testing default counts Timeout as detected (detected = Killed + Timeout over Killed, Timeout, Survived, NoCoverage) and drops compile and runtime errors. Decide the timeout rule yourself and record it.
 
@@ -23,3 +23,4 @@ Define the score explicitly instead of inheriting a tool's: the mutation-testing
 - 2026-11-16 m-b27: trimmed after merging parallel lanes
 - 2026-11-16 b67: Sources line from benchmark-test-weakening; statement unchanged
 - 2026-11-17 f-b71: verifier b71 (log 11026): Sources line from cargo-mutants, moved from ordered-mutant-outcome-classes; statement unchanged
+- 2026-11-19 b169: moved from check-the-scoring-instrument to state-the-score-definition (consolidation): member of the new idea state-the-score-definition

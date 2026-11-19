@@ -10,6 +10,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - benchmark-contamination
 - check-the-scoring-instrument
 - close-easier-paths-to-the-goal
+- compare-within-one-judge
 - cost-beside-accuracy
 - count-feedback-rounds
 - error-analysis-before-evaluators
@@ -46,8 +47,10 @@ When a single reported score is taken at face value, it overstates the system (l
 - score-process-from-the-log
 - score-resumption-after-handoff
 - score-under-meaning-preserving-changes
+- separate-environment-faults
 - small-gaps-need-intervals
 - small-n-needs-exact-intervals
+- state-the-score-definition
 - stop-repeats-on-the-decision
 - structured-synthetic-eval-inputs
 - success-decays-with-horizon
@@ -59,6 +62,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - thresholds-need-provenance
 - trivial-baseline-beside-skewed-scores
 - understanding-not-editing-limits-agents
+- verify-arm-isolation
 
 ## Also relevant
 - behaviour-coverage-against-intent

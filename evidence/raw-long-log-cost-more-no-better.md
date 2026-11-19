@@ -3,7 +3,7 @@ name: Feeding the raw CI log cost several times more and scored no better
 kind: finding
 attached_to:
   - {to: cost-beside-accuracy, as: evidence+}
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: reduce-bulky-input-before-the-model-reads-it, as: evidence+}
 ---
 With newer models, hybrid, LLM-summary, grep and tail log reducers mostly overlapped at 95%; raw in long-context mode scored 0.6155 against the hybrid's 0.6620, intervals overlapping, at about 6.7x the cost.
 
@@ -14,3 +14,4 @@ With newer models, hybrid, LLM-summary, grep and tail log reducers mostly overla
 ## History
 - 2026-11-17 b84: created from LogDx-CI
 - 2026-11-17 b124: Sources line from the LogDx repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to reduce-bulky-input-before-the-model-reads-it (consolidation): member of the new idea reduce-bulky-input-before-the-model-reads-it

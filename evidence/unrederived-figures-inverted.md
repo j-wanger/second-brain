@@ -2,7 +2,7 @@
 name: Published benchmark figures inverted when re-derived after 615 commits
 kind: finding
 attached_to:
-  - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: own-benchmark-errors-flatter, as: evidence+}
 ---
 On an 88-bug injection benchmark, a tool's published per-bug output figure, never re-derived while 615 commits changed the harness, app and tool, inverted: published leaner at 4,134 B against 7,899 B, it measured 9,261 B against 5,849 B.
 
@@ -11,3 +11,4 @@ On an 88-bug injection benchmark, a tool's published per-bug output figure, neve
 
 ## History
 - 2026-11-18 b152: created from the Reticle repo study
+- 2026-11-19 b169: moved from check-the-scoring-instrument to own-benchmark-errors-flatter (consolidation): published figure never re-derived after code changes inverted

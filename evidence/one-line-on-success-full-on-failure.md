@@ -2,7 +2,7 @@
 name: A check prints one line on success and everything on failure
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Wrap checks the agent runs so success prints one line and failure prints the full output, keeping passing checks out of context without hiding a failure.
 
@@ -17,3 +17,4 @@ Wrap checks the agent runs so success prints one line and failure prints the ful
 - 2026-11-17 b131: Sources line from the HumanLayer monorepo study
 - 2026-11-17 b134: Sources line from the jsdom repo study
 - 2026-11-18 f-b131: humanlayer__humanlayer line removed (verifier b131, log 18155): the post describes this same repository's quality command, so the run-silent.ts line counts one design twice
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): check output shaped for the agent reader

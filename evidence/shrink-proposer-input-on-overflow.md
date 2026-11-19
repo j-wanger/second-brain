@@ -2,7 +2,7 @@
 name: Retry an overflowing proposer call with less trace
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: retry-only-on-the-cause, as: technique}
 ---
 When the proposer call fails on context length, retry with tighter head and tail truncation of each trace and fewer failures, ending with the single shortest failure.
 
@@ -13,3 +13,4 @@ When the proposer call fails on context length, retry with tighter head and tail
 ## History
 - 2026-11-16 b26: created from EvoSkill
 - 2026-11-16 b28: Sources line added, from the EvoSkill repo
+- 2026-11-19 b169: moved from keep-loaded-context-small to retry-only-on-the-cause (consolidation): a retry that answers the context-length cause

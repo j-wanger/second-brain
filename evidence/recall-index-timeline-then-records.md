@@ -2,7 +2,7 @@
 name: Recall in three steps, compact index, neighbours, then full records by ID
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Serve memory recall as three tools: a compact search index (about 50-100 tokens a hit), a timeline of a hit's neighbours, and full records fetched by ID (500-1,000 tokens each) only on request.
 
@@ -13,3 +13,4 @@ Serve memory recall as three tools: a compact search index (about 50-100 tokens 
 ## History
 - 2026-11-16 b61: created from claude-mem
 - 2026-11-18 b159: Sources line from the claude-mem repo study; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): recall tools designed for progressive disclosure to the agent

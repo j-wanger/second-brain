@@ -2,7 +2,7 @@
 name: Structured selection beat truncation at a tight compaction budget but lost when more fit
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: learn-the-context-policy, as: evidence+}
 ---
 On 300 synthetic sessions of about 7 KB, a 1200-byte graph selection kept 83.4% of must-remember details against 25.5% for window truncation and 43.2% for uniform sampling; at 2400 bytes uniform sampling won, 86.8% to 84.1%.
 
@@ -11,3 +11,4 @@ On 300 synthetic sessions of about 7 KB, a 1200-byte graph selection kept 83.4% 
 
 ## History
 - 2026-11-17 b132: created from the dsh-soul repository
+- 2026-11-19 b169: moved from keep-loaded-context-small to learn-the-context-policy (consolidation): the best fixed selection policy flipped with the budget, so no fixed policy won everywhere

@@ -2,7 +2,7 @@
 name: "Condense each command's output before the agent sees it, with tiered fallback"
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: reduce-bulky-input-before-the-model-reads-it, as: technique}
 ---
 Rewrite the agent's shell commands through per-command filters that condense output, such as parsing a test runner's JSON to counts and failure details, falling back to regex and then truncated passthrough when parsing fails.
 
@@ -17,3 +17,4 @@ Rewrite the agent's shell commands through per-command filters that condense out
 - 2026-11-18 b158: Sources line from the dependency-cruiser repo study; statement unchanged
 - 2026-11-18 b162: Sources line from a second tokenjuice note; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21508): sources/repos/vincentkoc__tokenjuice.md line removed: notes/items/gh-vincentkoc-tokenjuice.md already sources the same per-command JSON rules; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to reduce-bulky-input-before-the-model-reads-it (consolidation): member of the new idea reduce-bulky-input-before-the-model-reads-it

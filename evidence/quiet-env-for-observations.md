@@ -2,7 +2,7 @@
 name: Turn off pagers and progress bars in the agent's shell
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Set environment variables that disable pagers and progress bars, so observations do not flood with noise.
 
@@ -13,3 +13,4 @@ Set environment variables that disable pagers and progress bars, so observations
 ## History
 - 2026-11-16 b60: created from the SWE-agent repo study
 - 2026-11-17 b100: Sources line from the Live-SWE-agent repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): shell tool environment set so its output suits the agent

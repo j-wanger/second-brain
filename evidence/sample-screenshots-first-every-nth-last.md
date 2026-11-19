@@ -2,7 +2,7 @@
 name: Show a judge the first, every 10th and last screenshot, downscaled
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: assemble-one-shot-prompt-by-part, as: technique}
 ---
 For a judge reading a GUI agent trace, attach only the first screenshot, every 10th and the last, each capped at 1024 pixels wide and re-encoded as JPEG at quality 80.
 
@@ -11,3 +11,4 @@ For a judge reading a GUI agent trace, attach only the first screenshot, every 1
 
 ## History
 - 2026-11-17 b110: created from the Who&When Pro repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to assemble-one-shot-prompt-by-part (consolidation): budgets the screenshot part of one judge call

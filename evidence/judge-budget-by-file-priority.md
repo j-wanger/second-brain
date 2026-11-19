@@ -2,7 +2,7 @@
 name: Give the judge's byte budget to the files it needs first
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: assemble-one-shot-prompt-by-part, as: technique}
 ---
 When verifier output files exceed a judge's byte budget, fill it in a fixed priority order: reward, then results and metrics, then test output, then the rest, not in sorted order.
 
@@ -11,3 +11,4 @@ When verifier output files exceed a judge's byte budget, fill it in a fixed prio
 
 ## History
 - 2026-11-17 b110: created from the swe-marathon repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to assemble-one-shot-prompt-by-part (consolidation): fills one judge call's byte budget by file priority

@@ -3,6 +3,7 @@ name: Run each experiment arm under a clean agent config
 kind: technique
 attached_to:
   - {to: ablation-ladder, as: technique}
+  - {to: verify-arm-isolation, as: technique}
 ---
 Run each agent experiment arm under its own config directory with no hooks, instruction file, skills or memory, scrub the parent session's environment variables, and run hidden acceptance tests for every earlier checkpoint from outside the workspace.
 
@@ -15,3 +16,4 @@ Run each agent experiment arm under its own config directory with no hooks, inst
 - 2026-11-17 b128: created from the slopcheck repo study
 - 2026-11-18 b135: Sources line from the mutagate repo study; statement unchanged
 - 2026-11-18 b161: Sources line from the NITR repo note
+- 2026-11-19 b169: also attached to verify-arm-isolation (consolidation), kept on ablation-ladder: member of the new idea verify-arm-isolation

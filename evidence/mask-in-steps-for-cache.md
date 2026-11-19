@@ -2,7 +2,7 @@
 name: Trim context in steps so the prompt cache survives most turns
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: stable-prefix-for-cache, as: technique}
 ---
 Mask old output in steps rather than every turn, so the cached prompt prefix is not broken on each turn.
 
@@ -19,3 +19,4 @@ Mask old output in steps rather than every turn, so the cached prompt prefix is 
 - 2026-11-17 b80: Sources line from the scaffold taxonomy
 - 2026-11-17 b113: Sources line from the claude-quickstarts repository; statement unchanged
 - 2026-11-18 b151: Sources line from the mu repo study; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to stable-prefix-for-cache (consolidation): masking in steps keeps the cached prefix unchanged most turns

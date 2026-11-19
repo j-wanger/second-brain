@@ -2,7 +2,7 @@
 name: Tune a skill's routing description on labelled trigger queries
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Tune the one-line description that decides loading on about 20 labelled queries (half should-trigger, half near-miss should-not), 3 runs each, trigger threshold 0.5, a fixed 60/40 train/validation split, and keep the iteration with the best validation rate.
 
@@ -26,3 +26,4 @@ Tune the one-line description that decides loading on about 20 labelled queries 
 - 2026-11-17 m-b111: merge repair: the Skill-Usage Sources line that f-b107 removed came back through the lane union merge; removed again, layout restored
 - 2026-11-17 b117: Sources line from the BMAD-METHOD repo study
 - 2026-11-18 b156: Sources line from the cap-evolve repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): tunes the description on held-out queries

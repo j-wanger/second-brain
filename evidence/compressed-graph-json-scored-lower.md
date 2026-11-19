@@ -2,7 +2,7 @@
 name: A token-compressed context format scored lower than plain JSON
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence-}
+  - {to: represent-prompt-data-for-the-model, as: evidence+}
 ---
 A compressed variant of a graph pasted into the prompt (path lookup tables, short key aliases) scored lower than the plain JSON, according to the authors' own code comment.
 
@@ -11,3 +11,4 @@ A compressed variant of a graph pasted into the prompt (path lookup tables, shor
 
 ## History
 - 2026-11-17 b74: created from RIG (2601.10112)
+- 2026-11-19 b169: moved from keep-loaded-context-small to represent-prompt-data-for-the-model (consolidation): a compact prompt format scored lower than plain JSON

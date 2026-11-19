@@ -2,7 +2,7 @@
 name: Put a tool's usage rule in its own description
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Write each usage rule into the description of the tool it governs, such as "do not poll repeatedly" on a status tool and "do not cancel because a child is slow" on a cancel tool.
 
@@ -21,3 +21,4 @@ Write each usage rule into the description of the tool it governs, such as "do n
 - 2026-11-18 b146: Sources line from the Open-Inspect repo study
 - 2026-11-18 f-b145: omnara Sources line corrected: 'do not poll' is in the listing tool's description, not the spawn tool's (verifier b145, log 19557)
 - 2026-11-18 b160: Sources line from the pi-subagents repo study; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): usage rules written into the tool description

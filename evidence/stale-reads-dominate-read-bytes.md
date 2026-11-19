@@ -2,7 +2,7 @@
 name: Most file-read bytes in context were stale
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: cut-refetchable-context-first, as: evidence+}
 ---
 In one compression tool's measured agent traffic, 67% of file-read bytes in context were stale (the file was edited later) and 12% superseded (the file was read again).
 
@@ -13,3 +13,4 @@ In one compression tool's measured agent traffic, 67% of file-read bytes in cont
 ## History
 - 2026-11-16 b60: created from the Headroom repo study
 - 2026-11-17 b130: Sources line from the headroom repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to cut-refetchable-context-first (consolidation): most read bytes stale or superseded: tool output is cuttable

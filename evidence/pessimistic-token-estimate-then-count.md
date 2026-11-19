@@ -2,7 +2,7 @@
 name: Estimate tokens pessimistically, count exactly near the budget
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: one-fullness-measure-for-context-actions, as: technique}
 ---
 Budget context with a cheap, pessimistic estimate of 2 characters per token, against a measured median of 3.37, and switch to the model's own tokenizer once the conversation passes 0.2 of the budget.
 
@@ -11,3 +11,4 @@ Budget context with a cheap, pessimistic estimate of 2 characters per token, aga
 
 ## History
 - 2026-11-17 b98: created from the METR inspect-agents repo study
+- 2026-11-19 b169: moved from keep-loaded-context-small to one-fullness-measure-for-context-actions (consolidation): how the shared fullness measure is estimated, not what is loaded

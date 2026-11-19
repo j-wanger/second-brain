@@ -2,7 +2,7 @@
 name: A code search tool folds, previews or shows results by how many match
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 A code search tool resolves exact ids, then names, then index chunks, and returns code folded, as previews or in full depending on how many results match.
 
@@ -15,3 +15,4 @@ A code search tool resolves exact ids, then names, then index chunks, and return
 - 2026-11-16 b66: created from the LocAgent paper
 - 2026-11-17 b88: Sources line from the AutoCodeRover repo copy; statement unchanged
 - 2026-11-17 b127: Sources line from the LocAgent repo study; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): search tool output folds by match count

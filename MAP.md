@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 322 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 327 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -67,6 +67,7 @@
   - one-unit-per-fresh-session
   - reset-context-to-break-fixation
 - pull-status-not-pushed-nudges
+- reduce-bulky-input-before-the-model-reads-it
 - scaffolding-expires-with-the-model
 - shortened-context-keeps-next-action
 - state-budget-standing-each-cycle
@@ -108,7 +109,11 @@
 ## misleading-scores
 - benchmark-contamination
 - check-the-scoring-instrument
+  - separate-environment-faults
+  - state-the-score-definition
+  - verify-arm-isolation
 - close-easier-paths-to-the-goal
+- compare-within-one-judge
 - cost-beside-accuracy
 - count-feedback-rounds
 - error-analysis-before-evaluators

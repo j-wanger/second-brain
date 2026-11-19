@@ -4,6 +4,7 @@ aliases: [score ceiling, wrong gold answers]
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: measure-labeller-agreement, as: evidence+}
 ---
 An audit of 1,540 scored questions found 99 score-corrupting answer-key errors, so the ceiling is 93.57%. One system reported category scores above those ceilings, possible only with credit for matching wrong gold answers.
 
@@ -17,3 +18,4 @@ An audit of 1,540 scored questions found 99 score-corrupting answer-key errors, 
 - 2026-11-17 f-b116: Sources line from the Basic Memory repo, which cites the same audit (verifier b116); statement unchanged
 - 2026-11-17 b121: Sources line from the locomo-audit repo study
 - 2026-11-17 m-b119: merge repair: the union merge split History in two with the f-b116 Basic Memory Sources line inside it; Sources line moved back and the History blocks joined, no line dropped; statement unchanged
+- 2026-11-19 b169: also attached to measure-labeller-agreement (consolidation), kept on check-the-scoring-instrument: an audit found 99 score-corrupting errors in the gold answers, ground-truth labels that are noisy

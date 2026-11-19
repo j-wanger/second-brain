@@ -2,7 +2,7 @@
 name: Search a large observation instead of dumping it
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 Offer a find tool over a large structured observation that returns matches with 3 lines of context under their ancestor path, with skipped siblings elided, so the agent need not read the whole thing.
 
@@ -13,3 +13,4 @@ Offer a find tool over a large structured observation that returns matches with 
 ## History
 - 2026-11-16 b60: created from the Playwright MCP repo study
 - 2026-11-17 b81: Sources line from microsoft/playwright-cli; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): find tool over a large observation

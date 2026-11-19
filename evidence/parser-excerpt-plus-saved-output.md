@@ -2,7 +2,7 @@
 name: Excerpt large tool output by format, saving the full text
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: tool-interface-is-context, as: technique}
 ---
 For large tool output, a judge names the producing tool and a per-format parser keeps the exact failing and diagnostic lines, nothing paraphrased; the full output goes to a file named in the excerpt. Only the newest result changes.
 
@@ -11,3 +11,4 @@ For large tool output, a judge names the producing tool and a per-format parser 
 
 ## History
 - 2026-11-17 b91: created from the pi-warden repository
+- 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): per-call tool output excerpted for the agent

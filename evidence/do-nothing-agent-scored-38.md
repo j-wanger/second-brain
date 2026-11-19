@@ -4,6 +4,7 @@ kind: finding
 attached_to:
   - {to: obligations-before-prohibitions, as: evidence+}
   - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: trivial-baseline-beside-skewed-scores, as: evidence+}
 ---
 On tau-bench a do-nothing agent scored 38%, because impossible tasks pass when the state is unchanged; an agent dumping the database scored 40% through substring match.
 
@@ -14,3 +15,4 @@ On tau-bench a do-nothing agent scored 38%, because impossible tasks pass when t
 ## History
 - 2026-11-16 b26: created from the ABC checklist paper
 - 2026-11-16 b29: Sources line from the ABC repo; statement unchanged
+- 2026-11-19 b169: also attached to trivial-baseline-beside-skewed-scores (consolidation), kept on check-the-scoring-instrument: a do-nothing answer scored 38% because impossible tasks dominate passes

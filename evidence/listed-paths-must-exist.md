@@ -2,7 +2,7 @@
 name: Test that every path in a configured list exists
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: guard-fails-closed, as: technique}
 ---
 Path or glob lists in check configuration that nobody checks for existence silently match nothing and stay green; a test that every listed path exists catches this.
 
@@ -11,3 +11,4 @@ Path or glob lists in check configuration that nobody checks for existence silen
 
 ## History
 - 2026-11-16 b38: created from CPython's CI change router
+- 2026-11-19 b169: moved from check-the-scoring-instrument to guard-fails-closed (consolidation): a glob that matches nothing is empty input that stays green; a test that every listed path exists makes that case fail

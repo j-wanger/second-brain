@@ -3,7 +3,7 @@ name: Replay a labelling rule over history before it acts
 aliases: [query mode, dry run on past data]
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: stage-harness-change-live, as: technique}
 ---
 Run a new labelling rule over past records without posting or acting, and explain each label it would change, before trusting it on live data.
 
@@ -20,3 +20,4 @@ Run a new labelling rule over past records without posting or acting, and explai
 - 2026-11-16 b44: Sources line added from proof-of-green
 - 2026-11-16 b67: Sources line from BAGEN
 - 2026-11-17 b119: Sources line from the eslint-pattern-rules repo study; statement unchanged
+- 2026-11-19 b169: moved from check-the-scoring-instrument to stage-harness-change-live (consolidation): runs a new rule without acting before it goes live, a pre-live stage

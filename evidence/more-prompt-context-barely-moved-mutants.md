@@ -2,7 +2,7 @@
 name: More prompt context barely moved a generation task
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: assemble-one-shot-prompt-by-part, as: evidence+}
 ---
 Five prompt-context variants, from the whole file down to the element alone, moved mutant compile rate only 77-83% and detection 83-86%; removing few-shot examples gave the best compile rate.
 
@@ -11,3 +11,4 @@ Five prompt-context variants, from the whole file down to the element alone, mov
 
 ## History
 - 2026-11-16 b16: created from the LLM-versus-rule mutation study
+- 2026-11-19 b169: moved from keep-loaded-context-small to assemble-one-shot-prompt-by-part (consolidation): context-part variants of one generation prompt

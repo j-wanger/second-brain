@@ -2,7 +2,7 @@
 name: Pin one written definition of a reported measure
 kind: technique
 attached_to:
-  - {to: check-the-scoring-instrument, as: technique}
+  - {to: state-the-score-definition, as: technique}
 ---
 Write one definition of a reported measure where it is read: base commit, folders, exclusions, line kind, and whether tests and fixtures count. Two definitions in force make the number unreproducible.
 
@@ -19,3 +19,4 @@ Write one definition of a reported measure where it is read: base commit, folder
 - 2026-11-16 b68: Sources line from agent-eval
 - 2026-11-17 f-b128: Sources line from the slopcheck repo study, moved from pin-metric-tool-version (verifier b128, log 17821); statement unchanged
 - 2026-11-18 b135: Sources line from the ClayBuddy repo study; statement unchanged
+- 2026-11-19 b169: moved from check-the-scoring-instrument to state-the-score-definition (consolidation): member of the new idea state-the-score-definition

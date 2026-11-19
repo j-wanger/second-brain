@@ -3,6 +3,7 @@ name: Compare strategies paired by item within one judge
 kind: technique
 attached_to:
   - {to: small-gaps-need-intervals, as: technique}
+  - {to: compare-within-one-judge, as: technique}
 ---
 Compare two strategies within one judge, paired by instance, with permutation tests and instance-level bootstrap intervals, rather than comparing absolute scores across judges.
 
@@ -11,3 +12,4 @@ Compare two strategies within one judge, paired by instance, with permutation te
 
 ## History
 - 2026-11-16 b43: created from CR-Bench-v2
+- 2026-11-19 b169: also attached to compare-within-one-judge (consolidation), kept on small-gaps-need-intervals: member of the new idea compare-within-one-judge

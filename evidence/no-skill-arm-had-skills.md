@@ -2,7 +2,7 @@
 name: Some no-skill baseline runs still had skills baked into the image
 kind: finding
 attached_to:
-  - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: verify-arm-isolation, as: evidence+}
 ---
 Some trials of a no-skill baseline arm still received skills, baked into the image at the harness's skill path; trajectory evidence (skill invocations and skill-path text) exposed it, and the build was changed.
 
@@ -15,3 +15,4 @@ Some trials of a no-skill baseline arm still received skills, baked into the ima
 - 2026-11-16 b29: created from SkillsBench
 - 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged
 - 2026-11-17 b116: Sources line from the SkillsBench repo note; statement unchanged
+- 2026-11-19 b169: moved from check-the-scoring-instrument to verify-arm-isolation (consolidation): member of the new idea verify-arm-isolation

@@ -2,7 +2,7 @@
 name: A model that skipped its memory gained when told to read it first
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Sonnet 4.6 often skipped reading its memory folder (reward 0.364); prompting it to read before answering raised reward to 0.641.
 
@@ -11,3 +11,4 @@ Sonnet 4.6 often skipped reading its memory folder (reward 0.364); prompting it 
 
 ## History
 - 2026-11-16 b61: created from Anthropic's Components of Agent Memory note
+- 2026-11-19 b169: sign on keep-loaded-context-small changed from evidence+ to evidence- (consolidation role flag): memory left to be read on demand was often skipped until a prompt said to read it, which limits moving content out of the loaded set

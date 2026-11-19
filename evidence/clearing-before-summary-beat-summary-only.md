@@ -2,7 +2,7 @@
 name: Clearing tool results before summarizing beat summary-only compaction
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: clear-old-tool-results, as: evidence+}
 ---
 Clearing old tool results before summarizing kept constraint text 15% of the time against 8% for summary-only compaction, with 12482 against 13583 mean prompt tokens and 0.9 against 1.4 compactions per run.
 
@@ -11,3 +11,4 @@ Clearing old tool results before summarizing kept constraint text 15% of the tim
 
 ## History
 - 2026-11-17 b102: created from the agent-context-lab repo note
+- 2026-11-19 b169: moved from keep-loaded-context-small to clear-old-tool-results (consolidation): measures clearing old tool results against summary-only

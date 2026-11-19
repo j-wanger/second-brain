@@ -3,7 +3,6 @@ name: A rubric model judge missed problems humans caught, such as content-farm s
 kind: finding
 attached_to:
   - {to: independent-verifier, as: evidence+}
-  - {to: check-the-scoring-instrument, as: evidence+}
 ---
 A single model-judge call scoring a research rubric missed problems human testers caught, such as the agent preferring content-farm sources.
 
@@ -12,3 +11,4 @@ A single model-judge call scoring a research rubric missed problems human tester
 
 ## History
 - 2026-11-16 b41: created from Anthropic's multi-agent research system post
+- 2026-11-19 b169: moved from check-the-scoring-instrument to independent-verifier (consolidation): a model judge passed work human testers rejected, measuring the checker by the wrong work it passes; not a silent code defect

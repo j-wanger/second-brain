@@ -3,7 +3,6 @@ name: Skills written before solving, with no feedback, scored below no skills
 kind: finding
 attached_to:
   - {to: self-correction-needs-external-signal, as: evidence+}
-  - {to: keep-loaded-context-small, as: evidence-}
 ---
 Skills an agent wrote before solving, with no verifier result, scored below no skills on all three setups (43.0 to 34.9, 46.8 to 35.5, 36.0 to 24.5); in 10 of 12 audited runs the solver never found them.
 
@@ -16,3 +15,4 @@ Skills an agent wrote before solving, with no verifier result, scored below no s
 - 2026-11-16 b29: created from SkillsBench
 - 2026-11-16 b31: Sources line from the SkillsBench repo; statement unchanged
 - 2026-11-17 b116: Sources line from the SkillsBench repo note; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to self-correction-needs-external-signal (consolidation): unverified self-written skills scored below none; already on self-correction-needs-external-signal

@@ -2,7 +2,7 @@
 name: "Prefix-cache hits fell after idle gaps over five minutes"
 kind: finding
 attached_to:
-  - {to: keep-loaded-context-small, as: evidence+}
+  - {to: warm-cache-only-when-it-pays, as: evidence+}
 ---
 In real coding-agent traffic the prefix-cache hit rate was 95.7%, but misses rose once the gap between steps passed 5 minutes, and nearly every step missed after 1 hour, paying full price for the whole loaded prefix.
 
@@ -13,3 +13,4 @@ In real coding-agent traffic the prefix-cache hit rate was 95.7%, but misses ros
 ## History
 - 2026-11-16 b42: created from TraceLab
 - 2026-11-17 b88: Sources line from the Codeman repo; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to warm-cache-only-when-it-pays (consolidation): measures cache misses after idle gaps, the cost warming avoids

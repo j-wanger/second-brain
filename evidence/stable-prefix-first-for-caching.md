@@ -2,7 +2,7 @@
 name: Order the prompt from most stable to least for caching
 kind: technique
 attached_to:
-  - {to: keep-loaded-context-small, as: technique}
+  - {to: stable-prefix-for-cache, as: technique}
 ---
 Put fixed instructions first, then slow-changing material, then random samples, then new feedback last, so successive calls share the longest prefix the provider can cache.
 
@@ -31,3 +31,4 @@ Put fixed instructions first, then slow-changing material, then random samples, 
 - 2026-11-17 b121: Sources line from the agent-psychometrics repo study
 - 2026-11-18 b137: Sources line from the open-swe repo study
 - 2026-11-18 b151: Sources line from the Ouroboros repo study; statement unchanged
+- 2026-11-19 b169: moved from keep-loaded-context-small to stable-prefix-for-cache (consolidation): orders the prompt so calls share the longest cacheable prefix
