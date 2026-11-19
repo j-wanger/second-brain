@@ -1,0 +1,85 @@
+[
+  {
+    "gap": "context-engineering: codebase representation up front",
+    "outcome": "technique",
+    "idea": "agent-search-over-memory-backend",
+    "also_bears_on": ["precompute-before-the-question", "keep-loaded-context-small"],
+    "reasoning": "The store holds plenty on this decision, but every candidate rule is a case of ideas that already exist. Map or graph against agent search is agent-search-over-memory-backend's claim ('compare designs with plain search by the same agent'), and its evidence is already mostly code: search-agent-beat-static-final-context (a repo map's top 4 lost to an agent that searched and read, F1 0.12 against 0.31), code-graph-agent-cheaper-but-less-accurate, graph-added-little-over-name-search and code-graph-listed-callers-found-no-more. The exception (precomputed structure helps on structural questions it answers directly, but the agent may not traverse it) is precompute-before-the-question, through build-graph-in-prompt-faster-answers (evidence+), correct-graph-shallow-traversal (evidence-) and its Implementations line about handing over the computed closure. How large the map may be is keep-loaded-context-small, which holds ranked-signature-repo-map, size-code-map-to-window and once-per-session-map-under-hook-cap as techniques, plus context-files-add-cost-not-success and agents-md-delivery-flat. A new idea such as 'load a codebase map up front only for structural questions it answers directly, and let the agent search to locate code' would just join those two ideas, so it fails test (2).",
+    "evidence_moves": [],
+    "store_gap": "agent-search-over-memory-backend is worded for a memory store (parent memory-index-retrieve-read, theme agent-memory), yet most of its evidence is code search. To make it the idea a coding feature cites for a codebase index, widen its statement to 'any store, including a code index or graph' (a statement change under hard rule 4). Do not create a new idea for this.",
+    "independent_sources": ["eyuansu62/agent-retrieval-bench", "DeusData codebase-memory-mcp preprint", "LocAgent (2503.09089)", "OpenQodex", "RIG (2601.10112) / Spade", "aider repomap"]
+  },
+  {
+    "gap": "context-engineering: GUI/browser observation format",
+    "outcome": "none",
+    "reasoning": "No live idea decides between screenshot, accessibility tree, set-of-marks or DOM text. tool-interface-is-context only says to design and tune tool output for the agent, and does not decide the format. The store holds about ten unmeasured techniques, each from one source: ref-tagged-compact-tree, address-elements-by-snapshot-uid, dom-only-browser-tester, action-returns-snapshot-diff, screenshot-in-click-units, normalized-coordinates-with-grid, screenshot-byte-cap-palette-first, sample-screenshots-first-every-nth-last, abstract-state-summary-as-context and heavy-artifact-to-file-by-size. The measured findings cover only token or round cost, not whether the agent succeeds: narrow-queries-cut-observation-tokens (Reticle, one page, characters/4 proxy), image-bytes-counted-as-tokens and separate-image-view-round-took-fifth-of-budget. None compares formats on task success, so no format rule has two independent measured sources.",
+    "missing_source_kind": "Head-to-head ablations of observation format (screenshot only, accessibility tree only, both, set-of-marks) measured on task success with the same agent and tasks, from at least two independent studies (for example WebArena, VisualWebArena, OSWorld or SeeAct style ablations). None has been ingested.",
+    "independent_sources": []
+  },
+  {
+    "gap": "agent-memory: whether memory pays for itself against no memory",
+    "outcome": "new",
+    "slug": "memory-must-beat-raw-history",
+    "statement": "Build agent memory only where it beats sending the raw history whole, with the same reader. While history fits the window, raw history usually matches or beats memory on accuracy; memory pays beyond the window or on cost.",
+    "theme": "agent-memory",
+    "primary_hub": "memory-recall-misses",
+    "admission": {
+      "design_rule": "Yes: it decides whether to build a memory layer at all, and at what history size, for any agent system.",
+      "not_a_case": "ablation-ladder is the evaluation method (score a baseline, then each ingredient) and decides nothing about memory. keep-loaded-context-small is contradicted by this evidence: memory-trades-accuracy-for-cost is evidence- there, because loading all of the history was the more accurate choice. memory-timing-schedule lists 'never' as one schedule but does not say when never is right. No live idea makes the build-or-not decision.",
+      "independent_support": "More than ten independent sources (listed below).",
+      "governing_level": "A consumer memory feature would cite it in governed_by. It decides whether to ship retrieval memory or pass the raw history, and sets the history size at which memory switches on."
+    },
+    "evidence": [
+      {"slug": "memory-trades-accuracy-for-cost", "as": "evidence+", "from": "keep-loaded-context-small", "keep_old": true, "why": "The core finding, from eight sources: while history fits, full context wins on accuracy and memory's gain is cost. It also limits keep-small, so it stays there."},
+      {"slug": "full-context-beat-memory-agents-on-recommending", "as": "evidence+", "from": "keep-loaded-context-small", "keep_old": false, "why": "A direct memory-against-full-context comparison: truncated full context beat A-Mem and LangMem on recommending. It concerns the memory choice, not what is loaded every turn."},
+      {"slug": "memory-agents-beat-truncated-full-context", "as": "evidence+", "from": "keep-loaded-context-small", "keep_old": false, "why": "It supports the condition: once history outgrows a truncation budget, memory agents win on recall, and the gap shrinks with age."},
+      {"slug": "rag-ties-full-context", "as": "evidence-", "from": "keep-loaded-context-small", "keep_old": true, "why": "Retrieval tied full context, and with a better embedder beat it (53.4 against 49.8), so 'usually matches or beats' has exceptions. Random chunks scored near the no-memory floor. It already conflicts with memory-trades-accuracy-for-cost."},
+      {"slug": "rewritten-memory-helped-only-weak-models", "as": "evidence+", "from": "scaffolding-expires-with-the-model", "keep_old": true, "why": "The strongest model did best with raw full context; rewritten memory paid only for a weak model."},
+      {"slug": "answer-prompt-beat-memory-system", "as": "evidence+", "from": "ablation-ladder", "keep_old": true, "why": "The whole conversation plus the memory system's own answer prompt scored above the memory system itself, so the raw-history baseline erased the claimed memory gain."},
+      {"slug": "memory-papers-skip-raw-baseline", "as": "evidence+", "from": "ablation-ladder", "keep_old": true, "why": "Memory papers mostly omit the raw-history baseline that this rule requires, so published memory gains do not settle the decision."},
+      {"slug": "raw-plus-memory-rerank-cut-tax", "as": "evidence+", "from": "raw-value-summary-key", "keep_old": true, "why": "Memory alone carried a per-query tax against raw history; adding raw retrieval back recovered accuracy for three systems."},
+      {"slug": "subtask-memory-gain-shrinks-with-model", "as": "mixed", "from": "retrieve-by-current-step", "keep_old": true, "why": "Cross-task memory, where raw history is not an option, beat no memory on SWE-bench (supports 'beyond the window'), but the gain shrank as the backbone got stronger."},
+      {"slug": "phased-document-carried-memory-gain", "as": "evidence-", "from": "memory-index-retrieve-read", "keep_old": true, "why": "Its gain over no memory was 2 points and not significant at n=99, so beyond the window memory need not pay either. This bounds the rule's second clause."},
+      {"slug": "price-build-with-break-even", "as": "technique", "from": "cost-beside-accuracy", "keep_old": true, "why": "This is how to carry out the cost side of the decision: price the memory build against its uses and state the break-even."},
+      {"slug": "benefit-and-tax-per-query", "as": "technique", "from": "no-weighted-composite-score", "keep_old": true, "why": "This is how to compare memory with the raw baseline per query, so a trade of wins for losses shows."}
+    ],
+    "independent_sources": ["Mem0 (2504.19413)", "MemoryAgentBench (2507.05257 + repo study)", "PERMA (2603.23231)", "VitaBench 2.0 (2605.27141 + meituan repo)", "MEME (2610.30755)", "NP-Bench (2610.07261)", "basic-memory", "MemDelta (2606.29914)", "Memora", "LoCoMo audit (Penfield post + dial481 repo)", "Memory Tax (2610.34073 + hexuan21 MemoryTax + 2610.29823 note)", "subtask memory on SWE-bench (2602.21611)", "REM (2610.27377)"]
+  },
+  {
+    "gap": "agent-memory: index rebuild and migration",
+    "outcome": "technique",
+    "idea": "derived-knowledge-checkable-against-origin",
+    "also_bears_on": ["memory-store-outlives-the-harness", "propagate-invalidation", "incremental-index-work-bounded-by-new-content"],
+    "reasoning": "Every candidate rule ('keep the index derived and disposable, rebuild it from canonical records when format or embedding model changes, keep human-written data out of it') follows from derived-knowledge-checkable-against-origin: a derived view never replaces its origin. memory-store-outlives-the-harness already states 'plain files with a rebuildable index'. The store holds only unmeasured techniques, each from one source: human-intent-apart-from-rebuildable-index (agent-deck), typed-versioned-record-names (Radicle/git-bug: format change detectable), hash-bound-doc, provenance-record-per-rule-edit (clear the embedding on content change), content-addressed-branch-tagged-index and freeze-full-chunks-reembed-tail. No finding measures rebuild or migration cost or failure. It fails test (2), and would also fail test (3) on measured support.",
+    "evidence_moves": [],
+    "store_gap": "No measured finding exists on index rebuild or migration, such as re-embedding cost, retrieval regressions after an embedding model change, or loss when a non-canonical index is dropped. If two independent measurements arrive, recheck whether migration warrants a bound on memory-store-outlives-the-harness.",
+    "independent_sources": ["asheshgoplani/agent-deck", "Radicle protocol guide", "git-bug", "continuedev/continue", "Litmeb/RAW-RAG", "tigerless-labs/agent-memory"]
+  },
+  {
+    "gap": "harness-engineering: step/turn cap choice and output at the cap",
+    "outcome": "new",
+    "slug": "size-the-step-cap-and-answer-at-it",
+    "statement": "Set an agent's step cap from the step counts successful runs of the task need, not a default; at the cap, have the harness request one final answer without tools stating what is done and what remains.",
+    "theme": "harness-engineering",
+    "primary_hub": "wasted-model-calls",
+    "admission": {
+      "design_rule": "Yes: every agent loop has a cap. The rule decides its value and what the run returns when it hits it.",
+      "not_a_case": "limits-outside-the-agent (agent-boundaries) decides who holds the switch, not where to set it or what the run returns at it. state-budget-standing-each-cycle decides what the agent is told. spend-before-the-run is about cold restarts. stop-search-when-evidence-suffices is the agent's own stopping rule for search.",
+      "independent_support": "Four independent measured sources on cap value and losses at the cap. The output-at-cap clause rests on measured losses plus unmeasured techniques from five codebases. No study measures recovery from a forced final answer; this caveat is noted below.",
+      "governing_level": "A consumer agent-loop feature would cite it in governed_by to set max_turns and choose the at-cap behaviour (silent kill, wrap-up message, or tool-less final answer)."
+    },
+    "evidence": [
+      {"slug": "low-turn-cap-collapsed-long-tasks", "as": "evidence+", "from": "record-harness-version", "keep_old": true, "why": "A 50-turn cap cut reward to 0.155, with 86.7% of trials hitting it, against 0.507 at 75 and 0.659 uncapped; one task needed more than 170 turns. A cap set below need decides the result."},
+      {"slug": "solves-plateau-early-in-steps", "as": "evidence+", "from": "cost-beside-accuracy", "keep_old": true, "why": "Successes plateau at a model-specific step count (about 30 for one model, 100 for another), so a cap above that only buys cost. This supports setting the cap from where successful runs finish."},
+      {"slug": "caps-dropped-diagnosis-answers", "as": "evidence+", "from": "record-harness-version", "keep_old": true, "why": "A 30-step cap left 7 and 19 cases unanswered: the cap discarded the answer outright."},
+      {"slug": "half-workers-hit-step-budget", "as": "evidence+", "from": "separate-retrieval-from-use", "keep_old": true, "why": "51% of 554 workers stopped exactly at the step budget, losing what they had found before any answer. This supports a forced answer at the cap."},
+      {"slug": "final-answer-at-budget-without-tools", "as": "technique", "from": "limits-outside-the-agent", "keep_old": false, "why": "This is how to produce output at the cap. It is not about who holds the limit."},
+      {"slug": "final-step-wrap-up-instruction", "as": "technique", "from": "limits-outside-the-agent", "keep_old": false, "why": "The same at-cap output decision, through a last-step instruction."},
+      {"slug": "step-budget-band-notes", "as": "technique", "from": "limits-outside-the-agent", "keep_old": false, "why": "Escalating notes, then restricting the last steps to the done tool, is how a run approaches and ends at the cap."},
+      {"slug": "turn-limit-wrap-up-then-abort", "as": "technique", "from": "limits-outside-the-agent", "keep_old": true, "why": "A wrap-up message, then an abort after grace turns: it concerns both the at-cap output and the runner holding the limit."},
+      {"slug": "resume-timed-out-agent-for-report", "as": "technique", "from": "persist-state-before-context-loss", "keep_old": true, "why": "A run killed at its limit is resumed once for its final report, a variant applied after the cap."}
+    ],
+    "caveat": "The cap-value clause has four independent measured sources. The output clause has measured losses at the cap but no measured recovery from a forced final answer; a verifier may want that clause marked as resting on unmeasured techniques.",
+    "independent_sources": ["sjarmak/codeprobe", "SWE-bench GPT-5 post (vendored in OpenAgentEval/SWE-ABS)", "Free to Look, Free to Reason (2610.35767)", "Context Is a Pipeline (2610.36114)", "techniques: HKUDS/nanobot, jkeskikangas/pi-verified-goal, langfuse, kodustech/kodus-ai, tintinweb/pi-subagents + AlexParamonov/pi-subagents-lite, caoshiyi/eat"]
+  }
+]

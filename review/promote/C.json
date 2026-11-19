@@ -1,0 +1,98 @@
+[
+  {
+    "gap": "agent-boundaries: isolation tier choice",
+    "outcome": "new",
+    "slug": "isolation-layer-matches-threat",
+    "statement": "Pick the isolation layer by what the code inside might do: a container with its escape surfaces closed holds honest mistakes, while code an attacker can steer needs its own kernel, such as a microVM, at some compatibility cost.",
+    "theme": "agent-boundaries",
+    "primary_hub": "agent-oversteps-its-limits",
+    "relations_note": "overlaps fixed-boundary-over-approvals (that one decides boundary instead of per-action approval and that it needs filesystem and network limits; this one decides how strong the boundary is for a given threat). The Implementations line on fixed-boundary-over-approvals from notes/items/simonwillison-net-2026-jan-6-a-field-guide-to-sandboxes-for-ai.md ('choose the isolation layer by threat model ...') and the docker-com microVM, gh-smol-machines-smolvm, gh-superradcompany-microsandbox and sources/repos/perplexityai__SPACE.md (VM since flags confine the agent, not the code it builds) lines are instances of this idea and could move here.",
+    "evidence": [
+      {"slug": "misconfigured-containers-escaped", "as": "evidence+", "from": "fixed-boundary-over-approvals", "keep_old": true, "why": "measured: models escaped containers with privileged mode, writable host mounts or a Docker socket; a container holds only with those surfaces closed, which is the container-tier condition in the statement; still supports the boundary claim"},
+      {"slug": "nested-vm-sandbox", "as": "technique", "from": "fixed-boundary-over-approvals", "keep_old": true, "why": "picks an own-kernel layer (VM) around the container because the code inside is trying to escape"},
+      {"slug": "user-space-kernel-grading-container", "as": "technique", "from": "freeze-memory-before-scoring", "keep_old": true, "why": "picks a user-space kernel over plain runc for untrusted candidate code so a kernel bug is no way out; also keeps hidden tests sealed (old claim)"},
+      {"slug": "idle-suspended-microvm-sandbox", "as": "technique", "from": "provision-sandbox-on-demand", "keep_old": true, "why": "microVM per conversation in production, local container provider named dangerous and refused outside development: tier chosen by threat; suspension lifecycle stays with the old idea"},
+      {"slug": "sandbox-matched-native-on-agent-code", "as": "mixed", "from": "ablation-ladder", "keep_old": true, "why": "the stronger layer cost accuracy (85.18% vs 86.78%) until fixes, then matched native (86.91%): the compatibility cost is real but can be closed"},
+      {"slug": "sandbox-poll-bug-pegged-cpu", "as": "evidence+", "from": "pass-on-one-platform-not-another", "keep_old": true, "why": "a user-space kernel's semantics bug pegged a CPU core per agent container: the compatibility cost named in the statement"}
+    ],
+    "independent_sources": ["notes/items/arxiv-org-abs-2603-02277.md (SandboxEscapeBench)", "gVisor (notes/items/gh-google-gvisor.md and sources/repos/google__gvisor.md with the Tencent post count once)", "sources/repos/langfuse__langfuse.md"]
+  },
+  {
+    "gap": "agent-boundaries: runtime monitor, kill switch, credential revocation",
+    "outcome": "technique",
+    "idea": "limits-outside-the-agent",
+    "why": "The stop part of the decision is limits-outside-the-agent ('stop switch held by something it cannot change'); its existing techniques (failure-streak-parks-long-lived-agent) and the unstored kill-switch items in sources/repos/razzant__ouroboros.md (owner kill switch outside the agent, manual resume only) and sources/repos/mikolalysenko__instant-factory.md (fail-closed stop control checked before every write) are Implementations lines for it. Runtime action monitors in the store are judged as checkers (monitor-threshold-gap-indicative, monitor-release-gate on measure-checker-on-a-panel; cot-monitor-recall on keep-detectors-out-of-the-objective) or act as per-action gates (blocked-action-leaves-no-trace on enforce-advice-at-action-points, block-only-high-risk-actions). Credential revocation has one stored source only (cancel-by-generation-revoke-first, sources/repos/narumiruna__pi-extensions.md, unmeasured); sources/repos/enes-alatas__spool.md item 24 ('a revoke refuses the next call, not the next wake') is in the repo study but not stored. A separate revocation idea would need that second source stored, plus any measured case."
+  },
+  {
+    "gap": "agent-boundaries: policy expressivity",
+    "outcome": "new",
+    "slug": "permission-rules-match-the-harm",
+    "statement": "Write permission rules over what decides the harm, such as the resolved path, endpoint and method, or an argument's source, not over a tool name, command prefix or domain alone, which either block routine work or let harm through.",
+    "theme": "agent-boundaries",
+    "primary_hub": "agent-oversteps-its-limits",
+    "relations_note": "overlaps promote-actions-the-harness-must-see (shared: a rule over an opaque shell string cannot see the action; differs: that one makes the action a typed tool, this one says what any permission rule must be able to name, including paths, endpoints, domains and argument sources). Implementations lines already in the store that are instances: fixed-boundary-over-approvals bound from gh-anthropics-sandbox-runtime (an allowlisted github.com still allows exfiltration), sources/repos/openai__openai-agents-python.md (sticky approvals match tool type and name, not owner), and promote-actions-the-harness-must-see's sources/repos/jeduden__mdsmith.md line (allowlist matches only the command's leading text).",
+    "evidence": [
+      {"slug": "deny-each-home-sibling", "as": "technique", "from": "fixed-boundary-over-approvals", "keep_old": true, "why": "a deny pattern could not express exceptions and a ~ pattern never matched, so the rule had to be re-expressed per path; also part of drawing the boundary"},
+      {"slug": "match-rules-on-normalized-path", "as": "technique", "from": "guard-the-boundary-out-of-reach", "keep_old": true, "why": "per-secret method and path rules match only on the decoded, resolved path, or an encoded variant reaches a denied endpoint"},
+      {"slug": "allow-rules-exclude-shell-chains", "as": "technique", "from": "approximate-toward-the-cheap-error", "keep_old": true, "why": "a prefix allow rule over shell text matches a chained command; the fix narrows what the rule can match, erring toward a prompt"},
+      {"slug": "block-shell-writes-to-skill-corpus", "as": "technique", "from": "guard-the-boundary-out-of-reach", "keep_old": true, "why": "a tool allowlist cannot stop a redirect into a protected path, so the rule must name the write, not the tool"},
+      {"slug": "argument-provenance-policy-gate", "as": "technique", "from": "untrusted-input-cannot-choose-actions", "keep_old": true, "why": "the policy names where each argument came from, not just which tool runs"}
+    ],
+    "independent_sources": ["sources/repos/cyrusagents__cyrus.md", "sources/repos/antfu__dev-container.md", "sources/repos/kornysietsma__tool-gate-hook.md", "sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md", "notes/items/gh-google-research-camel-prompt-injection.md"],
+    "caveat": "all attached items are unmeasured; no stored finding counts how often a coarse rule over-blocked or leaked"
+  },
+  {
+    "gap": "agent-boundaries: exfiltration side channels",
+    "outcome": "technique",
+    "idea": "lethal-trifecta",
+    "why": "The rule 'every channel out counts: DNS, allowlisted hosts, client-fetched URLs, telemetry' only refines how to remove the trifecta's outbound leg, so by the governing-level test it is a technique or bound on lethal-trifecta, not a new idea. The store already files most of it there: dns-channel-open-under-proxy-block is attached to lethal-trifecta as evidence- (the gaps file's note that it sits only on fixed-boundary-over-approvals is out of date), with synthetic-dns-no-upstream, allow-only-known-protocols-per-flow, resolve-once-check-then-connect and egress-proxy-outside-sandbox as techniques, and Implementations lines from gondolin, OpenShell RFC 0009 and agent-client-protocol (agent-supplied URIs). Suggested tidy-ups: also attach allowlist-dns-resolver and seccomp-closes-side-channels (now only on fixed-boundary-over-approvals) to lethal-trifecta as techniques, keep_old true."
+  },
+  {
+    "gap": "improving-the-harness: staged rollout/rollback",
+    "outcome": "new",
+    "slug": "stage-harness-change-live",
+    "statement": "Put a harness change live in stages: run it in shadow, logged while the current version acts, promote it only on numbers from real sessions, and roll back when a guard metric such as corrections or tool errors worsens.",
+    "theme": "improving-the-harness",
+    "primary_hub": "self-improvement-stalls",
+    "relations_note": "overlaps select-changes-with-the-deployed-agent (shared: a change is confirmed by the deployed agent's own runs; differs: that one says whose runs pick a change, this one how an accepted change goes live and comes back out); supports compare-like-windows (the live promotion compares like windows).",
+    "evidence": [
+      {"slug": "shadow-then-rollback", "as": "technique", "from": "note-is-a-bet", "keep_old": true, "why": "harness change goes live as shadow, promoted after verification on real tasks, rolled back when corrections, incomplete turns or tool errors rise; its lesson-retirement clause stays with note-is-a-bet"},
+      {"slug": "decision-point-off-shadow-active", "as": "technique", "from": "deterministic-baseline-first", "keep_old": true, "why": "off/shadow/active per decision point, promoted on real-session numbers, shadow kept as per-point rollback; the fallback-first part stays with the old idea"},
+      {"slug": "guard-metric-with-rollback", "as": "technique", "from": "obligations-before-prohibitions", "keep_old": true, "why": "full rollout watched on a guard metric beside the goal metric and rolled back on regression; guard-versus-headline is the old idea's claim"},
+      {"slug": "staged-activation-with-repair-base", "as": "technique", "from": "guard-the-boundary-out-of-reach", "keep_old": true, "why": "a self-edited harness activates only after a gate, from a frozen snapshot, and rolls back on failure"},
+      {"slug": "shadow-challenger-on-disagreements", "as": "technique", "from": "evaluate-some-of-what-the-filter-skips", "keep_old": true, "why": "a challenger policy runs in shadow beside the incumbent before it replaces it"},
+      {"slug": "version-vs-deployed-before-deploy", "as": "technique", "from": "select-changes-with-the-deployed-agent", "keep_old": true, "why": "the pre-deploy stage: new version against deployed on the same inputs"}
+    ],
+    "independent_sources": ["notes/items/gh-icyaaaww-dsh-soul.md", "notes/items/gh-qybaihe-mu.md", "sources/repos/nirecom__agents.md", "notes/items/arxiv-org-abs-2507-13499.md (MetaMateCR)", "Proteus (notes/items/gh-proteus-evolve-proteus.md and sources/repos/proteus-evolve__Proteus.md count once)", "notes/items/gh-letta-ai-letta-code.md", "notes/items/arxiv-org-abs-2610-12086.md (EvoAlloc)", "sources/repos/MarioMagdy__foreman.md"],
+    "caveat": "all attached items are techniques, unmeasured; no stored finding measures a rollback catching a regression"
+  },
+  {
+    "gap": "improving-the-harness: training-environment construction",
+    "outcome": "technique",
+    "idea": "planted-ground-truth",
+    "why": "What the store holds about building training environments is synthesizing known bugs into per-repository environments (synthetic-tasks-cheap-at-scale, SWE-smith; most-synthesized-environments-dropped, OpenSWE), already evidence on planted-ground-truth. Checking each task's oracle (fails without the reference, passes with it, deterministic) is check-the-scoring-instrument (recheck-task-oracle-every-run, polarity-and-determinism-gate); filtering tasks and trajectories before training is finetune-on-agent-trajectories (filtered-training-tasks-raised-resolve, verification-threshold-no-sft-difference, sft-trajectory-filters, with a stored conflict). The one distinct claim, that a reference-conditioned model verifier can replace per-repository containers (reference-judge-matched-execution-training), has one source (arxiv 2606-28436). No rule at governing level remains once those ideas take their parts."
+  },
+  {
+    "gap": "improving-the-harness: SFT vs RL",
+    "outcome": "none",
+    "why": "Only one stored source tests RL without a supervised warm start (budget-estimator-training-transferred-poorly, arxiv 2606-00198: RL alone collapsed). Dockerless (2606-28436, reference-judge-matched-execution-training) runs SFT then RL with no RL-from-base arm. GEPA (reflection-beats-rl-rollouts) and harness-and-policy-gains-compound compare weights against scaffold, which is improve-scaffold-before-weights, not SFT against RL.",
+    "missing": "a second independent controlled comparison of SFT, RL and SFT-then-RL on the same agent tasks and base model (a paper ablation or training report)"
+  },
+  {
+    "gap": "improving-the-harness: production signals",
+    "outcome": "new",
+    "slug": "learn-from-what-users-do-next",
+    "statement": "Improve a deployed agent from what users do with its output, such as corrections, reverts, merges and code that survives, not from proxies trained on benchmark data, which can fail to predict real outcomes.",
+    "theme": "improving-the-harness",
+    "primary_hub": "repeated-mistakes",
+    "relations_note": "overlaps self-correction-needs-external-signal (shared: learning needs a signal from outside the agent; differs: that one requires an outside check, this one says which signal a deployed agent should learn from); overlaps holdout-matches-the-claim (benchmark-trained signals did not transfer); supports error-analysis-before-evaluators (corrections mined from real sessions are its traces). agent-reports-its-own-failures and measure-oversight-in-deployment are neighbours (deployed signals), not general cases.",
+    "evidence": [
+      {"slug": "benchmark-signals-fail-on-real-outcomes", "as": "evidence+", "from": "holdout-matches-the-claim", "keep_old": true, "why": "measured: critics trained on benchmark data scored AUC 0.45 to 0.48 on real outcomes (PR merge, code survival); the outcome labels are what users did with the output"},
+      {"slug": "implicit-reactions-taught-style", "as": "evidence+", "from": "self-correction-needs-external-signal", "keep_old": true, "why": "measured, with a simulated user: moving on as accept and a complaint as reject taught an unstated preference; one run"},
+      {"slug": "user-reactions-as-labels", "as": "technique", "from": "self-correction-needs-external-signal", "keep_old": true, "why": "a user's next move (follow-up correction, revert, surviving edit) as the accept or reject label"},
+      {"slug": "detect-corrections-by-window-rules", "as": "technique", "from": "error-analysis-before-evaluators", "keep_old": true, "why": "finds user corrections in real transcripts without a model"},
+      {"slug": "mine-session-corrections-for-skills", "as": "technique", "from": "error-analysis-before-evaluators", "keep_old": true, "why": "user corrections in session logs pick what to encode"}
+    ],
+    "independent_sources": ["notes/items/arxiv-org-abs-2603-03800.md", "sources/repos/Human-Agent-Society__reef.md", "sources/repos/OpenHands__critic-rubrics.md", "sources/repos/tanjalshukla__HedwigCLI.md", "sources/repos/kenn-io__agentsview.md", "sources/repos/bmad-code-org__BMAD-METHOD.md"]
+  }
+]

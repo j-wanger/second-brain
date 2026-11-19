@@ -1,0 +1,406 @@
+[
+  {
+    "gap": "benchmark lifecycle",
+    "gap_theme": "evaluation",
+    "outcome": "new",
+    "slug": "plan-benchmark-retirement",
+    "statement": "A fixed benchmark wears out with age: its top systems converge within its noise and its items leak into training data. Write refresh and retirement criteria when building it, date its items, and refresh or retire it when they trigger.",
+    "theme": "evaluation",
+    "primary_hub": "misleading-scores",
+    "relations": [
+      {
+        "to": "judge-eval-by-signal-to-noise",
+        "type": "overlaps",
+        "why": "shared: a saturated set no longer separates systems; differs: that one judges an eval at one moment, this one plans for the loss of separation as the set ages"
+      },
+      {
+        "to": "benchmark-contamination",
+        "type": "overlaps",
+        "why": "shared: items reaching training data inflate scores; differs: that one probes for memorised answers, this one sets when a set is refreshed or retired"
+      }
+    ],
+    "evidence": [
+      {
+        "slug": "half-of-benchmarks-saturated",
+        "as": "evidence+",
+        "from": "judge-eval-by-signal-to-noise",
+        "keep_old": true,
+        "why": "29 of 60 benchmarks no longer separated their top models: sets do wear out; still the SNR claim's own support"
+      },
+      {
+        "slug": "saturation-predicted-by-age-and-size",
+        "as": "evidence+",
+        "from": "judge-eval-by-signal-to-noise",
+        "keep_old": true,
+        "why": "age predicted saturation, and public versus private made no meaningful difference, so secrecy alone does not keep a set alive; size half bears on SNR"
+      },
+      {
+        "slug": "time-to-saturation-over-submissions",
+        "as": "technique",
+        "from": "judge-eval-by-signal-to-noise",
+        "keep_old": false,
+        "why": "dating when a set saturated is a lifecycle trigger, not a way to compute spread over noise"
+      },
+      {
+        "slug": "benchmark-saturation-index",
+        "as": "technique",
+        "from": "judge-eval-by-signal-to-noise",
+        "keep_old": true,
+        "why": "a retirement trigger as well as an SNR measure"
+      },
+      {
+        "slug": "dated-items-cumulative-releases",
+        "as": "technique",
+        "from": "benchmark-contamination",
+        "keep_old": true,
+        "why": "dated items and cumulative named releases are how a set is refreshed while keeping results comparable; also a contamination control"
+      },
+      {
+        "slug": "post-cutoff-scores-dropped",
+        "as": "evidence+",
+        "from": "benchmark-contamination",
+        "keep_old": true,
+        "why": "scores fell on items released after a model's cutoff: an ageing set overstates newer models, which fresh dated items expose"
+      }
+    ],
+    "implementations_to_move_or_copy": "judge-eval-by-signal-to-noise's line from notes/items/arxiv-org-abs-2602-16763.md (rotate hidden subsets or refresh pools, retirement criteria written at design time) and the langchain-ai__deepagents re-tiering line; benchmark-contamination's SWE-rebench fresh-mining and latent-space SWE-bench Verified retirement lines bear on this idea too",
+    "independent_sources": [
+      "notes/items/arxiv-org-abs-2602-16763.md + sources/repos/evaleval__benchmark-saturation.md (one study)",
+      "notes/items/gh-livecodebench-livecodebench.md + sources/repos/LiveCodeBench__LiveCodeBench.md (one study)",
+      "sources/repos/da-123-snake__Mutantion-Generation-Study.md"
+    ],
+    "admission": "design rule: when a team builds or maintains an eval set it decides refresh and retirement; not a case: SNR judges an eval at one time and contamination is about probing, neither says a set decays and needs a lifecycle plan; sources: 3 independent; governing: an eval feature could cite it to set its refresh/retire rule"
+  },
+  {
+    "gap": "human labelling protocol",
+    "gap_theme": "evaluation",
+    "outcome": "new",
+    "slug": "measure-labeller-agreement",
+    "statement": "Human labels used as ground truth are themselves noisy. Have more than one person label an overlapping sample independently, report their agreement, and settle disputes by sharpening the criterion; that agreement bounds any judge's measured match.",
+    "theme": "evaluation",
+    "primary_hub": "ground-truth-unknown",
+    "relations": [
+      {
+        "to": "label-independent-of-compared-systems",
+        "type": "overlaps",
+        "why": "shared: how ground-truth labels are made; differs: that one is which items get labelled, this one is how reliable the people's labels are"
+      },
+      {
+        "to": "independent-verifier",
+        "type": "supports",
+        "why": "a judge's measured agreement with humans means little without the humans' agreement with each other"
+      }
+    ],
+    "evidence": [
+      {
+        "slug": "earliest-error-labels-moderate-agreement",
+        "as": "evidence+",
+        "from": "label-first-unrecoverable-step",
+        "keep_old": true,
+        "why": "ten annotators agreed only at kappa 0.55: reference labels are noisy and must be measured; still limits that idea"
+      },
+      {
+        "slug": "clone-judge-near-human-agreement",
+        "as": "evidence+",
+        "from": "independent-verifier",
+        "keep_old": true,
+        "why": "reports human-human kappa 0.92 beside judge-human 0.81, the comparison this rule asks for"
+      },
+      {
+        "slug": "verifier-disputes-were-about-criteria",
+        "as": "evidence+",
+        "from": "quote-bound-judgment",
+        "keep_old": true,
+        "why": "62 of 65 disagreements with human labels were about reading the criterion, so disputes are settled by sharpening it"
+      },
+      {
+        "slug": "model-annotators-agree-not-with-human",
+        "as": "evidence+",
+        "from": "check-the-scoring-instrument",
+        "keep_old": true,
+        "why": "models agreed with each other far more than with one human coder; one coder gave no human-human baseline, the case this rule avoids"
+      },
+      {
+        "slug": "trace-likert-scores-unstable",
+        "as": "evidence+",
+        "from": "deterministic-baseline-first",
+        "keep_old": true,
+        "why": "annotator agreement reported only as share of spans revised, not a kappa, leaving the judge correlations without a ceiling"
+      }
+    ],
+    "implementations_to_move_or_copy": "audit-judge-against-humans Sources lines for notes/items/arxiv-org-abs-2604-20779.md (humans agreed on session success only at ICC 0.50) and sources/repos/Arize-ai__phoenix.md (agreement between labellers is the ceiling) are this rule's instances",
+    "independent_sources": [
+      "notes/items/arxiv-org-abs-2509-25370.md",
+      "sources/repos/ARiSE-Lab__understanding-apr-agents.md",
+      "notes/items/arxiv-org-abs-2610-17724.md",
+      "notes/items/arxiv-org-abs-2610-31715.md + sources/repos/pzarzycki__github-coding-metastudy.md (one study)",
+      "notes/items/arxiv-org-abs-2505-08638.md"
+    ],
+    "admission": "design rule: decides how a project collects human labels; not a case: audit-judge-against-humans compares a judge with humans but assumes human labels are right, label-independent-of-compared-systems is about item selection; sources: 5 independent; governing: a labelled eval set feature could cite it"
+  },
+  {
+    "gap": "judge-bias control",
+    "gap_theme": "verification",
+    "outcome": "new",
+    "slug": "vary-what-should-not-matter-to-a-judge",
+    "statement": "A model judge's verdict can move with things unrelated to correctness: option order, a known or recognised author, answer length, a standing lean to accept or reject. Swap order, hide or shuffle authorship, and trust only verdicts that hold.",
+    "theme": "verification",
+    "primary_hub": "unchecked-verdicts",
+    "parent_suggestion": null,
+    "relations": [
+      {
+        "to": "independent-verifier",
+        "type": "overlaps",
+        "why": "shared: self-preference; differs: that one removes the maker as judge, this one controls every quality-unrelated cue including order and length"
+      },
+      {
+        "to": "measure-checker-on-a-panel",
+        "type": "supports",
+        "why": "an accept or reject lean shows only when both cells are measured"
+      }
+    ],
+    "evidence": [
+      {
+        "slug": "judge-both-orders",
+        "as": "technique",
+        "from": "independent-verifier",
+        "keep_old": false,
+        "why": "order bias is not about maker independence; flips of 25-89% in pairs"
+      },
+      {
+        "slug": "shuffle-and-vote-selector",
+        "as": "technique",
+        "from": "independent-verifier",
+        "keep_old": false,
+        "why": "counters position bias in a selector; not independence"
+      },
+      {
+        "slug": "swap-author-labels-to-probe-judge",
+        "as": "technique",
+        "from": "independent-verifier",
+        "keep_old": true,
+        "why": "separates label effect from content; also how self-preference is shown"
+      },
+      {
+        "slug": "judges-favor-own-output",
+        "as": "evidence+",
+        "from": "independent-verifier",
+        "keep_old": true,
+        "why": "swapping own/other labels swung the score 0.73 to 0.32: authorship moves verdicts; still the independence idea's core support"
+      },
+      {
+        "slug": "self-preference-tracks-quality",
+        "as": "evidence-",
+        "from": "independent-verifier",
+        "keep_old": true,
+        "why": "on code and math most self-preference tracked real quality, bounding how much a known author biases"
+      },
+      {
+        "slug": "judge-direction-bias",
+        "as": "evidence+",
+        "from": "independent-verifier",
+        "keep_old": false,
+        "why": "a model-specific lean to accept or reject; stays on measure-checker-on-a-panel, where it is that idea's claim"
+      },
+      {
+        "slug": "answer-length-tracked-lenient-judge-score",
+        "as": "mixed",
+        "from": "ablation-ladder",
+        "keep_old": true,
+        "why": "longer answers tended to score higher (rho 0.64), but length alone did not explain the differences"
+      }
+    ],
+    "independent_sources": [
+      "notes/items/arxiv-org-abs-2404-13076.md + sources/repos/ArjunPanickssery__self_recognition.md (one study)",
+      "notes/items/arxiv-org-abs-2410-21136.md",
+      "sources/repos/dial481__locomo-audit.md",
+      "sources/repos/FoundationAgents__AFlow.md (technique, unmeasured)"
+    ],
+    "admission": "design rule: decides how any model judge is prompted and sampled; not a case: independent-verifier covers only who judges, order, length and accept/reject lean are unrelated to maker; sources: 3 measured independent plus 1 technique; governing: a verification feature with a model judge could cite it in governed_by and it would decide order swapping and label hiding"
+  },
+  {
+    "gap": "choosing the kind of checker",
+    "gap_theme": "verification",
+    "outcome": "new",
+    "slug": "checker-kind-follows-the-spec-form",
+    "statement": "Choose a checker by how correctness can be stated. One expected output per input suits example tests; a relation that must hold across inputs needs property checks over generated inputs; a model judge serves what neither can state.",
+    "theme": "verification",
+    "primary_hub": "unchecked-verdicts",
+    "relations": [
+      {
+        "to": "deterministic-baseline-first",
+        "type": "overlaps",
+        "why": "shared: code checks before a model judge; differs: that one is cost and step choice across a harness, this one picks among checker kinds by the form of the spec"
+      },
+      {
+        "to": "union-of-checkers-catches-more",
+        "type": "supports",
+        "why": "checkers of different kinds miss different cases"
+      }
+    ],
+    "evidence": [
+      {
+        "slug": "property-tests-found-wrong-results",
+        "as": "evidence+",
+        "from": "independent-verifier",
+        "keep_old": false,
+        "why": "156 of 180 reports were wrong results only a property oracle could catch: bears on checker kind, not maker independence"
+      },
+      {
+        "slug": "pbt-prompt-doubled-bug-recall",
+        "as": "evidence+",
+        "from": "enforce-advice-at-action-points",
+        "keep_old": true,
+        "why": "property-based testing raised recall from 39.3% to 81.2% over an open failing-test prompt"
+      },
+      {
+        "slug": "named-technique-copied-in-form",
+        "as": "evidence-",
+        "from": "enforce-advice-at-action-points",
+        "keep_old": true,
+        "why": "agents asked for differential testing or TLA+ copied the form, not the function: naming a checker kind does not make an agent build it; conflicts with pbt-prompt-doubled-bug-recall"
+      },
+      {
+        "slug": "spec-first-pbt-more-bugs-per-test",
+        "as": "evidence+",
+        "from": "checker-sees-intent-not-code",
+        "keep_old": true,
+        "why": "property tests from the spec found 2.7x as many bugs per test"
+      },
+      {
+        "slug": "check-pass-exercised-property",
+        "as": "technique",
+        "from": "obligations-before-prohibitions",
+        "keep_old": true,
+        "why": "a property check counts only if it exercised the property"
+      },
+      {
+        "slug": "trace-likert-scores-unstable",
+        "as": "evidence+",
+        "from": "deterministic-baseline-first",
+        "keep_old": true,
+        "why": "judge Likert scores of traces tracked humans unstably: a judge is the last resort"
+      }
+    ],
+    "independent_sources": [
+      "notes/items/arxiv-org-abs-2610-34487.md",
+      "notes/items/arxiv-org-abs-2605-15229.md",
+      "notes/items/danluu-com-agentic-testing.md (limit)",
+      "notes/items/neurips-cc-virtual-2026-171477.md",
+      "notes/items/arxiv-org-abs-2505-08638.md"
+    ],
+    "store_gap": "no store evidence on formal proofs as a checker kind except the negative danluu runs (vacuous TLA+ and proofs), so the statement leaves formal checks out",
+    "admission": "design rule: decides the checker type a verification feature uses; not a case: deterministic-baseline-first (signed) decides code vs model but not example vs property; sources: 2605-15229 and 2610-34487 independent and measured, plus others; governing: yes. Weakest of the four new proposals: the judge clause overlaps deterministic-baseline-first, so the reviewer may prefer dropping it"
+  },
+  {
+    "gap": "visual/interactive output verification",
+    "gap_theme": "verification",
+    "outcome": "technique",
+    "idea": "grade-by-world-evidence",
+    "why": "Operating a rendered page and passing an interaction only on an observed effect (DOM, modal, URL change) is grade-by-world-evidence applied to UIs, with check-properties-over-the-trace covering interaction sequences; the store already files qa-agent-judges-by-effects and data-checked-from-code-visuals-by-judge there. The only part not implied, scoring appearance with a vision judge kept apart from behaviour, rests on one source (sources/repos/ALEX-nlp__OpenSkillEval.md, which also gives prepare-screenshots-for-vision-judge); sources/repos/friedrichor__WebTestBench.md (dom-only-browser-tester) points the other way and is unmeasured.",
+    "evidence": [
+      {
+        "slug": "qa-agent-judges-by-effects",
+        "as": "technique",
+        "from": "grade-by-world-evidence",
+        "keep_old": true,
+        "why": "already in place"
+      },
+      {
+        "slug": "data-checked-from-code-visuals-by-judge",
+        "as": "technique",
+        "from": "grade-by-world-evidence",
+        "keep_old": true,
+        "why": "already in place"
+      },
+      {
+        "slug": "testers-sense-fault-miss-defect",
+        "as": "evidence+",
+        "from": "measure-checker-on-a-panel",
+        "keep_old": true,
+        "why": "web-app test agents flagged broken apps but named the bug in under half: an interactive checker needs its own measurement"
+      }
+    ],
+    "independent_sources": [
+      "sources/repos/ALEX-nlp__OpenSkillEval.md",
+      "sources/repos/friedrichor__WebTestBench.md",
+      "notes/items/arxiv-org-abs-2609-00081.md"
+    ],
+    "store_gap": "no measured comparison of screenshot/vision-judge checks against DOM or state checks, and no vision-judge agreement with humans; a second source on separating appearance from behaviour would allow an idea"
+  },
+  {
+    "gap": "checker remeasurement cadence",
+    "gap_theme": "verification",
+    "outcome": "new",
+    "slug": "remeasure-checker-on-change",
+    "statement": "A checker's measured error holds only for the model, prompt, transport and inputs it was measured on. Re-measure it against independent labels whenever one of these changes, and keep auditing a sample of its live verdicts.",
+    "theme": "verification",
+    "primary_hub": "unchecked-verdicts",
+    "relations": [
+      {
+        "to": "anchors-separate-judge-drift",
+        "type": "overlaps",
+        "why": "shared: rescoring frozen labels with the current judge; differs: that one attributes a score drop to judge or system, this one sets when any checker's error is re-measured; it could become that idea's parent"
+      },
+      {
+        "to": "independent-verifier",
+        "type": "supports",
+        "why": "the checker's false-pass rate that idea asks for goes stale"
+      }
+    ],
+    "evidence": [
+      {
+        "slug": "anchors-caught-silent-judge-bump",
+        "as": "evidence+",
+        "from": "anchors-separate-judge-drift",
+        "keep_old": true,
+        "why": "a real silent judge-model bump happened and was caught only by rescoring labelled anchors"
+      },
+      {
+        "slug": "judge-transport-moved-scores",
+        "as": "evidence+",
+        "from": "check-the-scoring-instrument",
+        "keep_old": true,
+        "why": "changing only the judge transport moved scores, so re-baseline on that change"
+      },
+      {
+        "slug": "live-site-drift-broke-gui-checkers",
+        "as": "evidence+",
+        "from": "pin-live-answers-in-time",
+        "keep_old": true,
+        "why": "13 of 46 checkers broke as their inputs (live sites) changed after they were built"
+      },
+      {
+        "slug": "admission-check-misses-outside-flakes",
+        "as": "evidence+",
+        "from": "flaky-results-mislead-agents",
+        "keep_old": true,
+        "why": "checking a test only when added misses flakes later changes cause (15%): a one-time check of a checker goes stale"
+      },
+      {
+        "slug": "sample-verdicts-for-costly-recheck",
+        "as": "technique",
+        "from": "check-the-scoring-instrument",
+        "keep_old": true,
+        "why": "the standing live sample this rule asks for"
+      },
+      {
+        "slug": "comments-fall-as-approval-rises-drift-signal",
+        "as": "technique",
+        "from": "independent-verifier",
+        "keep_old": false,
+        "why": "a drift signal for a reviewer over time, not about maker independence"
+      }
+    ],
+    "implementations_to_move_or_copy": "audit-judge-against-humans Sources line notes/items/arize-com-resources-agent-evals-from-traces.md (revalidate on change, unmeasured)",
+    "independent_sources": [
+      "notes/items/arxiv-org-abs-2606-15474.md",
+      "notes/items/gh-fullsend-ai-agent-eval-harness.md",
+      "sources/repos/uiuc-kang-lab__agentic-benchmarks.md",
+      "notes/items/docs-datadoghq-com-tests-flaky-tests-early-flake-detection.md (Lam et al.)",
+      "notes/items/hackthology-com-flake-aware-culprit-finding-html.md",
+      "notes/items/arxiv-org-abs-2606-22721.md"
+    ],
+    "admission": "design rule: sets when a verification feature re-validates its checker; not a case: anchors-separate-judge-drift is narrower (score-drop attribution under monitoring) and audit-judge-against-humans is a one-time technique; sources: 4 measured or observed independent; governing: a feature with a judge or test oracle could cite it to set its revalidation triggers"
+  }
+]
