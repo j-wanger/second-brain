@@ -4,7 +4,9 @@
 # I1 both-ways: one evidence item attached to the same idea as both evidence+ and evidence-
 # I2 same-source: two or more findings on one idea whose Sources lines cite the same source file
 # I3 empty idea: a live idea with no attached evidence, finding or technique (backfill candidate: ./sb find its statement)
-# I4 catch-all: an idea holding more than 3x its theme's median findings and at least 30
+# I4 catch-all: an idea holding more than 3x its theme's median findings and at least 30. Consolidation input only, low
+#    precision: of the 5 largest checked (b169, b170), 2 were misfiled (about 1 in 5 items moved), 3 were large because well
+#    evidenced (about 1 in 30 moved).
 import sys, os, json, statistics, collections
 sys.path.insert(0, os.path.dirname(__file__)); from store import *; import themes_pack as tp
 def check(I=None, V=None):

@@ -16,3 +16,8 @@ Report counts: kept, moved, into new ideas, gaps.
 9. A sign change needs the source's own delivery and comparison read (on-demand file vs always-loaded content), not the item statement alone.
 10. If a proposed idea fails admission, its members return to where they were; never park them on an idea whose claim they contradict.
 11. Each parallel helper or verifier writes only to its own scratch folder.
+
+## Rules added after b170 (bad rate 0.05, down from 0.194 in b169; verify-b170.jsonl)
+12. A new idea's Implementations lines must not restate a technique or finding attached from the same note; keep the item, drop the line.
+13. Rule 5 also runs ./sb find on each key clause of the new statement, not only the whole statement, and on the new idea's sibling ideas; record an overlaps relation for each sibling that shares a clause.
+14. A finding moves onto a technique only if it measures how well that technique works (PROCESS step 4); a "case to avoid" that never used the technique stays on the idea.
