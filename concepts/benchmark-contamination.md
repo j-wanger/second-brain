@@ -7,6 +7,7 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
+  - {to: pretraining-familiarity-need-not-help, type: contrasts, why: "shared: what the model saw in pretraining; differs: here memorised answers to fixed public test items inflate a score, there familiarity with a codebase gave no measured gain on new work it cannot have memorised"}
   - {to: freeze-memory-before-scoring, type: overlaps, why: "shared: test answers reaching the model inflate the score; differs: here through training data, there through learned memory or context helpers"}
 ---
 A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.
@@ -67,3 +68,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-18 f-b139: verifier b139 (log 19064): Implementations line from the SWT-Bench repo study, moved from dated-items-cumulative-releases; statement unchanged
 - 2026-11-18 b152: reject-training-cases-near-sealed (technique) attached from the Governance-Agents repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the DebugBench repo study; statement unchanged
+- 2026-11-18 f-assess: contrasts relation to pretraining-familiarity-need-not-help added (assessment item 6); its RevMate finding is not counter-evidence, since live new patches have no memorisable answers; statement unchanged

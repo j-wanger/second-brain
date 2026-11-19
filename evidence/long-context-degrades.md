@@ -4,6 +4,7 @@ kind: finding
 attached_to:
   - {to: keep-loaded-context-small, as: evidence+}
   - {to: reading-is-a-stage, as: evidence+}
+  - {to: measure-effective-context-length, as: evidence+}
 aliases: [context rot]
 ---
 A model reads worse as irrelevant material around the evidence grows, even when everything fits in the window. This holds for what a memory system retrieves too: more retrieved items can hurt.
@@ -31,3 +32,4 @@ A model reads worse as irrelevant material around the evidence grows, even when 
 - 2026-11-17 b73: Sources line from ClayBuddy
 - 2026-11-17 b81: Sources line from Chroma's context-rot repo; statement unchanged
 - 2026-11-18 b158: conflicts-with line to no-dilution-loss-to-100k-tokens added; statement unchanged
+- 2026-11-18 f-assess: attached to measure-effective-context-length as evidence+ (assessment item 2); accuracy fell as irrelevant context grew within the window, so usable length on a workload sits below the advertised window; existing attachments kept, as the finding still bears on them

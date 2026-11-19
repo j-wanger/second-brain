@@ -55,3 +55,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-17 b130: refined with the headroom repo study; statement unchanged; savings-measured-only-by-holdout (technique), compressing-small-results-cost-turns, identical-reread-dedup-negligible and compression-latency-depends-on-prefill (evidence+) attached
 - 2026-11-18 b159: Implementations line from the claude-mem repo study; statement unchanged
 - 2026-11-18 c: profile-agent-budget-by-semantic-labels demoted to technique profile-agent-budget-by-semantic-labels, attached here (Aggregating traces 'under short stable labels ... weighted by tokens, time or operations' is a specific way to do judge-part-changes-by-whole-run's 'measuring that part's share' of the run.)
+- 2026-11-18 f-assess: skipped-waste-saved-its-reasoning-too also attached as evidence- (assessment item 6): savings exceeded the removed part's attributed share 1.3-2.8x; statement unchanged, rewording proposed

@@ -3,6 +3,7 @@ name: An accumulated playbook beat a prompt optimizer
 kind: finding
 attached_to:
   - {to: append-only-memory, as: evidence+}
+  - {to: note-is-a-bet, as: evidence-}
 ---
 A playbook grown by merged deltas raised an app benchmark average from 42.4 to 59.4 offline against 46.4 for a prompt optimizer, and finance from 69.1 to 81.9 against 72.5, with about 82% less latency and 75% fewer rollouts.
 
@@ -15,3 +16,4 @@ A playbook grown by merged deltas raised an app benchmark average from 42.4 to 5
 - 2026-11-16 b29: created from ACE
 - 2026-11-16 b31: Sources line from the ACE repo; statement unchanged
 - 2026-11-17 b110: Sources line from the ACE repo study
+- 2026-11-18 f-assess: attached to note-is-a-bet as evidence- (assessment item 6): a playbook that only accumulated specific bullets, never pruned, beat a concise optimized prompt, so a few notes did not beat many here

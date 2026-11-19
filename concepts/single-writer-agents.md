@@ -91,3 +91,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 f-b146: openai__openai-agents-python line removed (verifier b146, log 19663): the rule is two persistence mechanisms owning one history, not several agents on one task
 - 2026-11-18 b160: Implementations line from the trufflehog repo study; statement unchanged
+- 2026-11-18 f-assess: subagent-gains-only-on-longest-tasks and parallel-writers-built-a-compiler (evidence-) attached (assessment item 6): parallel writers paid off on the longest tasks and on split work; statement unchanged, rewording proposed

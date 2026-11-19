@@ -3,6 +3,7 @@ name: Agent sandbox flags held less than their names said
 kind: finding
 attached_to:
   - {to: check-a-setting-by-its-effect, as: evidence+}
+  - {to: check-a-setting-by-its-effect, as: evidence-}
 ---
 Tested by effect, a CLI's read-only sandbox refused writes and network but allowed every read (/etc/hosts, ~/.ssh); no key excluded the global instruction file, which steered the reviewer; once, shell commands ran with no event in the stream.
 
@@ -11,3 +12,4 @@ Tested by effect, a CLI's read-only sandbox refused writes and network but allow
 
 ## History
 - 2026-11-18 b147: created from the OpenQodex repo study
+- 2026-11-18 f-assess: also evidence- on check-a-setting-by-its-effect (assessment item 6): a check by effect that reads the agent's event stream missed shell commands in one run, so the observed behaviour can be incomplete

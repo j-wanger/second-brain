@@ -3,6 +3,7 @@ name: Most of CaMeL's attack reduction came from its architecture, not its polic
 kind: finding
 attached_to:
   - {to: untrusted-input-cannot-choose-actions, as: evidence+}
+  - {to: untrusted-input-cannot-choose-actions, as: evidence-}
 ---
 On AgentDojo, successful attacks fell from 75 to 11 for Claude 4 Sonnet, 297 to 1 for Gemini 2.5 Flash and 163 to 0 for Gemini 2.5 Pro; without policies Claude fell to 13, all residuals in travel.
 
@@ -11,3 +12,4 @@ On AgentDojo, successful attacks fell from 75 to 11 for Claude 4 Sonnet, 297 to 
 
 ## History
 - 2026-11-17 b129: created from the CaMeL repo study
+- 2026-11-18 f-assess: attached to untrusted-input-cannot-choose-actions as evidence- (assessment item 6): the full by-construction design still let 11 attacks succeed for one model (all in travel), so it cut but did not remove injection

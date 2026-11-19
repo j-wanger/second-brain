@@ -6,7 +6,8 @@ parent: null
 theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
-relations: []
+relations:
+  - {to: benchmark-contamination, type: contrasts, why: "shared: what the model saw in pretraining; differs: there memorised answers to fixed public test items inflate a score, here familiarity with a codebase gave no measured gain on new work it cannot have memorised"}
 ---
 A codebase's likely presence in a model's pretraining data need not make the model's work on it more useful, so do not assume familiarity helps on open code.
 
@@ -15,3 +16,4 @@ A codebase's likely presence in a model's pretraining data need not make the mod
 
 ## History
 - 2026-11-17 f-fix-b63: created (verifier fix-b63, log 10378): no idea covered whether a codebase's likely presence in pretraining changes how useful a model's work on it is (f-b62 store_gap), which makes the outcome new for a measured finding; open-source-codebase-no-review-advantage restored and attached
+- 2026-11-18 f-assess: contrasts relation to benchmark-contamination added (assessment item 6); statement unchanged

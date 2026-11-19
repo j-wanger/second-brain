@@ -85,3 +85,4 @@ An agent that can read private data, reads content an attacker can influence, an
 - 2026-11-18 b158: microsandbox default-egress line added; statement unchanged
 - 2026-11-18 b158: microsandbox posture line added; statement unchanged
 - 2026-11-18 f-b158: verifier b158 (log 20969): microsandbox default Public egress line removed, since open public-internet egress removes no trifecta leg; moved to fixed-boundary-over-approvals; statement unchanged
+- 2026-11-18 f-assess: dns-channel-open-under-proxy-block (evidence-) attached (assessment item 6): a proxy-cut outbound leg stayed open through DNS; statement unchanged

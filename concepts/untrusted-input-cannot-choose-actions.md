@@ -52,3 +52,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
 - 2026-11-18 f-b164: Repomix line moved to content-keeps-its-trust-tier (verifier b164, log 21725): Fix and Improve items chosen from untrusted comment text still auto-apply, held only by a prompt sentence, which is not the by-construction constraint stated here; statement unchanged
+- 2026-11-18 f-assess: camel-attacks-cut-by-architecture, injection-moved-proposals-guard-held and path-gate-let-test-deletion-through attached as evidence- (assessment item 6): constraints that left the harmful action inside the permitted set or lost provenance still let injected input trigger it; statement unchanged
