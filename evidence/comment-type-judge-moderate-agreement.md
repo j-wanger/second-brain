@@ -3,6 +3,7 @@ name: A text-only judge of review comment type agreed only moderately with human
 kind: finding
 attached_to:
   - {to: independent-verifier, as: evidence+}
+  - {to: measure-labeller-agreement, as: evidence+}
 ---
 On 100 bot review comments, two human annotators agreed at kappa 0.80 and 0.86, while a model judge reading only the comment text, not the code, agreed with their settled labels at kappa 0.42.
 
@@ -11,3 +12,4 @@ On 100 bot review comments, two human annotators agreed at kappa 0.80 and 0.86, 
 
 ## History
 - 2026-11-17 b82: created from the Atlassian review comment type study (arXiv 2510.05450)
+- 2026-11-19 f-b168: verifier b168 (log 22448): attached to measure-labeller-agreement as evidence+: the two humans' agreement (kappa 0.80, 0.86) is reported beside the judge's (0.42), the comparison the idea asks for

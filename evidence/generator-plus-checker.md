@@ -4,6 +4,7 @@ aliases: [property checking, oracle over expected values]
 kind: technique
 attached_to:
   - {to: independent-verifier, as: technique}
+  - {to: checker-kind-follows-the-spec-form, as: technique}
 ---
 Fixed expected outputs invite encoding whatever the code does, so the test becomes the maker's report. Generate inputs that reach interesting state and check an independent property or oracle.
 
@@ -22,3 +23,4 @@ Fixed expected outputs invite encoding whatever the code does, so the test becom
 - 2026-11-16 b58: Sources line from the Anthropic red team property-based testing post; statement unchanged
 - 2026-11-16 b63: Sources line from CABRA
 - 2026-11-16 b67: Sources line from benchmark-test-weakening; statement unchanged
+- 2026-11-19 f-b168: verifier b168 (log 22460): attached to checker-kind-follows-the-spec-form as technique: generated inputs checked against a property carry out the idea's property-check branch; kept on independent-verifier

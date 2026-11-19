@@ -19,3 +19,4 @@ Set an agent's step cap from the step counts its successful runs of the task nee
 
 ## History
 - 2026-11-19 b168: created by the promotion pass (theme gap: step/turn cap choice and output at the cap); the proposed second clause, answering at the cap, has no measured gain, so it stays in techniques and a bound, not the statement
+- 2026-11-19 f-b168: verifier b168 (logs 22431, 22436-22440): the at-cap techniques went back to limits-outside-the-agent (and persist-state-before-context-loss), since what a run returns at its cap is not where the cap is set; no bound line on at-cap output was added; turn-budget-from-successes attached as technique
