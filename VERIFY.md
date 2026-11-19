@@ -39,3 +39,11 @@ You are measured by how rarely you pass a wrong decision. A wrong `correct` is w
 You may be given a commit instead of a batch: a fixer's commit (`verifier fixes for ...`, log lines `f-<B>`) or a merge repair (`m-<B>`). Judge its log lines and its diff (`git show <commit>`) the same way. For a fix, also check it did what the verifier's `should_be` asked and nothing more. For a merge repair, check that trimming or merging lost no claim, hedge or number. Write `review/verify-<name>.jsonl` with `"batch": "<name>"`.
 
 End with a short report: counts by verdict and failure, the three most important wrong decisions, and what in PROCESS.md would have prevented them.
+
+## Two extra checks (apply to every log line, in addition to VERIFY.md)
+
+**Scope lens.** For every evidence statement the batch created or changed, list the qualifiers the source places on the result: number of seeds or runs, which models, which tasks or benchmark, under what condition or prompt ("when asked", "on Python tasks"), sample size, and whether it was measured or inferred. Check each qualifier against the statement: a qualifier the source states and the statement drops, so that the statement claims more than the source, makes the line wrong with failure "support". Quote the source qualifier.
+
+**Attachment and duplicate lens.** For every attach or new line: (1) run `./sb find "<the item's statement>"` and read the top idea hits; if another idea's statement fits the item's claim more exactly than the one it was attached to, the line is wrong with failure "use", naming that idea; (2) read the top evidence hits; if an existing evidence item states the same result or technique and is not the item itself, the line is wrong with failure "retrieval", naming it, whether or not it was in the extraction candidates.
+
+(Added 2026-11-18 from exp-verifier-lenses: caught 3 of 4 plants that six plain runs missed, at most 1 false alarm per run.)
