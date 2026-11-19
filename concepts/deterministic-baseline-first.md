@@ -3,6 +3,7 @@ name: "Deterministic first: code before model judgment"
 aliases: [rule before LM, deterministic first]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations: []

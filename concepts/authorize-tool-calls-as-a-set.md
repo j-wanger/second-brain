@@ -3,6 +3,7 @@ name: Authorize a batch of tool calls as a set
 aliases: [batch gate, jointly inadmissible actions]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

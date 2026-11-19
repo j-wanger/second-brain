@@ -3,6 +3,7 @@ name: Let the agent write a small program over its tools each turn
 aliases: [code as action, tool combinators, model out of the hot loop]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: wasted-model-calls, role: also}

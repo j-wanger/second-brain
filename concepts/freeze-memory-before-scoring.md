@@ -3,6 +3,7 @@ name: Keep evaluation data out of what the agent learns or sees
 aliases: [no online learning on the test stream, learn on training then freeze, no leakage into context]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

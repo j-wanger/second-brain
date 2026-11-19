@@ -3,6 +3,7 @@ name: Record the harness version with every result
 aliases: [harness drift, pin the scaffold version]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
   - {hub: misleading-scores, role: also}

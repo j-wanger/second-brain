@@ -3,6 +3,7 @@ name: A test creates the data it asserts on
 aliases: [test owns its relationship, no shared seed world]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

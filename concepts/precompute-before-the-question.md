@@ -3,6 +3,7 @@ name: Digest the context before the question arrives
 aliases: [sleep-time compute, offline context digest]
 kind: process
 parent: null
+theme: context-engineering
 io: {input: "context known ahead (docs, code, intent) + example questions of the expected kind", operation: idle-time pass precomputes likely inferences, output: digest given to the answering agent}
 hubs:
   - {hub: wasted-model-calls, role: primary}

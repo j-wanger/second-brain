@@ -3,6 +3,7 @@ name: Keep the agent's stated reason with each change it makes
 aliases: [per-action rationale trail, reason as commit message]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: unattributed-results, role: primary}
 relations: []

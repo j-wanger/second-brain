@@ -3,6 +3,7 @@ name: Test the code that reads model output against real response shapes
 aliases: [LLM-dependent harness code, contract-faithful fakes, model-output readers]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

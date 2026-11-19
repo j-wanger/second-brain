@@ -3,6 +3,7 @@ name: Keep what is loaded every turn small
 aliases: [loaded-context budget]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations: []

@@ -3,6 +3,7 @@ name: Keep fact-gathering blind to the goal it serves
 aliases: [task blinding, objective research]
 kind: pattern
 parent: independent-verifier
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

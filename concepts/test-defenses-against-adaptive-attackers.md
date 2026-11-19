@@ -3,6 +3,7 @@ name: A defense counts only against an attacker who adapts to it
 aliases: [adaptive attack evaluation, the attacker moves second]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: untrusted-input-steers-the-agent, role: also}

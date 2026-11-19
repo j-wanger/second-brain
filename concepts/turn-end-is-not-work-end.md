@@ -3,6 +3,7 @@ name: A turn's end is not the end of the agent's work
 aliases: [turn over not session over, pending wakeups]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: liveness-misjudged, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

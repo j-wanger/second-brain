@@ -3,6 +3,7 @@ name: A descendant process can outlive its parent and hold what the supervisor w
 aliases: [held pipe handle, grandchild holds the pipe, stray descendant]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: liveness-misjudged, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

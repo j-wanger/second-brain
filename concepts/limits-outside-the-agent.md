@@ -3,6 +3,7 @@ name: Enforce spend and stop limits outside the agent
 aliases: [external spend cap, supervisor stop]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

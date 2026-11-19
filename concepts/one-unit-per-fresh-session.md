@@ -3,6 +3,7 @@ name: Long work runs as fresh sessions that each finish one listed unit
 aliases: [incremental sessions, feature list loop, initializer and coding sessions]
 kind: process
 parent: persist-state-before-context-loss
+theme: harness-engineering
 io: {input: "a task longer than one context window", operation: "list small units with done flags once, then loop fresh sessions that orient from the list and finish one unit each", output: "progress that survives every context reset"}
 hubs:
   - {hub: context-budget, role: primary}

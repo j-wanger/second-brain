@@ -3,6 +3,7 @@ name: Promote an action to its own tool when the harness must see it
 aliases: [bash first, dedicated tool for gating]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: agent-misuses-its-tools, role: also}

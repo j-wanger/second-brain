@@ -3,6 +3,7 @@ name: A tool's interface is context for the agent, tuned by evaluation
 aliases: [tool design for agents, agent-computer interface, tools are prompts]
 kind: process
 parent: null
+theme: context-engineering
 io: {input: "a prototype tool set and realistic multi-step tasks with verifiable outcomes", operation: "run agents, read transcripts and tool metrics, revise names, descriptions, parameters, outputs and errors, check on held-out tasks", output: "tools the agent calls correctly and cheaply"}
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}

@@ -3,6 +3,7 @@ name: A flaky check misleads an agent more than a person
 aliases: [flaky tests poison agent loops, flake-aware agent feedback]
 kind: principle
 parent: self-correction-needs-external-signal
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

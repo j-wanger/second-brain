@@ -3,6 +3,7 @@ name: Distill reusable lessons from successful runs
 aliases: [workflow induction, skill extraction, curated cheatsheet, test-time learning]
 kind: process
 parent: capture-now-organize-later
+theme: agent-memory
 io: {input: logged runs graded successful, operation: "dedupe and abstract into short routines, verified tools or edge cases; rewrite the file each time", output: small lessons file given to the agent on later tasks}
 hubs:
   - {hub: repeated-mistakes, role: primary}

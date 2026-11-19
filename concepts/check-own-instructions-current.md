@@ -3,6 +3,7 @@ name: A long-lived agent stops when its own instructions are superseded
 aliases: []
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

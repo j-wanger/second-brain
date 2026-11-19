@@ -3,6 +3,7 @@ name: A helper model need not share the main model's family
 aliases: [cross-family pairing, summarizer-debugger pairing]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

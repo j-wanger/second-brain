@@ -3,6 +3,7 @@ name: "Combine keyword, semantic and entity search"
 aliases: [hybrid retrieval, BM25 plus embeddings]
 kind: pattern
 parent: null
+theme: agent-memory
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:

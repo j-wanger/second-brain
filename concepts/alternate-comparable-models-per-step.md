@@ -3,6 +3,7 @@ name: Switching between comparable models per step can beat either alone
 aliases: [model roulette, per-step model switching]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

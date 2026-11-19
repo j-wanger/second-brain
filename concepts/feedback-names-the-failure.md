@@ -3,6 +3,7 @@ name: "Feedback names what failed, not just a score"
 aliases: [diagnostic feedback, failing case plus reason]
 kind: principle
 parent: self-correction-needs-external-signal
+theme: verification
 hubs:
   - {hub: repeated-mistakes, role: primary}
   - {hub: unchecked-verdicts, role: also}

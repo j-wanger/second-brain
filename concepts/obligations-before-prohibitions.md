@@ -3,6 +3,7 @@ name: Doing nothing passes every prohibition
 aliases: [obligations vs negative invariants, trivial pass]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

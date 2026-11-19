@@ -3,6 +3,7 @@ name: When memory is used is a design choice of its own
 aliases: [retrieval timing, exposure time, null retrieval]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:

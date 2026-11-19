@@ -3,6 +3,7 @@ name: Give a model a better contract, not a request to think harder
 aliases: [contract over reasoning effort, output contract and verification loop]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Do not make the test environment kinder than the users'
 aliases: [CI kinder than production, environment fix hides a failure class]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Record who acted on shared state before any policy needs it
 aliases: [actor kind field, attribution field first]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: work-split-across-agents, role: also}

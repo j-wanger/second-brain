@@ -3,6 +3,7 @@ name: Keep evaluation tasks comparable in size
 aliases: [task size confound]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations: []

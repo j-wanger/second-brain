@@ -3,6 +3,7 @@ name: An instruction that conflicts with the model's training fights the weights
 aliases: [fighting the weights, instructions against training, shouted prompt]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Keep long-term memory in a store no single agent harness owns
 aliases: [host-agnostic memory, one store many hosts]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations: []

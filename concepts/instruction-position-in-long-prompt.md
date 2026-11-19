@@ -3,6 +3,7 @@ name: Where an instruction sits in a long prompt changes compliance
 aliases: [instruction placement, tail addendum ignored]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations: []

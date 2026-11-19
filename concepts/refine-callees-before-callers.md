@@ -3,6 +3,7 @@ name: Refine interdependent parts one at a time, callees first
 aliases: [output coupling, callee-before-caller refinement, dependency-order refinement]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

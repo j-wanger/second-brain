@@ -3,6 +3,7 @@ name: A time bound around process launches measures the platform, not the code
 aliases: [launch cost in timed tests, wall-clock bound measures the OS]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Note only what the primary record cannot show
 aliases: [decision notes, derive views from git]
 kind: principle
 parent: derived-knowledge-checkable-against-origin
+theme: agent-memory
 hubs:
   - {hub: derived-memory-drifts, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Score finding separately from using
 aliases: [retrieval recall vs answer accuracy]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
   - {hub: ground-truth-unknown, role: also}

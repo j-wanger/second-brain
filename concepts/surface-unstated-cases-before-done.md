@@ -3,6 +3,7 @@ name: Agents fix a named defect but rarely notice an unnamed one
 aliases: [unstated requirements, latent defects, foresight, list unnamed inputs]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

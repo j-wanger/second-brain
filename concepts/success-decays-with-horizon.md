@@ -3,6 +3,7 @@ name: Success falls with the number of dependent steps
 aliases: [horizon decay, long-horizon degradation, per-step reliability compounds]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

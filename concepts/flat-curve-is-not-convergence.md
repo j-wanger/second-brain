@@ -3,6 +3,7 @@ name: A flat score curve in self-improvement is not convergence
 aliases: [plateau is not convergence, no N-rounds-without-gain stop rule]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

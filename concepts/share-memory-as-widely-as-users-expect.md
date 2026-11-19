@@ -3,6 +3,7 @@ name: Share cross-session memory as widely as users expect it to carry
 aliases: [memory scope, shared memory across threads]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations: []

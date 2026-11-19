@@ -3,6 +3,7 @@ name: Evolve the mutation instructions along with the candidates
 aliases: [hypermutation, self-referential prompt evolution, evolving mutation prompts]
 kind: pattern
 parent: search-from-an-archive
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

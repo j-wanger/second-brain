@@ -3,6 +3,7 @@ name: Install agent tooling pinned, with a date cutoff and no install scripts
 aliases: [agent tooling supply chain, forged extension, pinned agent install]
 kind: pattern
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:

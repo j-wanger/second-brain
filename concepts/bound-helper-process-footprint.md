@@ -3,6 +3,7 @@ name: Bound what helper processes started for an agent hold
 aliases: [language server memory management, helper process idle shutdown]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

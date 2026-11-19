@@ -3,6 +3,7 @@ name: Make an eval look like production, since an agent that knows it is tested 
 aliases: [eval awareness, neutral harness names]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

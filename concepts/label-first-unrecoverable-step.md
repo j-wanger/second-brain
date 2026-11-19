@@ -3,6 +3,7 @@ name: Blame a failed run on the first step it never recovers from
 aliases: [critical step, first unrecoverable step, root-cause localization]
 kind: process
 parent: error-analysis-before-evaluators
+theme: evaluation
 io: {input: one failed trajectory, operation: "find the earliest step the run never recovers from (not the first error) and give it one root cause from a fixed taxonomy", output: "a step index and one category per failed run"}
 hubs:
   - {hub: unattributed-results, role: primary}

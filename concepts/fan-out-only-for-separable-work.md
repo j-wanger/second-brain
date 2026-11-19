@@ -3,6 +3,7 @@ name: Sub-agents pay only when the work separates
 aliases: [dynamic concurrency, sub-agent fan-out, when to spawn sub-agents, fold subagents into the main loop]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
   - {hub: wasted-model-calls, role: also}

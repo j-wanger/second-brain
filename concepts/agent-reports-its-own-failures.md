@@ -3,6 +3,7 @@ name: A deployed agent can report its own failures as they happen
 aliases: [failure self-report, agent files its own bug]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations: []

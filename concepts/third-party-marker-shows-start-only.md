@@ -3,6 +3,7 @@ name: A marker another party sets shows its work started, not that it still runs
 aliases: [liveness marker, reaction as progress signal, engine reports, agent judges]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

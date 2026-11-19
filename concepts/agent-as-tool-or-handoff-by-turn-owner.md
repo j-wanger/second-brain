@@ -3,6 +3,7 @@ name: Call a specialist as a tool unless it should own the rest of the turn
 aliases: [agents as tools versus handoffs, nested run or transfer]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations: []

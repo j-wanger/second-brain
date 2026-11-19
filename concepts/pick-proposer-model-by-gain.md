@@ -3,6 +3,7 @@ name: Pick each proposal's model by the gains its past proposals earned
 aliases: [proposer-model bandit, mutation-model routing, LLM ensemble bandit]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: wasted-model-calls, role: also}

@@ -3,6 +3,7 @@ name: A memory repair must remove the bad and keep the good
 aliases: [selective repair, benign preservation, collateral deletion]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
 relations:

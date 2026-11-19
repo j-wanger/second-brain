@@ -3,6 +3,7 @@ name: Vary repeated context so the agent does not copy its rhythm
 aliases: [few-shot rhythm, do not get few-shotted]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

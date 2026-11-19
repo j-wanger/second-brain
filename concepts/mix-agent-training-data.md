@@ -3,6 +3,7 @@ name: Fine-tune an agent model on many trajectory sources, not one
 aliases: [mixed agent training data, shared trajectory format]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

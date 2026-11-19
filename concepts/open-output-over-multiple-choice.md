@@ -3,6 +3,7 @@ name: Multiple choice hides failures that open answers show
 aliases: [open generation over MCQ]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

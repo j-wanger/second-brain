@@ -3,6 +3,7 @@ name: Give each optimized text a stated role
 aliases: [role description]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations: []

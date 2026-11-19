@@ -3,6 +3,7 @@ name: Save working state before context is lost
 aliases: [write state to disk before eviction]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

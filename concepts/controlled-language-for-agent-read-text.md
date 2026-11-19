@@ -3,6 +3,7 @@ name: Write text an agent must act on in a controlled language
 aliases: [controlled language for agents, simplified technical English for prompts, one word one meaning]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

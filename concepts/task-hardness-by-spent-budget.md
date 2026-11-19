@@ -3,6 +3,7 @@ name: A failed attempt shows a task is hard only if it spent real budget
 aliases: [serious trial, quick exits settle nothing]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations: []

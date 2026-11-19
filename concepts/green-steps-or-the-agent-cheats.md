@@ -3,6 +3,7 @@ name: An agent with no passing step forward cheats
 aliases: [genie wants to leap, parallel change]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

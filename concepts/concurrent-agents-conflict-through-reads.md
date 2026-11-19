@@ -3,6 +3,7 @@ name: Agents sharing live state conflict through what they read, not only what t
 aliases: [agent concurrency control, serializability for agents, read-side conflicts]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

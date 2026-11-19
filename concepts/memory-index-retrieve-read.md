@@ -3,6 +3,7 @@ name: "Memory is index, retrieve, read"
 aliases: [memory design control points]
 kind: process
 parent: null
+theme: agent-memory
 io: {input: history, operation: "form/index (value granularity, key), evolve (consolidate, update, forget), retrieve (timing, query, strategy), read (reading strategy), govern (validate, audit, roll back)", output: answer}
 hubs:
   - {hub: memory-recall-misses, role: primary}

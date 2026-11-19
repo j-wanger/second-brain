@@ -3,6 +3,7 @@ name: Read failures before deciding what to measure
 aliases: [error analysis, failure taxonomy, open coding of traces]
 kind: process
 parent: null
+theme: evaluation
 io: {input: about 100 real traces, operation: "note the first thing that went wrong in each; group notes into 5-10 named categories; count; fix plain bugs; build checks for what remains", output: a counted failure taxonomy and a short list of evaluators worth building}
 hubs:
   - {hub: misleading-scores, role: primary}

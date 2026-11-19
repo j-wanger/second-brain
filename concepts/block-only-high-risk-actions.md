@@ -3,6 +3,7 @@ name: Reserve a blocking deny for high-risk agent actions
 aliases: [hard deny reserved, retry fatigue]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

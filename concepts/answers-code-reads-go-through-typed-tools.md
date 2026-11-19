@@ -3,6 +3,7 @@ name: Answers that code reads go through a typed tool call
 aliases: [verdict as a tool call, structured output over parsed prose]
 kind: pattern
 parent: deterministic-baseline-first
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

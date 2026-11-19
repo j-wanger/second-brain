@@ -3,6 +3,7 @@ name: "Advice must be checked where it applies, not just held in context"
 aliases: [access-compliance gap, corrections as checks, runtime enforcement]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

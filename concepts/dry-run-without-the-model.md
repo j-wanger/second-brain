@@ -3,6 +3,7 @@ name: Debug the code around the model with a dry run that skips it
 aliases: [model-free dry run, synthetic-output dry run]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

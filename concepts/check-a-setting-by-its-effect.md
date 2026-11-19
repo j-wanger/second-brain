@@ -3,6 +3,7 @@ name: Check a setting by its effect, not its form
 aliases: [setting with no effect, option never wired, inert switch, ranking weights silently ignored, printed score versus order, Check a ranking weight by the order it produces]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

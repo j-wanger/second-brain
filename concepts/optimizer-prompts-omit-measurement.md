@@ -3,6 +3,7 @@ name: An optimizer's prompts describe the work, never its measurement
 aliases: [no measurement words in editor prompts, describe the work not the yardstick]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: misleading-scores, role: also}

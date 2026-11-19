@@ -3,6 +3,7 @@ name: Store raw text; use summaries only to find it
 aliases: [summary as key, raw as value]
 kind: pattern
 parent: derived-knowledge-checkable-against-origin
+theme: agent-memory
 hubs:
   - {hub: derived-memory-drifts, role: primary}
   - {hub: memory-recall-misses, role: also}

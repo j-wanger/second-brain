@@ -3,6 +3,7 @@ name: Small evals need intervals that hold at small N
 aliases: [Wilson over CLT, Beta posterior interval]
 kind: principle
 parent: small-gaps-need-intervals
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

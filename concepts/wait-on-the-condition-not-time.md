@@ -3,6 +3,7 @@ name: A test waits on the state the work produces, not on time
 aliases: [condition waits, async-wait flakes, sleep-based tests]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

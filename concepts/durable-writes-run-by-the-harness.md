@@ -4,6 +4,7 @@ name: Writes that must persist run as harness commands, not model tool calls
 aliases: [memory write as a tool call, harness-run save]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:

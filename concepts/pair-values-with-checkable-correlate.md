@@ -3,6 +3,7 @@ name: State a value in guidance with something the agent can check it against
 aliases: [independent anchor for a value, checkable correlate]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

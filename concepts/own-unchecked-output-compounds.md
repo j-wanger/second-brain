@@ -3,6 +3,7 @@ name: Building on its own unchecked output can compound an agent's errors
 aliases: [conditioning on wrong earlier code, own output as context]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: derived-memory-drifts, role: also}

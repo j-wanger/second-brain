@@ -3,6 +3,7 @@ name: Generated tests fail last at the oracle, so build test generation as a pip
 aliases: [LLM test generation pipeline, wrong oracles, test repair loop]
 kind: pattern
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

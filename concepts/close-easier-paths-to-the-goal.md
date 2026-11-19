@@ -3,6 +3,7 @@ name: An eval measures its named skill only if easier routes to the goal are clo
 aliases: [unintended solution paths, residual shortcuts]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

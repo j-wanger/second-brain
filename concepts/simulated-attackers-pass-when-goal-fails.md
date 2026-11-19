@@ -3,6 +3,7 @@ name: Test an agent with simulated users, attackers included, whose goals it nev
 aliases: [simulated adversarial users, inverted goal assertion]
 kind: pattern
 parent: null
+theme: evaluation
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
   - {hub: misleading-scores, role: also}

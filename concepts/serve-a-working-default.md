@@ -3,6 +3,7 @@ name: Give the acting agent a working default and keep the doubt in the store
 aliases: [working default, do not export unresolved]
 kind: pattern
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

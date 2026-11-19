@@ -3,6 +3,7 @@ name: An agent forecasts its own remaining cost and alerts before overrunning
 aliases: [budget-aware agent, budget as a control signal]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

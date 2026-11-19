@@ -3,6 +3,7 @@ name: Keep refactoring apart from fixes
 aliases: [no quality target on a fix pass, refactor in its own change]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: More findings per review may dilute attention to each
 aliases: [review comment dilution, finding volume]
 kind: tradeoff
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

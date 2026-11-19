@@ -3,6 +3,7 @@ name: "A model's verdict must cite its evidence, checked by code"
 aliases: [quote binding, verbatim evidence check, admissible evidence IDs]
 kind: pattern
 parent: derived-knowledge-checkable-against-origin
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

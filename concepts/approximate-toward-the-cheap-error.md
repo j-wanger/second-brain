@@ -3,6 +3,7 @@ name: An approximate check errs toward its cheaper mistake
 aliases: [under-approximate labels, over-approximate selection]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

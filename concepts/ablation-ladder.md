@@ -3,6 +3,7 @@ name: Add one ingredient at a time to see what each does
 aliases: [ablation ladder]
 kind: process
 parent: null
+theme: evaluation
 io: {input: a system with several ingredients, operation: "score baseline, then each added piece in turn (instructions only, raw history, curated memory)", output: the effect of each piece}
 hubs:
   - {hub: unattributed-results, role: primary}

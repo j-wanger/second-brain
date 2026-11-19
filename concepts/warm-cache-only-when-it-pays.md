@@ -3,6 +3,7 @@ name: Warm a prompt cache only when the expected saving beats the refresh
 aliases: [cache warming, cache keepalive]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

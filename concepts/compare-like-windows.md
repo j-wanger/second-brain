@@ -3,6 +3,7 @@ name: A before-and-after comparison counts only over comparable windows
 aliases: [comparable task mix, comparison window]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Measure how people oversee agents in deployment, not only before it
 aliases: [field baseline for autonomy, deployed-traffic measurement]
 kind: process
 parent: null
+theme: evaluation
 io: {input: sampled deployed agent traffic, operation: "label each item into a fixed form with a model validated on human-graded samples, count mechanical signals with plain telemetry, aggregate by cluster", output: a field baseline of autonomy, oversight and risk}
 hubs:
   - {hub: misleading-scores, role: primary}

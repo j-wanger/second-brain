@@ -3,6 +3,7 @@ name: Quality checks on an agent's change can advise instead of block
 aliases: [advisory quality gate, advise rather than gate]
 kind: tradeoff
 parent: null
+theme: verification
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

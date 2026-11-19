@@ -3,6 +3,7 @@ name: Give the agent where to act, not only what to do
 aliases: [located target, exact spans, edit location as input]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations: []

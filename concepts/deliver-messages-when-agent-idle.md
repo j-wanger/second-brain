@@ -3,6 +3,7 @@ name: Messages to a busy agent wait until it is idle
 aliases: [agent inbox, batched delivery at idle]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

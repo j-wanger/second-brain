@@ -3,6 +3,7 @@ name: Fix a recurring failure class once, where every case passes through
 aliases: [class fix, shared-point fix]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

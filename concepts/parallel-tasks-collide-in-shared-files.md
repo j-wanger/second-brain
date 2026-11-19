@@ -3,6 +3,7 @@ name: Parallel agent tasks in one repository collide at merge, in source and in 
 aliases: [concurrent agent pull requests, lane merge conflicts]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
   - {hub: missing-information, role: also}

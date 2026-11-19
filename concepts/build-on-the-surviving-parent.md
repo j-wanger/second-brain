@@ -3,6 +3,7 @@ name: Under a small budget, build on the best so far, not the original
 aliases: [lineage is memory, parent inheritance, seed-reset versus parent]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

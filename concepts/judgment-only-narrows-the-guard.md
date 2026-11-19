@@ -3,6 +3,7 @@ name: Model judgment beside a code guard may only narrow what the guard allows
 aliases: [hard and fuzzy rules, fuzzy layer never widens, text supplies facts not authority]
 kind: pattern
 parent: guard-the-boundary-out-of-reach
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

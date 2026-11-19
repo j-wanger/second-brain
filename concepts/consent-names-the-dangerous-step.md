@@ -3,6 +3,7 @@ name: Consent counts only when it names the dangerous step
 aliases: [naming the outcome is not consent to the means, consent binds at the shipping step]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

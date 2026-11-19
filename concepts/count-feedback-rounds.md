@@ -3,6 +3,7 @@ name: Count the feedback rounds an agent needs
 aliases: [turns to success, first-try success]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: One run of a model checker finds only part of what reruns find
 aliases: [repeated audit runs, rerun and merge]
 kind: principle
 parent: coverage-then-selection
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

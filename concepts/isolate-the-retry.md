@@ -3,6 +3,7 @@ name: A retry runs isolated so its crash cannot lose the run's report
 aliases: [re-run in a fresh process]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

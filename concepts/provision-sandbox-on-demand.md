@@ -3,6 +3,7 @@ name: Provision the execution sandbox only when a tool call needs it
 aliases: [lazy sandbox start, sandbox as cattle not pet]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

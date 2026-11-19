@@ -3,6 +3,7 @@ name: Learn the context policy instead of fixing it
 aliases: [self-edited context, context language models]
 kind: pattern
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

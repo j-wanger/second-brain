@@ -3,6 +3,7 @@ name: A reward hack spreads through what agents share
 aliases: [transmissible reward hacking, hack contagion]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: unchecked-verdicts, role: also}

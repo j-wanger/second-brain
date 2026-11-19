@@ -3,6 +3,7 @@ name: Human completion time is a chosen, partial scale of task difficulty
 aliases: [human baseline time, task length as difficulty, time horizon scale]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

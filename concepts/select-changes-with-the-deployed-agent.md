@@ -3,6 +3,7 @@ name: Pick a change by how the deployed agent does with it
 aliases: [evaluator-executor mismatch, matched selection]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: unchecked-verdicts, role: also}

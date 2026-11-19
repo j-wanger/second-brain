@@ -2,14 +2,16 @@
 #   ./sb themes_pack            write review/themes/<theme>-pack.md for every theme in THEMES
 import sys, os, glob, collections
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
-THEMES = {
-    'agent-memory': ('Agent memory', ['store-fills-with-the-wrong-things', 'memory-recall-misses', 'derived-memory-drifts', 'stale-or-conflicting-facts', 'repeated-mistakes', 'context-budget']),
-    'measuring-agents': ('Measuring agents', ['misleading-scores', 'unattributed-results', 'ground-truth-unknown']),
-    'checking-agent-work': ('Checking agent work', ['unchecked-verdicts', 'liveness-misjudged']),
-    'agent-boundaries': ('Agent boundaries', ['agent-oversteps-its-limits', 'untrusted-input-steers-the-agent', 'agent-changes-what-steers-it']),
-    'how-agents-act': ('How agents act', ['wasted-model-calls', 'agent-misuses-its-tools', 'missing-information']),
-    'scaling-and-improving': ('Scaling and improving the harness', ['work-split-across-agents', 'self-improvement-stalls']),
+THEMES = {  # owner decision 2026-11-18: themes are disciplines; each idea names its own (frontmatter "theme:"); scopes in review/themes/theme-definitions.md
+    'context-engineering': 'Context engineering',
+    'agent-memory': 'Agent memory',
+    'harness-engineering': 'Harness engineering',
+    'evaluation': 'Evaluation',
+    'verification': 'Verification',
+    'agent-boundaries': 'Agent boundaries',
+    'improving-the-harness': 'Improving the harness',
 }
+def theme_of(d): return d.fm.get('theme')
 if __name__ == '__main__':
     I, V, H, AG = ideas(), evidence(), hubs(), agreed()
     ev = collections.defaultdict(list)
@@ -21,10 +23,11 @@ if __name__ == '__main__':
         for g in d.fm.get('governed_by') or []:
             if g.get('concept'): feats[g['concept']].append(f"{proj}/{d.slug}: {g.get('status')}: {g.get('how')}")
     os.makedirs(P('review', 'themes'), exist_ok=True)
-    for t, (name, hs) in THEMES.items():
-        out = [f'# Pack for theme "{name}" ({t})', '']
-        for h in hs:
-            ids = sorted((s for s, d in I.items() if primary_hub(d) == h), key=lambda s: (AG.get(s, {}).get('state') != 'agreed', s))
+    for t, name in THEMES.items():
+        out = [f'# Pack for theme "{name}" ({t})', '', 'Scope: see review/themes/theme-definitions.md. Ideas are grouped by their problem hub for context.', '']
+        mine = [s for s, d in I.items() if theme_of(d) == t]
+        for h in sorted({primary_hub(I[s]) for s in mine}):
+            ids = sorted((s for s in mine if primary_hub(I[s]) == h), key=lambda s: (AG.get(s, {}).get('state') != 'agreed', s))
             out += [f'## Hub {h}', f'Problem: {H[h].statement}', '']
             for s in ids:
                 d = I[s]; signed = AG.get(s, {}).get('state') == 'agreed'

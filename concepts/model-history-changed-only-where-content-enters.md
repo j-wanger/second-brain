@@ -3,6 +3,7 @@ name: Change content only where it enters the agent's state
 aliases: [honest ledger, never rewrite what the model saw]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: derived-memory-drifts, role: primary}
   - {hub: context-budget, role: also}

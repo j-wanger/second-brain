@@ -3,6 +3,7 @@ name: Assemble a one-shot generation prompt part by part
 aliases: [one-shot prompt assembly, single-call context]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

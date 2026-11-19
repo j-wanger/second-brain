@@ -3,6 +3,7 @@ name: A delegated agent never holds more authority than its delegator
 aliases: [delegation attenuation, child authority bound by parent]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: work-split-across-agents, role: also}

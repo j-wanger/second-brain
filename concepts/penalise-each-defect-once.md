@@ -3,6 +3,7 @@ name: A rubric penalises each defect in one dimension only
 aliases: [defect partition across rubric dimensions, no double deduction]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations: []

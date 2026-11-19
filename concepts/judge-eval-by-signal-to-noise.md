@@ -3,6 +3,7 @@ name: An eval decides only if spread between systems beats rerun noise
 aliases: [benchmark signal-to-noise ratio, decision accuracy]
 kind: principle
 parent: small-gaps-need-intervals
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

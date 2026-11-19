@@ -3,6 +3,7 @@ name: Ask before acting when the task is ambiguous
 aliases: [clarifying question, pre-action query]
 kind: pattern
 parent: abstain-when-unsupported
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

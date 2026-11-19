@@ -3,6 +3,7 @@ name: State exactly which actions need approval
 aliases: [scoped approval sentence, vague permission wording]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: missing-information, role: primary}
 relations:

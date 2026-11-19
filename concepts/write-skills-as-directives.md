@@ -3,6 +3,7 @@ name: Write a skill as directives and test it on a fresh agent
 aliases: [skill authoring, directives not wisdom]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:

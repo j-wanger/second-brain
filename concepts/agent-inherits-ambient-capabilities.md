@@ -3,6 +3,7 @@ name: Agent processes inherit capabilities, not only secrets
 aliases: [ambient authority, inherited agent socket, capability leak]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

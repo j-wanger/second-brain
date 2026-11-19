@@ -3,6 +3,7 @@ name: A search remembers named factors whose effect is tested, not summaries of 
 aliases: [idea memory, factor memory, testable experience]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

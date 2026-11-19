@@ -3,6 +3,7 @@ name: Rank flaky tests by impact and fix the few at the head
 aliases: [flake long tail, manage flakiness, flake impact ranking]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: A failed or empty model output is not kept as a reusable result
 aliases: [cached dud, replayed failure]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations: []

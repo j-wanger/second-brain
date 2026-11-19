@@ -3,6 +3,7 @@ name: Build synthetic eval inputs over failure-targeted dimensions
 aliases: [synthetic test queries, dimension tuples]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

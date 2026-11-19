@@ -3,6 +3,7 @@ name: A check holds only for the exact bytes it saw
 aliases: [diff fingerprint, review binding, stamp on bytes, approval round trip, approve the serialized call]
 kind: pattern
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

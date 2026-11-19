@@ -3,6 +3,7 @@ name: A durable run record writes pointers and bounded excerpts, not copies
 aliases: [bounded session log, pointer over snapshot, excerpt plus pointer]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: context-budget, role: primary}
 relations:

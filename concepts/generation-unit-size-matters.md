@@ -3,6 +3,7 @@ name: The unit an agent generates per call changes the result
 aliases: [generation granularity, whole module vs per function]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

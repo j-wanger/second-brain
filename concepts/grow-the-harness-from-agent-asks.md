@@ -3,6 +3,7 @@ name: Grow the agent's verification harness one ask at a time
 aliases: [ask the agent what it needs, incremental harness, harness by request]
 kind: process
 parent: null
+theme: improving-the-harness
 io: {input: "real agent sessions and escaped bugs", operation: "ask the agent what it needs to check its work; build each ask or each escape's missing check", output: "tools, context and rules the agent uses to verify its own changes"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

@@ -3,6 +3,7 @@ name: Grade a test suite by which intended behaviours it checks
 aliases: [behavioural coverage, intent-based test adequacy]
 kind: principle
 parent: measure-checker-on-a-panel
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: misleading-scores, role: also}

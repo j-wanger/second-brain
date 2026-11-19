@@ -3,6 +3,7 @@ name: Score an agent's discrete decisions by their probabilities, not only the p
 aliases: [typed decision questions, calibrated decision scoring]
 kind: pattern
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

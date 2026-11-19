@@ -3,6 +3,7 @@ name: An extension placed between client and agent can change what the agent see
 aliases: [proxy extensions, extensions in front of the agent]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: context-budget, role: primary}
   - {hub: agent-misuses-its-tools, role: also}

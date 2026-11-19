@@ -3,6 +3,7 @@ name: A judge used as reward needs graded verdicts, not pass/fail
 aliases: [binarization blind spot, three-grade rubric]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: self-improvement-stalls, role: also}

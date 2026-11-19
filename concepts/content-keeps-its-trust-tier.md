@@ -3,6 +3,7 @@ name: Prompt content keeps its source's trust tier
 aliases: [trust tiers as channels, never promote content]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:

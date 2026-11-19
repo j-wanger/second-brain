@@ -3,6 +3,7 @@ name: Show the trivial baseline beside a score on skewed data
 aliases: [majority-class baseline, all-positive baseline]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

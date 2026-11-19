@@ -3,6 +3,7 @@ name: Rescored frozen anchors tell judge drift from system drift
 aliases: [anchor set, judge drift attribution]
 kind: process
 parent: measure-checker-on-a-panel
+theme: evaluation
 io: {input: a monitored score from a model judge that may change, operation: "rescore a frozen labelled anchor set with the current judge alongside the live items and compare when each alarms", output: "a drop attributed to none, the system or the judge"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

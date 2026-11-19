@@ -3,6 +3,7 @@ name: Key memory to the step the agent is on
 aliases: [subtask-level memory, phase-scoped lessons]
 kind: pattern
 parent: memory-index-retrieve-read
+theme: agent-memory
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:

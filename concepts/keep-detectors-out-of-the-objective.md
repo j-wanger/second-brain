@@ -3,6 +3,7 @@ name: Do not optimize against the detector you watch with
 aliases: [monitor as alarm not target, obfuscation under monitor pressure]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: self-improvement-stalls, role: also}

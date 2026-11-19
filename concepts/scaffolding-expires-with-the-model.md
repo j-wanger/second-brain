@@ -3,6 +3,7 @@ name: Harness aids expire as models change
 aliases: [model-gated scaffolding, remove what the model outgrew]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: context-budget, role: primary}
 relations:

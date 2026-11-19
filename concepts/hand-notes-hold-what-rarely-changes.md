@@ -3,6 +3,7 @@ name: Hand-written notes hold only what rarely changes
 aliases: [codemap, ARCHITECTURE.md, invariants as absences]
 kind: principle
 parent: note-what-the-record-lacks
+theme: agent-memory
 hubs:
   - {hub: derived-memory-drifts, role: primary}
 relations:

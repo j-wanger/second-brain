@@ -3,6 +3,7 @@ name: Draw ground-truth labels independent of the systems compared
 aliases: [pooling bias, judgment holes, Hole@k]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: ground-truth-unknown, role: primary}
   - {hub: misleading-scores, role: also}

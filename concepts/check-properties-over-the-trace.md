@@ -3,6 +3,7 @@ name: Check behaviour that unfolds over an interaction on the trace, not a snaps
 aliases: [temporal property monitor, interaction-level checks]
 kind: principle
 parent: run-the-change-to-verify
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Keep private values out of the agent's context
 aliases: [context-borne leak, identity in context]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:

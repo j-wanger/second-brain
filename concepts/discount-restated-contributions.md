@@ -3,6 +3,7 @@ name: A shared contribution reward pays less for restating others' work
 aliases: [echo discount, restatement reward]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations: []

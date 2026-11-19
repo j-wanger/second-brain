@@ -3,6 +3,7 @@ name: Review misses more bugs in large or mixed changes
 aliases: [single-purpose changes for review]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

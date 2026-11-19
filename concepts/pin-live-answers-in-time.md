@@ -3,6 +3,7 @@ name: Pin a task's gold answer to a date when it comes from a live source
 aliases: [time-anchored gold answers, answer drift]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: ground-truth-unknown, role: primary}
 relations: []

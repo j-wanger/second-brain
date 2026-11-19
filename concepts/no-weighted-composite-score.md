@@ -3,6 +3,7 @@ name: "Score per class, not one combined number"
 aliases: [avoid weighted composite scores, per-competency scoring]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

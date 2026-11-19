@@ -3,6 +3,7 @@ name: The person running an agent authors its commits
 aliases: [agent as co-author, commit accountability]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: unattributed-results, role: primary}
 relations: []

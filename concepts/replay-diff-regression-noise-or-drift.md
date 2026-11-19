@@ -3,6 +3,7 @@ name: A replay difference may be a regression, noise or a changed world
 aliases: [world drift in replay]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
 relations: []

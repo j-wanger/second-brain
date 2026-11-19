@@ -3,6 +3,7 @@ name: "Grade by evidence in the world, not the agent's words"
 aliases: [side-effect grading, evidence-first judge]
 kind: process
 parent: independent-verifier
+theme: verification
 io: {input: a finished run and its environment, operation: "check external side effects first, then command strings, then phrase matching as a last fallback", output: "pass, fail or unclear"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

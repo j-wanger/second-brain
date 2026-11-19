@@ -3,6 +3,7 @@ name: Freeze each accepted stage so a retry redoes only the failing one
 aliases: [checkpoint accepted work, stage checkpointing]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
   - {hub: unchecked-verdicts, role: also}

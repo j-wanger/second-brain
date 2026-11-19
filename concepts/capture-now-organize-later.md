@@ -3,6 +3,7 @@ name: "Capture now, organize later"
 aliases: [reflection pass, consolidation]
 kind: process
 parent: null
+theme: agent-memory
 io: {input: raw session logs, operation: "later consolidation pass, triggered offline or by an event (step count, compaction)", output: organized notes}
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}

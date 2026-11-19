@@ -3,6 +3,7 @@ name: Every exception entry carries a retirement check
 aliases: [known-flake list pruning, skip list staleness, forced retirement]
 kind: process
 parent: note-is-a-bet
+theme: verification
 io: {input: "an exception list (known flakes, known failures, skipped tests, rules)", operation: "state with each entry the condition that retires it, and have code check that condition", output: "a list that shrinks when entries stop holding"}
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}

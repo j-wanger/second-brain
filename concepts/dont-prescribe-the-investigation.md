@@ -3,6 +3,7 @@ name: Let a capable model investigate instead of prescribing its steps
 aliases: [prescribed-call ratio, simple harness over procedure]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

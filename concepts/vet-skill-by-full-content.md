@@ -3,6 +3,7 @@ name: Vet a third-party skill by its full content, not its description
 aliases: [skill body scan, poisoned skill vetting]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:

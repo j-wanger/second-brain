@@ -3,6 +3,7 @@ name: Once untrusted input is read, it cannot choose consequential actions
 aliases: [injection safety by construction, design patterns against prompt injection]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:

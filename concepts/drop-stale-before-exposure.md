@@ -3,6 +3,7 @@ name: Remove superseded facts before the agent sees them
 aliases: [conflict resolution, selective forgetting]
 kind: principle
 parent: memory-fit-for-use
+theme: agent-memory
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

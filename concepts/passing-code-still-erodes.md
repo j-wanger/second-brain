@@ -3,6 +3,7 @@ name: Passing code can still erode
 aliases: [code sloppiness, verbosity and erosion]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

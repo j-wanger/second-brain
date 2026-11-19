@@ -3,6 +3,7 @@ name: Differently built checkers miss different cases
 aliases: [checker ensemble, union of methods, complementary test writers]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

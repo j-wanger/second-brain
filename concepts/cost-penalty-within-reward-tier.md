@@ -3,6 +3,7 @@ name: A training reward's cost penalty compares only equally successful samples
 aliases: [same-tier cost penalty, cost re-ranks winners only]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

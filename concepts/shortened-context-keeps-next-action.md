@@ -3,6 +3,7 @@ name: Judge a meant-to-be-neutral context change by the next action it leaves
 aliases: [next-action preservation, action-preserving compression]
 kind: process
 parent: null
+theme: context-engineering
 io: {input: "a context change meant to leave behaviour alone and fixed run prefixes", operation: "replay each prefix with the original and the changed context and compare the agent's next action", output: "a per-step sameness score, without a full graded run"}
 hubs:
   - {hub: context-budget, role: primary}

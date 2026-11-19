@@ -3,6 +3,7 @@ name: Coding agents are limited by understanding code, not editing it
 aliases: [code understanding bottleneck, lines edited as a difficulty proxy]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

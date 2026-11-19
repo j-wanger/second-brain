@@ -3,6 +3,7 @@ name: Hold an agent in a fixed boundary, not per-action approvals
 aliases: [approval fatigue, sandbox instead of prompts]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: untrusted-input-steers-the-agent, role: also}

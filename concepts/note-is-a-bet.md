@@ -3,6 +3,7 @@ name: A note is a bet on future usefulness
 aliases: [outcome-based memory pruning, utility-scored memory]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations: []

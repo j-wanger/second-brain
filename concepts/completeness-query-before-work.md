@@ -3,6 +3,7 @@ name: Prove a many-site change complete with a query set before work
 aliases: [zero-match check, completeness query]
 kind: process
 parent: grade-by-world-evidence
+theme: verification
 io: {input: a change spread over many sites, operation: "write a query that returns nothing once every site is changed, before work starts; run it at the end", output: "empty result, or the sites still missed"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

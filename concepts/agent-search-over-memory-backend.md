@@ -3,6 +3,7 @@ name: How the agent searches can matter more than the memory store behind it
 aliases: [agent-driven retrieval, backend matters less]
 kind: principle
 parent: memory-index-retrieve-read
+theme: agent-memory
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:

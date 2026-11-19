@@ -3,6 +3,7 @@ name: Say it is missing instead of inventing it
 aliases: [abstention, premise awareness]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
   - {hub: stale-or-conflicting-facts, role: also}

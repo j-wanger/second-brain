@@ -3,6 +3,7 @@ name: Point the agent at what its workspace already holds
 aliases: [fixture-grounded setup, reuse project assets, own prior work as context]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

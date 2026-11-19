@@ -3,6 +3,7 @@ name: Snapshot the current state before an action that destroys it
 aliases: [before-restore checkpoint, undoable destructive action]
 kind: pattern
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
 relations:

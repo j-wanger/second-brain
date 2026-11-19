@@ -3,6 +3,7 @@ name: Verify a change by running it, not by reading it again
 aliases: [runtime verification, execute before review, run the product]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

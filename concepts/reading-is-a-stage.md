@@ -3,6 +3,7 @@ name: How the agent reads what it retrieved is its own stage
 aliases: []
 kind: principle
 parent: memory-index-retrieve-read
+theme: context-engineering
 hubs:
   - {hub: memory-recall-misses, role: primary}
   - {hub: context-budget, role: also}

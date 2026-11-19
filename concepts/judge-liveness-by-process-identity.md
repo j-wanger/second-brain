@@ -3,6 +3,7 @@ name: Judge a process alive by its identity, not a bare pid
 aliases: [pid reuse, stale pid file, lock holder liveness]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

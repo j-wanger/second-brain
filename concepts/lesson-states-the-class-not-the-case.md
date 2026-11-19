@@ -3,6 +3,7 @@ name: A lesson written from a correction states the class, not the case
 aliases: [rule not exception]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
   - {hub: repeated-mistakes, role: also}

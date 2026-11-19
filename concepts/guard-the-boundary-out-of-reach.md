@@ -3,6 +3,7 @@ name: Guard an irreversible action before it, out of the actor's reach
 aliases: [unskippable guard, publication boundary check, advisory vs enforced check]
 kind: principle
 parent: enforce-advice-at-action-points
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

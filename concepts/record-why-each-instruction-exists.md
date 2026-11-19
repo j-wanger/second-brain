@@ -3,6 +3,7 @@ name: Record why each instruction line exists, for its maintainers
 aliases: [instruction files only grow, maintainer comments]
 kind: principle
 parent: note-is-a-bet
+theme: context-engineering
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
   - {hub: context-budget, role: also}

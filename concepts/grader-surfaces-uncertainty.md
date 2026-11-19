@@ -3,6 +3,7 @@ name: A grader says when it cannot judge
 aliases: [UNCLEAR label]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: misleading-scores, role: also}

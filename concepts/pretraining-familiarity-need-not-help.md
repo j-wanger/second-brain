@@ -3,6 +3,7 @@ name: "A codebase likely seen in pretraining need not get better model work"
 aliases: [open versus closed codebase, pretraining familiarity]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations: []

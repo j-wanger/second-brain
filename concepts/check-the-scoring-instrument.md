@@ -3,6 +3,7 @@ name: The scoring code is part of the measurement; check it
 aliases: [instrument errors, harness audit, silent grader bugs]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: unchecked-verdicts, role: also}

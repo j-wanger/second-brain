@@ -3,6 +3,7 @@ name: Let a live run continue rather than kill and cold-restart it
 aliases: [continue over restart, no kill-and-restart]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

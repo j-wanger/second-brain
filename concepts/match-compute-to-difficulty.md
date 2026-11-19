@@ -3,6 +3,7 @@ name: Choose how to spend inference compute by task difficulty
 aliases: [compute-optimal test-time scaling, adaptive inference strategy]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Learned context holds facts about the environment, not advice
 aliases: [environment facts only, no advice in learned context, hedges read as bans]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:

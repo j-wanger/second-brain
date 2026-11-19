@@ -3,6 +3,7 @@ name: Self-improvement search draws parents from an archive, not only the best
 aliases: [stepping-stone archive, open-ended search, keep more than the champion]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: store-fills-with-the-wrong-things, role: also}

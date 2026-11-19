@@ -3,6 +3,7 @@ name: Agent-writable persistent state is an attack surface
 aliases: [memory poisoning, CIK (capability, identity, knowledge), write channels, false precedent]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: untrusted-input-steers-the-agent, role: also}

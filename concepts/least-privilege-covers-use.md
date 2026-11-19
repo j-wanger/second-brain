@@ -3,6 +3,7 @@ name: Least privilege covers which tool is used, not only what is granted
 aliases: [least privilege of use]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

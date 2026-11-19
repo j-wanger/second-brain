@@ -3,6 +3,7 @@ name: Memory adds and retires entries; it never rewrites them
 aliases: [append-only store, "invalidate don't delete", no in-place rewrite]
 kind: pattern
 parent: null
+theme: agent-memory
 hubs:
   - {hub: derived-memory-drifts, role: primary}
 relations:

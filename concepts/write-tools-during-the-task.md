@@ -3,6 +3,7 @@ name: A capable model can write its own tools during the task
 aliases: [in-task tool creation, live tool making, on-the-fly scaffold]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

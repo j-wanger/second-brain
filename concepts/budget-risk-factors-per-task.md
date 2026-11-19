@@ -3,6 +3,7 @@ name: Cap how many risk factors one task combines
 aliases: [difficulty budget]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

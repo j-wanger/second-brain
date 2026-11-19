@@ -3,6 +3,7 @@ name: Let the agent pull runtime status rather than pushing it at intervals
 aliases: [pull beats push for status, time-left tool]
 kind: pattern
 parent: memory-timing-schedule
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

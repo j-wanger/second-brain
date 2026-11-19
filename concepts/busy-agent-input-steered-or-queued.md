@@ -3,6 +3,7 @@ name: Input sent to a busy agent is steered or queued, never dropped
 aliases: [steer or queue, mid-turn input delivery]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

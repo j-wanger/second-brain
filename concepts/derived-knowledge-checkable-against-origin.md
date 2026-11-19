@@ -3,6 +3,7 @@ name: Derived knowledge must be checkable against its origin
 aliases: [raw record stays the source of truth]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: derived-memory-drifts, role: primary}
 relations: []

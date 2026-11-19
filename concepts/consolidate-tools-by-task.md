@@ -3,6 +3,7 @@ name: Offer a few task-shaped tools, not one per API endpoint
 aliases: [fewer tools, consolidated tools, distinct tool purposes]
 kind: principle
 parent: tool-interface-is-context
+theme: harness-engineering
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: context-budget, role: also}

@@ -3,6 +3,7 @@ name: Size a search budget by the proposals it buys, not by a default
 aliases: [max evals too small, one-proposal run]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Match an instruction's form to the failure it targets
 aliases: [ban, recipe or required slot]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

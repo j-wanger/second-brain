@@ -3,6 +3,7 @@ name: Evaluate a random share of what a filter skips
 aliases: [selective feedback, counterfactual exploration, explore past the screen]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: unchecked-verdicts, role: also}

@@ -3,6 +3,7 @@ name: Measure a checker on right and wrong candidates, not one reference
 aliases: [test suite validity, over-specified tests, valid-alternative panel]
 kind: principle
 parent: independent-verifier
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: misleading-scores, role: also}

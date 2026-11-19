@@ -3,6 +3,7 @@ name: Score how an agent worked from its log, beside whether it succeeded
 aliases: [process defects, execution quality, trajectory scorecard]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

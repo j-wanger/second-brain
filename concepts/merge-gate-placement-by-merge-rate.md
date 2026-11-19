@@ -3,6 +3,7 @@ name: Where to test agent changes depends on the merge rate
 aliases: [pre-merge versus post-merge testing, merge queue lock]
 kind: tradeoff
 parent: null
+theme: verification
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

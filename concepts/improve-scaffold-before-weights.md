@@ -3,6 +3,7 @@ name: Scaffold edits keep credit traceable; weight edits hide it
 aliases: [scaffold over weights, theta versus Sigma]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: unattributed-results, role: also}

@@ -3,6 +3,7 @@ name: Batch judgments only when they need the same evidence
 aliases: [criterion clustering, judging batch size]
 kind: tradeoff
 parent: null
+theme: verification
 hubs:
   - {hub: wasted-model-calls, role: primary}
   - {hub: unchecked-verdicts, role: also}

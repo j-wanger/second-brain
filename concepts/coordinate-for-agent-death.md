@@ -3,6 +3,7 @@ name: Coordinate agents so any one can vanish
 aliases: [resilient to agent death, no ringleader agent]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

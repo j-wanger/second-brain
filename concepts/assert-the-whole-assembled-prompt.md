@@ -3,6 +3,7 @@ name: Regression-test the whole assembled prompt
 aliases: [prompt snapshot test, full-prompt assertion]
 kind: process
 parent: null
+theme: context-engineering
 io: {input: "the inputs a prompt builder takes", operation: "assemble the prompt and compare all of it to the expected text", output: "a failing test on any change"}
 hubs:
   - {hub: unattributed-results, role: primary}

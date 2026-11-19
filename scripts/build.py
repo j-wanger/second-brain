@@ -205,13 +205,14 @@ def _md(t):
         else: (lst and flush()); para.append(line.strip())
     flush(); return '\n'.join(out)
 _themes = []
-for _t, (_name, _hs) in _tp.THEMES.items():
+for _t, _name in _tp.THEMES.items():
     _f = P('themes', _t + '.md')
     if not os.path.exists(_f): continue
     _d = Doc(_f); _body = _d.text.split('\n---\n', 1)[-1]
     _summary = _body.strip().split('\n## ')[0].strip(); _main = _body.split('\n## History')[0]
     _rest = _main.strip()[len(_summary):]
-    _ids = [i for i, c in C.items() if primary_hub(c) in _hs]
+    _ids = [i for i, c in C.items() if _tp.theme_of(c) == _t]
+    _hs = sorted(collections.Counter(primary_hub(C[i]) for i in _ids), key=lambda h: -sum(1 for i in _ids if primary_hub(C[i]) == h))
     _themes.append({'slug': _t, 'sk': 'theme:' + _t, 'name': _d.fm.get('name') or _name, 'hubs': _hs, 'status': _d.fm.get('status'),
                     'summary': _summary, 'html': _md(_rest), 'statement': _main.strip(),
                     'ideas': len(_ids), 'signedIdeas': sum(1 for i in _ids if AG.get(i, {}).get('state') == 'agreed'),

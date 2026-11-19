@@ -3,6 +3,7 @@ name: Apply the deployment rule once, at the end of the search
 aliases: [promotion rule versus selection rule, stepping-stone promotion, multi-objective promotion]
 kind: pattern
 parent: search-from-an-archive
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

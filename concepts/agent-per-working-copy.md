@@ -3,6 +3,7 @@ name: Give each parallel agent its own working copy and branch
 aliases: [worktree per agent, isolated checkout per agent]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

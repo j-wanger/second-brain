@@ -3,6 +3,7 @@ name: A lesson's reach should match its independent cases
 aliases: [evidence threshold for lessons]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:

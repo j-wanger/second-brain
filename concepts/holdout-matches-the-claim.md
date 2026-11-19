@@ -3,6 +3,7 @@ name: The held-out set is as general as the claim
 aliases: [holdout by generality, no-holdout benchmark]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

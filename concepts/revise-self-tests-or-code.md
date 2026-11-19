@@ -3,6 +3,7 @@ name: An agent's own failing test may be wrong, not only its code
 aliases: [mutable self-tests, tests as a thinking step]
 kind: principle
 parent: self-correction-needs-external-signal
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

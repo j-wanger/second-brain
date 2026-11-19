@@ -3,6 +3,7 @@ name: One search over related tasks can share what it learns across them
 aliases: [multi-task optimization, cross-task learning]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

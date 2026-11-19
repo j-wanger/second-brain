@@ -3,6 +3,7 @@ name: Judge a run-success monitor within one task
 aliases: [within-task AUC, pooled AUC measures difficulty]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

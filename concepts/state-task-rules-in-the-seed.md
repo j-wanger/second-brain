@@ -3,6 +3,7 @@ name: A prompt optimizer does not invent rules the seed omits
 aliases: [rules in the seed, seed brief]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations: []

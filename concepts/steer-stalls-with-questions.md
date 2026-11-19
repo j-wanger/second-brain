@@ -3,6 +3,7 @@ name: A stalled agent may need a question, not more information
 aliases: [ask, don't equip, direction over information]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

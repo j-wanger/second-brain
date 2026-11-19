@@ -3,6 +3,7 @@ name: Reflect in words after a failure
 aliases: [verbal reinforcement, self-reflection]
 kind: process
 parent: null
+theme: context-engineering
 io: {input: failed attempt + failure signal, operation: model writes a few sentences on why it failed, output: "diagnosis placed in the next attempt's context"}
 hubs:
   - {hub: repeated-mistakes, role: primary}

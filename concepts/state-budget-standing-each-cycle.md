@@ -3,6 +3,7 @@ name: Tell the agent each cycle where it stands against its work budget
 aliases: [budget line, budget nudge]
 kind: pattern
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

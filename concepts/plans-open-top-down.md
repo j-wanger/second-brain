@@ -3,6 +3,7 @@ name: An agent's plan opens top-down
 aliases: [top-down plans]
 kind: pattern
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []

@@ -3,6 +3,7 @@ name: Stratify a cheap benchmark subset by each item's past outcomes
 aliases: [consistency groups, representative eval subset, benchmark subset selection, tinyBenchmarks, anchor points, eval subset selection, "A small anchor subset may stand in for a costly full eval, with drifting weights"]
 kind: process
 parent: null
+theme: evaluation
 io: {input: "a benchmark with outcomes from prior runs", operation: "group items by past pass count and fill each group's share of the subset", output: "a small subset whose rate estimates the full rate on later runs"}
 hubs:
   - {hub: wasted-model-calls, role: primary}

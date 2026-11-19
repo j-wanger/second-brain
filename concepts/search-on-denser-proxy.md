@@ -3,6 +3,7 @@ name: Search on a denser proxy, promote on the strict metric
 aliases: [training signal vs promotion metric, dense search signal]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Keep the prompt prefix stable so the cache keeps serving it
 aliases: [KV-cache stability, append-only context for caching]
 kind: principle
 parent: keep-loaded-context-small
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
   - {hub: wasted-model-calls, role: also}

@@ -1,0 +1,13 @@
+# The 7 themes (owner decision 2026-11-18)
+
+Each live idea belongs to exactly one theme: the discipline whose design decision it governs. Decide by what a builder would be deciding when they apply the idea, not by the idea's hub (hubs are problems; themes are disciplines).
+
+- **context-engineering**: what the model sees in a single turn and how it is put together: system prompts and instruction files, what is loaded up front versus fetched on demand, retrieval *into the window*, tool output entering context, compaction and summarizing within a run, the context budget, ordering and position, what to do when information the task needs is missing or ambiguous (asking).
+- **agent-memory**: what persists *across* sessions or runs and how: what to keep, the form it is stored in, recall from the store, keeping stored facts current, retiring them, provenance of stored items, turning past failures into stored lessons.
+- **harness-engineering**: the program around the model that runs the work: the agent loop, tool design and the tool surface, code versus model calls, model and compute choice, stop/retry/continue rules, budgets, handoffs, sub-agents and splitting work across agents, coordination, liveness and supervision of running work.
+- **evaluation**: measuring agent systems: what a score can tell you, benchmarks and test sets, ground truth, leakage and contamination, run-to-run noise and reporting, cost beside accuracy, attributing a result to the part that caused it.
+- **verification**: deciding whether a specific piece of agent work is right during the work: who checks (maker vs independent checker), what evidence a check uses, verdict formats, judges and reviewers, tests the agent writes or must pass, keeping the checker honest, where human review goes.
+- **agent-boundaries**: keeping an agent inside its limits: where limits live (outside the agent's reach), permissions and approval, sandboxing, untrusted input and prompt injection, irreversible actions, an agent changing what steers it, secrets.
+- **improving-the-harness**: changing the system over time to make it better: searching over prompts, harness or code, accepting a change, avoiding noise and proxy gaming in that search, training data, and learning from repeated failures at the level of the system (not one stored note).
+
+Boundary cases: a rule about what goes into the window at a given turn is context-engineering even if the content came from memory; a rule about the store itself is agent-memory. A rule about grading during the work is verification; about measuring a system or comparing systems, evaluation. A tool's *output format as the model reads it* is context-engineering; the tool set and tool behaviour is harness-engineering.

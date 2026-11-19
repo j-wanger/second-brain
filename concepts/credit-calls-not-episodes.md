@@ -3,6 +3,7 @@ name: Credit individual calls, not only whole episodes
 aliases: [step-level credit assignment, call-level reward]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

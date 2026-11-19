@@ -3,6 +3,7 @@ name: An agent with private data, untrusted input and a way out can be made to l
 aliases: [lethal trifecta, prompt injection exfiltration]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

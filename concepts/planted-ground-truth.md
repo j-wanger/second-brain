@@ -3,6 +3,7 @@ name: Plant known items to score exactly
 aliases: [planted bugs, needle in filler, mutation testing]
 kind: pattern
 parent: null
+theme: evaluation
 hubs:
   - {hub: ground-truth-unknown, role: primary}
 relations:

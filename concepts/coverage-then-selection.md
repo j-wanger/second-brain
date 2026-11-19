@@ -3,6 +3,7 @@ name: More samples raise coverage; the gain ships only through selection
 aliases: [coverage and selection, oracle pick versus deployable picker]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
   - {hub: misleading-scores, role: also}

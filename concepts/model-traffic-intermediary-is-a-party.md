@@ -3,6 +3,7 @@ name: A middlebox on the model's traffic is a party to the agent loop
 aliases: [API router trust, TLS-terminating proxy]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: untrusted-input-steers-the-agent, role: primary}
 relations:

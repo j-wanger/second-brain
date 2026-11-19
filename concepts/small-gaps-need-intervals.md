@@ -3,6 +3,7 @@ name: Report run-to-run spread before ranking
 aliases: [confidence intervals, repeated runs, noise floor]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

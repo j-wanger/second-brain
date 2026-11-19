@@ -3,6 +3,7 @@ name: Agents follow add-a-step rules, not restraint rules
 aliases: [restraint vs extension rules, owner-only acts need a missing permission]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: repeated-mistakes, role: also}

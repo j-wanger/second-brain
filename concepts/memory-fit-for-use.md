@@ -3,6 +3,7 @@ name: "When memories disagree, pick the one fit for the query"
 aliases: [memory conflict types, fitness for use, dynamic / static / conditional conflict]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

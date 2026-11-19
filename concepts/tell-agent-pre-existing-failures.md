@@ -3,6 +3,7 @@ name: Tell the agent which failures predate its work
 aliases: [pre-work test status]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations: []

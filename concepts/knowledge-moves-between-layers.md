@@ -3,6 +3,7 @@ name: "Knowledge moves between layers, both ways"
 aliases: [memory paging, eviction with summary]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
   - {hub: store-fills-with-the-wrong-things, role: also}

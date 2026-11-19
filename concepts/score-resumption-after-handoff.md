@@ -3,6 +3,7 @@ name: Score what a successor agent must rediscover
 aliases: [handoff debt, resumption cost, rediscovery cost]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

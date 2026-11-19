@@ -3,6 +3,7 @@ name: Task success hides dropped demands
 aliases: [requirement-level fidelity, core-function scoring]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

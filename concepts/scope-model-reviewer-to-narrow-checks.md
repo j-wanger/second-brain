@@ -3,6 +3,7 @@ name: Give a model reviewer narrow checks, not open review
 aliases: [narrow review bot, checklist reviewer]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []

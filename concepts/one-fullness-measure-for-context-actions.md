@@ -3,6 +3,7 @@ name: Everything that reacts to context fullness reads one measure
 aliases: [shared fullness measure, truncation and compaction disagree]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

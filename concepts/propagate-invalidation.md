@@ -3,6 +3,7 @@ name: A change can make dependent facts stale too
 aliases: [indirect invalidation, implicit conflict Type II, unknown-current status, inherited evidence, carry checks forward]
 kind: pattern
 parent: drop-stale-before-exposure
+theme: agent-memory
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

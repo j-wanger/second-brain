@@ -3,6 +3,7 @@ name: Reset the context, not compact it, when a run fixates
 aliases: [context inertia, reset with a note]
 kind: pattern
 parent: persist-state-before-context-loss
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

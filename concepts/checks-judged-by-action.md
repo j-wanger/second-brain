@@ -3,6 +3,7 @@ name: Judge a check by whether its findings get acted on
 aliases: [effective false positive, not-useful rate, check probation]
 kind: principle
 parent: note-is-a-bet
+theme: verification
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
   - {hub: repeated-mistakes, role: also}

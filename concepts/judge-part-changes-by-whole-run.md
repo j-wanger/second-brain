@@ -3,6 +3,7 @@ name: Judge a change to one part by the whole run
 aliases: [measure the share first, tool speed-up vs wall clock]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

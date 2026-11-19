@@ -3,6 +3,7 @@ name: A corrected cheap surrogate cuts the labels an eval needs
 aliases: [prediction-powered inference, PPI, active evaluation, label-efficient eval]
 kind: pattern
 parent: small-gaps-need-intervals
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

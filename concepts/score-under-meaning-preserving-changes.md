@@ -3,6 +3,7 @@ name: Score how an agent holds up when inputs change but meaning does not
 aliases: [robustness ratio, perturbation robustness, structural robustness]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

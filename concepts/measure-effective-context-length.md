@@ -3,6 +3,7 @@ name: Usable context length is measured on your workload, not read off the windo
 aliases: [effective context length, usable context window]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

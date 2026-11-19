@@ -3,6 +3,7 @@ name: Incremental indexing work scales with new content, not history
 aliases: [bounded incremental indexing, do not re-embed the prefix]
 kind: principle
 parent: null
+theme: agent-memory
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

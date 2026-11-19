@@ -3,6 +3,7 @@ name: Tell the agent when to stop searching
 aliases: [retrieval budget, search stopping rule]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

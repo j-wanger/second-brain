@@ -3,6 +3,7 @@ name: Examples in a prompt must obey the rules beside them
 aliases: [examples teach more than prose, worked examples follow their own rules]
 kind: principle
 parent: vary-repeated-context
+theme: context-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

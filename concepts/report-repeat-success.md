@@ -3,6 +3,7 @@ name: Report whether an agent solves the same task every time
 aliases: [pass^k, consistency over trials, repeat success]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

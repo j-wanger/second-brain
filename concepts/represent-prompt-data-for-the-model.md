@@ -3,6 +3,7 @@ name: Shape prompt data for the model, not for the code
 aliases: [symbol tuning, prompt data format, ID remapping]
 kind: tradeoff
 parent: null
+theme: context-engineering
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: context-budget, role: also}

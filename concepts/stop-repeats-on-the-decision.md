@@ -3,6 +3,7 @@ name: Stop adding eval repeats on the quantity the decision uses
 aliases: [early stopping of eval trials, precision stopping, curtailment]
 kind: tradeoff
 parent: small-gaps-need-intervals
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: wasted-model-calls, role: also}

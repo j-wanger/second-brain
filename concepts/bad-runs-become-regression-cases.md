@@ -3,6 +3,7 @@ name: Turn bad real runs into test cases and re-run them
 aliases: [span to dataset, production failures as regression cases]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:

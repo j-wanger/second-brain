@@ -3,6 +3,7 @@ name: A loop that revises until its test passes fits that test
 aliases: [test overfitting, refine until green]
 kind: principle
 parent: self-correction-needs-external-signal
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

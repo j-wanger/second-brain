@@ -3,6 +3,7 @@ name: Finish the unblocked work before asking
 aliases: [do not stop early, ask at the end, act on the likeliest reading]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

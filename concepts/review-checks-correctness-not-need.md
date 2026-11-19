@@ -3,6 +3,7 @@ name: Review checks correctness, not whether the work should exist
 aliases: [premise check, wrong premise survives review]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

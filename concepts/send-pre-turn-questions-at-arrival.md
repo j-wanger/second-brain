@@ -3,6 +3,7 @@ name: Send independent pre-turn questions the moment a message arrives
 aliases: [ask on arrival, one turn deadline]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

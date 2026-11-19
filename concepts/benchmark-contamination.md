@@ -3,6 +3,7 @@ name: A public benchmark's score can reflect memorised answers
 aliases: [pretraining contamination, benchmark contamination]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

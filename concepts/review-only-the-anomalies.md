@@ -3,6 +3,7 @@ name: For cheap mass changes, people review only the anomalies
 aliases: [global approver, reviewer load]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

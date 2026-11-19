@@ -3,6 +3,7 @@ name: Regularize how a harness search moves, not what it may edit
 aliases: [regularized self-improvement, RRSI]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: misleading-scores, role: also}

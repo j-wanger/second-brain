@@ -3,6 +3,7 @@ name: Without a measure, remove a false cue rather than add an instruction
 aliases: [unmeasured prompt edits, subtract before you add]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
 relations:

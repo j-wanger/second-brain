@@ -3,6 +3,7 @@ name: Decide at write time whether something is worth storing
 aliases: [storage gating, personalized memory policy, long-horizon vs transient]
 kind: pattern
 parent: note-is-a-bet
+theme: agent-memory
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:

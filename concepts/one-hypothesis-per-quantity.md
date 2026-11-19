@@ -3,6 +3,7 @@ name: Store each unknown quantity as its own hypothesis
 aliases: [one hypothesis per quantity, split a rule into its quantities]
 kind: pattern
 parent: null
+theme: agent-memory
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

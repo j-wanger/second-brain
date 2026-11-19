@@ -3,6 +3,7 @@ name: An agent serving several people reads with the asker's access
 aliases: [per-requester access, bot-wide credential leak]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

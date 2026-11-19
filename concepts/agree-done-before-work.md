@@ -3,6 +3,7 @@ name: Maker and checker agree what done means before work starts
 aliases: [sprint contract, acceptance agreed up front]
 kind: process
 parent: independent-verifier
+theme: verification
 io: {input: "a unit of work and a separate checker", operation: "the maker proposes done criteria and how each is checked; the checker reviews until both agree in writing", output: "an agreed contract the checker grades against"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

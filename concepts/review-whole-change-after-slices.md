@@ -3,6 +3,7 @@ name: Review the whole change after the slices pass
 aliases: [whole-delta review, capstone review]
 kind: process
 parent: null
+theme: verification
 io: {input: "a change built and reviewed slice by slice", operation: "review the assembled change as one delta before release", output: "defects the per-slice reviews passed"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

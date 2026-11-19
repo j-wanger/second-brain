@@ -3,6 +3,7 @@ name: A stall detector inside the loop it guards cannot see the stall
 aliases: [in-loop watchdog, silent watchdog]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: liveness-misjudged, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

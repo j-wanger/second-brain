@@ -3,6 +3,7 @@ name: A model judge is only as good as the criteria it is given
 aliases: [rubric quality over judge strength]
 kind: principle
 parent: independent-verifier
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

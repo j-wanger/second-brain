@@ -3,6 +3,7 @@ name: Treat agent output as hostile when the host copies it out
 aliases: [copy-out safety, sync-out hardening, safe export of agent output]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

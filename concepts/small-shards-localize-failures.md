@@ -3,6 +3,7 @@ name: Small shards make a failure point to its cause
 aliases: [shard by owner]
 kind: tradeoff
 parent: null
+theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

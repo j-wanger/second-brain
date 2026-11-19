@@ -3,6 +3,7 @@ name: "Score the final state, not the best turn"
 aliases: [no OR across turns]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

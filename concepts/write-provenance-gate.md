@@ -3,6 +3,7 @@ name: Tag every memory write with its source and gate on it
 aliases: [source provenance, trusted-source writes, source-aware retrieval]
 kind: pattern
 parent: null
+theme: agent-memory
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: store-fills-with-the-wrong-things, role: also}

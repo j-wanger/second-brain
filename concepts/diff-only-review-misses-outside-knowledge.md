@@ -3,6 +3,7 @@ name: A reviewer given only the diff misses what lies outside it
 aliases: [diff-only review, out-of-diff context, patch-only reviewer]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: missing-information, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Measure whether an AI tool helps; do not ask its users
 aliases: [perceived speedup, self-reported productivity]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

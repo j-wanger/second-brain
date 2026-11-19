@@ -3,6 +3,7 @@ name: Score an online decision on what it knew then
 aliases: [no hindsight labels, "re-run don't simulate"]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

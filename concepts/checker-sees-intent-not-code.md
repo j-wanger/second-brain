@@ -3,6 +3,7 @@ name: A checker that reads the code inherits its bugs
 aliases: [blind oracle, implementation-hidden tester, regression oracle]
 kind: principle
 parent: independent-verifier
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:

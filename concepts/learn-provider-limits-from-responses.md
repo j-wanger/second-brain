@@ -3,6 +3,7 @@ name: Learn a model route's real limits from what it accepts and refuses
 aliases: [observed context window, learned provider limit]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: context-budget, role: primary}
 relations:

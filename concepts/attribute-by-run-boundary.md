@@ -3,6 +3,7 @@ name: Assign each mechanism or failure to a layer by the run boundary
 aliases: [harness versus factory layer, cross-run layer]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:

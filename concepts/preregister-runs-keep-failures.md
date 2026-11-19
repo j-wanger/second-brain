@@ -3,6 +3,7 @@ name: "Record every attempt before it runs, failures included"
 aliases: [run manifest first, append-only run ledger, no silent retries]
 kind: process
 parent: null
+theme: evaluation
 io: {input: a set of benchmark or experiment runs, operation: "write the manifest before admission; log skipped, timed-out and infra-failed attempts; audit winning trajectories for shortcuts", output: a result set that cannot be cherry-picked}
 hubs:
   - {hub: misleading-scores, role: primary}

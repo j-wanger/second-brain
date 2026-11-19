@@ -3,6 +3,7 @@ name: Have the agent see the set before a sweeping action
 aliases: [render the intermediate state, missing look]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
 relations:

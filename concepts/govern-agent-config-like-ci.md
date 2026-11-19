@@ -3,6 +3,7 @@ name: Govern agent config files like packages and CI
 aliases: [ungoverned agent rules files, config copied and left unmaintained]
 kind: principle
 parent: null
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

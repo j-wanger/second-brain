@@ -3,6 +3,7 @@ name: Text an agent leaves in a repository must stand alone
 aliases: [session traces in comments, reasoning leakage]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: missing-information, role: primary}
 relations:

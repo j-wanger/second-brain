@@ -3,6 +3,7 @@ name: "Build each summary from raw records, not earlier summaries"
 aliases: [prior store hidden from the writer, no summary of summaries]
 kind: principle
 parent: derived-knowledge-checkable-against-origin
+theme: agent-memory
 hubs:
   - {hub: derived-memory-drifts, role: primary}
 relations:

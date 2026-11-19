@@ -3,6 +3,7 @@ name: Cap parallel agent lanes at the shared constraint
 aliases: [work-in-progress limit for agents, WIP cap, pull by capacity]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
   - {hub: wasted-model-calls, role: also}

@@ -3,6 +3,7 @@ name: Fine-tuning on agent trajectories can lift a smaller model a lot
 aliases: [trajectory fine-tuning, rejection-sampling fine-tuning]
 kind: pattern
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

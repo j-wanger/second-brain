@@ -3,6 +3,7 @@ name: Self-correction needs an external signal
 aliases: [success filter for learned memory]
 kind: principle
 parent: independent-verifier
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: repeated-mistakes, role: also}

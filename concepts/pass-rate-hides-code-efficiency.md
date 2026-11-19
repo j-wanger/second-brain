@@ -3,6 +3,7 @@ name: A pass rate hides how efficient passing code is
 aliases: [code efficiency score]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

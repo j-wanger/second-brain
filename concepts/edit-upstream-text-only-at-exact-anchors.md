@@ -3,6 +3,7 @@ name: Edit text another component owns only at exact anchors
 aliases: [anchor or leave intact, surgical prompt edit]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
 relations: []

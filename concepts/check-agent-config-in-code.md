@@ -3,6 +3,7 @@ name: Check an agent's configuration with code
 aliases: [configuration health, config lint]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

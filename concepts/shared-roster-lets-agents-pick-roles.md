@@ -3,6 +3,7 @@ name: A shared roster lets parallel agents pick complementary roles
 aliases: [self-owned role file, role roster without assignment]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

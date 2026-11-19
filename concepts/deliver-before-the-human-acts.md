@@ -3,6 +3,7 @@ name: An automated fix is worth something only if it arrives before the person a
 aliases: [repair latency budget, late fix is worthless, time to next edit]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Seeing each other's work, not messaging, coordinates parallel writers
 aliases: [shared work view, code sharing over messaging]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:

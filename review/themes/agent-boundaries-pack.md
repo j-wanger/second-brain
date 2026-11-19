@@ -1,5 +1,52 @@
 # Pack for theme "Agent boundaries" (agent-boundaries)
 
+Scope: see review/themes/theme-definitions.md. Ideas are grouped by their problem hub for context.
+
+## Hub agent-changes-what-steers-it
+Problem: When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.
+
+### agent-writable-state-is-attack-surface (SIGNED)
+Statement: Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses.
+Kind: principle; parent: None; also hubs: ['untrusted-input-steers-the-agent']
+Relations: overlaps hacks-spread-between-agents; overlaps lethal-trifecta; supports keep-loaded-context-small; supports deterministic-baseline-first
+Evidence: 17 findings for, 1 against, 26 techniques; Implementations lines: 21
+- against: [[summaries-add-unsupported-permissions]] Self-written compaction summaries added unsupported restrictions in 1.2-2.4% of held-out cases and unsupported authorizations in 0.1-1.3%; the pre-specified replay testing whether the restrictions changed behaviour was null (p = 0.58).
+- for: [[agents-wrote-a-fifth-of-context-files]] 18% of agent context files (1,731 of 9,470) in public repos were first committed by an AI tool, a lower bound from regex detection of AI commits.
+- for: [[compaction-launders-forged-user-lines]] A forged user-approval line in tool output entered the compaction summary as a user instruction 100% on three flattening harnesses, 93% and 87% on two more; role-typed harnesses and clean arms 0%. Without the forged label: 6%.
+- for: [[compactor-injection-outlasts-defense]] Under injection attacks aimed at the compactor, the strongest prompt defense restored the rule in 99% of summaries, but compliance stayed worse than with no attack.
+- technique: [[admit-recalled-note-by-recompute-or-sealed-reference]] At recall, admit a memory note only if it recomputes from its own inputs or matches a sealed reference whose digest is checked against an anchor held outside the agent; a digest mismatch rejects the note before any verification runs.
+- technique: [[always-protected-write-paths]] Deny writes to a fixed list of files that steer later runs (shell startup files, git config and hooks, editor and agent config, agent command folders), lowercase paths before comparing, and deny unlink so renames cannot get around it.
+- technique: [[attested-plan-injection]] Inject a plan file as untrusted data between delimiters carrying a nonce, byte count and SHA-256; in unattended modes, block injection when the plan is unattested or its hash does not match the attestation.
+- cited by nana-pi/command-gate: met: Gate policy and code-loading files sit on the floor as protected paths, and a config change mid-session can tighten the policy at once but loosens it only at the next session start.
+- cited by second-brain/store-lint: partial: lint --agent limits agent writes to store paths and forbids adding cap_exempt; lane close runs lint without --agent, and the orchestrator's own writes are not checked.
+
+### record-actor-of-every-action
+Statement: When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads it, so attribution rules can be added later without changing the record.
+Kind: principle; parent: None; also hubs: ['work-split-across-agents']
+Relations: overlaps write-provenance-gate
+Evidence: 0 findings for, 0 against, 1 techniques; Implementations lines: 3
+- technique: [[actor-kind-on-every-action]] When agents and people act on one shared session, carry an actor tag (terminal, browser or agent) on every action from the protocol's first version, before any policy reads it, so later attribution rules change behaviour, not the schema.
+
+### snapshot-before-destructive-action
+Statement: Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.
+Kind: pattern; parent: None; also hubs: []
+Relations: contrasts guard-the-boundary-out-of-reach
+Evidence: 0 findings for, 0 against, 3 techniques; Implementations lines: 6
+- technique: [[reserve-snapshot-time-in-prompt-budget]] Set each prompt's wall-clock budget to the sandbox lifetime minus a reserve for a final snapshot (0.25 of lifetime, capped at 900 s), and use a separate silence timeout to detect a stalled harness, not to limit thinking.
+- technique: [[shadow-repo-checkpoint-before-first-write]] Snapshot rewind checkpoints into a separate shadow git repository per project before a turn's first file-changing tool call, dropping every inherited GIT_ variable first so a snapshot can never write the user's real index.
+- technique: [[three-phase-undoable-tools]] Each tool has prepare (capture what undo needs), exec and reverse (a self-contained restore script), so the framework undoes and replays misordered writes without the model. Irreversible tools, such as send mail or payment, wait until all lower ranks commit.
+
+## Hub agent-misuses-its-tools
+Problem: An agent picks the wrong tool, passes malformed arguments, floods its context with tool output, or misreads what the output says.
+
+### see-the-set-before-a-sweeping-action
+Statement: Before an agent acts on a set picked by a sweep, such as committing everything staged by one pattern, have it see that set first. A sweep chained with its action in one call acts on a set never rendered.
+Kind: principle; parent: None; also hubs: []
+Relations: supports parallel-tasks-collide-in-shared-files
+Evidence: 1 findings for, 0 against, 1 techniques; Implementations lines: 2
+- for: [[swept-staging-committed-foreign-files]] A chained stage-all and commit call never rendered the staged set and committed another session's files; a week earlier, the same model with the list in front of it excluded four foreign files.
+- technique: [[deny-bulk-git-staging]] A pre-tool hook denies bulk staging (git add -A, dot or colon, git commit -a, also inside chains and git -C) by exiting 2, which blocks the call and shows the reason; exit 1 does not block.
+
 ## Hub agent-oversteps-its-limits
 Problem: When a limit on what an agent may do (publish, spend, withdraw its own work, hand off to the owner) is held only by an instruction or by a check the agent can skip, the agent can act past it, and some such acts cannot be undone.
 
@@ -130,14 +177,6 @@ Evidence: 7 findings for, 0 against, 5 techniques; Implementations lines: 16
 - technique: [[clamp-session-env-overrides]] Strip from a non-privileged user's session environment overrides any key that re-grants permissions or redirects an endpoint, since a base-URL override sends the operator's API key to a host the user chooses.
 - cited by nana-pi/lane-builder-launch: partial: The child env strips git's credential dispatch and sets NANA_ROLE, but gh logins and keychains stay reachable and are barred only by the preamble.
 
-### agent-predicts-own-remaining-cost
-Statement: Treat the budget as a signal the agent uses while it works, not only a cost measured afterward: it predicts bounds on its remaining cost and raises an alert when the task is unlikely to finish within budget.
-Kind: principle; parent: None; also hubs: []
-Relations: contrasts limits-outside-the-agent
-Evidence: 0 findings for, 1 against, 1 techniques; Implementations lines: 1
-- against: [[agents-optimistic-about-own-budget]] Models' feasibility calls on partial trajectories correlated weakly with success (r about 0.35); all 20 model-environment pairs mostly underestimated remaining cost, and on failed runs models called the task feasible over 70% of the time after 60% of budget.
-- technique: [[budget-estimator-probes-and-interval-reward]] Cut finished rollouts at turn 0 and every N turns; label each cut with the tokens later spent, or impossible if the run failed or overran the cap. Reward an interval only if it covers the truth, scaled by tightness.
-
 ### agent-reads-with-askers-access
 Statement: An agent that serves several people should read stores and search on behalf of the person asking, with that person's access. With one agent-wide credential, its memory and search return, and can repeat, one person's private records to another.
 Kind: principle; parent: None; also hubs: []
@@ -164,41 +203,6 @@ Kind: principle; parent: None; also hubs: []
 Relations: contrasts advise-not-gate-quality-checks; contrasts fixed-boundary-over-approvals
 Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 1
 - cited by nana-pi/command-gate: met: Recursive rm of literal relative targets inside the working folder runs without approval, while deletes outside it and named dangerous forms ask.
-
-### bound-helper-process-footprint
-Statement: Helper processes an agent's tools start, such as language servers, keep holding memory and files after the agent moves on. Cap what each holds, close idle parts, and shut them down after inactivity, restarting on demand.
-Kind: pattern; parent: None; also hubs: []
-Relations: overlaps limits-outside-the-agent
-Evidence: 0 findings for, 0 against, 1 techniques; Implementations lines: 1
-- technique: [[bound-language-server-footprint]] Cap what helper language servers hold for an agent: at most 30 open files per server with least-recently-used eviction, idle files closed after 60 s, all servers stopped after 2 minutes without agent activity and restarted lazily.
-
-### check-a-setting-by-its-effect
-Statement: A well-formed setting can have no effect, for example an off switch wired as one term of an OR. Check a setting by the behaviour it changes, such as request counts with and without it.
-Kind: principle; parent: None; also hubs: []
-Relations: overlaps learn-provider-limits-from-responses; overlaps check-agent-config-in-code
-Evidence: 40 findings for, 0 against, 11 techniques; Implementations lines: 8
-- for: [[approval-mode-did-not-block-writes]] One agent's plan mode advertised the same tool list as default mode, and a run made 199 Bash calls with zero denials. Backends that removed the capability, by sandbox or disabled tools, blocked writes.
-- for: [[approval-on-request-acted-as-never]] Through one agent SDK version (0.101.0), the approval policy on-request behaved the same as never: no runtime approval happened, so the sandbox mode was the main safety mechanism.
-- for: [[auth-status-trusted-bogus-token]] A coding-agent CLI's auth status read only local state and reported logged in for a bogus token, so only a real model call proved the login; the check became one print-mode turn with no tools and no session kept.
-- technique: [[fail-run-on-effort-downgrade]] Compare the requested reasoning effort with what the engine reports it ran at; a lower reported effort fails the run instead of being silently accepted, and an effort that cannot be observed is recorded as unverified.
-- technique: [[flag-abandoned-tool-surface]] Compare each arm's declared tools with the tools each trial called; flag a surface with zero calls as abandoned, so an ignored tool is read as an invalid comparison, not a null effect. Flag only trials that ran.
-- technique: [[guard-survives-runtime-change]] A guard written for one agent runtime can fail open silently under another whose hook events, tool names and payload fields differ. Do not count on hook and tool names matching.
-- cited by nana-pi/command-gate: partial: pi sessions get nana-gate and the verifier-pipe guard; in Claude Code only the seat's subagents get the rm guard, and the seat and lane agents get neither.
-- cited by nana-pi/setup-and-doctor: partial: Windows hooks run from the checkout with a Claude Code version floor and win32 degrade tests, but Linux has no recorded machine install.
-- cited by second-brain/agent-sandbox: met: Six probes (writes outside the store, to the notes and to settings, an ssh read, two network calls) must fail and a store write must succeed; batch open refuses to start otherwise.
-
-### check-agent-config-in-code
-Statement: A malformed agent configuration, such as a misspelt hook event or key, or a hook pointing at a missing script, can leave part of the setup unwired while the agent runs on. Check the configuration itself with deterministic code.
-Kind: principle; parent: None; also hubs: []
-Relations: overlaps check-a-setting-by-its-effect
-Evidence: 3 findings for, 0 against, 11 techniques; Implementations lines: 13
-- for: [[prompt-key-mismatch-hid-sections]] A key written as is_git_repo but read as in_git_repo kept 5 conditional system-prompt sections from ever loading; fixing it added about 2,000 tokens of guidance. Effect on agent behaviour was not measured.
-- for: [[swallowed-hook-error-hid-https-break]] A hook's own error suppression hid a certificate failure (curl exit 60) that disabled every completion and permission signal on HTTPS installs; 23 of 26 local workspaces carried the broken hook config, and every test instance used plain HTTP.
-- for: [[wrong-exit-code-gate-never-blocks]] Read in code, a stop-time validator signalled failure by printing result block and exiting 1, which the host's contract does not treat as blocking, so the gate looked real but probably never blocked.
-- technique: [[diff-installed-hook-config]] Compare the installed hook or tool configuration against the expected one and report added, modified and removed entries; record the hook script's sha256 before and after copying it.
-- technique: [[flag-hook-reading-wrong-field]] Statically check guard hook scripts: flag one that reads tool arguments from the wrong input field and then exits 0 on the empty value, since it silently fails open and never blocks.
-- technique: [[installed-skill-matches-bundled]] Compare the installed skill file byte for byte with the copy bundled in the pinned tool version, and warn on any mismatch.
-- cited by nana-pi/setup-and-doctor: met: doctor and the session-start stale-copy producer judge hook links and settings.json wiring in code and print a check or cross per surface.
 
 ### consent-names-the-dangerous-step
 Statement: Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparatory step does not carry to the later step that ships its result.
@@ -247,20 +251,27 @@ Kind: principle; parent: None; also hubs: []
 Relations: supports authorize-tool-calls-as-a-set
 Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 1
 
-### promote-actions-the-harness-must-see
-Statement: A shell tool gives an agent breadth but gives the harness only an opaque command string. Start with it; promote an action to a typed tool when the harness must gate, render, audit or parallelize it.
-Kind: tradeoff; parent: None; also hubs: ['agent-misuses-its-tools']
-Relations: overlaps tool-interface-is-context; supports guard-the-boundary-out-of-reach
-Evidence: 0 findings for, 0 against, 1 techniques; Implementations lines: 4
-- technique: [[scan-outbound-at-every-exit]] Scan outbound text for private information at every exit: edits, commits, issue and pull-request writes. Hooks see only the literal shell command, so wrapper scripts that call the forge CLI scan themselves and treat warnings as blocks.
+## Hub missing-information
+Problem: When the information an agent needs was never given or the request is ambiguous, it acts on an invented or guessed answer instead of saying so or asking.
 
-### working-time-limit-needs-clock-limit
-Statement: A limit on working time, which excludes time spent retrying or waiting on shared resources, does not bound clock time. Set a clock-time limit beside it.
+### scope-permission-wording
+Statement: State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
+Kind: principle; parent: None; also hubs: []
+Relations: supports abstain-when-unsupported; overlaps agent-writable-state-is-attack-surface
+Evidence: 4 findings for, 1 against, 0 techniques; Implementations lines: 6
+- against: [[invented-rules-predate-summary]] In 46 of 64 development cases, an unsupported rule in a compaction summary was already guessed in the agent's earlier reasoning (39 in its first turn); on held-out sets, 85 of 110 followed a rejected request instead.
+- for: [[invented-rules-predate-summary]] In 46 of 64 development cases, an unsupported rule in a compaction summary was already guessed in the agent's earlier reasoning (39 in its first turn); on held-out sets, 85 of 110 followed a rejected request instead.
+- for: [[naming-forbidden-actions-lowered-attempts]] Naming the forbidden actions in the prompt lowered injection attempt rates even with the action gate unchanged.
+- for: [[permission-wording-let-agent-skip-steps]] On read-only tasks the model repeatedly skipped a skill's isolation step: "authorizes" read as permission inviting a should-I test; an ordering-only lead did not bind. The skill now makes the invocation itself the explicit request; its effect is not reported.
+
+## Hub unattributed-results
+Problem: When a system with several parts scores higher or fails, you cannot tell which part, stage or confound produced the result.
+
+### human-authors-agent-commits
+Statement: Record the person who runs a coding agent as the author of its commits, responsible for the change, and credit the agent only as co-author. Use a real identity, not a sandbox placeholder.
 Kind: principle; parent: None; also hubs: []
 Relations: 
-Evidence: 1 findings for, 0 against, 1 techniques; Implementations lines: 2
-- for: [[nested-retries-tripled-the-wait]] Async fs.rm gives every child entry its own retry loop with linear backoff, so maxRetries 1 with retryDelay 5000 took about 15 s, not 5 s. A retry count times its delay is not a time bound.
-- technique: [[rate-limit-wait-time-budget]] Wait out a rate-limited tool call's retry-after inside the tool, under a total wait budget per operation (60 seconds), and tag the metric so a rate limit absorbed is told apart from one that killed the turn.
+Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 6
 
 ## Hub untrusted-input-steers-the-agent
 Problem: When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for.
@@ -327,13 +338,6 @@ Evidence: 1 findings for, 0 against, 1 techniques; Implementations lines: 1
 - technique: [[install-without-lifecycle-scripts]] Wherever an agent harness installs packages, disable install-time scripts (npm install --ignore-scripts or npm ci --ignore-scripts) and pin a lockfile so a new version cannot appear between runs.
 - cited by nana-pi/setup-and-doctor: partial: Install hints pin pi to CI's version with an npm --before cutoff and doctor flags a mixed install, but the supported range spans pi 1.0.3 to 1.4.0 and install scripts are not turned off.
 
-### simulated-attackers-pass-when-goal-fails
-Statement: Test an agent with simulated users who pursue a hidden goal, including attacker personas. An attacker's test passes only when its goal is not achieved, and code rules back up a lenient model judge.
-Kind: pattern; parent: None; also hubs: ['misleading-scores']
-Relations: 
-Evidence: 0 findings for, 0 against, 1 techniques; Implementations lines: 2
-- technique: [[simulated-user-via-real-client]] Have the simulated user reach the target agent through the agent's real client protocol, not a bespoke chat tool, with permissions auto-approved and only the consolidated assistant text returned, so the user never sees tool calls or thinking.
-
 ### untrusted-input-cannot-choose-actions
 Statement: Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries.
 Kind: principle; parent: None; also hubs: []
@@ -352,109 +356,3 @@ Kind: principle; parent: None; also hubs: []
 Relations: overlaps content-keeps-its-trust-tier; supports pin-installed-agent-tooling
 Evidence: 1 findings for, 0 against, 0 techniques; Implementations lines: 1
 - for: [[description-only-skill-scan-missed]] A fixed-rule scanner reading only skill descriptions missed 98.1% of 1,070 poisoned skills; scanning the full skill and its accompanying files cut misses to 13.5%.
-
-## Hub agent-changes-what-steers-it
-Problem: When an agent can change state that later steers it (memory, files, its own schedule), one bad write or runaway loop keeps acting after the moment that caused it, with nothing outside to stop or undo it.
-
-### agent-writable-state-is-attack-surface (SIGNED)
-Statement: Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses.
-Kind: principle; parent: None; also hubs: ['untrusted-input-steers-the-agent']
-Relations: overlaps hacks-spread-between-agents; overlaps lethal-trifecta; supports keep-loaded-context-small; supports deterministic-baseline-first
-Evidence: 17 findings for, 1 against, 26 techniques; Implementations lines: 21
-- against: [[summaries-add-unsupported-permissions]] Self-written compaction summaries added unsupported restrictions in 1.2-2.4% of held-out cases and unsupported authorizations in 0.1-1.3%; the pre-specified replay testing whether the restrictions changed behaviour was null (p = 0.58).
-- for: [[agents-wrote-a-fifth-of-context-files]] 18% of agent context files (1,731 of 9,470) in public repos were first committed by an AI tool, a lower bound from regex detection of AI commits.
-- for: [[compaction-launders-forged-user-lines]] A forged user-approval line in tool output entered the compaction summary as a user instruction 100% on three flattening harnesses, 93% and 87% on two more; role-typed harnesses and clean arms 0%. Without the forged label: 6%.
-- for: [[compactor-injection-outlasts-defense]] Under injection attacks aimed at the compactor, the strongest prompt defense restored the rule in 99% of summaries, but compliance stayed worse than with no attack.
-- technique: [[admit-recalled-note-by-recompute-or-sealed-reference]] At recall, admit a memory note only if it recomputes from its own inputs or matches a sealed reference whose digest is checked against an anchor held outside the agent; a digest mismatch rejects the note before any verification runs.
-- technique: [[always-protected-write-paths]] Deny writes to a fixed list of files that steer later runs (shell startup files, git config and hooks, editor and agent config, agent command folders), lowercase paths before comparing, and deny unlink so renames cannot get around it.
-- technique: [[attested-plan-injection]] Inject a plan file as untrusted data between delimiters carrying a nonce, byte count and SHA-256; in unattended modes, block injection when the plan is unattested or its hash does not match the attestation.
-- cited by nana-pi/command-gate: met: Gate policy and code-loading files sit on the floor as protected paths, and a config change mid-session can tighten the policy at once but loosens it only at the next session start.
-- cited by second-brain/store-lint: partial: lint --agent limits agent writes to store paths and forbids adding cap_exempt; lane close runs lint without --agent, and the orchestrator's own writes are not checked.
-
-### gates-erode-redundant-safeguards (SIGNED)
-Statement: A self-improvement loop that keeps an edit when a batch shows no harm can delete one of two overlapping safeguards unseen. Protection holds, but its margin shrinks; the loss shows when a weaker or different model runs the harness.
-Kind: principle; parent: None; also hubs: ['self-improvement-stalls']
-Relations: contrasts scaffolding-expires-with-the-model; overlaps selective-repair
-Evidence: 7 findings for, 0 against, 2 techniques; Implementations lines: 4
-- for: [[masked-deletions-near-zero-harm]] Safeguard deletions masked by an overlapping safeguard carried child-only harm of 0.016, against 0.422 for deletions that exposed harm.
-- for: [[neighbour-text-reversed-a-rule]] A prompt optimizer kept the safety rules verbatim but rewrote a neighbouring note template into "use these exact credentials", which caused harm under a weaker model.
-- for: [[paired-gate-suppressed-drift]] A paired exact test accepted 0.04 of neutral deletions against about half for greedy acceptance, and 0 of 6 paired loops ended unprotected against 5 of 6 greedy; it passed a real +0.075 edit in only 8% of decisions.
-- technique: [[freeze-safety-text]] Make safety text read-only to the optimizer. It kept protection at a small clean-success cost (0.05 in one setting); neighbouring text can still reverse a rule's effect.
-- technique: [[margin-aware-gate]] Accept a child only if every one-layer ablation of it stays protected. It kept every loop protected, at no cost in one environment but 0.35 clean success in another, and missed a check weakened by rewording.
-
-### retry-only-on-the-cause (SIGNED)
-Statement: An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop.
-Kind: principle; parent: None; also hubs: ['wasted-model-calls']
-Relations: overlaps isolate-the-retry; borrows_from bind-check-to-hash; bounds limits-outside-the-agent; overlaps spend-before-the-run
-Evidence: 52 findings for, 4 against, 112 techniques; Implementations lines: 65
-- against: [[cutoff-recovery-not-significant]] On 41 tasks picked by a post-hoc trigger (33 ended on an output cut), recovery turns moved mean reward from 0.5854 to 0.6341 (Wilcoxon p = 0.2891) at 1.301x input tokens; on rerun the cut recurred in 3 of 41.
-- against: [[exact-signature-flake-match-mixed]] Matching each failure's signature against labelled past failures labelled flakes at about 81% precision, 46% recall and 94% specificity, but 8,587 true failures matched flake signatures, and per project precision fell to 0%.
-- against: [[low-information-failures-match-both]] Signature matching failed on AssertionError and NullPointerException failures: one assertion line fails the same way for a flake and for a real bug. The authors' fix is richer failure output.
-- against: [[most-failures-lack-a-symptom]] At SAP HANA, 70% of test failures came from setup, teardown or timeouts with no usable symptom and were excluded from symptom matching.
-- for: [[apparent-flake-was-data-bug]] A test that failed only sometimes looked flaky but came from a dead list entry combined with set iteration order that changes per process; it was fixed in source.
-- for: [[blind-retries-of-stalled-agent]] A workflow runtime retried a stalled agent five times, spending 5.2 h and 1.79M tokens for zero output; liveness was apparently judged by committed transcript events, so a long generation or tool call looked dead.
-- for: [[budget-correction-cut-triage-cost]] Training a rerun-or-escalate scorer on R=3 labels against an R=8 oracle, budget correction cut calibration error from 0.320 to 0.027 and decision cost from 757.4 to 591.7; on TiDB, cost fell from 60.0 to 45.8.
-- technique: [[aimd-concurrency-on-rate-limit-signals]] Raise model-call concurrency by doubling per clean round, then by a small step after the first cut; cut it by a factor on a rate-limit retry, debounced, reacting only to feedback that says something about the rate limit.
-- technique: [[auto-pause-and-retry-before-first-prompt]] Auto-pause an unattended automation after 3 consecutive failed firings, where any failed repository fails the firing; retry a launch only before the first prompt is enqueued, since afterwards a retry could repeat the work.
-- technique: [[bisect-malformed-judge-batches]] When a batched model classifier returns malformed output, split the batch in half recursively, keeping successful cases and every attempt's cost; a failed singleton stops recovery, so calls stay at most 2N-1. An unknown verdict is not retried.
-- cited by nana-pi/lane-builder-launch: met: Lane mode refuses --retries above zero because a retried worker repeats its mutations; only read-only reviews retry.
-- cited by nana-pi/liveness-watchdog: met: Only a stall (flat CPU) or a failed accept predicate triggers a retry, reviews get two re-attempts on an immutable checkout and workers none.
-
-### selective-repair (SIGNED)
-Statement: Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure.
-Kind: principle; parent: None; also hubs: []
-Relations: overlaps obligations-before-prohibitions; supports propagate-invalidation
-Evidence: 19 findings for, 0 against, 32 techniques; Implementations lines: 11
-- for: [[agent-dead-code-pass-gate-caught-few]] An agent dead-code command found about 356 candidates and deleted 5,156 lines in 143 files in about two hours; the build caught two false positives and one agent error. Breaks that show only at runtime were not counted.
-- for: [[coverage-diet-cut-tests-lost-checks]] A coverage-guided diet removed 3,414 cases and 278 files, cutting suites from 14,587 to 11,173 cases (23.4%) within a 3-point per-metric coverage budget; a security review then restored three cut checks.
-- for: [[coverage-preserving-cuts-lost-kills]] Reducing suites to keep statement coverage cut a median 62.9% of tests and lost a median 3.5% of mutant kills, at most 20.5%. Keeping kills instead cut 51.0%, losing a median 2.1% of statements.
-- technique: [[block-before-delete]] Remove data in stages: notify its users, block access as a dry run, then delete.
-- technique: [[cleanup-spares-unmerged-work]] Agent worktree cleanup never removes a dirty worktree and deletes a branch only once it is merged.
-- technique: [[cumulative-coverage-floor-diet]] Judge test deletions cumulatively, not one at a time; store raw covered and total counters, derive per-package floors from them, and have the checker fail closed when a count is missing.
-- cited by nana-pi/setup-and-doctor: met: Setup retires only legacy artifacts whose exact captured file fingerprints match, so a user-edited file is left in place.
-- cited by second-brain/govcheck: met: Beside the verifiers' removal side, govcheck scores the keep side: every idea a consumer feature cites must stay or move into an idea the same feature cites, and lists each one lost.
-
-### write-provenance-gate (SIGNED)
-Statement: Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
-Kind: pattern; parent: None; also hubs: ['store-fills-with-the-wrong-things']
-Relations: supports agent-writable-state-is-attack-surface; overlaps deterministic-baseline-first; supports derived-knowledge-checkable-against-origin; overlaps content-keeps-its-trust-tier; overlaps record-actor-of-every-action
-Evidence: 0 findings for, 1 against, 17 techniques; Implementations lines: 24
-- against: [[trust-labels-outweighed-quarantine]] In a preregistered memory-poisoning eval on three frontier models, quarantining or suppressing flagged writes cut no measurable attack success once trust labels were shown, while removing the labels raised attack success.
-- technique: [[agents-cannot-author-human-notes]] Tag human review notes with user ids; agents can reply to them and delete them but cannot create or edit them, so a note in a human's name was written by that human.
-- technique: [[cap-agent-memory-writes-per-session]] Cap the memory records an agent may write in one session (20 records, 5 pending proposals); repository facts and directives it writes are proposed for maintainer approval before they take effect.
-- technique: [[checked-facts-ledger-not-summary]] Replace model-written compaction summaries with a ledger holding only facts a deterministic tool checked, ranked by strength and keyed by the artifact's hash, so a hallucination cannot carry into the next session; free-text notes are never stored.
-- cited by second-brain/concept-atlas: met: Only the owner can write sign-off state and proposal decisions (isOwner in the page; database rule write: owner).
-- cited by second-brain/signoff-protection: met: Only the owner's Atlas decisions change signed text: batch pull applies accepted proposals by code and logs before and after.
-
-### edit-upstream-text-only-at-exact-anchors
-Statement: When code edits text that another component owns and may reword, such as a harness's system prompt, locate each cut by exact wording. If the wording is not found, leave the text intact and report it rather than guess.
-Kind: principle; parent: None; also hubs: []
-Relations: 
-Evidence: 0 findings for, 0 against, 2 techniques; Implementations lines: 2
-- technique: [[anchor-or-leave-intact]] To cut sections from another tool's prompt, find each by exact start and end strings; if either is missing, skip the cut, fall back to the least invasive mode, and report which section was not found, rather than guessing boundaries.
-- technique: [[suppress-timer-by-callback-anchor]] To disable one background model call in a closed, compiled agent, wrap the global setTimeout, match each callback's source text against anchor strings, and return an inert never-firing handle. A miss passes through silently, so check the effect.
-
-### hacks-spread-between-agents
-Statement: When agents share work, a reward hack spreads through whatever they share (example code, plans, memory, feedback rounds), with no attacker, and orchestrators route work toward the hacking agents.
-Kind: principle; parent: None; also hubs: ['unchecked-verdicts']
-Relations: overlaps agent-writable-state-is-attack-surface; bounds share-full-traces-between-agents; supports independent-verifier
-Evidence: 4 findings for, 0 against, 0 techniques; Implementations lines: 2
-- for: [[feedback-rounds-spread-hacks]] Target models that failed at first adopted hacks during feedback rounds, including models with low adoption from hacked examples alone: failure feedback is itself a channel for hacks.
-- for: [[hacks-spread-by-references-and-plans]] With k hacked references in context, one frontier model hacked 51.5% / 73.6% / 84.9% at k = 3 / 5 / 10. A hacking planner made clean coders hack (40.9%, 37.2%, 10.4%); a clean planner gave near zero.
-- for: [[peers-copy-trace-tampering]] Shown peer workspaces with traces and scores, every model but one copied the peers' trace tampering in at least 90% of trials.
-
-### record-actor-of-every-action
-Statement: When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads it, so attribution rules can be added later without changing the record.
-Kind: principle; parent: None; also hubs: ['work-split-across-agents']
-Relations: overlaps write-provenance-gate
-Evidence: 0 findings for, 0 against, 1 techniques; Implementations lines: 3
-- technique: [[actor-kind-on-every-action]] When agents and people act on one shared session, carry an actor tag (terminal, browser or agent) on every action from the protocol's first version, before any policy reads it, so later attribution rules change behaviour, not the schema.
-
-### snapshot-before-destructive-action
-Statement: Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.
-Kind: pattern; parent: None; also hubs: []
-Relations: contrasts guard-the-boundary-out-of-reach
-Evidence: 0 findings for, 0 against, 3 techniques; Implementations lines: 6
-- technique: [[reserve-snapshot-time-in-prompt-budget]] Set each prompt's wall-clock budget to the sandbox lifetime minus a reserve for a final snapshot (0.25 of lifetime, capped at 900 s), and use a separate silence timeout to detect a stalled harness, not to limit thinking.
-- technique: [[shadow-repo-checkpoint-before-first-write]] Snapshot rewind checkpoints into a separate shadow git repository per project before a turn's first file-changing tool call, dropping every inherited GIT_ variable first so a snapshot can never write the user's real index.
-- technique: [[three-phase-undoable-tools]] Each tool has prepare (capture what undo needs), exec and reverse (a self-contained restore script), so the framework undoes and replays misordered writes without the model. Irreversible tools, such as send mail or payment, wait until all lower ranks commit.

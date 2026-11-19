@@ -3,6 +3,7 @@ name: The agent may draft its own permission change but never approve it
 aliases: [agent-driven policy proposals, propose but not approve]
 kind: principle
 parent: fixed-boundary-over-approvals
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

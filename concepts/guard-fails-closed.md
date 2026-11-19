@@ -3,6 +3,7 @@ name: A guard that cannot check blocks
 aliases: [fail closed, no silent skip]
 kind: principle
 parent: guard-the-boundary-out-of-reach
+theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

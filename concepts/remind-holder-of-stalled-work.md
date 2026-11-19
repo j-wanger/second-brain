@@ -3,6 +3,7 @@ name: Remind only the holder of stalled work, and only while nothing moves
 aliases: [stalled work reminders, overdue item nudges]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

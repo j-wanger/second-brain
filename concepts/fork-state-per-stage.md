@@ -3,6 +3,7 @@ name: Run each later stage on its own copy of a verified state
 aliases: [snapshot and branch, stage isolation]
 kind: process
 parent: null
+theme: evaluation
 io: {input: "a multi-stage test (write, then use, then cleanup)", operation: verify and snapshot the state after a stage; run each later stage on an independent copy, output: per-stage results measured from the same starting bytes}
 hubs:
   - {hub: unattributed-results, role: primary}

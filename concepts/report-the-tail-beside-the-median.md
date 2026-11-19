@@ -3,6 +3,7 @@ name: Report the slow tail beside the median
 aliases: [P75 beside median, tail share of total time]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

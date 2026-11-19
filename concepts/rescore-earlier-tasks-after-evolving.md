@@ -3,6 +3,7 @@ name: Re-score earlier task sets after each later round of self-improvement
 aliases: [harness forgetting, retention across evolution stages, continual harness evolution]
 kind: principle
 parent: score-final-state
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: misleading-scores, role: also}

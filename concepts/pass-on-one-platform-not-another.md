@@ -3,6 +3,7 @@ name: A pass on one platform says nothing about another
 aliases: [platform-hidden bug, local green, target-only failure]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

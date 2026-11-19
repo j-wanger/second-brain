@@ -3,6 +3,7 @@ name: Report cost beside accuracy, against cheap baselines
 aliases: [cost-controlled comparison, Pareto frontier of cost and accuracy]
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

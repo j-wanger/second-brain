@@ -3,6 +3,7 @@ name: When a tool becomes available is a choice of its own
 aliases: [tool unlock after an event, delayed tool exposure]
 kind: principle
 parent: memory-timing-schedule
+theme: harness-engineering
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
 relations:

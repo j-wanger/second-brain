@@ -3,6 +3,7 @@ name: A person makes their own pass before seeing a model's findings
 aliases: [human first pass, model as second reader]
 kind: process
 parent: null
+theme: verification
 io: {input: "work a person and a model both inspect", operation: "the person inspects first, then reads the model's findings", output: "the person's own findings, checked against the model's"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

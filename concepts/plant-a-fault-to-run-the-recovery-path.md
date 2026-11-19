@@ -3,6 +3,7 @@ name: Plant a fault to run the recovery path
 aliases: [planted bug, exercise the fix loop]
 kind: pattern
 parent: null
+theme: evaluation
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []

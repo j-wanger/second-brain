@@ -3,6 +3,7 @@ name: One agent writes; other agents only inform it
 aliases: [single-threaded writes, intelligence not actions, no parallel writers]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

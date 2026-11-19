@@ -3,6 +3,7 @@ name: A working-time limit needs a clock-time limit beside it
 aliases: [working limit, time spent waiting excluded, retries times delay, nested retry wait, A retry budget is not a time bound]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: Picking the best of many comparisons inflates its score
 aliases: [multiple comparisons, selection noise, winner's curse, repeated looks, false promotion]
 kind: principle
 parent: small-gaps-need-intervals
+theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: self-improvement-stalls, role: also}

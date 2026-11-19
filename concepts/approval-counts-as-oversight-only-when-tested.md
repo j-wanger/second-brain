@@ -3,6 +3,7 @@ name: A human approval counts as oversight only when it was a real check
 aliases: [authority evidence vs oversight evidence, more gates less oversight]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: agent-oversteps-its-limits, role: also}

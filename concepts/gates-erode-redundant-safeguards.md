@@ -3,6 +3,7 @@ name: Acceptance gates silently delete redundant safeguards
 aliases: [margin erosion, masked safeguard deletion, safety depth loss]
 kind: principle
 parent: null
+theme: improving-the-harness
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: self-improvement-stalls, role: also}

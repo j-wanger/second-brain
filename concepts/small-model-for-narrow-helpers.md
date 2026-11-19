@@ -3,6 +3,7 @@ name: A narrow helper role can run on a smaller model
 aliases: [model size per role, cheap helper model]
 kind: tradeoff
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:

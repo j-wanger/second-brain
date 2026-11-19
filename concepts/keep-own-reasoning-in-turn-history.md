@@ -3,6 +3,7 @@ name: Send a reasoning model's earlier reasoning back in its own turn history
 aliases: [reasoning dropped from history, multi-turn reasoning replay]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: agent-misuses-its-tools, role: primary}
 relations:

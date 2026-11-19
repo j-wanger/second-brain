@@ -3,6 +3,7 @@ name: The checker must be independent of the maker
 aliases: [separate tester]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []

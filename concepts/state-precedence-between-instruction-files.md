@@ -3,6 +3,7 @@ name: Instruction files loaded together need a stated precedence
 aliases: [stacked instruction files, instruction conflicts, file precedence]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:

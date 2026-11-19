@@ -3,6 +3,7 @@ name: Copies of one model acting together fail in correlated ways
 aliases: [swarm conformity, coordination does not emerge, homogeneous agent swarm]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
   - {hub: wasted-model-calls, role: also}

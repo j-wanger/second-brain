@@ -3,6 +3,7 @@ name: "Test memory over time, not once"
 aliases: []
 kind: principle
 parent: null
+theme: evaluation
 hubs:
   - {hub: ground-truth-unknown, role: primary}
 relations: []

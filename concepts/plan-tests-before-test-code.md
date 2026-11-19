@@ -3,6 +3,7 @@ name: Plan the intended tests before writing test code
 aliases: [intention planning, test plan first]
 kind: process
 parent: null
+theme: verification
 io: {input: "the code or intent under test", operation: "list intended tests, each with a category, inputs and expected value, then write test code from the list", output: "a test suite with fewer broken tests"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}

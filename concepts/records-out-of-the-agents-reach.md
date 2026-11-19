@@ -3,6 +3,7 @@ name: Trust only records the agent cannot reach
 aliases: [trace tampering, tamper-evident is not complete, client-side traces]
 kind: principle
 parent: grade-by-world-evidence
+theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}

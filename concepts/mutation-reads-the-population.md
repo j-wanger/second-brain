@@ -3,6 +3,7 @@ name: The mutation step reads evidence from the whole population
 aliases: [population-wide evidence, group distillation, population block]
 kind: pattern
 parent: search-from-an-archive
+theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:

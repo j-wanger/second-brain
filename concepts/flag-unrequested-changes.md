@@ -3,6 +3,7 @@ name: Agents make changes nobody asked for
 aliases: [scope discipline, agentic noise, unrelated edits]
 kind: principle
 parent: null
+theme: verification
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:

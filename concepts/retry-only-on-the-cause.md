@@ -3,6 +3,7 @@ name: Retry on the failure's cause, and only if the world has not moved
 aliases: [retry classification, superseded-run guard, self-inflicted retry loop]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: wasted-model-calls, role: also}

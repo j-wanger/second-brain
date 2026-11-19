@@ -3,6 +3,7 @@ name: Tool output states its own limits
 aliases: [formatter overclaims, disclosed tool output, honest formatter]
 kind: principle
 parent: null
+theme: context-engineering
 hubs:
   - {hub: missing-information, role: primary}
   - {hub: unchecked-verdicts, role: also}

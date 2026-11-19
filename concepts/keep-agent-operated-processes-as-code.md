@@ -3,6 +3,7 @@ name: A process an agent should run must live as code
 aliases: [all in code, process as code]
 kind: principle
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

@@ -3,6 +3,7 @@ name: An unattended agent interrupts its owner only when it needs them or has en
 aliases: [push notification rules, owner alerts, needs-you events]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:

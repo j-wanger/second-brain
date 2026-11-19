@@ -3,6 +3,7 @@ name: Start an agent loop from a cheap one-shot draft
 aliases: [seed draft, warm start from a zero-shot output]
 kind: pattern
 parent: null
+theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
