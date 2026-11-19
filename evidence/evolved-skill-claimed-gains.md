@@ -3,7 +3,7 @@ name: An evolved repo skill file was claimed to raise pass rates
 aliases: [gskill claim]
 kind: finding
 attached_to:
-  - {to: search-from-an-archive, as: evidence+}
+  - {to: record-harness-version, as: evidence+}
 ---
 Evolving a repo's skill file by reflective search was claimed to raise pass rate from 55% to 82% on one repo and 24% to 93% on another, transferring to a second agent. Authors' blog claims, unverified.
 
@@ -14,3 +14,4 @@ Evolving a repo's skill file by reflective search was claimed to raise pass rate
 ## History
 - 2026-11-16 b8: created from GEPA
 - 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged
+- 2026-11-19 f-owner: detached from search-from-an-archive (owner ruling 2026-11-19: evidence+ there needs a comparison that removes or varies the archive; a reflective-search gain with no archive comparison; it shows pass rate moving with a skill file while the agent is fixed); attached to record-harness-version as evidence+

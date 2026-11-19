@@ -2,7 +2,7 @@
 name: Searched agent designs beat hand designs on held-out tests, by little on knowledge sets
 kind: finding
 attached_to:
-  - {to: search-from-an-archive, as: evidence+}
+  - {to: record-harness-version, as: evidence+}
 ---
 With GPT-3.5, searched agent designs beat hand designs on held-out tests: DROP F1 79.4 vs 65.8, MGSM 53.4% vs 39.0%, ARC 13.7% vs 8.0%; gains on MMLU (69.6 vs 65.9) and GPQA (34.6 vs 31.6) were small.
 
@@ -13,3 +13,4 @@ With GPT-3.5, searched agent designs beat hand designs on held-out tests: DROP F
 ## History
 - 2026-11-16 b41: created from the ADAS paper
 - 2026-11-17 b105: Sources line from the ADAS repo study
+- 2026-11-19 f-owner: detached from search-from-an-archive (owner ruling 2026-11-19: evidence+ there needs a comparison that removes or varies the archive; searched against hand designs, with no archive ablation; it shows quality moving with the agent design while the model is fixed); attached to record-harness-version as evidence+

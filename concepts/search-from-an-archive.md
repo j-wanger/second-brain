@@ -39,6 +39,9 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - sources/repos/rsi-gear__gear.md: each candidate slot starts from the champion with probability 0.5, otherwise samples the archive's weights, with a resume-stable deterministic generator (unmeasured)
 - sources/repos/stanfordnlp__dspy.md: reflective search samples parents from the per-example Pareto frontier but returns the single highest-aggregate program; the frontier is for exploration, the aggregate for selection (unmeasured)
 
+## Notes
+- owner ruling 2026-11-19: evidence+ needs a comparison removing or varying the archive (versus greedy or single-candidate search, or an ablation); an evolutionary or reflective gain alone does not count
+
 ## History
 - 2026-11-16 b6: created from Darwin Godel Machine; no hub's problem fits (closest store-fills-with-the-wrong-things); proposal self-improvement-stalls
 - 2026-11-16 b6: refined with GEPA; statement unchanged; per-instance Pareto selection as a second archive design
@@ -103,3 +106,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 c: merge-variants-by-behaviour demoted to technique merge-variants-by-behaviour, attached here ('combining two variants ... behaviour on examples ... predicts kept merges' is a way to carry out 'draw parents from [an archive]' when two archive members are crossed, and its own statement says merge gains were within seed noise; paper and its repo count once.)
 - 2026-11-18 c: weight-parents-by-descendants demoted to technique weight-parents-by-descendants, attached here ('Weight parents by the pooled results of their lineage' is a specific weighting for 'draw parents from it, weighting good and little-explored ones'; the HGM paper and its repo count as one source.)
+- 2026-11-19 f-owner: owner ruling 2026-11-19 recorded as a Notes line; evidence+ items without an archive comparison detached (17 moved to the ideas or techniques they bear on, 2 left on their other ideas); statement unchanged

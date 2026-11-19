@@ -2,7 +2,7 @@
 name: Reflection gained far more per step than merge
 kind: finding
 attached_to:
-  - {to: search-from-an-archive, as: evidence+}
+  - {to: merge-variants-by-behaviour, as: evidence-}
 ---
 Per step, reflection gained about 10x more than merge on one model; on the other, merge was slightly negative on average.
 
@@ -13,3 +13,4 @@ Per step, reflection gained about 10x more than merge on one model; on the other
 ## History
 - 2026-11-16 b63: created from the GEPA merge diagnostic
 - 2026-11-17 b90: Sources line from the GEPA merge repo
+- 2026-11-19 f-owner: detached from search-from-an-archive (owner ruling 2026-11-19: evidence+ there needs a comparison that removes or varies the archive; it compares reflection with merge steps, not search with and without an archive; it limits the value of the merge technique); attached to merge-variants-by-behaviour as evidence-

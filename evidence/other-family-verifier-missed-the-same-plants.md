@@ -3,7 +3,6 @@ name: Verifier runs from another model family missed the same subtle plants
 kind: finding
 attached_to:
   - {to: independent-verifier, as: evidence+}
-  - {to: failures-correlate-across-models, as: evidence+}
 ---
 Two verifier runs from another model family caught 13 and 14 of 20 subtle planted errors (mean 0.675) against 0.713 for same-family runs; neither caught any of the 4 plants all four same-family runs missed.
 
@@ -12,3 +11,4 @@ Two verifier runs from another model family caught 13 and 14 of 20 subtle plante
 
 ## History
 - 2026-11-18 b167: created from own run exp-verifier-cross-family
+- 2026-11-19 f-owner: detached from failures-correlate-across-models (owner ruling 2026-11-19; verifier b167, log 22374): exp-verifier-lenses caught 3 of the 4 shared misses with explicit checks, so the shared misses came from the verifier brief, not correlated model failures; independent-verifier attachment kept
