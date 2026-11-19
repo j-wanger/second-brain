@@ -2,7 +2,7 @@
 name: Select affected tests by walking reverse dependencies from the change
 kind: technique
 attached_to:
-  - {to: cost-beside-accuracy, as: technique}
+  - {to: validate-test-selection-against-full-suite, as: technique}
 ---
 From the changed files, walk declared build dependencies in reverse to find the affected test targets, and run each affected target once per batch, at its latest affecting change.
 
@@ -13,3 +13,4 @@ From the changed files, walk declared build dependencies in reverse to find the 
 ## History
 - 2026-11-16 b35: created from the TAP paper
 - 2026-11-16 b39: Sources line added from Mill's selective-testing post
+- 2026-11-19 b170: moved from cost-beside-accuracy to validate-test-selection-against-full-suite (consolidation): member of the new idea validate-test-selection-against-full-suite: the per-change selector the idea gates; its stated misses (undeclared dependencies) are what the replay must measure

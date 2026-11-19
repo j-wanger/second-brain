@@ -12,6 +12,7 @@ relations:
   - {to: surface-unstated-cases-before-done, type: overlaps, why: "shared: requirements silently drop out of what is checked; differs: this one scores stated demands, that one concerns rules the task never states"}
   - {to: behaviour-coverage-against-intent, type: overlaps, why: "shared: list each stated demand and check it on its own; differs: there the thing scored is a task's output, not a test suite"}
   - {to: flag-unrequested-changes, type: overlaps, why: "both say a pass hides what the task did not satisfy; this one covers dropped demands, that one additions beyond the task"}
+  - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: instructed demands must be checked; differs: that one is task construction, this one scores the output"}
 ---
 A task can pass while specific demands given to the agent, such as a rule or a skill's requirement, are silently dropped. Score each demand as checked in the output, not only whether the task passed.
 
@@ -67,3 +68,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 f-b99: rebuild-conversation-by-prefix-dedup attached (verifier b99, log 14378); statement unchanged
 - 2026-11-17 b127: correctness-only-score-gamed (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-18 c: measure-rule-compliance-per-turn demoted to technique measure-rule-compliance-per-turn, attached here ('Score each rule at each turn' adds a per-turn setting to 'Score each demand as checked in the output, not only whether the task passed'.)
+- 2026-11-19 b170: overlaps relation to the new idea task-instruction-matches-hidden-tests (consolidation, partial); statement unchanged

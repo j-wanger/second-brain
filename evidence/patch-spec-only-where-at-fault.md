@@ -2,7 +2,7 @@
 name: Patch the spec only where a failure is the spec's fault
 kind: technique
 attached_to:
-  - {to: score-each-demand, as: technique}
+  - {to: task-instruction-matches-hidden-tests, as: technique}
 ---
 Write the spec from reference tests, then run trial builds and suites; attribute each failure to the executable, spec underspecification, spec contradiction, error, infra or unknown, and patch the spec only where the spec is at fault.
 
@@ -13,3 +13,4 @@ Write the spec from reference tests, then run trial builds and suites; attribute
 ## History
 - 2026-11-16 f-b27: created (verifier b27, missed item): the extraction kept only the classifier's quote rule and dropped the spec-repair loop it serves
 - 2026-11-17 b124: Sources line from the TestSuiteBench repo study
+- 2026-11-19 b170: moved from score-each-demand to task-instruction-matches-hidden-tests (consolidation): member of the new idea task-instruction-matches-hidden-tests: rule 6 sibling of write-spec-from-hidden-tests: a spec written from reference tests and repaired where it mismatches them; task construction, not scoring each demand

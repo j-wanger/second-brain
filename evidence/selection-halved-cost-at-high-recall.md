@@ -2,7 +2,7 @@
 name: Predictive test selection halved machine cost at high change recall
 kind: finding
 attached_to:
-  - {to: cost-beside-accuracy, as: evidence+}
+  - {to: validate-test-selection-against-full-suite, as: evidence+}
 ---
 At test recall above 0.95, change recall above 0.999 and selection rate below 0.33, predictive selection cut machine cost twofold; the top two tests alone caught 70% of faulty changes.
 
@@ -11,3 +11,4 @@ At test recall above 0.95, change recall above 0.999 and selection rate below 0.
 
 ## History
 - 2026-11-16 b32: created from Predictive Test Selection
+- 2026-11-19 b170: moved from cost-beside-accuracy to validate-test-selection-against-full-suite (consolidation): member of the new idea validate-test-selection-against-full-suite: measured recall and saving, acceptable because a later stage ran every test

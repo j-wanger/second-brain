@@ -9,6 +9,7 @@ hubs:
 relations:
   - {to: guard-fails-closed, type: overlaps, why: "shared: an imperfect check is built to fail on the safe side; differs: that one covers a guard that cannot compute its input, this one the direction a working approximation errs"}
   - {to: grader-surfaces-uncertainty, type: supports, why: "an approximate label is reported as information, not turned into a pass"}
+  - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a test selector skips work, so it must err toward running tests; differs: that one decides when a selector may skip at all and how its misses are measured"}
 ---
 When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.
 
@@ -62,3 +63,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-18 f-b144: nirecom__agents line removed (verifier b144, log 19462): the declared-identity binding rule is stored as the technique bind-findings-only-on-declared-identity on this idea; one item may not be both
 - 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
+- 2026-11-19 b170: overlaps relation to the new idea validate-test-selection-against-full-suite (consolidation, partial); statement unchanged

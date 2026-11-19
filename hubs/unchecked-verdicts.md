@@ -50,6 +50,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more
+- validate-test-selection-against-full-suite
 - vary-what-should-not-matter-to-a-judge
 
 ## Also relevant

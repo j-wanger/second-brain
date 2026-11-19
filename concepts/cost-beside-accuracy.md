@@ -8,6 +8,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: ablation-ladder, type: overlaps, why: "shared: extra compute can pass for a feature's gain; differs: this keeps cost as a reported axis of every comparison, not one rung of an ablation"}
+  - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a saving counts only beside what it misses; differs: that one governs which checks run per change, not how agents are compared"}
 ---
 Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.
 
@@ -212,3 +213,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-18 b155: solved-prompt-rechecked-to-budget and optimized-prompts-longer-dearer-calls (evidence+) attached from the lineage-is-memory repo study; statement unchanged
 - 2026-11-18 b155: search-tool-arm-lost-and-cost-more and search-only-arm-cheaper-at-equal-quality (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 c: adaptive-eval-gain-is-early demoted to finding adaptive-eval-gain-is-early, attached here (Statement is a measured result ("saved about the first ten items; methods converged by about 40, with no reliable adaptive gain over uniform sampling"), not a rule; it supports cost-beside-accuracy's "compare it with simple baselines given the same budget".)
+- 2026-11-19 b170: overlaps relation to the new idea validate-test-selection-against-full-suite (consolidation, partial); statement unchanged

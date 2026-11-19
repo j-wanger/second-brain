@@ -2,7 +2,7 @@
 name: Check instruction and tests against each other both ways
 kind: technique
 attached_to:
-  - {to: score-each-demand, as: technique}
+  - {to: task-instruction-matches-hidden-tests, as: technique}
 ---
 Before admitting a task, check that every tested behaviour is in the instruction and every instructed behaviour is tested.
 
@@ -17,3 +17,4 @@ Before admitting a task, check that every tested behaviour is in the instruction
 - 2026-11-17 b91: Sources line added, from the SWE-Gate repository
 - 2026-11-17 b120: Sources line from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16814): CooperBench repo Sources line removed; notes/items/gh-cooperbench-cooperbench.md already cites the same SPEC_AUDIT.md question
+- 2026-11-19 b170: moved from score-each-demand to task-instruction-matches-hidden-tests (consolidation): member of the new idea task-instruction-matches-hidden-tests: the new idea's own check; task construction, not scoring each demand in an output

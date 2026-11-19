@@ -3,6 +3,7 @@ name: A done-claim detector missed most ordinary done-claims until widened on a 
 kind: finding
 attached_to:
   - {to: measure-checker-on-a-panel, as: evidence+}
+  - {to: remeasure-checker-on-change, as: evidence+}
 ---
 A regex done-claim detector caught 4 of 13 ordinary done-claims; additive patterns raised it to 11 of 13 with 0 new false fires on the accumulated corpus. Result-claims such as "the tests pass" stay undetected by design.
 
@@ -11,3 +12,4 @@ A regex done-claim detector caught 4 of 13 ordinary done-claims; additive patter
 
 ## History
 - 2026-11-17 b102: created from the Andon repo study
+- 2026-11-19 b170: also attached to remeasure-checker-on-change as evidence+ (consolidation): the detector was re-measured on its labelled corpus after its patterns changed, the re-measure-on-change claim; it stays on measure-checker-on-a-panel, where the corpus is the panel

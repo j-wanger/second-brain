@@ -9,6 +9,7 @@ hubs:
   - {hub: misleading-scores, role: also}
 relations:
   - {to: obligations-before-prohibitions, type: overlaps, why: "shared: a one-sided check has a trivial pass; differs: here the checker itself is scored on both sides"}
+  - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: tests that check unstated details reject valid work; differs: there the instruction is checked against the tests, here the checker is run on candidates"}
 ---
 Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass.
 
@@ -336,3 +337,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-18 f-b164: HarnessTester line marked the case to avoid (verifier b164, log 21764): a fail-buggy, pass-fixed check is the two-state check this statement says overrates a checker; four-cell-test-outcomes has no room under its 150-word cap; statement unchanged
 - 2026-11-18 c: agent-tests-judged-per-test-not-by-author demoted to technique agent-tests-judged-per-test-not-by-author, attached here ("Score each test individually under fault injection" is measure-checker-on-a-panel ("score it on ... wrong candidates it must reject") applied test by test, as its own borrows_from says; the first sentence ("no weaker than human-written tests") is a measured result.)
 - 2026-11-18 c: judge-grader-on-anchor-not-downstream demoted to technique judge-grader-on-anchor-not-downstream, attached here ('judge it on locked labelled items it never reads, not by how much the agent improves' is a narrower setting (a grader in a learning loop) of measure-checker-on-a-panel's 'Score it on hidden valid alternatives... and wrong candidates'.)
+- 2026-11-19 b170: overlaps relation to the new idea task-instruction-matches-hidden-tests (consolidation, partial); statement unchanged

@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 327 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 329 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -157,6 +157,7 @@
 - structured-synthetic-eval-inputs
 - success-decays-with-horizon
 - task-hardness-by-spent-budget
+- task-instruction-matches-hidden-tests
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions
@@ -316,6 +317,7 @@
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more
+- validate-test-selection-against-full-suite
 - vary-what-should-not-matter-to-a-judge
 
 ## untrusted-input-steers-the-agent

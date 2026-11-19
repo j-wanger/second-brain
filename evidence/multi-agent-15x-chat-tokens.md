@@ -2,7 +2,7 @@
 name: Agents used about 4x the tokens of chat, multi-agent systems about 15x
 kind: finding
 attached_to:
-  - {to: cost-beside-accuracy, as: evidence+}
+  - {to: fan-out-only-for-separable-work, as: evidence+}
 ---
 In one vendor's use, agents used about 4x the tokens of chat and multi-agent systems about 15x; the authors judge this worth it only for parallel, high-value tasks, not most tightly coupled coding.
 
@@ -11,3 +11,4 @@ In one vendor's use, agents used about 4x the tokens of chat and multi-agent sys
 
 ## History
 - 2026-11-16 b41: created from Anthropic's multi-agent research system post
+- 2026-11-19 b170: moved from cost-beside-accuracy to fan-out-only-for-separable-work (consolidation): a 15x token cost judged worth it only for parallel work, not tightly coupled coding, is the fan-out-pays-only-when-work-separates claim; the finding carries no accuracy beside the cost

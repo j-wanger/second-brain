@@ -2,7 +2,7 @@
 name: Give the solver the signatures the hidden tests call
 kind: technique
 attached_to:
-  - {to: measure-checker-on-a-panel, as: technique}
+  - {to: task-instruction-matches-hidden-tests, as: technique}
 ---
 List for the solver only the new or changed signatures that the hidden tests call directly, so tests do not judge names it would have to guess.
 
@@ -17,3 +17,4 @@ List for the solver only the new or changed signatures that the hidden tests cal
 - 2026-11-17 b104: Sources line from the SWE-rebench V2 repo study
 - 2026-11-18 b143: Sources line from the Multi-SWE-bench repo study
 - 2026-11-18 b154: Sources line from the SWE-bench Pro repo study; statement unchanged
+- 2026-11-19 b170: moved from measure-checker-on-a-panel to task-instruction-matches-hidden-tests (consolidation): member of the new idea task-instruction-matches-hidden-tests: states in the instruction the interfaces the hidden tests call; no candidates are run against the tests

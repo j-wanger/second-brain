@@ -3,6 +3,7 @@ name: Affected tests after each edit, the whole suite before finishing
 kind: technique
 attached_to:
   - {to: refine-to-green-overfits, as: technique}
+  - {to: validate-test-selection-against-full-suite, as: technique}
 ---
 Tell the agent to run only the tests its change affects after each edit, and the whole suite once before it finishes, so selection speeds the loop but never decides done.
 
@@ -19,3 +20,4 @@ Tell the agent to run only the tests its change affects after each edit, and the
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-18 b162: Sources line from the Vitest repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21521): sources/repos/vitest-dev__vitest.md line removed: the item was created from Vitest's own docs for the same --since-last-run snippet; the docs and the repository are one source; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
+- 2026-11-19 b170: also attached to validate-test-selection-against-full-suite as technique (consolidation): member of the new idea validate-test-selection-against-full-suite: selection speeds the loop, the whole suite decides done (rule 6 equivalent of local-selection-orders-ci-decides); it stays on refine-to-green-overfits

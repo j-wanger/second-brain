@@ -3,6 +3,7 @@ name: Score a test selector by replaying past changes without their test edits
 kind: technique
 attached_to:
   - {to: measure-checker-on-a-panel, as: technique}
+  - {to: validate-test-selection-against-full-suite, as: technique}
 ---
 Measure a test selector's recall from history: apply only a past change's non-test diff to its base, run the full suite, and check the selector picked every failing test file.
 
@@ -15,3 +16,4 @@ Measure a test selector's recall from history: apply only a past change's non-te
 - 2026-11-16 b33: created from TEBench
 - 2026-11-16 b35: Sources line added from the Datadog Test Impact Analysis docs
 - 2026-11-16 b35: Sources line added from the TAP paper
+- 2026-11-19 b170: also attached to validate-test-selection-against-full-suite as technique (consolidation): member of the new idea validate-test-selection-against-full-suite: measures a selector's misses against the full suite from history; it stays on measure-checker-on-a-panel

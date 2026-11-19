@@ -56,6 +56,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - success-decays-with-horizon
 - surrogate-scores-cut-eval-labels
 - task-hardness-by-spent-budget
+- task-instruction-matches-hidden-tests
 - test-defenses-against-adaptive-attackers
 - test-model-output-readers-with-real-shapes
 - test-under-users-conditions

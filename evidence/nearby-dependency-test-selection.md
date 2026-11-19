@@ -2,7 +2,7 @@
 name: Running only tests near the change in the dependency graph missed no breakage
 kind: finding
 attached_to:
-  - {to: cost-beside-accuracy, as: evidence+}
+  - {to: validate-test-selection-against-full-suite, as: evidence+}
 ---
 Breaking test targets sat within 10 dependency edges of the change; running only those saved 42% of resources and missed no breakage in the data.
 
@@ -13,3 +13,4 @@ Breaking test targets sat within 10 dependency edges of the change; running only
 ## History
 - 2026-11-16 b32: created from the Google SWE book ch. 23
 - 2026-11-16 b35: Sources line added from the TAP paper read in full
+- 2026-11-19 b170: moved from cost-beside-accuracy to validate-test-selection-against-full-suite (consolidation): member of the new idea validate-test-selection-against-full-suite: a selector replayed against history: saving beside misses

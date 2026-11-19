@@ -2,7 +2,7 @@
 name: Agent-written reproducers triggered the bug only about half the time
 kind: finding
 attached_to:
-  - {to: measure-checker-on-a-panel, as: evidence+}
+  - {to: give-the-located-target, as: evidence+}
 ---
 Agent-written reproducers triggered the bug only about 40-57% of the time. Adding localization context raised successful samples from 614 to 697 of 1,500, helping 27 of 50 issues and hurting 3.
 
@@ -13,3 +13,4 @@ Agent-written reproducers triggered the bug only about 40-57% of the time. Addin
 ## History
 - 2026-11-16 b16: created from the program-repair agent trajectory study
 - 2026-11-17 b86: Sources line from the study's supplementary repo
+- 2026-11-19 b170: moved from measure-checker-on-a-panel to give-the-located-target (consolidation): the comparison is reproducer success with and without localization context, the located-target claim (sibling localization-helped-small-solver-most sits there); no checker is scored on valid and wrong candidates
