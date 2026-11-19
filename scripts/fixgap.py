@@ -43,7 +43,11 @@ for B in bs:
     for l in open(f):
         if not l.strip(): continue
         v = json.loads(l); vd = v.get('verdict')
-        if vd == 'unclear': unclear.append((B, v.get('log_line'), v.get('concept'))); continue
+        if vd == 'unclear':
+            # answered by any log line whose why cites "verifier <B> (log N)" (an owner ruling or a fix)
+            ln0 = v.get('log_line')
+            if not (ln0 is not None and any(f'verifier {B} (log {ln0}' in str(x.get('why', '')) for x in L)): unclear.append((B, ln0, v.get('concept')))
+            continue
         if vd not in ('wrong', 'missed') and not (v.get('missed') or vd == 'miss'): continue
         judged += 1
         ln = v.get('log_line')
