@@ -1,5 +1,5 @@
 ---
-name: A verifier from another model family added almost nothing to a same-family run
+name: A cross-family verifier pair caught barely more than a same-family pair
 kind: finding
 attached_to:
   - {to: union-of-checkers-catches-more, as: evidence-}
@@ -12,3 +12,4 @@ On 20 subtle planted ingest errors, pairs mixing a verifier run from another mod
 
 ## History
 - 2026-11-18 b167: created from own run exp-verifier-cross-family
+- 2026-11-18 f-b167: renamed (verifier b167: the old name said the other-family run added almost nothing to a same-family run, but a cross-family pair, 0.787, beat a single same-family run, 0.713; the 0.012 gain is over a same-family pair); statement and attachment unchanged
