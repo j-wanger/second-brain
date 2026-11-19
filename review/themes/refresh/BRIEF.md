@@ -1,6 +1,6 @@
 # Theme refresh (t2, 2026-11-19)
 
-The reading themes/<theme>.md was written on 2026-11-18 (commit c803032d). Since then batches b167-b170 added ideas (promotion and catch-all consolidation), moved evidence between ideas, introduced the `mixed` attachment type, and added counter-evidence. Revise the reading so it is true of the store now. Follow W/THEMES.md (format, word limits, rules) exactly.
+The reading themes/<theme>.md was written on 2026-11-18 (commit c803032d). Since then batches b167-b170 added ideas (promotion and catch-all consolidation), moved evidence between ideas, introduced the `mixed` attachment type, and added counter-evidence. Revise the reading so it is true of the store now. Follow THEMES.md (format, word limits, rules) exactly.
 
 Inputs: review/themes/refresh/<theme>.md (what changed: new ideas, cited ideas whose attached evidence changed, uncited ideas), review/themes/<theme>-pack.md (regenerated today), and any concept or evidence file.
 
