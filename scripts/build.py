@@ -223,6 +223,15 @@ data['themes'] = _themes
 data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)
 json.dump(data, open(P('site/graph.json'), 'w'))
+# Page-size split (Atlas at the 16 MB artifact limit, 2026-11-19): the per-item panel detail goes to site/detail.json,
+# published beside the page and loaded after first paint; the graph, statements and themes stay inline.
+DETAIL = ('impl', 'verify', 'history')
+detail = {}
+for n in data['nodes']:
+    d = {k: n.pop(k) for k in DETAIL if k in n}
+    n.pop('sources', None)  # not read by the page
+    if d: detail[n['id']] = d
+json.dump(detail, open(P('site/detail.json'), 'w'), separators=(',', ':'))
 tpl = open(P('site/template.html')).read()
 open(P('site/index.html'), 'w').write(tpl.replace('/*__DATA__*/null', json.dumps(data, separators=(',', ':')).replace('</', '<\\/')))
 print(f"nodes {len(nodes)} ({collections.Counter(n['type'] for n in nodes.values())}), edges {len(edges)}, clusters {len(clusters)}")

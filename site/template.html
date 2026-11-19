@@ -200,6 +200,11 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 const DATA = /*__DATA__*/null;
 const PAL = ['#3a7d6b','#c0603a','#5b6fb5','#b58a2a','#8a5bb0','#3f8fb0','#b5476e','#6b8e3a','#7a6a5a','#2f9c8f','#c47a9b','#59708a','#a8692e','#4a9a5c','#9a4a4a'];
 const byId = new Map(DATA.nodes.map(n => [n.id, n]));
+// panel detail (Implementations, verdicts, History) is published as detail.json beside the page; merged in when it arrives
+fetch('detail.json').then(r => r.ok ? r.json() : {}).then(d => {
+  for (const [id, f] of Object.entries(d)) { const a = byId.get(id); if (a) Object.assign(a, f); const b = nodeById.get(id); if (b) Object.assign(b, f); }
+  if (selected) renderSheet();
+}).catch(() => {});
 const hubIdx = new Map(DATA.hubs.map((h, i) => [h.slug, i]));
 const clusterOf = new Map(DATA.clusters.map(c => [c.id, c]));
 const centers = new Set(DATA.clusters.map(c => c.center));
