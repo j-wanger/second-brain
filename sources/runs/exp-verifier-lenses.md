@@ -32,3 +32,6 @@ One batch, 20 plants from one planting model, two runs, one model family. The le
 - checker-sees-intent-not-code: supports: naming what to check (scope qualifiers, duplicates) caught errors that a second run and a second model family did not.
 - independent-verifier: supports: a verifier with explicit lenses caught 0.85-0.95 of subtle plants.
 - union-of-checkers-catches-more: limits: a differently instructed checker of the same model gained more than a checker from another model family.
+
+## Follow-up (2026-11-19)
+The 9 unplanted lines the lens runs flagged were rechecked against production (log lines there are 273 higher). 7 were real errors the production verifier passed: 3 still wrong and fixed in f-b150-lens (19718 stream accuracy called private accuracy; 19760 attached to the wrong idea; 19791 the authors' caveat dropped), and 4 already fixed by the later f-b150 fix lane. 1 is correct (19721, an open owner question). So H's one "false alarm" (19760) was a real error: false alarms per lens run were 0 and 0, and the lens runs found real errors the production pass missed.
