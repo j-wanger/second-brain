@@ -9,6 +9,7 @@ hubs:
   - {hub: misleading-scores, role: also}
 relations:
   - {to: score-each-demand, type: overlaps, why: "shared: list each stated demand and check it on its own; differs: here the thing scored is a test suite against documented behaviours, not a task's output"}
+  - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: every stated behaviour must have a test; differs: there the task instruction is also checked for behaviours the tests check but never state"}
 ---
 Applied to judging a test suite: list the behaviours its intent documents and check that some test validates each one. Line coverage and mutation score grade against the code, so a suite can max both and leave behaviours untested.
 
@@ -24,3 +25,4 @@ Applied to judging a test suite: list the behaviours its intent documents and ch
 - 2026-11-17 b79: token-mutant-tests-missed-intent-faults (evidence+) attached from the intent-based mutation testing paper; statement unchanged
 - 2026-11-18 b148: Implementations line from the AutoE2E repo study; statement unchanged
 - 2026-11-18 f-b148: verifier b148 (log 19846): how the crawler orders its exploration does not grade a test suite by intended behaviours; parsaalian__autoe2e line removed; statement unchanged
+- 2026-11-19 f-b170: verifier b170 (log 22924): overlaps relation with task-instruction-matches-hidden-tests added; statement unchanged
