@@ -2,7 +2,7 @@
 name: Rescored frozen anchors tell judge drift from system drift
 aliases: [anchor set, judge drift attribution]
 kind: process
-parent: measure-checker-on-a-panel
+parent: remeasure-checker-on-change
 theme: evaluation
 io: {input: a monitored score from a model judge that may change, operation: "rescore a frozen labelled anchor set with the current judge alongside the live items and compare when each alarms", output: "a drop attributed to none, the system or the judge"}
 hubs:
@@ -22,3 +22,4 @@ Applied to a score drop while the judge may have changed: keep rescoring frozen 
 - 2026-11-17 b76: created from the judge-drift attribution paper as a child of judge-grader-on-anchor-not-downstream; it adds attributing a monitored drop to the judge or the system
 - 2026-11-17 f-b76: parent moved from judge-grader-on-anchor-not-downstream to measure-checker-on-a-panel (verifier b76, log 11745): the source is production monitoring with no learning loop; overlaps relation kept to the old parent; statement unchanged
 - 2026-11-17 f-b76: Implementations line gets the setup's cost from the dropped sampled-strong-judge-cost (verifier b76, log 11750); statement unchanged
+- 2026-11-19 f-owner: owner ruling 2026-11-19; verifier b168 (log 22466): parent moved from measure-checker-on-a-panel to remeasure-checker-on-change, the rule whose narrower case it is; overlaps relation to the old parent kept; statement unchanged

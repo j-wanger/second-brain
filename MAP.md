@@ -286,8 +286,9 @@
     - records-out-of-the-agents-reach
   - judge-criteria-over-judge-model
   - measure-checker-on-a-panel
-    - anchors-separate-judge-drift
     - behaviour-coverage-against-intent
+    - remeasure-checker-on-change
+      - anchors-separate-judge-drift
   - self-correction-needs-external-signal
     - flaky-results-mislead-agents
     - refine-to-green-overfits
@@ -300,7 +301,6 @@
 - plans-open-top-down
 - plant-a-fault-to-run-the-recovery-path
 - quote-bound-judgment
-- remeasure-checker-on-change
 - rerun-one-checker-and-merge
 - review-checks-correctness-not-need
 - review-only-the-anomalies

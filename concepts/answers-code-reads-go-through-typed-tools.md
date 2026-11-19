@@ -152,3 +152,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-18 f-b143: nanoclaw line marked as the case to avoid (verifier b143, log 19359): it parses a text-block format that needs a wrap nudge, the practice the idea warns against; statement unchanged
 - 2026-11-18 b156: provider-neutral-session-events (technique) attached and an Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 f-b136: langchain-ai__agent-inbox line removed (verifier b136, log 18737): the b72 note line already holds the same typed response contract
+- 2026-11-19 f-owner: lens recheck 2026-11-19 (exp-verifier-lenses-fresh, log 21267): child-told-final-message-is-return-value (technique) moved here from keep-loaded-context-small, scoped as the text route for schema-less children that the tintinweb line files as the case to avoid; statement unchanged

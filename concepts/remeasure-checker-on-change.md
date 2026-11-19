@@ -2,7 +2,7 @@
 name: Re-measure a checker whenever what it was measured on changes
 aliases: [checker revalidation, judge drift]
 kind: principle
-parent: null
+parent: measure-checker-on-a-panel
 theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
@@ -18,3 +18,4 @@ A checker's measured error holds only for the model, prompt, transport and input
 
 ## History
 - 2026-11-19 b168: created by the promotion pass (theme gap: checker remeasurement cadence) from findings and techniques already in the store
+- 2026-11-19 f-owner: owner ruling 2026-11-19; verifier b168 (log 22466): stays an idea; parent set to measure-checker-on-a-panel (it adds when a measured checker is re-measured); anchors-separate-judge-drift made its child; statement unchanged
