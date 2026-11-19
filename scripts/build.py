@@ -170,7 +170,9 @@ for _f in _g.glob(P('consumption', 'projects', '*', 'features', '*.md')):
 _projs = sorted({p for s in _cites.values() for p in s})
 _evof = collections.defaultdict(list)
 for _s, _d in V.items():
-    for _a in _d.fm.get('attached_to') or []: _evof[_a.get('to')].append(_d)
+    for _a in _d.fm.get('attached_to') or []:
+        _t = V.get(_a.get('to'))  # a finding on a technique counts under the technique's idea
+        for _to in ([x.get('to') for x in _t.fm.get('attached_to') or []] if _t is not None else [_a.get('to')]): _evof[_to].append(_d)
 def _hub_row(h):
     ids = [i for i, c in C.items() if primary_hub(c) == h]
     ev = {id(d): d for i in ids for d in _evof[i]}.values()

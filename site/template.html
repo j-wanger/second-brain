@@ -237,7 +237,7 @@ const radius = n => n.type === 'hub' ? 9 : n.type === 'project' ? 10 : n.type ==
 function hubOf(n) {
   if (n.type === 'hub') return n.id.slice(4);
   if (n.type === 'idea') return n.hub;
-  if (n.attachedTo && n.attachedTo.length) { const t = nodeById.get('c:' + n.attachedTo[0].to); return t && t.hub; }
+  if (n.attachedTo && n.attachedTo.length) { let t = nodeById.get('c:' + n.attachedTo[0].to); if (t && t.type === 'technique' && t.attachedTo && t.attachedTo.length) t = nodeById.get('c:' + t.attachedTo[0].to); return t && t.hub; }
   return null;
 }
 function color(n) {

@@ -79,7 +79,10 @@ for s, d in V.items():
     at = fm.get('attached_to') or []
     if not at: err(f, 'attached_to is empty')
     for a in at:
-        if a.get('to') not in live: err(f, f'attached to "{a.get("to")}" which is not a live concept')
+        tgt = V.get(a.get('to'))
+        if tgt is not None and tgt.live and tgt.fm.get('kind') == 'technique':  # a finding may limit or support one technique (owner, b157)
+            if fm.get('kind') != 'finding' or a.get('as') not in ('evidence+', 'evidence-'): err(f, f'only a finding, as evidence+ or evidence-, may attach to the technique "{a.get("to")}"')
+        elif a.get('to') not in live: err(f, f'attached to "{a.get("to")}" which is not a live concept')
         if a.get('as') not in ATTACH_AS: err(f, f'attached as "{a.get("as")}" not in {sorted(ATTACH_AS)}')
     if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
     if d.body_words > 150 and 'cap_exempt' in d.fm: W.append(f'{f}: over cap ({d.body_words}/150), exempt: {d.fm["cap_exempt"]}')

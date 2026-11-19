@@ -20,3 +20,4 @@ Real credentials stay out of the sandbox: each secret there is a fake stand-in; 
 - 2026-11-16 b22: Sources line from OpenShell
 - 2026-11-16 b24: gained a Sources line from coop
 - 2026-11-17 b114: Sources line from the sandbox-runtime repo study
+- 2026-11-18 f-b157: limited by finding substitution-only-on-port-443 (only HTTPS on port 443 intercepted)
