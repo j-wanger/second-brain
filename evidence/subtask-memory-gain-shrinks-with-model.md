@@ -4,6 +4,7 @@ kind: finding
 attached_to:
   - {to: retrieve-by-current-step, as: evidence+}
   - {to: ablation-ladder, as: evidence+}
+  - {to: memory-must-beat-raw-history, as: mixed}
 ---
 On SWE-bench Verified, subtask-keyed memory raised average Pass@1 across four backbones from 51.4 to 56.0; per backbone +5.6, +6.8, +3.9 and +2.3, shrinking as the model got stronger.
 
@@ -12,3 +13,4 @@ On SWE-bench Verified, subtask-keyed memory raised average Pass@1 across four ba
 
 ## History
 - 2026-11-16 b58: created from the subtask-level memory paper (arXiv 2602.21611)
+- 2026-11-19 b168: attached to memory-must-beat-raw-history as mixed (promotion pass): cross-task memory, where raw history cannot be sent, beat no memory, but less as the model got stronger

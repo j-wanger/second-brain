@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 312 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 322 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -41,8 +41,10 @@
 - guard-the-boundary-out-of-reach
   - guard-fails-closed
   - judgment-only-narrows-the-guard
+- isolation-layer-matches-threat
 - least-privilege-covers-use
 - limits-outside-the-agent
+- permission-rules-match-the-harm
 - promote-actions-the-harness-must-see
 - restraint-needs-a-missing-permission
 - working-time-limit-needs-clock-limit
@@ -82,6 +84,7 @@
 ## ground-truth-unknown
 - evaluate-memory-over-time
 - label-independent-of-compared-systems
+- measure-labeller-agreement
 - pin-live-answers-in-time
 - planted-ground-truth
 
@@ -97,6 +100,7 @@
   - agent-search-over-memory-backend
   - reading-is-a-stage
   - retrieve-by-current-step
+- memory-must-beat-raw-history
 - memory-store-outlives-the-harness
 - memory-timing-schedule
 - share-memory-as-widely-as-users-expect
@@ -127,6 +131,7 @@
 - pass-rate-hides-code-efficiency
 - passing-code-still-erodes
 - penalise-each-defect-once
+- plan-benchmark-retirement
 - preregister-runs-keep-failures
 - pretraining-familiarity-need-not-help
 - report-repeat-success
@@ -214,6 +219,7 @@
 - search-on-denser-proxy
 - select-changes-with-the-deployed-agent
 - size-search-budget-in-proposals
+- stage-harness-change-live
 - state-task-rules-in-the-seed
 - steer-stalls-with-questions
 - write-tools-during-the-task
@@ -265,6 +271,7 @@
 - approval-counts-as-oversight-only-when-tested
 - approximate-toward-the-cheap-error
 - bind-check-to-hash
+- checker-kind-follows-the-spec-form
 - generated-test-oracles-fail-last
 - graded-verdicts-when-judge-is-reward
 - grader-surfaces-uncertainty
@@ -293,6 +300,7 @@
 - plans-open-top-down
 - plant-a-fault-to-run-the-recovery-path
 - quote-bound-judgment
+- remeasure-checker-on-change
 - rerun-one-checker-and-merge
 - review-checks-correctness-not-need
 - review-only-the-anomalies
@@ -303,6 +311,7 @@
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more
+- vary-what-should-not-matter-to-a-judge
 
 ## untrusted-input-steers-the-agent
 - content-keeps-its-trust-tier
@@ -331,6 +340,7 @@
 - provision-sandbox-on-demand
 - seed-the-loop-with-a-draft
 - send-pre-turn-questions-at-arrival
+- size-the-step-cap
 - small-model-for-narrow-helpers
 - spend-before-the-run
 - subset-stratified-by-past-outcome

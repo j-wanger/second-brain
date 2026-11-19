@@ -14,6 +14,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - behaviour-coverage-against-intent
 - bind-check-to-hash
 - check-properties-over-the-trace
+- checker-kind-follows-the-spec-form
 - checker-sees-intent-not-code
 - completeness-query-before-work
 - flaky-results-mislead-agents
@@ -37,6 +38,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - quote-bound-judgment
 - records-out-of-the-agents-reach
 - refine-to-green-overfits
+- remeasure-checker-on-change
 - rerun-one-checker-and-merge
 - review-checks-correctness-not-need
 - review-only-the-anomalies
@@ -48,6 +50,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - show-machine-fix-to-who-acts
 - small-diffs-for-review
 - union-of-checkers-catches-more
+- vary-what-should-not-matter-to-a-judge
 
 ## Also relevant
 - batch-judgments-by-shared-evidence

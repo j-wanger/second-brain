@@ -11,6 +11,7 @@ When an agent draws on stored memory, it misses the relevant item, gets it at th
 - durable-writes-run-by-the-harness
 - hybrid-retrieval
 - memory-index-retrieve-read
+- memory-must-beat-raw-history
 - memory-store-outlives-the-harness
 - memory-timing-schedule
 - reading-is-a-stage

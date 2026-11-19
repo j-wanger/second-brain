@@ -3,6 +3,7 @@ name: Model annotators agreed with each other far more than with the human coder
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: measure-labeller-agreement, as: evidence+}
 ---
 Model annotators from different families agreed with each other at kappa 0.76-0.89, while subject-area agreement with the human coder was only 43-50%; cross-model agreement did not show a match to human intent.
 
@@ -13,3 +14,4 @@ Model annotators from different families agreed with each other at kappa 0.76-0.
 ## History
 - 2026-11-16 b61: created from the AGENTS.md census (arXiv 2610.31715)
 - 2026-11-18 b150: Sources line from the agent-file census companion site; statement unchanged
+- 2026-11-19 b168: attached to measure-labeller-agreement as evidence+ (promotion pass): annotators agreeing with each other did not show a match to the human coder, so agreement is read against people

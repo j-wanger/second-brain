@@ -29,6 +29,7 @@ When an agent searches over its own harness, prompts or code, it finds little re
 - search-on-denser-proxy
 - select-changes-with-the-deployed-agent
 - size-search-budget-in-proposals
+- stage-harness-change-live
 - state-task-rules-in-the-seed
 - steer-stalls-with-questions
 - write-tools-during-the-task

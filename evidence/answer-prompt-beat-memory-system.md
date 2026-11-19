@@ -3,6 +3,7 @@ name: The memory system's answer prompt, not its memory, explained its score
 kind: finding
 attached_to:
   - {to: ablation-ladder, as: evidence+}
+  - {to: memory-must-beat-raw-history, as: evidence+}
 ---
 Given the whole conversation and a memory system's chain-of-thought answer prompt, gpt-4.1-mini scored 92.62%, higher than the memory system itself.
 
@@ -13,3 +14,4 @@ Given the whole conversation and a memory system's chain-of-thought answer promp
 ## History
 - 2026-11-16 b20: created from the LoCoMo audit post
 - 2026-11-17 b121: Sources line from the locomo-audit repo study
+- 2026-11-19 b168: attached to memory-must-beat-raw-history as evidence+ (promotion pass): the whole conversation with the system's answer prompt scored above the memory system

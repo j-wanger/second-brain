@@ -3,6 +3,7 @@ name: At the turn limit, the runner asks once to wrap up, then aborts
 kind: technique
 attached_to:
   - {to: limits-outside-the-agent, as: technique}
+  - {to: size-the-step-cap, as: technique}
 ---
 The runner, not the agent, holds the turn limit: at the limit it sends one "wrap up immediately" message, then hard-aborts the run after a fixed number of grace turns.
 
@@ -19,3 +20,4 @@ The runner, not the agent, holds the turn limit: at the limit it sends one "wrap
 - 2026-11-17 f-b111: aisa-group compaction Sources line removed (verifier b111, log 15782): it disables tools at the last step and never aborts after grace turns, so it shares only the topic; moved to limits-outside-the-agent as an Implementations line; statement unchanged
 - 2026-11-18 b160: Sources line from the pi-subagents repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21259): sources/repos/tintinweb__pi-subagents.md line removed: notes/items/gh-tintinweb-pi-subagents.md already cites the same runner; a second study of one repository is not a second source; statement unchanged
+- 2026-11-19 b168: attached to size-the-step-cap as technique (promotion pass): the at-cap output; kept on limits-outside-the-agent, since the runner holds the limit

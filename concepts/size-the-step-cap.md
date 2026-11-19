@@ -1,0 +1,21 @@
+---
+name: Size an agent's step cap from what successful runs need
+aliases: [max turns, step limit choice]
+kind: principle
+parent: null
+theme: harness-engineering
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+relations:
+  - {to: limits-outside-the-agent, type: overlaps, why: "shared: a cap on how long an agent runs; differs: that one says who holds the cap, this one where to set it"}
+  - {to: cost-beside-accuracy, type: supports, why: "past the step count successes need, a higher cap mostly buys cost"}
+---
+Set an agent's step cap from the step counts its successful runs of the task need, not a default: a cap below that need decides the result, while one far above it mostly adds cost.
+
+## Implementations
+- notes/items/arxiv-org-abs-2610-35767.md: published diagnosis agents left cases unanswered at a fixed step cap
+- sources/repos/sjarmak__codeprobe.md: a 50-turn cap collapsed reward on long coding tasks that needed far more turns; raising it recovered most of the loss
+- sources/repos/OpenAgentEval__SWE-ABS.md: under a step budget, solves plateaued at a model-specific step count, so the limit mostly set cost
+
+## History
+- 2026-11-19 b168: created by the promotion pass (theme gap: step/turn cap choice and output at the cap); the proposed second clause, answering at the cap, has no measured gain, so it stays in techniques and a bound, not the statement

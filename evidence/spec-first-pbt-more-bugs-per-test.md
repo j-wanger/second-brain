@@ -3,6 +3,7 @@ name: Spec-first property tests found more bugs per test
 kind: finding
 attached_to:
   - {to: checker-sees-intent-not-code, as: evidence+}
+  - {to: checker-kind-follows-the-spec-form, as: evidence+}
 ---
 On 25 applications, spec-driven property testing wrote 2.4x fewer property tests than code-driven and found 2.7x as many bugs per test.
 
@@ -11,3 +12,4 @@ On 25 applications, spec-driven property testing wrote 2.4x fewer property tests
 
 ## History
 - 2026-11-16 b57: created from Spec-Driven PBT
+- 2026-11-19 b168: attached to checker-kind-follows-the-spec-form as evidence+ (promotion pass): property tests from the spec found more bugs per test

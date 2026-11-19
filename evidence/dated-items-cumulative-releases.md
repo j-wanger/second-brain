@@ -3,6 +3,7 @@ name: Date every benchmark item and keep cumulative named releases
 kind: technique
 attached_to:
   - {to: benchmark-contamination, as: technique}
+  - {to: plan-benchmark-retirement, as: technique}
 ---
 Give every item a release date and freeze the set as cumulative named releases; score each model on items dated after its training cutoff beside the full set, and compare results only within one release.
 
@@ -17,3 +18,4 @@ Give every item a release date and freeze the set as cumulative named releases; 
 - 2026-11-17 b121: Sources line from the mutant-generation study repo
 - 2026-11-18 b139: Sources line from the SWT-Bench repo study
 - 2026-11-18 f-b139: verifier b139 (log 19064): SWT-Bench Sources line removed; a one-off subset balanced across a cutoff has no dated releases, now an Implementations line on benchmark-contamination
+- 2026-11-19 b168: attached to plan-benchmark-retirement as technique (promotion pass): how a set is refreshed while results stay comparable; also a contamination control

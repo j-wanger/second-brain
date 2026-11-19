@@ -3,6 +3,7 @@ name: Retrieved memory trades accuracy for cost
 kind: finding
 attached_to:
   - {to: keep-loaded-context-small, as: evidence-}
+  - {to: memory-must-beat-raw-history, as: evidence+}
 aliases: [memory vs full context]
 ---
 When history fits in the window, sending all of it is usually more accurate than retrieval memory, except for pinpoint lookups where retrieval can win. Memory's main gain is cost and latency.
@@ -31,3 +32,4 @@ When history fits in the window, sending all of it is usually more accurate than
 - 2026-11-17 b72: Sources line from NP-Bench
 - 2026-11-17 b81: Sources line from the MemoryAgentBench repo; statement unchanged
 - 2026-11-17 b116: Sources line from the Basic Memory repo note; statement unchanged
+- 2026-11-19 b168: attached to memory-must-beat-raw-history as evidence+ (promotion pass): while history fits, full context wins on accuracy and memory's gain is cost; kept on keep-loaded-context-small

@@ -23,9 +23,11 @@ When a limit on what an agent may do (publish, spend, withdraw its own work, han
 - govern-agent-config-like-ci
 - guard-fails-closed
 - guard-the-boundary-out-of-reach
+- isolation-layer-matches-threat
 - judgment-only-narrows-the-guard
 - least-privilege-covers-use
 - limits-outside-the-agent
+- permission-rules-match-the-harm
 - promote-actions-the-harness-must-see
 - restraint-needs-a-missing-permission
 - working-time-limit-needs-clock-limit

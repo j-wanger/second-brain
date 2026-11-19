@@ -5,6 +5,7 @@ kind: finding
 attached_to:
   - {to: enforce-advice-at-action-points, as: evidence+}
   - {to: grade-by-world-evidence, as: evidence+}
+  - {to: checker-kind-follows-the-spec-form, as: evidence-}
 ---
 Naming a technique in the prompt did not beat the default. In 135 of 160 differential-testing runs no agent built two independent implementations; 159 of 160 TLA+ runs wrote a model, none changed code; proofs were vacuous.
 
@@ -15,3 +16,4 @@ Naming a technique in the prompt did not beat the default. In 135 of 160 differe
 ## History
 - 2026-11-16 b4: created from Dan Luu's agentic testing post
 - 2026-11-16 b26: conflict with pbt-prompt-doubled-bug-recall listed; statement unchanged
+- 2026-11-19 b168: attached to checker-kind-follows-the-spec-form as evidence- (promotion pass): agents asked for a checker kind copied its form, so naming the kind does not build the check

@@ -34,6 +34,7 @@ When a single reported score is taken at face value, it overstates the system (l
 - pass-rate-hides-code-efficiency
 - passing-code-still-erodes
 - penalise-each-defect-once
+- plan-benchmark-retirement
 - preregister-runs-keep-failures
 - pretraining-familiarity-need-not-help
 - report-repeat-success
