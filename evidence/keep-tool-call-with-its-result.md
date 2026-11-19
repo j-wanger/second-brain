@@ -2,7 +2,7 @@
 name: Never start the kept tail on a tool result
 kind: technique
 attached_to:
-  - {to: model-history-changed-only-where-content-enters, as: technique}
+  - {to: keep-loaded-context-small, as: technique}
 ---
 When compaction chooses where the kept recent messages start, never start on a tool message, so an assistant tool call is never separated from its tool result.
 
@@ -24,3 +24,4 @@ When compaction chooses where the kept recent messages start, never start on a t
 - 2026-11-18 b150: Sources line from the Pydantic AI repo study; statement unchanged
 - 2026-11-18 b156: Sources line from the Prospero repo study
 - 2026-11-19 b169: moved from keep-loaded-context-small to model-history-changed-only-where-content-enters (consolidation): the proposed idea keep-edited-history-a-valid-transcript failed admission part 2 (a narrower rule on how history the model saw may be changed, all unmeasured): technique on that idea, keeping a necessary history edit a valid record
+- 2026-11-19 f-b169: verifier b169 (log 22572): restored to keep-loaded-context-small (technique) beside the other compaction-tail items: a compaction cut-point rule; model-history-changed-only-where-content-enters forbids trimming seen history rather than describing how

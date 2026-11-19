@@ -10,6 +10,7 @@ hubs:
 relations:
   - {to: stable-prefix-for-cache, type: overlaps, why: "shared: earlier messages are not edited in place; differs: that one keeps the prefix stable for the cache, this one keeps the agent's record of what happened true"}
   - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: incoming text is handled by where it came from; differs: this one says to clean incoming text once at entry and never edit the model's own words"}
+  - {to: reduce-bulky-input-before-the-model-reads-it, type: overlaps, why: "shared: shrinking content where it enters context"}
 ---
 Clean or shrink content where it enters the agent's state, never afterwards: do not trim, dedupe or re-render history the model saw, or edit what it wrote, to save cost. A record that must degrade is logged, not silently changed.
 
@@ -33,3 +34,4 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 f-b146: sources/repos/openai__openai-agents-python.md line removed (verifier b146, log 19664): the SDK's hooks exist to filter and reorder history the model saw, so 'payload edits never persist' is not an instance; marking it the case to avoid would put the body over its cap; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
+- 2026-11-19 f-b169: verifier b169 (log 22530): overlaps relation added to reduce-bulky-input-before-the-model-reads-it; statement unchanged

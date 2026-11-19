@@ -2,7 +2,7 @@
 name: Offload a large tool result to a file, keeping a preview
 kind: technique
 attached_to:
-  - {to: tool-interface-is-context, as: technique}
+  - {to: reduce-bulky-input-before-the-model-reads-it, as: technique}
 ---
 Write tool results over a size threshold, such as 20,000 tokens, and human messages over 50,000, to files, and replace them in context with a path plus a size or head-and-tail preview.
 
@@ -41,3 +41,4 @@ Write tool results over a size threshold, such as 20,000 tokens, and human messa
 - 2026-11-18 b156: Sources line from the Prospero repo study
 - 2026-11-18 f-b137: langchain-ai__deepagents line removed (verifier b137, log 18739): the deepagents note line already cites the same filesystem.py eviction
 - 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): per-call tool output behind a file pointer
+- 2026-11-19 f-b169: verifier b169 (log 22797): moved from tool-interface-is-context to reduce-bulky-input-before-the-model-reads-it (technique): middleware reducing any large result before the model reads it

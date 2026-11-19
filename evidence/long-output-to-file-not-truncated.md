@@ -2,7 +2,7 @@
 name: Write long tool output to a file instead of truncating it
 kind: technique
 attached_to:
-  - {to: tool-interface-is-context, as: technique}
+  - {to: reduce-bulky-input-before-the-model-reads-it, as: technique}
 ---
 Send long shell and tool-server results to a file rather than truncating them; the agent runs tail on it, then reads more as needed.
 
@@ -12,3 +12,4 @@ Send long shell and tool-server results to a file rather than truncating them; t
 ## History
 - 2026-11-16 b59: created from Cursor's dynamic context discovery post
 - 2026-11-19 b169: moved from keep-loaded-context-small to tool-interface-is-context (consolidation): per-call tool output written to a file
+- 2026-11-19 f-b169: verifier b169 (log 22793): moved from tool-interface-is-context to reduce-bulky-input-before-the-model-reads-it (technique): a harness policy over all long tool output, keeping the original retrievable
