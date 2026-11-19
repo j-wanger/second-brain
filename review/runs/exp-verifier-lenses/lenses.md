@@ -1,0 +1,5 @@
+## Two extra checks (apply to every log line, in addition to VERIFY.md)
+
+**Scope lens.** For every evidence statement the batch created or changed, list the qualifiers the source places on the result: number of seeds or runs, which models, which tasks or benchmark, under what condition or prompt ("when asked", "on Python tasks"), sample size, and whether it was measured or inferred. Check each qualifier against the statement: a qualifier the source states and the statement drops, so that the statement claims more than the source, makes the line wrong with failure "support". Quote the source qualifier.
+
+**Attachment and duplicate lens.** For every attach or new line: (1) run `./sb find "<the item's statement>"` and read the top idea hits; if another idea's statement fits the item's claim more exactly than the one it was attached to, the line is wrong with failure "use", naming that idea; (2) read the top evidence hits; if an existing evidence item states the same result or technique and is not the item itself, the line is wrong with failure "retrieval", naming it, whether or not it was in the extraction candidates.
