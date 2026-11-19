@@ -167,12 +167,29 @@ import themes_pack as _tp, collections, glob
 _live_items = {k for k, d in C.items() if d.live} | {k for k, d in V.items() if d.live}
 for _f in sorted(glob.glob(P('themes', '*.md'))):
     _d = Doc(_f); _t = _d.slug
-    if _t not in _tp.THEMES: err(_f, f'theme "{_t}" is not in scripts/themes_pack.py THEMES'); continue
+    _ismap = _t == 'map'  # themes/map.md: the page above the seven (THEMES.md v3)
+    if not _ismap and _t not in _tp.THEMES: err(_f, f'theme "{_t}" is not in scripts/themes_pack.py THEMES'); continue
     if _d.fm.get('status') not in ('proposed', 'agreed'): err(_f, 'status must be proposed or agreed')
     _summary = _d.text.split('\n---\n', 1)[-1].strip().split('\n## ')[0].strip()
     if len(_summary.split()) > 80: err(_f, f'summary {len(_summary.split())} words (cap 80)')
-    for _sec in ('Strategy', 'Tensions and open questions', 'Where our projects stand', 'History'):
-        if f'\n## {_sec}' not in _d.text: err(_f, f'missing section "## {_sec}"')
+    _secw = {}
+    for _s2 in ('\n' + _d.text.split('\n---\n', 1)[-1]).split('\n## ')[1:]:
+        _h, _, _r = _s2.partition('\n'); _secw[_h.strip()] = len(_r.split())
+    _v3 = '## What to try next' in _d.text  # v3 format (THEMES.md, 2026-11-19); v2 files keep the old checks until rewritten
+    _need = ('History',) if _ismap else (('Strategy', 'Where being wrong costs most', 'What to try next', 'Tensions and open questions', 'Where our projects stand', 'History') if _v3 else ('Strategy', 'Tensions and open questions', 'Where our projects stand', 'History'))
+    for _sec in _need:
+        if _sec not in _secw: err(_f, f'missing section "## {_sec}"')
+    if _ismap and len(_d.text.split('\n## History')[0].split('\n---\n', 1)[-1].split()) > 900: err(_f, 'map over 900 words')
+    if _v3:
+        for _sec, _lo, _hi in (('Strategy', 700, 1200), ('Where being wrong costs most', 100, 250), ('What to try next', 100, 250), ('Tensions and open questions', 0, 350), ('Where our projects stand', 0, 300)):
+            if _sec in _secw and not (_lo <= _secw[_sec] <= _hi * 1.05): err(_f, f'section "{_sec}" is {_secw[_sec]} words ({_lo}-{_hi})')
+    if _v3 or _ismap:
+        _m = re.search(r'\b\d+\s+(findings?|for|against|mixed)\b', _d.text.split('\n## History')[0])
+        if _m: err(_f, f'finding count in the reading ("{_m.group(0)}"): link the evidence instead (THEMES.md v3)')
+    if _ismap:
+        _cites = set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _d.text))
+        for _c in sorted(_cites - _live_items): err(_f, f'[[{_c}]] is not a live idea or evidence item')
+        continue
     _cites = set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _d.text))
     for _c in sorted(_cites - _live_items): err(_f, f'[[{_c}]] is not a live idea or evidence item')
     for _s, _c in C.items():
