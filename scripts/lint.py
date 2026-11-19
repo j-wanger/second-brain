@@ -188,6 +188,11 @@ for _f in sorted(glob.glob(P('themes', '*.md'))):
 for _s, _c in C.items():  # every live idea names one theme (owner decision 2026-11-18)
     if _c.live and _tp.theme_of(_c) not in _tp.THEMES: err(_c.path, f'theme "{_tp.theme_of(_c)}" must be one of {sorted(_tp.THEMES)} (see review/themes/theme-definitions.md)')
 
+# --- integrity (scripts/integrity.py): warnings only until each check's precision is measured
+import integrity as _ig
+for _r, _i, _e, _x in _ig.check(C, V):
+    if _r in ('I1', 'I3'): warn(f'concepts/{_i}.md' if _r == 'I3' else f'evidence/{_e}.md', f'{_r} {_i}: {_x}')
+
 # --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
 AG = agreed()
 for s, a in AG.items():
