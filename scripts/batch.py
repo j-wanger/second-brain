@@ -95,13 +95,22 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
             hf = P('hubs', k[4:] + '.md'); ht = open(hf).read()
             if 'status: proposed' in ht:
                 open(hf, 'w').write(ht.replace('status: proposed', 'status: agreed', 1).rstrip('\n') + '\n- 2026-11-16 p: signed off in the Atlas\n'); hubs_signed.append(k)
+    themes_signed = []
+    for tf in glob.glob(P('themes', '*.md')):  # a theme is agreed only while its text is the one the owner signed
+        tt = open(tf).read(); body = tt.split('\n---\n', 1)[-1].split('\n## History')[0].strip()
+        a = ag.get('theme:' + os.path.basename(tf)[:-3]) or {}
+        want = 'agreed' if a.get('state') == 'agreed' and a.get('statement') == body else 'proposed'
+        if f'status: {want}' not in tt:
+            other = 'proposed' if want == 'agreed' else 'agreed'
+            open(tf, 'w').write(tt.replace(f'status: {other}', f'status: {want}', 1).rstrip('\n') + f'\n- 2026-11-18 p: {"signed off in the Atlas" if want == "agreed" else "text changed since sign-off; back to proposed"}\n')
+            themes_signed.append((os.path.basename(tf)[:-3], want))
     sb('index'); lint = sb('lint')
-    sh('git', 'add', '--', 'consumption/agreed.json', 'review/proposal-decisions.json', *STORE)
+    sh('git', 'add', '--', 'consumption/agreed.json', 'themes', 'review/proposal-decisions.json', *STORE)
     h = 'nothing to commit'
     if sh('git', 'diff', '--cached', '--quiet', check=False).returncode:
         sh('git', 'commit', '-q', '-m', f'p: sign-offs pulled ({sum(1 for a in ag.values() if a["state"] == "agreed")} agreed); proposals applied: {", ".join(applied) or "none"}' + TRAILER)
         h = sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
-    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'commit': h, 'lint': errs(lint)}))
+    print(json.dumps({'ok': lint.returncode == 0, 'agreed': sum(1 for a in ag.values() if a['state'] == 'agreed'), 'applied': applied, 'hubs_signed': hubs_signed, 'themes': themes_signed, 'commit': h, 'lint': errs(lint)}))
     sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wrong if either says wrong (audit: one run catches ~7/10)
     runs = [[json.loads(l) for l in open(P('review', f'verify-{B}.{k}.jsonl')) if l.strip()] for k in (1, 2) if os.path.exists(P('review', f'verify-{B}.{k}.jsonl'))]

@@ -162,6 +162,29 @@ for r, n, b, c, dt in _rules.check(L, {k: d for k, d in V.items() if d.live}, on
     if r == 'R4' or bn is None or bn < _rules.RULES_FROM: (warn if r == 'R4' and bn and bn >= _rules.RULES_FROM else (lambda *a: None))(f'log.jsonl:{n}' if n else str(c), f'{r} {c}: {dt}')
     else: err(f'log.jsonl:{n}' if n else f'evidence/{c}.md', f'{r} {c}: {dt}')
 
+# --- themes (THEMES.md): the top layer; each condenses hubs into one reading
+import themes_pack as _tp, collections, glob
+_live_items = {k for k, d in C.items() if d.live} | {k for k, d in V.items() if d.live}
+for _f in sorted(glob.glob(P('themes', '*.md'))):
+    _d = Doc(_f); _t = _d.slug
+    if _t not in _tp.THEMES: err(_f, f'theme "{_t}" is not in scripts/themes_pack.py THEMES'); continue
+    if sorted(_d.fm.get('hubs') or []) != sorted(_tp.THEMES[_t][1]): err(_f, f'hubs must be exactly {_tp.THEMES[_t][1]}')
+    if _d.fm.get('status') not in ('proposed', 'agreed'): err(_f, 'status must be proposed or agreed')
+    _summary = _d.text.split('\n---\n', 1)[-1].strip().split('\n## ')[0].strip()
+    if len(_summary.split()) > 80: err(_f, f'summary {len(_summary.split())} words (cap 80)')
+    for _sec in ('Strategy', 'Tensions and open questions', 'Where our projects stand', 'History'):
+        if f'\n## {_sec}' not in _d.text: err(_f, f'missing section "## {_sec}"')
+    _cites = set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _d.text))
+    for _c in sorted(_cites - _live_items): err(_f, f'[[{_c}]] is not a live idea or evidence item')
+    for _s, _c in C.items():
+        if _c.live and AG.get(_s, {}).get('state') == 'agreed' and primary_hub(_c) in _tp.THEMES[_t][1] and _s not in _cites:
+            err(_f, f'signed idea {_s} (hub {primary_hub(_c)}) is not cited')
+    _brain = _d.text.split('\n## Where our projects stand')[0]
+    if re.search(PROJECT_WORDS, _brain): err(_f, f'project or person name outside "Where our projects stand": "{re.search(PROJECT_WORDS, _brain).group(0)}"')
+_hub_themes = collections.Counter(h for _, hs in _tp.THEMES.values() for h in hs)
+for _h in H:
+    if _hub_themes[_h] != 1: err(f'hubs/{_h}.md', f'hub is in {_hub_themes[_h]} themes (needs exactly 1, scripts/themes_pack.py)')
+
 # --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
 AG = agreed()
 for s, a in AG.items():

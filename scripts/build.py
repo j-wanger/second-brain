@@ -179,6 +179,46 @@ def _hub_row(h):
     return {'hub': h, 'ideas': len(ids), 'signed': sum(1 for i in ids if AG.get(i, {}).get('state') == 'agreed'),
             'evidence': len(ev), 'own': sum(1 for d in ev if any('sources/runs/' in x for x in d.sources())),
             'cited': {p: sum(1 for i in ids if p in _cites[i]) for p in _projs}}
+# themes (THEMES.md): the top layer, each a long reading over several hubs; the Atlas opens on them
+import html as _html, themes_pack as _tp
+def _md(t):
+    def inline(s):
+        s = _html.escape(s, quote=False)
+        s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+        s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
+        def lk(m):
+            k = m.group(1); d = C.get(k) or V.get(k)
+            nm = (d.fm.get('name') if d else None) or k; st = d.statement if d else ''
+            signed = ' signed' if AG.get(k, {}).get('state') == 'agreed' else ''
+            return f'<a class="cite{signed}" href="#" data-go="c:{k}" title="{_html.escape(nm + ": " + st)}">{_html.escape(nm)}</a>'
+        return re.sub(r'\[\[([a-z0-9-]+)\]\]', lk, s)
+    out, para, lst = [], [], []
+    def flush():
+        if para: out.append('<p>' + inline(' '.join(para)) + '</p>'); para.clear()
+        if lst: out.append('<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in lst) + '</ul>'); lst.clear()
+    for line in t.split('\n'):
+        if line.startswith('#'):
+            flush(); n = len(line) - len(line.lstrip('#')); out.append(f'<h{n + 1}>{inline(line.lstrip("#").strip())}</h{n + 1}>')
+        elif re.match(r'\s*[-*] ', line): (para and flush()); lst.append(re.sub(r'^\s*[-*] ', '', line))
+        elif not line.strip(): flush()
+        elif lst and line.startswith('  '): lst[-1] += ' ' + line.strip()
+        else: (lst and flush()); para.append(line.strip())
+    flush(); return '\n'.join(out)
+_themes = []
+for _t, (_name, _hs) in _tp.THEMES.items():
+    _f = P('themes', _t + '.md')
+    if not os.path.exists(_f): continue
+    _d = Doc(_f); _body = _d.text.split('\n---\n', 1)[-1]
+    _summary = _body.strip().split('\n## ')[0].strip(); _main = _body.split('\n## History')[0]
+    _rest = _main.strip()[len(_summary):]
+    _ids = [i for i, c in C.items() if primary_hub(c) in _hs]
+    _themes.append({'slug': _t, 'sk': 'theme:' + _t, 'name': _d.fm.get('name') or _name, 'hubs': _hs, 'status': _d.fm.get('status'),
+                    'summary': _summary, 'html': _md(_rest), 'statement': _main.strip(),
+                    'ideas': len(_ids), 'signed': sum(1 for i in _ids if AG.get(i, {}).get('state') == 'agreed'),
+                    'cites': len(set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _main))),
+                    'words': len(re.sub(r'\[\[[^\]]+\]\]', 'x', _rest).split()),
+                    'history': [l[2:] for l in _d.lines('History')]})
+data['themes'] = _themes
 data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)
 json.dump(data, open(P('site/graph.json'), 'w'))
