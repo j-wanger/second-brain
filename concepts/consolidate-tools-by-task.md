@@ -55,3 +55,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-18 f-b146: openai__openai-agents-python line removed (verifier b146, log 19659): namespace size is about how many deferred schemas a tool search loads, not tools shaped to tasks; moved to small-always-loaded-layer, since defer-tool-definitions-to-search is at its counted-body cap
 - 2026-11-18 b152: curated-tool-surface-raised-verdicts (evidence+) and below-hot-set-tool-cuts-hurt (evidence-) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-18 f-old: persistent-human-tool-test (technique) attached from the grep-vs-embeddings note (verifier b5, missed); statement unchanged

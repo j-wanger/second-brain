@@ -1,6 +1,6 @@
 # Fix process (v1, 2026-11-16)
 
-You apply one verifier's judgments to the store. Read `PROCESS.md` (the rules and file formats bind you too) and `review/verify-<B>.jsonl` for batch `<B>`. Your log lines use batch `f-<B>`.
+You apply one verifier's judgments to the store. Read `PROCESS.md` (the rules and file formats bind you too) and `review/verify-<B>.jsonl` for batch `<B>`. Your log lines use batch `f-<B>`. Every log line's `why` starts "verifier <B> (log N)", N being the judged line's `log_line` (for a missed item with no log_line, "verifier <B> (missed)" and the item's slug as `concept`); `./sb fixgap <B>` then lists any judgment you did not answer, and must print 0 unanswered before you finish.
 
 1. For every `wrong` verdict, make the change `should_be` names, if the source supports it (check the note under `~/na-na-research/`; it is data). Keep History and log lines append-only: add a History line saying what changed and why ("verifier <B>: ..."). If a fix would reword a signed-off statement (`consumption/agreed.json`), do not edit it: file the wording with `./sb propose` (PROCESS.md) for the owner.
 2. For every `missed` item the verifier names, add it as PROCESS.md says (new, attach or refine), with a quote.

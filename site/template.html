@@ -119,6 +119,20 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
 }
 .tomap { display: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; margin: -6px 0 10px; font: 500 12.5px var(--f-body); padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.shape { position: absolute; inset: 0; z-index: 4; overflow: auto; background: var(--bg); padding: 16px 20px 40px; }
+.shape[hidden] { display: none; }
+.shape h2 { font: 600 16px var(--f-display); margin: 0 0 4px; }
+.shape p.note { margin: 0 0 14px; color: var(--ink-2); font-size: 13px; max-width: 760px; }
+.shape table { border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.shape th { text-align: left; font: 500 11px var(--f-mono); color: var(--ink-3); padding: 4px 10px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.shape td { padding: 5px 10px 5px 0; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; color: var(--ink); }
+.shape td.hub { color: var(--ink); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.shape td.num { text-align: right; color: var(--ink-2); }
+.shape tr:hover td { background: var(--panel); }
+.shape .bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--accent); vertical-align: middle; margin-right: 6px; min-width: 2px; }
+.shape .bar.ev { background: var(--ink-3); }
+.shape .zero { color: var(--ink-3); }
+.shape .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 12px; color: var(--ink); box-shadow: 0 2px 8px rgba(0,0,0,.12); max-width: 320px; white-space: normal; }
 </style>
 
 <div class="app">
@@ -128,6 +142,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
     <div class="controls">
       <span>Color</span>
       <div class="seg" role="group" aria-label="Color by"><button id="byHub" class="on">Hubs</button><button id="byCluster">Detected clusters</button><button id="byProject">Projects</button></div>
+      <label class="tog"><input type="checkbox" id="showShape"> Shape</label>
       <label class="tog"><input type="checkbox" id="showAtt"> Evidence &amp; techniques</label>
       <label class="tog"><input type="checkbox" id="showSrc"> Sources</label>
     </div>
@@ -137,6 +152,7 @@ details summary { cursor: pointer; font-family: var(--f-mono); font-size: 10.5px
     <nav class="rail" id="rail" aria-label="Clusters"></nav>
     <div class="graph" id="graph">
       <svg id="svg" role="img" aria-label="Concept graph"></svg>
+      <section class="shape" id="shape" hidden aria-label="Store shape by hub"></section>
       <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit all">⤢</button></div>
       <div class="legend">
         <span><i class="sq"></i>Hub (problem)</span><span><i></i>Idea</span><span><i style="width:6px;height:6px"></i>Evidence / technique</span>
@@ -550,6 +566,32 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) res.
 function setColor(m) { const changed = m !== colorBy; colorBy = m; activeCluster = null;
   if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); selected = null; sim.alpha(.9).restart(); setTimeout(() => fitTo(nodes.filter(visible)), 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); document.getElementById('byProject').classList.toggle('on', m === 'project'); document.body.classList.toggle('pm', m === 'project'); try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
 document.getElementById('byHub').onclick = () => setColor('hub');
+// ---------- shape: ideas and evidence per hub, and which projects cite them ----------
+function renderShape() {
+  const S = DATA.shape; if (!S) return;
+  const el = document.getElementById('shape'); const R = S.rows;
+  const maxI = Math.max(...R.map(r => r.ideas)), maxE = Math.max(...R.map(r => r.evidence));
+  const tot = k => R.reduce((s, r) => s + r[k], 0);
+  const cell = (n, cls) => n ? `<td class="num">${n}</td>` : `<td class="num zero">0</td>`;
+  const W = 150;
+  el.innerHTML = `<h2>Store shape</h2>
+    <p class="note">${tot('ideas')} ideas and ${tot('evidence')} evidence items across ${R.length} problem hubs, by primary hub. Bars are counts; the project columns count the hub's ideas each project's features cite. Own runs are second-brain's measurements of itself (all of them count as one source).</p>
+    <table><thead><tr><th>Hub</th><th>Ideas (signed)</th><th>Evidence items</th><th>Own runs</th>${S.projects.map(p => `<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>
+    ${R.map((r, i) => `<tr data-i="${i}"><td class="hub">${esc(r.hub)}</td>
+      <td><span class="bar" style="width:${Math.round(W * r.ideas / maxI)}px"></span>${r.ideas} <span class="zero">(${r.signed})</span></td>
+      <td><span class="bar ev" style="width:${Math.round(W * r.evidence / maxE)}px"></span>${r.evidence}</td>
+      ${cell(r.own)}${S.projects.map(p => cell(r.cited[p])).join('')}</tr>`).join('')}
+    </tbody></table><div class="tip" id="shapeTip" hidden></div>`;
+  const tip = el.querySelector('#shapeTip');
+  el.querySelectorAll('tbody tr').forEach(tr => {
+    const r = R[+tr.dataset.i];
+    tr.onmousemove = e => { tip.hidden = false; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+      const h = DATA.hubs.find(x => x.slug === r.hub);
+      tip.innerHTML = `<b>${esc(r.hub)}</b><br>${esc(h ? h.problem : '')}<br>${r.ideas} ideas, ${r.signed} signed; ${r.evidence} evidence items, ${r.own} from own runs<br>cited: ${S.projects.map(p => `${esc(p)} ${r.cited[p]}`).join(', ')}`; };
+    tr.onmouseleave = () => { tip.hidden = true; };
+  });
+}
+document.getElementById('showShape').onchange = e => { const el = document.getElementById('shape'); el.hidden = !e.target.checked; if (e.target.checked) renderShape(); };
 document.getElementById('byCluster').onclick = () => setColor('cluster');
 document.getElementById('byProject').onclick = () => setColor('project');
 document.getElementById('showAtt').onchange = e => { showAtt = e.target.checked; draw(); sim.alpha(.3).restart(); };

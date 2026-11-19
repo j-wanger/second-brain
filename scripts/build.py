@@ -160,6 +160,24 @@ for s, d in V.items():
 data = {'built': __import__('datetime').date.today().isoformat(), 'nodes': list(nodes.values()), 'edges': edges, 'proposals': props,
         'clusters': clusters, 'hubs': [{'slug': s, 'problem': d.statement, 'ideas': [i for i, c in C.items() if primary_hub(c) == s]} for s, d in sorted(H.items())],
         'dropped': [f"{d.fm.get('name')} ({s}): {d.fm.get('dropped_why')}" for s, d in load('concepts')[0].items() if d.fm.get('status') == 'dropped']}
+# shape: per hub, how many ideas and evidence items it holds, how much is own-run evidence, and which projects cite it
+import glob as _g
+_cites = collections.defaultdict(set)
+for _f in _g.glob(P('consumption', 'projects', '*', 'features', '*.md')):
+    _d = Doc(_f)
+    for _x in _d.fm.get('governed_by') or []:
+        if _x.get('concept'): _cites[_x['concept']].add(_f.split('/')[-3])
+_projs = sorted({p for s in _cites.values() for p in s})
+_evof = collections.defaultdict(list)
+for _s, _d in V.items():
+    for _a in _d.fm.get('attached_to') or []: _evof[_a.get('to')].append(_d)
+def _hub_row(h):
+    ids = [i for i, c in C.items() if primary_hub(c) == h]
+    ev = {id(d): d for i in ids for d in _evof[i]}.values()
+    return {'hub': h, 'ideas': len(ids), 'signed': sum(1 for i in ids if AG.get(i, {}).get('state') == 'agreed'),
+            'evidence': len(ev), 'own': sum(1 for d in ev if any('sources/runs/' in x for x in d.sources())),
+            'cited': {p: sum(1 for i in ids if p in _cites[i]) for p in _projs}}
+data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)
 json.dump(data, open(P('site/graph.json'), 'w'))
 tpl = open(P('site/template.html')).read()

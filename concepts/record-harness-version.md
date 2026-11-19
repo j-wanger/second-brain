@@ -66,6 +66,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - sources/repos/shawnzxiang__cross-model-review-code.md: harness/core/pipeline.py stores a sha256 of every writer and reviewer prompt in the run record, beside a per-task dollar budget and capped attempts (unmeasured)
 - sources/repos/sjarmak__codeprobe.md: each trial's turn cap is resolved run, then task, then family default, then a global 75, and the rung that won is recorded (unmeasured)
 - sources/repos/sydches__yuj.md: the released trace_nets backend only records stall observations and no longer applies the paper's response ladder unless overlays are enabled, so the code differs from the tested treatment (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2605-10039.md: each run pins the agent CLI version and stores config hashes and model ID, since a model on a newer CLI changed behaviour (asked instead of coding), confounding CLI with model
 
 ## History
 - 2026-11-16 b10: created from the harness-evolution study; no idea covered harness drift as a confound
@@ -209,3 +210,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-18 b158: Yuj released-code-differs line added; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-18 f-b163: FastRender line moved to check-the-scoring-instrument (verifier b163, log 21663): the versioned thing is the scoring metric, not the agent harness; statement unchanged
+- 2026-11-18 f-old: Implementations line from the instruction-adherence factorial study (verifier b5, missed): pin the CLI, record config hashes; the verifier named check-the-scoring-instrument or preregister-runs-keep-failures, but this idea already holds the rule

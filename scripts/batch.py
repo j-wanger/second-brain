@@ -28,6 +28,9 @@ def commit(paths, msg):
 cmd, B = sys.argv[1], sys.argv[2]
 mp = P('runs', f'{B}.json')
 if cmd == 'open':
+    if os.environ.get('SB_NO_SANDBOX') != '1':  # check-a-setting-by-its-effect: no batch starts where agents could write anywhere
+        sc = subprocess.run(['sh', os.path.join(HERE, 'sandbox_check.sh')], cwd=ROOT, capture_output=True, text=True)
+        if sc.returncode: sys.exit('sandbox check failed (set SB_NO_SANDBOX=1 to open anyway):\n' + sc.stdout)
     srcs = sys.argv[3:] or next(b['sources'] for b in json.load(open(P('runs', 'plan.json'))) if b['id'] == B)
     missing = [s for s in srcs if note_text(s) is None]
     if missing: sys.exit(f'sources not found: {missing}')
@@ -46,6 +49,8 @@ elif cmd == 'close':
     h = commit(STORE + [f'runs/{B}.json', f'extract/{B}'], f'{B}: ingest {len(m["sources"])} sources')
     print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)
 elif cmd == 'fix':
+    gap = sb('fixgap', B)  # completeness-query-before-work: every wrong or missed verdict has a fix line
+    if gap.returncode and os.environ.get('SB_FIXGAP_OK') != '1': sys.exit('unanswered verifier judgments (set SB_FIXGAP_OK=1 to commit anyway):\n' + gap.stdout)
     sb('index'); lint = sb('lint')
     h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500])
     print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)

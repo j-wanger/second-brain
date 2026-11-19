@@ -9,16 +9,16 @@ governed_by:
   - {concept: lethal-trifecta, status: met, how: "Agents read private files and attacker-influenced notes, so the send-out leg is removed: all network domains are denied and fetch tools blocked.", check: ".claude/settings.json"}
   - {concept: guard-fails-closed, status: met, how: "failIfUnavailable is set, so a run without the sandbox fails rather than running open.", check: ".claude/settings.json"}
   - {concept: records-out-of-the-agents-reach, status: partial, how: "The source notes and cloned repos are write-denied, so no agent can alter what verifiers read; log.jsonl and verify files stay in reach.", check: ".claude/settings.json"}
-  - {concept: check-a-setting-by-its-effect, status: gap, how: "No test runs a denied write or network call and confirms it fails.", check: "none"}
+  - {concept: check-a-setting-by-its-effect, status: met, how: "Six probes (writes outside the store, to the notes and to settings, an ssh read, two network calls) must fail and a store write must succeed; batch open refuses to start otherwise.", check: "scripts/sandbox_check.sh, run by ./sb batch open"}
 ---
 One project settings file puts every agent in a fixed OS sandbox: writes only to the store and lanes, source notes read-only, no network, and a deny list for fetch, remote and credential access.
 
 ## Gaps
 - records-out-of-the-agents-reach: the log and verdict files agents write are what gates read.
-- check-a-setting-by-its-effect: the boundary is never exercised by a test.
 
 ## Wanted demoted ideas
 - recheck-instructions-on-every-release (technique on check-a-setting-by-its-effect): a harness release can silently change what these settings do, so their effect should be re-checked on each one.
 
 ## History
 - 2026-11-18 r1: created from the capability re-model (as built)
+- 2026-11-18 r2: check-a-setting-by-its-effect met by scripts/sandbox_check.sh, run by batch open
