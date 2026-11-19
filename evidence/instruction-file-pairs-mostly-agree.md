@@ -2,8 +2,7 @@
 name: Same-topic sections across instruction files mostly agreed
 kind: finding
 attached_to:
-  - {to: state-precedence-between-instruction-files, as: evidence+}
-  - {to: state-precedence-between-instruction-files, as: evidence-}
+  - {to: state-precedence-between-instruction-files, as: mixed}
 ---
 Of 386 same-category section pairs across a repository's instruction files, 51.3% were complementary, 32.6% equivalent, 16.1% divergent and none contradictory; an offline labeller gave 41.5% divergent and 5.4% contradictory.
 
@@ -14,3 +13,4 @@ Of 386 same-category section pairs across a repository's instruction files, 51.3
 ## History
 - 2026-11-17 b81: created from the agent instruction-file template study
 - 2026-11-18 b140: Sources line added from the replication repo
+- 2026-11-18 x: attached both for and against state-precedence-between-instruction-files; now one mixed attachment (owner ruling: mixed type)

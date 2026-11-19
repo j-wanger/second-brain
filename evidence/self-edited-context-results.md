@@ -2,8 +2,7 @@
 name: Self-edited context beat summaries on deep research, tied on coding
 kind: finding
 attached_to:
-  - {to: learn-the-context-policy, as: evidence+}
-  - {to: learn-the-context-policy, as: evidence-}
+  - {to: learn-the-context-policy, as: mixed}
 ---
 Self-edited context scored 59.4% on a deep-research benchmark, 11.4% relative over summary compaction with 21.5% fewer FLOPs at a 32K cap; on a terminal coding benchmark accuracy only tied, at 70% of the FLOPs.
 
@@ -14,3 +13,4 @@ Self-edited context scored 59.4% on a deep-research benchmark, 11.4% relative ov
 - 2026-11-16 b30: created from Context Language Models
 - 2026-11-17 b125: Sources line added from the Context Language Models repo study
 - 2026-11-17 f-b125: verifier b125 (log 17323): Context Language Models repo Sources line removed; the README restates the paper headline already cited
+- 2026-11-18 x: attached both for and against learn-the-context-policy; now one mixed attachment (owner ruling: mixed type)

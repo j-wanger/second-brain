@@ -2,8 +2,7 @@
 name: Refining skills without a verifier helped only good starting skills
 kind: finding
 attached_to:
-  - {to: self-correction-needs-external-signal, as: evidence+}
-  - {to: self-correction-needs-external-signal, as: evidence-}
+  - {to: self-correction-needs-external-signal, as: mixed}
 ---
 An agent attempting the task without the verifier, reflecting and rewriting retrieved skills raised one model 40.1 to 48.2, did nothing from retrieved-only skills (38.4 to 37.9), and hurt another (33.5 to 26.7).
 
@@ -12,3 +11,4 @@ An agent attempting the task without the verifier, reflecting and rewriting retr
 
 ## History
 - 2026-11-16 b30: created from the skills-in-the-wild benchmark
+- 2026-11-18 x: attached both for and against self-correction-needs-external-signal; now one mixed attachment (owner ruling: mixed type)

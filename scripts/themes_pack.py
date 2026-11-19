@@ -31,12 +31,13 @@ if __name__ == '__main__':
             out += [f'## Hub {h}', f'Problem: {H[h].statement}', '']
             for s in ids:
                 d = I[s]; signed = AG.get(s, {}).get('state') == 'agreed'
-                e = ev[s]; fp = [x for x in e if x[2] == 'evidence+']; fm = [x for x in e if x[2] == 'evidence-']; tq = [x for x in e if x[2] == 'technique']
+                e = ev[s]; fp = [x for x in e if x[2] == 'evidence+']; fm = [x for x in e if x[2] == 'evidence-']; fx = [x for x in e if x[2] == 'mixed']; tq = [x for x in e if x[2] == 'technique']
                 out += [f'### {s}' + (' (SIGNED)' if signed else ''), f'Statement: {d.statement}',
                         f'Kind: {d.fm.get("kind")}; parent: {d.fm.get("parent")}; also hubs: {[x.get("hub") for x in d.fm.get("hubs") or [] if x.get("role") == "also"]}',
                         'Relations: ' + '; '.join(f"{r.get('type')} {r.get('to')}" for r in d.fm.get('relations') or []),
-                        f'Evidence: {len(fp)} findings for, {len(fm)} against, {len(tq)} techniques; Implementations lines: {len(d.lines("Implementations"))}']
+                        f'Evidence: {len(fp)} findings for, {len(fm)} against, {len(fx)} mixed, {len(tq)} techniques; Implementations lines: {len(d.lines("Implementations"))}']
                 out += [f'- against: [[{x[0]}]] {x[1].statement}' for x in fm[:4]]
+                out += [f'- mixed: [[{x[0]}]] {x[1].statement}' for x in fx[:3]]
                 out += [f'- for: [[{x[0]}]] {x[1].statement}' for x in fp[:3]]
                 out += [f'- technique: [[{x[0]}]] {x[1].statement}' for x in tq[:3]]
                 out += [f'- cited by {x}' for x in feats[s]] + ['']

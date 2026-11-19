@@ -45,6 +45,7 @@ BAD = [
     ('log quote not in the source', 'quote not found verbatim', lambda: logline(batch='b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'], quote='words that are not in the record')),
     ('log action unknown', 'frobnicate', lambda: logline(batch='b999', concept=UNSIGNED, action='frobnicate', why='t')),
     ('technique attached to a technique', 'only a finding', lambda: edit('evidence/abandon-unstopped-trial.md', 'to: bind-check-to-hash, as: technique', 'to: credentials-held-by-proxy, as: technique')),
+    ('finding attached both for and against one idea', 'attach once as mixed', lambda: edit(EV, '  - {to: planted-ground-truth, as: evidence+}', '  - {to: planted-ground-truth, as: evidence+}\n  - {to: planted-ground-truth, as: evidence-}')),
     ('attach where no idea covers it (R3)', 'R3', lambda: logline(batch='b999', concept=UNSIGNED, action='attach', why='t', store_gap='no idea covers this', **Q)),
 ]
 GOOD = [
@@ -52,6 +53,7 @@ GOOD = [
     ('valid attach log line', lambda: logline(batch='b999', concept=UNSIGNED, action='attach', why='t', **Q)),
     ('hold line with a no-idea-covers gap', lambda: logline(batch='b999', concept=None, action='hold', why='t', store_gap='no idea covers this yet', **Q)),
     ('finding attached to a technique as evidence-', lambda: edit(EV, 'to: planted-ground-truth, as: evidence+', 'to: credentials-held-by-proxy, as: evidence-')),
+    ('finding attached once as mixed', lambda: edit(EV, 'to: planted-ground-truth, as: evidence+', 'to: planted-ground-truth, as: mixed')),
     ('History line appended', lambda: append(EV, '- 2026-11-18 b999: selftest line\n')),
     ('unsigned statement reworded with before and after logged', lambda: (
         logline(batch='b999', concept=UNSIGNED, action='refine', why='t', statement_before=stmt(f'concepts/{UNSIGNED}.md'),

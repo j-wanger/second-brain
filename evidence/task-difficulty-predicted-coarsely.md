@@ -2,8 +2,7 @@
 name: Task difficulty was predictable from task text, coarsely off-benchmark
 kind: finding
 attached_to:
-  - {to: match-compute-to-difficulty, as: evidence+}
-  - {to: match-compute-to-difficulty, as: evidence-}
+  - {to: match-compute-to-difficulty, as: mixed}
 ---
 Predicting held-out task difficulty on SWE-bench Verified reached AUC 0.841 against a 0.718 baseline and 0.945 oracle; on whole held-out benchmarks it fell to 0.67-0.74 against an oracle of about 0.91.
 
@@ -14,3 +13,4 @@ Predicting held-out task difficulty on SWE-bench Verified reached AUC 0.841 agai
 ## History
 - 2026-11-17 b76: created from the agentic-benchmark IRT paper
 - 2026-11-17 b121: Sources line from the agent-psychometrics repo study
+- 2026-11-18 x: attached both for and against match-compute-to-difficulty; now one mixed attachment (owner ruling: mixed type)

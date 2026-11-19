@@ -36,7 +36,8 @@ for f in glob.glob(P('review', 'verify-b*.jsonl')):
 out = {}
 for t in tp.THEMES:
     ids = [s for s in I if T[s] == t]
-    nf = [sum(1 for d, a in ev[s] if a in ('evidence+', 'evidence-')) for s in ids]
+    nf = [sum(1 for d, a in ev[s] if a in ('evidence+', 'evidence-', 'mixed')) for s in ids]
+    fm_ = sum(1 for s in ids for d, a in ev[s] if a == 'mixed')
     fa = [sum(1 for d, a in ev[s] if a == 'evidence-') for s in ids]
     fp = [sum(1 for d, a in ev[s] if a == 'evidence+') for s in ids]
     srcs = collections.Counter(kind_of(x) for s in ids for d, a in ev[s] for x in d.sources())
@@ -49,7 +50,7 @@ for t in tp.THEMES:
               'ideas_one_independent_source': sum(1 for x in indep if x <= 1),
               'ideas_contested': sum(1 for p, a in zip(fp, fa) if a and a >= max(1, p / 3)),
               'ideas_without_counterevidence': sum(1 for a in fa if a == 0),
-              'techniques': sum(1 for s in ids for d, a in ev[s] if a == 'technique'),
+              'mixed_findings': fm_, 'techniques': sum(1 for s in ids for d, a in ev[s] if a == 'technique'),
               'source_mix': {k: round(v / tot, 2) for k, v in srcs.most_common()},
               'own_run_items': sum(1 for s in ids for d, a in ev[s] if any(x.startswith('sources/runs/') for x in d.sources())),
               'ideas_cited_by_features': sum(1 for s in ids if feats[s]), 'feature_status': dict(fstat),

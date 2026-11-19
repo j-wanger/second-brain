@@ -81,7 +81,7 @@ for s, d in V.items():
     for a in at:
         tgt = V.get(a.get('to'))
         if tgt is not None and tgt.live and tgt.fm.get('kind') == 'technique':  # a finding may limit or support one technique (owner, b157)
-            if fm.get('kind') != 'finding' or a.get('as') not in ('evidence+', 'evidence-'): err(f, f'only a finding, as evidence+ or evidence-, may attach to the technique "{a.get("to")}"')
+            if fm.get('kind') != 'finding' or a.get('as') not in ('evidence+', 'evidence-', 'mixed'): err(f, f'only a finding, as evidence+ or evidence-, may attach to the technique "{a.get("to")}"')
         elif a.get('to') not in live: err(f, f'attached to "{a.get("to")}" which is not a live concept')
         if a.get('as') not in ATTACH_AS: err(f, f'attached as "{a.get("as")}" not in {sorted(ATTACH_AS)}')
     if words(d.statement) > 40: err(f, f'statement {words(d.statement)} words (cap 40)')
@@ -180,7 +180,7 @@ for _f in sorted(glob.glob(P('themes', '*.md'))):
             err(_f, f'signed idea {_s} (theme {_t}) is not cited')
     for _s, _c in C.items():  # a signed idea with real support is never shown only through its limits (theme second checks, 2026-11-18)
         if not (_c.live and AG.get(_s, {}).get('state') == 'agreed' and _tp.theme_of(_c) == _t): continue
-        _sup = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') == 'evidence+' for a in v.fm.get('attached_to') or [])}
+        _sup = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') in ('evidence+', 'mixed') for a in v.fm.get('attached_to') or [])}
         _lim = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') == 'evidence-' for a in v.fm.get('attached_to') or [])}
         if len(_sup) >= 3 and (_lim & _cites) and not (_sup & _cites): err(_f, f'signed idea {_s} is shown only through its limits: {len(_lim & _cites)} finding(s) against cited, none of its {len(_sup)} supporting findings; cite one beside them')
     _brain = _d.text.split('\n## Where our projects stand')[0]
@@ -191,7 +191,8 @@ for _s, _c in C.items():  # every live idea names one theme (owner decision 2026
 # --- integrity (scripts/integrity.py): warnings only until each check's precision is measured
 import integrity as _ig
 for _r, _i, _e, _x in _ig.check(C, V):
-    if _r in ('I1', 'I3'): warn(f'concepts/{_i}.md' if _r == 'I3' else f'evidence/{_e}.md', f'{_r} {_i}: {_x}')
+    if _r == 'I1': err(f'evidence/{_e}.md', f'I1 {_i}: attached both for and against; attach once as mixed')
+    elif _r == 'I3': warn(f'concepts/{_i}.md' if _r == 'I3' else f'evidence/{_e}.md', f'{_r} {_i}: {_x}')
 
 # --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
 AG = agreed()

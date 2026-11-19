@@ -20,11 +20,11 @@ def check(I=None, V=None):
     for s, d in I.items():
         if not d.live: continue
         items = by[s]
-        nf[s] = sum(1 for _, _, a in items if a in ('evidence+', 'evidence-'))
+        nf[s] = sum(1 for _, _, a in items if a in ('evidence+', 'evidence-', 'mixed'))
         if not items: out.append(('I3', s, None, 'no evidence, finding or technique attached'))
         src = collections.defaultdict(list)
         for e, d2, a in items:
-            if a in ('evidence+', 'evidence-'):
+            if a in ('evidence+', 'evidence-', 'mixed'):
                 for x in set(d2.sources()): src[x].append(e)
         for x, es in src.items():
             if len(set(es)) >= 2: out.append(('I2', s, ','.join(sorted(set(es))), f'{len(set(es))} findings cite {x}'))

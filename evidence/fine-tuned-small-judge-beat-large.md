@@ -2,8 +2,7 @@
 name: A fine-tuned 4B judge beat a far larger judge on real requests, not on hard ones
 kind: finding
 attached_to:
-  - {to: small-model-for-narrow-helpers, as: evidence+}
-  - {to: small-model-for-narrow-helpers, as: evidence-}
+  - {to: small-model-for-narrow-helpers, as: mixed}
 ---
 Scored by outcome, a fine-tuned 4B judge beat a far larger judge on held-out real requests (68.2 vs 54.7) but not on 112 hard authored ones (19.6 vs 52.3); escalating its unsure cases to the larger scored 20.0.
 
@@ -12,3 +11,4 @@ Scored by outcome, a fine-tuned 4B judge beat a far larger judge on held-out rea
 
 ## History
 - 2026-11-18 b151: created from the mu repo study
+- 2026-11-18 x: attached both for and against small-model-for-narrow-helpers; now one mixed attachment (owner ruling: mixed type)

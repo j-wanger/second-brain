@@ -2,8 +2,7 @@
 name: A 100-tool menu hurt a weaker model, not a stronger one
 kind: finding
 attached_to:
-  - {to: consolidate-tools-by-task, as: evidence+}
-  - {to: consolidate-tools-by-task, as: evidence-}
+  - {to: consolidate-tools-by-task, as: mixed}
 ---
 On 102 synthetic tasks, claude-3-5-haiku solved under half with all 100 tools and most with one causal tool per step; claude-sonnet-4 scored 1.0 with all tools. Keyword top-5 filtering lowered both.
 
@@ -13,3 +12,4 @@ On 102 synthetic tasks, claude-3-5-haiku solved under half with all 100 tools an
 
 ## History
 - 2026-11-17 b103: created from the ToolChoiceConfusion repo
+- 2026-11-18 x: attached both for and against consolidate-tools-by-task; now one mixed attachment (owner ruling: mixed type)
