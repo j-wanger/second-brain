@@ -30,6 +30,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 - keep-detectors-out-of-the-objective
 - measure-checker-on-a-panel
 - more-findings-dilute-each
+- no-silent-failure
 - own-unchecked-output-compounds
 - person-reviews-before-model-findings
 - plan-tests-before-test-code

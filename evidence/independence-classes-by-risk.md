@@ -3,6 +3,7 @@ name: Verification independence graded I0 to I4 per risk level
 kind: technique
 attached_to:
   - {to: independent-verifier, as: technique}
+  - {to: controls-follow-cost-level, as: technique}
 ---
 Grade each verification claim by independence class, I0 to I4, and enforce a minimum class per risk level in code; a fresh model context counts as I1 at most, never as independent assurance.
 
@@ -11,3 +12,4 @@ Grade each verification claim by independence class, I0 to I4, and enforce a min
 
 ## History
 - 2026-11-17 b87: created from the Agile V skills repo note
+- 2026-11-19 b173: attached to controls-follow-cost-level as technique (owner cost-of-error decision); existing attachments kept

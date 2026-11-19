@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 329 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 331 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -34,6 +34,7 @@
 - check-a-setting-by-its-effect
 - check-agent-config-in-code
 - consent-names-the-dangerous-step
+- controls-follow-cost-level
 - delegation-never-raises-authority
 - fixed-boundary-over-approvals
   - agent-drafts-own-boundary-change
@@ -301,6 +302,7 @@
     - revise-self-tests-or-code
 - keep-detectors-out-of-the-objective
 - more-findings-dilute-each
+- no-silent-failure
 - own-unchecked-output-compounds
 - person-reviews-before-model-findings
 - plan-tests-before-test-code

@@ -3,6 +3,7 @@ name: Deterministic triggers set a risk floor a score may only raise
 kind: technique
 attached_to:
   - {to: judgment-only-narrows-the-guard, as: technique}
+  - {to: controls-follow-cost-level, as: technique}
 ---
 Deterministic triggers, such as a production release, set a minimum risk level; a scored risk assessment may raise the level above that floor, but a selection below it is rejected unless an authorized exception backs it.
 
@@ -15,3 +16,4 @@ Deterministic triggers, such as a production release, set a minimum risk level; 
 - 2026-11-17 b87: created from the Agile V skills repo note
 - 2026-11-17 b97: Sources line from the open-agent-harness repo study
 - 2026-11-18 b158: Sources line from the HedwigCLI repo study; statement unchanged
+- 2026-11-19 b173: attached to controls-follow-cost-level as technique (owner cost-of-error decision); existing attachments kept

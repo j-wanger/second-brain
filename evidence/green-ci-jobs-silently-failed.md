@@ -3,6 +3,7 @@ name: Many re-run green CI jobs had silently failed; in public issues, the top c
 kind: finding
 attached_to:
   - {to: check-the-scoring-instrument, as: evidence+}
+  - {to: no-silent-failure, as: evidence+}
 ---
 Of 100 sampled green CI jobs rerun at the same commit, 58% were confirmed or likely silent failures; in 92 public issues, the top causes were artifact errors (26), caching (21) and ignored non-zero exit codes (17).
 
@@ -12,3 +13,4 @@ Of 100 sampled green CI jobs rerun at the same commit, 58% were confirmed or lik
 ## History
 - 2026-11-16 b41: created from the silent CI failures study
 - 2026-11-16 f-b41: renamed (verifier b41, log 5664): the causes come from 92 public issues, not the 100 sampled jobs
+- 2026-11-19 b173: attached to no-silent-failure as evidence+ (owner cost-of-error decision); existing attachments kept

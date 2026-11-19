@@ -11,5 +11,8 @@ When a supervisor judges whether work is alive, stalled or finished from a signa
 - stall-detector-outside-the-loop
 - turn-end-is-not-work-end
 
+## Also relevant
+- no-silent-failure
+
 ## History
 - 2026-11-18 f-b135: accepted from hubs/proposed (verifier b135, log 18662): stall-detector-outside-the-loop, descendant-holds-the-handle and turn-end-is-not-work-end share a supervisor misjudging liveness that no hub sentence covers; judge-liveness-by-process-identity and third-party-marker-shows-start-only stay under stale-or-conflicting-facts; proposal wording kept; unsigned
