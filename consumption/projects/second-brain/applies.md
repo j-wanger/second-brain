@@ -1,0 +1,1 @@
+- enforce-advice-at-action-points: the one content check that matched a real, recurring ingest error (an item attached although no idea covers it) is now enforced where the item is written, as the hold action; its effect is not yet measured

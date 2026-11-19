@@ -8,6 +8,8 @@ At two matched calls, a fresh same-model reviewer plus a cross-model one found 8
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-01471.md: Section 5.2; run 1 only (Holm p=.006); the mixed pair did not significantly beat two cross-model reviews (+4.1pp)
+- conflicts with: cross-family-verifier-pair-added-0-012
 
 ## History
 - 2026-11-16 b65: created from the cross-model review paper
+- 2026-11-18 b167: conflicts-with line added: an own run found a cross-family verifier pair only 0.012 above same-family pairs
