@@ -604,12 +604,12 @@ function renderThemes() {
   const el = document.getElementById('reader'); const y = el.scrollTop;
   const t = THEMES.find(x => x.slug === openTheme);
   if (!t) {
-    const ideas = THEMES.reduce((s, x) => s + x.ideas, 0);
-    el.innerHTML = `<div class="wrap"><p class="intro">${THEMES.length} themes condense ${DATA.hubs.length} problem hubs and ${ideas} ideas. Each is one reading: the strategy the ideas under it add up to, where they pull against each other, and where our projects stand. Open one to read it; every idea it cites opens in the graph.</p>
+    const ideas = THEMES.reduce((s, x) => s + x.ideas, 0); const nThemes = THEMES.filter(x => !x.isMap).length;
+    el.innerHTML = `<div class="wrap"><p class="intro">${nThemes} themes condense ${DATA.hubs.length} problem hubs and ${ideas} ideas. Each is one reading: the strategy the ideas under it add up to, where they pull against each other, and where our projects stand. Open one to read it; every idea it cites opens in the graph.</p>
       <div class="cards">${THEMES.map(x => { const k = stateOf(x).k; return `<button class="card" data-theme="${esc(x.slug)}">
         <h2>${esc(x.name)}</h2><p>${esc(x.summary)}</p>
         <div class="chips">${x.hubs.slice(0, 3).map(h => `<span class="chip">${esc(h)}</span>`).join('')}${x.hubs.length > 3 ? `<span class="chip">+${x.hubs.length - 3} hubs</span>` : ''}</div>
-        <div class="meta"><span>${x.ideas} ideas, ${x.signedIdeas} signed</span><span>${x.cites} cited</span><span>${x.words} words</span><span class="badge ${k}">${k}</span></div></button>`; }).join('')}</div></div>`;
+        <div class="meta"><span>${x.isMap ? 'Above the seven: who owns which decision' : `${x.ideas} ideas, ${x.signedIdeas} signed`}</span><span>${x.cites} cited</span><span>${x.words} words</span><span class="badge ${k}">${k}</span></div></button>`; }).join('')}</div></div>`;
   } else {
     el.innerHTML = `<article><button class="back" data-back>← All themes</button>
       <h1>${esc(t.name)}</h1><p class="lede">${esc(t.summary)}</p>

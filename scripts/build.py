@@ -219,6 +219,14 @@ for _t, _name in _tp.THEMES.items():
                     'cites': len(set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _main))),
                     'words': len(re.sub(r'\[\[[^\]]+\]\]', 'x', _rest).split()),
                     'history': [l[2:] for l in _d.lines('History')]})
+_mf = P('themes', 'map.md')
+if os.path.exists(_mf):  # the page above the seven (THEMES.md v3): first card, signed off like a theme (db key theme:map)
+    _d = Doc(_mf); _body = _d.text.split('\n---\n', 1)[-1]; _main = _body.split('\n## History')[0]
+    _summary = _main.strip().split('\n## ')[0].strip()
+    _themes.insert(0, {'slug': 'map', 'sk': 'theme:map', 'isMap': True, 'name': _d.fm.get('name') or 'Map', 'hubs': [], 'status': _d.fm.get('status'),
+                       'summary': _summary, 'html': _md(_main.strip()[len(_summary):]), 'statement': _main.strip(), 'ideas': 0, 'signedIdeas': 0,
+                       'cites': len(set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _main))), 'words': len(re.sub(r'\[\[[^\]]+\]\]', 'x', _main).split()),
+                       'history': [l[2:] for l in _d.lines('History')]})
 data['themes'] = _themes
 data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)
