@@ -23,3 +23,5 @@ No failure may be silent. Every guard, check, detector and long-running step mus
 
 ## History
 - 2026-11-19 b173: created from the owner's cost-of-error decision record; generalizes four ideas that each cover one kind of silent failure
+- 2026-11-19 f-b173: History correction: the b173 line's 'four ideas' should read five (stall-detector-outside-the-loop, guard-fails-closed, grader-surfaces-uncertainty, obligations-before-prohibitions, check-the-scoring-instrument) (verifier b173, log 22998)
+- 2026-11-19 f-b173: dagger copy-out line kept here as its one outcome and removed from guard-fails-closed (verifier b173, log 23000)
