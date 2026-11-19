@@ -30,6 +30,14 @@ Q = dict(source='sources/runs/run-lanes-throughput.md', quote='Serial: 16 batche
 def fm_set(p, key, val):
     t = open(F(p)).read(); t = re.sub(rf'(?m)^{key}:.*$', f'{key}: {val}', t, count=1); open(F(p), 'w').write(t)
 
+def add_avoid():
+    # the unsigned idea closest to the cap gets a 38-word case-to-avoid line: under the old rule it would go over 250
+    sys.path.insert(0, HERE); import importlib, store; os.environ['SB_ROOT'] = T; importlib.reload(store)
+    best = max((d for s, d in store.ideas().items() if d.live and s not in AG and d.body_words <= 250 and d.lines('Implementations')), key=lambda d: d.body_words)
+    rel = os.path.relpath(best.path, T) if os.path.isabs(best.path) else best.path
+    line = best.lines('Implementations')[-1]
+    edit(rel, line + '\n', line + '\n- sources/runs/run-lanes-throughput.md: ' + ' '.join(['word'] * 33) + ' (the case to avoid)\n')
+
 BAD = [
     ('evidence statement over 40 words', 'cap 40', lambda: edit(EV, stmt(EV), stmt(EV) + ' ' + ' '.join(['more'] * 30))),
     ('evidence kind not finding or technique', 'kind must be finding or technique', lambda: edit(EV, 'kind: finding', 'kind: insight')),
@@ -54,6 +62,7 @@ GOOD = [
     ('hold line with a no-idea-covers gap', lambda: logline(batch='b999', concept=None, action='hold', why='t', store_gap='no idea covers this yet', **Q)),
     ('finding attached to a technique as evidence-', lambda: edit(EV, 'to: planted-ground-truth, as: evidence+', 'to: credentials-held-by-proxy, as: evidence-')),
     ('finding attached once as mixed', lambda: edit(EV, 'to: planted-ground-truth, as: evidence+', 'to: planted-ground-truth, as: mixed')),
+    ('case-to-avoid line on an idea near its word cap', lambda: add_avoid()),
     ('History line appended', lambda: append(EV, '- 2026-11-18 b999: selftest line\n')),
     ('unsigned statement reworded with before and after logged', lambda: (
         logline(batch='b999', concept=UNSIGNED, action='refine', why='t', statement_before=stmt(f'concepts/{UNSIGNED}.md'),

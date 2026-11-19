@@ -44,7 +44,7 @@ for s, d in C.items():
     if len(re.findall(r'[.!?](\s|$)', d.statement)) > 2: (warn if signed else err)(f, 'statement has more than 2 sentences' + (' but signed off as is' if signed else ''))
     if re.search(PERSON_WORDS, d.statement, re.I): err(f, 'statement uses "we/our/us"; state it for anyone')
     if d.body_words > 250 and 'cap_exempt' in d.fm: W.append(f'{f}: over cap ({d.body_words}/250), exempt: {d.fm["cap_exempt"]}')
-    elif d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250; Implementations lines past the first 8 are not counted); shorten your own new text, never rewrite other sources\' lines')
+    elif d.body_words > 250: err(f, f'body {d.body_words} words excluding History (cap 250; Implementations lines past the first 8, and case-to-avoid lines, are not counted); shorten your own new text, never rewrite other sources\' lines')
     p = fm.get('parent')
     if p:
         if p not in live: err(f, f'parent "{p}" is not a live concept')

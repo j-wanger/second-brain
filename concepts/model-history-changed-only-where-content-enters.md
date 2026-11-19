@@ -22,6 +22,8 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - sources/repos/kirodotdev__KiroCrew.md: an oversized image stored by a successful turn made every later turn fail once enough accumulated, since history replays each turn; caps must hold at capture, and an already-stored block can only be rewritten (incident, unmeasured)
 - sources/repos/langfuse__langfuse.md: a lossy display projection applied server-side made continuations vanish from the live transcript; the fix folds once, at render time, and never projects, prunes or reorders messages on the way to a live agent (unmeasured)
 - sources/repos/qybaihe__mu.md: admission at entry beats forgetting (unmeasured)
+- sources/repos/langchain-ai__open-swe.md: before each call the thread's history is rewritten into a form the destination provider accepts, since routing or fallback can send blocks one provider wrote to another that rejects them (the case to avoid, unmeasured)
+- sources/repos/Arize-ai__phoenix.md: a model-response hook rewrites a provider-native tool call the harness never configured, which has no result, into an ordinary function tool call to keep history valid (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-17 b123: created from the turnstone-memory repo study; no idea covered keeping the model's view of its own history unaltered for its own sake
@@ -35,3 +37,4 @@ Clean or shrink content where it enters the agent's state, never afterwards: do 
 - 2026-11-18 f-b146: sources/repos/openai__openai-agents-python.md line removed (verifier b146, log 19664): the SDK's hooks exist to filter and reorder history the model saw, so 'payload edits never persist' is not an instance; marking it the case to avoid would put the body over its cap; statement unchanged
 - 2026-11-18 b151: Implementations line from the mu repo study; statement unchanged
 - 2026-11-19 f-b169: verifier b169 (log 22530): overlaps relation added to reduce-bulky-input-before-the-model-reads-it; statement unchanged
+- 2026-11-19 f-owner: case-to-avoid lines from the open-swe and Phoenix repo studies (owner ruling 2026-11-19: such lines do not count toward the word cap; f-b169 holds, verifier b169 logs 22571 and 22575); statement unchanged
