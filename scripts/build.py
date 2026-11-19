@@ -214,7 +214,7 @@ for _t, (_name, _hs) in _tp.THEMES.items():
     _ids = [i for i, c in C.items() if primary_hub(c) in _hs]
     _themes.append({'slug': _t, 'sk': 'theme:' + _t, 'name': _d.fm.get('name') or _name, 'hubs': _hs, 'status': _d.fm.get('status'),
                     'summary': _summary, 'html': _md(_rest), 'statement': _main.strip(),
-                    'ideas': len(_ids), 'signed': sum(1 for i in _ids if AG.get(i, {}).get('state') == 'agreed'),
+                    'ideas': len(_ids), 'signedIdeas': sum(1 for i in _ids if AG.get(i, {}).get('state') == 'agreed'),
                     'cites': len(set(re.findall(r'\[\[([a-z0-9-]+)\]\]', _main))),
                     'words': len(re.sub(r'\[\[[^\]]+\]\]', 'x', _rest).split()),
                     'history': [l[2:] for l in _d.lines('History')]})
