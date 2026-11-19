@@ -1,0 +1,33 @@
+---
+name: Choose the work mode by premise, code, checkability and recurrence
+aliases: [whether and where to use an agent, mode ladder, delegate or assist]
+kind: process
+parent: null
+theme: harness-engineering
+io: {input: "a piece of work", operation: "ask in order whether the premise is right, whether code can do it, whether the result can be checked at its cost level, whether it recurs", output: "a mode: do not do it, code, assist, delegate or standing loop"}
+hubs:
+  - {hub: wasted-model-calls, role: primary}
+  - {hub: unchecked-verdicts, role: also}
+relations:
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "first question: the premise is checked before the work, since review of the work does not check it"}
+  - {to: deterministic-baseline-first, type: borrows_from, why: "second question: where code can do the work, the mode is code, not an agent"}
+  - {to: controls-follow-cost-level, type: borrows_from, why: "the checkability gate is judged at the work's cost level, and a level A action in a standing loop drops it one rung"}
+  - {to: remeasure-checker-on-change, type: borrows_from, why: "a standing loop drops one rung when its checker re-measures worse"}
+  - {to: measure-tool-benefit-not-perceived, type: borrows_from, why: "a mode is judged by measured outcomes, not by how fast it felt, since felt speed can be wrong in sign"}
+  - {to: cost-beside-accuracy, type: overlaps, why: "shared: a cheaper non-agent option is weighed before an agent; differs: that reports cost when comparing agents, this picks the mode for one piece of work and judges it by rework and escaped defects"}
+  - {to: fan-out-only-for-separable-work, type: overlaps, why: "shared: an agent arrangement is used only where the work fits it; differs: that decides whether to split work across sub-agents, this whether and how far to hand work to an agent at all"}
+---
+Choose a work mode by asking in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist.
+
+## Implementations
+- sources/owner/2026-11-19-choosing-the-work.md: owner decision setting the question order, checkability at the cost level as the gate on delegation, judging a mode by rework and escaped defects, no work reserved for the owner, and when a standing loop goes up or down (owner-signed policy)
+
+## Notes
+- Modes, lowest to highest: do not do it; code; assist (the person stays the author); delegate (end to end behind checks, the person reviews results); standing loop (no per-task review).
+- A mode is judged by rework afterwards and escaped defects, not by time on the task or the person's own understanding.
+- No work is reserved for the person when an agent could do it: delegate whatever passes the gates; learn by reading the results.
+- Recurring work earns a standing loop when it has a measured checker and passes consistently over several runs. It drops one rung when the checker re-measures worse or an irreversible (level A) action appears in it. The number of runs is the owner's rule, not evidence.
+- Open, not decided: with no reserved work and understanding not a success measure, this policy does not itself protect the person's understanding; a separate learning channel would, if the owner says so.
+
+## History
+- 2026-11-19 b174: created from the owner's choosing-the-work decision record; the loop promotion and demotion rule kept in Notes, since it only refines when the top rung applies

@@ -10,6 +10,7 @@ hubs:
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel workers on one task conflict and overwrite; differs: this weighs when a split is worth its cost at all, including read-only and checking work"}
   - {to: cost-beside-accuracy, type: supports, why: "fan-out raises token cost and runtime, so a gain must be read against that cost"}
+  - {to: choose-the-work-mode, type: overlaps, why: "shared: an agent arrangement is used only where the work fits it; differs: this decides whether to split work across sub-agents, that whether and how far to hand work to an agent at all"}
 ---
 A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, independent checking, or measured tool confusion. On small bounded tasks fan-out raises cost and lowers success.
 
@@ -130,3 +131,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-18 f-b153: verifier b153 (log 20391): a long trace slice is a large read handed to a sub-agent, which the statement names as a case where a sub-agent pays, and the source says it did not; rsanayei__Sauron line rewritten as a bound: line; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-18 f-b160: bounded with the trailofbits skills repo study (missed item, verifier b160): the source says not to spawn subagents to check your own work, while the idea lists independent checking as a reason to fan out; statement unchanged
+- 2026-11-19 b174: overlaps relation to the new idea choose-the-work-mode; statement unchanged

@@ -11,6 +11,7 @@ When a model call does work that code, or idle time before the question, could d
 - answers-code-reads-go-through-typed-tools
 - batch-judgments-by-shared-evidence
 - better-contract-over-more-reasoning
+- choose-the-work-mode
 - cost-penalty-within-reward-tier
 - coverage-then-selection
 - deliver-before-the-human-acts

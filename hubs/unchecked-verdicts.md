@@ -57,6 +57,7 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 ## Also relevant
 - batch-judgments-by-shared-evidence
 - check-the-scoring-instrument
+- choose-the-work-mode
 - evaluate-some-of-what-the-filter-skips
 - feedback-names-the-failure
 - freeze-accepted-stages
