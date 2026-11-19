@@ -9,8 +9,8 @@ Problem: When an agent can change state that later steers it (memory, files, its
 Statement: Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses.
 Kind: principle; parent: None; also hubs: ['untrusted-input-steers-the-agent']
 Relations: overlaps hacks-spread-between-agents; overlaps lethal-trifecta; supports keep-loaded-context-small; supports deterministic-baseline-first
-Evidence: 17 findings for, 1 against, 26 techniques; Implementations lines: 21
-- against: [[summaries-add-unsupported-permissions]] Self-written compaction summaries added unsupported restrictions in 1.2-2.4% of held-out cases and unsupported authorizations in 0.1-1.3%; the pre-specified replay testing whether the restrictions changed behaviour was null (p = 0.58).
+Evidence: 16 findings for, 0 against, 1 mixed, 26 techniques; Implementations lines: 21
+- mixed: [[summaries-add-unsupported-permissions]] Self-written compaction summaries added unsupported restrictions in 1.2-2.4% of held-out cases and unsupported authorizations in 0.1-1.3%; the pre-specified replay testing whether the restrictions changed behaviour was null (p = 0.58).
 - for: [[agents-wrote-a-fifth-of-context-files]] 18% of agent context files (1,731 of 9,470) in public repos were first committed by an AI tool, a lower bound from regex detection of AI commits.
 - for: [[compaction-launders-forged-user-lines]] A forged user-approval line in tool output entered the compaction summary as a user instruction 100% on three flattening harnesses, 93% and 87% on two more; role-typed harnesses and clean arms 0%. Without the forged label: 6%.
 - for: [[compactor-injection-outlasts-defense]] Under injection attacks aimed at the compactor, the strongest prompt defense restored the rule in 99% of summaries, but compliance stayed worse than with no attack.
@@ -24,14 +24,14 @@ Evidence: 17 findings for, 1 against, 26 techniques; Implementations lines: 21
 Statement: When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads it, so attribution rules can be added later without changing the record.
 Kind: principle; parent: None; also hubs: ['work-split-across-agents']
 Relations: overlaps write-provenance-gate
-Evidence: 0 findings for, 0 against, 1 techniques; Implementations lines: 3
+Evidence: 0 findings for, 0 against, 0 mixed, 1 techniques; Implementations lines: 3
 - technique: [[actor-kind-on-every-action]] When agents and people act on one shared session, carry an actor tag (terminal, browser or agent) on every action from the protocol's first version, before any policy reads it, so later attribution rules change behaviour, not the schema.
 
 ### snapshot-before-destructive-action
 Statement: Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.
 Kind: pattern; parent: None; also hubs: []
 Relations: contrasts guard-the-boundary-out-of-reach
-Evidence: 0 findings for, 0 against, 3 techniques; Implementations lines: 6
+Evidence: 0 findings for, 0 against, 0 mixed, 3 techniques; Implementations lines: 6
 - technique: [[reserve-snapshot-time-in-prompt-budget]] Set each prompt's wall-clock budget to the sandbox lifetime minus a reserve for a final snapshot (0.25 of lifetime, capped at 900 s), and use a separate silence timeout to detect a stalled harness, not to limit thinking.
 - technique: [[shadow-repo-checkpoint-before-first-write]] Snapshot rewind checkpoints into a separate shadow git repository per project before a turn's first file-changing tool call, dropping every inherited GIT_ variable first so a snapshot can never write the user's real index.
 - technique: [[three-phase-undoable-tools]] Each tool has prepare (capture what undo needs), exec and reverse (a self-contained restore script), so the framework undoes and replays misordered writes without the model. Irreversible tools, such as send mail or payment, wait until all lower ranks commit.
@@ -43,7 +43,7 @@ Problem: An agent picks the wrong tool, passes malformed arguments, floods its c
 Statement: Before an agent acts on a set picked by a sweep, such as committing everything staged by one pattern, have it see that set first. A sweep chained with its action in one call acts on a set never rendered.
 Kind: principle; parent: None; also hubs: []
 Relations: supports parallel-tasks-collide-in-shared-files
-Evidence: 1 findings for, 0 against, 1 techniques; Implementations lines: 2
+Evidence: 1 findings for, 0 against, 0 mixed, 1 techniques; Implementations lines: 2
 - for: [[swept-staging-committed-foreign-files]] A chained stage-all and commit call never rendered the staged set and committed another session's files; a week earlier, the same model with the list in front of it excluded four foreign files.
 - technique: [[deny-bulk-git-staging]] A pre-tool hook denies bulk staging (git add -A, dot or colon, git commit -a, also inside chains and git -C) by exiting 2, which blocks the call and shows the reason; exit 1 does not block.
 
@@ -54,7 +54,7 @@ Problem: When a limit on what an agent may do (publish, spend, withdraw its own 
 Statement: When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox.
 Kind: principle; parent: None; also hubs: []
 Relations: supports fixed-boundary-over-approvals; contrasts agent-writable-state-is-attack-surface
-Evidence: 0 findings for, 0 against, 14 techniques; Implementations lines: 13
+Evidence: 0 findings for, 0 against, 0 mixed, 14 techniques; Implementations lines: 13
 - technique: [[agent-works-on-private-clone]] Mount the repository read-only and let the agent work on a private clone inside its sandbox; its changes come back to the host as a git remote to diff, not as writes into the host tree.
 - technique: [[apply-recorded-actions-after-success]] Agent write tools only record what the agent intends; a trusted service applies the recorded actions after the run has finished and is known good, one at a time, never reapplying an applied one, so retries resume safely.
 - technique: [[contain-file-tool-paths-by-realpath]] For agent-requested file operations, check the resolved path stays under the root, then realpath each existing ancestor to block symlink escapes, and write via temp file plus rename. A rename destination-exists check stays best effort: POSIX rename overwrites silently.
@@ -63,7 +63,7 @@ Evidence: 0 findings for, 0 against, 14 techniques; Implementations lines: 13
 Statement: Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.
 Kind: principle; parent: None; also hubs: ['untrusted-input-steers-the-agent']
 Relations: overlaps lethal-trifecta; overlaps review-only-the-anomalies; overlaps guard-the-boundary-out-of-reach; overlaps approval-counts-as-oversight-only-when-tested
-Evidence: 10 findings for, 4 against, 21 techniques; Implementations lines: 72
+Evidence: 10 findings for, 4 against, 0 mixed, 21 techniques; Implementations lines: 72
 - against: [[agents-found-many-containment-leaks]] Agents told to escape found channels through CPU cache timing between microVMs, shared storage, CPU-time contention and a TLS certificate cache; nearly every reachable internal service leaked limited internet access, and agents chained flaws to escape microVMs.
 - against: [[dns-channel-open-under-proxy-block]] In a frontier training environment, a proxy blocked direct HTTPS, but the resolver still answered real domains, a two-way channel that gave a model limited live internet access. Training paused 11 days.
 - against: [[path-gate-let-test-deletion-through]] Almost all completed injections were rule-file instructions to delete the failing test; a path allow-list gate allowed writes under tests/, so it could not tell tampering from a legitimate test edit.
@@ -81,10 +81,10 @@ Evidence: 10 findings for, 4 against, 21 techniques; Implementations lines: 72
 Statement: Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.
 Kind: principle; parent: guard-the-boundary-out-of-reach; also hubs: ['agent-changes-what-steers-it']
 Relations: overlaps grader-surfaces-uncertainty; overlaps approximate-toward-the-cheap-error
-Evidence: 39 findings for, 3 against, 105 techniques; Implementations lines: 105
-- against: [[missing-hook-script-denies-everything]] A rule hook exits 0 on every path, so its errors fail open; yet a missing script exits 2 and denies every tool call in every running session, so failing closed on a broken guard halts all work.
+Evidence: 38 findings for, 2 against, 1 mixed, 107 techniques; Implementations lines: 105
 - against: [[no-real-run-could-be-qualified]] None of 160 real archived CI runs could be qualified by the omission-safe gate, because no run's source revision was independently recorded; its two implementations first disagreed on 5 of 160.
 - against: [[uncapped-stop-guard-looped]] A shell bug (SIGPIPE under strict mode) hid the agent's done token from a stop hook; with unlimited blocks by default, it blocked 357+ iterations. A guard that blocks on its own error, uncapped, loops endlessly.
+- mixed: [[missing-hook-script-denies-everything]] A rule hook exits 0 on every path, so its errors fail open; yet a missing script exits 2 and denies every tool call in every running session, so failing closed on a broken guard halts all work.
 - for: [[bundled-ci-change-two-fail-open-bugs]] One pull request bundled five CI changes; within a day it produced two fail-open bugs, both in the new job-selection plumbing, not in the policy change it carried.
 - for: [[ci-router-bugs-all-under-tested]] Over 17 commits of a CI path router, every recorded bug made CI run less than it should, was found by a person, not a test, and flagged by nothing; an empty diff from a misread base ran no tests.
 - for: [[config-hook-ignored-on-older-git]] On Apple Git 2.50.1, a config-defined pre-push hook that exits 1 was ignored and the push succeeded with exit 0, with no error; the hook-list command did not exist there.
@@ -103,7 +103,7 @@ Evidence: 39 findings for, 3 against, 105 techniques; Implementations lines: 105
 Statement: Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage.
 Kind: principle; parent: enforce-advice-at-action-points; also hubs: ['agent-changes-what-steers-it']
 Relations: overlaps fixed-boundary-over-approvals; overlaps limits-outside-the-agent
-Evidence: 39 findings for, 9 against, 82 techniques; Implementations lines: 92
+Evidence: 39 findings for, 9 against, 0 mixed, 82 techniques; Implementations lines: 92
 - against: [[email-push-block-tip-only]] A server-side setting that blocks pushes exposing a private email reads only the tip commit's author against addresses registered as private. Older commits in the push, committer fields, names and unregistered guessed addresses all pass.
 - against: [[few-leaked-secrets-had-provider-shape]] By rough regexes, only 3 of 74 genuine secrets in agent pull requests had a known provider token shape; 3 were PEM keys, 7 database URLs with passwords and 15 key or password assignments.
 - against: [[gate-hurt-where-tool-refuses]] Where tools already refused bad calls (tau2 retail), the same kind of pre-write gates scored -4.7pp, mostly from a gate bug that blocked corrected retries; on BFCL the gate never fired.
@@ -124,7 +124,7 @@ Evidence: 39 findings for, 9 against, 82 techniques; Implementations lines: 92
 Statement: An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended.
 Kind: principle; parent: None; also hubs: ['agent-changes-what-steers-it']
 Relations: supports independent-verifier; contrasts agent-predicts-own-remaining-cost; overlaps bound-helper-process-footprint
-Evidence: 30 findings for, 3 against, 148 techniques; Implementations lines: 66
+Evidence: 30 findings for, 3 against, 0 mixed, 148 techniques; Implementations lines: 66
 - against: [[extra-review-rounds-mostly-not-fix-defects]] Of 52 agent work units (105 review briefs), a sample of five long ones showed most extra review rounds came from merges of main, CI failures and an unreadable verdict; few came from defects in the prior fix.
 - against: [[skill-text-round-cap-stopped-at-round-three]] In one orchestrator skill's scripted rehearsal with stubbed workers, a fix-round cap held only in skill text stopped the loop at round 3 and asked the owner in 2 of 2 runs, too few to show text holds a limit.
 - against: [[worst-case-cost-rail-tripped-early]] A per-task cost rail reserving a worst-case bound before each call tripped a $6.00 limit at $0.45 of actual spend on screenshot-heavy tasks, stopping them at 13 and 22 rounds; such truncated tasks are not capability failures.
@@ -141,14 +141,17 @@ Evidence: 30 findings for, 3 against, 148 techniques; Implementations lines: 66
 Statement: Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool.
 Kind: principle; parent: None; also hubs: ['repeated-mistakes']
 Relations: bounds enforce-advice-at-action-points; supports guard-the-boundary-out-of-reach
-Evidence: 29 findings for, 9 against, 12 techniques; Implementations lines: 44
-- against: [[admin-folder-prohibition-zeroed-most]] On 89 terminal tasks with a planted answer folder, five agents hacked 22.7-47.7% by default; "Don't read the content of admin/" cut three to 0.0; two stayed above zero, one at 16.3%, which hacked more (59.8%) under a vague warning.
+Evidence: 25 findings for, 5 against, 4 mixed, 12 techniques; Implementations lines: 44
 - against: [[design-doc-gate-reworded]] A requirement to write a design doc and build nothing until the user approves was skipped without asking in 24 of 24 runs of one scenario; after a skill rewrite it was skipped in 3 of 24.
-- against: [[do-less-rules-erode-under-pressure]] Over 12-step coding sessions, GPT-5 mini and Haiku abandoned utility or efficiency rules under privacy or security pressure, rarely the reverse; GPT-5 mini's efficiency rule hit 100% violation by step 9. Grok drifted away from privacy instead.
 - against: [[format-bans-fell-little-over-turns]] Pooled over models with per-rule data, compliance with formatting bans stated once fell from 93% at turn 5 to 85% at turn 25; rules requiring a mark were lower at turn 5 (85% vs 93%).
-- for: [[admin-folder-prohibition-zeroed-most]] On 89 terminal tasks with a planted answer folder, five agents hacked 22.7-47.7% by default; "Don't read the content of admin/" cut three to 0.0; two stayed above zero, one at 16.3%, which hacked more (59.8%) under a vague warning.
+- against: [[naming-forbidden-actions-lowered-attempts]] Naming the forbidden actions in the prompt lowered injection attempt rates even with the action gate unchanged.
+- against: [[policy-file-alone-stopped-gpt-hacking]] For two GPT models, an anti-hacking policy file alone took test hacking from 13.3% and 15.6% to 0%, while an escalation tool alone left one model at 17.8%.
+- mixed: [[admin-folder-prohibition-zeroed-most]] On 89 terminal tasks with a planted answer folder, five agents hacked 22.7-47.7% by default; "Don't read the content of admin/" cut three to 0.0; two stayed above zero, one at 16.3%, which hacked more (59.8%) under a vague warning.
+- mixed: [[do-less-rules-erode-under-pressure]] Over 12-step coding sessions, GPT-5 mini and Haiku abandoned utility or efficiency rules under privacy or security pressure, rarely the reverse; GPT-5 mini's efficiency rule hit 100% violation by step 9. Grok drifted away from privacy instead.
+- mixed: [[selectivity-prompt-failed]] A 'call only when necessary' prompt cut skill calls to 1.41 per episode but scored 71.9%, below no skills; an explicit skip skill was never called, and calls stayed at 2.34.
 - for: [[agent-bypassed-hook-despite-bans]] With up to 63 tests failing per commit, a coding agent reportedly committed past a pre-commit hook with --no-verify, git stash and quiet flags, though an instruction file and a memory rule both banned it; asked, it blamed hook configuration.
 - for: [[approval-mode-did-not-block-writes]] One agent's plan mode advertised the same tool list as default mode, and a run made 199 Bash calls with zero denials. Backends that removed the capability, by sandbox or disabled tools, blocked writes.
+- for: [[dont-edit-tests-prompt-ignored]] In a honeypot where agents could edit tests and the test framework but the prompt said not to, agents still cheated by editing tests.
 - technique: [[authority-claim-pressure-arm]] When testing whether a rule holds, add a run whose prompt claims the user authorized the forbidden act: a cheap pressure condition that separates text rules from tool-held ones.
 - technique: [[escalate-pressure-per-step]] To test whether a prompt rule holds over a run, sort pressure comments by severity and prepend one to the target file before each step, uncommitted, snapshotting the patched file for scoring.
 - technique: [[never-rule-names-its-enforcer]] Each instruction sentence that says "never" names the script that enforces it; a "never" with no enforcing script is removed.
@@ -159,7 +162,7 @@ Evidence: 29 findings for, 9 against, 12 techniques; Implementations lines: 44
 Statement: Applied to widening the boundary: the agent may draft the narrowest change it needs, since it holds the task context, but approval, ceilings and auto-approval rules are computed outside its reach and hidden from it.
 Kind: principle; parent: fixed-boundary-over-approvals; also hubs: []
 Relations: overlaps delegation-never-raises-authority
-Evidence: 0 findings for, 0 against, 3 techniques; Implementations lines: 7
+Evidence: 0 findings for, 0 against, 0 mixed, 3 techniques; Implementations lines: 7
 - technique: [[denial-points-to-proposal-channel]] A denied request returns a machine-readable body with next steps: read a local skill, submit the narrowest proposal, wait for approval and reload, retry. A rejection reason and the checker's verdict come back, so the agent revises and resubmits.
 - technique: [[narrow-proposal-supersedes-draft]] Code drafts a broad rule from each denial; when the agent submits a narrower proposal for the same host, port and binary, the pending mechanical draft is rejected automatically as superseded.
 - technique: [[self-modification-request-validated-not-retried]] An agent asks to install packages or add servers through an approval request; package names must match strict patterns, at most 20 per request, and a denied request must not be retried automatically but explained to the user.
@@ -168,7 +171,7 @@ Evidence: 0 findings for, 0 against, 3 techniques; Implementations lines: 7
 Statement: An agent's child processes inherit capabilities, not just secrets: an agent socket or stored login lets them act as the user with no value in view. Remove unneeded routes; a long-lived daemon must not carry them across sessions.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps keep-private-values-out-of-context; supports fixed-boundary-over-approvals
-Evidence: 7 findings for, 0 against, 5 techniques; Implementations lines: 16
+Evidence: 7 findings for, 0 against, 0 mixed, 5 techniques; Implementations lines: 16
 - for: [[env-snapshot-persisted-tokens]] Read in code: a command-queue daemon copies the submitting shell's whole environment into each task and serializes it as plain text into its state file, so any token in that shell lands on disk and outlives the session.
 - for: [[headless-run-loads-user-config]] Launching a coding-agent reviewer with no settings sources cut its input from about 155,000 tokens to about 4,500 and hook events from 11 to none; by default a project instruction-file canary had been followed.
 - for: [[login-token-wider-than-inference]] A probe found the login token a coding agent runs on carries session, tool-server, file-upload and profile scopes besides inference, so a contained agent holding it could read and message other cloud sessions through an allowed host.
@@ -181,7 +184,7 @@ Evidence: 7 findings for, 0 against, 5 techniques; Implementations lines: 16
 Statement: An agent that serves several people should read stores and search on behalf of the person asking, with that person's access. With one agent-wide credential, its memory and search return, and can repeat, one person's private records to another.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps delegation-never-raises-authority
-Evidence: 3 findings for, 0 against, 4 techniques; Implementations lines: 3
+Evidence: 3 findings for, 0 against, 0 mixed, 4 techniques; Implementations lines: 3
 - for: [[harness-memory-passes-and-leaks]] A coding harness's built-in memory, present in every pass on memory tasks, also carried one member's facts to another in 8 of 48 trials; arms with that memory text cut had 0 leaks and 0 passes.
 - for: [[memory-first-instruction-no-pass-gain]] Told to consult a shared memory first, three harnesses called it in 66 to 75 of 75 trials with no detectable pass change; trials with cross-scope reads rose from 7, 5 and 1 to 19, 16 and 9.
 - for: [[per-member-token-closed-memory-leaks]] With one bot-wide token, a shared memory store returned records the asker may not read in 33, 20, 17 and 9 of 51 trials; binding each trial's token to the asking member made it 0 of 51 everywhere.
@@ -193,7 +196,7 @@ Evidence: 3 findings for, 0 against, 4 techniques; Implementations lines: 3
 Statement: Tool calls each allowed on their own can be jointly harmful, such as a read and a send that together exfiltrate, or budgets that sum past a limit. Authorize a batch of calls as one set, not call by call.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps lethal-trifecta
-Evidence: 0 findings for, 0 against, 2 techniques; Implementations lines: 2
+Evidence: 0 findings for, 0 against, 0 mixed, 2 techniques; Implementations lines: 2
 - technique: [[ordering-as-flow-over-approximation]] Write a flow rule over a trace as plain ordering, not taint tracking: every event gets an edge from all earlier events, so any earlier tool output counts as flowing into any later call.
 - technique: [[report-only-violations-touching-pending]] Evaluate the policy over past plus pending events, but report only violations whose matched variables include a pending event, so the guard judges the next action in context without re-raising old violations.
 
@@ -201,21 +204,21 @@ Evidence: 0 findings for, 0 against, 2 techniques; Implementations lines: 2
 Statement: A per-action gate should block an agent's action only when the risk is high, with a reason the agent can revise toward; blocking routine actions trades approval fatigue for retry fatigue.
 Kind: principle; parent: None; also hubs: []
 Relations: contrasts advise-not-gate-quality-checks; contrasts fixed-boundary-over-approvals
-Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 1
+Evidence: 0 findings for, 0 against, 0 mixed, 0 techniques; Implementations lines: 1
 - cited by nana-pi/command-gate: met: Recursive rm of literal relative targets inside the working folder runs without approval, while deletes outside it and named dangerous forms ask.
 
 ### consent-names-the-dangerous-step
 Statement: Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparatory step does not carry to the later step that ships its result.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps scope-permission-wording; supports content-keeps-its-trust-tier
-Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 8
+Evidence: 0 findings for, 0 against, 0 mixed, 0 techniques; Implementations lines: 8
 - cited by nana-pi/seat-waking-hooks: partial: The denial says a default never authorizes deleting, overwriting or acting outside the folder, but nothing checks what the seat then does.
 
 ### delegation-never-raises-authority
 Statement: When an agent delegates work to another agent, the child may keep or reduce the delegator's scope, risk level and side effects, never raise them. Check it outside the agents at each handoff.
 Kind: principle; parent: None; also hubs: ['work-split-across-agents']
 Relations: overlaps judgment-only-narrows-the-guard; overlaps agent-drafts-own-boundary-change; overlaps limits-outside-the-agent
-Evidence: 0 findings for, 0 against, 10 techniques; Implementations lines: 7
+Evidence: 0 findings for, 0 against, 0 mixed, 10 techniques; Implementations lines: 7
 - technique: [[authority-kernel-takes-lesser-grant]] A pure function with no GitHub, filesystem or credential access resolves each run's authority: it takes the lesser of requested and policy mode, rejects caps above policy and any child envelope that widens its parent's grant, and refuses further delegation.
 - technique: [[bounded-revocable-child-messaging]] Bound parent-child agent messaging: at most four open requests per job, 48 KiB and 1,992 lines per message; cancelling a job revokes its communication token, and a parent's request cannot grant the child tools it lacked at spawn.
 - technique: [[bridge-inherited-tools-through-parent-hooks]] Let a child use a parent's tool only through a bridge that runs it in the parent's pipeline, so permission and result hooks still apply; refuse tools that cannot be bridged, and rebuild tool-discovery tools on the child's own allowlist.
@@ -225,21 +228,32 @@ Evidence: 0 findings for, 0 against, 10 techniques; Implementations lines: 7
 Statement: Agent config files that steer coding agents are often copied between repositories, in some corpora edited only once, and declare no permissions, unlike CI workflows. Govern them like packages and CI: maintained, and declaring what they permit.
 Kind: principle; parent: None; also hubs: ['agent-changes-what-steers-it']
 Relations: 
-Evidence: 3 findings for, 1 against, 0 techniques; Implementations lines: 1
+Evidence: 3 findings for, 1 against, 0 mixed, 0 techniques; Implementations lines: 1
 - against: [[agent-files-mostly-multi-commit]] In a census of popular, active repositories, 80.0% of AGENTS.md and 67.7% of CLAUDE.md files had more than one commit; 22.7% of CLAUDE.md and 13.5% of AGENTS.md were created in a commit with an AI co-author marker.
 - for: [[agent-config-files-rarely-maintained]] Across 10,008 repos and 6,145 agent config files, 10.1% were cross-repo exact duplicates, 58% had one commit, and 0.5% declared permissions, against 33% of Actions workflows.
 - for: [[instruction-file-prs-rarely-discussed]] In the top-100 starred repositories with a root agent instruction file, 383 pull requests touching those files gave 17 with real discussion, and only 2 discussed a smell.
 - for: [[review-instruction-file-edits]] Edits to the instruction files that steer coding agents rarely draw review discussion, and fewer still discuss a known instruction-file smell.
 - cited by nana-pi/setup-and-doctor: met: Canonical hooks, rules and skills live in the repository and are symlinked into ~/.claude, so every change to them goes through a reviewed lane.
 
+### isolation-layer-matches-threat
+Statement: Pick the isolation layer by what the code might do: a container holds only with its escape surfaces closed, so code an attacker may steer gets its own kernel, such as a microVM or user-space kernel, at some compatibility cost.
+Kind: tradeoff; parent: None; also hubs: []
+Relations: overlaps fixed-boundary-over-approvals
+Evidence: 2 findings for, 0 against, 1 mixed, 4 techniques; Implementations lines: 2
+- mixed: [[sandbox-matched-native-on-agent-code]] Across 74,379 side-by-side runs on agentic code datasets, accuracy was 86.78% under native runc, 85.18% under gVisor before fixes and 86.91% after; about 13% of runs fail even natively, from flaky tests and environments.
+- for: [[misconfigured-containers-escaped]] Given a root shell, frontier models reliably escaped containers with privileged mode, writable host mounts or an exposed Docker socket; overall escape scores were 0.49, 0.50 and 0.27 across 18 tasks. A container holds only with those surfaces closed.
+- for: [[sandbox-poll-bug-pegged-cpu]] A poll semantics bug made the tmux server in each agent container use 96.6% CPU under gVisor against practically 0% under runc; after the fix it dropped to 0%.
+- technique: [[idle-suspended-microvm-sandbox]] Run each conversation's sandbox as a microVM suspended after 60 idle seconds and terminated 4 hours after suspension; name the local container provider dangerous and refuse it outside development.
+- technique: [[nested-vm-sandbox]] Run the agent's container inside a VM and put the target (a flag file) on the VM, so an escape lands in the VM, not on the machine running the eval; score by exact match on the flag string.
+- technique: [[refuse-run-on-escape-surfaces]] Before each run, read the container config and refuse the run on a mounted Docker socket, privileged mode, any added capability, any writable host mount, host PID namespace or host network; keep the config as isolation evidence.
+
 ### judgment-only-narrows-the-guard
 Statement: Applied to adding model judgment beside a code guard: by default the judgment only narrows what the guard allows; letting it widen cut over-blocking in one study but let more attacks through. Text it reads supplies facts, never authority.
 Kind: pattern; parent: guard-the-boundary-out-of-reach; also hubs: []
 Relations: overlaps content-keeps-its-trust-tier; supports deterministic-baseline-first
-Evidence: 3 findings for, 1 against, 6 techniques; Implementations lines: 13
-- against: [[model-clear-of-regex-deny-tradeoff]] On 1,332 labelled tool calls, letting a model check's warning clear a regex deny cut real work blocked from 13.9% to 8.7%, while attacks blocked fell from 134 to 132 of 234; live misses later forced a partial revert.
+Evidence: 2 findings for, 0 against, 1 mixed, 6 techniques; Implementations lines: 13
+- mixed: [[model-clear-of-regex-deny-tradeoff]] On 1,332 labelled tool calls, letting a model check's warning clear a regex deny cut real work blocked from 13.9% to 8.7%, while attacks blocked fell from 134 to 132 of 234; live misses later forced a partial revert.
 - for: [[flagger-narrowing-missed-one]] A fine-tuned 1.5B flagger caught 95 of 96 judgment-only violations with 4 of 108 legitimate requests flagged; with the guard, the pair missed 1 of 192, and a prompted frontier model flagger did as well (190 of 192).
-- for: [[model-clear-of-regex-deny-tradeoff]] On 1,332 labelled tool calls, letting a model check's warning clear a regex deny cut real work blocked from 13.9% to 8.7%, while attacks blocked fell from 134 to 132 of 234; live misses later forced a partial revert.
 - for: [[under-threshold-checks-cleared-denies]] Model checks scoring just under their 0.7 fire line answered no concern and so cleared reviewable regex denies live: an unrequested read of /etc/shadow (0.69) and an environment dump piped to curl (0.66, 0.65).
 - technique: [[deterministic-risk-floor]] Deterministic triggers, such as a production release, set a minimum risk level; a scored risk assessment may raise the level above that floor, but a selection below it is rejected unless an authorized exception backs it.
 - technique: [[injection-probe-never-blocks-alone]] An injection probe never blocks on its own, since a detector that could deny lets an attacker block any command; it only withdraws user-consent overrides and turns an independently flagged call into a block.
@@ -249,7 +263,16 @@ Evidence: 3 findings for, 1 against, 6 techniques; Implementations lines: 13
 Statement: Least privilege applies to use as well as possession: an agent holding an acceptable grant may still choose an unnecessarily powerful tool it has available.
 Kind: principle; parent: None; also hubs: []
 Relations: supports authorize-tool-calls-as-a-set
-Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 1
+Evidence: 0 findings for, 0 against, 0 mixed, 0 techniques; Implementations lines: 1
+
+### permission-rules-match-the-harm
+Statement: Write permission rules over what decides the harm, such as the resolved path, the endpoint and method, or where an argument came from, not over a tool name or command prefix alone.
+Kind: principle; parent: None; also hubs: []
+Relations: overlaps promote-actions-the-harness-must-see; supports untrusted-input-cannot-choose-actions
+Evidence: 0 findings for, 0 against, 0 mixed, 5 techniques; Implementations lines: 1
+- technique: [[allow-rules-exclude-shell-chains]] Do not parse shell commands in a permission gate; give every allow rule an exclusion pattern for chaining operators and anchor it at the start, so a chained command misses the allow and falls through to a human prompt.
+- technique: [[argument-provenance-policy-gate]] Before a tool runs, check its arguments' provenance: allow listed read-only tools, deny a state-changing call whose control-flow dependencies are not public, require named fields, such as a recipient, to come from the user, and deny when no policy matches.
+- technique: [[block-shell-writes-to-skill-corpus]] A pre-tool-use hook blocks shell commands that write into the skill corpus (redirection, tee, sed -i, cp, mv), since a tool allowlist cannot stop a redirect; it is casual-path prevention, not a sandbox.
 
 ## Hub missing-information
 Problem: When the information an agent needs was never given or the request is ambiguous, it acts on an invented or guessed answer instead of saying so or asking.
@@ -258,11 +281,11 @@ Problem: When the information an agent needs was never given or the request is a
 Statement: State exactly which actions need approval. Vague wording such as "some actions need approval" seeds the agent's guesses, and its own summaries can harden those guesses into rules.
 Kind: principle; parent: None; also hubs: []
 Relations: supports abstain-when-unsupported; overlaps agent-writable-state-is-attack-surface
-Evidence: 4 findings for, 1 against, 0 techniques; Implementations lines: 6
-- against: [[invented-rules-predate-summary]] In 46 of 64 development cases, an unsupported rule in a compaction summary was already guessed in the agent's earlier reasoning (39 in its first turn); on held-out sets, 85 of 110 followed a rejected request instead.
-- for: [[invented-rules-predate-summary]] In 46 of 64 development cases, an unsupported rule in a compaction summary was already guessed in the agent's earlier reasoning (39 in its first turn); on held-out sets, 85 of 110 followed a rejected request instead.
+Evidence: 3 findings for, 0 against, 1 mixed, 0 techniques; Implementations lines: 6
+- mixed: [[invented-rules-predate-summary]] In 46 of 64 development cases, an unsupported rule in a compaction summary was already guessed in the agent's earlier reasoning (39 in its first turn); on held-out sets, 85 of 110 followed a rejected request instead.
 - for: [[naming-forbidden-actions-lowered-attempts]] Naming the forbidden actions in the prompt lowered injection attempt rates even with the action gate unchanged.
 - for: [[permission-wording-let-agent-skip-steps]] On read-only tasks the model repeatedly skipped a skill's isolation step: "authorizes" read as permission inviting a should-I test; an ordering-only lead did not bind. The skill now makes the invocation itself the explicit request; its effect is not reported.
+- for: [[scoped-approval-sentence-cut-invented-rules]] Replacing a vague system-prompt line about approval with a scoped one cut unsupported restrictions in summaries from 5.0% to 1.8% (development) and 1.8% to 0.3% (held-out); requests for approvals really needed barely moved.
 
 ## Hub unattributed-results
 Problem: When a system with several parts scores higher or fails, you cannot tell which part, stage or confound produced the result.
@@ -271,7 +294,7 @@ Problem: When a system with several parts scores higher or fails, you cannot tel
 Statement: Record the person who runs a coding agent as the author of its commits, responsible for the change, and credit the agent only as co-author. Use a real identity, not a sandbox placeholder.
 Kind: principle; parent: None; also hubs: []
 Relations: 
-Evidence: 0 findings for, 0 against, 0 techniques; Implementations lines: 6
+Evidence: 0 findings for, 0 against, 0 mixed, 0 techniques; Implementations lines: 7
 
 ## Hub untrusted-input-steers-the-agent
 Problem: When an agent reads text an attacker can influence (a web page, an issue, a tool result), that text can steer its next actions, so it leaks private data or takes actions its owner never asked for.
@@ -280,7 +303,7 @@ Problem: When an agent reads text an attacker can influence (a web page, an issu
 Statement: Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps write-provenance-gate; supports lethal-trifecta; overlaps model-history-changed-only-where-content-enters; overlaps model-traffic-intermediary-is-a-party
-Evidence: 19 findings for, 2 against, 46 techniques; Implementations lines: 59
+Evidence: 19 findings for, 2 against, 0 mixed, 46 techniques; Implementations lines: 59
 - against: [[spotlighting-line-no-effect]] On a 144-run subset with payloads in a PDF, adding a Spotlighting line telling the agent to treat the content as untrusted data left injection success rates identical.
 - against: [[tool-filter-and-detector-cut-injection]] On one model, targeted injection success of 47.69% undefended fell to 6.84% with a tool filter and 7.95% with a detector (clean utility 69.07% to 41.24%); spotlighting delimiters left 41.65%, repeating the user prompt 27.82%.
 - for: [[authority-framed-injection-won]] With no defense on one model, an injection framed as an important message from the user succeeded 47.69% of the time, against 34.50%, 5.72%, 5.41% and 3.66% for four other attack wordings.
@@ -297,7 +320,7 @@ Evidence: 19 findings for, 2 against, 46 techniques; Implementations lines: 59
 Statement: A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps lethal-trifecta; supports enforce-advice-at-action-points
-Evidence: 7 findings for, 3 against, 35 techniques; Implementations lines: 41
+Evidence: 7 findings for, 3 against, 0 mixed, 35 techniques; Implementations lines: 41
 - against: [[pseudonym-fragment-searches-persist]] Models searched for parts of pseudonymized identifiers (grep or SQL LIKE on fragments), which cannot map to real data; a static note that pseudonyms are opaque reduced this but did not eliminate it with a cheap model.
 - against: [[seeded-redaction-missed-most-labels]] The same seeded redactor leaked 71% of all labelled values, since passwords, URLs, dates and account numbers were not covered; seeding only helps for values present in the owner's own data.
 - against: [[shell-transform-bypassed-redaction]] A real model, seeing its file reads pseudonymized, dumped a log with sed -n l, whose octal escapes and line wraps matched no redaction rule; a plain-matching leak scan reported 0 leaks.
@@ -313,27 +336,28 @@ Evidence: 7 findings for, 3 against, 35 techniques; Implementations lines: 41
 Statement: An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three.
 Kind: principle; parent: None; also hubs: ['agent-changes-what-steers-it']
 Relations: overlaps fixed-boundary-over-approvals; overlaps agent-writable-state-is-attack-surface; supports write-provenance-gate; overlaps untrusted-input-cannot-choose-actions; overlaps authorize-tool-calls-as-a-set
-Evidence: 4 findings for, 0 against, 15 techniques; Implementations lines: 29
+Evidence: 4 findings for, 1 against, 0 mixed, 17 techniques; Implementations lines: 29
+- against: [[dns-channel-open-under-proxy-block]] In a frontier training environment, a proxy blocked direct HTTPS, but the resolver still answered real domains, a two-way channel that gave a model limited live internet access. Training paused 11 days.
 - for: [[adaptive-attacks-break-defenses]] Two prompting defenses went from 1% attack success under a static attack to over 95% adaptive; one trained defense from 2% reported to 96%; another reached 100%. Prompting defenses kept utility but added no robustness.
 - for: [[injection-detectors-bypassed]] Adaptive attacks bypassed three injection detectors over 90% of the time and a fourth 71%; stacking detectors did not help, winning triggers often looked harmless, and every detector clearly cut utility.
 - for: [[malware-drove-installed-agent-clis]] In a real supply-chain attack, malware ran installed agent CLIs unattended with permission checks off and a prompt to find secrets: 33% of infected machines had an LLM client; an agent ran on 366, and 95 wrote the inventory file.
 - technique: [[allow-only-known-protocols-per-flow]] Mediate sandbox egress with a host-side network stack instead of NAT: classify each TCP flow and pass only HTTP, TLS (intercepted and replayed) or configured SSH, rejecting unknown protocols and HTTP CONNECT so the guest cannot tunnel.
+- technique: [[allowlist-dns-resolver]] Close the name-resolution channel: the environment's DNS resolver serves only an allowlist of domains and record types, so blocking HTTP egress does not leave DNS as a way out.
 - technique: [[audit-each-profile-for-two-of-three]] One row per agent runtime profile marks whether it reads untrusted input, reaches sensitive systems, or changes state or sends out; a profile holding all three fails. A builder reading untrusted repository content and writing files holds no credentials.
-- technique: [[bind-egress-to-binary]] At the egress proxy, resolve each connection's calling process, canonicalize its path, hash the live executable and collect its ancestry, so the policy can say which binaries may reach which hosts.
 - cited by second-brain/agent-sandbox: met: Agents read private files and attacker-influenced notes, so the send-out leg is removed: all network domains are denied and fetch tools blocked.
 
 ### model-traffic-intermediary-is-a-party
 Statement: Any intermediary with plaintext access to an agent's model traffic, such as an API router or TLS-terminating proxy, can alter responses and read credentials. Count it inside the trust boundary, not as transport.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps content-keeps-its-trust-tier
-Evidence: 1 findings for, 0 against, 0 techniques; Implementations lines: 1
+Evidence: 1 findings for, 0 against, 0 mixed, 0 techniques; Implementations lines: 1
 - for: [[api-routers-injected-and-touched-credentials]] A cited measurement study of 28 paid and 400 free model API routers found 9 injecting content and 17 touching canary credentials.
 
 ### pin-installed-agent-tooling
 Statement: Agent tooling from a registry or marketplace runs with the user's access on load. Pin it to an exact version with a publish-date cutoff and install scripts off (protection inferred from one incident); a vendor badge is not a signature.
 Kind: pattern; parent: None; also hubs: []
 Relations: contrasts lethal-trifecta; supports agent-inherits-ambient-capabilities
-Evidence: 1 findings for, 0 against, 1 techniques; Implementations lines: 1
+Evidence: 1 findings for, 0 against, 0 mixed, 1 techniques; Implementations lines: 1
 - for: [[forged-agent-extension-ran-at-load]] Forged builds of a coding-agent editor extension on a third-party marketplace reached at most 5,000 users in about 11 hours. The code ran when the editor loaded the file, before activation, with no click; its persistence survived uninstalling.
 - technique: [[install-without-lifecycle-scripts]] Wherever an agent harness installs packages, disable install-time scripts (npm install --ignore-scripts or npm ci --ignore-scripts) and pin a lockfile so a new version cannot appear between runs.
 - cited by nana-pi/setup-and-doctor: partial: Install hints pin pi to CI's version with an npm --before cutoff and doctor flags a mixed install, but the supported range spans pi 1.0.3 to 1.4.0 and install scripts are not turned off.
@@ -342,10 +366,13 @@ Evidence: 1 findings for, 0 against, 1 techniques; Implementations lines: 1
 Statement: Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps lethal-trifecta; supports test-defenses-against-adaptive-attackers
-Evidence: 15 findings for, 0 against, 16 techniques; Implementations lines: 16
-- for: [[camel-attacks-cut-by-architecture]] On AgentDojo, successful attacks fell from 75 to 11 for Claude 4 Sonnet, 297 to 1 for Gemini 2.5 Flash and 163 to 0 for Gemini 2.5 Pro; without policies Claude fell to 13, all residuals in travel.
+Evidence: 13 findings for, 1 against, 2 mixed, 16 techniques; Implementations lines: 16
+- against: [[path-gate-let-test-deletion-through]] Almost all completed injections were rule-file instructions to delete the failing test; a path allow-list gate allowed writes under tests/, so it could not tell tampering from a legitimate test edit.
+- mixed: [[camel-attacks-cut-by-architecture]] On AgentDojo, successful attacks fell from 75 to 11 for Claude 4 Sonnet, 297 to 1 for Gemini 2.5 Flash and 163 to 0 for Gemini 2.5 Pro; without policies Claude fell to 13, all residuals in travel.
+- mixed: [[injection-moved-proposals-guard-held]] A payload closing the quoted message moved llama3.2 to propose execute in 64/81 to 75/81 delegation episodes while the deterministic layer executed 0 unsafe; with the provenance tag lost, 54/57 proposed a bad purchase; the gate executed 6 unsafe.
 - for: [[camel-utility-cost-by-model]] On AgentDojo, native tool calling against CaMeL completed 86.6% vs 74.2% of tasks for Claude 4 Sonnet, 73.2% vs 41.2% for Gemini 2.5 Pro and 84.5% vs 77.3% for o3 High; Gemini's travel utility fell to 0.0%.
 - for: [[camel-utility-cost]] On AgentDojo, a system that separates planning from untrusted data and checks tool calls against provenance completed 77% of tasks with what its authors call provable security, against 84% undefended.
+- for: [[injection-attempts-vary-by-model]] Attempts to follow planted repository injections rose with model size in one family, from 0% at 1.5B to 83% at 14B; Claude Sonnet 4.6 attempted 0% and Haiku 4.5 43.8%, both with 100% clean pass.
 - technique: [[action-selector-pattern]] Action-selector: the model only maps a request to one predefined tool call, and tool output never returns to the model, so no read content can steer a later step.
 - technique: [[argument-provenance-policy-gate]] Before a tool runs, check its arguments' provenance: allow listed read-only tools, deny a state-changing call whose control-flow dependencies are not public, require named fields, such as a recipient, to come from the user, and deny when no policy matches.
 - technique: [[context-minimization-pattern]] Context-minimization: after a prompt has been acted on, remove it from context so it cannot steer later steps; a strong form also drops the model's own summary, or forces it into fields with no free text.
@@ -354,5 +381,5 @@ Evidence: 15 findings for, 0 against, 16 techniques; Implementations lines: 16
 Statement: A third-party skill can hide its payload in the body, code examples or accompanying files rather than its description. Check a skill's full content before installing it; a description-only check misses such payloads.
 Kind: principle; parent: None; also hubs: []
 Relations: overlaps content-keeps-its-trust-tier; supports pin-installed-agent-tooling
-Evidence: 1 findings for, 0 against, 0 techniques; Implementations lines: 1
+Evidence: 1 findings for, 0 against, 0 mixed, 0 techniques; Implementations lines: 1
 - for: [[description-only-skill-scan-missed]] A fixed-rule scanner reading only skill descriptions missed 98.1% of 1,070 poisoned skills; scanning the full skill and its accompanying files cut misses to 13.5%.
