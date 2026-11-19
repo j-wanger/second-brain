@@ -178,6 +178,11 @@ for _f in sorted(glob.glob(P('themes', '*.md'))):
     for _s, _c in C.items():
         if _c.live and AG.get(_s, {}).get('state') == 'agreed' and _tp.theme_of(_c) == _t and _s not in _cites:
             err(_f, f'signed idea {_s} (theme {_t}) is not cited')
+    for _s, _c in C.items():  # a signed idea with real support is never shown only through its limits (theme second checks, 2026-11-18)
+        if not (_c.live and AG.get(_s, {}).get('state') == 'agreed' and _tp.theme_of(_c) == _t): continue
+        _sup = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') == 'evidence+' for a in v.fm.get('attached_to') or [])}
+        _lim = {k for k, v in V.items() if v.live and any(a.get('to') == _s and a.get('as') == 'evidence-' for a in v.fm.get('attached_to') or [])}
+        if len(_sup) >= 3 and (_lim & _cites) and not (_sup & _cites): err(_f, f'signed idea {_s} is shown only through its limits: {len(_lim & _cites)} finding(s) against cited, none of its {len(_sup)} supporting findings; cite one beside them')
     _brain = _d.text.split('\n## Where our projects stand')[0]
     if re.search(PROJECT_WORDS, _brain): err(_f, f'project or person name outside "Where our projects stand": "{re.search(PROJECT_WORDS, _brain).group(0)}"')
 for _s, _c in C.items():  # every live idea names one theme (owner decision 2026-11-18)
