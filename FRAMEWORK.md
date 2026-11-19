@@ -208,6 +208,10 @@ After sign-off, the store's own process was audited against the 51 agreed ideas;
 
 Owner: the store held redundant ideas and items that were not transferable design rules (422 live: 89 "Applied to X" specialisations, 128 single-source, 329 overlaps links never resolved, 10 governing any consumer feature). Decided: an idea passes the admission test in PROCESS.md (design rule for a different system; not a case of another idea; two independent sources or owner-signed). A one-off consolidation pass applies it to every idea: agents propose merge, demote (to a technique or finding on the parent) or drop, two verifiers must both accept, and `./sb consolidate` applies accepted decisions by code. Signed-off ideas are only proposed; the owner decides them in the Atlas.
 
+## 8c. Themes: the top layer (decided 2026-11-18)
+
+Above the 19 problem hubs sit 6 themes, each one coherent subject: agent memory, measuring agents, checking agent work, agent boundaries, how agents act, scaling and improving the harness. Every hub belongs to exactly one theme (map in `scripts/themes_pack.py`). A theme file (`themes/<slug>.md`, brief in `THEMES.md`) is a long reading: an 80-word stance, a 900-1500 word strategy set out as the design decisions a builder makes, the tensions and open questions, and where the consumer projects stand. It cites every signed idea under its hubs (lint checks) and states no idea more strongly than its statement. Themes are written from a pack of the ideas under them, checked by an independent verifier, revised, and checked again; the owner signs them off in the Atlas, which opens on them. A sign-off holds only while the text is unchanged. When the ideas under a theme change, the theme is rewritten from a fresh pack (not yet automated).
+
 ## 9. Tried and set aside
 
 - **Six depth layers per concept** (what, why, how, limits, links, stance). Generic, and it filed the article without helping Jake learn it.
