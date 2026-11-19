@@ -11,3 +11,9 @@ For each gap:
    - for "new": slug, statement (one sentence, at most 40 words, a design rule with its condition, no project or person names, no numbers that are not in the attached evidence), theme (one of the 7 in review/themes/theme-definitions.md), primary hub (from MAP.md), and the evidence to attach: [{slug, as: evidence+|evidence-|mixed|technique, from: its current idea or null, keep_old: true|false, why}]. Move an item off a catch-all only if it is about this decision and not the catch-all's own claim (keep_old true when it bears on both).
    - independent_sources: the distinct sources behind the attached evidence.
 Write only review/promote/<your group>.json (a JSON list). Do not edit anything else and do not run git.
+
+## Rules added after b168 (bad rate 0.215; verify-b168.jsonl)
+5. After drafting the statement, run ./sb find on the statement itself and mark every one of the top 8 evidence hits attach or reject, with a reason. Most b168 errors were items stating the new idea's own technique or result left on the old idea.
+6. When you move an item off a catch-all idea, run ./sb find on that item's statement and decide its siblings the same way; never move one and leave its equivalents.
+7. Attach only items that carry out or test the FINAL statement. If a clause is dropped (no measured support), its techniques stay where they were.
+8. A finding attaches only if its comparison arms match the comparison the idea names (for example "raw history sent whole" is not "retrieval over raw history"; "property tests from the spec vs from the code" is not "example tests vs property checks").
