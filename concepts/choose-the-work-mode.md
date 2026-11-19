@@ -26,8 +26,9 @@ Choose a work mode by asking in order: is the premise right, can code do it, can
 - A mode is judged by rework afterwards and escaped defects, not by time on the task or the person's own understanding.
 - No work is reserved for the person when an agent could do it: delegate whatever passes the gates; learn by reading the results.
 - Recurring work earns a standing loop when it has a measured checker and passes consistently over several runs. It drops one rung when the checker re-measures worse or an irreversible (level A) action appears in it. The number of runs is the owner's rule, not evidence.
-- Open, not decided: with no reserved work and understanding not a success measure, this policy does not itself protect the person's understanding; a separate learning channel would, if the owner says so.
+- Decided (sources/owner/2026-11-19-production-loop.md): the person's learning channel is reading the knowledge store and its readings, separate from the work, so this policy need not protect the person's understanding.
 
 ## History
 - 2026-11-19 b174: created from the owner's choosing-the-work decision record; the loop promotion and demotion rule kept in Notes, since it only refines when the top rung applies
 - 2026-11-19 f-b174: overlaps relation to cost-beside-accuracy removed (the owner did not decide that running cost is part of choosing a mode)
+- 2026-11-19 b175: open note on the person's understanding replaced by the owner's decision in the production-loop record: the knowledge store is the learning channel, so the work policy need not protect understanding

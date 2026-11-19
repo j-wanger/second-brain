@@ -11,6 +11,7 @@ hubs:
 relations:
   - {to: check-the-scoring-instrument, type: supports, why: "the field rates are only as good as the labeller that produced them, so it is validated against human grades"}
   - {to: fixed-boundary-over-approvals, type: supports, why: "field data shows how approval habits shift with experience"}
+  - {to: close-the-production-loop, type: overlaps, why: "shared: signals come from real use, counted by code rather than by someone's recall; differs: this builds a baseline of how people oversee agents, that turns failure signals into notes and trials"}
 ---
 Pre-deployment evals do not show how much autonomy people actually give agents or how they oversee them. Measure that from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count.
 
@@ -25,3 +26,4 @@ Pre-deployment evals do not show how much autonomy people actually give agents o
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-17 b93: refined, Implementations line from the failproofai repo study
 - 2026-11-17 b103: refined with the SWE-chat repo study; statement unchanged
+- 2026-11-19 b175: overlaps relation to close-the-production-loop added, the other side of the new idea's overlap; statement unchanged

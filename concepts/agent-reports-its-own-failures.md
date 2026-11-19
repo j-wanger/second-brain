@@ -6,7 +6,8 @@ parent: null
 theme: improving-the-harness
 hubs:
   - {hub: repeated-mistakes, role: primary}
-relations: []
+relations:
+  - {to: close-the-production-loop, type: overlaps, why: "shared: failures in real use are recorded as they happen; differs: here the agent reports on set triggers, there failure signals are captured automatically and a repeat escalates to a trial"}
 ---
 A deployed agent can report its own failures on set triggers, such as a repeated correction or several attempts without progress, quoting the user and its failing output verbatim, then keep working on the request.
 
@@ -15,3 +16,4 @@ A deployed agent can report its own failures on set triggers, such as a repeated
 
 ## History
 - 2026-11-17 f-b121: created from the Cyrus repo study (verifier b121, log 16844: no idea covered an agent reporting its own failures, so the outcome is new; the reports go to on-call, not into re-run test cases); the technique agent-files-own-failure-report is folded in
+- 2026-11-19 b175: overlaps relation to close-the-production-loop added, the other side of the new idea's overlap; statement unchanged
