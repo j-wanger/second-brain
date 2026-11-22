@@ -14,15 +14,16 @@ relations:
 When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ.
 
 ## Implementations
-- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: Google's large-scale changes: one author can load hundreds of reviewers, so a global approver who knows the change's failure modes runs pattern tooling and reads only odd shards (unmeasured)
-- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: routing shards to their local owners gave only a quick look (observed, no numbers)
 - notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: every removal batch carried the same full proof (three test runs, all scans, a fresh review, dozens of CI checks) for about -1,170 of 6.3 million test lines; the note keeps the deliberate fault only for safety lines (inferred, the case to avoid)
+- notes/items/codeberg-org-mergiraf-mergiraf.md: a merge driver that resolves a conflict exits 0 and keeps its audit in a local cache neither reviewer nor CI sees, so its judgment never reaches review (the case to avoid, unmeasured)
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: Google's large-scale changes: one author can load hundreds of reviewers, so a global approver who knows the change's failure modes runs pattern tooling and reads only odd shards (unmeasured)
 - notes/items/claude-dev-blog-solving-code-review-at-anthropic.md: for each change ask what could go wrong and which check, automated or human, is the right one to catch it; a classifier sets zero to two human approvals (unmeasured)
 - notes/items/anthropic-com-engineering-redesigning-source-control.md: approval rules tell comment-only changes from logic changes, so review effort follows the kind of change (unmeasured)
 - notes/items/arxiv-org-abs-2610-21144.md: the survey authors warn that blanket extra checks on every agent-authored change waste effort (unmeasured)
 - notes/items/gh-bloopai-vibe-kanban.md: Vibe Kanban's premise: engineers now spend most of their time planning and reviewing agents, so it speeds review over many parallel runs (unmeasured)
 - notes/items/docs-github-com-en-repositories-working-with-files-managing-files-customizing-ho.md: hide a file from reviewers only when a deterministic regenerate-and-compare check owns it, so a hand edit still fails (unmeasured)
-- notes/items/codeberg-org-mergiraf-mergiraf.md: a merge driver that resolves a conflict exits 0 and keeps its audit in a local cache neither reviewer nor CI sees, so its judgment never reaches review (the case to avoid, unmeasured)
+- +3 more like these: notes/items/abseil-io-resources-swe-book-html-ch22-html.md; notes/items/gh-winnin-farol.md; sources/repos/OpenHands__extensions.md
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: routing shards to their local owners gave only a quick look (observed, no numbers)
 - notes/items/gh-winnin-farol.md: farol tells the approver of agent-written, agent-reviewed code what the change reaches and which files to read first; must-check items (findings, contract breaks, unread code) need their own confirmation (unmeasured)
 - sources/repos/OpenHands__extensions.md: each review ends with a LOW, MEDIUM or HIGH risk tier and HIGH blocks automatic merge and names the human expertise needed; a model, not code, assigns the tier (unmeasured)
 
@@ -44,3 +45,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-17 b101: refined with the OpenHands code-review skill; statement unchanged
 - 2026-11-18 b142: refined with the instant-factory repo; statement unchanged
 - 2026-11-18 f-b142: verifier b142 (log 19295): instant-factory line moved to cap-parallel-agents-at-the-constraint; its claim is throughput bounded by CI, not human review of patterned changes; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

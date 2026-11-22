@@ -12,14 +12,15 @@ When an edit's target can be located in advance, give the agent its exact locati
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-28887.md: on reference deletions, models touched the right file for over 92% of targets but removed the exact line in about half; the authors split misses into not choosing deletion, not finding the site, or not knowing where it ends
-- notes/items/arxiv-org-abs-2611-01265.md: relevance is not edit permission: retrieval says what to read, not which files the agent may change, must change or must leave alone, so each task gets explicit file roles
-- bound: notes/items/arxiv-org-abs-2611-01265.md: a boundary drawn too narrow, or missing a companion file, steered the agent wrong (observed, not counted)
 - notes/items/arxiv-org-abs-2609-37834.md: the best evolved SWE-bench Lite harness ranks files by up to eight issue identifiers and puts the top two source files and top test file in the first message, capped at 4,000 and 3,000 characters
+- bound: notes/items/arxiv-org-abs-2611-01265.md: a boundary drawn too narrow, or missing a companion file, steered the agent wrong (observed, not counted)
 - notes/items/gh-stanford-iris-lab-meta-harness-tbench2-artifact.md: the prompt has the agent list the minimum set of files it must change and leave everything else untouched before finishing (unmeasured)
 - notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: a vendor argues coding agents fail on large repositories because they cannot find the right code, not because the model is weak (its headline is one task, unmeasured beyond it)
 - notes/items/arxiv-org-abs-2603-24560.md: SMART shows the whole method but names the lines the model may mutate (Java mutants)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: briefs name paths, lines, change (unmeasured)
 - sources/repos/bitselab__LLM4Refactoring.md: the repo's prompts move from a generic review request to the refactoring type to a named target, with the search space limited to the method or class (unmeasured)
+- +4 more like these: notes/items/arxiv-org-abs-2611-01265.md; sources/repos/chenyi6758-source__mutest.md; sources/repos/continuedev__continue.md; sources/repos/sola-st__RepairAgent.md
+- notes/items/arxiv-org-abs-2611-01265.md: relevance is not edit permission: retrieval says what to read, not which files the agent may change, must change or must leave alone, so each task gets explicit file roles
 - sources/repos/chenyi6758-source__mutest.md: mutest's test-writing prompt names the target mutant's operator, line, original and mutated snippet, beside the module cut to 6000 characters and existing tests cut to 4000 (unmeasured)
 - sources/repos/continuedev__continue.md: next-edit prediction sends an editable range of 5 lines either side of the cursor plus the user's latest edit as a diff, and replaces that range with the model's rewrite (unmeasured)
 - sources/repos/sola-st__RepairAgent.md: the repair tools inject the ground-truth buggy lines into test output and the mutation prompt, which the README's comparison table with other repair tools does not mention
@@ -45,3 +46,4 @@ When an edit's target can be located in advance, give the agent its exact locati
 - 2026-11-17 b120: refined with the Continue repo study; statement unchanged
 - 2026-11-18 b152: file-line-pointer-cut-tool-calls (evidence+) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b157: refined with the RepairAgent repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

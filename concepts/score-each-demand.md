@@ -18,15 +18,16 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-11647.md: co-installed rival skills left task completion unchanged (+1.9) while fidelity on the installed skill's exclusive requirements fell 5.6 points; a near-copy skill led the agent to commit despite a git ban, and both runs passed
+- notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime validator passes a level on any one passing test (read in code; the case to avoid)
 - notes/items/arxiv-org-abs-2610-31972.md: a prompt optimizer's fitness is zero when any mandatory rule is violated, checked deterministically on each candidate's actual compliance rather than on a sampled batch or a text-coverage judge (result in rule-deletion-passed-sampled-gate)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: in long instruction sets some constraints get buried or conflict and the agent chases passing CI, so each property gets its own reviewer (unmeasured)
 - notes/items/gh-narumiruna-pi-extensions.md: pi-goal tells the agent not to redefine success around a narrower, safer or easier-to-test result than the one asked for (unmeasured prompt rule)
-- notes/items/arxiv-org-abs-2609-28216.md: Agile-V satisfies a claim only if passing evidence covers all its required properties and no supporting item failed or errored (design paper, unmeasured)
-- notes/items/arxiv-org-abs-2609-28216.md: the paper's own runtime validator passes a level on any one passing test (read in code; the case to avoid)
 - notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list per track, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 - sources/repos/ALEX-nlp__OpenSkillEval.md: completeness checks section content, not headings (unmeasured)
-- notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: each model runs with and without the constraint in the prompt, and both functional and constraint tests are graded in both conditions (unmeasured)
+- +7 more like these: notes/items/arxiv-org-abs-2609-28216.md; notes/items/arxiv-org-abs-2601-10343.md; sources/repos/JinyiHan99__Skill-Use-Bench.md; sources/repos/MiniMax-AI__mini-vela.md; sources/repos/OpenHands__software-agent-sdk.md; sources/repos/IcyFeather233__Awesome-LLM-Agent-Trajectory-Analysis.md; sources/repos/QoderAI__better-harness.md
+- notes/items/arxiv-org-abs-2609-28216.md: Agile-V satisfies a claim only if passing evidence covers all its required properties and no supporting item failed or errored (design paper, unmeasured)
+- notes/items/arxiv-org-abs-2601-10343.md: the note proposes a short rule list, each rule checked deterministically from the session log (tool names, arguments, paths, commands) as held, broken or not triggered (proposed, unmeasured)
 - sources/repos/JinyiHan99__Skill-Use-Bench.md: each rubric rule carries a provenance tag; skill and generic rules are scored as compliance and boundary buckets, task completion is reported apart, and gate rules only mark a trace evaluable
 - sources/repos/MiniMax-AI__mini-vela.md: OctoBench's harness has a model judge at temperature 0 mark each checklist item success or fail over assistant text, reasoning and tool calls; reward is the fraction passed, binary reward only when all pass (unmeasured)
 - sources/repos/OpenHands__software-agent-sdk.md: behaviour tests, apart from task tests, check guidelines such as not implementing when asked for advice and not over-verifying, judged by a model with its cost tracked (unmeasured)
@@ -69,3 +70,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-17 b127: correctness-only-score-gamed (evidence+) attached from the GEPA repo study; statement unchanged
 - 2026-11-18 c: measure-rule-compliance-per-turn demoted to technique measure-rule-compliance-per-turn, attached here ('Score each rule at each turn' adds a per-turn setting to 'Score each demand as checked in the output, not only whether the task passed'.)
 - 2026-11-19 b170: overlaps relation to the new idea task-instruction-matches-hidden-tests (consolidation, partial); statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

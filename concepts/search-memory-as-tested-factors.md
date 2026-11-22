@@ -14,16 +14,17 @@ relations:
 When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form.
 
 ## Implementations
+- notes/items/gh-cmpnd-ai-skilled-proposer.md: every 5 journal entries a model distils free-text lessons over an accept signal inferred from later parent choice, which random parent sampling mislabels (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2610-29303.md: ExpEvolve keeps factors with a name, a code-pattern description, a type and a value set, labels every archived program per factor, and compiles admitted factors into add, remove or set actions
 - notes/items/gh-maximerobeyns-self-improving-coding-agent.md: a change log where each proposed feature starts pending and the next iteration marks it worked or not from benchmark data, read by the next proposer (unmeasured)
 - notes/items/gh-sakanaai-shinkaevolve.md: every 10 evaluated programs a model pass writes global insights and up to 5 recommendations into later mutation prompts, the free-text form (unmeasured)
-- notes/items/gh-cmpnd-ai-skilled-proposer.md: every 5 journal entries a model distils free-text lessons over an accept signal inferred from later parent choice, which random parent sampling mislabels (the case to avoid, unmeasured)
 - notes/items/gh-ace-agent-ace.md: lessons kept as one-line items with stable IDs, so a run can say which it used and an ablation can drop one (unmeasured)
 - notes/items/arxiv-org-abs-2406-11695.md: MIPRO gives each stage one categorical instruction choice and one demo-set choice, and a TPE sampler scores combinations on minibatches, promoting the best mean to a full evaluation
 - notes/items/arxiv-org-abs-2504-15228.md: the SICA paper copies a free-text agent_change_log.md forward every iteration for the self-editing agent to read (unmeasured)
+- sources/repos/skillberry-ai__cap-evolve.md: skills/memory/wiki/SKILL.md keeps optimizer memory as a weakness graph: one node per weakness with an affected-task set frozen after discovery, linked solutions, and appended dead-end attempts so later iterations do not retry them (unmeasured)
+- +2 more like these: sources/repos/MaximeRobeyns__self_improving_coding_agent.md; sources/repos/SakanaAI__ShinkaEvolve.md
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: each self-edit enters the change log as pending, its effect judged next iteration (unmeasured)
 - sources/repos/SakanaAI__ShinkaEvolve.md: a running global-insights scratchpad must carry earlier insights forward and feeds recommendations into mutation prompts, barred from recommending evaluation-code changes; the free-text form (unmeasured)
-- sources/repos/skillberry-ai__cap-evolve.md: skills/memory/wiki/SKILL.md keeps optimizer memory as a weakness graph: one node per weakness with an affected-task set frozen after discovery, linked solutions, and appended dead-end attempts so later iterations do not retry them (unmeasured)
 
 ## History
 - 2026-11-16 b19: created from ExpEvolve; no idea held what a search should remember about its candidates (search-from-an-archive covers parent choice, induce-routines-from-successes covers lessons from successes without a score test)
@@ -37,3 +38,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - 2026-11-17 b99: refined with the SICA repo study; statement unchanged
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

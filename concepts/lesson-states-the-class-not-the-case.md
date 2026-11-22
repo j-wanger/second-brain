@@ -23,6 +23,7 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - sources/repos/RealLcz__MGM.md: the self-improvement prompt bans hard-coded repo, file or library names and task-derived keyword tables and copying the donor's diff; decisions are computed at run time (unmeasured)
 - sources/repos/ZJU-CTAG__ExLabel.md: the reflection prompt requires abstract, generalizable lessons that name no functions, variables or string contents from the code (unmeasured)
 - sources/repos/bmad-code-org__BMAD-METHOD.md: most auto-iterate loops fail by special-casing examples (unmeasured)
+- +4 more like these: sources/repos/cmpnd-ai__skilled-proposer.md; sources/repos/fallow-rs__fallow.md; sources/repos/google-gemini__gemini-cli.md; sources/repos/nanocoai__nanoclaw.md
 - sources/repos/cmpnd-ai__skilled-proposer.md: a prompt optimizer's stock proposer copies entities, numbers and answers from training traces into the instruction; for code proposals it can write a branch that returns one training answer (unmeasured)
 - sources/repos/fallow-rs__fallow.md: an end-of-task sweep keeps a lesson only if it stays true after paths, versions and counts change and changes a future decision, stored as a type, check or script before text (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: to fix a failing eval, change tool descriptions or the system prompt with a broad engineering principle, not a forbidden-syntax list; making the test prompt easier is a last resort (unmeasured)
@@ -50,3 +51,4 @@ When an agent writes a lesson or rule from a correction, it should state the cla
 - 2026-11-17 b129: refined with the Gemini CLI repo study; statement unchanged
 - 2026-11-18 b143: refined with the nanoclaw repo study; statement unchanged
 - 2026-11-18 c: rule-scope-names-where-not-to-fire demoted to technique rule-scope-names-where-not-to-fire, attached here ("Applied to a learned rule's scope": stating "where it must not fire" refines how the class in lesson-states-the-class-not-the-case is written.)
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

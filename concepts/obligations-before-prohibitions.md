@@ -15,18 +15,19 @@ Score what a system must do as the headline, and what it must not do as a guard.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 splits obligations (headline) from negative invariants such as no leakage, noting a store-nothing system passes the latter trivially
+- notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: one goal metric (P75 time in review) paired with one guardrail (eyeball time), because speed can come from less scrutiny
+- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE's no-oracle-leak test flips hidden cells in a copy it then discards, so both policy calls see identical state and the test cannot fail (code reading; the case to avoid)
+- notes/items/arxiv-org-abs-2604-05278.md: a 99.7-100% test compatibility metric shows only that existing tests still pass, not that the new feature works (the case to avoid, unmeasured)
 - notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md: after a test-suite incident, a CI guard against vacuous API contract tests landed (unmeasured)
 - notes/items/arxiv-org-abs-2602-23866.md: SWE-rebench V2's grade report splits fail-to-pass tests gained from pass-to-pass tests broken (unmeasured)
 - notes/items/gh-vitest-dev-vitest.md: a grading runner fails any test with zero assertions (expect.requireAssertions) and any run that found no tests (passWithNoTests false), since a default that passes empty runs is a quiet false pass (unmeasured)
 - notes/items/arxiv-org-abs-2610-10619.md: run every generated test against an empty or stub implementation; one that passes there checks nothing and counts as vacuous (the note's application, unmeasured)
+- +15 more like these: notes/items/gh-saphan-ai-proven.md; notes/items/gh-swe-bench-swe-bench.md; notes/items/arxiv-org-abs-2610-06193.md; notes/items/arxiv-org-abs-2603-17973.md; notes/items/gh-zhen-bo-smell-check.md; notes/items/gh-marabesi-smelly-test.md; notes/items/arxiv-org-abs-2604-20911.md; sources/repos/T90REAL__PROBE.md; sources/repos/YeranG30__alignment-decay.md; sources/repos/anthropics__skills.md; sources/repos/dangtruong01__swe-cc-arxiv.md; sources/repos/microsoft__Loopsbench.md; sources/repos/pepealonso95__TDAD.md; sources/repos/vitest-dev__vitest.md; sources/repos/wilsonzlin__fastrender.md
 - notes/items/gh-saphan-ai-proven.md: a reviewer that reports only proven findings trades recall for precision; precision-only reporting hides the recall loss, so keep a recall measure beside it (unmeasured)
 - notes/items/gh-swe-bench-swe-bench.md: resolved only when every fail-to-pass test (the obligation) passes and no pass-to-pass test (the guard) breaks; a skipped fail-to-pass test fails, a skipped pass-to-pass test does not
 - notes/items/arxiv-org-abs-2610-06193.md: report a trigger rate beside each rule-compliance rate, since agents that do less work trigger fewer rules (unmeasured)
-- notes/items/engineering-fb-com-2022-11-16-culture-meta-code-review-time-improving.md: one goal metric (P75 time in review) paired with one guardrail (eyeball time), because speed can come from less scrutiny
 - notes/items/arxiv-org-abs-2603-17973.md: TDAD: coding agents are scored on whether they resolve the issue, so pass-to-pass regressions are measured as the guard beside resolution
 - notes/items/gh-zhen-bo-smell-check.md: smell-free tests are not tests that catch bugs; a designer could game smell counts while missing bugs, so bugs caught stays the primary score (unmeasured)
-- notes/items/gh-moonriver0922-dsai6707-pace.md: PACE's no-oracle-leak test flips hidden cells in a copy it then discards, so both policy calls see identical state and the test cannot fail (code reading; the case to avoid)
-- notes/items/arxiv-org-abs-2604-05278.md: a 99.7-100% test compatibility metric shows only that existing tests still pass, not that the new feature works (the case to avoid, unmeasured)
 - notes/items/gh-marabesi-smelly-test.md: a test designer can lower its smell count by writing fewer tests, so smells are scored per test with kill rate held fixed or reported beside it (unmeasured)
 - notes/items/arxiv-org-abs-2604-20911.md: checks confirming what an agent did can look healthy while it breaks what it was told not to do, so bans are scored beside requirements (unmeasured)
 - sources/repos/T90REAL__PROBE.md: a generated test that passes is still sent back for repair when static checks find pytest.skip, three or more assume() calls or a broad try/except, since it may assert nothing (unmeasured)
@@ -81,3 +82,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

@@ -14,18 +14,20 @@ relations:
 Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.
 
 ## Implementations
+- notes/items/arxiv-org-abs-2610-14808.md: Testuary sends one prompt 25 times, repairs each suite by code and merges them structurally before any agent loop
+- bound: notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
+- bound: sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: ARIS argues two model families capture most of the gain and more reviewers add cost and coordination with diminishing returns (unmeasured)
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench compares zero-shot, LIBRO and agent test writers on reproducing reported bugs; the top four methods' solved sets only partly overlap
 - notes/items/docs-datadoghq-com-tests-test-impact-analysis-setup-javascript.md: union runtime-coverage edges with static import-graph edges for test selection, catching tests that build paths in pieces or spawn processes (the note's proposal, unmeasured)
-- bound: notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
 - notes/items/gh-uber-piranha.md: one agent reviewer per property (no additions, preserves semantics, no intent drift, no leftovers); any failed property drops the diff; claimed to beat one end-to-end reviewer (unmeasured)
 - notes/items/kiro-dev-blog-software-factory-1000-prs.md: two reviewers from different model families each review every PR (unmeasured)
-- notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
 - notes/items/gh-bmad-code-org-bmad-method.md: BMAD-METHOD fans review out to up to four context-free lenses (diff only, edge cases, verification gaps, intent), all on the same model (unmeasured)
+- +13 more like these: notes/items/gh-kyy-logs-code-review-gate-skill.md; notes/items/gh-cloudflare-security-audit-skill.md; notes/items/anthropic-com-research-multiagent-systems.md; notes/items/arxiv-org-abs-2601-04171.md; notes/items/openhands-dev-blog-20260506-the-verification-stack.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/QoderAI__better-harness.md; sources/repos/SongT-50__ccr.md; sources/repos/abhinavagarwal07__refute-or-promote.md; sources/repos/antithesishq__bombadil.md; sources/repos/fallow-rs__fallow.md; sources/repos/hamelsmu__claude-review-loop.md; sources/repos/kirodotdev__KiroCrew.md
+- notes/items/gh-kyy-logs-code-review-gate-skill.md: several fresh probe agents each write their own findings, but all share one model and no comparison with a single reviewer exists, at about four times the cost (unmeasured)
 - notes/items/gh-cloudflare-security-audit-skill.md: Cloudflare's security-audit README says one run found about half of what repeated runs found in total; no data in the repo (unmeasured)
 - notes/items/anthropic-com-research-multiagent-systems.md: the note infers that a reviewer sharing the builder's model and context shares its blind spots, so use a different view or model (inferred from conformity results, unmeasured)
 - notes/items/arxiv-org-abs-2601-04171.md: Agentic Rubrics: rubric scoring plus agent-written tests selected better than either alone (no numbers in the note)
 - notes/items/openhands-dev-blog-20260506-the-verification-stack.md: stacked checks (a trained critic before push, a review agent, a QA agent, an iterate loop) let the agent fail early so humans see only changes worth merging (vendor claim)
-- notes/items/arxiv-org-abs-2610-14808.md: Testuary sends one prompt 25 times, repairs each suite by code and merges them structurally before any agent loop
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: after review findings are verified, one more fresh finder given the verified list looks only for defects not on it, at most 8, and returns nothing rather than padding (unmeasured)
 - sources/repos/QoderAI__better-harness.md: spec review runs at least two different agent CLIs on the same read-only prompt, the lead merges, and acceptance needs no P1 or P2 finding rather than an average score (unmeasured)
 - sources/repos/SongT-50__ccr.md: N reviewers run as separate calls with rotating perspective prompts (security, logic, design) on one model, and a director merges them; consensus comes from the director's own attribution, not a code match (unmeasured)
@@ -34,7 +36,6 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - sources/repos/fallow-rs__fallow.md: review agents get disjoint scopes, and approval votes do not outweigh a demonstrated defect (unmeasured)
 - sources/repos/hamelsmu__claude-review-loop.md: a different model fans out up to 4 parallel review sub-agents chosen by project type, then one consolidator deduplicates their findings into one severity-ordered file (unmeasured)
 - sources/repos/kirodotdev__KiroCrew.md: debate panels moved to one model by default since the slowest model sets each round's pace, keeping a cross-family one-shot review of the final file for shared blind spots (unmeasured)
-- bound: sources/repos/wanshuiyin__Auto-claude-code-research-in-sleep.md: ARIS argues two model families capture most of the gain and more reviewers add cost and coordination with diminishing returns (unmeasured)
 
 ## History
 - 2026-11-16 b25: created from SWT-Bench; no idea covered combining complementary checkers (review-tools-union-beats-best had been parked on independent-verifier); test-writers-union-beats-best and review-tools-union-beats-best (evidence+) attached
@@ -70,3 +71,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-18 b135: refined with the KiroCrew repo study; statement unchanged
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 c: repaired-variants-as-differential-oracle demoted to technique repaired-variants-as-differential-oracle, attached here ('have the model write repaired variants of it and use them as a differential oracle' is one specific, single-study way to add a differently built checker to a passing suite, which union-of-checkers-catches-more covers ('Run several built differently and combine').)
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

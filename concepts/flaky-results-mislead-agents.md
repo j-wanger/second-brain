@@ -22,6 +22,7 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - notes/items/arxiv-org-abs-2611-02207.md: a tester's tests must pass known-correct implementations before they may be sent to a builder as feedback, since false alarms make it break working code (the note's inference)
 - notes/items/arxiv-org-abs-2610-01023.md: the note proposes that a red test enter a review brief or block a merge only if it fails on the change and passes on the base commit (inferred, untested)
 - notes/items/news-ycombinator-com-item-id-50366117.md: with no re-run before repair, a flaky red check starts a fix agent and uses up a fix attempt; re-run first and do not count the re-run as a fix attempt (inferred)
+- +4 more like these: notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md; notes/items/arxiv-org-abs-2103-02669.md; sources/repos/DataDog__dd-trace-js.md; sources/repos/trailofbits__necessist.md
 - notes/items/tianpan-co-blog-2026-07-02-flaky-tests-poison-agent-loops.md: a flake costs a human attention but makes an agent act wrongly, since it lacks the shrug that discounts known flakes; an agent should never see a result CI does not stand behind (opinion)
 - notes/items/arxiv-org-abs-2103-02669.md: if a tester agent feeds a builder live results, a flaky test sends the builder chasing noise, so a flakiness screen should gate which tests reach it (inferred, unmeasured)
 - sources/repos/DataDog__dd-trace-js.md: agent instructions require named evidence before calling a failure flaky, pre-existing or unrelated; a passing rerun alone shows nondeterminism, not that the change is unrelated (unmeasured)
@@ -41,3 +42,4 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - 2026-11-17 b91: Implementations line from dd-trace-js
 - 2026-11-18 b160: Implementations line from the trailofbits necessist repo study; statement unchanged
 - 2026-11-18 c: check-new-tests-for-flakiness demoted to technique check-new-tests-for-flakiness, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

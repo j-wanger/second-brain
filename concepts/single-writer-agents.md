@@ -17,19 +17,21 @@ relations:
 When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.
 
 ## Implementations
-- notes/items/cognition-ai-blog-dont-build-multi-agents.md: two subagents splitting a game build made mismatched style choices even with the task copied to each (a toy example, unmeasured)
-- notes/items/cognition-ai-blog-dont-build-multi-agents.md: a big model describing edits for a small model to apply was fragile, since small ambiguities produced wrong edits; one model now decides and edits in one action (unmeasured)
-- notes/items/arxiv-org-abs-2601-13295.md: CooperBench gives two peer agents compatible features on overlapping code and compares them with one solo agent doing both; the second agent cost more than it added
-- notes/items/gh-championswimmer-pi-subagent-manager.md: a proposed tester session beside the builder, read-and-run only, whose messages reach the builder mid-run or between turns (unmeasured)
 - bound: notes/items/anthropic-com-engineering-building-c-compiler.md: 16 parallel writers with lock files and standing roles (dedupe, speed, design critique, docs) built a compiler, yet on one shared bug they overwrote each other (unmeasured)
 - bound: notes/items/cursor-com-blog-self-driving-codebases.md: the final design ran hundreds of workers, each changing code in its own repo copy blind to the wider system and handing results to a planner; the central merge gate was cut and a small steady error rate accepted (vendor post, unmeasured)
+- notes/items/gh-automazeio-ccpm.md: CCPM runs one subagent per stream in one shared worktree, kept apart only by prose file assignments, so conflict safety rests on obedience (the case to avoid, unmeasured)
+- sources/repos/gastownhall__gastown.md: a worker that exits without closing its task gets the task reopened and re-dispatched by a patrol; the template reports 6-7 workers on one task (the case to avoid, unmeasured)
+- notes/items/cognition-ai-blog-dont-build-multi-agents.md: two subagents splitting a game build made mismatched style choices even with the task copied to each (a toy example, unmeasured)
+- notes/items/arxiv-org-abs-2601-13295.md: CooperBench gives two peer agents compatible features on overlapping code and compares them with one solo agent doing both; the second agent cost more than it added
+- notes/items/gh-championswimmer-pi-subagent-manager.md: a proposed tester session beside the builder, read-and-run only, whose messages reach the builder mid-run or between turns (unmeasured)
 - notes/items/mariozechner-at-posts-2025-11-30-pi-coding-agent.md: sub-agents endorsed only for code review; parallel sub-agents building features called an anti-pattern (one person's experience, unmeasured)
+- +17 more like these: notes/items/cognition-ai-blog-dont-build-multi-agents.md; notes/items/eachlabs-ai-blog-we-timed-our-coding-agents-92-of-the-work-happened-before-code-.md; notes/items/gh-pre-commit-pre-commit.md; notes/items/news-ycombinator-com-item-id-50366117.md; notes/items/cognition-com-blog-multi-agents-working.md; notes/items/gh-langchain-ai-langgraph.md; notes/items/code-claude-com-docs-en-agent-teams.md; notes/items/arxiv-org-abs-2607-21656.md; sources/repos/EveryInc__compound-engineering-plugin.md; sources/repos/Fission-AI__OpenSpec.md; sources/repos/KaituoZhang__AsynCodeBench.md; sources/repos/OrchestratorInc__agent-orchestrator.md; sources/repos/OthmanAdi__planning-with-files.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/google-gemini__gemini-cli.md; sources/repos/trufflesecurity__trufflehog.md
+- notes/items/cognition-ai-blog-dont-build-multi-agents.md: a big model describing edits for a small model to apply was fragile, since small ambiguities produced wrong edits; one model now decides and edits in one action (unmeasured)
 - notes/items/eachlabs-ai-blog-we-timed-our-coding-agents-92-of-the-work-happened-before-code-.md: one writer behind a task lock, read-only exploration in parallel, a separate per-step verifier (unmeasured)
 - notes/items/gh-pre-commit-pre-commit.md: stash-and-restore drops a fixer's conflicting edits (avoid)
 - notes/items/news-ycombinator-com-item-id-50366117.md: an orchestrator runs planner, coder and reviewer, possibly on different vendors; the reviewer is read-only and each scope starts the coder fresh (unmeasured)
 - notes/items/cognition-com-blog-multi-agents-working.md: Cognition's 2026 follow-up keeps writes single-threaded; extra agents add judgment, such as review and advice, not actions (unmeasured)
 - notes/items/gh-langchain-ai-langgraph.md: LangGraph applies a step's writes together after all tasks finish, and two tasks writing one single-value key in a step raise an error unless a reducer is declared to merge them (unmeasured)
-- notes/items/gh-automazeio-ccpm.md: CCPM runs one subagent per stream in one shared worktree, kept apart only by prose file assignments, so conflict safety rests on obedience (the case to avoid, unmeasured)
 - notes/items/code-claude-com-docs-en-agent-teams.md: teammates self-claim the next unblocked task from a shared list with dependencies under a file lock; dependents unblock when a task completes
 - notes/items/arxiv-org-abs-2607-21656.md: reviewers return findings and a verdict and the builder makes the fix, since the measured harm came from a reviewer forced to replace the code (unmeasured for findings-only review)
 - sources/repos/EveryInc__compound-engineering-plugin.md: only the orchestrator writes product files; first-phase subagents write to per-run scratch only and never touch tracked paths (unmeasured)
@@ -39,7 +41,6 @@ When several agents work on one task, only one of them changes the work. Each ac
 - sources/repos/OrchestratorInc__agent-orchestrator.md: a chat front-end agent relays to the project's one live orchestrator and never starts workers itself, since the orchestrator has more context (unmeasured)
 - sources/repos/OthmanAdi__planning-with-files.md: the plan file is user-owned and agents never edit it; sub-agent returns go to a progress log, and the stop gate never runs commands written in the plan (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: a coordinator runs read-only research workers in parallel freely but write-heavy implementation one at a time per set of files (unmeasured)
-- sources/repos/gastownhall__gastown.md: a worker that exits without closing its task gets the task reopened and re-dispatched by a patrol; the template reports 6-7 workers on one task (the case to avoid, unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: a repo bot's memory file (task ledger, hypothesis ledger, decision log) is read by workers but written only by the orchestrator (unmeasured)
 - sources/repos/trufflesecurity__trufflehog.md: a dependency-update skill fans sub-agents out for advisory research and diff review but keeps go.mod and go.sum edits in one coordinating agent (unmeasured)
 
@@ -92,3 +93,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-18 f-b146: openai__openai-agents-python line removed (verifier b146, log 19663): the rule is two persistence mechanisms owning one history, not several agents on one task
 - 2026-11-18 b160: Implementations line from the trufflehog repo study; statement unchanged
 - 2026-11-18 f-assess: subagent-gains-only-on-longest-tasks and parallel-writers-built-a-compiler (evidence-) attached (assessment item 6): parallel writers paid off on the longest tasks and on split work; statement unchanged, rewording proposed
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

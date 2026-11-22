@@ -13,15 +13,16 @@ relations:
 The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything.
 
 ## Implementations
+- bound: notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
 - notes/items/arxiv-org-abs-2605-25535.md: PerMemBench wraps a memory system so write() returns early for sessions an LLM labels transient; greedy, context-window and project-note gates compared against an oracle
 - notes/items/gh-letta-ai-letta-code.md: the reflection policy ranks corrections, then preferences, facts, contradictions and procedures, skips ephemeral detail, makes dates absolute, allows one skill change per run and commits nothing if nothing survives (prose only, unmeasured)
 - notes/items/gh-letta-ai-letta.md: the reflection subagent keeps durable patterns, resolves contradictions at the source and drops one-off task state (unmeasured)
-- bound: notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
-- notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
 - notes/items/gh-hkuds-nanobot.md: facts enter long-term memory only if signal, novel, important and expected to persist two weeks, each tagged permanent, durable, ephemeral or correction (thresholds chosen, unmeasured)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: the memory skill saves only what the user would otherwise repeat and skips what is cheap to rediscover or matters only for the current task (unmeasured)
 - sources/repos/OpenHands__extensions.md: a repository memory skill saves only cross-task facts, never issue-specific fixes, and only the numbered items the user approves (unmeasured)
 - sources/repos/TianyuCodings__S1-Arena.md: a benchmark scores the write decision (store this turn?) apart from the retrieve decision, with crowdworkers' choices as gold (unmeasured)
+- +9 more like these: notes/items/gh-nousresearch-hermes-agent.md; sources/repos/anthropics__skills.md; sources/repos/gastownhall__beads.md; sources/repos/google-gemini__gemini-cli.md; sources/repos/letta-ai__letta-code.md; sources/repos/mandel-macaque__memento.md; sources/repos/rfa-rodrigo__SDD---Template.md; sources/repos/oraios__serena.md; sources/repos/thedotmack__claude-mem.md
+- notes/items/gh-nousresearch-hermes-agent.md: the review prompt pushes the model to write something most sessions, biasing memory toward volume (the note's judgment; the case to avoid)
 - sources/repos/anthropics__skills.md: prompt-audit.md's recency trap: one session's stumble kept as a permanent rule; before keeping a rule, ask whether it would have helped most recent sessions (unmeasured)
 - sources/repos/gastownhall__beads.md: operational runs such as release checklists are created as ephemeral task records, kept out of sync and deleted wholesale once closed (unmeasured)
 - sources/repos/google-gemini__gemini-cli.md: Auto Memory mines idle past sessions in the background, defaults to creating nothing unless the evidence is strong, and drafts patches to an inbox the user must approve (unmeasured)
@@ -52,3 +53,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 f-b147: refined with the Serena repo study's memory write rule (verifier b147 missed item); statement unchanged
 - 2026-11-18 b159: Implementations line from the claude-mem repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

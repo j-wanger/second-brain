@@ -16,14 +16,14 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - notes/items/gh-obra-superpowers.md: models assigned by role, cheapest for transcription and a mid-tier floor for reviewers because cheap models take 2-3x the turns (stated without method or sample)
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: frontier models do grep-level work and the agent never proposes a cheaper or stronger model; the author asks for per-task routing (anecdote)
 - notes/items/arxiv-org-abs-2506-02153.md: a position paper argues most agent calls are narrow, repetitive and format-bound, so small models can take them and large ones keep the open-ended parts (unmeasured; its 40-70% replacement estimates have no method)
+- sources/repos/AlexITC__expense-tracker.md: reviewers run on a cheaper model than the coder, since each scope is tiny (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: each subagent gets a named cost tier (extraction, generation, ceiling) declared once per skill, so model names never appear in skill text (unmeasured)
+- sources/repos/Human-Agent-Society__reef.md: per-turn gates (risk check before a tool call, stuck checks, skill selection, keep-or-drop pruning of whole blocks) run on a cheap classifier-style model, not a chat model (unmeasured)
+- sources/repos/championswimmer__pi-context-prune.md: pi-context-prune's summarizer is a separate configurable model call, 1-3 bullets per tool call over results cut to 2000 characters; the README advises the smallest, fastest model on the plan (unmeasured)
+- +6 more like these: notes/items/arxiv-org-abs-2506-02153.md; sources/repos/githubnext__gh-cao.md; sources/repos/kenn-io__agentsview.md; sources/repos/loversky02__Agent-as-a-Router.md
 - notes/items/arxiv-org-abs-2506-02153.md: under code agency, where controller code orchestrates and the model fills slots, every call is a small-model candidate; long open-ended coding agents stay with large models (unmeasured)
 - notes/items/arxiv-org-abs-2506-02153.md: a logger on every model and tool call, tagged by role and task, yields training data and makes later model-size questions answerable from real calls (unmeasured)
 - notes/items/arxiv-org-abs-2506-02153.md: the paper claims a 7bn model is 10-30x cheaper to serve than a 70-175bn one and a LoRA fine-tune takes a few GPU-hours (argued, unmeasured)
-- sources/repos/AlexITC__expense-tracker.md: reviewers run on a cheaper model than the coder, since each scope is tiny (unmeasured)
-- sources/repos/EveryInc__compound-engineering-plugin.md: each subagent gets a named cost tier (extraction, generation, ceiling) declared once per skill, so model names never appear in skill text (unmeasured)
-
-- sources/repos/Human-Agent-Society__reef.md: per-turn gates (risk check before a tool call, stuck checks, skill selection, keep-or-drop pruning of whole blocks) run on a cheap classifier-style model, not a chat model (unmeasured)
-- sources/repos/championswimmer__pi-context-prune.md: pi-context-prune's summarizer is a separate configurable model call, 1-3 bullets per tool call over results cut to 2000 characters; the README advises the smallest, fastest model on the plan (unmeasured)
 - sources/repos/githubnext__gh-cao.md: a token-optimizer prompt scores prompt sections for offloading to smaller-model sub-agents on independence, small-model adequacy, parallelism and size, recommending at most 3 and only when the gain is material (unmeasured)
 - sources/repos/kenn-io__agentsview.md: agentsview delegates past-conversation recall to a haiku sub-agent with two read tools that returns cited evidence of at most 1,000 words (unmeasured)
 - sources/repos/loversky02__Agent-as-a-Router.md: the router that picks a coding model per task is itself a cheap model, since it should cost less than the models it routes to (unmeasured)
@@ -52,3 +52,4 @@ A helper doing one narrow job for a main agent, such as returning the line range
 - 2026-11-18 f-b133: jeduden__mdsmith line removed (verifier b133, log 18368): the source sizes the main implementing agent per task by declared difficulty, which is choosing compute per task, not sizing narrow helpers per role; not moved to match-compute-to-difficulty, which is at its body cap
 - 2026-11-18 b152: trained-small-flagger-beat-prompted-base (evidence+ and evidence-) attached from the Governance-Agents repo study; statement unchanged
 - 2026-11-18 c: cheapen-mechanics-not-judgment demoted to technique cheapen-mechanics-not-judgment, attached here ("Applied to cutting cost: move to a cheaper model only mechanical decisions" is the criterion for carrying out small-model-for-narrow-helpers's "Size models per role"; the per-role sizing choice is decided by the parent.)
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

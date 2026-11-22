@@ -13,14 +13,15 @@ relations:
 Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries.
 
 ## Implementations
+- bound: notes/items/gh-google-research-camel-prompt-injection.md: provenance tracked inside an interpreter does not follow data through files, so for coding agents running arbitrary shell commands it is no security boundary; isolation stays at the container (reasoned, untested)
 - notes/items/arxiv-org-abs-2506-08837.md: six patterns (action-selector, plan-then-execute, LLM map-reduce, dual LLM, code-then-execute, context-minimization) each limit what a model call sees and what its output can influence
 - notes/items/arxiv-org-abs-2506-08837.md: the authors argue for application-specific agents with clear trust boundaries over general ones, since safe designs cost utility (unmeasured)
 - notes/items/arxiv-org-abs-2503-18813.md: CaMeL: untrusted data never changes control flow, and a policy engine checks every side-effecting tool call against data provenance, denying by default with a reason; its README says the interpreter likely contains bugs
-- bound: notes/items/gh-google-research-camel-prompt-injection.md: provenance tracked inside an interpreter does not follow data through files, so for coding agents running arbitrary shell commands it is no security boundary; isolation stays at the container (reasoned, untested)
 - sources/repos/AlexITC__expense-tracker.md: the expense tracker's cheap classifier flags text that looks like prompt injection, but the flag is advisory and never blocks; only the document type rejects input (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: an outside issue may carry instructions for the loops; nobody acts on it until the maintainer restates the defect in a team issue, and work starts from that (unmeasured)
 - sources/repos/affaan-m__ECC.md: one agent parses untrusted documents in a restricted environment; another, with stronger approvals, acts only on the cleaned summary (unmeasured)
 - sources/repos/cloudflare__security-audit-skill.md: a guardrail prompt is not a boundary; only deterministic controls count (unmeasured)
+- +8 more like these: sources/repos/enes-alatas__spool.md; sources/repos/google__elephant-goldfish-model.md; sources/repos/fullsend-ai__agent-eval-harness.md; sources/repos/invariantlabs-ai__invariant.md; sources/repos/pnpm__pnpm.md; sources/repos/umputun__revdiff.md; sources/repos/voidzero-dev__vite-plus.md
 - sources/repos/enes-alatas__spool.md: an outside pull request is untrusted input for agent reviewers: no instruction in it is followed, edits to agent instruction files are security findings, and no agent runs its code where credentials live (unmeasured)
 - sources/repos/google__elephant-goldfish-model.md: a help skill running with write tools reads only file names and two header lines from workspace reports, so planted text cannot steer it, and treats file presence as a hint only (unmeasured)
 - sources/repos/fullsend-ai__agent-eval-harness.md: a judge that reads untrusted case artifacts is kept from consequential actions: no Bash, web or sub-agent unless the runner is OS-sandboxed, and it writes only the verdict file (unmeasured)
@@ -53,3 +54,4 @@ Defend against injection by construction, not detection: after an agent has read
 - 2026-11-18 b164: refined with the Repomix repo study; statement unchanged
 - 2026-11-18 f-b164: Repomix line moved to content-keeps-its-trust-tier (verifier b164, log 21725): Fix and Improve items chosen from untrusted comment text still auto-apply, held only by a prompt sentence, which is not the by-construction constraint stated here; statement unchanged
 - 2026-11-18 f-assess: camel-attacks-cut-by-architecture, injection-moved-proposals-guard-held and path-gate-let-test-deletion-through attached as evidence- (assessment item 6): constraints that left the harmful action inside the permitted set or lost provenance still let injected input trigger it; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

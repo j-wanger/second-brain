@@ -17,13 +17,15 @@ relations:
 Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), or label the rest on every read; keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2606-04329.md: MPBench proposes scoped write policies, provenance on every write, source-aware retrieval and compaction filters that split trusted from untrusted text
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 event log carries a provenance tier and permission epoch per operation; the survey names provenance preservation an invariant
+- sources/repos/mem0ai__mem0.md: the default extractor writes facts from assistant messages (recommendations, plans) into memory, excluding vague characterizations and acknowledgments (the case to avoid, unmeasured)
+- notes/items/arxiv-org-abs-2606-04329.md: MPBench proposes scoped write policies, provenance on every write, source-aware retrieval and compaction filters that split trusted from untrusted text
 - notes/items/arxiv-org-abs-2607-10113.md: admission is the selection step of a skill library; store why each skill was admitted, or the library becomes append-only memory (unmeasured)
 - notes/items/docs-github-com-en-copilot-concepts-agents-copilot-memory.md: only the root agent may store memories, subagents read only, secrets are rejected at write time and short-lived task instructions are not stored (unmeasured)
 - notes/items/gh-nousresearch-hermes-agent.md: the review agent saves only facts grounded in a user message or tool result; a pitfall is a general rule plus one clause of why, no incident narrative; one fact in one store (unmeasured)
 - notes/items/claude-com-resources-articles-agentic-coding-is-straining-ci-heres-how-we-scaled.md: mined claims carry a provenance tag and count, such as "(seen 2x, unverified)", before a repeating pattern is promoted into a skill (unmeasured)
 - notes/items/gh-open-inspect-background-agents.md: a memory write by the agent stays proposed until a person approves it (unmeasured)
+- +16 more like these: notes/items/arxiv-org-abs-2603-13258.md; notes/items/github-blog-ai-and-ml-github-copilot-building-an-agentic-memory-system-for-githu.md; notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md; sources/repos/AgentMemoryRepo__agentmemoryrepo.md; sources/repos/basicmachines-co__basic-memory.md; sources/repos/headroomlabs-ai__headroom.md; sources/repos/icedreamc__STALE.md; sources/repos/kayba-ai__agentic-context-engine.md; sources/repos/langchain-ai__open-swe.md; sources/repos/mandel-macaque__memento.md; sources/repos/mem0ai__mem0.md; sources/repos/openai__openai-agents-python.md; sources/repos/razzant__ouroboros.md; sources/repos/yunjeongiya__claude-code-workflow-kit.md
 - notes/items/arxiv-org-abs-2603-13258.md: MemCoder re-indexes only fixes that passed human review into commit memory (described, not evaluated)
 - notes/items/github-blog-ai-and-ml-github-copilot-building-an-agentic-memory-system-for-githu.md: only the root agent may store or vote on memories, subagents only read; secrets are rejected at write time; only contributors with write access cause repository facts
 - notes/items/forum-cursor-com-t-are-my-memories-gone-144057.md: Cursor required the user to approve background-generated memories before keeping them, "to preserve trust" (unmeasured)
@@ -38,7 +40,6 @@ Record where each memory entry came from. Accept writes only from trusted source
 - sources/repos/mandel-macaque__memento.md: a model-written session summary is kept only after the user answers yes; a rejection asks for guidance and regenerates it (unmeasured)
 - sources/repos/mem0ai__mem0.md: a coding-agent plugin's shared project memory saves only changes the user accepted or the agent completed, and treats subagent replies as supporting evidence, not decisions (unmeasured)
 - sources/repos/openai__openai-agents-python.md: memory consolidation weights user messages, explicit user adoption and validation evidence over assistant-authored recommendations, aims to reduce future user steering, and keeps the source's searchable wording (unmeasured)
-- sources/repos/mem0ai__mem0.md: the default extractor writes facts from assistant messages (recommendations, plans) into memory, excluding vague characterizations and acknowledgments (the case to avoid, unmeasured)
 - sources/repos/razzant__ouroboros.md: prompts/SYSTEM.md; memory keeps apart what someone said, what was observed and what is inferred, dated and sourced; a correction is evidence about that moment, not a standing rule unless the person makes it one (unmeasured)
 - sources/repos/yunjeongiya__claude-code-workflow-kit.md: on finishing a feature, generalizable learnings from the work log are added to the instruction file only if the user approves (unmeasured)
 
@@ -81,3 +82,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged
 - 2026-11-16 p: owner accepted proposal write-provenance-gate@b126; statement replaced
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

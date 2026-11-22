@@ -13,13 +13,15 @@ relations:
 A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.
 
 ## Implementations
+- notes/items/arxiv-org-abs-2508-00408.md: on ULT's decontaminated, high-complexity functions, models scored Pass@1 12.69% against 57.74% on TestEval, but complexity and decontamination changed together, so contamination's share is not separated (confounded)
+- notes/items/gh-facebookresearch-swe-sweep.md: bugs from public history guarded only by a prompt rule and deleting .git, with no recall detection; hidden tests and gold fixes ship in the public task folders (unmeasured; the case to avoid)
 - notes/items/latent-space-reading-end-swe-bench-verified.md: the benchmark's maintainers stopped reporting its score once probing found memorised answers, and recommend a successor with less detected contamination, for relative comparison, not proof of none (unmeasured)
 - notes/items/gh-commit-0-commit0.md: rebuilding famous libraries from their own tests risks memorization, and the paper's 10-gram overlap check is weak (the note's judgment, unmeasured)
 - notes/items/arxiv-org-abs-2505-20411.md: SWE-rebench keeps mining fresh tasks and marks a model's result on tasks created before its release date as possibly contaminated (unmeasured)
-- notes/items/gh-facebookresearch-swe-sweep.md: bugs from public history guarded only by a prompt rule and deleting .git, with no recall detection; hidden tests and gold fixes ship in the public task folders (unmeasured; the case to avoid)
 - notes/items/arxiv-org-abs-2406-12952.md: SWT-Bench reuses SWE-bench issues, most of which predate model training cutoffs (unmeasured)
 - notes/items/gh-evalplus-evalplus.md: HumanEval+ and MBPP+ are widely published, so contamination is likely for current models (inferred, unmeasured)
 - notes/items/gh-stryker-mutator-stryker-js.md: models have read public mutation-operator tables, so tests can be tuned to the known operators; plant bugs outside them rather than score on a public tool's mutants (inferred)
+- +13 more like these: notes/items/arxiv-org-abs-2506-12286.md; notes/items/gh-multi-swe-bench-multi-swe-bench.md; notes/items/arxiv-org-abs-2401-04621.md; notes/items/gh-focus-trap-focus-trap.md; notes/items/arxiv-org-abs-2601-06789.md; notes/items/gh-livecodebench-livecodebench.md; notes/items/arxiv-org-abs-2508-00408.md; sources/repos/hyang0129__onlycodes.md; sources/repos/mozilla__bugbug.md; sources/repos/logic-star-ai__swt-bench.md; sources/repos/thunlp__DebugBench.md
 - notes/items/arxiv-org-abs-2506-12286.md: The SWE-Bench Illusion compares probe success on SWE-bench Verified with newer issues and outside repos; the authors infer recall from the gaps and cannot separate it from learned common patterns
 - notes/items/gh-multi-swe-bench-multi-swe-bench.md: Multi-SWE-bench's PRs, issues and test patches are public since April 2025, so the note infers newer models have seen them and prefers freshly planted bugs (unmeasured)
 - notes/items/arxiv-org-abs-2401-04621.md: DebugBench avoids older, likely memorized debugging sets by planting bugs in post-July-2022 LeetCode solutions (unmeasured)
@@ -29,7 +31,6 @@ A public benchmark's score can reflect answers the model memorised in training r
 - notes/items/gh-livecodebench-livecodebench.md: date filtering is post-hoc and statistical and shows nothing about a single run, so per-run isolation evidence stays the proof and dates a second, cheap signal (unmeasured)
 - notes/items/arxiv-org-abs-2508-00408.md: ULT drops a function only when its name appears in a test or assert anywhere in the corpus; a name match misses renamed or paraphrased tests, so it is no proof of absence (unmeasured)
 - notes/items/gh-livecodebench-livecodebench.md: date filtering is post-hoc and statistical and shows nothing about a single run, so dates are a second, cheap signal (unmeasured)
-- notes/items/arxiv-org-abs-2508-00408.md: on ULT's decontaminated, high-complexity functions, models scored Pass@1 12.69% against 57.74% on TestEval, but complexity and decontamination changed together, so contamination's share is not separated (confounded)
 - sources/repos/hyang0129__onlycodes.md: task inputs are generated per instance from a hash of its id instead of committed files, so a memorised published answer cannot be reused (unmeasured)
 - sources/repos/mozilla__bugbug.md: the build-repair eval skips examples whose fix landed before the latest training cutoff among the models used (unmeasured)
 - sources/repos/logic-star-ai__swt-bench.md: a seeded subset balanced before and after a training cutoff (default 2023-04-30) compares scores across it (unmeasured)
@@ -69,3 +70,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-18 b152: reject-training-cases-near-sealed (technique) attached from the Governance-Agents repo study; statement unchanged
 - 2026-11-18 b159: Implementations line from the DebugBench repo study; statement unchanged
 - 2026-11-18 f-assess: contrasts relation to pretraining-familiarity-need-not-help added (assessment item 6); its RevMate finding is not counter-evidence, since live new patches have no memorisable answers; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

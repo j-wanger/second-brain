@@ -13,21 +13,22 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 
 ## Implementations
 - notes/items/matklad-github-io-2021-02-06-architecture-md-html.md: ARCHITECTURE.md names coarse modules without linking them, calls out invariants such as "the model layer does not depend on the views", and is revisited a few times a year; rust-analyzer's version saw 1 to 5 edits a year
+- bound: notes/items/arxiv-org-abs-2611-09802.md: a stale procedure line names no missing file, so no path check against the record catches it; correct it in the change that moves the procedure (unmeasured)
 - notes/items/gh-oven-sh-bun-blob-main-test-flaky-tests-txt.md: hand-kept flake counts drifted into three formats with nothing checking them; compute counts from CI records instead (the case to avoid)
+- sources/repos/MSR-Orchard__execcritic.md: ExecCritic's README says batch_resolve does not validate or persist sanitization status, while the code raises on failure and records it: hand-written detail lagged the code (the case to avoid, unmeasured)
+- sources/repos/automazeio__ccpm.md: the next-task script's comment says tasks whose dependencies are closed are ready, while its code readies only tasks with no dependencies: the hand-written comment lags the code (the case to avoid, unmeasured)
 - notes/items/martinfowler-com-articles-rise-test-impact-analysis-html.md: a generated test map stays out of developers' commits: only one CI job may write it, or it is rebuilt on each build; the committed map's author says its format will not scale
 - notes/items/arxiv-org-abs-2609-00006.md: tests that pin inventory (counts, exact strings, lists) decay fast while tests pinning structure endure, which could order test deletions (inferred analogy, unmeasured)
-- bound: notes/items/arxiv-org-abs-2611-09802.md: a stale procedure line names no missing file, so no path check against the record catches it; correct it in the change that moves the procedure (unmeasured)
 - notes/items/docs-gitlab-com-development-changelog.md: a merged commit message cannot be edited, so commit trailers carry only facts never corrected after landing (unmeasured)
+- +11 more like these: notes/items/gh-yawlabs-ctxlint.md; notes/items/arxiv-org-abs-2608-25202.md; notes/items/arxiv-org-abs-2602-20478.md; notes/items/liao-gg-blog-agents-dont-need-memory.md; notes/items/arxiv-org-abs-2605-08435.md; sources/repos/OrchestratorInc__agent-orchestrator.md; sources/repos/agent-of-empires__agent-of-empires.md; sources/repos/apple__container.md; sources/repos/continuedev__continue.md; sources/repos/dotnet__arcade.md; sources/repos/wilsonzlin__fastrender.md
 - notes/items/gh-yawlabs-ctxlint.md: ctxlint checks the paths and commands an agent instruction file names against the repo (unmeasured)
 - notes/items/arxiv-org-abs-2608-25202.md: keep 'what' in a living spec; mark 'how' (names, files, versions) change-scoped, as it decays (unmeasured)
 - notes/items/arxiv-org-abs-2602-20478.md: agents "trust documentation absolutely", so injected specs must be generated from or checked against the code (unmeasured)
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: session memory replaced by agent-maintained Markdown docs (standing rules, a doc catalog, a code map) reviewed in git; the loop becomes consult, build, update (unmeasured)
 - notes/items/arxiv-org-abs-2605-08435.md: repos commit generated agent rule files, and one runs a generated-files guard before every edit so they are not hand-edited (unmeasured)
-- sources/repos/MSR-Orchard__execcritic.md: ExecCritic's README says batch_resolve does not validate or persist sanitization status, while the code raises on failure and records it: hand-written detail lagged the code (the case to avoid, unmeasured)
 - sources/repos/OrchestratorInc__agent-orchestrator.md: generated contracts and their source win over prose docs for implemented behaviour, and hard rules in the instruction file are enforced by tests (unmeasured)
 - sources/repos/agent-of-empires__agent-of-empires.md: a root glossary (each term with words to avoid) plus decision records is the domain context agents read before exploring; created lazily, and agents proceed silently when absent (unmeasured)
 - sources/repos/apple__container.md: the CLI's agent skill documents command names and surprising behaviour, never infers subcommands from Docker, and sends the agent to --help instead of pasting flag lists that drift (unmeasured)
-- sources/repos/automazeio__ccpm.md: the next-task script's comment says tasks whose dependencies are closed are ready, while its code readies only tasks with no dependencies: the hand-written comment lags the code (the case to avoid, unmeasured)
 - sources/repos/continuedev__continue.md: a pull-request check updates AGENTS.md files with each code change, leaf first, placing each fact at the shallowest node covering all relevant code without repeating children (unmeasured)
 - sources/repos/dotnet__arcade.md: an AGENTS.md states that builds and tests may take 90+ minutes and gives explicit timeout values, and tells agents to trust it before searching (unmeasured)
 - sources/repos/wilsonzlin__fastrender.md: a per-page progress scoreboard (status, stage timings, hotspot, last good commit) is written by tooling and committed; agents are told never to hand-author it (unmeasured)
@@ -58,3 +59,4 @@ A hand-written note over a changing record keeps only what changes rarely: the c
 - 2026-11-17 f-b115: CCPM next-task comment line removed (verifier b115: the source shows the script wrong, not the comment lagging the code; f-b73 already dropped that observation); statement unchanged
 - 2026-11-18 b156: skill-doc-drifted-from-code (evidence+) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

@@ -14,16 +14,17 @@ relations:
 Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let a capable model edit its context, or an outside controller choose what to load.
 
 ## Implementations
+- bound: sources/repos/aisa-group__compaction.md: a fixed trigger compacts when provider-reported tokens reach the input limit minus a reserve of min(20,000, max output), the contrary practice; no failure of it shown (unmeasured)
 - notes/items/arxiv-org-abs-2609-37725.md: context written to a file the model edits with shell tools; system prompt and task re-pinned as a protected prefix; policy learned by prompt evolution or RL
-- notes/items/arxiv-org-abs-2609-37725.md: injected or self-written instructions can persist in an editable context, a risk the authors name (unmeasured)
 - notes/items/arxiv-org-abs-2610-22732.md: TokenEconomizer: a controller outside the agent learns per repository which facts, tools and turn budget to give, from the agent's own traces, using only levers the CLI exposes
 - notes/items/gh-microsoft-tokeneconomizer.md: the released plugin reads each finished session log and keeps per-repository state, cutting repeated waste without touching the agent
-- bound: notes/items/gh-championswimmer-pi-context-prune.md: model-chosen pruning (the agent calls a prune tool on a prompt heuristic of 8-12 calls) depends on model discipline, and its README calls it less predictable than event-triggered pruning (unmeasured)
 - notes/items/gh-piebald-ai-claude-code-system-prompts.md: lean, capped and short compaction and tool-description variants ship beside the defaults, which the note reads as A/B tests of context policy (inferred)
 - notes/items/arxiv-org-abs-2610-02163.md: the right moment to compact is a task-phase boundary, such as after a bug is localized and before the edit, not when context nears a length limit; the model learns when
 - sources/repos/aisa-group__compaction.md: a compact tool the model calls with its own summary (unmeasured)
-- bound: sources/repos/aisa-group__compaction.md: a fixed trigger compacts when provider-reported tokens reach the input limit minus a reserve of min(20,000, max output), the contrary practice; no failure of it shown (unmeasured)
 - sources/repos/anthropics__claude-quickstarts.md: pruning is cheap now, maybe dearer later; summarizing costs a call (unmeasured)
+- +3 more like these: notes/items/arxiv-org-abs-2609-37725.md; notes/items/gh-championswimmer-pi-context-prune.md; sources/repos/kenneth-ge__opencode-context-engineering.md
+- notes/items/arxiv-org-abs-2609-37725.md: injected or self-written instructions can persist in an editable context, a risk the authors name (unmeasured)
+- bound: notes/items/gh-championswimmer-pi-context-prune.md: model-chosen pruning (the agent calls a prune tool on a prompt heuristic of 8-12 calls) depends on model discipline, and its README calls it less predictable than event-triggered pruning (unmeasured)
 - sources/repos/kenneth-ge__opencode-context-engineering.md: an OpenCode fork gives the model tools to truncate, summarize, list and retrieve its own tool outputs, finer than whole-history compaction, with every removal reversible (unmeasured as a policy)
 
 ## History
@@ -50,3 +51,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-17 f-b125: verifier b125 (log 17322): Context Language Models repo line removed; the CLM paper line already records the editable context file with the pinned system prompt and task; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
 - 2026-11-16 p: owner accepted proposal learn-the-context-policy@b53; statement replaced
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

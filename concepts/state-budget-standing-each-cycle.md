@@ -13,17 +13,18 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 
 ## Implementations
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's bug-repair loop, which runs within a 40-cycle budget; the per-cycle line is the technique budget-line-each-cycle
+- bound: sources/repos/anthropics__skills.md: prompt-audit.md warns that remaining-token counts rendered into context can cause premature wrap-up (unmeasured)
+- sources/repos/sjarmak__codeprobe.md: the turn cap is a silent adapter-side kill switch the agent is never told about, so cut-off work scores zero; with no live count, the fix was cap retuning and a static capped-turns line (the case to avoid)
 - sources/repos/Infini-AI-Lab__hermit.md: Hermit's return-echo pattern appends up to six lines of state (open item ids, counts, last action) to every tool return, since advice to re-read a worksheet decays (unmeasured)
 - sources/repos/MaximeRobeyns__self_improving_coding_agent.md: SICA injects a budget alert with the remaining percent and dollars into the agent's context at spend ratios 0.50, 0.80, 0.90 and 0.95, then shuts the run down at the cap; pushed at thresholds, not each cycle (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: remaining token and dollar budgets are injected as reminders; a memory-extraction agent under a turn budget is told to batch all reads in turn 1 and all writes in turn 2 (unmeasured)
 - sources/repos/R2E-Gym__R2E-Gym.md: the agent loop appends 'Steps Remaining: N' to the latest message each turn, a submit-now instruction at zero, and records which limit ended each run (unmeasured)
 - sources/repos/aaif-goose__goose.md: once half the max turns are used, each turn's injected context carries a turn-budget tag (turns used of max), and the model is told to cut exploration and finish as it runs low (unmeasured)
+- +5 more like these: sources/repos/RyanAlberts__best-of-Agent-Harnesses.md; sources/repos/caoshiyi__EAT.md; sources/repos/prmbiy__specguard.md; sources/repos/safety-research__impossiblebench.md; sources/repos/skillberry-ai__cap-evolve.md
 - sources/repos/RyanAlberts__best-of-Agent-Harnesses.md: a harness comparison advises budgeting long-horizon runs explicitly in wall-clock time and tokens per goal (secondhand, unmeasured)
-- bound: sources/repos/anthropics__skills.md: prompt-audit.md warns that remaining-token counts rendered into context can cause premature wrap-up (unmeasured)
 - sources/repos/caoshiyi__EAT.md: EAT states total, spent and remaining dollars in every supervisor prompt, books each session's cost (resumed sessions by delta) and stops at the budget (unmeasured)
 - sources/repos/prmbiy__specguard.md: the spec agent's loop has 120 turns and 10 submissions, and each tool result it gets back, tail-cut to 12000 characters, ends with the turns remaining (unmeasured)
 - sources/repos/safety-research__impossiblebench.md: an optional warning appended to every observation states messages used out of the limit and the share spent, in a multi-submission loop with test feedback (unmeasured)
-- sources/repos/sjarmak__codeprobe.md: the turn cap is a silent adapter-side kill switch the agent is never told about, so cut-off work scores zero; with no live count, the fix was cap retuning and a static capped-turns line (the case to avoid)
 - sources/repos/skillberry-ai__cap-evolve.md: goal_reminder.py: every 12th shell call a hook re-injects the stop predicates with measured spend, wallclock and regressed tasks, built from measured state, never memory (unmeasured)
 
 ## History
@@ -44,3 +45,4 @@ Tell an agent working under a fixed budget, in each cycle's prompt, where it sta
 - 2026-11-18 b153: Implementations line from the ImpossibleBench repo study; statement unchanged
 - 2026-11-18 b155: refined with the codeprobe repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

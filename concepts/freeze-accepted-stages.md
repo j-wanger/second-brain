@@ -23,6 +23,7 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - sources/repos/DeepSoftwareAnalytics__SWE-Gate.md: constraint tests and fixes are written only after the bug and functional tests pass validation (unmeasured)
 - sources/repos/GAIR-NLP__OpenSWE.md: a test-analysis agent writes guidance per stage agent and the manager re-opens only agents given guidance (unmeasured)
 - sources/repos/Greenfuze__Spade.md: each phase's store is validated after the run and only that phase retries, up to 10 times, with the errors appended (unmeasured)
+- +3 more like these: sources/repos/itsallcode__openfasttrace.md; sources/repos/open-compass__AgentCompass.md; sources/repos/voidzero-dev__vite-plus.md
 - sources/repos/itsallcode__openfasttrace.md: each reverse-engineering phase runs its trace with an artifact-type whitelist, so it checks only that phase's links and later-phase gaps do not fail it (unmeasured)
 - sources/repos/open-compass__AgentCompass.md: when only scoring failed, a retry restores the saved agent result and reruns scoring alone, so inference is not repeated (unmeasured)
 - sources/repos/voidzero-dev__vite-plus.md: bug triage runs reproduce, diagnose, verify and fix as separate stages appending to one report; each is barred from the next one's work, and fix runs only when earlier stages support it (unmeasured)
@@ -47,3 +48,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-18 b162: refined with a second admit-only-what-rederives note; statement unchanged
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21495): sources/repos/veriker__admit-only-what-rederives.md line removed: run_pipe.py is the same checkpointing arm the notes/items/gh-veriker-admit-only-what-rederives.md line already records; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

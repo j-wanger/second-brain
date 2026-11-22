@@ -12,16 +12,17 @@ relations:
 When instruction files, or an instruction file and the existing code, can conflict, state which wins. Files concatenated with no stated precedence leave the agent to pick either rule arbitrarily; against the code, it obeys the file.
 
 ## Implementations
+- sources/repos/WenJing95__stale-docs-data.md: the paper's data repo holds the 39-token user-level sentence (follow the existing code when docs disagree, report each inconsistency) and the per-run results behind it
+- bound: notes/items/arxiv-org-abs-2610-30571.md: a code-wins sentence was tested only where the file is stale; in a planned migration, where the file is right and the code legacy, it may push agents the wrong way (untested)
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, and the docs say the agent may pick one arbitrarily; an audit command looks for contradictory instructions (vendor statement, unmeasured; the case to avoid)
 - notes/items/gh-openclaw-openclaw.md: bootstrap files are sorted by a fixed rank map, each with a one-line role statement saying what overrides it (unmeasured)
 - notes/items/gh-anthropics-claude-code-issues-89733.md: a rule findable in context is not one obeyed, and a compaction summary saying a past agreement can outrank the live rule (a commenter's warning, unmeasured)
-- bound: notes/items/arxiv-org-abs-2610-30571.md: a code-wins sentence was tested only where the file is stale; in a planned migration, where the file is right and the code legacy, it may push agents the wrong way (untested)
 - notes/items/arxiv-org-abs-2610-38244.md: to depart from existing code, a rule states the new intent's priority and what it overrides; agents otherwise copy the code (rule harness-loaded, discovery untested)
 - notes/items/liao-gg-blog-agents-dont-need-memory.md: three doc partitions (user, private project, shared committed) with a stated conflict order, private over user over shared
 - notes/items/arxiv-org-abs-2602-14690.md: the census authors warn that layered context files risk redundant or conflicting instructions; 497 pointer pairs link files, CLAUDE.md pointing to AGENTS.md 301 times (unmeasured)
+- +15 more like these: sources/repos/BoundaryML__baml.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/aerovato__operator-memory.md; sources/repos/agentsmd__agents.md.md; sources/repos/aisa-group__compaction.md; sources/repos/anthropics__oncall-kit.md; sources/repos/chchenhui__frugalevo.md; sources/repos/daaain__claude-code-log.md; sources/repos/gabeorlanski__scb-check.md; sources/repos/humanlayer__humanlayer.md; sources/repos/langchain-ai__open-swe.md; sources/repos/openai__codex.md; sources/repos/openai__openai-agents-python.md; sources/repos/uber__submitqueue.md
 - sources/repos/BoundaryML__baml.md: a handoff ranks its specs by precedence and lets code beat docs on current behaviour (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: memory consolidation lets the checked-in instruction file win over a conflicting memory and flags a newer contradicting memory for the user instead of editing the file; 'the user corrected me' does not prove recency (unmeasured)
-- sources/repos/WenJing95__stale-docs-data.md: the paper's data repo holds the 39-token user-level sentence (follow the existing code when docs disagree, report each inconsistency) and the per-run results behind it
 - sources/repos/aerovato__operator-memory.md: setup merges existing AGENTS.md or CLAUDE.md into the one always-injected file and suggests removing the originals to avoid competing sources of truth (unmeasured)
 - sources/repos/agentsmd__agents.md.md: the convention states precedence: the instruction file nearest the edited file wins, and explicit user chat prompts override every file; one repository held 88 nested files (unmeasured)
 - sources/repos/aisa-group__compaction.md: only the first project-level instruction file found walking up loads, not every ancestor's; nearer files above a file the agent reads attach once per message (unmeasured)
@@ -67,3 +68,4 @@ When instruction files, or an instruction file and the existing code, can confli
 - 2026-11-18 b161: refined with the SubmitQueue repo note; statement unchanged
 - 2026-11-18 f-b135: kenryu42__cc-safety-net line removed (verifier b135, log 18600): a code guard merging user and project policy files is not instruction files loaded into one context (precedent f-b121)
 - 2026-11-16 p: owner accepted proposal state-precedence-between-instruction-files@b52; statement replaced
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

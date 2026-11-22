@@ -20,6 +20,7 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - notes/items/arxiv-org-abs-2608-00808.md: Ledger records each file read with the change counters at read time; a later edit marks that observation possibly stale or no claim, so the agent stops acting on contents an edit made stale
 - notes/items/arxiv-org-abs-2608-06153.md: GSE argues that a per-trace skill update can break assumptions other skills rely on, so it keeps dependency edges and updates a changed skill's neighbours (unmeasured)
 - sources/repos/HKUDS__nanobot.md: reruns checks whose assumptions changed; carries the rest with diff, contract and reason, labelled inherited (unmeasured)
+- +2 more like these: sources/repos/SkeinRank__claim-plane.md; sources/repos/microsoft__lage.md
 - sources/repos/SkeinRank__claim-plane.md: when a producer changes a premise, its consumers are marked stale transitively and only that dependency frontier is repaired (unmeasured)
 - sources/repos/microsoft__lage.md: AGENTS.md scales checks to the change: full CI for complex production code, focused package tests for test-only changes, formatting only for comment-only ones, and the agent reports which checks it skipped (unmeasured)
 
@@ -45,3 +46,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-18 f-b132: icedreamc__STALE line removed (verifier b132, log 18210): the same system's design is now an instance twice, from the paper and its repository
 - 2026-11-18 f-b141: verifier b141 (log 19273): Implementations line from the lage repo study, moved from the merged-away carry-verification-across-changes; statement unchanged
 - 2026-11-18 b147: rename-rewrites-references (technique) attached from the Serena repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

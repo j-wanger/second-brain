@@ -15,17 +15,18 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 
 ## Implementations
 
-- notes/items/gh-deusdata-codebase-memory-mcp.md: a test selector picks tests from static reach plus per-test coverage and runs all tests when evidence is missing (unmeasured)
 - notes/items/doi-org-10-1145-3180155-3180164.md: the flaky label's errors are false flaky labels on real regressions (1.5% in the paper), so the label informs and never waives a red
+- sources/repos/slopus__happy.md: permissionHandler.ts matches approved shell rules by plain string prefix, so an approved prefix also admits chained commands that begin with it (the case to avoid, unmeasured)
+- notes/items/gh-deusdata-codebase-memory-mcp.md: a test selector picks tests from static reach plus per-test coverage and runs all tests when evidence is missing (unmeasured)
 - notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: each finer test selector adds a class of missed tests, so the note prefers one full run per change over a finer dependency graph (unmeasured)
 - notes/items/arxiv-org-abs-2606-06284.md: narrowing visible tools or selected tests on hand-declared contracts fails silently by over-filtering when a contract is wrong, so a full fallback stays behind it (the note's reading, unmeasured)
 - notes/items/greptile-com-blog-make-llms-shut-up.md: a reviewer's learned suppression never suppresses security and logic issues; the note says only demote non-blocking findings, since one suppressed real finding lets a defect past the review gate (unmeasured)
-- notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
 - sources/repos/BerriAI__litellm.md: duplicate-issue triage returns null when in doubt, since a false flag costs more than a miss (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: if a local pass lets CI skip a commit, a missing service fails the check, never skips tests (unmeasured)
+- +11 more like these: notes/items/doi-org-10-1145-3180155-3180164.md; sources/repos/DevMortimer__pi-warden.md; sources/repos/Dicklesworthstone__destructive_command_guard.md; sources/repos/BerriAI__litellm.md; sources/repos/CapeOfGoodCode__prepush-ci.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/METR__inspect-agents.md; sources/repos/SprocketLab__slop-code-bench.md; sources/repos/agentclientprotocol__agent-client-protocol.md; sources/repos/pnpm__pnpm.md; sources/repos/slopus__happy.md
+- notes/items/doi-org-10-1145-3180155-3180164.md: DeFlaker under-approximates coverage on purpose, since a missed hit only yields a false flaky label, while test selection must over-approximate, since a miss skips a test that could catch a bug
 - sources/repos/DevMortimer__pi-warden.md: the code gate deciding whether to spend a judge call favours recall, since a missed ask loses a real warning and an extra ask only costs money (result in ask-gate-halved-judge-calls)
 - sources/repos/Dicklesworthstone__destructive_command_guard.md: a command guard treats any span it cannot classify as executed, accepting blocked safe commands over allowed dangerous ones (unmeasured)
-
 - sources/repos/BerriAI__litellm.md: triage prompt says null when in doubt: false flags cost a maintainer more than misses (unmeasured)
 - sources/repos/CapeOfGoodCode__prepush-ci.md: a missing service must fail the local check, never skip tests, or pull request CI skips unchecked code (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: when many synced memory files vanish from disk at once, sync withholds all shared deletions, reading it as a wiped folder rather than intent (unmeasured)
@@ -34,7 +35,6 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the schema parses leniently only where a fallback means less (display annotations, metadata); values the receiver acts on stay strict and fail with an error rather than silently doing something else (unmeasured)
 - sources/repos/pnpm__pnpm.md: issue triage marks work ready for an agent only if it could likely finish it correctly in one pass, and picks the more cautious state when evidence sits between states (unmeasured)
 - sources/repos/slopus__happy.md: a maintainer skill treats any feedback, 'sure' or a mixed reply as still iterating, never approval, and never batches actions across feedback (unmeasured)
-- sources/repos/slopus__happy.md: permissionHandler.ts matches approved shell rules by plain string prefix, so an approved prefix also admits chained commands that begin with it (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b64: created (partial, overlaps guard-fails-closed) from the DeFlaker study note; no existing idea states the direction-of-approximation choice
@@ -64,3 +64,4 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-18 m-b147: merge repair: an Implementations line an earlier verifier fix removed came back in the union merge; removed again; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-19 b170: overlaps relation to the new idea validate-test-selection-against-full-suite (consolidation, partial); statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

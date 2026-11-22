@@ -15,14 +15,15 @@ When what an agent needs already sits in its workspace, such as project fixtures
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench: one prompt paragraph to set up every precondition through the project's fixtures, helpers and entry points; and the agent's own passing tests for smaller prerequisite requirements handed to a retry
+- notes/items/arxiv-org-abs-2510-12702.md: NL2Contract adds signatures and docstrings of called functions and surrounding definitions, saying models otherwise invent non-existing code (not ablated)
+- notes/items/arxiv-org-abs-2603-17104.md: SLUMP: the agent builds the right module mid-session, then the final pipeline bypasses it and reimplements a simpler version (the case to avoid)
 - notes/items/builders-ramp-com-post-why-we-built-our-background-agent.md: the agent reads its own harness's source to learn how it behaves rather than guess (unmeasured)
 - notes/items/arxiv-org-abs-2607-03316.md: give a reviewer open issues and the known-bug file so it stops raising redundant and out-of-scope findings (inferred, untested)
 - notes/items/arxiv-org-abs-2510-18270.md: TestPrune hands the agent existing tests as usage examples, since models edit a test better than they write one (unmeasured)
-- notes/items/arxiv-org-abs-2603-17104.md: SLUMP: the agent builds the right module mid-session, then the final pipeline bypasses it and reimplements a simpler version (the case to avoid)
-- notes/items/arxiv-org-abs-2603-17104.md: a review check asks whether the final entry point imports the modules the work added (unmeasured)
 - notes/items/arxiv-org-abs-2609-36730.md: LibraryDesignBench: agents building on other agents' code tend to rewrite what exists, so codebases grow; the benchmark asks whether a designed library gets reused
 - notes/items/simonwillison-net-guides-agentic-engineering-patterns.md: open each session on an existing project with the exact test command, claimed to show the agent the suite exists, its size, and to make it add tests (unmeasured)
-- notes/items/arxiv-org-abs-2510-12702.md: NL2Contract adds signatures and docstrings of called functions and surrounding definitions, saying models otherwise invent non-existing code (not ablated)
+- +7 more like these: notes/items/arxiv-org-abs-2603-17104.md; notes/items/gh-fission-ai-openspec.md; notes/items/gh-anthropics-claude-code-security-review.md; notes/items/gh-aider-ai-aider.md; notes/items/gh-zju-aces-ise-chatunitest.md; sources/repos/LLM4SoftwareTesting__TestEval.md; sources/repos/pnpm__pnpm.md
+- notes/items/arxiv-org-abs-2603-17104.md: a review check asks whether the final entry point imports the modules the work added (unmeasured)
 - notes/items/gh-fission-ai-openspec.md: before writing a new spec, the agent lists existing capabilities, reads their requirements and reuses existing capability paths rather than inventing near-duplicates (instruction, unmeasured)
 - notes/items/gh-anthropics-claude-code-security-review.md: security reviewer prompt: research the repo's existing security patterns, compare the new code with them, then assess (unmeasured)
 - notes/items/gh-aider-ai-aider.md: aider sends a ranked signature map of code outside the open files so the agent reuses existing functions instead of inventing duplicates (stated purpose, no ablation)
@@ -59,3 +60,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 c: agents-fall-back-on-shared-defaults demoted to finding agents-fall-back-on-shared-defaults, attached here (An observation ('agents fall back on their own implementation defaults', shared across providers), not a rule; it supports 'tell it to build on' what the workspace holds, since without precedent the agent defaults.)
 - 2026-11-16 p: owner accepted proposal build-on-what-the-workspace-holds@f-b52; statement replaced
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

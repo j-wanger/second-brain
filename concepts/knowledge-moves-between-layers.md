@@ -12,14 +12,15 @@ relations: []
 Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind.
 
 ## Implementations
+- notes/items/arxiv-org-abs-2512-13564.md: memory survey names multi-turn state folding as in-window working memory; GCC beat a folding baseline by 2 to 6 points, suggesting folding without a link back loses detail
 - Article: memory moves up and down
 - notes/items/arxiv-org-abs-2310-08560.md: MemGPT evicts old messages into a recursive summary, keeps originals in recall storage, pages them back by search
 - notes/items/arxiv-org-abs-2508-00031.md: GCC keeps a roadmap, milestone summaries and a full step log on disk; the agent reads back at the resolution it needs (latest summary by default, log on request)
-- notes/items/arxiv-org-abs-2512-13564.md: memory survey names multi-turn state folding as in-window working memory; GCC beat a folding baseline by 2 to 6 points, suggesting folding without a link back loses detail
 - notes/items/gh-openclaw-openclaw.md: daily notes are indexed for search, not injected, except today's and yesterday's; a scheduled sweep promotes items to curated memory only when score, recall count and query diversity thresholds pass, untrusted candidates excluded (thresholds unmeasured)
 - notes/items/claude-com-blog-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-a.md: an append-only lessons file is read at the start of every on-call investigation, and repeated patterns are promoted into a skill (unmeasured)
 - notes/items/arxiv-org-abs-2602-20478.md: domain knowledge explained twice is written down: symptom-cause-fix tables distilled from debugging sessions become part of a specialist agent spec (unmeasured)
 - notes/items/gh-hkuds-nanobot.md: the memory curator promotes a workflow seen twice into a skill (threshold chosen, unmeasured)
+- +5 more like these: notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md; notes/items/anthropic-com-research-components-of-agent-memory.md; sources/repos/akitaonrails__ai-memory.md; sources/repos/anthropics__oncall-kit.md; sources/repos/langfuse__langfuse.md
 - notes/items/manus-im-blog-context-engineering-for-ai-agents-lessons-from-building-manus.md: files serve as unlimited external memory, and compression must be reversible: drop a page body but keep its URL, drop a document but keep its path (unmeasured)
 - notes/items/anthropic-com-research-components-of-agent-memory.md: four layers, bottom to top: searchable transcripts, agent-written notes, linked wiki pages, and a small injected context; an offline pass can promote notes upward while leaving links behind (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: design proposal: learned memory stays retrieval-only; only broad, durable one- or two-line rules are promoted into the always-loaded file, under a hard cap where admitting one evicts another (unmeasured)
@@ -49,3 +50,4 @@ Knowledge moves up layers as it proves useful, and detail moves back down when i
 - 2026-11-17 b114: Implementations line from the oncall-kit repo; statement unchanged
 - 2026-11-17 b115: debug-heavy-session-cues-doc-update (technique) attached from the Codified Context companion repo; statement unchanged
 - 2026-11-18 b138: Implementations line from the langfuse repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

@@ -14,14 +14,15 @@ relations:
 Recording and organizing are separate jobs done at separate times. Capture cheaply while working; organize in a later pass.
 
 ## Implementations
+- bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: the working agent writes the docs while it still holds the full context, with no background curator, on the view that a later pass has lost that context (unmeasured)
 - Article: dreaming runs offline over logs
 - notes/items/arxiv-org-abs-2310-08560.md: letta-code runs a reflection pass on step count or a compaction event
 - notes/items/arxiv-org-abs-2605-12978.md: memory-collapse study: one-shot consolidation of the whole pool kept value; streaming updates lost it
 - notes/items/gh-pydantic-pydantic-ai.md: repo agent docs hold rules mined afterwards from PR review comments, each with a stable ID and a "rule, reason" form (unmeasured)
 - notes/items/gh-affaan-m-ecc.md: hooks watch tool calls and a background model writes per-project instincts with confidence 0.3-0.9, later clustered into skills (unmeasured)
-- bound: notes/items/liao-gg-blog-agents-dont-need-memory.md: the working agent writes the docs while it still holds the full context, with no background curator, on the view that a later pass has lost that context (unmeasured)
 - sources/repos/basicmachines-co__basic-memory.md: a scheduled reflection folds recent raw notes into topic notes from the last reflection checkpoint, keeps raw notes, and edits only the revision it read (unmeasured)
 - sources/repos/gastownhall__beads.md: work an agent discovers mid-task is filed as a new task linked by a discovered-from edge, and the main task continues (unmeasured)
+- +3 more like these: sources/repos/icyaaaww__dsh-soul.md; sources/repos/langchain-ai__langmem.md; sources/repos/mem0ai__mem0.md
 - sources/repos/icyaaaww__dsh-soul.md: storing experience is free, putting it in context is paid, and letting it into a release needs a causal paired check; observing and adopting are separate gates (unmeasured)
 - sources/repos/langchain-ai__langmem.md: the docs say memory written by agent tool calls in the hot path adds latency and burdens tool choice, while reflecting after the conversation does neither and gives higher recall (unmeasured)
 - sources/repos/mem0ai__mem0.md: a coding-agent plugin's hooks save session activity with no model call; a detached worker extracts memories later, every 5 exchanges or before compaction and session end (unmeasured)
@@ -46,3 +47,4 @@ Recording and organizing are separate jobs done at separate times. Capture cheap
 - 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
 - 2026-11-18 b141: child gate-consolidation-on-replayed-tasks created from the SkillOpt repo study; statement unchanged
 - 2026-11-18 b147: gated-dream-consolidation (technique) attached from the OpenDev repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

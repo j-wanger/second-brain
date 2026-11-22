@@ -13,18 +13,19 @@ relations:
 In retrieval, return the raw text. Summaries and extracted facts lose information, so they serve only as extra keys that lead back to it.
 
 ## Implementations
+- notes/items/gh-kunchenguid-backpass.md: transcripts are distilled by code (turns verbatim, one line per tool call, outputs truncated, secrets redacted) and the raw path is appended as an escape hatch; 96-99% reduction claimed, unverified
+- notes/items/gh-litmeb-raw-rag.md: raw history cut into 256-token windows with 32-token overlap, embedded, with no model extraction or summarizing at ingest
+- bound: notes/items/gh-championswimmer-pi-context-prune.md: summaries built from each result's first 2000 characters can miss late evidence such as a failing assertion, and the agent may not query the original back (inferred risk)
+- bound: notes/items/arxiv-org-abs-2610-30755.md: the authors say rebuilding state from raw windows depends on reader strength, so weaker readers may need more structure (second half the note's inference, unmeasured)
+- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: the AHE repo study: a debugger distils over 10M trace tokens per iteration into reports the editor reads as the content; raw traces are a rare fallback (the case to avoid; unmeasured)
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval keys built from raw text plus extracted user facts beat facts alone; summary values lost accuracy
 - notes/items/arxiv-org-abs-2604-25850.md: the harness optimizer reads a benchmark overview and per-task reports distilled from traces, with raw and cleaned traces kept for drill-down (unmeasured)
-- notes/items/gh-kunchenguid-backpass.md: transcripts are distilled by code (turns verbatim, one line per tool call, outputs truncated, secrets redacted) and the raw path is appended as an escape hatch; 96-99% reduction claimed, unverified
 - notes/items/arxiv-org-abs-2610-34073.md: proposed fix: keep a recovery path, retrieving from raw history alongside memory and reranking jointly (unmeasured)
+- +7 more like these: notes/items/gh-championswimmer-pi-context-prune.md; notes/items/gh-xiaowu0162-longmemeval.md; notes/items/cognition-com-blog-swe-grep.md; sources/repos/Litmeb__RAW-RAG.md; sources/repos/headroomlabs-ai__headroom.md; sources/repos/icip-cas__LiveMCPBench.md; sources/repos/jennyzzt__dgm.md
 - notes/items/gh-championswimmer-pi-context-prune.md: a pruner drops raw tool results from the assembled request, keeps the tool-call blocks, and leaves short summaries ending in refs that a query tool resolves to the original (unmeasured)
-- bound: notes/items/gh-championswimmer-pi-context-prune.md: summaries built from each result's first 2000 characters can miss late evidence such as a failing assertion, and the agent may not query the original back (inferred risk)
-- notes/items/gh-litmeb-raw-rag.md: raw history cut into 256-token windows with 32-token overlap, embedded, with no model extraction or summarizing at ingest
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo can add extracted user facts as a separate key, merge them into the original key, or replace it; the paper finds fact-augmented keys help
-- bound: notes/items/arxiv-org-abs-2610-30755.md: the authors say rebuilding state from raw windows depends on reader strength, so weaker readers may need more structure (second half the note's inference, unmeasured)
 - notes/items/cognition-com-blog-swe-grep.md: a retrieval subagent returns paths and line ranges, not a free-form summary, which is hard to grade (unmeasured)
 - sources/repos/Litmeb__RAW-RAG.md: second study of the same repo: 128 cosine candidates over raw windows, cross-encoder rerank to 15, optional chronological order for the reader
-- sources/repos/china-qijizhifeng__agentic-harness-engineering.md: the AHE repo study: a debugger distils over 10M trace tokens per iteration into reports the editor reads as the content; raw traces are a rare fallback (the case to avoid; unmeasured)
 - sources/repos/headroomlabs-ai__headroom.md: content handed between agents is stored once and served compressed by default, the original only on request (contrary default, unmeasured)
 - sources/repos/icip-cas__LiveMCPBench.md: an offline model writes a short summary of each tool server; the summary is embedded beside the raw description as a second key, and retrieval returns the tools themselves (unmeasured)
 - sources/repos/jennyzzt__dgm.md: the Polyglot meta-prompt says not to build error-parsing tools but to hand raw error messages to the agent (unmeasured)
@@ -71,3 +72,4 @@ In retrieval, return the raw text. Summaries and extracted facts lose informatio
 - 2026-11-18 f-b133: jennyzzt__dgm line removed (verifier b133, log 18386): the source advises against building error-parsing tools so the agent analyses raw errors itself, which is not retrieval; the resolver chose this idea only because the better fit was at its cap
 - 2026-11-18 f-b136: kunchenguid__backpass distill.js line removed (verifier b136, log 18708): the earlier note line already holds code distillation with the raw path appended
 - 2026-11-18 f-b136: kunchenguid__backpass reduction-claim line removed (verifier b136, log 18709): the earlier note line already records the unverified 96-99% claim
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

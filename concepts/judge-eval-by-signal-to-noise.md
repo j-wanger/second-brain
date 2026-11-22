@@ -12,16 +12,17 @@ relations:
 Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.
 
 ## Implementations
-- notes/items/arxiv-org-abs-2508-13144.md: Signal and Noise rates benchmarks by this ratio and checks it against how often small-scale rankings hold at scale
-- notes/items/arxiv-org-abs-2508-13144.md: with only a few compared variants, measure spread by standard deviation or mean pairwise gap, not the maximum gap one outlier sets (inferred)
-- notes/items/gh-allenai-signal-and-noise.md: the code computes signal as the largest pairwise gap of mean scores over their mean and noise as one candidate's spread over its last checkpoints; another file uses the std of means; with a handful of variants one lucky one sets the max gap, so use it as a warning, not a selection rule (inferred)
-- notes/items/arxiv-org-abs-2505-15055.md: PSN-IRT judges each item by fitted difficulty, discriminability, guessing and feasibility, and ranks with the most informative items
 - bound: notes/items/arxiv-org-abs-2505-15055.md: with tens of examinees, a four-parameter-per-item fit is badly underdetermined; simple per-item statistics are the usable form (unmeasured)
+- notes/items/arxiv-org-abs-2508-13144.md: Signal and Noise rates benchmarks by this ratio and checks it against how often small-scale rankings hold at scale
+- notes/items/gh-allenai-signal-and-noise.md: the code computes signal as the largest pairwise gap of mean scores over their mean and noise as one candidate's spread over its last checkpoints; another file uses the std of means; with a handful of variants one lucky one sets the max gap, so use it as a warning, not a selection rule (inferred)
 - notes/items/gh-gair-nlp-openswe.md: items every compared variant passes or every variant fails give no discordant cells; keep the band where variants can differ (inferred)
 - notes/items/gh-anthropics-skills.md: skill-creator's analyzer flags assertions that pass in both arms as non-discriminating, and flags high-variance evals (unmeasured)
 - notes/items/anthropic-com-engineering-multi-agent-research-system.md: evaluation started with about 20 real queries because early effect sizes were large (unmeasured)
 - notes/items/arxiv-org-abs-2602-16763.md: the saturation study recommends larger or harder sets, per-subskill results and confidence intervals, rotating hidden subsets or refreshing pools, and retirement criteria written at design time (unmeasured)
 - sources/repos/Arize-ai__phoenix.md: the phoenix-evals anti-patterns list keeps capability evals at 50-80% pass, since a 100% pass rate gives no signal (unmeasured)
+- +7 more like these: notes/items/arxiv-org-abs-2508-13144.md; notes/items/arxiv-org-abs-2505-15055.md; sources/repos/allenai__signal-and-noise.md; sources/repos/anthropics__skills.md; sources/repos/evaleval__benchmark-saturation.md; sources/repos/hyang0129__onlycodes.md; sources/repos/langchain-ai__deepagents.md
+- notes/items/arxiv-org-abs-2508-13144.md: with only a few compared variants, measure spread by standard deviation or mean pairwise gap, not the maximum gap one outlier sets (inferred)
+- notes/items/arxiv-org-abs-2505-15055.md: PSN-IRT judges each item by fitted difficulty, discriminability, guessing and feasibility, and ranks with the most informative items
 - sources/repos/allenai__signal-and-noise.md: signal is the largest pairwise gap over the mean score, noise one model's checkpoint spread over its mean, taken from the final 30 (or 5 per mix) checkpoints; a config pins the high-ratio subtasks it keeps (unmeasured here)
 - sources/repos/anthropics__skills.md: the analyzer reads each assertion across configurations: passing both ways does not measure the skill, failing only with it shows harm, high variance shows flakiness (unmeasured)
 - sources/repos/evaleval__benchmark-saturation.md: the analyzer calls a benchmark saturated when its top models cluster within evaluation uncertainty, judged by the top-to-fifth gap over its standard error, not by absolute score (unmeasured)
@@ -54,3 +55,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b124: refined with the benchmark-saturation repo study; statement unchanged
 - 2026-11-17 b131: Implementations line from the onlycodes repo study; most-instances-unanimous-across-arms attached
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

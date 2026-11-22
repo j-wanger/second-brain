@@ -13,19 +13,20 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 search fuses semantic similarity, BM25 over lemmatised text and an entity-match boost
+- sources/repos/UCSB-NLP-Chang__Skill-Usage.md: skill search fuses BM25 and embedding ranks by reciprocal rank fusion (k = 60, weighted per source); the embedding score blends summary and content vectors
 - bound: notes/items/jxnl-co-writing-2025-09-11-why-grep-beat-embeddings-in-our-swe-bench-agent-lesso.md: Augment's SWE-bench agent had no search tool, only grep and find through bash; on small repos a persistent agent finds the file anyway, so a better retriever need not raise the end score (claimed; embeddings said to pay on large codebases and prose; no retrieval numbers)
 - bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor staff turned down embedding search for grep because models search well with grep; the agent covers concept queries by searching several terms in parallel, listing directories and reading files (vendor claim, no figures; reverses its own 2025 result)
+- bound: notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: small codebase or localized fix: keyword search suffices
+- bound: sources/repos/Poytr1__lsp-vs-grep-token-study.md: the study proposes routing to the language server only when a probe grep's hit density looks noisy, rather than always combining or choosing by language (router proposed, unmeasured)
+- sources/repos/langchain-ai__langmem.md: the docs say recall should combine similarity with importance and recency-or-frequency strength, but the store manager ranks retrieved memories by search score alone (the case to avoid, unmeasured)
 - notes/items/gh-tobi-qmd.md: qmd fuses keyword and vector results with RRF (k=60) and reranks the top 30 with a small model (unmeasured beyond the author's fixture)
+- +8 more like these: notes/items/gh-kayba-ai-agentic-context-engine.md; notes/items/gh-mem0ai-mem0.md; notes/items/arxiv-org-abs-2608-21208.md; sources/repos/akitaonrails__ai-memory.md; sources/repos/getzep__graphiti.md; sources/repos/kayba-ai__agentic-context-engine.md; sources/repos/tigerless-labs__agent-memory.md; sources/repos/zilliztech__claude-context.md
 - notes/items/gh-kayba-ai-agentic-context-engine.md: learned rules retrieved by fusing BM25 and embedding ranks with reciprocal rank fusion (k=60) plus a keyword-overlap bonus (unmeasured)
 - notes/items/gh-mem0ai-mem0.md: over-fetch by embedding, drop below a similarity floor, add normalized BM25 and an entity boost damped for common entities, and return each signal's score (unmeasured)
 - notes/items/arxiv-org-abs-2608-21208.md: keep one spec as semantic blocks (rules, dependencies, decisions, open questions) and give each agent the blocks its current object needs, picked by dependency links rather than text similarity (untested)
-- bound: notes/items/sourcegraph-com-blog-why-coding-agents-fail-large-codebases.md: small codebase or localized fix: keyword search suffices
-- bound: sources/repos/Poytr1__lsp-vs-grep-token-study.md: the study proposes routing to the language server only when a probe grep's hit density looks noisy, rather than always combining or choosing by language (router proposed, unmeasured)
-- sources/repos/UCSB-NLP-Chang__Skill-Usage.md: skill search fuses BM25 and embedding ranks by reciprocal rank fusion (k = 60, weighted per source); the embedding score blends summary and content vectors
 - sources/repos/akitaonrails__ai-memory.md: memory tier, kind and tags act as one bounded multiplier after fusion, not a separate retriever or override, so durable rules win close contests without hiding targeted history (unmeasured)
 - sources/repos/getzep__graphiti.md: memory search fuses BM25 and embedding result lists by reciprocal rank and can expand breadth-first from the first results' source nodes (unmeasured)
 - sources/repos/kayba-ai__agentic-context-engine.md: the repo study's skill_rendering.py fuses BM25 and embedding ranks (RRF_K = 60), adds 0.25 per matching keyword and returns the top 5 (unmeasured)
-- sources/repos/langchain-ai__langmem.md: the docs say recall should combine similarity with importance and recency-or-frequency strength, but the store manager ranks retrieved memories by search score alone (the case to avoid, unmeasured)
 - sources/repos/tigerless-labs__agent-memory.md: BM25 and vector hits fused by reciprocal-rank fusion with k=60 and normalized to 0..1 relevance (unmeasured)
 - sources/repos/zilliztech__claude-context.md: the code-search tool runs dense-vector and BM25 sparse search per query and merges them by reciprocal rank fusion (k=100) (unmeasured)
 
@@ -61,3 +62,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-18 b159: Implementations line from the agent-memory repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
 - 2026-11-16 p: owner accepted proposal hybrid-retrieval@b102; statement replaced
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

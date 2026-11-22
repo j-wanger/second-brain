@@ -13,16 +13,17 @@ relations:
 Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, and fix the top ones instead of every flaky test; labelled retries alone may not contain the rest.
 
 ## Implementations
-- notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: GitHub set out to manage the inevitability of flaky tests rather than fix all, scored each by failures, branches, developers and deploys affected, and fixed the tail of heavy failers
+- notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: rank by flaked-version counts with the denominator shown rather than a fixed flip-rate threshold, which moved 21% between folds (the note's proposal)
 - bound: notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: keeping a build green when a retry passes, with no ledger of flips, can hide a real race that passes 4 runs in 5 (unmeasured)
 - notes/items/martinfowler-com-articles-harness-engineering-html.md: at Stripe (second-hand), a detected flaky test opens a ticket with a button that starts an agent to fix it (unmeasured)
 - notes/items/microsoft-com-en-us-research-publication-a-study-on-the-lifecycle-of-flaky-tests.md: rank flake fixes by red builds caused, not by the count of flaky tests (the note's proposal)
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: flaky tests are skipped in CI except those marked critical, and the coverage lost while a test is disabled is called a deliberate tradeoff
 - notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: a flaky-test budget by count was requested and closed; a count does not scale with suite size (unmeasured)
-- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
-- notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: rank by flaked-version counts with the denominator shown rather than a fixed flip-rate threshold, which moved 21% between folds (the note's proposal)
 - notes/items/julien-danjou-info-blog-your-ci-pipeline-wasnt-built-for-this.md: Google reports that its flake mitigations, failing only after 3 in a row and auto-quarantine, delay real breaks or mask real races (Google's stated experience, unmeasured)
 - notes/items/engineering-fb-com-2020-12-10-developer-tools-probabilistic-flakiness.md: Meta opens a ticket to the owner when a test's flakiness score trends up, and drops tests that degrade badly or stay unfixed from change-based selection (unmeasured)
+- +3 more like these: notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md; notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md; sources/repos/Arize-ai__phoenix.md
+- notes/items/github-blog-engineering-engineering-principles-reducing-flaky-builds-by-18x.md: GitHub set out to manage the inevitability of flaky tests rather than fix all, scored each by failures, branches, developers and deploys affected, and fixed the tail of heavy failers
+- notes/items/playwright-dev-docs-api-class-testconfig-test-config-fail-on-flaky-tests.md: fail runs on flaky tests only as a later ratchet, once the recorded flakes are fixed (the note's proposal)
 - sources/repos/Arize-ai__phoenix.md: Phoenix's eval gate quarantines examples that miss a large share of runs into a non-gating split, a reviewable diff, since retry-once only absorbs low-probability wobble (unmeasured)
 
 ## History
@@ -47,3 +48,4 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-17 b88: refined with the Phoenix repo; statement unchanged
 - 2026-11-18 c: reproduce-flake-before-fixing demoted to technique reproduce-flake-before-fixing, attached here ("Reproduce a flaky failure ... before fixing it" is generic test practice with no agent angle; it is a step in carrying out fix-the-flaky-head's "fix the top ones", and its five attached evidence items keep it from a drop.)
 - 2026-11-18 c: flaky-defect-sits-in-the-test demoted to finding flaky-defect-sits-in-the-test, attached here (A measured result ('commits that fix flakiness mostly change only test code'), not a rule; it tells the fixer of fix-the-flaky-head's 'top ones' where to look.)
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

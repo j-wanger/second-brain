@@ -14,15 +14,16 @@ relations:
 Any memory system splits into a few operations: form (what unit, what key), evolve (consolidate, update, forget), retrieve (what query, when), read, and govern (validate, audit, roll back). Placing designs on these makes them comparable.
 
 ## Implementations
+- notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 memory interface is two calls, update() between tasks and read(query) injected at task start, so backends swap under one switch
+- notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench varies form (full trajectory or a 217-token summary) and selection (oracle, retrieved, absent) as independent axes
+- notes/items/gh-tigerless-labs-agent-memory.md: one markdown-per-memory runtime with a rebuildable FTS5 index reports 52.9% on bounded LongMemEval-S against 5.8% with no memory (README claim, unverified; whole system, no split of its operations)
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval framework places nine memory systems on these four control points
 - notes/items/arxiv-org-abs-2512-13564.md: memory survey formalizes formation, evolution (consolidate, update, forget) and retrieval operators over a token-level store
-- notes/items/arxiv-org-abs-2605-27141.md: VitaBench 2.0 memory interface is two calls, update() between tasks and read(query) injected at task start, so backends swap under one switch
 - notes/items/arxiv-org-abs-2606-30306.md: always-on agents survey adds validate, audit and rollback to the lifecycle and six per-item axes (authority, scope, mutability, provenance, recoverability, actionability)
 - notes/items/gh-basicmachines-co-basic-memory.md: the unit of form is a one-line observation, '- [category] text #tag (context)', plus typed relation lines between notes, found by syntax (unmeasured)
-- notes/items/arxiv-org-abs-2602-08316.md: SWE Context Bench varies form (full trajectory or a 217-token summary) and selection (oracle, retrieved, absent) as independent axes
 - notes/items/arxiv-org-abs-2610-27377.md: REM treats experience memory as control: stored form, recall timing and eviction are separate decisions, each ablated on end-task resolution rather than retrieval accuracy
+- +10 more like these: notes/items/gh-xiaowu0162-longmemeval.md; notes/items/arxiv-org-abs-2604-03515.md; notes/items/gh-agentmemoryrepo-agentmemoryrepo.md; sources/repos/AgentMemoryRepo__agentmemoryrepo.md; sources/repos/DylanZSZ__Memory-Collapse-Eval.md; sources/repos/Piebald-AI__claude-code-system-prompts.md; sources/repos/PrimeFoldTools__Andon.md; sources/repos/anthropics__skills.md; sources/repos/bmad-code-org__BMAD-METHOD.md; sources/repos/tigerless-labs__agent-memory.md
 - notes/items/gh-xiaowu0162-longmemeval.md: the repo splits a memory system into indexing, retrieval and reading and tests design choices per stage (index expansion, time-aware pruning, chain-of-note)
-- notes/items/gh-tigerless-labs-agent-memory.md: one markdown-per-memory runtime with a rebuildable FTS5 index reports 52.9% on bounded LongMemEval-S against 5.8% with no memory (README claim, unverified; whole system, no split of its operations)
 - notes/items/arxiv-org-abs-2604-03515.md: scaffold memory ranges from none, static instruction files, model-written rules and a full SQLite session store to a background extract-then-consolidate pipeline with usage ranking and stale pruning
 - notes/items/gh-agentmemoryrepo-agentmemoryrepo.md: describes a periodic 'Dreaming' agent to add patterns and merge duplicates and contradictions, an evolve step, but ships none and gives no rule for resolving contradictions (unmeasured)
 - sources/repos/AgentMemoryRepo__agentmemoryrepo.md: second note; the periodic Dreaming agent is described, adding patterns and merging duplicates, outdated entries and contradictions by checking sources (unmeasured)
@@ -61,3 +62,4 @@ Any memory system splits into a few operations: form (what unit, what key), evol
 - 2026-11-18 b159: Implementations line from the agent-memory repo study; statement unchanged
 - 2026-11-18 f-b159: verifier b159 (log 21237): the cross-host clause removed from the agent-memory repo line (the LongMemEval-S result stays): a shared store across hosts is not a recall score about decomposing memory operations; it is now the finding one-memory-store-shared-across-three-hosts on the new idea memory-store-outlives-the-harness; statement unchanged
 - 2026-11-18 c: dedupe-memory-at-write demoted to technique dedupe-memory-at-write, attached here ('Applied to consolidation: check for a near-duplicate when a memory is saved, and hand the merge decision to the agent's own model' is a specific way to run memory-index-retrieve-read's 'evolve (consolidate...)' operation.)
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

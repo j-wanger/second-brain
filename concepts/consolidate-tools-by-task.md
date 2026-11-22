@@ -13,19 +13,20 @@ relations:
 Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools can distract the agent.
 
 ## Implementations
+- notes/items/arxiv-org-abs-2403-17134.md: RepairAgent shows a different small tool list per phase (understand 3, collect 7, fix 5), because a free GPT-3.5 agent "frequently got lost in aimless exploration"
+- notes/items/arxiv-org-abs-2604-03515.md: the 13 scaffolds register 0 to 37 tools, but every autonomous agent covers the same four capability categories: read, search, edit, execute
+- bound: sources/repos/QoderAI__better-harness.md: a high configured tool or server count is inventory, not a finding; a large catalog can be healthy when the host loads tools lazily, so remedies follow only demonstrated pressure (unmeasured)
 - notes/items/anthropic-com-engineering-writing-tools-for-agents.md: search_logs instead of read_logs, schedule_event instead of three list and create calls (unmeasured)
 - notes/items/gh-autocoderoversg-auto-code-rover.md: AutoCodeRover searches code by class and method through a search API instead of reading files (unmeasured)
-- notes/items/arxiv-org-abs-2403-17134.md: RepairAgent shows a different small tool list per phase (understand 3, collect 7, fix 5), because a free GPT-3.5 agent "frequently got lost in aimless exploration"
-- notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's phase restriction is prompt-only: no executor check refuses a tool outside the current state, so it changes what the model is told, not what it may run (inferred from code)
 - notes/items/gh-microsoft-playwright-mcp.md: only core tools are exposed by default, capability groups are added by flag, and skill-only tools are hidden from the protocol surface (unmeasured)
 - notes/items/newsletter-pragmaticengineer-com-p-building-claude-code-with-boris-cherny.md: Claude Code keeps a small tool set and prunes it often, deleting tools and trying new ones (unmeasured)
 - notes/items/gh-chromedevtools-chrome-devtools-mcp.md: the authors added a --slim flag exposing a reduced tool set with plain-text output beside about 20 tool files, which suggests the full set crowds agent context (inferred)
-- notes/items/arxiv-org-abs-2604-03515.md: the 13 scaffolds register 0 to 37 tools, but every autonomous agent covers the same four capability categories: read, search, edit, execute
+- +10 more like these: notes/items/arxiv-org-abs-2403-17134.md; notes/items/arxiv-org-abs-2606-17519.md; sources/repos/ChromeDevTools__chrome-devtools-mcp.md; sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md; sources/repos/OpenHands__codescout.md; sources/repos/R-Suresh__ToolChoiceConfusion.md; sources/repos/SprocketLab__librarydesignbench.md; sources/repos/akitaonrails__ai-memory.md; sources/repos/kirodotdev__KiroCrew.md; sources/repos/skillberry-ai__cap-evolve.md
+- notes/items/arxiv-org-abs-2403-17134.md: RepairAgent's phase restriction is prompt-only: no executor check refuses a tool outside the current state, so it changes what the model is told, not what it may run (inferred from code)
 - notes/items/arxiv-org-abs-2606-17519.md: against confusion among near-duplicate tools, which a shortlist cannot fix, the authors name deduplicating overlapping tools or guidance as the next step (unmeasured)
 - sources/repos/ChromeDevTools__chrome-devtools-mcp.md: tool categories can be switched off by flag, and a slim mode exposes 3 tools (navigate, evaluate, screenshot) with one-line descriptions for basic tasks (unmeasured)
 - sources/repos/Dicklesworthstone__mcp_agent_mail_rust.md: macro tools bundling several calls (start session, reserve-work-release) are recommended for speed and smaller models, granular tools for control (unmeasured)
 - sources/repos/OpenHands__codescout.md: the CodeScout README claims an RL-trained localizer with only a Unix terminal and a finish tool is superior or competitive with 2-18x larger models; numbers are in the paper, not the repo (unmeasured here)
-- bound: sources/repos/QoderAI__better-harness.md: a high configured tool or server count is inventory, not a finding; a large catalog can be healthy when the host loads tools lazily, so remedies follow only demonstrated pressure (unmeasured)
 - sources/repos/R-Suresh__ToolChoiceConfusion.md: names tool choice confusion, causally unnecessary tools distracting an agent; the README claims a larger menu can raise wrong-tool calls, premature actions and tokens (unmeasured; the repo's own tables show premature calls near zero in every arm)
 - sources/repos/SprocketLab__librarydesignbench.md: the library-author prompt asks for one call per intent that carries the whole task, defaults for the common case and dense examples over prose (unmeasured)
 - sources/repos/akitaonrails__ai-memory.md: lessons drawn from earlier memory systems' trackers: 50+ tool-server tools burn context and confuse agents (unmeasured)
@@ -57,3 +58,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-18 b152: curated-tool-surface-raised-verdicts (evidence+) and below-hot-set-tool-cuts-hurt (evidence-) attached from the Reticle repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-18 f-old: persistent-human-tool-test (technique) attached from the grep-vs-embeddings note (verifier b5, missed); statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

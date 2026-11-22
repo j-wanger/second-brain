@@ -14,20 +14,21 @@ relations:
 Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs.
 
 ## Implementations
+- bound: notes/items/docs-mergify-com-merge-queue-two-step.md: a bisection that re-runs only the previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that
+- notes/items/ghuntley-com-ralph.md: the Ralph prompt tells the agent to fix unrelated failing tests as part of its change, which widens its scope (the case to avoid, the note's opinion)
+- notes/items/gh-chenyi6758-source-mutest.md: mutest deletes the whole generated test file when one test fails on the original, discarding good tests; per-test checks would be cheaper (the case to avoid; unmeasured)
+- notes/items/gh-huangd1999-agentcoder.md: AgentCoder scores each build pass or fail per whole test set, so one wrong assert discards nine good ones and tester error mixes with builder error; grade per assert (the case to avoid; unmeasured)
 - notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Google's Rosie shards a large change by ownership and runs each shard through its own test pipeline (unmeasured)
 - notes/items/gh-gastownhall-gastown.md: a batch merge queue runs gates on the stack tip, retries once for flaky tests, then bisects to isolate the failing request (unmeasured)
 - notes/items/abseil-io-resources-swe-book-html-ch22-html.md: the chapter: shards split by project and ownership are tested, reviewed and submitted alone, with dependent edits kept in one shard
-- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: "cattle versus pets": a failing shard is dropped cheaply and the tool remakes it, rather than repairing it by hand (unmeasured)
 - notes/items/abseil-io-resources-swe-book-html-ch23-html.md: post-submit testing batches changes and splits a failing batch to find the culprit (unmeasured)
+- +6 more like these: notes/items/abseil-io-resources-swe-book-html-ch22-html.md; notes/items/ona-com-stories-knip-automation.md; notes/items/uber-com-us-en-blog-ai-code-cleanup.md; notes/items/doi-org-10-1145-3302424-3303970.md; notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md; notes/items/docs-mergify-com-merge-queue-two-step.md
+- notes/items/abseil-io-resources-swe-book-html-ch22-html.md: "cattle versus pets": a failing shard is dropped cheaply and the tool remakes it, rather than repairing it by hand (unmeasured)
 - notes/items/ona-com-stories-knip-automation.md: hand-run bulk dead-code cleanups gave big changes that were risky, slow to review and went stale; one finding per automated change replaced them (unmeasured)
 - notes/items/uber-com-us-en-blog-ai-code-cleanup.md: any failed check abandons the generated change before a person sees it, rather than patching it (unmeasured)
 - notes/items/doi-org-10-1145-3302424-3303970.md: batching many changes into one CI run fails more as batches grow and needs someone to split failing batches (unmeasured in the note)
 - notes/items/cockroachlabs-com-blog-experiment-running-hospital-code.md: changes estimated over 1,000 lines, tests included, are split recursively into sub-issues with a dependency graph (unmeasured)
-- notes/items/ghuntley-com-ralph.md: the Ralph prompt tells the agent to fix unrelated failing tests as part of its change, which widens its scope (the case to avoid, the note's opinion)
 - notes/items/docs-mergify-com-merge-queue-two-step.md: a merge queue tests several queued changes in one run and, on failure, bisects into cumulative prefixes, recursing into the first failing part with a cap on rounds
-- bound: notes/items/docs-mergify-com-merge-queue-two-step.md: a bisection that re-runs only the previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that
-- notes/items/gh-chenyi6758-source-mutest.md: mutest deletes the whole generated test file when one test fails on the original, discarding good tests; per-test checks would be cheaper (the case to avoid; unmeasured)
-- notes/items/gh-huangd1999-agentcoder.md: AgentCoder scores each build pass or fail per whole test set, so one wrong assert discards nine good ones and tester error mixes with builder error; grade per assert (the case to avoid; unmeasured)
 
 ## History
 - 2026-11-16 b12: created from Sourcegraph's large-scale changes post (Google SWE book ch. 22); no idea covers splitting one change to attribute failures
@@ -55,3 +56,4 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-17 b70: refined with the AgentCoder repo; statement unchanged
 - 2026-11-17 f-b64: CodeHealth line moved to the new idea keep-refactors-apart-from-fixes (verifier b64, log 9907): the authors' reason does not involve localizing failures; statement unchanged
 - 2026-11-17 f-b64: bundled-ci-change-two-fail-open-bugs detached, moved to guard-fails-closed (verifier b64, log 9966); statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed

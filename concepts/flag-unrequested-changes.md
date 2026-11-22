@@ -12,14 +12,15 @@ relations:
 Agents make changes the task did not ask for, such as reverting or reformatting unrelated code. Grade it deterministically by counting diff lines outside the declared file set.
 
 ## Implementations
+- notes/items/arxiv-org-abs-2610-07261.md: NP-Bench measures scope leakage from git alone by comparing each branch's diff against its declared write scope after the build; 0 of 5 live runs leaked
+- notes/items/gh-hamelsmu-claude-review-loop.md: a whole-project review on every change pushes generic asks unrelated to the change, such as telemetry or an instruction file per folder, driving scope growth and token cost (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2601-19287.md: the authors call unrelated changes and reverts in agent PRs "agentic noise"; the note proposes counting diff lines outside the declared file set as a deterministic grade (inferred, untested)
 - notes/items/gh-cryer-agent-eval.md: agent-eval gives a buggy fixture an 'explain, do not edit' task and asserts zero files changed, and caps how many files a change may touch (unmeasured)
-- notes/items/arxiv-org-abs-2610-07261.md: NP-Bench measures scope leakage from git alone by comparing each branch's diff against its declared write scope after the build; 0 of 5 live runs leaked
 - notes/items/gh-automazeio-ccpm.md: the note proposes a per-agent file-scope list in the brief, graded by whether the diff touched files outside it (proposed, unmeasured)
-- notes/items/gh-hamelsmu-claude-review-loop.md: a whole-project review on every change pushes generic asks unrelated to the change, such as telemetry or an instruction file per folder, driving scope growth and token cost (the case to avoid, unmeasured)
 - notes/items/arxiv-org-abs-2606-26924.md: Rel(AI)Build's spec-drift check flags diff files that no acceptance criterion lists; it detects but cannot prevent (unmeasured)
 - sources/repos/Agile-V__agentic_agile_v.md: Agile-V's pre-tool hook matches every file-touching call against the allowed paths parsed from the task brief and denies out-of-scope edits (unmeasured)
 - sources/repos/Agile-V__agile_v_skills.md: Agile V requires every changed line to trace to a requirement or change request and compares the diff with an impact map predicted before the build, justifying each unexpected change (unmeasured)
+- +7 more like these: notes/items/arxiv-org-abs-2608-00947.md; sources/repos/Fission-AI__OpenSpec.md; sources/repos/KenSuh__open-agent-harness.md; sources/repos/MicTx__spec-harness.md; sources/repos/SkeinRank__claim-plane.md; sources/repos/clirimajeti__eslint-pattern-rules.md; sources/repos/rfa-rodrigo__SDD---Template.md
 - notes/items/arxiv-org-abs-2608-00947.md: compare the real diff with declared files and warn rather than block, since a hard gate on a model's own scope prediction punishes it for finding real work (the note's proposal)
 - sources/repos/Fission-AI__OpenSpec.md: a skill the agent picked itself, without the user naming it, drops out and answers normally, and never creates project setup as a side effect (unmeasured)
 - sources/repos/KenSuh__open-agent-harness.md: path leases refuse an overlapping scope naming the holder; since a lease cannot stop writes elsewhere, finish compares the files actually changed with the scope (unmeasured)
@@ -56,3 +57,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-18 b158: microsandbox compatibility-review line added; statement unchanged
 - 2026-11-18 b158: Temporal AGENTS.md line added; statement unchanged
 - 2026-11-18 f-b158: verifier b158 (logs 20971, 21035): microsandbox and temporalio sdk-python lines moved out; they are instructions, not diff-scope checks; the first to scope-permission-wording, the second to keep-refactors-apart-from-fixes; statement unchanged
+- 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
