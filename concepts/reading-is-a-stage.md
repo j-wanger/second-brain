@@ -9,7 +9,7 @@ hubs:
   - {hub: context-budget, role: also}
 relations: []
 ---
-Retrieving the right item does not mean using it: irrelevant neighbours mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow "nothing relevant") is a design choice of its own.
+Retrieving the right item does not mean using it: irrelevant neighbours can mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow "nothing relevant") is a design choice of its own.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval long-context GPT-4o fell about 30% from oracle to the S haystack
@@ -44,3 +44,4 @@ Retrieving the right item does not mean using it: irrelevant neighbours mislead,
 - 2026-11-17 b125: summarize-retrieved-memory-against-task (technique) attached from the PAHF repo study; statement unchanged
 - 2026-11-18 f-b134: memory-gate-required-reads-and-citations detached and dropped; the gate bundled four changes and counts full reads as a pass criterion, so it credits nothing to reading (verifier b134, log 18479); statement unchanged
 - 2026-11-18 b160: Implementations line from the qmd repo study; statement unchanged
+- 2026-11-16 p: owner accepted proposal reading-is-a-stage@f-b158; statement replaced

@@ -10,7 +10,7 @@ relations:
   - {to: no-weighted-composite-score, type: supports, why: "per-class scores shrink each sample, so spread matters more"}
   - {to: report-repeat-success, type: overlaps, why: "shared: both need repeated runs of each task; differs: here repeats measure noise in a comparison, there repeat success on one task is the quantity reported"}
 ---
-Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise, and a ranking without spread cannot tell.
+Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-20926.md: MemConflict ranks systems on about 200 static queries with no confidence intervals (the case to avoid)
@@ -194,3 +194,4 @@ Run repeats or compute intervals and report the spread with each score. On a few
 - 2026-11-18 b165: Implementations line from the TextGrad repo study; statement unchanged
 - 2026-11-18 c: zero-count-bounds-the-rate demoted to technique zero-count-bounds-the-rate, attached here ('Applied to a zero count... the 95% upper bound on the rate is about 3/n. Report that bound' is a specific way to 'compute intervals and report the spread with each score' at the edge case of zero events.)
 - 2026-11-18 c: vary-noise-sources-across-repeats demoted to technique vary-noise-sources-across-repeats, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-16 p: owner accepted proposal small-gaps-need-intervals@f-fix-b123; statement replaced

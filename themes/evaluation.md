@@ -1,6 +1,6 @@
 ---
 name: Evaluation
-status: proposed
+status: agreed
 ---
 A score is a claim to check against the decision it carries. Read failed runs before building evaluators. Fix the answers before the run, out of the agent's reach, and test as broadly as the claim. Score what the system must do, per class, at the end of the run, with spread and cost beside it. Trust no number the grading code and run record have not earned. Credit a gain by adding parts one at a time.
 
@@ -83,3 +83,4 @@ Gaps with no feature: instrument checks, repeat success, contamination, memory f
 - 2026-11-19 t2b: 6 fixes from the independent check
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
+- 2026-11-18 p: signed off in the Atlas

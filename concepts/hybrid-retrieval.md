@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: memory-index-retrieve-read, type: supports, why: a choice at the retrieve step}
 ---
-Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each misses what the others catch.
+Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 search fuses semantic similarity, BM25 over lemmatised text and an entity-match boost
@@ -60,3 +60,4 @@ Rank stored items by several signals at once (keyword match, embedding similarit
 - 2026-11-18 f-b134: kayba-ai__agentic-context-engine line removed (verifier b134, log 18444): the same skill_rendering fusion of the same repository is now an instance twice on one idea
 - 2026-11-18 b159: Implementations line from the agent-memory repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
+- 2026-11-16 p: owner accepted proposal hybrid-retrieval@b102; statement replaced

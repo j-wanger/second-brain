@@ -11,7 +11,7 @@ relations:
   - {to: memory-timing-schedule, type: overlaps, why: "shared: a failure triggers extra context for the retry; differs: this writes a fresh diagnosis, that one brings in stored memory (via memory-on-retry)"}
   - {to: self-correction-needs-external-signal, type: supports, why: reflection only helps when paired with a test signal}
 ---
-After a failed attempt, have the agent write a short diagnosis of why it failed and give that, not the raw log alone, to the next attempt. Learning happens in the prompt, not the weights.
+After a failed attempt, have the agent write a short diagnosis of why it failed and give that to the next attempt, if it beats the raw log alone. Learning happens in the prompt, not the weights.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2303-11366.md: Reflexion writes a few sentences of first-person diagnosis after failed tests and puts it in the next retry's context
@@ -81,3 +81,4 @@ After a failed attempt, have the agent write a short diagnosis of why it failed 
 - 2026-11-18 f-b137: langmem gradient-optimizer line moved here from reflect-only-on-fixable-failures (verifier b137, log 18781), unchanged
 - 2026-11-18 c: practice-on-self-made-tasks demoted to technique practice-on-self-made-tasks, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
 - 2026-11-18 c: reflect-only-on-fixable-failures demoted to technique reflect-only-on-fixable-failures, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-16 p: owner accepted proposal verbal-reflection-on-failure@b52; statement replaced

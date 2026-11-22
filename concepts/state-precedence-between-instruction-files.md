@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: memory-fit-for-use, type: overlaps, why: "both choose among stored guidance that disagrees; this covers instruction files loaded at once, with the winner fixed by a stated rank instead of by fitness for the query"}
 ---
-When several instruction files load into one context, state which wins on a conflict. Files concatenated with no stated precedence leave the agent to pick either rule arbitrarily.
+When instruction files, or an instruction file and the existing code, can conflict, state which wins. Files concatenated with no stated precedence leave the agent to pick either rule arbitrarily; against the code, it obeys the file.
 
 ## Implementations
 - notes/items/docs-claude-com-en-docs-claude-code-memory.md: instruction files from several levels are concatenated without resolving conflicts, and the docs say the agent may pick one arbitrarily; an audit command looks for contradictory instructions (vendor statement, unmeasured; the case to avoid)
@@ -66,3 +66,4 @@ When several instruction files load into one context, state which wins on a conf
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b161: refined with the SubmitQueue repo note; statement unchanged
 - 2026-11-18 f-b135: kenryu42__cc-safety-net line removed (verifier b135, log 18600): a code guard merging user and project policy files is not instruction files loaded into one context (precedent f-b121)
+- 2026-11-16 p: owner accepted proposal state-precedence-between-instruction-files@b52; statement replaced

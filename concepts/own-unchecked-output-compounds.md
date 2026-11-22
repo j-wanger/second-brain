@@ -11,7 +11,7 @@ relations:
   - {to: build-on-what-the-workspace-holds, type: supports, why: "explains why that idea limits reuse of the agent's own work to work already verified"}
   - {to: derive-from-raw-not-prior-summaries, type: overlaps, why: "shared: a model conditioning on its own earlier output compounds its errors; differs: that one covers summaries of records, this any earlier output such as code"}
 ---
-An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. The evidence so far is an attribution, not a tested cause.
+An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test.
 
 ## Implementations
 - notes/items/gh-commit-0-commit0.md: the baseline fills stubbed files in import-graph order, so each file is written against the agent's own earlier, untested files (the case to avoid)
@@ -42,3 +42,4 @@ An agent that conditions on its own earlier output before anything has checked i
 - 2026-11-17 b120: refined with the Commit0 repo study; statement unchanged
 - 2026-11-17 f-b120: verifier b120 (log 16746): commit0 repo line removed; the same import-order design is already the case-to-avoid line from notes/items/gh-commit-0-commit0.md; statement unchanged
 - 2026-11-17 f-b130: Implementations line from the Harbor repo study, moved from chain-tasks-on-own-output (verifier b130, log 17971); statement unchanged
+- 2026-11-16 p: owner accepted proposal own-unchecked-output-compounds@b52; statement replaced

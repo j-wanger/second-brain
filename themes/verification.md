@@ -1,6 +1,6 @@
 ---
 name: Verification
-status: proposed
+status: agreed
 ---
 Agree what done means before work starts, including whether the work should exist. Then let someone other than the maker judge it, measured by how often it passes wrong work, the costliest error. Judge by resulting state and records the agent cannot touch; bind each verdict to exactly what was checked and let it say unclear. Return named failures where advice applies, and judge on tests the loop never saw. Re-measure the checker whenever it changes.
 
@@ -89,3 +89,4 @@ Cheap to try and reverse, not to get wrong: how many checkers to merge [[reviewe
 - 2026-11-19 t2c: 9 fixes from the independent check
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
+- 2026-11-18 p: signed off in the Atlas

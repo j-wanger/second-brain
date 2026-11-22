@@ -1,12 +1,117 @@
 {
+ "answers-code-reads-go-through-typed-tools@f-b87": {
+  "after": "When code consumes an agent's short answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.",
+  "at": "2026-11-18T14:49:53.770Z",
+  "decision": "accepted"
+ },
+ "append-only-memory@f-b92": {
+  "after": "New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting can lose value even when fed perfect input, more on weaker models.",
+  "at": "2026-11-18T14:49:20.365Z",
+  "decision": "accepted"
+ },
+ "build-on-what-the-workspace-holds@f-b52": {
+  "after": "When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it copies precedent in files it edits, seldom from elsewhere.",
+  "at": "2026-11-18T14:49:34.546Z",
+  "decision": "accepted"
+ },
+ "drop-stale-before-exposure@f-b52": {
+  "after": "Agents do not reliably let a newer fact override an older one, even with both in view, and least when the change is only implied. Stale memory can do worse than none; retire it before exposure or state which wins.",
+  "at": "2026-11-18T14:49:42.918Z",
+  "decision": "accepted"
+ },
  "fixed-boundary-over-approvals@b25": {
   "after": "Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.",
   "at": "2026-11-17T00:16:56.579Z",
   "decision": "accepted"
  },
+ "hybrid-retrieval@b102": {
+  "after": "Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch.",
+  "at": "2026-11-18T14:49:25.510Z",
+  "decision": "accepted"
+ },
+ "label-first-unrecoverable-step@f-b82": {
+  "after": "Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.",
+  "at": "2026-11-18T14:49:46.662Z",
+  "decision": "accepted"
+ },
  "label-independent-of-compared-systems@b25": {
   "after": "Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.",
   "at": "2026-11-17T00:17:00.910Z",
+  "decision": "accepted"
+ },
+ "learn-the-context-policy@b53": {
+  "after": "Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let a capable model edit its context, or an outside controller choose what to load.",
+  "at": "2026-11-18T14:49:16.072Z",
+  "decision": "accepted"
+ },
+ "match-compute-to-difficulty@b112": {
+  "after": "The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty on unseen tasks and choose per task.",
+  "at": "2026-11-18T14:49:57.330Z",
+  "decision": "accepted"
+ },
+ "own-unchecked-output-compounds@b52": {
+  "after": "An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test.",
+  "at": "2026-11-18T14:49:49.902Z",
+  "decision": "accepted"
+ },
+ "promote-loosely-select-at-the-end@f-b56": {
+  "after": "Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference at the end or past a quality floor. Applied throughout, it rejects stepping stones.",
+  "at": "2026-11-18T14:49:39.440Z",
+  "decision": "accepted"
+ },
+ "reading-is-a-stage@f-b158": {
+  "after": "Retrieving the right item does not mean using it: irrelevant neighbours can mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow \"nothing relevant\") is a design choice of its own.",
+  "at": "2026-11-18T14:49:23.047Z",
+  "decision": "accepted"
+ },
+ "restraint-needs-a-missing-permission@b52": {
+  "after": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text moves restraint unevenly across models; hold it with a missing permission or a refusing tool.",
+  "at": "2026-11-18T14:44:28.849Z",
+  "decision": "accepted"
+ },
+ "restraint-needs-a-missing-permission@f-b98": {
+  "after": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text moves restraint unevenly across models; hold it with a missing permission or a refusing tool.",
+  "at": "2026-11-18T14:48:59.496Z",
+  "decision": "accepted"
+ },
+ "restraint-needs-a-missing-permission@f-fix-b47": {
+  "after": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text restraint gives way under pressure; hold it with a missing permission or a refusing tool.",
+  "at": "2026-11-18T14:44:32.260Z",
+  "decision": "accepted"
+ },
+ "share-full-traces-between-agents@b59": {
+  "after": "When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.",
+  "at": "2026-11-18T14:49:36.111Z",
+  "decision": "accepted"
+ },
+ "small-always-loaded-layer@b130": {
+  "after": "Across sessions, the always-loaded layer holds an index and pointers, plus only what is used routinely; the rest is fetched on request, which works only if the agent reliably fetches it.",
+  "at": "2026-11-18T14:49:07.487Z",
+  "decision": "accepted"
+ },
+ "small-gaps-need-intervals@f-fix-b123": {
+  "after": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell.",
+  "at": "2026-11-18T14:49:29.404Z",
+  "decision": "accepted"
+ },
+ "state-precedence-between-instruction-files@b52": {
+  "after": "When instruction files, or an instruction file and the existing code, can conflict, state which wins. Files concatenated with no stated precedence leave the agent to pick either rule arbitrarily; against the code, it obeys the file.",
+  "at": "2026-11-18T14:49:44.448Z",
+  "decision": "accepted"
+ },
+ "tool-output-states-its-limits@f-b102": {
+  "after": "Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers often repeat whatever scope or certainty the text claims, even when the tool computed correctly.",
+  "at": "2026-11-18T14:49:32.734Z",
+  "decision": "accepted"
+ },
+ "verbal-reflection-on-failure@b52": {
+  "after": "After a failed attempt, have the agent write a short diagnosis of why it failed and give that to the next attempt, if it beats the raw log alone. Learning happens in the prompt, not the weights.",
+  "at": "2026-11-18T14:49:37.893Z",
+  "decision": "accepted"
+ },
+ "write-provenance-gate@b126": {
+  "after": "Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), or label the rest on every read; keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.",
+  "at": "2026-11-18T14:36:32.137Z",
   "decision": "accepted"
  }
 }

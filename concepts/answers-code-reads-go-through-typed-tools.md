@@ -8,7 +8,7 @@ hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
 ---
-When code consumes an agent's answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.
+When code consumes an agent's short answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.
 
 ## Implementations
 - notes/items/claude-com-blog-seeing-like-an-agent.md: a markdown question format failed often; a dedicated question tool with structured fields worked (unmeasured)
@@ -153,3 +153,4 @@ When code consumes an agent's answer (a verdict, a question with options), take 
 - 2026-11-18 b156: provider-neutral-session-events (technique) attached and an Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 f-b136: langchain-ai__agent-inbox line removed (verifier b136, log 18737): the b72 note line already holds the same typed response contract
 - 2026-11-19 f-owner: lens recheck 2026-11-19 (exp-verifier-lenses-fresh, log 21267): child-told-final-message-is-return-value (technique) moved here from keep-loaded-context-small, scoped as the text route for schema-less children that the tintinweb line files as the case to avoid; statement unchanged
+- 2026-11-16 p: owner accepted proposal answers-code-reads-go-through-typed-tools@f-b87; statement replaced

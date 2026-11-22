@@ -2,7 +2,7 @@
 type: problem
 name: agent misuses its tools
 aliases: []
-status: proposed
+status: agreed
 ---
 An agent picks the wrong tool, passes malformed arguments, floods its context with tool output, or misreads what the output says.
 
@@ -22,3 +22,4 @@ An agent picks the wrong tool, passes malformed arguments, floods its context wi
 
 ## History
 - 2026-11-16 f-b49: accepted from hubs/proposed (verifier b49, hub proposal): picking the wrong tool or passing bad arguments is a failure no existing hub sentence covers (context-budget covers only flooding), and tool-interface-is-context and consolidate-tools-by-task sit under it; verifier's neutral wording drops 'shaped for programmers', the source's cause; tool-output-states-its-limits stays in missing-information; unsigned
+- 2026-11-16 p: signed off in the Atlas

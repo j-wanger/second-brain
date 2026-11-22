@@ -12,7 +12,7 @@ relations:
   - {to: keep-loaded-context-small, type: overlaps, why: "shared: text that hides its own incompleteness is taken as complete; differs: this one is a tool's returned text stating caps, that one a summary standing in for dropped context"}
   - {to: grade-by-world-evidence, type: supports, why: "a model verifier reading only the tool's words accepts what they claim; given the facts, it rejects the false answer"}
 ---
-Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers repeat whatever scope or certainty the text claims, even when the tool computed correctly.
+Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers often repeat whatever scope or certainty the text claims, even when the tool computed correctly.
 
 ## Implementations
 - notes/items/entire-com-blog-improving-agentic-search-in-coding-agents.md: a search tool truncates before summarizing, so its reported total never exceeds the cap (the case to avoid)
@@ -163,3 +163,4 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21514): sources/repos/vincentkoc__tokenjuice.md line removed: the authoritative footer is already this idea's case-to-avoid line from notes/items/gh-vincentkoc-tokenjuice.md; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21515): sources/repos/vincentkoc__tokenjuice.md line removed: installed guidance telling the agent to trust compacted output is not tool output, and the idea already records this repository's authoritative stance as the case to avoid; statement unchanged
+- 2026-11-16 p: owner accepted proposal tool-output-states-its-limits@f-b102; statement replaced

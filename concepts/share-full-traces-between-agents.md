@@ -10,7 +10,7 @@ relations:
   - {to: single-writer-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one passes the earlier decisions along, that one keeps a single writer"}
   - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one gives parallel writers a live view, this one passes earlier traces along in sequence"}
 ---
-When several agents work on one task, pass each one the full trace of earlier actions, not just a task message. Earlier turns and tool calls carry decisions a copied task leaves out.
+When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.
 
 ## Implementations
 - notes/items/cognition-ai-blog-dont-build-multi-agents.md: the post's first principle; copying the task into two subagents still left them making different unstated style choices (a toy example, unmeasured)
@@ -80,3 +80,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-18 b160: Implementations line from the pi-subagents repo study; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21269): sources/repos/tintinweb__pi-subagents.md line removed: the notes/items/gh-tintinweb-pi-subagents.md line already holds the inherited conversation dropping tool results; a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 c: handoff-keeps-words-loses-force demoted to finding handoff-keeps-words-loses-force, attached here (An observed failure ('words can survive while its force is lost') of a summarized handoff, which is the case share-full-traces-between-agents warns against by passing 'the full trace ... not just a task message'.)
+- 2026-11-16 p: owner accepted proposal share-full-traces-between-agents@b59; statement replaced

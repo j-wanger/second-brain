@@ -9,10 +9,11 @@ hubs:
 relations:
   - {to: cost-beside-accuracy, type: borrows_from, why: "cost is the second objective that makes the per-step rule and the final rule differ"}
 ---
-Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference only once, at the end. Applied every step, it rejects stepping stones.
+Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference at the end or past a quality floor. Applied throughout, it rejects stepping stones.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-02079.md: ParetoSaddler promotes a child on quality or cost by a bootstrap gate, keeps every promoted harness as a possible parent, and applies the owner's preference once over all of them; during search it only steers parent choice
 
 ## History
 - 2026-11-16 b19: created from ParetoSaddler as a child of search-from-an-archive; it adds the split between the per-step promotion rule and the final selection rule
+- 2026-11-16 p: owner accepted proposal promote-loosely-select-at-the-end@f-b56; statement replaced

@@ -1,6 +1,6 @@
 ---
 name: Context engineering
-status: proposed
+status: agreed
 ---
 Load little, keep it stable, fetch the rest. The always-loaded layer holds instructions, which file wins on a conflict, and pointers; facts the agent would otherwise guess are handed in; bulky material is reduced where it enters, never afterwards; tool text says what it left out. Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
 
@@ -82,3 +82,4 @@ Ranked by cost:
 - 2026-11-19 t2b: 11 fixes from the independent check
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
+- 2026-11-18 p: signed off in the Atlas

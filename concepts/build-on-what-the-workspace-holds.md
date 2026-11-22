@@ -11,7 +11,7 @@ relations:
   - {to: abstain-when-unsupported, type: contrasts, why: "that idea covers information never given; here the information is present and the agent guesses instead of using it"}
   - {to: separate-retrieval-from-use, type: supports, why: "a miss whose information sat in the workspace is a never-read failure, fixed by pointing the agent there"}
 ---
-When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it often guesses and constructs its own state instead.
+When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it copies precedent in files it edits, seldom from elsewhere.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36584.md: Req2Test-Bench: one prompt paragraph to set up every precondition through the project's fixtures, helpers and entry points; and the agent's own passing tests for smaller prerequisite requirements handed to a retry
@@ -58,3 +58,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-17 b97: refined with the TestEval repo study; statement unchanged
 - 2026-11-18 b149: refined with the pnpm repo study; statement unchanged
 - 2026-11-18 c: agents-fall-back-on-shared-defaults demoted to finding agents-fall-back-on-shared-defaults, attached here (An observation ('agents fall back on their own implementation defaults', shared across providers), not a rule; it supports 'tell it to build on' what the workspace holds, since without precedent the agent defaults.)
+- 2026-11-16 p: owner accepted proposal build-on-what-the-workspace-holds@f-b52; statement replaced

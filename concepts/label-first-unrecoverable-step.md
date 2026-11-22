@@ -9,7 +9,7 @@ hubs:
   - {hub: unattributed-results, role: primary}
 relations: []
 ---
-Applied to one failed run: label the earliest step the run never recovers from, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
+Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-02475.md: AgentRx names the first unrecoverable step and one of 9 categories per failed trajectory, on a 170-trajectory benchmark with human labels
@@ -41,3 +41,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-18 b141: step-then-category-failure-judge (technique) attached from the AgentRx repo study; statement unchanged
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b155: refined with the engineering-reliable-coding-agents repo study; compaction-fixture-one-event-four-gates (evidence+) attached; statement unchanged
+- 2026-11-16 p: owner accepted proposal label-first-unrecoverable-step@f-b82; statement replaced

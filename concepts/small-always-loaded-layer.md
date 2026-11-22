@@ -11,7 +11,7 @@ relations:
 status: dropped
 demoted_to: small-always-loaded-layer
 ---
-Across sessions, the always-loaded layer holds an index and pointers, not content; the rest is fetched on request, which works only if the agent reliably fetches it.
+Across sessions, the always-loaded layer holds an index and pointers, plus only what is used routinely; the rest is fetched on request, which works only if the agent reliably fetches it.
 
 ## Implementations
 - Article: always-loaded memory costs tokens each session; errors spread
@@ -282,3 +282,4 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
 - 2026-11-18 c: summary-hides-the-gap demoted to finding summary-hides-the-gap, attached here (It is a measured result ('in one study LLM summaries drew fewer re-reads... than dropping content', mechanism 'untested') supporting small-always-loaded-layer's 'index and pointers, not content'.)
 - 2026-11-18 c: unknown-gaps-need-always-loaded-pointers demoted to finding unknown-gaps-need-always-loaded-pointers, attached here ('The model does not know its knowledge is stale, so it often does not fetch the update' is a case of the parent's stated limit 'works only if the agent reliably fetches it'; point-from-the-always-loaded-layer is the parent's own remedy.)
 - 2026-11-18 c: demoted to technique small-always-loaded-layer on keep-loaded-context-small: owner accepted in chat 2026-11-18 (consolidation, governing-level test)
+- 2026-11-16 p: owner accepted proposal small-always-loaded-layer@b130; statement replaced

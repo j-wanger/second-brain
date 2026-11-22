@@ -11,7 +11,7 @@ relations:
   - {to: agent-writable-state-is-attack-surface, type: contrasts, why: an editable context is agent-writable state that steers later turns, so injected or self-written instructions can persist}
   - {to: raw-value-summary-key, type: supports, why: a fixed summary policy loses verbatim facts the model could have kept}
 ---
-Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let the model edit its own context, or an outside controller choose what to load.
+Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let a capable model edit its context, or an outside controller choose what to load.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2609-37725.md: context written to a file the model edits with shell tools; system prompt and task re-pinned as a protected prefix; policy learned by prompt evolution or RL
@@ -49,3 +49,4 @@ Every fixed context-management policy, such as compaction at a threshold or a fi
 - 2026-11-17 b125: refined with the Context Language Models repo study; seven evidence items attached (four techniques, three findings); statement unchanged
 - 2026-11-17 f-b125: verifier b125 (log 17322): Context Language Models repo line removed; the CLM paper line already records the editable context file with the pinned system prompt and task; statement unchanged
 - 2026-11-18 b135: refined with the opencode-context-engineering repo study; statement unchanged
+- 2026-11-16 p: owner accepted proposal learn-the-context-policy@b53; statement replaced

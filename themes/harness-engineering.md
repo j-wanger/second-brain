@@ -1,6 +1,6 @@
 ---
 name: Harness engineering
-status: proposed
+status: agreed
 ---
 Let code do every step it can, and take answers code reads through typed tools. Give a capable model a small, task-shaped tool set and do not script its investigation. Size compute and step caps from the task, not defaults. Split work only where it separates, with one writer per change. Supervise from outside the loop, never from silence. When work fails, retry only on a diagnosed cause, keep the run's state, and freeze what was accepted.
 
@@ -78,3 +78,4 @@ Ordered by expected value: the cost ranking above, weighed with where the projec
 - 2026-11-19 t2b: 8 fixes from the independent check
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
+- 2026-11-18 p: signed off in the Atlas

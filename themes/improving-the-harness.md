@@ -1,6 +1,6 @@
 ---
 name: Improving the harness
-status: proposed
+status: agreed
 ---
 Fix a recurring failure once, at the shared point every case passes through, and prefer reversible scaffold edits to weight edits. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
 
@@ -83,3 +83,4 @@ Fix a recurring failure once, at the shared point every case passes through, and
 - 2026-11-19 t2b: 4 fixes from the independent check
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
+- 2026-11-18 p: signed off in the Atlas

@@ -11,7 +11,7 @@ relations:
   - {to: capture-now-organize-later, type: supports, why: cheap capture is append-only; organizing comes later}
   - {to: deterministic-baseline-first, type: supports, why: "dedup is done by code, not a model (via deterministic-memory-validator)"}
 ---
-New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting loses value even when fed perfect input.
+New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting can lose value even when fed perfect input, more on weaker models.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-19413.md: Mem0 current code extracts add-only memories linked by ID; Mem0g marks clashing graph edges invalid instead of deleting
@@ -82,3 +82,4 @@ New facts are added and linked to related old ones; old entries are marked inval
 - 2026-11-18 b148: Implementations line from the TDAD repo study; statement unchanged
 - 2026-11-18 b158: Dynamic Cheatsheet whole-rewrite line added; statement unchanged
 - 2026-11-18 f-b137: langchain-ai__langmem memory-manager line removed (verifier b137, log 18777): the same memory manager is already the case to avoid from the langmem note
+- 2026-11-16 p: owner accepted proposal append-only-memory@f-b92; statement replaced

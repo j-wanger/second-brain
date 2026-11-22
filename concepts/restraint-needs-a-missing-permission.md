@@ -11,7 +11,7 @@ relations:
   - {to: enforce-advice-at-action-points, type: bounds, why: "a check that sends work back lifts add-a-step rules but barely moves restraint"}
   - {to: guard-the-boundary-out-of-reach, type: supports, why: "restraint holds only where the agent cannot take the act"}
 ---
-Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text barely moves restraint; hold it with a missing permission or a refusing tool.
+Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text moves restraint unevenly across models; hold it with a missing permission or a refusing tool.
 
 ## Implementations
 - notes/items/engineering-atspotify-com-2025-12-feedback-loops-background-coding-agents-part-3.md: an unattended migration agent gets one job and few tools: verify, a git tool that cannot push, and allowlisted shell; pushing stays outside the agent (unmeasured)
@@ -145,3 +145,4 @@ Most agents follow rules that add a step (verify, disclose) far more readily tha
 - 2026-11-18 b155: prompt-tool-rule-ignored-block-held (evidence+) attached from the codeprobe repo study; statement unchanged
 - 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
 - 2026-11-18 f-fix-b135: javierbrea__eslint-plugin-boundaries line restored whole (verifier fix-b135, log 19037): the f-b133 move had dropped that each coverage ignore needs a written justification
+- 2026-11-16 p: owner accepted proposal restraint-needs-a-missing-permission@b52; statement replaced

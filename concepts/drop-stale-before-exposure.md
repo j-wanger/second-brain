@@ -10,7 +10,7 @@ relations:
   - {to: append-only-memory, type: contrasts, why: "an add-only store keeps stale facts, so they must be filtered at read time"}
   - {to: keep-loaded-context-small, type: supports, why: conflict failures grow with length (via long-context-degrades)}
 ---
-Agents do not reliably let a newer fact override an older one, even with both in view, and least when the change is only implied. Stale memory can do worse than none; retire it before exposure.
+Agents do not reliably let a newer fact override an older one, even with both in view, and least when the change is only implied. Stale memory can do worse than none; retire it before exposure or state which wins.
 
 ## Implementations
 
@@ -71,3 +71,4 @@ Agents do not reliably let a newer fact override an older one, even with both in
 - 2026-11-17 b125: find-superseded-memory-by-old-preference (technique) attached from the PAHF repo study; statement unchanged
 - 2026-11-17 b132: memory-systems-missed-implicit-staleness (evidence+) attached from the STALE repository; statement unchanged
 - 2026-11-18 b138: Implementations line from the letta repo study; statement unchanged
+- 2026-11-16 p: owner accepted proposal drop-stale-before-exposure@f-b52; statement replaced

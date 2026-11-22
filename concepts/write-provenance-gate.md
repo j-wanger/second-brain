@@ -14,7 +14,7 @@ relations:
   - {to: content-keeps-its-trust-tier, type: overlaps, why: "shared: content is handled by where it came from; differs: this gates memory writes and retrieval, that one places content in prompt channels by tier"}
   - {to: record-actor-of-every-action, type: overlaps, why: "shared: each change carries where it came from; differs: there the actor kind of every action on shared state is recorded before any policy reads it"}
 ---
-Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
+Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), or label the rest on every read; keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-04329.md: MPBench proposes scoped write policies, provenance on every write, source-aware retrieval and compaction filters that split trusted from untrusted text
@@ -80,3 +80,4 @@ Record where each memory entry came from. Accept writes only from trusted source
 - 2026-11-18 f-fix-b143: mem0 case-to-avoid line corrected: the exclusions are vague characterizations and acknowledgments, so 'only' was unsupported (verifier fix-b143, log 19694); statement unchanged
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-code-workflow-kit repo study; statement unchanged
+- 2026-11-16 p: owner accepted proposal write-provenance-gate@b126; statement replaced

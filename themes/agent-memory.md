@@ -1,6 +1,6 @@
 ---
 name: Agent memory
-status: proposed
+status: agreed
 ---
 Build memory only where it beats sending the raw history to the same reader. Treat every note as a bet: write few, only what the record cannot show, only from trusted sources. Raw records stay the authority; summaries serve as keys. Change the store by appending and marking entries invalid. Retire stale facts before an agent sees them, and propagate the change. Guard provenance, invalidation and cleanup hardest; retrieval tuning is cheap.
 
@@ -84,3 +84,4 @@ Ranked by cost:
 - 2026-11-19 t2b: 7 fixes from the independent check
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
+- 2026-11-18 p: signed off in the Atlas
