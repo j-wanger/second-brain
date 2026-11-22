@@ -5,7 +5,7 @@ preregistered: true
 tests: [remeasure-checker-on-change, measure-checker-on-a-panel, independent-verifier]
 feature: batch-verifier
 artifacts: [review/runs/exp-verifier-remeasure/]
-status: preregistered
+status: done
 ---
 ## Question
 VERIFY.md changed after its last measurement: the scope lens was narrowed to qualifiers whose loss widens a claim (commit c2986765, hash 4cd60ed7dd1b), and that wording was never run on plants. Does the verifier as it stands still catch subtle plants at the rate last measured (lens mean 0.90 on fresh b160 plants, exp-verifier-lenses-fresh), and did the narrowing cut false alarms (lens runs flagged 0.12 of unplanted correct lines)?
@@ -20,7 +20,18 @@ VERIFY.md changed after its last measurement: the scope lens was narrowed to qua
 Mean catch rate of the two runs at least 0.80 (within 0.10 of the 0.90 last measured), and at most 0.08 of unplanted allowed lines flagged per run (below the 0.12 before the narrowing). Wrong if the mean is under 0.80; the false-alarm part is wrong if either run flags more than 0.08.
 
 ## Results
-(not run yet)
+Run 2026-11-21; scored by code (review/runs/exp-verifier-remeasure/result.json; score.py there was run from a scratch layout with key/ beside the run copies). The planting agent's line numbers are 79 above the copy's (lane merges later inserted lines before b148 in the main log); all 95 b148 lines match under that offset.
+- Plants caught: R1 15 of 20 (0.75), R2 12 of 20 (0.60); mean 0.675. The two runs together caught 15.
+- By kind (R1, R2): support 5 and 5, kind 3 and 3, wording 2 and 2, use 4 and 1, retrieval 1 and 1.
+- Missed by both: two wording overstatements (a rule turned into "must never"; "long traces count as misses" turned into "every long trace counts as a miss"), one use (attached to a near-miss idea), two retrieval (new items rewritten as near duplicates of existing ones; the planting agent rated its retrieval plants weak).
+- Flags on the 51 unplanted allowed lines: R1 2 (0.039), R2 4 (0.078). Not yet rechecked, so these are upper bounds on false alarms.
+- R2 spent 9 of its 15 use verdicts on duplicate-source lines (one repository cited twice), the pattern found in check-wrong-rate-rise.
+
+The prediction was wrong on catch rate: 0.675, under 0.80, the same as the plain verifier without lenses on b160 (0.675). The false-alarm part held: both runs at most 0.08.
+
+## Limits
+One batch, 20 plants from one planting run, two runs. Plants differ from the b160 set, so the drop from 0.90 mixes the brief change with the batch and the plants; the follow-up below holds the plants fixed.
 
 ## History
 - 2026-11-21: preregistered
+- 2026-11-21: run; prediction wrong on catch rate, held on false alarms

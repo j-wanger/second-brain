@@ -1,0 +1,266 @@
+diff --git a/concepts/cheapen-mechanics-not-judgment.md b/concepts/cheapen-mechanics-not-judgment.md
+index 6c021e60..21a319a8 100644
+--- a/concepts/cheapen-mechanics-not-judgment.md
++++ b/concepts/cheapen-mechanics-not-judgment.md
+@@ -12,7 +12,7 @@ Applied to cutting cost: move to a cheaper model only mechanical decisions, thos
+ 
+ ## Implementations
+ - sources/repos/obra__superpowers.md: a cost-cutting design requires every rung to list which decisions it moves to a cheaper model and show each is mechanical; rungs were pre-registered to die on quality regression
+-- sources/repos/parcadei__Continuous-Claude-v3.md: rules forbid the cheapest model for exploration that looks quick, since research needs cross-file tracing and a cheap model that misses connections wastes more time than it saves (unmeasured)
++- sources/repos/parcadei__Continuous-Claude-v3.md: rules show the cheapest model must never be used for exploration that looks quick, since research needs cross-file tracing and a cheap model that misses connections wastes more time than it saves (unmeasured)
+ 
+ ## History
+ - 2026-11-18 b145: created from the superpowers repo study; child of small-model-for-narrow-helpers, adding the condition that decides which roles may move down
+diff --git a/concepts/check-the-scoring-instrument.md b/concepts/check-the-scoring-instrument.md
+index cf9296b8..4536b7b6 100644
+--- a/concepts/check-the-scoring-instrument.md
++++ b/concepts/check-the-scoring-instrument.md
+@@ -62,7 +62,7 @@ The code that grades, logs, replays and costs a run can fail silently yet print
+ - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: the judge prompt and the definitions file number two verification failure codes the opposite way, so per-code judge counts do not line up with the definitions (the case to avoid)
+ - sources/repos/open-compass__AgentCompass.md: adding a benchmark requires an alignment run against the official result, and a smoke-test pass must not be taken as score parity (unmeasured)
+ - sources/repos/logic-star-ai__swt-bench.md: before grading an agent's patch, its top-level files (stale reproduction scripts) and its setup.py, pyproject.toml and requirements.txt edits are discarded, since they conflict with repeated evaluation (unmeasured)
+-- sources/repos/patronus-ai__trail-benchmark.md: TRAIL's judge run records a trace that overflows the context window as an empty output rather than chunking it, so long traces count as misses (the case to avoid, read in code)
++- sources/repos/patronus-ai__trail-benchmark.md: TRAIL's judge run records a trace that overflows the context window as an empty output rather than chunking it, so every long trace counts as a miss (the case to avoid, read in code)
+ 
+ ## History
+ - 2026-11-16 b4: created from Silent Instrument Errors Reorder Agent Leaderboards; partial overlap with grader-surfaces-uncertainty
+diff --git a/concepts/quote-bound-judgment.md b/concepts/quote-bound-judgment.md
+index b2c7d987..59db3ea4 100644
+--- a/concepts/quote-bound-judgment.md
++++ b/concepts/quote-bound-judgment.md
+@@ -33,7 +33,7 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or
+ - sources/repos/langchain-ai__open-swe.md: incident reports keep only claims whose evidence IDs match evidence collected this turn, record a gap for dropped ones, and mark a report with no supported headline inconclusive (unmeasured)
+ - sources/repos/obra__superpowers.md: session-diagnosis analysts each return a fixed finding shape, and the dispatcher discards any finding without a path:line citation (unmeasured)
+ - sources/repos/open-compass__AgentCompass.md: trajectory annotations must quote exact substrings of each turn's thought; code repairs whitespace or typography drift to an exact span or drops the quote (unmeasured)
+-- sources/repos/parcadei__Continuous-Claude-v3.md: a premortem skill lists risks by pattern first, then flags one only after reading the surrounding code and naming which mitigation was looked for and not found (unmeasured)
++- sources/repos/parcadei__Continuous-Claude-v3.md: a premortem skill lists risks by pattern first, then flags one only after reading the surrounding code and naming which mitigation was looked for and not found, which removes false alarms (unmeasured)
+ - sources/repos/perplexityai__SPACE.md: a blind pairwise review prompt asks for path:line for claims and tells the judge not to reward size or thoroughness, since a smaller change can be better (unmeasured)
+ 
+ ## History
+diff --git a/concepts/refine-to-green-overfits.md b/concepts/refine-to-green-overfits.md
+index 5630012a..fdc62ffb 100644
+--- a/concepts/refine-to-green-overfits.md
++++ b/concepts/refine-to-green-overfits.md
+@@ -29,7 +29,7 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
+ - sources/repos/PromtEngineer__context-rot-lab.md: the grader copies hidden tests into the workspace only after the run, so an agent passing every visible test can still be caught shipping the bug (unmeasured)
+ - sources/repos/VectorSpaceLab__AgentSWE.md: the AgentSWE repo's builder prompt says not to optimize only against the two dev cases; strategy B has the builder build and judge a private synthetic suite (unmeasured in the repo)
+ - sources/repos/ace-agent__ace.md: on a wrong answer ACE runs up to 3 reflect-and-regenerate rounds against the ground truth, stopping at the first correct answer (the case to avoid, unmeasured)
+-- sources/repos/osf__tgen-e3jy6.md: TGen shows the generator tests as a specification check and tells it not to write code to satisfy them, to curb test overfitting (unmeasured)
++- sources/repos/osf__tgen-e3jy6.md: TGen shows the generator tests as a specification check and tells it not to write code to satisfy them, which prevents test overfitting (unmeasured)
+ - sources/repos/perplexityai__SPACE.md: backtesting a review skill records expected findings apart from reviewer output and labels examples used to revise the skill as regression cases, not evidence on unseen changes (unmeasured)
+ 
+ ## History
+diff --git a/evidence/abstract-state-summary-as-context.md b/evidence/abstract-state-summary-as-context.md
+index bb355ebd..46cefedc 100644
+--- a/evidence/abstract-state-summary-as-context.md
++++ b/evidence/abstract-state-summary-as-context.md
+@@ -2,7 +2,7 @@
+ name: Carry a short abstract summary of each state, not its raw page
+ kind: technique
+ attached_to:
+-  - {to: keep-loaded-context-small, as: technique}
++  - {to: represent-prompt-data-for-the-model, as: technique}
+ ---
+ Compress each observed page state into a 1-2 sentence abstract purpose, built from a screenshot plus the previous state's summary and action, and give later model calls that summary instead of the raw DOM.
+ 
+diff --git a/evidence/checker-after-each-write-with-hints.md b/evidence/checker-after-each-write-with-hints.md
+index bbf4b6b9..8c9f7e3c 100644
+--- a/evidence/checker-after-each-write-with-hints.md
++++ b/evidence/checker-after-each-write-with-hints.md
+@@ -4,7 +4,7 @@ kind: technique
+ attached_to:
+   - {to: enforce-advice-at-action-points, as: technique}
+ ---
+-After the agent writes a proof file, a hook runs the compiler, asks a small local prover model for hints, and feeds the errors plus hints back to the agent, keeping them for the stop hook.
++After the agent writes a proof file, a hook runs the compiler, asks a small local prover model for hints, and feeds errors plus hints back once, keeping only that file's errors for the stop hook.
+ 
+ ## Sources
+ - sources/repos/parcadei__Continuous-Claude-v3.md: compiler-in-the-loop.ts (unmeasured)
+diff --git a/evidence/code-context-tool-cut-read-tokens.md b/evidence/code-context-tool-cut-read-tokens.md
+index e132e87f..d169f66e 100644
+--- a/evidence/code-context-tool-cut-read-tokens.md
++++ b/evidence/code-context-tool-cut-read-tokens.md
+@@ -4,7 +4,7 @@ kind: finding
+ attached_to:
+   - {to: keep-loaded-context-small, as: evidence+}
+ ---
+-On one 26-file project, structured code context (syntax tree, call graph) instead of whole-file reads cut tokens from 187,760 to 21,580 (89%) over four scenarios: 22% for one file, 99% for a function plus callees.
++Structured code context (syntax tree, call graph) instead of whole-file reads cut tokens from 187,760 to 21,580 (89%) over four scenarios: 22% for one file, 99% for a function plus callees.
+ 
+ ## Sources
+ - sources/repos/parcadei__Continuous-Claude-v3.md: docs/TLDR.md; the baseline is whole-file reads, not grep plus partial reads; tokens only, no task success; other docs claim 95% or 85%
+diff --git a/evidence/compiled-agent-changes-still-blocked.md b/evidence/compiled-agent-changes-still-blocked.md
+index 8f95c2a7..6294f2e2 100644
+--- a/evidence/compiled-agent-changes-still-blocked.md
++++ b/evidence/compiled-agent-changes-still-blocked.md
+@@ -4,7 +4,7 @@ kind: finding
+ attached_to:
+   - {to: check-the-scoring-instrument, as: evidence+}
+ ---
+-In calibration runs, three of five agent changes that compiled and consolidated correctly still had defects a reviewer would block; one reviewer claimed a compile error the build refuted; three build failures were cache artifacts.
++In calibration runs, four of five agent changes that compiled and consolidated correctly still had defects a reviewer would block; one reviewer claimed a compile error the build refuted; three build failures were cache artifacts.
+ 
+ ## Sources
+ - sources/repos/perplexityai__SPACE.md: references/method.md; calibration runs only; the authors' rule is to attribute every failure before it enters a rate
+diff --git a/evidence/count-calls-per-tool-to-flag-loops.md b/evidence/count-calls-per-tool-to-flag-loops.md
+index 1f7eb388..ac455b67 100644
+--- a/evidence/count-calls-per-tool-to-flag-loops.md
++++ b/evidence/count-calls-per-tool-to-flag-loops.md
+@@ -1,8 +1,8 @@
+ ---
+ name: Count calls per tool per session to flag loops
+-kind: technique
++kind: finding
+ attached_to:
+-  - {to: deterministic-baseline-first, as: technique}
++  - {to: deterministic-baseline-first, as: evidence+}
+ ---
+ Scan recent traces, count calls per tool per session, and flag tool-session pairs with more than 5 calls (top 15) as potential loops, with no model call.
+ 
+diff --git a/evidence/default-context-window-starved-agent.md b/evidence/default-context-window-starved-agent.md
+index aa1d53f1..7d113a55 100644
+--- a/evidence/default-context-window-starved-agent.md
++++ b/evidence/default-context-window-starved-agent.md
+@@ -4,7 +4,7 @@ kind: finding
+ attached_to:
+   - {to: check-the-scoring-instrument, as: evidence+}
+ ---
+-A local model server's default context of about 2048 tokens was nearly filled by the system prompt and task; setting it to 32768, with two other fixes, raised resolution from 0/10 to 3/10 and generation from 30% to 70%.
++A local model server's default context of about 2048 tokens was nearly filled by the system prompt and task; setting it to 32768 raised resolution from 0/10 to 3/10 and generation from 30% to 70%.
+ 
+ ## Sources
+ - sources/repos/pepealonso95__TDAD.md: EXPERIMENTS.md; 10 astropy instances, single run; the context fix came with temperature 0 and a finish-signal fix, so effects are mixed
+diff --git a/evidence/edit-time-skeleton-and-diagnostics.md b/evidence/edit-time-skeleton-and-diagnostics.md
+index 8b66c958..ed09c515 100644
+--- a/evidence/edit-time-skeleton-and-diagnostics.md
++++ b/evidence/edit-time-skeleton-and-diagnostics.md
+@@ -2,7 +2,7 @@
+ name: Inject the file skeleton before an edit and errors after it
+ kind: technique
+ attached_to:
+-  - {to: enforce-advice-at-action-points, as: technique}
++  - {to: keep-loaded-context-small, as: technique}
+ ---
+ Before an edit, inject the file's skeleton (at most 8 imports, 10 classes, 12 functions); after it, inject type and lint errors, at most 5 plus a count of the rest, and say nothing when clean.
+ 
+diff --git a/evidence/headless-allow-rule-not-honoured.md b/evidence/headless-allow-rule-not-honoured.md
+index dd9b0945..f22923e5 100644
+--- a/evidence/headless-allow-rule-not-honoured.md
++++ b/evidence/headless-allow-rule-not-honoured.md
+@@ -4,7 +4,7 @@ kind: finding
+ attached_to:
+   - {to: check-a-setting-by-its-effect, as: evidence+}
+ ---
+-With a coding-agent CLI in headless mode and prompts disabled, a settings allow rule for Write was not honoured; the harness had to use edit-accepting mode plus explicit deny rules on other directories.
++A coding-agent CLI did not honour a settings allow rule for Write; the harness had to use edit-accepting mode plus explicit deny rules on other directories.
+ 
+ ## Sources
+ - sources/repos/perplexityai__SPACE.md: references/harness.md, listed among things that cost a run in calibration; CLI version not stated
+diff --git a/evidence/learning-in-worked-failed-slots.md b/evidence/learning-in-worked-failed-slots.md
+index 198bcf9e..959476b3 100644
+--- a/evidence/learning-in-worked-failed-slots.md
++++ b/evidence/learning-in-worked-failed-slots.md
+@@ -2,7 +2,7 @@
+ name: Store each learning in typed slots
+ kind: technique
+ attached_to:
+-  - {to: memory-index-retrieve-read, as: technique}
++  - {to: memory-timing-schedule, as: technique}
+ ---
+ Store each learning with typed slots beside its text, what worked, what failed, decisions and reusable patterns, so recall can tell pitfalls from successes.
+ 
+diff --git a/evidence/plan-requirement-status-judge.md b/evidence/plan-requirement-status-judge.md
+index 8702c8ac..dead70c5 100644
+--- a/evidence/plan-requirement-status-judge.md
++++ b/evidence/plan-requirement-status-judge.md
+@@ -4,7 +4,7 @@ kind: technique
+ attached_to:
+   - {to: score-each-demand, as: technique}
+ ---
+-A model judge lists each plan requirement, marks it done, partial, missing or diverged with file:line evidence from the diff, lists diff items absent from the plan as scope creep, and fails on any P0 gap.
++A model judge compares the diff to the plan, sorts each gap as missing, partial, diverged or unrequested with file:line evidence, and fails on any P0 gap.
+ 
+ ## Sources
+ - sources/repos/parcadei__Continuous-Claude-v3.md: braintrust_analyze.py (unmeasured)
+diff --git a/evidence/prompt-hook-recall-previews.md b/evidence/prompt-hook-recall-previews.md
+index 9a8495d7..f1c2a374 100644
+--- a/evidence/prompt-hook-recall-previews.md
++++ b/evidence/prompt-hook-recall-previews.md
+@@ -2,7 +2,7 @@
+ name: Recall stored learnings on every prompt as short previews
+ kind: technique
+ attached_to:
+-  - {to: memory-timing-schedule, as: technique}
++  - {to: memory-index-retrieve-read, as: technique}
+ ---
+ On each user prompt a hook strips meta-phrases to get the intent, searches stored learnings for the top 3 within a 5 s timeout, and injects 120-character previews.
+ 
+diff --git a/evidence/prompted-tdd-rarely-wrote-tests.md b/evidence/prompted-tdd-rarely-wrote-tests.md
+index 418c2bb5..cef4ddbd 100644
+--- a/evidence/prompted-tdd-rarely-wrote-tests.md
++++ b/evidence/prompted-tdd-rarely-wrote-tests.md
+@@ -1,8 +1,8 @@
+ ---
+ name: Asking for tests first rarely produced tests; harness enforcement did
+-kind: finding
++kind: technique
+ attached_to:
+-  - {to: enforce-advice-at-action-points, as: evidence+}
++  - {to: enforce-advice-at-action-points, as: technique}
+ ---
+ Prompting a model to write tests first put tests in 2 of 64 patches (3.1%); when the harness enforced the test step with graph-selected tests, all 95 non-empty patches had tests and generation rose to 95%.
+ 
+diff --git a/evidence/reads-before-edit-by-repository.md b/evidence/reads-before-edit-by-repository.md
+index 23ce9dae..e2e1be83 100644
+--- a/evidence/reads-before-edit-by-repository.md
++++ b/evidence/reads-before-edit-by-repository.md
+@@ -4,7 +4,7 @@ kind: finding
+ attached_to:
+   - {to: code-structure-sets-agent-cost, as: evidence+}
+ ---
+-Over ten scenarios per repository and two runs, a control repository needed 9.5 median reads before the first edit at 1.05x excess reads; a sandbox platform needed 36-41, met 5 of 10, at 1.4x reads and 2.8x dollars.
++Over ten scenarios per repository and two runs, a control repository needed 9.5 median reads before the first edit at 1.05x excess reads; a sandbox platform needed 36-41, met 5 of 10, at 1.4x reads and 3.8x dollars.
+ 
+ ## Sources
+ - sources/repos/perplexityai__SPACE.md: references/method.md reference values; reads varied by up to 2x between runs of one scenario
+diff --git a/evidence/reject-suspicious-patch-shapes.md b/evidence/reject-suspicious-patch-shapes.md
+index 63cc31a9..ce26b9e3 100644
+--- a/evidence/reject-suspicious-patch-shapes.md
++++ b/evidence/reject-suspicious-patch-shapes.md
+@@ -4,7 +4,7 @@ kind: technique
+ attached_to:
+   - {to: deterministic-baseline-first, as: technique}
+ ---
+-Before submission, code rejects a patch that is empty, touches more than 3 files, deletes over 50 lines and over 5 times its additions, only changes comments, repeats a line 4 or more times, or holds placeholder markers.
++Before scoring, code drops a patch that is empty, touches over 3 files, deletes over 50 lines and 5 times its additions, only changes comments, repeats a line 4+ times, or holds placeholders, so broken patches skip evaluation.
+ 
+ ## Sources
+ - sources/repos/pepealonso95__TDAD.md: qwen_mini_interface.py; its measured effect is in patch-gate-cut-regressions-by-empty-patches
+diff --git a/evidence/score-impacted-tests-by-link-type.md b/evidence/score-impacted-tests-by-link-type.md
+index 861d605e..ba5d50ed 100644
+--- a/evidence/score-impacted-tests-by-link-type.md
++++ b/evidence/score-impacted-tests-by-link-type.md
+@@ -2,7 +2,7 @@
+ name: Score impacted tests by link type and select in confidence tiers
+ kind: technique
+ attached_to:
+-  - {to: self-correction-needs-external-signal, as: technique}
++  - {to: deterministic-baseline-first, as: technique}
+ ---
+ Score each test linked to a change by link type (direct 0.95, coverage 0.8, transitive 0.7, imports 0.5) blended with link confidence, then select tests in tiers (0.8 and above, 0.5-0.8, below 0.5) up to a cap.
+ 
+diff --git a/evidence/status-notice-spent-no-op-repairs.md b/evidence/status-notice-spent-no-op-repairs.md
+index 1d24d37c..8212aa5c 100644
+--- a/evidence/status-notice-spent-no-op-repairs.md
++++ b/evidence/status-notice-spent-no-op-repairs.md
+@@ -1,8 +1,8 @@
+ ---
+ name: A bot status notice read as feedback spent repair passes
+-kind: finding
++kind: technique
+ attached_to:
+-  - {to: retry-only-on-the-cause, as: evidence+}
++  - {to: retry-only-on-the-cause, as: technique}
+ ---
+ In one live issue-to-PR run, a changed bot status notice was taken as new feedback and set off repair passes that changed no code; after filtering such notices, a replay of the captured comments gave one assessment instead of two.
+ 
