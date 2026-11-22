@@ -1,0 +1,156 @@
+diff --git a/concepts/abstain-when-unsupported.md b/concepts/abstain-when-unsupported.md
+index 06469dff..ef084f7d 100644
+--- a/concepts/abstain-when-unsupported.md
++++ b/concepts/abstain-when-unsupported.md
+@@ -35,7 +35,7 @@ When needed information was never given or a premise is false, the agent should
+ - sources/repos/jsdom__jsdom.md: jsdom's AGENTS.md forbids inventing test results or citations, and says to stop and ask the human when the environment prevents required tests or no test can be made to fail (unmeasured)
+ - sources/repos/multi-agent-systems-failure-taxonomy__MAST.md: a MAST example: a proxy agent kept repeating instructions to an assistant that lacked information, where it should have supplied it or said it did not have it and ended the interaction (the case to avoid)
+ - sources/repos/prmbiy__specguard.md: the repo README frames the tool as catching a broken objective before an agent or training run learns to cheat on it, since agents rarely report a test-description conflict (unmeasured here, cited)
+-- sources/repos/saphan-ai__proven.md: an evidence-first code reviewer leaves out real bugs it cannot prove during review rather than guess at them, trading recall for precision (unmeasured)
++- sources/repos/saphan-ai__proven.md: an evidence-first code reviewer leaves out real bugs it cannot prove during review rather than guess at them, guaranteeing precision at the cost of recall (unmeasured)
+ 
+ ## History
+ - 2026-11-15 b1: created from LongMemEval
+diff --git a/concepts/deterministic-baseline-first.md b/concepts/deterministic-baseline-first.md
+index 95a049cc..b655852a 100644
+--- a/concepts/deterministic-baseline-first.md
++++ b/concepts/deterministic-baseline-first.md
+@@ -90,7 +90,7 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
+ - sources/repos/parcadei__Continuous-Claude-v3.md: a skill forbids sleep-and-check polling of background agents, relying on pushed completion notices and reading output files only when needed, since polling burns tokens (unmeasured)
+ - sources/repos/peteromallet__desloppify.md: LLM review carries 75% of the quality score and mechanical detectors 25%, on the stated view that quality lives in design judgment (the case to avoid, unmeasured)
+ - sources/repos/qodo-ai__qodo-cover.md: unit_test_validator.py keeps a generated test only if its run exits 0 and coverage strictly rises, writing the original test file back otherwise
+-- sources/repos/scanaislop__aislop.md: a code-quality scanner keeps any model out of its runtime path (same code in, same score out) and labels human or model review apart from scanner output (unmeasured)
++- sources/repos/scanaislop__aislop.md: a code-quality scanner keeps any model out of the tool (same code in, same score out) and labels human or model review apart from scanner output (unmeasured)
+ 
+ ## History
+ - 2026-11-15 b1: created from AWM, partial overlap with deterministic-memory-validator
+diff --git a/concepts/preregister-runs-keep-failures.md b/concepts/preregister-runs-keep-failures.md
+index f673efd7..59dd04f3 100644
+--- a/concepts/preregister-runs-keep-failures.md
++++ b/concepts/preregister-runs-keep-failures.md
+@@ -52,7 +52,7 @@ Write down every run before it starts and keep each outcome, including skips, ti
+ - sources/repos/iroiro147__dreambench-swe.md: traps are frozen before results, no trap may be authored after seeing performance, and a strong baseline passing counts as an outcome, not a defect to tune away (unmeasured)
+ - sources/repos/kenneth-ge__opencode-context-engineering.md: the tool-use eval retries infrastructure failures (exit code 2, API error text, exit under 5 s), but its rerun script also replaces model 'fail' rows with fresh runs and recomputes totals (the case to avoid)
+ - sources/repos/narumiruna__pi-extensions.md: schema-valid output can still break a required-refusal oracle, so register the allowed outputs per case before running and never add allowed results after seeing responses (unmeasured)
+-- sources/repos/sarkar-dipankar__grite-corpus.md: detector definitions are declared pre-registered before measurement, yet the code implements only half of them and one rule differs from its documented definition (the case to avoid; unmeasured)
++- sources/repos/sarkar-dipankar__grite-corpus.md: detector definitions are declared pre-registered before measurement, ruling out p-hacking, yet the code implements only half of them and one rule differs from its documented definition (the case to avoid; unmeasured)
+ - sources/repos/scaleapi__SWE-bench_Pro-os.md: v1 grading scores a missing output file or an evaluation exception as unresolved, so infrastructure failures stay in the denominator (unmeasured)
+ 
+ ## History
+diff --git a/concepts/record-harness-version.md b/concepts/record-harness-version.md
+index b256eb45..c7311c88 100644
+--- a/concepts/record-harness-version.md
++++ b/concepts/record-harness-version.md
+@@ -59,7 +59,7 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
+ - sources/repos/gastownhall__beads.md: each agent commit records runtime, model and reasoning effort in a signature, with unknown-model rather than a guessed name (unmeasured)
+ - sources/repos/microsoft__Loopsbench.md: its 'Claude Code' agent is a minimal SDK loop with 4 tools and a 3-sentence prompt while Codex runs as its real CLI, so cross-agent scores mix model and scaffold (the case to avoid, unmeasured)
+ - sources/repos/microsoft__SkillOpt.md: every model-facing prompt sits in one registry so each role's instructions can be shown, but an override file re-read on change applies mid-cycle, so one run can mix prompt versions (unmeasured)
+-- sources/repos/scaleapi__SWE-Atlas.md: pins each agent's version per run, since the runner installs the latest release in the sandbox unless a version is passed (unmeasured)
++- sources/repos/scaleapi__SWE-Atlas.md: pins each agent's version per run, eliminating scaffold drift, since the runner installs the latest release in the sandbox unless a version is passed (unmeasured)
+ - sources/repos/scaleapi__SWE-bench_Pro-os.md: reports which run budget each result used (a $2 cost limit for paper runs, 250 turns and no cost limit for the leaderboard, 50 minutes per task in V2) (unmeasured)
+ 
+ ## History
+diff --git a/concepts/small-always-loaded-layer.md b/concepts/small-always-loaded-layer.md
+index 769c22ed..7f68627b 100644
+--- a/concepts/small-always-loaded-layer.md
++++ b/concepts/small-always-loaded-layer.md
+@@ -107,7 +107,7 @@ Across sessions, the always-loaded layer holds an index and pointers, not conten
+ - sources/repos/oraios__serena.md: agent memory is plain Markdown files: only the name list is given up front, a core entry links to focused memories, and there is no search index or harness injection (unmeasured)
+ - sources/repos/python__cpython.md: CPython's AGENTS.md is a pointer to its external AI-tools policy plus five short principles, the first being to ask whether the change is needed (unmeasured)
+ - sources/repos/openai__openai-agents-python.md: deferred tools are grouped into small namespaces, ideally fewer than 10 functions, so a tool search loads only the needed subset of schemas (unmeasured)
+-- sources/repos/se2p__pynguin.md: CLAUDE.md only points at AGENTS.md, and per-directory AGENTS.md files link to their parent and children (unmeasured)
++- sources/repos/se2p__pynguin.md: CLAUDE.md only points at AGENTS.md, and AGENTS.md files in every directory link to their parent and children (unmeasured)
+ 
+ ## History
+ - 2026-11-15 seed: created from the worked example in FRAMEWORK.md section 8
+diff --git a/concepts/tool-output-states-its-limits.md b/concepts/tool-output-states-its-limits.md
+index f2dc9d90..e258a6bc 100644
+--- a/concepts/tool-output-states-its-limits.md
++++ b/concepts/tool-output-states-its-limits.md
+@@ -66,7 +66,7 @@ Text a tool returns states its own limits: a cap, a partial page, an estimate, w
+ - sources/repos/omnara-ai__omnara.md: large completed tool output becomes three quarters head and one quarter tail with an inline count of omitted bytes, and metadata records original and omitted sizes (unmeasured)
+ - sources/repos/omnara-ai__omnara.md: command results keep the first 2 KiB and the end within 16 KiB, with byte offsets of the omitted span that a process-read tool can page (unmeasured)
+ - sources/repos/openqodex__openqodex.md: code-graph context marks caller lists as floors and records every cut, such as 20 nearest kept of over 40 callers and a walk stopped at 200 symbols (unmeasured)
+-- sources/repos/saphan-ai__proven.md: a reviewer's Unrun section lists what it could not execute and why, which one agent called the most useful part of a review (unmeasured)
++- sources/repos/saphan-ai__proven.md: a reviewer's Unrun section lists what it could not execute and why, which the fleet agreed was the most useful part of a review (unmeasured)
+ 
+ ## History
+ - 2026-11-16 b19: created from the formatter-overclaim paper; no idea held that a tool's report text, not its computation, can mislead the agent and its verifier
+diff --git a/evidence/deterministic-fixers-before-agent-fixers.md b/evidence/deterministic-fixers-before-agent-fixers.md
+index d6c255a7..3e39262a 100644
+--- a/evidence/deterministic-fixers-before-agent-fixers.md
++++ b/evidence/deterministic-fixers-before-agent-fixers.md
+@@ -8,7 +8,7 @@ When an automated change fails CI, run cheap deterministic fixers for known fail
+ 
+ ## Sources
+ - notes/items/gh-uber-piranha.md: AutoClean stage 2 CI healing, from Uber's post; unmeasured
+-- sources/repos/scanaislop__aislop.md: hook feedback tells the agent to run the scanner's deterministic fixer for formatting, unused imports and trivial comments before any manual work; unmeasured
++- sources/repos/scanaislop__aislop.md: hook feedback requires the agent to run the scanner's deterministic fixer for formatting, unused imports and trivial comments before any manual work; unmeasured
+ 
+ ## History
+ - 2026-11-16 b39: created from the Piranha study
+diff --git a/evidence/gate-model-test-rewrite-by-code.md b/evidence/gate-model-test-rewrite-by-code.md
+index a83c388a..81af3a1e 100644
+--- a/evidence/gate-model-test-rewrite-by-code.md
++++ b/evidence/gate-model-test-rewrite-by-code.md
+@@ -8,7 +8,7 @@ Prompt a model with surviving mutants to strengthen tests, up to 3 passes of 10
+ 
+ ## Sources
+ - notes/items/gh-se2p-pynguin.md: Pynguin refinement/pipeline.py; code reading only, no agent-level evidence
+-- sources/repos/se2p__pynguin.md: repo study, refinement/pipeline.py reverts a rewrite that removes every meaningful check or loses coverage (tolerance 0.0) and prunes assertions killing no surviving mutant
++- sources/repos/se2p__pynguin.md: repo study, refinement/pipeline.py reverts a rewrite that removes every meaningful check or loses coverage (tolerance 0.0) and prunes any assertion killing no surviving mutant
+ 
+ ## History
+ - 2026-11-16 b28: created, from Pynguin
+diff --git a/evidence/label-gaps-by-outcomes-over-trials.md b/evidence/label-gaps-by-outcomes-over-trials.md
+index 39763a6f..b1a709df 100644
+--- a/evidence/label-gaps-by-outcomes-over-trials.md
++++ b/evidence/label-gaps-by-outcomes-over-trials.md
+@@ -8,7 +8,7 @@ Run each underspecified variant several times and label it from outcomes: all tr
+ 
+ ## Sources
+ - notes/items/arxiv-org-abs-2602-10525.md: LHAW empirical classification of variants (Def. 3.1)
+-- sources/repos/scaleapi__lhaw.md: repo study, process_underspec_run.py; all-fail runs with one terminal state go to a model judge as possible new tasks; unmeasured
++- sources/repos/scaleapi__lhaw.md: repo study, process_underspec_run.py; all-fail runs with one terminal state are dropped as new tasks; unmeasured
+ 
+ ## History
+ - 2026-11-16 b62: created, from the LHAW paper; the gap's weight comes from observed runs, not a model's guess
+diff --git a/evidence/phase-scoped-network.md b/evidence/phase-scoped-network.md
+index b1da2109..db1d75df 100644
+--- a/evidence/phase-scoped-network.md
++++ b/evidence/phase-scoped-network.md
+@@ -16,7 +16,7 @@ Give the agent phase and the grading phase separate network policies. The agent'
+ - notes/items/gh-metr-task-standard.md: packages install at build time with internet; while the agent runs, only an LLM API, a proxy or a hardened local server, enforced by a per-container network and host firewall drop rules, Linux only
+ - +1 more like these: sources/repos/harbor-framework__harbor.md (later study: a restricted task auto-allows only the agent's declared inference hosts or base_url; Claude Code runs with WebSearch and WebFetch disallowed)
+ - sources/repos/microsoft__Loopsbench.md: solving reaches only model hosts and a task-scoped package gateway behind a frozen DNS snapshot; its docs say this does not certify search isolation, since any path on a model host stays open
+-- sources/repos/scaleapi__SWE-Atlas.md: test-writing and refactoring runs reach only registries and toolchains plus the agent's API host; Claude Code's web tools disallowed
++- sources/repos/scaleapi__SWE-Atlas.md: test-writing and refactoring runs reach only registries and toolchains plus the agent's API host; every agent's web tools disallowed
+ - sources/repos/scaleapi__SWE-bench_Pro-os.md: V2 agent phase is no-network except the model endpoint, setup and verifier keep access; a host-side agent variant keeps the API key out of the sandbox
+ 
+ ## History
+diff --git a/evidence/scope-replication-kept-rule-locality.md b/evidence/scope-replication-kept-rule-locality.md
+index 9877f2b9..b2aff36f 100644
+--- a/evidence/scope-replication-kept-rule-locality.md
++++ b/evidence/scope-replication-kept-rule-locality.md
+@@ -7,7 +7,7 @@ attached_to:
+ Token chunking separated a rule from content it governs in 93% of configurations; copying each constraint into every partition in its scope reached 0% at about 14.5% mean token overhead.
+ 
+ ## Sources
+-- sources/repos/searchsim-org__knowledge-triage-skill.md: references/operators.md, citing the paper's corpora; median overhead 0% since most configurations have no global-scope rule; not reproduced in this repo
++- sources/repos/searchsim-org__knowledge-triage-skill.md: references/operators.md, citing the paper's corpora; median overhead 0% since no configuration has a global-scope rule; not reproduced in this repo
+ 
+ ## History
+ - 2026-11-18 b154: created from the knowledge-triage skill repo study
+diff --git a/evidence/simulated-user-from-hidden-spec.md b/evidence/simulated-user-from-hidden-spec.md
+index dba63a16..4d3b0062 100644
+--- a/evidence/simulated-user-from-hidden-spec.md
++++ b/evidence/simulated-user-from-hidden-spec.md
+@@ -10,7 +10,7 @@ Give a simulated user the full spec and have it answer only from that text, say
+ - notes/items/arxiv-org-abs-2502-13069.md: FakeUser class
+ - notes/items/arxiv-org-abs-2602-10525.md: LHAW ask_user tool backed by a model holding the full prompt and removed values, answering only about the removed segments (no turn cap stated)
+ - sources/repos/Simplified-Reasoning__Pi-Bench.md: the reply prompt lets the persona shape only tone and wording, never add facts beyond the one intent revealed; no turn cap, it stops when no intent remains
+-- sources/repos/scaleapi__lhaw.md: repo study, ask_user tool server; the full task reaches it through a base64 environment variable kept out of the agent's filesystem; no turn cap stated
++- sources/repos/scaleapi__lhaw.md: repo study, ask_user tool server; the full task reaches it through a base64 environment variable kept out of the agent's reach; no turn cap stated
+ 
+ ## History
+ - 2026-11-16 b49: created from Ambig-SWE
