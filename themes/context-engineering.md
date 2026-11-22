@@ -1,6 +1,6 @@
 ---
 name: Context engineering
-status: agreed
+status: proposed
 ---
 Load little, keep it stable, fetch the rest. The always-loaded layer holds instructions, which file wins on a conflict, and pointers; facts the agent would otherwise guess are handed in; bulky material is reduced where it enters, never afterwards; tool text says what it left out. Before dropping anything, write down what must survive; restart a fixated run from a note. When information is missing, say so. Check hardest for lost constraints and confident claims; token savings are cheap.
 
@@ -14,7 +14,7 @@ This is the default context policy, in the order a window is built. The signed v
 **Changes when:** The task uses more than you loaded. Cutting tools below the set the task actually uses, or deferring all of them, hurt [[below-hot-set-tool-cuts-hurt]]. How small is small depends on the model's measured effective context length on your workload, not its advertised window [[measure-effective-context-length]].
 
 ### 2. How instruction text is worded
-**Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Record why each line exists where maintainers see it [[record-why-each-instruction-exists]], and keep a person in the deletion path: a comment-driven deletion protocol emptied prompts and scored worse [[deletion-protocol-emptied-prompts]].
+**Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Record why each line exists where maintainers see it [[record-why-each-instruction-exists]], and keep a person in the deletion path: a comment-driven deletion protocol emptied prompts and scored worse [[deletion-protocol-emptied-prompts]]. Code edits another component's text only at exact wording, else leaves it intact and reports [[edit-upstream-text-only-at-exact-anchors]].
 **Why:** An instruction that fights the model's training fails on its own, and repetition and all-caps are the signal [[instruction-fights-the-weights]]; all-caps wording pushed agents to retry a broken tool until context ran out [[all-caps-tool-push-death-spiral]].
 **Changes when:** A behavioural check measures the wording change. Removal first is the bet for when nothing measures it; with a check, an added instruction can be tested and kept on its result [[remove-false-cue-before-adding-instruction]].
 
@@ -83,3 +83,4 @@ Ranked by cost:
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
 - 2026-11-18 p: signed off in the Atlas
+- 2026-11-21 t3c: cites newly signed ideas (lint)

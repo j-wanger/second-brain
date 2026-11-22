@@ -4,6 +4,7 @@
 #   ./sb batch fix   B "report"        regenerate INDEX, lint, commit the verifier fixes (batch f-B) and review/verify-B.jsonl
 # Commits only the store paths and this batch's extraction folder, so parallel extractors are not swept in.
 import sys, os, json, subprocess, hashlib, glob
+import datetime; TODAY = datetime.date.today().isoformat()
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 TRAILER = '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_0132anUgQYP28SY4EPmxDRH5'
 STORE = ['concepts', 'evidence', 'hubs', 'consumption/projects', 'log.jsonl', 'INDEX.md', 'MAP.md', 'review/rewording-proposals.jsonl']  # never consumption/agreed.json: only the orchestrator pulls sign-offs
@@ -27,6 +28,12 @@ def commit(paths, msg):
     return sh('git', 'rev-parse', '--short', 'HEAD').stdout.strip()
 cmd, B = sys.argv[1], sys.argv[2]
 mp = P('runs', f'{B}.json')
+
+def signals():  # capture failure signals after every close and fix (close-the-production-loop); a failed capture is loud
+    r = sb('signals', '--quiet')
+    out = [l for l in r.stdout.splitlines() if l.strip()]
+    return {'ok': r.returncode == 0, 'anomalies': [l for l in out if l.startswith('ANOMALY')], 'summary': out[-1] if out else 'signals: no output (capture did not run)'}
+
 if cmd == 'open':
     if os.environ.get('SB_NO_SANDBOX') != '1':  # check-a-setting-by-its-effect: no batch starts where agents could write anywhere
         sc = subprocess.run(['sh', os.path.join(HERE, 'sandbox_check.sh')], cwd=ROOT, capture_output=True, text=True)
@@ -47,13 +54,13 @@ elif cmd == 'close':
                     'agent_report': ' '.join(sys.argv[3:])[:1500]}
     json.dump(m, open(mp, 'w'), indent=1); open(mp, 'a').write('\n')
     h = commit(STORE + [f'runs/{B}.json', f'extract/{B}'], f'{B}: ingest {len(m["sources"])} sources')
-    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)
+    sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
 elif cmd == 'fix':
     gap = sb('fixgap', B)  # completeness-query-before-work: every wrong or missed verdict has a fix line
     if gap.returncode and os.environ.get('SB_FIXGAP_OK') != '1': sys.exit('unanswered verifier judgments (set SB_FIXGAP_OK=1 to commit anyway):\n' + gap.stdout)
     sb('index'); lint = sb('lint')
     h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500])
-    print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint)})); sys.exit(0 if lint.returncode == 0 else 1)
+    sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
 # --- parallel lanes (git worktrees under ../second-brain-lanes/<name>, branch lane-<name>)
 #   ./sb batch lane NAME [B]      create the worktree from main HEAD; with B, also preregister B inside it
 #   ./sb batch merge NAME ...     merge lane branches into main (union merge for store text), commit extracts
@@ -86,7 +93,7 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
         cur = body.strip().split('\n## ')[0].strip()
         if cur == pr['after']: continue
         if cur != pr['before']: continue
-        body = body.replace(cur, pr['after'], 1).rstrip('\n') + f"\n- 2026-11-16 p: owner accepted proposal {pr['id']}; statement replaced\n"
+        body = body.replace(cur, pr['after'], 1).rstrip('\n') + f"\n- {TODAY} p: owner accepted proposal {pr['id']}; statement replaced\n"
         open(cf, 'w').write('---' + head + '---' + body)
         with open(P('log.jsonl'), 'a') as fh: fh.write(json.dumps({'batch': 'p', 'source': None, 'concept': pr['concept'], 'action': 'refine', 'why': f"owner accepted rewording proposal {pr['id']} in the Atlas", 'statement_before': pr['before'], 'statement_after': pr['after'], 'store_gap': None}, ensure_ascii=False) + '\n')
         applied.append(pr['id'])
@@ -94,7 +101,7 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
         if k.startswith('hub:') and a.get('state') == 'agreed' and os.path.exists(P('hubs', k[4:] + '.md')):
             hf = P('hubs', k[4:] + '.md'); ht = open(hf).read()
             if 'status: proposed' in ht:
-                open(hf, 'w').write(ht.replace('status: proposed', 'status: agreed', 1).rstrip('\n') + '\n- 2026-11-16 p: signed off in the Atlas\n'); hubs_signed.append(k)
+                open(hf, 'w').write(ht.replace('status: proposed', 'status: agreed', 1).rstrip('\n') + f"\n- {TODAY} p: signed off in the Atlas\n"); hubs_signed.append(k)
     themes_signed = []
     for tf in glob.glob(P('themes', '*.md')):  # a theme is agreed only while its text is the one the owner signed
         tt = open(tf).read(); body = tt.split('\n---\n', 1)[-1].split('\n## History')[0].strip()
@@ -102,7 +109,7 @@ elif cmd == 'pull':  # ./sb batch pull DIR: DIR holds the Atlas database export 
         want = 'agreed' if a.get('state') == 'agreed' and a.get('statement') == body else 'proposed'
         if f'status: {want}' not in tt:
             other = 'proposed' if want == 'agreed' else 'agreed'
-            open(tf, 'w').write(tt.replace(f'status: {other}', f'status: {want}', 1).rstrip('\n') + f'\n- 2026-11-18 p: {"signed off in the Atlas" if want == "agreed" else "text changed since sign-off; back to proposed"}\n')
+            open(tf, 'w').write(tt.replace(f'status: {other}', f'status: {want}', 1).rstrip('\n') + f'\n- {TODAY} p: {"signed off in the Atlas" if want == "agreed" else "text changed since sign-off; back to proposed"}\n')
             themes_signed.append((os.path.basename(tf)[:-3], want))
     sb('index'); lint = sb('lint')
     sh('git', 'add', '--', 'consumption/agreed.json', 'themes', 'review/proposal-decisions.json', *STORE)

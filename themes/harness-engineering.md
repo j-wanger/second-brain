@@ -1,6 +1,6 @@
 ---
 name: Harness engineering
-status: agreed
+status: proposed
 ---
 Let code do every step it can, and take answers code reads through typed tools. Give a capable model a small, task-shaped tool set and do not script its investigation. Size compute and step caps from the task, not defaults. Split work only where it separates, with one writer per change. Supervise from outside the loop, never from silence. When work fails, retry only on a diagnosed cause, keep the run's state, and freeze what was accepted.
 
@@ -17,12 +17,12 @@ Let code do every step it can, and take answers code reads through typed tools. 
 **Changes when:** work spans context windows or must be accepted piece by piece; then drive fresh sessions from an outside list of small units [[one-unit-per-fresh-session]] and freeze accepted stages. The open loop is not free: it trailed a heavier scaffold on one benchmark [[minimal-agent-trails-on-swe-bench]] and cost several times the tokens [[long-session-cost-six-times]].
 
 ### Which tools to offer
-**Default:** a few tools, each matching a task, not one per endpoint [[consolidate-tools-by-task]]. Start with a shell for breadth and promote an action to a typed tool when the harness must gate, render, audit or parallelize it [[promote-actions-the-harness-must-see]]. How each tool reads to the model is context engineering's decision [[tool-interface-is-context]].
+**Default:** a few tools, each matching a task, not one per endpoint [[consolidate-tools-by-task]]. Start with a shell for breadth and promote an action to a typed tool when the harness must gate, render, audit or parallelize it [[promote-actions-the-harness-must-see]]. Let the agent write and run a small program over its tools each turn, instead of one tool call per model turn [[agent-writes-programs-over-tools]]. How each tool reads to the model is context engineering's decision [[tool-interface-is-context]].
 **Why:** overlapping tools distract, and an opaque command string gives the harness no action-specific hook to gate or audit.
 **Changes when:** the model is strong: a large menu hurt a weak model, not a strong one [[tool-menu-hurt-weak-model-not-strong]], so consolidation matters less; never cut below the tools the task uses [[below-hot-set-tool-cuts-hurt]]. A stuck model is a timing case: a tool can hurt from step one yet help after repeated failures [[tool-exposure-timing]].
 
 ### How much compute, which model, what caps
-**Default:** choose how to spend extra inference compute per task, by its difficulty for that model [[match-compute-to-difficulty]]; agents left alone keep one strategy whatever the task [[agents-keep-one-strategy]]. Measure coverage and selection apart [[coverage-then-selection]]. Move only mechanical decisions to cheaper models and keep judgment on the strongest tier [[cheapen-mechanics-not-judgment]] [[small-model-for-narrow-helpers]]. Set the step cap from the step counts successful runs need [[size-the-step-cap]], and put a clock limit beside any working-time limit [[working-time-limit-needs-clock-limit]]. Who holds the limits is agent boundaries' decision [[limits-outside-the-agent]].
+**Default:** choose how to spend extra inference compute per task, by its difficulty for that model [[match-compute-to-difficulty]]; agents left alone keep one strategy whatever the task [[agents-keep-one-strategy]]. Measure coverage and selection apart [[coverage-then-selection]]. Move only mechanical decisions to cheaper models and keep judgment on the strongest tier [[cheapen-mechanics-not-judgment]] [[small-model-for-narrow-helpers]]. Set the step cap from the step counts successful runs need [[size-the-step-cap]], and put a clock limit beside any working-time limit [[working-time-limit-needs-clock-limit]]. While it works, the agent predicts bounds on its remaining cost and alerts when the task is unlikely to finish within budget [[agent-predicts-own-remaining-cost]]. Who holds the limits is agent boundaries' decision [[limits-outside-the-agent]].
 **Why:** a cap below the need decides the result while looking like a capability failure [[low-turn-cap-collapsed-long-tasks]]; cheap reviewers missed planted defects [[cheap-tier-review-judgment-failed]].
 **Changes when:** difficulty cannot be estimated for the task at hand, as on unseen benchmarks [[task-difficulty-predicted-coarsely]]: the store has no method for that case (see Tensions), and the agent's own estimate is not one [[agents-optimistic-about-own-budget]].
 
@@ -79,3 +79,4 @@ Ordered by expected value: the cost ranking above, weighed with where the projec
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
 - 2026-11-18 p: signed off in the Atlas
+- 2026-11-21 t3c: cites newly signed ideas (lint)

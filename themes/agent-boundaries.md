@@ -1,6 +1,6 @@
 ---
 name: Agent boundaries
-status: agreed
+status: proposed
 ---
 Hold an agent's limits where it cannot reach them, not in its instructions. Start from what it reaches unseen and what cannot be undone. Let it run freely inside a fixed filesystem and network boundary, not per-action approval. Make guards block when they cannot check. Assume text an attacker can touch can steer it, so remove one of private data, untrusted input and a way out. Treat state it writes and later loads, and output it hands back, as untrusted.
 
@@ -37,7 +37,7 @@ Hold an agent's limits where it cannot reach them, not in its instructions. Star
 **Changes when:** construction costs too much utility for a broad agent [[camel-utility-cost]]; that favours narrower agents, not detection.
 
 ### What crosses back: steering the agent writes, output the host applies
-**Default:** every path that writes state the agent later loads is attack surface, including compaction summaries and skill creation [[agent-writable-state-is-attack-surface]]. Deny agent writes to a fixed list of steering files [[always-protected-write-paths]], and govern agent config like packages and CI [[govern-agent-config-like-ci]]; what memory admits, including at recall, is agent memory's decision [[write-provenance-gate]] [[admit-recalled-note-by-recompute-or-sealed-reference]]. When the host copies or applies sandbox output, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use [[agent-output-is-hostile-at-copy-out]]. Record the actor kind on every action [[record-actor-of-every-action]], the person running the agent as commit author [[human-authors-agent-commits]].
+**Default:** every path that writes state the agent later loads is attack surface, including compaction summaries and skill creation [[agent-writable-state-is-attack-surface]]. Deny agent writes to a fixed list of steering files [[always-protected-write-paths]], and govern agent config like packages and CI [[govern-agent-config-like-ci]] [[agent-config-files-rarely-maintained]]; what memory admits, including at recall, is agent memory's decision [[write-provenance-gate]] [[admit-recalled-note-by-recompute-or-sealed-reference]]. When the host copies or applies sandbox output, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use [[agent-output-is-hostile-at-copy-out]]. Record the actor kind on every action [[record-actor-of-every-action]], the person running the agent as commit author [[human-authors-agent-commits]].
 **Why:** one poisoned write acts in later sessions, and careless copy-out lets the agent reach past its sandbox.
 **Changes when:** the written state runs as code, such as a skill with scripts: text defenses do not reach it [[agent-writable-state-is-attack-surface]], so only a block on the write itself holds.
 
@@ -77,3 +77,4 @@ Errors in the other direction are reversible: a closed guard that over-blocks is
 - 2026-11-19 t3: rewritten to the v3 format (strategy, cost of error, trials; counts removed)
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
 - 2026-11-18 p: signed off in the Atlas
+- 2026-11-21 t3c: cites newly signed ideas (lint)

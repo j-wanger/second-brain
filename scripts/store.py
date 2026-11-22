@@ -29,7 +29,7 @@ class Doc:
         im, so = self.lines('Implementations'), self.lines('Sources')
         # "(the case to avoid)" lines record a known failure of the idea; they never count (owner ruling 2026-11-19),
         # so the cap cannot force a counterexample out. The first-8 window counts only the other lines.
-        self.avoid_counted = [l for l in im[:8] if '(the case to avoid' in l]  # never counted; the window stays positional
+        self.avoid_counted = [l for l in im[:8] if re.search(r'\([^()]*\bthe case to avoid\b', l)]  # never counted; the window stays positional
         self.overflow = im[8:] + so[6:] + cnt(im[:8]) + cnt(so[:6])  # counted: the first 8 / 6 by position, minus summary lines
         self.body_words = len(body.split('## History')[0].split()) - sum(len(l.split()) for l in self.overflow + self.avoid_counted)
     @property
