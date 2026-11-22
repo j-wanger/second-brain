@@ -1,6 +1,6 @@
 ---
 name: Agent boundaries
-status: proposed
+status: agreed
 ---
 Hold an agent's limits where it cannot reach them, not in its instructions. Start from what it reaches unseen and what cannot be undone. Let it run freely inside a fixed filesystem and network boundary, not per-action approval. Make guards block when they cannot check. Assume text an attacker can touch can steer it, so remove one of private data, untrusted input and a way out. Treat state it writes and later loads, and output it hands back, as untrusted.
 
@@ -78,3 +78,4 @@ Errors in the other direction are reversible: a closed guard that over-blocks is
 - 2026-11-19 t3b: fixes from the accuracy check and the outside fit review
 - 2026-11-18 p: signed off in the Atlas
 - 2026-11-21 t3c: cites newly signed ideas (lint)
+- 2026-11-21 p: signed off in the Atlas
