@@ -1,11 +1,11 @@
 # Signals digest
-Captured 2026-11-21T21:40:50. Errors: 0.
+Captured 2026-11-22T09:12:59. Errors: 0.
 
 ## Sources read
 - verifier wrong verdicts: 2807
 - git reverts: 0
 - later corrections citing an earlier batch: 139
-- signed statements changed without an accepted proposal (git history, 434 commits): 2
+- signed statements changed without an accepted proposal (git history, 435 commits): 2
 - signed ideas whose current text differs from the signed text: 0
 
 ## New since last run: 0

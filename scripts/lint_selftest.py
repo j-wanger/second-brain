@@ -63,6 +63,8 @@ BAD = [
         logline(batch='b999', concept=UNSIGNED, action='attach', why='t', **Q),
         logline(batch='b999', concept=UNSIGNED, action='attach', why='t', source=IMPL_SRC, quote=IMPL_Q)), ('--batch', 'b999')),
     ('fix line quote not in the source', 'quote not found verbatim', lambda: logline(batch='f-b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'], quote='words that are not in the record')),
+    ('new idea with one independent source (A3)', 'A3 selftest-one-source-idea', lambda: open(F('concepts/selftest-one-source-idea.md'), 'w').write(
+        open(F('concepts/plans-open-top-down.md')).read())),
     ('extractor quote not in the source', 'item 1: quote not found verbatim', lambda: (os.makedirs(F('extract/b999'), exist_ok=True),
         open(F('extract/b999/x.json'), 'w').write(json.dumps({'source': Q['source'], 'items': [{'kind': 'finding', 'text': 't', 'quote': 'words that are not in the record'}]}))), ('--batch', 'b999')),
 ]
@@ -85,6 +87,7 @@ GOOD = [
     ('statement wording with hedges and no number (R2/R4 withdrawn)', lambda: edit(EV, stmt(EV), 'Ingest can reach most outcomes an outside labeller wrote in advance, in one round.')),
     ('agent rewrites a line of the source it logs', lambda: (edit(IMPL, IMPL_LINE, IMPL_LINE + ' (unmeasured)'),
         logline(batch='b999', concept='planted-ground-truth', action='refine', why='t', source=IMPL_SRC, quote=IMPL_Q)), ('--agent',)),
+    ('new idea with two independent sources', lambda: open(F('concepts/selftest-two-source-idea.md'), 'w').write(open(F('concepts/remind-holder-of-stalled-work.md')).read())),
     ('fix line with no quote', lambda: logline(batch='f-b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'])),
 ]
 results, ok = [], True
@@ -94,12 +97,12 @@ for name, want, f, *a in BAD:
     f(); errs, _ = lint(*(a[0] if a else ()))
     hit = any(want in e for e in errs); ok &= hit
     results.append({'case': name, 'kind': 'bad', 'pass': hit, 'errors': errs[:2]})
-    sh('git', 'checkout', '-q', '--', '.', cwd=T); sh('git', 'clean', '-qfd', '--', 'runs', 'extract', cwd=T)
+    sh('git', 'checkout', '-q', '--', '.', cwd=T); sh('git', 'clean', '-qfd', '--', 'runs', 'extract', 'concepts', cwd=T)
 for name, f, *a in GOOD:
     f(); errs, _ = lint(*(a[0] if a else ()))
     good = not errs; ok &= good
     results.append({'case': name, 'kind': 'good', 'pass': good, 'errors': errs[:2]})
-    sh('git', 'checkout', '-q', '--', '.', cwd=T)
+    sh('git', 'checkout', '-q', '--', '.', cwd=T); sh('git', 'clean', '-qfd', '--', 'concepts', cwd=T)
 shutil.rmtree(T, ignore_errors=True)
 for x in results: print(('ok   ' if x['pass'] else 'FAIL ') + f"{x['kind']:4} {x['case']}" + ('' if x['pass'] else f"  {x['errors']}"))
 print(f"{sum(x['pass'] for x in results)}/{len(results)} cases pass")

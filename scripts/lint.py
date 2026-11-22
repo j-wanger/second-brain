@@ -16,6 +16,9 @@ live = {k for k, d in C.items() if d.live}
 evid = {k for k, d in V.items() if d.live}
 L = log()
 AG = agreed()
+changed = set(subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
+added_files = set(subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split()) | \
+    set(subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
 
 # --- merge damage: a union merge of two lanes that created the same file leaves duplicate keys or conflict markers
 for d in list(C.values()) + list(V.values()) + list(H.values()):
@@ -245,6 +248,20 @@ for _r, _i, _e, _x in _ig.check(C, V):
     if _r == 'I1': err(f'evidence/{_e}.md', f'I1 {_i}: attached both for and against; attach once as mixed')
     elif _r == 'I3': warn(f'concepts/{_i}.md' if _r == 'I3' else f'evidence/{_e}.md', f'{_r} {_i}: {_x}')
 
+# --- admission part 3 (lesson-reach-needs-independent-cases): an unsigned idea needs two independent sources, counting
+#     its own lines and the evidence attached to it (technique, evidence+, mixed); an owner decision counts as signed
+import collections as _co2
+_supp = _co2.defaultdict(set)
+for s, d in V.items():
+    if d.live:
+        for a in d.fm.get('attached_to') or []:
+            if a.get('as') in ('technique', 'evidence+', 'mixed'): _supp[a.get('to')] |= independent_sources(d)
+for s, d in C.items():
+    if not d.live or AG.get(s, {}).get('state') == 'agreed' or any(x.startswith('sources/owner/') for x in d.sources()): continue
+    n_ = len(independent_sources(d) | _supp.get(s, set()))
+    if n_ < 2 and d.path in added_files: err(d.path, f'A3 {s}: a new idea with {n_} independent source; log the item as hold (PROCESS.md step 4) until a second independent source arrives')
+    elif n_ < 2: warn(d.path, f'A3 {s}: {n_} independent source; the admission test asks for two or the owner\'s signature (review/second-source/result.json)')
+
 # --- agreed statements: a change needs a logged before/after, and resets Jake's sign-off
 AG = agreed()
 for s, a in AG.items():
@@ -261,9 +278,6 @@ def head(path):
     return r.stdout if r.returncode == 0 else None
 old_log = head('log.jsonl')
 if old_log is not None and not open(P('log.jsonl')).read().startswith(old_log): err('log.jsonl', 'existing lines were changed or removed (append only)')
-changed = set(subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
-added_files = set(subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split()) | \
-    set(subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
 for d in list(C.values()) + list(V.values()):
     if d.path not in changed: continue  # unchanged since HEAD: nothing to compare
     o = head(d.path)
