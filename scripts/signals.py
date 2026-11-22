@@ -13,7 +13,7 @@
 # Uncertainty, the other ranking factor, is not measured yet: the digest says so instead of inventing it.
 # No silent failure (no-silent-failure): the digest records when capture last ran and what each source returned; a source
 # that cannot be read is an error, not zero signals.
-import sys, os, json, glob, re, subprocess, datetime, collections
+import sys, os, json, glob, re, subprocess, datetime, collections, hashlib, math
 sys.path.insert(0, os.path.dirname(__file__)); from store import P
 QUIET = '--quiet' in sys.argv
 OUT = P('review', 'signals'); os.makedirs(OUT, exist_ok=True)
@@ -36,6 +36,13 @@ for f in sorted(glob.glob(P('review', 'verify-*.jsonl'))):
         if j.get('verdict') == 'wrong':
             n += 1; add(f"rework:{j.get('failure') or 'other'}", b, f"{b}:{j.get('log_line')}:{j.get('concept')}", f"{j.get('concept')}: {j.get('why') or ''}")
 sources['verifier wrong verdicts'] = n
+judged = collections.Counter()  # per batch: decisions judged (missed items excluded), the denominator for rework rates
+for f in glob.glob(P('review', 'verify-*.jsonl')):
+    if re.search(r'\.\d+\.jsonl$', f): continue
+    for l in open(f):
+        try: v = json.loads(l)
+        except Exception: continue
+        if v.get('action') != 'missed': judged[os.path.basename(f)[7:-6]] += 1
 
 # 1b. rework: git reverts
 r = subprocess.run(['git', '-C', P(), 'log', '--format=%h%x09%s'], capture_output=True, text=True)
@@ -48,11 +55,11 @@ else:
     sources['git reverts'] = n
 
 # 2. escaped defects, from the log
-ne = 0
+ne = 0; loglines = collections.Counter()
 try:
     for i, l in enumerate(open(P('log.jsonl'))):
         if not l.strip(): continue
-        j = json.loads(l); b = str(j.get('batch') or ''); why = str(j.get('why') or '')
+        j = json.loads(l); b = str(j.get('batch') or ''); why = str(j.get('why') or ''); loglines[b] += 1
         for m in set(re.findall(r'verifier (b\d+)', why)):
             if b not in (m, 'f-' + m, 'f-fix-' + m) and not b.startswith('f-' + m + '-'):
                 ne += 1; add('escaped-defect', b, f'log{i+1}:{m}', f"{j.get('concept')}: found in {b}, from {m}: {why}")
@@ -130,7 +137,7 @@ from store import ideas, agreed as _agreed
 C = ideas(); drift = 0
 for slug, a in _agreed().items():
     if a.get('state') == 'agreed' and slug in C and C[slug].statement != a.get('statement') and not ok_text(slug, C[slug].statement):
-        drift += 1; add('against-signed', None, f'now:{slug}:{hash(C[slug].statement) & 0xffffffff:x}', f'{slug}: current statement differs from the signed text')
+        drift += 1; add('against-signed', None, f'now:{slug}:{hashlib.sha256(C[slug].statement.encode()).hexdigest()[:10]}', f'{slug}: current statement differs from the signed text')
 sources[f'signed statements changed without an accepted proposal (git history, {nc} commits)'] = na
 sources['signed ideas whose current text differs from the signed text'] = drift
 
@@ -142,30 +149,57 @@ for s in sig:
     c = classes.setdefault(s['class'], {'level': s['level'], 'batches': set(), 'n': 0, 'examples': []})
     c['n'] += 1; c['batches'].add(s['batch'])
     if len(c['examples']) < 3: c['examples'].append(s['what'])
-def status(c): return 'trial' if len(c['batches']) >= 2 else 'note'
+# Escalation (owner rule 2026-11-19, rate rule accepted 2026-11-21): a class seen in one batch is a note; its second
+# independent batch makes it a trial candidate. A class already established (in two or more batches before the recent
+# window) is a trial candidate only while its recent rate is above its own baseline: the recent rate's 95% Wilson lower
+# bound exceeds the baseline's upper bound. Otherwise it is "established": known, not rising. Level A ignores this:
+# every new level A signal is an anomaly.
+WINDOW = 5
+def bnum(b):
+    m = re.search(r'b(\d+)', str(b or '')); return int(m.group(1)) if m else None
+def wilson(k, n, z=1.96):
+    if not n: return (0.0, 1.0)
+    p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return ((c - h) / d, (c + h) / d)
+order = sorted({bnum(b) for b in judged if bnum(b) is not None})
+recent = set(order[-WINDOW:])
+def denom(cls, nums):
+    src = loglines if cls == 'escaped-defect' else judged
+    return sum(v for b, v in src.items() if bnum(b) in nums)
+def status(c, cls=None):
+    nums = {bnum(b) for b in c['batches'] if bnum(b) is not None}
+    if len(c['batches']) < 2: return 'note'
+    base_b = nums - recent
+    if cls is None or len(base_b) < 2 or c['level'] == 'A': return 'trial'
+    kr = sum(1 for s in sig if s['class'] == cls and bnum(s['batch']) in recent)
+    kb = sum(1 for s in sig if s['class'] == cls and bnum(s['batch']) not in recent and bnum(s['batch']) is not None)
+    nr, nb = denom(cls, recent), denom(cls, set(order) - recent)
+    c['rate'] = {'recent': [kr, nr], 'baseline': [kb, nb]}
+    return 'trial' if nr and wilson(kr, nr)[0] > wilson(kb, nb)[1] else 'established'
+for k, c in classes.items(): c['status'] = status(c, k)
 anoms = []
 if old is not None:
     for s in sig:
         if s['id'] not in seen and s['level'] == 'A': anoms.append(f"level A {s['class']}: {s['what']}")
     for k, c in classes.items():
-        if status(c) == 'trial' and old['status'].get(k) != 'trial': anoms.append(f"{k} reached a second independent batch: now a trial candidate")
+        if c['status'] == 'trial' and old['status'].get(k) != 'trial': anoms.append(f"{k}: now a trial candidate ({'rate above its baseline' if c.get('rate') else 'second independent batch'})")
     new = [s for s in sig if s['id'] not in seen]
 else:
     new = []  # first run: baseline, every existing signal recorded as seen
 now = datetime.datetime.now().isoformat(timespec='seconds')
-json.dump({'last_run': now, 'seen': sorted(s['id'] for s in sig), 'status': {k: status(c) for k, c in classes.items()}, 'sources': sources, 'errors': errors},
+json.dump({'last_run': now, 'seen': sorted(s['id'] for s in sig), 'status': {k: c['status'] for k, c in classes.items()}, 'sources': sources, 'errors': errors},
           open(STATE, 'w'), indent=1)
 with open(os.path.join(OUT, 'new.jsonl'), 'a') as fh:
     for s in new: fh.write(json.dumps({**s, 'captured': now}) + '\n')
 
 # digest
-rank = sorted(classes.items(), key=lambda kv: (kv[1]['level'], -len(kv[1]['batches'])))
+rank = sorted(classes.items(), key=lambda kv: (kv[1]['status'] != 'trial', kv[1]['level'], -len(kv[1]['batches'])))
 d = [f'# Signals digest', f'Captured {now}{" (baseline: first run)" if old is None else ""}. Errors: {len(errors)}.', '',
      '## Sources read', *[f'- {k}: {v}' for k, v in sources.items()], *[f'- ERROR {e}' for e in errors], '',
      f'## New since last run: {len(new)}', *[f"- [{s['level']}] {s['class']} ({s['batch']}): {s['what'][:160]}" for s in new[:40]], '',
      '## Anomalies', *([f'- {a}' for a in anoms] or ['- none']), '',
-     '## Trial queue (level, then independent batches; uncertainty not measured yet)',
-     *[f"- [{c['level']}] {k}: {len(c['batches'])} batches, {c['n']} signals, {status(c)}" for k, c in rank], '',
+     f'## Trial queue (trial candidates first, then by level; recent = last {WINDOW} judged batches; uncertainty not measured yet)',
+     *[f"- [{c['level']}] {k}: {c['status']}, {len(c['batches'])} batches, {c['n']} signals" + (f"; recent {c['rate']['recent'][0]}/{c['rate']['recent'][1]} vs baseline {c['rate']['baseline'][0]}/{c['rate']['baseline'][1]}" if c.get('rate') else '') for k, c in rank], '',
      'Not captured yet: corrections the owner makes in sessions (no record is written); agent actions against signed ideas',
      'in other projects (needs a check per project).']
 open(os.path.join(OUT, 'digest.md'), 'w').write('\n'.join(d) + '\n')
