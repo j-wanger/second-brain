@@ -176,7 +176,13 @@ elif cmd == 'vcount':  # verifier counts computed from the file, not from the ve
         if v.get('verdict') == 'wrong' or v.get('action') == 'missed':
             k = v.get('failure') or 'none'; c['failures'][k] = c['failures'].get(k, 0) + 1
     j = c['correct'] + c['wrong'] + c['unclear']; c['judged'] = j
-    c['bad_rate'] = round((c['wrong'] + c['missed']) / (j + c['missed']), 3) if j + c['missed'] else 0
+    c['bad_rate'] = round((c['wrong'] + c['missed']) / (j + c['missed']), 3) if j + c['missed'] else 0  # pooled, kept for old records
+    # no-weighted-composite-score: rates kept apart by cost level (LEVEL in scripts/signals.py) and missed items apart
+    LV = {'support': 'B', 'use': 'B', 'layer': 'B', 'kind': 'B', 'placement': 'B', 'retrieval': 'C', 'wording': 'C', 'extraction': 'C'}
+    wr = [v for v in V if v.get('verdict') == 'wrong' and v.get('action') not in ('missed', 'hub')]
+    c['rate_B'] = round(sum(1 for v in wr if LV.get(v.get('failure'), 'B') == 'B') / j, 3) if j else 0
+    c['rate_C'] = round(sum(1 for v in wr if LV.get(v.get('failure')) == 'C') / j, 3) if j else 0
+    c['missed_rate'] = round(c['missed'] / (j + c['missed']), 3) if j + c['missed'] else 0
     print(json.dumps({'batch': B, **c}))
 elif cmd == 'record':  # persist a round's diagnoses: ./sb batch record NAME < json
     x = json.loads(sys.stdin.read()); x['round'] = B

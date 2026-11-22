@@ -62,7 +62,7 @@ const verifier = (p, k) => agent(p.commit
 
 const out = { rounds: [], stopReason: null }
 let pending = args.pending || []
-let badStreak = 0
+let badStreak = 0, missStreak = 0
 
 for (let r = 0; r < rounds.length; r++) {
   if (budget.total && budget.remaining() < 1500000) { out.stopReason = `token budget nearly spent before round ${r + 1}`; break }
@@ -146,8 +146,10 @@ for (let r = 0; r < rounds.length; r++) {
 
   for (const id of Object.keys(rec.vcount)) {
     const v = rec.vcount[id]; if (!v || v.missing) continue
-    log(`${id} verified: ${v.correct}/${v.wrong}/${v.unclear} +${v.missed} (bad ${v.bad_rate})`)
-    if (/^b\d+$/.test(id)) badStreak = v.bad_rate > 0.3 ? badStreak + 1 : 0
+    log(`${id} verified: ${v.correct}/${v.wrong}/${v.unclear} +${v.missed} (level B ${v.rate_B}, level C ${v.rate_C}, missed ${v.missed_rate})`)
+    // no-weighted-composite-score (2026-11-22): level-B errors and missed items each have their own stop rule; level-C
+    // errors (retrieval, wording, extraction) are fixed by the fix lane and never stop the run
+    if (/^b\d+$/.test(id)) { badStreak = v.rate_B > 0.3 ? badStreak + 1 : 0; missStreak = v.missed_rate > 0.15 ? missStreak + 1 : 0 }
   }
   rec.spent = budget.spent()
   const recJson = JSON.stringify({ ...rec, fix: rec.fix ? { applied: rec.fix.applied, not_applied: rec.fix.not_applied, unclear_for_owner: rec.fix.unclear_for_owner } : null })
@@ -159,7 +161,8 @@ for (let r = 0; r < rounds.length; r++) {
   if (!mergeOk) { out.stopReason = `lint errors remain after merge repair in round ${r + 1}`; break }
   if (failedLanes.length) { out.stopReason = `lanes ${failedLanes.join(', ')} could not reach clean lint; not merged (worktrees kept)`; break }
   if (rec.verifyProblem) { out.stopReason = rec.verifyProblem; break }
-  if (badStreak >= 2) { out.stopReason = 'verifier bad rate above 0.3 twice running'; break }
+  if (badStreak >= 2) { out.stopReason = 'level-B wrong-verdict rate above 0.3 twice running'; break }
+  if (missStreak >= 2) { out.stopReason = 'missed-item rate above 0.15 twice running'; break }
   pending = [...done.map(id => ({ id })), ...(rec.fixCommit ? [{ id: fixName, commit: rec.fixCommit }] : []), ...(repairCommit ? [{ id: 'm-' + R[0].id, commit: repairCommit }] : [])]
 }
 
