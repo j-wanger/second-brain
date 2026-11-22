@@ -10,14 +10,14 @@ governed_by:
   - {concept: grader-surfaces-uncertainty, status: met, how: "Unclear is a required verdict and must say what would settle it; a wrong correct is named the worse error.", check: "./sb batch vcount b165"}
   - {concept: separate-retrieval-from-use, status: met, how: "Wrong decisions are split into retrieval (never in candidates_checked) and use (checked, misjudged), among eight failure kinds.", check: "./sb measure"}
   - {concept: own-unchecked-output-compounds, status: met, how: "Fixer commits (fix-<B>) and merge repairs (m-<B>) are judged like batches the next round, so no store change goes unjudged.", check: "./sb batch vcount fix-b163"}
-  - {concept: scope-model-reviewer-to-narrow-checks, status: met, how: "VERIFY.md names two checks beyond the open review: a scope lens (each qualifier the source places on a result, checked against the statement) and an attachment-and-duplicate lens (./sb find on each attach or new line for a better-fitting idea or an existing evidence item). Limits: one model family, two batches; the scope wording revised after the fresh run is unmeasured.", check: "scoring in review/runs/exp-verifier-lenses/result.json and review/runs/exp-verifier-lenses-fresh/result.json"}
+  - {concept: scope-model-reviewer-to-narrow-checks, status: met, how: "VERIFY.md names two checks beyond the open review: a scope lens (each qualifier the source places on a result, checked against the statement) and an attachment-and-duplicate lens (./sb find on each attach or new line for a better-fitting idea or an existing evidence item). Limits: one model family, two batches; the scope wording revised after the fresh run is unmeasured.", check: "./sb exp_verifiers review/runs/exp-verifier-lenses-fresh"}
   - {concept: remeasure-checker-on-change, status: partial, how: "The narrowed scope wording was re-measured on fresh b148 plants against the brief before it, plants held fixed (exp-verifier-remeasure): equal catch (0.675 both), fewer flags on clean lines (0.04 and 0.08 against 0.06 and 0.12). Re-measuring is still done by hand, not triggered by a change to VERIFY.md or the model.", check: "sources/runs/exp-verifier-remeasure.md"}
-  - {concept: bind-check-to-hash, status: partial, how: "Verdicts are tied to a named end commit, but each verify line carries no blob hash, so a later rewrite of the judged file does not void the verdict.", check: "none"}
+  - {concept: bind-check-to-hash, status: partial, how: "vmerge stamps each verdict with the commit and blob hash of the file it judged; batch fix lists every wrong verdict whose file changed after it was judged (in its output and commit message), so a fix made on text the verifier never saw is visible.", check: "scripts/batch.py"}
 ---
 After each batch, fix commit and merge repair, verifiers that made none of the decisions judge every changed line from the diff and sources: correct, wrong (with a failure kind) or unclear; they also judge hub proposals and flag misses.
 
 ## Gaps
-- bind-check-to-hash: verify lines name no blob hash; a file rewritten after the verdict keeps the old verdict.
+- bind-check-to-hash: a changed file is listed, not re-judged: its verdict is not voided and no verifier reruns on the new text.
 - remeasure-checker-on-change: re-measuring is by hand; nothing triggers it when VERIFY.md or the model changes.
 
 ## History
@@ -28,3 +28,5 @@ After each batch, fix commit and merge repair, verifiers that made none of the d
 - 2026-11-19 r4: lenses added to VERIFY.md (exp-verifier-lenses, -fresh)
 - 2026-11-21: exp-verifier-remeasure results
 - 2026-11-22: exp-overstate-check result (check not adopted)
+- 2026-11-22 r: scope-model-reviewer-to-narrow-checks check pointed at code that tests it (./sb exp_verifiers review/runs/exp-verifier-lenses-fresh)
+- 2026-11-22 r: bind-check-to-hash: verdicts carry blob hashes and fix lists changed files; stays partial

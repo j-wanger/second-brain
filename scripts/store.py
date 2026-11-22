@@ -117,8 +117,14 @@ def applies():
             m = re.match(r'- ([\w-]+): (.+)', l.strip())
             if m: out.append((p, m.group(1), m.group(2)))
     return out
-def check_kind(c):
-    """A governance check is 'code' when it names something that runs; otherwise it is the maker's claim."""
+CODE_EXT = r'\.(py|sh|js|mjs|cjs|ts|test\.mjs|test\.ts)$'
+def check_kind(c, repo=None):
+    """A governance check is 'code' when it names something that runs: a ./sb or git command, a script in this repo,
+    or a code or test file that exists in the project's own repo; otherwise it is the maker's claim."""
     c = (c or '').strip()
-    if re.match(r'(\./sb |scripts/[\w/]+\.py|git )', c): return 'code'
+    if re.match(r'(\./sb |git |node |npm |uv run )', c): return 'code'
+    first = re.split(r'[\s,;]', c, 1)[0]
+    if re.search(CODE_EXT, first):
+        for base in filter(None, (ROOT, repo)):
+            if os.path.exists(os.path.join(base, first)): return 'code'
     return 'none' if c in ('', 'none') else 'claimed'

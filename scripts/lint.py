@@ -126,7 +126,7 @@ for k, d in FT.items():
         if g.get('status') not in GOV: err(f, f'governance status "{g.get("status")}" not in {sorted(GOV)}')
         if AG.get(c, {}).get('state') != 'agreed': warn(f, f'governed by {c}, which is not signed off')
         elif AG[c].get('statement') != C[c].statement: warn(f, f'{c} was reworded since sign-off; re-check this feature against the new text')
-        if g.get('status') == 'met' and check_kind(g.get('check')) != 'code': warn(f, f'{c}: met, but the check is not code ("{g.get("check")}"): a claim, not a verification')
+        if g.get('status') == 'met' and check_kind(g.get('check'), os.path.expanduser(PJ[fm['project']].fm.get('repo') or '') if fm.get('project') in PJ else None) != 'code': warn(f, f'{c}: met, but the check is not code ("{g.get("check")}"): a claim, not a verification')
         if g.get('status') != 'met' and not any(l.startswith(f'- {c}:') for l in d.lines('Gaps')): err(f, f'{c} is {g.get("status")} but has no line under ## Gaps')
     if fm.get('status') == 'built':
         repo = os.path.expanduser(PJ.get(fm.get('project')).fm.get('repo') or '') if fm.get('project') in PJ else ''

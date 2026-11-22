@@ -60,9 +60,18 @@ elif cmd == 'close':
 elif cmd == 'fix':
     gap = sb('fixgap', B)  # completeness-query-before-work: every wrong or missed verdict has a fix line
     if gap.returncode and os.environ.get('SB_FIXGAP_OK') != '1': sys.exit('unanswered verifier judgments (set SB_FIXGAP_OK=1 to commit anyway):\n' + gap.stdout)
+    # bind-check-to-hash: a wrong verdict whose file changed after it was judged (another lane, a later batch) is listed,
+    # since the fix was made against text the verifier never saw; checked against HEAD before this fix is committed
+    vf = P('review', f'verify-{B}.jsonl'); moved = []
+    for l in (open(vf) if os.path.exists(vf) else []):
+        v = json.loads(l) if l.strip() else {}
+        j = v.get('judged')
+        if v.get('verdict') != 'wrong' or not j: continue
+        r = sh('git', 'rev-parse', f'HEAD:{j["file"]}', check=False)
+        if r.returncode == 0 and not r.stdout.strip().startswith(j['blob']): moved.append(f'{j["file"]} (log {v.get("log_line")})')
     sb('index'); lint = sb('lint')
-    h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500])
-    sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
+    h = commit(STORE + [f'review/verify-{B}.jsonl'], f'f-{B}: verifier {B} fixes\n\n' + ' '.join(sys.argv[3:])[:1500] + (f'\n\nJudged files changed since verification: {", ".join(moved[:20])}' if moved else ''))
+    sg = signals(); print(json.dumps({'commit': h, 'lint_ok': lint.returncode == 0, 'lint': errs(lint), 'signals': sg, 'changed_since_judged': moved})); sys.exit(0 if lint.returncode == 0 and sg['ok'] else 1)
 # --- parallel lanes (git worktrees under ../second-brain-lanes/<name>, branch lane-<name>)
 #   ./sb batch lane NAME [B]      create the worktree from main HEAD; with B, also preregister B inside it
 #   ./sb batch merge NAME ...     merge lane branches into main (union merge for store text), commit extracts
@@ -144,9 +153,17 @@ elif cmd == 'vmerge':  # two independent verifier runs -> one verdict file: wron
     for c, vs in hubs.items():
         ok = len(vs) == len(runs) and all(v.get('verdict') == 'accept' for v in vs)
         out.append({**vs[0], 'verdict': 'accept' if ok else ('unclear' if any(v.get('verdict') == 'accept' for v in vs) else vs[0].get('verdict')), 'votes': [v.get('verdict') for v in vs]})
+    # bind-check-to-hash: each verdict names the blob of the file it judged, as of the batch's end commit
+    end = next((l.split(' ', 1)[0] for l in sh('git', 'log', '--format=%H %s').stdout.split('\n') if l.split(' ', 1)[-1].startswith(f'{B}: ingest')), None)
+    for v in out:
+        c = v.get('concept')
+        if not end or not c or v.get('action') == 'hub': continue
+        for kind in ('concepts', 'evidence'):
+            r = sh('git', 'rev-parse', f'{end}:{kind}/{c}.md', check=False)
+            if r.returncode == 0: v['judged'] = {'commit': end[:12], 'file': f'{kind}/{c}.md', 'blob': r.stdout.strip()[:12]}; break
     with open(P('review', f'verify-{B}.jsonl'), 'w') as f:
         for v in out: f.write(json.dumps(v, ensure_ascii=False) + '\n')
-    print(json.dumps({'batch': B, 'runs': len(runs), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None}))
+    print(json.dumps({'batch': B, 'runs': len(runs), 'lines_both': both, 'agreement': round(agree / both, 3) if both else None, 'bound_to_blob': sum(1 for v in out if v.get('judged'))}))
 elif cmd == 'vcount':  # verifier counts computed from the file, not from the verifier's own report
     vf = P('review', f'verify-{B}.jsonl')
     if not os.path.exists(vf): print(json.dumps({'batch': B, 'missing': True})); sys.exit(0)

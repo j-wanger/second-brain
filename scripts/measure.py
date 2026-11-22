@@ -106,3 +106,52 @@ if '--by-version' in sys.argv:
         print(f"{src:24} {vh:13} {mode:11} b{min(g['b'])}-b{max(g['b'])} ({len(g['b'])})".ljust(64) + fmt(g['k'], g['n']))
     print('\nMERGE EFFECT on the same batches (each run alone vs the merged file)')
     for (src, name), (k, n) in sorted(merge.items()): print(f'{src:24} {name:8} {fmt(k, n)}')
+
+# --compare FILE (compare-like-windows, grade-by-world-evidence): did a change to FILE (PROCESS.md, VERIFY.md, EXTRACT.md,
+# FIX.md or a script in the manifest) move the wrong-verdict rate? Batches are grouped by FILE's hash in their manifest;
+# each change is judged on up to 8 batches either side with the same source type, same verifier mode (one run or two
+# merged), by kind of failure, with 95% Wilson intervals and a Newcombe interval on the difference. An interval on the
+# difference that spans 0 means no measured effect.
+if '--compare' in sys.argv:
+    FILE = sys.argv[sys.argv.index('--compare') + 1]; W = 8
+    def newcombe(k1, n1, k2, n2):
+        l1, u1 = wilson(k1, n1); l2, u2 = wilson(k2, n2); p1, p2 = k1 / n1, k2 / n2
+        d = p2 - p1
+        return d, d - math.sqrt((p2 - l2) ** 2 + (u1 - p1) ** 2), d + math.sqrt((u2 - p2) ** 2 + (p1 - l1) ** 2)
+    rows = []
+    for b in by:
+        m = re.match(r'b(\d+)$', b)
+        if not m: continue
+        mf = P('runs', f'{b}.json'); vf = P('review', f'verify-{b}.jsonl')
+        if not (os.path.exists(mf) and os.path.exists(vf)): continue
+        man = json.load(open(mf)); h = ((man.get('harness') or {}).get('sha256') or {}).get(FILE)
+        if not h: continue
+        stype = 'repos' if all(s.startswith('sources/repos/') for s in man['sources']) else 'notes' if all(s.startswith('notes/') for s in man['sources']) else 'mixed'
+        mode = 'merged' if os.path.exists(P('review', f'verify-{b}.1.jsonl')) and os.path.exists(P('review', f'verify-{b}.2.jsonl')) else 'one'
+        tally = collections.Counter()
+        for l in open(vf):
+            if not l.strip(): continue
+            v = json.loads(l)
+            if v.get('action') in ('missed', 'hub') or v.get('verdict') not in ('correct', 'wrong', 'unclear'): continue
+            tally['n'] += 1
+            if v['verdict'] == 'wrong': tally['wrong'] += 1; tally[v.get('failure') or 'other'] += 1
+        rows.append((int(m.group(1)), b, h, stype, mode, tally))
+    rows.sort()
+    print(f'\nCOMPARE {FILE}: wrong-verdict rate before and after each change (up to {W} like batches a side)')
+    if FILE in ('VERIFY.md',): print('  note: the verdicts come from the brief that changed, so a shift may be the checker, not the work it judges')
+    print('  note: windows are consecutive batches; source order and store size also change across them')
+    for i in range(1, len(rows)):
+        if rows[i][2] == rows[i - 1][2]: continue
+        _, b, h, st, md, _ = rows[i]
+        after = [r for r in rows[i:] if r[2] == h and r[3] == st and r[4] == md][:W]
+        before = [r for r in rows[:i] if r[2] == rows[i - 1][2] and r[3] == st and r[4] == md][-W:]
+        if not before or not after: print(f'  {b} ({rows[i-1][2]} -> {h}): no like batches on one side ({st}, {md})'); continue
+        A, Bf = collections.Counter(), collections.Counter()
+        for r in before: Bf.update(r[5])
+        for r in after: A.update(r[5])
+        print(f'  change at {b}: {rows[i-1][2]} -> {h}; {st}, {md}; before {before[0][1]}-{before[-1][1]} ({len(before)}), after {after[0][1]}-{after[-1][1]} ({len(after)})')
+        for kind in ['wrong'] + sorted(k for k in set(A) | set(Bf) if k not in ('n', 'wrong')):
+            if Bf['n'] and A['n'] and (Bf[kind] or A[kind]):
+                d, lo, hi = newcombe(Bf[kind], Bf['n'], A[kind], A['n'])
+                flag = 'no measured effect' if lo <= 0 <= hi else ('fell' if hi < 0 else 'rose')
+                print(f'    {kind:11} {rate(Bf[kind], Bf["n"]):18} -> {rate(A[kind], A["n"]):18} diff {d:+.1%} [{lo:+.1%}, {hi:+.1%}]  {flag}')
