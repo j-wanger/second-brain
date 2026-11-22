@@ -21,3 +21,4 @@ pi-worker resolves the roster builder, fills the builder preamble, adds the brie
 
 ## History
 - 2026-11-18: created from the nana-pi capability model
+- 2026-11-22 r: re-checked against counter-evidence small-index-runs-created-more-ideas (names-only index led resolvers to create more ideas): the builder gets a digest selected by the brief, not a names-only index; met stands

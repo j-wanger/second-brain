@@ -132,6 +132,38 @@ for k, d in FT.items():
 for p, c, _ in applies():
     if c not in live and c not in evid: warn(f'consumption/projects/{p}/applies.md', f'line for "{c}", which is not a live idea or evidence item')
 
+# --- propagate-invalidation: what depends on an idea is flagged when the idea is put in doubt
+#   counter-evidence (evidence-) added after a feature was last edited -> that feature's verdict on the idea is stale
+#   a signed idea reworded since sign-off -> evidence attached to it and applies lines citing it are flagged too
+def _git_times(fmt_args, paths):
+    out, cur = {}, None
+    for l in subprocess.run(['git', 'log', *fmt_args, '--name-only', '--format=@%ct', '--', *paths], cwd=ROOT, capture_output=True, text=True).stdout.split('\n'):
+        if l.startswith('@'): cur = int(l[1:])
+        elif l.strip() and l.strip() not in out: out[l.strip()] = cur
+    return out
+_ev_created = _git_times(['--diff-filter=A', '--reverse'], ['evidence'])  # oldest add first, so each file keeps its first creation time
+_feat_changed = _git_times([], ['consumption/projects'])
+import collections as _co
+_against = _co.defaultdict(list)
+for s, d in V.items():
+    if d.live:
+        for a in d.fm.get('attached_to') or []:
+            if a.get('as') == 'evidence-': _against[a.get('to')].append(s)
+for k, d in FT.items():
+    tf = _feat_changed.get(d.path)
+    if tf is None: continue
+    for g in d.fm.get('governed_by') or []:
+        c = g.get('concept')
+        if g.get('status') not in ('met', 'partial'): continue
+        newer = [e for e in _against.get(c, []) if (_ev_created.get(f'evidence/{e}.md') or 0) > tf]
+        if newer: warn(d.path, f'STALE {c}: counter-evidence added after this feature was last reviewed ({", ".join(sorted(newer)[:3])}{" ..." if len(newer) > 3 else ""}); re-check its {g.get("status")} verdict')
+_reworded = {s for s, a in AG.items() if a.get('state') == 'agreed' and s in C and C[s].statement != a.get('statement')}
+for s, d in V.items():
+    if d.live and any(a.get('to') in _reworded for a in d.fm.get('attached_to') or []):
+        warn(d.path, f'STALE attached to {", ".join(sorted({a.get("to") for a in d.fm.get("attached_to") or []} & _reworded))}, reworded since sign-off; check the attachment still holds')
+for p, c, _ in applies():
+    if c in _reworded: warn(f'consumption/projects/{p}/applies.md', f'STALE line for {c}, reworded since sign-off; check it still applies')
+
 # --- log
 known = set(C) | set(V)
 for n, x in enumerate(L, 1):
@@ -144,15 +176,17 @@ for n, x in enumerate(L, 1):
 
 # --- quotes (quote-bound): from batch b4 on, every new/refine/attach line carries a verbatim quote from its source
 def qbatch(b): m = re.match(r'b(\d+)$', b or ''); return m and int(m.group(1)) >= 4
+def fmbatch(b): return bool(re.match(r'(f|m)-', b or ''))  # fix and merge-repair lines: checked when they carry a quote (quote-check, 2026-11-22)
 for n, x in enumerate(L, 1):
-    if not qbatch(x.get('batch')) or x.get('action') not in ('new', 'refine', 'partial', 'attach'): continue
+    if not (qbatch(x.get('batch')) or fmbatch(x.get('batch'))) or x.get('action') not in ('new', 'refine', 'partial', 'attach'): continue
     if batch and x['batch'] != batch: continue
     qt, src = x.get('quote'), x.get('source')
+    if not qt and fmbatch(x.get('batch')): continue
     if not qt: err(f'log.jsonl:{n}', f'{x.get("concept")}: no "quote" (verbatim words from the source that support this decision)'); continue
     t = note_text(src or '')
     if t is None: err(f'log.jsonl:{n}', f'source {src} not found'); continue
     if norm(qt) not in norm(t): err(f'log.jsonl:{n}', f'{x.get("concept")}: quote not found verbatim in {src}: "{qt[:80]}"')
-    if words(qt) > 40: err(f'log.jsonl:{n}', 'quote over 40 words')
+    if words(qt) > 40 and not fmbatch(x.get('batch')): err(f'log.jsonl:{n}', 'quote over 40 words')
 
 # --- content rules (scripts/rules.py): errors for batches from b167, R4 a warning
 import rules as _rules
@@ -228,6 +262,8 @@ def head(path):
 old_log = head('log.jsonl')
 if old_log is not None and not open(P('log.jsonl')).read().startswith(old_log): err('log.jsonl', 'existing lines were changed or removed (append only)')
 changed = set(subprocess.run(['git', 'diff', '--name-only', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
+added_files = set(subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split()) | \
+    set(subprocess.run(['git', 'diff', '--name-only', '--diff-filter=A', 'HEAD', '--', 'concepts', 'evidence'], cwd=ROOT, capture_output=True, text=True).stdout.split())
 for d in list(C.values()) + list(V.values()):
     if d.path not in changed: continue  # unchanged since HEAD: nothing to compare
     o = head(d.path)
@@ -244,6 +280,71 @@ if batch:
         done = {x.get('source') for x in L if x.get('batch') == batch}
         for s in man['sources']:
             if s not in done: err(f'runs/{batch}.json', f'source {s} has no log line')
+        for s in sorted(x for x in done - set(man['sources']) if x):
+            err(f'runs/{batch}.json', f'log lines cite {s}, which is not in the manifest (preregister it, or log it in its own batch)')
+
+# --- Implementations and Sources lines (derived-knowledge-checkable-against-origin, append-only-memory)
+def numnorm(s): return re.sub(r'(?<=\d),(?=\d{3}\b)', '', s)
+SRCLINE = re.compile(r'- (?:bound: )?((?:sources|notes)/\S+?\.md):\s*(.*)')
+import functools
+@functools.lru_cache(maxsize=None)
+def _note_nums(path):
+    t = note_text(path)
+    return None if t is None else numnorm(norm(t))
+def line_numbers_missing(l):
+    m = SRCLINE.match(l)
+    if not m: return []
+    tn = _note_nums(m.group(1))
+    if tn is None: return []
+    body = re.sub(r'\b(?:[Ss]ec(?:tion|s?\.)?|[Tt]able|[Ff]ig(?:ure|\.)?|[Aa]ppendix|PR|[Ii]ssue|[Ss]tage|[Ss]tep|[Ll]ine)s?\s+[\d.]+(?:\s*(?:and|to|,)\s*[\d.]+)*', ' ', numnorm(m.group(2)))
+    return [num for num in sorted(set(re.findall(r'(?<![\w.,])\d+(?:\.\d+)?(?![\w])', body)))
+            if (len(num) >= 2 or '.' in num) and not re.search(r'(?<![\d.])' + re.escape(num) + r'(?![\d])', tn)]
+new_log = L[len([1 for l in (old_log or '').split('\n') if l.strip()]):] if old_log is not None else []
+own_srcs = {x.get('source') for x in new_log if x.get('source')}
+for d in list(C.values()) + list(V.values()):
+    if not d.live: continue
+    o = head(d.path) if d.path in changed else None
+    old_lines = set()
+    if o is not None:
+        secs = {}
+        for s_ in ('\n' + o.split('---', 2)[-1].strip('\n')).split('\n## ')[1:]:
+            h_, _, r_ = s_.partition('\n'); secs[h_.strip()] = [l for l in r_.split('\n') if l.startswith('- ')]
+        old_lines = set(secs.get('Implementations', []) + secs.get('Sources', []))
+    cur = d.lines('Implementations') + d.lines('Sources')
+    for l in cur:
+        miss = line_numbers_missing(l)
+        if miss: ((err if (o is not None and l not in old_lines) or (o is None and d.path in added_files) else warn)
+                  (d.path, f'number {", ".join(miss)} in a source line is not in its note: {l[:80]}'))
+    if o is not None:
+        for l in sorted(old_lines - set(cur)):
+            m = SRCLINE.match(l)
+            if m and m.group(1) not in own_srcs:
+                (err if '--agent' in args else warn)(d.path, f'line from {m.group(1)} changed or removed, but no new log line cites that source (other sources\' lines are kept verbatim): {l[:80]}')
+
+# --- extractor and verifier quotes (quote-bound-judgment): checked for the batch named by --batch
+if batch:
+    import glob as _gl
+    for _xf in sorted(_gl.glob(P('extract', batch, '*.json'))):
+        try: _xj = json.load(open(_xf))
+        except Exception as _e: err(os.path.relpath(_xf, ROOT), f'unparseable extract file: {_e}'); continue
+        _xt = note_text(_xj.get('source') or '')
+        if _xt is None: err(os.path.relpath(_xf, ROOT), f'source {_xj.get("source")} not found'); continue
+        _xn = norm(_xt)
+        for _i, _it in enumerate(_xj.get('items') or [], 1):
+            if _it.get('quote') and norm(_it['quote']) not in _xn: err(os.path.relpath(_xf, ROOT), f'item {_i}: quote not found verbatim in {_xj.get("source")}: "{_it["quote"][:70]}"')
+    _store_txt = None
+    for _vf in sorted(_gl.glob(P('review', f'verify-{batch}.jsonl')) + _gl.glob(P('review', f'verify-{batch}.[0-9].jsonl'))):
+        for _vl in open(_vf):
+            try: _v = json.loads(_vl)
+            except ValueError: continue
+            _q, _n = _v.get('quote'), _v.get('log_line')
+            if not _q or not isinstance(_n, int) or not 0 < _n <= len(L): continue
+            _parts = [norm(s) for s in re.split(r'\s*(?:\.\.\.|…)\s*', _q) if len(s.split()) >= 3]
+            _src = norm(note_text(L[_n - 1].get('source') or '') or '')
+            if all(s in _src for s in _parts): continue
+            if _store_txt is None: _store_txt = norm(' '.join(d.text for d in list(C.values()) + list(V.values())) + open(P('log.jsonl')).read())
+            if all(s in _src or s in _store_txt for s in _parts): continue
+            warn(os.path.relpath(_vf, ROOT), f'log line {_n}: verifier quote not found in the source, the store or the log: "{_q[:70]}"')
 
 # --- agent may only touch its paths
 if '--agent' in args:

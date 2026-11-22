@@ -73,11 +73,17 @@ for (let r = 0; r < rounds.length; r++) {
   const pulled = await agent(
     `Read-only database export, then one command. 1) ToolSearch with query "select:ArtifactData". 2) ArtifactData action "list", url "https://claude.ai/artifact/Mhf82dqFWad7Sg9HgoZ6aX", collection "state", query {"limit": 1000}, out_dir "${PULL}". 3) The same with collection "proposals" (it may be empty). Never write to the database. 4) Run: cd ${ROOT} && ${PY} pull ${PULL} ; echo "exit=$?". Return ok=true only if both lists succeeded and the command printed exit=0; output = the command's raw output verbatim.`,
     { label: `pull sign-offs ${R[0].id}`, phase: 'Clerk', schema: CLERK, effort: 'low' })
-  if (!pulled || !pulled.ok) log(`sign-off pull before ${R[0].id} failed; lanes use the last pulled sign-offs: ${pulled ? pulled.output.slice(-300) : 'agent failed'}`)
+  // guard-fails-closed (2026-11-22): a failed pull stops the run, since lanes cut on stale sign-offs can edit text the owner
+  // has just signed; args.staleSignoffsOk continues on the last copy, and the round record says so
+  if (!pulled || !pulled.ok) {
+    const why = `sign-off pull before ${R[0].id} failed: ${pulled ? pulled.output.slice(-300) : 'agent failed'}`
+    if (!args.staleSignoffsOk) { out.stopReason = why + ' (rerun with staleSignoffsOk: true to continue on the last pulled copy)'; break }
+    log(why + '; continuing on the last pulled sign-offs (staleSignoffsOk)')
+  }
   const fixName = pending.length ? 'fix-' + R[0].id : null
   const mk = await clerk(ROOT, [...R.map(b => `${PY} lane ${b.id} ${b.id}`), ...(fixName ? [`${PY} lane ${fixName}`] : [])], `lanes ${R[0].id}..`)
   if (!mk || !mk.ok) { out.stopReason = `could not create lanes for round ${r + 1}: ${mk ? mk.output.slice(-500) : 'clerk failed'}`; break }
-  const rec = { batches: R.map(b => b.id), resolve: {}, vcount: {}, vreport: {}, fix: null }
+  const rec = { batches: R.map(b => b.id), resolve: {}, vcount: {}, vreport: {}, fix: null, staleSignoffs: !(pulled && pulled.ok) }
 
   const lanes = R.map(b => (async () => {
     const wt = `${LANES_DIR}/${b.id}`

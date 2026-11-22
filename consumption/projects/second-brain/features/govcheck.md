@@ -17,3 +17,4 @@ Before a governing-level consolidation is applied, code checks which ideas cited
 ## History
 - 2026-11-18 r1: created from the capability re-model (as built)
 - 2026-11-18 r3: updated from today's runs and process changes (union-of-checkers-catches-more cites mapper agreement from run-consolidation-govcheck; status unchanged)
+- 2026-11-22 r: re-checked against counter-evidence cross-family-verifier-pair-added-0-012 and lens-verifier-caught-3-of-4-escaped-plants: both concern verifier runs on plants, not two mappers of features; met stands

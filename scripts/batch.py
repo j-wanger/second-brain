@@ -35,6 +35,8 @@ def signals():  # capture failure signals after every close and fix (close-the-p
     return {'ok': r.returncode == 0, 'anomalies': [l for l in out if l.startswith('ANOMALY')], 'summary': out[-1] if out else 'signals: no output (capture did not run)'}
 
 if cmd == 'open':
+    if os.path.exists(mp) and os.environ.get('SB_REOPEN') != '1':  # preregister-runs-keep-failures: a manifest is never silently replaced
+        sys.exit(f'runs/{B}.json exists (opened at {json.load(open(mp)).get("start_commit", "?")[:8]}); use a new batch id, or SB_REOPEN=1 to replace it on purpose')
     if os.environ.get('SB_NO_SANDBOX') != '1':  # check-a-setting-by-its-effect: no batch starts where agents could write anywhere
         sc = subprocess.run(['sh', os.path.join(HERE, 'sandbox_check.sh')], cwd=ROOT, capture_output=True, text=True)
         if sc.returncode: sys.exit('sandbox check failed (set SB_NO_SANDBOX=1 to open anyway):\n' + sc.stdout)

@@ -3,10 +3,19 @@
 import sys, os, re, json, glob, collections
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 L = log(); C, V, H = ideas(), evidence(), hubs(); AG = agreed()
+import math
+def wilson(k, n, z=1.96):  # small-gaps-need-intervals: every rate gets a 95% interval; a zero gets its upper bound
+    if not n: return (0, 0)
+    p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (max(0, (c - h) / d), min(1, (c + h) / d))
+def rate(k, n):
+    if not n: return '-'
+    lo, hi = wilson(k, n)
+    return f'0 of {n} (<= {hi:.0%})' if k == 0 else f'{k / n:.0%} [{lo:.0%}-{hi:.0%}]'
 by = collections.OrderedDict()
 for x in L: by.setdefault(x['batch'], []).append(x)
 print('OBLIGATIONS')
-print('batch  srcs planned  new +idea  attach refine partial merge none hub  gaps  new/src   verified ok/wrong/unclear')
+print('batch  srcs planned  new +idea  attach refine partial merge none hub  gaps  new/src   verified ok/wrong/unclear   wrong rate [95%]')
 for b, xs in by.items():
     srcs = {x['source'] for x in xs if x.get('source')}
     man = P('runs', f'{b}.json'); planned = len(json.load(open(man))['sources']) if os.path.exists(man) else '-'
@@ -17,6 +26,7 @@ for b, xs in by.items():
     vl = [json.loads(l) for l in open(vf) if l.strip()] if os.path.exists(vf) else None
     ver = collections.Counter(v['verdict'] for v in vl if v.get('action') != 'missed') if vl else None
     vs = f"{ver['correct']}/{ver['wrong']}/{ver['unclear']} +{sum(1 for v in vl if v.get('action') == 'missed')} missed" if ver else '-'
+    vs = f"{vs:28} {rate(ver['wrong'], sum(ver.values()))}" if ver else vs
     print(f"{b:6} {len(srcs):4} {planned!s:>7} {c['new']:4} {newi:4} {c['attach']:6} {c['refine']:6} {c['partial']:7} {c['merge']:5} {c['none']:4} {c['hub']:3} {gaps:5} {(newi / len(srcs)) if srcs else 0:8.2f}   {vs}")
 vf = sorted(x for x in glob.glob(P('review', 'verify-*.jsonl')) if not re.search(r'\.\d\.jsonl$', x))
 if vf:
@@ -26,6 +36,33 @@ print(f'signed-off statements reworded since sign-off: {len(re_ag)} {re_ag}')
 no_src = [s for s, d in C.items() if not d.sources()]
 print(f'live ideas {len(C)}, evidence {len(V)}, hubs {len(H)}; ideas without a source: {len(no_src)}; '
       f'ideas not signed off: {sum(1 for s in C if AG.get(s, {}).get("state") != "agreed")}')
+# cost-beside-accuracy: tokens per round beside what the round produced and how much of it the verifiers judged wrong.
+# rounds.jsonl 'spent' is the orchestrating workflow's cumulative output-token count, so a round's cost is the difference
+# from the round before; the first recorded round has no base and is left out.
+rf = P('review', 'rounds.jsonl')
+if os.path.exists(rf):
+    rs = [json.loads(l) for l in open(rf) if l.strip()]
+    print('\nCOST (output tokens per round; first round has no base; * = batches between rounds unrecorded, their tokens included)')
+    print('round      batches            tokens   sources  decisions  wrong rate [95%]        tokens/source  tokens/correct')
+    tot = collections.Counter()
+    for prev, r in zip(rs, rs[1:]):
+        if not (isinstance(r.get('spent'), int) and isinstance(prev.get('spent'), int)): continue
+        tok = r['spent'] - prev['spent']
+        srcs = len({x['source'] for b in r['batches'] for x in by.get(b, []) if x.get('source')})
+        k = n = 0
+        for b in r['batches']:
+            vf = P('review', f'verify-{b}.jsonl')
+            for l in (open(vf) if os.path.exists(vf) else []):
+                if not l.strip(): continue
+                v = json.loads(l)
+                if v.get('action') == 'missed' or v.get('verdict') not in ('correct', 'wrong', 'unclear'): continue
+                n += 1; k += v['verdict'] == 'wrong'
+        tot.update(tok=tok, srcs=srcs, n=n, k=k)
+        bn = lambda b: int(re.sub(r'\D', '', b) or 0)
+        gap = '*' if bn(r['batches'][0]) != bn(prev['batches'][-1]) + 1 else ' '  # unrecorded work between rounds is in this round's tokens
+        bs = ','.join(r['batches']); print(f"{r['round']:9}{gap} {bs[:18]:18} {tok:9,} {srcs:8} {n:10}  {rate(k, n):22} {tok // srcs if srcs else 0:13,} {tok // (n - k) if n > k else 0:14,}")
+    if tot['srcs']: print(f"all        {'':18} {tot['tok']:9,} {tot['srcs']:8} {tot['n']:10}  {rate(tot['k'], tot['n']):22} {tot['tok'] // tot['srcs']:13,} {tot['tok'] // max(1, tot['n'] - tot['k']):14,}")
+
 print('\nLIMITS')
 s = sorted(len(d.statement.split()) for d in C.values()); b = sorted(d.body_words for d in C.values())
 print(f'statement words median {s[len(s)//2]} max {s[-1]} (cap 40); body words median {b[len(b)//2]} max {b[-1]} (cap 250)')
@@ -41,11 +78,6 @@ print(f'INDEX.md words: {len(open(P("INDEX.md")).read().split()) if os.path.exis
 # verdicts are one run or two merged runs. The merge effect is measured on the same batches: run 1 alone, run 2 alone,
 # merged. Rates are of judged decisions (missed items excluded); unclear counts in the denominator.
 if '--by-version' in sys.argv:
-    import math
-    def wilson(k, n, z=1.96):
-        if not n: return (0, 0)
-        p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-        return ((c - h) / d, (c + h) / d)
     def tally(f):
         k = n = 0
         for l in open(f):

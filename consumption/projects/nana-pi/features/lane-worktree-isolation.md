@@ -18,3 +18,4 @@ Every lane lives at ~/<repo>-wt/<lane> on feat/<lane> from main; pi-worker check
 
 ## History
 - 2026-11-18: created from the nana-pi capability model
+- 2026-11-22 r: re-checked against counter-evidence parallel-writers-built-a-compiler: one builder per worktree is the guard that evidence says parallel writers lack; met stands

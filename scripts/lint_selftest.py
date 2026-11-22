@@ -55,7 +55,20 @@ BAD = [
     ('technique attached to a technique', 'only a finding', lambda: edit('evidence/abandon-unstopped-trial.md', 'to: bind-check-to-hash, as: technique', 'to: credentials-held-by-proxy, as: technique')),
     ('finding attached both for and against one idea', 'attach once as mixed', lambda: edit(EV, '  - {to: planted-ground-truth, as: evidence+}', '  - {to: planted-ground-truth, as: evidence+}\n  - {to: planted-ground-truth, as: evidence-}')),
     ('attach where no idea covers it (R3)', 'R3', lambda: logline(batch='b999', concept=UNSIGNED, action='attach', why='t', store_gap='no idea covers this', **Q)),
+    # 2026-11-22: source-line numbers, other sources' lines, manifest coverage, fix-line quotes
+    ('new source line with a number its note lacks', 'not in its note', lambda: edit(EV, 'one round, 12 notes', 'one round, 9731 notes')),
+    ('agent removes another source\'s line', 'no new log line cites that source', lambda: edit(IMPL, IMPL_LINE + '\n', ''), ('--agent',)),
+    ('batch log cites a source outside its manifest', 'not in the manifest', lambda: (
+        open(F('runs/b999.json'), 'w').write(json.dumps({'batch': 'b999', 'sources': [Q['source']]})),
+        logline(batch='b999', concept=UNSIGNED, action='attach', why='t', **Q),
+        logline(batch='b999', concept=UNSIGNED, action='attach', why='t', source=IMPL_SRC, quote=IMPL_Q)), ('--batch', 'b999')),
+    ('fix line quote not in the source', 'quote not found verbatim', lambda: logline(batch='f-b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'], quote='words that are not in the record')),
+    ('extractor quote not in the source', 'item 1: quote not found verbatim', lambda: (os.makedirs(F('extract/b999'), exist_ok=True),
+        open(F('extract/b999/x.json'), 'w').write(json.dumps({'source': Q['source'], 'items': [{'kind': 'finding', 'text': 't', 'quote': 'words that are not in the record'}]}))), ('--batch', 'b999')),
 ]
+IMPL, IMPL_SRC = 'concepts/planted-ground-truth.md', 'notes/items/arxiv-org-abs-2410-10813.md'
+IMPL_LINE = '- notes/items/arxiv-org-abs-2410-10813.md: LongMemEval hides indirect evidence statements in filler sessions, labelled has_answer and answer_session_ids'
+IMPL_Q = 'Memory products for chat assistants'
 GOOD = [
     ('nothing changed', lambda: None),
     ('valid attach log line', lambda: logline(batch='b999', concept=UNSIGNED, action='attach', why='t', **Q)),
@@ -70,17 +83,20 @@ GOOD = [
         edit(f'concepts/{UNSIGNED}.md', stmt(f'concepts/{UNSIGNED}.md'), stmt(f'concepts/{UNSIGNED}.md').rstrip('.') + ', in most cases.'),
         append(f'concepts/{UNSIGNED}.md', '- 2026-11-18 b999: selftest reword\n'))),
     ('statement wording with hedges and no number (R2/R4 withdrawn)', lambda: edit(EV, stmt(EV), 'Ingest can reach most outcomes an outside labeller wrote in advance, in one round.')),
+    ('agent rewrites a line of the source it logs', lambda: (edit(IMPL, IMPL_LINE, IMPL_LINE + ' (unmeasured)'),
+        logline(batch='b999', concept='planted-ground-truth', action='refine', why='t', source=IMPL_SRC, quote=IMPL_Q)), ('--agent',)),
+    ('fix line with no quote', lambda: logline(batch='f-b999', concept=UNSIGNED, action='attach', why='t', source=Q['source'])),
 ]
 results, ok = [], True
 base, r = lint()
 if base: print('baseline not clean; fix the store first:', base[:3]); sys.exit(2)
-for name, want, f in BAD:
-    f(); errs, _ = lint()
+for name, want, f, *a in BAD:
+    f(); errs, _ = lint(*(a[0] if a else ()))
     hit = any(want in e for e in errs); ok &= hit
     results.append({'case': name, 'kind': 'bad', 'pass': hit, 'errors': errs[:2]})
-    sh('git', 'checkout', '-q', '--', '.', cwd=T)
-for name, f in GOOD:
-    f(); errs, _ = lint()
+    sh('git', 'checkout', '-q', '--', '.', cwd=T); sh('git', 'clean', '-qfd', '--', 'runs', 'extract', cwd=T)
+for name, f, *a in GOOD:
+    f(); errs, _ = lint(*(a[0] if a else ()))
     good = not errs; ok &= good
     results.append({'case': name, 'kind': 'good', 'pass': good, 'errors': errs[:2]})
     sh('git', 'checkout', '-q', '--', '.', cwd=T)
