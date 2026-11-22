@@ -8,7 +8,6 @@ When an agent has failed, been corrected, or solved a similar task before, it re
 
 ## Ideas
 - advise-not-gate-quality-checks
-- agent-reports-its-own-failures
 - bad-runs-become-regression-cases
 - close-the-production-loop
 - enforce-advice-at-action-points

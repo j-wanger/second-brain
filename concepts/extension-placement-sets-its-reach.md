@@ -17,3 +17,4 @@ An extension placed between the client and the agent can change what the agent s
 
 ## History
 - 2026-11-17 f-b111: created (verifier b111, log 15745): the b111 store_gap said no idea covers where extensions sit, which PROCESS makes new; the proxy technique moved here from tool-interface-is-context
+- 2026-11-22 b176: middleware-rewrites-tools-per-call attached as technique: second independent source notes/items/gh-langchain-ai-deepagents.md (second-source pass)

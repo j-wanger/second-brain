@@ -4,7 +4,7 @@ dropped_why: "verifier b76 (log 11750): a cost figure neither supports nor limit
 name: Sampled strong judging plus anchors cost about two thirds of judging all
 kind: finding
 attached_to:
-  - {to: anchors-separate-judge-drift, as: evidence+}
+  - {to: remeasure-checker-on-change, as: evidence+}
 ---
 Scoring every item with a cheap judge, a sampled share with the strong judge, and adding anchors cost about 0.64 of strong-judging every item.
 

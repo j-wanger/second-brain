@@ -9,7 +9,7 @@ import sys, os, re, json, glob
 sys.path.insert(0, os.path.dirname(__file__)); from store import *
 
 args = [a for a in sys.argv[1:] if a != '--owner']; OWNER = '--owner' in sys.argv
-DAY = '2026-11-18'
+DAY = os.environ.get('SB_DAY', '2026-11-18'); BATCH = os.environ.get('SB_BATCH', 'c')  # a later pass names its own batch
 def die(m): sys.exit(f'consolidate: {m}')
 def cpath(s): return P('concepts', s + '.md')
 def epath(s): return P('evidence', s + '.md')
@@ -17,7 +17,7 @@ def read(p): return open(p).read()
 def split(t):
     _, fm, body = t.split('---', 2); return fm, body
 def join(fm, body): return '---' + fm + '---' + body
-def add_history(body, line): return body.rstrip('\n') + f'\n- {DAY} c: {line}\n'
+def add_history(body, line): return body.rstrip('\n') + f'\n- {DAY} {BATCH}: {line}\n'
 def set_key(fm, key, val):
     if re.search(rf'^{key}:.*$', fm, re.M): return re.sub(rf'^{key}:.*$', f'{key}: {val}', fm, count=1, flags=re.M)
     return fm.rstrip('\n') + f'\n{key}: {val}\n'
@@ -35,7 +35,7 @@ def add_lines(body, name, lines):
     return body[:i] + f'\n## {name}\n' + '\n'.join(new) + '\n' + body[i:]
 def log(concept, action, why):
     with open(P('log.jsonl'), 'a') as f:
-        f.write(json.dumps({'batch': 'c', 'source': None, 'concept': concept, 'action': action, 'why': why, 'store_gap': None}, ensure_ascii=False) + '\n')
+        f.write(json.dumps({'batch': BATCH, 'source': None, 'concept': concept, 'action': action, 'why': why, 'store_gap': None}, ensure_ascii=False) + '\n')
 def signed(s): return agreed().get(s, {}).get('state') == 'agreed'
 def need_live(s):
     if not os.path.exists(cpath(s)) or not Doc(cpath(s)).live: die(f'{s} is not a live idea')
@@ -114,7 +114,7 @@ elif cmd == 'demote':
     stmt = stmt[0].upper() + stmt[1:]
     name = json.dumps(d.fm.get('name', s), ensure_ascii=False)
     open(epath(ev), 'w').write(f'---\nname: {name}\nkind: {kind}\nattached_to:\n  - {{to: {parent}, as: {att}}}\n---\n{stmt}\n\n## Sources\n' + '\n'.join(src) +
-                               f'\n\n## History\n- {DAY} c: demoted from idea {s}: {why}\n')
+                               f'\n\n## History\n- {DAY} {BATCH}: demoted from idea {s}: {why}\n')
     import subprocess
     subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'fitcap.py'), epath(ev)], capture_output=True)
     if Doc(epath(ev)).body_words > 150:  # the idea's lines are kept verbatim; set on main by code, never by an agent

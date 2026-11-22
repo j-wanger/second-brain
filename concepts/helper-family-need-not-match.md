@@ -16,3 +16,4 @@ A helper whose output feeds a main model, such as a summarizer feeding a debugge
 
 ## History
 - 2026-11-17 f-fix-b127: created (verifier fix-b127, log 18044, taking verifier b124's second option for log 17298): the summarizer-debugger family-pairing result has no helper set against the main model doing the job itself, so it does not bear on helper size
+- 2026-11-22 b176: self-made-memory-transferred-across-families attached as evidence+: second independent source sources/repos/illuin-tech__daedalus.md (second-source pass)

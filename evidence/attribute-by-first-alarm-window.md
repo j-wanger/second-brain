@@ -2,7 +2,7 @@
 name: Blame the judge when anchors alarm within a window of the main alarm
 kind: technique
 attached_to:
-  - {to: anchors-separate-judge-drift, as: technique}
+  - {to: remeasure-checker-on-change, as: technique}
 ---
 Compare first alarm times: if the anchor monitor fires within a guard window W of the main alarm, the verdict is judge; if the main fires more than W earlier, system. Report "both" as judge.
 

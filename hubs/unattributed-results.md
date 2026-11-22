@@ -27,7 +27,6 @@ When a system with several parts scores higher or fails, you cannot tell which p
 - wait-on-the-condition-not-time
 
 ## Also relevant
-- anchors-separate-judge-drift
 - error-analysis-before-evaluators
 - improve-scaffold-before-weights
 

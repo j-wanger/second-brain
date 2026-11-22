@@ -16,3 +16,4 @@ Give an agent workflow a dry-run mode that skips the model step and emits synthe
 
 ## History
 - 2026-11-18 f-b138: created (verifier b138, log 18854): b138's store_gap said no idea covers a model-free dry run, which PROCESS makes new; the langfuse line moved here from test-model-output-readers-with-real-shapes
+- 2026-11-22 b176: fake-model-server-e2e attached as technique: second independent source sources/repos/vincentkoc__tokenjuice.md (second-source pass)

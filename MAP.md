@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 333 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 331 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -189,7 +189,6 @@
 
 ## repeated-mistakes
 - advise-not-gate-quality-checks
-- agent-reports-its-own-failures
 - bad-runs-become-regression-cases
 - close-the-production-loop
 - enforce-advice-at-action-points
@@ -296,7 +295,6 @@
   - measure-checker-on-a-panel
     - behaviour-coverage-against-intent
     - remeasure-checker-on-change
-      - anchors-separate-judge-drift
   - self-correction-needs-external-signal
     - flaky-results-mislead-agents
     - refine-to-green-overfits

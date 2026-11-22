@@ -16,3 +16,4 @@ Test prompt assembly by asserting the whole assembled system and user prompt, no
 
 ## History
 - 2026-11-17 f-b121: created from the Cyrus repo study (verifier b121, log 16850: no idea covered regression-testing prompt assembly, so the outcome is new, not a technique of record-harness-version); the technique assert-whole-assembled-prompt is folded in
+- 2026-11-22 b176: prompt-render-hash-version attached as technique: second independent source sources/repos/qybaihe__mu.md (second-source pass)

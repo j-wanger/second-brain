@@ -8,7 +8,6 @@ When the agent that did the work, or an unaudited model judge, decides whether i
 
 ## Ideas
 - agree-done-before-work
-- anchors-separate-judge-drift
 - approval-counts-as-oversight-only-when-tested
 - approximate-toward-the-cheap-error
 - behaviour-coverage-against-intent

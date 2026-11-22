@@ -2,7 +2,7 @@
 name: Too few or too rarely sampled anchors blamed judge drift on the system
 kind: finding
 attached_to:
-  - {to: anchors-separate-judge-drift, as: evidence-}
+  - {to: remeasure-checker-on-change, as: evidence-}
 ---
 With under-provisioned anchors (k=50, sampled at rate 1/20), 48-50 of 60 judge drifts were blamed on the system; anchors must be sampled often enough to out-run the main monitor.
 

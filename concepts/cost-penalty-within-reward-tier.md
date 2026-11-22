@@ -16,3 +16,4 @@ When a training reward also penalizes cost, such as turns taken, compare a sampl
 
 ## History
 - 2026-11-17 f-b98: created (verifier b98, log 14275): no idea covered shaping a training reward by cost only among equally successful samples; same-tier-turn-penalty is not a way to carry out cost-beside-accuracy (reporting cost against cheap baselines); placed under wasted-model-calls, the closest hub
+- 2026-11-22 b176: efficiency-advantage-on-edit-turns attached as technique: second independent source sources/repos/facebookresearch__context-language-models.md (second-source pass)
