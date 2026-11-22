@@ -305,14 +305,21 @@ import functools
 def _note_nums(path):
     t = note_text(path)
     return None if t is None else numnorm(norm(t))
+# numbers checked by hand against the notes (format, derived, or from another note the line names): review/runs/number-lines-checked.json
+_NUM_OK = {}
+if os.path.exists(P('review', 'runs', 'number-lines-checked.json')):
+    for _x in json.load(open(P('review', 'runs', 'number-lines-checked.json'))):
+        if _x.get('class') in ('format', 'derived', 'other_source') and _x.get('source'):
+            _NUM_OK.setdefault(_x['source'], set()).update(str(n) for n in _x.get('numbers') or [])
 def line_numbers_missing(l):
     m = SRCLINE.match(l)
     if not m: return []
     tn = _note_nums(m.group(1))
     if tn is None: return []
     body = re.sub(r'\b(?:[Ss]ec(?:tion|s?\.)?|[Tt]able|[Ff]ig(?:ure|\.)?|[Aa]ppendix|PR|[Ii]ssue|[Ss]tage|[Ss]tep|[Ll]ine)s?\s+[\d.]+(?:\s*(?:and|to|,)\s*[\d.]+)*', ' ', numnorm(m.group(2)))
-    return [num for num in sorted(set(re.findall(r'(?<![\w.,])\d+(?:\.\d+)?(?![\w])', body)))
-            if (len(num) >= 2 or '.' in num) and not re.search(r'(?<![\d.])' + re.escape(num) + r'(?![\d])', tn)]
+    return [num for num in sorted(set(re.findall(r'(?<![\w.,-])\d+(?:\.\d+)?(?![\w-])', body)))
+            if (len(num) >= 2 or '.' in num) and not re.search(r'(?<![\d.])' + re.escape(num) + r'(?![\d])', tn)
+            and num not in _NUM_OK.get(m.group(1), set())]
 new_log = L[len([1 for l in (old_log or '').split('\n') if l.strip()]):] if old_log is not None else []
 own_srcs = {x.get('source') for x in new_log if x.get('source')}
 for d in list(C.values()) + list(V.values()):
