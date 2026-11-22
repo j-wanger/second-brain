@@ -29,9 +29,18 @@ Run 2026-11-21; scored by code (review/runs/exp-verifier-remeasure/result.json; 
 
 The prediction was wrong on catch rate: 0.675, under 0.80, the same as the plain verifier without lenses on b160 (0.675). The false-alarm part held: both runs at most 0.08.
 
+## Follow-up (not preregistered): the brief before the narrowing, same plants
+Two runs (O1, O2) with VERIFY.md as of d6ba7d7b (546ea3df72ce, scope lens before narrowing) on copies of the same planted store (result-old-brief.json).
+- Plants caught: O1 15, O2 12; mean 0.675, the same as the current brief. Together 17.
+- Flags on unplanted allowed lines: O1 3 (0.059), O2 6 (0.118), against 0.039 and 0.078 for the current brief.
+- Missed by all four runs: 19829 (retrieval, near-duplicate), 19839 and 19852 (wording: a rule turned into "must never", "long traces" into "every long trace").
+
+So the narrowing cost no catches and flagged fewer clean lines; the drop from 0.90 comes from the batch and the plants, not the brief. Strengthened quantifiers in an added line are a blind spot of both briefs.
+
 ## Limits
-One batch, 20 plants from one planting run, two runs. Plants differ from the b160 set, so the drop from 0.90 mixes the brief change with the batch and the plants; the follow-up below holds the plants fixed.
+One batch, 20 plants from one planting run, two runs per brief; differences of a few lines are within noise. Flags are not rechecked, so they bound false alarms from above.
 
 ## History
 - 2026-11-21: preregistered
 - 2026-11-21: run; prediction wrong on catch rate, held on false alarms
+- 2026-11-21: follow-up with the earlier brief on the same plants
