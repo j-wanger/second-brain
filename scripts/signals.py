@@ -7,13 +7,13 @@
 #   escaped-defect   a later batch corrects an earlier batch's work: a log line whose why cites "verifier bN" written
 #                    outside bN's own fix batch (f-bN). Heuristic: it can miss corrections that cite no batch, and it
 #                    only informs, so it may under-approximate (approximate-toward-the-cheap-error).
-#   against-signed   a log line rewrites the statement of an idea the owner had signed, outside an accepted proposal (batch "p")
+#   against-signed   a commit changes the statement of an idea the owner had signed, to text he did not accept (git history)
 # Escalation: one batch with a class is a note; a second independent batch with the same class makes it a trial candidate,
 # ranked by cost level (A irreversible, B compounding, C reversible; controls-follow-cost-level), level A first.
 # Uncertainty, the other ranking factor, is not measured yet: the digest says so instead of inventing it.
 # No silent failure (no-silent-failure): the digest records when capture last ran and what each source returned; a source
 # that cannot be read is an error, not zero signals.
-import sys, os, json, glob, re, subprocess, datetime
+import sys, os, json, glob, re, subprocess, datetime, collections
 sys.path.insert(0, os.path.dirname(__file__)); from store import P
 QUIET = '--quiet' in sys.argv
 OUT = P('review', 'signals'); os.makedirs(OUT, exist_ok=True)
@@ -47,10 +47,8 @@ else:
         if s.startswith('Revert'): n += 1; add('rework:revert', None, 'revert:' + h, s)
     sources['git reverts'] = n
 
-# 2 and 3 from the log
-signed = json.load(open(P('consumption', 'agreed.json')))
-signed = {k for k, v in signed.items() if v.get('state') == 'agreed' and ':' not in k}
-ne = na = 0; cand = []
+# 2. escaped defects, from the log
+ne = 0
 try:
     for i, l in enumerate(open(P('log.jsonl'))):
         if not l.strip(): continue
@@ -58,29 +56,83 @@ try:
         for m in set(re.findall(r'verifier (b\d+)', why)):
             if b not in (m, 'f-' + m, 'f-fix-' + m) and not b.startswith('f-' + m + '-'):
                 ne += 1; add('escaped-defect', b, f'log{i+1}:{m}', f"{j.get('concept')}: found in {b}, from {m}: {why}")
-        if j.get('statement_before') and j.get('concept') in signed and b != 'p' and j.get('statement_before') != j.get('statement_after'):
-            cand.append((i + 1, b, j))
 except Exception as e: errors.append(f'log.jsonl line {i+1}: {e}')
-# a candidate counts only if the idea was signed, with exactly the text being replaced, when the line was written:
-# compare against agreed.json in the parent of the commit that added the line (today's sign-offs would flag edits made
-# before the owner signed). Cached per line, since history does not change.
-cache_f = os.path.join(OUT, 'signed-at-time.json'); cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
-for ln, b, j in cand:
-    k = str(ln)
-    if k not in cache:
-        bl = subprocess.run(['git', '-C', P(), 'blame', '--porcelain', '-L', f'{ln},{ln}', 'log.jsonl'], capture_output=True, text=True)
-        if bl.returncode: errors.append(f'git blame log.jsonl:{ln} failed'); continue
-        h = bl.stdout.split()[0]
-        ag = subprocess.run(['git', '-C', P(), 'show', f'{h}^:consumption/agreed.json'], capture_output=True, text=True)
-        try: then = json.loads(ag.stdout) if ag.returncode == 0 else {}
-        except Exception: then = {}
-        a = then.get(j['concept']) or {}
-        cache[k] = a.get('state') == 'agreed' and a.get('statement') == j['statement_before']
-    if cache[k]: na += 1; add('against-signed', b, f'log{ln}', f"{j['concept']}: signed statement rewritten in {b}: {j.get('why') or ''}")
-json.dump(cache, open(cache_f, 'w'))
 sources['later corrections citing an earlier batch'] = ne
-sources['signed statements rewritten outside a proposal'] = na
-# against-signed is checked only against current sign-offs and only in this store; other projects need their own check.
+
+# 3. against-signed, from git history, not from log lines: log.jsonl is written by the agents being checked
+# (records-out-of-the-agents-reach), so an agent that rewrote a signed statement could also omit or edit its log line.
+# For every commit that touched an idea file, compare the statement before and after with the sign-offs held at the
+# parent commit. A change counts unless the new text is one the owner accepted (review/proposal-decisions.json).
+# Also checked now: a signed idea whose current text differs from the signed text. Remaining reach: git history and
+# agreed.json are in the repo; the Atlas db is the record no agent writes, and each pull refreshes agreed.json from it.
+def stmt(t):
+    if t is None: return None
+    parts = t.split('\n---\n', 1)  # frontmatter, then body; the statement is the body before its first heading
+    return parts[1].strip().split('\n## ')[0].strip() if t.startswith('---') and len(parts) == 2 else None
+def cat(specs):
+    r = subprocess.run(['git', '-C', P(), 'cat-file', '--batch'], input=('\n'.join(specs) + '\n').encode(), capture_output=True)
+    if r.returncode: raise RuntimeError('git cat-file failed: ' + r.stderr.decode()[:200])
+    out, o = [], r.stdout; i = 0
+    for _ in specs:
+        nl = o.index(b'\n', i); hdr = o[i:nl].decode(); i = nl + 1
+        if hdr.endswith(' missing') or ' ambiguous' in hdr: out.append(None); continue
+        n = int(hdr.split()[2]); out.append(o[i:i + n].decode('utf-8', 'replace')); i += n + 1
+    return out
+accepted = collections.defaultdict(set)
+for k, v in json.load(open(P('review', 'proposal-decisions.json'))).items():
+    if v.get('decision') == 'accepted':  # (text, epoch accepted): an acceptance excuses only edits made after it
+        accepted[k.split('@')[0]].add(((v.get('after') or '').strip(), datetime.datetime.fromisoformat(v['at'].replace('Z', '+00:00')).timestamp() if v.get('at') else 0))
+def ok_text(slug, text, when=float('inf')): return any(t == text and at <= when for t, at in accepted[slug])
+na = nc = 0
+# Signed when: a sign-off's own time ('at'), from every committed version of agreed.json and the current one, so an edit
+# made after the owner signed in the Atlas but before the next pull still counts (the b25 rewordings were such a case).
+signs = collections.defaultdict(list)  # slug -> [(epoch signed, statement)]
+def take(d):
+    for k, v in (d or {}).items():
+        if ':' in k or v.get('state') != 'agreed' or not v.get('at'): continue
+        t = datetime.datetime.fromisoformat(v['at'].replace('Z', '+00:00')).timestamp()
+        if (t, v.get('statement')) not in signs[k]: signs[k].append((t, v.get('statement')))
+r = subprocess.run(['git', '-C', P(), 'log', '--format=%H', '--', 'consumption/agreed.json'], capture_output=True, text=True)
+if r.returncode: errors.append('git log agreed.json failed')
+else:
+    for txt in cat([f'{h}:consumption/agreed.json' for h in r.stdout.split()]):
+        try: take(json.loads(txt) if txt else {})
+        except Exception as e: errors.append(f'old agreed.json unreadable: {e}')
+take(json.load(open(P('consumption', 'agreed.json'))))
+def signed_then(slug, text, when): return any(t <= when and st == text for t, st in signs.get(slug, []))
+cache_f = os.path.join(OUT, 'signed-history.json'); cache = json.load(open(cache_f)) if os.path.exists(cache_f) else {}
+key = f'{sum(len(v) for v in signs.values())}/{sum(len(v) for v in accepted.values())}'  # recompute when new sign-off records arrive
+if cache.get('_signs') != key: cache = {'_signs': key}
+r = subprocess.run(['git', '-C', P(), 'log', '--format=C %H %ct %P', '--name-only', '--', 'concepts/'], capture_output=True, text=True)
+if r.returncode: errors.append('git log concepts/ failed: ' + r.stderr.strip()[:200])
+else:
+    commits, cur = [], None
+    for line in r.stdout.splitlines():
+        if line.startswith('C '): parts = line.split(); cur = (parts[1], int(parts[2]), parts[3] if len(parts) > 3 else None, []); commits.append(cur)
+        elif line.strip().startswith('concepts/') and line.endswith('.md') and cur: cur[3].append(line.strip())
+    try:
+        for h, when, parent, files in commits:
+            if h in cache or not parent: continue
+            hits = []
+            olds = cat([f'{parent}:{f}' for f in files]); news = cat([f'{h}:{f}' for f in files])
+            for f, o, n_ in zip(files, olds, news):
+                slug = f[len('concepts/'):-3]; b4, af = stmt(o), stmt(n_)
+                if b4 and af and af != b4 and signed_then(slug, b4, when) and not ok_text(slug, af, when):
+                    hits.append({'concept': slug, 'before': b4[:200], 'after': af[:200]})
+            cache[h] = hits
+        nc = len(commits)
+    except Exception as e: errors.append(f'signed-history check: {e}')
+    for h, hits in cache.items():
+        if h.startswith('_'): continue
+        for x in hits: na += 1; add('against-signed', None, f'git:{h[:12]}:{x["concept"]}', f"{x['concept']}: signed statement changed in commit {h[:12]} without an accepted proposal")
+json.dump(cache, open(cache_f, 'w'))
+from store import ideas, agreed as _agreed
+C = ideas(); drift = 0
+for slug, a in _agreed().items():
+    if a.get('state') == 'agreed' and slug in C and C[slug].statement != a.get('statement') and not ok_text(slug, C[slug].statement):
+        drift += 1; add('against-signed', None, f'now:{slug}:{hash(C[slug].statement) & 0xffffffff:x}', f'{slug}: current statement differs from the signed text')
+sources[f'signed statements changed without an accepted proposal (git history, {nc} commits)'] = na
+sources['signed ideas whose current text differs from the signed text'] = drift
 
 # escalate
 old = json.load(open(STATE)) if os.path.exists(STATE) else None

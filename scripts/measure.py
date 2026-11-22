@@ -35,3 +35,42 @@ print(f'hierarchy: roots {len(roots)}, children {len(C) - len(roots)}, max depth
 hs = collections.Counter(primary_hub(d) for d in C.values())
 print('ideas per hub:', dict(sorted(hs.items(), key=lambda x: -x[1])))
 print(f'INDEX.md words: {len(open(P("INDEX.md")).read().split()) if os.path.exists(P("INDEX.md")) else "-"}')
+
+# --by-version: the wrong-verdict rate per harness version, with 95% Wilson intervals (small-gaps-need-intervals,
+# record-harness-version). A batch's version is its source type, the VERIFY.md hash in its manifest, and whether its
+# verdicts are one run or two merged runs. The merge effect is measured on the same batches: run 1 alone, run 2 alone,
+# merged. Rates are of judged decisions (missed items excluded); unclear counts in the denominator.
+if '--by-version' in sys.argv:
+    import math
+    def wilson(k, n, z=1.96):
+        if not n: return (0, 0)
+        p = k / n; d = 1 + z * z / n; c = p + z * z / (2 * n); h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+        return ((c - h) / d, (c + h) / d)
+    def tally(f):
+        k = n = 0
+        for l in open(f):
+            if not l.strip(): continue
+            v = json.loads(l)
+            if v.get('action') == 'missed': continue
+            n += 1; k += v.get('verdict') == 'wrong'
+        return k, n
+    def fmt(k, n): lo, hi = wilson(k, n); return f'{k:5}/{n:<6} {k / n if n else 0:6.1%}  [{lo:5.1%}, {hi:5.1%}]'
+    groups = collections.OrderedDict(); merge = collections.defaultdict(lambda: [0, 0])
+    for man in sorted(glob.glob(P('runs', 'b*.json')), key=lambda f: int(re.sub(r'\D', '', os.path.basename(f)) or 0)):
+        b = os.path.basename(man)[:-5]
+        if not re.fullmatch(r'b\d+', b) or not os.path.exists(P('review', f'verify-{b}.jsonl')): continue
+        j = json.load(open(man)); h = (j.get('harness') or {}).get('sha256') or {}
+        src = '+'.join(sorted({re.sub(r'/[^/]*$', '', s) for s in j.get('sources', [])})) or '-'
+        runs = [P('review', f'verify-{b}.{i}.jsonl') for i in (1, 2)]; two = all(os.path.exists(r) for r in runs)
+        key = (src, h.get('VERIFY.md') or 'unrecorded', 'two merged' if two else 'one run')
+        g = groups.setdefault(key, {'b': [], 'k': 0, 'n': 0}); k, n = tally(P('review', f'verify-{b}.jsonl'))
+        g['b'].append(int(b[1:])); g['k'] += k; g['n'] += n
+        if two:
+            for name, f in (('run 1', runs[0]), ('run 2', runs[1]), ('merged', P('review', f'verify-{b}.jsonl'))):
+                k, n = tally(f); merge[(src, name)][0] += k; merge[(src, name)][1] += n
+    print('\nWRONG-VERDICT RATE BY HARNESS VERSION (95% Wilson interval)')
+    print(f"{'sources':24} {'VERIFY.md':13} {'verifiers':11} {'batches':12} wrong/judged   rate   interval")
+    for (src, vh, mode), g in groups.items():
+        print(f"{src:24} {vh:13} {mode:11} b{min(g['b'])}-b{max(g['b'])} ({len(g['b'])})".ljust(64) + fmt(g['k'], g['n']))
+    print('\nMERGE EFFECT on the same batches (each run alone vs the merged file)')
+    for (src, name), (k, n) in sorted(merge.items()): print(f'{src:24} {name:8} {fmt(k, n)}')
