@@ -1,5 +1,5 @@
 ---
-name: On one extraction benchmark subset with gpt-4.1, prompt optimization matched fine-tuning cheaper, and both together scored higher
+name: On one extraction benchmark subset with gpt-4.1, prompt optimization matched fine-tuning cheaper, and both together scored 2.7% over fine-tuning alone
 kind: finding
 attached_to:
   - {to: optimize-scaffold-and-weights-together, as: evidence+}
@@ -11,3 +11,4 @@ With gpt-4.1 on a subset of one information-extraction benchmark, GEPA prompt op
 
 ## History
 - 2026-11-24 b183: created; evidence+ on optimize-scaffold-and-weights-together, since adding the prompt lever to the weight lever raised the score over weights alone
+- 2026-11-24 f-b183: verifier b183: name now gives the comparator (2.7% over fine-tuning alone), since the source compares the combination only with SFT alone, not with prompt optimization alone
