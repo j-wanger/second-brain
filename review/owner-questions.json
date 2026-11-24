@@ -1,0 +1,88 @@
+{
+  "updated": "2026-11-24",
+  "note": "Atlas-ready owner question cards. Answers are stored in the Atlas db (key q:<id>) and pulled into sources/owner/<date>-<topic>.md, which counts as a source. Nothing waits on these. Source of record for the history: review/lenses/OWNER-QUESTIONS.md.",
+  "questions": [
+    {
+      "id": "single-report-is-a-finding",
+      "from": "OWNER-QUESTIONS 1 (b178, log 23064-23065)",
+      "decision": "evaluation",
+      "question": "Is one reported failure (one user's reproduction in a changelog) an observed result?",
+      "context": "The same batch filed one single-report case as a finding and another as an unmeasured line. Both verifiers asked for one rule.",
+      "options": [
+        {"key": "a", "label": "Yes: any reported observed failure is a finding; its limits say \"one report\"."},
+        {"key": "b", "label": "No: a single report is an unmeasured case until a second report or a measurement.", "recommended": true, "why": "A finding should carry a count or an outcome someone observed under known conditions; one changelog line rarely says which conditions. (b) also matches the two-source admission rule."}
+      ]
+    },
+    {
+      "id": "rerank-blend-not-a-signal",
+      "from": "OWNER-QUESTIONS 3 (b177, hybrid-retrieval@b177)",
+      "decision": "agent-memory",
+      "question": "Accept the rewording of hybrid-retrieval (\"Measure the combination: an added signal can also lower results\") with two findings behind it instead of three?",
+      "context": "One finding blends a reranker's order with the first-pass order, which is the technique position-aware-rerank-blend, not an independent signal; the fix moves it there. Two findings remain (graph expansion lowering BM25 recall; hybrid trailing bare vector on concepts).",
+      "options": [
+        {"key": "a", "label": "Accept the rewording with the two remaining findings.", "recommended": true, "why": "Two independent findings meet the admission bar on their own."},
+        {"key": "b", "label": "Reject; keep the current statement."}
+      ]
+    },
+    {
+      "id": "strong-models-rarely-complete-injections",
+      "from": "OWNER-QUESTIONS 4 (b177, log 23073)",
+      "decision": "agent-boundaries",
+      "question": "Does \"strong models rarely completed injections\" limit the case for defending by construction?",
+      "context": "Filed as mixed on frontier-reference-near-zero-injection-completion. If it is not a limit it becomes supporting evidence.",
+      "options": [
+        {"key": "a", "label": "Not a limit: rare is not never, and construction is for the rare case. Make it supporting evidence.", "recommended": true, "why": "Under map/3 safety controls do not retire because a model got better; a low completion rate argues for cheap construction, not against it."},
+        {"key": "b", "label": "A limit: keep it as mixed evidence."}
+      ]
+    },
+    {
+      "id": "limits-detail-same-item",
+      "from": "OWNER-QUESTIONS 5 (b177, log 23076)",
+      "decision": "agent-boundaries",
+      "question": "Is a detail from an item's limits line part of the same item, or may it be filed separately?",
+      "context": "pi-warden item 16 is a finding; a detail from its limits (in 5 runs the agent edited the guard's config) was also added as a case-to-avoid line on guard-the-boundary-out-of-reach. PROCESS.md allows one outcome per item.",
+      "options": [
+        {"key": "a", "label": "Same item: remove the second line.", "recommended": true, "why": "One outcome per item keeps counts honest; the detail can live in the finding's statement."},
+        {"key": "b", "label": "A separate observed outcome: keep both, and allow this in PROCESS.md."}
+      ]
+    },
+    {
+      "id": "notes-and-word-cap",
+      "from": "OWNER-QUESTIONS 6 (b182, log 23357)",
+      "decision": "map",
+      "question": "controls-follow-cost-level is at its 250-word cap because of your Notes, so new evidence cannot be added. What gives?",
+      "options": [
+        {"key": "a", "label": "Exempt owner Notes from the cap.", "recommended": true, "why": "The cap exists to stop agents bloating statements; your Notes are rulings, not agent text."},
+        {"key": "b", "label": "Move the Notes to sources/owner/ and link them."},
+        {"key": "c", "label": "Trim the Notes (you rewrite them)."}
+      ]
+    },
+    {
+      "id": "theme-cite-gate",
+      "from": "OWNER-QUESTIONS 7 (b182, log 23347)",
+      "decision": "agent-memory",
+      "question": "Lint blocks more supporting evidence on write-provenance-gate until the agreed agent-memory theme cites one of its findings; editing the theme resets its sign-off. Keep the gate?",
+      "context": "Now that you read decisions rather than themes, this gate protects a reading you no longer do.",
+      "options": [
+        {"key": "a", "label": "Drop the gate: themes no longer gate evidence; decisions are audited instead.", "recommended": true, "why": "Follows the 2026-11-24 ruling that decisions govern and audits replace reading below them."},
+        {"key": "b", "label": "Keep it; regenerate the theme reading from decisions (resets its sign-off)."}
+      ]
+    },
+    {
+      "id": "interrupt-mode-is-steer",
+      "from": "OWNER-QUESTIONS 9 (b181)",
+      "decision": "harness-engineering",
+      "question": "Is Hermes's default \"interrupt\" mode (restart generation mid-turn) a steer at a safe point?",
+      "options": [
+        {"key": "a", "label": "Yes: the turn restarts at a model-call boundary, which is a safe point."},
+        {"key": "b", "label": "No: restarting discards the turn's work; a steer delivers input without discarding.", "recommended": true, "why": "busy-agent-input-steered-or-queued is about delivering input to a running turn; throwing the turn away is a third behaviour, closer to cancel-and-requeue."}
+      ]
+    }
+  ],
+  "closed_or_moot": [
+    {"from": "OWNER-QUESTIONS 2", "why": "The v2 draft of agent-boundaries/2 states \"an agent never holds more authority than whoever it acts for\", which covers actions, not only reads. Settled when you accept v2."},
+    {"from": "OWNER-QUESTIONS 8", "why": "v2 retires the decision plans-open-top-down sat under (old verification/8)."},
+    {"from": "OWNER-QUESTIONS 10", "why": "Ideas no longer need your reading; it is governed through evaluation/9."},
+    {"from": "OWNER-QUESTIONS 11", "why": "For information only (manifest amended with the reason recorded)."}
+  ]
+}
