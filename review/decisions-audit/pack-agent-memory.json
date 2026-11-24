@@ -1,0 +1,459 @@
+[
+ {
+  "id": "agent-memory/1",
+  "question": "Whether to build memory",
+  "body": "**Default:** While the history fits the window, send it whole by default; build a store only if it beats that on the same reader [[memory-must-beat-raw-history]]. Beyond the window, or where cost decides, price the build with its break-even number of uses [[price-build-with-break-even]].\n**Why:** While history fits, raw history usually matches or beats memory on accuracy. One memory build cost more than a whole full-context rollout and paid back only after hundreds of questions [[memory-build-pays-back-late]].\n**Changes when:** History outgrows the window: memory agents beat full context truncated to a budget on weekly recall [[memory-agents-beat-truncated-full-context]], though the gain depends on the task [[full-context-beat-memory-agents-on-recommending]]. A strong retriever can beat full context even when it fits [[rag-ties-full-context]].",
+  "loose": [
+   "memory-index-retrieve-read"
+  ],
+  "ideas": [
+   {
+    "slug": "memory-index-retrieve-read",
+    "statement": "Any memory system splits into a few operations: form (what unit, what key), evolve (consolidate, update, forget), retrieve (what query, when), read, and govern (validate, audit, roll back). Placing designs on these makes them comparable.",
+    "n_techniques": 13,
+    "n_findings": 8,
+    "techniques_sample": [
+     "curator-agent-edits-live-store: Curate memory with an agent holding atomic edit and search tools",
+     "query-memory-with-doubling-windows: Query memory with doubling tail windows of the conversation",
+     "index-memory-at-write: Index a memory file when it is written",
+     "plan-as-retrieval-query: Query memory with the agent's plan, not the task text"
+    ],
+    "against_or_mixed": [
+     "restudies-double-cited-473-items: Re-reading a source double-cited items instead of creating rivals"
+    ]
+   },
+   {
+    "slug": "memory-must-beat-raw-history",
+    "statement": "Build agent memory only where it beats sending the raw history whole to the same reader. While history fits the window, raw history usually matches or beats memory on accuracy; memory can pay beyond the window or in cost.",
+    "n_techniques": 2,
+    "n_findings": 7,
+    "techniques_sample": [
+     "benefit-and-tax-per-query: Report a component's per-query wins and losses, not only the net",
+     "price-build-with-break-even: Price a precomputed context element's build with its uses"
+    ],
+    "against_or_mixed": [
+     "memory-build-pays-back-late: A memory store's build cost more than a full-context run",
+     "rag-ties-full-context: Retrieval tied full context once one factor changed at a time",
+     "full-context-beat-memory-agents-on-recommending: One full-context LLM beat two memory agents on Memora recommending"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agent-memory/2",
+  "question": "What to write",
+  "body": "**Default:** Write few notes, each a bet that it will be useful later [[note-is-a-bet]], and skip material unlikely to be needed again for this user [[gate-writes-by-expected-lifespan]]. Where a full record exists, rebuild views from it and note only what it cannot show, such as rejected alternatives [[note-what-the-record-lacks]]. A hand-written note keeps what rarely changes: the coarse map, boundaries, invariants; fast detail is generated from the record or checked against it [[hand-notes-hold-what-rarely-changes]]. Factual notes admit only claims the environment can confirm [[learned-context-states-facts-not-advice]]; advice on how to behave is steering, which goes through improving the harness's acceptance step, not into memory (map); routines go by decision 7. Capture cheaply while working and organize in a later pass [[capture-now-organize-later]]. Record what is not yet known as one hypothesis per quantity, so a verdict on one leaves the rest standing [[one-hypothesis-per-quantity]] (unmeasured).\n**Why:** An append-everything memory degraded with use and collapsed under irrelevant experience, while one that rejected unrelated content at write time held [[write-curation-resisted-flood]]. Agent-written memory files held nothing without a better home [[auto-memory-mostly-had-better-homes]]. Injected rules mattered only when the repository could not reveal them [[pack-effect-needs-non-inferable-rules]].\n**Changes when:** More notes keep paying: a playbook that kept accumulating bullets beat a concise optimized prompt [[playbook-beat-prompt-optimizer]]. The signed statement also warns that a gate guessing poorly does worse than storing everything; nothing has measured that yet.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "capture-now-organize-later",
+    "statement": "Recording and organizing are separate jobs done at separate times. Capture cheaply while working; organize in a later pass.",
+    "n_techniques": 16,
+    "n_findings": 0,
+    "techniques_sample": [
+     "debounce-memory-extraction-per-thread: Debounce memory extraction until the conversation goes quiet",
+     "idempotent-deduped-rule-store: An extracted rule store that is idempotent, deduplicated and capped",
+     "sandboxed-two-phase-memory-consolidation: Two-phase offline memory, extraction then consolidation",
+     "free-observation-then-cluster: Classify turns with no model call; promote a cluster only at support"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "gate-writes-by-expected-lifespan",
+    "statement": "The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything.",
+    "n_techniques": 4,
+    "n_findings": 2,
+    "techniques_sample": [
+     "admit-after-two-sightings: Admit a candidate rule after two sightings in a window",
+     "save-memory-only-if-next-session-acts-differently: Write memory only if a future session would act differently",
+     "capture-filter-drops-negative-capability-claims: Memory capture drops claims that a tool can't do something",
+     "gate-session-lessons-before-proposal: Gate which sessions and lessons a learning reviewer may propose"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "hand-notes-hold-what-rarely-changes",
+    "statement": "A hand-written note over a changing record keeps only what changes rarely: the coarse map, boundaries and invariants, often stated as absences. Fast-changing detail is generated from the record or checked against it.",
+    "n_techniques": 4,
+    "n_findings": 11,
+    "techniques_sample": [
+     "agent-file-holds-only-how-to-run: The agent file holds only how to build and run, never status",
+     "resolve-named-paths-suggest-renames: Resolve each path an instruction file names, and suggest the renamed one",
+     "doc-drift-warning-at-session-start: Warn at session start when code changed but its doc did not",
+     "acting-tool-refreshes-its-rule-block: The tool that acts writes and refreshes its own rule block"
+    ],
+    "against_or_mixed": [
+     "path-scan-for-stale-lines-noisy: Scanning rule files for stale paths against git history is noisy"
+    ]
+   },
+   {
+    "slug": "keep-a-reason-with-each-action",
+    "statement": "Have the agent state a one-sentence reason with every action and store it with the change it makes, such as its commit message, so history shows why each change was made.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "learned-context-states-facts-not-advice",
+    "statement": "Admit to learned context only claims that can be judged against the environment, not advice on how a model should behave. Agents act on every sentence they read, hedges included: \"do not assume X\" reads as a ban on X.",
+    "n_techniques": 1,
+    "n_findings": 4,
+    "techniques_sample": [
+     "lint-out-done-advice: Refuse learned context that reads as completion advice"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "note-is-a-bet",
+    "statement": "Each note is a prediction that it will be useful later. A few well-chosen notes beat many, and later outcomes settle the bet: retire notes whose use leads to bad results.",
+    "n_techniques": 23,
+    "n_findings": 13,
+    "techniques_sample": [
+     "harm-not-noncompliance-retires-rule: Retire a rule on harm, not on being ignored",
+     "explore-then-commit-edits: Under an edit cap, explore batches of rules, then commit",
+     "skill-keep-or-cut-by-reads-and-edits: Decide which skills to keep from edits as cost and reads as use",
+     "decayed-retention-with-reinforcement: Decay memory retention by age, renew it by distinct reads"
+    ],
+    "against_or_mixed": [
+     "playbook-beat-prompt-optimizer: An accumulated playbook beat a prompt optimizer",
+     "pruning-trailed-unpruned-memory: Pruned lessons trailed unpruned memory in one ablation"
+    ]
+   },
+   {
+    "slug": "note-what-the-record-lacks",
+    "statement": "When a full record already exists, such as git history, rebuild views from it and write notes only for what it cannot show, such as rejected alternatives.",
+    "n_techniques": 8,
+    "n_findings": 3,
+    "techniques_sample": [
+     "fixed-shape-task-summary: End each task with a fixed-shape decision summary",
+     "commit-then-index-entry: A memory commit makes a real git commit, then appends a short index entry",
+     "check-builds-cleanly-not-matches-copy: Check that derived views build cleanly, not that they match a committed copy",
+     "flag-inferable-context-lines: Flag context-file lines the agent could infer from the manifest"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "one-hypothesis-per-quantity",
+    "statement": "When a learner records what it does not yet know, store one hypothesis per quantity, not a combined rule: \"above threshold X, action A gives R\" is three hypotheses, so a verdict on one leaves the other two standing.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "agent-memory/3",
+  "question": "Who may write, and where the store lives",
+  "body": "**Default:** Record each entry's origin. Accept writes only from trusted sources, such as the owner or graded outcomes; keep untrusted text out of compaction summaries; rank untrusted entries lower at retrieval [[write-provenance-gate]]. Keep the store in plain files with a rebuildable index that no single harness owns [[memory-store-outlives-the-harness]], shared as widely as users expect it to carry, each session keeping its own workspace [[share-memory-as-widely-as-users-expect]] (unmeasured; the sharing scope is open). Agent boundaries owns what may change the agent's own steering.\n**Why:** A poisoned write to reloaded state acts later, away from the moment that caused it [[agent-writable-state-is-attack-surface]]. A false approval in a self-written summary drove a successor's unauthorized actions [[false-approval-in-summary-drove-actions]].\n**Changes when:** Trust labels are shown when entries are read: in one test, quarantining flagged writes then added nothing measurable, while removing the labels raised attack success [[trust-labels-outweighed-quarantine]]. Keep the labels in every case; whether they can stand in for the trusted-write rule is open, and until then the rule stays.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "memory-store-outlives-the-harness",
+    "statement": "Keep an agent's long-term memory in a store that no single harness owns, such as plain files with a rebuildable index, so what one agent harness writes another can find.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "share-memory-as-widely-as-users-expect",
+    "statement": "Decide how widely cross-session memory is shared by where users expect it to carry, such as across every chat thread on a platform, while each session keeps its own isolated workspace.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "write-provenance-gate",
+    "statement": "Record where each memory entry came from. Accept writes only from trusted sources (the owner, graded outcomes), or label the rest on every read; keep untrusted text out of compaction summaries, and rank untrusted entries lower at retrieval.",
+    "n_techniques": 17,
+    "n_findings": 3,
+    "techniques_sample": [
+     "typed-session-graph-human-pins-only: Compile each turn into a typed memory graph without a model, pinning only the human's words",
+     "curate-only-machine-authored-artifacts: Automatic curation may rewrite only machine-authored artifacts",
+     "memory-write-cites-user-turn: A memory write must quote the user's own turn",
+     "keep-only-closed-loop-fix-records: Admit a past fix to memory only when its loop is closed"
+    ],
+    "against_or_mixed": [
+     "remembered-framing-kept-wrong-memory: With Sonnet on one task, a wrong memory framed as adversarial was rejected 50/50; framed as remembered it scored 0.44 below the correct memory, near no memory",
+     "trust-labels-outweighed-quarantine: With trust labels shown, quarantining flagged writes added nothing measurable"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agent-memory/4",
+  "question": "What form to store it in",
+  "body": "**Default:** The raw record is the authority. Anything derived points back to its origin and never replaces it [[derived-knowledge-checkable-against-origin]]. Retrieval returns raw text; summaries and extracted facts serve only as extra keys [[raw-value-summary-key]]. New notes are built from raw records, not earlier summaries [[derive-from-raw-not-prior-summaries]]. Change the store by appending: link new facts to old ones and mark old entries invalid or remove them whole, never editing in place [[append-only-memory]]. Run records keep pointers and bounded excerpts, not repeated snapshots [[bound-durable-records]]; an index over growing history updates from new content and a bounded tail [[incremental-index-work-bounded-by-new-content]] (unmeasured).\n**Why:** Summaries lose information and summaries of summaries compound errors. Agents searching a raw history file outscored memory stores on one long conversation [[agents-on-raw-history-beat-memory-stores]]; a lean compaction plus one search into the archive recalled more than a larger summary [[compaction-recovery-beat-larger-summary]]. Repeated consolidation lost tasks a model had already solved [[consolidation-lost-solved-tasks]].\n**Changes when:** The domain favours distilled form: experiential memory beat raw history on one benchmark, and its authors conclude the effect depends on the domain [[experiential-memory-beat-raw-on-tau2]]. Even then, keep the raw record as source and test the distilled form against it.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "append-only-memory",
+    "statement": "New facts are added and linked to related old ones; old entries are marked invalid or removed whole, never edited in place. Repeated model rewriting can lose value even when fed perfect input, more on weaker models.",
+    "n_techniques": 3,
+    "n_findings": 12,
+    "techniques_sample": [
+     "rewrite-memory-ops-to-append: Rewrite a memory model's update and delete into add and no-op in code",
+     "delta-ops-merged-by-code: The model emits small delta operations; code merges them",
+     "collapse-check-on-rewrite: Flag a rewrite much shorter than its parent or missing its specifics"
+    ],
+    "against_or_mixed": [
+     "second-pass-collapsed-weak-backbone-memory: Replayed experience collapsed a rewritten memory on a weaker backbone"
+    ]
+   },
+   {
+    "slug": "bound-durable-records",
+    "statement": "A durable record of agent runs, such as a session log, stores pointers to what it supersedes and bounded excerpts of tool output, never repeated snapshots or raw output. Otherwise it grows without limit; compression cuts disk, not writes.",
+    "n_techniques": 12,
+    "n_findings": 8,
+    "techniques_sample": [
+     "output-folder-byte-cap: Cap the output folder, deleting oldest files but never this call's",
+     "compaction-entry-points-not-copies: A compaction entry stores a summary and a pointer, not a copy",
+     "no-change-no-record: Write no run record when nothing changed or the command failed",
+     "excerpt-plus-pointer-for-ci-output: Keep a bounded excerpt beside the pointer to raw output"
+    ],
+    "against_or_mixed": [
+     "agent-kept-ledger-grew-fast: An agent-kept prose ledger in the repository grew fast"
+    ]
+   },
+   {
+    "slug": "derive-from-raw-not-prior-summaries",
+    "statement": "A writer building new notes reads the raw records, not its own earlier summaries; summarising summaries compounds their errors.",
+    "n_techniques": 3,
+    "n_findings": 2,
+    "techniques_sample": [
+     "refuse-over-cap-not-truncate: Give reflection whole traces and refuse rather than truncate",
+     "regenerate-plan-from-code-and-specs: Regenerate the plan from code and specs instead of updating it",
+     "never-compact-a-compaction: Drop the old summary instead of folding it in"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "derived-knowledge-checkable-against-origin",
+    "statement": "Anything derived, such as a note, summary or view, points back to its origin and never replaces it, so it can be checked and corrected later, not only when written.",
+    "n_techniques": 68,
+    "n_findings": 17,
+    "techniques_sample": [
+     "rederive-flags-at-read: Re-derive a stored flag from its source at every read",
+     "store-one-direction-derive-reverse: Store one direction of a relation and derive the reverse on read",
+     "norm-record-with-pinned-evidence: Store each mined rule with scope, condition, strength and pinned evidence",
+     "reattach-orphaned-records-by-patch-id: Re-attach records orphaned by a rewrite by patch-id, copying not moving"
+    ],
+    "against_or_mixed": [
+     "presence-grounding-flags-paraphrase: Checking a summary claim by plain presence in the origin flags paraphrase",
+     "git-notes-attribution-loses-records: Line attribution kept in git notes needed heavy rewrite rules and still lost notes"
+    ]
+   },
+   {
+    "slug": "incremental-index-work-bounded-by-new-content",
+    "statement": "When an index over a growing history is updated as content arrives, make each update's work depend on the new content and a bounded tail, not on reprocessing the whole prefix.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "freeze-full-chunks-reembed-tail: Freeze full chunks and re-embed only the open tail on each message",
+     "content-addressed-branch-tagged-index: Key the code index by content hash and tag it per branch"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "raw-value-summary-key",
+    "statement": "In retrieval, return the raw text. Summaries and extracted facts lose information, so they serve only as extra keys that lead back to it.",
+    "n_techniques": 4,
+    "n_findings": 35,
+    "techniques_sample": [
+     "retrievable-compression-marker: End compressed output with a marker that names the cut and fetches it",
+     "commit-record-raw-plus-derived-fields: Store each past commit as raw message and diff plus model-written search fields",
+     "viewer-returns-line-ranges: A viewer model returns line ranges; code slices the real file",
+     "recall-paths-then-read-at-depth: Recall returns paths and abstracts; the agent picks how deep to read"
+    ],
+    "against_or_mixed": [
+     "agent-search-lead-was-photo-captions: Most of an agent's lead over full context came from captions others lacked",
+     "distilled-lessons-beat-raw-trajectories: Distilled lessons raised a coding agent where raw-trajectory memory barely moved",
+     "experiential-memory-beat-raw-on-tau2: Experiential memory beat raw retrieval in an agentic domain"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agent-memory/5",
+  "question": "How to recall it",
+  "body": "**Default:** Choose the recall schedule on its own [[memory-timing-schedule]]. Start with task recall at start plus search on the agent's request: in one test an always-on block mostly restated itself at much higher cost [[always-on-memory-restated]]. Rank by several signals at once (keyword, embedding, shared entities) [[hybrid-retrieval]]; fusing two rankers raised recall [[fused-semantic-and-structural-ranks]]. Let the agent write its own queries and search until it can answer, and compare any backend with plain search by the same agent [[agent-search-over-memory-backend]].\n**Why:** Each signal misses what the others catch. Agent search beat one-shot retrieval over the same store [[agentic-card-search-beat-one-shot-rag]].\n**Changes when:** Constraints must hold over a long run: re-delivering them at checkpoints helped some models [[restatement-and-monitor-barely-help]]. Raw text is indexed and latency counts: keyword-only search then matched embeddings at a fraction of the latency [[keyword-matched-embeddings-once-raw-indexed]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "agent-search-over-memory-backend",
+    "statement": "Applied to retrieve: how the agent runs it (writing its own queries, searching until it can answer) can matter more than the store behind it: graph, vector or files. Compare designs with plain search by the same agent.",
+    "n_techniques": 1,
+    "n_findings": 12,
+    "techniques_sample": [
+     "model-writes-parallel-grep-commands: Have the model write a few grep commands and run them in parallel"
+    ],
+    "against_or_mixed": [
+     "prefetch-beat-coding-agent-confounded: A one-shot grep pre-fetch beat a coding agent's own search, confounded by format",
+     "semantic-search-tool-cut-tokens-same-f1: A semantic code-search tool cut tokens and calls at equal localization",
+     "weak-model-agents-skipped-the-file: Weak-model agents answered without opening the history file"
+    ]
+   },
+   {
+    "slug": "hybrid-retrieval",
+    "statement": "Rank stored items by several signals at once (keyword match, embedding similarity, shared entities) rather than one, since each can miss what the others catch.",
+    "n_techniques": 10,
+    "n_findings": 22,
+    "techniques_sample": [
+     "retrieve-wide-then-rerank-top-k: Retrieve wide, then rerank only the top k",
+     "rank-servers-then-tools: Retrieve tools in two stages, servers first",
+     "position-aware-rerank-blend: Blend retrieval rank and reranker score with weights by position",
+     "keyword-store-truth-rank-fused-recall: Keyword store as the source of truth, semantic index best effort, fused by rank"
+    ],
+    "against_or_mixed": [
+     "keyword-matched-embeddings-once-raw-indexed: Keyword search matched embeddings once raw text was indexed",
+     "bm25-dense-fusion-traded-recall-for-mrr: Fusing BM25 with dense ranks raised recall but lowered MRR",
+     "structural-search-left-rerank-nothing: An embedding rerank rescued text search but added nothing to structural search"
+    ]
+   },
+   {
+    "slug": "memory-timing-schedule",
+    "statement": "Memory can act never, once at task start, on a trigger, on the agent's request, or every step. That schedule is its own choice; short- and long-term memory are just different schedules.",
+    "n_techniques": 28,
+    "n_findings": 26,
+    "techniques_sample": [
+     "abstention-precision-for-lookup: Score on-request lookup by whether skipping was right",
+     "recite-the-plan-at-the-end: Have the agent rewrite its todo file so the plan sits at the end of context",
+     "per-turn-retrieval-fails-open: Per-turn memory retrieval runs under a timeout that fails open",
+     "label-retrieval-need-by-contrast: Label retrieval need by running with and without it"
+    ],
+    "against_or_mixed": [
+     "restatement-and-monitor-barely-help: Restating constraints helped some models; per-turn warnings barely helped"
+    ]
+   },
+   {
+    "slug": "retrieve-by-current-step",
+    "statement": "Applied to retrieval: key stored lessons to the kind of step the agent is on, such as analyze, reproduce, edit or verify, and fetch them at that step's start, not by whole-task similarity. Similar-looking tasks can need different steps.",
+    "n_techniques": 1,
+    "n_findings": 5,
+    "techniques_sample": [
+     "phase-declared-lesson-injection: The agent declares its phase; lessons for that phase are injected"
+    ],
+    "against_or_mixed": [
+     "online-memory-trails-early: Online step memory trailed no memory for the first 200 tasks"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agent-memory/6",
+  "question": "How to keep it current and clean it up",
+  "body": "**Default:** A memory is valid for a query only if it is current, true and applies to the query's condition; newest wins only for real updates, and conditional values coexist [[memory-fit-for-use]]. Retire stale entries before an agent sees them [[drop-stale-before-exposure]]. Record dependencies, and mark dependents stale, or unknown when nothing replaces them [[propagate-invalidation]]. Retire notes whose use leads to bad results [[note-is-a-bet]]. Score every cleanup on both sides: the bad entry stops guiding, and every required good entry survives [[selective-repair]].\n**Why:** Agents do not reliably let a newer fact override an older one. A memory that kept older similar facts beside new ones scored lowest on updates [[add-only-memory-lowest-on-updates]]; closing old facts by a text cue was wrong every time [[auto-closed-facts-wrong]]. Collateral deletion is the common cleanup failure.\n**Changes when:** The stale text is an instruction file that the code contradicts: one sentence telling agents to follow the code moved most choices to the code, stale file still in place [[code-wins-sentence-fixed-stale-docs]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "drop-stale-before-exposure",
+    "statement": "Agents do not reliably let a newer fact override an older one, even with both in view, and least when the change is only implied. Stale memory can do worse than none; retire it before exposure or state which wins.",
+    "n_techniques": 6,
+    "n_findings": 17,
+    "techniques_sample": [
+     "skill-merge-operations: Merge each new skill into the library by one named operation",
+     "mark-latest-file-copy-authoritative: Mark the latest file contents as the true copy",
+     "reject-recall-on-scope-mismatch: Reject a recalled trace whose digest or scope no longer matches",
+     "tell-agent-its-change-was-undone: Tell the agent its last change was undone"
+    ],
+    "against_or_mixed": [
+     "removed-line-left-agents-guessing: Removing a stale line instead of correcting it left agents guessing",
+     "code-wins-sentence-fixed-stale-docs: One precedence sentence moved choices to the code"
+    ]
+   },
+   {
+    "slug": "memory-fit-for-use",
+    "statement": "A stored memory is valid for a query only if it is current, true and applies to the query's condition. Newest-wins is right only for real updates; a later false claim must not overwrite a fact, and conditional values coexist.",
+    "n_techniques": 13,
+    "n_findings": 8,
+    "techniques_sample": [
+     "session-file-named-by-timestamp: Store one file per session with its timestamp in the file name",
+     "stamp-last-reverified-not-edited: Stamp a memory entry when re-verified, never when edited",
+     "retrieval-gate-named-rejections: Gate retrieved memories by rule, naming the reason for each rejection",
+     "age-note-on-recalled-memory: Tag recalled memory with its age"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "propagate-invalidation",
+    "statement": "A change or deletion can invalidate what depends on it: an injury changes the commute; a deleted fact survives in summaries built from it. Record dependencies; mark dependents stale, or unknown when nothing replaces them.",
+    "n_techniques": 17,
+    "n_findings": 5,
+    "techniques_sample": [
+     "rename-rewrites-references: Renaming a memory rewrites every reference to it",
+     "state-view-rebuilt-each-step: Rebuild a short state view each step, marking what is still current",
+     "stop-reuse-at-first-input-mismatch: On resume, stop reusing cached results at the first input mismatch",
+     "cache-version-hashes-paths-and-os: Put paths, compression and OS into the cache identity"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "selective-repair",
+    "statement": "Score a cleanup on both sides: the bad entry no longer acts as guidance, and every required good entry survives. Wiping the store passes a removal check, and collateral deletion is the common failure.",
+    "n_techniques": 32,
+    "n_findings": 20,
+    "techniques_sample": [
+     "cut-context-reader-with-writer: When cutting a feature that writes context, cut its reader too",
+     "deletion-reason-feeds-analysis: Every automated deletion states its reason; review misses fix the analysis",
+     "verify-cleanup-with-blocking-matcher: Judge a cleanup with the same matcher that blocks",
+     "score-removal-by-false-removal-and-retention: Score a removal tool by false removal and false retention against ground truth"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "agent-memory/7",
+  "question": "How runs become lessons",
+  "body": "**Default:** Organize successful runs into a few reusable routines or verified tools, and test them against the raw runs they came from [[induce-routines-from-successes]]. A lesson from a correction states the class, not the case [[lesson-states-the-class-not-the-case]]. One case earns a note; only independent cases across tasks earn a shared rule [[lesson-reach-needs-independent-cases]].\n**Why:** Memory kept the revealed case and almost never the class name [[memory-kept-the-case-not-the-class]], so it passes practice and fails unseen siblings. Organized lessons can pay well: a self-curated cheatsheet lifted several tasks sharply [[curated-cheatsheet-raised-accuracy]].\n**Changes when:** The model is small: distilled lessons fell below no memory with a 4B model [[distilled-lessons-below-no-memory]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "induce-routines-from-successes",
+    "statement": "Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.",
+    "n_techniques": 22,
+    "n_findings": 24,
+    "techniques_sample": [
+     "refuse-incomplete-lessons: Store a lesson only with cue, lesson and evidence filled",
+     "learn-the-fix-not-the-failure: Mine past sessions for the fix that followed a failure, and write it into the instructions",
+     "weight-loops-over-one-off-failures: Weight repeated error loops above one-off failures",
+     "self-contrast-lesson-extraction: Extract lessons by contrasting several attempts at one task"
+    ],
+    "against_or_mixed": [
+     "hand-principles-beat-trace-rules: Seven hand-written principles beat agent-written trace rules",
+     "instructions-carry-conditional-rules: Instructions mattered most for rules examples cannot show",
+     "success-only-skills-scored-lower: Skills from successes only scored lower than with failures added"
+    ]
+   },
+   {
+    "slug": "lesson-reach-needs-independent-cases",
+    "statement": "Scale a lesson from runs to its independent support: one case earns a fixture or note, and only independent cases across tasks earn a shared rule. Child runs, replays and clones of one setup are repeated trials, not independent cases.",
+    "n_techniques": 5,
+    "n_findings": 1,
+    "techniques_sample": [
+     "preference-hypotheses-wait-for-confirmation: Hold inferred preferences as hypotheses until the person confirms",
+     "escalate-tool-errors-across-sessions: Escalate a tool's errors only when they recur across distinct sessions",
+     "promote-repeated-procedure-to-skill: Promote a procedure to a skill only once it repeats",
+     "skill-extraction-stop-questions: Extract a skill only past five stop questions"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "lesson-states-the-class-not-the-case",
+    "statement": "When an agent writes a lesson or rule from a correction, it should state the class behind it, not the case. Learned memory can append each correction as an exception, which passes practice but fails unseen siblings.",
+    "n_techniques": 2,
+    "n_findings": 5,
+    "techniques_sample": [
+     "fix-adds-nearby-counterexamples: A fix adds regression cases and nearby counterexamples",
+     "rule-scope-names-where-not-to-fire: A learned rule states where it must not fire"
+    ],
+    "against_or_mixed": [
+     "stronger-model-learned-from-feedback-alone: A stronger model learned the rule from feedback alone"
+    ]
+   }
+  ]
+ }
+]

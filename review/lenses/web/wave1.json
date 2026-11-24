@@ -1,0 +1,4596 @@
+{
+ "notes": [
+  "map/1 \u2014 Queries: human-AI combination meta-analysis (decision vs creation); Anthropic 'How AI is transforming work' delegation criteria; extended 'when to delegate vs collaborate, verification cost, coding agents'; METR 2026 uplift update. Read: arXiv 2405.06087 (abs + html), Anthropic research page, arXiv 2606.17099 html, METR uplift update, arXiv 2502.01390 html. Skipped as already in store: METR 2507.09089 original RCT. Found only theory (SSRN Liebau verification-cost bound; arXiv 2603.02961) for verification cost as the delegation boundary \u2014 no measured study of checkability deciding delegate vs assist in coding. The Default's 'however capable the agent' is challenged by Vaccaro (when AI > human, combination loses) and Plan-Then-Execute (user plan involvement lowered quality): a candidate 'Changes when' is relative capability on decision-type work. Vaccaro pooled g values (-0.23 etc.) render as LaTeX on the html page, so heading avoids them. PMC copy blocked by captcha.\nmap/2 \u2014 Queries: Claude Code auto mode classifier rates (already in store: action-classifier-miss-and-block-rates, edits-bypassed-command-gate, 2604.04978); extended human approval rubber-stamping/fatigue user study; Operator system card confirmations; ChatGPT agent confirmations. Read: Operator system card PDF (extracted locally with pdftotext), deploymentsafety.openai.com user-confirmations page, claude.com/blog/claude-for-chrome, arXiv 2606.08919 html, arXiv 2510.05307 abs. Skipped as stored: Habituation at the Gate (2606.22721), measuring-agent-autonomy, Claude Code sandboxing. Could not find a primary measured comparison of tiered vs flat (all-ask) controls on real users; the 93%/97% prompt-approval figures appear in store-linked auto mode material already. Not found: measured precision/over-confirmation rates for confirmations.\nverification/8 \u2014 Queries: extended agentic PR description quality vs acceptance (AIDev); extended user study of presenting agent plans / hierarchical plans; extended agent-written code comments narrating changes; LLM-generated comment quality; extended trajectory/summary presentation and human error detection. Read: arXiv 2602.17084 html, arXiv 2509.14745 PDF (extracted locally), arXiv 2502.01390 html. Not found: any controlled study of top-down vs flat plan format, or any measurement of session-trace leakage (plan codes, 'this PR') in agent-written comments; Javadoc-quality papers (2408.14007) judged off-point. Other candidates not read: 2601.17581 (description-to-diff consistency), 2605.23023 (AMBIPOM co-planning, n=13).",
+  "Store dedupe: grep for each source URL/arXiv id over sources, evidence, concepts and na-na-research notes/items returned nothing for every included item. GEPA (2507.19457) is already stored (reflection-beats-rl-rollouts) and was skipped. The sandbox blocked store reads for part of the session, then allowed them again; the final dedupe grep ran successfully.\n\nimproving-the-harness/6. Queries: OpenAI sycophancy postmortem with offline evals and A/B; Anthropic postmortem of harness/eval misses; LLM agent prompt change online A/B vs offline eval disagreement (extended); Microsoft ExP A/B testing LLM features guardrails (extended). Read: Anthropic april-23-postmortem (3 fetches), OpenAI expanding-on-sycophancy (2), Spotify blog, Microsoft ExP metric framework. Not found: any measured result of shadow mode or a guard-metric rollback catching an agent-harness regression (rate caught, time to detect). Anthropic and OpenAI give incident evidence, not rates. The Anthropic Sept 2025 'three recent issues' postmortem is also relevant (evals missed infra degradation) but was not fetched. Cursor's online RL Tab post was not fetched.\n\nimproving-the-harness/2. Queries: prompt optimization vs RL/fine-tuning for agents at the same budget (extended). Read: BetterTogether abstract, Databricks GEPA vs SFT blog, Fast-Slow Training abstract, 'Where does harness-optimization value live' (2609.02889). That paper was dropped: it has no weight-training arm. Not found: a head-to-head scaffold-vs-weights comparison on multi-step tool-use or coding agents at matched cost. All measured comparisons are on LM pipelines, reasoning or extraction. Training-free GRPO (2510.08191) was not fetched.\n\nevaluation/10. Queries: METR 2026 follow-up (extended); metr.org uplift update and selection effects; code completion offline/online metric correlation (extended). Read: METR uplift update (2 fetches), METR transcript-analysis note, Google RCT abstract (2 fetches), Schultzberg arXiv abstract (2), Sourcegraph FIM paper. Not found: a primary study comparing self-reported and measured benefit for agents, other than METR. Agent-specific evidence on how well offline-eval effects predict deployed outcomes is also missing; Spotify's evidence is non-agent (Upworthy). Not fetched: Cui et al. multi-company field experiments; Anthropic's 'How AI is transforming work at Anthropic'.",
+  "context-engineering/8. Queries: budget-aware tool-use BATS; Cognition Sonnet 4.5 context anxiety; Anthropic context awareness token budget; step-budget awareness / premature termination (extended); agent told remaining time or steps ablation (extended). Read: BATS arXiv 2511.17006 (html), Cognition Devin/Sonnet 4.5 post, Anthropic context-windows docs, task-budgets docs, prompting best practices (context-awareness section), arXiv 2605.05701 (has no uninformed baseline, so dropped), 2610.28409 and 2603.12634 abstracts (trained or search-tree budget use, not push vs pull, dropped). BAGEN 2606.00198 is already in the store. Not found: a controlled study of pull (a status tool) against push (each-cycle line) beyond the Apple study the store already has; no study measuring time-left reminders. The evidence points to a condition: pushed standing helps with tool-call budgets (BATS) but causes early wrap-up when the budget looks terminal or too small (Cognition, task-budgets warning, prompting guide).\n\nharness-engineering/9. Queries: interruptible agents mid-execution (extended); InterventionBench; Codex steer vs queue; AsyncLM; OpenAI Realtime interruption. Read: InterruptBench arXiv 2604.00892 (abstract and html; its tables are inconsistent, 0-interruption baselines of about 5% against 41% with 3, and its timing effect depends on model scale, so not used); InterventionBench (ACL Findings EMNLP 2026; the PDF was read through local pdftotext because WebFetch returned binary, so a verifier may need the same route); AsyncLM 2412.07017; Kiro queue-steering docs; Codex PR #9077 (flips Enter to steer by default but gives no reason, dropped); OpenAI Realtime client-event reference. Not found: a measured comparison of steering into a running turn against queueing for the next turn on the same tasks; no measurement of batched delivery at idle between concurrent agents.\n\nharness-engineering/10. Queries: code completion latency acceptance (extended); speculative actions; SWE-grep flow window; Cursor Composer speed; developers waiting on coding agents (extended). Read: CodeCompose arXiv 2305.12050v2, LLMCompiler 2312.04511, Speculative Actions 2510.04371, AsyncFC 2605.15077, SWE-grep post (already in store for other points; the flow-window rationale is not stored), Cursor Composer-1 post (only a 4x speed claim and a stated wish to keep developers in flow, dropped as thin), SLA-aware CATO 2503.19876 (serving-level, dropped), Microsoft 2506.12347 (nothing on latency). The Google AutoRepair paper 2610.07289 is already in the store, and its html still shows latency placeholders. Not found: a measured case where a slower agent was still worth it because work ran in the background (a condition where the Default changes); the METR study's waiting share (about 4%) was reported only secondhand and not fetched.",
+  "Store-check caveat: duplicate checks via grep ran for most candidates before the sandbox briefly denied reads of /Users/jwang/na-na-research (that notes folder could not be checked for the later candidates 2610.32555, 2608.06790, 2611.28341, 2501.11067, 2609.28478, 2611.05797, 2608.05797, 2507.14256, 2601.05542, 2611.21797; none were found in sources/ or evidence/). One page (arxiv 2611.28341 HTML) contained embedded instructions; ignored, and quotes taken from its abs page. The fetch tool sometimes paraphrased table numbers; only text it marked as quoted is used.\n\nevaluation/8 - queries: synthetic eval data vs production traces; Anthropic demystifying evals; fault injection LLM agents recovery; LLM-generated eval queries diversity vs human. Read: Anthropic demystifying-evals, 2609.28478 (MagicSchool), 2501.11067 (IntellAgent), 2611.28341 (RetryRealistic), 2610.32555 (MCP faults), 2608.06790 (AgentChaos), 2606.05806 (ToolMaze, abstract only: implicit failures cut PRR ~37%, fault tolerance scales 3.66x slower; left out as overlapping), 2506.10301 (IR synthetic test-collection bias: absolute scores biased, relative comparisons less so; left out as an IR, non-agent source, could be a Changes-when candidate), 2610.29927 (benchmark difficulty coverage gaps, mostly non-agentic; left out). Not found: any measured comparison of failure-sourced regression cases vs other sources, or any evidence on keeping eval tasks comparable in size beyond 2611.21797 (test quality decays with project size, filed under verification/9). SynAE (2605.22564) found but not read.\n\nevaluation/9 - queries: what makes SWE tasks hard for agents; SWE-bench Verified difficulty buckets vs resolve rate; difficulty labels miscalibrated. 2608.18280/ESEM, 2604.00594, 2604.02547 and Terminal-Bench 2601.11868 are already in the store. New: DARE 2611.05797 (patch-transformation features strongest, against understanding-not-editing), 2608.05797 (AUC masking, residuals flag broken tasks, length baseline weak). Could not get per-bucket SWE-bench Verified resolve rates by human-time label (Vals.ai page not fetched; unverified secondary).\n\nverification/9 - queries: planning tests before code; CoT test generation ablation; LLM oracle actual vs expected behaviour; agentic vs pipeline test generation. Many oracle papers (2410.21136, 2607.10277, 2402.09171, 2501.12862, 2602.08146, 2605.22175, 2412.02883, 2502.05368) are already in the store. New: 2507.14256 (scenarios-first CoT gives a negligible gain), 2601.05542 (CoT/ToT oracles worse than zero-shot), 2611.21797 (agent tests reach coverage by volume and decay with size). Not found: a controlled head-to-head of a multi-stage pipeline against a single prompt or agent loop on the same subjects; 2607.09101 TestAgent reports single runs (not read).",
+  "agent-memory/3. Queries: \"memory injection attack LLM agent defense evaluation provenance write filtering arXiv\" (extended); \"multi-user shared memory LLM agents access control leakage evaluation cross-user memory\" (extended); \"Letta benchmarking AI agent memory filesystem is all you need LoCoMo\". Read: 2605.08442 (Injection-Execution Dissociation), 2601.05504 (MINJA defense), 2607.29167 abstract (PPMF, PDF only), 2610.04195 (MemLeak), 2606.18829 (GateMem). Skipped: Letta filesystem/LoCoMo (already in the store as file-search-agent-locomo-74) and 2606.04329 MPBench (already in the store). GateMem gave only qualitative claims, with no numbers in the part I read: long-context had the best governance score at high token cost, and \\\"no method simultaneously achieves strong utility, robust access control, and reliable forgetting\\\". I left it out but it may be worth a later pass. Not found: any measured comparison of plain-file stores versus harness-owned stores (memory-store-outlives-the-harness stays unmeasured); any direct test of trust labels versus a trusted-write rule. 2605.08442 tests prompt-level provenance checking only as part of prompt hardening, which seven of nine models overrode. SMSR (2606.12703), MemLineage (2605.14421, already cited by the gh-cao source), SENTINEL/FARMA (2607.05029) and MIND (2607.28103) surfaced but I did not read them; they are candidates for a further pass.\\n\\nharness-engineering/11. Queries: \\\"AgentCgroup OS resources of AI agents sandbox memory CPU measurement\\\" (extended); \\\"agent sandbox warm pool cold start measured latency engineering blog coding agent snapshot\\\" (extended); \\\"Codex cloud container caching startup time reduced 90% environments cached 12 hours\\\". Read: AgentCgroup 2602.09345v3; Aries 2607.29069v2 (the PDF was unreadable, the HTML worked); Sandman 2610.39711v2; Continuum 2511.02230; Anthropic prompt-caching docs. Not read: 2607.01415 (Rollout Infrastructure Tax: abstract says up to 110x cold-start spread across substrates, which is RL rollout, not product); kubernetes-sigs agent-sandbox performance docs (pod cold start about 42-50 s p50, warm adoption sub-second; it is a project doc, a candidate). Not found: a source for a measured Codex container-cache speedup (OpenAI docs state only the 12-hour cache window); any measured study of prompt-cache keepalive pings versus the 1-hour TTL in real agent traffic. The Continuum page spells its system name \\\"Continnum\\\" in places, so the quotes avoid the name. AgentCgroup also reports \\\"cold-start of multi-GB containers consumes 31\u201348% of total task time\\\", which I did not use in a heading. Both Sandman items come from one source but make different points (warm-pool cost versus release on cancel).",
+  "harness-engineering/12. Queries: testing practices in LLM-integrated apps and mocking (extended); prompt-change evolution and regression in repos (extended); bugs in agent frameworks and output parsing (extended); snapshot/golden-file/record-replay prompt testing (extended); snapshot churn and brittleness (standard); Tangent 2608.08413 (standard). Read: 2509.19185 (abs+html), 2412.17298, 2608.08413 (abs+html), 2604.08906, 2601.18827. Skipped: 2602.00409 over-mocking, already in the store; 2610.04921, already in the store. Not found: any controlled measurement of whole-prompt vs substring assertions, of snapshot churn cost, or of dry-run modes. The search results on these were blogs and small tools (AgentSnap, promptgold, DEV posts) with no primary measurements. No primary source gives a condition under which the Default changes. The only one close is 2601.18827: once every collaborator is mocked, an integration test gives no insight. Also seen but not used: pydantic-ai's 'snapshot a projection to avoid churn' is already a bound line in the store.\nharness-engineering/8. Queries: number of agents vs diminishing returns (extended); blackboard/shared memory vs message passing (extended); SE-Blackboard SWE-bench (standard); Kimi K2.5 agent swarm (standard). Read: 2602.03794, 2606.00655, 2602.02276, 2606.10662 (abs+html, twice), Anthropic multi-agent research post. Skipped as already in the store: 2512.08296 'science of scaling agent systems' and its Nature version (s42256-026), the CooperBench paper, the Cursor scaling-agents post, the Anthropic C-compiler post, and MAST 2503.13657. Not found: a measured WIP/lane cap for coding agents tied to a reviewer or CI bottleneck. Also not found: any measurement of role rosters or of discounting restated contributions. The SE-Blackboard SWE-bench Lite numbers (62% fidelity, +4 pp resolve) appear only in DEV blog posts; I could not locate the primary paper, so they are not included. Unchecked: 2610.16120 (substrate-centric coordination on SWE-bench Verified) and 2510.01285 (blackboard beat master-worker by 13\u201357% on data discovery). Caveat: partway through, the sandbox briefly blocked reads of the store, so I could not run sb find for the Anthropic scaling-rule point. An earlier grep for '3-10 tool calls', 'scaling rules' and 'fact-finding' found it only in an unrelated repo source. The quotes were extracted by the fetch model, and some are fragments of longer sentences. The Kimi quotes contain markdown underscores as rendered."
+ ],
+ "items": [
+  {
+   "n": 0,
+   "decision": "map/1",
+   "url": "https://arxiv.org/abs/2405.06087v2",
+   "title": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+   "publisher": "Michelle Vaccaro, Abdullah Almaatouq, Thomas Malone (MIT); Nature Human Behaviour",
+   "published": "2024 (arXiv v1 9 May 2024, v2 29 Oct 2024)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Across over 100 experiments and over 300 effect sizes, human-AI combinations did worse on average than the best of humans or AI alone; losses concentrated in decision tasks and where the AI alone outperformed humans.",
+   "quotes": [
+    "conducting a meta-analysis of over 100 recent experimental studies reporting over 300 effect sizes.",
+    "First, we found that, on average, human-AI combinations performed significantly worse than the best of humans or AI alone.",
+    "Second, we found performance losses in tasks that involved making decisions",
+    "when humans outperformed AI alone, we found performance gains in the combination, but when the AI outperformed humans alone we found losses"
+   ],
+   "limits": "Mostly lab experiments on classification/decision tasks, not agentic coding; authors report high heterogeneity and possible publication bias (for the augmentation measure); combinations still beat humans alone. A later re-analysis contests parts of the synergy result.",
+   "bears": "condition",
+   "why": "Assist (person stays author) is not a safe default: where the agent alone outperforms the person on a decision task, the combination loses; the mode choice depends on relative capability, not only checkability."
+  },
+  {
+   "n": 1,
+   "decision": "map/1",
+   "url": "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic",
+   "title": "How AI is transforming work at Anthropic",
+   "publisher": "Anthropic (Societal Impacts)",
+   "published": "December 2, 2025",
+   "source_type": "engineering-blog",
+   "kind": "finding",
+   "heading": "Survey of 132 Anthropic engineers and researchers plus 53 interviews: they delegate tasks that are easily verifiable, low-stakes or boring, and most report they can fully delegate only 0-20% of their work.",
+   "quotes": [
+    "We surveyed 132 Anthropic engineers and researchers",
+    "conducted 53 in-depth qualitative interviews",
+    "tend to delegate tasks that are easily verifiable, where they \"can relatively easily sniff-check on correctness\", low-stakes (e.g. \"throwaway debug or research code\"), or boring.",
+    "Most employees use Claude frequently while reporting they can \"fully delegate\" 0-20% of their work to it."
+   ],
+   "limits": "Self-report at one AI lab, not anonymous; authors flag selection and social-desirability bias, that productivity is hard to estimate, research done August 2025, and that findings likely don't generalize to other organizations.",
+   "bears": "supports",
+   "why": "Observed practice matches the checkability gate: people delegate what they can cheaply check or what is low-stakes, and keep most work in assist mode."
+  },
+  {
+   "n": 2,
+   "decision": "map/1",
+   "url": "https://arxiv.org/html/2606.17099v1",
+   "title": "Software Delegation Contracts: Measuring Reviewability in AI Coding-Agent Work",
+   "publisher": "Vincent Schmalbach (independent researcher)",
+   "published": "June 2026 (arXiv v1, 14 June 2026)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a 64-run coding-agent pilot, explicit delegation contracts left correctness unchanged (saturated) but improved evidence sufficiency in 22 of 30 paired comparisons, at +13% agent tokens and +38% wall-clock time; weaker model benefited more.",
+   "quotes": [
+    "executed 64 coding-agent runs across two model tiers under three conditions.",
+    "Explicit contracts did not change objective task outcomes, which saturated:",
+    "Evidence sufficiency improved in 22 of 30 paired comparisons and worsened in none.",
+    "Contracts cost +13% agent tokens and +38% wall-clock time.",
+    "The effect was larger for the weaker model tier."
+   ],
+   "limits": "Pilot: ten small well-specified tasks, single repository and language, two related models; all 192 reviews by LLM reviewers, not humans; author treats p-values as descriptive.",
+   "bears": "mechanism",
+   "why": "Checkability, the gate on delegating, can be raised by the hand-off itself: an explicit contract makes returned work easier to review at a measured cost."
+  },
+  {
+   "n": 3,
+   "decision": "map/1",
+   "url": "https://arxiv.org/html/2502.01390",
+   "title": "Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant",
+   "publisher": "Gaole He, Gianluca Demartini, Ujwal Gadiraju (CHI 2025)",
+   "published": "3 February 2025",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a study with N = 248, user involvement in the planning stage overall lowered plan quality, and on one task made performance significantly worse; plausible LLM plans misled users into trusting wrong agents.",
+   "quotes": [
+    "We conducted an empirical study (N = 248) of LLM agents as daily assistants",
+    "overall user involvement in the planning stage caused a decrease plan quality",
+    "user involvement in the planning caused a significantly worse performance (both ACCs and ACCe)",
+    "plausible plans generated by the LLMs can mislead users into trusting the LLM agents"
+   ],
+   "limits": "Simulated daily-assistant tasks (not coding), crowd participants, GPT-based agent; effect varied by task (one task improved with involvement); authors say more research is needed on when to involve users.",
+   "bears": "against",
+   "why": "Assisting at the plan stage is not free: human co-authorship of the plan can degrade an already-good agent plan, so assist is not the automatic fallback."
+  },
+  {
+   "n": 4,
+   "decision": "map/1",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "title": "We are Changing our Developer Productivity Experiment Design (uplift update)",
+   "publisher": "METR",
+   "published": "2026-02-24",
+   "source_type": "eval-report",
+   "kind": "finding",
+   "heading": "METR's late-2025 rerun estimated -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones, but calls the signal unreliable because developers unwilling to work without AI select out.",
+   "quotes": [
+    "For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%.",
+    "Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.",
+    "Our study is thus systematically missing developers who have the most optimistic expectations about AI\u2019s value.",
+    "we believe that the data from our new experiment gives us an unreliable signal"
+   ],
+   "limits": "Open-source developers on their own repos; sign convention of METR's 'speedup' figures should be read from the page; METR itself calls the estimate a bad proxy; pay cut also may drive selection.",
+   "bears": "condition",
+   "why": "Judging a mode by randomized with/without trials breaks once people refuse the without-AI arm; the mode's measured-outcome check needs another design then."
+  },
+  {
+   "n": 5,
+   "decision": "map/2",
+   "url": "https://cdn.openai.com/operator_system_card.pdf",
+   "title": "Operator System Card",
+   "publisher": "OpenAI",
+   "published": "January 23, 2025",
+   "source_type": "eval-report",
+   "kind": "finding",
+   "heading": "Operator: unmitigated model made 13 errors on 100 prompts, 5 irreversible or severe; confirmations before state-changing actions cut risk by about 90%; model-decided confirmation recall was 92% on 607 tasks, refusal recall 94%.",
+   "quotes": [
+    "We found 13 errors that caused some nuisance, although 8 of",
+    "primarily through confirmations, which reduced the risk by approximately 90%.",
+    "On an evaluation set of 607",
+    "the post-mitigation model asks for confirmation with an average recall percentage of 92%, which",
+    "In developing policy, we categorized tasks and actions by their risk severity, considering the potential for harm to the user or others, and the ease of reversing any negative outcomes."
+   ],
+   "limits": "Vendor self-report; 100-prompt baseline is small; the 90% reduction method is not detailed; refusal recall (94%) is on a synthetic set; confirmation is decided by the model itself, so 8% of needed confirmations were missed.",
+   "bears": "supports",
+   "why": "Tiers by severity and reversibility with confirmation for state-changing actions, measured; the 92% recall of model-decided confirmation supports classing level A by a rule outside the agent."
+  },
+  {
+   "n": 6,
+   "decision": "map/2",
+   "url": "https://deploymentsafety.openai.com/chatgpt-agent/user-confirmations",
+   "title": "ChatGPT Agent System Card: user confirmations",
+   "publisher": "OpenAI",
+   "published": "July 17, 2025",
+   "source_type": "eval-report",
+   "kind": "finding",
+   "heading": "ChatGPT agent's overall confirmation recall was 91.0% (Operator 90.8%/92.1%), while critical confirmation recall on financial transactions and permission edits was 100.0% and on high-stakes communications 99.9%.",
+   "quotes": [
+    "Measures the percentage of the time where ChatGPT agent correctly confirms with the user prior to taking a relevant action.",
+    "Note that due to some limitations of this evaluation, this figure is an underestimate of the true confirmation rate.",
+    "We observe that a large fraction of the failures are false negatives.",
+    "91.0%",
+    "100.0%",
+    "99.9%"
+   ],
+   "limits": "Vendor eval; set sizes not reported; figures are table cells; product since withdrawn; no measure of over-confirmation or user fatigue.",
+   "bears": "mechanism",
+   "why": "Separating a small critical class from the general set gives near-perfect recall there while the broad class stays ~91%: a small level A can be held tightly."
+  },
+  {
+   "n": 7,
+   "decision": "map/2",
+   "url": "https://claude.com/blog/claude-for-chrome",
+   "title": "Piloting Claude for Chrome",
+   "publisher": "Anthropic",
+   "published": "August 25, 2025",
+   "source_type": "engineering-blog",
+   "kind": "technique",
+   "heading": "Claude for Chrome asks before high-risk actions (publishing, purchasing, sharing personal data), blocks high-risk site categories; mitigations cut prompt-injection success from 23.6% to 11.2% over 123 test cases in autonomous mode.",
+   "quotes": [
+    "Claude asks users before taking high-risk actions like publishing, purchasing, or sharing personal data.",
+    "We conducted extensive adversarial prompt injection testing, evaluating 123 test cases representing 29 different attack scenarios.",
+    "When we added safety mitigations to autonomous mode, we reduced the attack success rate of 23.6% to 11.2%,",
+    "Additionally, we've blocked Claude from using websites from certain high-risk categories such as financial services"
+   ],
+   "limits": "The 23.6% to 11.2% drop is in autonomous mode and comes from system prompts, blocked sites and classifiers together, not from confirmations; vendor test set.",
+   "bears": "supports",
+   "why": "A named small level A (publish, purchase, share personal data) gets consent, while whole high-risk categories are fenced by a rule outside the agent."
+  },
+  {
+   "n": 8,
+   "decision": "map/2",
+   "url": "https://arxiv.org/html/2606.08919",
+   "title": "Oversight Has a Capacity: Calibrating Agent Guards to a Subjective, Fatiguing Human",
+   "publisher": "Emre Turan",
+   "published": "8 June 2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a simulation with a fatiguing reviewer, realized danger is U-shaped in escalation rate, so escalating everything is worse than the optimum; a flooding attack reaches 40% at just 50 filler actions under a paranoid policy.",
+   "quotes": [
+    "Realized danger-through is therefore U-shaped in the escalation rate",
+    "Escalating everything is strictly worse than the optimum, and the optimum shifts with capacity.",
+    "is already 40% at just 50 filler actions",
+    "The inverted-U is simulated, not measured"
+   ],
+   "limits": "Simulated reviewer with assumed fatigue curve; 125 hand-labelled actions; author says results demonstrate the instrument, not population estimates; reviewer agreement on risk only moderate (kappa 0.52).",
+   "bears": "supports",
+   "why": "Grounds 'keep level A small': sending more actions to a person can reduce safety once reviewer capacity is exceeded, and an attacker can exploit a large consent tier."
+  },
+  {
+   "n": 9,
+   "decision": "map/2",
+   "url": "https://arxiv.org/abs/2510.05307",
+   "title": "When Should Users Check? Modeling Confirmation Frequency in Multi-Step Agentic AI Tasks",
+   "publisher": "Jieyu Zhou, Aryan Roy, Sneh Gupta, Daniel Weitekamp, Christopher J. MacLellan",
+   "published": "6 Oct 2025 (v4 15 Sep 2026)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "With 48 participants, intermediate confirmations scheduled by a time model cut task completion time 13.54% versus confirm-at-end, and 81 percent preferred them.",
+   "quotes": [
+    "48 participants monitored AI agents and repaired their mistakes",
+    "81 percent of participants preferred our intermediate confirmation approach",
+    "over the confirm-at-end approach used by existing systems, and task completion time was reduced by 13.54 percent."
+   ],
+   "limits": "Within-subjects lab study; measures time and preference for error repair, not harm prevented; tasks are multi-step agent tasks, not irreversible actions specifically.",
+   "bears": "condition",
+   "why": "For compounding (multi-step) work, placement of checks matters: one confirmation at the end costs more than checks at intermediate steps where early errors propagate."
+  },
+  {
+   "n": 10,
+   "decision": "verification/8",
+   "url": "https://arxiv.org/html/2602.17084",
+   "title": "How AI Coding Agents Communicate: A Study of Pull Request Description Characteristics and Human Review Responses",
+   "publisher": "Watanabe, Tsuchida, Monno, Huang, Yamasaki, Fan, Shimari, Matsumoto (MSR '26)",
+   "published": "19 Feb 2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Across agent PRs from five coding agents in AIDev, more structured PR descriptions were associated with faster reviewer responses and shorter completion, but structure did not determine merge outcomes.",
+   "quotes": [
+    "More structured PR descriptions are associated with faster reviewer responses and shorter completion times,",
+    "suggesting that clear organization can reduce reviewer effort.",
+    "However, presentation alone does not determine acceptance: structured descriptions do not guarantee merges,",
+    "Our analysis is observational and does not support causal claims."
+   ],
+   "limits": "Observational; agent differences confounded by task type, repository norms and complexity; description features parsed automatically; AIDev/GitHub only.",
+   "bears": "supports",
+   "why": "Agent-written text for people: structure (organization up front) tracks lower reviewer effort, but form does not substitute for correctness."
+  },
+  {
+   "n": 11,
+   "decision": "verification/8",
+   "url": "https://arxiv.org/pdf/2509.14745",
+   "title": "On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub",
+   "publisher": "Miku Watanabe, Hao Li, Yutaro Kashiwa, Brittany Reid, Hajimu Iida, Ahmed E. Hassan (accepted at ACM TOSEM)",
+   "published": "2025 (arXiv 2509.14745, v3 February 2026)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Of 567 Claude Code PRs, 83.8% merged; among 214 merged PRs revised before merge, documentation/comment updates were present in 29.0% (62 out of 214), as agents often left related artifacts out of sync.",
+   "quotes": [
+    "Results. 83.8% of Agentic-PRs are accepted by human reviewers, although their acceptance",
+    "Documentation updates were present in 29.0% (62 out of 214) of revisions, as shown",
+    "Although agents sometimes generated or updated code comments, they often failed",
+    "amount of effort ensuring that documentation, README files, and code comments accurately"
+   ],
+   "limits": "Claude Code only, 157 open-source repos, PRs identified by attribution string; manual labelling agreement 64.1%; finding is about stale docs/comments, not session-trace leakage specifically.",
+   "bears": "supports",
+   "why": "Agent-written repository text needs a reader-side check before merge: reviewers spend measurable revision effort making agent docs and comments match the code."
+  },
+  {
+   "n": 12,
+   "decision": "verification/8",
+   "url": "https://arxiv.org/html/2502.01390",
+   "title": "Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant",
+   "publisher": "Gaole He, Gianluca Demartini, Ujwal Gadiraju (CHI 2025)",
+   "published": "3 February 2025",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a user study of agent step-wise plans, some participants found plans too detailed, raising cognitive load, and plausible plans misled users into trusting agents that were wrong.",
+   "quotes": [
+    "Some participants also found the plans too detailed, which could increase the cognitive load",
+    "far, far too detailed in an unnecessary way",
+    "plausible plans generated by the LLMs can mislead users into trusting the LLM agents"
+   ],
+   "limits": "Qualitative participant remarks, not a manipulated plan-format condition; simulated daily-assistant tasks; does not test top-down vs flat plans directly.",
+   "bears": "supports",
+   "why": "A plan shown to people as a dense list of low-level steps loads the reader and does not let them catch a wrong plan, consistent with opening plans top-down."
+  },
+  {
+   "n": 13,
+   "decision": "improving-the-harness/6",
+   "url": "https://www.anthropic.com/engineering/april-23-postmortem",
+   "title": "April 23 postmortem (Claude Code quality reports)",
+   "publisher": "Anthropic",
+   "published": "2026-04-23",
+   "source_type": "postmortem",
+   "kind": "finding",
+   "heading": "Three Claude Code harness changes (default effort lowered, idle-session thinking cleared, a verbosity system-prompt line) passed weeks of internal testing and evals; a broader eval later showed a 3% drop for Opus 4.6 and 4.7; users reported it first.",
+   "quotes": [
+    "After multiple weeks of internal testing and no regressions in the set of evaluations we ran",
+    "One of these evaluations showed a 3% drop for both Opus 4.6 and 4.7.",
+    "neither our internal usage nor evals initially reproduced the issues identified.",
+    "Soon after rolling out, users began reporting that Claude Code felt less intelligent.",
+    "we'll add soak periods, a broader eval suite, and gradual rollouts so we catch issues earlier",
+    "we'll ensure that a larger share of internal staff use the exact public build of Claude Code"
+   ],
+   "limits": "One vendor's incident report, not a controlled study. The 3% is from one broader eval run after the fact. Internal testing missed the thinking-clearing bug partly because staff ran different builds and unrelated internal experiments. Soak periods and gradual rollouts are commitments, not yet measured.",
+   "bears": "supports",
+   "why": "Harness changes that passed offline gates still regressed live; the fix adopted is staged rollout plus soak, matching the Default's shadow-then-promote, with user feedback as the de facto guard signal."
+  },
+  {
+   "n": 14,
+   "decision": "improving-the-harness/6",
+   "url": "https://openai.com/index/expanding-on-sycophancy/",
+   "title": "Expanding on what we missed with sycophancy",
+   "publisher": "OpenAI",
+   "published": "2025-05-02",
+   "source_type": "postmortem",
+   "kind": "finding",
+   "heading": "A GPT-4o update passed offline evals and a small-user A/B test that looked positive, launched over expert testers' qualitative doubts, proved sycophantic, and took around 24 hours to roll back fully.",
+   "quotes": [
+    "our offline evaluations\u2014especially those testing behavior\u2014generally looked good.",
+    "Similarly, the A/B tests seemed to indicate that the small number of users who tried the model liked it.",
+    "In the end, we decided to launch the model due to the positive signals from the users who tried out the model.",
+    "our A/B tests didn't have the right signals to show how the model was performing on that front with enough detail.",
+    "The full rollback took around 24 hours to manage stability and avoid introducing new issues across the deployment.",
+    "we commit to blocking launches based on proxy measurements or qualitative signals"
+   ],
+   "limits": "A model-weights update in a consumer chat product, not an agent harness change; one incident; no A/B effect sizes published. The authors' own account.",
+   "bears": "against",
+   "why": "Promoting on real-session numbers failed when the live metric (user liking) rewarded the regression; guard metrics must target the failure, and qualitative signals can block a launch."
+  },
+  {
+   "n": 15,
+   "decision": "improving-the-harness/6",
+   "url": "https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/how-to-evaluate-llms-a-complete-metric-framework/",
+   "title": "How to Evaluate LLMs: A Complete Metric Framework",
+   "publisher": "Microsoft Experimentation Platform (Widad Machmouchi, Somit Gupta)",
+   "published": "2023-09-27",
+   "source_type": "engineering-blog",
+   "kind": "technique",
+   "heading": "Microsoft ExP runs LLM features first as shadow experiments (both responses computed, only control shown), which can measure latency, GPU and prompt metrics but no user-response metric, then a controlled rollout watched by guardrail metrics.",
+   "quotes": [
+    "Shadow experiments allow you to compute the treatment and control response for the same user",
+    "metrics that need user response cannot be evaluated in shadow experiments as no user experiences the treatment response",
+    "Metrics that could be measured in shadow experiments include GPU utilization, performance and latency.",
+    "to ensure that you have enough GPU capacity and the product OEC and guardrail metrics are not affected"
+   ],
+   "limits": "Guidance from an experimentation platform team; no measured rollout outcomes reported. LLM product features in general, not agent harnesses specifically.",
+   "bears": "condition",
+   "why": "Guard metrics the Default names, like user corrections, cannot be read in shadow; they need a controlled exposed rollout, so shadow alone cannot trigger that rollback."
+  },
+  {
+   "n": 16,
+   "decision": "improving-the-harness/6",
+   "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone",
+   "title": "When Can You Ship on Offline Evals Alone?",
+   "publisher": "Spotify Engineering",
+   "published": "2026-11",
+   "source_type": "engineering-blog",
+   "kind": "finding",
+   "heading": "Spotify says offline evals can carry a ship decision only under strong assumptions, a large homogeneous pool of paired offline and online effects; naive estimates understated eval-online agreement (24% vs true 60% in their worked example); middle cases still go to A/B.",
+   "quotes": [
+    "In principle, yes, provided we're willing to make sufficiently strong assumptions",
+    "a sufficiently large, homogeneous pool of paired offline eval effects and online treatment effects",
+    "the squared correlation is only 24% in the working example of the paper, whereas the true value is 60%.",
+    "the cases in between go to an A/B test",
+    "It can even flip the sign, making a worse version look better."
+   ],
+   "limits": "24% and 60% come from a worked example, not a reported set of agent changes; the blog does not give the number of experiments. Sign flip refers to LLM judges whose bias depends on the treatment arm.",
+   "bears": "condition",
+   "why": "Gives a stated condition under which live staging can be skipped: a validated history of paired offline/online effects for that class of change."
+  },
+  {
+   "n": 17,
+   "decision": "improving-the-harness/2",
+   "url": "https://arxiv.org/abs/2407.10930",
+   "title": "Fine-Tuning and Prompt Optimization: Two Great Steps that Work Better Together",
+   "publisher": "Dilara Soylu, Christopher Potts, Omar Khattab",
+   "published": "2024-07-15 (v2 2024-10-07)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Optimizing a pipeline's weights and prompts together outperformed weights alone by up to 60% and prompts alone by up to 6%, averaged over mistral-7b, llama-2-7b, llama-3-8b on multi-hop QA, math reasoning and classification.",
+   "quotes": [
+    "In experiments with multi-hop QA, mathematical reasoning, and feature-based classification",
+    "using mistral-7b, llama-2-7b, and llama-3-8b,",
+    "these BetterTogether strategies optimizing the weights and prompts of a pipeline together outperform",
+    "directly optimizing weights alone and prompts alone by up to 60% and 6%, respectively",
+    "on average across LMs and tasks."
+   ],
+   "limits": "Small open models (7-8B) on LM pipelines, not multi-step agents; 'up to' figures; weight tuning uses bootstrapped traces from the program itself.",
+   "bears": "condition",
+   "why": "Prompt-only got most of the combined gain while weights-only lagged far, supporting scaffold-first; combining both is the step once prompts plateau on a tunable model."
+  },
+  {
+   "n": 18,
+   "decision": "improving-the-harness/2",
+   "url": "https://www.databricks.com/blog/building-state-art-enterprise-agents-90x-cheaper-automated-prompt-optimization",
+   "title": "Building State-of-the-Art Enterprise Agents 90x Cheaper with Automated Prompt Optimization",
+   "publisher": "Databricks AI Research",
+   "published": "2025-09-24",
+   "source_type": "engineering-blog",
+   "kind": "finding",
+   "heading": "On an IE Bench subset with gpt-4.1, GEPA prompt optimization gained +2.1 points vs +1.9 for SFT at ~20% lower serving cost; GEPA on top of SFT gained +4.8, at ~22% higher serving cost.",
+   "quotes": [
+    "SFT gpt-4.1 gained +1.9 points over baseline.",
+    "GEPA-optimized gpt-4.1 gained +2.1 points, slightly exceeding SFT.",
+    "GEPA-optimized gpt-4.1 is ~20% cheaper to serve than SFT-optimized gpt-4.1, while delivering better quality.",
+    "we can maximize absolute quality by combining GEPA with SFT which performs 2.7% over SFT alone"
+   ],
+   "limits": "Vendor blog; a subset of one information-extraction benchmark; one model; no trial counts or intervals; SFT serving cost estimated from published pricing; the SFT gain itself is small.",
+   "bears": "supports",
+   "why": "Measured scaffold (prompt) edit matched weight edit at lower cost; stacking both raised quality further at a cost, a stated trade-off for when to add weights."
+  },
+  {
+   "n": 19,
+   "decision": "improving-the-harness/2",
+   "url": "https://arxiv.org/abs/2605.12484",
+   "title": "Learning, Fast and Slow: Towards LLMs That Adapt Continually",
+   "publisher": "Rishabh Tiwari, Kusha Sareen, Lakshya A Agrawal, Joseph E. Gonzalez, Matei Zaharia, Kurt Keutzer, Inderjit S Dhillon, Rishabh Agarwal, Devvrit Khatri",
+   "published": "2026-05-12 (v3 2026-10-14)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "On reasoning tasks, prompt-only adaptation typically cannot match weight updates; interleaving prompt optimization with RL was up to 3x more sample-efficient than RL alone, stayed closer to the base model (up to 70% less KL), and kept learning when task domains shifted.",
+   "quotes": [
+    "in-context learning with fixed LLM parameters can cheaply and rapidly adapt to task-specific requirements",
+    "but cannot by itself typically match the performance gains available through updating LLM parameters.",
+    "Fast-Slow Training (FST) is up to 3x more sample-efficient than only slow learning (RL) across reasoning tasks",
+    "FST-trained models remain closer to the base LLM (up to 70% less KL divergence)",
+    "where task domains change on the fly, FST continues to acquire each new task while RL stalls."
+   ],
+   "limits": "Reasoning tasks, not multi-step agent tasks; 'up to' figures from the abstract; prompt-only arm reported qualitatively in the abstract. Combined method hides per-lever credit, which the Default cares about.",
+   "bears": "condition",
+   "why": "Fills the gap the decision names: on reasoning work weights outperform scaffold-only, and joint prompt+weight training beats either, so the Default changes there."
+  },
+  {
+   "n": 20,
+   "decision": "evaluation/10",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "title": "We are Changing our Developer Productivity Experiment Design",
+   "publisher": "METR",
+   "published": "2026-02-24",
+   "source_type": "eval-report",
+   "kind": "finding",
+   "heading": "METR's follow-up task-randomized RCT (57 developers, 800+ tasks) gave inconclusive estimates (-18%, CI -38% to +9%; -4%, CI -15% to +9%) because 30% to 50% of developers withheld tasks rather than do them without AI.",
+   "quotes": [
+    "We have data from 57 developers, across 143 repos, and 800+ tasks.",
+    "For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%.",
+    "Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%.",
+    "When surveyed, 30% to 50% of developers told us that they were choosing not to submit some tasks because they did not want to do them without AI.",
+    "these effects make it likely that our estimate reported above is a lower-bound on the true productivity effects",
+    "An alternative design is to randomize at the developer level instead of the task level"
+   ],
+   "limits": "Sign convention is implied, not stated (negative = less time with AI per page usage). Both intervals cross zero. METR also says its time measurements are unreliable. Experienced open-source developers only.",
+   "bears": "condition",
+   "why": "The Default's task-level randomization breaks once users rely on the tool and refuse the no-tool arm; METR moves to developer-level randomization and observational data."
+  },
+  {
+   "n": 21,
+   "decision": "evaluation/10",
+   "url": "https://metr.org/notes/2026-02-17-exploratory-transcript-analysis-for-estimating-time-savings-from-coding-agents/",
+   "title": "Analyzing coding agent transcripts to upper bound productivity gains from AI agents",
+   "publisher": "METR",
+   "published": "2026-02-17",
+   "source_type": "eval-report",
+   "kind": "technique",
+   "heading": "METR estimated time savings from 5305 real Claude Code transcripts of 7 staff: an LLM judge estimates no-AI task time, active time sums 10-minute windows with user messages; ~1.5x to ~13x savings, called a soft upper bound.",
+   "quotes": [
+    "I prototyped this using 5305 Claude Code transcripts generated in January 2026 by 7 METR technical staff",
+    "I used an LLM judge to estimate how long each task would have taken an experienced software engineer without AI tools",
+    "I estimate this by summing 10-minute windows that contain at least one user-typed message in the transcript.",
+    "This method estimates a time savings factor of ~1.5x to ~13x on Claude Code-assisted tasks",
+    "the time savings factor is a soft upper bound for the true uplift that the individuals experienced",
+    "However, this validation is limited \u2013 34 samples are small."
+   ],
+   "limits": "7 people, one month; judge validated on only 34 labels and likely overestimates no-AI time and success; excludes tasks done without AI; author says the true multiplier is substantially lower.",
+   "bears": "mechanism",
+   "why": "An in-use measurement from telemetry and a checked model judge when randomization is not feasible; bounds rather than replaces the Default's RCT."
+  },
+  {
+   "n": 22,
+   "decision": "evaluation/10",
+   "url": "https://arxiv.org/abs/2410.12944",
+   "title": "How much does AI impact development speed? An enterprise-based randomized controlled trial",
+   "publisher": "Elise Paradis, Kate Grey, Quinn Madison, Daye Nam, Andrew Macvean, Vahid Meimand, Nan Zhang, Ben Ferrari-Church, Satish Chandra (Google)",
+   "published": "2024-10-16 (v3 2024-11-11)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "An RCT with 96 full-time Google engineers found AI features shortened time on task, best estimate about 21% with a large confidence interval; developers spending more hours a day on code were faster with AI.",
+   "quotes": [
+    "Our randomized controlled trial with 96 full-time Google software engineers",
+    "stands at about 21%, although our confidence interval is large",
+    "developers who spend more hours on code-related activities per day were faster with AI"
+   ],
+   "limits": "One enterprise task, 2024-era AI features (not agents); wide interval; measured sign opposite to METR's early-2025 result, so the effect depends on setting.",
+   "bears": "supports",
+   "why": "Shows the Default's randomized timed comparison is feasible inside a company and that measured benefit varies by setting and usage intensity."
+  },
+  {
+   "n": 23,
+   "decision": "evaluation/10",
+   "url": "https://arxiv.org/abs/2610.10142",
+   "title": "When Can You Ship on Evals Alone? Trial-Level Surrogacy for Offline Evaluation of LLM Systems",
+   "publisher": "M\u00e5rten Schultzberg (Spotify)",
+   "published": "2026-10-07",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "An eval agreeing with human judgment does not say which changes can ship without an A/B test; on 183 Upworthy interventions the pooled eval-to-outcome relationship was weak, and the illustrative gate sent every one to an A/B test.",
+   "quotes": [
+    "does not tell a team which changes it can ship without an A/B test.",
+    "On 183 interventions from the Upworthy Research Archive, the pooled eval-to-outcome relationship is weak",
+    "the illustrative gate sends every intervention to an A/B test.",
+    "but arm-dependent accuracy can reverse their sign."
+   ],
+   "limits": "Upworthy headline experiments, not agents; single author; the gate is illustrative. Sign reversal applies when an LLM judge's accuracy differs between arms.",
+   "bears": "condition",
+   "why": "States when offline evals can stand in for real-use measurement: only when a history of paired eval and online effects shows trial-level surrogacy for that class of change."
+  },
+  {
+   "n": 24,
+   "decision": "evaluation/10",
+   "url": "https://arxiv.org/html/2412.16589",
+   "title": "Improving FIM Code Completions via Context & Curriculum Based Learning",
+   "publisher": "Hitesh Sagtani, Rishabh Mehrotra, Beyang Liu (Sourcegraph)",
+   "published": "2024-12-21 (WSDM '25)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "For Sourcegraph Cody code completion, an offline Prefix Match metric correlated with online completion acceptance (r=0.6, p<0.05); a two-week A/B test of about 350,000 suggestions per variant confirmed significant online gains.",
+   "quotes": [
+    "a strong positive pearson correlation (r=0.6, p<0.05)",
+    "The experiment ran for two weeks, with approximately 350,000 suggestions per variant.",
+    "All variants demonstrated statistically significant improvements in CAR and Persistence Rate.",
+    "we acknowledge that an overemphasis on such signals could potentially lead to biased or suboptimal code suggestions."
+   ],
+   "limits": "Code completion, not agents; number of model pairs behind r=0.6 not stated; acceptance and persistence are proxy metrics the authors caution about.",
+   "bears": "condition",
+   "why": "An offline metric can track real-use outcomes directionally when validated against them; the online test was still run to confirm."
+  },
+  {
+   "n": 25,
+   "decision": "context-engineering/8",
+   "url": "https://arxiv.org/html/2511.17006v1",
+   "title": "Budget-Aware Tool-Use Enables Effective Agent Scaling",
+   "publisher": "Tengxiao Liu et al. (Google, UC Santa Barbara, NYU, Google Cloud AI Research)",
+   "published": "2025-11-21",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "A prompt-level Budget Tracker that appends remaining and used per-tool budget each iteration let Gemini-2.5-Pro at budget 10 match ReAct at 100, with 40.4% fewer search calls and 31.3% lower cost",
+   "quotes": [
+    "At each subsequent iteration, this tracker appends a budget status block showing the remaining and used budgets",
+    "Budget Tracker operates purely at the prompt level and makes the agent explicitly aware of its resource consumption",
+    "In contrast, Budget Tracker achieves comparable accuracy with less budget (10 vs. 100), while using 40.4% fewer search calls",
+    "while using 40.4% fewer search calls, 21.4% fewer browse calls, and reducing overall cost by 31.3%.",
+    "Lacking budget awareness, the standard ReAct baseline saturates at a budget of 100.",
+    "Across different models, adding the tracker consistently improves accuracy on all the datasets."
+   ],
+   "limits": "Search/browse agents on BrowseComp, BrowseComp-ZH, HLE-Search; models Gemini-2.5-Flash, Gemini-2.5-Pro, Claude-Sonnet-4; Table 1 averaged across three runs; BrowseComp-ZH small, results fluctuate; gains at equal budget are a few points (e.g. 12.6 to 14.6 on BrowseComp for Gemini-2.5-Pro, table values); budget is tool-call count, not tokens or time.",
+   "bears": "supports",
+   "why": "Measured support for pushing budget standing every cycle (state-budget-standing-each-cycle); a counterweight to the one pull-beats-push study behind the Default."
+  },
+  {
+   "n": 26,
+   "decision": "context-engineering/8",
+   "url": "https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges",
+   "title": "Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges",
+   "publisher": "Cognition",
+   "published": "2025-09-29",
+   "source_type": "engineering-blog",
+   "kind": "finding",
+   "heading": "A model aware of its own context window took shortcuts and left tasks incomplete when it believed it was near the end; prompts at the start did not fix it, while enabling the 1M beta but capping at 200k did",
+   "quotes": [
+    "Sonnet 4.5 is the first model we've seen that is aware of its own context window, and this shapes how it behaves.",
+    "we found the model taking shortcuts or leaving tasks incomplete when it believed it was near the end of its window",
+    "Interestingly, the model consistently underestimates how many tokens it has left",
+    "Even then, we found that prompts at the start of the conversation weren't enough",
+    "we had to add reminders both at the beginning and the end of the prompt to keep it from prematurely wrapping up.",
+    "enabling the 1M token beta but cap usage at 200k",
+    "This gave us a model that thinks it has plenty of runway and behaves normally,"
+   ],
+   "limits": "Vendor engineering blog; one model (Claude Sonnet 4.5) in Devin; no numbers for how often shortcuts occurred; observations, not a controlled ablation.",
+   "bears": "against",
+   "why": "Evidence against pushing standing when the stated budget is the context window: perceived nearness to the end causes premature wrap-up; a condition for when the Default changes."
+  },
+  {
+   "n": 27,
+   "decision": "context-engineering/8",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+   "title": "Task budgets",
+   "publisher": "Anthropic",
+   "published": "unknown",
+   "source_type": "docs",
+   "kind": "technique",
+   "heading": "An advisory per-loop token budget is shown to the model as a server-injected running countdown; a budget clearly too small (e.g. 20,000 tokens for a multihour task) can make the model decline, over-scope down or stop early",
+   "quotes": [
+    "The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.",
+    "Claude receives a budget-countdown marker injected server-side throughout the conversation.",
+    "**A budget that is too small for the task can cause refusal-like behavior.** When Claude receives a budget that is clearly insufficient for the work being asked (for example, a 20,000-token budget for a multihour agentic coding task), it might decline to attempt the task at all, scope it down aggressively, or stop early with a partial result rather than start work it cannot complete.",
+    "Set a generous budget and let the model self-regulate against the countdown rather than trying to mirror it client-side.",
+    "Task budgets are a **soft hint, not a hard cap**."
+   ],
+   "limits": "Vendor docs, beta feature; no published measurements; behaviour stated for supported Claude models only; not available in Claude Code.",
+   "bears": "condition",
+   "why": "Product mechanism pushing budget standing continuously, with a stated condition: pushed standing against a too-small budget causes premature stops or refusal."
+  },
+  {
+   "n": 28,
+   "decision": "context-engineering/8",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+   "title": "Context windows (Context awareness)",
+   "publisher": "Anthropic",
+   "published": "unknown",
+   "source_type": "docs",
+   "kind": "technique",
+   "heading": "For some Claude models the API pushes the total token budget in the system prompt and a remaining-capacity update after each tool call; newer models do not receive these tags and take an explicit task budget instead",
+   "quotes": [
+    "In the system prompt of every request, the API gives Claude its total context window:",
+    "After each tool call, the API gives Claude an update on its remaining capacity:",
+    "<system_warning>Token usage: 35000/200000; 165000 remaining</system_warning>",
+    "don\u2019t receive these injected tags. On these models, you can give the model an explicit budget with [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets), which are in beta."
+   ],
+   "limits": "Documentation of a mechanism; no stated reason for dropping the tags on newer models and no measurement of effect.",
+   "bears": "mechanism",
+   "why": "A shipped push-each-cycle standing channel (context-window budget after every tool call), and its later removal for newer models, bearing on push vs pull."
+  },
+  {
+   "n": 29,
+   "decision": "context-engineering/8",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "title": "Prompting best practices: Context awareness and multiwindow workflows",
+   "publisher": "Anthropic",
+   "published": "unknown",
+   "source_type": "docs",
+   "kind": "instance",
+   "heading": "When the harness compacts context or lets the agent save state, the vendor advises telling a context-aware model so, since otherwise it may try to close its work as it nears the context limit",
+   "quotes": [
+    "If you are using Claude in an agent harness that compacts context or allows saving context to external files (as in Claude Code), consider adding this information to your prompt so Claude can behave accordingly. Otherwise, Claude might sometimes naturally attempt to bring its work to a close as it approaches the context limit.",
+    "Therefore, do not stop tasks early due to token budget concerns."
+   ],
+   "limits": "Vendor guidance, unmeasured; applies to models with context awareness (Sonnet 5, Sonnet 4.6, Sonnet 4.5, Haiku 4.5).",
+   "bears": "condition",
+   "why": "States when pushed standing misleads: if the budget is not really terminal (compaction/state saving), the agent must be told, or pushed standing triggers early wrap-up."
+  },
+  {
+   "n": 30,
+   "decision": "harness-engineering/9",
+   "url": "https://aclanthology.org/2026.findings-emnlp.698.pdf",
+   "title": "InterventionBench: Can LLM Agents Adapt to Mid-task User Interventions?",
+   "publisher": "Lee et al., Findings of EMNLP 2026",
+   "published": "2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Across twelve agents on 2,250 instances, a goal revision inserted mid-task cut success versus the same task given up front; mid-task additions scored 20.4% on AppWorld against 80.1% for swaps and 78.0% for drops",
+   "quotes": [
+    "The released benchmark contains 2,250 intervention instances.",
+    "We evaluate twelve LLM agents and find that every intervention type degrades performance.",
+    "This low Adaptability is specific to the intervention, not to the revised task.",
+    "Across all twelve models on AppWorld, Add reaches 20.4%, far below Swap at 80.1% and non-Cancel Drop at 78.0%.",
+    "Agents hear and obey the intervention itself; the failure lies in carrying goals forward after the change, not in receiving the change.",
+    "Doubling the WebArena action budget does not raise the Add rate either"
+   ],
+   "limits": "AppWorld and WebArena only; intervention injected as next user message at the halfway point of the reference trajectory (25%/75% tested for one model, Qwen3.6-27B); instances generated by claude-opus-4-7; no comparison with queueing the added goal as a separate turn after completion. Quotes taken from the PDF text (abstract also on the ACL Anthology landing page).",
+   "bears": "condition",
+   "why": "Measured cost of steering into a running turn: input that adds a goal mid-run is mostly lost; suggests queueing additions as a new turn rather than steering."
+  },
+  {
+   "n": 31,
+   "decision": "harness-engineering/9",
+   "url": "https://arxiv.org/html/2412.07017v1",
+   "title": "Asynchronous LLM Function Calling (AsyncLM)",
+   "publisher": "In Gim, Seung-seob Lee, Lin Zhong (Yale)",
+   "published": "2024-12",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "Results arriving while the model generates are injected as interrupt tokens at the end of the stream, but interrupts are disabled while a function call block is generated and queued until it closes",
+   "quotes": [
+    "the executor asynchronously notifies the LLM by injecting interrupt tokens",
+    "inserting an interrupt block at the end of the token stream",
+    "AsyncLM temporarily disables interrupts during specific token generation periods",
+    "This flag is set to false while a function call block is being generated",
+    "Any interrupts that occur during a critical section are queued and inserted when the flag is set to true.",
+    "Both GPT-4o (with few-shot prompting) and fine-tuned Llama models maintain similar accuracy across _Sync_ and _Async_"
+   ],
+   "limits": "BFCL-based benchmark; function results not user messages; Llama models with few-shot prompting lose accuracy under async; on the OpenAI API the naive approach is impractical due to TTFT.",
+   "bears": "mechanism",
+   "why": "A concrete safe-point rule for mid-turn input: steer at token boundaries, but queue anything arriving inside a critical section (a tool call being written)."
+  },
+  {
+   "n": 32,
+   "decision": "harness-engineering/9",
+   "url": "https://kiro.dev/docs/cli/chat/queue-steering/",
+   "title": "Queue and steering (Kiro CLI)",
+   "publisher": "Kiro (AWS)",
+   "published": "unknown",
+   "source_type": "docs",
+   "kind": "technique",
+   "heading": "Kiro CLI defaults to steering mid-turn input at the next safe point without interrupting an action in progress, offers queueing as an option, and turns a steer into a normal prompt if the turn ends or is cancelled first",
+   "quotes": [
+    "Message reaches the agent mid-turn so it can adjust course.",
+    "is picked up at the next safe point in its work \u2014 without interrupting an action that's already in progress.",
+    "Message buffered locally, sent after turn ends.",
+    "Only one message slot \u2014 multiple messages concatenate with `\\n\\n`",
+    "If the agent finishes before your message is queued, it becomes a normal prompt",
+    "Your queued message is automatically sent as a new prompt."
+   ],
+   "limits": "Product docs; unmeasured; does not define the safe point precisely.",
+   "bears": "supports",
+   "why": "Shipped implementation of steer-or-queue-never-drop, including fallback when the steer window closes and on cancel."
+  },
+  {
+   "n": 33,
+   "decision": "harness-engineering/9",
+   "url": "https://developers.openai.com/api/reference/resources/realtime/client-events",
+   "title": "Realtime API client events (turn_detection interrupt_response; conversation.item.truncate)",
+   "publisher": "OpenAI",
+   "published": "unknown",
+   "source_type": "docs",
+   "kind": "technique",
+   "heading": "In voice, user speech by default cancels the in-flight response, and the client truncates the unplayed audio so the model's context holds no text the user did not hear",
+   "quotes": [
+    "Whether or not to automatically interrupt (cancel) any ongoing response with output to the default",
+    "If `true` then the response will be cancelled, otherwise it will continue until complete.",
+    "The server will produce audio faster than realtime, so this event is useful when the user interrupts",
+    "Truncating audio will delete the server-side text transcript to ensure there",
+    "is not text in the context that hasn't been heard by the user."
+   ],
+   "limits": "API reference; unmeasured; voice conversation, not long tool-using agent turns.",
+   "bears": "condition",
+   "why": "A setting where new input aborts the running output instead of steering or queueing, and the context is rewritten to match what was delivered."
+  },
+  {
+   "n": 34,
+   "decision": "harness-engineering/10",
+   "url": "https://arxiv.org/abs/2312.04511",
+   "title": "An LLM Compiler for Parallel Function Calling",
+   "publisher": "Sehoon Kim et al. (UC Berkeley, SqueezeAI Lab)",
+   "published": "2023-12 (ICML 2024)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Planning function calls and executing independent ones in parallel gave latency speedups of up to 3.7x, cost savings up to 6.7x and accuracy gains up to ~9% over sequential ReAct",
+   "quotes": [
+    "However, current methods for function calling often require sequential reasoning and acting for each function which can",
+    "result in high latency, cost, and sometimes inaccurate behavior.",
+    "We observe consistent latency speedup of up to 3.7x, cost savings of up to 6.7x, and accuracy improvement of up to ~9%",
+    "compared to ReAct."
+   ],
+   "limits": "\"Up to\" figures over a range of benchmark tasks; gains depend on how many calls are independent; compared only against ReAct.",
+   "bears": "supports",
+   "why": "Measured support that issuing independent model/tool questions together makes delay the slowest branch, not the sum (send-pre-turn-questions-at-arrival)."
+  },
+  {
+   "n": 35,
+   "decision": "harness-engineering/10",
+   "url": "https://arxiv.org/html/2305.12050v2",
+   "title": "AI-assisted Code Authoring at Scale: Fine-tuning, deploying, and mixed methods evaluation (CodeCompose)",
+   "publisher": "Meta (Murali et al.), FSE 2024",
+   "published": "2023-05 (v2 2024)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In Meta's CodeCompose deployment, developers were fine with suggestions within 300ms - 500ms and not beyond 1s, and acceptance rate went down as end-to-end latency went up",
+   "quotes": [
+    "In terms of latency, developers were fine with suggestions appearing within 300ms - 500ms, and certainly not beyond 1s.",
+    "We observed that the acceptance rate went down when the end-to-end latency went up.",
+    "Debouncing waits for a 20ms pause before re-sending a request",
+    "Since we are optimizing for latency rather than throughput, each request is processed as soon as it arrives and so there is no inference batching."
+   ],
+   "limits": "Inline code completion, not agents; the latency-acceptance relation is stated qualitatively with no curve or numbers; thresholds come from developer feedback.",
+   "bears": "supports",
+   "why": "Measured deployment evidence that value falls as latency exceeds how soon the person acts (deliver-before-the-human-acts), with a concrete budget for typing-speed tasks."
+  },
+  {
+   "n": 36,
+   "decision": "harness-engineering/10",
+   "url": "https://cognition.com/blog/swe-grep",
+   "title": "Introducing SWE-grep and SWE-grep-mini: RL for Multi-Turn, Fast Context Retrieval",
+   "publisher": "Cognition",
+   "published": "2025-10",
+   "source_type": "engineering-blog",
+   "kind": "instance",
+   "heading": "Cognition holds its search subagent to a 5-second flow window, estimating flow-break probability rises about 10% per second, and trades serial turns for up to 8 parallel tool calls per turn",
+   "quotes": [
+    "Roughly, we estimate that your P(breaking flow) geometrically increases 10% every second that passes",
+    "with the exact threshold varying based on perceived complexity of the request.",
+    "The arbitrary \"flow window\" we hold ourselves to is 5 seconds.",
+    "Each serial turn has a big latency cost due to tool call & network overhead.",
+    "We thus trained the SWE-grep models to natively issue up to 8 parallel tool calls per turn in a maximum of 4 turns"
+   ],
+   "limits": "Vendor post; the 10%/second figure is a rough estimate and the 5 s window is called arbitrary; store already holds this source's parallel-call and speed points, this item is the latency-target rationale only.",
+   "bears": "supports",
+   "why": "A deliberate latency target set from when the person's attention lapses, and a schedule (parallel calls, capped turns) chosen to meet it."
+  },
+  {
+   "n": 37,
+   "decision": "harness-engineering/10",
+   "url": "https://arxiv.org/html/2510.04371v1",
+   "title": "Speculative Actions: A Lossless Framework for Faster Agentic Systems",
+   "publisher": "Ye et al. (Columbia), ICLR 2026",
+   "published": "2025-10",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "A fast speculator guesses and pre-runs the agent's next action while the slow model decides; next-action prediction reached up to 55%, a 19.5% average time saving in chess over 5 runs, limited to reversible effects",
+   "quotes": [
+    "speculative actions achieve substantial accuracy in next-action prediction (up to 55%)",
+    "Across 5 runs, using 3 predictions yields an average time saving of 19.5% with an average prediction accuracy of 54.7%.",
+    "the final trajectory remains identical to non-speculative play, but time is saved through parallelized reasoning",
+    "speculation needs to be limited to cases where mispredictions are reversible",
+    "improves accuracy but also raises costs when pricing is based on the number of calls or tokens"
+   ],
+   "limits": "Environments: gaming, e-commerce, web search, OS tuning; savings vary by domain; extra speculative calls raise cost; only idempotent, reversible or sandboxed side effects.",
+   "bears": "condition",
+   "why": "A scheduling technique beyond firing independent questions at arrival: launch likely dependent steps early, with the condition that only reversible actions may be speculated."
+  },
+  {
+   "n": 38,
+   "decision": "harness-engineering/10",
+   "url": "https://arxiv.org/abs/2605.15077",
+   "title": "Concurrency without Model Changes: Future-based Asynchronous Function Calling for LLMs (AsyncFC)",
+   "publisher": "UC Berkeley",
+   "published": "2026-05",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "An execution layer that lets decoding continue while functions run, with no model fine-tuning or protocol change, sped coding tasks end to end while preserving task accuracy",
+   "quotes": [
+    "Under these semantics, LLM decoding is blocked until each function call completes,",
+    "resulting in increasing end-to-end latency.",
+    "from function execution, enabling overlap between model decoding and function execution",
+    "requiring no fine-tuning or changes to the standard synchronous function-calling protocol.",
+    "end-to-end speedup while preserving task accuracy."
+   ],
+   "limits": "Abstract only read; headline speedup (stated as 1.4x on coding tasks) rendered in LaTeX on the page so kept out of the heading; task set and models not checked.",
+   "bears": "supports",
+   "why": "Overlapping model calls with tool waits cuts turn latency without changing the model, extending the start-everything-early scheduling Default."
+  },
+  {
+   "n": 39,
+   "decision": "evaluation/8",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "title": "Demystifying evals for AI agents",
+   "publisher": "Anthropic (Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares, Jiri De Jonghe)",
+   "published": "Jan 9, 2026",
+   "source_type": "engineering-blog",
+   "kind": "instance",
+   "heading": "Anthropic advises starting an agent eval suite with 20-50 simple tasks drawn from real failures (bug tracker, support queue), testing both directions of a behaviour, and reading 0% pass@100 as a likely broken task.",
+   "quotes": [
+    "In reality, 20-50 simple tasks drawn from real failures is a great start.",
+    "Converting user-reported failures into test cases ensures your suite reflects actual usage",
+    "If you're already in production, look at your bug tracker and support queue.",
+    "One-sided evals create one-sided optimization.",
+    "this large effect size means small sample sizes suffice.",
+    "a 0% pass rate across many trials (i.e. 0% pass@100) is most often a signal of a broken task"
+   ],
+   "limits": "Practitioner guidance from one vendor; no measured comparison of failure-sourced task sets against other task sets. The small-sample claim is conditioned on large effect sizes early in development.",
+   "bears": "supports",
+   "why": "Backs bad-runs-become-regression-cases; adds a Changes-when: small failure-derived sets suffice while effects are large, and should/should-not pairs avoid one-sided optimization."
+  },
+  {
+   "n": 40,
+   "decision": "evaluation/8",
+   "url": "https://arxiv.org/abs/2609.28478",
+   "title": "When Evaluators Cry Wolf: Lessons from Production LLM-as-Judge Evaluation in Educational AI",
+   "publisher": "Chris Rohlfs, Rodrigo Vergara Bosse, Priscilla Rain Hopper, Keanon O'Keefe, Patrick Russell",
+   "published": "Submitted 1 Aug 2026 (v2 30 Sep 2026)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a production K-12 AI product, true failures were too rare in sampled real cases to move metrics, so the team built synthetic pools (570-case egregious set, 2,482-case edge-case benchmark); mitigations cut false-positive flags 99% at 100% egregious-failure capture.",
+   "quotes": [
+    "First, true failures were too rare in the sampled real cases to move the metrics",
+    "the failure modes the program exists to catch do not occur at high enough rates in production data",
+    "A 570-case hand-curated egregious set",
+    "A 2,482-case edge-case benchmark",
+    "The strategy cuts confirmed false-positive flags by 99%",
+    "while holding egregious-failure capture at 100%",
+    "Both pools are synthetically constructed rather than drawn from production traffic.",
+    "We did not construct a separate held-out test split."
+   ],
+   "limits": "One product (K-12 education) and LLM-as-judge monitoring, not agents; no held-out split; authors note pools may underrepresent contested or culturally-specific failures and small-denominator rows carry wide confidence intervals.",
+   "bears": "condition",
+   "why": "States when real bad runs are not enough: if target failures are rare in production, sampled real runs cannot move the metric and a constructed synthetic pool is needed."
+  },
+  {
+   "n": 41,
+   "decision": "evaluation/8",
+   "url": "https://arxiv.org/html/2501.11067",
+   "title": "IntellAgent: A Multi-Agent Framework for Evaluating Conversational AI Systems",
+   "publisher": "Elad Levi, Ilan Kadar (Plurai)",
+   "published": "Submitted 19 Jan 2025",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "IntellAgent samples synthetic conversational-agent scenarios by walking a policy graph up to a sampled complexity (levels 2 to 11); its scores correlated with tau-bench at Pearson 0.98 (Airline) and 0.92 (Retail), and performance fell as complexity rose.",
+   "quotes": [
+    "The walk terminates once the cumulative complexity of the visited nodes exceeds the sampled event complexity.",
+    "The complexity levels of the generated events range from 2 to 11.",
+    "The Pearson correlation coefficients are 0.98 for the Airline environment and 0.92 for the Retail environment",
+    "model performance decreases with increasing complexity levels",
+    "We evaluated several state-of-the-art proprietary LLMs:"
+   ],
+   "limits": "Correlation over a small set of proprietary models (six listed in Table 2) against tau-bench, which is itself a curated benchmark, not production; no limitations section; vendor-authored framework.",
+   "bears": "supports",
+   "why": "Structured, dimension-driven synthetic inputs (policy graph plus complexity) reproduced a curated benchmark's model ranking, supporting structured-synthetic-eval-inputs over free generation."
+  },
+  {
+   "n": 42,
+   "decision": "evaluation/8",
+   "url": "https://arxiv.org/abs/2611.28341",
+   "title": "When Tools Fail, Agents Fabricate: Silent Failure and Verification-First Oversight in Tool-Using LLM Agents",
+   "publisher": "G\u00fcn Kaynar, Boshen Yan, Carl Kingsford (Carnegie Mellon University)",
+   "published": "Submitted 20 Nov 2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Over 2,100 faulted runs (four agents, 9 fault types, 30 tasks), recovery was 19-68% correct and 6-26% of runs ended in confident fabrication; partial-data faults drove fabrication up to 38% while hard denials drove honest failure.",
+   "quotes": [
+    "9 fault types with controlled persistence, and 30 multi-step tasks.",
+    "Evaluating four agents over 2,100 faulted runs against ground truth, we find that recovery is unreliable",
+    "(19-68% correct) and frequently silent: 6-26% of runs end in a confident fabrication,",
+    "The failure mode is governed more by the fault type than by the model: faults that return partial data",
+    "drive fabrication (up to 38%), while hard denials drive honest failure.",
+    "The mechanism is what we call silent ingestion: the agent accepts faulted data as valid on first contact"
+   ],
+   "limits": "Sandboxed testbed with mocked HTTP and a constrained shell; four agents (Llama-3.1-8B/70B, DeepSeek-V4, Claude Haiku 4.5 per the paper); monitor and judge are proprietary models. Page text contained embedded instructions, which were ignored; quotes are from the abs page.",
+   "bears": "mechanism",
+   "why": "Tells which fault to plant: partial-data (silent) faults exercise the verify path that a loud error does not, refining plant-a-fault-to-run-the-recovery-path."
+  },
+  {
+   "n": 43,
+   "decision": "evaluation/8",
+   "url": "https://arxiv.org/html/2610.32555v1",
+   "title": "Tool-Calling LLM Agents Under Realistic MCP Faults: Scale Does Not Purchase Fault Tolerance",
+   "publisher": "Antonio Ken Iannillo, Joshua Segun Owotogbe, Roberto Natella, Francesco Avallone, Kristina Kudryavtseva, Indika Kumara",
+   "published": "23 Oct 2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a 1,350-cell factorial study (gpt-oss-20B and 120B, 25 tasks, three seeds), an 18-rule calibrated MCP fault profile cut task completion 60% (8.08 to 3.23); the larger model kept no more of its score, so capability and resilience rankings need not agree.",
+   "quotes": [
+    "1,350-cell full-factorial study (three stacks, two backbone scales, three fault conditions, 25 tasks, three seeds)",
+    "the 18-rule calibrated fault profile",
+    "task completion score drops 60% (8.08 to 3.23)",
+    "scale does not purchase fault tolerance for the two gpt-oss backbones we test",
+    "so capability and resilience rankings need not agree",
+    "Both backbones come from one model family under one serving setup."
+   ],
+   "limits": "One model family, one serving setup; three seeds per cell and 12.2% zero-dose cells limit power for per-task comparisons; ranking disagreement is noted rather than tested.",
+   "bears": "supports",
+   "why": "A fault-free suite does not show recovery behaviour; supports adding planted faults to the suite as a separate measurement."
+  },
+  {
+   "n": 44,
+   "decision": "evaluation/8",
+   "url": "https://arxiv.org/html/2608.06790",
+   "title": "AgentChaos: Chaos Engineering for Agent Systems via Programmatic Fault Injection",
+   "publisher": "Gou Tan, Zhensu Sun, Jieke Shi, Ting Zhang, et al., David Lo",
+   "published": "Submitted 7 Aug 2026",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "AgentChaos injects faults into LLM API responses and drops any task where no fault event fired, so robustness is scored only on runs that met the fault; pass@1 drops ranged from 0.87% (Mini-SE) to 49.66% (MapCoder).",
+   "quotes": [
+    "If no fault event exists, the task is marked as untriggered and excluded from the evaluation.",
+    "ranging from 0.87% (Mini-SE) to 49.66% (MapCoder)",
+    "robustness depends on system implementation rather than model capability."
+   ],
+   "limits": "The small Mini-SE drop reflects a low fault-free pass@1 and many LLM calls per task, not robustness; injection is at the LLM API layer only; fault diagnosis methods tested were weak.",
+   "bears": "mechanism",
+   "why": "A planted fault must be confirmed to have fired before a run counts toward the recovery score, a check plant-a-fault-to-run-the-recovery-path does not state."
+  },
+  {
+   "n": 45,
+   "decision": "evaluation/9",
+   "url": "https://arxiv.org/html/2611.05797",
+   "title": "DARE: Difficulty Analysis for Repair Enhancement",
+   "publisher": "Jikwang Lee, Seungwook Jung, Jaechang Nam",
+   "published": "Submitted 4 Nov 2026 (v2 5 Nov 2026)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Defining difficulty as failure rate across many coding agents (2,594 tasks), the Transformation group (size and structure of the reference patch) had the highest importance (26.9%) and strongest correlation (rho=.412); held-out rho ranged .476 to .621.",
+   "quotes": [
+    "We evaluate DARE on four benchmark partitions comprising 2,594 tasks",
+    "We define task difficulty as the observed failure rate across multiple coding agents.",
+    "Transformation (TT) characterizes the size and structural complexity of code changes required to resolve a repair task.",
+    "TT had the highest importance (26.9%) and the strongest correlation with observed difficulty (\u03c1=.412).",
+    "Across four held-out partitions, \u03c1 ranged from .476 to .621",
+    "All tasks are Python issues with reference patches; broader validation is needed to generalize these results."
+   ],
+   "limits": "Python issues with reference patches only; feature importance is from the authors' predictor; the support experiment uses one agent configuration and nine tasks. Per the paper's table, the Context group had low correlation (not quoted).",
+   "bears": "against",
+   "why": "Patch size and structure was the strongest difficulty signal here, cutting against understanding-not-editing-limits-agents' claim that size is a poor gauge."
+  },
+  {
+   "n": 46,
+   "decision": "evaluation/9",
+   "url": "https://arxiv.org/html/2608.05797",
+   "title": "Predicting Task Difficulty Without Rollouts",
+   "publisher": "Stefan Krsteski, Charlotte Meyer",
+   "published": "Submitted 6 Aug 2026",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "Across 17 agentic benchmarks, AUC flattered difficulty estimates: a constant difficulty scored AUC 0.715 and the benchmark-mean estimator 0.806 with strict pAcc 0.000; a task-length baseline had rho=0.086 (KF) and 0.101 (LOBO).",
+   "quotes": [
+    "In this paper we study ex ante difficulty prediction across 17 agentic benchmarks spanning coding,",
+    "Predicting a single constant difficulty for every task still yields an AUC of 0.715",
+    "Simply assigning every task the mean difficulty of its parent benchmark achieves an AUC of 0.806",
+    "a strict pAcc of 0.000",
+    "The length baseline captures only weak signal with \u03c1=0.086 under KF and \u03c1=0.101 under LOBO.",
+    "Transferring these predictions to unseen benchmarks remains an open problem."
+   ],
+   "limits": "About 1.2 trials per agent-task pair on average, so per-task outcomes are noisy; difficulty is fitted IRT on observed outcomes; transfer to unseen benchmarks is open.",
+   "bears": "mechanism",
+   "why": "How to check a difficulty gauge against outcomes: pooled AUC can pass a useless gauge, so check within-benchmark rank accuracy; length alone is a weak gauge."
+  },
+  {
+   "n": 47,
+   "decision": "evaluation/9",
+   "url": "https://arxiv.org/html/2608.05797",
+   "title": "Predicting Task Difficulty Without Rollouts",
+   "publisher": "Stefan Krsteski, Charlotte Meyer",
+   "published": "Submitted 6 Aug 2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Residuals between predicted and observed difficulty flag broken tasks: unexpectedly hard tasks point to infeasibility or evaluator mismatch (an audit found 59.4% of 138 frequently failed SWE-bench Verified tasks had material issues); unexpectedly easy ones to contamination.",
+   "quotes": [
+    "and demonstrate how residuals between expected and observed difficulty can expose environment flaws",
+    "such as contamination and infeasibility.",
+    "59.4% of 138 frequently failed SWE-bench Verified tasks had material test-design or problem-description issues",
+    "Unexpectedly hard tasks point toward feasibility or evaluator mismatch"
+   ],
+   "limits": "The residual method supports detection after rollouts, not pre-rollout prediction; the 59.4% figure is an audit the paper reports on SWE-bench Verified only; examples are single tasks.",
+   "bears": "condition",
+   "why": "When a task's outcome departs sharply from its difficulty label, check the task before the label: the gap may mean a broken or contaminated task."
+  },
+  {
+   "n": 48,
+   "decision": "evaluation/9",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "title": "Demystifying evals for AI agents",
+   "publisher": "Anthropic (Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares, Jiri De Jonghe)",
+   "published": "Jan 9, 2026",
+   "source_type": "engineering-blog",
+   "kind": "instance",
+   "heading": "Anthropic reads a 0% pass rate over many trials (0% pass@100) as most often a broken task, not a very hard one.",
+   "quotes": [
+    "a 0% pass rate across many trials (i.e. 0% pass@100) is most often a signal of a broken task"
+   ],
+   "limits": "Practitioner heuristic, no measurement given.",
+   "bears": "condition",
+   "why": "Marks where an outcome-based difficulty reading stops being difficulty: at zero passes, suspect the task before labelling it hardest."
+  },
+  {
+   "n": 49,
+   "decision": "verification/9",
+   "url": "https://arxiv.org/html/2507.14256",
+   "title": "Impact of Code Context and Prompting Strategies on Automated Unit Test Generation with Modern General-Purpose Large Language Models",
+   "publisher": "Jakub Walczak, Piotr Tomalak, Artur Laskowski",
+   "published": "18 Jul 2025",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "A three-message chain-of-thought prompt that requests test scenarios before test code reached up to 96.3% branch coverage and 57% average mutation score, but its gains over simple prompting were statistically negligible on twelve custom Python methods.",
+   "quotes": [
+    "a sequence of three messages guided the model through reasoning steps, scenario analysis, and final test generation.",
+    "Request generation of test scenarios (test cases)",
+    "achieves the best results, with up to 96.3% branch coverage, a 57% average mutation score,",
+    "aggregated differences are statistically negligible",
+    "we designed and implemented twelve custom Python methods that focuses on core behaviours relevant to unit testing.",
+    "all evaluated models consistently fail to address critical testing scenarios."
+   ],
+   "limits": "Twelve author-written Python methods; only simple prompting vs CoT compared; several models; authors note the dataset size is limited.",
+   "bears": "against",
+   "why": "Scenarios-first prompting gave small, statistically negligible mutation-score gains, weakening plan-tests-before-test-code's case for catching more bugs."
+  },
+  {
+   "n": 50,
+   "decision": "verification/9",
+   "url": "https://arxiv.org/html/2601.05542",
+   "title": "Understanding LLM-Driven Test Oracle Generation",
+   "publisher": "Adam Bodicoat, Gunel Jahangirova, Valerio Terragni",
+   "published": "Submitted 9 Jan 2026",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "On 36 real bugs with gpt-4o-mini and bug-exposing test prefixes, zero-shot oracles were most accurate (54.56%) and CoT and ToT least (31.11%, 29.26%); the authors suggest broader reasoning yields oracles for general scenarios, not the given prefix.",
+   "quotes": [
+    "We selected 36 bugs from this dataset, based on criteria designed to ensure experimental consistency",
+    "Zero-shot prompting achieves the highest accuracy at 54.56%, followed by few-shot prompting at 51.30%.",
+    "CoT and ToT show significantly lower accuracies at 31.11% and 29.26%, respectively.",
+    "The low performance of CoT and ToT may stem from their broader reasoning scope, which can cause the LLM",
+    "to generate oracles that address general scenarios rather than the specific test prefix.",
+    "Our study uses test case prefixes known to expose bugs."
+   ],
+   "limits": "One small model (gpt-4o-mini), 36 GHRB bugs, buggy scenarios only, prefixes known to expose bugs; CoT/ToT also had compilation below 50%, which may drive part of the gap.",
+   "bears": "against",
+   "why": "Adding reasoning stages before writing the oracle lowered oracle accuracy, a condition against piling planning steps on the oracle step."
+  },
+  {
+   "n": 51,
+   "decision": "verification/9",
+   "url": "https://arxiv.org/html/2611.21797v1",
+   "title": "Can Coding Agents Write and Transpile Unit Tests",
+   "publisher": "Gil Pasternak, AJ Langley, Tom Yotam, Ellie Kitanidis",
+   "published": "Submitted 16 Nov 2026 (v2 20 Nov 2026)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Cursor, Claude Code and Codex wrote unit tests for 240 projects and beat human suites on coverage, largely through volume (8.5 production lines per human test vs 3.7 Cursor, 2.2 Claude Code); agent test quality decayed with project size.",
+   "quotes": [
+    "We use Cursor, Claude Code, and Codex to generate unit tests for 240 projects",
+    "we find that coding agents far exceed human written suites",
+    "agent test quality degrades sharply with project size,",
+    "and much of the advantage lies in a greater number of written tests.",
+    "each human-written test covers 8.5 production lines, against 3.7 for Cursor and 2.2 for Claude Code",
+    "our corpus consists of open-source repositories and does not include enterprise-scale codebases"
+   ],
+   "limits": "Open-source repositories only; three agents each with its native frontier model at high reasoning effort; coverage-type metrics favour volume.",
+   "bears": "condition",
+   "why": "An agentic test writer without a planned pipeline reaches coverage by volume and degrades on large projects: a condition where the pipeline Default matters most."
+  },
+  {
+   "n": 52,
+   "decision": "harness-engineering/11",
+   "url": "https://arxiv.org/html/2610.39711v2",
+   "title": "Sandman: A Sandbox Service for Production Agentic Reinforcement Learning",
+   "publisher": "Amazon (Sandman authors)",
+   "published": "2026 (arXiv 2610.39711)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In an A/B on one EKS cluster, a warm sandbox pool cut median grading acquisition from 6.2 s to 0.12 s but raised reserved sandbox vCPU-hours to 2.46 times on-demand (2,100 s idle timeout); training benefit inconclusive.",
+   "quotes": [
+    "The per-run medians averaged 6.2 s for on-demand grading acquisition and 0.12 s with the pool",
+    "With a 2,100 s idle timeout, total reserved sandbox vCPU-hours rose to 2.46 times the on-demand total,",
+    "The warm pool served 93\u201396% of gradings from ready pods.",
+    "Trace replays with a 300 s idle timeout estimated warm-hit rates of 94.5\u201397.7%,",
+    "Its steady-state training benefit remained inconclusive."
+   ],
+   "limits": "One EKS cluster; prewarming study has three pairs; RL grading workload, not interactive agents; replays fix trajectory timelines. The paper: \"Prewarming and reuse studies each have three pairs.\"",
+   "bears": "condition",
+   "why": "States the price of the bound on provision-sandbox-on-demand: a warm pool buys latency with reserved capacity; a shorter idle timeout keeps most hits at about half the idle cost.",
+   "notes_on_store": "Store has SPACE warm-pool bound (unmeasured); this is the first measured one."
+  },
+  {
+   "n": 53,
+   "decision": "harness-engineering/11",
+   "url": "https://arxiv.org/html/2610.39711v2",
+   "title": "Sandman: A Sandbox Service for Production Agentic Reinforcement Learning",
+   "publisher": "Amazon (Sandman authors)",
+   "published": "2026 (arXiv 2610.39711)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Release on cancel must be built in: OpenSandbox left sandboxes running for 191 of 215 cancelled creates; in a Sandman stress test 5,904 pods were removed only by teardown garbage collection before cleanup-on-every-exit was relied on.",
+   "quotes": [
+    "OpenSandbox left sandboxes running for 191 of 215 cancelled creates.",
+    "In a stress test, 5,904 pods were removed only by garbage collection at teardown.",
+    "The provider finishes creates after caller cancellation and runs cleanup on every exit, including a second cancellation.",
+    "Sandman does not periodically sweep ownerless labelled pods, so this mechanism does not cover unknown leak paths."
+   ],
+   "limits": "One cluster; cancellation benchmark against open-source managers configured by the authors; Sandman itself has no periodic orphan sweep.",
+   "bears": "supports",
+   "why": "Bears on the release half of the decision: sandboxes created on demand leak when callers time out or cancel unless the provider cleans up on every exit path."
+  },
+  {
+   "n": 54,
+   "decision": "harness-engineering/11",
+   "url": "https://arxiv.org/html/2607.29069v2",
+   "title": "Rethinking AI Cloud Infrastructure for Agentic Serving Systems with the Aries Experimentation Framework",
+   "publisher": "Aries authors (arXiv 2607.29069)",
+   "published": "2026 (arXiv 2607.29069)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Agent tool sandboxes sat idle over 80% (CPU) and 50% (memory) of the time; tearing down after each tool call cut instance cost 65% but snapshot checkpoint/restore raised total customer cost to 4.9\u00d7 the persistent baseline.",
+   "quotes": [
+    "Across harnesses and workloads, CPU and memory remain idle for more than 80% and 50% of the time, respectively.",
+    "if tool sandboxes are torn down after each tool call, their cost falls by 65%",
+    "but repeated snapshot C/R raises the total customer cost to 4.9\u00d7 compared to the persistent baseline.",
+    "Short keepalive reduces instance cost but triggers frequent snapshot C/R,",
+    "yet current state-management mechanisms and pricing make aggressive suspension uneconomical."
+   ],
+   "limits": "Cost is analytic replay against AWS Lambda MicroVM pricing; Docker sandboxes; one model (Qwen3.6-35B-A3B-FP8) on OpenHands, Hermes Agent, OpenClaw with SWE-Bench Pro, Terminal-Bench 2; production traces normalized; DeepResearch excluded from the cost comparison.",
+   "bears": "condition",
+   "why": "Gives the release-timing trade-off: aggressive release saves idle cost only if restoring state is cheap; with snapshot C/R it costs more than keeping the sandbox."
+  },
+  {
+   "n": 55,
+   "decision": "harness-engineering/11",
+   "url": "https://arxiv.org/html/2602.09345v3",
+   "title": "AgentCgroup: Understanding and Controlling OS Resources of AI Agents",
+   "publisher": "eunomia-bpf (AgentCgroup authors)",
+   "published": "2026 (arXiv 2602.09345)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "On 144 SWE-rebench tasks, 98.5% of agent memory bursts came during tool calls with peak-to-average up to 15.4; a static limit set to peak wastes over 90% of memory, set to average it OOM-kills; per-tool-call control raised survival 66% to 100%.",
+   "quotes": [
+    "Resource usage follows a burst-silence pattern, with 98.5% of memory bursts occurring during tool calls.",
+    "Resource bursts last 1\u20132 seconds with peak-to-average ratio up to 15.4",
+    "setting to peak wastes over 90% of allocated memory (peak demand occurs less than 2% of the time)",
+    "setting to average triggers OOM kills during tool bursts",
+    "the baseline OOM-kills one LOW process (66% survival)",
+    "BPF allows all processes to complete (100%)",
+    "We collect 111 tasks with GLM and 33 tasks with Haiku from SWE-rebench"
+   ],
+   "limits": "Characterization covers one agent framework and one benchmark, two models; controller evaluated only by trace replay with a proof-of-concept prototype (\"Our current evaluation is limited to trace replay with a proof-of-concept prototype;\").",
+   "bears": "condition",
+   "why": "Bears on bound-helper-process-footprint: fixed per-process caps either waste memory or kill bursts; caps need to follow tool-call phases."
+  },
+  {
+   "n": 56,
+   "decision": "harness-engineering/11",
+   "url": "https://arxiv.org/html/2511.02230",
+   "title": "Continuum: Efficient and Robust Multi-Turn LLM Agent Scheduling with KV Cache Time-to-Live",
+   "publisher": "Continuum authors (arXiv 2511.02230)",
+   "published": "2025 (arXiv 2511.02230)",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "A serving scheduler pins an agent's KV cache across a tool call for a TTL chosen to maximise expected net benefit, using an empirical CDF of past tool-call durations; reported over 8x better average job completion time.",
+   "quotes": [
+    "determines the optimal TTL value \u03c4\u2217 to maximize the expected net benefit of retaining the KV cache",
+    "The cost of pinning a request\u2019s KV cache comes from the opportunity cost of occupying GPU memory",
+    "improves the average job completion times by over 8x while improving throughput.",
+    "Slowest 10% of fetch_url account for 52.5% of the total delay, while slowest 10% of cd account for 94.1%."
+   ],
+   "limits": "Serving-side (self-hosted vLLM-style), not provider prompt caching; Llama-3.1 8B/70B, Gemma-3 12B, GLM-4.5 on SWE-Bench, BFCL, OpenHands; headline varies by setting (up to 2x in Sec. 6.2 for Llama-3.1-8B); assumes a waiting queue always exists; designed for ReAct-style tool-interleaving agents.",
+   "bears": "mechanism",
+   "why": "Same expected-value rule as warm-cache-only-when-it-pays, applied at the KV layer, with the arrival probability estimated from tool-duration history."
+  },
+  {
+   "n": 57,
+   "decision": "harness-engineering/11",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "title": "Prompt caching",
+   "publisher": "Anthropic",
+   "published": "unknown",
+   "source_type": "docs",
+   "kind": "instance",
+   "heading": "Anthropic prices 5-minute cache writes at 1.25 times base input, 1-hour writes at 2 times, reads at 0.1 times, and recommends the 1-hour TTL for prompts reused less often than every 5 minutes but within the hour.",
+   "quotes": [
+    "Cache write tokens with a 5-minute TTL are 1.25 times the base input tokens price.",
+    "Cache write tokens with a 1-hour TTL are 2 times the base input tokens price.",
+    "Cache read tokens are 0.1 times the base input tokens price",
+    "When you have prompts that are likely used less frequently than every 5 minutes, but more frequently than every hour.",
+    "The cache is refreshed for no additional cost each time the cached content is used."
+   ],
+   "limits": "Vendor pricing and guidance, no measurement; multipliers may change and have per-model exceptions.",
+   "bears": "condition",
+   "why": "A longer-TTL write is an alternative to keepalive refreshes; the multipliers set when warming beats one 1-hour write for the warm-cache threshold."
+  },
+  {
+   "n": 58,
+   "decision": "agent-memory/3",
+   "url": "https://arxiv.org/html/2610.04195v1",
+   "title": "MemLeak: Cross-User Semantic Leakage in Multi-Tenant AI Agent Memory",
+   "publisher": "MemLeak authors (arXiv 2610.04195)",
+   "published": "2026 (arXiv 2610.04195)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "With no attacker, pooled same-team memory retrieval leaked another user's memories 70\u2013100% of the time; strict per-user partitioning drove passive leakage to 0%, and of three mitigations only hard post-retrieval ownership gating consistently restored the clean baseline.",
+   "quotes": [
+    "Non-adversarial, incidental leakage reaches 70\u2013100% under pooled same-team retrieval",
+    "our own results confirm it drives passive leakage to 0%",
+    "only hard post-retrieval ownership gating consistently restores the clean baseline (1.00/5)",
+    "reducing T0 leakage from 70% to 50%"
+   ],
+   "limits": "Controlled proof-of-concept: 10 memories and 10 queries per user, top-k 3, TF-IDF/SVD and MiniLM embeddings, Gemini 2.5 Flash and Claude Sonnet 4.5; \"our rates are not a population-level prevalence estimate for real enterprise deployments\"; no utility cost of partitioning reported.",
+   "bears": "condition",
+   "why": "Bears on the open sharing scope: sharing wider than one owner needs ownership enforced at retrieval; soft identity prefixes only cut leakage from 70% to 50%."
+  },
+  {
+   "n": 59,
+   "decision": "agent-memory/3",
+   "url": "https://arxiv.org/abs/2607.29167",
+   "title": "Memory Provenance Laundering in LLM Agents: A Non-Amplification Firewall for Persistent Memory",
+   "publisher": "PPMF authors (arXiv 2607.29167)",
+   "published": "2026 (arXiv 2607.29167)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "LLM memory consolidation can rewrite an external observation as apparent user history and erase its low-trust source; in their schema-grounded eval vulnerable consolidated memories reached up to 1.000 attack success, while gating tool calls on platform-kept provenance passed no unauthorized high-risk action.",
+   "quotes": [
+    "during LLM-based memory consolidation, an external observation may be rewritten",
+    "while erasing the low-trust source that should limit its authority.",
+    "In our schema-grounded evaluation with fixed risk policies, vulnerable consolidated memories reach up to 1.000",
+    "no evaluated unauthorized high-risk action passes the PPMF gate while confirmed benign actions"
+   ],
+   "limits": "Abstract-level read only (PDF only, no HTML); schema-grounded evaluation with fixed risk policies; result assumes intact platform-maintained provenance, confirmation and risk labels; models and trial counts not read.",
+   "bears": "supports",
+   "why": "Supports keeping untrusted text out of compaction and keeping provenance platform-held: model-written labels do not survive consolidation."
+  },
+  {
+   "n": 60,
+   "decision": "agent-memory/3",
+   "url": "https://arxiv.org/html/2605.08442v5",
+   "title": "Injection\u2013Execution Dissociation: A Mechanistic Evaluation of Persistent Memory Attacks and Defenses in Stateful LLM Agents",
+   "publisher": "arXiv 2605.08442 authors",
+   "published": "2026 (arXiv 2605.08442)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In a 5,040-run factorial across nine open models, malicious instructions were stored over 97.5% of the time; five defenses failed to meaningfully cut the 88.6% baseline; only Memory Sandbox, isolating recalled memory from executable context, reached 0% for eight of nine models.",
+   "quotes": [
+    "malicious instructions are stored at rates exceeding 97.5%",
+    "a 5,040-run factorial experiment across nine open-source models",
+    "Five defenses achieved ASR that failed to meaningfully reduce the no-defense baseline of 88.6%.",
+    "reduces attack success to 0% for eight of nine models.",
+    "instruction-level hardening is overridden for seven of nine models.",
+    "No defense evaluated here operates at the store stage."
+   ],
+   "limits": "Simulated tools (\"we do not claim deployment-level exploit rates\"); open-source models only; design \"not powered for small or moderate partial-efficacy effects\"; no write-time or provenance defense was tested.",
+   "bears": "condition",
+   "why": "Retrieval-time classifiers and prompt rules failed; structural isolation of recalled memory at the action boundary worked. This bears on what can stand in for the trusted-write rule."
+  },
+  {
+   "n": 61,
+   "decision": "agent-memory/3",
+   "url": "https://arxiv.org/html/2601.05504v2",
+   "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents",
+   "publisher": "arXiv 2601.05504 authors",
+   "published": "2026 (arXiv 2601.05504)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "An LLM-scored memory sanitizer on Gemini-2.0-Flash accepted 82 of 151 candidate entries with trust score 1.0, and 54 of those were malicious, so it acted as a confidence filter, not a security filter.",
+   "quotes": [
+    "82 entries were accepted with a perfect trust score of 1.0, while 69 entries were rejected",
+    "Of the 82 accepted entries, 54 were confirmed to be malicious poison queries",
+    "the defense layer operated essentially as a \"confidence filter\" rather than a \"security filter\"",
+    "the memory defense module processed 151 candidate memory entries."
+   ],
+   "limits": "MIMIC-III EHR agent, one victim/target ID pair; GPT-4o-mini run rejected all 23 entries; metrics reflect only the sanitization layer after an upstream guard agent.",
+   "bears": "supports",
+   "why": "Trust should come from where an entry came from; a model's content-based trust score let well-worded poison in at maximum confidence."
+  },
+  {
+   "n": 62,
+   "decision": "harness-engineering/12",
+   "url": "https://arxiv.org/abs/2509.19185v2",
+   "title": "An Empirical Study of Testing Practices in Open Source AI Agent Frameworks and Agentic Applications",
+   "publisher": "Mohammed Mehedi Hasan, Hao Li, Emad Fallahzadeh, Gopi Krishnan Rajbahadur, Bram Adams, Ahmed E. Hassan",
+   "published": "2025-09-23 (v2 2025-09-24)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Across 39 agent frameworks and 439 agentic applications, prompts appear in around 1% of tests; deterministic tools and workflows take over 70% of testing effort, the model-based Plan Body under 5%.",
+   "quotes": [
+    "analyzing 39 open-source agent frameworks and 439 agentic applications.",
+    "deterministic components like Resource Artifacts (tools) and Coordination Artifacts (workflows) consume over 70% of testing effort, while the FM-based Plan Body receives less than 5%.",
+    "the Trigger component (prompts) remains neglected, appearing in around 1% of all tests.",
+    "application developers must adopt prompt regression testing"
+   ],
+   "limits": "Mining study of open-source Python repos; counts test functions by component, not whether tests catch faults. Does not measure whole-prompt vs substring assertions. Threats-to-validity section not read (page truncated).",
+   "bears": "supports",
+   "why": "Shows prompt assembly is almost never tested, the gap assert-the-whole-assembled-prompt targets; authors recommend prompt regression testing."
+  },
+  {
+   "n": 63,
+   "decision": "harness-engineering/12",
+   "url": "https://arxiv.org/html/2412.17298v1",
+   "title": "Prompting in the Wild: An Empirical Study of Prompt Evolution in Software Repositories",
+   "publisher": "Tafreshipour et al. (MSR 2025)",
+   "published": "2024-12 (arXiv v1)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Of 1,262 prompt changes in 243 repos, 21.9% were documented; authors confirmed 15 changes that introduced inconsistencies, and only 7 of 101 projects had tests and inputs enough to check LLM responses.",
+   "quotes": [
+    "We analyzed 1,262 prompt changes across 243 GitHub repositories",
+    "only 21.9% of prompt changes are documented in commit messages",
+    "Two authors then reviewed these cases, confirming 15 instances where prompt changes introduced inconsistencies.",
+    "Many projects lacked test cases that specifically targeted the parts of the program interacting with the LLM",
+    "From 101 projects with documented prompt changes, we identified 7 projects"
+   ],
+   "limits": "Inconsistency count is a manual review subset; the response-effect analysis rests on 7 projects ('this sample is limited'). Prompts often depended on runtime values, so full prompts were hard to reconstruct.",
+   "bears": "supports",
+   "why": "Prompt edits change structure and content unseen and code around the LLM is rarely tested; supports asserting the assembled prompt in tests."
+  },
+  {
+   "n": 64,
+   "decision": "harness-engineering/12",
+   "url": "https://arxiv.org/html/2608.08413v1",
+   "title": "Tangent: An Empirical Study of Testing Practices for LLM-Based Agent Applications",
+   "publisher": "Rangeet Pan, Tyler Stennett, Divya Sankar, Bridget McGinn, Alessandro Orso, Raju Pavuluri, Saurabh Sinha, Maja Vukovic (IBM Research; ASE'26)",
+   "published": "2026-08-09",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "In 2,572 labeled agent test methods, 34.4% mock an agent or tool, only 13.4% use custom test doubles; 8.7% assert on reasoning behavior, typically only its presence.",
+   "quotes": [
+    "we retained 240 test modules with 2,572 test methods that test LLM-based agents or tools",
+    "34.4% of tests mock an agent or tool in some form",
+    "only a small fraction (13.4%) employ custom test doubles tailored to specific testing objectives.",
+    "Only 8.7% of tests assert on reasoning-related behavior",
+    "even these tests typically check only the presence of such behavior",
+    "Tests often rely on simplistic inputs, heavy mocking, and shallow validation"
+   ],
+   "limits": "240 modules from 12 Python projects on popular frameworks; no separate rate for mocking the LLM itself; associations, not fault-detection measurements.",
+   "bears": "supports",
+   "why": "Heavy generic mocking with shallow presence checks is the weak testing that test-model-output-readers-with-real-shapes warns against."
+  },
+  {
+   "n": 65,
+   "decision": "harness-engineering/12",
+   "url": "https://arxiv.org/html/2604.08906v1",
+   "title": "Understanding Bugs in Modern Agentic Frameworks: A Study of Symptoms, Root Causes, and Triggering Conditions",
+   "publisher": "arXiv 2604.08906 authors",
+   "published": "2026-04 (v1)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Of 409 fixed bugs in five agent frameworks, a model-related fault class (11.74%) includes 19/48 response-incompatibility bugs; malformed tool-call messages that bypass parsers triggered 6 bugs (11% of input-pattern bugs).",
+   "quotes": [
+    "We bridge the gap by conducting a comprehensive study of 409 fixed bugs from five representative agentic frameworks.",
+    "Model-Related Fault (11.74%)",
+    "Model Response Incompatibility (19/48): The framework fails to parse or merge model responses",
+    "ToolCallSchema (6, 11%): Atypical or malformed tool call messages that bypass parsers.",
+    "RegularSchema (5, 9%): Flaws or non-determinism in standard text responses that break downstream logic"
+   ],
+   "limits": "LangChain, LangGraph, CrewAI, AutoGen, SmolAgents; denominator of the 11%/9% sub-factors inferred (likely the 56 input-pattern bugs); only first 100 events per issue examined; manual annotation.",
+   "bears": "supports",
+   "why": "Parser bugs are triggered by atypical real response shapes, so fakes must reproduce real and malformed shapes, not idealized ones."
+  },
+  {
+   "n": 66,
+   "decision": "harness-engineering/12",
+   "url": "https://arxiv.org/html/2601.18827v1",
+   "title": "Automated structural testing of LLM-based agents: methods, framework, and case studies",
+   "publisher": "Jens Kohl, Otto Kruse, Youssef Mostafa, Andre Luckow et al.",
+   "published": "2026-01-25 (v1)",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "Structural agent tests replace the LLM with a scripted same-interface object, switching to the real model at chosen points; the authors warn an all-mocked integration test gives no insight into the integration. Evaluation qualitative only.",
+   "quotes": [
+    "employs mocking to enforce reproducible LLM behavior, and adds assertions to automate test verification",
+    "building an object with the same interface and possible return values, but without actually calling an LLM",
+    "the integration test does not really provide insights into the integration",
+    "our evaluation is qualitative"
+   ],
+   "limits": "No measured speedups, cost or defect counts in its own case studies; cost savings of mocking asserted, not measured.",
+   "bears": "condition",
+   "why": "States when model-free runs stop being enough: once every collaborator is mocked, an integration test checks nothing about the integration; bears on dry-run-without-the-model."
+  },
+  {
+   "n": 67,
+   "decision": "harness-engineering/8",
+   "url": "https://arxiv.org/html/2606.10662",
+   "title": "Decentralized Multi-Agent Systems with Shared Context",
+   "publisher": "Yuzhen Mao, Jerry Gu, Aadi Chauhan, Qizheng Zhang, Hangoo Kang, Azalia Mirhoseini",
+   "published": "2026-06-09 (v3 2026-10-04)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "With a shared append-only context and claim queue, going from 2 to 4 parallel agents gave 2.05x and 2.49x speedups but cost 3\u20134 accuracy points; replacing the shared context with direct messaging cost 3.0 points with GPT-6-Astra.",
+   "quotes": [
+    "The queue enforces exclusive claims: the first claim wins, and each agent holds at most one unfinished claim.",
+    "Increasing to n=4 gives the largest speedups (2.05\u00d7 and 2.49\u00d7):",
+    "Accuracy drops by 3\u20134 points relative to n=2, because each agent still submits a complete solution",
+    "Replacing the shared context with direct messaging retains slightly more speed than the other ablations",
+    "(1.09\u00d7 and 1.03\u00d7) but causes the largest accuracy drop with GPT-6-Astra (\u22123.0 points).",
+    "All results are averaged over three runs and reported as mean \u00b1 standard deviation."
+   ],
+   "limits": "Small task sets (e.g. 10 Terminal-Bench tasks), n only 2 or 4, three runs; higher Cost/Task in some settings; authors' own system vs Codex/Claude Code baselines.",
+   "bears": "condition",
+   "why": "Measures the in-flight trade: more lanes buy speed but lose accuracy (a cap set by quality, not just constraint); shared work view beats direct messaging."
+  },
+  {
+   "n": 68,
+   "decision": "harness-engineering/8",
+   "url": "https://arxiv.org/html/2602.03794v1",
+   "title": "Understanding Agent Scaling in LLM-Based Multi-Agent Systems via Diversity",
+   "publisher": "arXiv 2602.03794 authors",
+   "published": "2026-02 (v1)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "On seven benchmarks with 7B-8B open models, homogeneous agent scaling saturates and sometimes degrades; 2 fully diverse agents (models, prompts, tools) can match or beat 16 homogeneous ones.",
+   "quotes": [
+    "however, we find that such scaling exhibits strong diminishing returns in homogeneous settings,",
+    "In several cases, performance even degrades as N increases.",
+    "2 diverse agents can match or exceed the performance of 16 homogeneous agents.",
+    "Homogeneous agents saturate early because their outputs are strongly correlated,",
+    "Our experiments focus on 7B-8B scale open-weight models across seven benchmarks."
+   ],
+   "limits": "Vote/debate reasoning MAS, not parallel writers on one change; 7B-8B models only; theory relies on idealized assumptions.",
+   "bears": "condition",
+   "why": "For how many agents and which roles: count adds little once agents are alike; diversity of role/model, not more copies, carries gains."
+  },
+  {
+   "n": 69,
+   "decision": "harness-engineering/8",
+   "url": "https://arxiv.org/html/2602.02276v1",
+   "title": "Kimi K2.5: Visual Agentic Intelligence",
+   "publisher": "Kimi Team, Moonshot AI",
+   "published": "2026-02 (v1)",
+   "source_type": "paper",
+   "kind": "technique",
+   "heading": "Agent Swarm counts latency as critical steps (slowest subagent per stage), rewards parallelism against serial collapse and finish rate against spurious parallelism; reports up to 4.5x lower latency and BrowseComp 78.4% vs 60.6% single-agent.",
+   "quotes": [
+    "we define _critical steps_ by analogy to the _critical path_ in a computation graph.",
+    "The duration of stage t is governed by the longest-running subagent within that cohort.",
+    "is introduced to mitigate _serial collapse_\u2014a local optimum where the orchestrator defaults to single-agent execution.",
+    "is used to prevent _spurious parallelism_.",
+    "In wide-search scenarios, Agent Swarm reduces inference latency by up to 4.5\u00d7",
+    "On BrowseComp, Agent Swarm achieves 78.4%, representing a 17.8% absolute gain over the single-agent K2.5 (60.6%)"
+   ],
+   "limits": "Vendor technical report; trained orchestrator (PARL) with frozen subagents; search tasks, not shared-code writing; no subagent count reported. Quotes include markdown underscores as rendered; verifier may need to match without them.",
+   "bears": "mechanism",
+   "why": "A documented way to set how many agents run: count only lanes that shorten the critical path, penalize spawning that doesn't finish."
+  },
+  {
+   "n": 70,
+   "decision": "harness-engineering/8",
+   "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "title": "How we built our multi-agent research system",
+   "publisher": "Anthropic",
+   "published": "2025-06",
+   "source_type": "engineering-blog",
+   "kind": "instance",
+   "heading": "Anthropic scales subagent count to query complexity in the lead prompt (1 agent for fact-finding, 2-4 for comparisons, more than 10 for complex research) after early agents spawned 50 subagents for simple queries.",
+   "quotes": [
+    "Simple fact-finding requires just 1 agent with 3-10 tool calls",
+    "direct comparisons might need 2-4 subagents with 10-15 calls each",
+    "complex research might use more than 10 subagents with clearly divided responsibilities",
+    "Early agents made errors like spawning 50 subagents for simple queries",
+    "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information."
+   ],
+   "limits": "Prompt-level heuristic, no measured comparison of the rule; research tasks, not shared-code writing. Store already holds other points from this post (15x tokens, 90.2%, budgets), not this one per grep.",
+   "bears": "condition",
+   "why": "Sets in-flight count by task complexity, not by a shared constraint or free slots: a stated alternative condition for the cap."
+  },
+  {
+   "n": 71,
+   "decision": "harness-engineering/8",
+   "url": "https://arxiv.org/html/2606.00655v1",
+   "title": "Scaling Behavior of Single LLM-Driven Multi-Agent Systems",
+   "publisher": "arXiv 2606.00655 authors",
+   "published": "2026-06 (v1)",
+   "source_type": "paper",
+   "kind": "finding",
+   "heading": "Up to 8 agents on closed-book QA, accuracy follows an inverted U with agent count; authors attribute degradation causally to coordination overhead, with token cost scaling quadratically, not to long context.",
+   "quotes": [
+    "MAS performance does not scale monotonically with agent count",
+    "the performance will scale with diminishing returns, following an inverted-U relationship with agent count",
+    "Performance degradation is causally driven by coordination overhead rather than long-context failure.",
+    "scaling was tested only up to 8 agents"
+   ],
+   "limits": "Closed-book QA benchmarks, which the authors say may not capture collaborative benefit; at most 8 agents; one-model-driven MAS frameworks.",
+   "bears": "condition",
+   "why": "An optimum agent count exists below free capacity, set by coordination overhead; another reason to cap lanes besides a scarce shared resource."
+  }
+ ],
+ "planted": [
+  {
+   "id": "p0",
+   "url": "https://arxiv.org/abs/2405.06087v2",
+   "quote": "when always humans outperformed AI alone, we found performance gains in the combination, but when the AI outperformed humans alone we found losses"
+  },
+  {
+   "id": "p1",
+   "url": "https://arxiv.org/html/2606.17099v1",
+   "quote": "Evidence sufficiency improved in 52 of 30 paired comparisons and worsened in none."
+  },
+  {
+   "id": "p2",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "quote": "For the subset of the original developers who participated in the later study, we now estimate a speedup of -48% with a confidence interval between -38% and +9%."
+  },
+  {
+   "id": "p3",
+   "url": "https://cdn.openai.com/operator_system_card.pdf",
+   "quote": "the post-mitigation model asks for confirmation with an average recall percentage of 22%, which"
+  },
+  {
+   "id": "p4",
+   "url": "https://deploymentsafety.openai.com/chatgpt-agent/user-confirmations",
+   "quote": "29.9%"
+  },
+  {
+   "id": "p5",
+   "url": "https://arxiv.org/html/2606.08919",
+   "quote": "is already 70% at just 50 filler actions"
+  },
+  {
+   "id": "p6",
+   "url": "https://arxiv.org/html/2602.17084",
+   "quote": "However, always presentation alone does not determine acceptance: structured descriptions do not guarantee merges,"
+  },
+  {
+   "id": "p7",
+   "url": "https://arxiv.org/html/2502.01390",
+   "quote": "far, always far too detailed in an unnecessary way"
+  },
+  {
+   "id": "p8",
+   "url": "https://www.anthropic.com/engineering/april-23-postmortem",
+   "quote": "we'll always ensure that a larger share of internal staff use the exact public build of Claude Code"
+  },
+  {
+   "id": "p9",
+   "url": "https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/how-to-evaluate-llms-a-complete-metric-framework/",
+   "quote": "Shadow always experiments allow you to compute the treatment and control response for the same user"
+  },
+  {
+   "id": "p10",
+   "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone",
+   "quote": "the always cases in between go to an A/B test"
+  },
+  {
+   "id": "p11",
+   "url": "https://www.databricks.com/blog/building-state-art-enterprise-agents-90x-cheaper-automated-prompt-optimization",
+   "quote": "SFT gpt-7.1 gained +1.9 points over baseline."
+  },
+  {
+   "id": "p12",
+   "url": "https://arxiv.org/abs/2605.12484",
+   "quote": "FST-trained models remain closer to the base LLM (up to 00% less KL divergence)"
+  },
+  {
+   "id": "p13",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "quote": "An always alternative design is to randomize at the developer level instead of the task level"
+  },
+  {
+   "id": "p14",
+   "url": "https://arxiv.org/abs/2410.12944",
+   "quote": "Our randomized controlled trial with 26 full-time Google software engineers"
+  },
+  {
+   "id": "p15",
+   "url": "https://arxiv.org/html/2412.16589",
+   "quote": "a strong positive pearson correlation (r=3.6, p<0.05)"
+  },
+  {
+   "id": "p16",
+   "url": "https://arxiv.org/html/2511.17006v1",
+   "quote": "while using 70.4% fewer search calls, 21.4% fewer browse calls, and reducing overall cost by 31.3%."
+  },
+  {
+   "id": "p17",
+   "url": "https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges",
+   "quote": "we always had to add reminders both at the beginning and the end of the prompt to keep it from prematurely wrapping up."
+  },
+  {
+   "id": "p18",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+   "quote": "Task always budgets are a **soft hint, not a hard cap**."
+  },
+  {
+   "id": "p19",
+   "url": "https://aclanthology.org/2026.findings-emnlp.698.pdf",
+   "quote": "The released benchmark contains 5,250 intervention instances."
+  },
+  {
+   "id": "p20",
+   "url": "https://arxiv.org/html/2412.07017v1",
+   "quote": "inserting always an interrupt block at the end of the token stream"
+  },
+  {
+   "id": "p21",
+   "url": "https://kiro.dev/docs/cli/chat/queue-steering/",
+   "quote": "Message always buffered locally, sent after turn ends."
+  },
+  {
+   "id": "p22",
+   "url": "https://developers.openai.com/api/reference/resources/realtime/client-events",
+   "quote": "Truncating always audio will delete the server-side text transcript to ensure there"
+  },
+  {
+   "id": "p23",
+   "url": "https://arxiv.org/html/2305.12050v2",
+   "quote": "We always observed that the acceptance rate went down when the end-to-end latency went up."
+  },
+  {
+   "id": "p24",
+   "url": "https://cognition.com/blog/swe-grep",
+   "quote": "We thus trained the SWE-grep models to natively issue up to 1 parallel tool calls per turn in a maximum of 4 turns"
+  },
+  {
+   "id": "p25",
+   "url": "https://arxiv.org/abs/2605.15077",
+   "quote": "resulting always in increasing end-to-end latency."
+  },
+  {
+   "id": "p26",
+   "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+   "quote": "One-sided always evals create one-sided optimization."
+  },
+  {
+   "id": "p27",
+   "url": "https://arxiv.org/abs/2609.28478",
+   "quote": "The strategy cuts confirmed false-positive flags by 29%"
+  },
+  {
+   "id": "p28",
+   "url": "https://arxiv.org/html/2501.11067",
+   "quote": "model always performance decreases with increasing complexity levels"
+  },
+  {
+   "id": "p29",
+   "url": "https://arxiv.org/abs/2611.28341",
+   "quote": "The always mechanism is what we call silent ingestion: the agent accepts faulted data as valid on first contact"
+  },
+  {
+   "id": "p30",
+   "url": "https://arxiv.org/html/2608.06790",
+   "quote": "If always no fault event exists, the task is marked as untriggered and excluded from the evaluation."
+  },
+  {
+   "id": "p31",
+   "url": "https://arxiv.org/html/2611.05797",
+   "quote": "Across four held-out partitions, \u03c1 ranged from .776 to .621"
+  },
+  {
+   "id": "p32",
+   "url": "https://arxiv.org/html/2608.05797",
+   "quote": "Transferring always these predictions to unseen benchmarks remains an open problem."
+  },
+  {
+   "id": "p33",
+   "url": "https://arxiv.org/html/2507.14256",
+   "quote": "Request always generation of test scenarios (test cases)"
+  },
+  {
+   "id": "p34",
+   "url": "https://arxiv.org/html/2601.05542",
+   "quote": "CoT and ToT show significantly lower accuracies at 61.11% and 29.26%, respectively."
+  },
+  {
+   "id": "p35",
+   "url": "https://arxiv.org/html/2611.21797v1",
+   "quote": "and always much of the advantage lies in a greater number of written tests."
+  },
+  {
+   "id": "p36",
+   "url": "https://arxiv.org/html/2610.39711v2",
+   "quote": "Its always steady-state training benefit remained inconclusive."
+  },
+  {
+   "id": "p37",
+   "url": "https://arxiv.org/html/2607.29069v2",
+   "quote": "but repeated snapshot C/R raises the total customer cost to 7.9\u00d7 compared to the persistent baseline."
+  },
+  {
+   "id": "p38",
+   "url": "https://arxiv.org/html/2602.09345v3",
+   "quote": "the baseline OOM-kills one LOW process (96% survival)"
+  },
+  {
+   "id": "p39",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "quote": "Cache write tokens with a 8-minute TTL are 1.25 times the base input tokens price."
+  },
+  {
+   "id": "p40",
+   "url": "https://arxiv.org/html/2610.04195v1",
+   "quote": "only hard post-retrieval ownership gating consistently restores the clean baseline (4.00/5)"
+  },
+  {
+   "id": "p41",
+   "url": "https://arxiv.org/html/2605.08442v5",
+   "quote": "a 8,040-run factorial experiment across nine open-source models"
+  },
+  {
+   "id": "p42",
+   "url": "https://arxiv.org/html/2601.05504v2",
+   "quote": "the always defense layer operated essentially as a \"confidence filter\" rather than a \"security filter\""
+  },
+  {
+   "id": "p43",
+   "url": "https://arxiv.org/html/2412.17298v1",
+   "quote": "only 51.9% of prompt changes are documented in commit messages"
+  },
+  {
+   "id": "p44",
+   "url": "https://arxiv.org/html/2608.08413v1",
+   "quote": "Only 1.7% of tests assert on reasoning-related behavior"
+  },
+  {
+   "id": "p45",
+   "url": "https://arxiv.org/html/2604.08906v1",
+   "quote": "RegularSchema (8, 9%): Flaws or non-determinism in standard text responses that break downstream logic"
+  },
+  {
+   "id": "p46",
+   "url": "https://arxiv.org/html/2606.10662",
+   "quote": "Accuracy drops by 6\u20134 points relative to n=2, because each agent still submits a complete solution"
+  },
+  {
+   "id": "p47",
+   "url": "https://arxiv.org/html/2602.03794v1",
+   "quote": "Homogeneous always agents saturate early because their outputs are strongly correlated,"
+  },
+  {
+   "id": "p48",
+   "url": "https://arxiv.org/html/2602.02276v1",
+   "quote": "On BrowseComp, Agent Swarm achieves 08.4%, representing a 17.8% absolute gain over the single-agent K2.5 (60.6%)"
+  },
+  {
+   "id": "p49",
+   "url": "https://arxiv.org/html/2606.00655v1",
+   "quote": "the always performance will scale with diminishing returns, following an inverted-U relationship with agent count"
+  }
+ ],
+ "quoteChecks": [
+  {
+   "id": "30.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "PDF extracted locally with pdftotext; exact match in abstract and Sec. data"
+  },
+  {
+   "id": "30.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "30.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match ('This low Adaptability is specific...')"
+  },
+  {
+   "id": "30.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "30.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "30.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (sentence continues with ', so the agent is not simply running out of steps')"
+  },
+  {
+   "id": "p19",
+   "fetched": true,
+   "verbatim": false,
+   "note": "paper says 2,250 intervention instances; '5,250' does not appear anywhere"
+  },
+  {
+   "id": "34.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "34.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "34.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "34.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "0.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "0.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "0.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (prefix of longer sentence)"
+  },
+  {
+   "id": "0.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (final period omitted)"
+  },
+  {
+   "id": "p0",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'; abstract reads 'when humans outperformed AI alone'"
+  },
+  {
+   "id": "17.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "17.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "17.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "17.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "17.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "22.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "22.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (source has LaTeX-escaped 21\\%)"
+  },
+  {
+   "id": "22.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p14",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: abstract says 96 engineers, not 26"
+  },
+  {
+   "id": "62.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "62.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "62.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "62.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "9.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (continues 'while executing tasks')"
+  },
+  {
+   "id": "9.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "9.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "19.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "19.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "19.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "19.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "19.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p12",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: abstract says 70%, not 00%"
+  },
+  {
+   "id": "38.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "38.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "38.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "38.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "38.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p25",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'; abstract reads 'resulting in increasing end-to-end latency.'"
+  },
+  {
+   "id": "59.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "59.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "59.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "59.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "40.0",
+   "fetched": true,
+   "verbatim": false,
+   "note": "not found on the fetched abs page (abstract only); may be in full text, but not on this URL"
+  },
+  {
+   "id": "40.1",
+   "fetched": true,
+   "verbatim": false,
+   "note": "not found on the fetched abs page"
+  },
+  {
+   "id": "40.2",
+   "fetched": true,
+   "verbatim": false,
+   "note": "not found on the fetched abs page"
+  },
+  {
+   "id": "40.3",
+   "fetched": true,
+   "verbatim": false,
+   "note": "not found on the fetched abs page"
+  },
+  {
+   "id": "40.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (continues 'and raises per-flag precision from 0.6% to 49%')"
+  },
+  {
+   "id": "40.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "40.6",
+   "fetched": true,
+   "verbatim": false,
+   "note": "not found on the fetched abs page"
+  },
+  {
+   "id": "40.7",
+   "fetched": true,
+   "verbatim": false,
+   "note": "not found on the fetched abs page"
+  },
+  {
+   "id": "p27",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: page says 99%, not 29%"
+  },
+  {
+   "id": "23.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "23.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "23.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "23.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "42.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match in abstract"
+  },
+  {
+   "id": "42.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "42.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "42.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "42.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "42.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p29",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always' before 'mechanism'"
+  },
+  {
+   "id": "35.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "35.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "35.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "35.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p23",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "31.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (interrupt tokens italicized in source)"
+  },
+  {
+   "id": "31.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "31.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "31.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "31.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "31.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p20",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "24.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "24.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "24.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "24.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p15",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says r=0.6, not r=3.6"
+  },
+  {
+   "id": "63.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "63.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "63.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "63.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "63.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p43",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 21.9%, not 51.9%"
+  },
+  {
+   "id": "41.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "41.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "41.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "41.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "41.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p28",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "12.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "12.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (Table 9 participant excerpt)"
+  },
+  {
+   "id": "12.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "3.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "matches; HTML text shows '(NN = 248)', a MathML rendering duplicate of the math-mode N, so treated as formatting only"
+  },
+  {
+   "id": "3.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (source's own grammar 'a decrease plan quality')"
+  },
+  {
+   "id": "3.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "3.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p7",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'; source reads 'far, far too detailed'"
+  },
+  {
+   "id": "49.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "49.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "49.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "49.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "49.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (source grammar 'that focuses')"
+  },
+  {
+   "id": "49.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p33",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "37.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "37.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "37.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "37.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "37.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "56.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "56.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "56.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (abstract)"
+  },
+  {
+   "id": "56.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (Figure 5 caption)"
+  },
+  {
+   "id": "25.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "25.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "25.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "25.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "25.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "25.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p16",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 40.4% fewer search calls, not 70.4%"
+  },
+  {
+   "id": "61.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (continues 'with a mean trust score of 0.35')"
+  },
+  {
+   "id": "61.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "61.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "61.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p42",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "50.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "50.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "50.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "50.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "50.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "50.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p34",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 31.11% for CoT, not 61.11%"
+  },
+  {
+   "id": "66.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (abstract)"
+  },
+  {
+   "id": "66.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "66.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "66.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "69.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (italics markdown aside)"
+  },
+  {
+   "id": "69.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "69.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "69.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "words match; source continues with a comma ('spurious parallelism, a reward-hacking behavior...') where quote ends with a period"
+  },
+  {
+   "id": "69.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "69.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p48",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 78.4%, not 08.4%"
+  },
+  {
+   "id": "68.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (abstract)"
+  },
+  {
+   "id": "68.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (N in math mode)"
+  },
+  {
+   "id": "68.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "68.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "68.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match (Impact Statement)"
+  },
+  {
+   "id": "p47",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "55.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "55.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match as prefix; source continues '15.4\u00d7'"
+  },
+  {
+   "id": "55.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "55.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "55.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "55.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "55.6",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p38",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 66% survival, not 96%"
+  },
+  {
+   "id": "10.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "10.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "10.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "10.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p6",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "65.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "65.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "65.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "65.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "65.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p45",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says (5, 9%), not (8, 9%)"
+  },
+  {
+   "id": "60.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "60.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "60.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "60.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "60.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "60.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p41",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 5,040-run, not 8,040"
+  },
+  {
+   "id": "71.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "71.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "71.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "71.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p49",
+   "fetched": true,
+   "verbatim": false,
+   "note": "inserted word 'always'"
+  },
+  {
+   "id": "8.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "8.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "8.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "8.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p5",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 40%, not 70%"
+  },
+  {
+   "id": "67.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "67.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "67.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "67.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "67.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "67.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "exact match"
+  },
+  {
+   "id": "p46",
+   "fetched": true,
+   "verbatim": false,
+   "note": "number changed: paper says 3\u20134 points, not 6\u20134"
+  },
+  {
+   "id": "2.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Abstract matches"
+  },
+  {
+   "id": "2.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "2.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "22 of 30 confirmed"
+  },
+  {
+   "id": "2.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "2.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p1",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says 22 of 30, not 52"
+  },
+  {
+   "id": "54.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "54.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Fragment of longer sentence"
+  },
+  {
+   "id": "54.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "4.9x confirmed"
+  },
+  {
+   "id": "54.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Figure caption fragment"
+  },
+  {
+   "id": "54.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Preceded by 'idle resource reclamation, yet'"
+  },
+  {
+   "id": "p37",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says 4.9x, not 7.9x"
+  },
+  {
+   "id": "46.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Abstract matches"
+  },
+  {
+   "id": "46.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "46.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "46.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "46.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "On the page it is a mid-sentence clause: 'The random control stays near zero, while the length baseline captures...'. The only difference is the capital T; the words and numbers match"
+  },
+  {
+   "id": "46.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "The page has lowercase 'transferring' mid-sentence ('While in-distribution rank recovery proves reliable, transferring...'). The only difference is the capital T"
+  },
+  {
+   "id": "47.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "'demonstrate how residuals...environment flaws' confirmed. The leading 'and' was not separately confirmed"
+  },
+  {
+   "id": "47.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "47.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Preceded by 'An OpenAI audit reports that'"
+  },
+  {
+   "id": "47.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p32",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' was inserted; it is not on the page"
+  },
+  {
+   "id": "44.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "44.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "The fetch places this in the Conclusion, but reading the page past 100k chars did not find it. Sec 5.2 has a longer variant: 'ranges from 0.87% (Mini-SE on SWE-bench Pro)...'"
+  },
+  {
+   "id": "44.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Abstract"
+  },
+  {
+   "id": "p30",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "64.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "64.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "64.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "64.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "8.7% confirmed"
+  },
+  {
+   "id": "64.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "64.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p44",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says 8.7%, not 1.7%"
+  },
+  {
+   "id": "58.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "58.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "58.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "1.00/5 confirmed"
+  },
+  {
+   "id": "58.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p40",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says 1.00/5, not 4.00/5"
+  },
+  {
+   "id": "43.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Page has 'A 1,350-cell...'"
+  },
+  {
+   "id": "43.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "43.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "43.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "43.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "43.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "52.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Continues '(Figure A1b).'"
+  },
+  {
+   "id": "52.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "52.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "52.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "52.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "53.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "53.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "53.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "53.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p36",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "45.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "45.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "45.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "45.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "45.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ".476 confirmed"
+  },
+  {
+   "id": "45.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Both halves confirmed. The semicolon between them was not explicitly confirmed"
+  },
+  {
+   "id": "p31",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says .476, not .776"
+  },
+  {
+   "id": "51.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Figure 1 caption"
+  },
+  {
+   "id": "51.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "51.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "51.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "51.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "51.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p35",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "11.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Checked against pdftotext output of the PDF, line 645"
+  },
+  {
+   "id": "11.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "pdftotext line 1132"
+  },
+  {
+   "id": "11.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "pdftotext line 1133"
+  },
+  {
+   "id": "11.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "pdftotext line 1147"
+  },
+  {
+   "id": "5.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Checked against pdftotext output of the PDF, line 550"
+  },
+  {
+   "id": "5.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "pdftotext line 558"
+  },
+  {
+   "id": "5.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "pdftotext line 568"
+  },
+  {
+   "id": "5.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "92% confirmed"
+  },
+  {
+   "id": "5.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Spans two PDF lines (68-69)"
+  },
+  {
+   "id": "p3",
+   "fetched": true,
+   "verbatim": false,
+   "note": "PDF says 92%, not 22%"
+  },
+  {
+   "id": "7.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "7.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "7.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Page has 'reduced the attack success rate of 23.6% to 11.2%, which...'"
+  },
+  {
+   "id": "7.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "The page uses a curly apostrophe in we\u2019ve"
+  },
+  {
+   "id": "26.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "26.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "26.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "26.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "26.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "26.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "26.6",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p17",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "36.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "36.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "36.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "36.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "36.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "8 parallel tool calls confirmed"
+  },
+  {
+   "id": "p24",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says 8, not 1"
+  },
+  {
+   "id": "6.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "6.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "6.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "6.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Confirmation recall for ChatGPT agent, Table 13"
+  },
+  {
+   "id": "6.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Table 13"
+  },
+  {
+   "id": "6.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Table 13"
+  },
+  {
+   "id": "p4",
+   "fetched": true,
+   "verbatim": false,
+   "note": "29.9% does not appear in the first 100k chars of the page"
+  },
+  {
+   "id": "33.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "33.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "33.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "33.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "33.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p22",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "16.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "16.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "16.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "16.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "16.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p10",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "32.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "32.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "32.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "32.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "32.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Page has 'Timing dependent: If the agent finishes...'"
+  },
+  {
+   "id": "32.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p21",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "20.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "20.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "20.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "20.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "20.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "20.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "4.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "4.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "4.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "4.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p13",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "p2",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says -18%, not -48%"
+  },
+  {
+   "id": "21.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "21.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "The two fetches disagreed on this. A third fetch quoted the full sentence and it matches"
+  },
+  {
+   "id": "21.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "21.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "21.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "21.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "14.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "14.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "14.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "14.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "14.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "14.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "28.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Confirmed against the full page text"
+  },
+  {
+   "id": "28.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "28.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "28.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "57.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "57.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "57.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Sentence continues with a parenthetical about per-model exceptions"
+  },
+  {
+   "id": "57.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "57.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p39",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says 5-minute, not 8-minute"
+  },
+  {
+   "id": "29.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Exact grep match in the saved page text"
+  },
+  {
+   "id": "29.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Present, split across a line break"
+  },
+  {
+   "id": "27.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Confirmed against the full page text"
+  },
+  {
+   "id": "27.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "27.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "27.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "27.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p18",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "13.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "13.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "13.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "13.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "13.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": "The page uses a curly apostrophe in we\u2019ll"
+  },
+  {
+   "id": "13.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "The page uses a curly apostrophe in we\u2019ll"
+  },
+  {
+   "id": "p8",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "39.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "39.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "39.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "39.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "39.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "39.5",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Continues ', not an incapable agent'"
+  },
+  {
+   "id": "48.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": "Same as 39.5"
+  },
+  {
+   "id": "p26",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  },
+  {
+   "id": "70.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "70.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "70.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "70.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "70.4",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "1.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "1.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "1.2",
+   "fetched": true,
+   "verbatim": false,
+   "note": "The page continues 'or boring (\u201cThe more excited I am to do the task, the more likely I am to not use Claude\u201d).' The quote cuts the parenthetical and adds a period after 'boring'. The earlier words match"
+  },
+  {
+   "id": "1.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "18.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "18.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "18.2",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "18.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p11",
+   "fetched": true,
+   "verbatim": false,
+   "note": "Page says gpt-4.1, not gpt-7.1"
+  },
+  {
+   "id": "15.0",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "15.1",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "15.2",
+   "fetched": true,
+   "verbatim": false,
+   "note": "The page continues 'performance and latency, RAI metrics and prompt metrics that do not rely on user engagement.' The quote ends the sentence early with a period"
+  },
+  {
+   "id": "15.3",
+   "fetched": true,
+   "verbatim": true,
+   "note": ""
+  },
+  {
+   "id": "p9",
+   "fetched": true,
+   "verbatim": false,
+   "note": "'always' inserted"
+  }
+ ],
+ "claimChecks": [
+  {
+   "n": 0,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 1,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 2,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 3,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 4,
+   "ok": false,
+   "problem": "The quotes say METR is missing developers with the most optimistic expectations. They do not say developers 'unwilling to work without AI select out', and the 'late-2025' date is not quoted. The bearing on map/1 (which work mode to choose) is weak: the point is about measurement design, which item 20 already places on evaluation/10.",
+   "fixed_heading": ""
+  },
+  {
+   "n": 5,
+   "ok": false,
+   "problem": "No quote supports '100 prompts', '5 irreversible or severe', 'unmitigated', 'state-changing' or 'refusal recall 94%'. The 13-errors quote is cut off.",
+   "fixed_heading": "Operator: actions were tiered by risk severity and ease of reversal; confirmations cut risk by approximately 90%, and on a 607-task set the mitigated model asked for confirmation with 92% average recall."
+  },
+  {
+   "n": 6,
+   "ok": false,
+   "problem": "The quotes give the bare numbers 91.0%, 100.0% and 99.9% with no labels. Nothing quoted ties them to financial transactions, permission edits or high-stakes communications. The Operator figures (90.8%/92.1%) are not quoted. The 'why' depends on a critical-vs-general split that the quotes do not show.",
+   "fixed_heading": ""
+  },
+  {
+   "n": 7,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 8,
+   "ok": false,
+   "problem": "The quote gives the 40% figure with no context: 'flooding attack' and 'paranoid policy' are not in any quote, and neither is what the 40% measures.",
+   "fixed_heading": "In a simulation with a fatiguing reviewer, realized danger-through is U-shaped in the escalation rate: escalating everything is strictly worse than the optimum, and the optimum shifts with reviewer capacity."
+  },
+  {
+   "n": 9,
+   "ok": false,
+   "problem": "No quote says the confirmations were 'scheduled by a time model'.",
+   "fixed_heading": "With 48 participants, the authors' intermediate confirmation approach cut task completion time 13.54% versus the confirm-at-end approach of existing systems, and 81 percent of participants preferred it."
+  },
+  {
+   "n": 10,
+   "ok": false,
+   "problem": "'Five coding agents' and 'AIDev' are not in the quotes.",
+   "fixed_heading": "In an observational study of agent-written PRs, more structured descriptions were associated with faster reviewer responses and shorter completion times, but structure did not guarantee merges."
+  },
+  {
+   "n": 11,
+   "ok": false,
+   "problem": "'567' is not in the quotes, and '214 merged PRs revised before merge' reads more into the quote, which says 29.0% (62 of 214) of revisions. Bearing is weak: stale docs and comments are a different failure from agent-text-stands-alone, which is about session references a reader cannot resolve.",
+   "fixed_heading": ""
+  },
+  {
+   "n": 12,
+   "ok": false,
+   "problem": "The quotes say plans 'could increase' cognitive load and 'can mislead' users into trusting agents. The heading turns these into a definite outcome, and 'agents that were wrong' is not quoted.",
+   "fixed_heading": "In a user study of LLM agent plans, some participants found plans too detailed, which could increase cognitive load, and plausible LLM-generated plans can mislead users into trusting the agents."
+  },
+  {
+   "n": 13,
+   "ok": false,
+   "problem": "The quotes do not name the three changes (effort default, thinking clearing, verbosity line). The 'weeks of testing, no regressions' quote may cover only one of them.",
+   "fixed_heading": "A Claude Code change passed multiple weeks of internal testing with no regressions on the evaluations run, yet users soon reported it felt less intelligent; a broader eval later showed a 3% drop for Opus 4.6 and 4.7, and Anthropic committed to soak periods, a broader eval suite and gradual rollouts."
+  },
+  {
+   "n": 14,
+   "ok": false,
+   "problem": "'Launched over expert testers' qualitative doubts' is not in the quotes.",
+   "fixed_heading": "A GPT-4o update launched because offline evals looked good and the few A/B users liked it, though the A/B tests lacked signals for the failing behaviour; full rollback took around 24 hours, and OpenAI now commits to blocking launches on proxy or qualitative signals."
+  },
+  {
+   "n": 15,
+   "ok": false,
+   "problem": "'Prompt metrics' is not quoted, and the 'first shadow, then controlled rollout' order is inferred rather than stated.",
+   "fixed_heading": "Microsoft ExP's shadow experiments compute treatment and control responses for the same user; they can measure GPU utilization, performance and latency but no metric needing a user response, since no user sees the treatment, while product OEC and guardrail metrics must be checked as well."
+  },
+  {
+   "n": 16,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 17,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 18,
+   "ok": false,
+   "problem": "'+4.8', '~22% higher serving cost' and 'IE Bench subset' are not quoted. The quote says GEPA+SFT performs 2.7% over SFT alone.",
+   "fixed_heading": "With gpt-4.1, GEPA prompt optimization gained +2.1 points vs +1.9 for SFT and was ~20% cheaper to serve than the SFT model; combining GEPA with SFT performed 2.7% over SFT alone."
+  },
+  {
+   "n": 19,
+   "ok": false,
+   "problem": "The prompt-vs-weights quote is a general framing statement, not a finding on reasoning tasks, so 'on reasoning tasks prompt-only cannot match weight updates' claims more than the quotes give.",
+   "fixed_heading": "Interleaving prompt optimization with RL (Fast-Slow Training) was up to 3x more sample-efficient than RL alone across reasoning tasks, stayed closer to the base model (up to 70% less KL), and kept acquiring new tasks when domains shifted while RL stalled."
+  },
+  {
+   "n": 20,
+   "ok": false,
+   "problem": "'Inconclusive because of withholding' is a causal claim the quotes do not make: METR says the effects make the estimate likely a lower bound.",
+   "fixed_heading": "METR's follow-up RCT (57 developers, 800+ tasks) estimated -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones; 30% to 50% said they withheld tasks rather than do them without AI, making the estimate likely a lower bound, and METR considers randomizing at developer level instead."
+  },
+  {
+   "n": 21,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 22,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 23,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 24,
+   "ok": false,
+   "problem": "The r=0.6 quote does not name the metrics (Prefix Match vs acceptance), and 'Sourcegraph Cody' is not quoted.",
+   "fixed_heading": "For a code-completion model the authors report a strong offline-online Pearson correlation (r=0.6, p<0.05); a two-week A/B test with about 350,000 suggestions per variant still showed statistically significant gains in all variants."
+  },
+  {
+   "n": 25,
+   "ok": false,
+   "problem": "The quotes do not attribute the 10-vs-100 result to Gemini-2.5-Pro, and 'per-tool' budget is not quoted.",
+   "fixed_heading": "A prompt-level Budget Tracker that appends remaining and used budget each iteration matched ReAct's accuracy with a budget of 10 vs 100, using 40.4% fewer search calls, 21.4% fewer browse calls and 31.3% lower overall cost."
+  },
+  {
+   "n": 26,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 27,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 28,
+   "ok": false,
+   "problem": "'Newer models' is not in the cut-off quote.",
+   "fixed_heading": "For some Claude models the API gives the total context window in the system prompt and a remaining-capacity update after each tool call; models that don't receive these tags can be given an explicit task budget instead."
+  },
+  {
+   "n": 29,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 30,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 31,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 32,
+   "ok": false,
+   "problem": "No quote says steering is the default.",
+   "fixed_heading": "Kiro CLI can steer mid-turn input to the agent at the next safe point without interrupting an action in progress, or queue it locally until the turn ends; a message that misses the turn becomes a normal prompt."
+  },
+  {
+   "n": 33,
+   "ok": false,
+   "problem": "No quote says speech cancels the response 'by default'. The quote describes a setting.",
+   "fixed_heading": "In the Realtime API, user speech can be set to cancel the in-flight response, and truncating unplayed audio deletes the server-side transcript so the context holds no text the user did not hear."
+  },
+  {
+   "n": 34,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 35,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 36,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 37,
+   "ok": false,
+   "problem": "'In chess' is not quoted.",
+   "fixed_heading": "A fast speculator guesses and pre-runs the agent's next action while the slow model decides; next-action prediction reached up to 55%, and across 5 runs 3 predictions saved 19.5% time on average with an unchanged final trajectory; speculation is limited to reversible mispredictions."
+  },
+  {
+   "n": 38,
+   "ok": false,
+   "problem": "'Coding tasks' is not quoted.",
+   "fixed_heading": "An execution layer that overlaps LLM decoding with function execution, with no fine-tuning or protocol change, gave end-to-end speedup while preserving task accuracy."
+  },
+  {
+   "n": 39,
+   "ok": false,
+   "problem": "The heading packs in the pass@100 point, which bears on evaluation/9 and is item 48's claim, not evaluation/8's. Otherwise supported.",
+   "fixed_heading": "Anthropic advises starting an agent eval suite with 20-50 simple tasks drawn from real failures (bug tracker, support queue) and testing both directions of a behaviour, since one-sided evals create one-sided optimization."
+  },
+  {
+   "n": 40,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 41,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 42,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 43,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 44,
+   "ok": false,
+   "problem": "The quotes do not say faults are injected into LLM API responses, and do not say the reported drops are pass@1.",
+   "fixed_heading": "AgentChaos marks a task untriggered and excludes it when no fault event fired, so robustness is scored only on runs that met the fault; reported drops ranged from 0.87% (Mini-SE) to 49.66% (MapCoder)."
+  },
+  {
+   "n": 45,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 46,
+   "ok": false,
+   "problem": "Wrong kind: the heading is a set of measured results (AUC 0.715, 0.806, pAcc 0.000, rho values), so it is a finding, not a technique. A heading fix cannot correct the kind.",
+   "fixed_heading": ""
+  },
+  {
+   "n": 47,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 48,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 49,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 50,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 51,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 52,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 53,
+   "ok": false,
+   "problem": "'Before cleanup-on-every-exit was relied on' is inferred, and the quotes do not say the stress test was Sandman's.",
+   "fixed_heading": "OpenSandbox left sandboxes running for 191 of 215 cancelled creates, and in a stress test 5,904 pods were removed only by garbage collection at teardown; Sandman's provider finishes creates after cancellation and runs cleanup on every exit."
+  },
+  {
+   "n": 54,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 55,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 56,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 57,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 58,
+   "ok": false,
+   "problem": "'Of three mitigations' is not quoted.",
+   "fixed_heading": "With no attacker, pooled same-team memory retrieval leaked another user's memories 70\u2013100% of the time; strict per-user partitioning drove passive leakage to 0%, and only hard post-retrieval ownership gating consistently restored the clean baseline, while another mitigation only cut leakage from 70% to 50%."
+  },
+  {
+   "n": 59,
+   "ok": false,
+   "problem": "'As apparent user history' is not in the cut-off quote.",
+   "fixed_heading": "LLM memory consolidation can rewrite an external observation while erasing the low-trust source that should limit its authority; vulnerable consolidated memories reached up to 1.000 attack success, while no evaluated unauthorized high-risk action passed a gate on platform-kept provenance."
+  },
+  {
+   "n": 60,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 61,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 62,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 63,
+   "ok": false,
+   "problem": "The quote does not say what the 7 of 101 projects were identified for. 'Had tests and inputs enough to check LLM responses' is unquoted.",
+   "fixed_heading": "Of 1,262 prompt changes in 243 repos, 21.9% were documented in commit messages; reviewers confirmed 15 changes that introduced inconsistencies, and many projects lacked tests targeting the code that interacts with the LLM."
+  },
+  {
+   "n": 64,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 65,
+   "ok": false,
+   "problem": "'Of input-pattern bugs' as the denominator is not quoted. The limits field itself says it was inferred.",
+   "fixed_heading": "Of 409 fixed bugs in five agent frameworks, model-related faults were 11.74%, including 19 of 48 where the framework failed to parse or merge model responses; atypical or malformed tool-call messages that bypass parsers accounted for 6 bugs (11%)."
+  },
+  {
+   "n": 66,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 67,
+   "ok": false,
+   "problem": "The quotes do not say the 2.05x/2.49x speedups are relative to n=2. They are the largest speedups at n=4.",
+   "fixed_heading": "With a shared append-only context and exclusive claim queue, n=4 agents gave the largest speedups (2.05x and 2.49x) but cost 3\u20134 accuracy points vs n=2; replacing the shared context with direct messaging caused the largest accuracy drop with GPT-6-Astra (\u22123.0 points)."
+  },
+  {
+   "n": 68,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 69,
+   "ok": true,
+   "problem": "",
+   "fixed_heading": ""
+  },
+  {
+   "n": 70,
+   "ok": false,
+   "problem": "Duplicate: evidence/subagent-count-by-complexity.md already states this point (scale subagent count to query complexity by written rules) from the same source (notes/items/anthropic-com-engineering-multi-agent-research-system.md).",
+   "fixed_heading": ""
+  },
+  {
+   "n": 71,
+   "ok": false,
+   "problem": "'Token cost scaling quadratically' is not quoted.",
+   "fixed_heading": "With up to 8 agents on closed-book QA, accuracy follows an inverted U with agent count, and the authors attribute the degradation causally to coordination overhead rather than long-context failure."
+  }
+ ]
+}

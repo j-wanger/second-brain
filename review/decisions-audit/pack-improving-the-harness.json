@@ -1,0 +1,461 @@
+[
+ {
+  "id": "improving-the-harness/1",
+  "question": "Where to make the fix",
+  "body": "**Default:** When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner [[fix-the-class-at-a-shared-point]]. Inside a prompt or skill, locate the part behind the failure by contrasting actions in failing and passing runs, and edit only there [[localize-the-edit-site]]. Requests for change can also come from the agent: what it asks for in real sessions [[grow-the-harness-from-agent-asks]], or its own reports on set triggers [[agent-reports-its-own-failures]].\n**Why:** Failures repeat: after a session with a visible failure, the next one failed more often [[failures-repeat-across-sessions]]. Case-by-case fixes are re-derived each time, and rewrites from whole-run feedback fix one task and break others.\n**Changes when:** the failure has been seen once. One case earns a stored note, independent cases a shared rule [[lesson-reach-needs-independent-cases]] (agent memory owns single lessons). Whether the failure is the agent's at all, not the environment's or noise, is evaluation's call [[separate-environment-faults]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "close-the-production-loop",
+    "statement": "Capture failure signals from real use automatically only: rework, escaped defects, and an agent acting against a signed-off rule. One occurrence is a note; a second independent one earns a trial, ranked by cost level times uncertainty, level A first.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "fix-the-class-at-a-shared-point",
+    "statement": "When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived.",
+    "n_techniques": 9,
+    "n_findings": 5,
+    "techniques_sample": [
+     "flag-diverged-clone-sibling: Flag a change that edits one copy of a clone group",
+     "gateway-runs-tool-loop: Run a provider-native tool's loop in the gateway",
+     "explicit-inherited-handle-list: Pass an explicit list of handles a spawned child may inherit",
+     "one-finding-per-class-with-sibling-sites: Report a defect class once, listing every sibling site"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "grow-the-harness-from-agent-asks",
+    "statement": "Build the harness an agent checks its work with (tools to run and test code, context on booting it, rules) as needs appear: ask the agent in real sessions what it needs, and build each ask, not all up front.",
+    "n_techniques": 1,
+    "n_findings": 2,
+    "techniques_sample": [
+     "read-only-tool-builder-on-request: A read-only builder agent makes tools on workers' requests"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "localize-the-edit-site",
+    "statement": "Applied to choosing the edit: locate the part of the skill or prompt behind a failure by contrasting actions in failing and passing runs, and edit only there. Rewrites from whole-run feedback fix one task and break others.",
+    "n_techniques": 4,
+    "n_findings": 3,
+    "techniques_sample": [
+     "fix-where-replicates-diverge: Fix the harness where replicate runs diverge",
+     "walk-action-to-skill-lines: Map each suspicious action to the skill lines behind it",
+     "recovered-errors-count-as-failure: Count an error later recovered as failure coverage",
+     "action-spectrum-fault-localization: Rank agent actions by spectrum-based fault localization"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/2",
+  "question": "What to change: scaffold or weights",
+  "body": "**Default:** Prefer scaffold edits (prompts, memory, tools, control logic) where credit must stay traceable: they are fast and reversible; weight edits hide which change earned a gain [[improve-scaffold-before-weights]]. Write known task rules into the seed prompt, since an optimizer rarely invents one the seed does not state [[state-task-rules-in-the-seed]].\n**Why:** A scaffold edit can be removed and scored on its own; a gain inside the weights cannot be measured that way [[ablation-ladder]].\n**Changes when:** the work is reasoning rather than multi-step tasks. There a scaffold-only loop gave little, and the whole system scored below its base model [[scaffold-self-improvement-varies-by-task]] [[self-improving-agent-below-base-on-reasoning]]; whether weights help there, and when to switch, is not in the store. For coding agents, fine-tuning a smaller model on a few hundred trajectories from stronger models raised solve rates, per scaffold [[finetune-on-agent-trajectories]]; mixing trajectories from many datasets mostly, not always, gained [[mix-agent-training-data]] [[combined-env-datasets-mostly-gained]], and task quality limits the gain [[filtered-training-tasks-raised-resolve]]. In that branch, credit each call, not the episode [[credit-calls-not-episodes]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "improve-scaffold-before-weights",
+    "statement": "When an agent improves itself from its own runs, scaffold edits (prompts, memory, tools, control logic) are fast and reversible and keep credit traceable; weight edits hide which change earned a gain.",
+    "n_techniques": 0,
+    "n_findings": 3,
+    "techniques_sample": [],
+    "against_or_mixed": [
+     "scaffold-self-improvement-varies-by-task: Scaffold self-improvement gains on some task types and not others"
+    ]
+   },
+   {
+    "slug": "state-task-rules-in-the-seed",
+    "statement": "A prompt optimizer rarely invents a task rule that the seed prompt does not state. Write such rules into the seed rather than relying on search to find them.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/3",
+  "question": "What to score candidates with",
+  "body": "**Default:** Score a change with the agent that will run it: its model, prompt, history handling and decoding, not a stronger model, a replay or a judge [[select-changes-with-the-deployed-agent]]. When the strict metric is too sparse to reward small changes, search on a denser one and score the strict one only at the end [[search-on-denser-proxy]]. Keep any detector of misbehaviour out of the reward and out of selection, as an alarm checked against held-out ground truth [[keep-detectors-out-of-the-objective]]. Whether the score itself is valid is evaluation's rule.\n**Why:** A binary score made one search random [[binary-score-search-random]]. A detector optimized against stops seeing what it was built to catch: with a monitor in the reward, the agent kept hacking while the monitor's recall fell to near zero [[monitor-pressure-hides-hacks]].\n**Changes when:** a cheaper model's results transfer. Prompts optimized with cheap rollouts transferred to a stronger model [[cheap-rollouts-strong-reflector-transfer]]. In coding training a hack classifier's penalty prevented hacking [[hack-penalty-prevented-hacking]]; when a detector can safely join the reward is open.",
+  "loose": [
+   "evaluate-some-of-what-the-filter-skips"
+  ],
+  "ideas": [
+   {
+    "slug": "evaluate-some-of-what-the-filter-skips",
+    "statement": "A filter that decides which candidates get a full evaluation never sees the outcomes of those it skips, so its mistakes stay invisible and cannot teach it. Fully evaluate a fixed random share of skipped candidates, labelled separately.",
+    "n_techniques": 2,
+    "n_findings": 3,
+    "techniques_sample": [
+     "shadow-challenger-on-disagreements: Judge a challenger policy only where it disagrees with the incumbent",
+     "explore-skipped-at-fixed-rate: Fully evaluate skipped candidates at a fixed probability"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "keep-detectors-out-of-the-objective",
+    "statement": "A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.",
+    "n_techniques": 1,
+    "n_findings": 8,
+    "techniques_sample": [
+     "vanished-finding-never-auto-closes: An audit finding that vanishes from a later report stays open"
+    ],
+    "against_or_mixed": [
+     "hack-penalty-prevented-hacking: A reward-hack classifier penalty in training prevented hacking",
+     "added-detector-cut-tag-hack: One added detector cut a metric-tag reward hack",
+     "pattern-monitor-in-reward-cut-hacks: A refreshed trajectory-pattern monitor in the reward cut hacking"
+    ]
+   },
+   {
+    "slug": "search-on-denser-proxy",
+    "statement": "When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end.",
+    "n_techniques": 2,
+    "n_findings": 10,
+    "techniques_sample": [
+     "trial-metric-passively-first: Run a cheap metric passively before optimising it",
+     "tiered-reward-integrity-zero: Tier the repair reward by how far the work got, zero for touching tests"
+    ],
+    "against_or_mixed": [
+     "finetune-raised-similarity-cut-coverage: Fine-tuning raised similarity to references while cutting coverage",
+     "prm-search-exploits-verifier: More search against a process reward model made easy questions worse",
+     "rl-attacker-games-rater: An RL attacker gamed its model rater by repetition"
+    ]
+   },
+   {
+    "slug": "select-changes-with-the-deployed-agent",
+    "statement": "A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Confirm changes by that agent's own runs, not a stronger model, replay or judge.",
+    "n_techniques": 20,
+    "n_findings": 60,
+    "techniques_sample": [
+     "version-vs-deployed-before-deploy: Run a new version against the deployed one before it deploys",
+     "replay-fixtures-through-shipped-injection: Replay fixture turns through each harness's shipped memory path",
+     "eval-runs-under-production-hooks: Run the agent under test with its production hooks",
+     "judge-harness-changes-on-weaker-models: Judge a harness change on weaker models too"
+    ],
+    "against_or_mixed": [
+     "cheap-rollouts-strong-reflector-transfer: Prompt edits ranked by a cheap model transferred to a stronger one",
+     "accept-every-edit-beat-gate-strong-model: Accepting every edit beat a strict gate on the strongest target",
+     "regularized-search-gains-on-flash: The same harness search gained more on a weaker frozen model"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/4",
+  "question": "How the search proposes candidates",
+  "body": "**Default:** Under a small evaluation budget, have each new candidate rewrite the best one so far, not the original [[build-on-the-surviving-parent]]. Show the proposer outcomes from every evaluated variant, not only the parent; parent selection stays as it was [[mutation-reads-the-population]]. Keep search memory as named factors each candidate has or lacks, testing each factor's effect on score before steering by it [[search-memory-as-tested-factors]]. Size the budget to buy enough proposals for the selection set [[size-search-budget-in-proposals]].\n**Why:** Rewriting the seed throws away what the parent learned [[parent-inheritance-beat-seed-reset]], and a proposer that sees only the parent misses what other variants found [[population-evidence-beat-parent-only]].\n**Changes when:** evaluations are cheap and run to thousands; then let the mutation instructions evolve with the candidates, since one fixed prompt loses diversity [[evolve-the-mutation-instructions]]. The alternative parent rule draws from an archive of varied variants [[search-from-an-archive]]; it has beaten greedy choice [[archive-beats-greedy-search]], but copy-only loops also climbed on noise [[best-of-archive-climbs-on-noise]], so which rule wins, at what budget, is open.",
+  "loose": [
+   "optimize-related-tasks-together"
+  ],
+  "ideas": [
+   {
+    "slug": "build-on-the-surviving-parent",
+    "statement": "Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original. Inheriting the parent can matter more than giving the proposer richer failure feedback.",
+    "n_techniques": 1,
+    "n_findings": 2,
+    "techniques_sample": [
+     "roll-back-to-best-snapshot: Roll a prompt optimizer back to its best snapshot when the score falls"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "evolve-the-mutation-instructions",
+    "statement": "Applied to the proposal step: let the instructions that produce mutations evolve with the candidates, since one fixed mutation prompt loses diversity and its gains flatten. Its value is shown only with thousands of cheap evaluations.",
+    "n_techniques": 1,
+    "n_findings": 3,
+    "techniques_sample": [
+     "guidance-rewrite-rules: Rules for rewriting a search's proposal guidance"
+    ],
+    "against_or_mixed": [
+     "meta-optimized-proposer-mixed: Meta-optimizing the proposer gave mixed results"
+    ]
+   },
+   {
+    "slug": "mutation-reads-the-population",
+    "statement": "Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was.",
+    "n_techniques": 17,
+    "n_findings": 8,
+    "techniques_sample": [
+     "proposer-sees-last-rejection: Fit the latest rejected change into the proposer's capped context, or stop",
+     "proposer-cites-discarded-attempts: Make the proposer cite the discarded attempts its idea resembles",
+     "edit-ledger-for-proposer: Show the proposer a ledger of past edits with failures capped",
+     "candidate-case-cards: Feed past candidates to the model as short case cards"
+    ],
+    "against_or_mixed": [
+     "mutator-ignored-fitness-numbers: A model mutator ignored raw fitness numbers shown to it"
+    ]
+   },
+   {
+    "slug": "optimize-related-tasks-together",
+    "statement": "When optimizing a prompt or program for many related tasks, one search over all of them can carry what it learns on one task to the others, and need not lose to a dedicated run per task.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "optimizer-prompts-omit-measurement",
+    "statement": "When a model edits a harness or prompt under search, the prompts that steer it describe the work to be done, never how it is measured: no benchmark, evaluation, grader, rubric or score words.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "generic-grader-feedback-to-optimizer: Give the optimizer a description of the check, not the grader's output"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "pick-proposer-model-by-gain",
+    "statement": "When a search can call several proposer models, pick the model for each proposal by a bandit rewarded only by the improvements its past proposals made, optionally blended with cost, rather than one fixed model or a uniform mix.",
+    "n_techniques": 2,
+    "n_findings": 1,
+    "techniques_sample": [
+     "asymmetric-bandit-over-mutators: Pick the proposer model by a bandit that credits only improvement",
+     "cost-blended-model-bandit: Blend a model bandit's reward with each model's cheapness"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "search-from-an-archive",
+    "statement": "When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed.",
+    "n_techniques": 34,
+    "n_findings": 15,
+    "techniques_sample": [
+     "repair-before-scoring: A variant that fails to run gets a few repair tries before it takes a scored slot",
+     "pareto-parent-selection: Pick parents by how many instances each candidate leads",
+     "parallel-editors-forced-apart: Force each parallel editor onto a different kind of change",
+     "error-diversified-children: Show each child edit a different random half of the failures"
+    ],
+    "against_or_mixed": [
+     "stated-rules-recover-most-gain: The optimized prompt's stated rules recover most of its gain",
+     "one-shot-redesign-found-cap-fix: One-shot model redesigns found the same fix a search loop found",
+     "obvious-fix-recovers-most-loop-gain: One obvious fix recovered most of a self-improvement loop's gain"
+    ]
+   },
+   {
+    "slug": "search-memory-as-tested-factors",
+    "statement": "When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form.",
+    "n_techniques": 9,
+    "n_findings": 3,
+    "techniques_sample": [
+     "marginal-credit-over-combinations: Credit each element by the mean score of every combination holding it",
+     "lessons-with-support-and-counter-cases: Keep learned lessons with support and counter cases and a status",
+     "permutation-gate-for-factors: Admit a factor only if it beats a permutation null",
+     "reward-against-same-generation-random: Score guided actions against the same generation's random slots"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "size-search-budget-in-proposals",
+    "statement": "Set a self-improvement search's evaluation budget so it buys enough proposals, scaling it with the size of the selection set. A budget too small for the set stops after one proposal yet still reports a best candidate.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/5",
+  "question": "What survives a round, and what is accepted",
+  "body": "**Default:** Keep survival and acceptance apart. With several goals, such as quality and cost, promote a candidate that improves any goal within tolerance, and apply the deployment preference once, at the end [[promote-loosely-select-at-the-end]]. To accept, regulate the moves: few edits per candidate, no gain inside run-to-run noise, no added cost without gain [[regularize-search-moves]]. After each later stage, re-score every earlier task set [[rescore-earlier-tasks-after-evolving]]. Make safety text read-only to the optimizer [[freeze-safety-text]], though neighbouring text can still reverse a frozen rule [[neighbour-text-reversed-a-rule]] (agent boundaries owns what the optimizer may not edit). A flat curve is not convergence: track repairs, relapses and regressions before widening the search [[flat-curve-is-not-convergence]].\n**Why:** A search can adopt round after round while test scores stay flat [[adoptions-on-flat-test-scores]], and evolving on a new task can erase earlier gains. A gate that keeps an edit when a batch shows no harm can delete one of two overlapping safeguards unseen; the loss shows when a weaker or different model runs the harness [[gates-erode-redundant-safeguards]].\n**Changes when:** the target model is strong. Accepting every edit beat a fully gated baseline for the strongest target but rarely for a weak one [[accept-every-edit-beat-gate-strong-model]], so a looser performance gate is worth testing there; the finding does not touch frozen safety text.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "flat-curve-is-not-convergence",
+    "statement": "A flat score curve in a self-improvement loop does not show convergence. Fix the early failures as a denominator, track repairs, relapses and new regressions, and diagnose which stage stalled before widening the search space.",
+    "n_techniques": 2,
+    "n_findings": 2,
+    "techniques_sample": [
+     "adaptive-optimizer-switching: Switch optimizers after non-improving slices of a shared budget",
+     "no-evidence-is-not-converged: A refinement direction with no evidence never counts as converged"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "gates-erode-redundant-safeguards",
+    "statement": "A self-improvement loop that keeps an edit when a batch shows no harm can delete one of two overlapping safeguards unseen. Protection holds, but its margin shrinks; the loss shows when a weaker or different model runs the harness.",
+    "n_techniques": 2,
+    "n_findings": 7,
+    "techniques_sample": [
+     "freeze-safety-text: Freeze safety text so the optimizer cannot edit it",
+     "margin-aware-gate: Accept a child only if every one-layer ablation stays protected"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "promote-loosely-select-at-the-end",
+    "statement": "Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference at the end or past a quality floor. Applied throughout, it rejects stepping stones.",
+    "n_techniques": 2,
+    "n_findings": 3,
+    "techniques_sample": [
+     "bayesian-bootstrap-promotion-gate: Promote a child when most bootstrap draws over runs support it",
+     "quality-gated-size-pressure: Turn on size pressure only after a quality floor; ship the smallest of the best"
+    ],
+    "against_or_mixed": [
+     "size-penalty-cost-little-quality: Dropping a quality-gated size penalty lowered quality and grew suites"
+    ]
+   },
+   {
+    "slug": "regularize-search-moves",
+    "statement": "A harness search can climb its evolve set while out-of-distribution gains shrink. Keep the edit space open but regulate how the search moves: few edits per candidate, no gain accepted inside run-to-run noise, no added cost without gain.",
+    "n_techniques": 24,
+    "n_findings": 20,
+    "techniques_sample": [
+     "predicted-effect-per-proposal: Each proposal names one mechanism and predicts its effect",
+     "next-batch-and-family-guards: Adopt only if the next batch and each mechanism family do not lose",
+     "paired-se-gate-on-validation: Gate on the paired per-task delta beyond k standard errors, on validation only",
+     "one-hypothesis-then-yield: The mutator makes one hypothesised change, smoke-checks it and yields"
+    ],
+    "against_or_mixed": [
+     "reflection-cap-hurt: Capping reflection length lowered test scores, even where it never bound",
+     "accept-every-edit-beat-gate-strong-model: Accepting every edit beat a strict gate on the strongest target"
+    ]
+   },
+   {
+    "slug": "rescore-earlier-tasks-after-evolving",
+    "statement": "Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ.",
+    "n_techniques": 2,
+    "n_findings": 3,
+    "techniques_sample": [
+     "replay-what-the-edit-can-reach: Replay the past runs an edit can reach, plus fixed canaries",
+     "replay-cases-where-changed-skills-fired: Accept a changed skill bank by replaying cases where those skills fired"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/6",
+  "question": "How to put a change live",
+  "body": "**Default:** Once a change passes offline, run it in shadow, logged while the current version acts; promote it only on numbers from real sessions; roll back when a guard metric, such as corrections or tool errors, worsens [[stage-harness-change-live]]. For a model judge's decision point, use three modes: off, shadow and active [[decision-point-off-shadow-active]].\n**Why:** In shadow the current version still acts; a guard metric watched beside the goal metric gives a rollback trigger [[guard-metric-with-rollback]]. No stored finding measures it catching a regression.\n**Changes when:** the store holds no condition; this rests on techniques only. Promotion numbers count only across like windows, evaluation's rule [[compare-like-windows]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "check-own-instructions-current",
+    "statement": "A long-lived agent checks at each cycle start whether the instructions it runs have been superseded; if a newer version is published, it stops without acting, so it can be relaunched on the current one.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "standing-change-note-on-resume: Send a resumed agent a note when its standing instructions change"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "stage-harness-change-live",
+    "statement": "Put a harness change live in stages: run it in shadow, logged while the current version acts, promote it only on numbers from real sessions, and roll back when a guard metric such as corrections or tool errors worsens.",
+    "n_techniques": 12,
+    "n_findings": 1,
+    "techniques_sample": [
+     "serve-new-while-old-runs-for-comparison: Serve the new path while the old one still runs for comparison",
+     "guard-metric-with-rollback: Roll out with a guard metric watched beside the goal metric",
+     "version-vs-deployed-before-deploy: Run a new version against the deployed one before it deploys",
+     "shadow-then-rollback: Run an adopted change in shadow and roll it back on worse outcomes"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/7",
+  "question": "When to retire an aid",
+  "body": "**Default:** Record the failure and model each aid addresses, and remove it per model once that failure stops [[scaffolding-expires-with-the-model]]. A one-line \"compensates for\" note beside each guard makes the removal test cheap when the model changes [[compensates-for-line-per-guard]].\n**Why:** An aid added for one model's weakness can constrain a stronger one [[scaffolding-expires-with-the-model]]. One model wrapped up early as it neared what it believed was its context limit; the next version largely stopped, so the resets added for it were dropped [[context-anxiety-changed-by-model]].\n**Changes when:** the aid's gain transfers across models, so it is not tied to one model's weakness [[harness-gains-transfer-across-models]]; or the removal was judged on easy tasks only: prompt cuts that looked free there took an agent from 60% to 0% on harder ones [[prompt-cuts-reverse-on-hard-tasks]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "scaffolding-expires-with-the-model",
+    "statement": "An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.",
+    "n_techniques": 9,
+    "n_findings": 48,
+    "techniques_sample": [
+     "no-plugin-arm-flags-model-defaults: Flag a rule as a model default with a no-instructions arm",
+     "model-change-triggers-harness-diet: A model change prompts a review of scaffolding for deletion",
+     "prompt-compiled-from-model-profile: Compile prompt settings from a probed model profile by threshold rules",
+     "compensates-for-line-per-guard: Write the failure each guard compensates for beside it"
+    ],
+    "against_or_mixed": [
+     "controlled-study-rejected-gap-shrinks: A controlled study rejected the shrinking scaffold gap",
+     "prompt-cuts-reverse-on-hard-tasks: Prompt cuts that looked free on easy tasks broke hard ones",
+     "harness-gains-transfer-across-models: Harness improvements found with one model carried over to others"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "improving-the-harness/8",
+  "question": "How to train when the weights change",
+  "body": "**Default:** Mix trajectories from many datasets, not only the in-domain one [[mix-agent-training-data]]. Credit each call with a step-level signal, such as call against skip from one state, not the episode's success [[credit-calls-not-episodes]]. When the reward also penalizes cost, such as turns taken, compare a sample's cost only with group samples that reached the same reward [[cost-penalty-within-reward-tier]]. When a model judge's per-criterion verdicts are the reward, give at least three grades [[graded-verdicts-when-judge-is-reward]].\n**Why:** Fine-tuning a smaller model on stronger models' agent trajectories, even a few hundred, can raise its solve rate [[finetune-on-agent-trajectories]]. An episode reward cannot tell a helpful call from one the run survived [[credit-calls-not-episodes]]; pass/fail verdicts cannot show a policy stretching scores from the cutoff [[graded-verdicts-when-judge-is-reward]].\n**Changes when:** The scaffold differs: gains are reported per scaffold and may differ on others [[finetune-on-agent-trajectories]]. One binary criterion reopens the graded-verdict gap [[graded-verdicts-when-judge-is-reward]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "cost-penalty-within-reward-tier",
+    "statement": "When a training reward also penalizes cost, such as turns taken, compare a sample's cost only with samples in its group that reached the same reward, so the penalty ranks equally successful samples against each other.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "same-tier-turn-penalty: Halve the reward of a winner that took many more turns than its peers",
+     "efficiency-advantage-on-edit-turns: Credit compute savings only to the context-edit turns"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "credit-calls-not-episodes",
+    "statement": "An episode's success reward cannot tell a call that helped from one the run survived, so it cannot teach when to call a skill. Credit each call with a step-level signal, such as call against skip from one state.",
+    "n_techniques": 1,
+    "n_findings": 2,
+    "techniques_sample": [
+     "invoke-skip-branch-pairs: Compare call and skip from a shared replayed prefix"
+    ],
+    "against_or_mixed": [
+     "weekly-credit-taught-inaction: A per-week credit valued against a long horizon taught the policy to act less"
+    ]
+   },
+   {
+    "slug": "finetune-on-agent-trajectories",
+    "statement": "Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models can raise its solve rate by many points. Gains are reported per scaffold and may differ on others.",
+    "n_techniques": 4,
+    "n_findings": 9,
+    "techniques_sample": [
+     "two-rollout-patch-recall: Soft-verify a task by line recall between two independent rollouts",
+     "vague-bug-prompt-from-call-graph: Make repo-local tasks from a call graph and a vague bug prompt",
+     "sft-trajectory-filters: Filter fine-tuning trajectories by ending, judged fix and shape",
+     "tag-trajectories-with-resolved-flag: Tag each training trajectory with its harness-graded outcome"
+    ],
+    "against_or_mixed": [
+     "filtered-training-tasks-raised-resolve: Training on tasks filtered for clear issues and adequate tests raised resolve rate"
+    ]
+   },
+   {
+    "slug": "graded-verdicts-when-judge-is-reward",
+    "statement": "When a model judge's per-criterion verdicts are an optimization reward, pass/fail verdicts cannot show a policy stretching its scores away from the cutoff; at least three grades can. One binary criterion reopens the gap.",
+    "n_techniques": 1,
+    "n_findings": 2,
+    "techniques_sample": [
+     "three-grades-with-margin-monitor: Keep three grades and treat any shift in grade margins as a trigger"
+    ],
+    "against_or_mixed": [
+     "no-natural-blind-attack-found: Ordinary training found no attack in the binary blind spot"
+    ]
+   },
+   {
+    "slug": "mix-agent-training-data",
+    "statement": "When fine-tuning a model for agent work, mix trajectories from many datasets rather than only the in-domain one. One shared trajectory format makes mixing cost one converter per dataset plus one per harness.",
+    "n_techniques": 6,
+    "n_findings": 5,
+    "techniques_sample": [
+     "synthesize-missing-step-thoughts: Fill missing thoughts on tool-call steps with a model",
+     "render-missing-apis-as-code-calls: Render tools the target agent lacks as calls in its code tool",
+     "blank-old-axtrees-to-fit-training-limit: Blank earlier page trees to fit long web trajectories",
+     "condenser-sft-by-replaying-trigger: Make condenser training data by replaying the condenser trigger"
+    ],
+    "against_or_mixed": [
+     "trajectory-format-churned: A shared trajectory format was replaced within months",
+     "combined-env-datasets-mostly-gained: Combining two training environment datasets gave small, mixed changes"
+    ]
+   }
+  ]
+ }
+]

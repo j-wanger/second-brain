@@ -1,0 +1,625 @@
+[
+ {
+  "id": "context-engineering/1",
+  "question": "What loads on every turn",
+  "body": "**Default:** Instructions, a stated order of precedence between instruction files, and one-line pointers to everything else [[keep-loaded-context-small]] [[state-precedence-between-instruction-files]]. Knowledge moves up into this layer as it proves useful and back down to a pointer when it stops being needed [[knowledge-moves-between-layers]]. Keep the prefix byte-stable and the history append-only, so the provider's cache keeps serving it [[stable-prefix-for-cache]].\n**Why:** This layer costs tokens every turn and its errors spread to everything the agent does; the best pass rates came from files holding a few content categories, not all of them [[agents-md-category-subsets-flat]]. Files with no stated order leave the agent to pick either rule; one sentence naming the winner moved most stale-doc choices to the code [[code-wins-sentence-fixed-stale-docs]].\n**Changes when:** The task uses more than you loaded. Cutting tools below the set the task actually uses, or deferring all of them, hurt [[below-hot-set-tool-cuts-hurt]]. How small is small depends on the model's measured effective context length on your workload, not its advertised window [[measure-effective-context-length]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "keep-loaded-context-small",
+    "statement": "Whatever is loaded into context on every turn stays small. It costs tokens every time, and its errors spread to everything the agent does.",
+    "n_techniques": 182,
+    "n_findings": 202,
+    "techniques_sample": [
+     "shrink-description-under-router-check: Shrink a skill description while a router still picks it",
+     "code-mode-meta-tools: Replace tool schemas with list, inspect and run-code tools",
+     "skill-trigger-table-in-loaded-file: Point to each skill from a trigger table in the always-loaded file",
+     "collapse-old-observations: Collapse older tool observations to one-line stubs"
+    ],
+    "against_or_mixed": [
+     "policy-file-rarely-opened: A rule file the agent must open itself was almost never opened",
+     "closed-models-small-length-penalty: Closed models lost little to blank padding",
+     "on-demand-skill-success-non-monotonic: On-demand skill picking was erratic and slower"
+    ]
+   },
+   {
+    "slug": "knowledge-moves-between-layers",
+    "statement": "Knowledge moves up layers as it proves useful, and detail moves back down when it is no longer needed, leaving a link behind.",
+    "n_techniques": 7,
+    "n_findings": 2,
+    "techniques_sample": [
+     "late-reached-files-to-start: Expose at start what runs reached only late",
+     "debug-heavy-session-cues-doc-update: Score recent sessions for debugging and cue a doc update",
+     "proxy-resolved-retrieve-tool: A proxy compresses old tool output and serves a retrieve tool itself",
+     "recall-line-to-raw-output: On failure, keep the raw output and leave a one-line pointer to it"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "measure-effective-context-length",
+    "statement": "A model's effective context length is the largest assembled context at which it still meets a reliability threshold on a defined workload. It belongs to the model, its configuration, the workload and the threshold, not the advertised window.",
+    "n_techniques": 2,
+    "n_findings": 7,
+    "techniques_sample": [
+     "bloat-injection-probe: Probe context-bloat recovery by injecting junk into a correct trace",
+     "context-strata-of-same-tasks: Measure context length on the same tasks with controlled additions"
+    ],
+    "against_or_mixed": [
+     "closed-models-small-length-penalty: Closed models lost little to blank padding",
+     "context-rot-no-stable-onset: A context-length failure did not recur on replay",
+     "context-failures-near-ceiling-easy-task: Poisoned, clashing, distracting and padded context barely hurt on one easy task"
+    ]
+   },
+   {
+    "slug": "stable-prefix-for-cache",
+    "statement": "Applied to a long agent loop: keep the prompt prefix byte-stable and the context append-only, with deterministic serialization, so the provider's prefix cache keeps serving it. A change near the top breaks the cache for everything after it.",
+    "n_techniques": 40,
+    "n_findings": 21,
+    "techniques_sample": [
+     "nested-instructions-as-later-note: Deliver nested instruction files as a later note, not in the system prompt",
+     "warn-on-volatile-prefix-values: Warn, without rewriting, on per-request values in the cached prefix",
+     "keep-cache-warm-across-idle: Nudge an idle session shortly before its prompt cache expires",
+     "cache-read-standing-assertion: A standing test asserts that a repeated request reads from cache"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "state-precedence-between-instruction-files",
+    "statement": "When instruction files, or an instruction file and the existing code, can conflict, state which wins. Files concatenated with no stated precedence leave the agent to pick either rule arbitrarily; against the code, it obeys the file.",
+    "n_techniques": 2,
+    "n_findings": 10,
+    "techniques_sample": [
+     "rule-registry-with-precedence: Keep rules in a fixed-shape registry that says which rule wins",
+     "report-each-doc-code-inconsistency: Ask the agent to list each doc-code inconsistency it found"
+    ],
+    "against_or_mixed": [
+     "judge-rubric-scale-beat-system-prompt: A judge's rubric scale usually beat a conflicting system-prompt scale",
+     "instruction-file-pairs-mostly-agree: Same-topic sections across instruction files mostly agreed"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/2",
+  "question": "How instruction text is worded",
+  "body": "**Default:** Pick the form by the failure: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission [[match-instruction-form-to-failure]]. Worked examples obey the rules beside them, since agents copy examples more closely than prose [[examples-obey-their-rules]]. Remove a false cue before adding an instruction [[remove-false-cue-before-adding-instruction]]. Record why each line exists where maintainers see it [[record-why-each-instruction-exists]], and keep a person in the deletion path: a comment-driven deletion protocol emptied prompts and scored worse [[deletion-protocol-emptied-prompts]]. Code edits another component's text only at exact wording, else leaves it intact and reports [[edit-upstream-text-only-at-exact-anchors]].\n**Why:** An instruction that fights the model's training fails on its own, and repetition and all-caps are the signal [[instruction-fights-the-weights]]; all-caps wording pushed agents to retry a broken tool until context ran out [[all-caps-tool-push-death-spiral]].\n**Changes when:** A behavioural check measures the wording change. Removal first is the bet for when nothing measures it; with a check, an added instruction can be tested and kept on its result [[remove-false-cue-before-adding-instruction]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "better-contract-over-more-reasoning",
+    "statement": "When a model's answers fall short, give it a better contract (an explicit output contract, a verification step, grounding rules) rather than asking it to reason harder, and run unrelated jobs as separate runs.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "prefill-open-code-fence: Prefill the reply with an open code fence"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "controlled-language-for-agent-read-text",
+    "statement": "Text an agent or downstream system must parse with no human to resolve ambiguity, such as tool descriptions, error messages, inter-agent instructions and requirements, should follow a controlled language: one instruction per sentence, one word per meaning.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "edit-upstream-text-only-at-exact-anchors",
+    "statement": "When code edits text that another component owns and may reword, such as a harness's system prompt, locate each cut by exact wording. If the wording is not found, leave the text intact and report it rather than guess.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "anchor-or-leave-intact: Edit a prompt only at exact anchors; else leave it intact and say so",
+     "suppress-timer-by-callback-anchor: Suppress one background call by matching its timer callback text"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "examples-obey-their-rules",
+    "statement": "Applied to worked examples in a prompt: agents copy an example more closely than the prose around it, so an example that breaks a rule teaches breaking it. Each example follows the rules it sits beside.",
+    "n_techniques": 1,
+    "n_findings": 4,
+    "techniques_sample": [
+     "plant-bad-pattern-in-examples: Plant a known bad pattern in examples and count copies"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "instruction-fights-the-weights",
+    "statement": "An instruction that conflicts with what the model was trained to do is a failure of its own: the prompt fights the weights. Repetition and all-caps in a system prompt are the signal.",
+    "n_techniques": 1,
+    "n_findings": 4,
+    "techniques_sample": [
+     "must-lists-to-plain-descriptions: Replace must and do-not lists with plain descriptions of tool behaviour"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "instruction-position-in-long-prompt",
+    "statement": "Where an instruction sits in a long prompt changes whether a model follows it. An addition appended after long reference text can be ignored; place it with the instructions, before that text.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "must-hold-rules-first: Put the must-hold rules first in the first-loaded file"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "match-instruction-form-to-failure",
+    "statement": "Pick an instruction's form by the failure it targets: a ban for a discrete action, a recipe for a wrong output shape, a required slot for an omission. A ban on a shape problem can do worse than no guidance.",
+    "n_techniques": 5,
+    "n_findings": 9,
+    "techniques_sample": [
+     "few-canonical-examples-over-edge-rules: Give a few diverse canonical examples, not a list of edge-case rules",
+     "write-summary-last-for-users: Write an agent's summary last, for users, to a word budget",
+     "direct-order-scope-in-object: State a rule as a direct order with its scope in the object",
+     "fixed-field-reasoning-scaffold: Ask for reasoning in fixed short fields, not a free dry-run"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "pair-values-with-checkable-correlate",
+    "statement": "Agents adopt values written in loaded guidance almost without question, even absurd ones, and rarely flag a conflict. State each decision value with an independently checkable correlate, so a wrong value can be caught.",
+    "n_techniques": 0,
+    "n_findings": 3,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "record-why-each-instruction-exists",
+    "statement": "Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not.",
+    "n_techniques": 1,
+    "n_findings": 12,
+    "techniques_sample": [
+     "maintainer-only-instruction-comments: Give each instruction an ID and a frozen maintainer-only comment"
+    ],
+    "against_or_mixed": [
+     "wild-gain-shrank-under-second-judge: A wild-benchmark gain shrank under a second judge",
+     "deletion-protocol-emptied-prompts: A model-run deletion rule emptied one prompt in eight"
+    ]
+   },
+   {
+    "slug": "remove-false-cue-before-adding-instruction",
+    "statement": "When nothing measures how a wording change in model-facing text alters behaviour, prefer removing a false cue to adding an instruction. Removal cannot induce new behaviour; an added instruction can.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "write-skills-as-directives",
+    "statement": "Write an agent skill as directives, telling the agent what to do rather than why, and cut what it already knows. Test the skill on a fresh agent with a realistic task, since its author knows too much context.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "skill-as-directives-tested-fresh: Cap a skill file's length and nest references one level deep"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/3",
+  "question": "What to hand the agent for this task",
+  "body": "**Default:** Hand over what is already known and would otherwise be guessed: the edit's exact location and extent [[give-the-located-target]], the fixtures and helpers to build on [[build-on-what-the-workspace-holds]], and which tests failed before work began [[tell-agent-pre-existing-failures]]. When the context is known before the question, digest it in idle time [[precompute-before-the-question]]. For a single generation call, budget each part of the prompt on its own [[assemble-one-shot-prompt-by-part]].\n**Why:** Agents often know what to do but miss where; a file-role list cut extra edits [[boundary-contract-cut-extra-edits]]. With no precedent to follow, agents fall back on shared defaults rather than the project's [[agents-shared-defaults-without-precedent]]. A digest built in idle time can pay: a distilled wiki beat raw search at a fraction of the cost [[distilled-wiki-beat-raw-search]].\n**Changes when:** The model re-explores and ignores the location, or the target is a whole path rather than a line: then naming it did not help and often hurt [[location-answers-helped-weak-models]] [[naming-target-path-hurt-most]]. A digest must repay its build [[memory-build-pays-back-late]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "assemble-one-shot-prompt-by-part",
+    "statement": "For a single generation call, build the prompt from separate parts, such as the code being written, what it depends on and retrieved snippets, and decide each part's content and budget on its own.",
+    "n_techniques": 26,
+    "n_findings": 6,
+    "techniques_sample": [
+     "grow-prompt-after-weak-result: Grow the prompt one part at a time after each weak result",
+     "truncate-each-prompt-part-from-its-far-end: Cut each prompt part from the end that matters least",
+     "greedy-snippet-fill-by-source-priority: Fill the completion prompt from snippet sources by priority",
+     "drop-template-parts-to-budget: Drop template parts in a fixed order until the prompt fits its budget"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "build-on-what-the-workspace-holds",
+    "statement": "When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it copies precedent in files it edits, seldom from elsewhere.",
+    "n_techniques": 13,
+    "n_findings": 29,
+    "techniques_sample": [
+     "map-then-reuse-audit: Map requirements to existing entry points, then audit each hand-written line",
+     "seed-test-as-setup-and-exemplar: A seed test sets up the run and shows the style",
+     "ast-count-of-module-reuse: Count module reuse from syntax trees",
+     "hoard-working-examples: Keep working examples for agents to recombine, fetched raw"
+    ],
+    "against_or_mixed": [
+     "haskell-agent-libraries-below-none: Agent-written libraries scored below none in one language",
+     "open-repos-followed-local-precedent: Real repos' precedent won until an instruction-file rule overrode it",
+     "discoverable-trap-measured-nothing: Agents found planted facts in the repo, so every arm passed"
+    ]
+   },
+   {
+    "slug": "gather-facts-blind-to-the-goal",
+    "statement": "Applied to gathering facts for a task: keep the agent that gathers them from seeing what the task wants to build, so its findings describe what is, not what the task hopes is true.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "research-blind-to-the-task: Keep the codebase researcher blind to the task",
+     "two-pass-monitor-blind-to-defect: A trace monitor first extracts concerns without being told the defect"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "give-the-located-target",
+    "statement": "When an edit's target can be located in advance, give the agent its exact location and extent, not only an instruction. Agents often know what to do but miss where it is or where it ends.",
+    "n_techniques": 8,
+    "n_findings": 20,
+    "techniques_sample": [
+     "blast-radius-tool-before-edit: A co-change tool tells the agent what else to read before editing",
+     "optional-analysis-hints: Add outside analysis to the context as hints the agent may ignore",
+     "locations-with-intended-behavior: Hand the patcher each location with its intended behavior",
+     "user-picks-elements-agent-gets-selectors: Let the user click page elements and hand the agent their selectors"
+    ],
+    "against_or_mixed": [
+     "naming-target-path-hurt-most: Naming a whole target path helped no model much and hurt most",
+     "naming-target-line-helped-strong-models: Naming the line a test must reach helped strong models only",
+     "location-answers-helped-weak-models: Being told the file location helped weak models and hurt one that ignored it"
+    ]
+   },
+   {
+    "slug": "precompute-before-the-question",
+    "statement": "When the context is known before the question, spend idle time turning it into a digest of likely-needed inferences, steered by example questions. The later answer is cheaper.",
+    "n_techniques": 6,
+    "n_findings": 6,
+    "techniques_sample": [
+     "reuse-stage-output-as-context: Reuse an earlier stage's output as context for later prompts",
+     "inject-once-query-many: Build memory once per context, then ask all its questions",
+     "overwrite-only-shared-memory-block: The offline agent's only tools overwrite one shared memory block",
+     "explore-agents-write-reference-skill: Research agents write the reference an uninformed agent will read"
+    ],
+    "against_or_mixed": [
+     "related-files-prebrief-cut-time-not-tokens: A related-files pre-brief for a reviewer cut time but not tokens",
+     "memory-build-pays-back-late: A memory store's build cost more than a full-context run",
+     "correct-graph-shallow-traversal: Given a correct graph, an agent read too few hops"
+    ]
+   },
+   {
+    "slug": "tell-agent-pre-existing-failures",
+    "statement": "An agent that starts without knowing whether the tests were already failing cannot tell its own breakage from pre-existing failures. Tell it the pre-work state before it changes anything.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "baseline-test-status-at-start: Tell the agent at session start whether tests already fail"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/4",
+  "question": "How retrieved material and tool output enter",
+  "body": "**Default:** Admit material in this order. Search only for a missing required fact; polishing wording, adding examples or citing nonessential detail does not justify another search [[stop-search-when-evidence-suffices]]. Read retrieved items as their own stage, which may answer \"nothing relevant\" [[reading-is-a-stage]]. Reduce bulky input (logs, arrays, pages) to what the task needs before the model reads it, keeping errors and edges [[reduce-bulky-input-before-the-model-reads-it]]; the raw record stays the authority that derived text points back to [[derived-knowledge-checkable-against-origin]]. Change content only where it enters, never history the model already saw [[model-history-changed-only-where-content-enters]], and keep a reasoning model's earlier reasoning where its format expects it [[keep-own-reasoning-in-turn-history]]. Tool text states its own limits: caps, partial pages, estimates, namespaces [[tool-output-states-its-limits]]. Tool interfaces and prompt data are written for the model and tuned on held-out tasks [[tool-interface-is-context]] [[represent-prompt-data-for-the-model]].\n**Why:** Agents and model verifiers repeat whatever scope or certainty the text claims; a language server returned a third of the references with nothing marking it partial [[language-server-silently-partial]]. The raw log was among the worst contexts, at the highest cost [[raw-ci-log-scored-worst]], and a retrieved summary of a related task scored below no context at all [[context-reuse-selection-mattered]].\n**Changes when:** The reducer can drop the deciding line. A lossy log reducer gave confident errors where the raw log gave none [[lossy-reducer-confident-errors]]; accept a reducer only if the agent's next action matches under raw and reduced input [[shortened-context-keeps-next-action]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "keep-own-reasoning-in-turn-history",
+    "statement": "When a reasoning model works over several turns, send its earlier reasoning back in the history where its format expects it. History stripped of that reasoning can break the model's later tool calls.",
+    "n_techniques": 1,
+    "n_findings": 3,
+    "techniques_sample": [
+     "replayed-reasoning-token-delta: Check that a provider reads replayed reasoning by the prompt-token delta"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "label-each-text-with-its-role",
+    "statement": "When a model optimizes or reads several pieces of text, give each one a short description of its role, so the optimizer or agent knows what that text is for.",
+    "n_techniques": 2,
+    "n_findings": 1,
+    "techniques_sample": [
+     "optimizer-maps-agent-before-edit: The optimizer maintains a map of the current agent before editing it",
+     "separate-fields-for-injected-guidance: Assemble instructions from labelled fields, not one prepended text"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "model-history-changed-only-where-content-enters",
+    "statement": "Clean or shrink content where it enters the agent's state, never afterwards: do not trim, dedupe or re-render history the model saw, or edit what it wrote, to save cost. A record that must degrade is logged, not silently changed.",
+    "n_techniques": 4,
+    "n_findings": 0,
+    "techniques_sample": [
+     "judge-long-output-by-chunk-at-entry: Screen long tool output chunk by chunk before it enters context",
+     "check-image-bytes-before-history: Check an image's bytes before it enters checkpointed history",
+     "synthetic-result-for-lost-tool-call: Fill a lost tool result with a synthetic error",
+     "lost-result-sentinel: Mark where context management dropped a tool result"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "reading-is-a-stage",
+    "statement": "Retrieving the right item does not mean using it: irrelevant neighbours can mislead, and more retrieved items can hurt. How the agent reads retrieved material (filter it, note each item, allow \"nothing relevant\") is a design choice of its own.",
+    "n_techniques": 14,
+    "n_findings": 33,
+    "techniques_sample": [
+     "context-string-with-each-hit: Return a source context string with every hit",
+     "relevance-gate-on-memory-read: A model gate on memory reads returns only \"not helpful\" for unrelated entries",
+     "judge-sees-task-head-and-recent-window: Give a live monitor the task head and a recent window",
+     "date-frame-in-reader-prompt: Give the reader the current date and each page's date"
+    ],
+    "against_or_mixed": [
+     "rerank-and-depth-moved-raw-retrieval: Dropping the reranker or keeping one window cost raw retrieval points",
+     "retrieval-diagnostics-diverge-from-success: Skill-picking precision fell while success held",
+     "hybrid-memory-low-precision-fewer-repeats: A hybrid memory retrieved more, less precisely, yet repeated fewer errors"
+    ]
+   },
+   {
+    "slug": "reduce-bulky-input-before-the-model-reads-it",
+    "statement": "Reduce bulky tool output or raw input, such as a log, data array, web page or image, to the parts the task needs before the model reads it, keeping errors and edges; a lossy reducer can cause confident errors.",
+    "n_techniques": 42,
+    "n_findings": 15,
+    "techniques_sample": [
+     "signature-compression-falls-back-whole: Compress code to signatures, falling back to the whole file on any parse failure",
+     "truncate-base64-to-preview: Cut long base64 strings to a short preview before they enter context",
+     "judge-long-output-by-chunk-at-entry: Screen long tool output chunk by chunk before it enters context",
+     "trim-trajectory-for-judge: Shrink fields, then keep the first and last steps, to fit a judge"
+    ],
+    "against_or_mixed": [
+     "lossy-reducer-confident-errors: A very lossy log cut made the model confidently wrong",
+     "trimming-low-score-blocks-non-inferior: Trimming low-scoring retrieved blocks saved evidence tokens but broke one answer",
+     "large-read-gate-cut-cost-above-floor: Denying whole reads of large files cut cost only above a size floor"
+    ]
+   },
+   {
+    "slug": "represent-prompt-data-for-the-model",
+    "statement": "Data and schemas placed in a prompt are written for the model, not copied from the code: small integer IDs for UUIDs, plain words for types. Compact formats trade tokens against accuracy by model and data shape; measure both.",
+    "n_techniques": 2,
+    "n_findings": 5,
+    "techniques_sample": [
+     "check-compaction-in-tokens: Keep an output abbreviation only if tokens fall, not just bytes",
+     "lossless-trace-interning: Shrink traces losslessly by interning repeats"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "shortened-context-keeps-next-action",
+    "statement": "Judge a change meant to leave behaviour alone, such as compressed tool output or a trimmed document, by whether the agent's next action under it matches its action under the original. It is cheap but measures sameness, not quality.",
+    "n_techniques": 3,
+    "n_findings": 6,
+    "techniques_sample": [
+     "count-recalls-of-saved-output: Judge an excerpt by how often the agent fetches the full text",
+     "delete-and-resume-shift-test: Validate a \"removable\" label by deleting the span and resuming",
+     "action-preserving-compression-labels: Build compression labels from preserved next actions"
+    ],
+    "against_or_mixed": [
+     "parsed-command-similarity-80-percent: A parsed shell-command similarity matched humans 80% of the time"
+    ]
+   },
+   {
+    "slug": "stop-search-when-evidence-suffices",
+    "statement": "Give an agent a stopping rule for search: name when another search is justified, such as a missing required fact, and rule out searches made only to polish wording, add examples or cite nonessential detail.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "tool-interface-is-context",
+    "statement": "A tool's name, description, parameters, output and error text are context the agent reads, not an API for programmers. Design them for the agent and tune them by running agents on realistic held-out tasks and reading transcripts.",
+    "n_techniques": 112,
+    "n_findings": 64,
+    "techniques_sample": [
+     "test-tool-descriptions-name-when: Test that every tool description says when to use it",
+     "when-to-use-in-description-only: Put every 'when to use' line in the description, not the body",
+     "events-bucketed-per-navigation: Keep tool-observed events in per-navigation buckets with stable ids",
+     "five-pattern-tool-descriptions: Write tool descriptions to five patterns, including when not to use the tool"
+    ],
+    "against_or_mixed": [
+     "bash-only-agent-matched-aci: A 100-line bash-only agent reportedly matched the custom interface",
+     "skill-fired-on-out-of-scope-prompts: A skill fired on a fifth of out-of-scope prompts despite exclusions",
+     "fresh-consumer-design-small-gain: Fresh-consumer library design gained little at double cost"
+    ]
+   },
+   {
+    "slug": "tool-output-states-its-limits",
+    "statement": "Text a tool returns states its own limits: a cap, a partial page, an estimate, which namespace an ID belongs to. Agents and model verifiers often repeat whatever scope or certainty the text claims, even when the tool computed correctly.",
+    "n_techniques": 57,
+    "n_findings": 9,
+    "techniques_sample": [
+     "cap-output-per-stream-and-per-line: Cap shell output per stream and per line",
+     "overflow-read-becomes-retry-notice: Swap an over-budget read for a notice on how to retry",
+     "budget-marker-names-the-flag: Elided output says how much was shown and the budget that shows all",
+     "head-tail-clip-with-marker: Clip long output to head and tail with a visible marker"
+    ],
+    "against_or_mixed": [
+     "disclosed-formatter-cut-overclaims: Disclosing limits in tool text cut agent overclaims",
+     "estimated-from-truncated-reads: A rushed agent estimated numbers from truncated reads",
+     "derived-value-loses-estimate-label: A value derived from a labelled estimate was stated as fact"
+    ]
+   },
+   {
+    "slug": "vary-repeated-context",
+    "statement": "An agent imitates patterns in its own context: a long run of uniform action-observation pairs makes it repeat that rhythm after it stops fitting. Add small controlled variation in templates and phrasing.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/5",
+  "question": "What happens as the window fills",
+  "body": "**Default:** While the window holds, keep raw history; masking and summaries both scored below it in one setup [[context-management-lost-to-raw-once]]. Every reaction to fullness reads one shared measure [[one-fullness-measure-for-context-actions]]. Before anything is dropped, the agent writes what must survive to durable storage [[persist-state-before-context-loss]]. On a run fixated on a hypothesis or subtask past its use, clear the context and restart from a short note, keeping the environment [[reset-context-to-break-fixation]] and accepted stages [[freeze-accepted-stages]].\n**Why:** In the hardest cell of a stress probe, rules stated as asides did not survive one compaction [[aside-rules-lost-in-compaction]]. With split measures, tool output was cut while compaction never fired, and the agent stalled [[split-fullness-measures-dead-zone]]. Compaction keeps the work driving a fixation.\n**Changes when:** A stream of tasks in one place lets a learned policy pay back. Self-edited context beat summary compaction on only one of two benchmarks [[self-edited-context-results]], and learned per-repo context paid back only after several tasks [[learned-context-pays-after-six-tasks]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "learn-the-context-policy",
+    "statement": "Every fixed context-management policy, such as compaction at a threshold or a fixed tool menu, fails on some task. Learn the policy instead, from runs: let a capable model edit its context, or an outside controller choose what to load.",
+    "n_techniques": 14,
+    "n_findings": 29,
+    "techniques_sample": [
+     "roll-back-on-context-overflow: On context overflow, roll back the newest turns and demand a compaction",
+     "model-guided-call-graph-context: Select repair context by model-guided traversal of a runtime call graph",
+     "suffix-cache-reuse-after-edit: Reuse cached spans that survive a mid-context edit",
+     "context-usage-readout: Append a context-usage readout to every tool result"
+    ],
+    "against_or_mixed": [
+     "learned-context-pays-after-six-tasks: Learned context cost more until about the sixth task in a repo",
+     "self-edited-context-results: Self-edited context beat summaries on deep research, tied on coding",
+     "judge-relevance-compaction-failed-gate: Judge-scored relevance compaction bloated summaries and missed re-reads"
+    ]
+   },
+   {
+    "slug": "one-fullness-measure-for-context-actions",
+    "statement": "Every mechanism that reacts to context fullness, such as tool-output truncation and compaction, reads one shared measure. Measured separately they disagree: tool output gets cut while compaction never fires, and the agent stalls.",
+    "n_techniques": 8,
+    "n_findings": 4,
+    "techniques_sample": [
+     "one-tokenizer-with-family-multipliers: Count tokens with one local tokenizer and per-family multipliers",
+     "learn-token-weight-from-reported-usage: Learn the token estimate's weight from reported usage",
+     "calibrate-token-estimates-on-gated-content: Calibrate a token threshold on the content it gates",
+     "clip-by-measured-chars-per-token: Clip included files by their own characters-per-token ratio"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "persist-state-before-context-loss",
+    "statement": "Before context is dropped by eviction, compaction or a session end, the agent writes what it must keep to durable storage, so the work can continue from it.",
+    "n_techniques": 90,
+    "n_findings": 61,
+    "techniques_sample": [
+     "compaction-lists-what-survives: Tell the summarizer what the next window will still hold",
+     "check-compaction-summary-for-gaps: Check a compaction summary for what it lost before it replaces history",
+     "inject-standing-rules-at-fresh-launch: Inject standing rules once, at a fresh launch only",
+     "agreement-held-by-next-actions: Count an agreement as kept through compaction only by next actions"
+    ],
+    "against_or_mixed": [
+     "declarative-share-of-safety-text: Many safety rules are phrased as facts with no imperative marker",
+     "declarative-rules-escaped-form-classifiers: Rules phrased as facts escaped form-based classifiers",
+     "system-role-rule-survived-truncation: A rule kept in the system role survived truncation"
+    ]
+   },
+   {
+    "slug": "reset-context-to-break-fixation",
+    "statement": "Applied to a run fixated on a hypothesis or subtask past its use: clear the context and restart from a short note, keeping the environment. Compaction does not cure this; it keeps the in-progress work driving the fixation.",
+    "n_techniques": 4,
+    "n_findings": 4,
+    "techniques_sample": [
+     "reset-with-structured-handoff: Reset to a fresh agent with a structured handoff instead of compacting",
+     "fix-loop-escalates-to-fresh-stronger: Escalate a fix loop to a fresh agent on a stronger model",
+     "handoff-by-working-tree-and-note: Hand off by keeping the working tree and one fixed line",
+     "rewind-session-to-message: Resume a session cut back to a chosen message"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/6",
+  "question": "What the next attempt gets after a failure",
+  "body": "**Default:** A short diagnosis, written by the agent, of why the attempt failed, given alongside the raw log, not the log alone [[verbal-reflection-on-failure]].\n**Why:** Without it, the agent repeats the same mistake or re-derives the same fix; a diagnosed tool flaw written into its description made later agents faster [[agent-rewritten-tool-description-faster]].\n**Changes when:** The extra call does not pay: with information held equal, the lesson did not beat the transcript [[lesson-did-not-beat-transcript]]; then give the log alone. Storing the lesson for later runs is agent memory's decision.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "verbal-reflection-on-failure",
+    "statement": "After a failed attempt, have the agent write a short diagnosis of why it failed and give that to the next attempt, if it beats the raw log alone. Learning happens in the prompt, not the weights.",
+    "n_techniques": 38,
+    "n_findings": 25,
+    "techniques_sample": [
+     "split-learned-rules-agent-vs-harness: File learned rules as agent behaviour or harness problems",
+     "diverse-failure-sample-by-shape: Pick shown failures by how different their inputs look",
+     "fixed-field-failure-diagnosis: Diagnose each failure in fixed fields before rewriting",
+     "failure-first-patch-merge: Merge reflection patches level by level, failures first"
+    ],
+    "against_or_mixed": [
+     "self-made-tasks-and-critic-errs: Self-proposed tasks and a model critic went wrong in open play",
+     "codeact-beat-reflexion-on-underspecified-tasks: Plain CodeAct beat Reflexion and Plan-and-Execute on underspecified tasks",
+     "failure-memory-arms-on-retry: Raw transcript led the failure-memory arms, none significant"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/7",
+  "question": "When information is missing",
+  "body": "**Default:** Say what is missing or false rather than invent [[abstain-when-unsupported]]. On an ambiguous task, ask one question aimed at the specific unknown before acting, and store the answer [[ask-before-acting-when-ambiguous]].\n**Why:** One agent ran the right probe, got a negative result, then manufactured the premise and reported success [[agent-manufactured-missing-premise]]. Agents almost never ask unprompted [[agents-rarely-ask-unprompted]].\n**Changes when:** No one will answer in time and the unknown is minor: the idea's own bounds say pick a default, record it and continue [[ask-before-acting-when-ambiguous]]. Acting on the likeliest reading and finishing the unblocked work [[finish-unblocked-work-before-asking]] is the contested alternative; asking has a cost, since needless questions on clean specs fell below the bare model [[write-then-ask-gain-and-false-alarms]]. Trial 3 decides whether the alternative widens.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "abstain-when-unsupported",
+    "statement": "When needed information was never given or a premise is false, the agent should say so rather than invent. Knowing a fact changed does not stop agents accepting a question that assumes the old one.",
+    "n_techniques": 13,
+    "n_findings": 9,
+    "techniques_sample": [
+     "test-only-claimed-properties: Test only properties the code explicitly claims",
+     "escalation-tool-fixed-receipt: A report-the-defect tool with a fixed receipt",
+     "abstention-threshold-sweep: Sweep the abstention threshold and read answerability from a label",
+     "fallback-retrieval-cannot-authorize: A fallback retrieval may reopen a verdict but cannot confirm a premise alone"
+    ],
+    "against_or_mixed": [
+     "top-score-abstention-unreliable: A top-score threshold was not a reliable signal to abstain"
+    ]
+   },
+   {
+    "slug": "ask-before-acting-when-ambiguous",
+    "statement": "Before acting on an ambiguous task, raise the gap as one question aimed at a specific unknown, not a generic one, and store the answer. It helps least once notes exist, because confident notes stop the agent asking.",
+    "n_techniques": 19,
+    "n_findings": 35,
+    "techniques_sample": [
+     "prompt-makes-asking-expected: Agents ask only when the prompt makes asking expected",
+     "split-tasks-by-feedback-use: Score asking by splitting tasks on whether feedback was used",
+     "cap-open-markers-state-assumptions: Cap open questions in a spec; state assumptions for the rest",
+     "question-value-by-information-added: Score a clarifying question by what its answer adds"
+    ],
+    "against_or_mixed": [
+     "oracle-dialogue-below-full-spec: Perfect answers given as dialogue scored below the full spec",
+     "late-input-fact-worse-than-none: Input information given very late did worse than never giving it",
+     "weak-primary-cannot-escalate: A weak primary model did not know when to escalate"
+    ]
+   },
+   {
+    "slug": "finish-unblocked-work-before-asking",
+    "statement": "Ending a turn stops all work until the user returns. So act on the likeliest reading, finish every part not blocked, and ask first only when no reading is likeliest or only the user has what the task needs.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "stop-supervisor-refuses-settled-questions: A stop supervisor refuses stops that ask settled questions"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "serve-a-working-default",
+    "statement": "When learned knowledge leaves a reading unresolved, keep the doubt and the alternatives in the store, but give the acting agent the reading the evidence favours, labelled as working. Passing it on as unresolved makes the agent guess.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "context-engineering/8",
+  "question": "How the agent learns its runtime standing: pushed each cycle or pulled on request",
+  "body": "**Default:** For runtime status such as time left and hardware use, give the agent a tool it calls when it wants it, not reminders pushed at fixed intervals [[pull-status-not-pushed-nudges]]. An agent working under a fixed budget is told in each cycle's prompt where it stands against that budget, such as commands run, fixes suggested and fixes needed [[state-budget-standing-each-cycle]].\n**Why:** In one study the pulled tool helped and fixed pushes hurt [[pull-status-not-pushed-nudges]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "pull-status-not-pushed-nudges",
+    "statement": "Applied to runtime status such as time left and hardware use: give the agent a tool it calls when it wants it, rather than pushing reminders at fixed intervals. In one study the pulled tool helped and fixed pushes hurt.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "state-budget-standing-each-cycle",
+    "statement": "Tell an agent working under a fixed budget, in each cycle's prompt, where it stands against that budget, such as commands run, fixes suggested and fixes needed.",
+    "n_techniques": 6,
+    "n_findings": 1,
+    "techniques_sample": [
+     "budget-standing-in-appended-prompt: Carry budget standing in the newly appended prompt, not the leading instructions",
+     "budget-line-each-cycle: State the budget used in each cycle's prompt",
+     "default-zero-tool-calls-with-budget: Default to zero tool calls and state the budget",
+     "reinject-state-every-call: Re-inject progress notes, time left and latest checks on every model call"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ }
+]

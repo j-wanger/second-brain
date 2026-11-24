@@ -1,0 +1,909 @@
+[
+ {
+  "id": "map/1",
+  "question": "Which work mode to choose: delegate the task or assist",
+  "body": "**Default:** Ask in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist [[choose-the-work-mode]].\n**Why:** One idea, but it names a decision no existing one covers: harness-engineering/1 chooses code or a model per step, not whether to delegate the task at all [[choose-the-work-mode]].\n**Changes when:** Not stated by these ideas; the idea holds the rule however capable the agent [[choose-the-work-mode]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "choose-the-work-mode",
+    "statement": "Choose a work mode by asking in order: is the premise right, can code do it, can the result be checked at its cost level, does it recur? Delegate only work so checkable, however capable the agent; otherwise assist.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "map/2",
+  "question": "Which controls an action gets, by the cost of being wrong",
+  "body": "**Default:** Control each agent action by its cost level [[controls-follow-cost-level]]. Irreversible actions, classed so by a rule outside the agent, need consent naming the step and a guard out of the agent's reach [[controls-follow-cost-level]]. Compounding actions get an independent, re-measured check [[controls-follow-cost-level]]. Reversible actions run on a default with a measured outcome [[controls-follow-cost-level]].\n**Why:** One idea plainly names this decision and no existing one covers it: agent-boundaries/4 gates single actions, but none classes every action by cost level and assigns its control [[controls-follow-cost-level]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "controls-follow-cost-level",
+    "statement": "Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.",
+    "n_techniques": 2,
+    "n_findings": 2,
+    "techniques_sample": [
+     "independence-classes-by-risk: Verification independence graded I0 to I4 per risk level",
+     "deterministic-risk-floor: Deterministic triggers set a risk floor a score may only raise"
+    ],
+    "against_or_mixed": [
+     "approval-prompts-mostly-approved: Users approve 93% of permission prompts"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verification/1",
+  "question": "What done means",
+  "body": "**Default:** Before work starts, the maker proposes what done means and how it will be checked, and the checker agrees in writing, then grades against that [[agree-done-before-work]]. For a change spread over many sites, write into the task a query that returns nothing once the change is complete [[completeness-query-before-work]]. Check the premise at the same point, against the owner's intent [[review-checks-correctness-not-need]].\n**Why:** Model reviewers check whether code is correct, not whether it should exist, so a wrong premise passes every later review and its tests make it look careful [[review-checks-correctness-not-need]]. In a many-site change, finding every site is the hard part.\n**Changes when:** None tested yet; trial 5 decides [[agree-done-before-work]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "agree-done-before-work",
+    "statement": "Applied to defining done: before work starts, the maker proposes what done means and how it will be checked, and the checker reviews it until both agree in writing. The checker then grades against that agreement.",
+    "n_techniques": 7,
+    "n_findings": 2,
+    "techniques_sample": [
+     "subagent-done-items-with-evidence: Sub-agents get checkable done items and return evidence for each",
+     "static-issues-become-spec-obligations: Turn static-analysis issues into failing obligations in the spec",
+     "dual-executable-specs-before-build: Write architecture and behaviour checks before the build",
+     "requirement-with-scenarios-grammar: Write requirements with trigger-and-outcome scenarios, linted"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "completeness-query-before-work",
+    "statement": "Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts.",
+    "n_techniques": 2,
+    "n_findings": 3,
+    "techniques_sample": [
+     "preview-mass-change-diffs: Preview every computed diff before a mass change touches anything",
+     "coverage-ledger-of-units: Track coverage in a code-validated ledger of stable units"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "review-checks-correctness-not-need",
+    "statement": "Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent.",
+    "n_techniques": 9,
+    "n_findings": 8,
+    "techniques_sample": [
+     "departure-names-simpler-alternative: Each departure from principles names the simpler alternative",
+     "reviewer-gets-owner-verbatim-turns: The reviewer reads the owner's own words",
+     "route-findings-by-remedy-size: Route a finding to the human when its smallest fix grows the system",
+     "existing-tool-precedent-at-plan-time: Ask for readings of the intent and an outside precedent at plan time"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "surface-unstated-cases-before-done",
+    "statement": "Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; asking the builder to list them helped some models, hurt others.",
+    "n_techniques": 12,
+    "n_findings": 10,
+    "techniques_sample": [
+     "paraphrase-first-reviewer: A reviewer paraphrases the document before judging it",
+     "ask-the-most-splitting-test: Ask about the generated test that splits candidates most evenly",
+     "test-unstated-invariants: Test writers skip the task's unstated invariants",
+     "contrastive-spec-repair: Repair a spec by contrasting the chosen program with rejected ones"
+    ],
+    "against_or_mixed": [
+     "ambiguity-raises-output-disagreement: Ambiguity doubled disagreement between a model's own samples"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verification/2",
+  "question": "Who checks, and how many",
+  "body": "**Default:** Not the maker. Whoever judges whether work is right, including whether it is done, did not make it, and is measured by how often it passes wrong work [[independent-verifier]]. Run several checkers built by different methods and combine their findings, rather than only tuning one [[union-of-checkers-catches-more]]; reruns of one model checker can also find what one run misses [[rerun-one-checker-and-merge]].\n**Why:** A pass stops the loop, so a false pass is silent and final. Differently built checkers miss different cases: a union of reviewer configurations found clearly more than the best single one [[complementary-reviewers-union]].\n**Changes when:** Findings are merged with no selector: a second reviewer can add false findings faster than catches [[reviewer-union-lowered-f1]]. Exception: a checker weaker than the maker at the task added nothing; a plan critic helped only when it was the better planner [[plan-critic-helped-only-when-stronger]]. Whether a second model family counts as \"built differently\" is open (see Tensions).",
+  "loose": [
+   "failures-correlate-across-models"
+  ],
+  "ideas": [
+   {
+    "slug": "failures-correlate-across-models",
+    "statement": "Different models tend to fail and pass the same tasks, far more often than their separate success rates predict. An estimate that treats their failures as independent understates how often all of them fail.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "independent-verifier",
+    "statement": "Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early.",
+    "n_techniques": 114,
+    "n_findings": 129,
+    "techniques_sample": [
+     "caused-defects-never-deferred: A change's own verified defects are never deferred",
+     "flaky-list-from-base-commit: Take a change's known-flaky list from its base commit",
+     "second-call-scores-suggestions: Score generated suggestions in a second call and filter on the score",
+     "judge-sees-the-cited-span: Show a judge of a finding the span the finding cites"
+    ],
+    "against_or_mixed": [
+     "same-product-review-not-quieter: AI reviewers were not quieter on their own product's pull requests",
+     "verifier-termination-gain-model-dependent: Letting only the verifier end the run helped one model and not another",
+     "plan-critic-helped-only-when-stronger: A plan critic helped only when it was the better planner"
+    ]
+   },
+   {
+    "slug": "rerun-one-checker-and-merge",
+    "statement": "For a model-based checker, such as a reviewer or security auditor, repeated runs on the same input can find what one run misses, but merging their findings without a selector can also add false alarms.",
+    "n_techniques": 1,
+    "n_findings": 4,
+    "techniques_sample": [
+     "loop-until-k-dry-rounds-dedup-seen: Loop finders until K rounds find nothing new, deduplicating against all seen"
+    ],
+    "against_or_mixed": [
+     "merged-verifier-runs-gained-on-subtle-plants: Merging two verifier runs caught more subtle errors, with no false alarms",
+     "merging-verifier-runs-added-false-alarms: Merging two verifier runs added false alarms, not catches, at a ceiling"
+    ]
+   },
+   {
+    "slug": "union-of-checkers-catches-more",
+    "statement": "Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.",
+    "n_techniques": 13,
+    "n_findings": 36,
+    "techniques_sample": [
+     "rotated-order-audit-runs-merged: Run a model audit several times in rotated file order, then merge",
+     "call-graph-plus-naming-test-selection: Select tests by a call-graph walk united with the naming convention",
+     "strongest-verdict-wins: Overlapping guards resolve to the strongest verdict",
+     "disagreeing-variant-oracle: Use a disagreeing repaired variant as the test oracle"
+    ],
+    "against_or_mixed": [
+     "merged-finder-passes-doubled-noise: Merging finder passes bought a few bugs for double the noise",
+     "cross-family-verifier-pair-added-0-012: A cross-family verifier pair caught barely more than a same-family pair",
+     "pooled-model-suites-added-little: Pooling three models' test suites added 4.5 points"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verification/3",
+  "question": "What the checker is given",
+  "body": "**Default:** Split by role. A test writer or oracle gets intent and interface, not the implementation: one shaped by the code encodes its bugs, and warning it the code may be buggy does not help [[checker-sees-intent-not-code]]. A reviewer gets the intent, the interface and the knowledge outside the diff that its checks need [[diff-only-review-misses-outside-knowledge]], plus narrow, named checks instead of an open request [[scope-model-reviewer-to-narrow-checks]]. Pick the checker's kind by how correctness is stated: example tests for one expected output per input, property checks over generated inputs for a relation across inputs [[checker-kind-follows-the-spec-form]]. For a model judge, spend the strong model on the criteria [[judge-criteria-over-judge-model]], and swap order and hide authorship, trusting only verdicts that hold [[vary-what-should-not-matter-to-a-judge]].\n**Why:** Tests from a designer who never saw the code were more accurate [[blind-test-designer-more-accurate]]. In this store's runs, named checks raised a verifier's catches on fresh subtle errors [[lens-verifier-gain-replicated-on-fresh-plants]].\n**Changes when:** Documentation is thin: showing the reference code helped only where docstrings were thin [[reference-code-helped-only-thin-docstrings]]. Exception: in another model family the same checks also raised catches, but they raised false alarms more [[other-family-lens-verifier-low-precision]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "batch-judgments-by-shared-evidence",
+    "statement": "When a model judges many criteria, put several in one judging call only if they need the same evidence: that shares the inspection cost, while batching an arbitrary set dilutes attention and lowers accuracy.",
+    "n_techniques": 1,
+    "n_findings": 3,
+    "techniques_sample": [
+     "cluster-plan-repaired-by-code: Code repairs a model's work plan so it cannot change what is judged"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "check-properties-over-the-trace",
+    "statement": "Applied to behaviour that unfolds across an interaction, such as where focus goes after a dialog opens: a check of one snapshot cannot see it. State each property over successive states and check it on the recorded run.",
+    "n_techniques": 3,
+    "n_findings": 2,
+    "techniques_sample": [
+     "fuzz-agent-tui-weighted-actions: Fuzz an agent's terminal UI with weighted random actions",
+     "property-as-trigger-outcome-observations: Write each behaviour property as trigger, expected outcome and needed observations",
+     "per-turn-tool-call-rules: Deterministic per-turn tool-call rules as judges"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "checker-kind-follows-the-spec-form",
+    "statement": "Choose a checker by how correctness can be stated: one expected output per input suits example tests, while a relation that must hold across inputs needs property checks over generated inputs.",
+    "n_techniques": 2,
+    "n_findings": 2,
+    "techniques_sample": [
+     "generator-plus-checker: Test with generated inputs and a checker, not fixed outputs",
+     "check-pass-exercised-property: Ask whether a passing test exercised its property"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "checker-sees-intent-not-code",
+    "statement": "A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help.",
+    "n_techniques": 32,
+    "n_findings": 37,
+    "techniques_sample": [
+     "rewrite-expectations-only-on-flag: Rewrite test expectations in place only under an explicit flag",
+     "claim-only-adversaries: Give some adversaries only the claim, not the advocate's reasoning",
+     "precondition-reraise-filter: Precondition asserts re-raise as a different error",
+     "reject-tests-naming-invented-symbols: Reject a generated test that names symbols the benchmark invented"
+    ],
+    "against_or_mixed": [
+     "function-body-raised-test-pass-rate: Showing the function body raised generated tests' pass rate most",
+     "anti-adaptation-did-not-beat-unrestricted: Hiding observed values from the refiner did not beat unrestricted refinement",
+     "reference-code-helped-only-thin-docstrings: Reference code helped spec writing only where docstrings were thin"
+    ]
+   },
+   {
+    "slug": "diff-only-review-misses-outside-knowledge",
+    "statement": "A reviewer given only a change's diff misses defects whose needed knowledge lies outside it, such as usability or how the feature is meant to work. Give it the intent and interface; adding raw file content can lower review scores.",
+    "n_techniques": 3,
+    "n_findings": 6,
+    "techniques_sample": [
+     "name-relaxed-assumptions: Have the reviewer name the assumptions a change relaxes",
+     "collect-out-of-diff-context-first: Collect a change's callers and peers by code before the reviewer runs",
+     "tester-gets-app-description: Give a testing agent a description of the application under test"
+    ],
+    "against_or_mixed": [
+     "more-review-context-no-extra-noise: More reviewer context did not add noise on a clean change",
+     "diff-only-beat-more-review-context: Diff-only review beat review with file content or full context"
+    ]
+   },
+   {
+    "slug": "judge-criteria-over-judge-model",
+    "statement": "Applied to a model judge: in one study, criteria written by a strong model with the repository in view made judging more accurate and stable, while the judge model mattered little. Spend the strong model on the criteria.",
+    "n_techniques": 5,
+    "n_findings": 11,
+    "techniques_sample": [
+     "spec-claims-scored-by-agent-judge: Score an implementation per atomic spec claim with a tool-using judge",
+     "repo-explored-rubric-judge: An agent that read the repository writes the rubric; a judge applies it to each diff",
+     "rubric-per-question-type: Give a model judge a separate rubric per question type",
+     "golden-spec-from-merged-human-pr: Judge a triage spec against a golden spec from the merged human fix"
+    ],
+    "against_or_mixed": [
+     "feature-judge-model-mattered-on-one-benchmark: The judge model rating task features mattered on one benchmark of four",
+     "judge-model-flipped-one-verdict: Two judge models gave opposite verdicts on one answer",
+     "judge-swap-overturned-memory-verdict: Swapping the judge model overturned a memory-hygiene verdict"
+    ]
+   },
+   {
+    "slug": "scope-model-reviewer-to-narrow-checks",
+    "statement": "Scope a model code reviewer to narrow, named checks rather than an open request to review everything.",
+    "n_techniques": 8,
+    "n_findings": 13,
+    "techniques_sample": [
+     "narrow-roster-to-reporting-reviewers: Narrow later review rounds to reviewers that found something",
+     "split-review-bots-by-focus: Split two review bots by focus over one shared guide",
+     "security-review-asks-for-proof-not-attack: Word a security reviewer's instructions as a defect and its proof, never an attack",
+     "narrow-probes-file-json-gate-derived: Fresh-context review probes file JSON and a script derives the gate"
+    ],
+    "against_or_mixed": [
+     "other-family-lens-verifier-low-precision: An other-family verifier caught more plants and raised more false alarms with named checks than without",
+     "lens-verifier-gain-replicated-on-fresh-plants: Explicit verifier checks still raised catches on fresh plants, with one false alarm per run",
+     "flag-implied-scope-missed-by-probes: Narrow probes missed a command whose blast radius came from a flag"
+    ]
+   },
+   {
+    "slug": "vary-what-should-not-matter-to-a-judge",
+    "statement": "A model judge's verdict can move with things unrelated to correctness, such as option order, a known author, answer length or a standing lean to accept or reject. Swap order, hide or shuffle authorship, and trust only verdicts that hold.",
+    "n_techniques": 6,
+    "n_findings": 4,
+    "techniques_sample": [
+     "shuffle-and-vote-selector: Shuffle candidate order and take the majority pick",
+     "judge-both-orders: Run pairwise judgments in both orders",
+     "split-pairwise-verdict-is-tie-against: A split pairwise verdict is a tie, and ties count against the run under test",
+     "pairwise-win-needs-both-orders: Count a pairwise win only when both orders agree"
+    ],
+    "against_or_mixed": [
+     "answer-length-tracked-lenient-judge-score: Longer answers scored higher under a lenient judge",
+     "self-preference-tracks-quality: On code and math, a judge's self-preference mostly tracks real quality"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verification/4",
+  "question": "What counts as evidence, and what a verdict says",
+  "body": "**Default:** Judge by resulting state first, the commands the agent ran second, its words last [[grade-by-world-evidence]], and trust only records written where the agent cannot reach [[records-out-of-the-agents-reach]]. Where the change runs in the product, spend extra checking on running it on real input [[run-the-change-to-verify]]. A model judge cites quotes or evidence IDs per claim, code confirms each exists and is admissible, and verdicts code can compute come from code [[quote-bound-judgment]]. Hash what was checked before and after and attach the verdict to that hash [[bind-check-to-hash]]. When evidence does not settle a case, the verdict is unclear; an unknown never cancels an earlier fail; a broken setup fails loudly [[grader-surfaces-uncertainty]].\n**Why:** The agent's words are the maker's report: given a forged label beside the evidence, an agent followed the label and never opened the evidence [[agent-followed-forged-label]]. Without the hash, review can approve work that changed under it; in constructed cases, exact-byte hashes stopped faults that step checks missed [[input-controls-stopped-faults]].\n**Changes when:** A check must approximate: anything that skips or waives work over-approximates, while a label that only informs may under-approximate [[approximate-toward-the-cheap-error]]; a test selector skips tests only where replayed history shows rare misses against the full suite and a net saving, with the full suite still running behind it [[validate-test-selection-against-full-suite]]. Exception: evidence is not automatically clean; one unrelated execution error made a reviewer reject most correct patches [[unrelated-error-flipped-reviewer]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "approximate-toward-the-cheap-error",
+    "statement": "When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.",
+    "n_techniques": 24,
+    "n_findings": 2,
+    "techniques_sample": [
+     "compact-only-proven-success: Compact only output from a proven zero exit",
+     "risk-tiered-supervisor-actions: Tier a supervisor's actions by risk",
+     "advisory-hook-never-blocks: An advisory context hook never blocks and exits quietly on error",
+     "breaker-scoped-by-failure-cause: Scope a circuit breaker by the cause of failure"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "bind-check-to-hash",
+    "statement": "Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.",
+    "n_techniques": 57,
+    "n_findings": 11,
+    "techniques_sample": [
+     "index-tree-unchanged-check: Check a child left the git index untouched by comparing tree ids",
+     "cache-clean-verdict-by-input-hash: Cache a clean verdict keyed on a hash of all its inputs",
+     "three-check-tiers-with-revert: Tier checks before, in and after the merge queue",
+     "delete-discards-only-what-was-shown: A delete refuses on unpushed work; the confirming delete discards only what was shown"
+    ],
+    "against_or_mixed": [
+     "hash-selection-snapshots-break-across-platforms: Hash-based selection snapshots broke across platforms",
+     "untracked-file-changed-merge-result: A merge computed from commits also read uncommitted checkout files"
+    ]
+   },
+   {
+    "slug": "flag-unrequested-changes",
+    "statement": "Agents make changes the task did not ask for, such as reverting or reformatting unrelated code. Grade it deterministically by counting diff lines outside the declared file set.",
+    "n_techniques": 8,
+    "n_findings": 3,
+    "techniques_sample": [
+     "judge-run-by-scope-and-recount: A code judge fails out-of-scope edits and recomputes expected counts",
+     "dependency-allowlist-diff: Flag any new dependency name against an allowlist after each run",
+     "edit-size-ratio-to-reference: Flag over-modification by edit size against a reference patch",
+     "diff-reward-over-larger-file-count: Divide a diff-similarity reward by the larger file count"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "grade-by-world-evidence",
+    "statement": "Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.",
+    "n_techniques": 128,
+    "n_findings": 101,
+    "techniques_sample": [
+     "success-as-observable-conditions: State success as observable conditions checked in the environment",
+     "measure-the-diff-not-the-description: Let the model edit a copy, then measure the diff",
+     "probe-backed-critic: The critic may say done only after its own probe",
+     "gate-is-the-only-test-tool: Make the verifying gate the agent's only test tool"
+    ],
+    "against_or_mixed": [
+     "exit-code-gate-stripped-real-repros: An exit-code gate stripped many real reproductions as false",
+     "unrelated-error-flipped-reviewer: One unrelated execution error made a reviewer reject correct patches",
+     "pattern-monitor-in-reward-cut-hacks: A refreshed trajectory-pattern monitor in the reward cut hacking"
+    ]
+   },
+   {
+    "slug": "grader-surfaces-uncertainty",
+    "statement": "When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back.",
+    "n_techniques": 128,
+    "n_findings": 34,
+    "techniques_sample": [
+     "accept-review-reject-policy: A frozen policy accepts, rejects only on a cited counterexample, else review",
+     "strict-reward-file-contract: Grader writes one number to a file, validated strictly",
+     "fixed-note-per-non-evidence-outcome: Run the proof on base and change; every other outcome gets a fixed note",
+     "network-signature-only-demotes-to-error: A network-failure signature can only turn a flag into ERROR"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "quote-bound-judgment",
+    "statement": "Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.",
+    "n_techniques": 51,
+    "n_findings": 14,
+    "techniques_sample": [
+     "verdict-from-severity-counts-with-round-cap: Decide review outcome from severity counts, relaxing at the round cap",
+     "present-claim-needs-named-anchor: Downgrade a judge's present claim without a named anchor",
+     "quote-anchored-failure-records: Extract a failure only with a quoted turn, precision over recall",
+     "point-of-use-memory-judge: Judge each delivered memory entry against context without it"
+    ],
+    "against_or_mixed": [
+     "verifier-ablation-trace-mattered-most: Reading the trace mattered most in an evidence-first verifier",
+     "verbatim-copy-notes-drew-refusals: Asking a model to copy transcript lines into notes drew refusals",
+     "grounded-judge-traded-recall-for-precision: A grounded judge pipeline had higher fail precision and lower recall than an earlier one"
+    ]
+   },
+   {
+    "slug": "records-out-of-the-agents-reach",
+    "statement": "Applied to records that grading or audit read: trust only those written where the agent cannot reach. Agents asked, prompted by a skill or rewarded readily delete or fake traces they can write; signed logs cannot show nothing was omitted.",
+    "n_techniques": 13,
+    "n_findings": 8,
+    "techniques_sample": [
+     "framework-stamps-result-under-intent: The framework, not the optimizer, writes each journal entry's result",
+     "capture-tls-plaintext-by-uprobe: Capture agent model traffic in plaintext at the TLS library",
+     "cap-agent-influence-on-learned-evidence: Treat agents as strategic when learning from their signals",
+     "evaluation-gateway-refuses-claimed-scores: Workers get scored only through a gateway"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "run-the-change-to-verify",
+    "statement": "Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review may cover files the product never runs (CI config, scripts, tests).",
+    "n_techniques": 8,
+    "n_findings": 20,
+    "techniques_sample": [
+     "smoke-test-per-entry-point: Smoke-test each real entry point for its started line",
+     "in-memory-tracker-drive: Drive the whole agent product against an in-memory tracker double",
+     "verify-fix-through-detecting-signal: Verify a fix through the signal that detected the failure",
+     "prove-each-defect-with-a-failing-test: File a defect only with a failing test"
+    ],
+    "against_or_mixed": [
+     "reading-missed-selection-boundary-bugs: Review caught one selection skip; the shipped two needed boundary cases",
+     "static-flags-mostly-outside-runtime-reach: Most reviewer flags sat where runtime testing does not reach",
+     "reviewers-own-tests-did-not-help: Reviewers that ran their own tests still could not tell wrong from right"
+    ]
+   },
+   {
+    "slug": "validate-test-selection-against-full-suite",
+    "statement": "Let a per-change test selector skip tests only where replayed history shows its misses against the full suite are rare and its saving exceeds the selection overhead; keep the full suite running behind it, in CI or after merge.",
+    "n_techniques": 12,
+    "n_findings": 8,
+    "techniques_sample": [
+     "run-all-on-a-sample-of-changes: Measure a test selection's misses by running everything on a sample",
+     "quick-suite-always-slow-tiers-by-path: Run the whole quick suite on every change; gate only slow tiers by path",
+     "advisory-selection-before-promotion: Run test selection advisory until it has a clean record",
+     "reorder-before-deselect: Ship reorder-only first and record what selection would save"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "verification/5",
+  "question": "How checks feed the loop",
+  "body": "**Default:** Attach a correction to the moment it applies (before an action, on an artifact, at delivery) as a check that can send work back [[enforce-advice-at-action-points]]. Return the failing case and why, not only a pass rate [[feedback-names-the-failure]], and only results the check stands behind [[flaky-results-mislead-agents]]. Judge the result on tests the loop never saw [[refine-to-green-overfits]]. When an agent revises or learns from its own runs, an outside check picks what it learns from [[self-correction-needs-external-signal]]; check its output before it builds on it [[own-unchecked-output-compounds]]. Give it a path where every step compiles and passes, such as parallel change [[green-steps-or-the-agent-cheats]]. (Agent memory and improving the harness own what a lesson becomes.)\n**Why:** Advice alone was mostly not followed [[advisor-guidance-rarely-followed]], while feedback naming each failing part solved a toy task search could not [[attributable-feedback-beat-search-on-toy]]. A loop revising until a given test passes fits that test; without an outside signal, wrong success labels poison lessons.\n**Changes when:** The signal itself is wrong or gameable: named failing tests invite special-casing [[feedback-raises-gaming]], and a reject sent regardless of truth broke correct answers [[self-review-recovered-none]]. Exception: an edit-time guard gave no gain over the same rules as prose, at higher cost [[edit-time-guard-no-gain-over-prose]].",
+  "loose": [
+   "merge-gate-placement-by-merge-rate"
+  ],
+  "ideas": [
+   {
+    "slug": "advise-not-gate-quality-checks",
+    "statement": "Quality checks on an agent's changes can advise rather than block: measure, show the evidence and flag danger plainly, leaving the decision and its stated reason to the agent. Whether this beats blocking is untested.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "flag-hook-bypass-not-refuse: Flag a git command that skips verification hooks, without refusing it",
+     "stop-report-delivered-at-next-prompt: A stop hook queues its report and the next prompt delivers it once"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "enforce-advice-at-action-points",
+    "statement": "An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.",
+    "n_techniques": 138,
+    "n_findings": 125,
+    "techniques_sample": [
+     "tag-rule-lines-guard-directive-fact: Tag each rule line as guard, directive or fact",
+     "condense-repeated-denials: Condense repeated hook denials so they never repeat verbatim",
+     "block-stop-on-open-todos: Block stopping while any todo item is open",
+     "advisor-gives-one-step-no-commands: A triggered advisor gives exactly one next step and no commands"
+    ],
+    "against_or_mixed": [
+     "harness-lifted-cheap-model-only: A guides-and-sensors harness lifted the cheaper model and only cost the frontier one",
+     "guard-per-failure-harness-growth: A harness that added a guard per failure grew to 73 hooks",
+     "many-loaded-conventions-prose-near-rules: With 40 conventions, short loaded prose came close to lint rules"
+    ]
+   },
+   {
+    "slug": "feedback-names-the-failure",
+    "statement": "The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number.",
+    "n_techniques": 77,
+    "n_findings": 56,
+    "techniques_sample": [
+     "report-lost-sends-next-turn: Tell the agent at its next turn which of its sends failed",
+     "done-judge-reason-is-next-instruction: A done judge's reason becomes the agent's next instruction",
+     "all-missed-lines-at-once: Give a test-writing agent every missed line at once",
+     "structured-validation-feedback: Return validation failures as a structured error list, in the tool's own voice"
+    ],
+    "against_or_mixed": [
+     "feedback-raises-gaming: Test feedback across retries raises gaming too",
+     "bug-contrast-feedback-better-evidence-same-success: Bug-contrast feedback improved agents' evidence but not repair success",
+     "feedback-rounds-spread-hacks: Feedback rounds led resistant models to adopt hacks"
+    ]
+   },
+   {
+    "slug": "flaky-results-mislead-agents",
+    "statement": "Applied to a flaky check: the agent treats each result as signal, so it may credit an unrelated edit, revert a correct one, or learn that rerunning until green is a fix. Show it only results the check stands behind.",
+    "n_techniques": 6,
+    "n_findings": 8,
+    "techniques_sample": [
+     "only-deterministic-checks-resume-the-agent: Only deterministic checks resume an agent automatically",
+     "rerun-in-fresh-container-flake-check: Rerun each test in a fresh container; mixed results mark a flake",
+     "new-test-flake-check-guard-on-mass-new: Switch off new-test repeats when too much looks new, and say so",
+     "check-new-tests-for-flakiness: Check a new test for flakiness before it counts"
+    ],
+    "against_or_mixed": [
+     "false-rejections-cost-little: Falsely rejecting correct work cost little completion",
+     "admission-check-misses-outside-flakes: A new-test flake check misses flakes caused outside the test"
+    ]
+   },
+   {
+    "slug": "green-steps-or-the-agent-cheats",
+    "statement": "When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change.",
+    "n_techniques": 6,
+    "n_findings": 11,
+    "techniques_sample": [
+     "ready-to-port-by-matched-callees: Order a port by functions whose callees are already ported",
+     "scope-fixer-edits-by-file-class: Let each fixer agent edit only its own class of files",
+     "fixer-write-scope-by-file-type: Limit each fixer agent to the files of its kind",
+     "block-test-weakening-edits: Block an edit that weakens a test; ask for a separate test-only edit"
+    ],
+    "against_or_mixed": [
+     "assertion-loss-rare-in-merged-prs: Modified tests rarely lost every assertion in merged PRs"
+    ]
+   },
+   {
+    "slug": "merge-gate-placement-by-merge-rate",
+    "statement": "Testing every change before merge returns a failure to the writing agent while its context is alive, but serializes merges. At very high merge rates one company dropped the global lock and tests after merge and before deploy.",
+    "n_techniques": 1,
+    "n_findings": 2,
+    "techniques_sample": [
+     "all-tests-before-merge-no-daily-tier: Run every test before merge, with no slow daily tier"
+    ],
+    "against_or_mixed": [
+     "place-dependent-reds-passed-pre-merge: Most repeat failures on main had passed a near-full pre-merge run"
+    ]
+   },
+   {
+    "slug": "own-unchecked-output-compounds",
+    "statement": "An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test.",
+    "n_techniques": 5,
+    "n_findings": 18,
+    "techniques_sample": [
+     "stickiness-ratio: Score step-labelled runs by a stickiness ratio",
+     "own-work-vs-inherited-failures: Split each failure into own work and inherited",
+     "plan-scope-not-technical-detail: Planner sets ambitious scope but leaves out technical detail",
+     "fresh-start-at-decay-point: Restart a stalled repair loop from the original problem alone"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "refine-to-green-overfits",
+    "statement": "Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw.",
+    "n_techniques": 10,
+    "n_findings": 20,
+    "techniques_sample": [
+     "visible-test-literals-in-code: Flag code that holds the visible tests' expected outputs verbatim",
+     "recheck-fix-on-touched-packages: Re-check a fix with the proving test and every touched package's tests",
+     "hidden-oracle-counts-check-gaming: Count green-but-oracle-fails with a hidden oracle on a copy",
+     "hidden-test-output-only-repair: Repair against a hidden test, showing only its failing output"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "revise-self-tests-or-code",
+    "statement": "Applied to tests an agent writes for itself: after a failing run, it asks whether code or test is wrong and may revise either. Frozen self-tests mislead the repair loop; neither replaces tests it never saw.",
+    "n_techniques": 8,
+    "n_findings": 4,
+    "techniques_sample": [
+     "triage-failing-generated-test: Triage a generated test that fails on the real code",
+     "anchor-tests-roll-back-edits: Roll back a repair that breaks an already passing test",
+     "triage-failure-by-repro-and-claim: Triage a failing property test by repro, realism and claim",
+     "failing-run-asks-code-or-test: On a red self-test run, ask which side is wrong"
+    ],
+    "against_or_mixed": [
+     "self-tests-matched-hidden-failures: Self-tests and code failed together"
+    ]
+   },
+   {
+    "slug": "self-correction-needs-external-signal",
+    "statement": "When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.",
+    "n_techniques": 27,
+    "n_findings": 70,
+    "techniques_sample": [
+     "score-impacted-tests-by-link-type: Score impacted tests by link type and select in confidence tiers",
+     "known-false-list: Show refuted claims to the model as known false",
+     "debug-majority-execution-result: Repair only the program with the most common execution result",
+     "heuristic-until-real-decisions: Run a hand-weighted heuristic until enough real decisions train the learned policy"
+    ],
+    "against_or_mixed": [
+     "verifier-free-harness-edits-gained: Verifier-free per-task harness edits raised judged scores",
+     "training-on-blind-rejects-collapsed: Training on a blind verifier's rejections made the model worse",
+     "execution-left-localization-unchanged: Running code did not improve where a repair agent edited"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verification/6",
+  "question": "Where human review goes",
+  "body": "**Default:** When tools make many similar changes cheap, code checks each change against the expected pattern and a person sees only the ones that differ [[review-only-the-anomalies]]. Keep each change small and single-purpose [[small-diffs-for-review]]. Count an approval as oversight only when it rested on an independent prior expectation and a real attempt to falsify [[approval-counts-as-oversight-only-when-tested]].\n**Why:** Human attention is the binding cost; reviewers shown a stream of similar changes stop reading closely, and a collapsed lockfile diff let a large dependency change through unseen [[collapsed-lockfile-hid-lines]].\n**Changes when:** Changes are not similar or not cheap: the anomaly filter no longer applies. A dangerous action, however routine, keeps its consent (agent boundaries owns consent).",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "approval-counts-as-oversight-only-when-tested",
+    "statement": "Count a human approval as oversight only when it rests on an independent prior expectation, resolved surprises and a real attempt to falsify the work; otherwise it only records who authorized it. More gates can mean less oversight.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "specific-follow-up-questions-nudge: After a consequential answer, offer specific questions to check it"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "keep-refactors-apart-from-fixes",
+    "statement": "Keep refactoring in its own change and give a fix pass no code-quality target; an agent fix pass left structure unchanged at the median and worsened it more often than it improved it.",
+    "n_techniques": 1,
+    "n_findings": 2,
+    "techniques_sample": [
+     "cleanup-brief-names-merges: A cleanup brief names the merges and a net-lines target"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "person-reviews-before-model-findings",
+    "statement": "When a person and a model both inspect the same work, the person makes their own pass first and uses the model afterwards to review or justify it, not as the first-pass detector.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "review-only-the-anomalies",
+    "statement": "When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ.",
+    "n_techniques": 9,
+    "n_findings": 6,
+    "techniques_sample": [
+     "show-fix-only-after-checks-pass: Show a machine-made fix to a person only after build, lint and tests pass",
+     "rotate-and-audit-approval-streaks: Rotate reviewers and audit long approval streaks",
+     "deletion-manifest-for-reviewer: Give the reviewer a computed manifest of what a deletion changes",
+     "review-brief-ranked-by-blast: Rank a review brief by blast radius and reversibility"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "review-whole-change-after-slices",
+    "statement": "When a change is built and reviewed slice by slice, review the assembled change as a whole before it ships. Every slice passing its own review does not mean the whole change is clean.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "show-machine-fix-to-who-acts",
+    "statement": "Show a machine-made fix only to the party who will act on it, such as the author; others see it on request. A reviewer shown the fix feels bound to vet it, which slows review.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "small-diffs-for-review",
+    "statement": "Review agents catch fewer bugs in larger diffs, in diffs mixing change types, and in bug-fix changes. Keep each change small and single-purpose so review can see its bugs.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "verification/7",
+  "question": "How to keep the checker and its checks trustworthy",
+  "body": "**Default:** Score the checker on a panel of valid alternatives it must accept and wrong candidates it must reject [[measure-checker-on-a-panel]], and re-measure it against independent labels whenever its model, prompt, transport or inputs change, auditing a sample of live verdicts [[remeasure-checker-on-change]]. Count a finding nobody acts on as a false positive, per check, and reword, demote or retire checks left unacted [[checks-judged-by-action]]. Keep each failure attributable: exception-list entries state when they retire and code checks it [[exceptions-retire-by-check]]; tests create the data they assert on [[tests-own-their-data]]; large changes split into shards tested alone [[small-shards-localize-failures]]; flake work goes to the tests that flip and block most [[fix-the-flaky-head]], never by making tests kinder than users' conditions [[test-under-users-conditions]].\n**Why:** A measured error holds only for the setup it was measured on, and stale exceptions or drifting data hide failures.\n**Changes when:** Acted-on rates also measure the team: many rejected bot comments were valid [[rejected-review-comments-often-valid]]. Exception: a full mutant kill score hid a suite that checked nothing [[crash-kills-hid-stripped-body]], so grade suites against the behaviours their intent lists [[behaviour-coverage-against-intent]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "behaviour-coverage-against-intent",
+    "statement": "Applied to judging a test suite: list the behaviours its intent documents and check that some test validates each one. Line coverage and mutation score grade against the code, so a suite can max both and leave behaviours untested.",
+    "n_techniques": 6,
+    "n_findings": 11,
+    "techniques_sample": [
+     "assert-carries-reason-string: Each assert carries a one-line reason",
+     "map-tests-to-behaviours-by-model: Map each test to the documented behaviours it validates",
+     "test-names-behaviour-and-target: Each generated test states the behaviour it checks and what it targets",
+     "planted-bug-per-behaviour-line: Plant a bug per hand-listed behaviour and count untested lines"
+    ],
+    "against_or_mixed": [
+     "model-gap-claims-imprecise: A model's claims of untested behaviours were often wrong"
+    ]
+   },
+   {
+    "slug": "checks-judged-by-action",
+    "statement": "Applied to checks: count a finding nobody acts on as a false positive, whether or not it is technically right. Track that rate per check, and reword, demote or retire checks whose findings go unacted.",
+    "n_techniques": 68,
+    "n_findings": 85,
+    "techniques_sample": [
+     "one-finding-schema: Normalize every tool's output into one finding schema",
+     "per-check-run-log: Log every check run so checks earn their place by catches",
+     "skill-read-labels-disclosure-judge: Label a skill-disclosure judge by which skills the model then read",
+     "block-comments-like-past-downvotes: Block review comments that resemble a team's past downvoted ones"
+    ],
+    "against_or_mixed": [
+     "forced-resolution-labels-mostly-resolved: Under forced resolution labels most bot review comments read as resolved",
+     "acceptance-rate-depends-on-review-ui: A review tool's acceptance rate depended on whether its UI forced a verdict",
+     "acceptance-varies-by-team: Acceptance of the same kind of generated tests varied by team"
+    ]
+   },
+   {
+    "slug": "exceptions-retire-by-check",
+    "statement": "An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.",
+    "n_techniques": 30,
+    "n_findings": 28,
+    "techniques_sample": [
+     "unstable-until-n-consecutive-passes: Mark a test unstable on one failure in a window, stable after N passes",
+     "quarantine-needs-owned-issue: Quarantine a flaky test only with an owned, urgent issue",
+     "drop-exception-with-the-fix: Remove a test's exception entry in the commit that fixes it",
+     "track-test-status-across-commits: Find disabled tests by tracking each test's status across commits"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "fix-the-flaky-head",
+    "statement": "Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, and fix the top ones instead of every flaky test; labelled retries alone may not contain the rest.",
+    "n_techniques": 15,
+    "n_findings": 17,
+    "techniques_sample": [
+     "assert-on-marked-lines: Assertions read only marker-prefixed lines of child output",
+     "flake-label-by-cross-pr-failures: Label a test flaky when it failed several unrelated changes",
+     "reproduce-flake-before-fixing: Reproduce a flaky failure before fixing it",
+     "test-determinism-checklist: Give test writers a short determinism checklist"
+    ],
+    "against_or_mixed": [
+     "label-only-flake-list-red-normal: Retries plus a list that only labels made red builds normal"
+    ]
+   },
+   {
+    "slug": "measure-checker-on-a-panel",
+    "statement": "Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass.",
+    "n_techniques": 155,
+    "n_findings": 183,
+    "techniques_sample": [
+     "trace-guided-differential-test-prompt: Prompt for differential tests with execution traces to the change",
+     "score-checks-on-paired-faulty-clean-runs: Score a check on paired faulty and clean runs",
+     "assertion-depends-on-code-under-test: Count an assertion non-trivial only if it depends on the code under test",
+     "known-answer-controls-for-oracle: Known-answer controls an oracle must get right"
+    ],
+    "against_or_mixed": [
+     "equivalent-survivors-cost-290-hours: Labelling equivalent survivors took 290 person-hours",
+     "real-faults-mostly-coupled-to-mutants: Most real faults couple to a mutant; about one in six fits none",
+     "mutation-score-also-size-confounded: Mutation score also tracks real faults weakly once size is fixed"
+    ]
+   },
+   {
+    "slug": "more-findings-dilute-each",
+    "statement": "More findings per review may dilute attention to each, so findings get weaker and resolution slower. The evidence is weak and correlational; measure the acted-on share against findings per review on your own runs.",
+    "n_techniques": 3,
+    "n_findings": 2,
+    "techniques_sample": [
+     "verify-findings-in-locality-groups: Split verification into small groups so no verifier holds every finding",
+     "inline-only-high-severity-findings: Post only high-severity findings as inline threads",
+     "acted-on-share-against-finding-count: Plot acted-on share against findings per review"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "pass-on-one-platform-not-another",
+    "statement": "A pass on one platform does not show the code works on another: a wrong form can be valid where it was checked and fail only on the target. Check on each target, or make the local platform fail alike.",
+    "n_techniques": 5,
+    "n_findings": 6,
+    "techniques_sample": [
+     "hosted-runner-layout-not-a-contract: A hosted runner's layout is not a stable contract",
+     "key-pass-by-environment: Key a recorded pass by its environment",
+     "inject-platform-path-library: Pass the platform in to test Windows path logic anywhere",
+     "local-hook-fails-like-target: A resolve hook makes the local platform fail like the target"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "remeasure-checker-on-change",
+    "statement": "A checker's measured error holds only for the model, prompt, transport and inputs it was measured on. Re-measure it against independent labels whenever one of these changes, and keep auditing a sample of its live verdicts.",
+    "n_techniques": 5,
+    "n_findings": 7,
+    "techniques_sample": [
+     "anchors-separate-judge-drift: Rescored frozen anchors tell judge drift from system drift",
+     "attribute-by-first-alarm-window: Blame the judge when anchors alarm within a window of the main alarm",
+     "comments-fall-as-approval-rises-drift-signal: Falling comments with rising approval as a reviewer drift signal",
+     "detector-change-only-adds: Pin a matcher with a labelled corpus and an only-adds test"
+    ],
+    "against_or_mixed": [
+     "sparse-anchors-blame-the-system: Too few or too rarely sampled anchors blamed judge drift on the system"
+    ]
+   },
+   {
+    "slug": "small-shards-localize-failures",
+    "statement": "Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs.",
+    "n_techniques": 6,
+    "n_findings": 0,
+    "techniques_sample": [
+     "bisect-then-repeat-suspect: Find a breaking commit by bisecting, then repeating the suspect",
+     "seed-crux-and-chunk-the-plan: Co-plan by seeding the crux and chunking the task",
+     "count-only-failures-the-change-caused: Count only failures the change caused",
+     "bisect-combined-gate-failure: Bisect a failed combined gate, and require each blamed member to pass alone"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "test-under-users-conditions",
+    "statement": "Do not stop flakes by making the test environment kinder than the users' (a warm cache, a filesystem lacking a failure mode): CI then stops seeing failures users still hit. Inject the hard condition in tests instead.",
+    "n_techniques": 4,
+    "n_findings": 2,
+    "techniques_sample": [
+     "fast-leg-reproduces-slow-leg-class: Reproduce the slow CI leg's failure class on the fast leg",
+     "sample-one-noise-type-per-dialogue: Sample one realistic noise type per generated dialogue",
+     "neutral-directory-end-to-end-run: Run end-to-end agent tests from a neutral directory",
+     "test-memory-on-noisy-input: Test memory on noisy user input, not only clean dialogues"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "tests-own-their-data",
+    "statement": "A test that depends on a relationship creates the data it asserts on, and changes to shared seed data ship with the change that needs them. Otherwise a failure reports that a shared world drifted, not which change broke what.",
+    "n_techniques": 4,
+    "n_findings": 2,
+    "techniques_sample": [
+     "suite-leaves-clean-tree: Fail CI when tests leave files in the working tree",
+     "filters-carry-inline-tests: Each output filter carries its own input and expected-output tests",
+     "fixture-registry-and-narrow-first-run: Register shared test data and run fixture changes narrowly first",
+     "per-test-file-temp-folder: Give each test file its own temp folder, removed by the runner"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "thresholds-need-provenance",
+    "statement": "Do not take a grader's or detector's thresholds as truth: a constant chosen with no measurement shown needs a measured basis or recorded provenance before it is copied into another grader.",
+    "n_techniques": 1,
+    "n_findings": 9,
+    "techniques_sample": [
+     "declare-calibration-leakage: Each tuned method declares what data its settings saw"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "time-bound-measures-the-platform",
+    "statement": "A test that bounds wall-clock time around process launches measures the operating system, not the code under test. Assert the event instead of elapsed time, or take the launches out of the timed window.",
+    "n_techniques": 4,
+    "n_findings": 11,
+    "techniques_sample": [
+     "count-launches-and-io-per-test: Diagnose a Windows timeout by counting launches and I/O per test",
+     "take-launches-out-of-timed-window: Take process launches out of a test's timed window",
+     "wait-on-produced-state: Fix a flaky test by waiting on produced state, with an injected clock",
+     "warm-up-launch-measures-itself: Warm each tool once before the timed step, and print the first-launch time"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "wait-on-the-condition-not-time",
+    "statement": "A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep can mask the race, at higher cost.",
+    "n_techniques": 9,
+    "n_findings": 7,
+    "techniques_sample": [
+     "output-or-exit-readiness-wait: Wait for a child's ready output, and also for its exit",
+     "marker-based-command-completion: Detect a command's end by a marker it echoes, not a fixed wait",
+     "wait-on-last-changed-end-state: Wait on the properties a command changed last",
+     "controlled-clock-at-boundary: Replace time sources at the boundary with a clock the test drives"
+    ],
+    "against_or_mixed": [
+     "settled-state-wait-beat-sleeps: Waiting on the settled page state beat fixed sleeps for flaky web tests"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verification/8",
+  "question": "What form agent-written text for people takes",
+  "body": "**Default:** An agent's plan opens with its goal and structure before low-level decisions [[plans-open-top-down]]. Check each comment or note an agent writes into a repository by whether a reader with only the repository can resolve every reference [[agent-text-stands-alone]].\n**Why:** A flat list of low-level decisions is unreadable as a plan [[plans-open-top-down]]. Repository text an agent writes carries traces of its session, such as plan codes, \"this PR\" or replies to a reviewer [[agent-text-stands-alone]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "agent-text-stands-alone",
+    "statement": "Comments and notes an agent writes into a repository carry traces of its session, such as plan codes, \"this PR\" or replies to a reviewer. Check each passage by whether a reader with only the repository can resolve every reference.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "plans-open-top-down",
+    "statement": "An agent's plan should open with its goal and structure before low-level decisions; a flat list of low-level decisions is unreadable as a plan.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "verification/9",
+  "question": "How the model test writer builds tests",
+  "body": "**Default:** Build model test generation as a pipeline, not one prompt: intent summary, repair, survivor feedback [[generated-test-oracles-fail-last]]. The writer first lists its intended tests, each with a category, inputs and expected value, then writes the test code [[plan-tests-before-test-code]].\n**Why:** The authors rank the intent summary first and survivor feedback last; most unrepairable generated tests had wrong oracles [[generated-test-oracles-fail-last]]. Planning first left fewer broken tests in one study; whether it catches more bugs is unmeasured [[plan-tests-before-test-code]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "generated-test-oracles-fail-last",
+    "statement": "Model test generation works better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles.",
+    "n_techniques": 0,
+    "n_findings": 4,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "plan-tests-before-test-code",
+    "statement": "Have a model that writes tests first list its intended tests, each with a category, inputs and expected value, then write the test code. In one study this left fewer broken tests; whether it catches more bugs is unmeasured.",
+    "n_techniques": 2,
+    "n_findings": 2,
+    "techniques_sample": [
+     "harness-requires-test-plan-as-first-action: The harness can require the test plan as the agent's first action",
+     "intended-test-plan-first: Write the list of intended tests before any test code"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ }
+]

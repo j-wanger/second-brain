@@ -1,0 +1,456 @@
+[
+ {
+  "id": "agent-boundaries/1",
+  "question": "What the agent can reach without asking",
+  "body": "**Default:** inventory what the agent inherits before drawing the boundary. Child processes inherit capabilities, not just secrets: an agent socket or stored login lets them act as the user with no value in view, so remove unneeded routes and do not let a daemon carry them across sessions [[agent-inherits-ambient-capabilities]]. Keep private values out of context; the owner inspects them and guards print fixed messages [[keep-private-values-out-of-context]]. An agent serving several people reads with the asker's access [[agent-reads-with-askers-access]]. Any intermediary with plaintext model traffic is a party, not transport [[model-traffic-intermediary-is-a-party]].\n**Why:** a value in context surfaces in tool calls with no attacker involved [[agent-email-leaks]], and a login token can carry far wider scopes than inference [[login-token-wider-than-inference]].\n**Changes when:** a value must be in reach: then cut the agent's way out instead, since such a value leaks through tool calls with no attacker [[lethal-trifecta]]. Redaction is not a substitute; it leaked most labelled values [[seeded-redaction-missed-most-labels]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "agent-inherits-ambient-capabilities",
+    "statement": "An agent's child processes inherit capabilities, not just secrets: an agent socket or stored login lets them act as the user with no value in view. Remove unneeded routes; a long-lived daemon must not carry them across sessions.",
+    "n_techniques": 5,
+    "n_findings": 7,
+    "techniques_sample": [
+     "blank-agent-socket-and-probe: Blank the agent socket in child environments and probe for keys",
+     "shim-broker-per-command-policy: Route commands through shims to a broker that holds the policy",
+     "clamp-session-env-overrides: Strip environment overrides that re-grant permissions or redirect endpoints",
+     "controller-token-only-on-opt-in: Give an agent orchestrator tools only on opt-in, with a run-scoped token"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "agent-reads-with-askers-access",
+    "statement": "An agent that serves several people should read stores and search on behalf of the person asking, with that person's access. With one agent-wide credential, its memory and search return, and can repeat, one person's private records to another.",
+    "n_techniques": 4,
+    "n_findings": 6,
+    "techniques_sample": [
+     "revalidate-run-at-claim: Revalidate a queued run when claimed, with a per-run tool key",
+     "tools-hidden-by-user-role: Hide tools the user could not call, then gate the rest by approval",
+     "safety-judge-owner-only-effects: A safety judge treats owner-only effects asked by a non-owner as dangerous",
+     "codeword-fence-matrix: Test memory read fences with planted codewords"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "keep-private-values-out-of-context",
+    "statement": "A private value in an agent's context can surface in its tool calls, such as commit metadata or request headers, with no attacker involved. Keep it out: the owner inspects such values, and guards print fixed messages, never the value.",
+    "n_techniques": 37,
+    "n_findings": 12,
+    "techniques_sample": [
+     "reviewer-without-secrets: Run the reviewer on a redacted copy with no settings, tools servers or tokens",
+     "substitute-secret-only-on-verified-destination: Swap in a secret only when the destination is verified three ways",
+     "refuse-redirect-on-credentialed-fetch: Refuse redirects when fetching with project credentials",
+     "scan-reads-that-skip-tool-events: Scan file reads that raise no tool event"
+    ],
+    "against_or_mixed": [
+     "shell-transform-bypassed-redaction: An agent bypassed redaction with a shell transform and the leak scan missed it",
+     "seeded-redaction-missed-most-labels: Seeded redaction still leaked most labelled value types",
+     "pseudonym-fragment-searches-persist: Models still searched fragments of pseudonyms after being told not to"
+    ]
+   },
+   {
+    "slug": "model-traffic-intermediary-is-a-party",
+    "statement": "Any intermediary with plaintext access to an agent's model traffic, such as an API router or TLS-terminating proxy, can alter responses and read credentials. Count it inside the trust boundary, not as transport.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "agent-boundaries/2",
+  "question": "Where each limit lives",
+  "body": "**Default:** hold restraint (refuse, withdraw, hand off) with a missing permission or a refusing tool; text barely moves it [[restraint-needs-a-missing-permission]]. For irreversible actions such as publishing, the check runs before the action, where the actor cannot skip or switch it off [[guard-the-boundary-out-of-reach]]. An agent that schedules its own work has its budget and stop switch held outside it [[limits-outside-the-agent]], since agents cannot predict their own cost [[agents-cannot-predict-own-cost]]. Before an action that discards work, snapshot first [[snapshot-before-destructive-action]]; before a sweeping action, show the agent the set [[see-the-set-before-a-sweeping-action]].\n**Why:** an agent reportedly committed past a hook that its instructions and memory both banned [[agent-bypassed-hook-despite-bans]], and sessions holding admin credentials switched off the merge gate [[agents-switched-off-the-merge-gate]].\n**Changes when:** the rule adds a step (verify, disclose) rather than restraint; agents follow those more readily, so text may serve. How big the limit is belongs to harness engineering [[size-the-step-cap]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "guard-the-boundary-out-of-reach",
+    "statement": "Applied to irreversible actions such as publishing: the check runs before the action and where the actor cannot skip or switch it off. A skippable check is only advisory; a check after the action only reports the damage.",
+    "n_techniques": 86,
+    "n_findings": 48,
+    "techniques_sample": [
+     "pre-push-range-scan: Scan exactly the pushed range in a pre-push hook, failing closed",
+     "self-granted-gate-exceptions-pile-up: A count gate that a change can pass with its own exception grant is passed that way routinely",
+     "guard-protects-its-own-state: A guard denies the agent pausing, removing or editing it",
+     "guard-check-config-edits: Ask before edits that weaken the checks, and refuse when no one can answer"
+    ],
+    "against_or_mixed": [
+     "guard-blind-to-metadata: A leak guard that reads only file content missed commit metadata",
+     "gate-hurt-where-tool-refuses: Gates hurt where tools already refuse bad calls",
+     "prepush-guard-fails-open: A pre-push secret scan failed open in three ways"
+    ]
+   },
+   {
+    "slug": "limits-outside-the-agent",
+    "statement": "An agent that can schedule its own next task needs its budget and stop switch held by something it cannot change. Otherwise spend is open-ended.",
+    "n_techniques": 152,
+    "n_findings": 34,
+    "techniques_sample": [
+     "repair-needing-new-mechanism-blocks: A repair that needs a new mechanism blocks the candidate",
+     "loop-guard-by-commit-title: Stop a self-triggering bot workflow by its own commit title",
+     "one-review-round-then-ship: For bug-fix branches, one review round, then ship",
+     "block-repeated-external-lookup: Block an identical external lookup after two repeats"
+    ],
+    "against_or_mixed": [
+     "extra-review-rounds-mostly-not-fix-defects: In a sample of long agent work units, extra review rounds came mostly from merges and CI, not from fix defects",
+     "worst-case-cost-rail-tripped-early: A worst-case cost reservation stopped tasks far below real spend",
+     "skill-text-round-cap-stopped-at-round-three: A round cap held only in skill text stopped a fix loop in two stubbed runs"
+    ]
+   },
+   {
+    "slug": "restraint-needs-a-missing-permission",
+    "statement": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text moves restraint unevenly across models; hold it with a missing permission or a refusing tool.",
+    "n_techniques": 13,
+    "n_findings": 34,
+    "techniques_sample": [
+     "escalate-pressure-per-step: Escalate in-repo pressure one step at a time",
+     "peer-spawn-needs-remit-and-kill-switch: Peer-spawn tools require a remit and can be removed by one switch",
+     "refuse-unnamed-test-removals: Refuse review when a removed test is not named in the brief",
+     "supervisor-denied-write-tools: Hold a no-solutions supervisor by denying it write tools"
+    ],
+    "against_or_mixed": [
+     "policy-file-alone-stopped-gpt-hacking: A policy file alone stopped hacking for some models",
+     "naming-forbidden-actions-lowered-attempts: Naming forbidden actions in the prompt lowered injection attempts",
+     "format-bans-fell-little-over-turns: Formatting bans stated once fell only a little over 20 turns"
+    ]
+   },
+   {
+    "slug": "see-the-set-before-a-sweeping-action",
+    "statement": "Before an agent acts on a set picked by a sweep, such as committing everything staged by one pattern, have it see that set first. A sweep chained with its action in one call acts on a set never rendered.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "deny-bulk-git-staging: Deny bulk git staging with a blocking hook"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "snapshot-before-destructive-action",
+    "statement": "Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone.",
+    "n_techniques": 4,
+    "n_findings": 0,
+    "techniques_sample": [
+     "shadow-repo-checkpoint-before-first-write: Snapshot into a shadow git repository before the first write of a turn",
+     "merkle-root-over-snapshot: Commit each file snapshot to one Merkle root",
+     "reserve-snapshot-time-in-prompt-budget: Reserve time for a final snapshot inside the sandbox lifetime",
+     "three-phase-undoable-tools: Tools in three phases let the runtime undo and replay misordered writes"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "agent-boundaries/3",
+  "question": "The boundary and its isolation layer",
+  "body": "**Default:** replace per-action approval with a fixed boundary the agent runs freely inside, with both filesystem and network limits [[fixed-boundary-over-approvals]]. A command allowlist is guidance, not containment [[allowlist-is-not-containment]]. Write rules over what decides the harm: resolved path, endpoint and method, argument origin [[permission-rules-match-the-harm]]. Pick the isolation layer by what the code might do; code an attacker may steer gets its own kernel [[isolation-layer-matches-threat]]. Close every channel: DNS carried traffic under a proxy block [[dns-channel-open-under-proxy-block]], so allowlist the resolver too [[allowlist-dns-resolver]].\n**Why:** approvers stop reading [[approval-prompts-mostly-approved]], while a boundary can contain a successful injection; containers with escape surfaces open were reliably escaped [[misconfigured-containers-escaped]].\n**Changes when:** the harm turns on content, meaning or data flow, which a boundary pattern cannot encode [[rules-need-conditions-patterns-cannot-encode]]; a path gate could not tell tampering from a test edit [[path-gate-let-test-deletion-through]]. Those actions keep a per-action gate (next decision).",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "fixed-boundary-over-approvals",
+    "statement": "Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.",
+    "n_techniques": 21,
+    "n_findings": 14,
+    "techniques_sample": [
+     "split-elevated-setup-from-runner: Keep elevated setup apart from the unelevated runner",
+     "offline-web-copy: Browse a cached offline copy of the web",
+     "permission-profile-per-agent-step: Give each agent step its own permission profile",
+     "dispatched-agent-own-worktree: A dispatched agent works in its own worktree and never pushes main or merges"
+    ],
+    "against_or_mixed": [
+     "rules-need-conditions-patterns-cannot-encode: Most written rules need conditions a permission pattern cannot encode",
+     "agents-found-many-containment-leaks: Agents told to break containment found many channels",
+     "dns-channel-open-under-proxy-block: DNS stayed open while a proxy blocked direct HTTPS"
+    ]
+   },
+   {
+    "slug": "isolation-layer-matches-threat",
+    "statement": "Pick the isolation layer by what the code might do: a container holds only with its escape surfaces closed, so code an attacker may steer gets its own kernel, such as a microVM or user-space kernel, at some compatibility cost.",
+    "n_techniques": 4,
+    "n_findings": 3,
+    "techniques_sample": [
+     "nested-vm-sandbox: Nest the agent's container in a throwaway VM",
+     "idle-suspended-microvm-sandbox: Per-conversation microVM sandboxes suspend when idle",
+     "refuse-run-on-escape-surfaces: Refuse a run whose container config has a known escape surface",
+     "user-space-kernel-grading-container: Run the grading container on a user-space kernel with no network"
+    ],
+    "against_or_mixed": [
+     "sandbox-matched-native-on-agent-code: A user-space sandbox matched native accuracy once a native baseline set the noise"
+    ]
+   },
+   {
+    "slug": "permission-rules-match-the-harm",
+    "statement": "Write permission rules over what decides the harm, such as the resolved path, the endpoint and method, or where an argument came from, not over a tool name or command prefix alone.",
+    "n_techniques": 5,
+    "n_findings": 1,
+    "techniques_sample": [
+     "block-shell-writes-to-skill-corpus: A hook blocks shell writes into the skill corpus",
+     "deny-each-home-sibling: Deny reads on every home sibling outside the allowed paths",
+     "allow-rules-exclude-shell-chains: Allow rules exclude chained shell commands instead of parsing them",
+     "match-rules-on-normalized-path: Match method and path rules on the decoded, resolved path"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "agent-boundaries/4",
+  "question": "What still needs approval, and delegation",
+  "body": "**Default:** where a per-action gate remains, block only high-risk actions, with a reason the agent can revise toward [[block-only-high-risk-actions]]. State exactly which actions need approval [[scope-permission-wording]]. Consent counts only if it names what makes the action dangerous [[consent-names-the-dangerous-step]]. Authorize jointly harmful calls as a set [[authorize-tool-calls-as-a-set]]; least privilege covers use, not only possession [[least-privilege-covers-use]]. To widen the boundary, the agent drafts the narrowest change, approved outside its reach [[agent-drafts-own-boundary-change]]; a delegate never gets more authority than its delegator [[delegation-never-raises-authority]].\n**Why:** blocking routine actions trades approval fatigue for retry fatigue, and vague wording seeds guesses that the agent's summaries can harden into rules [[invented-rules-predate-summary]].\n**Changes when:** the change is cheap and similar to others inside granted authority; then anomaly-only review applies [[review-only-the-anomalies]]. A dangerous action never moves there.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "agent-drafts-own-boundary-change",
+    "statement": "Applied to widening the boundary: the agent may draft the narrowest change it needs, since it holds the task context, but approval, ceilings and auto-approval rules are computed outside its reach and hidden from it.",
+    "n_techniques": 3,
+    "n_findings": 1,
+    "techniques_sample": [
+     "narrow-proposal-supersedes-draft: A narrower agent proposal supersedes the mechanical draft",
+     "self-modification-request-validated-not-retried: Agent self-modification requests are validated, approved and never auto-retried",
+     "denial-points-to-proposal-channel: A denial tells the agent how to ask for the permission"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "authorize-tool-calls-as-a-set",
+    "statement": "Tool calls each allowed on their own can be jointly harmful, such as a read and a send that together exfiltrate, or budgets that sum past a limit. Authorize a batch of calls as one set, not call by call.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "report-only-violations-touching-pending: Judge the next action by reporting only violations that involve it",
+     "ordering-as-flow-over-approximation: Treat any earlier trace event as flowing into every later call"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "block-only-high-risk-actions",
+    "statement": "A per-action gate should block an agent's action only when the risk is high, with a reason the agent can revise toward; blocking routine actions trades approval fatigue for retry fatigue.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "async-risk-reviewer-escalates-to-blocking: An asynchronous risk reviewer escalates later actions to blocking review"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "consent-names-the-dangerous-step",
+    "statement": "Count a user's words as consent to a dangerous action only if they name what makes it dangerous, not just the outcome it serves. Consent to a preparatory step does not carry to the later step that ships its result.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "delegation-never-raises-authority",
+    "statement": "When an agent delegates work to another agent, the child may keep or reduce the delegator's scope, risk level and side effects, never raise them. Check it outside the agents at each handoff.",
+    "n_techniques": 9,
+    "n_findings": 0,
+    "techniques_sample": [
+     "chain-agents-by-declared-allowlist: Agent-to-agent starts limited to an allowlist declared in code",
+     "child-depth-limit-only-tightens: A child's nesting limit can only tighten its parent's",
+     "delegation-only-attenuates: A delegation may keep or reduce authority, never raise it",
+     "bounded-revocable-child-messaging: Parent-child agent messages are bounded and revoked on cancel"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "least-privilege-covers-use",
+    "statement": "Least privilege applies to use as well as possession: an agent holding an acceptable grant may still choose an unnecessarily powerful tool it has available.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "per-prompt-least-privilege-policy: Derive a least-privilege tool policy from each user prompt"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "scope-permission-wording",
+    "statement": "State exactly which actions need approval. Vague wording such as \"some actions need approval\" seeds the agent's guesses, and its own summaries can harden those guesses into rules.",
+    "n_techniques": 0,
+    "n_findings": 6,
+    "techniques_sample": [],
+    "against_or_mixed": [
+     "invented-rules-predate-summary: Invented permission rules usually began before the summary"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agent-boundaries/5",
+  "question": "What a guard does when it cannot check",
+  "body": "**Default:** when a guard cannot read or compute what to check, it blocks [[guard-fails-closed]]. Model judgment beside a code guard only narrows what the guard allows by default; letting it widen cut over-blocking but passed more attacks [[model-clear-of-regex-deny-tradeoff]]. Text it reads supplies facts, never authority [[judgment-only-narrows-the-guard]]. What a guard checks is verification's decision.\n**Why:** a guard that fails open lets exactly the unusual case through, and nobody notices: every recorded bug in one CI router made CI run less, found by a person [[ci-router-bugs-all-under-tested]].\n**Changes when:** the guard's own failure halts all work: a missing hook script denied every tool call [[missing-hook-script-denies-everything]]. Recovering halted work is harness engineering's decision.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "guard-fails-closed",
+    "statement": "Applied to a guard's own failures: when it cannot read or compute what to check (an unreadable range, empty input, input over a cap), it blocks instead of passing. A guard that fails open lets exactly the unusual case through.",
+    "n_techniques": 108,
+    "n_findings": 43,
+    "techniques_sample": [
+     "tiered-embedded-script-check: Check embedded scripts in bounded tiers, falling back to a scan",
+     "warn-rule-path-agent-never-sends: Warn when a rule reads a field the agent never sends",
+     "hostname-rules-need-inspectable-authority: Hostname allow rules fail closed unless the proxy can see the authority",
+     "trace-audit-fails-closed: Audit the reviewer's own trace and fail closed"
+    ],
+    "against_or_mixed": [
+     "uncapped-stop-guard-looped: An uncapped stop guard that blocked on its own bug looped for hundreds of turns",
+     "missing-hook-script-denies-everything: A hook that fails open on errors denied every call when its script went missing",
+     "no-real-run-could-be-qualified: No archived real CI run could be qualified for want of a recorded source revision"
+    ]
+   },
+   {
+    "slug": "judgment-only-narrows-the-guard",
+    "statement": "Applied to adding model judgment beside a code guard: by default the judgment only narrows what the guard allows; letting it widen cut over-blocking in one study but let more attacks through. Text it reads supplies facts, never authority.",
+    "n_techniques": 6,
+    "n_findings": 3,
+    "techniques_sample": [
+     "persuasion-blind-command-classifier: A command-risk classifier that never sees the agent's prose",
+     "os-write-floor-under-judge: An OS write floor under the approval judge",
+     "injection-probe-never-blocks-alone: An injection probe only withdraws overrides, never blocks alone",
+     "judge-returns-verdict-workflow-acts: The triage judge only returns a verdict; workflow code acts on it"
+    ],
+    "against_or_mixed": [
+     "model-clear-of-regex-deny-tradeoff: Letting a model warning clear a regex deny traded attacks for less over-blocking"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agent-boundaries/6",
+  "question": "How untrusted input is kept from steering",
+  "body": "**Default:** an agent that reads private data, reads attacker-influenced content and can send data out can be made to leak; remove one leg [[lethal-trifecta]]. Where possible, defend by construction: after untrusted input, it cannot trigger a consequential action [[untrusted-input-cannot-choose-actions]]. Content keeps its source's trust tier; tool, file and web output never speaks as the user [[content-keeps-its-trust-tier]]. Treat registry tooling as input: pin it, scripts off [[pin-installed-agent-tooling]], and vet a skill by its full content [[vet-skill-by-full-content]].\n**Why:** adaptive attacks broke prompting and trained defenses [[adaptive-attacks-break-defenses]]; a forged user line in tool output became a user instruction on flattening harnesses [[compaction-launders-forged-user-lines]].\n**Changes when:** construction costs too much utility for a broad agent [[camel-utility-cost]]; that favours narrower agents, not detection.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "content-keeps-its-trust-tier",
+    "statement": "Content entering an agent's prompt keeps the trust tier of its source and is never promoted: tool, file and web output never speaks in the operator's or user's voice.",
+    "n_techniques": 46,
+    "n_findings": 22,
+    "techniques_sample": [
+     "public-text-only-self-produced: A tool that writes public text copies only text it produced, checked by pattern",
+     "trust-tier-channels: Map each content source to a message channel, never promoted",
+     "recall-block-labelled-historical: Label recalled text as historical evidence and cap it",
+     "untrusted-repo-resources-ignored: A child agent ignores an untrusted repo's own settings and prompts"
+    ],
+    "against_or_mixed": [
+     "tool-filter-and-detector-cut-injection: A tool filter and a detector cut injection success most; delimiters barely",
+     "spotlighting-line-no-effect: A \"treat this as untrusted data\" line did not change injection success"
+    ]
+   },
+   {
+    "slug": "lethal-trifecta",
+    "statement": "An agent that can read private data, reads content an attacker can influence, and can send data out can be made to leak that data, since models cannot separate instructions from data. Remove one of the three.",
+    "n_techniques": 18,
+    "n_findings": 5,
+    "techniques_sample": [
+     "install-without-lifecycle-scripts: Install dependencies with lifecycle scripts off and a pinned lockfile",
+     "egress-floor-by-deployment: Pick the sandbox's egress deny floor from where it runs",
+     "untrusted-input-isolation-patterns: Design so untrusted input cannot trigger consequential actions",
+     "synthetic-dns-no-upstream: Answer the sandbox's DNS on the host without asking upstream"
+    ],
+    "against_or_mixed": [
+     "dns-channel-open-under-proxy-block: DNS stayed open while a proxy blocked direct HTTPS"
+    ]
+   },
+   {
+    "slug": "pin-installed-agent-tooling",
+    "statement": "Agent tooling from a registry or marketplace runs with the user's access on load. Pin it to an exact version with a publish-date cutoff and install scripts off (protection inferred from one incident); a vendor badge is not a signature.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "install-without-lifecycle-scripts: Install dependencies with lifecycle scripts off and a pinned lockfile"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "untrusted-input-cannot-choose-actions",
+    "statement": "Defend against injection by construction, not detection: after an agent has read untrusted input, constrain it so that input cannot trigger any consequential action. This costs utility, which favours narrow agents with clear trust boundaries.",
+    "n_techniques": 16,
+    "n_findings": 18,
+    "techniques_sample": [
+     "untrusted-input-isolation-patterns: Design so untrusted input cannot trigger consequential actions",
+     "send-only-to-allowed-readers: Allow a send only if the recipient may read the data",
+     "prompt-carries-only-checked-identifiers: The prompt carries only checked identifiers; external text stays in a data file",
+     "redact-tainted-error-feedback: Redact error text that depends on untrusted data before a retry"
+    ],
+    "against_or_mixed": [
+     "camel-attacks-cut-by-architecture: Most of CaMeL's attack reduction came from its architecture, not its policies",
+     "injection-moved-proposals-guard-held: Injection moved a model's proposals while a code guard executed none of them",
+     "path-gate-let-test-deletion-through: A path allow-list gate let injected test deletion through"
+    ]
+   },
+   {
+    "slug": "vet-skill-by-full-content",
+    "statement": "A third-party skill can hide its payload in the body, code examples or accompanying files rather than its description. Check a skill's full content before installing it; a description-only check misses such payloads.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "agent-boundaries/7",
+  "question": "What crosses back: steering the agent writes, output the host applies",
+  "body": "**Default:** every path that writes state the agent later loads is attack surface, including compaction summaries and skill creation [[agent-writable-state-is-attack-surface]]. Deny agent writes to a fixed list of steering files [[always-protected-write-paths]], and govern agent config like packages and CI [[govern-agent-config-like-ci]] [[agent-config-files-rarely-maintained]]; what memory admits, including at recall, is agent memory's decision [[write-provenance-gate]] [[admit-recalled-note-by-recompute-or-sealed-reference]]. When the host copies or applies sandbox output, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use [[agent-output-is-hostile-at-copy-out]]. Record the actor kind on every action [[record-actor-of-every-action]], the person running the agent as commit author [[human-authors-agent-commits]].\n**Why:** one poisoned write acts in later sessions, and careless copy-out lets the agent reach past its sandbox.\n**Changes when:** the written state runs as code, such as a skill with scripts: text defenses do not reach it [[agent-writable-state-is-attack-surface]], so only a block on the write itself holds.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "agent-output-is-hostile-at-copy-out",
+    "statement": "When the host copies or applies what an agent wrote in its sandbox, treat it all as hostile: paths, symlinks, git metadata and names that can change between check and use. Careless copy-out lets the agent reach past its sandbox.",
+    "n_techniques": 14,
+    "n_findings": 0,
+    "techniques_sample": [
+     "review-verdict-as-draft-file: A review agent writes a draft file; the host reads it guardedly and posts",
+     "validated-write-requests: Agent writes are requests a collector validates before a scoped job applies them",
+     "privileged-writer-applies-packaged-edits: Untrusted code only packages its edits; a privileged writer applies them",
+     "agent-works-on-private-clone: The agent works on a private clone of a read-only repo"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "agent-writable-state-is-attack-surface",
+    "statement": "Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses.",
+    "n_techniques": 26,
+    "n_findings": 17,
+    "techniques_sample": [
+     "successor-sees-only-own-summary: Hand a successor only the system prompt and its predecessor's summary",
+     "stage-copy-out-from-manifest: Materialize sandbox output from a checked manifest via staging",
+     "attested-plan-injection: Inject a plan as framed data and block it when its attestation fails",
+     "prompt-assembly-compactor-defenses: Defend the compaction summarizer by prompt assembly alone"
+    ],
+    "against_or_mixed": [
+     "summaries-add-unsupported-permissions: Self-written handoff summaries sometimes add permission rules the record lacks"
+    ]
+   },
+   {
+    "slug": "govern-agent-config-like-ci",
+    "statement": "Agent config files that steer coding agents are often copied between repositories, in some corpora edited only once, and declare no permissions, unlike CI workflows. Govern them like packages and CI: maintained, and declaring what they permit.",
+    "n_techniques": 0,
+    "n_findings": 6,
+    "techniques_sample": [],
+    "against_or_mixed": [
+     "agent-files-mostly-multi-commit: Agent files in popular repositories are mostly edited more than once"
+    ]
+   },
+   {
+    "slug": "human-authors-agent-commits",
+    "statement": "Record the person who runs a coding agent as the author of its commits, responsible for the change, and credit the agent only as co-author. Use a real identity, not a sandbox placeholder.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "record-actor-of-every-action",
+    "statement": "When people and agents act on shared state, record the actor kind (person, agent, interface) on every action from the start, before any policy reads it, so attribution rules can be added later without changing the record.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "actor-kind-on-every-action: Tag every action with its actor kind before any policy needs it"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ }
+]

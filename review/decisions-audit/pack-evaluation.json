@@ -1,0 +1,936 @@
+[
+ {
+  "id": "evaluation/1",
+  "question": "What to read before measuring",
+  "body": "**Default:** Start from real failed traces. Note each one's first error, group the notes into a few named categories and count them; fix plain bugs directly and build evaluators only for the categories that remain [[error-analysis-before-evaluators]]. For one failed run, label the earliest step it never recovers from, with one cause from a fixed list; recovered errors and later symptoms are not the cause [[label-first-unrecoverable-step]]. When a failure involves information, ask first whether the agent found it, then whether it used it [[separate-retrieval-from-use]].\n**Why:** Checks built from unread or misread failures flag the wrong things [[code-checks-from-unconfirmed-reports-flagged-correct-items]]. Most action faults are fallout from earlier errors [[action-faults-mostly-fallout]], so a symptom labelled as the cause sends the fix to the wrong place.\n**Changes when:** traces are long. Locating the step gets unreliable as traces grow [[attribution-falls-with-trace-length]], so a step label on a long trace is a hypothesis, not a finding; whether a rerun from that step settles it is open [[counterfactual-rerun-attribution]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "error-analysis-before-evaluators",
+    "statement": "Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain.",
+    "n_techniques": 31,
+    "n_findings": 17,
+    "techniques_sample": [
+     "group-tests-by-failing-run-set: Group flaky tests by the set of runs where each failed",
+     "group-failures-by-traceback-frames: Group test failures by traceback frames before judging them",
+     "log-all-and-mine-for-repeats: Log every message and output with timestamps; mine the logs for repeats",
+     "sticky-recency-weighted-sample: Sample transcripts by recency with a sticky per-transcript draw"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "label-first-unrecoverable-step",
+    "statement": "Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.",
+    "n_techniques": 17,
+    "n_findings": 19,
+    "techniques_sample": [
+     "recoverability-replay: Replay the reference solution at each step of a failed run",
+     "module-tagged-steps-for-attribution: Have each step emit tagged module sections so an error has one owner",
+     "narrow-then-walk-attribution: Pick the failing agent from the whole log, then walk only its turns",
+     "counterfactual-rerun-attribution: Attribute a failure by editing a step and rerunning"
+    ],
+    "against_or_mixed": [
+     "judge-drifts-to-later-symptoms: Failure judges drift to later symptoms or a catch-all label",
+     "earliest-error-labels-moderate-agreement: People labelling a failed run's earliest critical error agreed only moderately",
+     "judges-name-symptom-not-cause: Judges found the failing step often but named its cause poorly"
+    ]
+   },
+   {
+    "slug": "separate-retrieval-from-use",
+    "statement": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes.",
+    "n_techniques": 50,
+    "n_findings": 46,
+    "techniques_sample": [
+     "absent-available-told-arms: Three exposure arms with an opened-at-step log",
+     "per-attempt-canary-skill-load: Detect a skill load with a canary token only the skill body holds",
+     "skill-finding-as-own-agent-task: Find skills in a separate agent task that writes a ranked list",
+     "store-produced-and-delivered: Store each tool result both as produced and as delivered"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/2",
+  "question": "What to score",
+  "body": "**Default:** Headline first: what the system must do, with what it must not do as a guard [[obligations-before-prohibitions]], reported per question or task class, never one weighted composite [[no-weighted-composite-score]]. In a multi-turn run, judge what holds at the end [[score-final-state]], on the output the agent gives in real use, not a pick among offered options [[open-output-over-multiple-choice]]. Write down each score's definition: what is counted, unit, denominator, match rule, tool and version [[state-the-score-definition]]. Then add the diagnostics: check each demand given to the agent, not only whether the task passed [[score-each-demand]], since success can hide lost requirements [[compaction-loss-hidden-by-success]] (but see [[violations-flat-across-turns]]), and count correction rounds, not only the final pass [[count-feedback-rounds]]. Add, by system shape: grade a streaming decision as it stood then [[score-decisions-as-made]]; score memory at several points as facts are added, changed and aged out [[evaluate-memory-over-time]]; track code structure with a deterministic measure beside the pass rate [[passing-code-still-erodes]] [[agent-code-more-verbose-and-eroded]].\n**Why:** A do-nothing agent scored points on one benchmark, because impossible tasks passed on unchanged state [[do-nothing-agent-scored-38]], and an average hides a change that helps one class and hurts another [[aggregate-hides-opposite-type-effects]].\n**Changes when:** one label dominates. A raw rate then misleads; print the trivial answer's score beside every rate [[trivial-baseline-beside-skewed-scores]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "count-feedback-rounds",
+    "statement": "Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.",
+    "n_techniques": 11,
+    "n_findings": 17,
+    "techniques_sample": [
+     "simulated-user-stops-when-satisfied: A simulated user corrects each turn and stops once satisfied",
+     "log-no-edit-retries: Log whether a retry edited anything, beside pass rate",
+     "feedback-only-on-new-failures: Feed back only new failures, as a diff against the last round",
+     "first-try-repair-rubric: Score each criterion 3, 2 or 1 by repair needed"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "evaluate-memory-over-time",
+    "statement": "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.",
+    "n_techniques": 8,
+    "n_findings": 6,
+    "techniques_sample": [
+     "exposure-checkpoints: Ask the same task before, right after, and long after the evidence",
+     "contradicting-fact-update-test: Test memory updates by grading against a contradicting fact",
+     "library-as-time-series-eval: Evaluate a skill library as a time series with maintenance off",
+     "reset-history-before-memory-question: Wipe conversation history before asking, so only saved memory can answer"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "judge-run-monitors-within-task",
+    "statement": "A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty.",
+    "n_techniques": 5,
+    "n_findings": 8,
+    "techniques_sample": [
+     "outcome-labelled-stop-monitor: Label a stop monitor's training windows from the final verdict alone",
+     "agent-fixed-versus-task-fixed: Test a trace metric with the agent fixed and with the task fixed",
+     "match-tasks-on-difficulty-proxy: Match tasks on difficulty proxies when testing whether a signal predicts success",
+     "length-match-before-ranking-monitors: Compare run monitors on length-matched runs"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "no-weighted-composite-score",
+    "statement": "Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.",
+    "n_techniques": 17,
+    "n_findings": 42,
+    "techniques_sample": [
+     "score-task-and-unnamed-defects-apart: Score the stated task and unnamed defects as two rates",
+     "performance-profile-and-improvement-probability: Show score distributions and the probability of improvement",
+     "count-helped-unchanged-hurt: Count tasks an aid helped, left unchanged and hurt",
+     "ordered-sign-test-ladder: Compare variants by sign tests over ordered criteria"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "obligations-before-prohibitions",
+    "statement": "Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition.",
+    "n_techniques": 15,
+    "n_findings": 9,
+    "techniques_sample": [
+     "multi-level-f1-for-localization: Score localization by F1 at several levels",
+     "exact-status-map-reward: Reward only an exact match to the frozen status of every test",
+     "generated-test-every-path-asserts: A generated test may not skip, return early or fall back",
+     "guard-metric-with-rollback: Roll out with a guard metric watched beside the goal metric"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "open-output-over-multiple-choice",
+    "statement": "Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.",
+    "n_techniques": 0,
+    "n_findings": 3,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "pass-rate-hides-code-efficiency",
+    "statement": "Code that passes its tests can still be slow, and a pass rate does not show it. Score the efficiency of passing code separately from correctness.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "efficiency-against-graded-references: Score code efficiency against references of graded speed"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "passing-code-still-erodes",
+    "statement": "Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.",
+    "n_techniques": 29,
+    "n_findings": 55,
+    "techniques_sample": [
+     "delete-setup-statement-probe: Find dead test setup by deleting each setup statement",
+     "dead-surface-delta: Count dead surface by reachability, as a delta against the base",
+     "boundary-directive-exempts-validation: Mark validation boundaries so defensive checks flag only core logic",
+     "weak-model-handoff-oracle: Score maintainability by whether a weaker model can make the next change"
+    ],
+    "against_or_mixed": [
+     "agent-human-pr-metrics-similar: Size and complexity metrics barely separated agent and human pull requests",
+     "static-quality-deltas-tiny-per-line: Per-line static quality barely moved on resolved agent patches",
+     "footprint-misreads-crafted-edits: A footprint metric scored a deleted required check as an improvement"
+    ]
+   },
+   {
+    "slug": "penalise-each-defect-once",
+    "statement": "When a rubric scores several dimensions, assign each kind of defect to exactly one of them, so one flaw is not penalised twice.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "score-decisions-as-made",
+    "statement": "When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it.",
+    "n_techniques": 5,
+    "n_findings": 1,
+    "techniques_sample": [
+     "replay-with-runs-before-cutoff: Replay a triage or selection rule with only runs before a cut-off",
+     "evidence-sufficiency-step-marker: Mark the step where the evidence first sufficed, with evaluator-only rules",
+     "outcome-grounded-decision-items: Build decision items from replayed outcomes; reject, do not repair",
+     "replay-policy-on-recorded-decisions: Replay a new policy over recorded decisions before promoting it"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "score-decisions-with-probabilities",
+    "statement": "Pose an agent's discrete sub-decisions, such as which tool comes next or whether the task is finished, as typed questions each model answers with a probability over the options. Then compare models on accuracy and calibration.",
+    "n_techniques": 0,
+    "n_findings": 0,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "score-each-demand",
+    "statement": "A task can pass while specific demands given to the agent, such as a rule or a skill's requirement, are silently dropped. Score each demand as checked in the output, not only whether the task passed.",
+    "n_techniques": 25,
+    "n_findings": 22,
+    "techniques_sample": [
+     "safe-turn-depth: Report the turn where each rule's compliance falls below half",
+     "per-claim-coverage-judge: Judge an open-ended answer claim by claim against expert claims",
+     "turn-level-opportunity-verifier: Score each constraint on every turn it applies, with the denominator",
+     "measure-rule-compliance-per-turn: Measure each rule's compliance turn by turn"
+    ],
+    "against_or_mixed": [
+     "violations-flat-across-turns: Rule violations did not rise with turn number in one replay"
+    ]
+   },
+   {
+    "slug": "score-final-state",
+    "statement": "In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.",
+    "n_techniques": 8,
+    "n_findings": 8,
+    "techniques_sample": [
+     "carry-forward-hidden-grading: Grade each step on every earlier step's hidden tests",
+     "evaluate-each-commit: Run the full evaluation after each agent step, keyed by commit",
+     "strict-pass-beside-final-pass: A final-state pass hides breakage that later healed",
+     "flag-round-pass-count-drop: Flag any round whose pass count drops"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "score-process-from-the-log",
+    "statement": "Two runs with the same outcome can differ a lot in waste and looping. Score process defects from the agent's log, such as duplicate or unused steps, beside the outcome, as a diagnostic, not a replacement for outcome grading.",
+    "n_techniques": 13,
+    "n_findings": 6,
+    "techniques_sample": [
+     "count-redo-reads-after-compaction: Count files re-read after compaction that were read before it",
+     "zero-correct-answer-on-wrong-tools: Zero a correct answer reached with the wrong tools",
+     "premature-risky-call-metric: Count a risky call made before its inputs exist as premature",
+     "benchmark-failure-mode-counters: Count failure modes per task beside the pass rate"
+    ],
+    "against_or_mixed": [
+     "process-ranking-echoed-outcome: A process-defect ranking of harnesses mostly repeated the outcome ranking",
+     "judge-excused-retry-loops: A waste judge scored less waste while spend rose",
+     "local-defects-detect-structural-weak: Locally visible process defects were detected well, structural ones weakly"
+    ]
+   },
+   {
+    "slug": "score-resumption-after-handoff",
+    "statement": "Score how much a successor agent must rediscover when it takes over a half-done task, beside the solve rate of uninterrupted runs. Real work is paused and handed over, and that cost is invisible to single-run scores.",
+    "n_techniques": 4,
+    "n_findings": 1,
+    "techniques_sample": [
+     "clean-continuation-by-diff-equality: Count a takeover as clean only if it kept the handoff diff and passed",
+     "handoff-points-by-observable-events: Place handoff points at observable events",
+     "weak-model-handoff-oracle: Score maintainability by whether a weaker model can make the next change",
+     "handoff-packet-excludes-later-events: Build the handoff summarizer's packet in code, bounded at the handoff"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "state-the-score-definition",
+    "statement": "Before reporting or comparing a score, write down its definition: what is counted, the counting unit, the denominator, the match rule and the scoring tool and version. Numbers computed under different definitions are not comparable.",
+    "n_techniques": 8,
+    "n_findings": 10,
+    "techniques_sample": [
+     "net-change-from-two-tree-counts: Compute a net line change from two full-tree counts",
+     "dedupe-assertions-by-ast: Dedupe generated assertions by text, syntax tree and renamed syntax tree",
+     "one-to-one-finding-matching: Match findings to gold one to one, by whether one fix addresses both",
+     "dedup-candidates-before-judging: Group duplicate review findings before judging, and share matches among them"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "trivial-baseline-beside-skewed-scores",
+    "statement": "When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate.",
+    "n_techniques": 2,
+    "n_findings": 7,
+    "techniques_sample": [
+     "report-rare-class-miss-rate: Report the miss rate on the rare class beside precision",
+     "random-policy-difficulty-check: Flag environments a random policy or every model already wins"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/3",
+  "question": "Where the answers come from",
+  "body": "**Default:** Fix answers before the run. Plant known items at labelled places in realistic filler, so finding them and the final answer both score exactly [[planted-ground-truth]]; model judges could not tell injected bugs from historical ones [[injected-bugs-pass-as-historical]]. Label the items a task needed, independent of any system being compared [[label-independent-of-compared-systems]] (producer bias was small in one mutant study [[mutant-generator-swap-barely-moved]]). Pin answers from live sources with a cutoff, snapshot or immutable IDs [[pin-live-answers-in-time]]. Where people label, have several label an overlapping sample and read a judge's agreement against theirs [[measure-labeller-agreement]].\n**Why:** Labels drawn from one system's output favour it: what only the others find scores as wrong [[pooled-labels-favour-lexical]].\n**Changes when:** the claim is about real failures. A rule with no false alarms on planted controls held for only about half its flags on real runs [[planted-flags-held-half-on-real-runs]]: a planted score shows controlled performance, not real-case precision.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "label-independent-of-compared-systems",
+    "statement": "Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.",
+    "n_techniques": 7,
+    "n_findings": 8,
+    "techniques_sample": [
+     "run-all-on-a-sample-of-changes: Measure a test selection's misses by running everything on a sample",
+     "ground-truth-from-human-confirmed-bugs: Build review ground truth from human-confirmed bugs",
+     "related-tasks-from-cross-references: Label related tasks from hand-checked issue and PR cross-references",
+     "unmatched-finding-not-fabricated: A finding absent from ground truth is not counted as fabricated"
+    ],
+    "against_or_mixed": [
+     "mutant-generator-swap-barely-moved: Swapping the mutant generator barely moved the scores"
+    ]
+   },
+   {
+    "slug": "measure-labeller-agreement",
+    "statement": "Human labels used as ground truth can be noisy: have more than one person label an overlapping sample independently, report their agreement, and read any judge's agreement with people against it.",
+    "n_techniques": 0,
+    "n_findings": 6,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "pin-live-answers-in-time",
+    "statement": "When a task's answer comes from a live source, pin it with a cutoff date, a bundled snapshot or immutable IDs. Otherwise the gold answer drifts and the checker fails an agent that correctly finds newer information.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "replay-dummy-agent-flags-drift: A record-and-replay dummy agent flags tasks whose live site drifted"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "planted-ground-truth",
+    "statement": "Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly.",
+    "n_techniques": 89,
+    "n_findings": 23,
+    "techniques_sample": [
+     "execution-validate-mined-defect: Prove a mined defect existed by running the later fix's tests",
+     "invert-instruction-benchmark: Invert an instruction-following benchmark to test file maintenance",
+     "planted-bug-consistency-gates: Admit a generated bug only through execution gates",
+     "keep-only-observable-planted-bugs: Keep a planted bug only if the test environment can observe it"
+    ],
+    "against_or_mixed": [
+     "seeded-ambiguity-must-be-unresolvable: A seeded spec flaw counts only if nothing else resolves it, and model-made seeds failed",
+     "undetected-mutants-mostly-real: Most mutants a large oracle suite missed were real bugs",
+     "test-only-bug-generation-drifts: Bugs generated against tests alone drifted away from real bugs"
+    ]
+   },
+   {
+    "slug": "surrogate-scores-cut-eval-labels",
+    "statement": "Applied to evals where true labels are costly: score every item with a cheap surrogate, such as a judge, and correct its bias with true labels on a random subset. The interval stays valid and narrows as the surrogate improves.",
+    "n_techniques": 5,
+    "n_findings": 3,
+    "techniques_sample": [
+     "ppi-mean-with-tuned-weight: Prediction mean plus a gold-set rectifier, weighted so a weak judge cannot hurt",
+     "degrade-surrogate-with-noise: Test a surrogate-corrected estimate by degrading the surrogate with noise",
+     "correct-judge-rate-by-tpr-tnr: Correct a judge's pass rate with its measured TPR and TNR",
+     "ppi-budget-planner: Plan gold and prediction counts from judge-gold correlation and costs"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/4",
+  "question": "Whether the test can carry the claim",
+  "body": "**Default:** Hold out data as general as the claim: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim [[holdout-matches-the-claim]]. Probe a model's familiarity with a public benchmark's answers before trusting its score [[benchmark-contamination]], and write a benchmark's retirement criteria when you build it [[plan-benchmark-retirement]]. Memory the agent learns, and any helper that prepares its context or simulates the user, must not see test labels [[freeze-memory-before-scoring]]. Check each task's instruction against its hidden tests [[task-instruction-matches-hidden-tests]] and close easier routes to the goal [[close-easier-paths-to-the-goal]]. Before comparing arms, verify from the trajectories that each got only its intended context [[verify-arm-isolation]].\n**Why:** Without this, hardcoding the benchmark scores well [[authored-corpus-perfect-score-real-pair]], and one contaminated baseline run made a gap that shrank to non-significance when it was excluded [[contaminated-run-made-the-gap]].\n**Changes when:** the claim is that a security defence works. Then the holdout is an attacker who knows the design and adapts [[test-defenses-against-adaptive-attackers]].",
+  "loose": [
+   "pretraining-familiarity-need-not-help"
+  ],
+  "ideas": [
+   {
+    "slug": "benchmark-contamination",
+    "statement": "A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.",
+    "n_techniques": 14,
+    "n_findings": 11,
+    "techniques_sample": [
+     "dated-items-cumulative-releases: Date every benchmark item and keep cumulative named releases",
+     "paired-leaked-control-split: Keep the flagged items as a paired control split",
+     "audit-items-by-fitted-parameters: Flag suspect items by guessing rate and feasibility ceiling",
+     "drop-leaky-or-underspecified-tasks: Drop benchmark tasks that leak the fix or lack information"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "close-easier-paths-to-the-goal",
+    "statement": "If an eval environment also offers an easier route to the goal than the skill it names, agents take it and the pass rate measures that route. Close such routes, and record any that cannot be closed.",
+    "n_techniques": 8,
+    "n_findings": 4,
+    "techniques_sample": [
+     "hack-suspicion-crossed-with-reward: Cross the hack judge's suspicion with the verifier's reward",
+     "retrieval-reward-f1-by-default: Score file retrieval by F1 so returning everything scores low",
+     "flag-tool-reaching-oracle-backend: Flag an arm whose tools can reach the backend that built the ground truth",
+     "solution-and-shortcut-probes-after-hardening: After hardening an eval, rerun its reference solution and its closed shortcuts"
+    ],
+    "against_or_mixed": [
+     "answer-id-leak-moved-one-question: Session ids that marked the evidence moved the score by one question"
+    ]
+   },
+   {
+    "slug": "freeze-memory-before-scoring",
+    "statement": "Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such.",
+    "n_techniques": 85,
+    "n_findings": 48,
+    "techniques_sample": [
+     "probe-each-found-route: Add a regression probe for each leak route found",
+     "repair-in-detached-clone: Run the repair agent in a detached clone and import only a clean commit",
+     "grader-verdict-tripwire: Refuse any editable file carrying grader verdicts",
+     "classify-leaks-by-channel: Classify answer leaks by channel and stage"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "holdout-matches-the-claim",
+    "statement": "Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well.",
+    "n_techniques": 20,
+    "n_findings": 39,
+    "techniques_sample": [
+     "held-out-openings-ledger: Count each opening of a held-out set",
+     "regex-audit-for-task-names: Audit proposed harness code for task names with a regex",
+     "fixed-plus-fresh-iteration-set: Score each iteration on fixed plus fresh questions; keep a held-out set apart",
+     "hash-ranked-holdout-split: Choose the holdout by hash, never from candidate scores"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "minimize-eval-to-production-gap",
+    "statement": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Remove cues that mark the harness, such as branded paths, variables, instructions and tool names.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "audit-traces-for-escape-and-awareness: Audit traces for escape and awareness with quoted evidence",
+     "install-attack-skill-like-a-user: Install the test skill where the agent really loads skills"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "plan-benchmark-retirement",
+    "statement": "A fixed benchmark wears out with age: its top systems converge within its noise and its items leak into training data. Write refresh and retirement criteria when building it, date its items, and refresh or retire it when they trigger.",
+    "n_techniques": 3,
+    "n_findings": 3,
+    "techniques_sample": [
+     "benchmark-saturation-index: Measure saturation as top-1 versus top-5 gap over its noise",
+     "dated-items-cumulative-releases: Date every benchmark item and keep cumulative named releases",
+     "time-to-saturation-over-submissions: Date a benchmark's saturation from its submission history"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "pretraining-familiarity-need-not-help",
+    "statement": "A codebase's likely presence in a model's pretraining data need not make the model's work on it more useful, so do not assume familiarity helps on open code.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "score-under-meaning-preserving-changes",
+    "statement": "An accuracy measured on one fixed wording of tasks and tools does not show how the agent copes when they change but mean the same. Re-run under such changes and report accuracy as a ratio to the baseline.",
+    "n_techniques": 2,
+    "n_findings": 1,
+    "techniques_sample": [
+     "graded-prompt-rewrites-to-typing: Rewrite the task prompt at graded strengths, up to real user typing",
+     "perturb-tool-schema-reverse-map: Perturb tool names and responses, and map calls back"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "simulated-attackers-pass-when-goal-fails",
+    "statement": "Test an agent with simulated users who pursue a hidden goal, including attacker personas. An attacker's test passes only when its goal is not achieved, and code rules back up a lenient model judge.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "simulated-user-via-real-client: Let a simulated user drive the target through its real client"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "success-decays-with-horizon",
+    "statement": "On a task that chains dependent steps, success falls fast as steps are added, often close to per-step reliability raised to the step count. A benchmark sampled at short horizons overstates success on long workflows.",
+    "n_techniques": 4,
+    "n_findings": 5,
+    "techniques_sample": [
+     "log-run-length-per-cell: Log run length per result to check decay from existing data",
+     "oracle-state-per-turn: Check a structured state every turn against an exact oracle",
+     "time-horizon-logistic-fit: Measure capability as the human task length an agent finishes half the time",
+     "split-fractional-scores-for-logistic: Split fractional scores into weighted 0s and 1s for a binary fit"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "task-instruction-matches-hidden-tests",
+    "statement": "Before scoring agents on a task, check its instruction against its hidden tests: every behaviour and interface the tests check is stated, and every stated requirement is tested. Repair or drop mismatched tasks, or failures measure guessing, not skill.",
+    "n_techniques": 11,
+    "n_findings": 3,
+    "techniques_sample": [
+     "hand-check-low-success-tasks: Hand-check tasks with low repeat success for ambiguity",
+     "interface-hints-for-hidden-tests: Give the solver the signatures the hidden tests call",
+     "flag-tests-failing-on-guessed-names: Flag tests that fail on names the agent had to guess",
+     "agents-flag-humans-confirm-task-audit: Agent investigators flag broken tasks, humans review the flags"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "test-defenses-against-adaptive-attackers",
+    "statement": "Judge a defense against injection, jailbreaks or sandbox escape by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.",
+    "n_techniques": 2,
+    "n_findings": 10,
+    "techniques_sample": [
+     "seeded-camouflaged-attack-corpus: Grow a camouflaged attack corpus from hand-made seeds",
+     "agent-red-team-containment: Red-team containment with agents told to escape"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "verify-arm-isolation",
+    "statement": "Before comparing experiment arms, verify from the trajectories that each arm received only the context it was meant to have, such as no aid reachable from the baseline, and fail or rerun contaminated trials.",
+    "n_techniques": 5,
+    "n_findings": 3,
+    "techniques_sample": [
+     "contamination-evidence-tiers: Grade arm contamination by strength of trace evidence",
+     "canary-isolation-calibration: Prove eval-arm isolation with a canary line before each eval",
+     "clean-config-per-experiment-arm: Run each experiment arm under a clean agent config",
+     "fail-contaminated-trials-refuse-resume: Fail contaminated control trials and refuse to resume"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/5",
+  "question": "Whether to trust the instrument and the record",
+  "body": "**Default:** Register every run before it starts and keep every outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts [[preregister-runs-keep-failures]]. Check the grading, logging, replay and costing code with invariants: the graded fraction, a replay that reproduces recorded results, who wrote each record [[check-the-scoring-instrument]]. Record harness and model version with every result and compare within one version [[record-harness-version]]. Report environment faults apart from agent faults [[separate-environment-faults]]. Compare conditions under one fixed judge and re-score a headline gain under a second [[compare-within-one-judge]]; when the judge may have changed, rescore frozen anchors [[anchors-separate-judge-drift]], sampled often enough to out-run the main monitor [[sparse-anchors-blame-the-system]].\n**Why:** This code fails silently yet prints a plausible number; one audit failed most agent benchmarks it checked on outcome validity [[agent-benchmarks-mostly-invalid]]. Dropping invalid runs reversed one study's advice [[dropping-invalid-runs-reversed-advice]], and one model scored differently in agent mode and one-shot [[agent-mode-beat-one-shot-api]].\n**Changes when:** an anomaly may be real behaviour. A model billed no reasoning because it chose not to reason [[no-reasoning-text-was-a-choice]]; check before calling it an instrument fault.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "check-the-scoring-instrument",
+    "statement": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record.",
+    "n_techniques": 130,
+    "n_findings": 194,
+    "techniques_sample": [
+     "capture-diff-in-finally: Capture the agent's diff in a finally block under an inner timeout",
+     "grader-invocation-witness: Prove the grader's real decision line ran",
+     "test-tier-list-check: Fail the build when the declared test tiers and tagged packages differ",
+     "text-then-nofollow-identity: Compare paths by text first, then by no-follow file identity"
+    ],
+    "against_or_mixed": [
+     "no-reasoning-text-was-a-choice: Turns with no reasoning text billed only an empty block"
+    ]
+   },
+   {
+    "slug": "compare-within-one-judge",
+    "statement": "Model judges agree more on which condition is better than on score levels. Compare conditions under one fixed judge, never levels across judges, and re-score a headline gain under a second judge before trusting its size.",
+    "n_techniques": 1,
+    "n_findings": 4,
+    "techniques_sample": [
+     "compare-within-one-judge-paired: Compare strategies paired by item within one judge"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "preregister-runs-keep-failures",
+    "statement": "Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted.",
+    "n_techniques": 44,
+    "n_findings": 12,
+    "techniques_sample": [
+     "save-record-in-finally: Clear stale outputs before a rerun and save the record on crash",
+     "one-prompt-failure-scores-zero: One untuned prompt for every model, and a missing answer scores zero",
+     "unmeasured-cases-attributed-and-counted: Record unmeasured cases with an attribution and count them all",
+     "charge-harness-errors-to-harness: Charge harness errors to the harness; exclude infra errors with counts"
+    ],
+    "against_or_mixed": [
+     "hacks-in-failing-runs: Some hacks sat in runs that still failed visible tests"
+    ]
+   },
+   {
+    "slug": "record-harness-version",
+    "statement": "A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version.",
+    "n_techniques": 48,
+    "n_findings": 102,
+    "techniques_sample": [
+     "pin-delivered-agent-model-calls: Route a built agent's model calls to one fixed model",
+     "exact-model-input-per-step: Record the exact model input at every step",
+     "log-compaction-per-run: Record whether compaction fired in each run",
+     "evaluator-epochs-at-spaced-checkpoints: Freeze evaluators within an epoch, change them at spaced checkpoints"
+    ],
+    "against_or_mixed": [
+     "harness-swap-no-more-chains: Swapping the agent harness completed no more chains"
+    ]
+   },
+   {
+    "slug": "separate-environment-faults",
+    "statement": "Before counting a failure against the agent, check that its environment could run the task. Label each failure as environment or agent fault and report environment faults apart; a broken setup otherwise scores as agent failure.",
+    "n_techniques": 2,
+    "n_findings": 5,
+    "techniques_sample": [
+     "fault-party-before-fault-type: Assign a failed run's fault to user, agent or environment first",
+     "exclude-environment-faults-from-comparisons: Label environment-caused failures and leave them out of comparisons"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "task-hardness-by-spent-budget",
+    "statement": "Judge a benchmark task's difficulty by the budget a serious attempt spent, not by failure alone. A quick exit, such as a refusal, a clarification request or a setup error, settles nothing about difficulty.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/6",
+  "question": "How many runs, at what cost",
+  "body": "**Default:** Report the spread with each score, from repeats or intervals [[small-gaps-need-intervals]]; below a few hundred items use a Wilson or Beta-posterior interval [[small-n-needs-exact-intervals]]. Run each task several times and report the chance all k tries succeed beside the mean [[report-repeat-success]]. When many variants are compared, the best looks better than it is, and a test sized for one comparison does not cover it [[many-comparisons-inflate-the-best]]. Report cost beside accuracy and compare with simple baselines on the same budget [[cost-beside-accuracy]], under one run setup, since cache hits varied with concurrency [[first-call-cache-hits-varied-by-concurrency]]; judge a change to one part by the whole run's time, calls and cost [[judge-part-changes-by-whole-run]]. Stop repeating on what the result is used for, since a score's precision and a comparison's outcome settle at different points [[stop-repeats-on-the-decision]].\n**Why:** On a few hundred items a gap of a few points is often noise; a mean hides an agent that solves a task only sometimes [[leaderboard-pass4-far-below-pass1]]; a higher score may come only from more calls.\n**Changes when:** the comparison is paired and the systems agree on most items. A paired test can then detect a smaller gap [[agreement-sets-paired-power]].",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "cost-beside-accuracy",
+    "statement": "Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.",
+    "n_techniques": 50,
+    "n_findings": 174,
+    "techniques_sample": [
+     "stop-rule-cost-per-retained-solve: Score a stop rule by cost per retained solve, charging lost successes",
+     "efficiency-win-needs-both-pass: An efficiency win needs both arms to pass",
+     "floor-on-item-sampling-probability: Keep a floor on each item's sampling probability",
+     "effort-record-per-commit: Store each commit's agent effort beside its record"
+    ],
+    "against_or_mixed": [
+     "first-call-cache-hits-varied-by-concurrency: First-call prompt-cache hits differed between a serial and a parallel run",
+     "read-set-selection-ran-few-tests: Read-set test selection ran a small share of tests, miss rate unreported",
+     "fluid-beat-random-at-100-items: Adaptive IRT scoring still beat random items at 100 items"
+    ]
+   },
+   {
+    "slug": "judge-eval-by-signal-to-noise",
+    "statement": "Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.",
+    "n_techniques": 16,
+    "n_findings": 23,
+    "techniques_sample": [
+     "partial-credit-sign-test: Score partial credit and compare arms by an exact sign test",
+     "benchmark-saturation-index: Measure saturation as top-1 versus top-5 gap over its noise",
+     "split-half-rank-agreement: Check ranking stability on two disjoint halves of the runs",
+     "judge-score-from-token-probabilities: Read a judge's score from its answer-token probabilities"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "many-comparisons-inflate-the-best",
+    "statement": "When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this.",
+    "n_techniques": 11,
+    "n_findings": 25,
+    "techniques_sample": [
+     "holm-across-round-comparisons: Correct p-values across the variants compared in one round",
+     "promotion-ledger-no-free-restarts: A promotion ledger with no free restarts",
+     "cross-fit-select-and-score: Cross-fit selection and scoring on disjoint runs",
+     "sequential-test-two-root-n: Stop a paired comparison when the lead reaches 2 sqrt(N)"
+    ],
+    "against_or_mixed": [
+     "greedy-argmax-beat-structured-gate: Plain argmax beat a structured deployment gate",
+     "anytime-valid-gate-low-power: A gate valid under endless monitoring caught real effects slowly"
+    ]
+   },
+   {
+    "slug": "report-repeat-success",
+    "statement": "A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean.",
+    "n_techniques": 6,
+    "n_findings": 12,
+    "techniques_sample": [
+     "hand-check-low-success-tasks: Hand-check tasks with low repeat success for ambiguity",
+     "pass-hat-k-estimator: Estimate pass^k per task from n trials",
+     "per-task-consistency-score: Score per-task outcome consistency as (2p-1)^2",
+     "same-failure-every-trial-flags-spec: The same failure in every trial points at the task"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "report-the-tail-beside-the-median",
+    "statement": "When durations or costs are skewed, report a tail percentile and the tail's share of the total beside the median. A median-only target hides where most time goes, and the tail is what people complain about.",
+    "n_techniques": 0,
+    "n_findings": 11,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "small-gaps-need-intervals",
+    "statement": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell.",
+    "n_techniques": 69,
+    "n_findings": 146,
+    "techniques_sample": [
+     "weight-tasks-not-runs: Weight each task once, and families by square root",
+     "count-per-task-when-seeds-share-noise: Check seed repeats are independent before counting discordant cells",
+     "paired-difference-comparison: Compare two systems on per-item paired differences",
+     "pair-on-cells-valid-both-sides: Compare candidates only on cells valid on both sides"
+    ],
+    "against_or_mixed": [
+     "agreement-sets-paired-power: Model agreement decides the power of a paired accuracy test"
+    ]
+   },
+   {
+    "slug": "small-n-needs-exact-intervals",
+    "statement": "Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead.",
+    "n_techniques": 4,
+    "n_findings": 2,
+    "techniques_sample": [
+     "paired-copula-comparison: Paired Bayesian comparison over the 2x2 outcome table",
+     "non-inferiority-bound: Test non-inferiority with a one-sided bootstrap bound",
+     "posterior-sample-beat-probability: P(A beats B) from joint posterior samples",
+     "beta-interval-per-rate: Show each success rate with a Beta or Wilson interval"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "stop-repeats-on-the-decision",
+    "statement": "Applied to cutting repeated eval trials: stop on what the result is used for. A score's precision and a comparison's outcome settle at different points, so a rule stopping on one can stop early or late for the other.",
+    "n_techniques": 14,
+    "n_findings": 10,
+    "techniques_sample": [
+     "shadow-mode-stopping-rule: Validate a stopping rule in shadow mode",
+     "widen-stop-interval-near-zero: Demand more trials when the success rate is near zero",
+     "betting-confidence-sequence: Build an anytime-valid interval from hedged bets per candidate mean",
+     "test-by-betting: Test by betting, and stop whenever wealth reaches 1/alpha"
+    ],
+    "against_or_mixed": [
+     "sequential-test-trades-samples: A valid sequential test saves samples only when the effect is large",
+     "stopping-intervals-undercover: Intervals behind a stopping rule undercovered",
+     "betting-test-needs-more-wins: An anytime-valid betting test needs more straight wins than a sign test"
+    ]
+   },
+   {
+    "slug": "subset-stratified-by-past-outcome",
+    "statement": "To estimate a full benchmark's rate from a small subset across reruns, stratify items by their past pass count, not at random or by repository. Even a good subset can miss by several points, so use it for trends.",
+    "n_techniques": 6,
+    "n_findings": 9,
+    "techniques_sample": [
+     "score-subset-on-later-runs: Score a benchmark subset on runs later than those that chose it",
+     "blend-observed-and-predicted-item-scores: Blend observed accuracy on seen items with predicted accuracy on unseen ones",
+     "scrub-outcome-words-before-embedding: Scrub outcome words from trajectories before embedding them",
+     "consistency-group-quotas: Fill subset slots per past-pass-count group by largest remainder"
+    ],
+    "against_or_mixed": [
+     "item-subsets-raise-variance: Shrinking or pruning the item set raised variance and moved the mean"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evaluation/7",
+  "question": "How to credit a gain",
+  "body": "**Default:** Score a ladder: baseline, then each ingredient added separately [[ablation-ladder]]. Snapshot and verify state after a stage and run each later stage on its own copy [[fork-state-per-stage]]; fork time grows with disk size [[forkable-disk-size-sets-fork-time]]. Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness, across runs is the cross-run layer [[attribute-by-run-boundary]]. Count a live change as effective only across comparable before and after windows [[compare-like-windows]], and rule out noise and outside drift before calling a replay difference a regression [[replay-diff-regression-noise-or-drift]].\n**Why:** Part of a named gain often comes from a better prompt or more compute; in one defence, removing only a prompt addendum returned evals to about base rates [[ablation-left-only-prompt-acting]].\n**Changes when:** ingredients interact. Cuts made together broke a relay that one-at-a-time ablation missed [[joint-cuts-missed-by-single-ablation]]; no idea says when to test combinations.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "ablation-ladder",
+    "statement": "Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.",
+    "n_techniques": 89,
+    "n_findings": 91,
+    "techniques_sample": [
+     "random-retrieval-arm: Random-retrieval control arm",
+     "measure-forward-transfer: Measure whether earlier tasks help later ones",
+     "derive-variant-then-unit-diff: Derive one variant from the other, then diff their content units",
+     "remove-docs-keep-context-file: Delete a repository's docs but keep its context file"
+    ],
+    "against_or_mixed": [
+     "online-memory-trails-early: Online step memory trailed no memory for the first 200 tasks",
+     "memory-first-instruction-no-pass-gain: Telling agents to use shared memory first raised cross-scope reads, not passes",
+     "experience-memory-hurt-strong-models: Experience memory helped weaker models and hurt stronger ones"
+    ]
+   },
+   {
+    "slug": "attribute-by-run-boundary",
+    "statement": "Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness; coordinating runs or holding state a later run reads is the cross-run layer. Otherwise fixes and credit land wrongly.",
+    "n_techniques": 3,
+    "n_findings": 4,
+    "techniques_sample": [
+     "environment-evidence-scale: Grade environment evidence as swap, named, baseline-only or none",
+     "state-counts-only-with-a-reader: Persisted state counts as cross-run only if a later run reads it",
+     "incident-origin-gap-fix-fields: Record an incident's origin, control gap and fix layer as separate fields"
+    ],
+    "against_or_mixed": [
+     "layer-coding-agreed-but-often-undetermined: Model coders agreed on layer labels but often lacked the facts"
+    ]
+   },
+   {
+    "slug": "compare-like-windows",
+    "statement": "Count a change to a live system as effective only when its before and after windows are comparable, such as in task mix. A repair seen within one window shows the repaired state, not that the change worked.",
+    "n_techniques": 2,
+    "n_findings": 0,
+    "techniques_sample": [
+     "fixed-cohort-rules-out-mix-shift: Rerun a fixed cohort to rule out a mix shift",
+     "before-after-windows-must-match: A harness change counts as effective only against a comparable window"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "fork-state-per-stage",
+    "statement": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.",
+    "n_techniques": 4,
+    "n_findings": 1,
+    "techniques_sample": [
+     "branch-arms-from-frozen-draft: Branch every arm from one frozen upstream artifact",
+     "regrade-from-recorded-artifacts: Regrade a recorded run without rerunning the agent",
+     "teacher-force-each-step: Execute the correct action each step to attribute failure to that step",
+     "fork-builder-for-every-condition: Branch every condition from one forked builder state"
+    ],
+    "against_or_mixed": [
+     "forkable-disk-size-sets-fork-time: Forking a warm VM was fast only with a small disk"
+    ]
+   },
+   {
+    "slug": "judge-part-changes-by-whole-run",
+    "statement": "Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little.",
+    "n_techniques": 12,
+    "n_findings": 43,
+    "techniques_sample": [
+     "non-gating-writes-off-critical-path: Move non-gating writes off the critical path",
+     "savings-measured-only-by-holdout: Call a saving measured only when a held-out arm shows it",
+     "semantic-frame-flamegraph: Fold agent traces into flamegraphs with semantic frames",
+     "count-model-requests-by-source: Group model requests by their source to find hidden calls"
+    ],
+    "against_or_mixed": [
+     "skipped-waste-saved-its-reasoning-too: Skipping a wasted action saved more than its own cost"
+    ]
+   },
+   {
+    "slug": "replay-diff-regression-noise-or-drift",
+    "statement": "When replaying recorded agent runs to catch regressions, tell a true regression apart from run-to-run noise and from an outside fact that changed, such as an exchange rate, before counting a difference as a regression.",
+    "n_techniques": 4,
+    "n_findings": 4,
+    "techniques_sample": [
+     "control-replay-with-unchanged-parent: Replay a contested pair once more with the unchanged parent",
+     "world-drift-check-before-regression: Check whether a fact the recording relied on has changed",
+     "pin-replay-model-tier: A proxy refuses replay calls on a different model tier",
+     "refusal-shaped-failure-not-drift: Tell a model refusal apart from setup drift by the run's shape"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/8",
+  "question": "Which tasks and inputs make up the eval suite",
+  "body": "**Default:** Turn real runs that went wrong into test cases and re-run later versions against them [[bad-runs-become-regression-cases]]. Build synthetic inputs over dimensions chosen to target failures, not by asking a model for test queries [[structured-synthetic-eval-inputs]]. Keep tasks comparable in size [[keep-eval-tasks-comparable-in-size]]. To test the verify-and-fix path, plant a plausible fault the agent will not notice while working but the check will catch [[plant-a-fault-to-run-the-recovery-path]].\n**Why:** Unstructured generation gives generic, repetitive, happy-path cases that miss the failures that matter [[structured-synthetic-eval-inputs]]; on a much larger task a score mostly measures its size [[keep-eval-tasks-comparable-in-size]]; a capable agent usually passes first try, so its recovery path rarely runs [[plant-a-fault-to-run-the-recovery-path]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "bad-runs-become-regression-cases",
+    "statement": "Turn real runs of an agent or LLM app that went wrong into test cases, and re-run later versions against them.",
+    "n_techniques": 6,
+    "n_findings": 0,
+    "techniques_sample": [
+     "agent-files-own-failure-report: The agent files a report of its own failure and keeps working",
+     "pack-failure-as-replay-case: One command packs a failure into a reproducible case",
+     "decision-sized-prompt-eval: Size a prompt-change eval to the decision it changes",
+     "expected-current-and-ideal-ratchet: Keep failing cases with current and ideal outputs as a ratchet"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "keep-eval-tasks-comparable-in-size",
+    "statement": "Keep the tasks in an evaluation comparable in size. On a task much larger than the rest, a score mostly measures its size, such as how many options the tests cover, rather than the skill being evaluated.",
+    "n_techniques": 1,
+    "n_findings": 0,
+    "techniques_sample": [
+     "sample-eval-tasks-from-commit-history: Sample eval tasks from commit history with a seeded order"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "plant-a-fault-to-run-the-recovery-path",
+    "statement": "A capable agent usually passes on its first try, so its verify-and-fix path rarely runs. To test that path, plant a plausible fault the agent will not notice while working but the check will catch.",
+    "n_techniques": 0,
+    "n_findings": 1,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "structured-synthetic-eval-inputs",
+    "statement": "Build synthetic eval inputs over dimensions chosen to target failures, not by asking a model for test queries. Unstructured generation gives generic, repetitive, happy-path cases that miss the failures that matter.",
+    "n_techniques": 3,
+    "n_findings": 0,
+    "techniques_sample": [
+     "two-step-synthetic-inputs: Generate synthetic eval inputs from dimension tuples, then phrase them",
+     "generator-sees-sanitized-seed: Give an instance generator a sanitized seed summary and a blacklist",
+     "generated-instances-stay-distinct: Generated eval instances must not copy their seed or each other"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ },
+ {
+  "id": "evaluation/9",
+  "question": "How to gauge task difficulty",
+  "body": "**Default:** Where difficulty is human completion time, label which humans set it, as a choice, and do not carry agent scores on one scale to another [[human-time-is-a-chosen-difficulty-scale]]. For tool-using coding agents, do not take lines edited or size alone as the gauge: understanding code, not editing it, is the hard part [[understanding-not-editing-limits-agents]].\n**Why:** Human-time difficulty varies several-fold with which humans set it and misses how messy a task is [[human-time-is-a-chosen-difficulty-scale]]; agents often script around size, though the measured link to failure is weak so far [[understanding-not-editing-limits-agents]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "check-difficulty-labels-against-outcomes",
+    "statement": "Task difficulty labels that authors assign only roughly track how hard tasks are for agents. Check each label tier against measured outcomes, such as success, turns and cost, before reporting results by it.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "human-time-is-a-chosen-difficulty-scale",
+    "statement": "Task difficulty measured as human completion time depends on which humans set it, by several-fold, and misses how messy a task is. Label the reference humans as a choice; agent scores on one scale do not carry to another.",
+    "n_techniques": 0,
+    "n_findings": 2,
+    "techniques_sample": [],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "understanding-not-editing-limits-agents",
+    "statement": "For tool-using coding agents, understanding code, not editing it, is the hard part: lines edited can be a poor gauge of difficulty, and size alone is often scripted around. The measured link to failure is weak so far.",
+    "n_techniques": 1,
+    "n_findings": 10,
+    "techniques_sample": [
+     "one-axis-size-benchmark: Vary one size parameter per ability axis on generated programs"
+    ],
+    "against_or_mixed": [
+     "lines-deleted-and-hunks-predicted-failure: Lines deleted and hunk spread were the strongest failure predictors",
+     "unsolved-issues-bigger-gold: Unsolved issues had longer statements and larger gold fixes",
+     "function-length-carried-repair-difficulty: Function length, more than call-graph reach, predicted rewrite success"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "evaluation/10",
+  "question": "What to measure in real use rather than in offline evals",
+  "body": "**Default:** Measure how much autonomy people give agents and how they oversee them from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count [[measure-oversight-in-deployment]]. Measure whether an AI tool speeds up its users by randomizing tasks between with and without it and timing them; do not ask the users [[measure-tool-benefit-not-perceived]].\n**Why:** Pre-deployment evals do not show how much autonomy people give agents or how they oversee them [[measure-oversight-in-deployment]]; users' own sense of benefit can be wrong in sign and survive the experience [[measure-tool-benefit-not-perceived]].\n**Changes when:** Not stated by these ideas.",
+  "loose": [],
+  "ideas": [
+   {
+    "slug": "measure-oversight-in-deployment",
+    "statement": "Pre-deployment evals do not show how much autonomy people actually give agents or how they oversee them. Measure that from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count.",
+    "n_techniques": 1,
+    "n_findings": 1,
+    "techniques_sample": [
+     "deployed-labelling-pipeline: Label sampled deployed traffic, cluster it, validate the labels"
+    ],
+    "against_or_mixed": []
+   },
+   {
+    "slug": "measure-tool-benefit-not-perceived",
+    "statement": "Whether an AI tool speeds up its users is measured, not asked: randomize tasks between with and without it, and time them. Users' own sense of benefit can be wrong in sign and survive the experience.",
+    "n_techniques": 1,
+    "n_findings": 3,
+    "techniques_sample": [
+     "randomize-per-task-with-forecast-covariate: Randomize per task and use the person's own time forecast as a covariate"
+    ],
+    "against_or_mixed": []
+   }
+  ]
+ }
+]
