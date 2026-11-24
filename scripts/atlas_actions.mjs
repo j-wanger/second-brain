@@ -136,15 +136,15 @@ async function run(label, viewport, colorMode) {
     await page.evaluate(() => { openTheme = null; setView('decisions'); }); await page.waitForTimeout(200);
     return b.view !== 'themes' || b.openDecision || !b.essay ? `after Back: view ${b.view}, open ${b.openDecision}, essay shown ${b.essay}` : '';
   });
-  await check('queue holds proposals, decisions and questions, no ideas or hubs', async () => {
+  await check('queue holds decisions, questions and proposals, no ideas or hubs', async () => {
     const r = await page.evaluate(() => { const q = queue(); const props = new Set(pendingProps().map(p => 'c:' + p.concept));
-      const rank = x => ({ proposal: 0, decision: 1, question: 2 })[x.kind];
+      const rank = x => ({ decision: 0, question: 1, proposal: 2 })[x.kind];
       const decOrder = DECISIONS.filter(d => stateOf(d).k !== 'agreed').map(d => 'decision:' + d.id);
       return { bad: q.filter(x => !(x.kind === 'proposal' ? props.has(x.id) : x.kind === 'decision' ? x.id.startsWith('decision:') : x.kind === 'question' && x.id.startsWith('q:'))).map(x => x.id),
         nDec: q.filter(x => x.kind === 'decision').length, nQ: q.filter(x => x.kind === 'question').length, nQs: QUESTIONS.length,
         sorted: q.every((x, i) => !i || rank(q[i - 1]) <= rank(x)), decsInOrder: JSON.stringify(q.filter(x => x.kind === 'decision').map(x => x.id)) === JSON.stringify(decOrder),
         ideas: q.filter(x => x.node && x.kind !== 'proposal').length }; });
-    return r.bad.length ? 'unexpected items: ' + r.bad.slice(0, 3).join(', ') : !r.nDec ? 'no decisions in queue' : r.nQ !== r.nQs ? `${r.nQ} of ${r.nQs} questions in queue` : !r.sorted ? 'not ordered proposals, decisions, questions' : !r.decsInOrder ? 'decisions not in theme reading order' : r.ideas ? 'ideas in queue' : '';
+    return r.bad.length ? 'unexpected items: ' + r.bad.slice(0, 3).join(', ') : !r.nDec ? 'no decisions in queue' : r.nQ !== r.nQs ? `${r.nQ} of ${r.nQs} questions in queue` : !r.sorted ? 'not ordered decisions, questions, proposals' : !r.decsInOrder ? 'decisions not in theme reading order' : r.ideas ? 'ideas in queue' : '';
   });
   await check('header "to read" opens first queue item', async () => {
     const q = await queue(); await act(page.locator('#nextRead'));
@@ -161,7 +161,7 @@ async function run(label, viewport, colorMode) {
     const before = await cur(); await page.keyboard.press('n'); await page.waitForTimeout(400); const c = await cur();
     return c === before ? 'did not move' : shownItem(c);
   });
-  await check('Next walks proposals, then decisions, then questions', async () => {
+  await check('Next walks decisions, then questions, then proposals', async () => {
     const q = await queue(); const firstQ = q.findIndex(x => x.startsWith('q:')); if (firstQ < 1) return 'no decision before the first question';
     // the whole walk in-page (fast), then the decision -> question hand-over and the wrap-around through the buttons
     const walk = await page.evaluate(n => { const out = []; openItem(queue()[0].id); out.push(curItem()); for (let i = 1; i < n; i++) { nextToRead(); out.push(curItem()); } return out; }, q.length);
@@ -249,10 +249,12 @@ async function run(label, viewport, colorMode) {
     isPhone ? await page.touchscreen.tap(x, y) : await page.mouse.click(x, y); await page.waitForTimeout(450);
     const s = await g(); return s.selected !== id ? `selected ${s.selected}, expected ${id}` : '';
   });
-  await check('"Start reading" from overview', async () => {
-    await page.evaluate(() => { selected = null; renderAll(); }); await page.waitForTimeout(200);
-    const q = await queue(); await act(page.locator('#sheet [data-next]').first()); const c = await cur();
-    const m = c !== q[0] ? `on ${c}, expected ${q[0]}` : await shownItem(q[0]);
+  await check('"Start reading" from the Graph overview opens the first decision', async () => {
+    await page.evaluate(() => { setView('graph'); selected = null; renderAll(); }); await page.waitForTimeout(300);
+    const q = await queue(); if (!q[0].startsWith('decision:')) return `queue starts with ${q[0]}, not a decision`;
+    await act(page.locator('#sheet [data-next]').first()); const c = await cur();
+    const v = await page.evaluate(() => view);
+    const m = c !== q[0] ? `on ${c}, expected ${q[0]}` : v !== 'decisions' ? `view is ${v}, expected decisions` : await shownItem(q[0]);
     const id = await page.evaluate(() => nodes.filter(n => n.type === 'idea').sort((a, b) => b.pr - a.pr)[0].id);  // back to an idea in the graph for the checks below
     await page.evaluate(id => goNode(id), id); await page.waitForTimeout(400); return m;
   });

@@ -449,13 +449,18 @@ let paintQueued = false;
 const zoom = d3.zoom().scaleExtent([.2, 6]).on('zoom', ev => { root.attr('transform', ev.transform); zoomK = ev.transform.k; if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; paintLabels(); }); } });
 svg.call(zoom).on('click', () => { selected = null; renderAll(); });
 function size() { const r = document.getElementById('graph').getBoundingClientRect(); return [r.width, r.height]; }
+// pan only a shown graph to a placed node: a hidden (zero-size) graph or an unplaced node gave NaN transforms
+function panTo(n) { const [w, h] = size(); const k = d3.zoomTransform(svg.node()).k;
+  if (!(w > 0 && h > 0) || !Number.isFinite(n.x) || !Number.isFinite(n.y) || !(k > 0)) return;
+  svg.transition().duration(400).call(zoom.translateTo, n.x, n.y); }
 function fitTo(ns, dur = 600) {
   if (!ns.length || !(size()[0] > 0 && size()[1] > 0)) return;  // hidden graph (Themes view): fitting to a 0-size box set the zoom to 0
-  const pts = ns.filter(n => n.x != null); if (!pts.length) return;
+  const pts = ns.filter(n => Number.isFinite(n.x) && Number.isFinite(n.y)); if (!pts.length) return;  // freshly shown nodes can have no position yet
   const [w, h] = size(); const x0 = d3.min(pts, d => d.x), x1 = d3.max(pts, d => d.x), y0 = d3.min(pts, d => d.y), y1 = d3.max(pts, d => d.y);
   const padX = w < 600 ? 200 : 140, padY = 70;
   const k = Math.min(2.2, .9 / Math.max((x1 - x0 + padX) / w, (y1 - y0 + padY) / h));
   const t = d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  if (![t.x, t.y, t.k].every(Number.isFinite)) return;
   svg.transition().duration(matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : dur).call(zoom.transform, t);
 }
 document.getElementById('zin').onclick = () => svg.transition().call(zoom.scaleBy, 1.4);
@@ -516,7 +521,7 @@ function queue() {
     .map(n => ({ id: n.id, kind: 'proposal', label: n.label, node: n }));
   const decs = DECISIONS.filter(d => stateOf(d).k !== 'agreed').map(d => ({ id: 'decision:' + d.id, kind: 'decision', label: d.question, dec: d }));
   const qs = QUESTIONS.filter(q => !answerOf(q)).map(q => ({ id: 'q:' + q.id, kind: 'question', label: q.question, q }));
-  return [...props, ...decs, ...qs];
+  return [...decs, ...qs, ...props];  // decisions are what the owner reads; rewordings of signed idea text come last
 }
 // the queue item the reader is on: the open question, the open decision, or the selected node in the graph
 function curItem() {
@@ -673,7 +678,7 @@ function renderProgress() {
 function select(id, pan = true) {
   selected = id; renderAll();
   const n = nodeById.get(id);
-  if (pan && n && n.x != null) { const t = d3.zoomTransform(svg.node()); const [w, h] = size(); svg.transition().duration(400).call(zoom.translateTo, n.x, n.y); }
+  if (pan && n) panTo(n);
   if (matchMedia('(max-width: 820px)').matches && id) document.getElementById('sheet').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 function renderAll() { paint(); renderSheet(); renderProgress(); renderReader(); }
@@ -722,8 +727,10 @@ function ensureVisible(n) {
 }
 function goNode(id) {
   const n = nodeById.get(id); if (!n) return;
+  // show the graph before recolouring: recolouring a hidden (zero-size) graph fits to NaN
+  if (view !== 'graph') setView('graph', true);
   ensureVisible(n);
-  if (view !== 'graph') { setView('graph', true); if (!(d3.zoomTransform(svg.node()).k > .05)) fitTo(nodes.filter(visible), 0); }
+  if (!(d3.zoomTransform(svg.node()).k > .05)) fitTo(nodes.filter(visible), 0);
   select(id);
 }
 function themeState(t, what = 'theme') {
@@ -857,7 +864,7 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) res.
 function setColor(m, { keep = false } = {}) { const changed = m !== colorBy; colorBy = m; activeCluster = null;
   if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); if (!keep) selected = null; sim.alpha(.9).restart();
     // keep: a link switched the colouring to show its target; once the layout settles, centre the target instead of fitting all
-    setTimeout(() => { const n = keep && selected && nodeById.get(selected); if (n && n.x != null && visible(n)) svg.transition().duration(400).call(zoom.translateTo, n.x, n.y); else if (!keep) fitTo(nodes.filter(visible)); }, 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); document.getElementById('byProject').classList.toggle('on', m === 'project'); document.body.classList.toggle('pm', m === 'project'); if (!keep) try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
+    setTimeout(() => { const n = keep && selected && nodeById.get(selected); if (n && visible(n)) panTo(n); else if (!keep) fitTo(nodes.filter(visible)); }, 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); document.getElementById('byProject').classList.toggle('on', m === 'project'); document.body.classList.toggle('pm', m === 'project'); if (!keep) try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
 document.getElementById('byHub').onclick = () => setColor('hub');
 // ---------- shape: ideas and evidence per hub, and which projects cite them ----------
 function renderShape() {
