@@ -25,6 +25,7 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - sources/repos/MrZoyo__deslop-GPT.md: deslop names mutual-support slop, a fallback that exists only because a test exercises it and a test that exists only because the fallback was added; neither is independent evidence (unmeasured)
 - sources/repos/nirecom__agents.md: an outline step proposes 2-3 mutually exclusive directions, file paths and step sequences forbidden, before any detailed plan (unmeasured)
 - sources/repos/uber__submitqueue.md: the lens prompt counts added surface the stated intent does not need (a package, interface, dependency) as a should-fix whose fix is deletion (unmeasured)
+- sources/repos/EveryInc__compound-engineering-plugin.md: ce-plan proceeds without the person's confirmation only for Lightweight plans with no call-outs; Standard and Deep plans always ask, since a short summary over many silent decisions invites rubber-stamping (unmeasured)
 
 ## History
 - 2026-11-16 b12: created from the 13,671-lines-deleted post; no idea says review misses need (independent-verifier covers who checks, not what)
@@ -44,3 +45,4 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - 2026-11-18 b144: refined with the nirecom/agents repo; statement unchanged
 - 2026-11-18 b161: refined with the SubmitQueue repo note; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-24 b182: refined with the compound-engineering repo study (plan confirmation by plan depth); statement unchanged

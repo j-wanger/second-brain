@@ -27,6 +27,7 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - sources/repos/kbwo__ccmanager.md: CCManager runs a regex blocklist of dangerous commands before its model approval judge, so the judge only decides what the blocklist lets through; git force-push and hard reset are left to the judge (unmeasured)
 - sources/repos/narumiruna__pi-extensions.md: a least-privilege research note: models propose actions, a separate trusted mechanism decides authorization; a judge may stop, narrow, re-plan or escalate but never grant, and untrusted observations never create authority (unmeasured)
 - sources/repos/qybaihe__mu.md: kyrn/docs/01-jev-integration-brainstorm.md; the judge judges and code acts: it may add confirmation or refusal but never lift a gate for the user, and hard rules and the sandbox, not the judge, are the safety boundary (unmeasured)
+- sources/repos/DevMortimer__pi-warden.md: in the default evidence mode destructive-pattern hits only inform the judge, whose score sets the hold level, so task-asked git reset --hard and npm publish warn instead of holding (the case to avoid, unmeasured)
 
 ## History
 - 2026-11-16 b43: created from Dependable Agents Need Hard and Fuzzy Rules; guard-the-boundary-out-of-reach says where a guard runs, not how a model layer may combine with it
@@ -46,3 +47,4 @@ Applied to adding model judgment beside a code guard: by default the judgment on
 - 2026-11-18 b152: refined with the Governance-Agents repo study; statement unchanged
 - 2026-11-18 f-b152: verifier b152 (log 20342): the same repository's same claim is already cited on this item: notes/items/arxiv-org-abs-2611-01043.md already cites narrow(); ricodoco__Governance-Agents line removed; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-24 b182: refined with the pi-warden repo study (judge widens past the pattern floor, the case to avoid); statement unchanged

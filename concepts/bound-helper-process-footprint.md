@@ -18,3 +18,4 @@ Helper processes an agent's tools start, such as language servers, keep holding 
 ## History
 - 2026-11-18 f-b149: created (verifier b149, log 19951): b149's store_gap said no idea covers bounding helper processes' resources and limits-outside-the-agent is about budget and stop switches, which makes the outcome new; bound-language-server-footprint moved here as its technique
 - 2026-11-23 b181: refined with the KiroCrew repo study; cgroup-scope-per-spawn-tree-under-capped-slice attached as technique; statement unchanged
+- 2026-11-24 b182: per-call-language-servers-cold-kotlin-missed attached as mixed from the pi-extensions repo study; statement unchanged

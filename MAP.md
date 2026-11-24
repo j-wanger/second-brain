@@ -1,6 +1,6 @@
 # Store index (small)
 
-19 problem hubs, 331 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
+19 problem hubs, 332 ideas. Idea slugs only, by hub; indent = child idea. Statements are not listed here: run ./sb find "<what the item says>" and read each candidate file in full before deciding.
 
 ## agent-changes-what-steers-it
 - agent-writable-state-is-attack-surface
@@ -109,6 +109,7 @@
 
 ## misleading-scores
 - benchmark-contamination
+- check-difficulty-labels-against-outcomes
 - check-the-scoring-instrument
   - separate-environment-faults
   - state-the-score-definition

@@ -15,7 +15,7 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 ## Implementations
 - notes/items/arxiv-org-abs-2607-13104.md: a survey of self-improving agents models an agent as weights plus scaffold and states this as a design claim (unmeasured)
 - sources/repos/ANative-Lab__EvoAgentX.md: EvoAgentX's SEW serializes a workflow to text (python, yaml, BPMN), has a model rewrite it under a mutation prompt and parses it back, so structure is searched as editable scaffold (unmeasured)
-- sources/repos/Infini-AI-Lab__hermit.md: Hermit trains a harness adapter (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving the harness and model unchanged (unmeasured)
+- sources/repos/Infini-AI-Lab__hermit.md: Hermit trains a harness adapter (instructions, skills, memory, tools, sub-agents) deployed through the host's extension points, leaving the harness and model unchanged; weight training and log-probability methods are out, as closed base agents expose neither (unmeasured)
 - sources/repos/QoderAI__better-harness.md: self-evolution of prompts, memory, tools or skills changes scaffold artifacts, not model capability, so a scaffold gain is never reported as a capability gain (unmeasured)
 - sources/repos/quqxui__RSI-Flow.md: RSI-Flow edits prompts and harness artifacts in separate execution, proposal and evaluation components, compares original and candidate under a fixed protocol, and keeps rollback (unmeasured)
 - sources/repos/stanfordnlp__dspy.md: the optimizer guide calls fine-tuning the last lever, its lift over prompt optimizers usually small, sometimes negative, at much larger cost; switch only once prompt-only plateaus and the model is tunable (unmeasured)
@@ -37,3 +37,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-18 b150: refined with the RSI-Flow repo study; statement unchanged
 - 2026-11-18 c: scaffold-self-improvement-varies-by-task demoted to finding scaffold-self-improvement-varies-by-task, attached here (A measured result ("gain on multi-step coding tasks yet give little on reasoning benchmarks") that limits the scaffold lever improve-scaffold-before-weights prefers; it decides no choice itself.)
 - 2026-11-23 b181: refined with the DSPy repo study (cost reason; plateau and tunable-model conditions for switching); statement unchanged
+- 2026-11-24 b182: extended the Hermit line with its stated reason for leaving weights out (closed base agents expose no weights or log-probabilities); statement unchanged

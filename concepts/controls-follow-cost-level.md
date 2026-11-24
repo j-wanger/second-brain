@@ -21,6 +21,8 @@ Control an agent action by its cost level. Irreversible actions, so classed by a
 
 ## Implementations
 - sources/owner/2026-11-19-cost-of-error-policy.md: owner decision setting the A/B/C levels, level A kept small and assigned by a rule outside the agent, and trial priority as cost level times uncertainty
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: asks before hard-to-reverse actions unless instructions pre-authorize them; a high-initiative setting counts landing an approved PR as revertible (unmeasured)
+- sources/repos/openai__codex.md: a reviewer model's named risk level sets the outcome: low and medium allow, high needs authorization, critical always denies (unmeasured)
 
 ## Notes
 - Level A, irreversible (publish, merge, delete, send, change permissions): the agent proposes, a person consents to the named step, behind a guard out of the agent's reach, held by a permission.
@@ -39,3 +41,5 @@ Control an agent action by its cost level. Irreversible actions, so classed by a
 - 2026-11-19 f-b173: trial priority stays a Note here, not its own idea (owner ruling 2026-11-19; verifier b173, missed item)
 - 2026-11-19 f-b173: fixed-boundary relation reason no longer claims most actions run inside a fixed boundary (not decided by the owner)
 - 2026-11-23 b181: models-misjudged-own-command-risk attached as evidence+ from the ClayBuddy repo study; statement unchanged
+- 2026-11-24 b182: refined with the Claude Code system-prompts archive (reversibility and blast radius decide confirmation; a user setting moves merge below the ask line); statement unchanged
+- 2026-11-24 b182: refined with the OpenAI Codex repo study; statement unchanged

@@ -38,6 +38,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - sources/repos/agentclientprotocol__agent-client-protocol.md: the protocol's security rules ask agents to request permission before writing files that control execution or approval, such as version-control hooks, editor or agent settings and MCP configuration (spec rule, unmeasured)
 - sources/repos/icyaaaww__dsh-soul.md: compaction by code, not a summarizer, so injected conversation text cannot argue its way into the summary (unmeasured)
 - sources/repos/openai__openai-agents-python.md: serialized run snapshots and stored session history are not authenticated; a schema check does not authenticate a snapshot, and edits to the history table flow into the next run (unmeasured)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: Claude Code's autonomous-action security monitor added a block rule for writes to the agent's memory directory that would act as permission grants, rule bypasses or fabricated user authorization, with an exception for routine memory writes (unmeasured)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -87,3 +88,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-devcontainer repo study; read-only-overlays-on-writable-mounts was at its body cap; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21298): sources/repos/trailofbits__claude-code-devcontainer.md line removed: read-only-overlays-on-writable-mounts, the technique on this idea, already cites these mounts from notes/items/gh-trailofbits-claude-code-devcontainer.md; a full body cap is not a reason to store it twice; a second study of one repository is not a second source; statement unchanged
+- 2026-11-24 b182: refined with the Claude Code system-prompts archive; statement unchanged

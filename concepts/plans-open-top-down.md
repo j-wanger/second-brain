@@ -12,6 +12,11 @@ An agent's plan should open with its goal and structure before low-level decisio
 
 ## Implementations
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: a Codex plan was a flat list of low-level decisions with no top-down structure; the author asks for top-down plans as a default (anecdote)
+- sources/repos/Piebald-AI__claude-code-system-prompts.md: Claude Code's plan mode requires the plan to begin with a Context section (why the change, what prompted it, intended outcome), give only the recommended approach, and end with a verification section (unmeasured)
+- sources/repos/obra__superpowers.md: the writing-plans skill requires every plan to start with a fixed header (one-sentence Goal, 2-3 sentence Architecture, Tech Stack) before any task (unmeasured)
 
 ## History
 - 2026-11-17 f-b73: created (verifier b73, log 11241): the b73 none line's store_gap said no idea covers plan structure, which makes the outcome new
+- 2026-11-24 b182: effect-naming-cut-mechanism-items-in-plan-summary attached as evidence+ from the compound-engineering repo study; statement unchanged
+- 2026-11-24 b182: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-24 b182: refined with the superpowers repo study; statement unchanged

@@ -31,3 +31,4 @@ Limiting agent lanes in flight can help through queueing at shared constraints, 
 - 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
 - 2026-11-18 b156: admit-by-model-on-shared-router (technique) attached from the Prospero repo study; statement unchanged
 - 2026-11-23 b181: refined with the AgentSWE repo study; statement unchanged
+- 2026-11-24 b182: team-runs-hit-container-startup-timeout attached as evidence+ from the CooperBench repo study; statement unchanged

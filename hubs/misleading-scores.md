@@ -8,6 +8,7 @@ When a single reported score is taken at face value, it overstates the system (l
 
 ## Ideas
 - benchmark-contamination
+- check-difficulty-labels-against-outcomes
 - check-the-scoring-instrument
 - close-easier-paths-to-the-goal
 - compare-within-one-judge
