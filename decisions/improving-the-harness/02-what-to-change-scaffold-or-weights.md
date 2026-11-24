@@ -6,6 +6,7 @@ status: proposed
 ideas:
 - improve-scaffold-before-weights
 - state-task-rules-in-the-seed
+- optimize-scaffold-and-weights-together
 ---
 **Default:** Prefer scaffold edits (prompts, memory, tools, control logic) where credit must stay traceable: they are fast and reversible; weight edits hide which change earned a gain [[improve-scaffold-before-weights]]. Write known task rules into the seed prompt, since an optimizer rarely invents one the seed does not state [[state-task-rules-in-the-seed]].
 **Why:** A scaffold edit can be removed and scored on its own; a gain inside the weights cannot be measured that way [[ablation-ladder]].
@@ -13,3 +14,4 @@ ideas:
 
 ## History
 - 2026-11-23: extracted verbatim from themes/improving-the-harness.md section 2; ideas placed by the principles dry run (review/principles/)
+- 2026-11-24: optimize-scaffold-and-weights-together placed here (new idea from web wave b183/b184)
