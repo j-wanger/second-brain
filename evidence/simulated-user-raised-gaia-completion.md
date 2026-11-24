@@ -1,5 +1,7 @@
 ---
 name: On GAIA validation, a simulated user holding side-information raised one agent's completion, though it asked for help in only 10% of tasks
+status: dropped
+dropped_why: "verifier b185 (log 23479): help was asked in about 16 of 162 tasks against about 35 tasks gained, so most of the gain came from other simulated-user input (plan co-editing, side-information), not a targeted question; held with a store_gap for a review-surface idea"
 kind: finding
 attached_to:
   - {to: ask-before-acting-when-ambiguous, as: evidence+}
@@ -11,3 +13,4 @@ On the GAIA validation subset (162 tasks), Magentic-UI with a simulated user hol
 
 ## History
 - 2026-11-24 b185: created from the Magentic-UI paper
+- 2026-11-24 f-b185: verifier b185 (log 23479): dropped; the gain cannot be credited to ask-before-acting-when-ambiguous, held as a review-surface finding

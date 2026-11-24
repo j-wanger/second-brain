@@ -70,7 +70,7 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - sources/repos/skillberry-ai__cap-evolve.md: SUBAGENT_PATTERNS.md: read-only diagnoser subagents on a cheaper model fan out per failure cluster; one writing proposer on a stronger model makes one edit per iteration so the diff stays attributable (unmeasured)
 - sources/repos/slopus__happy.md: docs/experimental/agents.md: manager and engineer agent definitions meant to build and test the product autonomously had not sped up development and were shelved (unmeasured)
 - sources/repos/opendev-to__opendev.md: a dedicated ask-user subagent was removed as redundant in favour of the agent calling the ask tool directly (unmeasured; the case to avoid)
-- sources/web/cdn-openai-com-business-guides-and-resources-a-practical-guide-to-building-agent.md: maximize one agent first; split only if clearer tool names, parameters and descriptions do not fix overlapping tools, since overlap, not count, is the issue (vendor guidance, unmeasured)
+- sources/web/cdn-openai-com-business-guides-and-resources-a-practical-guide-to-building-agent.md: maximize one agent first; split on prompt branching, or on overlapping tools when clearer names, parameters and descriptions do not help, since the issue is not solely tool count but overlap (vendor guidance, unmeasured)
 
 ## History
 - 2026-11-16 b43: created from the dynamic-concurrency study; no idea covered when splitting work across sub-agents is worth it; hub proposal work-split-across-agents written
@@ -138,3 +138,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b178: refined with OpenDev's dropped ask-user subagent (removal lens, the case to avoid); statement unchanged
 - 2026-11-24 b185: single-agent-fell-with-distractor-domains attached (evidence+); refined with OpenAI's practical guide to building agents; statement unchanged
+- 2026-11-24 f-b185: verifier b185 (log 23473): OpenAI guide line restored the hedge 'not solely' tool count and the guide's other split trigger, prompt branching; statement unchanged

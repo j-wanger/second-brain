@@ -1,5 +1,5 @@
 ---
-name: On open-source datasets, agent PRs drew human review less often, and many touching deployment infrastructure merged silently
+name: On open-source datasets, agent PRs drew human review less often, and many that changed both application code and deployment infrastructure merged silently
 kind: finding
 attached_to:
   - {to: controls-follow-cost-level, as: evidence+}
@@ -11,3 +11,4 @@ On AIDev v5 and MOSAIC-3M, agent identity reduced the odds of human review by 63
 
 ## History
 - 2026-11-24 b185: created from the causal study of agent PRs that co-modify code and deployment infrastructure
+- 2026-11-24 f-b185: verifier b185 (log 23467): name narrowed to the dual-scope PRs (application code plus deployment infrastructure) the silent-merge rate is about

@@ -1,5 +1,5 @@
 ---
-name: Multi-agent debate often failed to beat simple single-agent baselines despite more compute
+name: On reasoning benchmarks, multi-agent debate often failed to beat simple single-agent baselines despite more compute
 kind: finding
 attached_to:
   - {to: cost-beside-accuracy, as: evidence+}
@@ -11,3 +11,4 @@ A systematic evaluation on reasoning benchmarks found multi-agent debate often f
 
 ## History
 - 2026-11-24 b185: created from the multi-agent debate evaluation paper
+- 2026-11-24 f-b185: verifier b185 (log 23471): name scoped to reasoning benchmarks, as the statement and source are
