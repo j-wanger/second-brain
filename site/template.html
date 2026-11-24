@@ -341,7 +341,7 @@ function paint() {
     .attr('opacity', l => !focus || l.source.id === focus || l.target.id === focus ? 1 : .25);
   const lead = leadSet();
   lblSel.attr('class', d => 'lbl' + (d.type === 'hub' || d.type === 'project' ? ' hub' : lead.has(d.id) ? ' center' : ''));
-  const k = zoomK, fs = d => (d.type === 'hub' ? 11.5 : lead.has(d.id) ? 12.5 : 11) / k;
+  const k = zoomK > 0 ? zoomK : 1, fs = d => (d.type === 'hub' ? 11.5 : lead.has(d.id) ? 12.5 : 11) / k;
   lblSel.style('font-size', d => fs(d) + 'px').style('stroke-width', 3 / k).attr('dy', d => -radius(d) - 4 / k);
   lblSel.attr('opacity', d => {
     const base = (colorBy === 'hub' ? d.type === 'hub' : colorBy === 'project' ? (d.type === 'project' || d.type === 'feature') : lead.has(d.id)) || zoomK > 1.9 && (d.type === 'idea' || lead.has(d.id)) || zoomK > 3;
@@ -376,6 +376,7 @@ const zoom = d3.zoom().scaleExtent([.2, 6]).on('zoom', ev => { root.attr('transf
 svg.call(zoom).on('click', () => { selected = null; renderAll(); });
 function size() { const r = document.getElementById('graph').getBoundingClientRect(); return [r.width, r.height]; }
 function fitTo(ns, dur = 600) {
+  if (!ns.length || !(size()[0] > 0 && size()[1] > 0)) return;  // hidden graph (Themes view): fitting to a 0-size box set the zoom to 0
   const pts = ns.filter(n => n.x != null); if (!pts.length) return;
   const [w, h] = size(); const x0 = d3.min(pts, d => d.x), x1 = d3.max(pts, d => d.x), y0 = d3.min(pts, d => d.y), y1 = d3.max(pts, d => d.y);
   const padX = w < 600 ? 200 : 140, padY = 70;
@@ -555,7 +556,7 @@ function overview() {
 }
 function bindSheet(el) {
   const tm = el.querySelector('.tomap'); if (tm) tm.onclick = () => document.getElementById('graph').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  el.querySelectorAll('[data-go]').forEach(b => b.onclick = (ev) => { ev.preventDefault(); const id = b.dataset.go; const n = nodeById.get(id); if (n && !visible(n)) { if (n.type === 'source') { showSrc = true; document.getElementById('showSrc').checked = true; } else { showAtt = true; document.getElementById('showAtt').checked = true; } draw(); } select(id); });
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = (ev) => { ev.preventDefault(); goNode(b.dataset.go); });
   el.querySelectorAll('[data-st]').forEach(b => b.onclick = () => setState(nodeById.get(selected), b.dataset.st));
   el.querySelectorAll('[data-next]').forEach(b => b.onclick = nextToRead);
   el.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => decide((DATA.proposals || []).find(p => p.id === b.dataset.acc), 'accepted'));
@@ -580,15 +581,23 @@ function renderAll() { paint(); renderSheet(); renderProgress(); if (view === 't
 // ---------- themes: the top layer, one reading per theme ----------
 let view = 'themes', openTheme = null;
 const THEMES = DATA.themes || [];
-function setView(v) {
+function setView(v, keepView = false) {
   view = v; document.getElementById('app').classList.toggle('v-themes', v === 'themes');
   document.getElementById('vThemes').classList.toggle('on', v === 'themes'); document.getElementById('vGraph').classList.toggle('on', v === 'graph');
-  if (v === 'themes') renderThemes(); else setTimeout(() => fitTo(nodes.filter(visible)), 60);
+  if (v === 'themes') renderThemes(); else if (!keepView) fitTo(nodes.filter(visible));
+}
+// Make a node drawn before opening it: hubs exist only in hub colouring, most ideas are hidden in project colouring,
+// evidence and sources need their toggles. Switching the colouring for a link does not change the saved preference.
+function ensureVisible(n) {
+  if (!n || visible(n)) return;
+  if ((n.type === 'hub' && colorBy !== 'hub') || colorBy === 'project') setColor('hub', { keep: true });
+  if (n.type === 'source' && !showSrc) { showSrc = true; document.getElementById('showSrc').checked = true; draw(); sim.alpha(.3).restart(); }
+  if ((n.type === 'evidence' || n.type === 'technique') && !showAtt) { showAtt = true; document.getElementById('showAtt').checked = true; draw(); sim.alpha(.3).restart(); }
 }
 function goNode(id) {
   const n = nodeById.get(id); if (!n) return;
-  setView('graph');
-  if (!visible(n)) { showAtt = true; document.getElementById('showAtt').checked = true; draw(); }
+  ensureVisible(n);
+  if (view !== 'graph') { setView('graph', true); if (!(d3.zoomTransform(svg.node()).k > .05)) fitTo(nodes.filter(visible), 0); }
   select(id);
 }
 function themeState(t) {
@@ -644,12 +653,14 @@ q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { hi = Math.max(0, Math.min(hits.length - 1, hi + (e.key === 'ArrowDown' ? 1 : -1))); res.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === hi)); e.preventDefault(); }
   if (e.key === 'Escape') { res.hidden = true; }
 });
-function pick(i) { const n = hits[i]; res.hidden = true; q.value = ''; if (!visible(n)) { if (n.type === 'source') { showSrc = true; document.getElementById('showSrc').checked = true; } else { showAtt = true; document.getElementById('showAtt').checked = true; } draw(); } select(n.id); }
+function pick(i) { const n = hits[i]; res.hidden = true; q.value = ''; goNode(n.id); }
 document.addEventListener('click', e => { if (!e.target.closest('.search')) res.hidden = true; });
 
 // ---------- controls ----------
-function setColor(m) { const changed = m !== colorBy; colorBy = m; activeCluster = null;
-  if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); selected = null; sim.alpha(.9).restart(); setTimeout(() => fitTo(nodes.filter(visible)), 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); document.getElementById('byProject').classList.toggle('on', m === 'project'); document.body.classList.toggle('pm', m === 'project'); try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
+function setColor(m, { keep = false } = {}) { const changed = m !== colorBy; colorBy = m; activeCluster = null;
+  if (changed && nodeSel) { applyLayout(); draw(); applyLayout(); if (!keep) selected = null; sim.alpha(.9).restart();
+    // keep: a link switched the colouring to show its target; once the layout settles, centre the target instead of fitting all
+    setTimeout(() => { const n = keep && selected && nodeById.get(selected); if (n && n.x != null && visible(n)) svg.transition().duration(400).call(zoom.translateTo, n.x, n.y); else if (!keep) fitTo(nodes.filter(visible)); }, 1600); renderSheet(); } document.getElementById('byHub').classList.toggle('on', m === 'hub'); document.getElementById('byCluster').classList.toggle('on', m === 'cluster'); document.getElementById('byProject').classList.toggle('on', m === 'project'); document.body.classList.toggle('pm', m === 'project'); if (!keep) try { localStorage.setItem('atlas.color', m); } catch (e) {} renderRail(); paint(); }
 document.getElementById('byHub').onclick = () => setColor('hub');
 // ---------- shape: ideas and evidence per hub, and which projects cite them ----------
 function renderShape() {

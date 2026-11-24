@@ -10,6 +10,7 @@ const SITE = path.join(ROOT, 'site');
 const D3 = process.env.D3_JS || '/Users/jwang/na-na-research/.repos/aaif-goose__goose/crates/goose-mcp/src/autovisualiser/templates/assets/d3.min.js';
 const args = process.argv.slice(2); const only = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null; if (shots) fs.mkdirSync(shots, { recursive: true });
+const FAILDIR = path.join(process.env.TMPDIR || '/tmp', 'atlas-fail'); fs.mkdirSync(FAILDIR, { recursive: true });
 const agreed = fs.readFileSync(path.join(ROOT, 'consumption/agreed.json'), 'utf8');
 
 const MOCK = `(() => {
@@ -47,16 +48,18 @@ async function run(label, viewport, colorMode) {
   const g = () => page.evaluate(() => ({ selected, view, open: openTheme, colorBy, sheetH2: document.querySelector('#sheet h2')?.textContent || null,
     drawn: selected ? !!nodeSel?.filter(d => d.id === selected).size() : null, visibleNode: selected ? visible(nodeById.get(selected)) : null,
     sheetOnScreen: (() => { const r = document.getElementById('sheet').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 && r.height > 0 && getComputedStyle(document.getElementById('sheet')).display !== 'none'; })(),
-    writes: window.__writes.length }));
+    writes: window.__writes.length, k: d3.zoomTransform(svg.node()).k }));
   const check = async (name, fn) => {
     const e0 = errors.length;
     try { const msg = await fn(); results.push({ run: label, name, ok: !msg, msg: msg || '' }); }
-    catch (e) { results.push({ run: label, name, ok: false, msg: 'threw: ' + e.message.split('\n')[0] }); }
+    catch (e) { const why = e.message.split('\n').filter(l => /intercepts|not visible|outside of the viewport|not stable|detached|waiting for/.test(l)).slice(-3).map(l => l.trim()).join(' / ');
+      results.push({ run: label, name, ok: false, msg: 'threw: ' + e.message.split('\n')[0] + (why ? ' [' + why + ']' : '') });
+      if (!shots) await page.screenshot({ path: path.join(FAILDIR, `${label.replace('/', '-')}-${name.replace(/\W+/g, '_')}.png`) }).catch(() => {}); }
     if (errors.length > e0) results.push({ run: label, name: name + ' (page errors)', ok: false, msg: errors.slice(e0).join(' | ') });
     if (shots) await page.screenshot({ path: path.join(shots, `${label}-${results.length}-${name.replace(/\W+/g, '_')}.png`) });
   };
   const queue = () => page.evaluate(() => queue().map(n => n.id));
-  const needShown = s => !s.selected ? 'nothing selected' : s.view !== 'graph' ? `view is ${s.view}` : !s.sheetOnScreen ? 'item panel not on screen' : !s.drawn ? `node ${s.selected} not drawn in the graph (hidden in ${s.colorBy} mode)` : '';
+  const needShown = s => s.k != null && !(s.k > .05) ? `graph zoom is ${s.k} (graph invisible)` : !s.selected ? 'nothing selected' : s.view !== 'graph' ? `view is ${s.view}` : !s.sheetOnScreen ? 'item panel not on screen' : !s.drawn ? `node ${s.selected} not drawn in the graph (hidden in ${s.colorBy} mode)` : '';
 
   await check('header "to read" opens first queue item', async () => {
     const q = await queue(); await act(page.locator('#nextRead'));
@@ -126,7 +129,7 @@ async function run(label, viewport, colorMode) {
   });
   await check('search picks a result', async () => {
     await page.locator('#q').scrollIntoViewIfNeeded(); await page.locator('#q').fill('verifier'); await page.waitForTimeout(200);
-    const b = page.locator('#results button').first(); const txt = (await b.textContent()).replace(/^\w+/, '');
+    const b = page.locator('#results button').first(); const txt = await page.evaluate(() => hits[0].label);
     await act(b); const s = await g(); return s.sheetH2 !== txt ? `sheet shows "${s.sheetH2}", expected "${txt}"` : needShown(s);
   });
   await check('zoom buttons', async () => {
@@ -160,6 +163,7 @@ async function run(label, viewport, colorMode) {
   await check('toggles: Shape, Evidence, Sources', async () => {
     await act(page.locator('#showShape')); if (await page.locator('#shape').isHidden()) return 'Shape did not show';
     await act(page.locator('#showShape'));
+    await page.evaluate(() => { for (const id of ['showAtt', 'showSrc']) { const c = document.getElementById(id); if (c.checked) { c.checked = false; c.onchange({ target: c }); } } });
     const n0 = await page.evaluate(() => nodeSel.size()); await act(page.locator('#showAtt')); const n1 = await page.evaluate(() => nodeSel.size());
     await act(page.locator('#showAtt')); if (n1 <= n0) return 'Evidence toggle drew nothing';
     await act(page.locator('#showSrc')); const n2 = await page.evaluate(() => nodeSel.size()); await act(page.locator('#showSrc'));
@@ -175,5 +179,5 @@ for (const [vn, vp] of Object.entries(VIEWS)) {
 }
 const bad = results.filter(r => !r.ok);
 for (const r of results) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.run.padEnd(16)} ${r.name}${r.msg ? ' — ' + r.msg : ''}`);
-console.log(`\n${results.length - bad.length}/${results.length} passed`);
+console.log(`\n${results.length - bad.length}/${results.length} passed` + (bad.length ? `; failure screenshots in ${FAILDIR}` : ''));
 process.exit(bad.length ? 1 : 0);
