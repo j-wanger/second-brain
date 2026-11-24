@@ -6,7 +6,7 @@
   {
    "kind": "finding",
    "text": "ScienceAgentBench parity: unpatched original harness scored 21.77 +/- 2.45% vs Harbor; after fixing an output-path prompt bug and missing dependencies, original 33.72 +/- 0.91% vs Harbor 31.76 +/- 1.18% (Claude Code, claude-haiku-4-5)",
-   "quote": "| claude-code@2.1.63 | claude-haiku-4-5-20251001 | Success Rate | 5 | 102 | 33.72 +/- 0.91% | 31.76 +/- 1.18% | Initial unpatched SAB Modal runs scored `21.77 +/- 2.45%` (mean \u00b1 SEM) across `[31.37, 19.61, 20.59, 17.65, 19.61]` and exposed",
+   "quote": "Initial unpatched SAB Modal runs scored `21.77 +/- 2.45%` (mean \u00b1 SEM) across `[31.37, 19.61, 20.59, 17.65, 19.61]` and exposed two recurring parity confounds: the Modal inference prompt instructed the agent to write to `/testbed/pred_results/{output_fname}` even though `output_fname` already included",
    "limits": "5 runs, 102 tasks, claude-code@2.1.63 with claude-haiku-4-5-20251001; the \"original\" side is a patched SAB harness, not the upstream one; 2 tasks (sab_72, sab_102) stated as non-deterministic.",
    "note_item": 22,
    "lens": "measure",
@@ -22,7 +22,7 @@
   {
    "kind": "finding",
    "text": "SWE-bench Verified full run: official leaderboard mini-swe-agent with gpt-5-mini resolved 0.563 vs Harbor 0.545 \u00b1 0.007 over 3 reruns on 499 comparable tasks",
-   "quote": "| `mini-swe-agent==2.1.0` | `openai/gpt-5-mini` | Resolved Rate | 3 | `499 comparable tasks (~100% of full set)` | `0.563 \u00b1 0.000` | `0.545 \u00b1 0.007` | Across the three Harbor runs, the resolved rates were `0.531`, `0.551`, and `0.553` on",
+   "quote": "| `mini-swe-agent==2.1.0` | `openai/gpt-5-mini` | Resolved Rate | 3 | `499 comparable tasks (~100% of full set)` | `0.563 \u00b1 0.000` | `0.545 \u00b1 0.007` |",
    "limits": "official side is a single fixed Docent export (SEM shown as 0.000); one task (scikit-learn__scikit-learn-14710) excluded as a recurring Daytona timeout; Docent collection name says mini-v2.0.0 but metadata reports 2.1.0. Earlier Terminal-Bench-chain results (e.g. terminus-2 with Sonnet 4.5, 70.0 TB vs 68.6 Harbor, runs N/A) are kept in the README as historical.",
    "note_item": 23,
    "lens": "measure",
@@ -38,7 +38,7 @@
   {
    "kind": "finding",
    "text": "SWE-bench Multilingual parity on 50 language-stratified tasks with Codex gpt-5-mini: original 0.333 \u00b1 0.007 vs Harbor 0.333 \u00b1 0.033, per-run Harbor 40.0%, 30.0%, 30.0%",
-   "quote": "| codex@0.117.0 | gpt-5-mini | Resolved Rate | 3 | 50 tasks (16.7% of full set) | 0.333 \u00b1 0.007 | 0.333 \u00b1 0.033 | - Original benchmark run resolved rates: `32.0%, 34.0%, 34.0%` - Harbor adapter run resolved rates:",
+   "quote": "| codex@0.117.0 | gpt-5-mini | Resolved Rate | 3 | 50 tasks (16.7% of full set) | 0.333 \u00b1 0.007 | 0.333 \u00b1 0.033 |",
    "limits": "3 runs, 50-task fixed subset, codex@0.117.0 with GPT-5 mini on Daytona; supersedes an earlier single-run parity result; \"Results vary between runs due to LLM sampling randomness\".",
    "note_item": 24,
    "lens": "measure",
@@ -54,7 +54,7 @@
   {
    "kind": "finding",
    "text": "SWE-bench Pro parity with Codex: gpt-5-mini 35.7 \u00b1 0.6 original vs 36.3 \u00b1 1.0 Harbor on 100 tasks; gpt-5.4 65.0 \u00b1 6.5 vs 62.5 \u00b1 2.5 on 10 tasks after an adapter patch",
-   "quote": "| codex@0.77.0 | gpt-5-mini-2025-08-07 | Resolved Rate (%) | 6 | 100 tasks (14% of full set) | 35.7 \u00b1 0.6 | 36.3 \u00b1 1.0 | | codex@0.114.0 | gpt-5.4 | Resolved Rate (%) | 4 | 10 tasks (1.4%",
+   "quote": "| codex@0.77.0 | gpt-5-mini-2025-08-07 | Resolved Rate (%) | 6 | 100 tasks (14% of full set) | 35.7 \u00b1 0.6 | 36.3 \u00b1 1.0 |",
    "limits": "6 runs on a random 100-task sample (cost-saving), then 4 runs on 10 tasks after patching the adapter; 15/731 tasks have invalid gold patches and 9/731 time out.",
    "note_item": 25,
    "lens": "measure",
@@ -70,7 +70,7 @@
   {
    "kind": "finding",
    "text": "SWT-Bench eval-only parity: Claude Code, Terminus-2 and OpenHands with claude-haiku-4-5 scored identically on original vs adapter evaluation (20.55, 22.63, 20.32) on 433 tasks",
-   "quote": "| claude-code | claude-haiku-4-5-20251001 | Resolved Rate (%) | N/A | 433 tasks (100% of verified set) | 20.55 | 20.55 | | terminus-2 | claude-haiku-4-5-20251001 | Resolved Rate (%) | N/A | 433 tasks (100% of verified set) |",
+   "quote": "- We only compared the eval parity instead of harness parity. This is because the original benchmark does not provide an inference script. To evaluate agent performance on the original SWT-Bench benchmark, we extract the `diff` information from `panes/post-test.txt` and",
    "limits": "number of runs N/A; same agent outputs regraded by both evaluators, so this checks grading, not the agent harness; compared against the Terminal-Bench adapter column; oracle expected 97.7%, not 100%.",
    "note_item": 26,
    "lens": "measure",
@@ -86,7 +86,7 @@
   {
    "kind": "finding",
    "text": "DevEval parity chain: original vs Terminal-Bench adapter 22.8% vs 21.6% (claude-code, claude-4-opus) and 22.4% vs 23.6% (codex, o4-mini); TB vs Harbor 40.7% vs 38.1% (claude-4-5-haiku) on 63 tasks",
-   "quote": "| claude-code | claude-4-opus | Accuracy | 5 | 63 tasks (100% of full set) | 22.8% \u00b1 4.3% | 21.6% \u00b1 3.3% | | codex | o4-mini | Accuracy | 5 | 63 tasks (100% of full set) |",
+   "quote": "| claude-code | claude-4-5-haiku | Accuracy | 3 | 63 tasks (100% of full set) | 40.7% \u00b1 2.8% | 38.1% \u00b1 2.4% |",
    "limits": "5 trials (step 1) and 3 trials (step 2); parity is transitive through the Terminal-Bench adapter, not a direct original-vs-Harbor run; TextCNN excluded; authors state 3-4% run-to-run variance.",
    "note_item": 27,
    "lens": "measure",
@@ -102,7 +102,7 @@
   {
    "kind": "finding",
    "text": "AutoCodeBench Lite200 parity chain with OpenHands: original 32.2% vs TB adapter 31.2% (DeepSeek-V3.1); TB 55.5% vs Harbor 55.5% (deepseek-v3.2)",
-   "quote": "| OpenHands | DeepSeek-V3.1 | Pass Rate | 3 | 200 tasks (100% of Lite200 set) | 32.2% \u00b1 2.1% | 31.2% \u00b1 1.5% | | OpenHands | deepseek-v3.2 | Pass Rate | 3 | 200 tasks (100% of Lite200",
+   "quote": "| OpenHands | DeepSeek-V3.1 | Pass Rate | 3                | 200 tasks (100% of Lite200 set) | 32.2% \u00b1 2.1%     ",
    "limits": "3 runs per side; the two steps use different model versions and the chain is transitive; Lite200 is a subset of \"consistently solvable tasks\" out of 3,920.",
    "note_item": 28,
    "lens": "measure",
@@ -118,7 +118,7 @@
   {
    "kind": "finding",
    "text": "HumanEvalFix parity, OpenHands original vs Harbor on 164 tasks: gpt-4o-mini 55.28% \u00b1 2.47% vs 56.10% \u00b1 0.93%; gpt-5-mini 98.2% \u00b1 0.6% vs 98.0% \u00b1 0.4%",
-   "quote": "| openhands | gpt-4o-mini | Accuracy | 3 | 164 tasks (100% of full set) | 55.28% \u00b1 2.47% | 56.10% \u00b1 0.93% | | openhands | gpt-5-mini | Accuracy | 3 | 164 tasks (100% of full set) |",
+   "quote": "Note: All experiments conducted on Daytona with `OPENHANDS_MAX_ITERATIONS=10` and `OPENHANDS_ENABLE_PROMPT_EXTENSIONS=false`. Original OpenHands uses sequential execution; Harbor uses n=4 concurrent trials.",
    "limits": "3 trials; instructions use an OpenHands-specific prompt format; Python subset only; sequential (original) vs 4 concurrent (Harbor) execution.",
    "note_item": 29,
    "lens": "measure",
@@ -134,7 +134,7 @@
   {
    "kind": "finding",
    "text": "CL-bench parity on a fixed 50-task subset with Codex gpt-5.2 and a gpt-4o-mini judge: original 12.00% \u00b1 1.15% vs Harbor 10.67% \u00b1 1.33%, run ranges 10\u201314% vs 8\u201312%",
-   "quote": "Scores are reported as `mean \u00b1 sample SEM`, following the Harbor adapter reporting format. Run ranges overlap (`original: 10\u201314%`, `Harbor: 8\u201312%`), satisfying the Harbor parity range-overlap criterion. | codex@0.118.0 | gpt-5.2 | gpt-4o-mini | Solving Rate | 3 | 12.00%",
+   "quote": "Scores are reported as `mean \u00b1 sample SEM`, following the Harbor adapter reporting format. Run ranges overlap (`original: 10\u201314%`, `Harbor: 8\u201312%`), satisfying the Harbor parity range-overlap criterion.",
    "limits": "3 runs, 50 tasks selected before scoring; LLM judge non-deterministic even at temperature 0; Harbor runs had 2 and 4 exceptions in runs 1 and 3.",
    "note_item": 30,
    "lens": "measure",
@@ -166,7 +166,7 @@
   {
    "kind": "finding",
    "text": "BIRD text-to-SQL parity on a 150-task stratified subset with codex gpt-5-mini: original 58.67 \u00b1 0.38 vs Harbor 58.23% \u00b1 0.23% execution accuracy",
-   "quote": "| codex@0.77.0 | gpt-5-mini | EX (%) | 3 | 150 tasks (9.8% of full dev set) | 58.67 \u00b1 0.38 | 58.23% \u00b1 0.23% |",
+   "quote": "| codex@0.77.0 | gpt-5-mini | EX (%) | 3                | 150 tasks (9.8% of full dev set) | 58.67 \u00b1 0.38    ",
    "limits": "3 runs; 150 tasks (seed 42) chosen for cost; Harbor verifier was aligned to official evaluation.py to avoid score drift; instructions adapted for CLI agents.",
    "note_item": 32,
    "lens": "measure",

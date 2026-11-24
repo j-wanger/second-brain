@@ -29,9 +29,9 @@ for fn in sorted(os.listdir(OUT)):
         n += 1; body = it.rstrip('\n')
         new.append(f'### {n}. {body.split(chr(10), 1)[0].strip()}\n' + (body.split('\n', 1)[1] if '\n' in body else ''))
         kind, _, text = h.partition(':')
-        exc = ' '.join(l[2:] if l.startswith('> ') else l[1:] for l in it.split('\n') if l.startswith('>'))
+        exc = max((l[2:] if l.startswith('> ') else l[1:] for l in it.split('\n') if l.startswith('>')), key=len, default='')  # one excerpt line: lint needs the quote verbatim
         lim = next((l.split(':', 1)[1].strip() for l in it.split('\n') if l.startswith('limits:')), None)
-        ext.append({'kind': kind.strip(), 'text': text.strip(), 'quote': ' '.join(exc.split()[:40]), 'limits': lim,
+        ext.append({'kind': kind.strip(), 'text': text.strip(), 'quote': ' '.join(exc.split(' ')[:40]), 'limits': lim,
                     'note_item': n, 'lens': lens, 'candidates': cands(text.strip())})
     if not new: report.append(f'{repo}: nothing new'); continue
     if not dry:
