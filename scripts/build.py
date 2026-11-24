@@ -242,6 +242,10 @@ for _id, _x in _dc.load().items():
 for _th in _themes:
     _th['decisions'] = sorted(_dec_by.get(_th['slug'], []), key=lambda d: [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', d['id'])])
 data['themes'] = _themes
+# owner question cards (review/owner-questions.json): answered in the Atlas, stored as db doc q:<id> in the state collection
+_oq = json.load(open(P('review', 'owner-questions.json'))) if os.path.exists(P('review', 'owner-questions.json')) else {}
+data['questions'] = [q for q in _oq.get('questions') or [] if q.get('status') in (None, 'open')]
+data['questionsClosed'] = _oq.get('closed_or_moot') or []
 data['shape'] = {'projects': _projs, 'rows': sorted((_hub_row(h) for h in H), key=lambda r: -r['ideas'])}
 os.makedirs(P('site'), exist_ok=True)
 json.dump(data, open(P('site/graph.json'), 'w'))
