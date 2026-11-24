@@ -1,0 +1,88 @@
+{
+ "source": "sources/repos/microsoft__SkillOpt.md",
+ "in_scope": true,
+ "summary": "measure lens (b177): only items 29-33 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Replay-policy ablation for nightly skill evolution on SearchQA: gated gains were +2.0 with tonight's tasks only, +4.4 with recall k=10, +6.0 with full history; gate-free +3.9, +5.1, +4.8",
+   "quote": "| Replay policy | Gate-free \u0394 | Gated \u0394 | |---|---|---| | none (tonight's tasks only) | +3.9 | +2.0 | | **recall k=10 (opt-in experiment)** | +5.1 | +4.4 | | cumulative (full history) | +4.8 | +6.0 |",
+   "limits": "one cell (SearchQA, GPT-5.5 target, GPT-5.5 optimizer), 5 nights of 10 tasks, single seed (42); authors say to treat sub-~1.5 pt differences as noise; per-night cost of recall vs cumulative is asserted, not tabled.",
+   "note_item": 29,
+   "lens": "measure",
+   "candidates": [
+    "memory-must-beat-raw-history",
+    "validate-test-selection-against-full-suite",
+    "rescore-earlier-tasks-after-evolving",
+    "ablation-ladder",
+    "regularize-search-moves",
+    "keep-own-reasoning-in-turn-history"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Every tested departure from the nightly study recipe lowered the gain on nano SearchQA (gated, +11.9): dream_factor=4 +8.8, rollouts=10 +9.5, per_night=15 +2.7, nights=8 +9.5",
+   "quote": "| Variant | \u0394 | vs experiment baseline (+11.9) | |---|---|---| | dream_factor=4 (baseline 2) | +8.8 | \u22123.1 | | rollouts=10 (baseline 5) | +9.5 | \u22122.4 | | per_night=15 (baseline 10) | +2.7 | \u22129.2 | | nights=8",
+   "limits": "one cell (GPT-5.4-nano target, GPT-5.5 optimizer, SearchQA, gated), one variant per knob, single seed; the recipe values are experiment settings, not the shipped defaults (dream_factor=0, dream_rollouts=1, recall_k=0); authors disclaim a universal optimum.",
+   "note_item": 30,
+   "lens": "measure",
+   "candidates": [
+    "search-memory-as-tested-factors",
+    "budget-risk-factors-per-task",
+    "validate-test-selection-against-full-suite",
+    "plan-tests-before-test-code",
+    "rescore-earlier-tasks-after-evolving",
+    "cost-beside-accuracy"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fixing dream rollouts to be independent samples removed the gate-free collapse at its source: the same nano SearchQA cell went 0.554 to 0.586 (+2.7) with no gate, versus 0.554 to 0.026 with single-sample reflection",
+   "quote": "The catastrophic \u221252.8 is removed **at its source** by diverse rollouts: the same gate-free nano-SearchQA cell goes 0.554 \u2192 **0.586 (+2.7)** with no gate at all once the dream is fixed. | **no gate** | 0.554 \u2192 **0.026** | **\u221252.8**",
+   "limits": "one cell, 5 nights, single seed (42); GPT-5.4-nano target with GPT-5.5 optimizer; the grid-wide version of this comparison (18 cells) is in the existing study note.",
+   "note_item": 31,
+   "lens": "measure",
+   "candidates": [
+    "report-repeat-success",
+    "capture-now-organize-later",
+    "coverage-then-selection",
+    "evaluate-memory-over-time",
+    "merge-gate-placement-by-merge-rate",
+    "rerun-one-checker-and-merge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On gbrain-evals skillopt-v1, deficient seed skills went from 0.00 to 1.00 on the held-out set after optimization, with both Claude Code and Codex as target agents, across all 4 seeds",
+   "quote": "On the public [gbrain-evals](https://github.com/garrytan/gbrain-evals) `skillopt-v1` benchmark \u2014 designed for exactly this learnable-gap setting \u2014 deficient seed skills go **0.00 \u2192 1.00** on the held-out set with **both Claude Code and Codex** as the target agent (all 4 seeds, including a",
+   "limits": "benchmark is designed around a learnable gap, so a full recovery is the expected ceiling; held-out set size and model versions not stated here.",
+   "note_item": 32,
+   "lens": "measure",
+   "candidates": [
+    "holdout-matches-the-claim",
+    "regularize-search-moves",
+    "size-search-budget-in-proposals",
+    "keep-detectors-out-of-the-objective",
+    "bad-runs-become-regression-cases",
+    "report-repeat-success"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Seed spread in the nightly study exceeds the effects it reports: the nano SearchQA gated cell gave \u22121.9, +3.6 and +4.7 for seeds 42/43/44 (mean +2.1), so the tabled \u22121.9 was a pessimistic draw",
+   "quote": "- **Single seed.** Cells aggregate one seed per config; treat sub-~1.5 pt differences as noise. Spot seed-robustness check on the one flagged cell (nano SearchQA gated): seeds 42/43/44 give \u22121.9 / +3.6 / +4.7 (3-seed mean **+2.1**), i.e. the tabled",
+   "limits": "three seeds on one cell only; all other cells in the study are single-seed; the authors' own 1.5 pt noise rule is narrower than the 6.6 pt spread seen here.",
+   "note_item": 33,
+   "lens": "measure",
+   "candidates": [
+    "small-gaps-need-intervals",
+    "judge-eval-by-signal-to-noise",
+    "hacks-spread-between-agents",
+    "report-repeat-success",
+    "score-decisions-as-made",
+    "search-from-an-archive"
+   ]
+  }
+ ],
+ "none_reason": null
+}

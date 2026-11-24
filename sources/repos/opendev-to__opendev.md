@@ -321,3 +321,8 @@ file: `.jules/sentinel.md`
 > **Prevention:** Always use `std::fs::OpenOptions` with `std::os::unix::fs::OpenOptionsExt::mode(0o600)` to securely and atomically create the file with restricted permissions before writing any data to it.
 file: `ROADMAP.md`
 > - **Ongoing Security and Performance Passes**: The automated Sentinel (security) and Bolt (web-ui performance) audit series continue to land fixes on `main`
+
+### 25. instance: Dropped a dedicated ask-user subagent in favor of direct tool use; the only stated reason is that the subagent was redundant (unmeasured) (the case to avoid)
+file: `CHANGELOG.md`
+> - Align agent system with Claude Code patterns for tool dispatch and subagent handling
+> - Remove redundant ask-user subagent in favor of direct tool use

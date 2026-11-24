@@ -97,3 +97,10 @@ file: `src/serena/memories/memory_manager.py`
 >             updated_content, n_replacements = self.rename_references_to_memory(content, old_name, new_name)
 >             if n_replacements > 0:
 >                 self.save_memory(memory_name, updated_content, is_tool_context=is_tool_context)
+
+### 8. finding: Dropped "minimal indentation" logic from code-editing tools because LLMs did not understand it; empty-line insertion is now mostly controlled by the LLM (the case to avoid)
+file: `CHANGELOG.md`
+> * **Improved editing tools**: The editing logic was simplified and improved, making it more robust.
+>    * The "minimal indentation" logic was removed, because LLMs did not understand it.
+>    * The logic for the insertion of empty lines was improved (mostly controlled by the LLM now)
+limits: none stated (no models or measurements named)

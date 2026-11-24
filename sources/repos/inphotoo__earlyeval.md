@@ -90,3 +90,11 @@ file: `README.md`
 > | Linear (TF-IDF LR) | 2.4% | 79.5% | −2.0% | 0.3 pp |
 > | Local LLM judge (Qwen LoRA) | 18.7% | 90.7% | −17.9% | 0.8 pp |
 limits: SWE-bench Verified, identical protocol, all calibrated at threshold 0.95; authors note the TF-IDF model looks safe only because it intervenes on 2.4% of runs.
+
+### 10. finding: In the early-stop predictor's ablation, removing any single feature group within a family moved coverage by at most 1.3 pp on SWE-bench Verified, so outcome signal in agent trajectories is redundantly encoded
+file: `README.md`
+> Removing any *single* group within a family moves coverage by at most 1.3 pp: the signal is
+> redundantly encoded, so missing inputs scale down coverage rather than degrade decision quality.
+file: `README.md`
+> SWE-bench Verified, threshold 0.95, one family removed at a time:
+limits: SWE-bench Verified only (16 agents, mini-SWE-agent scaffold), threshold 0.95, leave-one-agent-out; per-group numbers are not shown in the README, only the bound; code-only release, data not committed.

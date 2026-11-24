@@ -322,3 +322,8 @@ file: `src/cooperbench/team_harness/fs_mirror.py`
 > ``ls`` and ``cat``" without giving up the atomicity Redis gives us.
 > The mirror is the read-only projection; Redis remains the source of
 > truth and the only thing that accepts writes.
+
+### 31. finding: Dropped a situational-awareness cooperation prompt for an explicit numbered workflow (plan, coordinate, summarize) after A/B testing showed better coordination and lower cost (the case to avoid)
+file: `CHANGELOG.md`
+> - **Improved cooperation prompt** - Replaced situational-awareness prompt with explicit numbered workflow (plan → coordinate → summarize) after A/B testing showed better coordination and lower cost
+limits: none stated (no sample size, metric values or models given for the A/B test)

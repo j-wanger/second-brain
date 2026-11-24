@@ -16,3 +16,9 @@ Why: the store's evidence is 3,947 evidence+ to 393 evidence- (10:1) and 4,718 t
 - Measurement: 60 to 150 new findings staged; 85% or more pass the excerpt check; at ingest most attach to existing ideas as evidence (no new ideas needing sign-off); wrong rate within the interval of recent repo batches.
 - Removal pilot: 5 to 20 usable items out of 166 (3% to 12%); at least one bears on abandoned work.
 - Stop rule: if either lens's excerpt-pass rate falls below 70%, stop and fix the brief before ingesting.
+
+## Staging result (2026-11-23)
+- Measurement: 125 items from 27 of 47 repos (prediction 60-150); 9 items flagged by the agents' own excerpt runs and re-copied, so about 93% passed first time (prediction 85% or more); all 125 pass now. Split for size into b177 (63 items, 14 repos) and b179 (62 items, 13 repos).
+- Removal pilot: 15 of 166 kept (9%; prediction 5-20), 11 repos, all pass. Meets the 10-item scale-up bar; scale-up to the 929-entry filter waits for b178's verifier wrong rate.
+- Appended to the study notes by review/lenses/stage.py; extract/<batch>/ holds only the new items (note_item numbers), so earlier items are not re-resolved.
+- Order: b178, then b177, then b179, one resolver at a time in main mode (lanes need worktrees, which the sandbox blocks).

@@ -1,0 +1,168 @@
+{
+ "source": "sources/repos/reticlehq__reticle.md",
+ "in_scope": true,
+ "summary": "measure lens (b179): only items 36-45 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Isolating description trimming: with the same 12 curated tools, first-sentence descriptions cut tool-definition cost 7.2k to 6.1k tok/turn and moved gpt-4o from 69,956 tokens at 4/5 to 54,930 at 5/5.",
+   "quote": "The lean `core` def cost is **schema-dominated** (~5.6k of 7.2k tok/turn is the input schemas; only ~1.3k is descriptions). Stripping schema field-descriptions would save ~1.6k but removes the param/enum guidance that helped the agent reach the right call \u2014 too",
+   "limits": "one model (gpt-4o), 5 scenarios, max 14 turns, single runs; authors say runs are noisy by \u00b11 verdict and attribute the 5-vs-4 swing after schema-trim to run-to-run variance; historical record with retired profile names.",
+   "note_item": 36,
+   "lens": "measure",
+   "candidates": [
+    "controlled-language-for-agent-read-text",
+    "judge-part-changes-by-whole-run",
+    "keep-a-reason-with-each-action",
+    "cost-beside-accuracy",
+    "keep-loaded-context-small",
+    "shortened-context-keeps-next-action"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding two on-demand meta-tools to the 12-tool hot set (hybrid) made gpt-4o worse and costlier: 3/5 at 61,836 tokens versus 5/5 at 54,930 for the 12 tools alone.",
+   "quote": "| core terse (12) | 5,638 | **5** | 54,930 | | **hybrid (12 + 2)** | ~5,900 | 3 | 61,836 | **The mechanism works; the accuracy does not \u2014 with a model that isn't built for it.** Pure",
+   "limits": "gpt-4o in a naive OpenAI chat-completions loop with no discovery scaffolding; 5 scenarios, single runs (\u00b11 verdict noise); authors expect on-demand loading to do better in a client built for it (e.g. Claude Code); profile names now retired.",
+   "note_item": 37,
+   "lens": "measure",
+   "candidates": [
+    "alternate-comparable-models-per-step",
+    "judge-part-changes-by-whole-run",
+    "report-the-tail-beside-the-median",
+    "lethal-trifecta",
+    "remove-false-cue-before-adding-instruction",
+    "bound-helper-process-footprint"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Suite replay verdict cost was re-measured after the verdict began naming contradictions and unreached routes: 47 tok became 365 tok at K=2 and 483 at K=4, so the advantage over LLM re-drive fell from 2574\u00d7 to 251\u00d7.",
+   "quote": "| Suite verify, K=2 | 47 tok (1287\u00d7) | 68 tok (890\u00d7) | **365 tok (166\u00d7)** | the verdict now names unreached routes, contradictions and shared-session isolation | | Suite verify, K=4 | 47 tok (2574\u00d7) | 68 tok (1779\u00d7)",
+   "limits": "K=2 and K=4 flows only; the denominator is an LLM re-drive (~30k tokens a flow, a hardcoded figure), not a compiled Playwright suite; the 47-token and 68-token figures are superseded by the 2026-10-06 column.",
+   "note_item": 38,
+   "lens": "measure",
+   "candidates": [
+    "validate-test-selection-against-full-suite",
+    "remeasure-checker-on-change",
+    "controls-follow-cost-level",
+    "score-resumption-after-handoff",
+    "bad-runs-become-regression-cases",
+    "score-decisions-with-probabilities"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Against a compiled Playwright suite rather than an LLM re-drive, deterministic replay has no token advantage (the suite re-runs for zero tokens) and the compiled suite was faster in wall time on 4 flows.",
+   "quote": "- **The regression-cost denominator.** The \"128\u20132574\u00d7 cheaper per run\" replay claim divides by an LLM re-driving Playwright-MCP (`suite-rre.mjs` hardcodes ~30,249 tok/flow), not by `npx playwright test`. A compiled suite a team already owns re-runs for **zero** tokens, and a live",
+   "limits": "4 flows, one live run; wall-time numbers not given in this doc; table marked \"Measured 2026-07-24 and not re-run since\".",
+   "note_item": 39,
+   "lens": "measure",
+   "candidates": [
+    "validate-test-selection-against-full-suite",
+    "pull-status-not-pushed-nudges",
+    "improve-scaffold-before-weights",
+    "pass-on-one-platform-not-another",
+    "state-budget-standing-each-cycle",
+    "bad-runs-become-regression-cases"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A screenshot of the 1280\u00d7800 demo costs 1365 image tokens per look versus about 138 (console check) and 250 (network check) text tokens for structured checks, and pixels are blind to 3 of the 8 regressions.",
+   "quote": "- **Against screenshot/vision agents, the gap is large and now measured (not assumed).** A single screenshot of the demo at the benchmark's 1280\u00d7800 viewport = **1365 Anthropic image tokens** (measured artifact, via Anthropic's documented formula `tokens = w\u00b7h/750`). By comparison,",
+   "limits": "text tokens are an o200k proxy (\u00b1~20%); image tokens from a formula, not an agent run; no screenshot-agent loop was run; 8-scenario demo app.",
+   "note_item": 40,
+   "lens": "measure",
+   "candidates": [
+    "judge-part-changes-by-whole-run",
+    "assert-the-whole-assembled-prompt",
+    "fixed-boundary-over-approvals",
+    "keep-loaded-context-small",
+    "cost-beside-accuracy",
+    "agent-writes-programs-over-tools"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "On a large non-virtualized grid, a targeted find-act-assert loop cost about 279 tokens versus 3,636 for one full-page snapshot (13\u00d7), flat from 800 to 5,000 rows.",
+   "quote": "| **Verify loop on a large DOM** | query \u2192 act_and_wait \u2192 assert against the success signal, on a non-virtualized N-row grid (`apps/large-dom-bench`) | **~279 tok loop vs a 3,636-tok full snapshot \u2014 13\u00d7 wedge, flat from 800 to 5,000",
+   "limits": "one synthetic large-DOM app; tokens are the o200k proxy; scripted loop, no model in it.",
+   "note_item": 41,
+   "lens": "measure",
+   "candidates": [
+    "agent-writes-programs-over-tools",
+    "check-properties-over-the-trace",
+    "give-the-located-target",
+    "assert-the-whole-assembled-prompt",
+    "cost-beside-accuracy",
+    "learned-context-states-facts-not-advice"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A whole-page hue-rotate filter changed 21,393 pixels (2.3%) with computed styles unchanged: a screenshot diff caught it, Reticle's always-on computed-style inspect missed it, and only its opt-in CDP visual diff matched the catch.",
+   "quote": "**Measured reverse benchmark** (a loss measured, not asserted): **pixel/paint** \u2014 a stray `filter:hue-rotate(90deg) saturate(1.6)` on `html` re-tints the whole rendered page, changing **21,393 pixels (2.3%)** but leaving every computed-style prop Reticle reads (`color`/`backgroundColor`/`opacity`/ geometry) byte-identical. Result: a screenshot-diff **CAUGHT** it",
+   "limits": "a single constructed regression; no model in the loop.",
+   "note_item": 42,
+   "lens": "measure",
+   "candidates": [
+    "diff-only-review-misses-outside-knowledge",
+    "small-diffs-for-review",
+    "propagate-invalidation",
+    "keep-refactors-apart-from-fixes",
+    "replay-diff-regression-noise-or-drift",
+    "state-the-score-definition"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Scripted observation pass on 10 injected regressions plus a control: Reticle caught 10 of 10 at 815 tokens per look, Playwright MCP 9 at 1,292, Chrome DevTools MCP 8 at 758 (cheaper because it catches less).",
+   "quote": "| **Reticle** | **10 / 10** | **1.00** | **815** | **12.27** | | Chrome DevTools MCP | 8 / 10 | 0.82 | 758 | 10.55 | | Playwright MCP | 9 / 10 | 0.91 | 1,292 |",
+   "limits": "no model in the loop (each tool's fixed recipe); demo app; competitor versions since superseded (0.0.79 and 1.7.0) and Reticle moved 0.8.0 to 2.5.0; supersedes the v0.6.10 baseline in bench/METRIC.md where Reticle caught 5/8 behind DevTools' 7/8.",
+   "note_item": 43,
+   "lens": "measure",
+   "candidates": [
+    "consolidate-tools-by-task",
+    "tool-interface-is-context",
+    "replay-diff-regression-noise-or-drift",
+    "bad-runs-become-regression-cases",
+    "obligations-before-prohibitions",
+    "keep-loaded-context-small"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Observing an authenticated real React dashboard once (snapshot plus network) cost 1,023 tokens with Reticle versus 1,357 for Chrome DevTools MCP and 2,193 for Playwright MCP.",
+   "quote": "| **Reticle** | 678 | 345 | **1,023** | \u2705 via the app's own `auth:logged-in` signal (**46 tok, un-fakeable**) | | Chrome DevTools MCP | 1,105 | 252 | 1,357 | \u274c DOM/network only; can describe, can't verify intent |",
+   "limits": "one app (the vendor's own dashboard), one observation; tokens are the o200k proxy; competitor versions since superseded.",
+   "note_item": 44,
+   "lens": "measure",
+   "candidates": [
+    "consolidate-tools-by-task",
+    "tool-interface-is-context",
+    "wait-on-the-condition-not-time",
+    "mix-agent-training-data",
+    "durable-writes-run-by-the-harness",
+    "promote-loosely-select-at-the-end"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Source pointers on failures came from the build-time stamp: 83/85 failures carried file:line (79 the exact file) versus 0/22 with stamps stripped, and 0/5 were recoverable by any other route.",
+   "quote": "| 3 | A failure names the file to open | 83/85 carry `file:line`; 79 name the exact file | **HIGH** \u2014 plus a control (0/22 with stamps stripped) proving the stamp causes it | | 4 | That pointer",
+   "limits": "measured 2026-07-24 and not re-run since; one fixture app the authors call well-named; Reticle 0.8.0.",
+   "note_item": 45,
+   "lens": "measure",
+   "candidates": [
+    "build-on-the-surviving-parent",
+    "localize-the-edit-site",
+    "coordinate-for-agent-death",
+    "feedback-names-the-failure",
+    "score-final-state",
+    "shared-work-view-carries-coordination"
+   ]
+  }
+ ],
+ "none_reason": null
+}

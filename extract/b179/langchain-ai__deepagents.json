@@ -1,0 +1,40 @@
+{
+ "source": "sources/repos/langchain-ai__deepagents.md",
+ "in_scope": true,
+ "summary": "measure lens (b179): only items 29-30 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Frozen lite eval profile vs full profile on the bare Deep Agents harness: GPT-5.6 terra micro avg@k 0.398 lite vs 0.359 full, luna 0.370 vs 0.326; lite reads higher but keeps terra above luna",
+   "quote": "## GPT-5.6 terra ### Full (default) | **micro** | **0.458** | **0.359** | | | **micro** | **0.500** | **0.398** | | | **micro** | **0.373** | **0.326** | | | **micro** | **0.556** | **0.370** | | The frozen",
+   "limits": "only two models have both profiles; 3 rollouts per task; full runs are from different dates and Harbor commits than the lite run; full autonomous for terra scored 14 of 246 errored trials as failures; full context was re-graded on a recalibrated 30-task set with a model judge; the source does not itself state a lite-vs-full fidelity claim.",
+   "note_item": 29,
+   "lens": "measure",
+   "candidates": [
+    "remeasure-checker-on-change",
+    "regularize-search-moves",
+    "alternate-comparable-models-per-step",
+    "preregister-runs-keep-failures",
+    "serve-a-working-default",
+    "plant-a-fault-to-run-the-recovery-path"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A frozen 10-task Context-Bench lite slice, chosen from a six-model three-rollout run on the 30-task set, preserved that run's model order (Sol > Luna > Sonnet > Terra > Opus > GLM)",
+   "quote": "**Lite Context slice.** `profile=lite` uses a frozen 10-task subset: `cb-cloud-48`, `cb-cloud-1`, `cb-cloud-21`, `cb-cloud-49`, `cb-cloud-65`, `cb-cloud-69`, `cb-cloud-57`, `cb-cloud-9`, `cb-cloud-7`, and `cb-cloud-4`. It retains every query type and adds a second hard `multi_entity_comparison` and `multi_hop_chain`; its source mix is **1 easy \u00b7",
+   "limits": "order preservation is in-sample (the slice was selected on the same run it is checked against); six models, three rollouts; the later lite scorecard run shows ties (luna and Opus both 0.900, terra and Sonnet 5 both 0.867 context avg@k), so the order is not strict there; authors say it does not target an external leaderboard order.",
+   "note_item": 30,
+   "lens": "measure",
+   "candidates": [
+    "finetune-on-agent-trajectories",
+    "preregister-runs-keep-failures",
+    "human-time-is-a-chosen-difficulty-scale",
+    "review-whole-change-after-slices",
+    "shortened-context-keeps-next-action",
+    "bad-runs-become-regression-cases"
+   ]
+  }
+ ],
+ "none_reason": null
+}

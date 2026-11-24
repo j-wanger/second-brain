@@ -1,0 +1,216 @@
+{
+ "source": "sources/repos/harbor-framework__harbor.md",
+ "in_scope": true,
+ "summary": "measure lens (b179): only items 22-34 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "ScienceAgentBench parity: unpatched original harness scored 21.77 +/- 2.45% vs Harbor; after fixing an output-path prompt bug and missing dependencies, original 33.72 +/- 0.91% vs Harbor 31.76 +/- 1.18% (Claude Code, claude-haiku-4-5)",
+   "quote": "| claude-code@2.1.63 | claude-haiku-4-5-20251001 | Success Rate | 5 | 102 | 33.72 +/- 0.91% | 31.76 +/- 1.18% | Initial unpatched SAB Modal runs scored `21.77 +/- 2.45%` (mean \u00b1 SEM) across `[31.37, 19.61, 20.59, 17.65, 19.61]` and exposed",
+   "limits": "5 runs, 102 tasks, claude-code@2.1.63 with claude-haiku-4-5-20251001; the \"original\" side is a patched SAB harness, not the upstream one; 2 tasks (sab_72, sab_102) stated as non-deterministic.",
+   "note_item": 22,
+   "lens": "measure",
+   "candidates": [
+    "minimize-eval-to-production-gap",
+    "close-easier-paths-to-the-goal",
+    "own-unchecked-output-compounds",
+    "check-the-scoring-instrument",
+    "test-model-output-readers-with-real-shapes",
+    "plant-a-fault-to-run-the-recovery-path"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-bench Verified full run: official leaderboard mini-swe-agent with gpt-5-mini resolved 0.563 vs Harbor 0.545 \u00b1 0.007 over 3 reruns on 499 comparable tasks",
+   "quote": "| `mini-swe-agent==2.1.0` | `openai/gpt-5-mini` | Resolved Rate | 3 | `499 comparable tasks (~100% of full set)` | `0.563 \u00b1 0.000` | `0.545 \u00b1 0.007` | Across the three Harbor runs, the resolved rates were `0.531`, `0.551`, and `0.553` on",
+   "limits": "official side is a single fixed Docent export (SEM shown as 0.000); one task (scikit-learn__scikit-learn-14710) excluded as a recurring Daytona timeout; Docent collection name says mini-v2.0.0 but metadata reports 2.1.0. Earlier Terminal-Bench-chain results (e.g. terminus-2 with Sonnet 4.5, 70.0 TB vs 68.6 Harbor, runs N/A) are kept in the README as historical.",
+   "note_item": 23,
+   "lens": "measure",
+   "candidates": [
+    "alternate-comparable-models-per-step",
+    "compare-like-windows",
+    "preregister-runs-keep-failures",
+    "close-easier-paths-to-the-goal",
+    "score-resumption-after-handoff",
+    "record-harness-version"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-bench Multilingual parity on 50 language-stratified tasks with Codex gpt-5-mini: original 0.333 \u00b1 0.007 vs Harbor 0.333 \u00b1 0.033, per-run Harbor 40.0%, 30.0%, 30.0%",
+   "quote": "| codex@0.117.0 | gpt-5-mini | Resolved Rate | 3 | 50 tasks (16.7% of full set) | 0.333 \u00b1 0.007 | 0.333 \u00b1 0.033 | - Original benchmark run resolved rates: `32.0%, 34.0%, 34.0%` - Harbor adapter run resolved rates:",
+   "limits": "3 runs, 50-task fixed subset, codex@0.117.0 with GPT-5 mini on Daytona; supersedes an earlier single-run parity result; \"Results vary between runs due to LLM sampling randomness\".",
+   "note_item": 24,
+   "lens": "measure",
+   "candidates": [
+    "alternate-comparable-models-per-step",
+    "close-easier-paths-to-the-goal",
+    "subset-stratified-by-past-outcome",
+    "own-unchecked-output-compounds",
+    "minimize-eval-to-production-gap",
+    "benchmark-contamination"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWE-bench Pro parity with Codex: gpt-5-mini 35.7 \u00b1 0.6 original vs 36.3 \u00b1 1.0 Harbor on 100 tasks; gpt-5.4 65.0 \u00b1 6.5 vs 62.5 \u00b1 2.5 on 10 tasks after an adapter patch",
+   "quote": "| codex@0.77.0 | gpt-5-mini-2025-08-07 | Resolved Rate (%) | 6 | 100 tasks (14% of full set) | 35.7 \u00b1 0.6 | 36.3 \u00b1 1.0 | | codex@0.114.0 | gpt-5.4 | Resolved Rate (%) | 4 | 10 tasks (1.4%",
+   "limits": "6 runs on a random 100-task sample (cost-saving), then 4 runs on 10 tasks after patching the adapter; 15/731 tasks have invalid gold patches and 9/731 time out.",
+   "note_item": 25,
+   "lens": "measure",
+   "candidates": [
+    "task-instruction-matches-hidden-tests",
+    "alternate-comparable-models-per-step",
+    "close-easier-paths-to-the-goal",
+    "own-unchecked-output-compounds",
+    "benchmark-contamination",
+    "minimize-eval-to-production-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "SWT-Bench eval-only parity: Claude Code, Terminus-2 and OpenHands with claude-haiku-4-5 scored identically on original vs adapter evaluation (20.55, 22.63, 20.32) on 433 tasks",
+   "quote": "| claude-code | claude-haiku-4-5-20251001 | Resolved Rate (%) | N/A | 433 tasks (100% of verified set) | 20.55 | 20.55 | | terminus-2 | claude-haiku-4-5-20251001 | Resolved Rate (%) | N/A | 433 tasks (100% of verified set) |",
+   "limits": "number of runs N/A; same agent outputs regraded by both evaluators, so this checks grading, not the agent harness; compared against the Terminal-Bench adapter column; oracle expected 97.7%, not 100%.",
+   "note_item": 26,
+   "lens": "measure",
+   "candidates": [
+    "benchmark-contamination",
+    "keep-eval-tasks-comparable-in-size",
+    "test-defenses-against-adaptive-attackers",
+    "minimize-eval-to-production-gap",
+    "build-on-the-surviving-parent",
+    "check-the-scoring-instrument"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "DevEval parity chain: original vs Terminal-Bench adapter 22.8% vs 21.6% (claude-code, claude-4-opus) and 22.4% vs 23.6% (codex, o4-mini); TB vs Harbor 40.7% vs 38.1% (claude-4-5-haiku) on 63 tasks",
+   "quote": "| claude-code | claude-4-opus | Accuracy | 5 | 63 tasks (100% of full set) | 22.8% \u00b1 4.3% | 21.6% \u00b1 3.3% | | codex | o4-mini | Accuracy | 5 | 63 tasks (100% of full set) |",
+   "limits": "5 trials (step 1) and 3 trials (step 2); parity is transitive through the Terminal-Bench adapter, not a direct original-vs-Harbor run; TextCNN excluded; authors state 3-4% run-to-run variance.",
+   "note_item": 27,
+   "lens": "measure",
+   "candidates": [
+    "close-easier-paths-to-the-goal",
+    "records-out-of-the-agents-reach",
+    "minimize-eval-to-production-gap",
+    "own-unchecked-output-compounds",
+    "see-the-set-before-a-sweeping-action",
+    "failures-correlate-across-models"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "AutoCodeBench Lite200 parity chain with OpenHands: original 32.2% vs TB adapter 31.2% (DeepSeek-V3.1); TB 55.5% vs Harbor 55.5% (deepseek-v3.2)",
+   "quote": "| OpenHands | DeepSeek-V3.1 | Pass Rate | 3 | 200 tasks (100% of Lite200 set) | 32.2% \u00b1 2.1% | 31.2% \u00b1 1.5% | | OpenHands | deepseek-v3.2 | Pass Rate | 3 | 200 tasks (100% of Lite200",
+   "limits": "3 runs per side; the two steps use different model versions and the chain is transitive; Lite200 is a subset of \"consistently solvable tasks\" out of 3,920.",
+   "note_item": 28,
+   "lens": "measure",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "records-out-of-the-agents-reach",
+    "minimize-eval-to-production-gap",
+    "close-easier-paths-to-the-goal",
+    "simulated-attackers-pass-when-goal-fails",
+    "test-defenses-against-adaptive-attackers"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "HumanEvalFix parity, OpenHands original vs Harbor on 164 tasks: gpt-4o-mini 55.28% \u00b1 2.47% vs 56.10% \u00b1 0.93%; gpt-5-mini 98.2% \u00b1 0.6% vs 98.0% \u00b1 0.4%",
+   "quote": "| openhands | gpt-4o-mini | Accuracy | 3 | 164 tasks (100% of full set) | 55.28% \u00b1 2.47% | 56.10% \u00b1 0.93% | | openhands | gpt-5-mini | Accuracy | 3 | 164 tasks (100% of full set) |",
+   "limits": "3 trials; instructions use an OpenHands-specific prompt format; Python subset only; sequential (original) vs 4 concurrent (Harbor) execution.",
+   "note_item": 29,
+   "lens": "measure",
+   "candidates": [
+    "own-unchecked-output-compounds",
+    "minimize-eval-to-production-gap",
+    "seed-the-loop-with-a-draft",
+    "close-easier-paths-to-the-goal",
+    "alternate-comparable-models-per-step",
+    "simulated-attackers-pass-when-goal-fails"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CL-bench parity on a fixed 50-task subset with Codex gpt-5.2 and a gpt-4o-mini judge: original 12.00% \u00b1 1.15% vs Harbor 10.67% \u00b1 1.33%, run ranges 10\u201314% vs 8\u201312%",
+   "quote": "Scores are reported as `mean \u00b1 sample SEM`, following the Harbor adapter reporting format. Run ranges overlap (`original: 10\u201314%`, `Harbor: 8\u201312%`), satisfying the Harbor parity range-overlap criterion. | codex@0.118.0 | gpt-5.2 | gpt-4o-mini | Solving Rate | 3 | 12.00%",
+   "limits": "3 runs, 50 tasks selected before scoring; LLM judge non-deterministic even at temperature 0; Harbor runs had 2 and 4 exceptions in runs 1 and 3.",
+   "note_item": 30,
+   "lens": "measure",
+   "candidates": [
+    "close-easier-paths-to-the-goal",
+    "shortened-context-keeps-next-action",
+    "simulated-attackers-pass-when-goal-fails",
+    "check-the-scoring-instrument",
+    "minimize-eval-to-production-gap",
+    "own-unchecked-output-compounds"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "CooperBench two-agent parity on the 50-task flash subset with openhands-sdk and gemini-3-flash-preview: official harness 32.7% +/- 1.3% vs Harbor 30.7% +/- 1.3%",
+   "quote": "| openhands-sdk@1.10.0 | gemini-3-flash-preview | pass_rate | 3 | 50 | 32.7% +/- 1.3% | 30.7% +/- 1.3% |",
+   "limits": "3 runs on Modal; standard single-agent CLI agents cannot be used for parity because the two-agent architecture runs in sidecars; Redis messages are unauthenticated, as in the original.",
+   "note_item": 31,
+   "lens": "measure",
+   "candidates": [
+    "minimize-eval-to-production-gap",
+    "shared-work-view-carries-coordination",
+    "subset-stratified-by-past-outcome",
+    "score-each-demand",
+    "check-the-scoring-instrument",
+    "derive-from-raw-not-prior-summaries"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "BIRD text-to-SQL parity on a 150-task stratified subset with codex gpt-5-mini: original 58.67 \u00b1 0.38 vs Harbor 58.23% \u00b1 0.23% execution accuracy",
+   "quote": "| codex@0.77.0 | gpt-5-mini | EX (%) | 3 | 150 tasks (9.8% of full dev set) | 58.67 \u00b1 0.38 | 58.23% \u00b1 0.23% |",
+   "limits": "3 runs; 150 tasks (seed 42) chosen for cost; Harbor verifier was aligned to official evaluation.py to avoid score drift; instructions adapted for CLI agents.",
+   "note_item": 32,
+   "lens": "measure",
+   "candidates": [
+    "subset-stratified-by-past-outcome",
+    "own-unchecked-output-compounds",
+    "score-under-meaning-preserving-changes",
+    "raw-value-summary-key",
+    "minimize-eval-to-production-gap",
+    "close-easier-paths-to-the-goal"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "ml-dev-bench parity with openhands@1.4.0 and gpt-5-mini on 33 tasks: original 63.64 +/- 1.75 vs Harbor 61.62 +/- 1.01 task success rate",
+   "quote": "| `openhands@1.4.0` | `gpt-5-mini` | Task success rate | 3 | 33 | `63.64 +/- 1.75` | `61.62 +/- 1.01` |",
+   "limits": "3 runs, 33 tasks; only 26 of 33 tasks have oracle solutions.",
+   "note_item": 33,
+   "lens": "measure",
+   "candidates": [
+    "close-easier-paths-to-the-goal",
+    "failures-correlate-across-models",
+    "score-each-demand",
+    "report-repeat-success",
+    "finetune-on-agent-trajectories",
+    "minimize-eval-to-production-gap"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "MedAgentBench parity with HTTPAgent gpt-4o-mini on 300 tasks: original 58.00% \u00b1 0.88% vs Harbor 57.89% \u00b1 0.29% success rate",
+   "quote": "| HTTPAgent | gpt-4o-mini | Success Rate | 3 | 300 tasks | 58.00% \u00b1 0.88% | 57.89% \u00b1 0.29% |",
+   "limits": "3 trials; Harbor side uses a custom parity agent mirroring official GET/POST/FINISH semantics; \"API-model runs are still non-deterministic across trials even at low temperature\".",
+   "note_item": 34,
+   "lens": "measure",
+   "candidates": [
+    "failures-correlate-across-models",
+    "close-easier-paths-to-the-goal",
+    "report-repeat-success",
+    "own-unchecked-output-compounds",
+    "minimize-eval-to-production-gap",
+    "success-decays-with-horizon"
+   ]
+  }
+ ],
+ "none_reason": null
+}

@@ -1,0 +1,168 @@
+{
+ "source": "sources/repos/eyuansu62__agent-retrieval-bench.md",
+ "in_scope": true,
+ "summary": "measure lens (b177): only items 13-22 of this study note are new; earlier items were ingested before. Resolve only these.",
+ "items": [
+  {
+   "kind": "finding",
+   "text": "Best retriever flips by workflow signal: Qwen3-Embedding-4B leads overall MRR (0.2296) but scores 0.0827 MRR on trace2code, where vectorless RepoMap leads with 0.2742 and lexical is second at 0.2075.",
+   "quote": "| Qwen3-Embedding-4B | `all_files` | 287 | 0.2852 | 0.4102 | 0.6143 | 0.2296 | 0.2516 | `Qwen3-Embedding-4B_summary.json` | | aider-style-repomap | `all_files` | 101 | 0.4488 | 0.7195 | 0.8366 | 0.2742 | 0.0693 | `repomap_all_files_summary.json` | | lexical",
+   "limits": "287 samples (101 trace2code), single-shot file ranking over all_files, one run per model; V1.3 reviewed leaderboard supersedes the V1 (225-sample) tables in docs/v1_analysis.md and the zh blog; detail artifacts not stored in the repo.",
+   "note_item": 13,
+   "lens": "measure",
+   "candidates": [
+    "hybrid-retrieval",
+    "green-steps-or-the-agent-cheats",
+    "reading-is-a-stage",
+    "retrieve-by-current-step",
+    "raw-value-summary-key",
+    "compare-within-one-judge"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Recall@20 does not predict budgeted context yield: RepoMap has higher overall R@20 than Qwen3-Embedding-4B (0.6367 vs 0.6143) but gold coverage within an 8k budget of 0.0592 vs 0.2516.",
+   "quote": "| Qwen3-Embedding-4B | `all_files` | 287 | 0.2852 | 0.4102 | 0.6143 | 0.2296 | 0.2516 | `Qwen3-Embedding-4B_summary.json` | | aider-style-repomap | `all_files` | 287 | 0.3033 | 0.4728 | 0.6367 | 0.2120 | 0.0592 | `repomap_all_files_summary.json` | The main",
+   "limits": "287 samples, one run per model; Gold@8k here is the older 8k-character estimate, not the later token-based BCY; the source does not explain the gap.",
+   "note_item": 14,
+   "lens": "measure",
+   "candidates": [
+    "agent-predicts-own-remaining-cost",
+    "judge-run-monitors-within-task",
+    "spend-before-the-run",
+    "hybrid-retrieval",
+    "merge-gate-placement-by-merge-rate",
+    "state-budget-standing-each-cycle"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Early precision vs depth: Qwen3-Embedding-4B has the highest overall MRR but Qwen3-Embedding-8B finds at least one gold file in the top 20 more often (Any@20 0.7944 vs 0.6864).",
+   "quote": "Qwen3-Embedding-4B has the highest overall MRR, but Qwen3-Embedding-8B has broader top-20 coverage (`0.7944` vs. `0.6864`). This suggests that the 4B model places its successful hits earlier, while the 8B model retrieves at least one gold file for more samples by",
+   "limits": "V1.1 paper draft (\"not yet camera-ready\"), 287 samples, one run per model.",
+   "note_item": 15,
+   "lens": "measure",
+   "candidates": [
+    "give-the-located-target",
+    "hybrid-retrieval",
+    "least-privilege-covers-use",
+    "label-independent-of-compared-systems",
+    "surface-unstated-cases-before-done",
+    "pin-live-answers-in-time"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Baselines are complementary: only 22 of 287 samples are missed at top 20 by every one of seven static retrievers (3 of 101 on trace2code).",
+   "quote": "| overall | 287 | 265 | 22 | | `trace2code` | 101 | 98 | 3 | Only 22 of 287 samples are missed by every reported baseline at top 20. This supports the interpretation that ARB exposes complementary",
+   "limits": "V1.1 paper draft; union over seven baselines is an oracle choice, not a deployable method.",
+   "note_item": 16,
+   "lens": "measure",
+   "candidates": [
+    "reading-is-a-stage",
+    "search-from-an-archive",
+    "shared-roster-lets-agents-pick-roles",
+    "assemble-one-shot-prompt-by-part",
+    "trivial-baseline-beside-skewed-scores",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Restricting candidates to test files lifts RepoMap code2test MRR from 0.1962 to 0.3875 but drops trace2code MRR from 0.2745 to 0.0000; the authors treat file-type filters as oracle information, not a fix.",
+   "quote": "| aider-style-repomap | `all_files` | 0.2125 | 0.1962 | 0.1558 | 0.2745 | | aider-style-repomap | `code_only` | 0.2283 | 0.2284 | 0.1590 | 0.2829 | | aider-style-repomap | `tests_only` | 0.1984 | 0.3875 | 0.1984 | 0.0000 | Restricting",
+   "limits": "V1.1 draft; vectorless baselines only (lexical, RepoMap); RepoMap numbers predate the later determinism fix (V1.3 leaderboard has slightly different values).",
+   "note_item": 17,
+   "lens": "measure",
+   "candidates": [
+    "steer-stalls-with-questions",
+    "coverage-then-selection",
+    "evaluate-some-of-what-the-filter-skips",
+    "lesson-states-the-class-not-the-case",
+    "generated-test-oracles-fail-last",
+    "measure-checker-on-a-panel"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Community LLM-reranked retriever Oko 0.9.1 vs 0.5.0: MRR rose on the dev half (0.4072 to 0.4418) but stayed flat on held-out (0.3687 to 0.3703), after held-out was seen as a regression check during development.",
+   "quote": "| Oko 0.9.1 | dev | 164 | 0.5200 | 0.7168 | 0.4418 | | Oko 0.9.1 | heldout | 181 | 0.4656 | 0.6885 | 0.3703 | | Oko 0.5.0 | dev | 164 | 0.4391 | 0.6404 |",
+   "limits": "community submission, not on the main leaderboard; mean of three runs per version; hash-based dev/held-out split of 345 positive samples; reranker (Jev) version also changed between versions.",
+   "note_item": 18,
+   "lens": "measure",
+   "candidates": [
+    "bad-runs-become-regression-cases",
+    "keep-detectors-out-of-the-objective",
+    "flat-curve-is-not-convergence",
+    "compare-like-windows",
+    "holdout-matches-the-claim",
+    "agent-output-is-hostile-at-copy-out"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Oko (ripgrep/BM25 shortlist plus a paid per-chunk LLM reranker) reaches Recall@20 0.7019 and MRR 0.4043 on 345 samples vs RepoMap 0.636 / 0.216, at about $0.62 per run.",
+   "quote": "### Results, all 345 positive samples | Oko 0.9.1, jev-1.14.0 | 0.4915 | 0.7019 | 0.4043 | 0.5326 | The issue compared Oko with RepoMap, Lexical, and BM25 rerun locally at `07014c9`: 0.636 / 0.216 / 0.384, 0.494 / 0.157",
+   "limits": "community submission (tool maintainer), mean of three runs; 60 of 345 queries truncated at 4,000 bytes; the RepoMap comparison run predates a determinism fix and the doc says it is not comparable with later RepoMap reruns; selective-retrieval subsets not run.",
+   "note_item": 19,
+   "lens": "measure",
+   "candidates": [
+    "hybrid-retrieval",
+    "reading-is-a-stage",
+    "cost-penalty-within-reward-tier",
+    "surrogate-scores-cut-eval-labels",
+    "coverage-then-selection",
+    "success-decays-with-horizon"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Adding compiler-resolved code-graph neighbours to BM25 (CodeNib graph expansion) lowered Recall@20 by 0.047 vs plain BM25 on the 290 samples with a graph; MRR and BCY@8k showed no gain.",
+   "quote": "290 samples with a graph, graph expansion lowered Recall@20 by 0.047 against BM25 (95% bootstrap interval \u22120.085 to \u22120.007). MRR fell by 0.002 (\u22120.005 to +0.002), and BCY@8k showed no net change (\u22120.016 to +0.014). CodeNib's Go graph omits `_test.go`",
+   "limits": "community submission, one run; graph built for 190 of 218 snapshots; Go graph omits test files, which the authors say hurts code2test; graph indexing cost 22,541 s.",
+   "note_item": 20,
+   "lens": "measure",
+   "candidates": [
+    "measure-oversight-in-deployment",
+    "agent-search-over-memory-backend",
+    "diff-only-review-misses-outside-knowledge",
+    "reading-is-a-stage",
+    "third-party-marker-shows-start-only",
+    "hybrid-retrieval"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "Fusing BM25 and dense rankings (RRF k=60) raised Recall@20 over dense alone (0.5972 vs 0.5736) but lowered MRR (0.2144 vs 0.2425) and BCY@8k (0.3101 vs 0.3355).",
+   "quote": "| Method | Source | Recall@5 | Recall@20 | MRR | BCY@8k | | --- | --- | ---: | ---: | ---: | ---: | | CodeNib dense | released corpus | 0.2940 | 0.5736 | 0.2425 | 0.3355",
+   "limits": "community submission (CodeNib), one run per method over 345 samples; dense model is Qwen3-Embedding-0.6B with 512-token query truncation (124 of 345 queries exceed it); equal-weight fusion only.",
+   "note_item": 21,
+   "lens": "measure",
+   "candidates": [
+    "hybrid-retrieval",
+    "learn-provider-limits-from-responses",
+    "diff-only-review-misses-outside-knowledge",
+    "search-on-denser-proxy",
+    "coverage-then-selection",
+    "judge-eval-by-signal-to-noise"
+   ]
+  },
+  {
+   "kind": "finding",
+   "text": "A tokenizer detail matters: splitting camelCase identifiers in CodeNib's BM25 raised dev-half Recall@20 from 0.4233 to 0.4654, closing the gap to ARB's own BM25.",
+   "quote": "BM25 tokenizer does not split camelCase identifiers, and splitting them closes the gap to ARB's BM25 on dev (Recall@20 0.4233 \u2192 0.4654). The BM25 row above",
+   "limits": "diagnosis on the 164-sample dev half only; not included in the reported (released) BM25 row; one run.",
+   "note_item": 22,
+   "lens": "measure",
+   "candidates": [
+    "hybrid-retrieval",
+    "agent-search-over-memory-backend",
+    "reading-is-a-stage",
+    "success-decays-with-horizon",
+    "human-authors-agent-commits",
+    "isolation-layer-matches-threat"
+   ]
+  }
+ ],
+ "none_reason": null
+}
