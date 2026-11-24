@@ -20,3 +20,9 @@
 **Limits stated in advance.** One consumer project, one model, defects only (not good-design choices), and the hidden answer is one defect per task (an arm may find other real defects; those count in the false-alarm measure only as `real`, not as hits). nana-pi is the owner's project and its designs were influenced by the same research, so all three arms share some prior; that biases toward no difference.
 
 **Cost estimate.** 1 selection agent, ~120 arm runs, ~80-90 judge runs: roughly the size of one ingest wave.
+
+## Amendment 1 (2026-11-24, before any arm ran)
+Workflow agents in this harness have Read only (no Glob/Grep, no shell); found by the staged first run. So retrieval for both retrieval arms is precomputed by the orchestrator per task, with the same budget: arm A gets `./sb find` top 20 for the brief plus read access to the store files those hits and the decisions name; arm B gets the top 20 raw-note files by a plain keyword search (ripgrep over `~/na-na-research/notes` and `sources/`, ranked by count of distinct brief terms) plus read access to those files. Selection agents get cand/INDEX.tsv (hash, subject, pre-fix files) and are split across agents.
+
+## Amendment 2 (2026-11-24, owner approved; before any arm ran)
+The 2026-11-10 window gave 14 tasks (< 30). Window widened to nana-pi fix commits from 2026-10-01 (owner yes); from the 286 new code-touching candidates, a fixed-seed sample of 100 (random seed 20261124, sorted then shuffled) goes to selection. Contamination: the raw notes contain fit notes that name nana-pi files; notes written after a fix describe the fixed code. So for both retrieval arms, any retrieved file that names the task's source file (basename) or any of its answer keywords that occur in fewer than 5 notes is dropped before the arm sees the list. Staging (owner): about 20 agent runs, then 50, then the rest, with a setup check between stages.
