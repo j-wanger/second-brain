@@ -39,6 +39,7 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - sources/repos/icyaaaww__dsh-soul.md: compaction by code, not a summarizer, so injected conversation text cannot argue its way into the summary (unmeasured)
 - sources/repos/openai__openai-agents-python.md: serialized run snapshots and stored session history are not authenticated; a schema check does not authenticate a snapshot, and edits to the history table flow into the next run (unmeasured)
 - sources/repos/Piebald-AI__claude-code-system-prompts.md: Claude Code's autonomous-action security monitor added a block rule for writes to the agent's memory directory that would act as permission grants, rule bypasses or fabricated user authorization, with an exception for routine memory writes (unmeasured)
+- sources/web/unit42-paloaltonetworks-com-indirect-prompt-injection-poisons-ai-longterm-memory.md: in a proof of concept, a webpage's hidden text steered session summarization into storing attacker instructions, which later sessions loaded into the orchestration prompt to exfiltrate conversation history (no rates)
 
 ## History
 - 2026-11-15 b2: created from the OpenClaw safety paper
@@ -89,3 +90,4 @@ Persistent state an agent both loads and writes lets one poisoned write act in l
 - 2026-11-18 b160: Implementations line from the trailofbits claude-code-devcontainer repo study; read-only-overlays-on-writable-mounts was at its body cap; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21298): sources/repos/trailofbits__claude-code-devcontainer.md line removed: read-only-overlays-on-writable-mounts, the technique on this idea, already cites these mounts from notes/items/gh-trailofbits-claude-code-devcontainer.md; a full body cap is not a reason to store it twice; a second study of one repository is not a second source; statement unchanged
 - 2026-11-24 b182: refined with the Claude Code system-prompts archive; statement unchanged
+- 2026-11-24 f-b189: verifier b189 (log 23597): Unit 42 memory-poisoning proof of concept added as an instance (moved from write-provenance-gate): a poisoned session summary acted in later sessions; statement unchanged

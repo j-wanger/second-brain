@@ -8,6 +8,8 @@ A successor given the predecessor's raw trace had the best solve rate and fewest
 
 ## Sources
 - notes/items/arxiv-org-abs-2606-02875.md: Handoff Debt main table; one run per cell; summary and notes gains were significant only for Devstral
+- conflicts with: interruption-cut-success-summary-handoff-won
 
 ## History
 - 2026-11-16 b51: created from Handoff Debt
+- 2026-11-24 f-b189: verifier b189 (log 23608): conflicts-with line added for interruption-cut-success-summary-handoff-won, where a summary-only handoff beat summary plus full history in 11 of 18 settings

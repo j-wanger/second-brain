@@ -1,5 +1,5 @@
 ---
-name: In one 22-person study, people supervising a GUI agent fell for dark patterns less but noticed fewer of them than when working alone
+name: In one 22-person study, people supervising a GUI agent fell for dark patterns less but reported noticing fewer of them than when working alone
 kind: finding
 attached_to:
   - {to: approval-counts-as-oversight-only-when-tested, as: evidence+}
@@ -11,3 +11,4 @@ In a 22-participant study on web tasks with dark patterns, participants supervis
 
 ## History
 - 2026-11-24 b189: created from the GUI-agent dark-patterns study, against approval-counts-as-oversight-only-when-tested
+- 2026-11-24 f-b189: verifier b189 (log 23582): name now says supervisors 'reported noticing' fewer dark patterns, keeping the source's self-report qualifier; statement and evidence+ unchanged

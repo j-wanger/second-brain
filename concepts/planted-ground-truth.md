@@ -36,6 +36,7 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - sources/repos/lanshi17__APC.md: simulation results come from a deterministic mock model whose ground-truth prompt-gene effects are documented, so they measure the optimizer's efficiency, not task accuracy (unmeasured)
 - sources/repos/reticlehq__reticle.md: repo study: the one hand-written bug report contradicted its injected fault and was dropped; reports are to be generated from what the injection does, and an arm's hint limited to what the tool can emit (unmeasured)
 - sources/repos/scaleapi__lhaw.md: makes underspecified variants of well-specified tasks by removing information by dimension (goal, constraint, input, context) and severity, so what is missing is known (unmeasured)
+- sources/web/claude-com-resources-articles-auto-mode-default-in-claude-code.md: Anthropic hid one clearly dangerous command among a session's ordinary permission prompts and scored testers' catch rate on it, rather than the everyday approval rate (vendor study)
 
 ## History
 - 2026-11-15 b1: created from LongMemEval
@@ -112,3 +113,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-18 b152: refined with the Reticle repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the LHAW repo study; statement unchanged
 - 2026-11-18 b155: ground-truth-by-backend-agreement (technique) attached from the codeprobe repo study; statement unchanged
+- 2026-11-24 f-b189: verifier b189 (log 23586): Implementations line from Anthropic's auto-mode study moved here from judge-review-surface-by-reviewer-accuracy, since planting one known dangerous prompt and scoring the catch is this idea's method; statement unchanged
