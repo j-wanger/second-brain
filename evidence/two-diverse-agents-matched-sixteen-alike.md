@@ -1,5 +1,5 @@
 ---
-name: For 7B-8B open models on seven benchmarks, adding alike agents saturated, while two fully diverse agents matched or beat sixteen alike ones
+name: For 7B-8B open models on seven benchmarks, adding alike agents saturated, while two fully diverse agents could match or beat sixteen alike ones
 kind: finding
 attached_to:
   - {to: same-model-swarms-fail-together, as: evidence+}
@@ -11,3 +11,4 @@ Scaling homogeneous agents showed strong diminishing returns and in several case
 
 ## History
 - 2026-11-24 b184: created; evidence+ on same-model-swarms-fail-together: copies of one setup gave correlated outputs and added little
+- 2026-11-24 f-b184: verifier b184: name keeps the source's hedge (can match or exceed), not a claim that it held

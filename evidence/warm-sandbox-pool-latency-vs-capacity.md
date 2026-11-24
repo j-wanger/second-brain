@@ -1,5 +1,5 @@
 ---
-name: On one EKS cluster, a warm sandbox pool cut grading acquisition time but reserved over twice the on-demand vCPU-hours
+name: On one EKS cluster, a warm sandbox pool cut grading acquisition time but, at a 2,100 s idle timeout, reserved over twice the on-demand vCPU-hours
 kind: finding
 attached_to:
   - {to: provision-sandbox-on-demand, as: mixed}
@@ -11,3 +11,4 @@ In an RL grading A/B, per-run median sandbox acquisition averaged 6.2 s on deman
 
 ## History
 - 2026-11-24 b184: created; mixed on provision-sandbox-on-demand: on-demand creation paid seconds per acquisition, the warm pool paid in reserved capacity
+- 2026-11-24 f-b184: verifier b184: name now ties the 2.46x reserved vCPU-hours to the 2,100 s idle timeout, as the statement and source do
