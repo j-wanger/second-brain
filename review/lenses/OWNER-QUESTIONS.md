@@ -14,3 +14,11 @@ Process changes the b178 verifiers suggested (not applied; PROCESS.md changes ar
 - Before any refine, if the same repository already has a line on the target item, extend that line (or skip) rather than add a second.
 - An instance goes first to a checked technique whose statement already names the mechanism, and only then to the parent idea.
 - A refine may not attach an instance that fits only by widening the idea's scope (reads to actions); log a hold instead.
+
+## From the coverage wave (b181, b182; 2026-11-24)
+6. **`controls-follow-cost-level` is at its 250-word cap** because of its owner-decided Notes, so a clear instance (a six-rung autonomy ladder, b182 log 23357) and `choose-the-work-mode` lines could not be added. Move or trim the Notes, or exempt them from the cap.
+7. **`themes/agent-memory.md` (agreed) blocks evidence on `write-provenance-gate`**: lint requires the theme to cite one of the idea's supporting findings before more support attaches; the ASB memory-poisoning numbers (b182 log 23347) are held on this. Editing the theme resets its sign-off.
+8. **Does naming plan decisions by their effect count as "top-down"?** (b182 log 23321-23322, `effect-naming-cut-mechanism-items-in-plan-summary` on `plans-open-top-down`.)
+9. **Is Hermes's default "interrupt" mode (restart generation mid-turn) a steer at a safe point?** (b181 unclear, `busy-agent-input-steered-or-queued`.)
+10. **New idea `check-difficulty-labels-against-outcomes`** (b182, two independent sources) joins the reading queue; placed under decision evaluation/9.
+11. **b182 manifest amended after close** with one already-ingested note the resolver cited as a second source (recorded in runs/b182.json "amended").

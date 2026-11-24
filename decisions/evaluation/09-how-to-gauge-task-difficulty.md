@@ -4,6 +4,7 @@ theme: evaluation
 question: How to gauge task difficulty
 status: proposed
 ideas:
+- check-difficulty-labels-against-outcomes
 - human-time-is-a-chosen-difficulty-scale
 - understanding-not-editing-limits-agents
 ---
@@ -13,3 +14,4 @@ ideas:
 
 ## History
 - 2026-11-23: drafted from its ideas' statements (review/principles/round2.json); two verifiers passed it; not in a theme reading yet
+- 2026-11-24: check-difficulty-labels-against-outcomes placed here (new in b182)
